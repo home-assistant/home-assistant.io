@@ -11,9 +11,12 @@ ha_codeowners:
   - '@drsound'
 ha_config_flow: true
 ha_platforms:
+  - diagnostics
   - media_player
+  - select
+  - switch
 ha_iot_class: Local Push
-ha_quality_scale: bronze
+ha_quality_scale: gold
 ---
 
 The **LibreSync** {% term integration %} lets you control audio hubs built on the Libre Wireless LibreSync platform over your local network, such as the Platin Stereo Hub. It needs no cloud account, and the vendor's app is only needed for the hub's initial setup.
@@ -23,6 +26,7 @@ The **LibreSync** {% term integration %} lets you control audio hubs built on th
 - Show what the hub is playing, and from which source, on a dashboard.
 - Lower the volume in the evening from an automation.
 - Pause playback when a call comes in.
+- Switch to another EQ preset for films in the evening.
 
 ## Supported devices
 
@@ -57,6 +61,15 @@ The hub is represented by a media player entity, which provides:
 - Volume control.
 - Play, pause, stop, next track, and previous track, for content streamed to the hub.
 - The title, artist, album, artwork, duration, and position of the current track.
+
+### EQ preset
+
+A select entity chooses among the hub's three EQ presets. The presets themselves are built in the vendor's app. While the app's EQ editor is open, the preset is shown as unknown until one of the three is chosen again.
+
+### Switches
+
+- **Room correction**: turns the hub's room correction on or off.
+- **Manual EQ**: turns the hub's manual EQ on or off. It is independent of room correction, and both can be on at once.
 
 ## LibreSync automation examples
 
@@ -111,14 +124,14 @@ automation: |
 
 ## Data updates
 
-The hub pushes changes to volume, source, playback state, and track information as they happen, so Home Assistant usually reflects them within a second. The integration also contacts the hub every 30 seconds, which is how it notices a hub that has lost power.
+The hub pushes changes to volume, source, playback state, and track information as they happen, so Home Assistant usually reflects them within a second. The integration also contacts the hub every 30 seconds, which is how it notices a hub that has lost power. Room correction is not announced by the hub, so it is read on the same 30-second cycle, and a change made with the remote or the app can take up to 30 seconds to appear.
 
 ## Known limitations
 
 - **No on/off control.** The hub's power button does not switch it off in the usual sense. It stops playback, and the hub switches itself back on as soon as something starts playing. The media player therefore has no on/off control.
 - **No mute control.** The hub has no mute command that works over the network. If the hub is muted with its remote or the vendor's app, Home Assistant shows it as muted.
 - Seeking, media browsing, speaker grouping, and multiroom are not supported.
-- EQ, room correction, and EQ presets are not supported.
+- EQ presets cannot be created or edited, only chosen. Build them in the vendor's app.
 
 ## Troubleshooting
 
@@ -129,6 +142,10 @@ If setup reports that the hub does not identify itself, check that nothing block
 ### The hub is unavailable
 
 Check that the hub is powered and connected to the network, and that nothing blocks TCP ports 50006 and 7777 between Home Assistant and the hub. The integration reconnects by itself when the hub comes back.
+
+### The hub has a new IP address
+
+When the hub is discovered on the network, Home Assistant updates its address by itself. Otherwise, go to {% my integrations title="**Settings** > **Devices & services**" %}, select **LibreSync**, select the three dots {% icon "mdi:dots-vertical" %} menu next to the hub, and select **Reconfigure**. Enter the new address.
 
 ## Removing the integration
 
