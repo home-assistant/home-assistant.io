@@ -49,6 +49,21 @@ Integration encryption key:
     for the ETHM-1 Plus module. Leave empty if not using an encrypted connection.
 {% endconfiguration_basic %}
 
+### Choose what to scan
+
+After Home Assistant checks the connection, it can scan the panel so you don't have to add each partition, zone, and output manually. All three options are on by default. Select **Continue** to scan, or turn off all three options to skip discovery.
+
+{% configuration_basic %}
+Partitions:
+  description: Find partitions configured on the alarm panel.
+Zones:
+  description: Find zones assigned to a partition. Discovered zones use a generic binary sensor, with temperature sensing turned off.
+Outputs:
+  description: Find configured outputs. Home Assistant adds **MONO Switch**, **BI Switch**, **Shutter Up**, and **Shutter Down** outputs as switches. Other outputs are added as read-only binary sensors.
+{% endconfiguration_basic %}
+
+Home Assistant shows scan progress and adds all results as subentries, using names reported by the panel when available. If the scan fails or finds nothing, you can finish setup and [add resources manually](#adding-resources-manually) later.
+
 {% include integrations/option_flow.md %}
 
 {% configuration_basic %}
@@ -58,10 +73,17 @@ Code:
 
 ## Configuring partitions, zones, and outputs
 
-After setting up the connection details, you can configure partitions, zones, and outputs as **Subentries** on the {% my integration domain="satel_integra" title="**Satel Integra**" %} integration page.
+### Rescanning an existing panel
 
-A list of all partition, zone, and output IDs can be acquired by running the DLOADX program and connecting to your alarm.
-To create the respective entities, select the **Add partition**, **Add zone**, **Add output**, or **Add switchable output** buttons. Follow the instructions in the UI to set up the individual entities.
+If you add partitions, zones, or outputs on the panel after setup, you can rescan to add them to Home Assistant. Scanning does not run automatically on restart or reconnect.
+
+1. On the {% my integration domain="satel_integra" title="**Satel Integra**" %} integration page, open the three dots {% icon "mdi:dots-vertical" %} menu for the integration entry and select **Reconfigure**.
+2. Turn on **Rescan for new resources** and submit the form.
+3. Choose which types to scan and select **Continue**. The scan adds only resources that aren't already configured and leaves existing resources unchanged.
+
+### Adding resources manually
+
+On the {% my integration domain="satel_integra" title="**Satel Integra**" %} integration page, select **Add partition**, **Add zone**, **Add output**, or **Add switchable output** and follow the on-screen instructions. You can look up the partition, zone, or output number in DLOADX.
 
 Result: Each partition has its own alarm panel. Each zone has a main binary sensor for its violation state, plus **Tamper**, **Bypass**, **Alarm**, **Alarm memory**, **Tamper alarm**, and **Tamper alarm memory** binary sensors that are disabled by default. Each output has a binary sensor, and each switchable output has a switch. Each zone with temperature sensor support enabled also gets a sensor.
 
@@ -86,7 +108,7 @@ For example:
 
 #### Zone sensors
 
-Each configured zone has a main binary sensor named after the zone. It reports whether the panel detects a zone violation, such as motion or an open door. The sensor uses the type selected when configuring the zone, such as motion or door, to display its state. A zone violation is not the same as a triggered alarm.
+Each configured zone has a main binary sensor named after the zone. It reports whether the panel detects a zone violation, such as motion or an open door. If you select a sensor type when configuring the zone, Home Assistant uses that type to display its state. A zone violation is not the same as a triggered alarm.
 
 Each zone also has the following additional binary sensors:
 
