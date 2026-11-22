@@ -51,7 +51,7 @@ Integration encryption key:
 
 ### Choose what to scan
 
-After Home Assistant checks the connection, it can scan the panel so you don't have to add each partition, zone, and output manually. All three options are on by default. Select **Continue** to scan, or turn off all three options to skip discovery.
+During initial setup, Home Assistant checks the connection and then asks what to scan. All three options are on by default. Select **Continue** to start the scan. To skip discovery, turn off all three options before selecting **Continue**.
 
 {% configuration_basic %}
 Partitions:
@@ -62,7 +62,7 @@ Outputs:
   description: Find configured outputs. Home Assistant adds **MONO Switch**, **BI Switch**, **Shutter Up**, and **Shutter Down** outputs as switches. Other outputs are added as read-only binary sensors.
 {% endconfiguration_basic %}
 
-Home Assistant shows scan progress and adds all results as subentries, using names reported by the panel when available. If the scan fails or finds nothing, you can finish setup and [add resources manually](#adding-resources-manually) later.
+Home Assistant shows scan progress and, when the scan succeeds, adds all results as subentries. It uses the names reported by the panel when available. If the scan fails or finds nothing, the **Continue without discovery results** step lets you finish setup without adding any resources from the scan.
 
 {% include integrations/option_flow.md %}
 
@@ -73,13 +73,7 @@ Code:
 
 ## Configuring partitions, zones, and outputs
 
-### Rescanning an existing panel
-
-If you add partitions, zones, or outputs on the panel after setup, you can rescan to add them to Home Assistant. Scanning does not run automatically on restart or reconnect.
-
-1. On the {% my integration domain="satel_integra" title="**Satel Integra**" %} integration page, open the three dots {% icon "mdi:dots-vertical" %} menu for the integration entry and select **Reconfigure**.
-2. Turn on **Rescan for new resources** and submit the form.
-3. Choose which types to scan and select **Continue**. The scan adds only resources that aren't already configured and leaves existing resources unchanged.
+If you skipped discovery or add resources to the panel after setup, add them to Home Assistant manually. Reconfiguring the integration does not rescan the panel.
 
 ### Adding resources manually
 
