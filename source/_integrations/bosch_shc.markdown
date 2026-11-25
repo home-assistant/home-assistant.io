@@ -76,6 +76,7 @@ A Smoke Detection System gets a **Smoke** binary sensor. It turns on while the s
 - A Micromodule Dimmer with a dimmer configuration gets **Preview max brightness** and **Preview min brightness** configuration buttons that flash the connected load at that brightness, to help with calibration. They are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
 - A Motion Detector II that supports it gets **Start function test** and **Stop function test** buttons that start and stop the detector's walk test.
 - The water alarm system gets a **Mute alarm** button that mutes a triggered water alarm.
+- The alarm system gets a **Mute alarm** button that mutes a triggered intrusion alarm.
 
 ### Climate
 
