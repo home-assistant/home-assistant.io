@@ -4,22 +4,150 @@ ha_release: 0.61
 ha_domain: touchline
 ---
 
-The **Roth Touchline** {% term integration %} lets you control [ROTH Touchline](https://www.roth-uk.com/en/roth-touchline.htm) floor heating thermostats from Roth.
+The **Roth Touchline** {% term integration %} lets you control [Touchline](https://www.roth-uk.com/en/roth-touchline.htm) floor heating thermostats from Roth. Home Assistant connects directly to the Touchline controller on your local network.
+
+## Supported devices
+
+The integration works with the Roth Touchline floor heating controller that has a network port, and with the thermostats that are paired with it.
+
+The newer **Roth Touchline SL** system is not supported by this integration. Use the [Roth Touchline SL](/integrations/touchline_sl/) integration instead.
+
+## Prerequisites
+
+- The Touchline controller must be connected to the same network as Home Assistant.
+- If Home Assistant does not find the controller on your network during setup, you need its IP address or URL, for example `192.168.1.1`. This is the same address that opens the controller's web page in a browser.
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
-host:
-  description: The URL of your Roth Touchline controller, for example `http://192.168.1.1`.
+Controller:
+  description: Select a controller that Home Assistant found on your network, or choose to enter its URL manually. Controllers that are already set up are not listed.
+Host:
+  description: The IP address or URL of your Roth Touchline controller, for example `192.168.1.1` or `http://192.168.1.1`. Only asked for when you enter the URL manually.
 {% endconfiguration_basic %}
 
-## Entities
+## Supported functionality
 
-The integration will present each Roth Touchline thermostat as a climate entity, which can:
+The controller is added to Home Assistant as a device, with its serial number and firmware version. Each thermostat that is paired with the controller is added as a separate device, connected through the controller.
 
-- Display the current temperature
-- Set a target temperature
-- Assign to a configured **Global Schedule** using Home Assistant climate entity presets.
+### Climate
+
+Each thermostat is added as a {% term climate %} {% term entity %}, which can:
+
+- Show the current temperature in the room.
+- Set the target temperature.
+- Set a preset:
+  - **None**: the thermostat keeps the target temperature.
+  - **Sleep**: the thermostat uses its night temperature.
+  - **Away**: the thermostat uses its holiday temperature.
+  - **Program 1**, **Program 2**, and **Program 3**: the thermostat follows one of the week programs that are stored on the controller.
+
+The only HVAC mode is **Heat**.
+
+### Adding and removing thermostats
+
+A thermostat that you pair with the controller is added to Home Assistant automatically within a minute. When you remove a thermostat from the controller, its entity becomes unavailable. To remove it from Home Assistant, go to its device page and select **Delete** from the {% icon "mdi:dots-vertical" %} menu. A thermostat that the controller still reports cannot be deleted.
+
+## Data updates
+
+The integration {% term polling polls %} the controller every minute and reads the state of all thermostats in one request. After you change a target temperature or a preset, the integration reads the state again right away, so the change shows up in Home Assistant immediately. Changes made on a thermostat or in the controller's web page can take up to a minute to show up.
+
+## Examples
+
+### Lower the temperature when everyone leaves
+
+This automation sets all thermostats to the **Away** preset when nobody is home, and back to **Program 1** when someone comes home.
+
+{% raw %}
+
+```yaml
+automation:
+  - alias: "Floor heating follows presence"
+    triggers:
+      - trigger: state
+        entity_id: zone.home
+        to: "0"
+        id: away
+      - trigger: numeric_state
+        entity_id: zone.home
+        above: 0
+        id: home
+    actions:
+      - action: climate.set_preset_mode
+        target:
+          entity_id:
+            - climate.living_room
+            - climate.bathroom
+        data:
+          preset_mode: "{{ 'away' if trigger.id == 'away' else 'program_1' }}"
+```
+
+{% endraw %}
+
+### Turn down the heating when a window is open
+
+This automation sets the bathroom to 5 °C when the window has been open for 5 minutes.
+
+```yaml
+automation:
+  - alias: "Bathroom window open"
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.bathroom_window
+        to: "on"
+        for:
+          minutes: 5
+    actions:
+      - action: climate.set_temperature
+        target:
+          entity_id: climate.bathroom
+        data:
+          temperature: 5
+```
+
+## Known limitations
+
+- The integration only supports heating. Cooling is not available.
+- The week programs can be selected, but not changed. Edit them on the controller.
+- The name of a thermostat is set on the controller. Change the name in Home Assistant if you want a different name there.
+- If you delete a thermostat in Home Assistant and later pair it with the controller again, reload the integration to add it back.
+
+## Troubleshooting
+
+{% details "Setup fails with Failed to connect" %}
+
+### Symptom: setup fails with "Failed to connect"
+
+When you enter the address of the controller, the form shows **Failed to connect**.
+
+#### Description
+
+Home Assistant cannot reach the controller at the address you entered, or the controller did not report any thermostats.
+
+#### Resolution
+
+1. Open the address in a browser on a device in the same network. The controller's web page should open.
+2. Make sure at least one thermostat is paired with the controller.
+
+{% enddetails %}
+
+{% details "All thermostats are unavailable" %}
+
+### Symptom: all thermostats are unavailable
+
+All climate entities of the controller are shown as unavailable.
+
+#### Description
+
+Home Assistant cannot reach the controller. This usually happens when the controller has lost power or its network connection, or when it got a new IP address from your router.
+
+#### Resolution
+
+1. Check that the controller is powered on and connected to the network.
+2. Open the controller's web page in a browser to check that it responds.
+3. If the controller got a new IP address, Home Assistant updates the URL automatically when it sees the controller on the network, as long as the URL contains an IP address. If you entered a host name instead, make sure it points to the new address.
+
+{% enddetails %}
 
 ## Removing the integration
 
