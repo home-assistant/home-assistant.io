@@ -1,0 +1,101 @@
+---
+title: "Home Assistant Installer"
+description: "Install the Home Assistant Installer on your computer. The installer sets up Home Assistant on your hardware, step by step."
+---
+
+The Home Assistant Installer is an app for your computer. It sets up Home Assistant on your hardware, step by step. For example, it writes the {% term "Home Assistant Operating System" %} to the SD card of a Raspberry Pi. It downloads the latest version, checks its signature, and checks what it wrote to the drive. After the installation, the installer finds your new Home Assistant on the network and opens it for you.
+
+You only need the installer to set up Home Assistant. Home Assistant itself doesn't depend on it.
+
+## How installing with the installer works
+
+Installing Home Assistant with the installer involves two systems. Your computer runs the installer. The installer then installs Home Assistant on another system, which runs Home Assistant afterwards. For example, your laptop runs the installer, and a Raspberry Pi runs Home Assistant.
+
+The system that runs Home Assistant stays on all the time, because Home Assistant controls your home around the clock. The Home Assistant Operating System uses that entire system. The installer erases its drive, so don't use a computer that you still need for other things. With a virtual machine, only the virtual machine is used, not the server or Mac that it runs on. For which hardware you can use, refer to [What hardware do I need to run Home Assistant?](/faq/what-hardware-do-i-need/).
+
+The installation has the following stages:
+
+1. Install the Home Assistant Installer on your computer.
+   - For the steps, refer to [Installing the Home Assistant Installer on Ubuntu](#installing-the-home-assistant-installer-on-ubuntu).
+2. Prepare the system that will run Home Assistant.
+   - For example, put the SD card of your Raspberry Pi in your computer, or make sure your Proxmox server is running.
+   - For what you need, refer to the installation guide of your system. For example, [Raspberry Pi](/installation/raspberrypi/).
+3. Start the installer, and follow its steps.
+   - Result: The installer installs the Home Assistant Operating System on your system. When Home Assistant is ready, the installer finds it on your network, and you can open it.
+
+## Where the installer can install Home Assistant
+
+The installer installs the Home Assistant Operating System. You can install it on the following hardware or virtual machines:
+
+- **Raspberry Pi & other boards**: Single board computers, like a [Raspberry Pi](/installation/raspberrypi/) or an [ODROID](/installation/odroid/)
+- **Mini PC or other computer**: A small computer, like an Intel NUC, or a PC that you no longer use
+- **Home Assistant hardware**: Home Assistant Green, Yellow, or Blue
+- **Proxmox server**: A virtual machine on your Proxmox virtualization server
+- **Virtual machine**: A virtual machine in the free UTM app, on a Mac with Apple silicon
+
+## Installing the Home Assistant Installer on Ubuntu
+
+Prerequisites:
+
+- A computer with Ubuntu 22.04 or newer, with a 64-bit Intel or AMD processor
+- You're signed in to the Ubuntu desktop. The installer asks for your password when it writes to a drive.
+- An internet connection. The installer downloads Home Assistant from GitHub and `version.home-assistant.io`, and checks the signature with Sigstore.
+
+To install the Home Assistant Installer on Ubuntu:
+
+1. Go to the [releases of the Home Assistant Installer](https://github.com/home-assistant/installer/releases).
+2. Under **Assets** of the newest release, download the file that ends in `_amd64.deb`.
+3. Open a terminal, and enter the following command:
+
+   ```bash
+   sudo apt install ~/Downloads/Home.Assistant.Installer_*_amd64.deb
+   ```
+
+   - Enter your password when Ubuntu asks for it.
+   - Result: Ubuntu installs the installer, and the packages it needs.
+   - The terminal may show a note that the download is performed unsandboxed as root. You can ignore this note.
+4. Open the app menu, and select **Home Assistant Installer**.
+   - Result: The installer opens on its welcome screen.
+
+## Updating the Home Assistant Installer
+
+When a new version of the installer is available, the installer shows a message on its welcome screen.
+
+1. Select **Update and restart**.
+2. Enter your password when Ubuntu asks for it.
+   - Result: The installer downloads the new version, checks its signature, installs it, and restarts.
+
+If the update can't be installed, download the new version and install it as described in [Installing the Home Assistant Installer on Ubuntu](#installing-the-home-assistant-installer-on-ubuntu).
+
+## Removing the Home Assistant Installer
+
+After you've set up Home Assistant, you can remove the installer. Your Home Assistant keeps working.
+
+1. Open a terminal, and enter the following command:
+
+   ```bash
+   sudo apt remove home-assistant-installer
+   ```
+
+2. Enter your password when Ubuntu asks for it.
+
+## Troubleshooting
+
+{% details "Cannot reach version.home-assistant.io, GitHub, or Sigstore" %}
+
+The installer needs these services to download Home Assistant and check its signature. If it can't reach one of them, your computer's network is blocking the connection.
+
+To resolve this, try the following steps:
+
+1. Check that your computer is connected to the internet.
+2. If you use a VPN, a firewall, or a DNS filter, make sure it allows `version.home-assistant.io`, `github.com`, and Sigstore.
+3. If your network has a sign-in page, for example in a hotel, sign in first.
+4. In the installer, try again.
+
+{% enddetails %}
+
+{% details "GitHub's request limit has been reached for this network" %}
+
+GitHub limits how often a network can request release information. Wait the number of minutes that the message shows, then try again.
+
+{% enddetails %}
