@@ -152,7 +152,7 @@ power_on:
 - The pulse effect works on every LIFX light, including white-only models such as the LIFX White and Mini White.
 - If you don't set a color, each light flashes using its own current color, so the flash is only visible when you change the brightness or the mode.
 - Because this is a software effect, Home Assistant sends each color change over your network. Very short periods across many lights can look less even than a firmware effect such as [Move effect](/actions/lifx.effect_move/).
-- Starting a pulse effect replaces a software effect that's already running on the same light, such as [Color loop effect](/actions/lifx.effect_colorloop/). It doesn't clear a firmware effect such as Move, Flame, Morph, or Sky, so run [Stop effect](/actions/lifx.effect_stop/) first if one of those is running.
+- Starting a pulse effect replaces a software effect that's already running on the same light, such as [Color loop effect](/actions/lifx.effect_colorloop/). It doesn't clear a firmware effect such as Move, Flame, Morph, or Sunrise, so run [Stop effect](/actions/lifx.effect_stop/) first if one of those is running.
 - To end the effect before it finishes all its cycles, use [Stop effect](/actions/lifx.effect_stop/).
 - You can also start this effect with its default options from the regular [`light.turn_on`](/actions/light.turn_on/) action by setting its effect to `effect_pulse`. Use this dedicated action when you want to control the color, mode, period, or number of cycles.
 

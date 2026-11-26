@@ -5,7 +5,7 @@ domain: lifx
 description: "Start the firmware-based Morph effect on a matrix LIFX light, such as the LIFX Tile or Candle."
 related_actions:
   - lifx.effect_flame
-  - lifx.effect_sky
+  - lifx.effect_colorsweep
   - lifx.paint_theme
   - lifx.effect_stop
 ---

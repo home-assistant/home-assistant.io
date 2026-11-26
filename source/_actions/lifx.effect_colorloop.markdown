@@ -144,7 +144,7 @@ power_on:
 - Each time the effect starts, it picks a direction around the color wheel at random, so two runs of the same automation can move in opposite directions.
 - Each light starts from the color it is showing when the effect starts, so the colors you see also depend on what the lights were doing beforehand.
 - Because this is a software effect, Home Assistant sends each color change over your network. Each light gets one update per step and fades between steps on its own, so long periods and large changes use less network traffic than short ones.
-- Starting a color loop replaces a software effect that's already running on the same light, such as [Pulse effect](/actions/lifx.effect_pulse/). It doesn't clear a firmware effect such as Move, Flame, Morph, or Sky, so run [Stop effect](/actions/lifx.effect_stop/) first if one of those is running.
+- Starting a color loop replaces a software effect that's already running on the same light, such as [Pulse effect](/actions/lifx.effect_pulse/). It doesn't clear a firmware effect such as Move, Flame, Morph, or Sunrise, so run [Stop effect](/actions/lifx.effect_stop/) first if one of those is running.
 - On multizone and matrix lights, the firmware effects [Move effect](/actions/lifx.effect_move/) and [Morph effect](/actions/lifx.effect_morph/) run on the light itself and stay smooth even if Home Assistant restarts.
 - You can also start this effect with its default options from the regular [`light.turn_on`](/actions/light.turn_on/) action by setting its effect to `effect_colorloop`. Use this dedicated action when you want to control the speed, colors, or brightness.
 

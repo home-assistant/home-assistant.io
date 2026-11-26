@@ -104,7 +104,7 @@ You can also use any color and brightness option that the [`light.turn_on`](/act
   - LIFX String has 3 zones per bulb and 12 bulbs per segment, for a maximum of 108 zones if you connect three segments together (numbered 0 to 107).
   - LIFX Neon Flex comes in two lengths: 6.5ft/2M which has 24 zones and 16ft/5M which has 60 zones for a maximum of 120 zones if you connect two 16ft/5M segments together (numbered 0 to 119).
 - To paint several colors across a light in one step, use [Paint theme](/actions/lifx.paint_theme/) instead of listing zones one at a time.
-- This action stops a running software effect such as Pulse or Color loop for you. If a firmware effect such as Move, Flame, Morph, or Sky is running, start with [Stop effect](/actions/lifx.effect_stop/) so your new color isn't overwritten.
+- This action stops a running software effect such as Pulse or Color loop for you. If a firmware effect such as Move, Flame, Morph, or Sunrise is running, start with [Stop effect](/actions/lifx.effect_stop/) so your new color isn't overwritten.
 - This action only works on lights provided by the LIFX integration. Other lights in the target are left alone, and if you name a light that is not a LIFX light, Home Assistant logs a warning instead of returning an error.
 
 {% include actions/try_it.md %}

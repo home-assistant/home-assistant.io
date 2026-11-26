@@ -5,8 +5,7 @@ domain: lifx
 description: "Start the firmware-based Flame effect on a matrix LIFX light, such as the LIFX Tile or Candle."
 related_actions:
   - lifx.effect_morph
-  - lifx.effect_sky
-  - lifx.paint_theme
+  - lifx.effect_colorsweep
   - lifx.effect_stop
 ---
 
