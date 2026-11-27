@@ -4,7 +4,7 @@ ha_release: 2026.11
 ha_domain: haven_iaq
 ---
 
-The **HAVEN IAQ** {% term integration %} connects supported [HAVEN IAQ](https://haveniaq.com/) air quality monitors to Home Assistant over your local network. Depending on the device, the integration provides indoor air quality and airflow measurements.
+The **HAVEN IAQ** {% term integration %} connects supported [HAVEN IAQ](https://haveniaq.com/) air quality monitors and controllers to Home Assistant over your local network. Depending on the device, you can view indoor air quality readings, airflow measurements, or relay states.
 
 ## Supported devices
 
@@ -12,6 +12,7 @@ The integration supports the following HAVEN IAQ products:
 
 - Room Air Monitor
 - Central Air Monitor
+- HAVEN Controller
 
 ## Prerequisites
 
@@ -19,6 +20,7 @@ The integration supports the following HAVEN IAQ products:
 - Install firmware that supports the HAVEN local API:
   - Room Air Monitor: firmware 19 or later.
   - Central Air Monitor: firmware 2.4.2 or later.
+  - HAVEN Controller: firmware with local relay state support.
 - In the HAVEN app, enable Home Assistant for each device. This enables the
   device's local HTTP API, which is disabled by default.
 
@@ -33,7 +35,7 @@ Host:
 
 ## Supported functionality
 
-Particle count sensors are [disabled by default](/docs/configuration/customizing-devices/#disabling-or-enabling-an-entity) for both models. You can enable them if you want particle count measurements.
+Particle count sensors are [disabled by default](/docs/configuration/customizing-devices/#disabling-or-enabling-an-entity) for both air monitor models. You can enable them if you want particle count measurements.
 
 ### Room Air Monitor
 
@@ -61,6 +63,10 @@ The Central Air Monitor provides these measurements:
 - PM2.5 and PM10 particle count
 - Airflow
 - Airflow duration
+
+### HAVEN Controller
+
+Home Assistant shows whether **Relay 1** and **Relay 2** are on or off. These indicators are read-only.
 
 ## Data updates
 
