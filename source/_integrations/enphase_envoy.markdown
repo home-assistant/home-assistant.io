@@ -541,8 +541,8 @@ Generator support is new to the integration. Some sensors can report values that
 
 #### Generator number entities
 
-- **Generator <abbr title="Envoy serial number">SN</abbr> Exercise interval**: Time between generator exercise executions, in weeks. This is a configuration entity that can be changed.
-- **Generator <abbr title="Envoy serial number">SN</abbr> Exercise duration**: How long the generator exercise should run, in minutes. This is a configuration entity that can be changed in steps of 10 minutes.
+- **Generator <abbr title="Envoy serial number">SN</abbr> Exercise interval**: Time between generator exercise executions, in weeks. This is a configuration entity that can be changed between 1 and 4 weeks in steps of 1 week.
+- **Generator <abbr title="Envoy serial number">SN</abbr> Exercise duration**: How long the generator exercise should run, in minutes. This is a configuration entity that can be changed between 10 and 60 minutes in steps of 10 minutes.
 
 #### Generator select entities
 
@@ -734,8 +734,8 @@ This action changes the value for:
 | - | - | - | - |
 | All | `entity_id` | no |Name(s) of entities. For example, `number.enpower_12345678901001_reserve_battery_level`. |
 | Enpower reserve battery level | `value` | no | The target value between 0 and 100 |
-| Standby generator exercise_interval | `value` | no | Number of weeks between exercises starting from 1 |
-| Standby generator exercise_duration | `value` | no | Time in minutes the exercise should run, rounded to multiples of 10 minutes. |
+| Standby generator exercise_interval | `value` | no | Number of weeks between exercises ranging from 1 to 4. |
+| Standby generator exercise_duration | `value` | no | Time in minutes the exercise should run, ranging from 10 to 60 and rounded to multiples of 10 minutes. |
 
 Example:
 
