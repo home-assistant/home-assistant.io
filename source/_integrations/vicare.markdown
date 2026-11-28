@@ -118,7 +118,7 @@ Devices that report error messages also have an **Error** event entity. It fires
 - **Error description**: what the error means, in English
 - **Error time**: when the device raised or cleared the error
 
-An error that occurs and clears between two reads of the event history still fires both events. The errors that were already in the event history when the entity was added do not fire. Once the entity has fired an event, errors that occur while Home Assistant is stopped fire after it starts again.
+An error that occurs and clears between two reads of the event history still fires both events. The errors that were already in the event history when you added the integration do not fire. Errors that occur while Home Assistant is stopped fire after it starts again.
 
 {% include integrations/actions.md %}
 
