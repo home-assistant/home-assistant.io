@@ -170,6 +170,10 @@ homekit:
               description: The `entity_id` of a `sensor` entity to use as the humidity sensor of the humidifier/dehumidifier accessory.
               required: false
               type: string
+            linked_water_level_sensor:
+              description: The `entity_id` of a `sensor` entity to use as the water level of the humidifier/dehumidifier accessory. The sensor state must be a number between 0 and 100 (percent); values outside this range are clamped. The Home app shows the water level in the accessory settings.
+              required: false
+              type: string
             linked_pm25_sensor:
               description: The `entity_id` of a `sensor` entity to use as the PM2.5 sensor of the air purifier accessory. When set, the `fan` accessory will default its `type` to `air_purifier`.
               required: false
