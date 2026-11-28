@@ -1,19 +1,7 @@
 ---
-title: Persang Infrared
 description: Integration to control Persang speakers using an infrared transmitter.
-ha_categories:
-  - media_entertainment.speakers_audio
 ha_release: '2026.10'
-ha_iot_class: Assumed State
-ha_codeowners:
-  - '@Dr-Blank'
 ha_domain: persang_infrared
-ha_config_flow: true
-ha_platforms:
-  - button
-  - media_player
-ha_integration_type: device
-ha_quality_scale: bronze
 ---
 
 The **Persang Infrared** {% term integration %} lets you control a Persang Bluetooth speaker using any infrared transmitter previously configured in Home Assistant.
@@ -32,6 +20,16 @@ For example, you can use an ESPHome device with an IR LED pointed at your speake
 Infrared transmitter:
   description: The infrared transmitter entity to use for sending commands. This must be an entity provided by a hardware integration (such as ESPHome) that has already been set up with an IR transmitter.
 {% endconfiguration_basic %}
+
+## Reconfiguration
+
+If you replace your infrared emitter or want to use a different one, you can change it without removing and adding the integration again:
+
+1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select the **Persang Infrared** integration.
+2. Next to the speaker entry, select the three dots {% icon "mdi:dots-vertical" %} menu, then select **Reconfigure**.
+3. Select the new **Infrared emitter**, and select **Submit**.
+
+Each infrared emitter can only be used by one Persang speaker entry.
 
 ## Supported devices
 

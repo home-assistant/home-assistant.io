@@ -1,18 +1,7 @@
 ---
-title: Electra Smart
 description: Instructions on how to integrate Electra Smart air conditioners with Home Assistant.
-ha_categories:
-  - climate.heat_pumps_air_conditioning
 ha_release: 2023.6
-ha_iot_class: Cloud Polling
-ha_config_flow: true
-ha_codeowners:
-  - '@jafar-atili'
 ha_domain: electrasmart
-ha_dhcp: true
-ha_platforms:
-  - climate
-ha_integration_type: hub
 ---
 
 The **Electra Smart** {% term integration %} lets you control air conditioners from [Electra Air](https://www.electra-air.co.il) that are registered in the **Electra Smart** mobile app. Every air conditioner on your Electra account is added to Home Assistant as a {% term climate %} {% term entity %}.
@@ -55,6 +44,16 @@ Each air conditioner on your Electra account is added as a climate {% term entit
 - **Swing**: on or off.
 - **Preset**: `Shabat`, which corresponds to the Shabat option in the Electra Smart app.
 - **Current temperature**: the temperature measured by the air conditioner.
+
+### Sensors
+
+Air conditioners report their own measurements to the Electra cloud. The models differ in what they report, so an air conditioner only gets the sensors for the measurements it sends.
+
+- **Wi-Fi signal**: the strength of the Wi-Fi connection of the air conditioner's network module.
+- **Indoor coil temperature**: the temperature of the indoor coil of the air conditioner.
+- **Outdoor coil temperature**: the temperature of the outdoor coil of the air conditioner. Air conditioners that do not report this measurement do not get this sensor.
+
+The measurement sensors are diagnostic entities, so they are grouped under Diagnostics on the device page.
 
 ## Data updates
 

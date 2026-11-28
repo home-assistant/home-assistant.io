@@ -1,23 +1,7 @@
 ---
-title: iRobot Roomba and Braava
 description: Instructions on how to integrate your Wi-Fi enabled Roomba and Braava within Home Assistant.
-ha_categories:
-  - appliances_cleaning.cleaning
-ha_iot_class: Local Push
 ha_release: 0.51
-ha_codeowners:
-  - '@pschmitt'
-  - '@cyr-ius'
-  - '@shenxn'
 ha_domain: roomba
-ha_config_flow: true
-ha_dhcp: true
-ha_platforms:
-  - binary_sensor
-  - sensor
-  - vacuum
-ha_integration_type: device
-ha_zeroconf: true
 ---
 
 The **Roomba** {% term integrations %} allows you to control your [iRobot Roomba](https://www.irobot.com/roomba) vacuum or [iRobot Braava](https://www.irobot.com/braava) m-series mop.
@@ -46,14 +30,15 @@ Sensors:
 - **Bin full** (if Roomba has the capacity to do): If the bin is full
 - **Canceled missions**: Total number of missions that have been canceled
 - **Charging**: Whether the robot is currently charging
+- **Status**: What the robot is currently doing, such as cleaning, charging, recharging in the middle of a mission, refilling its tank, emptying its bin, or stuck. This is more detailed than the vacuum's own state.
 - **Failed missions**: Total number of missions that have failed
 - **Successful missions**: Total number of successful missions
 - **Average mission time**: The amount of time a mission took on average
 - **Total missions**: The total number of all missions
 - **Scrubs**: Total number of times the robot has executed a "scrub"
-- **Total cleaning time**: How many hours the robot has spent cleaning in total
-- **Total cleaned area**: The total area in m² the robot has cleaned
-- **Signal strength**: The Wi-Fi signal strength the robot reports, in dBm. [Disabled by default](/docs/configuration/customizing-devices/#disabling-or-enabling-an-entity).
+- **Total cleaning time**: The total time the robot has spent cleaning, including minutes, shown in hours by default. You can change the unit in the entity settings.
+- **Total cleaned area**: The total area the robot has cleaned. New entities are shown in m² or ft² depending on your unit system; existing entities remain in m².
+- **Signal strength**: The Wi-Fi signal strength the robot reports, in dBm. [Disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
 
 ### Retrieving your credentials
 
