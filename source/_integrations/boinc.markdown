@@ -20,21 +20,22 @@ related:
     title: Sensor
 ---
 
-The **BOINC** {% term integration %} lets you monitor a [BOINC](https://boinc.berkeley.edu) client from Home Assistant. BOINC is the software behind volunteer computing projects such as Einstein@Home, Rosetta@home, and World Community Grid: it downloads scientific tasks from the projects you join and computes them on your computer. Home Assistant talks to the BOINC client directly over your local network, using the GUI RPC protocol that the BOINC Manager also uses.
+The **BOINC** {% term integration %} lets you monitor a [BOINC](https://boinc.berkeley.edu) client from Home Assistant. BOINC is the software behind volunteer computing projects such as Einstein@Home, Rosetta@home, and World Community Grid: it downloads scientific tasks from the projects you join and computes them on your computer. Home Assistant talks to the BOINC client directly over your local network, using the <abbr title="graphical user interface remote procedure call">GUI RPC</abbr> protocol that the BOINC Manager also uses.
 
-Use case: See whether your computer is crunching for science, for example to check that BOINC resumes after you stopped using the computer, or to get notified when it has had no task running for a long time.
+Use case: See whether your computer is computing tasks for science, for example to check that BOINC resumes after you stopped using the computer, or to get notified when it has had no task running for a long time.
 
 ## Prerequisites
 
-- A BOINC client running on a computer that Home Assistant can reach on your network.
-- The BOINC client accepts GUI RPC connections from the computer that runs Home Assistant. By default, BOINC only accepts connections from the computer it runs on. To allow Home Assistant to connect, do one of the following, then restart the BOINC client:
-  - Add the IP address or hostname of the computer that runs Home Assistant to the `remote_hosts.cfg` file in the BOINC data directory, one per line.
-  - Allow connections from any computer by adding `<allow_remote_gui_rpc>1</allow_remote_gui_rpc>` to the `<options>` section of the `cc_config.xml` file in the BOINC data directory.
-- The GUI RPC password of the BOINC client. It is the content of the `gui_rpc_auth.cfg` file in the BOINC data directory. The BOINC data directory is, for example:
-  - Windows: `C:\ProgramData\BOINC`
-  - macOS: `/Library/Application Support/BOINC Data`
-  - Debian and Ubuntu: `/var/lib/boinc-client`
-- A firewall between Home Assistant and the BOINC client allows TCP connections to port 31416.
+1. Make sure a BOINC client is running on a computer that Home Assistant can reach on your network.
+2. Allow the BOINC client to accept GUI RPC connections from Home Assistant. By default, BOINC only accepts connections from the computer it runs on. Do one of the following:
+   - Add the IP address or hostname of the computer that runs Home Assistant to the `remote_hosts.cfg` file in the BOINC data directory, one per line.
+   - Allow connections from any computer by adding `<allow_remote_gui_rpc>1</allow_remote_gui_rpc>` to the `<options>` section of the `cc_config.xml` file in the BOINC data directory.
+3. Restart the BOINC client.
+4. Find the GUI RPC password of the BOINC client. It is the content of the `gui_rpc_auth.cfg` file in the BOINC data directory. The BOINC data directory is, for example:
+   - Windows: `C:\ProgramData\BOINC`
+   - macOS: `/Library/Application Support/BOINC Data`
+   - Debian and Ubuntu: `/var/lib/boinc-client`
+5. If a firewall is between Home Assistant and the BOINC client, allow TCP connections to port 31416.
 
 {% include integrations/config_flow.md %}
 
@@ -70,7 +71,7 @@ The **BOINC** integration {% term polling polls %} the BOINC client every 60 sec
 
 ## Troubleshooting
 
-{% details "Can't set up the integration" %}
+{% details "Failed to connect during setup" %}
 
 ### Symptom: "Failed to connect"
 
@@ -86,6 +87,10 @@ Home Assistant didn't get an answer from a BOINC client at the host and port you
 2. Make sure the BOINC client accepts connections from the computer that runs Home Assistant, as described in the [prerequisites](#prerequisites). Restart the BOINC client after changing `remote_hosts.cfg` or `cc_config.xml`.
 3. Make sure no firewall blocks port 31416 between Home Assistant and the computer that runs the BOINC client.
 4. Check the host and port.
+
+{% enddetails %}
+
+{% details "Invalid authentication during setup" %}
 
 ### Symptom: "Invalid authentication"
 
