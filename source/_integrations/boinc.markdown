@@ -35,7 +35,7 @@ Use case: See whether your computer is computing tasks for science, for example 
    - Windows: `C:\ProgramData\BOINC`
    - macOS: `/Library/Application Support/BOINC Data`
    - Debian and Ubuntu: `/var/lib/boinc-client`
-5. If a firewall is between Home Assistant and the BOINC client, allow TCP connections to port 31416.
+5. If a firewall is between Home Assistant and the BOINC client, allow TCP connections to the GUI RPC port of the BOINC client. The default port is `31416`.
 
 {% include integrations/config_flow.md %}
 
@@ -85,7 +85,7 @@ Home Assistant didn't get an answer from a BOINC client at the host and port you
 
 1. Make sure the BOINC client is running.
 2. Make sure the BOINC client accepts connections from the computer that runs Home Assistant, as described in the [prerequisites](#prerequisites). Restart the BOINC client after changing `remote_hosts.cfg` or `cc_config.xml`.
-3. Make sure no firewall blocks port 31416 between Home Assistant and the computer that runs the BOINC client.
+3. Make sure no firewall blocks the GUI RPC port, `31416` by default, between Home Assistant and the computer that runs the BOINC client.
 4. Check the host and port.
 
 {% enddetails %}
