@@ -27,12 +27,12 @@ The integration provides the following configuration options:
 
 {% configuration_basic %}
 Sources:
-  description: It is possible to select which sources will be available to the media player. When the TV is powered on press the **CONFIGURE** button in the {% term integration %} card and select the sources to enable. If you don't select any source the media player will offer all of the sources of the TV.
+  description: It is possible to select which sources will be available to the media player. The TV must be on to load its list of sources. If you don't select any source the media player will offer all of the sources of the TV.
 {% endconfiguration_basic %}
 
-### Advanced Wake-on-LAN options
+To change these options, go to {% my integrations title="**Settings** > **Devices & services**" %}, select **LG webOS TV**, and select the cogwheel {% icon "mdi:cog-outline" %} next to your TV.
 
-To change the options, go to {% my integrations title="**Settings** > **Devices & services**" %}, select **LG webOS TV**, and select the cogwheel {% icon "mdi:cog-outline" %} next to your TV.
+### Advanced Wake-on-LAN options
 
 Expand **Advanced Wake-on-LAN options** to change how the integration sends wake-up packets.
 Both fields are optional.
@@ -40,7 +40,7 @@ Leave them empty to use the default broadcast address and the MAC addresses repo
 
 {% configuration_basic %}
 Broadcast address:
-  description: "The IPv4 address to send the magic packet to. Defaults to `255.255.255.255` and is normally not changed. If your TV is on another subnet, you can enter that subnet's broadcast address or the TV's IP address. Your network must allow the packet to reach the TV."
+  description: "The IPv4 address to send the magic packet to. Defaults to `255.255.255.255` and is normally not changed. If your TV is on another subnet, enter that subnet's broadcast address, for example `192.168.20.255`. Your network must allow the packet to reach the TV."
 MAC address:
   description: "The MAC address of the TV to wake up. Overrides the MAC addresses reported by the TV. Accepts common formats, such as `AA:BB:CC:DD:EE:FF`, `AA-BB-CC-DD-EE-FF`, or `AABBCCDDEEFF`."
 {% endconfiguration_basic %}
@@ -198,7 +198,7 @@ On newer models (2025+), Wake-on-LAN may need to be enabled in the TV settings b
 For other models (2017+) the same settings is under **Settings** > **General** > **Mobile TV On** > **Turn On Via WiFi**, see [these instructions](https://support.quanticapps.com/hc/en-us/articles/115005985729-How-to-turn-on-my-LG-Smart-TV-using-the-App-WebOS-).
 
 If your TV doesn't report a MAC address, enter its MAC address in [Advanced Wake-on-LAN options](#advanced-wake-on-lan-options).
-If Home Assistant and the TV are on different subnets, set **Broadcast address** to the TV's subnet broadcast address or to the TV's IP address.
+If Home Assistant and the TV are on different subnets, set **Broadcast address** to the TV's subnet broadcast address.
 Your router and firewall must allow the wake-up packets from Home Assistant to reach the TV.
 
 If the TV still does not turn on, use an automation with the [TV turn on requested](/triggers/webostv.turn_on/) trigger to use another turn-on method.
