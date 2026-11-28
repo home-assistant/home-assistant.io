@@ -342,6 +342,7 @@ Image settings are optional. If the camera does not offer them, or does not allo
 3. Check the logs for `Unable to read the image settings` or `Unable to read the image values`. Make sure the camera is reachable, then reload the integration.
 4. If the camera does not offer image settings in its web interface either, no entities are created. This is not an error and nothing is logged.
 5. For an NVR, the cameras attached to it are only listed if they are enabled on the NVR and the NVR can read their image settings. Check the logs for `Unable to read the image settings of channel`, which names the channel that failed.
+6. Some NVRs report themselves as a camera. The integration then reads the camera endpoints first, and, if the device rejects them, tries the NVR endpoints once. A device that lists its cameras there is then set up as an NVR: each attached camera gets a device of its own, with its events, its video, and its image settings. If you still have no entities, download the diagnostics as described below and include them in your report.
 
 {% enddetails %}
 
