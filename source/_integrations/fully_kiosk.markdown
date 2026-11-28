@@ -77,13 +77,13 @@ The Fully Kiosk Browser app does not provide feedback on the device volume or me
 
 ### Motion sensor
 
-The motion sensor shows when the camera of your device detects motion. Fully Kiosk Browser only reports motion through MQTT, so the sensor is only added when all of the following apply:
+The motion sensor shows when the camera of your device detects motion. Fully Kiosk Browser only reports motion through MQTT, so the sensor only works when all of the following apply:
 
 - The [MQTT integration](/integrations/mqtt/) is set up in Home Assistant.
 - In the Fully Kiosk Browser app, under **Settings** > **Other Settings** > **MQTT Integration**, **Enable MQTT** is turned on and the app is connected to the same MQTT broker as Home Assistant.
 - In the Fully Kiosk Browser app, under **Settings** > **Motion Detection**, **Enable Visual Motion Detection** is turned on. You can also use the **Motion detection** switch in Home Assistant for this.
 
-If you turned on MQTT in the app after setting up the integration, reload the integration to add the motion sensor.
+The sensor is only added when MQTT is turned on in the app. If you turned on MQTT in the app after setting up the integration, reload the integration to add the motion sensor. If the MQTT integration is not set up in Home Assistant, the sensor is shown as unavailable.
 
 Fully Kiosk Browser reports when motion is detected, but not when it stops. The sensor therefore turns off again when no motion has been reported for 10 seconds.
 
