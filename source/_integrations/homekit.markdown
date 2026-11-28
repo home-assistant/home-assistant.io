@@ -171,7 +171,7 @@ homekit:
               required: false
               type: string
             linked_water_level_sensor:
-              description: The `entity_id` of a `sensor` entity to use as the water level of the humidifier/dehumidifier accessory. The sensor state must be a number between 0 and 100 (percent); values outside this range are clamped. The Home app shows the water level in the accessory settings.
+              description: The `entity_id` of a `sensor` entity to use as the water level of the humidifier/dehumidifier accessory. The sensor has to report a number from 0 to 100 (percent). Values outside that range are clamped. In the Home app the water level shows up in the accessory settings.
               required: false
               type: string
             linked_child_lock_switch:
@@ -183,7 +183,7 @@ homekit:
               required: false
               type: string
             linked_fan_speed_number:
-              description: The `entity_id` of a `number` or `input_number` entity to use as the fan speed of the humidifier/dehumidifier accessory. The range of the entity, from `min` to `max` in steps of `step`, is mapped to evenly spaced percentages, for example 1, 2 and 3 become 33%, 67% and 100%.
+              description: The `entity_id` of a `number` or `input_number` entity to use as the fan speed of the humidifier/dehumidifier accessory. The range of the number is split into equal steps, so 1, 2 and 3 show up as 33%, 67% and 100%.
               required: false
               type: string
             linked_pm25_sensor:
