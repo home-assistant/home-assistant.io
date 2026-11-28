@@ -183,7 +183,7 @@ homekit:
               required: false
               type: string
             linked_fan_speed_number:
-              description: The `entity_id` of a `number` or `input_number` entity to use as the fan speed of the humidifier/dehumidifier accessory. The range of the number is split into equal steps, so 1, 2 and 3 show up as 33%, 67% and 100%.
+              description: The `entity_id` of a `number` or `input_number` entity to use as the fan speed of the humidifier/dehumidifier accessory. The range of the number is split into equal steps, so 1, 2 and 3 show up as 33%, 67% and 100%. If the number starts at 0, the value 0 means stopped, so a 0-100 number maps 1:1.
               required: false
               type: string
             linked_pm25_sensor:
