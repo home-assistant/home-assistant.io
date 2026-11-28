@@ -22,6 +22,7 @@ All your automations are listed in a table under {% my automations title="**Sett
   - **Add label**
   - **Move to area**
   - **Enable** or **Disable**, in the **Action** {% icon "mdi:dots-vertical" %} menu
+  - **Delete selected**, in the **Action** {% icon "mdi:dots-vertical" %} menu
 
   On narrow screens, **Move to category**, **Add label**, and **Move to area** are also in the **Action** menu.
 
@@ -53,7 +54,7 @@ The table works like the other tables in Home Assistant. For the steps, refer to
 
 ## Undoing and redoing changes
 
-In the visual editor, you can undo and redo your changes before you save them.
+In the visual editor, you can undo and redo your changes, also after you save them.
 
 - To undo a change, in the top bar, select **Undo** {% icon "mdi:undo" %}.
 - To redo a change, in the top bar, select **Redo** {% icon "mdi:redo" %}.
@@ -98,6 +99,16 @@ Open the automation, and in the top bar, select **Menu** {% icon "mdi:dots-verti
 - **Disable**: Turns off the automation, so it doesn't react to its triggers. To turn it on again, select **Enable**.
 - **Delete**: Deletes the automation after you confirm. You can't undo this.
 
+To delete several automations at once:
+
+1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
+2. Select the {% icon "mdi:format-list-checks" %} **Enter selection mode** button.
+3. Select the automations you want to delete.
+4. Select **Action** {% icon "mdi:dots-vertical" %} > **Delete selected**.
+5. To confirm, select **Delete**.
+   - Result: The selected automations are permanently deleted.
+   - Only automations stored in `automations.yaml` can be deleted. Automations that you create in the UI are stored there. If some automations can't be deleted, the **Delete failed** dialog tells you how many. The other automations are still deleted.
+
 ## Working with triggers, conditions, and actions
 
 Each trigger, condition, and action has its own **Menu** {% icon "mdi:dots-vertical" %} on the right side of its row.
@@ -117,7 +128,31 @@ In YAML, the name is stored in `alias`.
 
 - To add a copy in the same automation, in the **Menu** {% icon "mdi:dots-vertical" %} of the row, select **Duplicate**.
 - To copy or move it, in the **Menu** {% icon "mdi:dots-vertical" %} of the row, select **Copy** or **Cut**. Then, in the **Menu** {% icon "mdi:dots-vertical" %} of another row of the same kind, select **Paste**. The copy is inserted after that row. You can also paste it in another automation that you open in the same browser tab.
+- If you cut a row by mistake, select **Undo** in the message that appears, or [undo the change](#undoing-and-redoing-changes).
 - To change the order, drag the row by its handle {% icon "mdi:drag-horizontal-variant" %}.
+
+### Replacing a trigger, condition, or action
+
+To swap a trigger, condition, or action for a different one, replace it. The new one takes the same place in the automation and keeps the settings it can use. For example, if an action turns on a light and you want it to turn the light off instead, replace it with the turn-off action. The light stays selected.
+
+1. On the right side of the row, select **Menu** {% icon "mdi:dots-vertical" %}, and then select **Replace**.
+   - Result: The **Replace trigger**, **Replace condition**, or **Replace action** dialog opens on the same category as the one you're replacing.
+2. Select the new trigger, condition, or action.
+   - Result: It takes the place of the old one.
+3. Check the new one, and fill in any settings that are missing.
+
+The following settings are kept:
+
+- The target. However, entities, devices, areas, floors, and labels that do not work with the new trigger, condition, or action are removed from it.
+- Each option with the same name and the same kind of input.
+- The trigger ID, the trigger variables, the note, **Continue on error**, and whether it's turned off.
+- The response variable, if the new action returns a response.
+
+The name isn't kept, because it describes the old one. Options that the new one doesn't have, or has in a different form, are also left out, even if the value might still work.
+
+To go back to the old one, select **Undo** in the message that appears, or [undo the change](#undoing-and-redoing-changes).
+
+You can't replace building blocks that contain other triggers, conditions, or actions, such as **Choose**, **If-then**, **Repeat**, **Run in parallel**, **Run in sequence**, **Wait for a trigger**, **And**, **Or**, and **Not**. Replacing them would remove everything inside them.
 
 ### Turning off a trigger, condition, or action
 
@@ -139,7 +174,7 @@ In the **Menu** {% icon "mdi:dots-vertical" %} of the row, select **Delete**. To
 
 ## List of keyboard shortcuts
 
-The visual editor supports the following keyboard shortcuts. On a Mac, use <kbd>Cmd</kbd> instead of <kbd>Ctrl</kbd>. The shortcuts don't work while you type in a text field.
+The visual editor supports the following keyboard shortcuts. On a Mac, use <kbd>Cmd</kbd> instead of <kbd>Ctrl</kbd>. Most of the shortcuts don't work while you type in a text field.
 
 - <kbd>Ctrl</kbd>+<kbd>S</kbd>: Save the automation.
 - <kbd>Ctrl</kbd>+<kbd>Z</kbd>: Undo.
@@ -148,6 +183,10 @@ The visual editor supports the following keyboard shortcuts. On a Mac, use <kbd>
 - <kbd>Ctrl</kbd>+<kbd>X</kbd>: Cut the selected trigger, condition, or action.
 - <kbd>Ctrl</kbd>+<kbd>V</kbd>: Paste after the selected trigger, condition, or action.
 - <kbd>Ctrl</kbd>+<kbd>Delete</kbd> or <kbd>Ctrl</kbd>+<kbd>Backspace</kbd>: Delete the selected trigger, condition, or action.
+- <kbd>Esc</kbd>: Close the settings sidebar of the selected trigger, condition, or action. This shortcut also works in the script editor.
+- <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Y</kbd>: Switch between the visual editor and the YAML editor. This shortcut also works in the script and scene editors, in card and dashboard editors, and in **Settings** > **Tools** > **Actions**. It also works while you type in a text field.
+
+To see all shortcuts, open the keyboard shortcuts dialog with <kbd>Shift</kbd>+<kbd>?</kbd>.
 
 ## Checking the targeted entities of an automation
 

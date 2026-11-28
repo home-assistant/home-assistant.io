@@ -1,21 +1,7 @@
 ---
-title: Starlink
 description: Instructions on how to integrate Starlink into Home Assistant.
-ha_categories:
-  - computers_network.routers_network
 ha_release: 2023.2
-ha_iot_class: Local Polling
-ha_config_flow: true
 ha_domain: starlink
-ha_platforms:
-  - binary_sensor
-  - button
-  - device_tracker
-  - diagnostics
-  - sensor
-  - switch
-  - time
-ha_integration_type: device
 ---
 
 The **Starlink** {% term integration %} allows you to integrate your [Starlink](https://www.starlink.com/) into Home Assistant.
@@ -28,6 +14,7 @@ The **Starlink** {% term integration %} allows you to integrate your [Starlink](
 
 - Ping - The ping that Starlink has measured, in ms
 - Ping drop rate - The percentage of failed ping requests (aka "dropped"). This is the inverse of "Uptime" in the Starlink app.
+- Signal quality - The signal quality reported by Dishy, as a percentage
 - Azimuth - The direction Dishy is facing in degrees
 - Elevation - Dishy's current elevation in degrees
 - Last restart - The time Starlink was last turned on

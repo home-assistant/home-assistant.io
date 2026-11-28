@@ -1,34 +1,7 @@
 ---
-title: Overkiz
 description: Instructions on how to integrate gateways that use the Overkiz IoT platform with Home Assistant.
-ha_categories:
-  - hubs_protocols.smart_home_hubs
 ha_release: 2022.2
-ha_config_flow: true
-ha_iot_class: Local Polling
-ha_codeowners:
-  - '@imicknl'
 ha_domain: overkiz
-ha_dhcp: true
-ha_zeroconf: true
-ha_platforms:
-  - alarm_control_panel
-  - binary_sensor
-  - button
-  - climate
-  - cover
-  - diagnostics
-  - fan
-  - light
-  - lock
-  - number
-  - scene
-  - select
-  - sensor
-  - siren
-  - switch
-  - water_heater
-ha_integration_type: hub
 ---
 
 The Overkiz (by Somfy) IoT platform is used by many different vendors, like Somfy, Hitachi, and Atlantic. This integration will allow users to integrate their devices into Home Assistant using the Overkiz API.
@@ -192,6 +165,15 @@ cover:
 If a scene or automation sets both the position and the tilt of a cover, Home Assistant sends these as two separate actions: [Set cover position](/actions/cover.set_cover_position/) followed by [Set cover tilt position](/actions/cover.set_cover_tilt_position/). On Somfy venetian blinds and similar io-homecontrol motors, the second command interrupts the first while it's still moving, so the cover only makes a short stuttering move instead of reaching the target position and tilt.
 
 To move a cover to a target position and tilt in one smooth motion, use the [Set cover position and tilt](/actions/overkiz.set_cover_position_and_tilt/) action instead.
+
+### Atlantic towel dryers driven by heating levels
+
+The gateway doesn't report a boost or when it ends, so Home Assistant tracks the boosts it starts.
+It also doesn't report changes made on the towel dryer itself.
+
+- A boost started on the towel dryer or from the vendor's app isn't shown in Home Assistant.
+- While a boost that Home Assistant doesn't know about is running, changing the preset from Home Assistant can fail.
+- If you select another preset during a boost that Home Assistant started, the boost ends and the new preset is applied after a few seconds.
 
 ### Troubleshooting connection issues with the local API
 

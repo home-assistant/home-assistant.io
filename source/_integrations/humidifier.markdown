@@ -1,15 +1,9 @@
 ---
-title: Humidifier
 description: Instructions on how to set up humidity control devices within Home Assistant.
 ha_release: '0.112'
 ha_domain: humidifier
-ha_quality_scale: internal
-ha_codeowners:
-  - '@home-assistant/core'
-  - '@Shulyaka'
-ha_integration_type: entity
 related:
-  - docs: /docs/configuration/customizing-devices/
+  - docs: /docs/configuration/customizing-entities/
     title: Customizing devices
   - docs: /dashboards/
     title: Dashboard
@@ -33,7 +27,7 @@ In addition, the entity can have the following states:
 
 ## Device class
 
-The device class tells Home Assistant whether a device adds humidity to the air or removes it. Google Assistant and Apple Home use the device class to show the device as a humidifier or a dehumidifier.
+The device class tells Home Assistant whether a device adds humidity to the air or removes it. Google Home and Apple Home use the device class to show the device as a humidifier or a dehumidifier.
 
 The integration that provides the humidifier sets the device class.
 

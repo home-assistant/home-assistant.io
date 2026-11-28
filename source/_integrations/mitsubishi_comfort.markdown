@@ -1,19 +1,7 @@
 ---
-title: Mitsubishi Comfort
 description: Control Mitsubishi Electric minisplit heat pump and air conditioning systems over the local network with Home Assistant.
-ha_categories:
-  - climate.heat_pumps_air_conditioning
 ha_release: 2026.6
-ha_iot_class: Local Polling
-ha_config_flow: true
-ha_dhcp: true
-ha_codeowners:
-  - '@nikolairahimi'
 ha_domain: mitsubishi_comfort
-ha_platforms:
-  - climate
-ha_integration_type: hub
-ha_quality_scale: bronze
 ---
 
 The **Mitsubishi Comfort** {% term integration %} connects Mitsubishi Electric ductless minisplit heat pump and air conditioning systems to Home Assistant. It uses your Mitsubishi Comfort account to discover devices and retrieve any available local-control credentials. Indoor units use your local network for status updates and commands. Local-control credentials and a local IP address are required.
