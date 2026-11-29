@@ -151,7 +151,7 @@ Each air purifier is added as a device with the following entities.
 
 - **Fan**
   - **Description**: Turns the air purifier on or off, and sets the fan speed and preset mode. When you set a speed, the air purifier switches to manual mode.
-  - **Preset modes**: Depending on the model, Auto, Eco, Normal, Pet, Sleep, and Turbo.
+  - **Preset modes**: Depending on the model, Auto, Pet, Sleep, and Turbo.
   - **Remarks**: The fan entity also has the following attributes, if the device reports them: `mode`, `active_time`, `display_status`, `child_lock`, and `night_light`.
 
 #### Buttons
@@ -182,13 +182,13 @@ Each air purifier is added as a device with the following entities.
   - **Available for**: Air purifiers with an air quality sensor.
 - **PM1**, **PM2.5**, and **PM10**
   - **Description**: The current particulate matter concentration in µg/m³.
-  - **Available for**: Air purifiers that measure these values.
+  - **Available for**: Air purifiers that measure these values. PM1 and PM10 are available on models such as the EverestAir and Sprout Air.
 - **Carbon dioxide**
   - **Description**: The current carbon dioxide level in ppm.
-  - **Available for**: Air purifiers that measure this value.
+  - **Available for**: Sprout Air.
 - **Volatile organic compounds**
   - **Description**: The current volatile organic compounds level.
-  - **Available for**: Air purifiers that measure this value.
+  - **Available for**: Sprout Air.
 
 #### Switches
 
@@ -209,7 +209,7 @@ Each fan is added as a device with the following entities.
 #### Fan
 
 - **Fan**
-  - **Description**: Turns the fan on or off, and sets the fan speed, preset mode, and oscillation. When you set a speed, the fan switches to manual mode.
+  - **Description**: Turns the fan on or off, and sets the fan speed, preset mode, and oscillation. When you set a speed, the fan switches to normal mode.
   - **Preset modes**: Depending on the model, Auto, Eco, Normal, Sleep, and Turbo.
   - **Remarks**: On the Pedestal Fan, turning oscillation on or off controls both horizontal and vertical oscillation.
 
@@ -324,6 +324,8 @@ Each outlet is added as a device with the following entities.
 
 The power and energy sensors are created for all outlets.
 They only show values on outlets with energy monitoring.
+The 10A WiFi Outlet (ESW10) has no energy monitoring.
+The WYLDR Smart Plug (WYLDR16A1081) has no energy history, so its weekly, monthly, and yearly energy sensors do not show values.
 You can use the energy sensors in the [energy dashboard](/docs/energy/).
 
 - **Current power**
