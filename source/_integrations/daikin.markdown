@@ -65,7 +65,7 @@ Climate entities of units with a BRP069 or BRP072C Wi-Fi adapter initially offer
 - If a half-degree setpoint is rejected, the integration may retry using the next whole degree (for example, 22.5 °C becomes 23 °C). If this succeeds, the entity switches to 1 °C increments.
 - A subsequently confirmed half-degree setpoint can restore 0.5 °C increments.
 
-After Home Assistant restarts or the integration is reloaded, detection starts again.
+The detected increment is kept across restarts.
 
 AirBase, BRP084, and SKYFi units, as well as zone climate entities, continue to use 1 °C increments.
 
