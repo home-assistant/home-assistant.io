@@ -55,6 +55,8 @@ The `daikin` climate platform integrates Daikin air conditioning systems into Ho
 
 Current inside temperature is displayed.
 
+When your controller supports zone temperature control (AirBase/SKYFi), the integration also exposes one climate entity per zone.
+
 ### Target temperature increments
 
 Climate entities of units with a BRP069 or BRP072C Wi-Fi adapter start with target temperature increments of 0.5 °C. Many of these units accept half degrees, but not all of them.
@@ -66,8 +68,6 @@ Climate entities of units with a BRP069 or BRP072C Wi-Fi adapter start with targ
 After Home Assistant restarts or the integration is reloaded, the detection starts again.
 
 AirBase, BRP084, and SKYFi units, as well as zone climate entities, use 1 °C increments.
-
-When your controller supports zone temperature control (AirBase/SKYFi), the integration also exposes one climate entity per zone.
 
 ### Zone climate entities
 
