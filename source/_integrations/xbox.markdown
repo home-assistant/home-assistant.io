@@ -436,7 +436,7 @@ The {% term state %} of the entity is the time Home Assistant received the event
 - **Rarity** (`rarity`): Either **Rare** (`rare`) or **Common** (`common`). **Unset** (`unset`) means Xbox Network has no rarity for the achievement.
 - **Rarity percentage** (`rarity_percentage`): The percentage of players who have unlocked the achievement.
 - **Time unlocked** (`time_unlocked`): The time the achievement was unlocked.
-- **Image** (`image`): The icon of the achievement. For Xbox 360 games, this is the image of the game.
+- **Image** (`image`): The icon of the achievement.
 
 When you first add the integration or a friend, achievements that were already unlocked don't fire an event. After a restart, only achievements unlocked since the last event fire an event.
 
