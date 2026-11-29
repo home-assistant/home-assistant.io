@@ -373,6 +373,10 @@ Support for a device lands in the library first and reaches Home Assistant with 
 
 ## Troubleshooting
 
+### Setup does not finish with several access points
+
+With more than one access point, for example an HmIP-HAP and an HmIPW-DRAP, use the SGTIN and the button of the primary access point during setup. Its LED is blue, the others are turquoise.
+
 ### Home Assistant cannot control a lock or door opener
 
 Allow Home Assistant to control the device under **Access Control** in the Homematic IP app. For the `HmIP-DLD`, also make sure that no PIN is set.
