@@ -26,7 +26,7 @@ The following platforms are supported:
 
 The following devices are known to be supported by the integration.
 Many products are sold under several regional model numbers.
-The model numbers in parentheses show the series that each product belongs to.
+The model numbers in parentheses identify specific regional variants of each product.
 
 ### Bulbs
 
