@@ -155,11 +155,11 @@ After a successful import, remove the `meteoalarm` binary sensor from your {% te
 
 {% enddetails %}
 
-{% details "The region is only part of an area name" %}
+{% details "The region may be only part of an area name" %}
 
-### Symptom: A repair issue says the MeteoAlarm region is only part of an area name
+### Symptom: A repair issue says the MeteoAlarm region may be only part of an area name
 
-Home Assistant shows the repair issue "MeteoAlarm region ... is only part of an area name".
+Home Assistant shows the repair issue "MeteoAlarm region ... may be only part of an area name".
 
 #### Description
 
