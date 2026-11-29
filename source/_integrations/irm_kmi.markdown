@@ -29,7 +29,7 @@ Language:
 Radar style:
     description: "Colors of the rain radar: **Standard**, **High contrast**, **Yellow and red**, or **Satellite**. Defaults to **Standard**."
 Dark mode radar:
-    description: "Draw the radar on a dark background. The Dutch radar is only available on a light background. Disabled by default."
+    description: "Draw the radar on a dark background. Disabled by default."
 {% endconfiguration_basic %}
 
 ## Supported features
