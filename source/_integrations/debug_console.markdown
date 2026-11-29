@@ -34,7 +34,7 @@ debug_console:
 
 The debug console can only be enabled this way, not from the Home Assistant user interface. That way, code running in your web browser, like a custom card, cannot enable it for you.
 
-By default, the console is only available in the browser. You can enable [agent access](#agent-access) separately for MCP clients and conversation agents. Changes to either YAML option take effect after you restart Home Assistant.
+By default, the console is only available in the browser. You can enable [agent access](#agent-access) separately for <abbr title="Model Context Protocol">MCP</abbr> clients and conversation agents. Changes to either YAML option take effect after you restart Home Assistant.
 
 {% configuration %}
 mcp:
