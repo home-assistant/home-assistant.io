@@ -66,7 +66,9 @@ The following diagnostic binary sensors report the individual checks:
 - **TLS version unsupported**: On when the negotiated TLS version is outside the range Home Assistant allows for its own outgoing connections.
 - **Cipher unsupported**: On when the negotiated cipher is not one Home Assistant enables for its own outgoing connections.
 
-These checks use the same policy Home Assistant uses for its own outgoing HTTPS connections, including its bundle of trusted certificate authorities.
+The TLS version and cipher checks use the same policy Home Assistant uses for its own outgoing HTTPS connections.
+The trust check uses Home Assistant's bundle of trusted certificate authorities and judges the certificate the way a web browser would.
+For example, a certificate must list the host in its subject alternative names, as browsers require.
 
 ## Examples
 
@@ -173,6 +175,7 @@ Check the **`error`** attribute of the **Cert expiry** sensor for the reason. Co
 
 - The server doesn't send its intermediate certificate. Browsers often hide this problem because they download the missing certificate themselves. Configure the server to send its full certificate chain.
 - The certificate doesn't cover the configured host. Reconfigure the integration with a hostname the certificate covers.
+- The certificate names the host only in its common name and has no subject alternative names. Browsers reject these certificates too. Reissue the certificate with the host as a subject alternative name.
 - The certificate is self-signed or issued by a private certificate authority. This is expected, and the other sensors keep working.
 
 ## Removing the integration
