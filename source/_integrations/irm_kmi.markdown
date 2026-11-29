@@ -9,7 +9,7 @@ related:
 
 The **Royal Meteorological Institute of Belgium** {% term integration %} integrates the weather data from [IRM KMI (meteo.be)](https://www.meteo.be) with Home Assistant.
 
-Although the provider is Belgian, the data is available for Belgium 🇧🇪, Luxembourg 🇱🇺, and the Netherlands 🇳🇱. 
+Although the provider is Belgian, the data is available for Belgium 🇧🇪 and Luxembourg 🇱🇺. 
 
 The data provided by this integration is retrieved from their [mobile application](https://www.meteo.be/en/info/faq/products-services/the-rmi-weather-app). 
 
@@ -238,9 +238,9 @@ automation: |
 
 2. The trends for 14 days are not shown.
 
-3. The provider only has data for Belgium, Luxembourg, and the Netherlands. 
+3. The provider only has data for Belgium and Luxembourg.
 
-4. Not every location gets a pollen forecast. For locations in the Netherlands, all pollen sensors report `none`.
+4. Not every location gets a pollen forecast.
 
 ## Data updates
 
