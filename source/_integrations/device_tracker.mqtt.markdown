@@ -21,10 +21,10 @@ The **MQTT device tracker** {% term integration %} allows you to define new devi
 mqtt:
   - device_tracker:
       name: "annetherese_n4"
-      state_topic: "location/annetherese"
+      json_attributes_topic: "location/annetherese"
   - device_tracker:
       name: "paulus_oneplus"
-      state_topic: "location/paulus"
+      json_attributes_topic: "location/paulus"
 ```
 
 {% configuration %}
@@ -97,15 +97,12 @@ A device tracker is considered to be located *within a zone* when the `in_zones`
 
 You can provide location information in one of two ways:\n
 
-1. **Coordinates** — by including `longitude`, `latitude`, and optionally `gps_accuracy`.\n  
-2. **Zone reference** — by setting `in_zones` to the zone’s `friendly_name`, `object_id`, or `entity_id`.\n
+1. **Coordinates** — by including `longitude`, `latitude`, and optionally `gps_accuracy`.\n
+2. **Zone reference** — by setting `in_zones` to a list of zone entity IDs, for example `[\"zone.home\"]`.\n
 
-The `in_zones` attribute must be list of strings.  
-Each value must match a Home Assistant zone’s `entity_id`, `object_id`, or `friendly_name`.\n
-For example, the default zone with entity_id `zone.home` typically has:\n
-
-- `friendly_name`: **Home** (depending on language settings and customization)\n
-- `object_id`: **home**\n
+The `in_zones` attribute must be a list of strings.
+Each value must match the entity ID of an existing Home Assistant zone. Values that do not match a zone are ignored, and an empty list sets the device tracker to `not_home`.\n
+If a message contains both coordinates and `in_zones`, the coordinates are used and `in_zones` is ignored.\n
 
 For a more general usage example of `json_attributes_topic`, refer to the [MQTT sensor](/integrations/sensor.mqtt/#json-attributes-topic-configuration) documentation."
   required: false
@@ -165,7 +162,7 @@ mosquitto_pub -h 127.0.0.1 -t homeassistant/device_tracker/a4567d663eaf/config -
 An MQTT device tracker can link to a zone with:
 
 1. GPS based coordinates
-2. A list of zones (either zone entity IDs, object IDs or names) the device tracker is linked to.
+2. A list of zone entity IDs the device tracker is linked to.
 
 Example message with GPS based coordinates to be received at topic `homeassistant/device_tracker/a4567d663eaf/location_attrs`:
 
@@ -177,24 +174,24 @@ Example message with GPS based coordinates to be received at topic `homeassistan
  }
 ```
 
-Example message with GPS based coordinates to be received at topic `homeassistant/device_tracker/a4567d663eaf/location_attrs`:
+Example message with linked zones to be received at topic `homeassistant/device_tracker/a4567d663eaf/location_attrs`:
 
 ```json
 {
-  "in_zones": ["home"]
+  "in_zones": ["zone.home"]
 }
 ```
 
 To set the state of the device tracker to specific coordinates:
 
 ```bash
-mosquitto_pub -h 127.0.0.1 -t homeassistant/device_tracker/a4567d663eaf/attributes -m '{"latitude": 32.87336, "longitude": -117.22743, "gps_accuracy": 1.2}'
+mosquitto_pub -h 127.0.0.1 -t homeassistant/device_tracker/a4567d663eaf/location_attrs -m '{"latitude": 32.87336, "longitude": -117.22743, "gps_accuracy": 1.2}'
 ```
 
 To set the state of the device tracker with linked zones:
 
 ```bash
-mosquitto_pub -h 127.0.0.1 -t homeassistant/device_tracker/a4567d663eaf/attributes -m '{"in_zones": ["home"]}'
+mosquitto_pub -h 127.0.0.1 -t homeassistant/device_tracker/a4567d663eaf/location_attrs -m '{"in_zones": ["zone.home"]}'
 ```
 
 ### YAML configuration
