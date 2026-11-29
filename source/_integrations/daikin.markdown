@@ -59,15 +59,15 @@ When your controller supports zone temperature control (AirBase/SKYFi), the inte
 
 ### Target temperature increments
 
-Climate entities of units with a BRP069 or BRP072C Wi-Fi adapter start with target temperature increments of 0.5 °C. Many of these units accept half degrees, but not all of them.
+Climate entities of units with a BRP069 or BRP072C Wi-Fi adapter initially offer target temperature increments of 0.5 °C. Not all units support half-degree temperatures.
 
-- If the unit accepts a half-degree temperature, such as 22.5 °C, the entity keeps the 0.5 °C increments in all modes.
-- If the unit rejects a half-degree temperature between 18 and 30 °C, the integration sets the next whole degree instead (22.5 °C becomes 23 °C). From then on, the entity uses 1 °C increments.
-- Other rejected temperature changes fail and do not change the increments.
+- If a half-degree setpoint is accepted and confirmed by the unit, the entity continues to offer 0.5 °C increments.
+- If a half-degree setpoint is rejected, the integration may retry using the next whole degree (for example, 22.5 °C becomes 23 °C). If this succeeds, the entity switches to 1 °C increments.
+- A subsequently confirmed half-degree setpoint can restore 0.5 °C increments.
 
-After Home Assistant restarts or the integration is reloaded, the detection starts again.
+After Home Assistant restarts or the integration is reloaded, detection starts again.
 
-AirBase, BRP084, and SKYFi units, as well as zone climate entities, use 1 °C increments.
+AirBase, BRP084, and SKYFi units, as well as zone climate entities, continue to use 1 °C increments.
 
 ### Zone climate entities
 
