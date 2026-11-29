@@ -91,6 +91,18 @@ The Android app will only save the offline key to your device's filesystem if Au
 
 Root access is required to copy the `ModelDatabase.sql` from `/data/data/com.assaabloy.yale/databases`. Once copied, you can use [DB Browser for SQLite](https://sqlitebrowser.org/) to open the `ModelDatabase.sql`, navigate to the table `LockData` and find the column `offlineKeys`. There, you will find a JSON that includes the `key` and `slot` properties.
 
+## Operation events
+
+The Yale Access Bluetooth integration can expose a disabled-by-default **Operation** event entity for each lock. Enable the entity in the entity registry if you want automations to trigger on lock and door activity.
+
+Enabling this entity opts in to reading the lock's activity log. Reading the log consumes activity records from the lock, so the Yale app and other consumers cannot read those records afterward. The entity is disabled by default to avoid consuming activity unexpectedly. Disable the entity to stop reading activity.
+
+The first activity read after enabling the entity primes the library and consumes any existing backlog without creating Home Assistant events. This also occurs each time Home Assistant starts. New activity read after that is emitted as events.
+
+Events are emitted when Home Assistant reads an activity record, not when the operation occurred.
+If the lock was offline, Home Assistant may read a record later, so the event can look current.
+Use the `timestamp` attribute to see the time reported by the lock in UTC.
+
 ## Troubleshooting
 
 ### Lock frequently requires re-authentication
