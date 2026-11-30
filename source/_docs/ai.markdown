@@ -50,7 +50,7 @@ Your automations can also send text to a conversation agent. For an example, ref
 
 ### Help with configuring and fixing Home Assistant
 
-With the **Home Assistant** [set of AI tools](/integrations/llm/#sets-of-ai-tools), a conversation agent or an AI app can look into Home Assistant itself. It can read your logs, the status of your integrations, and your automations. It can also change settings. For example, it can organize your areas and devices, or set up the Energy dashboard. Only administrators can use this set.
+With the **Home Assistant** [set of AI tools](/integrations/llm/#sets-of-ai-tools), a conversation agent or an AI app can look into Home Assistant itself. It can read your logs, the status of your integrations, and your automations. It can also change settings. For example, it can organize your areas and devices, or set up the **Energy** dashboard. Only administrators can use this set.
 
 For what you can ask, and the steps, refer to [Configuring Home Assistant with AI](/common-tasks/general/configuring-with-ai/). To find a problem with AI, refer to [Troubleshooting with AI](/docs/configuration/troubleshooting/#troubleshooting-with-ai).
 
@@ -109,19 +109,19 @@ Information about using AI in Home Assistant is spread over several parts of the
 
 ### AI integrations and tools
 
-- [AI integrations](/integrations/category/ai_voice/ai_models/): List of integrations that add AI models
-- [LLM integration](/integrations/llm/): List of the AI tools that let a conversation agent or an AI app read and control Home Assistant, and how to set them up
-- [AI Task](/integrations/ai_task/): AI for a single job in automations, scripts, and the **Suggest** button
-- [Model Context Protocol](/integrations/mcp_server/): Connecting AI apps to Home Assistant
-- [Model Context Protocol Client](/integrations/mcp/): Connecting other apps to your AI conversation agent
+- [AI integrations](/integrations/category/ai_voice/ai_models/): List of integrations that add AI models.
+- [LLM integration](/integrations/llm/): List of the AI tools that let a conversation agent or an AI app read and control Home Assistant, and how to set them up.
+- [AI Task](/integrations/ai_task/): AI for a single job in automations, scripts, and the **Suggest** button.
+- [Model Context Protocol](/integrations/mcp_server/): Connecting AI apps to Home Assistant.
+- [Model Context Protocol Client](/integrations/mcp/): Connecting other apps to your AI conversation agent.
 
 ### Voice and Assist
 
-- [Assist](/voice_control/): How assistants and conversation agents work
-- [Talking to Assist - Sentences starter pack](/voice_control/builtin_sentences/): What the built-in conversation agent understands without AI
-- [Exposing entities to voice assistants](/voice_control/voice_remote_expose_devices/): What your assistant can see and control
-- [Best practices with Assist](/voice_control/best_practices/): Exposing fewer entities, checking names, and letting AI run your scripts
-- [Aliases](/voice_control/aliases/): Names for entities, areas, and floors that are easy to say
+- [Assist](/voice_control/): How assistants and conversation agents work.
+- [Talking to Assist - Sentences starter pack](/voice_control/builtin_sentences/): What the built-in conversation agent understands without AI.
+- [Exposing entities to voice assistants](/voice_control/voice_remote_expose_devices/): What your assistant can see and control.
+- [Best practices with Assist](/voice_control/best_practices/): Exposing fewer entities, checking names, and letting AI run your scripts.
+- [Aliases](/voice_control/aliases/): Names for entities, areas, and floors that are easy to say.
 - [Create a personality with AI](/voice_control/assist_create_open_ai_personality/)
 - [Exposing scripts to conversation agents that use AI](/voice_control/exposing_scripts_to_llms/)
 - [Adding a custom sentence to trigger an automation](/voice_control/custom_sentences/)
@@ -129,14 +129,14 @@ Information about using AI in Home Assistant is spread over several parts of the
 
 ### Automations, scripts, and templates
 
-- [AI Task examples](/integrations/ai_task/#examples): Camera, weather, and notification examples
-- AI Task actions: [Generate data](/actions/ai_task.generate_data/), [Generate image](/actions/ai_task.generate_image/), [Evaluate](/actions/ai_task.evaluate/), and [Clear images](/actions/ai_task.clear_images/)
-- [Process conversation](/actions/conversation.process/): Sending text to a conversation agent
-- [Start conversation on satellite](/actions/assist_satellite.start_conversation/): Letting a voice satellite speak first
-- [Sentence trigger](/triggers/conversation/): Checked before an AI conversation agent
+- [AI Task examples](/integrations/ai_task/#examples): Camera, weather, and notification examples.
+- AI Task actions: [Generate data](/actions/ai_task.generate_data/), [Generate image](/actions/ai_task.generate_image/), [Evaluate](/actions/ai_task.evaluate/), and [Clear images](/actions/ai_task.clear_images/).
+- [Process conversation](/actions/conversation.process/): Sending text to a conversation agent.
+- [Start conversation on satellite](/actions/assist_satellite.start_conversation/): Letting a voice satellite speak first.
+- [Sentence trigger](/triggers/conversation/): Checked before an AI conversation agent.
 - [Daily summary by Assist](/voice_control/assist_daily_summary/)
-- [Debugging templates](/docs/templating/debugging/), [Troubleshooting template errors](/docs/templating/errors/), and [Common template patterns](/docs/templating/patterns/)
-- [Testing automations](/docs/automation/testing/): Traces that the AI tools can read
+- [Debugging templates](/docs/templating/debugging/), [Troubleshooting template errors](/docs/templating/errors/), and [Common template patterns](/docs/templating/patterns/).
+- [Testing automations](/docs/automation/testing/): Traces that the AI tools can read.
 - [Troubleshooting automations](/docs/automation/troubleshooting/)
 
 ### Setup, organization, and troubleshooting
@@ -144,9 +144,9 @@ Information about using AI in Home Assistant is spread over several parts of the
 - [Configuring Home Assistant with AI](/common-tasks/general/configuring-with-ai/)
 - [Troubleshooting with AI](/docs/configuration/troubleshooting/#troubleshooting-with-ai)
 - [Troubleshooting your configuration](/docs/configuration/troubleshooting/)
-- Organizing your home: [Areas](/docs/organizing/areas/), [floors](/docs/organizing/floors/), and [labels](/docs/organizing/labels/)
-- [Home energy management](/docs/energy/): Setting up the Energy dashboard
+- Organizing your home: [Areas](/docs/organizing/areas/), [floors](/docs/organizing/floors/), and [labels](/docs/organizing/labels/).
+- [Home energy management](/docs/energy/): Setting up the **Energy** dashboard.
 - [Repairs](/integrations/repairs/)
 - [Viewing and downloading logs](/common-tasks/general/logs/)
 - [Backups](/common-tasks/general/backups/)
-- [Action history](/docs/tools/dev-tools/#action-history-tab): Which actions were performed, and by what
+- [Action history](/docs/tools/dev-tools/#action-history-tab): Which actions were performed, and by what.
