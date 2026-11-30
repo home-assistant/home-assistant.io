@@ -669,7 +669,7 @@ Prerequisites:
 
   Select **Add Condition** again > **Other conditions** > **Template**. Then, under **Value template**, type the following:
 
-```yaml
+```jinja2
 {{as_timestamp(now()) - as_timestamp(state_attr('automation.reolink_push', 'last_triggered'), 0) > 30}}
 ```
 
