@@ -79,15 +79,15 @@ You need an AI conversation agent that can use AI tools, and an app with an MCP 
 
 ## Cloud services and local models
 
-AI conversation agents that use AI and AI tasks need an AI model.
+Conversation agents that use AI and AI tasks need an AI model.
 
 A cloud service runs the model on the servers of a provider. You don't need powerful hardware, but your requests go to the provider, and most providers charge for usage.
 
-- [Anthropic](/integrations/anthropic/): Claude models
-- [Google Gemini](/integrations/google_generative_ai_conversation/): Gemini models
-- [OpenAI](/integrations/openai_conversation/): OpenAI models
-- [OpenRouter](/integrations/open_router/): Many models from different providers, billed by OpenRouter
-- [OVHcloud AI Endpoints](/integrations/ovhcloud_ai_endpoints/): Open-weight models that are hosted in Europe
+- [Anthropic](/integrations/anthropic/): Claude models.
+- [Google Gemini](/integrations/google_generative_ai_conversation/): Gemini models.
+- [OpenAI](/integrations/openai_conversation/): OpenAI models.
+- [OpenRouter](/integrations/open_router/): Many models from different providers, billed by OpenRouter.
+- [OVHcloud AI Endpoints](/integrations/ovhcloud_ai_endpoints/): Open-weight models that are hosted in Europe.
 - [LiteLLM](/integrations/litellm/): Many models through a LiteLLM proxy. Where your requests go depends on the models behind the proxy.
 
 A local model runs on a computer in your own network, so your requests don't leave your home. It needs a powerful computer. On a less powerful computer, answers are slow, and the model makes more mistakes.
