@@ -119,6 +119,38 @@ automation: |
         duration: 900
 {% endexample %}
 
+### Automation: follow a sunrise with drifting clouds
+
+Play a 15-minute sunrise on the kitchen ceiling light at breakfast time, then drift clouds across it once the sun is up. The clouds keep going until you stop them.
+
+- **Trigger**: Time: 06:30
+- **Action**: Sunrise effect
+  - **Target**: Kitchen ceiling (`light.kitchen_ceiling`)
+  - **Duration**: `900` seconds
+- **Action**: Wait for time to pass (delay)
+  - **Duration**: `00:15:00`
+- **Action**: Clouds effect
+  - **Target**: Kitchen ceiling (`light.kitchen_ceiling`)
+
+{% example %}
+automation: |
+  alias: "Follow a sunrise on the kitchen ceiling with drifting clouds"
+  triggers:
+    - trigger: time
+      at: "06:30:00"
+  actions:
+    - action: lifx.effect_sunrise
+      target:
+        entity_id: light.kitchen_ceiling
+      data:
+        duration: 900
+    - delay:
+        minutes: 15
+    - action: lifx.effect_clouds
+      target:
+        entity_id: light.kitchen_ceiling
+{% endexample %}
+
 {% include actions/stuck.md %}
 
 {% include actions/related.md %}

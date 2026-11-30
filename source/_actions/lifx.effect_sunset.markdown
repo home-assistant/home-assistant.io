@@ -128,6 +128,29 @@ automation: |
         power_off: false
 {% endexample %}
 
+### Automation: wind down at bedtime
+
+At 22:00, play a 20-minute sunset on the bedroom ceiling light. The light turns off when the sunset ends.
+
+- **Trigger**: Time: 22:00
+- **Action**: Sunset effect
+  - **Target**: Bedroom ceiling (`light.bedroom_ceiling`)
+  - **Duration**: `1200` seconds
+
+{% example %}
+automation: |
+  alias: "Wind down with a sunset on the bedroom ceiling"
+  triggers:
+    - trigger: time
+      at: "22:00:00"
+  actions:
+    - action: lifx.effect_sunset
+      target:
+        entity_id: light.bedroom_ceiling
+      data:
+        duration: 1200
+{% endexample %}
+
 {% include actions/stuck.md %}
 
 {% include actions/related.md %}
