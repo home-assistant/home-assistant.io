@@ -21,7 +21,7 @@ To run the Sunrise effect from an automation or a script:
 2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
 3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
 4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **LIFX: Sunrise effect**.
+5. From the search box, search for and select **Sunrise effect**.
 6. Select what you want to control. Under **By target** (see [Targets](#targets)), pick the area your light is in (like your living room or bedroom). You can also select a floor, a device, a specific entity, or a label.
 7. _Optional_: set **Duration** to control how long the sunrise takes.
 8. Select **Save**.
@@ -78,7 +78,7 @@ palette:
 
 ## Good to know
 
-- The Sunrise effect is one of the three sky types of the light's Sky effect. It needs a matrix light running firmware 4 or later. The LIFX Ceiling, Luna, Mirror, E26 Candle, and E26 Tube ship with it. Matrix lights still on firmware 3, such as the E12 Candle, do not support the effect.
+- Sunrise is one of the three sky effects, with [Clouds](/actions/lifx.effect_clouds/) and [Sunset](/actions/lifx.effect_sunset/). They need a matrix light running firmware 4 or later. The LIFX Ceiling, Luna, Mirror, E26 Candle, and E26 Tube ship with it. Matrix lights still on firmware 3, such as the E12 Candle, do not support them.
 - Lights in the target that cannot run the effect are skipped, so you can point this action at an area that also holds other lights. When you target lights by entity and none of them can run it, the action fails with the message "The targets of action lifx.effect_sunrise include no LIFX light that runs the Sky effect". When you target an area, floor, device, or label instead, no error is returned.
 - The sunrise shifts color over time rather than drawing a pattern, so it looks much the same on any supported light.
 - The palette is optional, and shared with the [Clouds effect](/actions/lifx.effect_clouds/) and the [Sunset effect](/actions/lifx.effect_sunset/). When you give one, it takes 1 to 6 colors, which are used in this order:
@@ -101,7 +101,7 @@ palette:
 Play a 15-minute sunrise on the bedroom ceiling light in the morning, so the room brightens gradually before your alarm goes off.
 
 - **Trigger**: Time: 06:15
-- **Action**: LIFX: Sunrise effect
+- **Action**: Sunrise effect
   - **Target**: Bedroom ceiling (`light.bedroom_ceiling`)
   - **Duration**: `900` seconds
 

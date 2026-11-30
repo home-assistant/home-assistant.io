@@ -250,7 +250,7 @@ Use the blueprint to pick the sensor, the lights, and the flash color without wr
 Play the Sunset effect on a LIFX Ceiling light when the sun sets. The sunset plays once across 30 minutes, then turns the light off. To end it early, use the [**Stop effect**](/actions/lifx.effect_stop/) action.
 
 - **Trigger**: Sunset
-- **Action**: LIFX: Sunset effect
+- **Action**: Sunset effect
   - **Target**: Bedroom ceiling (`light.bedroom_ceiling`)
   - **Duration**: `1800` seconds
 

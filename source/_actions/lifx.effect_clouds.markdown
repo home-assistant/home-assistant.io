@@ -21,7 +21,7 @@ To run the Clouds effect from an automation or a script:
 2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
 3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
 4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **LIFX: Clouds effect**.
+5. From the search box, search for and select **Clouds effect**.
 6. Select what you want to control. Under **By target** (see [Targets](#targets)), pick the area your light is in (like your living room or bedroom). You can also select a floor, a device, a specific entity, or a label.
 7. _Optional_: set **Speed** to control how fast the clouds move, and **Duration** to control how long the effect runs.
 8. Select **Save**.
@@ -102,7 +102,7 @@ palette:
 
 ## Good to know
 
-- The Clouds effect is one of the three sky types of the light's Sky effect. It needs a matrix light running firmware 4 or later. The LIFX Ceiling, Luna, Mirror, E26 Candle, and E26 Tube ship with it. Matrix lights still on firmware 3, such as the E12 Candle, do not support the effect.
+- Clouds is one of the three sky effects, with [Sunrise](/actions/lifx.effect_sunrise/) and [Sunset](/actions/lifx.effect_sunset/). They need a matrix light running firmware 4 or later. The LIFX Ceiling, Luna, Mirror, E26 Candle, and E26 Tube ship with it. Matrix lights still on firmware 3, such as the E12 Candle, do not support them.
 - Lights in the target that cannot run the effect are skipped, so you can point this action at an area that also holds other lights. When you target lights by entity and none of them can run it, the action fails with the message "The targets of action lifx.effect_clouds include no LIFX light that runs the Sky effect". When you target an area, floor, device, or label instead, no error is returned.
 - How much detail you see depends on the light. The effect spreads a pattern across the pixels, so it looks most detailed on a light with many of them, like the Ceiling. On a light with only a handful of zones, such as the Path, you still get a blue sky with lighter shapes drifting past, just a coarser one.
 - Speed 0 without a duration fails with an error, because the effect would otherwise run at a default speed instead.
@@ -121,7 +121,7 @@ palette:
 When the weather turns cloudy, drift clouds across the living room ceiling light for an hour.
 
 - **Trigger**: Entity: Home weather (`weather.home`) changes to Cloudy
-- **Action**: LIFX: Clouds effect
+- **Action**: Clouds effect
   - **Target**: Living room ceiling (`light.living_room_ceiling`)
   - **Duration**: `3600` seconds
 

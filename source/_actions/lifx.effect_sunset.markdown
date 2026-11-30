@@ -21,7 +21,7 @@ To run the Sunset effect from an automation or a script:
 2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
 3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
 4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **LIFX: Sunset effect**.
+5. From the search box, search for and select **Sunset effect**.
 6. Select what you want to control. Under **By target** (see [Targets](#targets)), pick the area your light is in (like your living room or bedroom). You can also select a floor, a device, a specific entity, or a label.
 7. _Optional_: set **Duration** to control how long the sunset takes, and turn off **Power off** to leave the light on when it ends.
 8. Select **Save**.
@@ -86,7 +86,7 @@ palette:
 
 ## Good to know
 
-- The Sunset effect is one of the three sky types of the light's Sky effect. It needs a matrix light running firmware 4 or later. The LIFX Ceiling, Luna, Mirror, E26 Candle, and E26 Tube ship with it. Matrix lights still on firmware 3, such as the E12 Candle, do not support the effect.
+- Sunset is one of the three sky effects, with [Clouds](/actions/lifx.effect_clouds/) and [Sunrise](/actions/lifx.effect_sunrise/). They need a matrix light running firmware 4 or later. The LIFX Ceiling, Luna, Mirror, E26 Candle, and E26 Tube ship with it. Matrix lights still on firmware 3, such as the E12 Candle, do not support them.
 - Lights in the target that cannot run the effect are skipped, so you can point this action at an area that also holds other lights. When you target lights by entity and none of them can run it, the action fails with the message "The targets of action lifx.effect_sunset include no LIFX light that runs the Sky effect". When you target an area, floor, device, or label instead, no error is returned.
 - The sunset shifts color over time rather than drawing a pattern, so it looks much the same on any supported light.
 - By default, the light turns off when the sunset ends. Turn off **Power off** to leave it on.
@@ -110,7 +110,7 @@ palette:
 When the sun sets, play a matching sunset across the living room ceiling light over half an hour, and leave the light on when it ends.
 
 - **Trigger**: Sunset
-- **Action**: LIFX: Sunset effect
+- **Action**: Sunset effect
   - **Target**: Living room ceiling (`light.living_room_ceiling`)
   - **Power off**: off
 
