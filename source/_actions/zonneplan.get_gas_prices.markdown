@@ -2,6 +2,7 @@
 title: "Get gas prices"
 action: zonneplan.get_gas_prices
 domain: zonneplan
+response: required
 description: "Returns the gas prices of a Zonneplan account."
 ---
 
