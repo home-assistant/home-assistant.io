@@ -6,7 +6,7 @@ ha_domain: fish_audio
 
 The **Fish Audio** {% term integration %} brings high-quality voice cloning and a wide variety of public voices to Home Assistant. It provides a text-to-speech (<abbr title="text-to-speech">TTS</abbr>) service, allowing you to create expressive, human-like speech.
 
-Fish Audio supports the `s2-pro` and `s2.1-pro` models, which support emotional and tone markers for more natural-sounding speech.
+Fish Audio supports the `s2.1-pro`, `s2.1-pro-free`, `drama-3`, and `s2-pro` models, which support emotion and tone markers for more natural-sounding speech.
 
 ## Prerequisites
 
@@ -33,7 +33,7 @@ The process for adding a voice involves two steps:
 2. Voice configuration:
    - Based on your filter selection, you will then be presented with the following options on the next screen:
      - **Voice**: Select a voice from the dropdown list of available voices. You can also enter a custom voice ID from the Fish Audio website.
-     - **AI voice model**: Choose a default backend model. `s2-pro` is the latest and most advanced model. Both `s2-pro` and `s1` models support [emotional markers](#using-with-large-language-models-llms).
+     - **AI voice model**: Choose a default backend model. `s2.1-pro` is the default and recommended model, `s2.1-pro-free` is the same model at no cost for development and testing, and `drama-3` lets you direct the delivery in plain language. All of them support [emotional markers](#using-with-large-language-models-llms).
      - **Latency mode**: Choose between `normal` (better quality) and `balanced` (lower latency).
      - **Speech speed**: Set how fast the voice speaks, from `0.5` (slower) to `2.0` (faster). The default is `1.0`. This setting is stored per voice, so it also applies when you use that voice in Assist pipelines.
      - **Name**: Set the name for the TTS entity that will be created.
@@ -72,7 +72,7 @@ actions:
       message: "Hello, this is a test of my new voice!"
       options:
         voice_id: "802e3bc2b27e49c2995d23ef70e6ac89"
-        backend: "s2-pro"
+        backend: "s2.1-pro"
         latency: "normal"
         speed: 1.15
 ```
@@ -91,7 +91,7 @@ Your assistant will now use the default voice and model you configured for the F
 
 ### Using with Large Language Models (LLMs)
 
-The `s2-pro`, `s1`, and `v1.6` models are capable of highly expressive speech by using special markers for emotion and tone. To leverage this with a Large Language Model (LLM), you can add instructions to your prompt that guide the LLM to generate these markers in its response. For a complete list of available markers and more advanced examples, you can refer to the [emotion control documentation](https://docs.fish.audio/developer-guide/core-features/emotions) to help you craft the perfect prompt for your needs.
+The Fish Audio models are capable of highly expressive speech by using special markers for emotion and tone. To leverage this with a Large Language Model (LLM), you can add instructions to your prompt that guide the LLM to generate these markers in its response. For a complete list of available markers and more advanced examples, you can refer to the [emotion control documentation](https://docs.fish.audio/developer-guide/core-features/emotions) to help you craft the perfect prompt for your needs.
 
 For example, you could combine your main request with a set of instructions for the LLM like this:
 
