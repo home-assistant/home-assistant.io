@@ -24,7 +24,7 @@ related:
 
 The **Tile BLE** {% term integration %} lets you use your [Tile](https://www.tile.com) Bluetooth trackers directly with Home Assistant over Bluetooth. After setup, it tracks whether a Tile is in range and lets you ring it, all locally, without relying on the Tile cloud.
 
-Use case: Put a Tile on your keys or in your bag, and let Home Assistant remind you when you leave without them. Can't find them at home? Ring the Tile from Home Assistant.
+Use case: Put a Tile on your keys or in your bag, and let Home Assistant remind you when you leave without them. If you can't find them at home, ring the Tile from Home Assistant.
 
 This integration is separate from the cloud-based [Tile](/integrations/tile/) integration. You can use either of them, or both.
 
@@ -206,6 +206,23 @@ Home Assistant tried to connect to the Tile, but the connection failed or the Ti
 #### Resolution
 
 Move the Tile closer to your Bluetooth adapter or proxy, and try again.
+
+{% enddetails %}
+
+{% details "The Tile did not ring" %}
+
+### Symptom: "The Tile did not ring."
+
+When you select **Ring**, Home Assistant shows the message "The Tile did not ring."
+
+#### Description
+
+Home Assistant connected to the Tile, but the Tile refused to ring or did not accept the key that Home Assistant stored for it.
+
+#### Resolution
+
+1. Try again.
+2. If it keeps failing, remove the Tile from the Tile BLE integration and add it again. Home Assistant then gets the key of the Tile from your Tile account again.
 
 {% enddetails %}
 
