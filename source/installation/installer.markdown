@@ -112,6 +112,18 @@ GitHub limits how often a network can request release information. Wait the numb
 
 {% enddetails %}
 
+{% details "The drive is in use" %}
+
+The installation stops with the message "The drive is in use. Close any applications using it, then try again." Before it writes to the drive, the installer needs to be the only app that uses the drive. Another app still has the drive open. For example, a **Files** window that shows the SD card.
+
+To resolve this, try the following steps:
+
+1. Close every **Files** window and every terminal that shows the drive.
+2. Close other apps that work with drives. For example, **Disks** or Raspberry Pi Imager.
+3. In the installer, select **Try again**.
+
+{% enddetails %}
+
 {% details "Not in the sudoers file" %}
 
 On Debian, the `sudo apt install` or `sudo apt remove` command can stop with a message that your user name is not in the sudoers file. This happens when you set a root password while installing Debian. Debian then doesn't give your user account permission to use `sudo`.
