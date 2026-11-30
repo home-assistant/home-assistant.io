@@ -61,3 +61,7 @@ Alternatively, the IRK of an Android phone and/or secondary device can be obtain
 ## ESPresense
 
 If you already use Identity Resolving Key tracking with ESPresense then you already have a hex-encoded version of your Identity Resolving Key. Home Assistant can use the key in this format directly.
+
+## ESPHome
+
+If you have a spare ESP32 board, you can use the community-maintained [IRK Capture package for ESPHome](https://github.com/DerekSeaman/irk-capture) to capture the key while pairing an Apple or Android device with the board. The Home Assistant project does not maintain this package. While the board runs it, you can't use the board as a Bluetooth proxy. For supported devices and setup steps, see the package documentation.
