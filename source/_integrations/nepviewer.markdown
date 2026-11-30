@@ -56,6 +56,9 @@ Every site, gateway, microinverter, and panel has the following sensors:
   - **Description**: The solar power that is currently produced, in watts (W).
 - **Energy today**
   - **Description**: The solar energy produced today, in kilowatt-hours (kWh).
+
+Every site, gateway, and microinverter also has the following sensor:
+
 - **Lifetime energy**
   - **Description**: The total solar energy produced so far, in kilowatt-hours (kWh).
 
@@ -82,7 +85,8 @@ To add new hardware to Home Assistant, reload the integration.
 ## Known limitations
 
 - The integration requires an internet connection, because it retrieves all data from the NEPViewer cloud.
-- NEPViewer allows only one active session per account. If you sign in with the same account in another place, such as the NEPViewer website or mobile app, the session of Home Assistant is no longer valid. At the next update, the sensors become unavailable, the integration stops updating, and Home Assistant asks you to reauthenticate. When Home Assistant signs in again, your session in the other place ends.
+- NEPViewer allows only one active session per account. If you sign in with the same account in another place, such as the NEPViewer website or mobile app, the session of Home Assistant ends. At the next update, Home Assistant signs in again, which ends your session in the other place.
+- Panels don't have a **Lifetime energy** sensor. NEPViewer splits the lifetime energy of a gateway or microinverter across its panels by each panel's share of the energy produced today, so the value of a panel rises and falls during the day and isn't a meter reading.
 - If the last power that a device reported in the evening isn't 0 W, the device becomes unavailable 90 minutes later, until NEPViewer resets the power at midnight.
 - If a device stops reporting and the day ends, NEPViewer resets its power to 0 W. The device then shows 0 W until it hasn't reported for 24 hours.
 - If only some of the devices of a site stop reporting, the values of the site still include their last values.
@@ -101,16 +105,14 @@ The logs can show the message "Authentication with NEPViewer failed."
 
 #### Description
 
-NEPViewer rejected the session or the password that Home Assistant uses.
-This can happen when you sign in with the same account in another place, such as the NEPViewer website or mobile app, or when you change your password.
+NEPViewer rejected the password that Home Assistant uses, for example because you changed your password.
 The integration doesn't update until you reauthenticate.
 
 #### Resolution
 
-1. Sign out of your NEPViewer account in other places.
-2. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
-3. Under **Attention required**, select **Reconfigure** on the **NEPViewer** card.
-4. Enter the password of your NEPViewer account. If your password hasn't changed, enter the same password again.
+1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
+2. Under **Attention required**, select **Reconfigure** on the **NEPViewer** card.
+3. Enter the password of your NEPViewer account. If your password hasn't changed, enter the same password again.
 
 The integration reloads, and the sensors become available again.
 
