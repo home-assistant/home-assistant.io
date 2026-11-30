@@ -15,7 +15,7 @@ The **Open ERZ** {% term integration %} uses the [OpenERZ](https://openerz.metao
 Postcode:
   description: "The postcode of your home address."
 Waste type:
-  description: "The type of waste collection to track."
+  description: "The type of waste collection to track: **Cardboard**, **Mobile recycling center**, **Organic waste**, **Paper**, **Special waste**, or **Waste**. The default is **Waste**."
 {% endconfiguration_basic %}
 
 ## Supported functionality
@@ -24,7 +24,7 @@ The integration creates one sensor for each configured postcode and waste type.
 
 ### Sensors
 
-- **Paper 8001** (named after the waste type and the postcode)
+- **Paper 8001** (by default named after the waste type and the postcode)
   - **Description**: The date of the next pickup, for example **2026-12-08**.
   - **Remarks**: **Unknown** if there is no pickup in the next 365 days.
 
