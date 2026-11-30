@@ -28,16 +28,16 @@ To explore the data available within the `data` attribute of a sensor, use the {
 template:
   - sensor:
     - name: "Updated"
-      state: "{{ state_attr('sensor.merton', 'updated') }}"
+      state: "{{ state_attr('sensor.merton_air_quality', 'updated') }}"
     - name: "Merton PM10"
       state: >
-        {{ state_attr('sensor.merton', 'data')[0].pollutants
+        {{ state_attr('sensor.merton_air_quality', 'data')[0].pollutants
            | selectattr('code', 'eq', 'PM10')
            | map(attribute='summary')
            | first }}
     - name: "Westminster NO2"
       state: >
-        {{ state_attr('sensor.westminster', 'data')[0].pollutants
+        {{ state_attr('sensor.westminster_air_quality', 'data')[0].pollutants
            | selectattr('code', 'eq', 'NO2')
            | map(attribute='summary')
            | first }}
