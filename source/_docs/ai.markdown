@@ -56,7 +56,7 @@ For what you can ask, and the steps, refer to [Configuring Home Assistant with A
 
 ### Home Assistant in AI apps
 
-You might already use an {% term "AI app" %}, such as Claude or ChatGPT, on your phone or computer. With the [Model Context Protocol](/integrations/mcp_server/) integration, that AI app can use Home Assistant. The AI app connects to Home Assistant, and gets the same {% term "AI tools" %} as a conversation agent in Assist.
+You might already use an {% term "AI app" %}, such as Claude or ChatGPT, on your phone or computer. With the [Model Context Protocol](/integrations/mcp_server/) integration, that AI app can use Home Assistant. The AI app connects to Home Assistant and can use the {% term "AI tools" %} that you allow. Unless you change the settings, it can use all sets of AI tools.
 
 This is useful in the following situations:
 
@@ -67,7 +67,7 @@ You need an AI app that supports <abbr title="Model Context Protocol">MCP</abbr>
 
 ### AI tools from other apps
 
-Your AI conversation agent in Assist can also work with other apps that you use. For example, it can search your notes in a note-taking app, or add a task to your project tracker. The other app doesn't need AI. It offers actions, such as "search notes", through an MCP server. The [Model Context Protocol Client](/integrations/mcp/) integration connects Home Assistant to their MCP server, and adds that MCP server's actions as a new set of AI tools. When you ask something, the AI model of your conversation agent decides which AI tools to use.
+Your AI conversation agent in Assist can also work with other apps that you use. For example, it can search your notes in a note-taking app, or add a task to your project tracker. The other app doesn't need AI. It offers MCP tools, such as "search notes", through an MCP server. The [Model Context Protocol Client](/integrations/mcp/) integration connects Home Assistant to their MCP server and adds the MCP tools of that MCP server as a new set of AI tools. When you ask something, the AI model of your conversation agent decides which AI tools to use.
 
 This is useful in the following situations:
 
@@ -99,7 +99,7 @@ A local model runs on a computer in your own network, so your requests don't lea
 
 A few considerations before you use AI:
 
-- Privacy: With a cloud service, your AI provider receives what you say, and the information about your home that the AI reads. An AI conversation agent only sees the entities that you [expose to voice assistants](/voice_control/voice_remote_expose_devices/). The **Home Assistant** set of AI tools is the exception: it reaches everything.
+- Privacy: With a cloud service, your AI provider receives what you say and the information about your home that the AI reads. With the **Device control** set of AI tools, an AI conversation agent only reaches the entities that you [expose to voice assistants](/voice_control/voice_remote_expose_devices/). The **Home Assistant** set of AI tools is the exception: it reaches everything.
 - Cost: Most cloud providers charge for the amount of text that they process. The more entities you expose, the larger each request gets. An automation that uses AI every time it runs adds to the cost too. Check the pricing of your provider, and set usage limits if it offers them.
 - Accuracy: AI can misunderstand a request or give a wrong answer. To keep common commands on your own hardware, turn on **Prefer handling commands locally** in your assistant. Then only the commands that the built-in conversation agent doesn't understand go to AI.
 
