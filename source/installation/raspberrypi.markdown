@@ -25,13 +25,20 @@ We will need a few things to get started with installing Home Assistant.
 Remember to ensure you're using an [appropriate power supply](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#power-supply) with your Raspberry Pi. Mobile chargers may not be suitable, since some are designed to only provide the full power with that manufacturer's handsets. USB ports on your computer also will not supply enough power and must not be used.
 {% endnote %}
 
-## Install Home Assistant Operating System
+## Installing Home Assistant Operating System
 
 This guide shows how to install the {% term "Home Assistant Operating System" %} onto your Raspberry Pi.
 The recommended way is the [Home Assistant Installer](/installation/installer/).
 If the installer doesn't work for you, use Raspberry Pi Imager instead. For the steps, refer to [Troubleshooting](#troubleshooting).
 
-### Write Home Assistant to your SD card using the Home Assistant Installer
+The installation has the following parts:
+
+1. [Write Home Assistant to your SD card](#writing-home-assistant-to-your-sd-card-using-the-home-assistant-installer).
+2. [Start up your Raspberry Pi](#starting-up-your-raspberry-pi) with that SD card.
+
+Once the installation is complete, you can [access Home Assistant](#accessing-home-assistant).
+
+### Writing Home Assistant to your SD card using the Home Assistant Installer
 
 Prerequisites:
 
@@ -59,9 +66,9 @@ To write Home Assistant to your SD card using the Home Assistant Installer:
    - Enter your password when your computer asks for it.
    - Result: The installer downloads Home Assistant, writes it to the SD card, and verifies what it wrote. Then it ejects the SD card.
    - If the installer says that your computer couldn't eject the drive, eject the SD card before you take it out.
-8. Keep the installer open and continue with [Start up your Raspberry Pi](#start-up-your-raspberry-pi).
+8. Keep the installer open and continue with [Starting up your Raspberry Pi](#starting-up-your-raspberry-pi).
 
-### Start up your Raspberry Pi
+### Starting up your Raspberry Pi
 
 You do not need to install or configure another operating system on your Raspberry Pi first.
 
@@ -72,7 +79,7 @@ You do not need to install or configure another operating system on your Raspber
 4. If you used the Home Assistant Installer, select **Next** in the installer.
    - Result: The installer looks for your Raspberry Pi on the network. On its first start, Home Assistant finishes installing itself. This can take up to 20 minutes, depending on your internet connection. Keep the Raspberry Pi powered.
 
-### Access Home Assistant
+## Accessing Home Assistant
 
 If you used the Home Assistant Installer, select **Open Home Assistant** when the installer shows it.
 
@@ -96,25 +103,6 @@ If port `80` is already in use, for example, if you use a reverse proxy, Home As
     - To do this, connect a monitor via HDMI.
 
 Congratulations! You finished the Raspberry Pi setup!
-
-### Downloading the Home Assistant image
-
-If Raspberry Pi Imager is not supported by your platform, you can download the Home Assistant image and use another imaging tool, such as Balena Etcher.
-
-To download the image to your computer, copy the correct URL for the Raspberry Pi 4 or 5 (Note: there are two different links below!):
-
-{% tabbed_block %}
-{% for variant in site.installation.types[page.installation_type].variants %}
-
-- title: {{ variant.name }}
-  content: |
-
-    {% raw %}```{% endraw %}text
-    https://github.com/home-assistant/operating-system/releases/download/{{site.data.version_data.hassos[variant.key]}}/haos_{{ variant.key }}-{{site.data.version_data.hassos[variant.key]}}.img.xz
-    {% raw %}```{% endraw %}
-
-{% endfor %}
-{% endtabbed_block %}
 
 With the Home Assistant Operating System installed and accessible, you can now continue with onboarding.
 
@@ -142,7 +130,7 @@ The Home Assistant Installer doesn't run on your computer, or it can't write Hom
 Write Home Assistant to your SD card with Raspberry Pi Imager instead:
 
 1. Download and install the Raspberry Pi Imager on your computer as described under [https://www.raspberrypi.com/software/](https://www.raspberrypi.com/software/).
-   - Troubleshooting: If Raspberry Pi Imager is not supported by your platform, you can [download the Home Assistant image](#downloading-the-home-assistant-image) and use another imaging tool, such as Balena Etcher.
+   - If Raspberry Pi Imager is not supported by your platform, refer to **Raspberry Pi Imager doesn't work on your computer** below.
 2. Open the Raspberry Pi Imager and select **OS**.
     ![Open Raspberry Pi Imager](/images/installation/rpi_imager_start.png)
 3. Choose the operating system type:
@@ -160,6 +148,37 @@ Write Home Assistant to your SD card with Raspberry Pi Imager instead:
     ![Select write](/images/installation/rpi_choose_write.png)
 7. Select **Finish** and eject the SD card.
 
-Then continue with [Start up your Raspberry Pi](#start-up-your-raspberry-pi).
+Then continue with [Starting up your Raspberry Pi](#starting-up-your-raspberry-pi).
+
+{% enddetails %}
+
+{% details "Raspberry Pi Imager doesn't work on your computer" %}
+
+### Symptom: Raspberry Pi Imager doesn't work on your computer
+
+Raspberry Pi Imager is not supported by your platform.
+
+#### Resolution
+
+Download the Home Assistant image and write it with another imaging tool, such as Balena Etcher:
+
+1. Copy the correct URL for the Raspberry Pi 4 or 5 (Note: there are two different links below!):
+
+   {% tabbed_block %}
+   {% for variant in site.installation.types[page.installation_type].variants %}
+
+   - title: {{ variant.name }}
+     content: |
+
+       {% raw %}```{% endraw %}text
+       https://github.com/home-assistant/operating-system/releases/download/{{site.data.version_data.hassos[variant.key]}}/haos_{{ variant.key }}-{{site.data.version_data.hassos[variant.key]}}.img.xz
+       {% raw %}```{% endraw %}
+
+   {% endfor %}
+   {% endtabbed_block %}
+
+2. Paste the URL into your browser to start the download.
+3. Write the image to your SD card with your imaging tool.
+4. Continue with [Starting up your Raspberry Pi](#starting-up-your-raspberry-pi).
 
 {% enddetails %}
