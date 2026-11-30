@@ -27,6 +27,8 @@ Prerequisites:
 
 The [device list](#device-list) shows information of every device on your connected LoRaWAN network servers, including devices that Home Assistant hasn't added. Use it to check when each device last sent a message, how strong its signal is, and how much battery it has left.
 
+After a restart, the panel shows the last known uplink time, gateway signal readings, join time, and device status as soon as the connection is back. On a new installation, these details appear as Home Assistant receives them. The saved information doesn't include events Home Assistant missed while offline.
+
 1. Go to {% my config_lorawan title="**Settings** > **Connectivity** > **LoRaWAN**" %}.
 2. Under **My network**, select the number of devices, for example, **12 devices**.
    - The devices are grouped by connection. For what the list shows, refer to [Device list](#device-list).
