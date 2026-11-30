@@ -9,7 +9,7 @@ You only need the installer to set up Home Assistant. Home Assistant itself does
 
 ## How installing with the installer works
 
-Installing Home Assistant with the installer involves two systems. Your computer runs the installer. The installer then installs Home Assistant on another system, which runs Home Assistant afterwards. For example, your laptop runs the installer, and a Raspberry Pi runs Home Assistant.
+Installing Home Assistant with the installer involves two systems: Your computer and the system that will run Home Assistant. Your computer runs the installer. The installer then installs Home Assistant on the other system. For example, your laptop runs the installer, and a Raspberry Pi runs Home Assistant.
 
 The system that runs Home Assistant stays on all the time, because Home Assistant controls your home around the clock. The Home Assistant Operating System uses that entire system. The installer erases its drive, so don't use a computer that you still need for other things. With a virtual machine, only the virtual machine is used, not the server or Mac that it runs on. To find out which hardware you can use, refer to [Systems you can run Home Assistant on](/installation/how-home-assistant-runs/#systems-you-can-run-home-assistant-on).
 
