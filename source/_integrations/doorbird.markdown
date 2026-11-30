@@ -102,6 +102,10 @@ You can also create automation actions based on the DoorBird RFID scanner being 
 
 The `doorbird` camera platform provides an entity for the live video from your DoorBird device.
 
+Models that support it, such as the D11x series, also serve the live video in 1080p. This is available as a separate **Live 1080p** camera entity, which is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
+
+The last doorbell ring and last motion still images are available as [image](#image) entities.
+
 ## Image
 
 The `doorbird` image platform provides an entity for the last doorbell ring image and an entity for the last motion image from your DoorBird device.

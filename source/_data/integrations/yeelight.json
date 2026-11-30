@@ -3,7 +3,6 @@
   "name": "Yeelight",
   "integration_type": "device",
   "codeowners": [
-    "@zewelor",
     "@shenxn",
     "@starkillerOG",
     "@alexyao2015"
