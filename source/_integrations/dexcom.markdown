@@ -54,6 +54,6 @@ If Dexcom has no reading from the last 10 minutes, for example when the transmit
       before: "06:00:00"
   actions:
     - action: light.turn_on
-        target:
-          entity_id: light.kitchen
+      target:
+        entity_id: light.kitchen
 ```

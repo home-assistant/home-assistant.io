@@ -20,7 +20,8 @@ Direct connection via serial port:
 
 ```yaml
 # Example configuration.yaml entry
-- platform: kwb
+sensor:
+  - platform: kwb
     name: kwb
     device: "/dev/ttyUSB0"
     type: serial
@@ -31,6 +32,7 @@ Telnet terminal server with a serial-ethernet converter:
 
 ```yaml
 # Example configuration.yaml entry
+sensor:
   - platform: kwb
     name: kwb
     host: <ip>

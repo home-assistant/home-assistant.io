@@ -4123,7 +4123,7 @@ template:
 
       - name: "Webhook Humidity"
         state: "{{ trigger.json.humidity }}"
-        unit_of_measurement: %
+        unit_of_measurement: "%"
 
     binary_sensor:
       - name: "Motion"

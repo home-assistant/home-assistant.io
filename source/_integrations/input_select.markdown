@@ -150,33 +150,34 @@ input_select:
       - "heat"
     icon: mdi:target
 
-# Automation.     
- # This automation script runs when a value is received via MQTT on retained topic: thermostatMode
- # It sets the value selector on the GUI. This selector also had its own automation when the value is changed.
-- alias: "Set Thermostat Mode Selector"
-  triggers:
-    - trigger: mqtt
-      topic: "thermostatMode"
-   # entity_id: input_select.thermostat_mode
-  actions:
-    - action: input_select.select_option
-      target:
-        entity_id: input_select.thermostat_mode
-      data:
-        option: "{{ trigger.payload }}"
-
- # This automation script runs when the thermostat mode selector is changed.
- # It publishes its value to the same MQTT topic it is also subscribed to.
-- alias: "Set Thermostat Mode"
-  triggers:
-    - trigger: state
-      entity_id: input_select.thermostat_mode
-  actions:
-    - action: mqtt.publish
-      data:
+# Automation.
+automation:
+  # This automation script runs when a value is received via MQTT on retained topic: thermostatMode
+  # It sets the value selector on the GUI. This selector also had its own automation when the value is changed.
+  - alias: "Set Thermostat Mode Selector"
+    triggers:
+      - trigger: mqtt
         topic: "thermostatMode"
-        retain: true
-        payload: "{{ states('input_select.thermostat_mode') }}"
+      # entity_id: input_select.thermostat_mode
+    actions:
+      - action: input_select.select_option
+        target:
+          entity_id: input_select.thermostat_mode
+        data:
+          option: "{{ trigger.payload }}"
+
+  # This automation script runs when the thermostat mode selector is changed.
+  # It publishes its value to the same MQTT topic it is also subscribed to.
+  - alias: "Set Thermostat Mode"
+    triggers:
+      - trigger: state
+        entity_id: input_select.thermostat_mode
+    actions:
+      - action: mqtt.publish
+        data:
+          topic: "thermostatMode"
+          retain: true
+          payload: "{{ states('input_select.thermostat_mode') }}"
 ```
 
 ## Troubleshooting
