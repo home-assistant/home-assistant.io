@@ -20,6 +20,8 @@ related:
     title: Setting up a serial connection in Home Assistant
   - docs: /integrations/binary_sensor/
     title: Binary sensor
+  - docs: /integrations/button/
+    title: Button
   - docs: /integrations/climate/
     title: Climate
   - docs: /integrations/number/
@@ -80,6 +82,16 @@ The **Intesis Modbus** integration provides the following entities.
   - **Description**: Whether the air conditioner reports an alarm condition.
 - **Window**
   - **Description**: Whether the gateway considers a window open. The gateway uses this for its open window function, which turns the air conditioner off when a window stays open for longer than a timeout set on the gateway.
+
+### Buttons
+
+- **Clear external temperature reference**
+  - **Description**: Removes the external temperature reference that you sent to the air conditioner, so it regulates using its own sensor again.
+- **Reset error**
+  - **Description**: Clears the error that the air conditioner reports. The **Error** and **Error code** sensors update after the next poll.
+- **Restart**
+  - **Description**: Restarts the gateway. The gateway needs about two minutes to start up again. Until then, you can't control the air conditioner from Home Assistant.
+  - **Remarks**: This button is disabled by default.
 
 ### Climate
 
