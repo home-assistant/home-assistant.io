@@ -7,37 +7,20 @@ related:
     title: OpenERZ
 ---
 
-The **Open ERZ** {% term integration %} uses the [OpenERZ](https://openerz.metaodi.ch/) API to get the waste collection calendar of Entsorgung + Recycling Zürich (ERZ), the waste disposal service of the city of Zurich. It creates a sensor that shows the date of the next pickup of one type of waste at one postcode.
-
-To track several waste types or postcodes, add the integration once for each combination.
+The **Open ERZ** {% term integration %} uses the [OpenERZ](https://openerz.metaodi.ch/) API to get the waste collection calendar of Entsorgung + Recycling Zürich (ERZ). Each configuration creates one sensor that shows the date of the next pickup of the configured type of waste at the configured postcode.
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Postcode:
-  description: "The postcode of your address. Select it from the list of postcodes of the city of Zurich."
+  description: "The postcode of your home address."
 Waste type:
-  description: "The type of waste collection to track. For the available types, refer to [Waste types](#waste-types)."
+  description: "The type of waste collection to track."
 {% endconfiguration_basic %}
-
-## Waste types
-
-The integration supports the waste types for which ERZ publishes collection dates:
-
-- **Cardboard**
-- **Mobile recycling center**
-- **Organic waste**
-- **Paper**
-- **Special waste**
-- **Waste**
-
-For **Mobile recycling center** and **Special waste**, the date is the next stop assigned to your postcode. The stop can be in a neighboring district, and the integration does not show where it is.
 
 ## Supported functionality
 
-The integration creates one sensor, named after the waste type and the postcode, for example **Paper 8001**. The state of the sensor is the date of the next pickup, for example `2026-12-08`. If there is no pickup in the next year, the state is unknown.
-
-If the OpenERZ API cannot be reached or returns an error, the sensor becomes unavailable until the next successful update. If this happens when Home Assistant starts, the integration retries the setup later.
+The integration creates one sensor, named after the waste type and the postcode, for example **Paper 8001**. The state of the sensor is the date of the next pickup, for example `2026-12-08`. If there is no pickup in the next 356 days, the state is unknown.
 
 ## Data updates
 
@@ -45,11 +28,11 @@ The **Open ERZ** integration {% term polling polls %} the OpenERZ API every 12 h
 
 ## Known limitations
 
-- The integration only supports the postcodes of the city of Zurich. OpenERZ also provides calendars for other municipalities, but some of them divide a postcode into several collection areas, which the integration cannot select.
+- The integration only supports the postcodes of the city of Zurich.
 - ERZ publishes the calendar for the next year toward the end of the year. Until it is published, the sensor state can be unknown even if pickups take place.
+- For **Mobile recycling center** and **Special waste**, the date is the next stop assigned to your postcode. Note that this stop can be in a neighboring district.
+- If the OpenERZ API cannot be reached or returns an error, the sensor becomes unavailable until the next successful update. If this happens when Home Assistant starts, the integration retries the setup later.
 
 ## Removing the integration
-
-This integration follows standard integration removal.
 
 {% include integrations/remove_device_service.md %}
