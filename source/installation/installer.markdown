@@ -11,7 +11,7 @@ You only need the installer to set up Home Assistant. Home Assistant itself does
 
 Installing Home Assistant with the installer involves two systems. Your computer runs the installer. The installer then installs Home Assistant on another system, which runs Home Assistant afterwards. For example, your laptop runs the installer, and a Raspberry Pi runs Home Assistant.
 
-The system that runs Home Assistant stays on all the time, because Home Assistant controls your home around the clock. The Home Assistant Operating System uses that entire system. The installer erases its drive, so don't use a computer that you still need for other things. With a virtual machine, only the virtual machine is used, not the server or Mac that it runs on. For which hardware you can use, refer to [Systems you can run Home Assistant on](/installation/how-home-assistant-runs/#systems-you-can-run-home-assistant-on).
+The system that runs Home Assistant stays on all the time, because Home Assistant controls your home around the clock. The Home Assistant Operating System uses that entire system. The installer erases its drive, so don't use a computer that you still need for other things. With a virtual machine, only the virtual machine is used, not the server or Mac that it runs on. To find out which hardware you can use, refer to [Systems you can run Home Assistant on](/installation/how-home-assistant-runs/#systems-you-can-run-home-assistant-on).
 
 The installation has the following stages:
 
@@ -20,7 +20,7 @@ The installation has the following stages:
 2. Prepare the system that will run Home Assistant.
    - For example, put the SD card of your Raspberry Pi in your computer, or make sure your Proxmox server is running.
    - For what you need, refer to the installation guide of your system. For example, [Raspberry Pi](/installation/raspberrypi/).
-3. Start the installer, and follow its steps.
+3. Start the installer and follow its steps.
    - For the steps, refer to [Starting the Home Assistant Installer on Ubuntu or Debian](#starting-the-home-assistant-installer-on-ubuntu-or-debian).
    - Result: The installer installs the Home Assistant Operating System on your system. When Home Assistant is ready, the installer finds it on your network, and you can open it.
 
@@ -39,21 +39,21 @@ The installer installs the Home Assistant Operating System. You can install it o
 Prerequisites:
 
 - A computer with Ubuntu 22.04 or newer, or Debian 12 or newer, with a 64-bit Intel or AMD processor
-- You're signed in to the desktop of your computer. The installer asks for your password when it writes to a drive.
-- An internet connection. The installer downloads Home Assistant from GitHub and `version.home-assistant.io`, and checks the signature with Sigstore.
+- You're signed in to a desktop that can show password prompts, like the standard desktop of Ubuntu or Debian. The installer asks for your password when it writes to a drive.
+- An internet connection. The installer looks up the latest version on `home-assistant.io`, downloads Home Assistant from GitHub, and checks the signature with Sigstore.
 
 To install the Home Assistant Installer on Ubuntu or Debian:
 
 1. Go to the [releases of the Home Assistant Installer](https://github.com/home-assistant/installer/releases).
 2. Under **Assets** of the newest release, download the file that ends in `_amd64.deb`.
-3. Open a terminal, and enter the following command:
+3. Open a terminal and enter the following command:
 
    ```bash
    sudo apt install ~/Downloads/Home.Assistant.Installer_*_amd64.deb
    ```
 
    - Enter your password when your computer asks for it.
-   - Result: Your computer installs the installer, and the packages it needs.
+   - Result: Your computer installs the installer and the packages it needs.
    - The terminal may show a note that the download is performed unsandboxed as root. You can ignore this note.
 
 ## Starting the Home Assistant Installer on Ubuntu or Debian
@@ -62,10 +62,10 @@ Start the installer when the system that will run Home Assistant is ready. For w
 
 To start the Home Assistant Installer on Ubuntu or Debian:
 
-1. Open the app menu, and select **Home Assistant Installer**.
-   - If **Home Assistant Installer** isn't in the app menu, open a terminal, and enter `hai-desktop`.
+1. Open the app menu and select **Home Assistant Installer**.
+   - If **Home Assistant Installer** isn't in the app menu, open a terminal and enter `hai-desktop`.
    - Result: The installer opens on its welcome screen.
-2. Select **Let's go**, and follow the steps in the installer.
+2. Select **Let's go** and follow the steps in the installer.
    - Below **Let's go**, the installer lists the Home Assistant systems it finds on your network. You don't need to select one of them. Selecting one only opens it in your browser.
 
 ## Updating the Home Assistant Installer on Ubuntu or Debian
@@ -82,7 +82,7 @@ If the update can't be installed, download the new version and install it as des
 
 After you've set up Home Assistant, you can remove the installer. Your Home Assistant keeps working.
 
-1. Open a terminal, and enter the following command:
+1. Open a terminal and enter the following command:
 
    ```bash
    sudo apt remove home-assistant-installer
@@ -99,7 +99,8 @@ The installer needs these services to download Home Assistant and check its sign
 To resolve this, try the following steps:
 
 1. Check that your computer is connected to the internet.
-2. If you use a VPN, a firewall, or a DNS filter, make sure it allows `version.home-assistant.io`, `github.com`, and Sigstore.
+2. If you use a VPN, a firewall, or a DNS filter, make sure it allows `github.com`, `githubusercontent.com`, `home-assistant.io`, and `sigstore.dev`, including their subdomains.
+   - To create a USB installer for a mini PC, also allow `alpinelinux.org`.
 3. If your network has a sign-in page, for example in a hotel, sign in first.
 4. In the installer, try again.
 
@@ -117,7 +118,7 @@ On Debian, the `sudo apt install` or `sudo apt remove` command can stop with a m
 
 To give your user account permission to use `sudo`:
 
-1. Open a terminal, and enter the following command:
+1. Open a terminal and enter the following command:
 
    ```bash
    su - -c "/usr/sbin/usermod -aG sudo $USER"
@@ -125,7 +126,7 @@ To give your user account permission to use `sudo`:
 
    - Enter the root password that you set while installing Debian.
    - Result: Your user account is added to the `sudo` group.
-2. Sign out of the desktop, and sign in again.
+2. Sign out of the desktop and sign in again.
 3. Enter the `sudo apt` command again.
 
 {% enddetails %}
