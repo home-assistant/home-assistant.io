@@ -100,7 +100,7 @@ A switch is added for each output configured on the panel. Note that for some pa
 
 Three switches are added per door, which allow for locking, securing, or momentarily unlocking the door.
 
-A **Bypassed** switch is added for each point that can be bypassed. Turning it on bypasses the point, so it is ignored when the area is armed, and turning it off restores the point. Bypass switches are only added on panels that support bypassing points remotely, and only for the points that the user the integration logs in with has the authority to bypass. Points bypassed or restored from a codepad are also reflected in the switch.
+A **Bypassed** switch is added for each point that can be bypassed. Turning it on bypasses the point, so it is ignored when the area is armed, and turning it off restores the point. Bypass switches are only added on panels that support bypassing points remotely, and only for points that the integration's configured user is authorized to bypass. Points bypassed or restored from a codepad are also reflected in the switch.
 
 {% include integrations/actions.md %}
 
