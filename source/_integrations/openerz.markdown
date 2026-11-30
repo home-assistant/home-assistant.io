@@ -20,7 +20,7 @@ Waste type:
 
 ## Supported functionality
 
-The integration creates one sensor, named after the waste type and the postcode, for example **Paper 8001**. The state of the sensor is the date of the next pickup, for example `2026-12-08`. If there is no pickup in the next 356 days, the state is unknown.
+The integration creates one sensor, named after the waste type and the postcode, for example **Paper 8001**. The state of the sensor is the date of the next pickup, for example `2026-12-08`. If there is no pickup in the next 365 days, the state is unknown.
 
 ## Data updates
 
