@@ -235,7 +235,7 @@ Pulse the living room lights a few times so you notice the doorbell even if the 
 - **Trigger**: State changed
   - **Entity**: Doorbell sensor
   - **To**: On
-- **Action**: LIFX: Pulse effect
+- **Action**: Pulse effect
   - **Target**: Living room (`light.living_room`)
   - **Mode**: Breathe
   - **Color name**: `white`
@@ -264,7 +264,7 @@ Start a two-hour HEV cycle on a LIFX Clean light at 2 AM every night. The exampl
 
 - **Trigger**: Time
   - **At**: `02:00`
-- **Action**: LIFX: Set HEV cycle state
+- **Action**: Set HEV cycle state
   - **Target**: Bathroom (`light.bathroom`)
   - **Enable**: On
   - **Duration**: `7200` seconds
