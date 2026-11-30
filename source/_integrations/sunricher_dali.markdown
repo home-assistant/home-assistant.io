@@ -74,10 +74,10 @@ Each DALI lighting device has an **Identify** button. Pressing this button trigg
 
 ### Events
 
-DALI-2 push-button panels (2-, 4-, 6-, and 8-key models) connected to the gateway create one `event` entity per physical button. Each button entity reports the following events for use in automations:
+DALI-2 push-button panels (2-, 4-, 6-, and 8-key models) connected to the gateway create one event entity per physical button. Each button entity reports the following events for use in automations:
 
 - **Single press**: A single short press of the button.
-- **Multi-press** (`press_count: 2`): A double press of the button.
+- **Double press**: A double press of the button (reported as a multi-press event with a press count of 2).
 - **Long press start**: Pressing and holding the button.
 - **Long press end**: Releasing the button after a long press.
 
