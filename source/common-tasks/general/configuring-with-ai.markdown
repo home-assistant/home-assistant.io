@@ -45,7 +45,7 @@ To avoid this:
 - If you have a powerful computer, you can run a local AI model on it. Then this information doesn't leave your network. For example, use a conversation agent from [Ollama](/integrations/ollama/).
 {% endimportant %}
 
-{% important %}
+{% caution %}
 **Risk of unintended changes**
 
 The Home Assistant AI tools change Home Assistant without asking you first. They can control every entity, not only the entities that you expose to voice assistants. If the AI misunderstands a request, it can turn off devices, run scripts, or change or delete settings that you didn't intend to change. When it deletes an area, a floor, or a label, or changes an entity ID, your automations and scripts aren't updated. Automations and scripts that use them can stop working.
@@ -57,7 +57,7 @@ To avoid this:
 - Use a separate assistant to configure Home Assistant. For everyday voice control, keep an assistant whose conversation agent only uses **Device control**. For the steps, refer to [Setting up a separate assistant for the Home Assistant AI tools](/integrations/llm/#setting-up-a-separate-assistant-for-the-home-assistant-ai-tools).
 - To try it without changing anything, use an AI app with **Read-only** turned on. A conversation agent always gets the entire set of AI tools, so you can't limit it to reading.
 - After each change, check the result in Home Assistant.
-{% endimportant %}
+{% endcaution %}
 
 ## Difference between using Assist with AI and an AI app
 
