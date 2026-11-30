@@ -33,10 +33,12 @@ The process for adding a voice involves two steps:
 2. Voice configuration:
    - Based on your filter selection, you will then be presented with the following options on the next screen:
      - **Voice**: Select a voice from the dropdown list of available voices. You can also enter a custom voice ID from the Fish Audio website.
-     - **AI voice model**: Choose a default backend model. `s2.1-pro` is the default and recommended model, `s2.1-pro-free` is the same model at no cost for development and testing, and `drama-3` lets you direct the delivery in plain language. All of them support [emotional markers](#using-with-large-language-models-llms).
+     - **AI voice model**: Choose a default backend model. `s2.1-pro` is the default and recommended model, `s2.1-pro-free` is the same model at no cost for development and testing, under fair-use limits and without latency guarantees, and `drama-3` lets you direct the delivery in plain language and costs more. All of them support [emotional markers](#using-with-large-language-models-llms).
      - **Latency mode**: Choose between `normal` (better quality) and `balanced` (lower latency).
      - **Speech speed**: Set how fast the voice speaks, from `0.5` (slower) to `2.0` (faster). The default is `1.0`. This setting is stored per voice, so it also applies when you use that voice in Assist pipelines.
      - **Name**: Set the name for the TTS entity that will be created.
+
+Voices you set up earlier with `s1`, `speech-1.5`, or `speech-1.6` keep working. These models are no longer offered: when you reconfigure such a voice, `s2.1-pro` is preselected. Fish Audio retires `s1` on December 31, 2026 and then serves it with `s2.1-pro`, which uses emotion markers in square brackets, such as `[excited]`, instead of the parentheses used by `s1`.
 
 Each voice you add creates a new TTS entity.
 
@@ -102,11 +104,11 @@ For example, you could combine your main request with a set of instructions for 
 **Instructions for the LLM:**
 
 ```text
-Apply emotion control by inserting markers before text.
+Apply emotion control by inserting markers in square brackets before text.
 
-- Use emotion markers: (angry), (sad), (excited), (surprised), (sarcastic), (joyful), (empathetic)
-- Use tone markers: (in a hurry tone), (shouting), (screaming), (whispering), (soft tone)
-- Use special markers: (laughing), (chuckling), (sobbing), (sighing), (panting), (crowd laughing)
+- Use emotion markers: [angry], [sad], [excited], [surprised], [sarcastic], [joyful], [empathetic]
+- Use tone markers: [in a hurry tone], [shouting], [screaming], [whispering], [soft tone]
+- Use special markers: [laughing], [chuckling], [sobbing], [sighing], [panting], [crowd laughing]
 - Optionally add onomatopoeia with markers, for example: "Ha,ha,ha" for laughter.
 - Place markers immediately before the dialogue they modify.
 - Default to neutral if no marker is specified.
@@ -114,7 +116,7 @@ Apply emotion control by inserting markers before text.
 
 The LLM might then generate a response like this:
 
-`(soft tone) Movie mode has been activated. The lights are dimmed, and the blinds are closed. (empathetic) Enjoy the show.`
+`[soft tone] Movie mode has been activated. The lights are dimmed, and the blinds are closed. [empathetic] Enjoy the show.`
 
 ## Troubleshooting
 
