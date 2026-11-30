@@ -795,7 +795,7 @@ type:
   type: string
 energy_type:
   required: false
-  description: "Which individual devices the card shows: `electricity` or `gas`. Gas devices are shown in the unit of your gas sources, and their untracked consumption is what the gas sources used beyond the devices."
+  description: "Which individual devices the card shows: `electricity` or `gas`. Gas devices are shown in the unit of your gas sources. Untracked consumption is then what your gas sources used that none of the devices account for."
   type: string
   default: electricity
 collection_key:
