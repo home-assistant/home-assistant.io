@@ -793,6 +793,11 @@ type:
   required: true
   description: "`energy-devices-detail-graph`"
   type: string
+energy_type:
+  required: false
+  description: "Which individual devices the card shows: `electricity` or `gas`. Gas devices are shown in the unit of your gas sources, and their untracked consumption is what the gas sources used beyond the devices."
+  type: string
+  default: electricity
 collection_key:
   required: false
   description: "Collection key to use for the card. This links the card to a specific energy dashboard collection. If not provided, defaults to the current dashboard page URL."
@@ -823,6 +828,13 @@ The following example limits the number of shown devices to 5:
 ```yaml
 type: energy-devices-detail-graph
 max_devices: 5
+```
+
+The following example shows your individual gas devices:
+
+```yaml
+type: energy-devices-detail-graph
+energy_type: gas
 ```
 
 ## Sankey energy graph
