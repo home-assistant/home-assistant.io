@@ -11,11 +11,15 @@
   "categories": [
     "lighting.bulbs_lamps"
   ],
+  "connectivity": [
+    "network"
+  ],
   "platforms": [
     "binary_sensor",
     "button",
     "diagnostics",
     "light",
+    "number",
     "select",
     "sensor"
   ],
