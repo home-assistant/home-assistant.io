@@ -168,7 +168,7 @@ Polling much more often than every 3 minutes can cause the vendor to rate-limit 
 
 ## Troubleshooting
 
-{% details "Home Assistant asks you to reauthenticate" %}
+### Home Assistant asks you to reauthenticate
 
 #### Description
 
@@ -180,9 +180,7 @@ Total Connect Comfort refused the password of your account. This usually happens
 2. Find the request to reauthenticate **Honeywell Total Connect Comfort (Europe)**, and open it.
 3. Enter the current password of your account, and then select **Submit**.
 
-{% enddetails %}
-
-{% details "The account has no location with a heating system" %}
+### The account has no location with a heating system
 
 #### Description
 
@@ -193,8 +191,6 @@ The account signed in, but none of its locations has a heating system that the i
 1. Sign in to the [Total Connect Comfort website](https://international.mytotalconnectcomfort.com/).
 2. Check that your heating system is listed under a location of that account.
    - If the system was shared with you, ask the account owner to check that it is still shared.
-
-{% enddetails %}
 
 ## Removing the integration
 
