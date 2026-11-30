@@ -1,19 +1,7 @@
 ---
-title: Sunricher DALI
 description: Instructions on how to integrate Sunricher DALI with Home Assistant.
-ha_category:
-  - Light
 ha_release: 2025.11
-ha_iot_class: Local Push
-ha_config_flow: true
-ha_codeowners:
-  - '@niracler'
 ha_domain: sunricher_dali
-ha_platforms:
-  - light
-  - scene
-ha_integration_type: integration
-ha_quality_scale: bronze
 related:
   - url: https://www.sunricher.com/din-rail-ethernet-dali-gateway-sr-gw-eda.html
     title: SR-GW-EDA DALI Gateway
@@ -54,6 +42,35 @@ Each DALI lighting device connected to the gateway is represented as a light ent
 ### Scenes
 
 DALI scenes configured on the gateway are automatically imported into Home Assistant as scene entities. Each scene can be activated to apply pre-configured lighting settings to the associated DALI devices. Scenes must be created and edited on the Sunricher DALI gateway; creating or editing scenes from Home Assistant is not supported.
+
+### Sensors
+
+DALI sensor devices connected to the gateway are represented as sensor entities:
+
+- **Illuminance sensor**: Reports ambient light level in lux
+
+Each DALI light device also provides:
+
+- **Energy sensor**: Tracks cumulative energy consumption in Wh. This sensor is compatible with the Energy Dashboard and updates when the device reports energy data.
+
+### Binary sensors
+
+DALI motion sensor devices create two binary sensor entities:
+
+- **Motion**: Instantaneous motion detection. Turns on when movement is detected and off when movement stops.
+- **Occupancy**: Persistent presence detection. Turns on when any activity is detected (motion, occupancy, or presence) and remains on until the area becomes vacant.
+
+| Device event | Motion sensor | Occupancy sensor |
+| ------------ | ------------- | ---------------- |
+| MOTION       | On            | On               |
+| NO_MOTION    | Off           | No change        |
+| OCCUPANCY    | No change     | On               |
+| PRESENCE     | No change     | On               |
+| VACANT       | No change     | Off              |
+
+### Buttons
+
+Each DALI lighting device has an **Identify** button. Pressing this button triggers the physical device to blink briefly, helping you locate a specific fixture in an installation with many lights. This is useful during initial setup or troubleshooting.
 
 ## Data updates
 

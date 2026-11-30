@@ -1,25 +1,10 @@
 ---
-title: TP-Link Omada
 description: Instructions on integrating TP-Link Omada SDN networking devices to Home Assistant.
-ha_category:
-  - Hub
-  - Update
 ha_release: 2023.3
-ha_iot_class: Local Polling
-ha_config_flow: true
-ha_codeowners:
-  - '@MarkGodwin'
 ha_domain: tplink_omada
-ha_platforms:
-  - binary_sensor
-  - device_tracker
-  - sensor
-  - switch
-  - update
-ha_integration_type: hub
 ---
 
-The TP-Link Omada SDN Controller integration allows you to control your [TP-Link Omada SDN Devices](https://www.tp-link.com/omada-sdn/) such as network switches, access points, and internet gateways.
+The **TP-Link Omada** {% term integration %} allows you to control your [TP-Link Omada SDN Devices](https://www.tp-link.com/omada-sdn/) such as network switches, access points, and internet gateways.
 
 The integration provides basic configuration and status of Omada devices controlled by the controller. All supported devices connected to the controller will be added to Home Assistant.
 
@@ -40,6 +25,7 @@ A local account must be used for login. Do not turn on two-factor authentication
 TP-Link Omada Controller:
 
 - OC200
+- OC220
 - OC300
 - Software Controller
 
@@ -49,7 +35,7 @@ Controller versions 5.1.0 and later are supported.
 
 {% configuration_basic %}
 Host:
-    description: "Enter the URL of the Omada management interface. You can get this from your Omada web management interface."
+    description: "Enter the URL of the Omada management interface, for example `https://192.168.1.10` or `https://omada.example.com`. If your controller uses a custom port, add it after the address, for example `https://192.168.1.10:8043`. Use the address only, without a page path such as `/login`. If you leave out `http://` or `https://`, Home Assistant uses `https://`. You can get this from your Omada web management interface."
 Verify SSL Certificates:
     description: "Un-check this box if you are using an HTTPS URL and you have not installed a matching device certificate for the Omada controller."
 Username:
@@ -89,21 +75,11 @@ The integration can track Wi-Fi devices connected to access points managed by th
 
 ### Data updates
 
-The TP-Link Omada integration fetches data from the Omada Controller every 5 minutes by default. If you want to increase the polling frequency of client updates, follow [these instructions](https://www.home-assistant.io/common-tasks/general/#defining-a-custom-polling-interval). You only need to request a refresh from one of the tracked devices, all of the tracked devices will be refreshed at the same time.
+The TP-Link Omada integration fetches data from the Omada Controller every 5 minutes by default. If you want to increase the polling frequency of client updates, follow [these instructions](/common-tasks/general/#defining-a-custom-polling-interval). You only need to request a refresh from one of the tracked devices, all of the tracked devices will be refreshed at the same time.
 
 Note: The TP-Link Omada controller takes a few minutes to detect when a client disconnects from the Wi-Fi network, even with more regular polling updates.
 
-## Actions
-
-The integration provides the following actions.
-
-### Action: Reconnect client
-
-The `tplink_omada.reconnect_client` action is used to force a Wi-Fi client to reconnect to the network. This is useful if you have a troublesome client network connection that needs to be reset.
-
-- **Data attribute**: `mac`
-  - **Description**: The MAC address of the Wi-Fi client to reconnect
-  - **Optional**: No
+{% include integrations/actions.md %}
 
 ## Removing the integration
 

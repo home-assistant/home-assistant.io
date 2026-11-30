@@ -1,32 +1,10 @@
 ---
-title: Starlink
 description: Instructions on how to integrate Starlink into Home Assistant.
-ha_category:
-  - Binary sensor
-  - Button
-  - Device tracker
-  - Network
-  - Sensor
-  - Switch
-  - Time
 ha_release: 2023.2
-ha_iot_class: Local Polling
-ha_config_flow: true
-ha_codeowners:
-  - '@boswelja'
 ha_domain: starlink
-ha_platforms:
-  - binary_sensor
-  - button
-  - device_tracker
-  - diagnostics
-  - sensor
-  - switch
-  - time
-ha_integration_type: integration
 ---
 
-The Starlink integration allows you to integrate your [Starlink](https://www.starlink.com/) into Home Assistant.
+The **Starlink** {% term integration %} allows you to integrate your [Starlink](https://www.starlink.com/) into Home Assistant.
 
 **Important:** If your Starlink is in bypass mode, you will need to open a route to it so that the local API can be accessed. Otherwise this integration will not work.
 
@@ -71,6 +49,7 @@ The Starlink integration allows you to integrate your [Starlink](https://www.sta
 
 - Stowed - Controls whether Dishy is stowed
 - Sleep schedule - Controls whether Starlink will enter a power-saving sleep mode at a predefined schedule
+- Use Starlink positioning exclusively - Controls whether Dishy determines its position using Starlink satellites only, without GPS. This matches the **Use Starlink positioning exclusively** setting in the Starlink app and can help in areas where GPS is jammed or spoofed. Dishy turns this setting off when it restarts. To keep it on, create an automation that turns the switch back on when the **Last restart** sensor changes.
 
 ### Device trackers
 

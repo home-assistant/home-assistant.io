@@ -1,20 +1,8 @@
 ---
-title: Airpatrol
 description: Instructions on how to integrate Airpatrol air conditioning controllers into Home Assistant.
-ha_category:
-  - Climate
 ha_release: 2026.1
-ha_iot_class: Cloud Polling
-ha_config_flow: true
-ha_codeowners:
-  - '@antondalgren'
 ha_domain: airpatrol
-ha_platforms:
-  - climate
-ha_integration_type: integration
-ha_quality_scale: bronze
 ---
-
 
 The **Airpatrol** {% term integration %} allows you to control air conditioning units through [Airpatrol](https://www.airpatrol.com/) devices in Home Assistant.
 
@@ -23,7 +11,7 @@ The **Airpatrol** {% term integration %} allows you to control air conditioning 
 
 
 {% important %}
-Your Airpatrol WiFi unit must be configured via the native Airpatrol application prior to being useable with this integration. This includes setting up the Wi-Fi connection and any initial device configuration.
+Your Airpatrol WiFi unit must be configured via the native Airpatrol application before being usable with this integration. This includes setting up the Wi-Fi connection and any initial device configuration.
 {% endimportant %}
 
 
@@ -58,6 +46,10 @@ The integration will create the following sensors for each air conditioning syst
 - **Temperature**: Shows the current temperature (°C) in the room.
 - **Humidity**: Shows the current humidity in the room.
 
+
+## Data updates
+
+The integration {% term polling polls %} the Airpatrol cloud every minute.
 
 ## Known limitations
 

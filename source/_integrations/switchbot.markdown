@@ -1,48 +1,12 @@
 ---
-title: SwitchBot Bluetooth
 description: Instructions on how to set up SwitchBot Devices.
-ha_category:
-  - Binary sensor
-  - Climate
-  - Cover
-  - Fan
-  - Humidifier
-  - Light
-  - Lock
-  - Sensor
-  - Switch
-  - Vacuum
 ha_release: 0.78
-ha_iot_class: Local Push
-ha_codeowners:
-  - '@danielhiversen'
-  - '@RenierM26'
-  - '@murtas'
-  - '@Eloston'
-  - '@dsypniewski'
-  - '@zerzhang'
 ha_domain: switchbot
 works_with:
   - bluetooth
-ha_bluetooth: true
-ha_platforms:
-  - binary_sensor
-  - climate
-  - cover
-  - diagnostics
-  - fan
-  - humidifier
-  - light
-  - lock
-  - sensor
-  - switch
-  - vacuum
-ha_config_flow: true
-ha_integration_type: integration
-ha_quality_scale: gold
 ---
 
-The SwitchBot integration allows you to control SwitchBot [devices](https://www.switch-bot.com/) such as sensors, locks, shades, lights, plugs, robot vacuums, hubs and etc.
+The **SwitchBot Bluetooth** {% term integration %} allows you to control SwitchBot [devices](https://www.switch-bot.com/) such as sensors, locks, shades, lights, plugs, robot vacuums, and hubs.
 
 ## How you can use this integration
 
@@ -50,7 +14,7 @@ The SwitchBot integration lets you do many things, such as switching devices on 
 
 ## Prerequisites
 
-In order to use this integration, it is required to have working [Bluetooth](/integrations/bluetooth) set up on the device running Home Assistant. A [SwitchBot Hub](https://switch-bot.com/pages/switchbot-hub-mini) is not required for this integration.
+To use this integration, it is required to have working [Bluetooth](/integrations/bluetooth) set up on the device running Home Assistant. A [SwitchBot Hub](https://switch-bot.com/pages/switchbot-hub-mini) is not required for this integration.
 
 If you have multiple devices of the same type, you need to get the BTLE MAC address of your device to tell your devices apart. You can find the address for your device using the following steps:
 
@@ -59,7 +23,7 @@ If you have multiple devices of the same type, you need to get the BTLE MAC addr
 3. Click on "Device Info".
 4. Write down the BTLE MAC address of your device.
 
-Please note, device names configured in the SwitchBot app are not transferred into Home Assistant.
+Device names configured in the SwitchBot app are not transferred into Home Assistant.
 
 Some SwitchBot devices need to be configured within the app before being controlled by Home Assistant, such as calibrating the cover open/close limits or pairing two covers to move together.
 
@@ -101,7 +65,7 @@ Password:
 {% endconfiguration_basic %}
 
 {% important %}
-This integration doesn't support SSO accounts (Login with Google, etc.) only username and password accounts.
+This integration doesn't support SSO accounts (such as Login with Google) only username and password accounts.
 {% endimportant %}
 
 #### Enter the lock encryption key manually
@@ -119,7 +83,15 @@ For instructions on how to obtain the encryption key, see README in [PySwitchbot
 
 {% include integrations/config_flow.md %}
 
-## Supported devices
+## Works with Home Assistant certified devices
+
+SwitchBot is committed to making sure their products are up-to-date and ready to use in Home Assistant. The following devices are certified for Bluetooth. To see the list of SwitchBot Matter-certified devices, visit the [SwitchBot Matter](/integrations/switchbot_matter/) page.
+
+{% include integrations/device_list.html brand="SwitchBot" protocol="Bluetooth" %}
+
+## Other supported devices
+
+In addition to the certified devices, the following devices are also supported:
 
 ### Plugs and switches
 
@@ -134,9 +106,7 @@ For instructions on how to obtain the encryption key, see README in [PySwitchbot
 ### Cover
 
 - [Curtain (WoCurtain)](https://switch-bot.com/pages/switchbot-curtain) (version 1 & 2)
-- [Curtain 3 (WoCtn3)](https://switch-bot.com/pages/switchbot-curtain-3)
 - [Blind Tilt (WoBlindTilt)](https://switch-bot.com/pages/switchbot-blind-tilt)
-- [Roller Shade](https://www.switch-bot.com/products/switchbot-roller-shade)
 - [Garage Door Opener](https://www.switch-bot.com/products/switchbot-garage-door-opener)
 
 ### Lights
@@ -148,13 +118,19 @@ For instructions on how to obtain the encryption key, see README in [PySwitchbot
 - [Floor Lamp](https://www.switch-bot.com/products/switchbot-floor-lamp)
 - [RGBICWW Strip Light](https://www.switch-bot.com/products/switchbot-rgbicww-strip-light)
 - [RGBICWW Floor Lamp](https://www.switch-bot.com/products/switchbot-rgbicww-floor-lamp)
+- RGBIC Neon Rope Light
+- RGBIC Neon Wire Rope Light
+- RGBICWW Light Bars
+- [Permanent Outdoor Light](https://www.switch-bot.com/products/switchbot-permanent-outdoor-light)
+- [Candle Warmer Lamp](https://www.switch-bot.com/products/switchbot-candle-warmer-lamp)
 
 ### Locks
 
 - [Lock (WoLock)](https://switch-bot.com/pages/switchbot-lock)
-- [Lock Pro (WoLockPro)](https://www.switch-bot.com/pages/switchbot-lock-pro)
-- [Lock Ultra (WoLockUltra)](https://www.switch-bot.com/products/switchbot-lock-ultra)
 - [Lock Lite (WoLockLite)](https://www.switchbot.jp/products/switchbot-lock-lite)
+- Lock Vision
+- Lock Vision Pro
+- Lock Pro Wifi
 
 ### Humidifiers
 
@@ -163,17 +139,12 @@ For instructions on how to obtain the encryption key, see README in [PySwitchbot
 
 ### Sensors
 
-- [Meter](https://switch-bot.com/pages/switchbot-meter)
 - [Meter Plus (WoSensorTH)](https://switch-bot.com/pages/switchbot-meter-plus)
-- [Indoor/Outdoor Meter (WoIOSensorTH)](https://switch-bot.com/pages/switchbot-indoor-outdoor-thermo-hygrometer) 
-- [Meter Pro](https://www.switch-bot.com/products/switchbot-meter-pro)
-- [Meter Pro CO2 Monitor](https://www.switch-bot.com/products/switchbot-meter-pro-co2-monitor)
-- [Contact Sensor (WoContact)](https://switch-bot.com/pages/switchbot-contact-sensor)
 - [Motion Sensor (WoPresence)](https://switch-bot.com/pages/switchbot-motion-sensor)
-- [Water Leak Detector](https://www.switch-bot.com/products/switchbot-water-leak-detector)
 - [Remote (WoRemote)](https://www.switch-bot.com/products/switchbot-remote) (currently only supports battery level monitoring)
 - [Climate Panel](https://www.switch-bot.com/products/switchbot-home-climate-panel) (currently only supports retrieving sensor data, does not yet support device control)
 - [Presence Sensor](https://www.switch-bot.com/products/switchbot-presence-sensor)
+- [Weather Station](https://www.switch-bot.com/products/switchbot-outdoor-weather-station) (currently only supports retrieving sensor data)
 
 ### Hubs
 
@@ -184,6 +155,8 @@ For instructions on how to obtain the encryption key, see README in [PySwitchbot
 ### Fans
 
 - [Circulator Fan](https://www.switch-bot.com/products/switchbot-battery-circulator-fan)
+- [Circulator Fan Pro](https://www.switch-bot.com/products/switchbot-battery-circulator-fan-2-pro)
+- Standing Fan (FAN2)
 
 ### Vacuums
 - [K10+](https://www.switch-bot.com/products/switchbot-mini-robot-vacuum-k10)
@@ -194,35 +167,18 @@ For instructions on how to obtain the encryption key, see README in [PySwitchbot
 - [S10](https://www.switch-bot.com/products/switchbot-floor-cleaning-robot-s10)
 - [S20](https://www.switch-bot.com/products/switchbot-floor-cleaning-robot-s20)
 
-### Air purifiers
-
-- [Air Purifier](https://www.switch-bot.com/products/switchbot-air-purifier)
-- [Air Purifier Table](https://www.switch-bot.com/products/switchbot-air-purifier-table)
-
 ### Climates
 
 - [Smart Radiator Thermostat](https://www.switch-bot.com/products/switchbot-smart-radiator-thermostat)
 
-## Works with Home Assistant
+### Buttons
 
-SwitchBot is committed to making sure their products are up-to-date and ready to use in Home Assistant.
-Devices are certified for both Bluetooth and Matter.
+- [Art Frame](https://www.switch-bot.com/products/switchbot-ai-art-frame)
 
-The following devices are certified for Bluetooth:
-- [SwitchBot Lock Ultra](https://www.switch-bot.com/products/switchbot-lock-ultra)
-- [SwitchBot Air Purifier](https://www.switch-bot.com/products/switchbot-air-purifier)
-- [SwitchBot Air Purifier Table](https://www.switch-bot.com/products/switchbot-air-purifier-table)
-- [SwitchBot Leak Detector](https://www.switch-bot.com/products/switchbot-water-leak-detector)
-- [SwitchBot Meter](https://www.switch-bot.com/products/switchbot-meter)
-- [SwitchBot Meter Pro](https://www.switch-bot.com/products/switchbot-meter-pro)
-- [SwitchBot Meter Pro CO2](https://www.switch-bot.com/products/switchbot-meter-pro-co2-monitor)
-- [SwitchBot Indoor/Outdoor Thermo-Hygrometer](https://www.switch-bot.com/products/switchbot-indoor-outdoor-thermo-hygrometer)
-- [SwitchBot Curtain 3](https://www.switch-bot.com/products/switchbot-curtain-3)
-- [SwitchBot Contact Sensor](https://www.switch-bot.com/products/contact-sensor)
-- [SwitchBot Roller Shade](https://www.switch-bot.com/products/switchbot-roller-shade)
-- [SwitchBot Lock Pro](https://www.switch-bot.com/products/switchbot-lock-pro)
+### Keypad Visions
 
-To see the list of SwitchBot Matter-certified devices, visit the [SwitchBot Matter](/integrations/switchbot_matter/) page.
+- [Keypad Vision](https://www.switch-bot.com/products/switchbot-keypad-vision)
+- [Keypad Vision Pro](https://www.switch-bot.com/products/switchbot-keypad-vision-pro)
 
 ## Supported functionality
 
@@ -240,7 +196,7 @@ Switch entities are added for Bot, Plug Mini, and Relay Switch.
 
 #### Bot
 
-Password protection: You can set a device password in the SwitchBot app to prevent people nearby take control of your device. When a password is set, you need to enter the correct password in order to add it to the integrations.
+Password protection: You can set a device password in the SwitchBot app to prevent people nearby take control of your device. When a password is set, you need to enter the correct password to add it to the integrations.
 
 Features:
 
@@ -327,6 +283,14 @@ Features:
 - get light level
 - get battery level
 - get calibration state
+- set curtain movement speed
+
+Curtain movement speed is configured from the device options. Curtain movement speed is primarily designed for Curtain 3 models. Older Curtain models may ignore the setting.
+
+1. To set **Curtain movement speed**, go to {% my integrations title="**Settings** > **Devices & services**" %}.
+2. Find the SwitchBot integration and select the curtain device you want to configure.
+3. Select **Configure** for that device.
+4. In the **Options** dialog, set **Curtain movement speed** to a number between 0-255. The default is 255.
 
 #### Blind Tilt
 
@@ -352,8 +316,6 @@ The close button will close the blinds to the closest closed position (either 0%
 ##### Simple cover template entity
 
 Some integrations may expose your SwitchBot Blind Tilt to other actions which expect that 100% is open and 0% is fully closed. Using a [Cover Template](/integrations/template/#cover), a proxy entity can be created which will be open at 100% and closed at 0%. This template entity is limited to closing in one direction.
-
-{% raw %}
 
 ```yaml
 # Example configuration.yaml entry
@@ -385,8 +347,6 @@ cover:
             entity_id: cover.example_blinds
 ```
 
-{% endraw %}
-
 #### Roller Shade
 The Roller Shade is exposed as a cover entity with control of the position only:
 
@@ -401,6 +361,24 @@ Features:
 - set position
 - get position
 - get battery level
+- select motor speed
+
+The Roller Shade supports two motor speeds, which can be selected each time the shade is opened, closed, or moved to a position:
+
+| Speed         | Description                                          |
+| ------------- | ---------------------------------------------------- |
+| `performance` | Moves the shade at full speed. This is the default.  |
+| `quiet`       | Reduces motor noise, at the cost of slower movement. |
+
+To use a speed other than the default, set the **Speed** option on the [Open cover](/actions/cover.open_cover/), [Close cover](/actions/cover.close_cover/), or [Set cover position](/actions/cover.set_cover_position/) action:
+
+```yaml
+action: cover.close_cover
+target:
+  entity_id: cover.roller_shade
+data:
+  speed: quiet
+```
 
 #### Garage Door Opener
 
@@ -410,7 +388,7 @@ Features:
 
 ### Sensors
 
-Sensor entiteis are added for thermometer and hygrometer devices, motion sensor, contact sensor, leak sensor, presence sensor, remote button and climate panel.
+Sensor entities are added for thermometer and hygrometer devices, motion sensor, contact sensor, leak sensor, presence sensor, remote button, and climate panel.
 
 #### Meter
 
@@ -452,6 +430,36 @@ Features:
 - get humidity
 - get carbon dioxide
 - get battery level
+- set display time format (12h/24h)
+- set display time offset
+- sync the device date and time with Home Assistant
+
+{% details "Setting display time offset" %} 
+
+**Display time offset** entity shifts the time shown on the device display without altering the device's internal timekeeping. The offset can be negative and it is applied independently: for example, pressing the **Sync date and time** button will update the internal clock to match Home Assistant but will not change or reset your custom offset. This allows you to maintain a specific time offset while still using automations to prevent hardware time drift.
+
+{% enddetails %}
+
+{% details "Syncing the device date and time with Home Assistant automatically" %} 
+
+The integration adds a **Sync date and time** button to the device's details page. You can set up your own automation that triggers that button regularly. That helps to mitigate the time drift on the device. Here's a simple example for `configuration.yaml`:
+
+```yaml
+automation:
+  - alias: "Daily SwitchBot CO2 Time Sync"
+    description: "Sync date and time sync for the Meter Pro CO2 every night."
+    trigger:
+    triggers:
+      - trigger: time
+        # Ensures the time is in sync after a DST (summer/winter) time change.
+        at: "03:00:00"
+    actions:
+      - action: button.press
+        target:
+          # Replace with your actual entity ID
+          entity_id: button.<your_device_name>_sync_date_and_time
+```
+{% enddetails %}
 
 #### Contact Sensor
 
@@ -503,6 +511,21 @@ Features:
 - get battery
 - motion detection state
 - light detection state
+- on button press event
+- off button press event
+
+#### Keypad Vision (Pro)
+
+This is an encrypted device. For testing, you can execute the actions that this device supports individually within the development tools.
+
+Note: Users need to bind the device to the lock before the doorbell event can be triggered.
+
+Features:
+- get battery
+- get tamper alarm
+- get doorbell event
+
+This device supports the [Add password](/actions/switchbot.add_password/) action.
 
 ### Lights
 
@@ -582,6 +605,50 @@ Features:
 - change color
 - set effect
 
+#### RGBIC Neon Rope Light and RGBIC Neon Wire Rope Light
+
+These are encrypted devices. To set them up, follow [Adding encrypted SwitchBot devices](#adding-encrypted-switchbot-devices).
+
+Features:
+
+- Turn on or off
+- Change brightness
+- Change color
+- Set effect
+
+#### RGBICWW Light Bars
+
+This is an encrypted device.
+
+Features:
+
+- turn on or off
+- change brightness
+- change color temperature
+- change color
+- set effect
+
+#### Permanent Outdoor Light
+
+This is an encrypted device.
+
+Features:
+
+- turn on or off
+- change brightness
+- change color temperature
+- change color
+- set effect
+
+#### Candle Warmer Lamp
+
+This is an encrypted device.
+
+Features:
+
+- turn on or off
+- change brightness
+
 ### Locks
 
 Note: The integration currently only uses the primary lock state; in dual lock mode, not all things might work properly.
@@ -604,7 +671,7 @@ Options:
 2. Under **Integration entries**, find the lock and select **Configure**.
 3. In the **Options** dialog, configure the nightlatch operation mode.
 
-#### Lock Pro
+#### Lock Pro (Wifi)
 
 This is an encrypted device.
 
@@ -626,7 +693,7 @@ Options:
 
 #### Lock Ultra
 
-This is an encrypted device.
+This is an encrypted device. Half-lock is supported only on European Union (EU) models. To use it, you need to enable nightlatch operation mode. See the Options section below.
 
 Features:
 
@@ -635,6 +702,7 @@ Features:
 - auto-lock paused state
 - calibration state
 - get battery level
+- half-lock
 
 Options:
 
@@ -651,6 +719,40 @@ Features:
 - Lock or unlock
 - calibration state
 - get battery level
+
+#### Lock Vision
+
+This is an encrypted device.
+
+Features:
+
+- Lock or unlock
+- calibration state
+- get battery level
+
+Options:
+
+1. To enable nightlatch operation mode, go to {% my integrations title="**Settings** > **Devices & services**" %}.
+2. Under **Integration entries**, find the lock and select **Configure**.
+3. In the **Options** dialog, configure the nightlatch operation mode.
+
+#### Lock Vision Pro
+
+This is an encrypted device.
+
+Features:
+
+- Lock or unlock
+- open or closed state
+- auto-lock paused state
+- calibration state
+- get battery level
+
+Options:
+
+1. To enable nightlatch operation mode, go to {% my integrations title="**Settings** > **Devices & services**" %}.
+2. Under **Integration entries**, find the lock and select **Configure**.
+3. In the **Options** dialog, configure the nightlatch operation mode.
 
 ### Hubs
 
@@ -682,7 +784,7 @@ Features:
 
 ### Fans
 
-Fan entities are added for Battery Circulator Fan/Circulator Fan
+Fan entities are added for Battery Circulator Fan/Circulator Fan, Circulator Fan Pro, and Standing Fan.
 
 #### Battery Circulator Fan/Circulator Fan
 
@@ -694,19 +796,59 @@ Features:
 - oscillate left and right
 - get battery level (Battery Circulator Fan only)
 
+#### Circulator Fan Pro
+
+This is an encrypted device. To set it up, follow [Adding encrypted SwitchBot devices](#adding-encrypted-switchbot-devices).
+
+The Circulator Fan Pro combines a fan with a built-in night light. It adds the following entities:
+
+- A fan that supports turning on or off, setting the speed, setting the mode (including hurricane), and oscillating.
+- A light for the two-level (high and low) night light.
+- A switch for vertical oscillation.
+- A sensor for the battery level.
+
+#### Standing Fan
+
+Features:
+
+- Turn on or off
+- Set speed
+- Set mode (Normal, Natural, Sleep, Baby, or Custom Natural)
+- Control horizontal and vertical oscillation
+- Set horizontal and vertical oscillation angles (30°, 60°, or 90°)
+- Set the night light level (Off, Level 1, or Level 2)
+- View the battery level
+
 ### Air Purifiers
 
 Fan entities are added for Air Purifier, and Air Purifier Table.
 
+The **Filter usage** diagnostic sensor shows the number of hours the filter has been used, as reported by the device.
+
+After replacing the filter, use the **Reset filter usage** button under **Configuration** on the device page to reset the device counter. The sensor reports zero after the device confirms the reset.
+
 Air purifier currently supports three speed levels, which you can adjust by setting the mode.
+
+Note: Air purifiers are available as a US model and a JP model. When the light sensor is activated, turning the light on or off deactivates it.
+
+#### Air Purifier
 
 This is an encrypted device.
 
 Features:
 
-- turn on
-- turn off
-- set mode
+- turn on/off device
+- turn on/off LED
+- turn on/off child lock
+- turn on/off light sensor
+- set fan mode
+- set fan speed
+- set LED RGB
+- set LED brightness
+- get air quality level
+- get filter usage in hours
+- reset filter usage after replacing the filter
+- get PM2.5 value (US model only). Concentration of fine particulate matter (PM2.5) in the air, measured in µg/m³.
 
 #### Air Purifier Table
 
@@ -714,9 +856,19 @@ This is an encrypted device.
 
 Features:
 
-- turn on
-- turn off
-- set mode
+- turn on/off device
+- turn on/off LED
+- turn on/off child lock
+- turn on/off wireless charging
+- turn on/off light sensor
+- set fan mode
+- set fan speed
+- set LED RGB
+- set LED brightness
+- get air quality level
+- get filter usage in hours
+- reset filter usage after replacing the filter
+- get PM2.5 value (US model only). Concentration of fine particulate matter (PM2.5) in the air, measured in µg/m³.
 
 ### Vacuums
 
@@ -757,7 +909,7 @@ Features:
 
 climate entities are added for smart radiator thermostat
 
-This is an encryed device.
+This is an encrypted device.
 
 Features:
 
@@ -766,16 +918,31 @@ Features:
 - set mode
 - set target temperature
 
+### Buttons
+
+button entities are added for art frame.
+
+This is an encrypted device.
+
+Note: Users need to preset images in the app.
+
+Features:
+- next image
+- previous image
+- random image
+
+{% include integrations/actions.md %}
+
 ## Data updates
 
-SwitchBot devices utilize a [​​local push](/blog/2016/02/12/classifying-the-internet-of-things/#classifiers)​​ strategy to maintain real-time status updates. When devices detect state changes, they actively push updates to Home Assistant for immediate synchronization. For user-initiated actions through Home Assistant (for example, when turning a device on/off), the integration performs an additional proactive status fetch to ensure instant confirmation of the new state.
+SwitchBot devices use a [​​local push](/blog/2016/02/12/classifying-the-internet-of-things/#classifiers)​​ strategy to maintain real-time status updates. When devices detect state changes, they actively push updates to Home Assistant for immediate synchronization. For user-initiated actions through Home Assistant (for example, when turning a device on/off), the integration performs an additional proactive status fetch to ensure instant confirmation of the new state.
 The integration connects locally to the devices without going via the SwitchBot Cloud.
 
 ## Known limitations
 
 ### Slow connection times
 
-Move the device closer, or replace the Bluetooth adapter with a faster one. See [Improving connection times](/integrations/bluetooth/#improving-connection-times) for more information.
+Move the device closer, or replace the Bluetooth adapter with a faster one. See [Improving connection times](/connectivity/bluetooth/#improving-connection-times) for more information.
 
 ### Device names not synced
 

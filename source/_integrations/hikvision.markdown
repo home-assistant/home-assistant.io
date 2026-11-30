@@ -1,24 +1,13 @@
 ---
-title: Hikvision
-description: Instructions on how to set up Hikvision camera binary sensors within Home Assistant.
-ha_category:
-  - Binary sensor
+description: Instructions on how to set up Hikvision cameras and NVRs within Home Assistant.
 ha_release: 0.35
-ha_iot_class: Local Push
-ha_codeowners:
-  - '@mezz64'
 ha_domain: hikvision
-ha_platforms:
-  - binary_sensor
-ha_integration_type: integration
-ha_quality_scale: bronze
-ha_config_flow: true
 ---
 
-The Hikvision Binary Sensor is a platform that parses the event stream of a
-[Hikvision IP Camera or NVR](https://www.hikvision.com/) and presents the
-camera/nvr events to Home Assistant as binary sensors with either an "off" or
-"on" state.
+The **Hikvision** {% term integration %} connects your [Hikvision IP Camera or <abbr title="Network Video Recorder">NVR</abbr>](https://www.hikvision.com/) to Home Assistant, providing:
+
+- Binary sensors that parse the event stream and present camera/NVR events as sensors with either an "off" or "on" state, and become unavailable while the event stream is disconnected
+- Camera entities with <abbr title="Real Time Streaming Protocol">RTSP</abbr> streaming and <abbr title="Hypertext Transfer Protocol">HTTP</abbr> snapshot capabilities
 
 The platform will automatically add all sensors to Home Assistant that are
 configured within the camera/nvr interface to "Notify the surveillance center"
@@ -69,16 +58,53 @@ and has been confirmed to work with the following models:
 - ERI-K104-PR (NVR)
 - IPC-D140H(-M)
 
-This platform also was confirmed to work with the following Hikvison-based NVRS
+This platform has also been confirmed to work with the following Hikvision-based NVRs:
 
 - N46PCK (Annke H800 4K NVR)
 - N48PAW (Annke 4K NVR)
+- Luma NVRs
 
 {% include integrations/config_flow.md %}
 
-### Supported types
+## Camera
 
-Supported sensor/event types are:
+The integration creates camera entities for each video channel on your Hikvision device. These camera entities support:
+
+- RTSP streaming: Live video streaming using the RTSP protocol
+- HTTP snapshots: Still image capture via the camera's HTTP API
+
+### NVR video channel discovery
+
+When connecting to an NVR (Network Video Recorder) that manages multiple cameras, the integration automatically discovers all video channels. A separate camera entity is created for each channel, allowing you to view and manage each connected camera individually.
+
+For example, if you configure an NVR named "Home" with 4 connected cameras, the following camera entities will be created:
+
+```text
+camera.home_channel_1
+camera.home_channel_2
+camera.home_channel_3
+camera.home_channel_4
+```
+
+## Binary sensor
+
+### Event notification methods
+
+The integration detects events using the camera's event stream. For standalone cameras, events configured to "Notify the surveillance center" are automatically detected.
+
+For NVR devices, the integration supports extended event detection with additional notification methods beyond the standard "center" and "HTTP" methods. The following notification triggers are supported:
+
+- Center: Notify the surveillance center (standard method)
+- HTTP: HTTP notification
+- Record: Recording trigger
+- Email: Email notification trigger
+- Beep: Audible beep notification
+
+This extended support allows detection of events that may be configured with non-standard notification methods on your NVR, which some devices use by default.
+
+### Supported event types
+
+Supported event types are:
 
 - Motion
 - Line Crossing
@@ -101,6 +127,30 @@ Supported sensor/event types are:
 - Recording Failure
 - Exiting Region
 - Entering Region
+- Thermometry (thermal cameras, as a **Temperature alarm** heat sensor)
+
+### Availability
+
+The binary sensors follow the connection to your device's event stream. While the stream is down, for example because the device is powered off or unreachable on your network, the sensors show as unavailable instead of keeping their last state. They return to reporting "off" or "on" once the connection is restored.
+
+## Event
+
+Some Hikvision devices classify what triggered a smart event, so you can tell a person from a passing car. The integration creates an event entity for each of these kinds of events on each channel:
+
+- Motion
+- Line crossing
+- Field detection
+
+Each event entity reports one of these event types when it triggers:
+
+- `human`
+- `pet`
+- `vehicle`
+- `triggered`, when the device does not say what caused the event
+
+Whether your device classifies events, and which of these values it uses, depends on the model and the firmware. Devices that do not classify report `triggered` every time.
+
+Use these entities when you want an automation to react only to a particular kind of trigger, for example to send a notification for a person crossing a line but not for a vehicle. Use the binary sensors instead when you want to know whether an event is currently active.
 
 ## Removing the integration
 

@@ -1,31 +1,15 @@
 ---
-title: Command line
 description: Instructions on how to integrate the command line utility within Home Assistant.
-ha_category:
-  - Binary sensor
-  - Cover
-  - Notifications
-  - Sensor
-  - Utility
 ha_release: 0.12
-ha_iot_class: Local Polling
 ha_domain: command_line
-ha_platforms:
-  - binary_sensor
-  - cover
-  - notify
-  - sensor
-  - switch
-ha_integration_type: integration
-ha_codeowners:
-  - '@gjohansson-ST'
 related:
   - docs: /docs/configuration/
     title: Configuration file
-ha_quality_scale: legacy
 ---
 
 The **Command line** {% term integration %} offers functionality that issues specific commands to get data or to control a device.
+
+This is a YAML-only integration, so you set it up in your {% term "`configuration.yaml`" %} file. After you add or change its configuration, restart Home Assistant to apply the changes. Once the integration is loaded, you can use the [`command_line.reload`](/actions/command_line.reload/) action to pick up later changes to your entities without restarting.
 
 {% tip %}
 It's highly recommended to enclose the command in single quotes `'` as it ensures all characters can be used in the command and reduces the risk of unintentional escaping. To include a single quote in a command enclosed in single quotes, double it: `''`.
@@ -52,7 +36,15 @@ command_line:
           type: integer
           default: 15
         device_class:
-          description: Sets the [class of the device](/integrations/binary_sensor/), changing the device state and icon that is displayed on the frontend.
+          description: Sets the [class of the device](/integrations/binary_sensor/#device-class), changing the device state and icon that is displayed on the frontend.
+          required: false
+          type: string
+        json_attributes:
+          description: Defines a list of keys to extract values from a JSON dictionary result and then set as binary sensor attributes.
+          required: false
+          type: [string, list]
+        json_attributes_path:
+          description: A [JSONPath](https://goessner.net/articles/JsonPath/) that references the location of the `json_attributes` in the JSON content.
           required: false
           type: string
         name:
@@ -79,7 +71,7 @@ command_line:
           type: string
           default: 'OFF'
         value_template:
-          description: Defines a [template](/docs/configuration/templating/#processing-incoming-data) to extract a value from the payload.
+          description: Defines a [template](/docs/templating/where-to-use/#processing-incoming-data) to extract a value from the payload.
           required: false
           type: string
         availability:
@@ -91,7 +83,7 @@ command_line:
           description: Define time in seconds between each update.
           required: false
           type: integer
-          default: 60
+          default: 30
     cover:
       description: Cover platform.
       required: false
@@ -99,12 +91,12 @@ command_line:
       keys:
         command_close:
           description: The action to close the cover.
-          required: true
+          required: false
           default: true
           type: string
         command_open:
           description: The command to open the cover.
-          required: true
+          required: false
           default: true
           type: string
         command_state:
@@ -113,7 +105,7 @@ command_line:
           type: string
         command_stop:
           description: The action to stop the cover.
-          required: true
+          required: false
           default: true
           type: string
         command_timeout:
@@ -122,7 +114,7 @@ command_line:
           type: integer
           default: 15
         device_class:
-          description: Sets the [class of the device](/integrations/cover/), changing the device state and icon that is displayed on the frontend.
+          description: Sets the [class of the device](/integrations/cover/#device-class), changing the device state and icon that is displayed on the frontend.
           required: false
           type: string
         name:
@@ -206,11 +198,11 @@ command_line:
           required: false
           type: string
         unit_of_measurement:
-          description: Defines the unit of measurement of the sensor, if any.
+          description: Defines the unit of measurement of the sensor, if any. When a `device_class` is set, the unit must be one of the [units listed for that device class](/integrations/sensor/#list-of-available-device-classes).
           required: false
           type: string
         value_template:
-          description: "Defines a [template](/docs/configuration/templating/#processing-incoming-data) to extract a value from the payload."
+          description: "Defines a [template](/docs/templating/where-to-use/#processing-incoming-data) to extract a value from the payload."
           required: false
           type: string
         availability:
@@ -219,12 +211,12 @@ command_line:
           type: template
           default: true
         device_class:
-          description: Sets the class of the device, changing the device state and icon that is displayed on the UI (see below). It does not set the `unit_of_measurement`.
+          description: Sets the [class of the device](/integrations/sensor/#device-class), changing the device state and icon that is displayed on the UI. It does not set the `unit_of_measurement`.
           required: false
           type: device_class
           default: None
         state_class:
-          description: "The [state_class](https://developers.home-assistant.io/docs/core/entity/sensor#available-state-classes) of the sensor."
+          description: "The [state_class](/integrations/sensor/#state-class) of the sensor."
           required: false
           type: string
           default: None
@@ -232,27 +224,21 @@ command_line:
           description: Define time in seconds between each update.
           required: false
           type: integer
-          default: 60
-        device_class:
-          description: Sets the class of the device, changing the device state and icon that is displayed on the UI (see below). It does not set the `unit_of_measurement`.
-          required: false
-          type: device_class
-        state_class:
-          description: "The [state_class](https://developers.home-assistant.io/docs/core/entity/sensor#available-state-classes) of the sensor. This will display the value based on the **Number Format** defined in the user profile."
-          required: false
-          type: string
+          default: 30
     switch:
       description: Switch platform.
       required: false
       type: map
       keys:
         command_on:
-          description: The action to take for on.
-          required: true
+          description: The shell command to run when you turn the switch on. If you leave it out, turning the switch on does nothing.
+          required: false
+          default: true
           type: string
         command_off:
-          description: The action to take for off.
-          required: true
+          description: The shell command to run when you turn the switch off. If you leave it out, turning the switch off does nothing.
+          required: false
+          default: true
           type: string
         command_state:
           description: "If given, this command will be run. Returning a result code `0` will indicate that the switch is on."
@@ -301,7 +287,6 @@ As **Command line** {% term integration %} is a yaml only integration, turning o
 
 Entering this example in your configuration sets the default logging to info, and for `command_line` to debug. Once done, restart Home Assistant to enable.
 
-{% raw %}
 ```yaml
 # Set logging
 logger:
@@ -309,11 +294,10 @@ logger:
   logs:
     homeassistant.components.command_line: debug
 ```
-{% endraw%}
 
 {% note %}
 
-While `command` is accepting a template for `sensor` and `binary_sensor`, it's only the arguments that can be a template. This means the command name itself cannot be generated by a template, but it must be literally provided.
+While `command` accepts a template, only the arguments can be generated by a template. When using templates, the command runs in a more secure environment that doesn't allow any shell helpers, such as automatically expanding the home directory character (`~`), using pipe symbols (`|`) to run multiple commands, or operators redirecting output (such as `>` and `>>`). Only content after the first space can be generated by a template. This means the command name itself cannot be generated by a template, but it must be literally provided.
 
 {% endnote %}
 
@@ -323,7 +307,6 @@ While `command` is accepting a template for `sensor` and `binary_sensor`, it's o
 
 To use your Command binary sensor in your installation, add the following to your {% term "`configuration.yaml`" %} file:
 
-{% raw %}
 ```yaml
 # Example configuration.yaml entry
 command_line:
@@ -336,7 +319,6 @@ command_line:
       payload_on: "1"
       payload_off: "0"
 ```
-{% endraw%}
 
 ## Cover
 
@@ -344,7 +326,6 @@ A `command_line`cover platform that issues specific commands when it is moved up
 
 To enable a command line cover in your installation, add the following to your {% term "`configuration.yaml`" %} file:
 
-{% raw %}
 ```yaml
 # Example configuration.yaml entry
 command_line:
@@ -354,7 +335,6 @@ command_line:
       command_stop: move_command stop garage
       name: Garage
 ```
-{% endraw%}
 
 ## Notify
 
@@ -362,14 +342,12 @@ The `command_line` platform allows you to use external tools for notifications f
 
 To enable those notifications in your installation, add the following to your {% term "`configuration.yaml`" %} file:
 
-{% raw %}
 ```yaml
 # Example configuration.yaml entry
 command_line:
   - notify:
       command: "espeak -vmb/mb-us1"
 ```
-{% endraw%}
 
 To use notifications, please see the [getting started with automation page](/getting-started/automation/).
 
@@ -377,7 +355,6 @@ To use notifications, please see the [getting started with automation page](/get
 
 To enable it, add the following lines to your {% term "`configuration.yaml`" %}:
 
-{% raw %}
 ```yaml
 # Example configuration.yaml entry
 command_line:
@@ -386,7 +363,6 @@ command_line:
   - sensor:
       command: SENSOR_COMMAND_2
 ```
-{% endraw%}
 
 ## Switch
 
@@ -397,7 +373,6 @@ controlled from the command line, including calling other scripts!
 
 To enable it, add the following lines to your {% term "`configuration.yaml`" %}:
 
-{% raw %}
 ```yaml
 # Example configuration.yaml entry
 command_line:
@@ -406,7 +381,6 @@ command_line:
       command_on: switch_command on kitchen
       command_off: switch_command off kitchen
 ```
-{% endraw%}
 
 {% note %}
 
@@ -438,7 +412,6 @@ In this section you find some real-life examples of how to use the command_line 
 
 Check the state of an [SickRage](https://github.com/sickragetv/sickrage) instance.
 
-{% raw %}
 ```yaml
 # Example configuration.yaml entry
 command_line:
@@ -449,13 +422,11 @@ command_line:
       payload_on: "Running"
       payload_off: "Not running"
 ```
-{% endraw%}
 
 ### Check RasPlex
 
 Check if [RasPlex](https://github.com/RasPlex/RasPlex) is `online`.
 
-{% raw %}
 ```yaml
 command_line:
   - binary_sensor:
@@ -465,11 +436,9 @@ command_line:
       payload_on: 1
       payload_off: 0
 ```
-{% endraw%}
 
 An alternative solution could look like this:
 
-{% raw %}
 ```yaml
 command_line:
   - binary_sensor:
@@ -479,7 +448,6 @@ command_line:
       payload_on: "success"
       payload_off: "fail"
 ```
-{% endraw%}
 
 Consider to use the [ping sensor](/integrations/ping#binary-sensor) as an alternative to the samples above.
 
@@ -487,7 +455,6 @@ Consider to use the [ping sensor](/integrations/ping#binary-sensor) as an altern
 
 The services running is listed in `/etc/systemd/system` and can be checked with the `systemctl` command:
 
-{% raw %}
 ```bash
 $ systemctl is-active home-assistant@rock64.service
 active
@@ -495,11 +462,10 @@ $ sudo service home-assistant@rock64.service stop
 $ systemctl is-active home-assistant@rock64.service
 inactive
 ```
-{% endraw%}
+
 
 A binary command line sensor can check this:
 
-{% raw %}
 ```yaml
 command_line:
   - binary_sensor:
@@ -507,11 +473,26 @@ command_line:
       payload_on: "active"
       payload_off: "inactive"
 ```
-{% endraw%}
+
+### Usage of JSON attributes in a binary sensor
+
+If the command returns JSON, a binary sensor can take its state from one key and keep other keys as attributes. Here `open` sets the state, and `battery` and `rssi` become attributes:
+
+```yaml
+command_line:
+  - binary_sensor:
+      name: Door
+      command: "cat /tmp/door.json"
+      value_template: "{{ 'on' if value_json.open else 'off' }}"
+      payload_on: "on"
+      payload_off: "off"
+      json_attributes:
+        - battery
+        - rssi
+```
 
 ## Example cover platform
 
-{% raw %}
 ```yaml
 # Example configuration.yaml entry
 command_line:
@@ -528,7 +509,7 @@ command_line:
         0
         {% endif %}
 ```
-{% endraw%}
+
 
 ## Examples sensor platform
 
@@ -538,7 +519,6 @@ In this section you find some real-life examples of how to use this sensor.
 
 Thanks to the [`proc`](https://en.wikipedia.org/wiki/Procfs) file system, various details about a system can be retrieved. Here the CPU temperature is of interest. Add something similar to your {% term "`configuration.yaml`" %} file:
 
-{% raw %}
 ```yaml
 # Example configuration.yaml entry
 command_line:
@@ -549,33 +529,31 @@ command_line:
       unit_of_measurement: "°C"
       value_template: "{{ value | multiply(0.001) | round(1) }}"
 ```
-{% endraw%}
+
 
 ### Details about the upstream Home Assistant release
 
-You can see directly in the frontend (**Developer tools** -> **About**) what release of Home Assistant you are running. The Home Assistant releases are available on the [Python Package Index](https://pypi.python.org/pypi). This makes it possible to get the current release.
+You can see directly in the frontend (**Tools** -> **About**) what release of Home Assistant you are running. The Home Assistant releases are available on the [Python Package Index](https://pypi.python.org/pypi). This makes it possible to get the current release.
 
-{% raw %}
 ```yaml
 command_line:
   - sensor:
       command: python3 -c "import requests; print(requests.get('https://pypi.python.org/pypi/homeassistant/json').json()['info']['version'])"
       name: HA release
 ```
-{% endraw%}
+
 
 ### Read value out of a remote text file
 
 If you own devices which are storing values in text files which are accessible over HTTP then you can use the same approach as shown in the previous section. Instead of looking at the JSON response we directly grab the sensor's value.
 
-{% raw %}
 ```yaml
 command_line:
   - sensor:
       command: python3 -c "import requests; print(requests.get('http://remote-host/sensor_data.txt').text)"
       name: File value
 ```
-{% endraw%}
+
 
 ### Use an external script
 
@@ -583,15 +561,13 @@ The example is doing the same as the [aREST sensor](/integrations/arest#sensor) 
 
 The one-line script to retrieve a value is shown below. Of course it would be possible to use this directly in the {% term "`configuration.yaml`" %} file but need extra care about the quotation marks.
 
-{% raw %}
 ```bash
 python3 -c "import requests; print(requests.get('http://10.0.0.48/analog/2').json()['return_value'])"
 ```
-{% endraw%}
+
 
 The script (saved as `arest-value.py`) that is used looks like the example below.
 
-{% raw %}
 ```python
 #!/usr/bin/python3
 from requests import get
@@ -599,11 +575,10 @@ from requests import get
 response = get("http://10.0.0.48/analog/2")
 print(response.json()["return_value"])
 ```
-{% endraw%}
+
 
 To use the script you need to add something like the following to your {% term "`configuration.yaml`" %} file.
 
-{% raw %}
 ```yaml
 # Example configuration.yaml entry
 command_line:
@@ -611,13 +586,12 @@ command_line:
       name: Brightness
       command: "python3 /path/to/script/arest-value.py"
 ```
-{% endraw%}
+
 
 ### Usage of templating in `command:`
 
-[Templates](/docs/configuration/templating/) are supported in the `command` configuration variable. This could be used if you want to include the state of a specific sensor as an argument to your external script.
+[Templates](/docs/templating/) are supported in the `command` configuration variable. This could be used if you want to include the state of a specific sensor as an argument to your external script.
 
-{% raw %}
 ```yaml
 # Example configuration.yaml entry
 command_line:
@@ -626,13 +600,12 @@ command_line:
       command: "sh /home/pi/.homeassistant/scripts/wind_direction.sh {{ states('sensor.wind_direction') }}"
       unit_of_measurement: "Direction"
 ```
-{% endraw%}
+
 
 ### Usage of JSON attributes in command output
 
 The example shows how you can retrieve multiple values with one sensor (where the additional values are attributes) by using `value_json` and `json_attributes`.
 
-{% raw %}
 ```yaml
 # Example configuration.yaml entry
 command_line:
@@ -644,11 +617,10 @@ command_line:
       command: "python3 /home/pi/.homeassistant/scripts/datetime.py"
       value_template: "{{ value_json.time }}"
 ```
-{% endraw%}
+
 
 [JSONPlaceholder](https://jsonplaceholder.typicode.com/) provides sample JSON data for testing. In the below example, JSONPath locates the attributes in the JSON document. [JSONPath Online Evaluator](https://jsonpath.com/) provides a tool to test your JSONPath.
 
-{% raw %}
 
 ```yaml
 command_line:
@@ -664,7 +636,6 @@ command_line:
       value_template: "{{ value_json[0].name }}"
 ```
 
-{% endraw %}
 
 ## Example switch platform
 
@@ -672,7 +643,6 @@ command_line:
 
 This example demonstrates how to use template to change the icon as its state changes. This icon is referencing its own state.
 
-{% raw %}
 ```yaml
 command_line:
   - switch:
@@ -689,7 +659,7 @@ command_line:
         {% else %} mdi:toggle-switch-off
         {% endif %}
 ```
-{% endraw%}
+
 
 ### aREST device
 
@@ -698,7 +668,6 @@ The example below is doing the same as the
 The command line tool [`curl`](https://curl.haxx.se/) is used to toggle a pin
 which is controllable through REST.
 
-{% raw %}
 ```yaml
 # Example configuration.yaml entry
 command_line:
@@ -709,12 +678,12 @@ command_line:
       value_template: '{{ value == "1" }}'
       name: Kitchen Lightswitch
 ```
-{% endraw%}
+
 
 Given this example, in the UI one would see the `friendly_name` of
 "Kitchen Light". However, the `identifier` is `arest_pin_four`, making the
 `entity_id` `switch.arest_pin_four`, which is what one would use in
-[`automation`](/integrations/automation/) or in [API calls](/developers/).
+[`automation`](/docs/automation/) or in [API calls](/developers/).
 
 ### Shutdown your local host
 
@@ -724,7 +693,6 @@ This switch will shutdown your system that is hosting Home Assistant.
 This switch will shutdown your host immediately, there will be no confirmation.
 {% endwarning %}
 
-{% raw %}
 ```yaml
 # Example configuration.yaml entry
 command_line:
@@ -732,14 +700,13 @@ command_line:
       name: Home Assistant System Shutdown
       command_off: "/usr/sbin/poweroff"
 ```
-{% endraw%}
+
 
 ### Control your VLC player
 
 This switch will control a local VLC media player
-([Source](https://community.home-assistant.io/t/vlc-player/106)).
+([Source](https://community.home-assistant.io/t/106)).
 
-{% raw %}
 ```yaml
 # Example configuration.yaml entry
 command_line:
@@ -748,7 +715,7 @@ command_line:
       command_on: "cvlc 1.mp3 vlc://quit &"
       command_off: "pkill vlc"
 ```
-{% endraw%}
+
 
 ### Control Foscam motion sensor
 
@@ -757,7 +724,6 @@ Commands ([Source](https://www.iltucci.com/blog/wp-content/uploads/2018/12/Fosca
 This switch supports statecmd,
 which checks the current state of motion detection.
 
-{% raw %}
 ```yaml
 # Example configuration.yaml entry
 command_line:
@@ -768,17 +734,9 @@ command_line:
       command_state: 'curl -k --silent "https://ipaddress:443/cgi-bin/CGIProxy.fcgi?cmd=getMotionDetectConfig&usr=admin&pwd=password" | grep -oP "(?<=isEnable>).*?(?=</isEnable>)"'
       value_template: '{{ value == "1" }}'
 ```
-{% endraw%}
+
 
 - Replace admin and password with an "Admin" privileged Foscam user
 - Replace ipaddress with the local IP address of your Foscam
 
-## Actions
-
-Available actions: `reload`.
-
-### Action `command_line.reload`
-
-Reload all `command_line` entities.
-
-This action takes no data attributes.
+{% include integrations/actions.md %}

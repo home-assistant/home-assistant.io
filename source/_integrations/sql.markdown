@@ -1,25 +1,13 @@
 ---
-title: SQL
 description: Instructions how to integrate SQL sensors into Home Assistant.
-ha_category:
-  - Sensor
-  - Utility
 ha_release: 0.63
-ha_iot_class: Local Polling
-ha_config_flow: true
-ha_codeowners:
-  - '@gjohansson-ST'
-  - '@dougiteixeira'
 ha_domain: sql
-ha_platforms:
-  - sensor
-ha_integration_type: integration
 related:
   - docs: /docs/configuration/
     title: Configuration file
 ---
 
-The `sql` sensor {% term integration %} enables you to use values from an [SQL](https://en.wikipedia.org/wiki/SQL) database supported by the [sqlalchemy](https://www.sqlalchemy.org) library, to populate a sensor state (and attributes).
+The **SQL** {% term integration %} enables you to use values from an [SQL](https://en.wikipedia.org/wiki/SQL) database supported by the [sqlalchemy](https://www.sqlalchemy.org) library, to populate a sensor state (and attributes).
 This can be used to present statistics about Home Assistant sensors if used with the `recorder` integration database. It can also be used with an external data source.
 
 **This integration can be configured using both config flow and by YAML.**
@@ -33,7 +21,6 @@ To configure this sensor, define the sensor connection variables and a list of q
 To enable it, add the following lines to your {% term "`configuration.yaml`" %} file.
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
-{% raw %}
 ```yaml
 # Example configuration.yaml
 sql:
@@ -61,7 +48,6 @@ sql:
         1;
     column: "state"
 ```
-{% endraw %}
 
 {% configuration %}
 sql:
@@ -87,7 +73,7 @@ sql:
       required: true
       type: string
     unit_of_measurement:
-      description: Defines the units of measurement of the sensor, if any.
+      description: Defines the units of measurement of the sensor, if any. When a `device_class` is set, the unit must be one of the [units listed for that device class](/integrations/sensor/#list-of-available-device-classes).
       required: false
       type: string
     value_template:
@@ -103,7 +89,7 @@ sql:
       required: false
       type: string
     state_class:
-      description: "Provide [state class](https://developers.home-assistant.io/docs/core/entity/sensor/#available-state-classes) for this sensor."
+      description: "Provide [state class](/integrations/sensor/#state-class) for this sensor."
       required: false
       type: string
     icon:
@@ -131,72 +117,7 @@ For more detailed steps on how to define a custom interval, follow the procedure
 
 {% include common-tasks/define_custom_polling.md %}
 
-## Actions
-
-### Action SQL query
-
-The `sql.query` action allows you to execute an arbitrary read-only `SELECT` query against a database and get the results back.
-
-- **Data attribute**: `query`
-  - **Description**: The `SELECT` query to execute. Only `SELECT` statements are allowed.
-  - **Optional**: No
-- **Data attribute**: `db_url`
-  - **Description**: The URL of the database to connect to. If not provided, the default Home Assistant recorder database will be used.
-  - **Optional**: Yes
-
-The `sql.query` action returns a list of rows, where each row is a dictionary of column names to values.
-
-#### Data type conversion
-
-The data returned by the database is converted to be compatible with the action response. The following conversions are applied:
-
-- `Decimal` types are converted to floats.
-- `Date` and `Datetime` objects are converted to ISO 8601 formatted strings.
-- `bytes` and `bytearray` are converted to a hexadecimal string prefixed with `0x`.
-- All other basic types (string, integer, float, boolean) are returned as is.
-
-#### Example
-
-##### Example of calling the `sql.query` action in an automation:
-
-{% raw %}
-
-```yaml
-action: sql.query
-data:
-  query: |-
-    SELECT
-      states.state,
-      last_updated_ts
-    FROM
-      states
-      INNER JOIN states_meta ON
-        states.metadata_id = states_meta.metadata_id
-    WHERE
-      states_meta.entity_id = 'sun.sun'
-    ORDER BY
-      last_updated_ts DESC
-    LIMIT
-      3;
-response_variable: sun_history
-```
-
-{% endraw %}
-
-This would return a result similar to this, which will be stored in the `sun_history` variable:
-
-{% raw %}
-
-```yaml
-result:
-  - state: below_horizon
-    last_updated_ts: 1760634101.8498254
-  - state: below_horizon
-    last_updated_ts: 1760633981.849044
-  - state: below_horizon
-    last_updated_ts: 1760633861.848531
-```
-{% endraw %}
+{% include integrations/actions.md %}
 
 ## Information
 
