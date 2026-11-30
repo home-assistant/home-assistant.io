@@ -104,12 +104,12 @@ The **Bambu Lab** integration adds your printer as a device, with the following 
   - **Available for printers**: Printers with one nozzle.
 - **Left nozzle temperature** and **Right nozzle temperature**
   - **Description**: The temperature of the left and the right nozzle.
-  - **Available for printers**: Printers with two nozzles, like the H2C and H2D.
+  - **Available for printers**: Printers with two nozzles, like the H2C, H2D, and X2D.
   - **Remarks**: Each sensor follows the nozzle on its side of the toolhead, not the nozzle that is printing.
 - **Active nozzle**
   - **Description**: The nozzle that is printing.
   - **Options**: Left, Right
-  - **Available for printers**: Printers with two nozzles, like the H2C and H2D.
+  - **Available for printers**: Printers with two nozzles, like the H2C, H2D, and X2D.
   - **Remarks**: Has no value while the printer switches between its nozzles.
 - **Bed temperature**
   - **Description**: The temperature of the bed.
