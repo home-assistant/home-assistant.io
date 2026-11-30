@@ -21,4 +21,6 @@ Home Assistant will need to know the amount of energy that is being produced. Th
 
 Some solar inverters have APIs that can be read by Home Assistant.
 
+If you add a **Solar production power** sensor, use a single sensor that reports production as a positive value. Solar sources do not have a **Type of power measurement** setting.
+
 [Energy integrations](/integrations/#energy)
