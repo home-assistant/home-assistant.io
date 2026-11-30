@@ -591,7 +591,7 @@ source/_integrations/ipma.markdown @dgomes
 source/_integrations/ipp.markdown @ctalkington @brianegge
 source/_integrations/iqvia.markdown @bachya
 source/_integrations/irish_rail_transport.markdown @ttroy50
-source/_integrations/irm_kmi.markdown @jdejaegh
+source/_integrations/irm_kmi.markdown @jdejaegh @YP30
 source/_integrations/iron_os.markdown @tr4nt0r
 source/_integrations/isal.markdown @bdraco
 source/_integrations/iseo_argo_ble.markdown @FezVrasta
@@ -1122,6 +1122,7 @@ source/_integrations/sonarr.markdown @ctalkington
 source/_integrations/songpal.markdown @rytilahti @shenxn
 source/_integrations/sonos.markdown @peterager @jjlawren
 source/_integrations/sony_infrared.markdown @googanhiem
+source/_integrations/sony_tv_rs232.markdown @bbangert
 source/_integrations/soundtouch.markdown @kroimon
 source/_integrations/spaceapi.markdown @fabaff
 source/_integrations/specialized_turbo.markdown @JamieMagee
@@ -1767,7 +1768,7 @@ source/_actions/insteon.x10_all_lights_on.markdown @teharris1 @ssyrell @connorga
 source/_actions/insteon.x10_all_units_off.markdown @teharris1 @ssyrell @connorgallopo
 source/_actions/intent_script.reload.markdown @arturpragacz
 source/_actions/iperf3.speedtest.markdown @rohankapoorcom
-source/_actions/irm_kmi.get_forecasts_radar.markdown @jdejaegh
+source/_actions/irm_kmi.get_forecasts_radar.markdown @jdejaegh @YP30
 source/_actions/isy994.delete_zwave_lock_user_code.markdown @bdraco @shbatm
 source/_actions/isy994.get_zwave_parameter.markdown @bdraco @shbatm
 source/_actions/isy994.rename_node.markdown @bdraco @shbatm
@@ -1933,6 +1934,7 @@ source/_actions/music_assistant.play_media.markdown @music-assistant @arturpraga
 source/_actions/music_assistant.play_queue_item.markdown @music-assistant @arturpragacz
 source/_actions/music_assistant.search.markdown @music-assistant @arturpragacz
 source/_actions/music_assistant.transfer_queue.markdown @music-assistant @arturpragacz
+source/_actions/myuplink.get_datapoints.markdown @pajzo @astrandb
 source/_actions/myuplink.set_datapoint.markdown @pajzo @astrandb
 source/_actions/neopool.get_device_time.markdown @svasek
 source/_actions/neopool.set_device_time.markdown @svasek
@@ -2417,6 +2419,7 @@ source/_actions/zha.warning_device_warn.markdown @dmulcahey @adminiuga @puddly @
 source/_actions/zone.reload.markdown @home-assistant/core
 source/_actions/zoneminder.set_run_state.markdown @SteveGilvarry @nabbi @rohankapoorcom
 source/_actions/zonneplan.get_electricity_prices.markdown @erwindouna
+source/_actions/zonneplan.get_gas_prices.markdown @erwindouna
 source/_actions/zwave_js.bulk_set_partial_config_parameters.markdown @home-assistant/z-wave
 source/_actions/zwave_js.clear_lock_usercode.markdown @home-assistant/z-wave
 source/_actions/zwave_js.delete_all_credentials.markdown @home-assistant/z-wave
