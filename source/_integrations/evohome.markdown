@@ -39,19 +39,9 @@ password:
   description: The password corresponding to the above username.
   required: true
   type: string
-location_idx:
-  description: Used to select which location to use, if your login has access to more than one location. Multiple locations at one time are not officially supported.
-  required: false
-  type: integer
-  default: 0
-scan_interval:
-  description: How often updates are retrieved from the vendor's web servers. The minimum interval is 60 seconds.
-  required: false
-  type: integer
-  default: 300
 {% endconfiguration %}
 
-This is an IoT cloud-polling integration and the recommended minimum `scan_interval` is 180 seconds. Testing has indicated that this is a safe interval that - by itself - shouldn't cause you to be rate-limited by the vendor. There is little value in shorter intervals, as this integration will automatically force a refresh shortly after any configuration changes.
+Home Assistant sets up every location of your account that has a heating system.
 
 ## Locations and zones
 
@@ -59,6 +49,8 @@ TCC systems are implemented as a _location_, which consists of 1-12 _zones_ and,
 
 - The system location (for example, a house) is used for operating modes such as **Auto**, **AutoWithEco**, and **Away**.
 - Heating zones (for example, rooms) are used for the target temperature.
+
+Each location that has a heating system gets its own controller entity, zones, and buttons.
 
 ### Evohome
 
@@ -166,3 +158,12 @@ All Evohome entities may have faults, and these can be turned into sensors, or:
 ```
 
 {% endraw %}
+
+## Data updates
+
+The integration {% term polling polls %} the vendor's cloud service for updates every 5 minutes.
+After you make a change, such as setting a zone override or a system mode, the integration requests an update. Some changes only show at the next poll, after the vendor has applied them.
+
+{% include common-tasks/define_custom_polling.md %}
+
+Polling much more often than every 3 minutes can cause the vendor to rate-limit your account.
