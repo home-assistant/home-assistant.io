@@ -48,6 +48,8 @@ TCC systems are implemented as a _location_, which consists of 1-12 _zones_ and,
 - The system location (for example, a house) is used for operating modes such as **Auto**, **AutoWithEco**, and **Away**.
 - Heating zones (for example, rooms) are used for the target temperature.
 
+Each location that has a heating system gets its own controller entity, zones, and buttons.
+
 ### Evohome
 
 Each heating zone is represented as a **Climate** entity that exposes the zone's operating mode, current temperature, and setpoint. Due to limitations with the vendor's public API, there is no cooling functionality.
@@ -158,7 +160,7 @@ All Evohome entities may have faults, and these can be turned into sensors, or:
 ## Data updates
 
 The integration {% term polling polls %} the vendor's cloud service for updates every 5 minutes.
-After you make a change, such as setting a zone override or a system mode, the integration also requests an update, so the new state shows soon after.
+After you make a change, such as setting a zone override or a system mode, the integration requests an update. Some changes only show at the next poll, after the vendor has applied them.
 
 {% include common-tasks/define_custom_polling.md %}
 
