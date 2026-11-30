@@ -6,7 +6,10 @@ date: 2026-12-01 00:00:00
 date_formatted: "December 1, 2026"
 author: Timothy Nibeaudeau
 categories: Announcements
+og_image: /images/blog/2026-12-companion-app-ending-support-for-android-6/art.webp
 ---
+
+<img src="/images/blog/2026-12-companion-app-ending-support-for-android-6/art.webp" alt="Companion app: Ending support for Android 6.0" style="border: 0;box-shadow: none;">
 
 To build a better [Home Assistant Companion app](https://play.google.com/store/apps/details?id=io.homeassistant.companion.android) for everyone, we’re updating which Android versions the app supports. Openness is core to how we operate, so we want to be clear about what’s changing and what it means for users.
 
