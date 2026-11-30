@@ -90,3 +90,9 @@ mode: single
 ```
 
 Substitute `<your_city>`, your `<your_device_id>` and `<your_mediaplayer>` with your entity-names.
+
+## Removing the integration
+
+This integration follows standard integration removal.
+
+{% include integrations/remove_device_service.md %}
