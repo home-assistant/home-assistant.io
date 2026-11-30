@@ -75,11 +75,11 @@ The **Intesis Modbus** integration provides the following entities.
 ### Buttons
 
 - **Clear external temperature reference**
-  - **Description**: Withdraws the external temperature reference, so the air conditioner regulates on its own sensor again.
+  - **Description**: Removes the external temperature reference that you sent to the air conditioner, so it regulates using its own sensor again.
 - **Reset error**
-  - **Description**: Acknowledges the error the air conditioner reports.
+  - **Description**: Clears the error that the air conditioner reports. The **Error** and **Error code** sensors update after the next poll.
 - **Restart**
-  - **Description**: Restarts the gateway. It takes about two minutes to start up, during which the air conditioner can't be controlled from Home Assistant.
+  - **Description**: Restarts the gateway. The gateway needs about two minutes to start up again. Until then, you can't control the air conditioner from Home Assistant.
   - **Remarks**: This button is disabled by default.
 
 ### Climate
