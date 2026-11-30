@@ -2,8 +2,8 @@
 layout: post
 title: "Companion app: Ending support for Android 6.0"
 description: "To keep building a stronger Companion app for Android, we’re ending support for Android 6.0. Read on for all the details."
-date: 2026-11-09 00:00:00
-date_formatted: "November 9, 2026"
+date: 2026-12-01 00:00:00
+date_formatted: "December 1, 2026"
 author: Timothy Nibeaudeau
 categories: Announcements
 ---
