@@ -236,7 +236,7 @@ Some older firmwares for these panels use outdated certificates that are no long
 ## Known limitations
 
 - The integration does not allow you to configure the panel; you can instead do this via the panel's configuration utility.
-- A panic alarm raised through the integration cannot be cancelled through the integration. It needs to be cleared from a codepad.
+- A panic alarm raised through the integration cannot be canceled through the integration. It needs to be cleared from a codepad.
 - Some older firmware versions for the Solution / AMAX series panels only support a single connection at a time. If you try to have a cloud connection and use the integration on these panels simultaneously, the panel's network stack can lock up, and the integration will stop working.
 
 ## Removing the integration
