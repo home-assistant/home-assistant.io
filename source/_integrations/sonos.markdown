@@ -117,17 +117,17 @@ data:
 
 Example templates:
 
-```yaml
-# Get all favorite names as a list (old behavior)
+```jinja2
+{# Get all favorite names as a list (old behavior) #}
 {{ state_attr("sensor.sonos_favorites", "items").values() | list }}
 
-# Pick a specific favorite name by position
+{# Pick a specific favorite name by position #}
 {{ (state_attr("sensor.sonos_favorites", "items").values() | list)[3] }}
 
-# Pick a random item's `media_content_id`
+{# Pick a random item's `media_content_id` #}
 {{ state_attr("sensor.sonos_favorites", "items") | list | random }}
 
-# Loop through and grab name & media_content_id
+{# Loop through and grab name & media_content_id #}
 {% for media_id, name in state_attr("sensor.sonos_favorites", "items").items() %}
   {{ name, media_id }}
 {% endfor %}

@@ -4303,7 +4303,7 @@ If you are using the state of a platform that might not be available during star
 
 The same would apply to the [`is_state()`](/template-functions/is_state/) function. You should replace {% raw %}`{{ states.switch.source.state == 'on' }}`{% endraw %} with this equivalent, which returns `true` or `false` instead of an error:
 
-```yaml
+```jinja2
 {{ is_state('switch.source', 'on') }}
 ```
 
