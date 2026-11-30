@@ -51,7 +51,7 @@ It also allows you to set the output limit to anything above 30 watts.
 | inverter_status | switch | Enables or disables the inverter's output
 | output_limit | number | Sets the max output of the inverter
 
-### Flash Endurance
+### Flash endurance
 
 There has been a discussion about the inverter's lifetime being shortened when using the `output_limit` setting excessively. APsystems officially confirmed this to me while also acknowledging that newer hardware versions don't have this issue, while older ones should be updated at most every 300 seconds. Newer inverters have a serial number starting with `Ex701` and thus aren't at risk of flash wear when setting the `output_limit` more frequently than every 300 seconds.
 
@@ -102,8 +102,9 @@ When you are connected via Bluetooth only, **Settings** > **Local Mode** should 
 | Battery Status | Idle, charging, discharging, heating, shutdown, no communication, or fault
 | Signal Strength | Signal strength of the device's connection
 
-A negative power value means the energy flows towards the grid or into the
-battery; positive means it flows towards the house.
+According to the vendor API, a negative power value means the energy flows
+towards the grid or into the battery; positive means it flows towards the
+house.
 
 ### Binary sensors
 
@@ -145,10 +146,13 @@ Each rule has five fields, separated by `|`, and rules are separated by `;`:
 | Function | `charge`, `discharge`, or `self` for self-consumption
 | Power | `0`-`2500` W. Use `-` for self-consumption, which carries no power
 | Weekdays | `1` is Monday and `7` is Sunday. Accepts `12345`, `1-5`, or `1,3,5`
-| Enabled | `1` or `0`
+| Enabled | `1` to enable or `0` to disable (also accepts `on`/`off`)
 
-Up to six rules fit into the entity state. The device itself accepts more, so
-remove the least important rules first if you reach the limit.
+Up to six rules fit into the entity state; the device itself accepts more.
+When the device already holds more rules than that, when a rule carries more
+than one time slot, or when a rule cannot be shown without losing data, the
+entity becomes unavailable instead of showing a shortened plan. Edit the
+schedule in the APsystems app and reload the integration in that case.
 
 If the value cannot be parsed, the entity rejects it and the plan on the device
 stays unchanged. A power value on a self-consumption rule is dropped and
@@ -161,8 +165,8 @@ to the device until **Send Instant Manual Control** is pressed, so a half-filled
 request never restarts the run. A rejected request keeps the staged values; a
 run that ends on its own clears them.
 
-The integration reads the mode back after the request and reports an error if
-the one-time run did not start, instead of showing a success that did not happen.
+The integration reads the state back after the request and reports an error if
+no run is active, instead of showing a success that did not happen.
 
 ### Limitations
 
