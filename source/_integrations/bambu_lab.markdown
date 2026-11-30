@@ -187,7 +187,7 @@ When the connection to the printer is lost, for example because the printer is t
 ## Known limitations
 
 - Apart from the chamber light, the integration cannot control the printer yet. For example, you cannot pause a print.
-- The live video of a printer with a video stream may not play when you set up the printer with a hostname, like `printer.local`. Set up the printer with its IP address instead.
+- The live video of a printer with a video stream might not play when you set up the printer with a hostname, like `printer.local`. Set up the printer with its IP address instead.
 - Home Assistant does not find printers on your network by itself yet. You enter the IP address and serial number yourself.
 - If the access code of the printer changes, the integration can no longer connect. Remove the printer from Home Assistant, and add it again with the new access code.
 - If the IP address of the printer changes, the integration can no longer connect. To prevent this, give the printer a fixed IP address in your router. Otherwise, remove the printer from Home Assistant, and add it again with the new address.
