@@ -324,7 +324,8 @@ To create the virtual machine, follow the instructions for the hypervisor you us
        - **VM Folder**: Select a location to store the virtual machine files.
        - **ISO Image**: Leave blank.
        - **OS**: Select **Linux**.
-       - **OS Distribution**: Select **Oracle Linux (64-bit)**. If you use a Mac with Apple silicon (M1, M2, M3, or M4), also set **OS Version** to **Oracle Linux (ARM 64-bit)**.
+       - **OS Distribution**: Select **Oracle Linux**.
+       - **OS Version**: Select **Oracle Linux (64-bit)**. If you use a Mac with Apple silicon (M1, M2, M3, or M4), select **Oracle Linux (ARM 64-bit)** instead.
     3. Select **Next**.
     4. In the **Specify virtual hardware** step, specify the following settings:
        - **Base Memory**: Set to at least **2048 MB**, which is 2 GB.
@@ -359,8 +360,18 @@ To create the virtual machine, follow the instructions for the hypervisor you us
     {% icon "mdi:alert-outline" %} By default, VirtualBox does not reclaim unused disk space from virtual disks. To enable automatic disk shrinking for the Home Assistant VDI, run the following command on the host machine:
 
     ```bash
-    VBoxManage storageattach <VM name> --storagectl "SATA" --port 0 --device 0 --nonrotational on --discard on
+    VBoxManage storageattach "Home Assistant" --storagectl "SATA" --port 0 --device 0 --nonrotational on --discard on
     ```
+
+{% if page.installation_type == 'windows' %}
+
+    On Windows, `VBoxManage` is not added to the `PATH` environment variable by default. If PowerShell does not recognize the command, run it with the full path. This example uses the default installation folder. If you installed VirtualBox in a different folder, change the path.
+
+    ```powershell
+    & "C:\Program Files\Oracle\VirtualBox\VBoxManage.exe" storageattach "Home Assistant" --storagectl "SATA" --port 0 --device 0 --nonrotational on --discard on
+    ```
+
+{% endif %}
 
     Note: For Mac with Apple silicon, replace **SATA** with **VirtioSCSI**.
 
@@ -509,6 +520,14 @@ To create the virtual machine, follow the instructions for the hypervisor you us
 1. Start the virtual machine.
 2. Observe the boot process of the Home Assistant Operating System.
 3. Once completed, you will be able to reach Home Assistant on <a href="http://homeassistant.local" target="_blank">homeassistant.local</a>.
+
+{% if page.installation_type == 'windows' %}
+
+{% tip %}
+If you use VirtualBox and the virtual machine fails to start with the error `Not in a hypervisor partition`, enable hardware virtualization (Intel VT-x, or AMD-V, also called SVM) in your computer's BIOS or UEFI settings.
+{% endtip %}
+
+{% endif %}
 
 {% note %}
 {% if page.installation_type == 'windows' %}
