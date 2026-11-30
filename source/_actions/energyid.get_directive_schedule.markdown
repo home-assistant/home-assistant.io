@@ -3,6 +3,7 @@ title: "Get directive schedule"
 action: energyid.get_directive_schedule
 domain: energyid
 description: "Returns the complete current schedule for the selected EnergyID directive entities."
+response: required
 ---
 
 Use this action to read the full schedule behind an EnergyID directive sensor, for example to show the coming hours in a dashboard card or to plan when a script runs an appliance. The sensor itself only holds the current signal and the next change.
@@ -93,8 +94,8 @@ Every morning, read the schedule and send a notification with the time of the fi
 - **Action**: EnergyID: Get directive schedule
   - **Target**: Home energy planner
   - **Response variable**: `schedule`
-- **Action**: Send a notification
-  - **Message**: a template that picks the first `++` slot from the response
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
 
 {% details "YAML example for announcing the first very good moment" %}
 
@@ -109,7 +110,9 @@ automation: |
       target:
         entity_id: sensor.my_home_energy_planner
       response_variable: schedule
-    - action: notify.mobile_app_phone
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
       data:
         message: >
           {% raw %}
