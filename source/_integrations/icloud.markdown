@@ -108,7 +108,7 @@ The integration also adds sensors for your Apple Account's iCloud storage:
 - **Storage usage**: The percentage of storage currently used.
 - **Storage by category**: The storage used by photos, backups, documents, mail, messages, and any other categories Apple reports.
 
-Storage sensors appear on your account device and update every hour. Category sensors are added when Apple first reports that category. If a category is missing from a later response, its value becomes unknown. If storage cannot be retrieved, the storage sensors become unavailable until the next successful update.
+Storage sensors appear on your account device and update every hour. Category sensors are added when Apple first reports that category. If a category is missing from a later response, its value becomes unknown. If Apple does not return the required total and used storage values, or storage cannot be retrieved, all storage sensors become unavailable until the next successful update.
 
 ### To-do list
 
