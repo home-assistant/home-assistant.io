@@ -15,7 +15,7 @@ ha_integration_type: device
 ha_quality_scale: bronze
 ---
 
-The **Sony TV RS-232** {% term integration %} lets you control Sony Bravia TVs by connecting to their RS-232 serial port. Because Home Assistant talks straight to the TV, control is local and fast, and it works on TVs whose network control is disabled, in rack rooms with serial matrices, and in wall-mounted installs that were wired for serial.
+The **Sony TV RS-232** {% term integration %} lets you control Sony Bravia TVs through their RS-232 serial port. Home Assistant talks directly to the TV, so it works locally and on TVs whose network control is disabled. It also suits installs that were wired for serial, like wall-mounted TVs or rooms with a serial matrix.
 
 Unlike the [Sony Bravia TV](/integrations/braviatv/) integration, which uses the TV's network API, this integration never touches the network.
 
@@ -72,13 +72,13 @@ Sony TVs do not report changes on their own over RS-232. On displays that answer
 
 Consumer Bravia sets that ignore status queries are not polled at all. Their entity only changes when a command sent from Home Assistant is acknowledged; changes made with the TV's remote are not picked up. Stepping the volume up or down leaves the volume level unknown until it is next set, because the TV does not say where the step landed.
 
-## Automation examples
+## Sony TV RS-232 automation examples
 
 The examples use `media_player.sony_tv` as the TV's entity ID. Replace it with the entity ID of your TV.
 
 {% include docs/paste_yaml_tip.md %}
 
-### Turn the TV off when everyone leaves home
+### Automation: Turn off the TV when everyone leaves home
 
 - **Trigger**: Entity: State of the **Home** zone changes to `0`
 - **Action**: Media player: Turn off, targeting the TV
@@ -100,7 +100,7 @@ automation: |
 
 {% enddetails %}
 
-### Switch to HDMI 1 for movie night
+### Automation: Switch to HDMI 1 for movie night
 
 This example is triggered by a [toggle helper](/integrations/input_boolean/) named **Movie night** (`input_boolean.movie_night`). Create the helper first, or replace the trigger with your own.
 
@@ -143,18 +143,59 @@ automation: |
 
 ## Troubleshooting
 
-### The entity is unavailable
+{% details "The entity is unavailable" %}
 
-The serial link to the TV is down. Home Assistant reconnects automatically with a backoff; the entity becomes available again as soon as the port opens. Check the cable and, for an ESPHome serial proxy, that the proxy is online.
+### Symptom: The media player entity is unavailable
 
-### Commands are accepted but the TV does nothing
+The TV entity shows as unavailable.
 
-The port opens but the TV is not listening. Check that the cable is a null-modem cable and fully seated, and that the correct port was selected. If the TV was replaced, remove and re-add the integration.
+#### Description
 
-### Turning the TV on does not work
+The serial connection to the TV is down. Home Assistant reconnects on its own, and the entity becomes available again as soon as the port opens.
 
-The TV's Standby Command mode is not armed. Turn the TV on with its remote. On a display that answers status queries, the integration arms the mode at its next poll, within a minute. On a consumer Bravia set, reload the integration while the TV is on. Power-on works from then on.
+#### Resolution
 
+1. Check that the cable is connected.
+2. If you use an ESPHome serial proxy, check that the proxy is online.
+
+{% enddetails %}
+
+{% details "Commands are accepted but the TV does nothing" %}
+
+### Symptom: Actions don't change anything on the TV
+
+Actions complete without an error, but the TV doesn't react.
+
+#### Description
+
+The serial port opens, but the TV isn't listening on it.
+
+#### Resolution
+
+1. Make sure you use a null-modem cable and that it is fully seated.
+2. Make sure you selected the correct port.
+3. If you replaced the TV, remove the integration and add it again.
+
+{% enddetails %}
+
+{% details "Turning the TV on doesn't work" %}
+
+### Symptom: The TV doesn't turn on from standby
+
+Turning the TV on from Home Assistant has no effect.
+
+#### Description
+
+The TV's **Standby Command** mode isn't armed yet.
+
+#### Resolution
+
+1. Turn the TV on with its remote.
+2. On a display that answers status queries, the integration arms the mode at its next poll, within a minute. On a consumer Bravia set, reload the integration while the TV is on.
+
+Power-on works from then on.
+
+{% enddetails %}
 ## Removing the integration
 
 This integration follows standard integration removal.
