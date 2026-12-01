@@ -1,0 +1,277 @@
+---
+// Hero of the Home Assistant Link page: a photo of a phone showing
+// Link's settings on a table, with the tagline, the product name as
+// the page's heading, the "Designed and run by" badge and a text box
+// with the lead, the price and the free trial button. The product bar
+// (LinkNav) comes before it and overlaps its top, so the hero keeps
+// the bar's 120px clear above the text.
+//
+// Layout follows the Link concept artifact (made with the marketing
+// machine): the photo is light on the left, so from the Connect desk
+// width (992px) the text sits on it, left, with a white wash behind it
+// for contrast. Below that width the photo is a band at the top,
+// anchored on the phone, and the text follows on white.
+//
+// The structure mirrors ConnectHero (tagline, `h1`, badge), so both
+// product heroes read the same to screen readers.
+import { Image } from "astro:assets";
+import CollaborationBadge from "../CollaborationBadge.astro";
+import Button from "../Button.astro";
+import Icon from "../Icon.astro";
+import heroImage from "../../assets/link/hero.webp";
+
+interface Props {
+  tagline: string;
+  ctaHref: string;
+  ctaLabel: string;
+  // The price line in the text box, such as "$6.50 a month or $65 a year".
+  price: string;
+  // The "formerly called" note: its text and where "learn more" leads.
+  renamed: { text: string; href: string };
+}
+
+const { tagline, ctaHref, ctaLabel, price, renamed } = Astro.props;
+---
+
+<header class="link-hero">
+  <Image
+    class="photo"
+    src={heroImage}
+    alt="A phone on a wooden table, showing the Home Assistant Link settings page: remote access, online backups, voice assistants and smoother streaming, all set up"
+    widths={[640, 1280, 1920]}
+    sizes="100vw"
+    quality={85}
+    loading="eager"
+    fetchpriority="high"
+  />
+
+  <div class="content">
+    <div class="intro">
+      <p class="renamed">
+        <Icon name="home-assistant" />
+        <span>
+          {renamed.text} – <a href={renamed.href}>learn more here</a>
+        </span>
+      </p>
+
+      <hgroup class="title">
+        <p class="tagline">{tagline}</p>
+        <h1>
+          <strong>Home Assistant</strong>{" "}<span class="product">Link</span>
+        </h1>
+      </hgroup>
+
+      <CollaborationBadge label="Designed and run by" foundation={false} light />
+
+      <div class="box">
+        <p class="lead"><slot /></p>
+        <p class="price">{price}</p>
+        <Button href={ctaHref} icon data-link-cta="hero">{ctaLabel}</Button>
+        <p class="requirement"><slot name="requirement" /></p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style lang="scss">
+  @use "../../styles/breakpoints";
+  @use "../../styles/layout";
+
+  .link-hero {
+    color: var(--color-ink);
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-heading);
+    isolation: isolate;
+    position: relative;
+  }
+
+  /* Phones and tablets: a band of the photo, anchored on the phone,
+     starting under the product bar (120px) so the bar never hides the
+     phone in the photo. */
+  .link-hero {
+    padding-top: 7.5rem;
+  }
+
+  .photo {
+    aspect-ratio: 4 / 3;
+    height: auto;
+    max-height: 32rem;
+    object-fit: cover;
+    object-position: 72% 30%;
+    width: 100%;
+  }
+
+  .content {
+    @include layout.container;
+    box-sizing: border-box;
+    padding-bottom: var(--space-xxlarge);
+  }
+
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xlarge);
+    margin-top: calc(var(--space-xxlarge) * -1);
+    max-width: 40rem;
+    position: relative;
+  }
+
+  /* "Formerly called Home Assistant Cloud": a small speech bubble. */
+  .renamed {
+    align-items: center;
+    align-self: flex-start;
+    background: var(--color-ink);
+    border-radius: var(--radius-small);
+    color: var(--color-text-inverse);
+    display: flex;
+    font-family: var(--font-sans);
+    font-size: var(--font-size-small);
+    gap: var(--space-small);
+    line-height: 1.4;
+    margin: 0;
+    padding: var(--space-small) var(--space-medium);
+    position: relative;
+
+    :global(.icon) {
+      color: #18bcf2;
+      font-size: 1rem;
+    }
+
+    a {
+      color: inherit;
+      text-underline-offset: 0.2em;
+    }
+
+    &::after {
+      border: 0.375rem solid transparent;
+      border-top-color: var(--color-ink);
+      content: "";
+      left: var(--space-xlarge);
+      position: absolute;
+      top: 100%;
+    }
+  }
+
+  .title {
+    margin: 0;
+  }
+
+  .tagline {
+    font-size: var(--font-size-section);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: var(--font-size-hero-product);
+    line-height: 1.2;
+    margin: var(--space-medium) 0 0;
+
+    strong {
+      font-weight: 600;
+    }
+
+    .product {
+      font-weight: 300;
+    }
+  }
+
+  .box {
+    align-items: flex-start;
+    backdrop-filter: blur(12px);
+    background: rgb(255 255 255 / 75%);
+    border: 1px solid rgb(0 46 62 / 8%);
+    border-radius: var(--radius-medium);
+    box-shadow: 0 0.5rem 2rem rgb(0 46 62 / 8%);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-large);
+    padding: var(--space-xlarge);
+
+    p {
+      margin: 0;
+    }
+  }
+
+  .lead {
+    color: var(--color-ink-muted);
+    font-family: var(--font-sans);
+    font-size: var(--font-size-large);
+    line-height: 1.5;
+  }
+
+  .price {
+    font-size: var(--font-size-xlarge);
+    font-weight: 600;
+  }
+
+  .requirement {
+    border-top: 1px solid rgb(0 46 62 / 10%);
+    color: var(--color-ink-muted);
+    font-family: var(--font-sans);
+    font-size: var(--font-size-medium);
+    line-height: 1.5;
+    padding-top: var(--space-large);
+    width: 100%;
+
+    :global(a) {
+      color: var(--color-ink);
+      font-weight: 600;
+      text-underline-offset: 0.2em;
+    }
+  }
+
+  /* From the Connect desk width the photo fills the hero and the text
+     sits on its light left side. */
+  @media only screen and (min-width: breakpoints.$connect-desk) {
+    .link-hero {
+      min-height: 46rem;
+      padding-top: 0;
+    }
+
+    .photo {
+      aspect-ratio: auto;
+      height: 100%;
+      inset: 0;
+      max-height: none;
+      object-position: 70% 50%;
+      position: absolute;
+      z-index: -2;
+    }
+
+    /* A white wash on the left, so the text never sits on the wood. */
+    .link-hero::before {
+      background: linear-gradient(
+        90deg,
+        rgb(255 255 255 / 85%) 0%,
+        rgb(255 255 255 / 55%) 35%,
+        rgb(255 255 255 / 0%) 55%
+      );
+      content: "";
+      inset: 0;
+      position: absolute;
+      z-index: -1;
+    }
+
+    .content {
+      display: flex;
+      flex: 1;
+      padding-bottom: var(--space-xxxlarge);
+      padding-top: calc(7.5rem + var(--space-xxlarge));
+    }
+
+    .intro {
+      justify-content: center;
+      margin-top: 0;
+      max-width: 36rem;
+    }
+
+    .tagline {
+      font-size: clamp(2.75rem, 1rem + 3vw, 4rem);
+    }
+  }
+</style>

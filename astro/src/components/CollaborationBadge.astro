@@ -23,27 +23,42 @@
 //     div around each logo is left out.
 // A page can change the wording and leave out the Open Home Foundation
 // logo (the Connect AUX-2: "Designed and manufactured by" Nabu Casa).
+// `light` turns it navy on a frosted white panel, with the dark logos,
+// for a light hero (Home Assistant Link: "Designed and run by").
 import nabuCasa from "../assets/collaboration/nabu-casa.svg";
+import nabuCasaDark from "../assets/collaboration/nabu-casa-dark.svg";
 import openHomeFoundation from "../assets/brands/open-home-foundation-lockup-monochrome-dark.svg";
+import openHomeFoundationLight from "../assets/brands/open-home-foundation-lockup-monochrome-light.svg";
 
 interface Props {
   // The text before the logos.
   label?: string;
   // Whether the Open Home Foundation logo follows Nabu Casa's.
   foundation?: boolean;
+  // Navy on frosted white, for a light background.
+  light?: boolean;
 }
 
-const { label = "Designed and built by", foundation = true } = Astro.props;
+const {
+  label = "Designed and built by",
+  foundation = true,
+  light = false,
+} = Astro.props;
 
 const logos = [
-  { image: nabuCasa, alt: "Nabu Casa" },
+  { image: light ? nabuCasaDark : nabuCasa, alt: "Nabu Casa" },
   ...(foundation
-    ? [{ image: openHomeFoundation, alt: "Open Home Foundation" }]
+    ? [
+        {
+          image: light ? openHomeFoundationLight : openHomeFoundation,
+          alt: "Open Home Foundation",
+        },
+      ]
     : []),
 ];
 ---
 
-<div class="collaboration-badge">
+<div class:list={["collaboration-badge", { light }]}>
   <span>{label}</span>
   <div class="collaborators">
     {
@@ -78,6 +93,12 @@ const logos = [
        shorter logos: 52px on phones, 50px from the desk width. */
     span {
       padding-block: var(--space-xsmall);
+    }
+
+    &.light {
+      background: rgb(255 255 255 / 60%);
+      border-color: rgb(0 46 62 / 10%);
+      color: var(--color-ink);
     }
   }
 

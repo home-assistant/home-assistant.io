@@ -1,0 +1,421 @@
+---
+// Landing page for Home Assistant Link, the subscription formerly called
+// Home Assistant Cloud. Copy follows "Home Assistant Link new web copy
+// proposal" (December 2026); the look follows the Link concept artifact
+// made with the marketing machine (light hero on a photo, HA Blue
+// accents, a dark comparison). Build notes: astro/docs/link.md.
+//
+// Served at /link/ (served-routes.json). It has no Jekyll version; the
+// Home Assistant Link integration documentation stays at /cloud/.
+import { Image } from "astro:assets";
+import Site from "../../layouts/Site.astro";
+import NoBreak from "../../components/NoBreak.astro";
+import Faq from "../../components/Faq.astro";
+import Button from "../../components/Button.astro";
+import LinkNav from "../../components/link/LinkNav.astro";
+import LinkHero from "../../components/link/LinkHero.astro";
+import LinkLabel from "../../components/link/LinkLabel.astro";
+import LinkFeature from "../../components/link/LinkFeature.astro";
+import LinkSectionHeader from "../../components/link/LinkSectionHeader.astro";
+import LinkCompare from "../../components/link/LinkCompare.astro";
+import LinkPrice from "../../components/link/LinkPrice.astro";
+import LinkCollaboration from "../../components/link/LinkCollaboration.astro";
+import voiceImage from "../../assets/link/voice.webp";
+import {
+  signUp,
+  renameAnnouncement,
+  prices,
+  priceTerms,
+  compare,
+  faq,
+} from "./_content";
+
+const links = [
+  { label: "Features", href: "#features" },
+  { label: "Why Link", href: "#why-link" },
+  { label: "Pricing", href: "#pricing" },
+  { label: "FAQ", href: "#faq" },
+];
+---
+
+<Site
+  title="Home Assistant Link"
+  description="Reach your Home Assistant securely from anywhere. Every Home Assistant Link subscription helps fund the development of Home Assistant and other open source projects."
+  stickyHeader={false}
+>
+  <main class="link">
+    <NoBreak>
+    <LinkNav links={links} ctaHref={signUp} ctaLabel="Try it free" />
+
+    <LinkHero
+      tagline="The easy and private Link to your home"
+      ctaHref={signUp}
+      ctaLabel="Try it free for 31 days"
+      price={`${prices.month.usd} a month or ${prices.year.usd} a year`}
+      renamed={{
+        text: "Formerly called Home Assistant Cloud. Same subscription, new name",
+        href: renameAnnouncement,
+      }}
+    >
+      Reach your Home Assistant securely from anywhere – every subscription
+      helps fund the development of Home Assistant and other open source
+      projects.
+      <Fragment slot="requirement">
+        You’ll need Home Assistant up and running to use Link.
+        <a href="/installation/">Here’s how to get started</a>.
+      </Fragment>
+    </LinkHero>
+
+    <!-- Remote access is just the start: ease and privacy. -->
+    <section class="section tinted" id="features">
+      <div class="content">
+        <LinkSectionHeader title="Remote access is just the start">
+          Home Assistant runs locally in your home, so everything stays
+          private and under your control. But what happens when you’re away
+          and need to check a camera or switch off a light you left on? Many
+          smart home clouds make you trade your privacy for that kind of
+          convenience. Link gives you both:
+        </LinkSectionHeader>
+
+        <div class="groups" data-reveal>
+          <div class="group">
+            <LinkLabel>Ease</LinkLabel>
+            <ul class="link-features">
+              <LinkFeature icon="cursor-default-click-outline" title="Set up in a couple of clicks">
+                No ports, certificates, or networking to configure.
+              </LinkFeature>
+              <LinkFeature icon="cellphone-link" title="Connect apps automatically">
+                Once you’ve installed the Home Assistant app on iOS or
+                Android, Link sets it up to work away from home.
+              </LinkFeature>
+            </ul>
+          </div>
+          <div class="group">
+            <LinkLabel>Privacy</LinkLabel>
+            <ul class="link-features">
+              <LinkFeature icon="lock-outline" title="Keep your data to yourself">
+                Connection is end-to-end encrypted, so no one else,
+                including Nabu Casa, can access it.
+              </LinkFeature>
+              <LinkFeature icon="map-marker-radius-outline" title="Stay close to home">
+                Your connection runs through a server in your region, never
+                routed through another country, which keeps things
+                responsive, too.
+              </LinkFeature>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Moved up from after "Peace of mind", as the copy doc suggests:
+         it follows the features' mention of other smart home clouds,
+         and leads into keeping the speakers you own. -->
+    <LinkCompare title="Link does things differently" {...compare}>
+      Most Big Tech clouds are built to lock you in and profit from your
+      data. Link is built to give you freedom.
+    </LinkCompare>
+
+    <!-- Use what you already own: voice assistants. -->
+    <section class="section" id="voice">
+      <div class="content split">
+        <div class="split-text">
+          <LinkSectionHeader title="Use what you already own">
+            There’s no need to throw out Google Assistant or Amazon Alexa
+            speakers just because you’ve moved to Home Assistant. You paid
+            for them – what you do with them is your choice. Link gives you
+            options:
+          </LinkSectionHeader>
+          <ul class="link-features stacked" data-reveal>
+            <LinkFeature icon="speaker" title="Keep existing speakers working">
+              Link connects Alexa and Google Assistant to Home Assistant, so
+              you can control your devices with your voice, with no
+              complicated setup.
+            </LinkFeature>
+            <LinkFeature icon="tune-variant" title="Decide what they control">
+              Choose which devices Google and Amazon can use. Let them handle
+              the lights, but not the front door lock, for example.
+            </LinkFeature>
+            <LinkFeature icon="microphone-outline" title="Switch to your own voice assistant">
+              If you’re ready to replace them, Link helps you build a private
+              voice assistant that speaks more languages, more accurately,
+              than running it on your own hardware.
+            </LinkFeature>
+          </ul>
+        </div>
+        <Image
+          class="split-photo"
+          src={voiceImage}
+          alt="Home Assistant Voice Preview Edition on a table, its light ring glowing"
+          widths={[600, 1200]}
+          sizes="(min-width: 62rem) 40vw, 100vw"
+          quality={85}
+        />
+      </div>
+    </section>
+
+    <!-- Peace of mind, wherever you are, and the extras for tinkerers. -->
+    <section class="section tinted" id="peace-of-mind">
+      <div class="content">
+        <LinkSectionHeader title="Peace of mind, wherever you are">
+          You’ve put real time and effort into setting up your Home
+          Assistant. Link helps protect that work so you can relax, whether
+          you’re home or away.
+        </LinkSectionHeader>
+
+        <ul class="link-features grid" data-reveal>
+          <LinkFeature icon="cloud-upload-outline" title="Safeguard your setup">
+            If something goes wrong, you won’t have to start from scratch.
+            Link saves your latest backup off-site, encrypted with your key,
+            with up to 5 GB of storage.
+          </LinkFeature>
+          <LinkFeature icon="cctv" title="Keep an eye on home">
+            Check your security camera feeds when you’re out, even on
+            networks where streams usually don’t load. Link helps route them
+            through privately.
+          </LinkFeature>
+          <LinkFeature icon="music-note" title="Take your music with you">
+            Listen to the music files you store at home when on the move via
+            the Music Assistant app.
+          </LinkFeature>
+          <LinkFeature icon="face-agent" title="Know help is at hand">
+            If you run into problems with Link, Nabu Casa’s support team of
+            real people is ready to help.
+          </LinkFeature>
+        </ul>
+
+        <!-- "Highlighted in a box to appeal to power users" (copy doc). -->
+        <div class="tinker" data-reveal>
+          <LinkSectionHeader title="Like to tinker?" onDark>
+            Link has a few extra tools for experienced users to explore.
+          </LinkSectionHeader>
+          <ul class="link-features">
+            <LinkFeature icon="webhook" title="Automate with secure webhooks" onDark>
+              Connect external apps and services without exposing your home
+              network.
+            </LinkFeature>
+            <LinkFeature icon="web" title="Use your own domain" onDark>
+              Reach Home Assistant at your own URL instead of the default
+              Link address.
+            </LinkFeature>
+          </ul>
+          <p class="tinker-more">
+            More features are on the way – <a href="#faq">discover the
+            technical details at the bottom of the page</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <LinkPrice
+      title="Try it free for 31 days"
+      plans={[
+        { per: "a month", ...prices.month },
+        { per: "a year", ...prices.year },
+      ]}
+      ctaHref={signUp}
+      ctaLabel="Try it free"
+      terms={priceTerms}
+    />
+
+    <div class="content collaboration">
+      <LinkCollaboration>
+        <h2>Brought to you by Nabu Casa</h2>
+        <p>
+          As a commercial partner of
+          the <a href="https://www.openhomefoundation.org/">Open Home Foundation</a>, <a href="https://www.nabucasa.com/">Nabu Casa</a> contributes
+          the majority of net profits from licensed Home Assistant products
+          to supporting the foundation and its projects like Home Assistant,
+          ESPHome, and Music Assistant.
+        </p>
+      </LinkCollaboration>
+    </div>
+
+    <Faq items={faq} title="Frequently asked questions" />
+
+    <section class="closing">
+      <p class="closing-title">The easy and private Link to your home</p>
+      <Button href={signUp} icon data-link-cta="closing">Try it free for 31 days</Button>
+    </section>
+    </NoBreak>
+  </main>
+</Site>
+
+<script>
+  import { reveal } from "../../lib/motion";
+
+  // Fade each group of cards up as it scrolls into view (styles:
+  // .is-armed and .is-revealed). With reduced motion they simply show.
+  for (const el of document.querySelectorAll("[data-reveal]")) {
+    reveal(el, { threshold: 0.15 });
+  }
+</script>
+
+<style lang="scss">
+  @use "../../styles/breakpoints";
+  @use "../../styles/layout";
+
+  .link {
+    --layout-max-width: var(--layout-product-width);
+
+    background: var(--color-surface);
+    display: block;
+  }
+
+  .content {
+    @include layout.container;
+  }
+
+  .section {
+    padding-block: var(--space-xxxlarge);
+
+    > .content:not(.split) {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xxlarge);
+    }
+  }
+
+  /* HA White. */
+  .tinted {
+    background: var(--color-footer-surface);
+  }
+
+  .link-features {
+    display: grid;
+    gap: var(--space-large);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .groups {
+    display: grid;
+    gap: var(--space-xxlarge);
+  }
+
+  .group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-large);
+  }
+
+  .content.split {
+    display: grid;
+    gap: var(--space-xxlarge);
+  }
+
+  .split-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xxlarge);
+  }
+
+  .split-photo {
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius-medium);
+    height: auto;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  /* The power users' box: HA Black-family navy, white text. */
+  .tinker {
+    background: var(--color-ink);
+    border-radius: var(--radius-medium);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xlarge);
+    padding: var(--space-xlarge);
+  }
+
+  .tinker-more {
+    color: var(--color-text-inverse-muted);
+    font-family: var(--font-sans);
+    font-size: var(--font-size-large);
+    line-height: 1.5;
+    margin: 0;
+
+    a {
+      color: var(--color-text-inverse);
+      text-underline-offset: 0.2em;
+    }
+  }
+
+  .collaboration {
+    padding-bottom: var(--space-xxlarge);
+  }
+
+  .closing {
+    @include layout.container;
+    align-items: center;
+    background: var(--color-footer-surface);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xlarge);
+    padding-block: var(--space-xxxlarge);
+    text-align: center;
+  }
+
+  .closing-title {
+    color: var(--color-ink);
+    font-family: var(--font-heading);
+    font-size: var(--font-size-section);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  /* Cards fade up as they scroll into view (see the script). */
+  [data-reveal] {
+    transition:
+      opacity 0.6s ease-out,
+      transform 0.6s ease-out;
+
+    &:global(.is-armed) {
+      opacity: 0;
+      transform: translateY(1.5rem);
+    }
+
+    &:global(.is-revealed) {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media only screen and (min-width: breakpoints.$tab) {
+    .link-features.grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .tinker .link-features {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media only screen and (min-width: breakpoints.$connect-desk) {
+    .groups {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .content.split {
+      align-items: center;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-xxxlarge);
+    }
+
+    .split-photo {
+      aspect-ratio: 4 / 5;
+    }
+
+    .tinker {
+      padding: var(--space-xxlarge);
+    }
+
+    .link-features.grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>

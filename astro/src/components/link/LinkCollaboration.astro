@@ -1,0 +1,83 @@
+---
+// "Brought to you by Nabu Casa" banner of the Home Assistant Link page:
+// the Nabu Casa and Open Home Foundation logos over a heading and a
+// paragraph (the slot), on HA White. The Link counterpart of
+// ConnectCollaboration, without its photo: the Link concept only had a
+// placeholder there ("the people behind Link").
+import nabuCasa from "../../assets/collaboration/nabu-casa-dark.svg";
+import openHomeFoundation from "../../assets/brands/open-home-foundation-lockup-monochrome-light.svg";
+---
+
+<section class="link-collaboration">
+  <p class="partner">
+    <img
+      src={nabuCasa.src}
+      width={nabuCasa.width}
+      height={nabuCasa.height}
+      alt="Nabu Casa"
+    />
+    <img
+      src={openHomeFoundation.src}
+      width={openHomeFoundation.width}
+      height={openHomeFoundation.height}
+      alt="Open Home Foundation"
+    />
+  </p>
+  <slot />
+</section>
+
+<style lang="scss">
+  @use "../../styles/breakpoints";
+
+  .link-collaboration {
+    background: var(--color-footer-surface);
+    border-radius: var(--radius-medium);
+    color: var(--color-ink);
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-heading);
+    gap: var(--space-large);
+    padding: var(--space-xlarge);
+
+    :global(h2) {
+      font-size: var(--font-size-xxlarge);
+      font-weight: 600;
+      line-height: 1.2;
+      margin: 0;
+    }
+
+    :global(p) {
+      color: var(--color-ink-muted);
+      font-family: var(--font-sans);
+      font-size: var(--font-size-large);
+      line-height: 1.5;
+      margin: 0;
+      max-width: 48rem;
+    }
+
+    :global(a) {
+      color: var(--color-ink);
+    }
+  }
+
+  .partner {
+    align-items: center;
+    display: flex;
+    gap: var(--space-xlarge);
+
+    img {
+      height: 1.25rem;
+      width: auto;
+    }
+  }
+
+  @media only screen and (min-width: breakpoints.$connect-desk) {
+    .link-collaboration {
+      padding: var(--space-xxlarge) var(--space-xxxlarge);
+    }
+
+    .link-collaboration :global(h2) {
+      font-size: var(--font-size-heading);
+    }
+  }
+</style>

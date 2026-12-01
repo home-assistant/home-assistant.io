@@ -1,0 +1,104 @@
+---
+// One feature of Home Assistant Link: an icon in an HA Blue circle, a
+// short title and a sentence. A list item, so a group of features is a
+// list (`<ul class="link-features">` on the page).
+//
+// `onDark` sets it white on the page's dark panels ("Like to tinker?").
+import Icon from "../Icon.astro";
+import type { IconName } from "../../lib/icons";
+
+interface Props {
+  icon: IconName;
+  title: string;
+  onDark?: boolean;
+}
+
+const { icon, title, onDark = false } = Astro.props;
+---
+
+<li class:list={["link-feature", { "on-dark": onDark }]}>
+  <span class="icon-circle" aria-hidden="true"><Icon name={icon} /></span>
+  <h3>{title}</h3>
+  <p><slot /></p>
+</li>
+
+<style lang="scss">
+  @use "../../styles/breakpoints";
+
+  .link-feature {
+    background: var(--color-surface);
+    border: 1px solid rgb(0 46 62 / 8%);
+    border-radius: var(--radius-medium);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-small);
+    padding: var(--space-xlarge);
+    transition:
+      transform 0.2s ease-out,
+      box-shadow 0.2s ease-out;
+
+    &:hover {
+      box-shadow: 0 0.5rem 1.5rem rgb(0 46 62 / 8%);
+      transform: translateY(-2px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+
+      &:hover {
+        transform: none;
+      }
+    }
+  }
+
+  .icon-circle {
+    align-items: center;
+    background: #b9e6fc;
+    border-radius: 50%;
+    color: var(--color-ink);
+    display: flex;
+    font-size: 1.5rem;
+    height: 2.75rem;
+    justify-content: center;
+    margin-bottom: var(--space-small);
+    width: 2.75rem;
+  }
+
+  h3 {
+    color: var(--color-ink);
+    font-family: var(--font-heading);
+    font-size: var(--font-size-xlarge);
+    font-weight: 600;
+    line-height: 1.2;
+    margin: 0;
+  }
+
+  p {
+    color: var(--color-ink-muted);
+    font-family: var(--font-sans);
+    font-size: var(--font-size-large);
+    line-height: 1.5;
+    margin: 0;
+
+    :global(a) {
+      color: var(--color-ink);
+    }
+  }
+
+  .on-dark {
+    background: var(--color-surface-glass);
+    border-color: rgb(255 255 255 / 10%);
+
+    .icon-circle {
+      background: #18bcf2;
+    }
+
+    h3 {
+      color: var(--color-text-inverse);
+    }
+
+    p {
+      color: var(--color-text-inverse-muted);
+    }
+  }
+</style>

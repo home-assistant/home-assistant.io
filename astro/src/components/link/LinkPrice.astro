@@ -1,0 +1,157 @@
+---
+// Pricing of Home Assistant Link: "Try it free for 31 days", the
+// monthly and yearly prices side by side, the free trial button and the
+// price terms. Its id is `pricing`, the target of the product bar's
+// Pricing link.
+//
+// The price shows in the visitor's currency: euros where the browser's
+// time zone is in Europe, US dollars elsewhere (data-currency, set by
+// the script). Without the script both show, "$6.50 / €7.50", as in the
+// Link concept, so no visitor ever sees a wrong price. The terms below
+// explain that prices differ between regions either way.
+import Button from "../Button.astro";
+
+interface Plan {
+  // "a month", "a year".
+  per: string;
+  usd: string;
+  eur: string;
+}
+
+interface Props {
+  title: string;
+  plans: Plan[];
+  ctaHref: string;
+  ctaLabel: string;
+  terms: string;
+}
+
+const { title, plans, ctaHref, ctaLabel, terms } = Astro.props;
+---
+
+<section class="link-price" id="pricing" data-link-price>
+  <h2>{title}</h2>
+  <ul class="plans">
+    {
+      plans.map(({ per, usd, eur }) => (
+        <li class="plan">
+          <p class="amount">
+            <span class="usd">{usd}</span>
+            <span class="slash" aria-hidden="true">/</span>
+            <span class="eur">{eur}</span>
+            <sup>*</sup>
+          </p>
+          <p class="per">{per}</p>
+        </li>
+      ))
+    }
+  </ul>
+  <Button href={ctaHref} icon data-link-cta="price">{ctaLabel}</Button>
+  <p class="terms">* {terms}</p>
+</section>
+
+<script>
+  // Show one currency: euros in European time zones, dollars elsewhere.
+  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone ?? "";
+  for (const section of document.querySelectorAll<HTMLElement>(
+    "[data-link-price]",
+  )) {
+    section.dataset.currency = zone.startsWith("Europe/") ? "eur" : "usd";
+  }
+</script>
+
+<style lang="scss">
+  @use "../../styles/breakpoints";
+  @use "../../styles/layout";
+
+  .link-price {
+    @include layout.container;
+    align-items: center;
+    background:
+      radial-gradient(circle 28rem at 50% 45%, rgb(24 188 242 / 18%), transparent),
+      var(--color-surface);
+    color: var(--color-ink);
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-heading);
+    gap: var(--space-xlarge);
+    padding-block: var(--space-xxxlarge);
+    text-align: center;
+  }
+
+  h2 {
+    font-size: var(--font-size-section);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin: 0;
+  }
+
+  .plans {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-large);
+    justify-content: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .plan {
+    background: rgb(255 255 255 / 80%);
+    border: 1px solid rgb(0 46 62 / 10%);
+    border-radius: var(--radius-medium);
+    min-width: 14rem;
+    padding: var(--space-xlarge) var(--space-xxlarge);
+  }
+
+  .amount,
+  .per,
+  .terms {
+    margin: 0;
+  }
+
+  .amount {
+    align-items: baseline;
+    display: flex;
+    font-size: clamp(2.5rem, 1.5rem + 3vw, 4rem);
+    font-weight: 700;
+    gap: 0.25rem;
+    justify-content: center;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  .slash {
+    opacity: 0.2;
+  }
+
+  sup {
+    align-self: flex-start;
+    font-size: 0.35em;
+  }
+
+  /* One currency once the script has picked it. */
+  [data-currency="usd"] .eur,
+  [data-currency="eur"] .usd,
+  [data-currency] .slash {
+    display: none;
+  }
+
+  .per {
+    color: var(--color-ink-muted);
+    font-size: var(--font-size-large);
+    margin-top: var(--space-small);
+  }
+
+  .terms {
+    background: var(--color-footer-surface);
+    border-radius: var(--radius-small);
+    color: var(--color-ink-muted);
+    font-family: var(--font-sans);
+    font-size: var(--font-size-small);
+    line-height: 1.4;
+    max-width: 30rem;
+    padding: var(--space-medium) var(--space-large);
+  }
+</style>

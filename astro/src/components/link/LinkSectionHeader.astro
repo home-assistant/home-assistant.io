@@ -1,0 +1,65 @@
+---
+// Heading and lead text that open a section of the Home Assistant Link
+// page, navy on light: the Link counterpart of ConnectSectionHeader,
+// left-aligned as in the Link concept. The heading scales from 24px on
+// phones to 44px (--font-size-section); the lead is 18px, 20px from
+// the Connect desk width. The lead is a slot, so it can hold a link.
+interface Props {
+  title: string;
+  // White and muted gray, for the page's dark panels.
+  onDark?: boolean;
+}
+
+const { title, onDark = false } = Astro.props;
+---
+
+<header class:list={["link-section-header", { "on-dark": onDark }]}>
+  <h2>{title}</h2>
+  {Astro.slots.has("default") && <p><slot /></p>}
+</header>
+
+<style lang="scss">
+  @use "../../styles/breakpoints";
+
+  .link-section-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-large);
+    max-width: 48rem;
+  }
+
+  h2 {
+    color: var(--color-ink);
+    font-family: var(--font-heading);
+    font-size: var(--font-size-section);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  p {
+    color: var(--color-ink-muted);
+    font-family: var(--font-sans);
+    font-size: var(--font-size-prose);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .on-dark {
+    h2 {
+      color: var(--color-text-inverse);
+    }
+
+    p {
+      color: var(--color-text-inverse-muted);
+    }
+  }
+
+  @media only screen and (min-width: breakpoints.$connect-desk) {
+    p {
+      font-size: var(--font-size-xlarge);
+    }
+  }
+</style>
