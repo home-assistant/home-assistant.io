@@ -90,6 +90,7 @@ The **Škoda** integration provides the following entities. The available entiti
 - **Charging cable**: Whether the charging cable is plugged in, for vehicles that support charging.
 - **Air conditioning**: Whether the air conditioning is running.
 - **Auxiliary heating**: Whether the auxiliary heating is running, for equipped vehicles.
+- **Moving**: Whether the vehicle is moving, for vehicles that report their parking position.
 
 ### Climate
 
@@ -99,7 +100,7 @@ The air conditioning is allowed to run on the vehicle's battery when the vehicle
 
 ### Device tracker
 
-- **Parking position**: Where the vehicle is parked. The device tracker is named after the vehicle and uses the render image of the vehicle as its picture. While the vehicle is driving, the location is unknown.
+- **Parking position**: Where the vehicle is parked. The device tracker is named after the vehicle and uses the render image of the vehicle as its picture. While the vehicle is driving, the location is unknown. To see whether the vehicle is moving, use the **Moving** binary sensor.
 
 ### Numbers
 
