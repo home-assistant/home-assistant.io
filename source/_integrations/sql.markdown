@@ -109,7 +109,7 @@ sql:
 ## Data updates
 
 By default, the integration executes the SQL query to update the sensor every 30 seconds.
-If you set up the integration in the UI and want to update at a different interval, you can disable the automatic refresh in the integration’s system options (**Enable polling for updates**) and create your own automation with your desired frequency.
+If you set up the integration in the UI and want to update at a different interval, you can disable the automatic refresh in the integration’s system options (**Enable polling for changes**) and create your own automation with your desired frequency.
 
 Sensors that you set up in YAML don't have an integration entry, so you can't turn off their default polling through **System options**.
 
