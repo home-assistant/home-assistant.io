@@ -1,9 +1,8 @@
 ---
 title: DVLA
 description: Instructions on how to integrate the DVLA Vehicle Enquiry Service with Home Assistant.
-ha_category:
-  - Car
-  - Sensor
+ha_categories:
+  - vehicles_transport.cars_evs
 ha_release: 2027.1
 ha_iot_class: Cloud Polling
 ha_config_flow: true
