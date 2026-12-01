@@ -1,8 +1,8 @@
 ---
 title: reCamera Pro
 description: Instructions on how to integrate Seeed Studio reCamera Pro devices into Home Assistant.
-category:
-  - Camera
+ha_categories:
+  - security_safety.cameras
 ha_release: "2026.12"
 ha_iot_class: Local Push
 ha_config_flow: true
