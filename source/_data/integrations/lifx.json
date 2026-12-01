@@ -19,6 +19,7 @@
     "button",
     "diagnostics",
     "light",
+    "number",
     "select",
     "sensor"
   ],

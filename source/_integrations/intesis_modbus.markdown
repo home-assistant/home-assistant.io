@@ -18,8 +18,16 @@ related:
     title: Intesis
   - docs: /integrations/serial/#setting-up-a-serial-connection-in-home-assistant
     title: Setting up a serial connection in Home Assistant
+  - docs: /integrations/binary_sensor/
+    title: Binary sensor
+  - docs: /integrations/button/
+    title: Button
   - docs: /integrations/climate/
     title: Climate
+  - docs: /integrations/number/
+    title: Number
+  - docs: /integrations/sensor/
+    title: Sensor
 ---
 
 The **Intesis Modbus** {% term integration %} lets you control an air conditioner that is connected to an [Intesis](https://www.intesis.com) Modbus gateway. The gateway is wired to the air conditioner's own control bus and makes the unit available over Modbus RTU. Home Assistant talks to the gateway locally over a serial connection, without a cloud service.
@@ -68,6 +76,23 @@ Unit has a swing vane:
 
 The **Intesis Modbus** integration provides the following entities.
 
+### Binary sensors
+
+- **Alarm**
+  - **Description**: Whether the air conditioner reports an alarm condition.
+- **Window**
+  - **Description**: Whether the gateway considers a window open. The gateway uses this for its open window function, which turns the air conditioner off when a window stays open for longer than a timeout set on the gateway.
+
+### Buttons
+
+- **Clear external temperature reference**
+  - **Description**: Removes the external temperature reference that you sent to the air conditioner, so it regulates using its own sensor again.
+- **Reset error**
+  - **Description**: Clears the error that the air conditioner reports. The **Error** and **Error code** sensors update after the next poll.
+- **Restart**
+  - **Description**: Restarts the gateway. The gateway needs about two minutes to start up again. Until then, you can't control the air conditioner from Home Assistant.
+  - **Remarks**: This button is disabled by default.
+
 ### Climate
 
 - **Air conditioner**
@@ -76,6 +101,40 @@ The **Intesis Modbus** integration provides the following entities.
   - **Fan speeds**: Auto, low, medium, and high. Units with four fan speeds also offer powerful.
   - **Swing modes**: Swing and positions 1 to 4. Only available if you selected **Unit has a swing vane** during setup.
   - **Remarks**: The target temperature is limited to the range the unit reports, typically 16&nbsp;°C to 30&nbsp;°C. Home Assistant always works in degrees Celsius with the gateway, whatever temperature format the gateway uses, and shows temperatures in the unit of your Home Assistant settings.
+
+### Numbers
+
+- **External temperature reference**
+  - **Description**: A room temperature that you send to the air conditioner, for example from a sensor in the middle of the room. The air conditioner then regulates on this value in place of its own sensor.
+  - **Remarks**: The value can be set from 10&nbsp;°C to 38&nbsp;°C. It has no value until you set one.
+- **Open window timeout**
+  - **Description**: The number of minutes, from 0 to 30, a window can stay open before the gateway turns the air conditioner off.
+  - **Remarks**: This number is disabled by default.
+
+### Sensors
+
+- **Outdoor intake temperature**
+  - **Description**: The temperature of the air the outdoor unit takes in.
+- **Return path temperature**
+  - **Description**: The temperature of the air that returns to the indoor unit.
+- **Error**
+  - **Description**: Whether the gateway reports a problem. The value is *No error*, *Initialising* while the gateway starts up, *Communication error with the unit* when the gateway can't reach the air conditioner, or *Unit error* when the air conditioner reports an error.
+- **Error code**
+  - **Description**: The code the air conditioner reports, as shown on its remote controller, for example `E5`. It has no value while there is no error.
+  - **Remarks**: Look up the code in the manual of your air conditioner.
+- **Operation time**
+  - **Description**: The number of hours the air conditioner has been running.
+- **Undervoltage time**
+  - **Description**: The number of hours the gateway counted with a supply voltage that was too low.
+  - **Remarks**: This sensor is disabled by default.
+- **Applied setpoint**
+  - **Description**: The target temperature the air conditioner applies. It can differ from the target temperature of the climate entity when an external temperature reference is in use.
+- **Input reference temperature**
+  - **Description**: The temperature the air conditioner regulates on when it gets one from an external sensor. It has no value while the air conditioner uses its own sensor.
+  - **Remarks**: This sensor is disabled by default.
+- **Control lock**
+  - **Description**: What the remote controller of the air conditioner is allowed to do. The value is *Remote unlocked*, *On/off locked*, *All locked*, or *Remote only*.
+  - **Remarks**: This sensor is disabled by default.
 
 ## Intesis Modbus automation examples
 
@@ -194,19 +253,19 @@ A device answered at this unit ID, but it isn't a supported gateway. This happen
 
 {% enddetails %}
 
-{% details "The air conditioner shows as unknown or unavailable" %}
+{% details "The air conditioner shows as unavailable" %}
 
-### Symptom: The climate entity is unknown after the gateway powers up
+### Symptom: The air conditioner is unavailable after the gateway powers up
 
-After a power cut or after power cycling the gateway, the climate entity has no state and shows no temperatures.
+After a power cut or after power cycling the gateway, the entities of the air conditioner are unavailable.
 
 #### Description
 
-The gateway needs about two minutes to start up. During that time, it doesn't report any values yet.
+The gateway needs about two minutes to start up. During that time, it doesn't report the air conditioner yet. The **Error** sensor stays available and shows *Initialising*.
 
 #### Resolution
 
-Wait a few minutes. The values appear on their own.
+Wait a few minutes. The entities become available on their own.
 
 ### Symptom: The climate entity is unavailable
 
@@ -214,7 +273,7 @@ The climate entity is unavailable, either all the time or from time to time.
 
 #### Description
 
-The gateway stopped answering, or it answers but can't reach the air conditioner. Home Assistant keeps trying, and the entity becomes available again as soon as the gateway reports the air conditioner again.
+The gateway stopped answering, or it answers but can't reach the air conditioner. In the second case, the **Error** sensor stays available and shows *Communication error with the unit*. Home Assistant keeps trying, and the entity becomes available again as soon as the gateway reports the air conditioner again.
 
 #### Resolution
 
