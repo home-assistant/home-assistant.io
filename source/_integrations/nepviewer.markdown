@@ -37,7 +37,7 @@ Use case: See how much solar power your system produces, add its production to t
 Email:
   description: "The email address of your NEPViewer account."
 Password:
-  description: "The password of your NEPViewer account."
+  description: "The password for your NEPViewer account."
 {% endconfiguration_basic %}
 
 ## Supported functionality
