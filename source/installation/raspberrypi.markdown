@@ -19,7 +19,7 @@ We will need a few things to get started with installing Home Assistant.
   - Ideally get one that is [Application Class 2](https://www.sdcard.org/developers/overview/application/index.html). Check for the label **A2** on the card. Application Class 2 cards perform better especially on small read and write operations and are better suited to host applications.
   - Make sure to use a card that provides at least 32&nbsp;GB.
 - SD Card reader. This is already part of most laptops, but you can purchase a [standalone USB adapter](https://www.amazon.com/dp/B0B9QZ4W4Y) if you don't have one. The brand doesn't matter, just pick the cheapest.
-- [Ethernet cable](https://www.amazon.com/dp/B00N2VISLW). An Ethernet connection is more reliable and highly recommended. Home Assistant can also work with Wi-Fi, which you can set up in <abbr title="Home Assistant Installer">HAI</abbr>.
+- [Ethernet cable](https://www.amazon.com/dp/B00N2VISLW). An Ethernet connection is more reliable and highly recommended. Home Assistant can also work with Wi-Fi, which you can set up in the Home Assistant Installer.
 
 {% note %}
 Remember to ensure you're using an [appropriate power supply](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#power-supply) with your Raspberry Pi. Mobile chargers may not be suitable, since some are designed to only provide the full power with that manufacturer's handsets. USB ports on your computer also will not supply enough power and must not be used.
@@ -28,28 +28,28 @@ Remember to ensure you're using an [appropriate power supply](https://www.raspbe
 ## Installing Home Assistant Operating System
 
 This guide shows how to install the {% term "Home Assistant Operating System" %} onto your Raspberry Pi.
-The recommended way is the [Home Assistant Installer (HAI)](/installation/installer/).
-If <abbr title="Home Assistant Installer">HAI</abbr> doesn't work for you, use Raspberry Pi Imager instead. For the steps, refer to [Troubleshooting](#troubleshooting).
+The recommended way is the [Home Assistant Installer](/installation/installer/).
+If the installer doesn't work for you, use Raspberry Pi Imager instead. For the steps, refer to [Troubleshooting](#troubleshooting).
 
 The installation has the following parts:
 
-1. [Write Home Assistant to your SD card](#writing-home-assistant-to-your-sd-card-using-hai).
+1. [Write Home Assistant to your SD card](#writing-home-assistant-to-your-sd-card).
 2. [Start up your Raspberry Pi](#starting-up-your-raspberry-pi) with that SD card.
 
 Once the installation is complete, you can [access Home Assistant](#accessing-home-assistant).
 
-### Writing Home Assistant to your SD card using <abbr title="Home Assistant Installer">HAI</abbr>
+### Writing Home Assistant to your SD card
 
 Prerequisites:
 
 - The hardware listed under [Suggested hardware](#suggested-hardware).
-- <abbr title="Home Assistant Installer">HAI</abbr> installed on your computer. For the steps, refer to the section for your computer: [Windows](/installation/installer/#windows), [macOS](/installation/installer/#macos), or [Linux](/installation/installer/#linux).
+- The Home Assistant Installer on your computer. For the steps, refer to the section for your computer: [Windows](/installation/installer/#windows), [macOS](/installation/installer/#macos), or [Linux](/installation/installer/#linux).
 
-To write Home Assistant to your SD card using <abbr title="Home Assistant Installer">HAI</abbr>:
+To write Home Assistant to your SD card with the Home Assistant Installer:
 
 1. Insert the SD card into your computer.
-   - <abbr title="Home Assistant Installer">HAI</abbr> erases everything on the SD card when you install Home Assistant in step 7. If the card has files that you want to keep, copy them first.
-2. Start <abbr title="Home Assistant Installer">HAI</abbr> and select **Let's go**.
+   - The installer erases everything on the SD card when it writes Home Assistant in step 7. If the card has files that you want to keep, copy them first.
+2. Start the Home Assistant Installer and select **Let's go**.
    - For the steps, refer to the section for your computer: [Windows](/installation/installer/#windows), [macOS](/installation/installer/#macos), or [Linux](/installation/installer/#linux).
 3. Select **Raspberry Pi & other boards** and select your Raspberry Pi.
    - For example, select **Raspberry Pi 5**.
@@ -64,9 +64,9 @@ To write Home Assistant to your SD card using <abbr title="Home Assistant Instal
 6. Check your selections and select **Install**.
 7. In the **Erase drive and install?** dialog, select **Erase and install**.
    - Enter your password when your computer asks for it.
-   - Result: <abbr title="Home Assistant Installer">HAI</abbr> downloads Home Assistant, writes it to the SD card, and verifies what it wrote. Then it ejects the SD card.
-   - If <abbr title="Home Assistant Installer">HAI</abbr> says that your computer couldn't eject the drive, eject the SD card before you take it out.
-8. Keep <abbr title="Home Assistant Installer">HAI</abbr> open and continue with [Starting up your Raspberry Pi](#starting-up-your-raspberry-pi).
+   - Result: The installer downloads Home Assistant, writes it to the SD card, and verifies what it wrote. Then it ejects the SD card.
+   - If the installer says that your computer couldn't eject the drive, eject the SD card before you take it out.
+8. Keep the installer open and continue with [Starting up your Raspberry Pi](#starting-up-your-raspberry-pi).
 
 ### Starting up your Raspberry Pi
 
@@ -74,21 +74,21 @@ You do not need to install or configure another operating system on your Raspber
 
 1. Insert the SD card into your Raspberry Pi.
 2. Connect one end of an Ethernet cable to your Raspberry Pi and the other end to your router or a network switch. Use the same network as your computer, and make sure that network has internet access.
-   - If you set up Wi-Fi in <abbr title="Home Assistant Installer">HAI</abbr>, you can skip this step.
+   - If you set up Wi-Fi in the installer, you can skip this step.
 3. Connect the power supply to start up the device.
-4. If you used <abbr title="Home Assistant Installer">HAI</abbr>, select **Next** in it.
-   - Result: <abbr title="Home Assistant Installer">HAI</abbr> looks for your Raspberry Pi on the network. Keep the Raspberry Pi powered.
+4. If you used the Home Assistant Installer, select **Next** in it.
+   - Result: The installer looks for your Raspberry Pi on the network. Keep the Raspberry Pi powered.
 
 ## Accessing Home Assistant
 
 To access your new Home Assistant:
 
-1. Open <abbr title="Home Assistant Installer">HAI</abbr>.
+1. Open the Home Assistant Installer.
    - If you closed it, start it again. For the steps, refer to the section for your computer: [Windows](/installation/installer/#windows), [macOS](/installation/installer/#macos), or [Linux](/installation/installer/#linux).
 2. Select **Open Home Assistant**.
-   - <abbr title="Home Assistant Installer">HAI</abbr> shows this button when your Raspberry Pi is ready.
-   - If you started <abbr title="Home Assistant Installer">HAI</abbr> again, it shows your new Home Assistant on its welcome screen instead, marked **Not set up yet**. Select it there.
-   - If <abbr title="Home Assistant Installer">HAI</abbr> shows **Your device didn't show up**, follow the tips that it shows. For example, make sure that your computer is on the same network as your Raspberry Pi, not on a guest network or a VPN.
+   - The installer shows this button when your Raspberry Pi is ready.
+   - If you started the installer again, it shows your new Home Assistant on its welcome screen instead, marked **Not set up yet**. Select it there.
+   - If the installer shows **Your device didn't show up**, follow the tips that it shows. For example, make sure that your computer is on the same network as your Raspberry Pi, not on a guest network or a VPN.
    - Result: Home Assistant opens in your browser.
 
 You can also enter <a href="http://homeassistant.local" target="_blank">homeassistant.local</a> in the browser of your computer.
