@@ -149,7 +149,7 @@ This means the Energy Manager did not accept the serial number or the password.
 #### Resolution
 
 1. Check that you entered the correct serial number and password.
-2. If you changed the password on the device, Home Assistant asks you to sign in again. Enter the new password to continue.
+2. If you changed the password on the device, remove the integration and set it up again with the new password.
 
 {% enddetails %}
 
