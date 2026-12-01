@@ -585,6 +585,9 @@ def scan_file(path: str, sha: str) -> list[dict]:
             o["context"] = ctx[:ms] + "«" + ctx[ms:me] + "»" + ctx[me:]
             o["matched"] = ctx[ms:me] if o["_new"] else token
             o["suggestion"] = (ctx[:ms] + "«" + o["_new"] + "»" + ctx[me:]) if o["_new"] else ""
+            o["span_start"] = a2 + 1 if o["_new"] else ""
+            o["old_text"] = line[a2:b2] if o["_new"] else ""
+            o["new_text"] = o["_new"] or ""
             o["source_link"] = f"{REPO_URL}/blob/{sha}/{quote(path)}#L{idx + 1}"
             frag = text_fragment(line, a2, b2) if loc in ("Body text", "Heading") and url else ""
             o["live_link"] = (url + "#:~:text=" + frag) if frag else url
@@ -636,6 +639,8 @@ def first_mention(rows: list[dict]) -> None:
     s, e = sentence_bounds(line, a, end)
     ctx, ms, me = clip(line, s, e, a, end)
     o["suggestion"] = ctx[:ms] + "«" + new + line[b:end] + FORMERLY + "»" + ctx[me:]
+    o["old_text"] = line[a:end]
+    o["new_text"] = new + line[b:end] + FORMERLY
     o["notes"] = (FIRST_NOTE + extra + (" " + o["notes"] if o["notes"] else "")).strip()
     o["confidence"] = "Review"
 
@@ -717,9 +722,9 @@ def main() -> int:
 
     with OUT.open("w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh, lineterminator="\n")
-        w.writerow([h for _, h in COLUMNS] + ["Position in line"])
+        w.writerow([h for _, h in COLUMNS] + ["Position in line", "Span start", "Old text", "New text"])
         for o in rows:
-            w.writerow([o[k] for k, _ in COLUMNS] + [o["col"]])
+            w.writerow([o[k] for k, _ in COLUMNS] + [o["col"], o["span_start"], o["old_text"], o["new_text"]])
     write_sheet_parts(rows)
     yes = sum(1 for o in rows if o["rewrite"] == "Yes")
     print(f"{len(rows)} occurrences in {len({o['path'] for o in rows})} files; {yes} to rewrite; "

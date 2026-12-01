@@ -1,3 +1,6 @@
+4823,No,High,Third-party or integration name,- Remove «icloud» from mypy ignore list ([@epenet] - [#75007]) ([icloud docs]),,icloud,Changelog,Body text,source/changelogs/core-2022.8.markdown,257,/changelogs/core-2022.8/#:~:text=Remove%20icloud%20from%20mypy%20ignore%20list,,11
+4824,No,High,Third-party or integration name,- Remove icloud from mypy ignore list ([@epenet] - [#75007]) ([«icloud» docs]),,icloud,Changelog,Body text,source/changelogs/core-2022.8.markdown,257,/changelogs/core-2022.8/#:~:text=icloud%20docs,,65
+4825,No,High,Pull request title in release notes,- Remove «cloud» from mypy ignore list ([@epenet] - [#74449]) ([cloud docs]) ([webhook docs]),,cloud,Changelog,Body text,source/changelogs/core-2022.8.markdown,332,/changelogs/core-2022.8/#:~:text=Remove%20cloud%20from%20mypy%20ignore%20list,Verbatim pull request title from Home Assistant Core about the Cloud integration. Historical record.,10
 4826,No,High,Pull request title in release notes,- Remove cloud from mypy ignore list ([@epenet] - [#74449]) ([«cloud» docs]) ([webhook docs]),,cloud,Changelog,Body text,source/changelogs/core-2022.8.markdown,332,/changelogs/core-2022.8/#:~:text=cloud%20docs,Verbatim pull request title from Home Assistant Core about the Cloud integration. Historical record.,63
 4827,No,High,Third-party or integration name,- Bump homematicip 1.0.5 ([@hahn-th] - [#75334]) ([«homematicip_cloud» docs]) (dependency),,homematicip_cloud,Changelog,Body text,source/changelogs/core-2022.8.markdown,354,/changelogs/core-2022.8/#:~:text=homematicip_cloud%20docs,,64
 4828,No,High,Third-party or integration name,- Update «google-cloud-texttospeech» to 2.12.0 ([@frenck] - [#75401]),,google-cloud-texttospeech,Changelog,Body text,source/changelogs/core-2022.8.markdown,378,/changelogs/core-2022.8/#:~:text=Update%20google%2Dcloud%2Dtexttospeech%20to%202,,17
@@ -1647,9 +1650,3 @@
 6472,No,High,Code or identifier (other),"""«cloud»""",,cloud,Integration metadata,Data value,source/_data/integrations/mta.json,15,,,6
 6473,No,High,Code or identifier (other),"""iot_class"": ""«cloud_polling»"",",,cloud_polling,Integration metadata,Code block,source/_data/integrations/mullvad.json,9,,,17
 6474,No,High,Code or identifier (other),"""«cloud»""",,cloud,Integration metadata,Data value,source/_data/integrations/mullvad.json,14,,,6
-6475,No,High,Code or identifier (other),"""iot_class"": ""«cloud_polling»"",",,cloud_polling,Integration metadata,Code block,source/_data/integrations/mvglive.json,4,,,17
-6476,No,High,Code or identifier (other),"""«cloud»""",,cloud,Integration metadata,Data value,source/_data/integrations/mvglive.json,10,,,6
-6477,No,High,Code or identifier (other),"""iot_class"": ""«cloud_push»"",",,cloud_push,Integration metadata,Code block,source/_data/integrations/myneomitis.json,9,,,17
-6478,No,High,Code or identifier (other),"""«cloud»""",,cloud,Integration metadata,Data value,source/_data/integrations/myneomitis.json,15,,,6
-6479,No,High,Code or identifier (other),"""iot_class"": ""«cloud_polling»""",,cloud_polling,Integration metadata,Code block,source/_data/integrations/myq.json,5,,,17
-6480,No,High,Code or identifier (other),"""iot_class"": ""«cloud_push»"",",,cloud_push,Integration metadata,Code block,source/_data/integrations/mythicbeastsdns.json,4,,,17

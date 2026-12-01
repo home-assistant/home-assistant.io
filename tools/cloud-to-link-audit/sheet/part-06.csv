@@ -1,3 +1,9 @@
+6475,No,High,Code or identifier (other),"""iot_class"": ""«cloud_polling»"",",,cloud_polling,Integration metadata,Code block,source/_data/integrations/mvglive.json,4,,,17
+6476,No,High,Code or identifier (other),"""«cloud»""",,cloud,Integration metadata,Data value,source/_data/integrations/mvglive.json,10,,,6
+6477,No,High,Code or identifier (other),"""iot_class"": ""«cloud_push»"",",,cloud_push,Integration metadata,Code block,source/_data/integrations/myneomitis.json,9,,,17
+6478,No,High,Code or identifier (other),"""«cloud»""",,cloud,Integration metadata,Data value,source/_data/integrations/myneomitis.json,15,,,6
+6479,No,High,Code or identifier (other),"""iot_class"": ""«cloud_polling»""",,cloud_polling,Integration metadata,Code block,source/_data/integrations/myq.json,5,,,17
+6480,No,High,Code or identifier (other),"""iot_class"": ""«cloud_push»"",",,cloud_push,Integration metadata,Code block,source/_data/integrations/mythicbeastsdns.json,4,,,17
 6481,No,High,Code or identifier (other),"""«cloud»""",,cloud,Integration metadata,Data value,source/_data/integrations/mythicbeastsdns.json,10,,,6
 6482,No,High,Code or identifier (other),"""iot_class"": ""«cloud_polling»"",",,cloud_polling,Integration metadata,Code block,source/_data/integrations/myuplink.json,10,,,17
 6483,No,High,Code or identifier (other),"""«cloud»""",,cloud,Integration metadata,Data value,source/_data/integrations/myuplink.json,16,,,6
