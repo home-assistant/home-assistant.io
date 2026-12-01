@@ -1,6 +1,6 @@
 ---
-title: "Alternative"
-description: "Alternative ways to install Home Assistant"
+title: "Other systems"
+description: "Run Home Assistant on a hypervisor like Proxmox or VMware ESXi, or in a container on a Synology or QNAP NAS."
 installation_type: alternative
 ---
 {% comment %}
@@ -11,7 +11,7 @@ The Container section comes from source/_includes/installation/container.md.
 This page describes other ways to run Home Assistant:
 
 - [Home Assistant Operating System in a virtual machine](#install-home-assistant-operating-system): You run the {% term "Home Assistant Operating System" %} in a virtual machine on a hypervisor you already use. For example, Proxmox or VMware ESXi.
-- [Home Assistant Container](#install-home-assistant-container): With {% term "Home Assistant Container" %}, Home Assistant runs in a container. The Container installation type doesn't support {% term apps %}.
+- [Home Assistant Container on a NAS](#install-home-assistant-container): With {% term "Home Assistant Container" %}, Home Assistant runs in a container on your Synology or QNAP NAS. The Container installation type doesn't support {% term apps %}.
 
 If you are not familiar with virtual machines, use [Home Assistant Green](/green/) instead. It comes with Home Assistant already installed.
 You can also install the Home Assistant Operating System directly on a [Raspberry Pi](/installation/raspberrypi) or an [ODROID](/installation/odroid).
@@ -89,6 +89,6 @@ With the Home Assistant Operating System installed and accessible, you can conti
 
 ## Community provided guides
 
-Additional installation guides can be found on our [Community Forum](https://community.home-assistant.io/tags/c/51/installation).
+You can find more installation guides on the [Community Forum](https://community.home-assistant.io/tags/c/51/installation).
 
-These Community Guides are provided as-is. Some of these install methods are more limited than the methods above. Some integrations may not work due to limitations of the platform.
+The community provides these guides as they are. Some of these installation methods are more limited than the methods on this page. Some integrations might not work because of limitations of the platform.
