@@ -51,7 +51,7 @@ Prerequisites:
   - Debian 12 or newer
   - A maintained Fedora release
 - You're signed in to a desktop that can show password prompts, like the standard desktop of Ubuntu, Debian, or Fedora. <abbr title="Home Assistant Installer">HAI</abbr> asks for your password when it writes to a drive.
-- An internet connection. <abbr title="Home Assistant Installer">HAI</abbr> looks up the latest version of the {% term "Home Assistant Operating System" %} on `home-assistant.io`, downloads it from GitHub, and checks its signature with Sigstore.
+- An internet connection. <abbr title="Home Assistant Installer">HAI</abbr> looks up the latest version of the {% term "Home Assistant Operating System" %} on `version.home-assistant.io`, downloads it from GitHub, and checks its signature with Sigstore.
 
 To install <abbr title="Home Assistant Installer">HAI</abbr> on Linux:
 
