@@ -352,11 +352,13 @@ switch nodon01_1:
 
 ## Removing the integration
 
-This integration can be removed by following these steps:
-
-{% include integrations/remove_device_service.md %}
-
-In addition, remove the EnOcean entries from your {% term "`configuration.yaml`" %} file and restart Home Assistant:
+First, remove the EnOcean entries from your {% term "`configuration.yaml`" %} file:
 
 - The entries with `platform: enocean` under `binary_sensor:`, `light:`, `sensor:`, and `switch:`.
 - The `enocean:` entry, if you still have one from before the integration was set up from the UI. If you keep it, Home Assistant sets up the integration again the next time it starts.
+
+Then, remove the integration by following these steps:
+
+{% include integrations/remove_device_service.md %}
+
+Finally, restart Home Assistant to apply the changes to your {% term "`configuration.yaml`" %} file, unless you already restarted it in the previous step.
