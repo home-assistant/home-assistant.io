@@ -133,7 +133,7 @@ To resolve this issue, try the following steps:
 On Linux or macOS, the Home Assistant Installer stops before it writes the drive. Under **Installation failed**, it shows one of the following messages:
 
 - On Linux: "Authorization was canceled"
-- On macOS: a message that the installation was canceled, or "Administrator access was denied"
+- On macOS: "Installation was canceled." or "Administrator access was denied"
 
 #### Description
 
