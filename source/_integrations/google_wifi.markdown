@@ -1,10 +1,18 @@
 ---
+title: Google Wifi
 description: Monitor the network status and firmware of a Google Wifi or OnHub router.
 ha_release: '0.50'
+ha_categories:
+  - computers_network.routers_network
+ha_iot_class: Local Polling
+ha_config_flow: true
+ha_codeowners:
+  - "@EReaso"
 ha_domain: google_wifi
-related:
-  - docs: /docs/configuration/
-    title: Configuration file
+ha_integration_type: device
+ha_platforms:
+  - sensor
+ha_quality_scale: legacy
 ---
 
 The **Google Wifi** {% term integration %} lets you monitor the status of a [Google Wifi or OnHub router](https://support.google.com/googlenest/). It creates sensors for the router's connection status, IP address, firmware versions, and restart information.
@@ -14,45 +22,13 @@ The **Google Wifi** {% term integration %} lets you monitor the status of a [Goo
 - Google Wifi routers.
 - Google OnHub routers.
 
-## Configuration
+{% include integrations/config_flow.md %}
 
-To enable this {% term integration %}, add the following lines to your {% term "configuration.yaml" %} file:
-
-```yaml
-# Example configuration.yaml entry
-sensor:
-  - platform: google_wifi
-```
-
-{% include integrations/restart_ha_after_config_inclusion.md %}
-
-{% configuration %}
-host:
-  description: The IP address of the Google Wifi or OnHub router.
-  required: false
-  default: 192.168.86.1
-  type: string
-name:
-  description: Prefix used for the names of the Google Wifi sensors.
-  required: false
-  default: google_wifi
-  type: string
-monitored_conditions:
-  description: Sensors to create. By default, all available sensors are created.
-  required: false
-  type: list
-  keys:
-    current_version:
-      description: The firmware version currently installed on the router.
-    new_version:
-      description: The latest available firmware version. Reports `Latest` when the router is up to date.
-    last_restart:
-      description: The date and time when the router last restarted.
-    local_ip:
-      description: The IP address reported for the router's WAN connection.
-    status:
-      description: Whether the router is online or offline.
-{% endconfiguration %}
+{% configuration_basic %}
+Host:
+  description: "The hostname or IP address of your Google Wifi or OnHub router.
+    Defaults to `192.168.86.1`."
+{% endconfiguration_basic %}
 
 ## Supported functionality
 
