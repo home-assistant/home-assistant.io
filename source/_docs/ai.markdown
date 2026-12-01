@@ -1,19 +1,6 @@
 ---
 title: "AI in Home Assistant"
 description: "Learn how to use AI in Home Assistant to control your home in your own words, add AI to your automations, and set up and fix your system."
-related:
-  - docs: /voice_control/
-    title: Assist
-  - docs: /integrations/category/ai_voice/ai_models/
-    title: AI integrations
-  - docs: /integrations/llm/
-    title: LLM
-  - docs: /integrations/ai_task/
-    title: AI Task
-  - docs: /integrations/mcp_server/
-    title: Model Context Protocol
-  - docs: /common-tasks/general/configuring-with-ai/
-    title: Configuring Home Assistant with AI
 ---
 
 AI can help you use Home Assistant in several ways. You can talk to your home in your own words, let your automations use AI for a single job, and ask AI to help you set up, organize, and fix Home Assistant.
