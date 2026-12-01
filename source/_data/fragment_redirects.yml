@@ -288,3 +288,5 @@
   start-up-your-raspberry-pi: /installation/raspberrypi/#starting-up-your-raspberry-pi
   access-home-assistant: /installation/raspberrypi/#accessing-home-assistant
   downloading-the-home-assistant-image: /installation/raspberrypi/#troubleshooting
+"/installation/linux/":
+  no-access-to-the-frontend: /installation/linux/#symptom-home-assistant-doesnt-open-on-other-devices
