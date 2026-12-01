@@ -255,6 +255,10 @@
 # the browser keeps the anchor.
 "/installation/":
   snapshots: /common-tasks/general/backups/
+"/installation/troubleshooting/":
+  cant-access-home-assistant-in-my-browser: /installation/troubleshooting/#symptom-cant-access-home-assistant-in-your-browser
+  error-installing-home-assistant: /installation/troubleshooting/#symptom-error-installing-home-assistant
+  stuck-at-preparing-home-assistant: /installation/troubleshooting/#symptom-stuck-at-preparing-home-assistant
 "/docs/configuration/troubleshooting/":
   disable-debug-logging-and-download-logs: /docs/configuration/troubleshooting/#disabling-debug-logging-and-downloading-the-log
   download-diagnostics: /docs/configuration/troubleshooting/#downloading-diagnostics
