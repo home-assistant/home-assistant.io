@@ -260,7 +260,7 @@ you to target areas and only affect the desired media player(s).
 
 ## Disabling the remote activation of the Home Assistant Remote UI
 
-If you are using [Home Assistant Cloud](https://nabucasa.com), you can access
+If you are using [Home Assistant Link](https://nabucasa.com) (formerly known as Home Assistant Cloud), you can access
 your Home Assistant instance remotely using the Remote UI feature.
 
 Suppose this feature is, for some reason, disabled, and you are currently not

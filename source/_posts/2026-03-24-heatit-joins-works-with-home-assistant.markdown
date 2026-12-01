@@ -47,7 +47,7 @@ Professionally built and designed to last, these devices cover both sides of a s
 
 It's worth noting that in-wall devices will require installation by a qualified electrician in many regions, so if you're not confident with electrics, it's worth checking Heatit's website for guidance and to find a local installer. The standalone devices are more straightforward to set up, and include SmartStart, making adding them to your Z-Wave network as simple as scanning a QR code.
 
-To use Z-Wave with Home Assistant, you'll need a [Z-Wave adapter](/docs/z-wave/controllers/) and the [Z-Wave integration](/integrations/zwave_js/). This will help everything run locally, keeping your data private and your smart home responsive. Of course, if you want to turn the heat up before you get home, or check on things while you're away, [Home Assistant Cloud](/cloud/) gives you secure remote access, and by subscribing you'll help fund the Open Home Foundation's work, including the Works with Home Assistant program!
+To use Z-Wave with Home Assistant, you'll need a [Z-Wave adapter](/docs/z-wave/controllers/) and the [Z-Wave integration](/integrations/zwave_js/). This will help everything run locally, keeping your data private and your smart home responsive. Of course, if you want to turn the heat up before you get home, or check on things while you're away, [Home Assistant Link](/cloud/) (formerly known as Home Assistant Cloud) gives you secure remote access, and by subscribing you'll help fund the Open Home Foundation's work, including the Works with Home Assistant program!
 
 ## Wrapping up warmly
 

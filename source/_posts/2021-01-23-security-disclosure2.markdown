@@ -53,7 +53,7 @@ Besides working with the custom integration authors, the following actions have 
 - This security disclosure is shared widely and linked from banners on the Home Assistant website and forums.
 - The Home Assistant Supervisor will notify the user when a possible insecure installation is found that uses custom integrations.
 - The Android & iOS Apps are updated to notify the user if their Home Assistant instance is potentially insecure.
-- Nabu Casa updated their feature to limit remote access via Home Assistant Cloud and block instances that run an insecure Home Assistant Core version.
+- Nabu Casa updated their feature to limit remote access via Home Assistant Link (formerly known as Home Assistant Cloud) and block instances that run an insecure Home Assistant Core version.
 - An alert has been placed at [alerts.home-assistant.io](https://alerts.home-assistant.io).
 
 Alright, so here we are, a day after our first major security disclosure, disclosing a second one. Surely it is not fun, but we are thankful it got reported responsibly to us. This time we were able to move quickly and got everything updated pretty fast. Therefore, we decided to disclose all information immediately.

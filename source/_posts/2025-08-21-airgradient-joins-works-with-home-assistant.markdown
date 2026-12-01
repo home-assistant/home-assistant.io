@@ -39,7 +39,7 @@ Each kit comes with a screwdriver and is designed for easy repair. Broken sensor
 
 ## Certified Devices
 
-In case you’re new to [Works with Home Assistant](https://works-with.home-assistant.io/), unlike some certification programs, it’s not just a badge. We rigorously test items in-house and provide feedback to the manufacturers to ensure that products work easily out of the box and provide a seamless experience. The Works with program is operated by the [Open Home Foundation](https://www.openhomefoundation.org/) and funded by the support of [Home Assistant Cloud](/cloud/) Subscribers.
+In case you’re new to [Works with Home Assistant](https://works-with.home-assistant.io/), unlike some certification programs, it’s not just a badge. We rigorously test items in-house and provide feedback to the manufacturers to ensure that products work easily out of the box and provide a seamless experience. The Works with program is operated by the [Open Home Foundation](https://www.openhomefoundation.org/) and funded by the support of [Home Assistant Link](/cloud/) (formerly known as Home Assistant Cloud) Subscribers.
 
 AirGradient has certified the following devices with us:  
 
@@ -55,7 +55,7 @@ These devices can not only give you in-depth information about the air in and ou
 
 ## Clearing the air
 
-We’re so excited to be partnered with AirGradient. Their mission is important, and their open and sustainable approach is precisely what we love to see. Partnerships like this are only possible with the support of [Home Assistant Cloud](/cloud/) subscribers. Many of us at the Open Home Foundation have picked up AirGradient monitors and are sharing our air quality data today, and we’d love for you to join us on the map!
+We’re so excited to be partnered with AirGradient. Their mission is important, and their open and sustainable approach is precisely what we love to see. Partnerships like this are only possible with the support of [Home Assistant Link](/cloud/) subscribers. Many of us at the Open Home Foundation have picked up AirGradient monitors and are sharing our air quality data today, and we’d love for you to join us on the map!
 
 ## FAQs
 
