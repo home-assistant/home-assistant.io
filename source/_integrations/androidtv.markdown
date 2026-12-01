@@ -101,7 +101,7 @@ Some devices with newer Android versions only offer **Wireless debugging** inste
    adb connect <ip>:<port>
    ```
 
-4. Switch ADB to port 5555:
+4. Switch ADB to port 5555. Unlike **Wireless debugging**, the connection on port 5555 isn't encrypted, so only use it on a network you trust:
 
    ```bash
    adb -s <ip>:<port> tcpip 5555
