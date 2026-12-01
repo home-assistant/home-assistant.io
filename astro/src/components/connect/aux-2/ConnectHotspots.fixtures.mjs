@@ -30,8 +30,8 @@ export default {
             label: "Audio port",
             spot: [0.5285, 0.652],
             icon: wholeHomeAudio,
-            title: "Stream audio",
-            text: "Analogue and digital via 3,5mm or SPDIF.",
+            title: "Audio out",
+            text: "Stream analogue or digital audio via 3,5mm or SPDIF.",
           },
           {
             side: 0,

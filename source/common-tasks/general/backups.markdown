@@ -321,6 +321,7 @@ If the restore doesn't start because of one of these conditions, refer to [The r
    - Your current system will be overwritten with the parts that you choose to restore.
    - If you want to restore the complete configuration with all directories and apps, select everything.
    - If you only want to restore specific elements, only select the folders and apps you want to restore.
+   - For an explanation of the available options, see [What a backup contains and where it’s stored](#what-a-backup-contains-and-where-its-stored).
    - On {% term "Home Assistant Operating System" %}, the network storage from the backup is restored too. If this system already has a network storage with the same name, the one from the backup replaces it.
 4. Select **Restore**.
    - Result: The **Restore backup** dialog opens.
