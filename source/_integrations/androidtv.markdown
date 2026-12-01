@@ -84,7 +84,7 @@ If the setup for your Android or Fire TV device fails, then there is probably an
 
 7. If you are using the [Python ADB implementation](#1-python-adb-implementation) approach, as mentioned above, there may be some issues with newer devices. In this case, you should use the [ADB server](#2-adb-server) approach instead.
 
-### Devices that only offer wireless debugging
+{% details "The device only offers wireless debugging" %}
 
 Some devices with newer Android versions only offer **Wireless debugging** instead of ADB on port 5555. The connection port shown on that screen is not 5555, and it can change. To switch such a device to port 5555, use a computer with [Android SDK Platform Tools](https://developer.android.com/tools/releases/platform-tools) installed:
 
@@ -110,6 +110,8 @@ Some devices with newer Android versions only offer **Wireless debugging** inste
 5. In Home Assistant, set up the integration with the device's IP address and port 5555.
 
 Behavior varies between devices and software versions, and you may need to repeat these steps after the device restarts. For more information, see the [Android Debug Bridge documentation](https://developer.android.com/tools/adb).
+
+{% enddetails %}
 
 ## Device Unavailable
 
