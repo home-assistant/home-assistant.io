@@ -33,7 +33,7 @@ The process for adding a voice involves two steps:
 2. Voice configuration:
    - Based on your filter selection, you will then be presented with the following options on the next screen:
      - **Voice**: Select a voice from the dropdown list of available voices. You can also enter a custom voice ID from the Fish Audio website.
-     - **AI voice model**: Choose the model for this voice. `s2.1-pro` is the default and recommended model. `s2-pro` is the previous model. `drama-3` takes directions in plain language. All of them support [emotion markers](#using-with-large-language-models-llms).
+     - **AI voice model**: Choose the model for this voice. `s2.1-pro` is the default and recommended model. `s2-pro` is the previous model. `drama-3` takes directions in plain language. `s3-pro` is also available. All of them support [emotion markers](#using-with-large-language-models-llms).
      - **Latency mode**: Choose between `normal` (better quality) and `balanced` (lower latency).
      - **Speech speed**: Set how fast the voice speaks, from `0.5` (slower) to `2.0` (faster). The default is `1.0`. This setting is stored per voice, so it also applies when you use that voice in Assist pipelines.
      - **Name**: Set the name for the TTS entity that will be created.
