@@ -10,7 +10,7 @@ Included sections for this page is located under source/_includes/installation
 This page describes two ways to run Home Assistant on a computer that runs Linux:
 
 - [{% term "Home Assistant Operating System" %} in a virtual machine](#install-home-assistant-operating-system): Your computer keeps running Linux, and Home Assistant runs in a virtual machine next to it.
-- [{% term "Home Assistant Container" %}](#install-home-assistant-container): Home Assistant runs in Docker on your Linux system. This installation type doesn't support {% term apps %}.
+- [{% term "Home Assistant Container" %}](#install-home-assistant-container): Home Assistant runs in a container on your Linux system. For example, you can use Docker. The Container installation type doesn't support {% term apps %}.
 
 If you want to use the computer only for Home Assistant, install the Home Assistant Operating System directly on it instead. For the steps, refer to [Generic x86-64](/installation/generic-x86-64/).
 
