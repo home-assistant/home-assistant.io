@@ -113,7 +113,7 @@ If you set up the integration in the UI and want to update at a different interv
 
 Sensors that you set up in YAML don't have an integration entry, so you can't turn off their default polling through **System options**.
 
-For more detailed steps on how to define a custom interval, follow the procedure below.
+If you set up the integration in the UI, follow the procedure below for more detailed steps on how to define a custom interval.
 
 ### Defining a custom polling interval
 
