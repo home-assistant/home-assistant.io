@@ -1,27 +1,40 @@
 ---
 title: "Linux"
-description: "Install Home Assistant on a Linux"
+description: "Run Home Assistant on your Linux computer, in a virtual machine or as a container."
 installation_type: linux
 ---
 {% comment %}
 Included sections for this page is located under source/_includes/installation
 {% endcomment %}
 
+This page describes two ways to run Home Assistant on a computer that runs Linux:
+
+- [{% term "Home Assistant Operating System" %} in a virtual machine](#install-home-assistant-operating-system): Your computer keeps running Linux, and Home Assistant runs in a virtual machine next to it.
+- [{% term "Home Assistant Container" %}](#install-home-assistant-container): Home Assistant runs in Docker on your Linux system. This installation type doesn't support {% term apps %}.
+
+If you want to use the computer only for Home Assistant, install the Home Assistant Operating System directly on it instead. For the steps, refer to [Generic x86-64](/installation/generic-x86-64/).
+
 {% include installation/operating_system.md %}
 {% include installation/container.md %}
 
 ## Troubleshooting
 
-### No access to the frontend
+{% details "Home Assistant doesn't open on other devices" %}
 
-Symptom: You cannot open the Home Assistant page in your browser. If you are not using {% term "Home Assistant Operating System" %}, the cause may be an access restriction.
+### Symptom: Home Assistant doesn't open on other devices
 
-In newer Linux distributions, the access to a host is very limited. This means that you can't access the Home Assistant frontend that is running on a host outside of the host machine.
+You use {% term "Home Assistant Container" %}. Home Assistant opens on the Linux computer itself, but not in the browser of another device on your network.
 
-To fix this, you will need to open your machine's firewall for TCP traffic to port 8123. The method for doing this will vary depending on your operating system and the firewall you have installed. Below are some suggestions to try. Google is your friend here.
+#### Description
 
-For UFW systems (for example, Debian):
+Many Linux distributions block incoming connections with a firewall. Other devices then can't reach Home Assistant on port 8123.
+
+#### Resolution
+
+In the firewall of your Linux computer, allow incoming TCP connections on port 8123. How to do this depends on your Linux distribution and firewall. For example, with UFW on Ubuntu or Debian, enter the following command:
 
 ```bash
 sudo ufw allow 8123/tcp
 ```
+
+{% enddetails %}
