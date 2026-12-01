@@ -45,7 +45,7 @@ Password:
 {% endconfiguration_basic %}
 
 Home Assistant can discover Energy Managers on your network using SSDP.
-For a discovered device, you only need to enter the host and the password.
+For a discovered device, you only need to enter the password.
 
 ## Supported functionality
 
