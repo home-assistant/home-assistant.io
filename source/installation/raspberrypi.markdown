@@ -33,24 +33,24 @@ If the installer doesn't work for you, use Raspberry Pi Imager instead. For the 
 
 The installation has the following parts:
 
-1. [Write Home Assistant to your SD card](#writing-home-assistant-to-your-sd-card-using-the-home-assistant-installer).
+1. [Write Home Assistant to your SD card](#writing-home-assistant-to-your-sd-card-using-hai).
 2. [Start up your Raspberry Pi](#starting-up-your-raspberry-pi) with that SD card.
 
 Once the installation is complete, you can [access Home Assistant](#accessing-home-assistant).
 
-### Writing Home Assistant to your SD card using the Home Assistant Installer
+### Writing Home Assistant to your SD card using <abbr title="Home Assistant Installer">HAI</abbr>
 
 Prerequisites:
 
 - The hardware listed under [Suggested hardware](#suggested-hardware).
-- <abbr title="Home Assistant Installer">HAI</abbr> installed on your computer. For the steps, refer to [Installing the Home Assistant Installer on Ubuntu or Debian](/installation/installer/#installing-the-home-assistant-installer-on-ubuntu-or-debian).
+- <abbr title="Home Assistant Installer">HAI</abbr> installed on your computer. For the steps, refer to the section for your computer: [Windows](/installation/installer/#windows), [macOS](/installation/installer/#macos), or [Linux](/installation/installer/#linux).
 
-To write Home Assistant to your SD card using the Home Assistant Installer:
+To write Home Assistant to your SD card using <abbr title="Home Assistant Installer">HAI</abbr>:
 
 1. Insert the SD card into your computer.
    - <abbr title="Home Assistant Installer">HAI</abbr> erases everything on the SD card when you install Home Assistant in step 7. If the card has files that you want to keep, copy them first.
 2. Start the Home Assistant Installer and select **Let's go**.
-   - For the steps, refer to [Starting the Home Assistant Installer on Ubuntu or Debian](/installation/installer/#starting-the-home-assistant-installer-on-ubuntu-or-debian).
+   - For the steps, refer to the section for your computer: [Windows](/installation/installer/#windows), [macOS](/installation/installer/#macos), or [Linux](/installation/installer/#linux).
 3. Select **Raspberry Pi & other boards** and select your Raspberry Pi.
    - For example, select **Raspberry Pi 5**.
 4. Under **Select your drive**, select your SD card.
