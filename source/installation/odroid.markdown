@@ -33,32 +33,32 @@ Related components:
 ## Installing Home Assistant Operating System
 
 This guide shows how to install the {% term "Home Assistant Operating System" %} onto your ODROID.
-The recommended way is the [Home Assistant Installer (HAI)](/installation/installer/).
-If <abbr title="Home Assistant Installer">HAI</abbr> doesn't work for you, use Balena Etcher instead. For the steps, refer to [Troubleshooting](#troubleshooting).
+The recommended way is the [Home Assistant Installer](/installation/installer/).
+If the installer doesn't work for you, use Balena Etcher instead. For the steps, refer to [Troubleshooting](#troubleshooting).
 
 The installation has the following parts:
 
-1. [Write Home Assistant to your boot medium](#writing-home-assistant-to-your-boot-medium-using-hai).
+1. [Write Home Assistant to your boot medium](#writing-home-assistant-to-your-boot-medium).
 2. [Start up your ODROID](#starting-up-your-odroid) with that boot medium.
 
 Once the installation is complete, you can [access Home Assistant](#accessing-home-assistant).
 
-### Writing Home Assistant to your boot medium using <abbr title="Home Assistant Installer">HAI</abbr>
+### Writing Home Assistant to your boot medium
 
 Prerequisites:
 
 - The hardware listed under [Suggested hardware](#suggested-hardware).
-- <abbr title="Home Assistant Installer">HAI</abbr> installed on your computer. For the steps, refer to the section for your computer: [Windows](/installation/installer/#windows), [macOS](/installation/installer/#macos), or [Linux](/installation/installer/#linux).
+- The Home Assistant Installer on your computer. For the steps, refer to the section for your computer: [Windows](/installation/installer/#windows), [macOS](/installation/installer/#macos), or [Linux](/installation/installer/#linux).
 
-To write Home Assistant to your boot medium using <abbr title="Home Assistant Installer">HAI</abbr>:
+To write Home Assistant to your boot medium with the Home Assistant Installer:
 
 1. Attach the Home Assistant boot medium (eMMC module or SD card) to your computer.
    - If you are using an ODROID-N2+, you can [attach your device directly](#flashing-an-odroid-n2).
-   - If you are using a [Home Assistant Blue](/blue/), select **Home Assistant hardware** > **Home Assistant Blue** > **Reinstall** in step 3 instead. <abbr title="Home Assistant Installer">HAI</abbr> shows how to connect the eMMC of your Blue.
+   - If you are using a [Home Assistant Blue](/blue/), select **Home Assistant hardware** > **Home Assistant Blue** > **Reinstall** in step 3 instead. The installer shows how to connect the eMMC of your Blue.
    - If you are using an ODROID-M1S, you need to follow this guide to [boot your device into UMS mode](#flashing-an-odroid-m1s).
    - If you are using an ODROID-M1, note that booting from NVMe is not supported. If you want to boot from eMMC, [update the firmware](https://github.com/home-assistant/operating-system/blob/dev/Documentation/boards/hardkernel/odroid-m1.md) before installing the image.
-   - <abbr title="Home Assistant Installer">HAI</abbr> erases everything on the boot medium when you install Home Assistant in step 6. If the boot medium has files that you want to keep, copy them first.
-2. Start <abbr title="Home Assistant Installer">HAI</abbr> and select **Let's go**.
+   - The installer erases everything on the boot medium when it writes Home Assistant in step 6. If the boot medium has files that you want to keep, copy them first.
+2. Start the Home Assistant Installer and select **Let's go**.
    - For the steps, refer to the section for your computer: [Windows](/installation/installer/#windows), [macOS](/installation/installer/#macos), or [Linux](/installation/installer/#linux).
 3. Select **Raspberry Pi & other boards** and select your ODROID.
    - For example, select **ODROID-N2/N2+**.
@@ -69,9 +69,9 @@ To write Home Assistant to your boot medium using <abbr title="Home Assistant In
 5. Check your selections and select **Install**.
 6. In the **Erase drive and install?** dialog, select **Erase and install**.
    - Enter your password when your computer asks for it.
-   - Result: <abbr title="Home Assistant Installer">HAI</abbr> downloads Home Assistant, writes it to the boot medium, and verifies what it wrote. Then it ejects the boot medium.
-   - If <abbr title="Home Assistant Installer">HAI</abbr> says that your computer couldn't eject the drive, eject the boot medium before you take it out.
-7. Keep <abbr title="Home Assistant Installer">HAI</abbr> open and continue with [Starting up your ODROID](#starting-up-your-odroid).
+   - Result: The installer downloads Home Assistant, writes it to the boot medium, and verifies what it wrote. Then it ejects the boot medium.
+   - If the installer says that your computer couldn't eject the drive, eject the boot medium before you take it out.
+7. Keep the installer open and continue with [Starting up your ODROID](#starting-up-your-odroid).
 
 ### Starting up your ODROID
 
@@ -79,19 +79,19 @@ To write Home Assistant to your boot medium using <abbr title="Home Assistant In
    - If you attached your ODROID-N2+ directly, disconnect the USB and power cables, and toggle the boot mode switch back to MMC.
    - If you booted your ODROID-M1S into UMS mode, remove the SD card with the EMMC2UMS image.
 2. Plug in an Ethernet cable that is connected to the network and to the internet and power the system on.
-3. If you used <abbr title="Home Assistant Installer">HAI</abbr>, select **Next** in it.
-   - Result: <abbr title="Home Assistant Installer">HAI</abbr> looks for your ODROID on the network. Keep the ODROID powered.
+3. If you used the Home Assistant Installer, select **Next** in it.
+   - Result: The installer looks for your ODROID on the network. Keep the ODROID powered.
 
 ## Accessing Home Assistant
 
 To access your new Home Assistant:
 
-1. Open <abbr title="Home Assistant Installer">HAI</abbr>.
+1. Open the Home Assistant Installer.
    - If you closed it, start it again. For the steps, refer to the section for your computer: [Windows](/installation/installer/#windows), [macOS](/installation/installer/#macos), or [Linux](/installation/installer/#linux).
 2. Select **Open Home Assistant**.
-   - <abbr title="Home Assistant Installer">HAI</abbr> shows this button when your ODROID is ready.
-   - If you started <abbr title="Home Assistant Installer">HAI</abbr> again, it shows your new Home Assistant on its welcome screen instead, marked **Not set up yet**. Select it there.
-   - If <abbr title="Home Assistant Installer">HAI</abbr> shows **Your device didn't show up**, follow the tips that it shows. For example, make sure that your computer is on the same network as your ODROID, not on a guest network or a VPN.
+   - The installer shows this button when your ODROID is ready.
+   - If you started the installer again, it shows your new Home Assistant on its welcome screen instead, marked **Not set up yet**. Select it there.
+   - If the installer shows **Your device didn't show up**, follow the tips that it shows. For example, make sure that your computer is on the same network as your ODROID, not on a guest network or a VPN.
    - Result: Home Assistant opens in your browser.
 
 You can also enter <a href="http://homeassistant.local" target="_blank">homeassistant.local</a> in the browser of your computer.
@@ -166,11 +166,11 @@ This configures the ODROID-N2+ and OTG to act as a memory card reader:
 
 ### Writing Home Assistant to the eMMC
 
-1. When the ODROID-N2+ shows up as a drive on your computer, write Home Assistant to it with <abbr title="Home Assistant Installer">HAI</abbr>.
-   - For the steps, refer to [Writing Home Assistant to your boot medium using HAI](#writing-home-assistant-to-your-boot-medium-using-hai). Under **Select your drive**, select the ODROID-N2+.
+1. When the ODROID-N2+ shows up as a drive on your computer, write Home Assistant to it with the Home Assistant Installer.
+   - For the steps, refer to [Writing Home Assistant to your boot medium](#writing-home-assistant-to-your-boot-medium). Under **Select your drive**, select the ODROID-N2+.
    - If you use [Balena Etcher](https://www.balena.io/etcher/) instead, use the latest stable version of Home Assistant OS for the [ODROID-N2+](https://github.com/home-assistant/operating-system/releases/download/{{site.data.version_data.hassos['odroid-n2']}}/haos_odroid-n2-{{site.data.version_data.hassos['odroid-n2']}}.img.xz) (haos_odroid-n2-{{site.data.version_data.hassos['odroid-n2']}}.img.xz).
    - In Balena, use **Flash from file**. **Flash from URL** does not work on all systems.
-2. When <abbr title="Home Assistant Installer">HAI</abbr> has finished writing, disconnect the ODROID-N2+ from your computer.
+2. When the installer has finished writing, disconnect the ODROID-N2+ from your computer.
    - Remove the power cable.
    - Remove the USB and HDMI cables.
    - Make sure to toggle the boot mode switch back to MMC.
@@ -205,10 +205,10 @@ Prerequisites:
 
 ### Writing Home Assistant to the eMMC of the ODROID-M1S
 
-1. When the ODROID-M1S shows up as a drive on your computer, write Home Assistant to it with <abbr title="Home Assistant Installer">HAI</abbr>.
-   - For the steps, refer to [Writing Home Assistant to your boot medium using HAI](#writing-home-assistant-to-your-boot-medium-using-hai). Under **Select your drive**, select the ODROID-M1S.
+1. When the ODROID-M1S shows up as a drive on your computer, write Home Assistant to it with the Home Assistant Installer.
+   - For the steps, refer to [Writing Home Assistant to your boot medium](#writing-home-assistant-to-your-boot-medium). Under **Select your drive**, select the ODROID-M1S.
    - If you use [Balena Etcher](https://www.balena.io/etcher/) instead, use the latest stable version of Home Assistant OS for the [ODROID-M1S](https://github.com/home-assistant/operating-system/releases/download/{{site.data.version_data.hassos['odroid-m1s']}}/haos_odroid-m1s-{{site.data.version_data.hassos['odroid-m1s']}}.img.xz).
-2. When <abbr title="Home Assistant Installer">HAI</abbr> has finished writing, disconnect the power and USB cables, and remove the SD card with the EMMC2UMS image.
+2. When the installer has finished writing, disconnect the power and USB cables, and remove the SD card with the EMMC2UMS image.
 3. Continue with [Starting up your ODROID](#starting-up-your-odroid).
 
 #### Restoring the Hardkernel bootloader
@@ -244,7 +244,7 @@ Write Home Assistant to your boot medium with Balena Etcher instead:
    - This means you lose all the data as well as the previously installed operating system.
    - Back up your data before continuing with the next step.
 2. Attach the Home Assistant boot medium (eMMC module or SD card) to your computer.
-   - For the notes on the ODROID-N2+, ODROID-M1S, and ODROID-M1, refer to step 1 of [Writing Home Assistant to your boot medium using HAI](#writing-home-assistant-to-your-boot-medium-using-hai).
+   - For the notes on the ODROID-N2+, ODROID-M1S, and ODROID-M1, refer to step 1 of [Writing Home Assistant to your boot medium](#writing-home-assistant-to-your-boot-medium).
 3. Download and start <a href="https://www.balena.io/etcher" target="_blank">Balena Etcher</a>. You may need to run it with administrator privileges on Windows.
 4. Download the image to your computer.
    - Copy the URL for the image. Make sure to select the correct link for your version of ODROID.

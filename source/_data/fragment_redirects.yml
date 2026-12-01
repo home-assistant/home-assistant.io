@@ -283,7 +283,7 @@
   creating-a-voice-assistant-personality-with-an-llm-based-conversation-agent: /voice_control/assist_create_open_ai_personality/#creating-an-assistant-with-an-ai-personality
   prerequisites: /voice_control/assist_create_open_ai_personality/#creating-an-assistant-with-an-ai-personality
 "/installation/odroid/":
-  write-the-image-to-your-boot-medium: /installation/odroid/#writing-home-assistant-to-your-boot-medium-using-hai
+  write-the-image-to-your-boot-medium: /installation/odroid/#writing-home-assistant-to-your-boot-medium
   install-home-assistant-operating-system: /installation/odroid/#installing-home-assistant-operating-system
   start-up-your-odroid: /installation/odroid/#starting-up-your-odroid
   boot-into-mass-storage-mode: /installation/odroid/#booting-into-mass-storage-mode
