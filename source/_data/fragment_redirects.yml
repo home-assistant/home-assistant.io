@@ -282,3 +282,5 @@
 "/voice_control/assist_create_open_ai_personality/":
   creating-a-voice-assistant-personality-with-an-llm-based-conversation-agent: /voice_control/assist_create_open_ai_personality/#creating-an-assistant-with-an-ai-personality
   prerequisites: /voice_control/assist_create_open_ai_personality/#creating-an-assistant-with-an-ai-personality
+"/installation/linux/":
+  no-access-to-the-frontend: /installation/linux/#symptom-home-assistant-doesnt-open-on-other-devices
