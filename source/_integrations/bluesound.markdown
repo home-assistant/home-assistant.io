@@ -225,7 +225,7 @@ Home Assistant can't reach the player on its IP address and port. This happens w
 
 If none of the topics above solve your problem, [report the issue](/help/reporting_issues/) and attach the [diagnostics](/integrations/diagnostics/) of the affected player.
 The file contains the IP address and port of the player, its model and grouping, what it is playing, and its presets and inputs.
-The MAC address of the player and the URLs of its stream, presets, and inputs are not included.
+The MAC address of the player and the URLs of its stream, presets, and inputs are redacted.
 Review the file before you share it.
 
 ## Removing the integration
