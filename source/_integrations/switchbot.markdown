@@ -183,8 +183,9 @@ In addition to the certified devices, the following devices are also supported:
 
 - [Art Frame](https://www.switch-bot.com/products/switchbot-ai-art-frame)
 
-### Keypad Visions
+### Keypads
 
+- [Keypad Touch](https://www.switch-bot.com/products/switchbot-keypad) (currently only supports battery level monitoring)
 - [Keypad Vision](https://www.switch-bot.com/products/switchbot-keypad-vision)
 - [Keypad Vision Pro](https://www.switch-bot.com/products/switchbot-keypad-vision-pro)
 
@@ -521,6 +522,13 @@ Features:
 - light detection state
 - on button press event
 - off button press event
+
+#### Keypad Touch
+
+The keypad is added as "Keypad", because its broadcast does not say which keypad model it is. No encryption key is needed.
+
+Features:
+- get battery level
 
 #### Keypad Vision (Pro)
 
