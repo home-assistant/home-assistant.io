@@ -66,7 +66,7 @@ To create the virtual machine, follow the instructions for the hypervisor you us
 
       11. In Windows Explorer, go to the storage location of your newly created VM, for example under `C:\home-assistant`.
       12. Delete the `home-assistant.vmdk` file.
-      13. In the `Downloads` folder, find the `haos_ova_xx.x.vmdk` file.
+      13. In the `Downloads` folder, find the `haos_ova-xx.x.vmdk` file.
          - If you haven't unzipped the archive, unzip it.
          - Within the folder, find the `.vmdk` file and rename it to `home-assistant.vmdk`.
          - Paste the file (not the unzipped folder) into the `C:\home-assistant` folder.
@@ -81,7 +81,8 @@ To create the virtual machine, follow the instructions for the hypervisor you us
 
     1. Create a new virtual machine.
     2. Select **Generation 2**.
-    3. Select **Connection** > **Your Virtual Switch that is bridged**.
+    3. Under **Connection**, select an **External** virtual switch.
+       - If you don't have one, create it in Hyper-V Manager under **Virtual Switch Manager**.
     4. Select **Use an existing virtual hard disk** and select the VHDX file from above.
 
     After creation, go to **Settings** > **Security** and deselect **Enable Secure Boot**.
@@ -96,9 +97,6 @@ To create the virtual machine, follow the instructions for the hypervisor you us
 
 {% note %}
 If you are running an older Windows version or have a stricter network configuration, you might need to access Home Assistant at <a href="http://homeassistant" target="_blank">homeassistant</a> or `http://X.X.X.X` (replace X.X.X.X with your virtual machine's IP address).
-
-If Home Assistant does not open without a port number, try <a href="http://homeassistant.local:8123" target="_blank">homeassistant.local:8123</a>, <a href="http://homeassistant:8123" target="_blank">homeassistant:8123</a>, or `http://X.X.X.X:8123`.
-If port `80` is already in use, for example, if you use a reverse proxy, Home Assistant uses port `8123`.
 {% endnote %}
 
 With the Home Assistant Operating System installed and accessible, you can continue with onboarding.
