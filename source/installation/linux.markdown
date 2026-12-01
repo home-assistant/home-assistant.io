@@ -1,27 +1,90 @@
 ---
 title: "Linux"
-description: "Install Home Assistant on a Linux"
+description: "Run Home Assistant on your Linux computer, in a virtual machine or as a container."
 installation_type: linux
 ---
 {% comment %}
-Included sections for this page is located under source/_includes/installation
+The tabs for each hypervisor come from source/_includes/installation/vm/, and the Container section from source/_includes/installation/container.md.
 {% endcomment %}
 
-{% include installation/operating_system.md %}
+This page describes two ways to run Home Assistant on a computer that runs Linux:
+
+- [Home Assistant Operating System in a virtual machine](#install-home-assistant-operating-system): Your computer keeps running Linux, and the {% term "Home Assistant Operating System" %} runs in a virtual machine next to it.
+- [Home Assistant Container](#install-home-assistant-container): With {% term "Home Assistant Container" %}, Home Assistant runs in a container on your Linux system. For example, you can use Docker. The Container installation type doesn't support {% term apps %}.
+
+If you want to use the computer only for Home Assistant, install the Home Assistant Operating System directly on it instead. For the steps, refer to [Generic x86-64](/installation/generic-x86-64/).
+
+## Install Home Assistant Operating System
+
+{% assign release_url = "https://github.com/home-assistant/operating-system/releases/download" %}
+
+Prerequisites:
+
+- A hypervisor on your Linux computer. For example, VirtualBox or KVM.
+
+### Download the appropriate image
+
+- [VirtualBox][vdi] (.vdi)
+- [KVM][qcow2] (.qcow2)
+
+After downloading the image, extract it if necessary. For example, if it comes in a ZIP file, unzip it.
+
+### Create and configure the virtual machine
+
+When creating the virtual machine, assign memory and CPU resources based on your expected workload. You can increase these resources later if your workload grows.
+
+The virtual machine needs at least the following resources:
+
+- Memory: 2 GB of RAM
+- Processors: 2 vCPUs
+
+To create the virtual machine, follow the instructions for the hypervisor you use:
+
+{% tabbed_block %}
+
+{% include installation/vm/virtualbox.md %}
+{% include installation/vm/kvm_virt_manager.md %}
+{% include installation/vm/kvm_virt_install.md %}
+
+{% endtabbed_block %}
+
+### Start up your virtual machine
+
+1. Start the virtual machine.
+   - Result: The Home Assistant Operating System starts. This can take a few minutes.
+2. In the browser of your computer, go to <a href="http://homeassistant.local" target="_blank">homeassistant.local</a>.
+
+{% note %}
+If you have a stricter network configuration, you might need to access Home Assistant at <a href="http://homeassistant" target="_blank">homeassistant</a> or `http://X.X.X.X` (replace X.X.X.X with your virtual machine's IP address).
+{% endnote %}
+
+With the Home Assistant Operating System installed and accessible, you can continue with onboarding.
+
+{% include getting-started/next_step.html step="Onboarding" link="/getting-started/onboarding/" %}
+
+[vdi]: {{release_url}}/{{site.data.version_data.hassos['ova']}}/haos_ova-{{site.data.version_data.hassos['ova']}}.vdi.zip
+[qcow2]: {{release_url}}/{{site.data.version_data.hassos['ova']}}/haos_ova-{{site.data.version_data.hassos['ova']}}.qcow2.xz
+
 {% include installation/container.md %}
 
 ## Troubleshooting
 
-### No access to the frontend
+{% details "Home Assistant doesn't open on other devices" %}
 
-Symptom: You cannot open the Home Assistant page in your browser. If you are not using {% term "Home Assistant Operating System" %}, the cause may be an access restriction.
+### Symptom: Home Assistant doesn't open on other devices
 
-In newer Linux distributions, the access to a host is very limited. This means that you can't access the Home Assistant frontend that is running on a host outside of the host machine.
+You use {% term "Home Assistant Container" %}. Home Assistant opens on the Linux computer itself, but not in the browser of another device on your network.
 
-To fix this, you will need to open your machine's firewall for TCP traffic to port 8123. The method for doing this will vary depending on your operating system and the firewall you have installed. Below are some suggestions to try. Google is your friend here.
+#### Description
 
-For UFW systems (for example, Debian):
+Many Linux distributions block incoming connections with a firewall. Other devices then can't reach Home Assistant on port 8123.
+
+#### Resolution
+
+In the firewall of your Linux computer, allow incoming TCP connections on port 8123. How to do this depends on your Linux distribution and firewall. For example, with UFW on Ubuntu or Debian, enter the following command:
 
 ```bash
 sudo ufw allow 8123/tcp
 ```
+
+{% enddetails %}
