@@ -214,7 +214,7 @@ homekit:
                   required: true
                   type: string
             type:
-              description: Only for `switch`, `light`, `fan`, `climate`, `valve`, and `media_player` entities. Type of accessory to be created within HomeKit. Valid types for `switch` entities are `faucet`, `multi_outlet`, `outlet`, `shower`, `sprinkler`, `switch`, and `valve`. The only valid type for `light` entities is `multi_light`. The `multi_outlet` and `multi_light` types only apply to [groups](#group-accessory-type). Valid types for `fan` entities are `fan` and `air_purifier`. Valid types for `climate` entities are `heater_cooler` and `thermostat`. Valid types for `valve` entities are `faucet`, `shower`, `sprinkler`, and `valve`. Valid types for `media_player` entities shown as a television (device class `tv` or `projector`) are `television`, `set_top_box`, and `streaming_stick`. The type sets the HomeKit category the television accessory advertises, which the Home app uses to present it; receivers and media players shown as switches ignore it. For `climate` entities, the type is chosen automatically when you leave this unset.
+              description: Only for `switch`, `light`, `fan`, `climate`, `valve`, and `media_player` entities. Type of accessory to be created within HomeKit. Valid types for `switch` entities are `faucet`, `multi_outlet`, `multi_switch`, `outlet`, `shower`, `sprinkler`, `switch`, and `valve`. The only valid type for `light` entities is `multi_light`. The `multi_outlet`, `multi_switch`, and `multi_light` types only apply to [groups](#group-accessory-type). Valid types for `fan` entities are `fan` and `air_purifier`. Valid types for `climate` entities are `heater_cooler` and `thermostat`. Valid types for `valve` entities are `faucet`, `shower`, `sprinkler`, and `valve`. Valid types for `media_player` entities shown as a television (device class `tv` or `projector`) are `television`, `set_top_box`, and `streaming_stick`. The type sets the HomeKit category the television accessory advertises, which the Home app uses to present it; receivers and media players shown as switches ignore it. For `climate` entities, the type is chosen automatically when you leave this unset.
               required: false
               type: string
               default: "`switch` for `switch` entities, `fan` for `fan` entities, chosen automatically for `climate` entities, `valve` for `valve` entities, and `television` for `media_player` entities shown as a television"
@@ -373,13 +373,13 @@ The accessory keeps its identifier, which is derived from the entity ID, so its 
 
 ### Group accessory type
 
-A switch group or a light group is exposed to HomeKit as one switch or light that controls all of its members together. To control each member on its own from the same tile, like the outlets of a power strip or the front and back lights of a light bar, expose the group as a **Multi outlet** or **Multi light** accessory instead. Each member of the group becomes its own outlet or lightbulb, named after the member, inside one accessory.
+A switch group or a light group is exposed to HomeKit as one switch or light that controls all of its members together. To control each member on its own from the same tile, like the outlets of a power strip, the buttons of a wall switch, or the front and back lights of a light bar, expose the group as a **Multi outlet**, **Multi switch**, or **Multi light** accessory instead. Each member of the group becomes its own outlet, switch, or lightbulb, named after the member, inside one accessory.
 
 To set it up:
 
 1. Create a [switch group or light group](/integrations/group/) helper with the entities you want in the accessory.
 2. Turn on **Hide members** in the group, so its members are not also exposed as accessories of their own.
-3. For a bridge created in the UI, go to {% my integrations title="**Settings** > **Devices & services**" %}, select **Configure** on the HomeKit bridge, and choose **Multi outlet** or **Multi light** for the group in the group step. For a bridge set up in YAML, set the group's `type` to `multi_outlet` or `multi_light` in `entity_config`:
+3. For a bridge created in the UI, go to {% my integrations title="**Settings** > **Devices & services**" %}, select **Configure** on the HomeKit bridge, and choose **Multi outlet**, **Multi switch**, or **Multi light** for the group in the group step. For a bridge set up in YAML, set the group's `type` to `multi_outlet`, `multi_switch`, or `multi_light` in `entity_config`:
 
 ```yaml
 # Example configuration.yaml entry
