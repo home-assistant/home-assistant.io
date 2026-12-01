@@ -41,104 +41,9 @@ To create the virtual machine, follow the instructions for the hypervisor you us
 
 {% tabbed_block %}
 
-- title: VirtualBox
-  content: |
-
-    #### Create the virtual machine
-
-    The following steps use VirtualBox Basic Mode, which provides a simplified wizard for creating and configuring a virtual machine.
-
-    1. Open VirtualBox, and select **New** on the toolbar.
-    2. In the **Virtual machine name and operating system** step, specify the following settings:
-       - **Name**: Enter **Home Assistant**.
-       - **VM Folder**: Select a location to store the virtual machine files.
-       - **ISO Image**: Leave blank.
-       - **OS**: Select **Linux**.
-       - **OS Distribution**: Select **Oracle Linux (64-bit)**. If you use a Mac with Apple silicon (M1, M2, M3, or M4), also set **OS Version** to **Oracle Linux (ARM 64-bit)**.
-    3. Select **Next**.
-    4. In the **Specify virtual hardware** step, specify the following settings:
-       - **Base Memory**: Set to at least **2048 MB**, which is 2 GB.
-       - **Number of CPUs**: Set to at least **2**.
-       - **Use EFI**: Select the checkbox to use UEFI instead of legacy BIOS. Home Assistant requires UEFI to boot.
-    5. Select **Next**.
-    6. In the **Virtual hard disk** step, select **Do not add a virtual hard disk**.
-       - Home Assistant uses the disk image you attach in the next section.
-       - If VirtualBox asks whether to continue without a hard disk, select **Continue**.
-    7. In the **Summary** step, review the settings and select **Finish**.
-
-    #### Attach the Home Assistant disk (VDI)
-
-    Configure the virtual machine to use the Home Assistant disk (VDI) that you downloaded and extracted earlier.
-
-    1. Select your new **Home Assistant** VM in the list, and then select **Settings** on the toolbar.
-    2. Go to the **Storage** section.
-    3. Next to **Controller: SATA** (or **Controller: VirtioSCSI**), select the **Add hard disk** icon (the blue disk with a plus sign).
-    4. In the dialog that appears, select the **Add** button.
-    5. Find and select the downloaded `.vdi` file.
-    6. Select **Choose** to confirm the file.
-
-    #### Configure network
-
-    1. While still in the **Settings** window, go to the **Network** section.
-    2. In **Attached to**, change the setting to **Bridged Adapter**.
-    3. In **Name**, select the network adapter you use for internet access. Home Assistant uses this adapter to communicate with other devices on your network. If your computer uses Wi-Fi, select your Wi-Fi adapter. If it uses a wired connection, select your Ethernet adapter.
-    4. Select **OK**.
-
-    #### Enable automatic disk space reclamation (optional)
-
-    {% icon "mdi:alert-outline" %} By default, VirtualBox does not reclaim unused disk space from virtual disks. To enable automatic disk shrinking for the Home Assistant VDI, run the following command on the host machine:
-
-    ```bash
-    VBoxManage storageattach <VM name> --storagectl "SATA" --port 0 --device 0 --nonrotational on --discard on
-    ```
-
-    Note: For Mac with Apple silicon, replace **SATA** with **VirtioSCSI**.
-
-    For more information about the command, see [VBoxManage storageattach command](https://www.virtualbox.org/manual/ch08.html#vboxmanage-storageattach).
-
-- title: KVM (virt-manager)
-  content: |
-    1. Create a new virtual machine in `virt-manager`.
-    2. Select **Import existing disk image**, provide the path to the QCOW2 image above.
-    3. Choose **Generic Default** for the operating system.
-    4. Check the box for **Customize configuration before install**.
-    5. Under **Network Selection**, select your bridge.
-    6. Under customization select **Overview** > **Firmware** > **UEFI x86_64: ...**. Make sure to select a non-secureboot version of OVMF (does not contain words such as `secure` or `secboot`), for example `/usr/share/edk2/ovmf/OVMF_CODE.fd`.
-    7. Select **Add Hardware** (bottom left), and select **Channel**.
-    8. Select device type: **unix**.
-    9. Select name: **org.qemu.guest_agent.0**.
-    10. Finally, select **Begin Installation** (upper left corner).
-
-- title: KVM (virt-install)
-  content: |
-
-    ```bash
-    virt-install --name haos --description "Home Assistant OS" --os-variant=generic --ram=4096 --vcpus=2 --disk <PATH TO QCOW2 FILE>,bus=scsi --controller type=scsi,model=virtio-scsi --import --graphics none --boot uefi
-    ```
-
-    {% icon "mdi:alert-outline" %} If you have a USB
-    dongle to attach, you need to add the option `--hostdev busID.deviceId`. You can
-    discover these IDs via the `lsusb` command. As example, if `lsusb` output is:
-
-    ```bash
-       Bus 004 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
-       Bus 003 Device 004: ID 30c9:0052 Luxvisions Innotech Limited Integrated RGB Camera
-       Bus 003 Device 003: ID 1a86:55d4 QinHeng Electronics SONOFF Zigbee 3.0 USB Dongle Plus V2
-       Bus 003 Device 002: ID 06cb:00fc Synaptics, Inc.
-       Bus 003 Device 005: ID 8087:0033 Intel Corp.
-       Bus 003 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
-       Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
-       Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
-    ```
-
-    You can recognize the Sonoff dongle at `Bus 003 Device 003`. So the command to install the VM will become:
-
-    ```bash
-    virt-install --name haos --description "Home Assistant OS" --os-variant=generic --ram=4096 --vcpus=2 --disk <PATH TO QCOW2 FILE>,bus=scsi --controller type=scsi,model=virtio-scsi --import --graphics none --boot uefi --hostdev 003.003
-    ```
-
-    Note that this configuration (bus 003, device 003) is just an example, your dongle could be on another bus and/or with another device ID.
-    Please check the correct IDs of your USB dongle with `lsusb`.
+{% include installation/vm/virtualbox.md %}
+{% include installation/vm/kvm_virt_manager.md %}
+{% include installation/vm/kvm_virt_install.md %}
 
 {% endtabbed_block %}
 
@@ -162,6 +67,7 @@ With the Home Assistant Operating System installed and accessible, you can conti
 [vmdk]: {{release_url}}/{{site.data.version_data.hassos['ova']}}/haos_ova-{{site.data.version_data.hassos['ova']}}.vmdk.zip
 [vdi]: {{release_url}}/{{site.data.version_data.hassos['ova']}}/haos_ova-{{site.data.version_data.hassos['ova']}}.vdi.zip
 [qcow2]: {{release_url}}/{{site.data.version_data.hassos['ova']}}/haos_ova-{{site.data.version_data.hassos['ova']}}.qcow2.xz
+
 {% include installation/container.md %}
 
 ## Troubleshooting
