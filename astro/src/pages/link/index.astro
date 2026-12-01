@@ -5,8 +5,9 @@
 // styles and interactions. Only the site's own header and footer are
 // the website's. Build notes: astro/docs/link.md.
 //
-// Served at /link/ (served-routes.json). It has no Jekyll version; the
-// Home Assistant Link integration documentation stays at /cloud/.
+// Served at /link/ (served-routes.json). It has no Jekyll version. The
+// old /cloud/ page redirects here (source/_redirects); its sub-pages,
+// such as /cloud/alexa/, stay where they are.
 import { getImage } from "astro:assets";
 import Site from "../../layouts/Site.astro";
 import LinkNav from "../../components/link/LinkNav.astro";
