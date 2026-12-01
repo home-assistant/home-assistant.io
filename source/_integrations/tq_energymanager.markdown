@@ -15,68 +15,143 @@ ha_platforms:
 ha_iot_class: Local Polling
 ---
 
-The **TQ-Automation Energy Manager** {% term integration %} reads the energy meter values of the TQ-Automation Energy Manager 300 through its local JSON API. This device is also sold as B-control Energy Manager EM-300 and Kostal EM300LR.
-
-## Use cases
-
-- Monitor the power drawn from and fed into the grid.
-- Track purchased and fed-in energy for the Energy dashboard.
-- Monitor the grid frequency.
+The **TQ-Automation Energy Manager** {% term integration %} reads the energy meter values of the [TQ-Automation Energy Manager 300](https://www.tq-group.com/) through its local JSON API.
+The same device is also sold as B-control Energy Manager EM-300 and as Kostal EM300LR.
+Use it to see how much power you draw from and feed into the grid, and to add your grid energy to the Energy dashboard.
 
 ## Supported devices
 
-- TQ-Automation Energy Manager 300 (EM 300), including the variants sold as B-control EM-300 and Kostal EM300LR.
+The following devices are known to be supported by the integration:
+
+- TQ-Automation Energy Manager 300 (EM 300)
+- B-control Energy Manager EM-300
+- Kostal EM300LR
 
 ## Prerequisites
 
-You need the following information from your Energy Manager:
-
-- The IP address or hostname of the device.
-- The serial number of the device. It is used as the login name.
-- The password of the device.
+1. Make sure your Energy Manager is connected to your network and reachable from Home Assistant.
+2. Find the IP address or hostname of your Energy Manager, for example in your router.
+3. Have the serial number and the password of your Energy Manager ready. The integration uses the serial number as the login name.
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Host:
-  description: "The IP address or hostname of your Energy Manager."
+  description: "The IP address or hostname of your Energy Manager. For example, `192.168.1.100`."
 Serial number:
-  description: "The serial number of your Energy Manager, used as login name."
+  description: "The serial number of your Energy Manager. It is used as the login name."
 Password:
   description: "The password of your Energy Manager."
 {% endconfiguration_basic %}
 
-The integration supports discovery through SSDP. For discovered devices, only the host and the password need to be entered.
+Home Assistant can discover Energy Managers on your network using SSDP.
+For a discovered device, you only need to enter the host and the password.
 
 ## Supported functionality
 
+The **TQ-Automation Energy Manager** integration provides the following entities.
+All entities belong to one device.
+
 ### Sensors
 
-The following sensors are provided:
+- **Purchase active power**
+  - **Description**: The power you currently draw from the grid, in W.
+- **Purchase active energy**
+  - **Description**: The total energy you have drawn from the grid, in Wh.
+  - **Remarks**: This sensor can be used in the Energy dashboard.
+- **Feed-in active power**
+  - **Description**: The power you currently feed into the grid, in W.
+- **Feed-in active energy**
+  - **Description**: The total energy you have fed into the grid, in Wh.
+  - **Remarks**: This sensor can be used in the Energy dashboard.
+- **Supply frequency**
+  - **Description**: The frequency of the grid, in Hz.
 
-- **Purchase active power**: power currently drawn from the grid (W).
-- **Purchase active energy**: total energy drawn from the grid (Wh).
-- **Feed-in active power**: power currently fed into the grid (W).
-- **Feed-in active energy**: total energy fed into the grid (Wh).
-- **Supply frequency**: frequency of the grid (Hz).
+## TQ-Automation Energy Manager automation examples
+
+The integration provides measured values, which you can use to react to your power consumption.
+Here is an idea to get you started.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Get notified about high power consumption
+
+If you draw a lot of power from the grid for a longer time, you can get a notification.
+
+- **Trigger**: Numeric state
+  - **Entity**: **Purchase active power**
+  - **Above**: 5000
+  - **For**: 10 minutes
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+
+{% details "YAML example for getting notified about high power consumption" %}
+
+{% example %}
+automation: |
+  alias: "Notify about high power consumption"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.energy_manager_300_purchase_active_power
+      above: 5000
+      for:
+        minutes: 10
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: >
+          You have been drawing more than 5 kW from the grid for 10 minutes.
+{% endexample %}
+
+{% enddetails %}
 
 ## Data updates
 
-The integration polls the device every 60 seconds. If a request fails, the device is logged in again once and the request is retried before the entities become unavailable.
+The **TQ-Automation Energy Manager** integration {% term polling polls %} data from the device every 60 seconds.
+If a request fails, the integration logs in again and tries once more before the entities become unavailable.
 
 ## Known limitations
 
-- Only the values listed above are provided. The integration assumes the data fields documented in the [TQ EM JSON API specification](https://www.tq-group.com/filedownloads/files/products/automation/manuals/EM300_sensorbars/spezifikationen/TQ_EM_JSON-API.0104.pdf).
+- The integration only reads values from the device. It does not change any settings of your Energy Manager.
+- The integration provides the five sensors listed in the supported functionality section.
 
 ## Troubleshooting
 
-### Cannot connect
+{% details "Can't set up the device" %}
 
-Make sure the device is reachable from Home Assistant on the network and that the host is correct.
+### Symptom: "Failed to connect"
 
-### Invalid authentication
+When trying to set up the integration, the form shows the message "Failed to connect".
 
-Check that the serial number and password are correct. If the password changed, Home Assistant starts a reauthentication flow, where you can enter the new password.
+#### Description
+
+This means Home Assistant cannot reach the Energy Manager under the host you entered.
+
+#### Resolution
+
+1. Make sure your Energy Manager is powered on and connected to your network.
+2. Check that the host is correct and that Home Assistant can reach the device on your network.
+
+{% enddetails %}
+
+{% details "Invalid authentication" %}
+
+### Symptom: "Invalid authentication"
+
+The setup form, or a notification in Home Assistant, shows the message "Invalid authentication".
+
+#### Description
+
+This means the Energy Manager did not accept the serial number or the password.
+
+#### Resolution
+
+1. Check that you entered the correct serial number and password.
+2. If you changed the password on the device, Home Assistant asks you to sign in again. Enter the new password to continue.
+
+{% enddetails %}
 
 ## Removing the integration
 
