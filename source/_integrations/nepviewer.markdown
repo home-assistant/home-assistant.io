@@ -1,7 +1,7 @@
 ---
 title: NEPViewer
 description: Instructions on how to monitor your NEP solar microinverter system in Home Assistant with NEPViewer.
-ha_release: 2026.12
+ha_release: 2027.1
 ha_categories:
   - energy.solar_batteries
 ha_iot_class: Cloud Polling
@@ -46,7 +46,7 @@ The **NEPViewer** integration adds the following devices to Home Assistant:
 
 - **Site**: Each site in your NEPViewer account.
 - **Gateway or microinverter**: Each gateway or microinverter in your NEPViewer account.
-- **Panel**: Each panel that NEPViewer reports for a gateway or microinverter. The panels are named **Panel 1**, **Panel 2**, and so on. They are numbered by serial number across all gateways and microinverters, so a number can change after you add hardware.
+- **Panel**: Each panel that NEPViewer reports for a gateway or microinverter, shown as part of that device. The panels of each gateway or microinverter are named **Panel 1**, **Panel 2**, and so on, by the number that NEPViewer reports for them.
 
 ### Sensors
 
@@ -85,7 +85,7 @@ To add new hardware to Home Assistant, reload the integration.
 ## Known limitations
 
 - The integration requires an internet connection, because it retrieves all data from the NEPViewer cloud.
-- NEPViewer allows only one active session per account. If you sign in with the same account in another place, such as the NEPViewer website or mobile app, the session of Home Assistant ends. At the next update, Home Assistant signs in again, which ends your session in the other place.
+- NEPViewer allows only one active session per account. If you sign in with the same account in another place, such as the NEPViewer website or mobile app, the session of Home Assistant ends. At the next update, Home Assistant signs in again, which ends your session in the other place. If the other place signs in again at the same moment, the sensors are unavailable until the following update.
 - Panels don't have a **Lifetime energy** sensor. NEPViewer splits the lifetime energy of a gateway or microinverter across its panels by each panel's share of the energy produced today, so the value of a panel rises and falls during the day and isn't a meter reading.
 - If the last power that a device reported in the evening isn't 0 W, the device becomes unavailable 90 minutes later, until NEPViewer resets the power at midnight.
 - If a device stops reporting and the day ends, NEPViewer resets its power to 0 W. The device then shows 0 W until it hasn't reported for 24 hours.
