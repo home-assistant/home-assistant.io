@@ -270,76 +270,6 @@ If Home Assistant does not open without a port number, try <a href="http://homea
 If port `80` is already in use, for example, if you use a reverse proxy, Home Assistant uses port `8123`.
 {% endnote %}
 
-{% else %}
-
-Follow this guide if you are already running a supported virtual machine hypervisor. If you are not familiar with virtual machines, install Home Assistant OS directly on [Home Assistant Yellow](/installation/yellow), [Raspberry Pi](/installation/raspberrypi), or [ODROID](/installation/odroid).
-
-### Download the appropriate image
-
-- [VirtualBox (Intel chip)][vdi] (.vdi)
-{% if page.installation_type == 'alternative' %}
-- [KVM/Proxmox][qcow2] (.qcow2)
-- [VMware ESXi/vSphere][Virtual Appliance] (.ova)
-{% endif %}
-
-After downloading the image, extract it if necessary. For example, if it comes in a ZIP file, unzip it.
-
-### Create and configure the virtual machine
-
-When creating the virtual machine, assign memory and CPU resources based on your expected workload. You can increase these resources later if your workload grows.
-
-Minimum resources:
-
-- Memory: 2 GB of RAM
-- Processors: 2 vCPUs
-
-To create the virtual machine, follow the instructions for the hypervisor you use:
-
-{% tabbed_block %}
-
-{% include installation/vm/virtualbox.md %}
-
-{% include installation/vm/unraid.md %}
-{% include installation/vm/kvm_virt_manager.md %}
-{% include installation/vm/kvm_virt_install.md %}
-
-{% if page.installation_type == 'alternative' %}
-
-- title: VMware ESXi/vSphere
-  content: |
-    Use the `E1000` or `E1000E` virtual network adapter. There are confirmed mDNS/Multicast discovery issues when using VMware’s `VMXnet3` virtual network adapter.
-
-    If networking stops working and the virtual machine console repeatedly shows `e1000: Detected Tx Unit Hang`, the emulated `E1000` adapter has stalled. Restart the virtual machine to restore connectivity.
-
-    If you change the network adapter type after installation, reset the network configuration afterwards. The hypervisor assigns the new adapter a different PCI slot, which changes the network interface name inside the virtual machine. The stored network profile no longer matches, and the machine starts up without network access.
-
-    Resetting removes the saved settings of all network interfaces, not only the one that changed, such as static IP addresses. After the restart, set them up again. For the steps, refer to [Setting a static IP address](/docs/configuration/network/#setting-a-static-ip-address).
-
-    To reset the network configuration, open the virtual machine console, enter `login` at the `ha >` prompt, and run:
-
-    ```bash
-    rm -r /mnt/overlay/etc/NetworkManager/system-connections
-    reboot
-    ```
-
-    Home Assistant OS creates a new default DHCP profile for the new interface during boot. The MAC address stays the same, so an existing DHCP reservation keeps working.
-{% endif %}
-
-{% endtabbed_block %}
-
-### Start up your virtual machine
-
-1. Start the virtual machine.
-2. Observe the boot process of the Home Assistant Operating System.
-3. Once completed, you will be able to reach Home Assistant on <a href="http://homeassistant.local" target="_blank">homeassistant.local</a>.
-
-{% note %}
-If you have a stricter network configuration, you might need to access Home Assistant at <a href="http://homeassistant" target="_blank">homeassistant</a> or `http://X.X.X.X` (replace X.X.X.X with your virtual machine's IP address).
-
-If Home Assistant does not open without a port number, try <a href="http://homeassistant.local:8123" target="_blank">homeassistant.local:8123</a>, <a href="http://homeassistant:8123" target="_blank">homeassistant:8123</a>, or `http://X.X.X.X:8123`.
-If port `80` is already in use, for example, if you use a reverse proxy, Home Assistant uses port `8123`.
-{% endnote %}
-
 {% endif %}
 
 With the Home Assistant Operating System installed and accessible, you can continue with onboarding.
@@ -354,8 +284,3 @@ With the Home Assistant Operating System installed and accessible, you can conti
 {% endif %}
 
 [generic-x86-64]: {{release_url}}/{{site.data.version_data.hassos['generic-x86-64']}}/haos_generic-x86-64-{{site.data.version_data.hassos['generic-x86-64']}}.img.xz
-[vmdk]: {{release_url}}/{{site.data.version_data.hassos['ova']}}/haos_ova-{{site.data.version_data.hassos['ova']}}.vmdk.zip
-[vhdx]: {{release_url}}/{{site.data.version_data.hassos['ova']}}/haos_ova-{{site.data.version_data.hassos['ova']}}.vhdx.zip
-[vdi]: {{release_url}}/{{site.data.version_data.hassos['ova']}}/haos_ova-{{site.data.version_data.hassos['ova']}}.vdi.zip
-[qcow2]: {{release_url}}/{{site.data.version_data.hassos['ova']}}/haos_ova-{{site.data.version_data.hassos['ova']}}.qcow2.xz
-[Virtual Appliance]: {{release_url}}/{{site.data.version_data.hassos['ova']}}/haos_ova-{{site.data.version_data.hassos['ova']}}.ova
