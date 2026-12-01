@@ -4,7 +4,7 @@ ha_categories:
   - ai_voice.speech
   - other_ecosystems
 ha_release: '0.60'
-ha_domain: link
+ha_domain: cloud
 related:
   - url: https://support.nabucasa.com/hc/categories/24734619902749
     title: Home Assistant Link user documentation
@@ -28,8 +28,8 @@ The Home Assistant Link allows you to quickly integrate your local Home Assistan
 This {% term integration %} is by default enabled, unless you've disabled or removed the [`default_config:`](/integrations/default_config/) line from your configuration. If that is the case, the following example shows you how to enable this integration manually:
 
 ```yaml
-# Example configuration.yaml entry to enable the link component
-link:
+# Example configuration.yaml entry to enable the Home Assistant Link integration
+cloud:
 ```
 
 Documentation of further configuration possibilities are located at [NabuCasa](https://www.nabucasa.com/config/)
@@ -69,7 +69,7 @@ automation: |
       options:
         zone: zone.home
   actions:
-    - action: link.remote_connect
+    - action: cloud.remote_connect
 {% endexample %}
 
 {% enddetails %}
@@ -95,7 +95,7 @@ automation: |
       options:
         zone: zone.home
   actions:
-    - action: link.remote_disconnect
+    - action: cloud.remote_disconnect
 {% endexample %}
 
 {% enddetails %}
