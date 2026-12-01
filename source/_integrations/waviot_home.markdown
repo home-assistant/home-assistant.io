@@ -1,9 +1,7 @@
 ---
 title: WAVIoT HOME
 description: Instructions on how to integrate WAVIoT HOME devices into Home Assistant.
-ha_release: 2027.1
-ha_category:
-  - Energy
+ha_release: '2027.1'
 ha_iot_class: Cloud Polling
 ha_config_flow: true
 ha_codeowners:
