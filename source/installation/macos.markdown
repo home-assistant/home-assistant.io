@@ -25,7 +25,7 @@ Download the image that matches the chip of your Mac:
 - [VirtualBox (Intel chip)][vdi] (.vdi)
 - [VirtualBox (Apple silicon chip)][vdi_aarch64] (.vdi)
 
-After downloading the image, extract it if necessary. For example, if it comes in a ZIP file, unzip it.
+After downloading the image, unzip the image before continuing.
 
 ### Create and configure the virtual machine
 
