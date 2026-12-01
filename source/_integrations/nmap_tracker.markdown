@@ -5,7 +5,7 @@ ha_domain: nmap_tracker
 ---
 
 As an alternative to the router-based device tracking, it is possible to directly scan the network for devices by using Nmap.
-Targets to scan and exclude can be IP addresses (`192.168.1.1`), networks in CIDR notation (`192.168.1.0/24`), or octet ranges (`192.168.1.1-255`).
+Targets to scan and exclude can be specified in any format that Nmap understands, including IP addresses (`192.168.1.1`), networks in CIDR notation (`192.168.1.0/24`), or octet ranges (`192.168.1.1-255`).
 
 {% note %}
   Please keep in mind that modern smart phones will usually turn off WiFi when they are idle. Simple trackers like this may not be reliable on their own.
