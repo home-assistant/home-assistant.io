@@ -198,15 +198,3 @@ To resolve this, try the following steps:
 3. In the installer, select **Try again**.
 
 {% enddetails %}
-
-{% details "macOS blocked access to the drive" %}
-
-The installation stops with a message that macOS blocked access to the drive, and that this is the removable volumes privacy setting. You entered the right password, but macOS doesn't allow the installer to access removable drives.
-
-To resolve this:
-
-1. Go to **System Settings** > **Privacy & Security** > **Files and Folders**.
-2. Under **Home Assistant Installer**, turn on **Removable Volumes**.
-3. In the installer, select **Try again**.
-
-{% enddetails %}
