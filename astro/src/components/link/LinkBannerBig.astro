@@ -1,0 +1,137 @@
+---
+// "Brought to you by Nabu Casa": a placeholder for a photo beside the
+// Nabu Casa and Open Home Foundation logos, a heading and a paragraph
+// (the slot), on HA White. Ported as is from the Link concept artifact
+// ("Banner Big" in the marketing design system); the photo stacks
+// below the text on phones.
+//
+// TODO: the photo ("the people behind Link") is a placeholder in the
+// concept too. Replace it once there is one.
+import nabuCasa from "../../assets/collaboration/nabu-casa-dark.svg";
+import openHomeFoundation from "../../assets/brands/open-home-foundation-lockup-inline-monochrome-light.svg";
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<div class="banner-big" data-reveal>
+  <div class="banner-big__media">
+    <div class="placeholder" role="img" aria-label="Image: the people behind Link">
+      <span>Image: the people behind Link</span>
+    </div>
+  </div>
+  <div class="paragraph">
+    <div class="paragraph__logos">
+      <img
+        class="nabu-casa"
+        src={nabuCasa.src}
+        width={nabuCasa.width}
+        height={nabuCasa.height}
+        alt="Nabu Casa"
+      />
+      <img
+        class="ohf"
+        src={openHomeFoundation.src}
+        width={openHomeFoundation.width}
+        height={openHomeFoundation.height}
+        alt="Open Home Foundation"
+      />
+    </div>
+    <h3 class="paragraph__title">{title}</h3>
+    <div class="paragraph__body">
+      <slot />
+    </div>
+  </div>
+</div>
+
+<style>
+  .banner-big {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 20px 40px;
+    padding: 40px;
+    border-radius: var(--r-m);
+    background: var(--ha-white);
+  }
+  .banner-big__media {
+    flex: 0 0 448px;
+    max-width: 100%;
+  }
+  .placeholder {
+    aspect-ratio: 448 / 250;
+    border-radius: var(--r-m);
+    background: repeating-linear-gradient(45deg, var(--ha-white) 0 14px, #e9ecf3 14px 28px);
+    border: 1px dashed #c5c6c9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+  }
+  .placeholder span {
+    font-family: var(--fonts-secondary);
+    font-weight: 700;
+    font-size: var(--label);
+    text-transform: uppercase;
+    color: var(--text-body);
+    max-width: 280px;
+  }
+  .paragraph {
+    flex: 1 1 400px;
+    display: flex;
+    flex-direction: column;
+    max-width: 652px;
+  }
+  .paragraph__logos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
+  .nabu-casa,
+  .ohf {
+    height: 17px;
+    width: auto;
+  }
+  .paragraph__title {
+    padding: 12px 0;
+    font-size: var(--h3);
+    letter-spacing: var(--h34-ls);
+  }
+  .paragraph__body {
+    padding: 4px 0;
+    font-size: var(--body-m);
+    line-height: 1.3;
+    color: var(--text-body);
+    display: grid;
+    gap: 12px;
+  }
+  .paragraph__body :global(a) {
+    color: var(--text-display);
+  }
+  @media (max-width: 767px) {
+    .banner-big {
+      flex-direction: column-reverse;
+      padding: 40px 20px;
+      border-radius: var(--r-s);
+    }
+    .banner-big__media {
+      flex-basis: auto;
+      width: 100%;
+    }
+    .paragraph {
+      gap: 16px;
+    }
+    .paragraph__title {
+      padding: 8px 0;
+    }
+    .paragraph__body {
+      font-size: 14px;
+    }
+  }
+</style>

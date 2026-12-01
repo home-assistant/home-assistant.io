@@ -21,9 +21,5 @@ export default {
       dark: true,
       props: { label: "Designed and manufactured by", foundation: false },
     },
-    {
-      name: "light (Home Assistant Link)",
-      props: { label: "Designed and run by", foundation: false, light: true },
-    },
   ],
 };

@@ -1,0 +1,328 @@
+---
+// The Voice Preview Edition photo with speech bubbles saying "Hello" in
+// languages that Home Assistant Link's text-to-speech supports. Ported
+// as is from the Link concept artifact: the bubbles bob gently, and
+// every 0.9s one pops out and back in with the next greeting from the
+// list. With reduced motion they stay still, showing the first seven.
+import { Image } from "astro:assets";
+import photo from "../../assets/link/voice-pe.jpg";
+
+// [language tag, greeting, language name].
+const hellos: [string, string, string][] = [
+  ["en", "Hello", "English"],
+  ["de", "Hallo", "German"],
+  ["fr", "Bonjour", "French"],
+  ["es", "Hola", "Spanish"],
+  ["ja", "こんにちは", "Japanese"],
+  ["nl", "Hallo", "Dutch"],
+  ["it", "Ciao", "Italian"],
+  ["pt-BR", "Oi", "Brazilian Portuguese"],
+  ["pl", "Cześć", "Polish"],
+  ["uk", "Привіт", "Ukrainian"],
+  ["sv", "Hej", "Swedish"],
+  ["el", "Γεια σου", "Greek"],
+  ["ko", "안녕하세요", "Korean"],
+  ["tr", "Merhaba", "Turkish"],
+  ["hi", "नमस्ते", "Hindi"],
+  ["cs", "Ahoj", "Czech"],
+  ["zu", "Sawubona", "Zulu"],
+  ["fi", "Hei", "Finnish"],
+  ["he", "שלום", "Hebrew"],
+  ["zh", "你好", "Chinese"],
+  ["hu", "Szia", "Hungarian"],
+  ["sw", "Jambo", "Swahili"],
+  ["ro", "Salut", "Romanian"],
+  ["ar", "مرحبا", "Arabic"],
+  ["vi", "Xin chào", "Vietnamese"],
+  ["fil", "Kumusta", "Filipino"],
+  ["de-CH", "Grüezi", "Swiss High German"],
+  ["ga", "Dia dhuit", "Irish"],
+  ["th", "สวัสดี", "Thai"],
+  ["pt", "Olá", "European Portuguese"],
+  ["ru", "Привет", "Russian"],
+  ["am", "ሰላም", "Amharic"],
+  ["da", "Hej", "Danish"],
+  ["eu", "Kaixo", "Basque"],
+  ["ta", "வணக்கம்", "Tamil"],
+  ["id", "Halo", "Indonesian"],
+  ["cy", "Helo", "Welsh"],
+  ["mt", "Bonġu", "Maltese"],
+  ["ka", "გამარჯობა", "Georgian"],
+  ["nb", "Hei", "Norwegian"],
+  ["my", "မင်္ဂလာပါ", "Burmese"],
+  ["et", "Tere", "Estonian"],
+  ["fa", "سلام", "Persian"],
+  ["is", "Halló", "Icelandic"],
+  ["km", "សួស្តី", "Khmer"],
+  ["ca", "Hola", "Catalan"],
+  ["ur", "السلام علیکم", "Urdu"],
+  ["hr", "Bok", "Croatian"],
+  ["lo", "ສະບາຍດີ", "Lao"],
+  ["lt", "Labas", "Lithuanian"],
+  ["si", "ආයුබෝවන්", "Sinhala"],
+  ["lv", "Sveiki", "Latvian"],
+  ["yue", "你好", "Cantonese"],
+  ["sk", "Ahoj", "Slovak"],
+  ["kk", "Сәлем", "Kazakh"],
+  ["gl", "Ola", "Galician"],
+  ["pa", "ਸਤ ਸ੍ਰੀ ਅਕਾਲ", "Punjabi"],
+  ["sr", "Здраво", "Serbian"],
+  ["uz", "Salom", "Uzbek"],
+  ["af", "Hallo", "Afrikaans"],
+  ["mn", "Сайн байна уу", "Mongolian"],
+  ["sl", "Živjo", "Slovenian"],
+  ["bn", "নমস্কার", "Bangla"],
+  ["bg", "Здравей", "Bulgarian"],
+  ["ps", "سلام", "Pashto"],
+  ["sq", "Përshëndetje", "Albanian"],
+  ["te", "నమస్కారం", "Telugu"],
+  ["bs", "Zdravo", "Bosnian"],
+  ["ml", "നമസ്കാരം", "Malayalam"],
+  ["mk", "Здраво", "Macedonian"],
+  ["kn", "ನಮಸ್ಕಾರ", "Kannada"],
+  ["az", "Salam", "Azerbaijani"],
+  ["mr", "नमस्कार", "Marathi"],
+  ["hy", "Բարև", "Armenian"],
+  ["gu", "નમસ્તે", "Gujarati"],
+  ["ms", "Helo", "Malay"],
+  ["ne", "नमस्ते", "Nepali"],
+  ["wuu", "侬好", "Wu Chinese"],
+  ["or", "ନମସ୍କାର", "Odia"],
+];
+
+// Where the first seven bubbles sit on the photo, and which way each
+// one's tail points.
+const spots = [
+  { style: "left:4%;top:8%", tail: "br" },
+  { style: "left:38%;top:3%", tail: "b" },
+  { style: "right:5%;top:10%", tail: "bl" },
+  { style: "left:2%;top:46%", tail: "r" },
+  { style: "right:3%;top:54%", tail: "l" },
+  { style: "right:18%;top:82%", tail: "tl" },
+  { style: "left:5%;top:82%", tail: "tr" },
+];
+---
+
+<figure class="voice-hello" data-hellos={JSON.stringify(hellos)}>
+  <Image
+    src={photo}
+    alt="Home Assistant Voice Preview Edition on a table, its light ring glowing"
+    widths={[600, 1200]}
+    sizes="(max-width: 1000px) 100vw, 600px"
+    quality={85}
+  />
+  {
+    spots.map(({ style, tail }, i) => {
+      const [lang, hello, name] = hellos[i];
+      return (
+        <span class="spot" style={`${style};--d:${(i * 0.4).toFixed(1)}s`} aria-hidden="true">
+          <span class:list={["bubble", `bubble--${tail}`]}>
+            <span class="hello" lang={lang} dir="ltr" title={name}>
+              {hello}
+            </span>
+            <span class="code">{lang.toUpperCase()}</span>
+          </span>
+        </span>
+      );
+    })
+  }
+  <figcaption class="sr-only">
+    "Hello" in some of the languages Home Assistant Link text-to-speech
+    supports, including English, German, French, Spanish and Japanese.
+  </figcaption>
+</figure>
+
+<script>
+  // Pop one bubble out and back in with the next greeting, in turn.
+  const figure = document.querySelector<HTMLElement>(".voice-hello");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (figure && !reduced) {
+    const hellos: [string, string, string][] = JSON.parse(
+      figure.dataset.hellos || "[]",
+    );
+    const rtl = new Set(["ar", "he", "fa", "ps", "ur"]);
+    const bubbles = [...figure.querySelectorAll<HTMLElement>(".bubble")];
+    let next = bubbles.length;
+    let turn = 0;
+    setInterval(() => {
+      const bubble = bubbles[turn];
+      const [lang, hello, name] = hellos[next % hellos.length];
+      bubble.classList.remove("is-in");
+      bubble.classList.add("is-out");
+      setTimeout(() => {
+        const text = bubble.querySelector<HTMLElement>(".hello")!;
+        text.textContent = hello;
+        text.lang = lang;
+        text.dir = rtl.has(lang) ? "rtl" : "ltr";
+        text.title = name;
+        bubble.querySelector(".code")!.textContent = lang.toUpperCase();
+        bubble.classList.remove("is-out");
+        bubble.classList.add("is-in");
+      }, 380);
+      next++;
+      turn = (turn + 1) % bubbles.length;
+    }, 900);
+  }
+</script>
+
+<style>
+  .voice-hello {
+    position: relative;
+    margin: auto 0 0;
+    width: 100%;
+    aspect-ratio: 1200 / 799;
+    border-radius: var(--r-s);
+    overflow: hidden;
+  }
+  .voice-hello :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .spot {
+    position: absolute;
+    animation: link-bob 4s ease-in-out infinite;
+    animation-delay: var(--d);
+  }
+  .bubble {
+    position: relative;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 8px 20px -10px #002e3e73;
+  }
+  .bubble:after {
+    content: "";
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: #fff;
+    transform: rotate(45deg);
+  }
+  .bubble--b {
+    transform-origin: 50% 120%;
+  }
+  .bubble--b:after {
+    bottom: -4px;
+    left: calc(50% - 5px);
+  }
+  .bubble--br {
+    transform-origin: 90% 120%;
+  }
+  .bubble--br:after {
+    bottom: -4px;
+    right: 12px;
+  }
+  .bubble--bl {
+    transform-origin: 10% 120%;
+  }
+  .bubble--bl:after {
+    bottom: -4px;
+    left: 12px;
+  }
+  .bubble--r {
+    transform-origin: 110% 50%;
+  }
+  .bubble--r:after {
+    right: -4px;
+    top: calc(50% - 5px);
+  }
+  .bubble--l {
+    transform-origin: -10% 50%;
+  }
+  .bubble--l:after {
+    left: -4px;
+    top: calc(50% - 5px);
+  }
+  .bubble--tl {
+    transform-origin: 10% -20%;
+  }
+  .bubble--tl:after {
+    top: -4px;
+    left: 12px;
+  }
+  .bubble--tr {
+    transform-origin: 90% -20%;
+  }
+  .bubble--tr:after {
+    top: -4px;
+    right: 12px;
+  }
+  .bubble:global(.is-out) {
+    animation: link-pop-out 0.36s cubic-bezier(0.5, 0, 0.75, 0) forwards;
+  }
+  .bubble:global(.is-in) {
+    animation: link-pop-in 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+  .hello {
+    position: relative;
+    z-index: 1;
+    font-family: var(--fonts-primary), system-ui, sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    line-height: 1.2;
+    color: var(--text-display);
+    white-space: nowrap;
+  }
+  .code {
+    position: relative;
+    z-index: 1;
+    font-family: var(--fonts-secondary);
+    font-weight: 700;
+    font-size: 9px;
+    color: var(--text-body);
+    letter-spacing: 0.02em;
+  }
+  @media (max-width: 600px) {
+    .bubble {
+      padding: 5px 8px;
+      border-radius: 8px;
+    }
+    .hello {
+      font-size: 11px;
+    }
+    .code {
+      font-size: 7px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .spot,
+    .bubble {
+      animation: none !important;
+    }
+  }
+
+  @keyframes link-bob {
+    0%,
+    to {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-4px);
+    }
+  }
+  @keyframes link-pop-out {
+    0% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    to {
+      opacity: 0;
+      transform: scale(0.3);
+    }
+  }
+  @keyframes link-pop-in {
+    0% {
+      opacity: 0;
+      transform: scale(0.3);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+</style>

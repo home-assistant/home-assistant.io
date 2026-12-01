@@ -1,6 +1,6 @@
-// Fixtures for the FAQ. All questions start closed.
+// Fixtures for the Connect FAQ. All questions start closed.
 export default {
-  title: "FAQ",
+  title: "Connect FAQ",
   wide: true,
   description: "Accordion of questions on light gray.",
   variants: [

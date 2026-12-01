@@ -1,23 +1,16 @@
 ---
-// Product bar of the Home Assistant Link page: the product name, links
-// to the page's sections and a "Try it free" button. Below the Connect
-// desk width (992px) the links fold into a menu behind a round button;
-// the button stays.
-//
-// The light counterpart of ConnectNav (src/components/connect/aux-2/),
-// with the same structure and behavior, for a page that starts on a
-// light photo instead of a dark one:
-//   - Place it first in the page's <main>, before the hero. It sticks
-//     to the top of the window and overlaps the hero (a negative margin
-//     as tall as the bar), navy on transparent.
-//   - It is a frosted white panel throughout, so the navy text stays
-//     readable over the photo. Once the page scrolls it shrinks from
-//     120px to 80px and turns whiter (data-stuck).
-//   - The open menu (below 992px) is the same frosted panel behind the
-//     bar, its links centered in a column.
+// Product bar of the Home Assistant Link page: "Home Assistant Link",
+// links to the page's sections and a "Get Link" button. Ported as is
+// from the Link concept artifact:
+//   - Place it first in the page, before the hero. It sticks to the top
+//     of the window and overlaps the hero (a negative margin as tall as
+//     the bar, `--nav-h`, measured by the script), transparent until
+//     the page scrolls, then frosted white with a hairline (is-stuck).
+//   - Below 961px the links fold into a menu behind a round HA Blue
+//     button; the "Get Link" button stays.
 // The page's site header should scroll away (Site's `stickyHeader`
 // off), so only this bar stays on top.
-import Button from "../Button.astro";
+import LinkCta from "./LinkCta.astro";
 
 interface Link {
   label: string;
@@ -25,341 +18,229 @@ interface Link {
 }
 
 interface Props {
-  // The page's sections ("#features").
   links: Link[];
-  // Where the button leads: the sign-up page.
   ctaHref: string;
   ctaLabel: string;
 }
 
 const { links, ctaHref, ctaLabel } = Astro.props;
-const menuId = `link-menu-${crypto.randomUUID().slice(0, 8)}`;
 ---
 
-<!-- Scrolls out of view as the page scrolls: the bar's cue to shrink. -->
-<div class="link-nav-sentinel" data-link-nav-sentinel></div>
-<nav class="link-nav" aria-label="Product" data-link-nav>
-  <div class="bar">
-    <p class="name">
-      <strong>Home Assistant</strong>{" "}<span>Link</span>
-    </p>
-
-    <input
-      class="menu-state"
-      type="checkbox"
-      id={menuId}
-      aria-label="Product menu"
-    />
-    <label class="menu-button" for={menuId}>
-      <span class="bars" aria-hidden="true"></span>
-    </label>
-
-    <div class="menu">
-      <ul class="links">
+<header class="nav-bar" data-link-nav>
+  <div class="wrap nav-bar__inner">
+    <a class="nav-bar__logo" href="#top" aria-label="Home Assistant Link, back to top">
+      <span class="ha">Home Assistant</span>{" "}<span class="product">Link</span>
+    </a>
+    <nav aria-label="Page">
+      <ul class="nav-links" id="link-nav-links">
         {
-          links.map(({ label, href }: Link) => (
+          links.map(({ label, href }) => (
             <li>
-              <a href={href}>{label}</a>
+              <a class="link" href={href}>
+                {label}
+              </a>
             </li>
           ))
         }
+        <li class="nav-links__cta">
+          <LinkCta href={ctaHref}>{ctaLabel}</LinkCta>
+        </li>
       </ul>
+    </nav>
+    <div class="nav-bar__mobile">
+      <LinkCta href={ctaHref}>{ctaLabel}</LinkCta>
+      <button
+        class="menu-btn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="link-nav-links"
+        aria-label="Open menu"
+      >
+        <span>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M3 18V16H21V18H3ZM3 13V11H21V13H3ZM3 8V6H21V8H3Z" fill="#002E3E" />
+          </svg>
+        </span>
+      </button>
     </div>
-
-    <Button href={ctaHref} class="cta" data-link-cta="navbar">{ctaLabel}</Button>
   </div>
-</nav>
+</header>
 
 <script>
-  // Mark the bar as stuck once the page scrolls (styles: data-stuck).
-  const sentinel = document.querySelector("[data-link-nav-sentinel]");
-  const nav = document.querySelector<HTMLElement>("[data-link-nav]");
-  if (sentinel && nav) {
-    new IntersectionObserver(([entry]) => {
-      nav.toggleAttribute(
-        "data-stuck",
-        !entry.isIntersecting && entry.boundingClientRect.top < 0,
-      );
-    }).observe(sentinel);
+  // The menu button opens and closes the folded links; choosing a link
+  // closes them.
+  const button = document.querySelector<HTMLButtonElement>(".menu-btn");
+  const links = document.getElementById("link-nav-links");
+  button?.addEventListener("click", () => {
+    const open = button.getAttribute("aria-expanded") === "true";
+    button.setAttribute("aria-expanded", String(!open));
+    button.setAttribute("aria-label", open ? "Open menu" : "Close menu");
+    links?.classList.toggle("is-open", !open);
+  });
+  links?.querySelectorAll("a").forEach((link) =>
+    link.addEventListener("click", () => {
+      links.classList.remove("is-open");
+      button?.setAttribute("aria-expanded", "false");
+    }),
+  );
 
-    // Choosing a link in the open menu closes it.
-    const menuState = nav.querySelector<HTMLInputElement>(".menu-state");
-    nav.querySelector(".menu")?.addEventListener("click", (event) => {
-      if (menuState && (event.target as Element).closest("a")) {
-        menuState.checked = false;
-      }
+  // Measure the bar (--nav-h: the hero starts under it) and frost it
+  // once it sticks to the top of the window.
+  const bar = document.querySelector<HTMLElement>("[data-link-nav]");
+  if (bar) {
+    const measure = () =>
+      document.documentElement.style.setProperty(
+        "--nav-h",
+        `${bar.offsetHeight}px`,
+      );
+    const stick = () =>
+      bar.classList.toggle(
+        "is-stuck",
+        window.scrollY > 0 && bar.getBoundingClientRect().top <= 0.5,
+      );
+    addEventListener("scroll", stick, { passive: true });
+    addEventListener("resize", () => {
+      measure();
+      stick();
     });
+    measure();
+    stick();
   }
 </script>
 
-<style lang="scss">
-  @use "../../styles/breakpoints";
-  @use "../../styles/layout";
-
-  /* Section links land below the stuck bar, not under it. */
-  :global(html:has([data-link-nav])) {
-    scroll-padding-top: calc(5rem + var(--space-large));
-  }
-
-  .link-nav-sentinel {
-    height: 1px;
-    margin-bottom: -1px;
-  }
-
-  .link-nav {
-    --nav-height: 7.5rem;
-
-    color: var(--color-ink);
-    height: 7.5rem;
-    margin-bottom: -7.5rem;
-    pointer-events: none;
+<style>
+  .nav-bar {
     position: sticky;
     top: 0;
-    z-index: 10;
-
-    &[data-stuck] {
-      --nav-height: 5rem;
-    }
+    z-index: 50;
+    background: transparent;
+    backdrop-filter: none;
+    border-bottom: 1px solid transparent;
+    margin-bottom: calc(var(--nav-h, 87px) * -1);
+    transition:
+      background 0.25s,
+      border-color 0.25s,
+      backdrop-filter 0.25s;
   }
-
-  .bar {
-    @include layout.container;
-    align-items: center;
-    box-sizing: border-box;
+  .nav-bar.is-stuck {
+    background: #ffffffeb;
+    backdrop-filter: blur(8px);
+    border-bottom-color: var(--banner-stroke);
+  }
+  .nav-bar__inner {
     display: flex;
-    gap: var(--space-large);
-    height: var(--nav-height);
+    align-items: center;
     justify-content: space-between;
-    pointer-events: auto;
-    position: relative;
-    transition: height 0.3s ease-out;
-
-    /* The frosted panel. Lighter over the hero, where the photo's wood
-       would otherwise sit behind the navy text; whiter once stuck. */
-    &::before {
-      backdrop-filter: blur(10px);
-      background: rgb(255 255 255 / 55%);
-      box-shadow: 0 1px 0 rgb(0 46 62 / 8%);
-      content: "";
-      inset: 0;
-      position: absolute;
-      transition: background-color 0.3s ease-out;
-      z-index: -1;
-
-      [data-stuck] & {
-        background: rgb(255 255 255 / 80%);
-      }
-
-      :has(.menu-state:checked) & {
-        background: transparent;
-        box-shadow: none;
-      }
-    }
+    gap: 20px;
+    min-height: 80px;
+    padding-top: 20px;
+    padding-bottom: 20px;
   }
-
-  .name {
-    font-family: var(--font-heading);
-    font-size: var(--font-size-xlarge);
-    line-height: 1.2;
-    margin: 0 auto 0 0;
-
-    strong {
-      font-weight: 600;
-    }
-
-    span {
-      font-weight: 300;
-    }
+  .nav-bar__logo {
+    text-decoration: none;
+    font-family: var(--fonts-primary);
+    font-size: 28px;
+    color: var(--text-display);
+    white-space: nowrap;
   }
-
-  .menu-state {
-    height: 0;
-    left: 0;
-    opacity: 0;
-    position: fixed;
-    top: 0;
-    width: 0;
+  .nav-bar__logo .ha {
+    font-weight: 600;
   }
-
-  .bar :global(.cta) {
-    flex: none;
-    order: 1;
+  .nav-bar__logo .product {
+    font-weight: 300;
   }
-
-  .menu-button {
-    align-items: center;
-    background: var(--color-ink);
-    border-radius: 50%;
-    color: var(--color-text-inverse);
-    cursor: pointer;
-    display: flex;
-    flex: none;
-    height: 2rem;
-    justify-content: center;
-    margin-left: calc(var(--space-small) - var(--space-large));
-    order: 2;
-    user-select: none;
-    width: 2rem;
-
-    &:hover,
-    .menu-state:focus-visible + & {
-      background: #006895;
-    }
-  }
-
-  .bars {
-    --bar-gap: 0.375rem;
-    --bar-weight: 0.125rem;
-
-    background: currentColor;
-    height: var(--bar-weight);
-    position: relative;
-    transition: background-color 0.1s;
-    width: 1rem;
-
-    &::before,
-    &::after {
-      background: currentColor;
-      content: "";
-      height: var(--bar-weight);
-      left: 0;
-      position: absolute;
-      transition: transform 0.1s;
-      width: 100%;
-    }
-
-    &::before {
-      transform: translateY(calc(var(--bar-gap) * -1));
-    }
-
-    &::after {
-      transform: translateY(var(--bar-gap));
-    }
-
-    .menu-state:checked + .menu-button & {
-      background-color: transparent;
-
-      &::before {
-        transform: rotate(45deg);
-      }
-
-      &::after {
-        transform: rotate(-45deg);
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      &,
-      &::before,
-      &::after {
-        transition: none;
-      }
-    }
-  }
-
-  .menu {
-    align-items: center;
-    display: none;
-    flex-direction: column;
-    gap: var(--space-large);
-    left: 0;
-    padding: var(--nav-height) var(--layout-gutter) var(--space-xlarge);
-    position: absolute;
-    right: 0;
-    top: 0;
-    transition: padding-top 0.3s ease-out;
-    z-index: -1;
-
-    &::before {
-      backdrop-filter: blur(10px);
-      background: rgb(255 255 255 / 85%);
-      content: "";
-      inset: 0;
-      position: absolute;
-      z-index: -1;
-    }
-
-    .menu-state:checked ~ & {
-      display: flex;
-    }
-  }
-
-  .links {
-    align-items: center;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-large);
+  .nav-links {
     list-style: none;
     margin: 0;
     padding: 0;
-
-    a {
-      color: var(--color-ink);
-      font-family: var(--font-heading);
-      font-size: var(--font-size-medium);
-      position: relative;
-      text-decoration: none;
-
-      /* An HA Blue underline that grows in from the left on hover. */
-      &::after {
-        background: #18bcf2;
-        border-radius: var(--radius-pill);
-        bottom: -0.375rem;
-        content: "";
-        height: 0.125rem;
-        left: 0;
-        position: absolute;
-        transform: scaleX(0);
-        transform-origin: left;
-        transition: transform 0.2s ease-out;
-        width: 100%;
-      }
-
-      &:hover::after,
-      &:focus-visible::after {
-        transform: none;
-      }
-    }
+    display: flex;
+    align-items: center;
+    gap: 24px;
   }
-
-  @media (prefers-reduced-motion: reduce) {
-    .bar,
-    .menu,
-    .links a::after {
-      transition: none;
-    }
+  .link {
+    font-family: var(--fonts-primary);
+    font-weight: 500;
+    font-size: var(--menu);
+    color: var(--text-display);
+    text-decoration: none;
+    line-height: 1;
   }
-
-  @media only screen and (min-width: breakpoints.$connect-desk) {
-    .name {
-      font-size: var(--font-size-heading);
+  .link:hover {
+    color: var(--cta-secondary-hover);
+  }
+  .nav-links__cta {
+    padding: 4px;
+  }
+  .nav-bar__mobile {
+    display: none;
+    align-items: center;
+    gap: 8px;
+  }
+  .menu-btn {
+    width: 32px;
+    height: 32px;
+    padding: 4px;
+    border: 0;
+    border-radius: var(--r-full);
+    background: var(--cta-default);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .menu-btn span {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3px;
+  }
+  .menu-btn svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+  }
+  @media (max-width: 960px) {
+    .nav-bar__inner {
+      min-height: 64px;
+      padding-top: 12px;
+      padding-bottom: 12px;
     }
-
-    .menu-button {
-      display: none;
+    .nav-bar__logo {
+      font-size: 22px;
     }
-
-    .menu,
-    .menu-state:checked ~ .menu {
+    .nav-bar__mobile {
       display: flex;
-      flex-direction: row;
-      padding: 0;
-      position: static;
-      z-index: auto;
-
-      &::before {
-        content: none;
-      }
     }
-
-    .links {
-      flex-direction: row;
-      gap: var(--space-xlarge);
+    nav {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
     }
-
-    .bar :global(.cta) {
-      margin-left: calc(var(--space-xxlarge) - var(--space-large));
-      order: 0;
+    .nav-links {
+      display: none;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      background: #fff;
+      border-bottom: 1px solid var(--banner-stroke);
+      padding: 8px var(--margin) 16px;
+    }
+    .nav-links.is-open {
+      display: flex;
+    }
+    .nav-links li {
+      border-bottom: 1px solid var(--banner-stroke);
+    }
+    .link {
+      display: block;
+      padding: 16px 0;
+      font-size: 16px;
+    }
+    .nav-links__cta {
+      display: none;
     }
   }
 </style>

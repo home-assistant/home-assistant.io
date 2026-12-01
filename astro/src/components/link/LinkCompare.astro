@@ -1,242 +1,229 @@
 ---
-// "Link does things differently": Home Assistant Link beside a Big
-// Tech cloud, point by point, on HA Black-family navy. Each row pairs
-// Link's answer (a check in HA Blue) with the other cloud's (a cross,
-// muted).
-//
-// Built after the comparison in the Link concept artifact. On phones
-// the two sides stack, Link first; from the tablet width (768px) they
-// sit side by side and each row lines up across both, so the pairs
-// read as a table. It is a list of pairs rather than a <table>: the
-// site prefers lists, which read better on phones and to screen
-// readers here, and each point carries its side's name for them.
-import Icon from "../Icon.astro";
-
+// "Link does things differently": Home Assistant Link beside Big Tech
+// clouds, row by row, on the page's navy. Ported as is from the Link
+// concept artifact: Link's column is tinted HA Blue with a happy face
+// on each point (it bounces on hover), the other column has a sad face
+// in red (it shakes). The rows are an ARIA table, so each pair reads as
+// one row to screen readers.
 export interface ComparePoint {
   title: string;
   text: string;
 }
 
 interface Props {
-  title: string;
-  ours: { name: string; points: ComparePoint[] };
-  theirs: { name: string; points: ComparePoint[] };
+  // Each row: Link's point, then the other cloud's.
+  rows: [ComparePoint, ComparePoint][];
+  ours: string;
+  theirs: string;
 }
 
-const { title, ours, theirs } = Astro.props;
-const rows = ours.points.length;
+const { rows, ours, theirs } = Astro.props;
+
+const happy =
+  "M12,2C6.47,2 2,6.5 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M15.5,8A1.5,1.5 0 0,1 17,9.5A1.5,1.5 0 0,1 15.5,11A1.5,1.5 0 0,1 14,9.5A1.5,1.5 0 0,1 15.5,8M8.5,8A1.5,1.5 0 0,1 10,9.5A1.5,1.5 0 0,1 8.5,11A1.5,1.5 0 0,1 7,9.5A1.5,1.5 0 0,1 8.5,8M12,17.5C9.67,17.5 7.69,16.04 6.89,14H17.11C16.3,16.04 14.33,17.5 12,17.5Z";
+const sad =
+  "M12,2C6.47,2 2,6.47 2,12C2,17.53 6.47,22 12,22A10,10 0 0,0 22,12C22,6.47 17.5,2 12,2M6.76,8.82L7.82,7.76L8.88,8.82L9.94,7.76L11,8.82L9.94,9.88L11,10.94L9.94,12L8.88,10.94L7.82,12L6.76,10.94L7.82,9.88L6.76,8.82M6.89,17.5C7.69,15.46 9.67,14 12,14C14.33,14 16.31,15.46 17.11,17.5H6.89M17.24,10.94L16.18,12L15.12,10.94L14.06,12L13,10.94L14.06,9.88L13,8.82L14.06,7.76L15.12,8.82L16.18,7.76L17.24,8.82L16.18,9.88L17.24,10.94Z";
 ---
 
-<section class="link-compare" id="why-link">
-  <div class="inner">
-    <header>
-      <h2>{title}</h2>
-      <p class="lead"><slot /></p>
-    </header>
-
-    <div class="sides" style={`--rows: ${rows}`}>
-      <div class="side ours">
-        <p class="side-name">{ours.name}</p>
-        <ul>
-          {
-            ours.points.map(({ title, text }) => (
-              <li>
-                <Icon name="check" class="mark" />
-                <h3>
-                  {title}
-                  <span class="visually-hidden"> ({ours.name})</span>
-                </h3>
-                <p>{text}</p>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-      <div class="side theirs">
-        <p class="side-name">{theirs.name}</p>
-        <ul>
-          {
-            theirs.points.map(({ title, text }) => (
-              <li>
-                <Icon name="close" class="mark" />
-                <h3>
-                  {title}
-                  <span class="visually-hidden"> ({theirs.name})</span>
-                </h3>
-                <p>{text}</p>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
+<div class="compare-grid" role="table" aria-label={`${ours} compared with ${theirs}`}>
+  <div class="row row--head" role="row">
+    <div class="col col--link" role="columnheader">
+      <span class="head head--link">{ours}</span>
+    </div>
+    <div class="col col--cloud" role="columnheader">
+      <span class="head head--cloud">{theirs}</span>
     </div>
   </div>
-</section>
-
-<style lang="scss">
-  @use "../../styles/breakpoints";
-  @use "../../styles/layout";
-
-  .link-compare {
-    background: var(--color-ink);
-    color: var(--color-text-inverse);
-    font-family: var(--font-heading);
+  {
+    rows.map(([link, cloud]) => (
+      <div class="row" role="row" data-reveal>
+        <div class="col col--link" role="cell">
+          <div class="specs-item__head">
+            <svg class="mark mark--link" viewBox="0 0 24 24" aria-hidden="true">
+              <path d={happy} />
+            </svg>
+            <h4>{link.title}</h4>
+          </div>
+          <p class="specs-item__body">{link.text}</p>
+        </div>
+        <div class="col col--cloud" role="cell">
+          <div class="specs-item__head">
+            <svg class="mark mark--cloud" viewBox="0 0 24 24" aria-hidden="true">
+              <path d={sad} />
+            </svg>
+            <h4>{cloud.title}</h4>
+          </div>
+          <p class="specs-item__body">{cloud.text}</p>
+        </div>
+      </div>
+    ))
   }
+</div>
 
-  .inner {
-    @include layout.container;
+<style>
+  .compare-grid {
+    display: grid;
+    gap: 0;
+    --icon-green: #16f3be;
+    --icon-red: #ff5c5c;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px;
+  }
+  .col {
     display: flex;
     flex-direction: column;
-    gap: var(--space-xxlarge);
-    padding-block: var(--space-xxxlarge);
+    gap: 8px;
+    padding: 20px 24px 28px;
   }
-
-  header {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-large);
-    max-width: 48rem;
+  .col--link {
+    background: #18bcf214;
   }
-
-  h2 {
-    font-size: var(--font-size-section);
-    font-weight: 600;
-    letter-spacing: -0.03em;
-    line-height: 1.1;
-    margin: 0;
+  .row--head .col {
+    padding-top: 24px;
+    padding-bottom: 8px;
+    border-radius: var(--r-m) var(--r-m) 0 0;
   }
-
-  .lead {
-    color: var(--color-text-inverse-muted);
-    font-family: var(--font-sans);
-    font-size: var(--font-size-prose);
-    line-height: 1.5;
-    margin: 0;
+  .row:last-child .col--link {
+    border-radius: 0 0 var(--r-m) var(--r-m);
   }
-
-  .sides {
-    display: grid;
-    gap: var(--space-xlarge);
+  .row--head .col--cloud,
+  .row:not(.row--head) .col--cloud {
+    background: transparent;
   }
-
-  .side {
-    border-radius: var(--radius-medium);
-    display: grid;
-    gap: var(--space-xlarge);
-    padding: var(--space-xlarge);
-  }
-
-  .ours {
-    background: rgb(24 188 242 / 12%);
-    border: 1px solid rgb(24 188 242 / 35%);
-  }
-
-  .theirs {
-    border: 1px solid rgb(255 255 255 / 12%);
-  }
-
-  .side-name {
-    border-radius: var(--radius-pill);
-    font-size: var(--font-size-small);
+  .head {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 16px;
+    border-radius: var(--r-full);
+    font-family: var(--fonts-secondary);
+    font-stretch: 99%;
     font-weight: 700;
-    justify-self: start;
-    margin: 0;
-    padding: 0.375rem var(--space-large);
+    font-size: var(--label);
+    line-height: 1;
     text-transform: uppercase;
+    align-self: flex-start;
   }
-
-  .ours .side-name {
-    background: #18bcf2;
-    color: var(--color-ink);
+  .head--link {
+    background: var(--cta-default);
+    color: var(--text-display);
   }
-
-  .theirs .side-name {
-    box-shadow: inset 0 0 0 1px var(--color-text-inverse-muted);
-    color: var(--color-text-inverse-muted);
+  .head--cloud {
+    box-shadow: inset 0 0 0 1px var(--text-on-dark-body);
+    color: var(--text-on-dark-body);
   }
-
-  ul {
-    display: grid;
-    gap: var(--space-xlarge);
-    list-style: none;
-    margin: 0;
-    padding: 0;
+  .specs-item__head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0 0;
   }
-
-  li {
-    column-gap: var(--space-medium);
-    display: grid;
-    grid-template-columns: auto 1fr;
-    row-gap: var(--space-xsmall);
+  h4 {
+    padding: 4px 0;
+    font-size: var(--h3);
+    letter-spacing: var(--h34-ls);
+    color: var(--text-on-dark-heading);
   }
-
-  li :global(.mark) {
-    border-radius: 50%;
-    font-size: 1rem;
-    grid-row: span 2;
-    margin-top: 0.125rem;
-    padding: 0.25rem;
+  .col--cloud h4 {
+    color: var(--text-on-dark-body);
   }
-
-  .ours li :global(.mark) {
-    background: #18bcf2;
-    color: var(--color-ink);
+  .specs-item__body {
+    padding: 4px 0;
+    font-size: var(--body-m);
+    line-height: 1.3;
+    color: #fff;
   }
-
-  .theirs li :global(.mark) {
-    background: rgb(255 255 255 / 12%);
-    color: var(--color-text-inverse-muted);
+  .col--cloud .specs-item__body {
+    color: var(--text-on-dark-body);
   }
-
-  h3 {
-    font-size: var(--font-size-xlarge);
-    font-weight: 600;
-    line-height: 1.2;
-    margin: 0;
+  .mark {
+    display: block;
+    width: 28px;
+    height: 28px;
+    flex: none;
+    transform-origin: 50% 60%;
   }
-
-  .theirs h3 {
-    color: var(--color-text-inverse-muted);
+  .mark--link {
+    fill: var(--icon-green);
   }
-
-  li p {
-    color: var(--color-text-inverse-muted);
-    font-family: var(--font-sans);
-    font-size: var(--font-size-large);
-    line-height: 1.5;
-    margin: 0;
+  .mark--cloud {
+    fill: var(--icon-red);
   }
-
-  .ours li p {
-    color: var(--color-text-inverse);
+  .col--link:hover .mark--link {
+    animation: link-happy 0.7s ease-in-out 1;
   }
-
-  .visually-hidden {
-    clip-path: inset(50%);
-    height: 1px;
-    overflow: hidden;
-    position: absolute;
-    white-space: nowrap;
-    width: 1px;
+  .col--cloud:hover .mark--cloud {
+    animation: link-shake 0.45s ease-in-out 1;
   }
-
-  /* Side by side, each point lined up with its counterpart: both lists
-     share the rows of the grid (subgrid). */
-  @media only screen and (min-width: breakpoints.$tab) {
-    .sides {
-      grid-template-columns: 1fr 1fr;
-      grid-template-rows: auto repeat(var(--rows), auto);
-      row-gap: 0;
+  @media (prefers-reduced-motion: reduce) {
+    .col:hover .mark {
+      animation: none;
     }
-
-    .side {
-      grid-row: 1 / -1;
-      grid-template-rows: subgrid;
-      row-gap: var(--space-xlarge);
+  }
+  @media (max-width: 767px) {
+    .row {
+      gap: 8px;
     }
+    .col {
+      padding: 14px 10px 18px;
+    }
+    .row--head .col {
+      padding-top: 14px;
+    }
+    .head {
+      padding: 6px 10px;
+      font-size: 10px;
+    }
+    .specs-item__head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+    .mark {
+      width: 24px;
+      height: 24px;
+    }
+    h4 {
+      font-size: 16px;
+    }
+    .specs-item__body {
+      font-size: 14px;
+    }
+  }
 
-    ul {
-      display: contents;
+  @keyframes link-happy {
+    0%,
+    to {
+      transform: translateY(0) rotate(0) scale(1);
+    }
+    25% {
+      transform: translateY(-5px) rotate(-12deg) scale(1.12);
+    }
+    50% {
+      transform: translateY(0) rotate(0) scale(1);
+    }
+    75% {
+      transform: translateY(-5px) rotate(12deg) scale(1.12);
+    }
+  }
+  @keyframes link-shake {
+    0%,
+    to {
+      transform: translate(0) rotate(0);
+    }
+    20% {
+      transform: translate(-3px) rotate(-8deg);
+    }
+    40% {
+      transform: translate(3px) rotate(8deg);
+    }
+    60% {
+      transform: translate(-2px) rotate(-5deg);
+    }
+    80% {
+      transform: translate(2px) rotate(5deg);
     }
   }
 </style>

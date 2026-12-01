@@ -1,10 +1,8 @@
 ---
-// Frequently asked questions of a product page: a heading and an
-// accordion of questions, on white. Its id is `faq`, the target of the
-// product bar's FAQ link. All questions start closed (the Figma file
-// shows the first one open). The heading is "Any questions?" unless
-// the page gives a `title`. Used by the Connect AUX-2 and Home
-// Assistant Link pages.
+// Frequently asked questions of a Connect product page: a heading and
+// an accordion of questions, on the site's light gray. Its id is
+// `faq`, the target of the product bar's FAQ link. All questions start
+// closed (the Figma file shows the first one open).
 //
 // Built from "FAQ" in the Figma file "Connect AUX-2" (node 2002:36189).
 // It replaces the per-page `#faq` section of the Jekyll Connect pages
@@ -25,7 +23,7 @@
 // data, built from the same items so it always matches the page. Each
 // answer keeps its HTML (links included), and its CTA follows as a
 // link.
-import Icon from "./Icon.astro";
+import Icon from "../../Icon.astro";
 
 export interface FaqItem {
   question: string;
@@ -35,10 +33,9 @@ export interface FaqItem {
 
 interface Props {
   items: FaqItem[];
-  title?: string;
 }
 
-const { items, title = "Any questions?" } = Astro.props;
+const { items } = Astro.props;
 
 // The answer as schema.org reads it: the answer's HTML, then the CTA
 // as a link.
@@ -60,9 +57,9 @@ const schemaJson = JSON.stringify(schema).replace(/</g, "\\u003c");
 
 <script type="application/ld+json" set:html={schemaJson} />
 
-<section class="faq" id="faq">
+<section class="connect-faq" id="faq">
   <div class="inner">
-    <h2>{title}</h2>
+    <h2>Any questions?</h2>
     {
       items.map(({ question, answer, cta }: FaqItem, i: number) => (
         <div class="item">
@@ -95,10 +92,10 @@ const schemaJson = JSON.stringify(schema).replace(/</g, "\\u003c");
 </section>
 
 <style lang="scss">
-  @use "../styles/breakpoints";
-  @use "../styles/layout";
+  @use "../../../styles/breakpoints";
+  @use "../../../styles/layout";
 
-  .faq {
+  .connect-faq {
     background: var(--color-surface);
     color: var(--color-ink);
     font-family: var(--font-heading);

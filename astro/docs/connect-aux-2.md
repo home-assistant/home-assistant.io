@@ -65,7 +65,7 @@ engine in `src/lib/connect/aux-2/drawing/`:
 | `ConnectPrice` | Price section, `id="buy"`. |
 | `ConnectCollaboration` | "Every purchase supports the Open Home" banner, with "Brought to you by" Nabu Casa and "A commercial partner of the" Open Home Foundation. |
 | `ConnectSpecs` | Specifications, `id="specs"`. |
-| `Faq` (in `src/components/`) | FAQ accordion, `id="faq"`. Shared with the Home Assistant Link page. |
+| `ConnectFaq` | FAQ accordion, `id="faq"`. |
 
 Shared component: `src/components/CollaborationBadge.astro` ("Designed
 and built by"), a port of `source/_includes/collaboration/ohf-x-nabu-casa.html`

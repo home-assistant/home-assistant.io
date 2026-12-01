@@ -6,47 +6,48 @@ integration documentation stays at `/cloud/`.
 
 ## Status
 
-- First pass, built from the copy doc and the concept artifact. Copy and
-  structure are under review with marketing.
+- A faithful port of the Link concept artifact made with the marketing
+  machine: same sections, copy, components, styles and interactions.
+  Only the site's own header and footer are the website's.
 - Served at `/link/`: it is in `served-routes.json` and has no Jekyll
   version.
 
 ## Sources
 
-- Copy: "Home Assistant Link new web copy proposal" (Google Doc,
-  December 2026).
-- Look: the "Home Assistant Link" concept artifact made with the
-  marketing machine (light hero on a photo, HA Blue accents, a dark
-  comparison). Its hero photo and the Voice Preview Edition photo are in
-  `src/assets/link/`.
+- Design and copy: the "Home Assistant Link" concept artifact (an Astro
+  build itself). Its copy follows "Home Assistant Link new web copy
+  proposal" (Google Doc, December 2026).
+- The hero photo and the Voice Preview Edition photo come from the
+  artifact (`src/assets/link/`).
 - There is no Figma file for this page yet.
 
 ## Files
 
-- `src/pages/link/index.astro`: the page and its page-level styles.
-- `src/pages/link/_content.ts`: prices, the comparison and the FAQ.
-- `src/components/link/`: `LinkNav`, `LinkHero`, `LinkSectionHeader`,
-  `LinkLabel`, `LinkFeature`, `LinkCompare`, `LinkPrice`,
-  `LinkCollaboration`. Each is the light counterpart of a Connect
-  component, where there is one.
-- Shared components: `Faq` (moved up from the Connect AUX-2 page for
-  this page, with an optional `title`), `CollaborationBadge` (new
-  `light` variant), `Button`.
+- `src/pages/link/index.astro`: the page, its section styles, and the
+  concept's design tokens and base styles, scoped to `.link-page`.
+- `src/pages/link/_content.ts`: prices, the comparison, the cards,
+  specs and FAQ.
+- `src/components/link/`: one component per component of the concept,
+  with its markup and styles carried over as is: `LinkNav`, `LinkCta`,
+  `LinkLabel`, `LinkCompare`, `LinkVoiceHello`, `LinkSpecsGrid`,
+  `LinkPrice`, `LinkBannerBig`, `LinkSpecs`, `LinkFaq`.
 
-## Decisions
+## Differences from the concept
 
-- Section order follows the copy doc, with one change it suggests: the
-  comparison ("Link does things differently") comes right after the
-  features, before "Use what you already own".
-- Prices show in one currency: euros in European time zones, US dollars
-  elsewhere (`LinkPrice`). Without JavaScript both show.
-- Every "Try it free" button leads to Nabu Casa's sign-up page,
-  `https://www.nabucasa.com/link/` (`signUp` in `_content.ts`).
+- Fonts are the site's Figtree and Instrument Sans (the concept used the
+  variable Instrument Sans from Fontsource; the same face).
+- Logos are files: Nabu Casa from `src/assets/collaboration/`, the Open
+  Home Foundation inline lockup from the brand assets API (added to
+  `astro.config.mjs`). The concept drew them as inline SVG pieces.
+- The hero photo is optimized by Astro (`getImage`) and passed to the
+  CSS background as `--hero-img`.
+- Internal links are root-relative, not absolute.
 
 ## Open
 
-- The hero's price line is in US dollars only, as in the copy doc.
-- "Discover the technical details at the bottom of the page" links to
-  the FAQ until the page has a specifications section ("Add specs?" in
-  the copy doc).
+- "Brought to you by Nabu Casa" has a placeholder for a photo of the
+  people behind Link, as in the concept.
 - No social sharing image yet.
+- The page uses its own call-to-action, label and FAQ components, ported
+  from the concept, rather than the site's `Button` and the Connect FAQ.
+  They come from the same design system and could be merged later.

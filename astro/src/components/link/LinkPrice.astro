@@ -1,157 +1,210 @@
 ---
-// Pricing of Home Assistant Link: "Try it free for 31 days", the
-// monthly and yearly prices side by side, the free trial button and the
-// price terms. Its id is `pricing`, the target of the product bar's
-// Pricing link.
-//
-// The price shows in the visitor's currency: euros where the browser's
-// time zone is in Europe, US dollars elsewhere (data-currency, set by
-// the script). Without the script both show, "$6.50 / €7.50", as in the
-// Link concept, so no visitor ever sees a wrong price. The terms below
-// explain that prices differ between regions either way.
-import Button from "../Button.astro";
+// Price of Home Assistant Link: "Try it free for 31 days!", a Monthly /
+// Yearly toggle, the price in display type (US dollars and euros), the
+// free trial button and the price terms. Ported as is from the Link
+// concept artifact ("Price section" in the marketing design system).
+// Without the script the monthly price shows.
+import LinkCta from "./LinkCta.astro";
 
 interface Plan {
-  // "a month", "a year".
-  per: string;
   usd: string;
   eur: string;
 }
 
 interface Props {
   title: string;
-  plans: Plan[];
+  month: Plan;
+  year: Plan;
   ctaHref: string;
   ctaLabel: string;
-  terms: string;
+  note: string;
 }
 
-const { title, plans, ctaHref, ctaLabel, terms } = Astro.props;
+const { title, month, year, ctaHref, ctaLabel, note } = Astro.props;
+const plans = [
+  { id: "month", per: "a month", ...month },
+  { id: "year", per: "a year", ...year },
+];
 ---
 
-<section class="link-price" id="pricing" data-link-price>
-  <h2>{title}</h2>
-  <ul class="plans">
+<div class="price-section" data-plan="month" id="price-section">
+  <p class="price-section__title">{title}</p>
+  <div class="price-toggle" role="group" aria-label="Billing period">
+    <LinkCta id="plan-month" aria-pressed="true" aria-controls="price-section">Monthly</LinkCta>
+    <LinkCta id="plan-year" aria-pressed="false" aria-controls="price-section">Yearly</LinkCta>
+  </div>
+  <div class="price-display" aria-live="polite">
     {
-      plans.map(({ per, usd, eur }) => (
-        <li class="plan">
-          <p class="amount">
-            <span class="usd">{usd}</span>
-            <span class="slash" aria-hidden="true">/</span>
-            <span class="eur">{eur}</span>
-            <sup>*</sup>
+      plans.map(({ id, per, usd, eur }) => (
+        <div class:list={["price-plan", `price-plan--${id}`]}>
+          <p class="price-amount">
+            <span class="sr-only">
+              {usd} or {eur} {per}
+            </span>
+            <span aria-hidden="true">
+              {usd}
+              <span class="slash">/</span>
+              {eur}
+              <span class="star">*</span>
+            </span>
           </p>
-          <p class="per">{per}</p>
-        </li>
+          <p class="price-per" aria-hidden="true">
+            {per}
+          </p>
+        </div>
       ))
     }
-  </ul>
-  <Button href={ctaHref} icon data-link-cta="price">{ctaLabel}</Button>
-  <p class="terms">* {terms}</p>
-</section>
+  </div>
+  <span class="cta-single">
+    <LinkCta href={ctaHref}>{ctaLabel}</LinkCta>
+  </span>
+  <div class="note-wrap">
+    <p class="note">*{note}</p>
+  </div>
+</div>
 
 <script>
-  // Show one currency: euros in European time zones, dollars elsewhere.
-  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone ?? "";
-  for (const section of document.querySelectorAll<HTMLElement>(
-    "[data-link-price]",
-  )) {
-    section.dataset.currency = zone.startsWith("Europe/") ? "eur" : "usd";
-  }
+  // Monthly and Yearly switch the price shown (data-plan).
+  const section = document.getElementById("price-section");
+  section?.querySelectorAll(".price-toggle button").forEach((button) =>
+    button.addEventListener("click", () => {
+      section.setAttribute("data-plan", button.id.replace("plan-", ""));
+      section
+        .querySelectorAll(".price-toggle button")
+        .forEach((other) =>
+          other.setAttribute("aria-pressed", String(other === button)),
+        );
+    }),
+  );
 </script>
 
-<style lang="scss">
-  @use "../../styles/breakpoints";
-  @use "../../styles/layout";
-
-  .link-price {
-    @include layout.container;
-    align-items: center;
-    background:
-      radial-gradient(circle 28rem at 50% 45%, rgb(24 188 242 / 18%), transparent),
-      var(--color-surface);
-    color: var(--color-ink);
+<style>
+  .price-section {
     display: flex;
     flex-direction: column;
-    font-family: var(--font-heading);
-    gap: var(--space-xlarge);
-    padding-block: var(--space-xxxlarge);
+    align-items: center;
     text-align: center;
   }
-
-  h2 {
-    font-size: var(--font-size-section);
-    font-weight: 600;
-    letter-spacing: -0.03em;
-    line-height: 1.1;
-    margin: 0;
+  .price-section__title {
+    padding: 12px 0;
+    font-family: var(--fonts-primary);
+    font-weight: 500;
+    font-size: var(--subtitle-m);
+    line-height: 1.2;
+    color: var(--text-subtitle);
   }
-
-  .plans {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-large);
-    justify-content: center;
-    list-style: none;
-    margin: 0;
-    padding: 0;
+  .price-toggle {
+    display: inline-flex;
+    gap: 8px;
+    padding: 4px;
+    margin: 12px 0 0;
+    border-radius: var(--r-full);
+    box-shadow: inset 0 0 0 1px var(--banner-stroke);
   }
-
-  .plan {
-    background: rgb(255 255 255 / 80%);
-    border: 1px solid rgb(0 46 62 / 10%);
-    border-radius: var(--radius-medium);
-    min-width: 14rem;
-    padding: var(--space-xlarge) var(--space-xxlarge);
+  .price-toggle :global(button.cta[aria-pressed="true"]) {
+    background: var(--cta-secondary);
+    color: #fff;
+    border-color: var(--cta-secondary);
   }
-
-  .amount,
-  .per,
-  .terms {
-    margin: 0;
+  .price-toggle :global(button.cta[aria-pressed="false"]) {
+    color: var(--text-display);
+    border-color: transparent;
   }
-
-  .amount {
-    align-items: baseline;
-    display: flex;
-    font-size: clamp(2.5rem, 1.5rem + 3vw, 4rem);
+  .price-toggle :global(button.cta[aria-pressed="false"]:hover) {
+    border-color: var(--cta-secondary-hover);
+  }
+  .price-display {
+    display: grid;
+    padding-bottom: 24px;
+  }
+  .price-plan {
+    grid-area: 1 / 1;
+    transition:
+      opacity 0.3s ease,
+      transform 0.3s ease;
+  }
+  [data-plan="month"] .price-plan--year,
+  [data-plan="year"] .price-plan--month {
+    opacity: 0;
+    transform: translateY(8px);
+    visibility: hidden;
+  }
+  .price-amount {
+    padding: 20px 0 0;
+    font-family: var(--fonts-primary);
     font-weight: 700;
-    gap: 0.25rem;
-    justify-content: center;
-    letter-spacing: -0.02em;
+    font-size: 128px;
+    letter-spacing: -4px;
     line-height: 1;
+    color: var(--text-display);
+    white-space: nowrap;
+    font-feature-settings:
+      "lnum" 1,
+      "pnum" 1;
   }
-
   .slash {
     opacity: 0.2;
+    padding: 0 6px;
   }
-
-  sup {
-    align-self: flex-start;
-    font-size: 0.35em;
+  .star {
+    font-size: 36px;
+    vertical-align: top;
+    letter-spacing: 0;
+    margin-left: 4px;
   }
-
-  /* One currency once the script has picked it. */
-  [data-currency="usd"] .eur,
-  [data-currency="eur"] .usd,
-  [data-currency] .slash {
-    display: none;
+  .price-per {
+    font-family: var(--fonts-primary);
+    font-weight: 500;
+    font-size: var(--subtitle-s);
+    color: var(--text-body);
+    padding-top: 4px;
   }
-
-  .per {
-    color: var(--color-ink-muted);
-    font-size: var(--font-size-large);
-    margin-top: var(--space-small);
+  .cta-single {
+    padding: 4px;
+    display: inline-flex;
   }
-
-  .terms {
-    background: var(--color-footer-surface);
-    border-radius: var(--radius-small);
-    color: var(--color-ink-muted);
-    font-family: var(--font-sans);
-    font-size: var(--font-size-small);
-    line-height: 1.4;
-    max-width: 30rem;
-    padding: var(--space-medium) var(--space-large);
+  .note-wrap {
+    padding-top: 40px;
+  }
+  .note {
+    max-width: 440px;
+    padding: 16px;
+    border-radius: var(--r-xs);
+    background: #c5c6c933;
+    backdrop-filter: blur(2px);
+    font-size: var(--body-s);
+    line-height: 1.2;
+    color: var(--text-body);
+  }
+  @media (max-width: 1100px) {
+    .price-amount {
+      font-size: 96px;
+    }
+  }
+  @media (max-width: 767px) {
+    .price-section__title {
+      padding: 8px 0;
+    }
+    .price-display {
+      padding-bottom: 12px;
+    }
+    .price-amount {
+      font-size: 52px;
+      letter-spacing: -2px;
+    }
+    .slash {
+      padding: 0 2px;
+    }
+    .star {
+      font-size: 24px;
+    }
+    .cta-single {
+      padding: 6px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .price-plan {
+      transition: none;
+    }
   }
 </style>
