@@ -4,7 +4,7 @@ description: "Run Home Assistant on your Linux computer, in a virtual machine or
 installation_type: linux
 ---
 {% comment %}
-Included sections for this page is located under source/_includes/installation
+The tabs for each hypervisor come from source/_includes/installation/vm/, and the Container section from source/_includes/installation/container.md.
 {% endcomment %}
 
 This page describes two ways to run Home Assistant on a computer that runs Linux:
@@ -18,11 +18,13 @@ If you want to use the computer only for Home Assistant, install the Home Assist
 
 {% assign release_url = "https://github.com/home-assistant/operating-system/releases/download" %}
 
-Follow this guide if you are already running a supported virtual machine hypervisor. If you are not familiar with virtual machines, install Home Assistant OS directly on [Home Assistant Yellow](/installation/yellow), [Raspberry Pi](/installation/raspberrypi), or [ODROID](/installation/odroid).
+Prerequisites:
+
+- A hypervisor on your Linux computer. For example, VirtualBox or KVM.
 
 ### Download the appropriate image
 
-- [VirtualBox (Intel chip)][vdi] (.vdi)
+- [VirtualBox][vdi] (.vdi)
 - [KVM][qcow2] (.qcow2)
 - [VMware Workstation][vmdk] (.vmdk)
 
@@ -32,7 +34,7 @@ After downloading the image, extract it if necessary. For example, if it comes i
 
 When creating the virtual machine, assign memory and CPU resources based on your expected workload. You can increase these resources later if your workload grows.
 
-Minimum resources:
+The virtual machine needs at least the following resources:
 
 - Memory: 2 GB of RAM
 - Processors: 2 vCPUs
@@ -50,8 +52,8 @@ To create the virtual machine, follow the instructions for the hypervisor you us
 ### Start up your virtual machine
 
 1. Start the virtual machine.
-2. Observe the boot process of the Home Assistant Operating System.
-3. Once completed, you will be able to reach Home Assistant on <a href="http://homeassistant.local" target="_blank">homeassistant.local</a>.
+   - Result: The Home Assistant Operating System starts. This can take a few minutes.
+2. In the browser of your computer, go to <a href="http://homeassistant.local" target="_blank">homeassistant.local</a>.
 
 {% note %}
 If you have a stricter network configuration, you might need to access Home Assistant at <a href="http://homeassistant" target="_blank">homeassistant</a> or `http://X.X.X.X` (replace X.X.X.X with your virtual machine's IP address).
