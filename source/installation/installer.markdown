@@ -1,5 +1,5 @@
 ---
-title: "Home Assistant Installer"
+title: "Using the Home Assistant Installer"
 description: "Install the Home Assistant Installer on your computer. The installer sets up Home Assistant on your hardware, step by step."
 ---
 
@@ -7,7 +7,7 @@ The Home Assistant Installer (HAI) is an app for your computer. It sets up Home 
 
 You only need the installer to set up Home Assistant. Home Assistant itself doesn't depend on it.
 
-## How installing Home Assistant with HAI works
+## How installing Home Assistant with <abbr title="Home Assistant Installer">HAI</abbr> works
 
 Installing Home Assistant with <abbr title="Home Assistant Installer">HAI</abbr> involves two systems: Your computer and the system that will run Home Assistant. Your computer runs the installer. <abbr title="Home Assistant Installer">HAI</abbr> then installs Home Assistant on the other system. For example, your laptop runs the installer, and a Raspberry Pi runs Home Assistant.
 
@@ -16,15 +16,15 @@ The system that runs Home Assistant stays on all the time, because Home Assistan
 The installation has the following stages:
 
 1. Install <abbr title="Home Assistant Installer">HAI</abbr> on your computer.
-   - For the steps, refer to the section for your computer: [Linux](#linux), [macOS](#macos), or [Windows](#windows).
+   - For the steps, refer to the section for your computer: [Windows](#windows), [macOS](#macos), or [Linux](#linux).
 2. Prepare the system that will run Home Assistant.
    - For example, put the SD card of your Raspberry Pi in your computer, or make sure your Proxmox server is running.
    - For what you need, refer to the installation guide of your system. For example, [Raspberry Pi](/installation/raspberrypi/).
 3. Start the installer and follow its steps.
-   - For the steps, refer to the section for your computer: [Linux](#linux), [macOS](#macos), or [Windows](#windows).
+   - For the steps, refer to the section for your computer: [Windows](#windows), [macOS](#macos), or [Linux](#linux).
    - Result: <abbr title="Home Assistant Installer">HAI</abbr> installs the {% term "Home Assistant Operating System" %} on your system. When Home Assistant is ready, the installer finds it on your network, and you can open it.
 
-## Where HAI can install Home Assistant
+## Where <abbr title="Home Assistant Installer">HAI</abbr> can install Home Assistant
 
 <abbr title="Home Assistant Installer">HAI</abbr> installs the {% term "Home Assistant Operating System" %}. You can install it on the following hardware or virtual machines:
 
@@ -34,11 +34,15 @@ The installation has the following stages:
 - **Proxmox server**: A virtual machine on your Proxmox virtualization server
 - **Virtual machine**: A virtual machine in the free UTM app, on a Mac with Apple silicon
 
+## Windows
+
+## macOS
+
 ## Linux
 
 On Linux, <abbr title="Home Assistant Installer">HAI</abbr> comes as an AppImage. An AppImage is a single file that you can start without installing it. The releases page also has `.deb` and `.rpm` packages, but this page describes the AppImage.
 
-### Installing HAI on Linux
+### Installing <abbr title="Home Assistant Installer">HAI</abbr> on Linux
 
 Prerequisites:
 
@@ -63,11 +67,11 @@ To install <abbr title="Home Assistant Installer">HAI</abbr> on Linux:
 
    - Result: You can now double-click the file to start the installer. You don't need to install anything else.
 
-### Starting the Home Assistant Installer on Linux
+### Starting <abbr title="Home Assistant Installer">HAI</abbr> on Linux
 
 Start the installer when the system that will run Home Assistant is ready. For what to prepare, refer to [How installing Home Assistant with HAI works](#how-installing-home-assistant-with-hai-works).
 
-To start the Home Assistant Installer on Linux:
+To start <abbr title="Home Assistant Installer">HAI</abbr> on Linux:
 
 1. Double-click the `.AppImage` file that you downloaded.
    - Or open a terminal and enter `~/Downloads/Home.Assistant.Installer_*_amd64.AppImage`.
@@ -75,32 +79,28 @@ To start the Home Assistant Installer on Linux:
 2. Select **Let's go** and follow the steps in the installer.
    - Below **Let's go**, the installer lists the Home Assistant systems it finds on your network. You don't need to select one of them. Selecting one only opens it in your browser.
 
-### Updating the Home Assistant Installer on Linux
+### Updating <abbr title="Home Assistant Installer">HAI</abbr> on Linux
 
 When a new version of the installer is available, the installer shows a message at the top of its welcome screen: "A new version of the installer is available".
 
-To update the Home Assistant Installer on Linux:
+To update <abbr title="Home Assistant Installer">HAI</abbr> on Linux:
 
-1. [Start the installer](#starting-the-home-assistant-installer-on-linux).
+1. [Start the installer](#starting-hai-on-linux).
 2. In the message at the top of the welcome screen, select **Update and restart**.
    - To see what changed first, select **What's new**.
    - Result: The installer downloads the new version, checks its signature, replaces the `.AppImage` file, and restarts.
    - Troubleshooting: If the update can't be installed, download the new version as described in [Installing HAI on Linux](#installing-hai-on-linux).
 
-### Removing the Home Assistant Installer from Linux
+### Removing <abbr title="Home Assistant Installer">HAI</abbr> from your Linux computer
 
 After you've set up Home Assistant, you can remove the installer. Your Home Assistant keeps working.
 
-To remove the Home Assistant Installer from Linux:
+To remove <abbr title="Home Assistant Installer">HAI</abbr> from your Linux computer:
 
 1. In the **Files** app, go to the folder where you saved the `.AppImage` file.
    - Unless you moved it, it's in your **Downloads** folder.
 2. Right-click the file and select **Move to Trash**.
    - Result: The installer is removed. The Home Assistant images that it downloaded are already gone, because the installer deletes them when it closes.
-
-## macOS
-
-## Windows
 
 ## Troubleshooting
 
