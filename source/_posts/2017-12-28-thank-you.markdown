@@ -34,7 +34,7 @@ Stay tuned for more Home Assistant awesomeness in 2018. We will keep the pace bu
 [GitHub]: https://GitHub.com
 [Hacktoberfest]: /blog/2017/11/04/release-57/#hacktoberfest
 [Hass.io]: /hassio/
-[Home Assistant cloud]: /blog/2017/12/17/introducing-home-assistant-cloud/
+[Home Assistant Link]: /blog/2017/12/17/introducing-home-assistant-cloud/
 [Home Assistant Podcasts]: https://hasspodcast.io/
 [moved to Discord]: /blog/2017/07/03/home-assistant-is-moving-to-discord/
 [Thomas-Krenn award]: /blog/2017/04/01/thomas-krenn-award/

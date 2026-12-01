@@ -19,7 +19,7 @@ Yes, the day has finally arrived: the <a href="https://store.openhomefoundation.
 
 ## Show your support
 
-In case you didn't know, there are already <a href="https://www.openhomefoundation.org/structure/" target="_blank" rel="noopener">several ways to support our fight</a> for the principles of privacy, choice, and sustainability for smart homes: you can subscribe to [Home Assistant Cloud](/cloud/), buy official hardware from our <a href="https://www.openhomefoundation.org/supporters/" target="_blank" rel="noopener">commercial partners</a>, or contribute to an <a href="https://www.openhomefoundation.org/projects/" target="_blank" rel="noopener">open source project</a>.
+In case you didn't know, there are already <a href="https://www.openhomefoundation.org/structure/" target="_blank" rel="noopener">several ways to support our fight</a> for the principles of privacy, choice, and sustainability for smart homes: you can subscribe to [Home Assistant Link](/cloud/) (formerly known as Home Assistant Cloud), buy official hardware from our <a href="https://www.openhomefoundation.org/supporters/" target="_blank" rel="noopener">commercial partners</a>, or contribute to an <a href="https://www.openhomefoundation.org/projects/" target="_blank" rel="noopener">open source project</a>.
 
 The merch store adds another choice to the mix that's fun and easy to access. Whether you've been with us from the beginning, or have only recently discovered our mission and like what we stand for, the merch store is open to everyone!
 
