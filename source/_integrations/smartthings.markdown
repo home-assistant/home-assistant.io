@@ -32,9 +32,9 @@ Personal Access Token:
 
 If you previously set up an application credential for SmartThings, Home Assistant uses it and does not ask for a Personal Access Token.
 
-### Migrating from the Home Assistant Cloud login
+### Migrating from the Home Assistant Link login
 
-Earlier versions set up SmartThings through a Home Assistant Cloud login. This option is no longer available for new setups. Existing entries keep working until they need to be reauthenticated. When that happens, Home Assistant asks for a Personal Access Token and moves the entry to its own SmartThings app.
+Earlier versions set up SmartThings through a Home Assistant Link login. This option is no longer available for new setups. Existing entries keep working until they need to be reauthenticated. When that happens, Home Assistant asks for a Personal Access Token and moves the entry to its own SmartThings app.
 
 ### Reauthenticating
 
@@ -45,7 +45,7 @@ If the integration already uses an app that Home Assistant created on your Smart
 - **Reconnect with the existing app**: Sign in to SmartThings again. No new Personal Access Token is needed.
 - **Create a new app**: Enter a new Personal Access Token, and Home Assistant creates a replacement app. Use this if the app was deleted from your SmartThings account, or if reconnecting does not work.
 
-Otherwise, Home Assistant asks for a new Personal Access Token straight away. This happens, for example, for entries set up with the Home Assistant Cloud login, or after the URL of your Home Assistant instance has changed.
+Otherwise, Home Assistant asks for a new Personal Access Token straight away. This happens, for example, for entries set up with the Home Assistant Link login, or after the URL of your Home Assistant instance has changed.
 
 When you sign in, select the same location as the one you originally set up.
 

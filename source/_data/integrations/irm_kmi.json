@@ -3,11 +3,12 @@
   "name": "IRM KMI Weather Belgium",
   "integration_type": "service",
   "codeowners": [
-    "@jdejaegh"
+    "@jdejaegh",
+    "@YP30"
   ],
   "config_flow": true,
   "iot_class": "cloud_polling",
-  "quality_scale": "bronze",
+  "quality_scale": "silver",
   "categories": [
     "weather_alerts.forecasts"
   ],
@@ -17,6 +18,7 @@
   "platforms": [
     "binary_sensor",
     "diagnostics",
+    "image",
     "sensor",
     "weather"
   ]
