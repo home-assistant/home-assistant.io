@@ -36,70 +36,70 @@ The installation has the following stages:
 
 ## macOS
 
-On macOS, <abbr title="Home Assistant Installer">HAI</abbr> comes as a disk image (`.dmg`). The same disk image works on Macs with Apple silicon and on Macs with an Intel processor.
+On macOS, the Home Assistant Installer comes as a disk image (`.dmg`). The same disk image works on Macs with Apple silicon and on Macs with an Intel processor.
 
-### Installing <abbr title="Home Assistant Installer">HAI</abbr> on macOS
+### Adding the Home Assistant Installer to your Mac
 
 Prerequisites:
 
 - A Mac with macOS 14.5 or newer.
   - To install Home Assistant in a virtual machine with the UTM app, you need a Mac with Apple silicon.
-- The password of an administrator account on the Mac. <abbr title="Home Assistant Installer">HAI</abbr> asks for it when it writes to a drive.
-- An internet connection. <abbr title="Home Assistant Installer">HAI</abbr> looks up the latest version of the {% term "Home Assistant Operating System" %} on `version.home-assistant.io`, downloads it from GitHub, and checks its signature with Sigstore.
+- The password of an administrator account on the Mac. The installer asks for it when it writes to a drive.
+- An internet connection. The installer looks up the latest version of the {% term "Home Assistant Operating System" %} on `version.home-assistant.io`, downloads it from GitHub, and checks its signature with Sigstore.
 
-To install <abbr title="Home Assistant Installer">HAI</abbr> on macOS:
+To add the Home Assistant Installer to your Mac:
 
 1. Go to the [releases of the Home Assistant Installer](https://github.com/home-assistant/installer/releases).
 2. Under **Assets** of the newest release, download the file that ends in `_universal.dmg`.
 3. Double-click the downloaded `.dmg` file.
    - Result: A window opens showing the `Home Assistant Installer.app` file and a shortcut to the **Applications** folder.
 4. In that window, drag the `Home Assistant Installer.app` file onto the **Applications** folder shortcut.
-   - Result: macOS copies <abbr title="Home Assistant Installer">HAI</abbr> to your **Applications** folder.
-   - Don't start <abbr title="Home Assistant Installer">HAI</abbr> from this window. <abbr title="Home Assistant Installer">HAI</abbr> can only update itself when it's in the **Applications** folder.
+   - Result: macOS copies the installer to your **Applications** folder.
+   - Don't start the installer from this window. The installer can only update itself when it's in the **Applications** folder.
 5. In the **Finder** sidebar, select the eject button next to **Home Assistant Installer**.
    - Result: The disk image is closed. You can delete the `.dmg` file.
 
-### Starting <abbr title="Home Assistant Installer">HAI</abbr> on macOS
+### Starting the Home Assistant Installer on macOS
 
-Start <abbr title="Home Assistant Installer">HAI</abbr> when the system that will run Home Assistant is ready. For what to prepare, refer to [How installing Home Assistant with <abbr title="Home Assistant Installer">HAI</abbr> works](#how-installing-home-assistant-with-hai-works).
+Start the Home Assistant Installer when the system that will run Home Assistant is ready. For what to prepare, refer to [How the Home Assistant Installer works](#how-the-home-assistant-installer-works).
 
-To start <abbr title="Home Assistant Installer">HAI</abbr> on macOS:
+To start the Home Assistant Installer on macOS:
 
 1. In the **Finder**, open the **Applications** folder and double-click the `Home Assistant Installer.app` file.
-   - The first time you start <abbr title="Home Assistant Installer">HAI</abbr>, macOS asks whether it may find devices on your local network. Select **Allow**. <abbr title="Home Assistant Installer">HAI</abbr> needs this to find your new Home Assistant and to show the Home Assistant systems you already have.
+   - The first time you start the installer, macOS asks whether it may find devices on your local network. Select **Allow**. The installer needs this to find your new Home Assistant and to show the Home Assistant systems you already have.
    - If you selected **Don't Allow**, go to **System Settings** > **Privacy & Security** > **Local Network** and turn on **Home Assistant Installer**.
-   - Result: <abbr title="Home Assistant Installer">HAI</abbr> opens on its welcome screen.
-2. Select **Let's go** and follow the steps in <abbr title="Home Assistant Installer">HAI</abbr>.
-   - Below **Let's go**, <abbr title="Home Assistant Installer">HAI</abbr> lists the Home Assistant systems it finds on your network. You don't need to select one of them. Selecting one only opens it in your browser.
-   - The first time <abbr title="Home Assistant Installer">HAI</abbr> writes to an SD card or USB drive, macOS asks whether it may access removable volumes. Select **Allow**.
-   - When <abbr title="Home Assistant Installer">HAI</abbr> writes to a drive, enter the password of an administrator when your Mac asks for it.
-   - After <abbr title="Home Assistant Installer">HAI</abbr> has written the drive, macOS may say that it can't read the disk. Select **Eject**, not **Initialize**.
-   - If you install Home Assistant in a virtual machine with UTM, macOS asks whether <abbr title="Home Assistant Installer">HAI</abbr> may control UTM. Select **Allow**. If you selected **Don't Allow**, go to **System Settings** > **Privacy & Security** > **Automation**, and under **Home Assistant Installer**, turn on **UTM**.
+   - Result: The installer opens on its welcome screen.
+2. Select **Let's go** and follow the steps in the installer.
+   - Below **Let's go**, the installer lists the Home Assistant systems it finds on your network. You don't need to select one of them. Selecting one only opens it in your browser.
+   - The first time the installer writes to an SD card or USB drive, macOS asks whether it may access removable volumes. Select **Allow**.
+   - When the installer writes to a drive, enter the password of an administrator when your Mac asks for it.
+   - After the installer has written the drive, macOS may say that it can't read the disk. Select **Eject**, not **Initialize**.
+   - If you install Home Assistant in a virtual machine with UTM, macOS asks whether the installer may control UTM. Select **Allow**. If you selected **Don't Allow**, go to **System Settings** > **Privacy & Security** > **Automation**, and under **Home Assistant Installer**, turn on **UTM**.
 
-### Updating <abbr title="Home Assistant Installer">HAI</abbr> on macOS
+### Updating the Home Assistant Installer on macOS
 
-When a new version of <abbr title="Home Assistant Installer">HAI</abbr> is available, <abbr title="Home Assistant Installer">HAI</abbr> shows a message at the top of its welcome screen: "A new version of the installer is available".
+When a new version of the Home Assistant Installer is available, the installer shows a message at the top of its welcome screen: "A new version of the installer is available".
 
-To update <abbr title="Home Assistant Installer">HAI</abbr> on macOS:
+To update the Home Assistant Installer on macOS:
 
-1. [Start <abbr title="Home Assistant Installer">HAI</abbr>](#starting-hai-on-macos).
+1. [Start the Home Assistant Installer](#starting-the-home-assistant-installer-on-macos).
 2. In the message at the top of the welcome screen, select **Update and restart**.
    - To see what changed first, select **What's new**.
-   - If the message says to move <abbr title="Home Assistant Installer">HAI</abbr> to your **Applications** folder first, quit <abbr title="Home Assistant Installer">HAI</abbr>. Then drag it to the **Applications** folder and start it from there.
+   - If the message says to move the installer to your **Applications** folder first, quit the installer. Then drag it to the **Applications** folder and start it from there.
    - Enter the password of an administrator if your Mac asks for it.
-   - Result: <abbr title="Home Assistant Installer">HAI</abbr> downloads the new version, checks its signature, replaces the app, and restarts.
-   - Troubleshooting: If the update can't be installed, download the new version as described in [Installing <abbr title="Home Assistant Installer">HAI</abbr> on macOS](#installing-hai-on-macos).
+   - Result: The installer downloads the new version, checks its signature, replaces the app, and restarts.
+   - Troubleshooting: If the update can't be installed, download the new version as described in [Adding the Home Assistant Installer to your Mac](#adding-the-home-assistant-installer-to-your-mac).
 
-### Removing <abbr title="Home Assistant Installer">HAI</abbr> from your Mac
+### Removing the Home Assistant Installer from your Mac
 
-After you've set up Home Assistant, you can remove <abbr title="Home Assistant Installer">HAI</abbr>. Your Home Assistant keeps working.
+After you've set up Home Assistant, you can remove the Home Assistant Installer. Your Home Assistant keeps working.
 
-To remove <abbr title="Home Assistant Installer">HAI</abbr> from your Mac:
+To remove the Home Assistant Installer from your Mac:
 
 1. In the **Finder**, open the **Applications** folder.
 2. Drag the `Home Assistant Installer.app` file to the **Trash**.
    - Don't remove `Home Assistant.app`. That's the {% term "Home Assistant Companion app" %}, which you use to control your home.
-   - Result: <abbr title="Home Assistant Installer">HAI</abbr> is removed. The Home Assistant images that it downloaded are already gone, because <abbr title="Home Assistant Installer">HAI</abbr> deletes them when it closes.
+   - Result: The installer is removed. The Home Assistant images that it downloaded are already gone, because the installer deletes them when it closes.
 
 ## Linux
 
