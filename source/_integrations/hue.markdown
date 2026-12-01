@@ -79,7 +79,7 @@ To activate a scene on a V1 bridge:
 
 ## Migrating to a Hue Bridge Pro
 
-The Hue app can migrate your existing Hue bridge, including its lights, accessories, rooms, scenes, and automations, to a Hue Bridge Pro. Home Assistant detects this migration automatically. As soon as Home Assistant discovers the new Hue Bridge Pro on your network and can connect to it with the existing credentials, it moves the existing integration entry to the new bridge. Your devices, entities, and automations keep working.
+The Hue app can migrate your existing V2 bridge (square shape), including its lights, accessories, rooms, scenes, and automations, to a Hue Bridge Pro. Home Assistant detects this migration automatically. As soon as Home Assistant discovers the new Hue Bridge Pro on your network and can connect to it with the existing credentials, it moves the existing integration entry to the new bridge. Your devices, entities, and automations keep working.
 
 1. Complete the migration in the Hue app, including the reset of the old bridge.
 2. Do not add the newly discovered Hue bridge under {% my integrations title="**Settings** > **Devices & services**" %}, and do not ignore it either. Adding it creates a second integration entry with new devices and entities. Ignoring it prevents Home Assistant from moving the existing entry to the new bridge.
