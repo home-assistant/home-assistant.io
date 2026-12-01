@@ -292,3 +292,5 @@
   flashing-home-assistant: /installation/odroid/#writing-home-assistant-to-the-emmc
   flashing-home-assistant-m1s: /installation/odroid/#writing-home-assistant-to-the-emmc-of-the-odroid-m1s
   hk-recovery: /installation/odroid/#restoring-the-hardkernel-bootloader
+"/installation/linux/":
+  no-access-to-the-frontend: /installation/linux/#symptom-home-assistant-doesnt-open-on-other-devices
