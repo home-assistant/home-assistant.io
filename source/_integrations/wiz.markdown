@@ -67,6 +67,8 @@ To get the signing key:
 
 The key is the same for every device in a WiZ home.
 
+The stored key is never shown again. On **Reconfigure**, **Sign commands** shows whether a key is stored. Leave the key field blank to keep the stored key, or turn off **Sign commands** to remove it.
+
 ### Occupancy sensors
 
 The occupancy sensors will only be added once a motion event is detected. Home Assistant can detect the sensors if they turn on at least one device when the room is occupied, and turn off at least one device when the room is not occupied. Sensors that are not linked to a device cannot be detected.
