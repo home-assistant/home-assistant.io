@@ -84,10 +84,17 @@ To write Home Assistant to your boot medium using <abbr title="Home Assistant In
 
 ## Accessing Home Assistant
 
-When the installer shows **Open Home Assistant**, select it.
+To access your new Home Assistant:
 
-- If the installer shows **Your device didn't show up**, follow the tips that it shows. For example, make sure that your computer is on the same network as your ODROID, not on a guest network or a VPN.
-- If you closed the installer, enter <a href="http://homeassistant.local" target="_blank">homeassistant.local</a> in the browser of your computer.
+1. Open the installer.
+   - If you closed it, start it again. For the steps, refer to the section for your computer: [Windows](/installation/installer/#windows), [macOS](/installation/installer/#macos), or [Linux](/installation/installer/#linux).
+2. Select **Open Home Assistant**.
+   - The installer shows this button when your ODROID is ready.
+   - If you started the installer again, it shows your new Home Assistant on its welcome screen instead, marked **Not set up yet**. Select it there.
+   - If the installer shows **Your device didn't show up**, follow the tips that it shows. For example, make sure that your computer is on the same network as your ODROID, not on a guest network or a VPN.
+   - Result: Home Assistant opens in your browser.
+
+You can also enter <a href="http://homeassistant.local" target="_blank">homeassistant.local</a> in the browser of your computer.
 
 {% note %}
 If you are running an older Windows version or have a stricter network configuration, you might need to access Home Assistant at <a href="http://homeassistant" target="_blank">homeassistant</a> or `http://X.X.X.X` (replace X.X.X.X with your ODROID’s IP address).
