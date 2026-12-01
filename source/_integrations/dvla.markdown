@@ -4,7 +4,7 @@ description: Instructions on how to integrate the DVLA Vehicle Enquiry Service w
 ha_category:
   - Car
   - Sensor
-ha_release: 2026.8
+ha_release: 2027.1
 ha_iot_class: Cloud Polling
 ha_config_flow: true
 ha_codeowners:
@@ -18,7 +18,7 @@ ha_quality_scale: bronze
 
 The **DVLA** {% term integration %} retrieves vehicle information from the UK Driver and Vehicle Licensing Agency (DVLA) [Vehicle Enquiry Service](https://www.gov.uk/get-vehicle-information-from-dvla).
 
-You can use this integration to monitor UK vehicle details in Home Assistant, such as tax status, MOT status, tax due date, make, fuel type, color, engine capacity, CO2 emissions, and other fields returned by DVLA.
+You can use this integration to monitor UK vehicle details in Home Assistant, such as tax status, MOT status, tax due date, fuel type, color, engine capacity, CO2 emissions, and other fields returned by DVLA.
 
 ## Prerequisites
 
@@ -53,7 +53,7 @@ Common sensor entities include:
 - Revenue weight
 - Euro status
 - Date of last V5C issued
-- Month of first registration
+- First registration month
 - Type approval
 
 ## Data updates
