@@ -61,6 +61,8 @@ Outdoor Sirens that report their power supply also get diagnostic **AC/DC error*
 
 A Motion Detector II gets an **Occupancy** binary sensor and a **Tamper** diagnostic binary sensor that turns on when the device was tampered with.
 
+A Shutter Contact II Plus gets a **Vibration** binary sensor that turns on while the contact detects vibration.
+
 A Smoke Detection System gets a **Smoke** binary sensor. It turns on while the system reports a smoke alarm, including a pre-alarm or a muted alarm, and turns off when the alarm ends.
 
 ### Buttons
@@ -70,6 +72,7 @@ A Smoke Detection System gets a **Smoke** binary sensor. It turns on while the s
 - An Outdoor Siren gets a **Test alarm** button that fires a short alarm at the configured sound level.
 - A Smart Plug or Smart Plug Compact gets a **Reset consumption value** button that resets the accumulated energy consumption.
 - A Micromodule Dimmer with a dimmer configuration gets **Preview max brightness** and **Preview min brightness** configuration buttons that flash the connected load at that brightness, to help with calibration. They are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
+- A Motion Detector II that supports it gets **Start function test** and **Stop function test** buttons that start and stop the detector's walk test.
 
 ### Climate
 

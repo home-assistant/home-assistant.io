@@ -23,7 +23,8 @@
     "number",
     "select",
     "sensor",
-    "switch"
+    "switch",
+    "time"
   ],
   "discovery": [
     "zeroconf"

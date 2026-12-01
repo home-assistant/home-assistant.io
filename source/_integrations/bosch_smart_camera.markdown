@@ -59,6 +59,10 @@ The camera entity can show a live stream in dashboards and in the more-info dial
 
 Home Assistant must be able to reach the camera in your local network to show the stream.
 
+### Notifications
+
+The **Notifications** switch turns the push notifications of a camera on or off. While it is off, the camera sends no push notifications. The switch is shown with the configuration entities of the device.
+
 ### Restart
 
 The **Restart** button restarts a camera. It is disabled by default. To use it, [enable the entity](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) from the device page of the camera.
