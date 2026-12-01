@@ -2602,7 +2602,7 @@ The following table lists the supported numeric Data Point Types (DPT). You can 
 
 ### Activity limitations
 
-The source shown in **Activity** does not identify every manual operation:
+The following limitations affect which source appears in **Activity**.
 
 - A repeated command with the same value may not produce a device update, so it may leave the previous source unchanged.
 - A group address configured for both commands and status is treated as a command address. Feedback on that address can therefore replace a previous user or automation source.
