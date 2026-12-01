@@ -59,6 +59,10 @@ The camera entity can show a live stream in dashboards and in the more-info dial
 
 Home Assistant must be able to reach the camera in your local network to show the stream.
 
+### Motion detection
+
+The **Motion detection** switch turns the motion detection of a camera on or off. The switch is shown with the configuration entities of the device. The camera can switch motion detection back on its own, for example because of its own rules. The switch then shows the state the camera reports at the next update.
+
 ### Notifications
 
 The **Notifications** switch turns the push notifications of a camera on or off. While it is off, the camera sends no push notifications. The switch is shown with the configuration entities of the device.
