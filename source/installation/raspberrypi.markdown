@@ -28,7 +28,7 @@ Remember to ensure you're using an [appropriate power supply](https://www.raspbe
 ## Installing Home Assistant Operating System
 
 This guide shows how to install the {% term "Home Assistant Operating System" %} onto your Raspberry Pi.
-The recommended way is the [Home Assistant Installer](/installation/installer/).
+The recommended way is the [Home Assistant Installer (HAI)](/installation/installer/).
 If the installer doesn't work for you, use Raspberry Pi Imager instead. For the steps, refer to [Troubleshooting](#troubleshooting).
 
 The installation has the following parts:
@@ -43,12 +43,12 @@ Once the installation is complete, you can [access Home Assistant](#accessing-ho
 Prerequisites:
 
 - The hardware listed under [Suggested hardware](#suggested-hardware).
-- The Home Assistant Installer installed on your computer. For the steps, refer to [Installing the Home Assistant Installer on Ubuntu or Debian](/installation/installer/#installing-the-home-assistant-installer-on-ubuntu-or-debian).
+- <abbr title="Home Assistant Installer">HAI</abbr> installed on your computer. For the steps, refer to [Installing the Home Assistant Installer on Ubuntu or Debian](/installation/installer/#installing-the-home-assistant-installer-on-ubuntu-or-debian).
 
 To write Home Assistant to your SD card using the Home Assistant Installer:
 
 1. Insert the SD card into your computer.
-   - The installer erases everything on the SD card when you install Home Assistant in step 7. If the card has files that you want to keep, copy them first.
+   - <abbr title="Home Assistant Installer">HAI</abbr> erases everything on the SD card when you install Home Assistant in step 7. If the card has files that you want to keep, copy them first.
 2. Start the Home Assistant Installer and select **Let's go**.
    - For the steps, refer to [Starting the Home Assistant Installer on Ubuntu or Debian](/installation/installer/#starting-the-home-assistant-installer-on-ubuntu-or-debian).
 3. Select **Raspberry Pi & other boards** and select your Raspberry Pi.
