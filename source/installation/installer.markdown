@@ -9,7 +9,7 @@ You only need <abbr title="Home Assistant Installer">HAI</abbr> to set up Home A
 
 ## Where <abbr title="Home Assistant Installer">HAI</abbr> can install Home Assistant
 
-<abbr title="Home Assistant Installer">HAI</abbr> installs the {% term "Home Assistant Operating System" %}. You can install it on the following hardware or virtual machines:
+<abbr title="Home Assistant Installer">HAI</abbr> guides you through installing the {% term "Home Assistant Operating System" %} on the following hardware or virtual machines:
 
 - **Raspberry Pi & other boards**: Single board computers, like a [Raspberry Pi](/installation/raspberrypi/) or an [ODROID](/installation/odroid/)
 - **Mini PC or other computer**: A small computer, like an Intel NUC, or a PC that you no longer use
