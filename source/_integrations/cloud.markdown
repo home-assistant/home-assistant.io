@@ -28,7 +28,7 @@ The Home Assistant Link allows you to quickly integrate your local Home Assistan
 This {% term integration %} is by default enabled, unless you've disabled or removed the [`default_config:`](/integrations/default_config/) line from your configuration. If that is the case, the following example shows you how to enable this integration manually:
 
 ```yaml
-# Example configuration.yaml entry to enable the cloud component
+# Example configuration.yaml entry to enable the Home Assistant Link integration
 cloud:
 ```
 
