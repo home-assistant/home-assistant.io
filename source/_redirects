@@ -297,8 +297,6 @@ layout: null
 /s3-box-no-wifi /voice_control/troubleshooting_the_s3_box/#error-unable-to-connect-to-wi-fi
 /s3-box-no-ha /voice_control/troubleshooting_the_s3_box/#error-no-home-assistant
 
-/actions/cloud.remote_connect /actions/link.remote_connect/
-/actions/cloud.remote_disconnect /actions/link.remote_disconnect/
 /docs/assist/troubleshooting/ /voice_control/troubleshooting/
 /docs/assist/worlds-most-private-voice-assistant/ /voice_control/worlds-most-private-voice-assistant/
 /projects/worlds-most-private-voice-assistant/ /voice_control/worlds-most-private-voice-assistant/
@@ -374,7 +372,6 @@ layout: null
 /integrations/blueprint /docs/automation/using_blueprints
 /integrations/trace /docs/automation/testing/#traces
 /integrations/hassio /hassio
-/integrations/cloud /integrations/link
 /integrations/cloud.alexa /link/alexa
 /integrations/imap_email_content /integrations/imap/#using-events
 /integrations/webhook /triggers/webhook/
