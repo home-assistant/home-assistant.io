@@ -173,7 +173,7 @@ The `ads` switch platform accesses a boolean variable on the connected ADS devic
 
 {% configuration_basic %}
 Name:
-  description: "Name of the new device. Its switch gets the same name."
+  description: "Name of the device. Its switch gets the same name."
 State and command:
   description: "The full name of the `BOOL` variable Home Assistant reads and writes, for example, `GVL.bPump`. `TRUE` is on and `FALSE` is off."
 {% endconfiguration_basic %}
