@@ -96,25 +96,22 @@ To add new hardware to Home Assistant, reload the integration.
 
 ## Troubleshooting
 
-{% details "Home Assistant asks you to sign in again" %}
+{% details "NEPViewer rejects the password" %}
 
-### Symptom: Home Assistant asks you to reauthenticate the NEPViewer integration
+### Symptom: All sensors are unavailable after you changed your NEPViewer password
 
-All sensors of the integration are unavailable, and **NEPViewer** appears under **Attention required** in **Settings** > **Devices & services**.
+All sensors of the integration are unavailable and don't update anymore.
 The logs can show the message "Authentication with NEPViewer failed."
 
 #### Description
 
 NEPViewer rejected the password that Home Assistant uses, for example because you changed your password.
-The integration doesn't update until you reauthenticate.
+The integration stops updating until you add it again with the new password.
 
 #### Resolution
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
-2. Under **Attention required**, select **Reconfigure** on the **NEPViewer** card.
-3. Enter the password of your NEPViewer account. If your password hasn't changed, enter the same password again.
-
-The integration reloads, and the sensors become available again.
+1. [Remove the integration](#removing-the-integration).
+2. [Add it again](#configuration) with your new password.
 
 {% enddetails %}
 
@@ -122,7 +119,7 @@ The integration reloads, and the sensors become available again.
 
 ### Symptom: "Invalid authentication"
 
-When you set up or reauthenticate the integration, the form shows the message "Invalid authentication".
+When you set up the integration, the form shows the message "Invalid authentication".
 
 #### Description
 
@@ -140,7 +137,7 @@ NEPViewer rejected the email address or the password.
 
 ### Symptom: "Failed to connect" or "Could not connect to the NEPViewer API"
 
-When you set up or reauthenticate the integration, the form shows the message "Failed to connect".
+When you set up the integration, the form shows the message "Failed to connect".
 Or, all sensors are unavailable.
 After a restart, the integration can also show the message "Could not connect to the NEPViewer API." while it retries the setup.
 
@@ -152,7 +149,7 @@ Home Assistant can't reach the NEPViewer cloud.
 
 1. Check the internet connection of Home Assistant.
 2. Check that the [NEPViewer](https://nepviewer.com) website is available.
-3. If you are setting up or reauthenticating the integration, submit the form again. Otherwise, wait for the integration to recover. It tries again automatically.
+3. If you are setting up the integration, submit the form again. Otherwise, wait for the integration to recover. It tries again automatically.
 
 {% enddetails %}
 
