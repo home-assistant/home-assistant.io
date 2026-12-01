@@ -26,7 +26,6 @@ Prerequisites:
 
 - [VirtualBox][vdi] (.vdi)
 - [KVM][qcow2] (.qcow2)
-- [VMware Workstation][vmdk] (.vmdk)
 
 After downloading the image, extract it if necessary. For example, if it comes in a ZIP file, unzip it.
 
@@ -66,7 +65,6 @@ With the Home Assistant Operating System installed and accessible, you can conti
 
 {% include getting-started/next_step.html step="Onboarding" link="/getting-started/onboarding/" %}
 
-[vmdk]: {{release_url}}/{{site.data.version_data.hassos['ova']}}/haos_ova-{{site.data.version_data.hassos['ova']}}.vmdk.zip
 [vdi]: {{release_url}}/{{site.data.version_data.hassos['ova']}}/haos_ova-{{site.data.version_data.hassos['ova']}}.vdi.zip
 [qcow2]: {{release_url}}/{{site.data.version_data.hassos['ova']}}/haos_ova-{{site.data.version_data.hassos['ova']}}.qcow2.xz
 
