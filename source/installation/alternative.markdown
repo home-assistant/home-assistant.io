@@ -4,7 +4,7 @@ description: "Alternative ways to install Home Assistant"
 installation_type: alternative
 ---
 {% comment %}
-The VirtualBox, KVM, and other shared tabs come from source/_includes/installation/vm/.
+The shared VM tab comes from source/_includes/installation/vm/.
 The Container section comes from source/_includes/installation/container.md.
 {% endcomment %}
 
@@ -22,12 +22,12 @@ You can also install the Home Assistant Operating System directly on a [Raspberr
 
 Prerequisites:
 
-- A hypervisor. For example, Proxmox, KVM, VMware ESXi, or VirtualBox.
+- A hypervisor. For example, Proxmox or VMware ESXi.
+  - If you use VirtualBox or KVM on your computer, follow the steps for [Windows](/installation/windows/), [macOS](/installation/macos/), or [Linux](/installation/linux/).
 
 ### Download the appropriate image
 
-- [VirtualBox][vdi] (.vdi)
-- [KVM/Proxmox][qcow2] (.qcow2)
+- [Proxmox and other KVM-based hypervisors][qcow2] (.qcow2)
 - [VMware ESXi/vSphere][Virtual Appliance] (.ova)
 
 After downloading the image, extract it if necessary. For example, if it comes in a ZIP file, unzip it.
@@ -45,10 +45,7 @@ To create the virtual machine, follow the instructions for the hypervisor you us
 
 {% tabbed_block %}
 
-{% include installation/vm/virtualbox.md %}
 {% include installation/vm/unraid.md %}
-{% include installation/vm/kvm_virt_manager.md %}
-{% include installation/vm/kvm_virt_install.md %}
 
 - title: VMware ESXi/vSphere
   content: |
@@ -85,7 +82,6 @@ With the Home Assistant Operating System installed and accessible, you can conti
 
 {% include getting-started/next_step.html step="Onboarding" link="/getting-started/onboarding/" %}
 
-[vdi]: {{release_url}}/{{site.data.version_data.hassos['ova']}}/haos_ova-{{site.data.version_data.hassos['ova']}}.vdi.zip
 [qcow2]: {{release_url}}/{{site.data.version_data.hassos['ova']}}/haos_ova-{{site.data.version_data.hassos['ova']}}.qcow2.xz
 [Virtual Appliance]: {{release_url}}/{{site.data.version_data.hassos['ova']}}/haos_ova-{{site.data.version_data.hassos['ova']}}.ova
 
