@@ -79,17 +79,15 @@ To write Home Assistant to your boot medium using the Home Assistant Installer:
    - If you attached your ODROID-N2+ directly, disconnect the USB and power cables, and toggle the boot mode switch back to MMC.
    - If you booted your ODROID-M1S into UMS mode, remove the SD card with the EMMC2UMS image.
 2. Plug in an Ethernet cable that is connected to the network and to the internet and power the system on.
-   - Note: Internet is required because the newly installed Home Assistant OS does not contain all Home Assistant components yet. It downloads the latest version of Home Assistant Core on first start.
 3. If you used the Home Assistant Installer, select **Next** in the installer.
-   - Result: The installer looks for your ODROID on the network. On its first start, Home Assistant finishes installing itself. This can take up to 20 minutes, depending on your internet connection. Keep the ODROID powered.
+   - Result: The installer looks for your ODROID on the network. Keep the ODROID powered.
 
 ## Accessing Home Assistant
 
-If you used the Home Assistant Installer, select **Open Home Assistant** when the installer shows it.
+When the installer shows **Open Home Assistant**, select it.
 
 - If the installer shows **Your device didn't show up**, follow the tips that it shows. For example, make sure that your computer is on the same network as your ODROID, not on a guest network or a VPN.
-
-If you used Balena Etcher, you can reach your new Home Assistant within a few minutes. In the browser of your desktop system, go to <a href="http://homeassistant.local" target="_blank">homeassistant.local</a>.
+- If you closed the installer, enter <a href="http://homeassistant.local" target="_blank">homeassistant.local</a> in the browser of your computer.
 
 {% note %}
 If you are running an older Windows version or have a stricter network configuration, you might need to access Home Assistant at <a href="http://homeassistant" target="_blank">homeassistant</a> or `http://X.X.X.X` (replace X.X.X.X with your ODROID’s IP address).
@@ -279,6 +277,9 @@ Write Home Assistant to your boot medium with Balena Etcher instead:
     ![Screenshot of the Etcher software showing that the installation has completed.](/images/installation/etcher6.png)
 
 Then continue with [Starting up your ODROID](#starting-up-your-odroid).
+
+Internet is required because Home Assistant OS from this image does not contain all Home Assistant components yet. It downloads the latest version of Home Assistant Core on first start.
+You can reach your new Home Assistant within a few minutes. In the browser of your desktop system, go to <a href="http://homeassistant.local" target="_blank">homeassistant.local</a>.
 
 {% enddetails %}
 
