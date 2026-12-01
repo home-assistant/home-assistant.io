@@ -373,13 +373,18 @@ The accessory keeps its identifier, which is derived from the entity ID, so its 
 
 ### Group accessory type
 
-A switch group or a light group is exposed to HomeKit as one switch or light that controls all of its members together. To control each member on its own from the same tile, like the outlets of a power strip, the buttons of a wall switch, or the front and back lights of a light bar, expose the group as a **Multi outlet**, **Multi switch**, or **Multi light** accessory instead. Each member of the group becomes its own outlet, switch, or lightbulb, named after the member, inside one accessory.
+A switch group or a light group is exposed to HomeKit as one switch or light that controls all of its members together.
+To control each member on its own from the same tile, like the outlets of a power strip, the buttons of a wall switch, or the front and back lights of a light bar, expose the group as a **Multi outlet**, **Multi switch**, or **Multi light** accessory instead.
+Each member of the group becomes its own outlet, switch, or lightbulb, named after the member, inside one accessory.
 
 To set it up:
 
 1. Create a [switch group or light group](/integrations/group/) helper with the entities you want in the accessory.
 2. Turn on **Hide members** in the group, so its members are not also exposed as accessories of their own.
-3. For a bridge created in the UI, go to {% my integrations title="**Settings** > **Devices & services**" %}, select **Configure** on the HomeKit bridge, and choose **Multi outlet**, **Multi switch**, or **Multi light** for the group in the group step. For a bridge set up in YAML, set the group's `type` to `multi_outlet`, `multi_switch`, or `multi_light` in `entity_config`:
+3. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select **Configure** on the HomeKit bridge.
+4. In the **Group accessory configuration** step, choose **Multi outlet**, **Multi switch**, or **Multi light** for the group.
+
+For a bridge set up in YAML, set the group's `type` to `multi_outlet`, `multi_switch`, or `multi_light` in `entity_config` instead:
 
 ```yaml
 # Example configuration.yaml entry
@@ -391,7 +396,8 @@ homekit:
       type: multi_light
 ```
 
-The accessory keeps the identifier of the group, so its room assignment and name are preserved when the accessory type changes. Any Home app scenes or automations that referenced the old controls, or the members when they were exposed on their own, may need to be recreated against the new tile.
+The accessory keeps the identifier of the group, so its room assignment and name are preserved when the accessory type changes.
+Any Home app scenes or automations that referenced the old controls, or the members when they were exposed on their own, may need to be recreated against the new tile.
 
 ### Accessory mode
 
