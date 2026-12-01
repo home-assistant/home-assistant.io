@@ -525,9 +525,10 @@ Features:
 
 #### Keypad Touch
 
-The keypad is added as "Keypad", because its broadcast does not say which keypad model it is. No encryption key is needed.
+The broadcast does not identify the keypad model, so the device is added as "Keypad". No encryption key is needed.
 
 Features:
+
 - get battery level
 
 #### Keypad Vision (Pro)
