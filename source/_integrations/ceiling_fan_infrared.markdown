@@ -1,6 +1,6 @@
 ---
-title: Ceiling Fan Infrared
-description: Integration to control a ceiling fan using an infrared emitter.
+title: E27 Fan Light Infrared
+description: Integration to control the fan of an E27 screw-in fan light using an infrared emitter.
 ha_categories:
   - climate.fans_ventilation
 ha_release: 2026.12
@@ -14,7 +14,7 @@ ha_platforms:
   - fan
 ---
 
-The **Ceiling Fan Infrared** {% term integration %} lets you control a ceiling fan that comes with an infrared remote, using any infrared emitter that has been previously configured in Home Assistant.
+The **E27 Fan Light Infrared** {% term integration %} lets you control the fan of an E27 screw-in fan light using its 14-key infrared remote and any infrared emitter that has been previously configured in Home Assistant.
 
 Infrared only sends commands in one direction. The fan can't report its current state back to Home Assistant, so the integration assumes the state based on the last command it sent.
 
@@ -24,7 +24,7 @@ After setup, you can control the fan from Home Assistant with the created fan en
 
 ## Supported devices
 
-These are the screw-in fan lights (E27 fan lights) and similar ceiling fans that ship with the widespread 14-key generic infrared remote. They are sold as unbranded products and under many different brand names, mostly through marketplaces such as AliExpress, Amazon and eBay, and they all share the same remote, so the same codes work across them.
+This integration supports E27 screw-in fan lights and similar ceiling fans that ship with the widespread 14-key generic infrared remote. They are sold as unbranded products and under many different brand names, mostly through marketplaces such as AliExpress, Amazon and eBay, and they all share the same remote, so the same codes work across them.
 
 ### Identifying a supported remote
 
@@ -38,42 +38,42 @@ If your remote has this key layout, the integration works with it. If your remot
 
 {% include integrations/infrared_controlled.md %}
 
-For example, you can use an ESPHome device with an IR LED pointed at your ceiling fan.
+For example, you can use an ESPHome device with an IR LED pointed at your E27 fan light.
 
 {% include integrations/config_flow.md %}
 
-Select the infrared emitter that points at the ceiling fan.
+Select the infrared emitter that points at your E27 fan light.
 
 {% configuration_basic %}
 Infrared emitter:
-  description: The infrared emitter entity to use for sending commands to your ceiling fan. This must be an entity provided by a hardware integration (such as ESPHome) that has already been set up with an IR emitter.
+  description: The infrared emitter entity to use for sending commands to your E27 fan light. This must be an entity provided by a hardware integration (such as ESPHome) that has already been set up with an IR emitter.
 {% endconfiguration_basic %}
 
 ## Reconfiguring the integration
 
-If you replace the infrared emitter, or want a different emitter to control the fan, you can update the integration without removing and re-adding it.
+If you replace the infrared emitter, or want a different emitter to control the E27 fan light, you can update the integration without removing and re-adding it.
 
 1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
-2. Find the **Ceiling Fan Infrared** integration and select it.
+2. Find the **E27 Fan Light Infrared** integration and select it.
 3. Next to the ceiling fan you want to change, select the three dots {% icon "mdi:dots-vertical" %} menu and choose **Reconfigure**.
 4. Select the new infrared emitter and select **Submit**.
 
-The integration stores the infrared emitter by its entity ID. Changing the emitter's friendly name does not affect the integration, but changing its entity ID does. Reconfiguring keeps the fan entity and its entity ID, so dashboards and automations keep working. Each infrared emitter can control only one ceiling fan in Home Assistant.
+The integration stores the infrared emitter by its entity ID. Changing the emitter's friendly name does not affect the integration, but changing its entity ID does. Reconfiguring keeps the fan entity and its entity ID, so dashboards and automations keep working. Each infrared emitter can control only one E27 fan light in Home Assistant.
 
 ## Supported functionality
 
-The **Ceiling Fan Infrared** integration provides the following entity.
+The **E27 Fan Light Infrared** integration provides the following entity.
 
 ### Fan
 
 - **Fan**
-  - **Description**: Represents the ceiling fan and allows it to be controlled using infrared (IR) commands.
+  - **Description**: Represents the fan of the E27 fan light and allows it to be controlled using infrared (IR) commands.
   - **Supported features**: Turn on, turn off, and set the fan speed.
-  - **Remarks**: The original remote has a single key to toggle the fan on and off, and one key for each of the three speeds (33 %, 66 %, and 100 %). Turning the fan on or off sends the toggle key, but only when Home Assistant considers the state to be changing. Until you send the first command, the on or off state is unknown. After that, the assumed state is remembered across restarts and reloads, so the fan is not toggled unexpectedly after a restart. Setting the speed to 0 % turns the fan off.
+  - **Remarks**: The 14-key remote has a single key to toggle the fan on and off, and one key for each of the three speeds (33 %, 66 %, and 100 %). Turning the fan on or off always sends the toggle key because the assumed state can be stale if the fan was controlled with the original remote. Until you send the first command, the on or off state is unknown. After that, the assumed state and the last known speed are remembered across restarts and reloads. Setting the speed to 0 % turns the fan off.
 
-## Ceiling Fan Infrared automation examples
+## E27 Fan Light Infrared automation examples
 
-The following example demonstrates how to automate a ceiling fan. For additional automation examples, refer to the fan platform [actions reference](/integrations/fan/#list-of-actions).
+The following example demonstrates how to automate an E27 fan light. For additional automation examples, refer to the fan platform [actions reference](/integrations/fan/#list-of-actions).
 
 {% include docs/paste_yaml_tip.md %}
 
