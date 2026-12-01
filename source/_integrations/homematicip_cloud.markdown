@@ -40,7 +40,7 @@ Groups you set up in the Homematic IP app appear as well: heating groups as clim
 - Wall-mounted garage door controller (`HmIP-WGC`)
 - Full Flush Lock Controller door opener (`HmIP-FLC`)
 - Full Flush Door Controller door opener (`HmIP-FDC`)
-- Identify, which makes the device signal its location, on devices that support it
+- Identify, which makes the device signal its location, on devices that support it. Not available while Home Assistant has the restricted user role in the Homematic IP app. After changing the role, reload the integration.
 
 ### Climate
 
@@ -376,6 +376,19 @@ Support for a device lands in the library first and reaches Home Assistant with 
 ### Home Assistant cannot control a lock or door opener
 
 Allow Home Assistant to control the device under **Access Control** in the Homematic IP app. For the `HmIP-DLD`, also make sure that no PIN is set.
+
+### Create a debug log
+
+A debug log helps when you report a problem. If the integration is already set up, [enable debug logging](/docs/configuration/troubleshooting/#enabling-debug-logging) on its page.
+
+If the problem happens during setup, there is no integration page yet. Before you start the setup, use the [Actions tab](/docs/tools/dev-tools/#actions-tab) in **Settings** > **Tools** to call the [`logger.set_level`](/actions/logger.set_level/) action, and download the log from {% my logs title="**Settings** > **System** > **Logs**" %} afterwards. The log level returns to normal after the next restart of Home Assistant.
+
+```yaml
+action: logger.set_level
+data:
+  homeassistant.components.homematicip_cloud: debug
+  homematicip: debug
+```
 
 ### All entities are unavailable
 

@@ -19,6 +19,7 @@
     "button",
     "camera",
     "diagnostics",
+    "event",
     "image",
     "light",
     "number",
