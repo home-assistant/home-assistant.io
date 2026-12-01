@@ -132,7 +132,7 @@ To enable the SPI boot mode:
 
 ### Enabling USB drive mode
 
-After The ODROID-N2+ is set to SPI boot mode and powered on, it boots into a terminal. To enable the USB drive mode:
+After the ODROID-N2+ is set to SPI boot mode and powered on, it boots into a terminal. To enable the USB drive mode:
 
 1. Select `Exit to shell` from the menu.
 
