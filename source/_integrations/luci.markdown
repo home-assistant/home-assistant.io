@@ -1,18 +1,7 @@
 ---
-title: OpenWrt (luci)
 description: Instructions on how to integrate OpenWrt routers into Home Assistant.
-ha_category:
-  - Presence detection
-ha_iot_class: Local Polling
 ha_release: pre 0.7
-ha_config_flow: true
-ha_codeowners:
-  - '@mzdrale'
 ha_domain: luci
-ha_platforms:
-  - device_tracker
-ha_integration_type: hub
-ha_quality_scale: legacy
 ---
 
 The **OpenWrt (luci)** {% term integration %} tracks the devices connected to a router that runs [OpenWrt](https://openwrt.org/) with the [LuCI](https://openwrt.org/docs/techref/luci) web interface. Home Assistant polls the router locally, so you can use the presence of a phone or another device to tell who is home and trigger automations based on that.
@@ -34,7 +23,7 @@ Before you add the integration, prepare your router:
 
   On OpenWrt versions that use the older package manager, use `opkg update` and `opkg install luci-mod-rpc` instead.
 
-- Have the credentials of a user with administrative privileges ready. This is usually the `admin` account.
+- Have the password for your router's `root` account ready. The LuCI RPC package only works with the `root` account.
 
 {% include integrations/config_flow.md %}
 
@@ -42,7 +31,7 @@ Before you add the integration, prepare your router:
 Host:
     description: "The hostname or IP address of your router, for example `192.168.1.1`."
 Username:
-    description: "The username of a user with administrative privileges on the router, usually `admin`."
+    description: "The username to log in to the router. Use `root`, the only account that works with the LuCI RPC package."
 Password:
     description: "The password for that account."
 SSL:
@@ -57,11 +46,33 @@ If the credentials for your router change later, Home Assistant asks you to ente
 
 For each device it finds on the router, the integration creates a {% term "device tracker" %} entity that shows whether the device is home or away. Each entity also exposes the device's IP address, hostname, and MAC address.
 
+When the router stops reporting a device, the entity changes to away at the next poll. It keeps its last known IP address and hostname.
+
+To prevent a brief disconnection from starting an automation, use a [**State changed**](/triggers/state/) trigger with **To** set to **Away** and a **For at least** duration. The automation runs only if the device stays away for that duration. This delays only the automation, not the device tracker's state change.
+
 To choose which devices to track and how they are shown, see the [device tracker integration page](/integrations/device_tracker/).
 
-## Known limitations
+## Data updates
 
-Some OpenWrt installations are affected by [a small bug](https://github.com/openwrt/luci/issues/576) where the timeout for LuCI RPC calls is not set, which makes the calls fail. To fix this on your router, you can apply the change manually to the `/usr/lib/lua/luci/controller/rpc.lua` file, or set a fixed timeout. The default is 3600.
+The integration {% term polling polls %} the router every 30 seconds.
+
+## Troubleshooting
+
+### Some device trackers are missing or no longer updating
+
+#### Symptom: "Remove leftover known devices for OpenWrt (luci)"
+
+Home Assistant shows a repair issue titled **Remove leftover known devices for OpenWrt (luci)**, and some of the device trackers created by this integration are missing or stopped updating.
+
+#### Description
+
+Earlier versions of this integration stored the devices it tracked in the `known_devices.yaml` file. The integration now creates its own entities instead, but leftover entries in that file use the same entity IDs. Because of that, the new entities are dropped when Home Assistant starts.
+
+#### Resolution
+
+1. Open the `known_devices.yaml` file in your Home Assistant configuration directory (the same place as your {% term "`configuration.yaml`" %} file).
+2. Remove the entries listed in the repair issue.
+3. Restart Home Assistant.
 
 ## Removing the integration
 
