@@ -274,17 +274,10 @@ If port `80` is already in use, for example, if you use a reverse proxy, Home As
 
 Follow this guide if you are already running a supported virtual machine hypervisor. If you are not familiar with virtual machines, install Home Assistant OS directly on [Home Assistant Yellow](/installation/yellow), [Raspberry Pi](/installation/raspberrypi), or [ODROID](/installation/odroid).
 
-{% if page.installation_type == 'macos' %}
-
-If VirtualBox is not supported on your Mac and you have experience using virtual machines, you can try running the Home Assistant Operating System on [UTM](https://mac.getutm.app/).
-{% endif %}
-
 ### Download the appropriate image
 
 - [VirtualBox (Intel chip)][vdi] (.vdi)
-{% if page.installation_type == 'macos' %}
-- [VirtualBox (Apple Silicon chip)][vdi_aarch64] (.vdi)
-{% elsif page.installation_type == 'alternative' %}
+{% if page.installation_type == 'alternative' %}
 - [KVM/Proxmox][qcow2] (.qcow2)
 - [VMware ESXi/vSphere][Virtual Appliance] (.ova)
 {% endif %}
@@ -306,13 +299,9 @@ To create the virtual machine, follow the instructions for the hypervisor you us
 
 {% include installation/vm/virtualbox.md %}
 
-{% unless page.installation_type == 'macos' %}
-
 {% include installation/vm/unraid.md %}
 {% include installation/vm/kvm_virt_manager.md %}
 {% include installation/vm/kvm_virt_install.md %}
-
-{% endunless %}
 
 {% if page.installation_type == 'alternative' %}
 
@@ -366,7 +355,6 @@ With the Home Assistant Operating System installed and accessible, you can conti
 
 [generic-x86-64]: {{release_url}}/{{site.data.version_data.hassos['generic-x86-64']}}/haos_generic-x86-64-{{site.data.version_data.hassos['generic-x86-64']}}.img.xz
 [vmdk]: {{release_url}}/{{site.data.version_data.hassos['ova']}}/haos_ova-{{site.data.version_data.hassos['ova']}}.vmdk.zip
-[vdi_aarch64]: {{release_url}}/{{site.data.version_data.hassos['ova']}}/haos_generic-aarch64-{{site.data.version_data.hassos['ova']}}.vdi.zip
 [vhdx]: {{release_url}}/{{site.data.version_data.hassos['ova']}}/haos_ova-{{site.data.version_data.hassos['ova']}}.vhdx.zip
 [vdi]: {{release_url}}/{{site.data.version_data.hassos['ova']}}/haos_ova-{{site.data.version_data.hassos['ova']}}.vdi.zip
 [qcow2]: {{release_url}}/{{site.data.version_data.hassos['ova']}}/haos_ova-{{site.data.version_data.hassos['ova']}}.qcow2.xz
