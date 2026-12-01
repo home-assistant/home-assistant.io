@@ -9,8 +9,8 @@ The tabs for each hypervisor come from source/_includes/installation/vm/, and th
 
 This page describes two ways to run Home Assistant on a computer that runs Linux:
 
-- [{% term "Home Assistant Operating System" %} in a virtual machine](#install-home-assistant-operating-system): Your computer keeps running Linux, and Home Assistant runs in a virtual machine next to it.
-- [{% term "Home Assistant Container" %}](#install-home-assistant-container): Home Assistant runs in a container on your Linux system. For example, you can use Docker. The Container installation type doesn't support {% term apps %}.
+- [Home Assistant Operating System in a virtual machine](#install-home-assistant-operating-system): Your computer keeps running Linux, and the {% term "Home Assistant Operating System" %} runs in a virtual machine next to it.
+- [Home Assistant Container](#install-home-assistant-container): With {% term "Home Assistant Container" %}, Home Assistant runs in a container on your Linux system. For example, you can use Docker. The Container installation type doesn't support {% term apps %}.
 
 If you want to use the computer only for Home Assistant, install the Home Assistant Operating System directly on it instead. For the steps, refer to [Generic x86-64](/installation/generic-x86-64/).
 
@@ -56,9 +56,6 @@ To create the virtual machine, follow the instructions for the hypervisor you us
 
 {% note %}
 If you have a stricter network configuration, you might need to access Home Assistant at <a href="http://homeassistant" target="_blank">homeassistant</a> or `http://X.X.X.X` (replace X.X.X.X with your virtual machine's IP address).
-
-If Home Assistant does not open without a port number, try <a href="http://homeassistant.local:8123" target="_blank">homeassistant.local:8123</a>, <a href="http://homeassistant:8123" target="_blank">homeassistant:8123</a>, or `http://X.X.X.X:8123`.
-If port `80` is already in use, for example, if you use a reverse proxy, Home Assistant uses port `8123`.
 {% endnote %}
 
 With the Home Assistant Operating System installed and accessible, you can continue with onboarding.
