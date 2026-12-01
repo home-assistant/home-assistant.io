@@ -61,6 +61,7 @@ Password:
 ## Events
 
 - **Activities:** The event entity displays the most recent activity on a Bring! shopping list, including the activity type and the profile picture of the user who performed it. There are three types of activities: *Items added* (when a user adds items to the list), *Items removed* (when a user removes items), and *Items changed* (when a user modifies item details or quantity). The event attributes provide additional details, including the list of added, removed, or modified items, the user's name, and the exact time of the activity.
+- **Notifications:** The event entity is triggered when a list member sends a notification from the **Bring!** app to the other members of the list. The event types are `going_shopping`, `changed_list`, `shopping_done` and `urgent_message`, matching the notifications offered in the app and by the `bring.send_message` action. The event attributes contain the sender's name and, for urgent messages, the items concerned. Notifications are only received while push updates are active (see [Data updates](#data-updates)).
 
 
 {% include integrations/actions.md %}
@@ -122,11 +123,13 @@ description: "Get notified when it's time to go grocery shopping. A notification
 
 ## Data updates  
 
-This integration syncs your lists by {% term polling %} the **Bring!** service every 90 seconds or immediately after an action is performed in Home Assistant, such as adding an item. If you prefer a less frequent update, **custom polling interval** can also be defined — see [Defining a custom polling interval](/common-tasks/general/#defining-a-custom-polling-interval) for details.
+This integration receives changes to your lists as push updates from the **Bring!** service. When an item is added, completed or removed in the **Bring!** app, the affected list is refreshed in Home Assistant within a few seconds. Home Assistant opens a secure outbound connection for this (port 443), so your instance does not need to be reachable from the internet. While push updates are active, the integration additionally polls every 60 minutes as a safety net.
+
+Push updates are being enabled gradually by **Bring!**. Until they are available for your account, or whenever the push connection is interrupted, the integration falls back to {% term polling %} the **Bring!** service every 90 seconds. Changes made in Home Assistant, such as adding an item, are always applied immediately. If you prefer a less frequent update, **custom polling interval** can also be defined — see [Defining a custom polling interval](/common-tasks/general/#defining-a-custom-polling-interval) for details.
 
 ## Known limitations
 
-- Changes made in Home Assistant are reflected instantly in the **Bring!** app, while changes in the Bring! app may be delayed by up to 90 seconds due to the polling interval.
+- Changes made in Home Assistant are reflected instantly in the **Bring!** app. Changes in the Bring! app usually arrive within a few seconds through push updates; while push updates are not available, they may be delayed by up to 90 seconds due to the polling interval.
 - To receive push notifications in the **Bring!** app when items are added or removed in Home Assistant, or when triggered by the `bring.send_message` action, it is recommended to use a dedicated account (such as `email:name+ha@example.com`) when setting up the integration.
 
 ## Troubleshooting
