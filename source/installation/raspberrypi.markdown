@@ -77,17 +77,14 @@ You do not need to install or configure another operating system on your Raspber
    - If you set up Wi-Fi in the Home Assistant Installer, you can skip this step.
 3. Connect the power supply to start up the device.
 4. If you used the Home Assistant Installer, select **Next** in the installer.
-   - Result: The installer looks for your Raspberry Pi on the network. On its first start, Home Assistant finishes installing itself. This can take up to 20 minutes, depending on your internet connection. Keep the Raspberry Pi powered.
+   - Result: The installer looks for your Raspberry Pi on the network. Keep the Raspberry Pi powered.
 
 ## Accessing Home Assistant
 
-If you used the Home Assistant Installer, select **Open Home Assistant** when the installer shows it.
+When the installer shows **Open Home Assistant**, select it.
 
 - If the installer shows **Your device didn't show up**, follow the tips that it shows. For example, make sure that your computer is on the same network as your Raspberry Pi, not on a guest network or a VPN.
-
-If you used Raspberry Pi Imager, Home Assistant is reachable within a few minutes after connecting the Raspberry Pi.
-
-- In the browser of your desktop system, enter <a href="http://homeassistant.local" target="_blank">homeassistant.local</a>.
+- If you closed the installer, enter <a href="http://homeassistant.local" target="_blank">homeassistant.local</a> in the browser of your computer.
 
 {% note %}
 If you are running an older Windows version or have a stricter network configuration, you might need to access Home Assistant at <a href="http://homeassistant" target="_blank">homeassistant</a> or `http://X.X.X.X` (replace X.X.X.X with your Raspberry Pi’s IP address).
@@ -95,12 +92,6 @@ If you are running an older Windows version or have a stricter network configura
 If Home Assistant does not open without a port number, try <a href="http://homeassistant.local:8123" target="_blank">homeassistant.local:8123</a>, <a href="http://homeassistant:8123" target="_blank">homeassistant:8123</a>, or `http://X.X.X.X:8123`.
 If port `80` is already in use, for example, if you use a reverse proxy, Home Assistant uses port `8123`.
 {% endnote %}
-
-- The time it takes for this page to become available depends on your hardware. On a Raspberry Pi 4 or 5, this page should be available within a minute.
-  - If it does not show up after 5 minutes on a Pi 4 or 5, maybe the image was not written properly.
-    - Try to flash the SD card again, possibly even try a different SD card.
-  - If this did not help, view the console output on the Raspberry Pi.
-    - To do this, connect a monitor via HDMI.
 
 Congratulations! You finished the Raspberry Pi setup!
 
@@ -149,6 +140,14 @@ Write Home Assistant to your SD card with Raspberry Pi Imager instead:
 7. Select **Finish** and eject the SD card.
 
 Then continue with [Starting up your Raspberry Pi](#starting-up-your-raspberry-pi).
+
+Home Assistant is reachable within a few minutes after connecting the Raspberry Pi. In the browser of your desktop system, enter <a href="http://homeassistant.local" target="_blank">homeassistant.local</a>.
+
+- The time it takes for this page to become available depends on your hardware. On a Raspberry Pi 4 or 5, this page should be available within a minute.
+  - If it does not show up after 5 minutes on a Pi 4 or 5, maybe the image was not written properly.
+    - Try to flash the SD card again, possibly even try a different SD card.
+  - If this did not help, view the console output on the Raspberry Pi.
+    - To do this, connect a monitor via HDMI.
 
 {% enddetails %}
 
