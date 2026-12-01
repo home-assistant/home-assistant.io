@@ -7,32 +7,30 @@ The Home Assistant Installer (HAI) is an app for your computer. It sets up Home 
 
 You only need <abbr title="Home Assistant Installer">HAI</abbr> to set up Home Assistant. Home Assistant itself doesn't depend on it.
 
-## How installing Home Assistant with <abbr title="Home Assistant Installer">HAI</abbr> works
-
-Installing Home Assistant with <abbr title="Home Assistant Installer">HAI</abbr> involves two systems: Your computer and the system that will run Home Assistant. Your computer runs <abbr title="Home Assistant Installer">HAI</abbr>. <abbr title="Home Assistant Installer">HAI</abbr> then installs Home Assistant on the other system. For example, your laptop runs <abbr title="Home Assistant Installer">HAI</abbr>, and a Raspberry Pi runs Home Assistant.
-
-The system that runs Home Assistant stays on all the time, because Home Assistant controls your home around the clock. The {% term "Home Assistant Operating System" %} uses that entire system. <abbr title="Home Assistant Installer">HAI</abbr> erases its drive, so don't use a computer that you still need for other things. With a virtual machine, only the virtual machine is used, not the server or Mac that it runs on. To find out which hardware you can use, refer to [Systems you can run Home Assistant on](/installation/how-home-assistant-runs/#systems-you-can-run-home-assistant-on).
-
-The installation has the following stages:
-
-1. Install <abbr title="Home Assistant Installer">HAI</abbr> on your computer.
-   - For the steps, refer to the section for your computer: [Windows](#windows), [macOS](#macos), or [Linux](#linux).
-2. Prepare the system that will run Home Assistant.
-   - For example, put the SD card of your Raspberry Pi in your computer, or make sure your Proxmox server is running.
-   - For what you need, refer to the installation guide of your system. For example, [Raspberry Pi](/installation/raspberrypi/).
-3. Start <abbr title="Home Assistant Installer">HAI</abbr> and follow its steps.
-   - For the steps, refer to the section for your computer: [Windows](#windows), [macOS](#macos), or [Linux](#linux).
-   - Result: <abbr title="Home Assistant Installer">HAI</abbr> installs the {% term "Home Assistant Operating System" %} on your system. When Home Assistant is ready, <abbr title="Home Assistant Installer">HAI</abbr> finds it on your network, and you can open it.
-
 ## Where <abbr title="Home Assistant Installer">HAI</abbr> can install Home Assistant
 
 <abbr title="Home Assistant Installer">HAI</abbr> installs the {% term "Home Assistant Operating System" %}. You can install it on the following hardware or virtual machines:
 
 - **Raspberry Pi & other boards**: Single board computers, like a [Raspberry Pi](/installation/raspberrypi/) or an [ODROID](/installation/odroid/)
 - **Mini PC or other computer**: A small computer, like an Intel NUC, or a PC that you no longer use
-- **Home Assistant hardware**: Home Assistant Green, Yellow, or Blue
+- **Home Assistant hardware**: Reinstall Home Assistant on Home Assistant Green, Yellow, or Blue
 - **Proxmox server**: A virtual machine on your Proxmox virtualization server
 - **Virtual machine**: A virtual machine in the free UTM app, on a Mac with Apple silicon
+
+## How installing Home Assistant with <abbr title="Home Assistant Installer">HAI</abbr> works
+
+Installing Home Assistant with <abbr title="Home Assistant Installer">HAI</abbr> involves two systems: Your computer and the system that will run Home Assistant. Your computer runs <abbr title="Home Assistant Installer">HAI</abbr>. <abbr title="Home Assistant Installer">HAI</abbr> then installs Home Assistant on the other system. For example, your laptop runs <abbr title="Home Assistant Installer">HAI</abbr>, and a Raspberry Pi runs Home Assistant.
+
+The system that runs Home Assistant stays on all the time, because Home Assistant controls your home around the clock. The {% term "Home Assistant Operating System" %} uses that entire system. <abbr title="Home Assistant Installer">HAI</abbr> erases its drive, so don't use a computer that you still need for other things. With a virtual machine, only the virtual machine is used, not the server or Mac that it runs on. To find out which hardware you can use, refer to [Where <abbr title="Home Assistant Installer">HAI</abbr> can install Home Assistant](#where-hai-can-install-home-assistant).
+
+The installation has the following stages:
+
+1. Prepare the system that will run Home Assistant.
+   - For example, put the SD card of your Raspberry Pi in your computer, or make sure your Proxmox server is running.
+   - For what you need, refer to the installation guide of your system. For example, [Raspberry Pi](/installation/raspberrypi/).
+2. Get <abbr title="Home Assistant Installer">HAI</abbr> on your computer, start it, and follow its steps.
+   - For the steps, refer to the section for your computer: [Windows](#windows), [macOS](#macos), or [Linux](#linux).
+   - Result: <abbr title="Home Assistant Installer">HAI</abbr> installs the {% term "Home Assistant Operating System" %} on your system. When Home Assistant is ready, <abbr title="Home Assistant Installer">HAI</abbr> finds it on your network, and you can open it.
 
 ## Windows
 
@@ -42,7 +40,7 @@ The installation has the following stages:
 
 On Linux, <abbr title="Home Assistant Installer">HAI</abbr> comes as an AppImage. An AppImage is a single file that you can start without installing it. The releases page also has `.deb` and `.rpm` packages, but this page describes the AppImage.
 
-### Installing <abbr title="Home Assistant Installer">HAI</abbr> on Linux
+### Downloading <abbr title="Home Assistant Installer">HAI</abbr> on Linux
 
 Prerequisites:
 
@@ -53,7 +51,7 @@ Prerequisites:
 - You're signed in to a desktop that can show password prompts, like the standard desktop of Ubuntu, Debian, or Fedora. <abbr title="Home Assistant Installer">HAI</abbr> asks for your password when it writes to a drive.
 - An internet connection. <abbr title="Home Assistant Installer">HAI</abbr> looks up the latest version of the {% term "Home Assistant Operating System" %} on `version.home-assistant.io`, downloads it from GitHub, and checks its signature with Sigstore.
 
-To install <abbr title="Home Assistant Installer">HAI</abbr> on Linux:
+To download <abbr title="Home Assistant Installer">HAI</abbr> on Linux:
 
 1. Go to the [releases of the Home Assistant Installer](https://github.com/home-assistant/installer/releases).
 2. Under **Assets** of the newest release, download the file that ends in `_amd64.AppImage`.
@@ -89,7 +87,7 @@ To update <abbr title="Home Assistant Installer">HAI</abbr> on Linux:
 2. In the message at the top of the welcome screen, select **Update and restart**.
    - To see what changed first, select **What's new**.
    - Result: <abbr title="Home Assistant Installer">HAI</abbr> downloads the new version, checks its signature, replaces the `.AppImage` file, and restarts.
-   - Troubleshooting: If the update can't be installed, download the new version as described in [Installing <abbr title="Home Assistant Installer">HAI</abbr> on Linux](#installing-hai-on-linux).
+   - Troubleshooting: If the update can't be installed, download the new version as described in [Downloading <abbr title="Home Assistant Installer">HAI</abbr> on Linux](#downloading-hai-on-linux).
 
 ### Removing <abbr title="Home Assistant Installer">HAI</abbr> from your Linux computer
 
