@@ -17,7 +17,7 @@ If you want to use the computer only for Home Assistant, install the Home Assist
 
 Prerequisites:
 
-- A hypervisor on your Windows computer. For example, VirtualBox, VMware Workstation, or Hyper-V.
+- A supported hypervisor on your Windows computer: VirtualBox, VMware Workstation, or Hyper-V.
 
 ### Download the appropriate image
 
@@ -25,7 +25,7 @@ Prerequisites:
 - [VMware Workstation][vmdk] (.vmdk)
 - [Hyper-V][vhdx] (.vhdx)
 
-After downloading the image, extract it if necessary. For example, if it comes in a ZIP file, unzip it.
+After downloading the image, unzip the image before continuing.
 
 ### Create and configure the virtual machine
 
