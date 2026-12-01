@@ -1,9 +1,9 @@
 ---
 // "Link does things differently": Home Assistant Link beside Big Tech
 // clouds, row by row, on the page's navy. Ported as is from the Link
-// concept artifact: Link's column is tinted HA Blue with a happy face
-// on each point (it bounces on hover), the other column has a sad face
-// in red (it shakes). The rows are an ARIA table, so each pair reads as
+// concept artifact: Link's column is tinted HA Blue with a happy blue
+// house on each point (it hops, grins and blinks on hover), the other
+// column has a sad orange house (it droops). The rows are an ARIA table, so each pair reads as
 // one row to screen readers.
 export interface ComparePoint {
   title: string;
@@ -19,10 +19,11 @@ interface Props {
 
 const { rows, ours, theirs } = Astro.props;
 
-const happy =
-  "M12,2C6.47,2 2,6.5 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M15.5,8A1.5,1.5 0 0,1 17,9.5A1.5,1.5 0 0,1 15.5,11A1.5,1.5 0 0,1 14,9.5A1.5,1.5 0 0,1 15.5,8M8.5,8A1.5,1.5 0 0,1 10,9.5A1.5,1.5 0 0,1 8.5,11A1.5,1.5 0 0,1 7,9.5A1.5,1.5 0 0,1 8.5,8M12,17.5C9.67,17.5 7.69,16.04 6.89,14H17.11C16.3,16.04 14.33,17.5 12,17.5Z";
-const sad =
-  "M12,2C6.47,2 2,6.47 2,12C2,17.53 6.47,22 12,22A10,10 0 0,0 22,12C22,6.47 17.5,2 12,2M6.76,8.82L7.82,7.76L8.88,8.82L9.94,7.76L11,8.82L9.94,9.88L11,10.94L9.94,12L8.88,10.94L7.82,12L6.76,10.94L7.82,9.88L6.76,8.82M6.89,17.5C7.69,15.46 9.67,14 12,14C14.33,14 16.31,15.46 17.11,17.5H6.89M17.24,10.94L16.18,12L15.12,10.94L14.06,12L13,10.94L14.06,9.88L13,8.82L14.06,7.76L15.12,8.82L16.18,7.76L17.24,8.82L16.18,9.88L17.24,10.94Z";
+// The little house: body, two eyes, and a smile or a frown.
+const body =
+  "M120,109.38c0,4.12-3.38,7.5-7.5,7.5H7.5c-4.12,0-7.5-3.38-7.5-7.5v-45c0-4.12,2.39-9.89,5.3-12.8L54.7,2.19c2.92-2.92,7.69-2.92,10.61,0l49.39,49.39c2.92,2.92,5.3,8.68,5.3,12.8v45Z";
+const smile = "M80,80.88c0,11.05-8.95,20-20,20s-20-8.95-20-20h40Z";
+const frown = "M44,96.88c0-8.84,7.16-16,16-16s16,7.16,16,16";
 ---
 
 <div class="compare-grid" role="table" aria-label={`${ours} compared with ${theirs}`}>
@@ -39,8 +40,15 @@ const sad =
       <div class="row" role="row" data-reveal>
         <div class="col col--link" role="cell">
           <div class="specs-item__head">
-            <svg class="mark mark--link" viewBox="0 0 24 24" aria-hidden="true">
-              <path d={happy} />
+            <svg class="mark mark--link casita" viewBox="0 0 120 116.88" aria-hidden="true">
+              <g class="casita__body">
+                <path d={body} fill="#18bcf2" />
+                <g class="casita__eyes">
+                  <circle cx="33" cy="65.88" r="8" fill="#f2f4f9" />
+                  <circle cx="87" cy="65.88" r="8" fill="#f2f4f9" />
+                </g>
+                <path class="casita__mouth" d={smile} fill="#f2f4f9" />
+              </g>
             </svg>
             <h4>{link.title}</h4>
           </div>
@@ -48,8 +56,15 @@ const sad =
         </div>
         <div class="col col--cloud" role="cell">
           <div class="specs-item__head">
-            <svg class="mark mark--cloud" viewBox="0 0 24 24" aria-hidden="true">
-              <path d={sad} />
+            <svg class="mark mark--cloud casita" viewBox="0 0 120 116.88" aria-hidden="true">
+              <g class="casita__body">
+                <path d={body} fill="#f7931e" />
+                <g class="casita__eyes">
+                  <circle cx="33" cy="65.88" r="8" fill="#f2f4f9" />
+                  <circle cx="87" cy="65.88" r="8" fill="#f2f4f9" />
+                </g>
+                <path class="casita__mouth" d={frown} fill="none" stroke="#f2f4f9" stroke-width="6" />
+              </g>
             </svg>
             <h4>{cloud.title}</h4>
           </div>
@@ -64,8 +79,6 @@ const sad =
   .compare-grid {
     display: grid;
     gap: 0;
-    --icon-green: #16f3be;
-    --icon-red: #ff5c5c;
   }
   .row {
     display: grid;
@@ -140,26 +153,52 @@ const sad =
   }
   .mark {
     display: block;
-    width: 28px;
-    height: 28px;
     flex: none;
-    transform-origin: 50% 60%;
   }
-  .mark--link {
-    fill: var(--icon-green);
+  .casita {
+    overflow: visible;
+    width: 32px;
+    height: 31px;
   }
-  .mark--cloud {
-    fill: var(--icon-red);
+  .casita__body,
+  .casita__eyes,
+  .casita__mouth {
+    transform-box: fill-box;
   }
-  .col--link:hover .mark--link {
-    animation: link-happy 0.7s ease-in-out 1;
+  .casita__body {
+    transform-origin: 50% 100%;
   }
-  .col--cloud:hover .mark--cloud {
-    animation: link-shake 0.45s ease-in-out 1;
+  .casita__eyes,
+  .casita__mouth {
+    transform-origin: 50% 50%;
+  }
+  /* Link's house hops, grins and blinks once on hover. */
+  .col--link:hover .casita__body {
+    animation: casita-hop 0.9s cubic-bezier(0.3, 0, 0.3, 1) 1;
+  }
+  .col--link:hover .casita__mouth {
+    animation: casita-grin 0.9s ease-in-out 1;
+  }
+  .col--link:hover .casita__eyes {
+    animation: casita-blink 0.9s ease-in-out 1;
+  }
+  /* The other house droops while hovered. */
+  .mark--cloud .casita__body,
+  .mark--cloud .casita__eyes {
+    transition: transform 0.5s ease-in-out;
+  }
+  .col--cloud:hover .casita__body {
+    transform: rotate(-6deg) translateY(3%);
+  }
+  .col--cloud:hover .casita__eyes {
+    transform: translateY(12%) scaleY(0.75);
   }
   @media (prefers-reduced-motion: reduce) {
-    .col:hover .mark {
-      animation: none;
+    .casita .casita__body,
+    .casita .casita__eyes,
+    .casita .casita__mouth {
+      animation: none !important;
+      transition: none !important;
     }
   }
   @media (max-width: 767px) {
@@ -181,9 +220,9 @@ const sad =
       align-items: flex-start;
       gap: 6px;
     }
-    .mark {
-      width: 24px;
-      height: 24px;
+    .casita {
+      width: 26px;
+      height: 25px;
     }
     h4 {
       font-size: 16px;
@@ -193,37 +232,43 @@ const sad =
     }
   }
 
-  @keyframes link-happy {
+  @keyframes casita-hop {
     0%,
     to {
-      transform: translateY(0) rotate(0) scale(1);
+      transform: translateY(0) scale(1, 1);
     }
-    25% {
-      transform: translateY(-5px) rotate(-12deg) scale(1.12);
-    }
-    50% {
-      transform: translateY(0) rotate(0) scale(1);
-    }
-    75% {
-      transform: translateY(-5px) rotate(12deg) scale(1.12);
-    }
-  }
-  @keyframes link-shake {
-    0%,
-    to {
-      transform: translate(0) rotate(0);
-    }
-    20% {
-      transform: translate(-3px) rotate(-8deg);
+    15% {
+      transform: translateY(0) scale(1.1, 0.88);
     }
     40% {
-      transform: translate(3px) rotate(8deg);
+      transform: translateY(-18%) scale(0.95, 1.06);
     }
-    60% {
-      transform: translate(-2px) rotate(-5deg);
+    65% {
+      transform: translateY(0) scale(1.07, 0.93);
     }
-    80% {
-      transform: translate(2px) rotate(5deg);
+    82% {
+      transform: translateY(0) scale(1, 1);
+    }
+  }
+  @keyframes casita-grin {
+    0%,
+    15%,
+    70%,
+    to {
+      transform: scale(1);
+    }
+    40% {
+      transform: scale(1.15, 1.2);
+    }
+  }
+  @keyframes casita-blink {
+    0%,
+    80%,
+    to {
+      transform: scaleY(1);
+    }
+    88% {
+      transform: scaleY(0.1);
     }
   }
 </style>

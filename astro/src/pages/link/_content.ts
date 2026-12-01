@@ -227,3 +227,77 @@ export const faq: FaqItem[] = [
     answer: `Home Assistant Link is the new name for Home Assistant Cloud. New name, exact same great service – <a href="${renameAnnouncement}">learn more here</a>.`,
   },
 ];
+
+// "Brought to you by Nabu Casa": the Nabu Casa team, in columns of
+// headshots that scroll up at different speeds (seconds per loop, and
+// a negative delay to start each column part way). `photo` is the file
+// name in src/assets/link/team/; `title` shows under the name on hover.
+export const team: {
+  duration: number;
+  delay: number;
+  people: { photo: string; name: string; title: string }[];
+}[] = [
+  {
+    duration: 38,
+    delay: 0,
+    people: [
+      { photo: "daniel-bogisch", name: "Daniel Bogisch", title: "Finance" },
+      { photo: "ashton-lafferty", name: "Ashton Lafferty", title: "Support" },
+      { photo: "joakim-sorensen", name: "Joakim Sørensen", title: "" },
+      { photo: "jacqueline-raaflaub", name: "Jacqueline Raaflaub", title: "" },
+      { photo: "zoltan-szekely", name: "Zoltan Szekely", title: "Technical Writer" },
+    ],
+  },
+  {
+    duration: 30,
+    delay: -7,
+    people: [
+      { photo: "keith-burzinski", name: "Keith Burzinski", title: "" },
+      { photo: "gordon-cameron", name: "Gordon Cameron", title: "" },
+      { photo: "pierre-clement", name: "Pierre Clement", title: "Developer & DevOps Engineer" },
+      { photo: "uwe-bernitt", name: "Uwe Bernitt", title: "Product" },
+      { photo: "tabita-luis", name: "Tabita Luis", title: "People & Culture" },
+    ],
+  },
+  {
+    duration: 42,
+    delay: -14,
+    people: [
+      { photo: "krisjanis-lejejs", name: "Krisjanis Lejejs", title: "" },
+      { photo: "paulus-schoutsen", name: "Paulus Schoutsen", title: "Founder of Home Assistant, co-founder of Nabu Casa" },
+      { photo: "pascal-vizeli", name: "Pascal Vizeli", title: "Founder of Home Assistant OS, co-founder of Nabu Casa" },
+      { photo: "maximiliano-pena-roig", name: "Maximiliano Pena-Roig", title: "Customer Support" },
+      { photo: "victor-igualada", name: "Víctor Igualada", title: "Software Engineer" },
+    ],
+  },
+  {
+    duration: 34,
+    delay: -21,
+    people: [
+      { photo: "andy-gill", name: "Andy Gill", title: "Business Development" },
+      { photo: "melanie-vizeli", name: "Melanie Vizeli", title: "Financial Clerk" },
+      { photo: "shay-redmond", name: "Shay Redmond", title: "" },
+      { photo: "dejan-dolenc", name: "Dejan Dolenc", title: "Software Engineer" },
+    ],
+  },
+  {
+    duration: 40,
+    delay: -28,
+    people: [
+      { photo: "carl-olof-albertsson", name: "Carl-Olof Albertsson", title: "VP of Commercial" },
+      { photo: "horacio-gonzalez", name: "Horacio Gonzalez", title: "Software Engineer" },
+      { photo: "andrew-mcmillan", name: "Andrew McMillan", title: "Technical Program Manager" },
+      { photo: "eduardo-lourenco", name: "Eduardo Lourenço", title: "Supply Chain Lead" },
+    ],
+  },
+  {
+    duration: 32,
+    delay: -3,
+    people: [
+      { photo: "javier-torres", name: "Javier Torres", title: "" },
+      { photo: "ben-bangert", name: "Ben Bangert", title: "Software Engineer" },
+      { photo: "tom-quilty", name: "Tom Quilty", title: "Distribution & Go-to-Market" },
+      { photo: "kristian-wightwick", name: "Kristian Wightwick", title: "Digital Marketing Manager" },
+    ],
+  },
+];

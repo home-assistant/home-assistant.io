@@ -13,10 +13,10 @@ import LinkNav from "../../components/link/LinkNav.astro";
 import LinkCta from "../../components/link/LinkCta.astro";
 import LinkLabel from "../../components/link/LinkLabel.astro";
 import LinkCompare from "../../components/link/LinkCompare.astro";
-import LinkVoiceHello from "../../components/link/LinkVoiceHello.astro";
 import LinkSpecsGrid from "../../components/link/LinkSpecsGrid.astro";
 import LinkPrice from "../../components/link/LinkPrice.astro";
 import LinkBannerBig from "../../components/link/LinkBannerBig.astro";
+import LinkTeamStream from "../../components/link/LinkTeamStream.astro";
 import LinkSpecs from "../../components/link/LinkSpecs.astro";
 import LinkFaq from "../../components/link/LinkFaq.astro";
 import nabuCasa from "../../assets/collaboration/nabu-casa-dark.svg";
@@ -30,6 +30,7 @@ import {
   peaceOfMind,
   specs,
   faq,
+  team,
 } from "./_content";
 
 // The hero photo is a CSS background (it is decoration behind the
@@ -165,38 +166,40 @@ const links = [
       </section>
 
       <!-- Use what you already own -->
-      <section class="pillar pillar--flip" id="assistants" aria-labelledby="assistants-h">
-        <div class="wrap pillar__grid">
-          <div class="pillar__copy" data-reveal>
-            <LinkLabel>Voice assistants</LinkLabel>
-            <h2 id="assistants-h">Use what you already own</h2>
-            <p class="lead">
-              There’s no need to throw out Google Assistant or Amazon Alexa
-              speakers just because you’ve moved to Home Assistant. You paid for
-              them – what you do with them is your choice. Link gives you
-              options:
-            </p>
-            <ul class="ticks">
-              <li>
-                <strong>Keep existing speakers working</strong> – Link connects
-                Alexa and Google Assistant to Home Assistant, so you can control
-                your devices with your voice, with no complicated setup.
-              </li>
-              <li>
-                <strong>Decide what they control</strong> – Choose which devices
-                Google and Amazon can use. Let them handle the lights, but not
-                the front door lock for example.
-              </li>
-              <li>
-                <strong>Switch to your own voice assistant</strong> – If you’re
-                ready to replace, Link helps you build a private voice assistant
-                that speaks more languages, more accurately, than running it on
-                your own hardware.
-              </li>
-            </ul>
-          </div>
-          <div class="pillar__media" data-reveal data-delay="1">
-            <LinkVoiceHello />
+      <section class="assistants" id="assistants" aria-labelledby="assistants-h">
+        <div class="wrap">
+          <div class="tinker tinker--section" data-reveal>
+            <div class="tinker__head">
+              <LinkLabel>Voice assistants</LinkLabel>
+              <h2 id="assistants-h">Use what you already own</h2>
+              <p class="lead">
+                There’s no need to throw out Google Assistant or Amazon Alexa
+                speakers just because you’ve moved to Home Assistant. You paid
+                for them – what you do with them is your choice. Link gives you
+                options:
+              </p>
+            </div>
+            <div class="tinker__body">
+              <ul class="ticks">
+                <li>
+                  <strong>Keep existing speakers working</strong> – Link
+                  connects Alexa and Google Assistant to Home Assistant, so you
+                  can control your devices with your voice, with no complicated
+                  setup.
+                </li>
+                <li>
+                  <strong>Decide what they control</strong> – Choose which
+                  devices Google and Amazon can use. Let them handle the lights,
+                  but not the front door lock for example.
+                </li>
+                <li>
+                  <strong>Switch to your own voice assistant</strong> – If
+                  you’re ready to replace, Link helps you build a private voice
+                  assistant that speaks more languages, more accurately, than
+                  running it on your own hardware.
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
       </section>
@@ -256,6 +259,7 @@ const links = [
       <section class="fund">
         <div class="wrap">
           <LinkBannerBig title="Brought to you by Nabu Casa">
+            <LinkTeamStream slot="media" columns={team} />
             <p>
               As a commercial partner of the Open Home Foundation, <a href="https://www.nabucasa.com/">Nabu Casa</a> contributes
               the majority of net profits from licensed Home Assistant products
@@ -672,11 +676,12 @@ const links = [
     color: var(--text-display);
     font-weight: 600;
   }
+  /* The tick's circle and check are centered on the first line. */
   .ticks li::before {
     content: "";
     position: absolute;
     left: 0;
-    top: 0;
+    top: calc((1.35em - 20px) / 2);
     width: 20px;
     height: 20px;
     border-radius: 50%;
@@ -685,13 +690,14 @@ const links = [
   .ticks li::after {
     content: "";
     position: absolute;
-    left: 6px;
-    top: 5px;
-    width: 8px;
-    height: 4px;
+    left: 10px;
+    top: calc(1.35em / 2);
+    width: 9px;
+    height: 5px;
+    box-sizing: border-box;
     border-left: 2px solid var(--text-display);
     border-bottom: 2px solid var(--text-display);
-    transform: rotate(-45deg);
+    transform: translate(-50%, -70%) rotate(-45deg);
   }
 
   /* Link does things differently. */
@@ -713,27 +719,6 @@ const links = [
     color: var(--text-on-dark-body);
   }
 
-  /* Use what you already own. */
-  .pillar__grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 64px;
-    align-items: center;
-  }
-  .pillar--flip .pillar__copy {
-    order: 2;
-  }
-  .pillar__copy {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 20px;
-    max-width: 560px;
-  }
-  .pillar__media {
-    min-width: 0;
-  }
-
   /* Peace of mind, and the power users' box. */
   .peace {
     background: var(--ha-white);
@@ -748,6 +733,15 @@ const links = [
     border-radius: var(--r-m);
     background: var(--light-blue);
     box-shadow: inset 0 0 0 1px #18bcf259;
+  }
+  /* "Use what you already own" uses the same box, in HA White. */
+  .tinker--section {
+    margin-top: 0;
+    background: var(--ha-white);
+    box-shadow: none;
+  }
+  .tinker.tinker--section .ticks li::before {
+    background: var(--light-blue);
   }
   .tinker__head {
     display: flex;
@@ -797,13 +791,9 @@ const links = [
     .tinker {
       grid-template-columns: 1fr;
     }
-    .hero__grid,
-    .pillar__grid {
+    .hero__grid {
       grid-template-columns: 1fr;
       gap: 40px;
-    }
-    .pillar--flip .pillar__copy {
-      order: 0;
     }
     .cards {
       grid-template-columns: 1fr;

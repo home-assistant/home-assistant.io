@@ -1,12 +1,11 @@
 ---
-// "Brought to you by Nabu Casa": a placeholder for a photo beside the
-// Nabu Casa and Open Home Foundation logos, a heading and a paragraph
-// (the slot), on HA White. Ported as is from the Link concept artifact
-// ("Banner Big" in the marketing design system); the photo stacks
-// below the text on phones.
-//
-// TODO: the photo ("the people behind Link") is a placeholder in the
-// concept too. Replace it once there is one.
+// "Brought to you by Nabu Casa": media on one side (the slot "media",
+// the team's headshots on the Link page), and the Nabu Casa and Open
+// Home Foundation logos, a heading and a paragraph (the default slot)
+// on the other, on HA White. Ported as is from the Link concept
+// artifact ("Banner Big" in the marketing design system). The media
+// runs the full height of the banner, edge to edge; it sits above the
+// text on tablets and below it on phones.
 import nabuCasa from "../../assets/collaboration/nabu-casa-dark.svg";
 import openHomeFoundation from "../../assets/brands/open-home-foundation-lockup-inline-monochrome-light.svg";
 
@@ -19,9 +18,7 @@ const { title } = Astro.props;
 
 <div class="banner-big" data-reveal>
   <div class="banner-big__media">
-    <div class="placeholder" role="img" aria-label="Image: the people behind Link">
-      <span>Image: the people behind Link</span>
-    </div>
+    <slot name="media" />
   </div>
   <div class="paragraph">
     <div class="paragraph__logos">
@@ -57,29 +54,15 @@ const { title } = Astro.props;
     padding: 40px;
     border-radius: var(--r-m);
     background: var(--ha-white);
+    overflow: hidden;
   }
   .banner-big__media {
     flex: 0 0 448px;
     max-width: 100%;
-  }
-  .placeholder {
-    aspect-ratio: 448 / 250;
-    border-radius: var(--r-m);
-    background: repeating-linear-gradient(45deg, var(--ha-white) 0 14px, #e9ecf3 14px 28px);
-    border: 1px dashed #c5c6c9;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-    text-align: center;
-  }
-  .placeholder span {
-    font-family: var(--fonts-secondary);
-    font-weight: 700;
-    font-size: var(--label);
-    text-transform: uppercase;
-    color: var(--text-body);
-    max-width: 280px;
+    align-self: stretch;
+    margin: -40px 0;
+    position: relative;
+    min-height: 330px;
   }
   .paragraph {
     flex: 1 1 400px;
@@ -114,6 +97,14 @@ const { title } = Astro.props;
   .paragraph__body :global(a) {
     color: var(--text-display);
   }
+  @media (min-width: 768px) and (max-width: 1047px) {
+    .banner-big__media {
+      flex-basis: 100%;
+      margin: -40px 0 0;
+      height: 300px;
+      min-height: 0;
+    }
+  }
   @media (max-width: 767px) {
     .banner-big {
       flex-direction: column-reverse;
@@ -123,8 +114,11 @@ const { title } = Astro.props;
     .banner-big__media {
       flex-basis: auto;
       width: 100%;
+      margin: 0 0 -40px;
+      height: 300px;
     }
     .paragraph {
+      flex: none;
       gap: 16px;
     }
     .paragraph__title {

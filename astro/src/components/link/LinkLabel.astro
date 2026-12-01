@@ -45,5 +45,10 @@ const { variant = "default" } = Astro.props;
     height: 8px;
     border-radius: 50%;
     background: currentColor;
+    flex: none;
+    margin-left: -8px;
+  }
+  .label:has(> .label__dot) {
+    padding-right: 8px;
   }
 </style>
