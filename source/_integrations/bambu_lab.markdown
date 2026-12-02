@@ -24,7 +24,9 @@ related:
     title: Bambu Lab
 ---
 
-The **Bambu Lab** {% term integration %} lets you follow your [Bambu Lab](https://bambulab.com) 3D printer in Home Assistant. You can see what the printer is doing, how far along the print is, when it will finish, and the temperatures of the bed and the chamber. You can also watch the camera of the printer, and turn the light inside the printer on and off.
+The **Bambu Lab** {% term integration %} lets you follow your [Bambu Lab](https://bambulab.com) 3D printer in Home Assistant.
+You can see what the printer is doing, how far along the print is, when it will finish, and the temperatures of the nozzles, the bed, and the chamber.
+You can also watch the camera of the printer, and turn the light inside the printer on and off.
 
 The integration talks directly to the printer over your local network. It does not use the Bambu Lab cloud, and the printer sends its updates to Home Assistant as soon as something changes. For example, you can get a notification on your phone the moment a print finishes, or when the printer pauses a print and needs your attention.
 
@@ -109,6 +111,18 @@ The **Bambu Lab** integration adds your printer as a device, with the following 
 - **Total layers**
   - **Description**: The number of layers of the current print.
   - **Available for printers**: all
+- **Nozzle temperature**
+  - **Description**: The temperature of the nozzle.
+  - **Available for printers**: Printers with one nozzle.
+- **Left nozzle temperature** and **Right nozzle temperature**
+  - **Description**: The temperature of the left and the right nozzle.
+  - **Available for printers**: Printers with two nozzles, like the H2C, H2D, and X2D.
+  - **Remarks**: Each sensor follows the nozzle on its side of the toolhead, not the nozzle that is printing.
+- **Active nozzle**
+  - **Description**: The nozzle that is printing.
+  - **Options**: Left, Right
+  - **Available for printers**: Printers with two nozzles, like the H2C, H2D, and X2D.
+  - **Remarks**: Has no value while the printer switches between its nozzles.
 - **Bed temperature**
   - **Description**: The temperature of the bed.
   - **Available for printers**: all
