@@ -63,6 +63,7 @@ const links = [
     <main id="main">
       <!-- Hero -->
       <section class="hero" id="top" style={`--hero-img: url(${hero.src})`}>
+        <div class="hero__bg" aria-hidden="true"></div>
         <div class="wrap hero__grid">
           <div class="hero__copy">
             <h1>The easy and private Link to your home</h1>
@@ -508,19 +509,23 @@ const links = [
   }
 
   /* Hero: the photo sits right, behind white washes that keep the text
-     readable, sized against the hero's height. */
+     readable, sized against the hero's height. The hero grows with its
+     content, so the photo layer is its own size container. */
   .hero {
-    container-type: size;
-    height: clamp(600px, 78vh, 800px);
-    min-height: 0;
+    min-height: clamp(600px, 78vh, 800px);
     padding: 0;
     display: flex;
-    align-items: center;
+    flex-direction: column;
     background-color: #fff;
-    background-repeat: no-repeat;
     position: relative;
   }
-  .hero::before {
+  .hero__bg {
+    position: absolute;
+    inset: 0;
+    container-type: size;
+    pointer-events: none;
+  }
+  .hero__bg::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -553,6 +558,8 @@ const links = [
     padding-top: var(--nav-h, 87px);
   }
   .hero__grid {
+    flex: 1;
+    align-content: center;
     display: grid;
     grid-template-columns: minmax(0, 640px);
     gap: 64px;
@@ -592,12 +599,9 @@ const links = [
     font-weight: 600;
   }
   .hero > .wrap.hero__foot {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 40px;
-    z-index: 1;
     display: flex;
+    padding-top: 32px;
+    padding-bottom: 40px;
   }
 
   /* "Designed and run by" ("Banner small"). */
@@ -835,7 +839,8 @@ const links = [
       margin-bottom: 32px;
     }
     .hero > .wrap.hero__foot {
-      bottom: 24px;
+      padding-top: 24px;
+      padding-bottom: 0;
     }
     .banner-small {
       border-radius: var(--r-xxs);
