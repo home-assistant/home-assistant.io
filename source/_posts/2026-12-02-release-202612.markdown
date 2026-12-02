@@ -319,6 +319,8 @@ This release also has new virtual integrations. Virtual integrations are stubs t
 - **[WPalaControl]**, provided by [Palazzetti], added by [@dotvav]
 - **[+Home]**, provided by [Electrolux], added by [@ferenc-fustos-electrolux]
 
+The [Marketplace](/integrations/marketplace/) is growing even faster: since the last release, 1,578 new community integrations have been added to it! Find them under **Settings** > **Marketplace**. This is also where most new integrations will show up. Home Assistant itself still gets new integrations, but from now on, they are hand-picked and curated by us, so Home Assistant ships with the integrations we think belong in it out of the box. Developers can read more about this in the [developer blog](https://contributors.home-assistant.io/blog/2026/12/01/new-integrations-go-to-the-marketplace/).
+
 [@AlCalzone]: https://github.com/AlCalzone
 [@bookman-dius]: https://github.com/bookman-dius
 [@bsholy]: https://github.com/bsholy
