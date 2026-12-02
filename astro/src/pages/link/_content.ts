@@ -22,6 +22,13 @@ export const priceNote =
 
 export const compareRows: [ComparePoint, ComparePoint][] = [
   [
+    {
+      title: "Funds a nonprofit",
+      text: "The majority of net profits go toward funding open source development.",
+    },
+    { title: "Funds investors first", text: "Development is an afterthought." },
+  ],
+  [
     { title: "Optional", text: "Your smart home will still work without it." },
     { title: "Required", text: "All (or most) features won’t work without it." },
   ],
@@ -32,13 +39,6 @@ export const compareRows: [ComparePoint, ComparePoint][] = [
   [
     { title: "Your data’s private", text: "We actively work to never see your data." },
     { title: "Your data’s monetized", text: "You’re the product." },
-  ],
-  [
-    {
-      title: "Funds a nonprofit",
-      text: "The majority of net profits go toward funding open source development.",
-    },
-    { title: "Funds investors first", text: "Development is an afterthought." },
   ],
 ];
 
