@@ -1,6 +1,6 @@
 ---
 title: "Other systems"
-description: "Run Home Assistant on a hypervisor like Proxmox or VMware ESXi, or in a container on a Synology or QNAP NAS."
+description: "Run Home Assistant on a hypervisor like VMware ESXi, or in a container on a Synology or QNAP NAS."
 installation_type: alternative
 ---
 {% comment %}
@@ -10,7 +10,8 @@ The Container section comes from source/_includes/installation/container.md.
 
 This page describes other ways to run Home Assistant:
 
-- [Home Assistant Operating System in a virtual machine](#install-home-assistant-operating-system): You run the {% term "Home Assistant Operating System" %} in a virtual machine on a hypervisor you already use. For example, Proxmox or VMware ESXi.
+- [Home Assistant Operating System in a virtual machine](#install-home-assistant-operating-system): You run the {% term "Home Assistant Operating System" %} in a virtual machine on a hypervisor you already use. For example, VMware ESXi.
+  - On Proxmox, the Home Assistant Installer creates the virtual machine for you. For the steps, refer to [Proxmox](/installation/proxmox/).
 - [Home Assistant Container on a NAS](#install-home-assistant-container): With {% term "Home Assistant Container" %}, Home Assistant runs in a container on your Synology or QNAP NAS. The Container installation type doesn't support {% term apps %}.
 
 If you are not familiar with virtual machines, use [Home Assistant Green](/green/) instead. It comes with Home Assistant already installed.
@@ -22,12 +23,13 @@ You can also install the Home Assistant Operating System directly on a [Raspberr
 
 Prerequisites:
 
-- A hypervisor. For example, Proxmox or VMware ESXi.
+- A hypervisor. For example, VMware ESXi.
+  - If you use Proxmox, follow the steps for [Proxmox](/installation/proxmox/).
   - If you use VirtualBox or KVM on your computer, follow the steps for [Windows](/installation/windows/), [macOS](/installation/macos/), or [Linux](/installation/linux/).
 
 ### Download the appropriate image
 
-- [Proxmox and other KVM-based hypervisors][qcow2] (.qcow2)
+- [KVM-based hypervisors][qcow2] (.qcow2)
 - [VMware ESXi/vSphere][Virtual Appliance] (.ova)
 
 After downloading the image, extract it if necessary. For example, if it comes in a ZIP file, unzip it.
