@@ -48,25 +48,25 @@ Prerequisites:
 To write Home Assistant to your SD card with the Home Assistant Installer:
 
 1. Insert the SD card into your computer.
-   - The installer erases everything on the SD card when it writes Home Assistant in step 7. If the card has files that you want to keep, copy them first.
+   - The installer erases everything on the SD card when it writes Home Assistant in step 8. If the card has files that you want to keep, copy them first.
 2. Start the Home Assistant Installer and select **Let's go**.
    - For the steps, refer to the section for your computer: [Windows](/installation/installer/#windows), [macOS](/installation/installer/#macos), or [Linux](/installation/installer/#linux).
-3. Select **Raspberry Pi & other boards** and select your Raspberry Pi.
-   - For example, select **Raspberry Pi 5**.
-4. Under **Select your drive**, select your SD card.
+3. On the **What would you like to install on?** screen, select **Raspberry Pi & other boards**.
+4. On the **Select your device** screen, select your Raspberry Pi.
+5. Under **Select your drive**, select your SD card.
    - Check the size and model of the drive, so that you don't erase another drive.
    - If your SD card isn't listed, select **Refresh**.
    - Select **Next**.
-5. Under **Set up Wi-Fi**, leave **Connect to Wi-Fi** turned off to use Ethernet.
+6. Under **Set up Wi-Fi**, leave **Connect to Wi-Fi** turned off to use Ethernet.
    - Ethernet is recommended. For more information, refer to [How Home Assistant runs](/installation/how-home-assistant-runs/).
    - To use Wi-Fi instead, turn on **Connect to Wi-Fi** and enter the **Network name** and **Password**. Only WPA2 and WPA2/WPA3 networks with a password work.
    - Select **Next**.
-6. Check your selections and select **Install**.
-7. In the **Erase drive and install?** dialog, select **Erase and install**.
+7. On the **Ready to install** screen, check your selections, then select **Install**.
+8. In the **Erase drive and install?** dialog, select **Erase and install**.
    - Enter your password when your computer asks for it.
    - Result: The installer downloads Home Assistant, writes it to the SD card, and verifies what it wrote. Then it ejects the SD card.
    - If the installer says that your computer couldn't eject the drive, eject the SD card before you take it out.
-8. Keep the installer open and continue with [Starting up your Raspberry Pi](#starting-up-your-raspberry-pi).
+9. Keep the installer open and continue with [Starting up your Raspberry Pi](#starting-up-your-raspberry-pi).
 
 ### Starting up your Raspberry Pi
 
