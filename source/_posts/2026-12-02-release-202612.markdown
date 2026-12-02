@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "2026.12 Beta: Under cover 🪟"
-description: "A redesigned cover dialog you can grab, Home Assistant Cloud becomes Home Assistant Link, buttons you can hold, next-generation voice to try, a look at what fills your database, and 16 new integrations!"
+description: "A redesigned cover dialog you can grab, Home Assistant Cloud becomes Home Assistant Link, buttons you can hold, next-generation voice to try, a look at what fills your database, and 15 new integrations!"
 date: 2026-11-25 00:00:00
 date_formatted: "December 2, 2026"
 author: Franck Nijhof
@@ -76,7 +76,7 @@ You know by now I'm an automation person, so my second favorite won't surprise y
 
 Has your TV ever turned on the lights by saying something that sounded a bit like "Okay Nabu"? Then head over to Labs and [try the next generation of voice](#try-the-next-generation-of-voice). 🗣️
 
-There's more: [a camera player that works the same everywhere](#a-camera-player-that-works-the-same-everywhere), [home batteries that are measured instead of guessed](#batteries-measured-instead-of-guessed), [an AI assistant that helps you set up your home](#your-ai-assistant-can-do-more), and 16 new integrations! 🚀
+There's more: [a camera player that works the same everywhere](#a-camera-player-that-works-the-same-everywhere), [home batteries that are measured instead of guessed](#batteries-measured-instead-of-guessed), [an AI assistant that helps you set up your home](#your-ai-assistant-can-do-more), and 15 new integrations! 🚀
 
 And thank you to everyone who took part in the Month of "What the Heck?!" in November. Several of your WTHs are already fixed in this release, and more are on their way. ❤️
 
@@ -116,7 +116,7 @@ Enjoy the (beta) release!
 - [Backward-incompatible changes](#backward-incompatible-changes)
 - [All changes](#all-changes)
 
-_A huge thank you to all the contributors who made this release possible! And a special shout-out to [@frenck] and [@frenck] who helped write these release notes. Also, [@frenck], [@frenck], [@frenck], [@frenck], and [@frenck] for putting effort into tweaking its contents. Thanks to them, these release notes are in great shape. ❤️_  TODO: Who helped?
+_A huge thank you to all the contributors who made this release possible! And a special shout-out to [@piitaya] who helped write these release notes. Also, [@maartenla], [@Markus98], [@JamesFromIT], and [@CoMPaTech] for putting effort into tweaking its contents. Thanks to them, these release notes are in great shape. ❤️_
 
 [@frenck]: https://github.com/frenck
 
@@ -208,11 +208,11 @@ You set all of this up in the automation editor, just like any other {% term tri
 
 A few things to know:
 
-- **This is the start.** The triggers work with buttons whose integration reports presses in the new, standard way, and integrations are moving over one by one. Right now, [Universal Devices ISY/IoX](/integrations/isy994/) supports all of it. [Lutron Caséta](/integrations/lutron_caseta/) and [OpenDisplay](/integrations/opendisplay/) support **Button pressed**. More will follow in the coming releases. Integration developers can find the details in the [developer blog](https://contributors.home-assistant.io/blog/2026/11/09/button-event-types-revised/).
+- **This is the start.** The triggers work with buttons whose integration reports presses in the new, standard way, and integrations are moving over one by one. Right now, [Zigbee Home Automation](/integrations/zha/), for most Zigbee remotes and wall switches, and [Universal Devices ISY/IoX](/integrations/isy994/) support all of it. [Lutron Caséta](/integrations/lutron_caseta/) and [OpenDisplay](/integrations/opendisplay/) support **Button pressed**. Buttons of other integrations can already show up when you pick a target, but they won't trigger anything until their integration has moved over. More will follow in the coming releases. Integration developers can find the details in the [developer blog](https://contributors.home-assistant.io/blog/2026/11/09/button-event-types-revised/).
 - **Not every button can do everything.** A double press only works if the button reports multiple presses, and repeating while held only works if it reports both the start and the end of a hold. The documentation of each trigger explains the details.
 - **Existing automations keep working.** Nothing changes until you use the new options.
 
-Thanks, [@abmantis] and [@nielsrowinbik]!
+Thanks, [@abmantis], [@nielsrowinbik], and [@TheJulianJES]!
 
 ## A camera player that works the same everywhere
 
@@ -298,16 +298,13 @@ Thanks to our community for keeping pace with the new {% term integrations %} an
 
 We welcome the following new integrations in this release:
 
-- **[Bambu Lab]**, added by [@joostlek]  
-  Follow your Bambu Lab 3D printer over your local network, without the Bambu Lab cloud. See the print status and progress, the current layer, when the print finishes, and the bed and chamber temperature. Get a {% term notification %} when your print is done, without walking to the printer.
-
 - **[BenQ Projector Infrared]**, added by [@rrooggiieerr], launching at 🥈 silver quality  
   Control a BenQ projector using an infrared emitter that is already set up in Home Assistant. Add an infrared receiver, and Home Assistant even follows along when you use the projector's own remote. Movie night, one tap.
 
 - **[BUSY Bar]**, added by [@truetug]  
   Keep an eye on the battery and Wi-Fi connection of your [BUSY Bar](https://busy.app), a desktop status display, over your local network.
 
-- **[Croma Infrared]**, added by [@Dr-Blank]  
+- **[Croma Infrared]**, added by [@Dr-Blank], launching at 🏆 platinum quality
   Control a Croma Google TV, sold in India by Croma, using an infrared emitter that is already set up in Home Assistant. Turn the TV off at bedtime, or open YouTube, Netflix, or Prime Video as part of a {% term scene %}, without the TV on your network. Infrared is one-way, so the integration cannot read the TV's state.
 
 - **[Daikin Infrared]**, added by [@javitonino], launching at 🥈 silver quality  
@@ -348,7 +345,7 @@ We welcome the following new integrations in this release:
 
 This release also has new virtual integrations. Virtual integrations are stubs that are handled by other (existing) integrations to help with findability. These ones are new:
 
-<!-- TODO: The Palazzetti brands, AEG, and +Home have no virtual integration pages in the documentation yet. Bambu Lab has no integration page yet. -->
+<!-- TODO: The Palazzetti brands, AEG, and +Home have no virtual integration pages in the documentation yet. -->
 
 - **[AEG]**, provided by [Electrolux], added by [@ferenc-fustos-electrolux]
 - **[AquaRite]**, provided by [NeoPool], added by [@svasek]
@@ -389,7 +386,6 @@ This release also has new virtual integrations. Virtual integrations are stubs t
 [@javitonino]: https://github.com/javitonino
 [+Home]: /integrations/plus_home
 [AEG]: /integrations/aeg
-[Bambu Lab]: /integrations/bambu_lab
 [BUSY Bar]: /integrations/busybar
 [Frigidaire]: /integrations/frigidaire
 [@truetug]: https://github.com/truetug
@@ -437,18 +433,19 @@ It is not just new {% term integrations %} that have been added; existing ones k
 - **[Matter]** now supports the new closure devices from Matter 1.5, like garage doors, gates, and roof windows, as {% term covers %}. Matter cameras that support it, like the Aqara Camera Hub G350, can switch night vision on, off, or to auto. And battery-powered devices tell you how many batteries they need, in addition to the battery type. Thanks, [@lboue] and [@tomfrenzel]!
 - **[Tuya]** had a big month, mostly thanks to new contributors. Air conditioners gained Eco and Sleep switches, presence sensors with fall detection report a fall, and smart circuit breakers report their leakage current, temperature, and faults. Pet feeders with a camera report the food level and when food gets stuck, and TION Breezer fresh air ventilators, single-phase power clamps, EV chargers, and a new type of security camera are now supported too. Standing desks show their height. Thanks, [@alberttwong], [@nobeautifulsalt], [@XiyeNishino], [@coen1111], [@untcoder2], [@saihtaM], [@kupka], [@jjprz], and [@mhalano]!
 - **[ESPHome]** devices can now receive radio frequency signals as well, so a handheld remote or a 433 MHz sensor can reach Home Assistant through an ESPHome device. Thanks, [@abmantis]!
-- **[Shelly]** fans are now real fan {% term entities %}, with a boost switch and the sensors of the fan. Plugs and power strips gained a setting for what their LED shows, and Gen2+ switches and covers can lock their physical input, so little fingers can't turn things on. Switches report how long and how often they have been on, the Wall Display gained brightness controls, and the new `shelly.command` {% term action %} lets you send any command to a device, for features without an entity. Thanks, [@thecode], [@bieniu], [@YuvalWS], and [@chemelli74]!
+- **[Shelly]** fans are now real fan {% term entities %}, with a boost switch and the sensors of the fan. Plugs and power strips gained a setting for what their LED shows, and Gen2+ switches and covers can lock their physical input, so little fingers can't turn things on. Switches report how long and how often they have been on, the Wall Display gained brightness controls, and the new `shelly.command` {% term action %} lets you send any command to a device, for features without an entity. Shelly's new IR Controller Gen4 works as an infrared emitter and receiver out of the box: add it like any other Shelly device, and the infrared integrations in this release can use it. And the recordings and snapshots on the storage of a Shelly camera now show up in the media browser, with thumbnails. Thanks, [@thecode], [@bieniu], [@YuvalWS], and [@chemelli74]!
 - **[Philips Hue]** gradient lights, like the Play gradient lightstrip, Signe, and Festavia, can now set the color of each segment separately. The segments are hidden by default, so the light keeps working as one light, until you need more. Thanks, [@marcelveldt]!
 - **[HomeKit Bridge]** cameras can now record to HomeKit Secure Video. Turn it on per camera in the options, and link a motion sensor to it. Thanks, [@RaHehl]!
-- **[Music Assistant]** gained a sleep timer, crossfade and autoplay switches, the settings of your Sonos speakers, like loudness, night mode, and speech enhancement, and a shuffle option when you start playing an album or playlist. Thanks, [@joostlek], [@fmunkes], and [@marcelveldt]!
+- **[Music Assistant]** gained crossfade and autoplay switches, the settings of your Sonos speakers, like loudness, night mode, and speech enhancement, and a shuffle option when you start playing an album or playlist. Thanks, [@fmunkes] and [@marcelveldt]!
 - **[Ring]** cameras can talk back: they now work with the two-way audio preview in Labs. Thanks, [@cmatte]!
 - **[Reolink]** recordings now have thumbnails in the media browser, instead of placeholders. Thanks, [@michaljonik]!
 - **[UniFi Network]** shows the schedule of your firewall policies, and can change it. Block the kids' network until tomorrow morning, right from an {% term automation %}. Gateways also get an {% term update "update entity" %} for their IPS engine. Thanks, [@bhamiltoncx] and [@IvanAlekseev]!
 - **[UniFi Protect]** supports smoke detectors, with events for smoke and carbon monoxide alarms, and for maintenance, like a low battery or a self-test. Thanks, [@RaHehl]!
 - **[Alexa Devices]** now supports the Amazon Smart Thermostat and the Amazon Smart Plug. Thanks, [@chemelli74] and [@jamesonuk]!
-- **[SwitchBot Bluetooth]** can sign in with your SwitchBot account during setup, to find your devices and fetch the encryption key of encrypted devices, like locks, without typing it in yourself. Thanks, [@zerzhang]!
+- **[SwitchBot Bluetooth]** can now sign in to your SwitchBot account through your browser during setup, instead of asking for your username and password, to find your devices and fetch the encryption key of locks and other encrypted devices. Thanks, [@zerzhang]!
 - **[HomeWizard]** Energy Sockets can now use the local v2 API, so you can turn them on and off and use the switch lock. Thanks, [@lexpostma] and [@nvanofwegen]!
-- **[FRITZ!Box Tools]** shows the signal strength and the link speed of each connected device. **[Synology DSM]** shows an update entity for each package on your NAS. Thanks, [@mib1185] and [@epenet]!
+- **[FRITZ!Box Tools]** shows the signal strength and the link speed of each connected device. Thanks, [@mib1185]!
+- **[Synology DSM]** shows an {% term update "update entity" %} for each package on your NAS. Thanks, [@epenet]!
 - **[ONVIF]** cameras report events like line crossing as an {% term "event entity" %}. Thanks, [@jterrace]!
 - **[VeSync]** air fryers can be paused, resumed, and stopped, tell you when the cook is done, and dual-basket fryers are supported. Humidifiers got their RGB night light as a light, purifiers report their filter life and VOC level, and fans their temperature. Thanks, [@cdnninja], [@KindOfNerdy], [@FredM67], [@MangelSpec], and [@joshje]!
 - **[KNX]** can now suggest entities based on your ETS project. It knows what each channel is, like a light switching actuator, so you don't have to set up every group address by hand. And its AI tools can now create those entities for you. Thanks, [@farmio] and [@ab-tools]!
@@ -464,7 +461,6 @@ It is not just new {% term integrations %} that have been added; existing ones k
 - **[Tractive]** reports the health status of your pet's resting heart rate, breathing, and scratching, and **[Fressnapf Tracker]** tells you when the tracker last checked in. Thanks, [@f4llenz] and [@Uli112Winsen]!
 - **[Zonneplan]** shows the electricity price per quarter hour, and an {% term action %} returns the upcoming prices, so you can charge your car in the cheapest hours. Thanks, [@bartvanraaij]!
 - For the weather fans: **[Foreca]** gained sensors and forecast actions, including air quality, **[IRM KMI Weather Belgium]** added weather warnings, pollen, and a rain radar, and **[SMHI]** and **[Stookwijzer]** now show their radar and advice map as an image. Thanks, [@EetuPelkonen], [@YP30], [@silamon], [@gjohansson-ST], and [@fwestenberg]!
-- **[Home Assistant Supervisor]** has a disk lifetime sensor, so you can get a warning before your SSD wears out. Thanks, [@MB901]!
 - **[LiteLLM]** can now be used for {% term TTS "text-to-speech" %} and AI tasks, and **[Google Cloud]** text-to-speech starts speaking sooner with Chirp 3 HD voices. Thanks, [@lucemans] and [@mikahtr]!
 
 [@f4llenz]: https://github.com/f4llenz
@@ -546,7 +542,6 @@ It is not just new {% term integrations %} that have been added; existing ones k
 [FRITZ!Box Tools]: /integrations/fritz
 [Google Cloud]: /integrations/google_cloud
 [Google Health]: /integrations/google_health
-[Home Assistant Supervisor]: /integrations/hassio
 [HomematicIP Cloud]: /integrations/homematicip_cloud
 [HomeWizard]: /integrations/homewizard
 [Philips Hue]: /integrations/hue
@@ -594,6 +589,9 @@ This release, we celebrate several {% term integrations %} that have improved th
   - [Spin EV Charger], thanks to [@Dr-Blank]
   - [Switcher], thanks to [@thecode]
   - [Vitesy], thanks to [@chemelli74]
+
+- **1 integration reached gold** 🥇
+  - [Météo-France], thanks to [@piitaya]
 
 - **22 integrations reached silver** 🥈
   - [A Better Routeplanner], thanks to [@mtandersson]
@@ -668,6 +666,7 @@ A big thank you to all the contributors involved! 👏
 [INDI Allsky]: /integrations/indi_allsky
 [iZone]: /integrations/izone
 [MeteoAlarm]: /integrations/meteoalarm
+[Météo-France]: /integrations/meteo_france
 [Mijn Farmad Apotheek]: /integrations/mijn_farmad_apotheek
 [Monarch Money]: /integrations/monarch_money
 [my-PV]: /integrations/my_pv
@@ -751,11 +750,10 @@ There is even more packed into this release. Several of these come straight from
 - **Bluetooth proxies, one place.** Remote Bluetooth adapters, like ESPHome Bluetooth proxies, can now be configured from the Bluetooth adapters page. Thanks, [@geekyboi]!
 - **{% term Assist %} knows where you are.** "Turn on the light" from a {% term "voice satellite" %} in the bedroom now first looks for lights in the bedroom, even if there's an entity called "light" somewhere else in the house. Thanks, [@arturpragacz]!
 - **A stop button.** Media players that can both pause and stop, like Google Cast, now show a stop button in their dialog. Thanks, [@elupus]!
+- **Know when your disk wears out.** [Home Assistant Supervisor](/integrations/hassio/) has a disk lifetime sensor, so you can get a warning before your SSD wears out. Thanks, [@MB901]!
 - **Better logs.** The logs page can filter by level, shows how many errors and warnings each integration has, and remembers your search. After you turn off debug logging, the extra detailed logging that helps track down problems, you get a button to download the log, instead of a download that starts right away. And you can now turn it on for an integration before you set it up, to capture what goes wrong during setup. Thanks, [@timmo001], [@erwindouna], and [@gjohansson-ST]!
 - **Easier to use with a screen reader.** Dialogs, buttons, switches, checkboxes, and many other controls now have proper names, and pickers announce how many results they found. Thanks, [@maartenla], [@wendevlin], [@chanellebingham], [@lexpostma], and [@jbouwh]!
 - **Selamat datang!** Home Assistant now speaks Malay (Bahasa Melayu). Thanks, [@zubir2k]!
-
-TODO: Open WTH-linked pull requests that could still make the beta: fixed energy costs (core#192947, frontend#55955), template trigger `triggered_when` (core#191923), bulk move to an area (frontend#55487, frontend#55488), floor ordering (frontend#55931).
 
 ### Find what you have, then add it
 
@@ -809,7 +807,7 @@ Say you just unpacked a box of new sensors, and Home Assistant discovered all of
 
 Or: "Why didn't the hallway light turn on last night?" Your assistant reads the automation, looks at what it did last night, and tells you. Or: "Is my home battery set up right in the Energy dashboard?"
 
-That assistant doesn't have to live inside Home Assistant. Your favorite AI app or agent, like Claude, ChatGPT, or Cursor, can do the same through the [Model Context Protocol](/integrations/mcp_server/) server. Model Context Protocol, or MCP, is a standard way for AI apps to connect to other apps, like Home Assistant. Turn it on in a single click under **Settings** > **System** > **AI**, paste the URL into your AI app, and it can help you set up your home, using the same tools.
+That assistant doesn't have to live inside Home Assistant. Your favorite AI app or agent, like Claude, ChatGPT, or Cursor, can do the same through the [Model Context Protocol](/integrations/mcp_server/) server. Model Context Protocol, or MCP, is a standard way for AI apps to connect to other apps, like Home Assistant. Turn it on under **Settings** > **System** > **AI**, paste the URL into your AI app, and it can help you set up your home, using the same tools.
 
 Let's start with the everyday stuff, which works for everyone in your home:
 
@@ -1185,6 +1183,21 @@ For a smoother migration, the deprecated event types are still fired, so existin
 
 {% enddetails %}
 
+{% details "Overkiz" %}
+
+Somfy RTS tilt-only venetian blinds only turn their slats, so their cover entity now only has tilt actions. The **Open**, **Close**, and **Stop** actions are removed, because they turned the slats to one of the two closed ends. Use the tilt actions instead: **Open tilt** turns the slats to the My position, **Close tilt** closes them, and **Stop tilt** stops them.
+
+The tilt actions no longer turn the slats one step. Use the new **Open tilt one step** and **Close tilt one step** buttons for that.
+
+If your automations or scripts use `cover.open_cover`, `cover.close_cover`, or `cover.stop_cover` on one of these blinds, change them to `cover.open_cover_tilt`, `cover.close_cover_tilt`, or `cover.stop_cover_tilt`, or use the step buttons.
+
+([@bramkragten] - [#194732]) ([Overkiz documentation])
+
+[@bramkragten]: https://github.com/bramkragten
+[#194732]: https://github.com/home-assistant/core/pull/194732
+
+{% enddetails %}
+
 {% details "Portainer" %}
 
 Portainer's disk space sensors (container, image and volume disk usage per environment, and the size of each volume) are now disabled by default. They are also disabled on existing installations, because Docker can take a long time to compute them on slower hosts. To keep using a sensor, re-enable it on its entity page; enabled disk space sensors update every 30 minutes.
@@ -1400,12 +1413,14 @@ If you are a custom integration developer and want to learn about changes and ne
 - [Apps will lose four default Linux capabilities](https://contributors.home-assistant.io/blog/2026/11/06/apps-fewer-default-capabilities/)
 - [Cover entities can describe their tilt position](https://contributors.home-assistant.io/blog/2026/11/25/cover-tilt-position/)
 - [Dashboard cards can ship as a ZIP file](https://contributors.home-assistant.io/blog/2026/11/24/dashboard-cards-zip-files/)
+- [Deleting the vacuum segments changed repair issue](https://contributors.home-assistant.io/blog/2026/11/24/vacuum-delete-segments-issue/)
 - [Deprecated device info constants](https://contributors.home-assistant.io/blog/2026/11/10/device-info-constants/)
 - [Dict-style access to device info is deprecated](https://contributors.home-assistant.io/blog/2026/11/19/device-info-mapping/)
 - [Frontend component updates in 2026.12](https://contributors.home-assistant.io/blog/2026/11/25/frontend-component-updates-2026.12/)
 - [Leave part of your README out of the Marketplace](https://contributors.home-assistant.io/blog/2026/11/25/leave-readme-sections-out-of-the-marketplace/)
 - [Live dashboard demos on any web page](https://contributors.home-assistant.io/blog/2026/11/06/live-dashboard-demos-on-any-page/)
 - [Log unreachable devices at info level with UpdateFailedUnreachable](https://contributors.home-assistant.io/blog/2026/11/13/update-failed-unreachable/)
+- [New integrations now go to the Home Assistant Marketplace](https://contributors.home-assistant.io/blog/2026/12/01/new-integrations-go-to-the-marketplace/)
 - [Plain device info dicts are deprecated in Bluetooth data updates](https://contributors.home-assistant.io/blog/2026/11/10/bluetooth-plain-device-info/)
 - [Revised standard event types for button event entities](https://contributors.home-assistant.io/blog/2026/11/09/button-event-types-revised/)
 - [The multicast plugin is being deprecated](https://contributors.home-assistant.io/blog/2026/11/17/multicast-plugin-deprecation/)
