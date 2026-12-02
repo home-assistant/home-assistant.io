@@ -79,6 +79,7 @@ Each device adds a set of sensors to Home Assistant.
     - Power load as a generator (if positive) or consumer (if negative)
     - Battery charging power (if positive) or discharging power (if negative)
     - Whether the battery is in standby, on Gen24 devices with a battery
+    - The battery mode, such as normal or calibrating, on Gen24 and Symo Hybrid devices with a battery. Disabled by default, see [Battery mode](#battery-mode).
     - Whether the system is currently supplying backup power during a grid outage, on Gen24, Tauro, and Verto devices with backup power configured
     - Photovoltaic production
     - Current relative self-consumption of produced energy
@@ -105,6 +106,23 @@ Each device adds a set of sensors to Home Assistant.
   Updated every minute.
 
 When an endpoint is not responding correctly the update interval will increase to 10 minutes (3 minutes for power flow) until valid data is received again. This reduces the number of requests to Fronius devices using night mode (shutdown when no PV power is produced).
+
+### Battery mode
+
+On systems with a battery, such as a Gen24 or Symo Hybrid with storage, the SolarNet device has a `Battery mode` sensor.
+It shows what the battery is currently doing, for example **Normal**, **Calibrating**, **Battery full**, **Nearly depleted**, **Charge boost**, **Grid support**, or **Service**.
+A mode that Fronius has not documented shows as **Unknown**.
+The sensor is updated together with the other power flow data.
+If the system has more than one inverter, it shows the mode of the first inverter that reports one.
+
+The sensor is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity), because a Gen24 without a battery reports the mode as **Disabled** on firmware older than 1.17.
+Enable it if your system has a battery.
+Systems that don't report a battery mode don't get this sensor.
+
+The mode is most useful during a battery calibration.
+A Gen24 then charges the battery from the grid for several hours, while `Battery standby` stays on.
+With the `Battery mode` sensor, you can tell a calibration apart from unexpected grid charging.
+In automations, the state during a calibration is `calibrate`, so you can pause automations that limit grid charging or shave peaks until the calibration has finished.
 
 ## Modbus TCP
 
