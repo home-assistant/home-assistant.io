@@ -123,7 +123,7 @@ In short, when any group member entity is `unlocked`, the group will also be `un
 A media player group has two modes:
 
 - **All members** (`all`, the default): commands are sent to all members.
-- **First available** (`first_available`): the group uses only the first member, in the listed order, whose state is not `unavailable` or `unknown`. A member that is `off` counts as available. The group shows the state and the supported features of that member, and all commands, including media and announcements, are sent to that member only. If that member becomes unavailable, the group switches to the next one. The attribute `first_available_entity_id` shows which member is used. This is useful for one announcement target per room with a fallback speaker.
+- **First available** (`first_available`): the group uses only the first member, in the listed order, whose state is not `unavailable` or `unknown`. A member that is `off` counts as available. The group shows the state and the supported features of that member, and all commands, including media and announcements, are sent to that member only. If that member becomes `unavailable` or `unknown`, the group switches to the next one. The attribute `first_available_entity_id` shows which member is used. This is useful for one announcement target per room with a fallback speaker.
 
 In mode **First available**, the group state is `unavailable` if all group members are `unavailable` or missing, `unknown` if no member has a known state, and otherwise the state of the selected member.
 
