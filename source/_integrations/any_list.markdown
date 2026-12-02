@@ -128,7 +128,7 @@ An internet connection is required because all data is synchronized through AnyL
 
 ### Symptom: "Invalid authentication" or a request to sign in again
 
-Home Assistant shows **Invalid authentication** while setting up AnyList, or asks you to sign in again after the integration was previously working.
+Home Assistant shows "Invalid authentication" while setting up AnyList, or asks you to sign in again after the integration was previously working.
 
 #### Description
 
@@ -146,7 +146,7 @@ The sign-in credentials were not accepted, or the saved authentication is no lon
 
 ### Symptom: "Failed to connect" or unavailable shopping lists
 
-Home Assistant shows **Failed to connect** during setup, or your AnyList entities become unavailable.
+Home Assistant shows "Failed to connect" during setup, or your AnyList entities become unavailable.
 
 #### Description
 
