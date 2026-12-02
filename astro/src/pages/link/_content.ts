@@ -70,6 +70,8 @@ export const extras = [
   },
 ];
 
+// The Specs section is off the page for now and will come back later.
+// Its data and the LinkSpecs component are kept until then.
 export const specs: SpecGroup[] = [
   {
     title: "Remote access",

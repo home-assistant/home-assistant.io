@@ -18,7 +18,6 @@ import LinkSpecsGrid from "../../components/link/LinkSpecsGrid.astro";
 import LinkPrice from "../../components/link/LinkPrice.astro";
 import LinkBannerBig from "../../components/link/LinkBannerBig.astro";
 import LinkTeamStream from "../../components/link/LinkTeamStream.astro";
-import LinkSpecs from "../../components/link/LinkSpecs.astro";
 import LinkFaq from "../../components/link/LinkFaq.astro";
 import nabuCasa from "../../assets/collaboration/nabu-casa-dark.svg";
 import heroSource from "../../assets/link/hero.webp";
@@ -28,7 +27,6 @@ import {
   prices,
   priceNote,
   compareRows,
-  specs,
   faq,
   team,
   extras,
@@ -42,7 +40,6 @@ const links = [
   { label: "Features", href: "#features" },
   { label: "Why Link", href: "#different" },
   { label: "Pricing", href: "#pricing" },
-  { label: "Specs", href: "#specs" },
   { label: "FAQ", href: "#faq" },
 ];
 ---
@@ -238,7 +235,7 @@ const links = [
                 </li>
               </ul>
               <p class="tinker__more">
-                More features are on the way – dive into the <a href="#specs">technical details</a>.
+                More features are on the way – dive into the <a href="/integrations/cloud/">technical details</a>.
               </p>
             </div>
           </div>
@@ -271,16 +268,6 @@ const links = [
               Assistant, ESPHome, and Music Assistant.
             </p>
           </LinkBannerBig>
-        </div>
-      </section>
-
-      <!-- Specs -->
-      <section class="specs" id="specs" aria-labelledby="specs-h">
-        <div class="wrap">
-          <div class="intro" data-reveal>
-            <h2 id="specs-h">Specs</h2>
-          </div>
-          <LinkSpecs groups={specs} />
         </div>
       </section>
 
