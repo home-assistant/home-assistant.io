@@ -35,7 +35,7 @@ Keep an eye on the mileage, fuel or battery level, and estimated driving range. 
 
 ### Monitor and control charging
 
-Track the battery's state of charge, electric range, charging power, charging state, and estimated time until fully charged. Get notified when charging starts, finishes, or is unexpectedly interrupted.
+Track the battery's state of charge, electric range, charging power, charging state, and estimated time until fully charged. Get notified when charging starts, finishes, is unexpectedly interrupted, or fails with an error.
 
 Start or stop charging from Home Assistant, for example to charge only when electricity is cheap. You can also change the charge limit, for example to charge to 100 % only before a long trip. The integration cannot schedule charging.
 
@@ -119,7 +119,7 @@ The vehicle applies a new value with a short delay. After you change it, the num
 - **Electric range**: Estimated electric-only range, for vehicles with a battery (BEV or PHEV).
 - **Air conditioning remaining time**: Estimated time when the target cabin temperature will be reached, while climate control is active.
 - **Charging power**: Current charging power, while the vehicle is actively charging.
-- **Charging state**: `charging`, `connect_cable`, `ready_for_charging`, `conserving`, `discharging`, or `charging_interrupted`.
+- **Charging state**: `charging`, `connect_cable`, `ready_for_charging`, `conserving`, `discharging`, `charging_interrupted`, or `charging_error`. `charging_error` means the vehicle reports a charging error while the cable is still connected, for example when a phase of the charging station is switched off.
 - **Time to full charge**: Estimated time when the battery will reach the charge limit, while charging.
 - **Charge type**: `ac`, `dc`, `off`, or `not_charging`.
 - **Auxiliary heating mode**: The mode the auxiliary heating starts in (heating or ventilation), for equipped vehicles. It doesn't show whether the auxiliary heating is running.
