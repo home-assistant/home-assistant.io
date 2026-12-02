@@ -213,7 +213,7 @@ This integration is based on reverse-engineered communication with the IntelliCl
 - API stability: If Fantini Cosmi changes their cloud API communication protocol or endpoints, this integration may stop working. Updates would be required to restore functionality.
 - Feature support: Only the features and commands that were reverse-engineered are implemented. Future features added by Fantini Cosmi may not be immediately available through this integration.
 - Cloud dependency: The integration requires a working internet connection and access to Fantini Cosmi's cloud servers. It cannot operate with local-only communication.
-- Device support: Ecocomfort 2.0 with firmware 0.6.8 and Ecocomfort 3 with firmware 0.9.6 have been tested. Other Ecocomfort models have not been verified.
+- Device support: Ecocomfort 2.0 with firmware 0.6.8 and Ecocomfort 3 with firmware 0.8.5 and 0.9.6 have been tested. Other Ecocomfort models have not been verified.
 - Ecocomfort 3 settings: Season, free cooling, sensor thresholds, and calibration offsets must be configured in the IntelliClima+ app. The integration does not provide entities for these settings.
 
 ## Troubleshooting
