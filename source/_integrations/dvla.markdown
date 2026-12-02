@@ -34,26 +34,47 @@ Vehicle registration number:
 
 ## Supported functionality
 
-The available sensors depend on the vehicle. For example, a fully electric vehicle may not have an engine capacity sensor. Some sensors may show as unknown when DVLA does not return a value.
+The **DVLA** integration provides the following entities.
 
-Common sensor entities include:
+### Sensors
 
-- Tax status
-- Tax due date
-- Additional rate of tax end date
-- MOT status
-- MOT expiry date
-- Year of manufacture
-- Engine capacity
-- CO2 emissions
-- Fuel type
-- Color
-- Wheelplan
-- Revenue weight
-- Euro status
-- Date of last V5C issued
-- First registration month
-- Type approval
+Some sensors may show as unknown when DVLA does not return a value.
+
+- **Tax status**
+  - **Description**: The tax status of the vehicle.
+  - **Values**: Not taxed for on-road use, SORN, Taxed, Untaxed.
+- **Tax due date**
+  - **Description**: The date the vehicle tax is due.
+- **Additional rate of tax end date**
+  - **Description**: The date the additional rate of vehicle tax ends.
+- **MOT status**
+  - **Description**: The MOT status of the vehicle.
+  - **Values**: No details held by DVLA, No results returned, Not valid, Valid.
+- **MOT expiry date**
+  - **Description**: The date the MOT expires.
+- **Year of manufacture**
+  - **Description**: The year the vehicle was manufactured.
+- **Engine capacity**
+  - **Description**: The engine capacity, in mL.
+  - **Remarks**: Not created for fully electric vehicles that report no engine capacity.
+- **CO2 emissions**
+  - **Description**: The CO2 emissions, in g/km.
+- **Fuel type**
+  - **Description**: The fuel type.
+- **Color**
+  - **Description**: The color of the vehicle.
+- **Wheelplan**
+  - **Description**: The wheel plan of the vehicle.
+- **Revenue weight**
+  - **Description**: The revenue weight, in kg.
+- **Euro status**
+  - **Description**: The Euro emissions standard of the vehicle.
+- **Date of last V5C issued**
+  - **Description**: The date the last V5C registration certificate was issued.
+- **First registration month**
+  - **Description**: The month and year the vehicle was first registered, in `YYYY-MM` format.
+- **Type approval**
+  - **Description**: The type approval category of the vehicle.
 
 ## Data updates
 
