@@ -5,7 +5,7 @@ ha_domain: google_health
 api: Google Health API
 api_link: https://console.cloud.google.com/apis/library/health.googleapis.com
 related:
-  - url: https://developers.google.com/health-api
+  - url: https://developers.google.com/health
     title: Google Health API
   - url: https://console.cloud.google.com/apis/library/health.googleapis.com
     title: Google Cloud console
