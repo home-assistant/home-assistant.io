@@ -98,8 +98,83 @@ export function youtubeEmbedUrl(id: string): string {
     iv_load_policy: "3",
     disablekb: "1",
     fs: "0",
+    // Lets the player report its state, so the card only shows the video
+    // once it plays (see watchPlayback).
+    enablejsapi: "1",
   });
-  return `https://www.youtube-nocookie.com/embed/${id}?${params.toString()}`;
+  if (typeof window !== "undefined") params.set("origin", window.location.origin);
+  return `${YOUTUBE_EMBED_ORIGIN}/embed/${id}?${params.toString()}`;
+}
+
+const YOUTUBE_EMBED_ORIGIN = "https://www.youtube-nocookie.com";
+const PLAYER_PLAYING = 1;
+const PLAYER_HANDSHAKE_MS = 250;
+const PLAYER_GIVE_UP_MS = 20 * 1000;
+
+// Per-player cleanup, so a re-render or state change can stop watching.
+const playbackWatchers = new WeakMap<HTMLIFrameElement, () => void>();
+
+function stopWatchingPlayback(player: HTMLIFrameElement): void {
+  playbackWatchers.get(player)?.();
+}
+
+// Show the player only once YouTube reports that it is playing. When YouTube
+// shows a sign-in or bot check, an error, or anything else instead of the
+// video, the card keeps its thumbnail.
+function watchPlayback(card: HTMLElement, player: HTMLIFrameElement): void {
+  stopWatchingPlayback(player);
+  let handshake: ReturnType<typeof setInterval> | undefined;
+
+  const onMessage = (event: MessageEvent) => {
+    if (event.origin !== YOUTUBE_EMBED_ORIGIN || event.source !== player.contentWindow) return;
+    let data: { event?: string; info?: unknown } | null;
+    try {
+      data = typeof event.data === "string" ? JSON.parse(event.data) : event.data;
+    } catch {
+      return;
+    }
+    if (!data || typeof data !== "object") return;
+    // The player answered, so it is listening.
+    clearInterval(handshake);
+    const info = data.info as { playerState?: number } | number | null | undefined;
+    const state = data.event === "onStateChange" ? info : (info as { playerState?: number } | null)?.playerState;
+    if (state === PLAYER_PLAYING) {
+      stop();
+      card.dataset.player = "ready";
+    }
+  };
+
+  // Ask the player to send its state updates. Keep asking until it answers,
+  // as it may not be ready when the frame loads.
+  const listen = () => {
+    clearInterval(handshake);
+    const send = () =>
+      player.contentWindow?.postMessage(
+        JSON.stringify({ event: "listening", id: "livestream", channel: "widget" }),
+        YOUTUBE_EMBED_ORIGIN,
+      );
+    send();
+    handshake = setInterval(send, PLAYER_HANDSHAKE_MS);
+  };
+
+  // Never started playing: unload the hidden player and keep the thumbnail.
+  const giveUp = setTimeout(() => {
+    stop();
+    player.removeAttribute("src");
+    card.dataset.player = "pending";
+  }, PLAYER_GIVE_UP_MS);
+
+  const stop = () => {
+    clearInterval(handshake);
+    clearTimeout(giveUp);
+    window.removeEventListener("message", onMessage);
+    player.removeEventListener("load", listen);
+    playbackWatchers.delete(player);
+  };
+
+  window.addEventListener("message", onMessage);
+  player.addEventListener("load", listen);
+  playbackWatchers.set(player, stop);
 }
 
 export function youtubeThumbnailUrl(id: string): string {
@@ -133,8 +208,11 @@ function armLivePlayers(): void {
     document.querySelectorAll<HTMLElement>('.livestream-card[data-player="pending"]').forEach((card) => {
       const player = card.querySelector<HTMLIFrameElement>(".livestream-card__player");
       const id = card.dataset.videoId;
-      if (player && id) player.src = youtubeEmbedUrl(id);
-      card.dataset.player = "ready";
+      if (!player || !id) return;
+      // Load the player invisibly over the thumbnail; watchPlayback shows it.
+      card.dataset.player = "loading";
+      watchPlayback(card, player);
+      player.src = youtubeEmbedUrl(id);
     });
   };
 
@@ -215,6 +293,7 @@ export function applyLivestreamState(
   const meta = root.querySelector<HTMLElement>(".livestream-card__meta");
 
   // Always clear the iframe first so a hidden player never keeps playing.
+  if (player) stopWatchingPlayback(player);
   player?.removeAttribute("src");
 
   if (state === "none" || state === "loading" || !info) {
