@@ -32,6 +32,7 @@ import {
   specs,
   faq,
   team,
+  extras,
 } from "./_content";
 
 // The hero photo is a CSS background (it is decoration behind the
@@ -88,7 +89,7 @@ const links = [
             </div>
             <p class="hero__req">
               You’ll need to have Home Assistant up and running to take
-              advantage of Link. <a href="/getting-started/">Here’s how to get started</a>.
+              advantage of Link: <a href="/getting-started/">Here’s how to get started</a>.
             </p>
           </div>
         </div>
@@ -143,8 +144,8 @@ const links = [
                 </li>
                 <li>
                   <strong>Stay close to home</strong> – Your connection runs
-                  through a server in your region, never routed through another
-                  country, which keeps things responsive, too.
+                  through the nearest available server, which keeps things
+                  responsive too.
                 </li>
               </ul>
             </article>
@@ -152,17 +153,13 @@ const links = [
         </div>
       </section>
 
-      <!-- Link does things differently (side-by-side comparison) -->
-      <section class="compare" id="different" aria-labelledby="different-h">
+      <!-- Extra features with every subscription -->
+      <section class="extras" id="extras" aria-labelledby="extras-h">
         <div class="wrap">
-          <div class="compare__head" data-reveal>
-            <h2 id="different-h">Link does things differently</h2>
-            <p class="subtitle">
-              Most Big Tech clouds are built to lock you in and profit from your
-              data. Link is built to give you freedom.
-            </p>
+          <div class="intro" data-reveal>
+            <h2 id="extras-h">Extra features with every subscription</h2>
           </div>
-          <LinkCompare rows={compareRows} ours="Home Assistant Link" theirs="Big Tech clouds" />
+          <LinkSpecsGrid items={extras} cols={3} />
         </div>
       </section>
 
@@ -205,22 +202,36 @@ const links = [
         </div>
       </section>
 
+      <!-- Link does things differently (side-by-side comparison) -->
+      <section class="compare" id="different" aria-labelledby="different-h">
+        <div class="wrap">
+          <div class="compare__head" data-reveal>
+            <h2 id="different-h">Link does things differently</h2>
+            <p class="subtitle">
+              Most Big Tech clouds are built to lock you in and profit from your
+              data. Link is built to give you freedom.
+            </p>
+          </div>
+          <LinkCompare rows={compareRows} ours="Home Assistant Link" theirs="Big Tech clouds" />
+        </div>
+      </section>
+
       <!-- Peace of mind, wherever you are -->
       <section class="peace" id="peace" aria-labelledby="peace-h">
         <div class="wrap">
           <div class="intro" data-reveal>
             <h2 id="peace-h">Peace of mind, wherever you are</h2>
             <p class="subtitle">
-              You’ve put real time and effort into setting up your Home
-              Assistant. Link helps protect that work so you can relax, whether
-              you’re home or away.
+              Your personal smart home setup deserves to be protected. Link
+              lets you make the most of Home Assistant without the hassle, so
+              you can relax whether you’re home or away.
             </p>
           </div>
           <LinkSpecsGrid items={peaceOfMind} />
           <aside class="tinker" aria-labelledby="tinker-h" data-reveal>
             <div class="tinker__head">
               <LinkLabel variant="secondary">For power users</LinkLabel>
-              <h3 id="tinker-h">Like to tinker?</h3>
+              <h3 id="tinker-h">Keen to customize further?</h3>
               <p class="lead">Link has a few extra tools for experienced users to explore…</p>
             </div>
             <div class="tinker__body">
@@ -721,6 +732,7 @@ const links = [
   }
 
   /* Peace of mind, and the power users' box. */
+  .extras,
   .peace {
     background: var(--ha-white);
   }

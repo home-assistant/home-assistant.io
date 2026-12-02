@@ -42,6 +42,30 @@ export const compareRows: [ComparePoint, ComparePoint][] = [
   ],
 ];
 
+// "Extra features with every subscription".
+export const extras = [
+  {
+    title: "Offsite backup",
+    text: "Save an encrypted copy of your setup, so you can restore it if anything goes wrong.",
+  },
+  {
+    title: "Alexa and Google Home",
+    text: "Control your Home Assistant devices using the speakers you already own.",
+  },
+  {
+    title: "Smooth streaming",
+    text: "Check your cameras and play your music while away, even on tricky networks.",
+  },
+  {
+    title: "Voice processing",
+    text: "Build your own voice assistant that understands and speaks over 50 languages.",
+  },
+  {
+    title: "Help from humans",
+    text: "Get support with anything Link-related from a dedicated team.",
+  },
+];
+
 export const peaceOfMind = [
   {
     title: "Safeguard your setup",
@@ -52,8 +76,8 @@ export const peaceOfMind = [
     text: "Check your security camera feeds when you’re out, even on networks where streams usually don’t load. Link helps route them through privately.",
   },
   {
-    title: "Take your music with you",
-    text: "Listen to the music files you store at home when on the move via the Music Assistant app.",
+    title: "Listen to Music Assistant on the go",
+    text: "Link gives you a simple way to remotely access the music files you store at home.",
   },
   {
     title: "Know help is at hand",
