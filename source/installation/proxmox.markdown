@@ -23,7 +23,8 @@ Prerequisites:
   - If the account uses two-factor authentication, you also need a code from your authenticator app. The installer only supports authenticator app (TOTP) codes. The installer doesn't support security keys, Yubico OTP, or recovery codes.
 - Storage on the Proxmox node for the virtual machine disk and for the upload of the Home Assistant image.
   - A new Proxmox server has both: `local-lvm` or `local-zfs` for the disk, and `local` for the upload.
-  - The installer uploads the image to a storage with the import content type. On a new Proxmox server, this content type is usually not enabled yet. In that case, the installer asks to enable it for you. For details, refer to [Enabling the import content type on a storage](#enabling-the-import-content-type-on-a-storage).
+  - The installer uploads the image to a directory storage with the import content type. For example, the `local` storage. On a new Proxmox server, this content type is usually not enabled yet. In that case, the installer enables it for you during the installation.
+  - To enable the import content type yourself instead, in the Proxmox web interface, go to **Datacenter** > **Storage**. Select the storage, then select **Edit**. Under **Content**, select **Import**, then select **OK**.
 - A network bridge on the Proxmox node. A new Proxmox server has one, called `vmbr0`.
 
 To set up Home Assistant on Proxmox, follow these steps:
@@ -37,7 +38,11 @@ To set up Home Assistant on Proxmox, follow these steps:
 4. Select **Next**.
    - If the installer asks **Trust this Proxmox server?**, check that the server is your own Proxmox server, then select **Trust and connect**. For details, refer to [Checking the certificate of your Proxmox server](#checking-the-certificate-of-your-proxmox-server).
 5. On the **Configure virtual machine** screen, select the **Node**, the **Storage** for the virtual machine disk, and the **Network bridge**.
-   - If the installer shows **Import storage required**, select **Enable Import...**. For details, refer to [Enabling the import content type on a storage](#enabling-the-import-content-type-on-a-storage).
+   - If the installer shows **Import storage required** below **Network bridge**, the installer needs to enable the import content type on a storage. This setting applies to your entire Proxmox cluster and stays enabled after the installation.
+     - Under **Import storage required**, select **Enable Import...**.
+     - Check the name of the storage, then select **Enable Import**.
+     - Result: The installer adds the import content type to that storage. The other content types of the storage don't change.
+     - To disable the import content type after the installation, refer to [Disabling the import content type on a storage](#disabling-the-import-content-type-on-a-storage).
    - If your network uses VLANs, open **Advanced**, then enter the **VLAN tag**. The network bridge must be VLAN-aware.
 6. Check the **Display name**, **VM ID**, **CPU cores**, **Memory**, and **Disk size** of the virtual machine, then select **Next**.
    - The defaults suit most homes. For what each setting means, refer to [Virtual machine settings](#virtual-machine-settings).
@@ -50,6 +55,7 @@ To set up Home Assistant on Proxmox, follow these steps:
 
    ![The Home Assistant Installer at step 1 of 6, downloading Home Assistant OS. A progress bar shows 0 of 419.4 MB.](/images/installation/proxmox/04-progress.png)
    - Result: The installer shows **You're all set!**, with the address of Home Assistant.
+   - If the installer enabled the import content type on a storage, the screen also lists those storages.
 8. To go to Home Assistant, select the address that the installer shows.
    - Result: Home Assistant opens in your browser.
 
@@ -97,23 +103,6 @@ To make sure the installer is connected to your own server, compare the certific
 The installer remembers your answer until you close the installer.
 If the certificate changes, the installer asks again and warns that the server now shows a different certificate than before.
 Renewing the certificate in Proxmox also gives the server a different certificate. If you didn't renew the certificate, select **Cancel**.
-
-## Enabling the import content type on a storage
-
-The Home Assistant Installer first uploads the Home Assistant image to your Proxmox server. Then the installer creates the virtual machine disk from that image.
-For the upload, the node needs a directory storage with the import content type. For example, the `local` storage.
-
-If no storage on the node has the import content type enabled, the installer shows **Import storage required**. To let the installer enable the content type, follow these steps:
-
-1. Select **Enable Import...**.
-2. Check the name of the storage, then select **Enable Import**.
-   - Result: The installer adds the import content type to that storage. The other content types of the storage don't change.
-
-Enabling the import content type changes the storage settings for your entire Proxmox cluster.
-The installer doesn't disable the content type again after the installation. When the installation is complete, the installer lists the storages that now have the import content type enabled.
-To disable the content type again, refer to [Disabling the import content type on a storage](#disabling-the-import-content-type-on-a-storage).
-
-You can also enable the import content type yourself in Proxmox, before you start the installer. In the Proxmox web interface, go to **Datacenter** > **Storage**. Select the storage, then select **Edit**. Under **Content**, select **Import**, then select **OK**.
 
 ## Disabling the import content type on a storage
 
