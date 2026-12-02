@@ -15,6 +15,10 @@
 // (hovering only works with a mouse). It is hidden with reduced motion,
 // where there is nothing to pause. The faces are
 // lazy-loaded images, so they only load once the section is near.
+//
+// The moving columns are hidden from screen readers. A visually hidden
+// list gives each person's name and role once, so the names don't
+// depend on the mouse-only tooltip.
 import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
 import Icon from "../Icon.astro";
@@ -43,10 +47,17 @@ const photo = (name: string) => {
 ---
 
 <div class="ts-wrap">
-  <div class="team-stream" role="img" aria-label="Headshots of the Nabu Casa team, the people behind Link">
+  <ul class="sr-only" aria-label="The Nabu Casa team, the people behind Link">
+    {
+      columns.flatMap(({ people }) =>
+        people.map(({ name, title }) => <li>{title ? `${name}, ${title}` : name}</li>),
+      )
+    }
+  </ul>
+  <div class="team-stream" aria-hidden="true">
     {
       columns.map(({ duration, delay, people }) => (
-        <div class="ts-col" aria-hidden="true">
+        <div class="ts-col">
           <div class="ts-track" style={`--dur:${duration}s;--delay:${delay}s`}>
             {[0, 1, 2, 3].map(() => (
               <div class="ts-set">
