@@ -25,21 +25,21 @@ SmartScreen warns about apps that it doesn't know well yet. This can happen with
 
 {% enddetails %}
 
-{% details "The Home Assistant Installer doesn't start on Windows" %}
+{% details "Failed to install WebView2" %}
 
-### Symptom: The Home Assistant Installer doesn't start on Windows
+### Symptom: Failed to install WebView2
 
-The setup of the Home Assistant Installer stops, or the installer doesn't open after the setup.
+On Windows, the setup of the Home Assistant Installer stops with the message "Failed to install WebView2! The app can't run without it. Try restarting the installer." Before that, the setup can show "Error: Downloading WebView2 Failed".
 
 #### Description
 
-The installer needs Microsoft Edge WebView2 to show its window. Windows 10 and 11 usually have it. If WebView2 is missing, the setup of the installer downloads it from the internet. Without an internet connection, or when your network blocks the download, the setup can't install it.
+The installer needs Microsoft Edge WebView2 to show its window. Windows 10 and 11 usually have it. If WebView2 is missing, the setup downloads it from the internet. Without an internet connection, or when your network blocks the download, the setup can't install it.
 
 #### Resolution
 
 1. Check that your computer is connected to the internet.
 2. Run the setup of the Home Assistant Installer again.
-3. If it still doesn't work, install the Evergreen WebView2 Runtime from the [Microsoft WebView2 page](https://developer.microsoft.com/microsoft-edge/webview2/). Then start the installer.
+3. If it still doesn't work, install the Evergreen WebView2 Runtime from the [Microsoft WebView2 page](https://developer.microsoft.com/microsoft-edge/webview2/). Then run the setup again.
 
 {% enddetails %}
 
