@@ -82,6 +82,11 @@ In short, when any group member entity is `open`, the group will also be `open`.
 - Otherwise, the group state is `open` if at least one group member is `open`.
 - Otherwise, the group state is `closed`.
 
+A cover group offers every speed that at least one of its members offers.
+When you use the **Open cover**, **Close cover**, or **Set cover position** action with a speed, members that offer that speed move at that speed.
+All other members move at their own default speed, and the action doesn't fail.
+Speed names are specific to each integration, so a member that uses a different name for a similar speed also moves at its default speed.
+
 ### Event groups
 
 - The group state is `unavailable` if all group members are `unavailable`.
