@@ -199,6 +199,7 @@ source/_integrations/cisco_mobility_express.markdown @fbradyirl
 source/_integrations/cisco_webex_teams.markdown @fbradyirl
 source/_integrations/climate.markdown @home-assistant/core
 source/_integrations/climate.mqtt.markdown @emontnemery @jbouwh @bdraco
+source/_integrations/cloud.markdown @home-assistant/cloud
 source/_integrations/cloudflare.markdown @ludeeus @ctalkington
 source/_integrations/cloudflare_r2.markdown @corrreia
 source/_integrations/co2signal.markdown @jpbede @VIKTORVAV99
@@ -1481,6 +1482,8 @@ source/_actions/climate.set_temperature.markdown @home-assistant/core
 source/_actions/climate.toggle.markdown @home-assistant/core
 source/_actions/climate.turn_off.markdown @home-assistant/core
 source/_actions/climate.turn_on.markdown @home-assistant/core
+source/_actions/cloud.remote_connect.markdown @home-assistant/cloud
+source/_actions/cloud.remote_disconnect.markdown @home-assistant/cloud
 source/_actions/collection_image.select_first.markdown @karwosts
 source/_actions/collection_image.select_image.markdown @karwosts
 source/_actions/collection_image.select_last.markdown @karwosts
@@ -1930,6 +1933,7 @@ source/_actions/music_assistant.play_announcement.markdown @music-assistant @art
 source/_actions/music_assistant.play_media.markdown @music-assistant @arturpragacz
 source/_actions/music_assistant.search.markdown @music-assistant @arturpragacz
 source/_actions/music_assistant.transfer_queue.markdown @music-assistant @arturpragacz
+source/_actions/myuplink.get_datapoints.markdown @pajzo @astrandb
 source/_actions/myuplink.set_datapoint.markdown @pajzo @astrandb
 source/_actions/neopool.get_device_time.markdown @svasek
 source/_actions/neopool.set_device_time.markdown @svasek
@@ -2147,6 +2151,7 @@ source/_actions/simplisafe.set_system_properties.markdown @bachya
 source/_actions/siren.toggle.markdown @home-assistant/core @raman325
 source/_actions/siren.turn_off.markdown @home-assistant/core @raman325
 source/_actions/siren.turn_on.markdown @home-assistant/core @raman325
+source/_actions/skoda.get_image_url.markdown @TomVSB @DavidMagyarics @dvx76
 source/_actions/smarttub.reset_reminder.markdown @mdz
 source/_actions/smarttub.set_primary_filtration.markdown @mdz
 source/_actions/smarttub.set_secondary_filtration.markdown @mdz
@@ -2193,6 +2198,7 @@ source/_actions/stookwijzer.get_forecast.markdown @fwestenberg
 source/_actions/surepetcare.set_lock_state.markdown @benleb @danielhiversen
 source/_actions/surepetcare.set_pet_location.markdown @benleb @danielhiversen
 source/_actions/swiss_public_transport.fetch_connections.markdown @fabaff @miaucl
+source/_actions/swiss_public_transport.fetch_departures.markdown @fabaff @miaucl
 source/_actions/switch.toggle.markdown @home-assistant/core
 source/_actions/switch.turn_off.markdown @home-assistant/core
 source/_actions/switch.turn_on.markdown @home-assistant/core
