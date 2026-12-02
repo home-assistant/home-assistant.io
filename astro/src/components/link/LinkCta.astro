@@ -128,6 +128,14 @@ const external = typeof href === "string" && href.startsWith("http");
   .cta:active {
     transform: translateY(1px);
   }
+  @media (prefers-reduced-motion: reduce) {
+    .cta {
+      transition: none;
+    }
+    .cta:active {
+      transform: none;
+    }
+  }
   .cta:focus-visible {
     outline: none;
     box-shadow: 0 0 0 4px var(--cta-focus-stroke);
