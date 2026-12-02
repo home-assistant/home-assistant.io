@@ -323,6 +323,19 @@ const links = [
       { threshold: 0.15 },
     );
     blocks.forEach((block) => observer.observe(block));
+
+    // A jump to a section (a page nav link, or a URL with a #) shows its
+    // blocks at once, so it never lands on a blank section mid-fade.
+    const revealTarget = () => {
+      const target = location.hash && document.getElementById(location.hash.slice(1));
+      if (!target) return;
+      target.querySelectorAll("[data-reveal]").forEach((block) => {
+        block.classList.add("is-in");
+        observer.unobserve(block);
+      });
+    };
+    addEventListener("hashchange", revealTarget);
+    revealTarget();
   }
 </script>
 
