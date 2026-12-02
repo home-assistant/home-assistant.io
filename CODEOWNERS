@@ -48,6 +48,7 @@ source/_integrations/airzone_cloud.markdown @Noltari
 source/_integrations/aladdin_connect.markdown @swcloudgenie
 source/_integrations/alarm_control_panel.markdown @home-assistant/core
 source/_integrations/alarm_control_panel.mqtt.markdown @emontnemery @jbouwh @bdraco
+source/_integrations/alarmdecoder.markdown @pleasantone
 source/_integrations/alert.markdown @home-assistant/core @frenck
 source/_integrations/alexa.flash_briefings.markdown @home-assistant/cloud @ochlocracy @jbouwh
 source/_integrations/alexa.intent.markdown @home-assistant/cloud @ochlocracy @jbouwh
@@ -200,6 +201,7 @@ source/_integrations/cisco_mobility_express.markdown @fbradyirl
 source/_integrations/cisco_webex_teams.markdown @fbradyirl
 source/_integrations/climate.markdown @home-assistant/core
 source/_integrations/climate.mqtt.markdown @emontnemery @jbouwh @bdraco
+source/_integrations/cloud.markdown @home-assistant/cloud
 source/_integrations/cloudflare.markdown @ludeeus @ctalkington
 source/_integrations/cloudflare_r2.markdown @corrreia
 source/_integrations/co2signal.markdown @jpbede @VIKTORVAV99
@@ -1410,6 +1412,8 @@ source/_actions/alarm_control_panel.alarm_arm_night.markdown @home-assistant/cor
 source/_actions/alarm_control_panel.alarm_arm_vacation.markdown @home-assistant/core
 source/_actions/alarm_control_panel.alarm_disarm.markdown @home-assistant/core
 source/_actions/alarm_control_panel.alarm_trigger.markdown @home-assistant/core
+source/_actions/alarmdecoder.alarm_keypress.markdown @pleasantone
+source/_actions/alarmdecoder.alarm_toggle_chime.markdown @pleasantone
 source/_actions/alert.toggle.markdown @home-assistant/core @frenck
 source/_actions/alert.turn_off.markdown @home-assistant/core @frenck
 source/_actions/alert.turn_on.markdown @home-assistant/core @frenck
@@ -1483,6 +1487,8 @@ source/_actions/climate.set_temperature.markdown @home-assistant/core
 source/_actions/climate.toggle.markdown @home-assistant/core
 source/_actions/climate.turn_off.markdown @home-assistant/core
 source/_actions/climate.turn_on.markdown @home-assistant/core
+source/_actions/cloud.remote_connect.markdown @home-assistant/cloud
+source/_actions/cloud.remote_disconnect.markdown @home-assistant/cloud
 source/_actions/collection_image.select_first.markdown @karwosts
 source/_actions/collection_image.select_image.markdown @karwosts
 source/_actions/collection_image.select_last.markdown @karwosts
