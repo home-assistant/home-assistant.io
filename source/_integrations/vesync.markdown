@@ -222,7 +222,7 @@ On dual-basket air fryers, these entities are available once per basket, such as
 
 #### Starting from Home Assistant
 
-The `start_cook` button (**Start cooking**) starts the selected cook right away, without pressing the start button on the air fryer. It is disabled by default. Only enable it if you are sure the air fryer is ready and safe to run when no one is near it, for example with food in the basket and nothing on or around the appliance. The VeSync app in some regions also only lets you start on the appliance itself.
+The `start_cook` button (**Start cooking**) starts the selected cook right away, without pressing the start button on the air fryer. It is disabled by default. To use it, [enable the entity](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) from the device page of the air fryer. Only enable it if you are sure the air fryer is ready and safe to run when no one is near it, for example with food in the basket and nothing on or around the appliance. The VeSync app in some regions also only lets you start on the appliance itself.
 
 
 ## Extracting attribute data
