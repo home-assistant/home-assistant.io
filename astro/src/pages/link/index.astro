@@ -574,6 +574,10 @@ const links = [
     align-items: flex-start;
     gap: 24px;
   }
+  /* The subtitle ends before the phone in the photo. */
+  .hero .subtitle {
+    max-width: 520px;
+  }
   .hero h1 {
     font-size: var(--h1);
     letter-spacing: var(--h1-ls);
@@ -819,8 +823,8 @@ const links = [
     .cards {
       grid-template-columns: 1fr;
     }
-  }
-  @media (max-width: 767px) {
+    /* With one column the text runs across the photo, so the photo
+       sits behind a white wash, as on phones. */
     .hero::after {
       content: "";
       position: absolute;
@@ -828,6 +832,8 @@ const links = [
       background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0, rgba(255, 255, 255, 0.78) 30%, rgba(255, 255, 255, 0.78) 100%);
       pointer-events: none;
     }
+  }
+  @media (max-width: 767px) {
     .tinker {
       padding: 24px 20px;
       border-radius: var(--r-s);
