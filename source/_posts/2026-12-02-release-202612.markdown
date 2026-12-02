@@ -222,10 +222,10 @@ The camera dialog now has a player of its own, with the same controls everywhere
 
 - **Zoom in.** Pinch, double-click, or hold <kbd>Ctrl</kbd> or <kbd>Cmd</kbd> and scroll to zoom in on the details. Drag to look around. A small map shows which part of the image you are looking at.
 - **Picture in picture.** Keep the camera in a small floating window, so you can keep an eye on the front door while you do something else. This now also works for MJPEG cameras.
-- **See how it connects.** There are different ways a video stream can reach you, like WebRTC, HLS, or MJPEG. A badge shows which one your camera uses. Select it for an explanation of what that means.
+- **See how it connects.** There are different ways a video stream can reach you, like WebRTC, HLS, or MJPEG. A badge shows whether the stream is live. Select it to see which connection your camera uses, with an explanation of what that means.
 - **The screen stays on** while the camera is open, so your tablet doesn't go to sleep while you watch who's at the door.
 
-<img src='/images/blog/2026-12/temp-camera-player.png' alt='Screenshot of the new camera player in the dialog of a front yard camera. A WebRTC badge shows in the top left corner of the live view, and a button to unmute the sound in the bottom left corner.' class='no-shadow' />
+<img src='/images/blog/2026-12/camera-player.png' alt='Screenshot of the new camera player in the dialog of an entrance camera. A Live badge shows in the top left corner of the live view, a button to unmute the sound in the bottom left corner, and buttons for picture in picture and full screen in the bottom right corner.' class='no-shadow' />
 
 Thanks, [@wendevlin]!
 
@@ -239,7 +239,7 @@ If your battery reports it, you can now measure it per direction: from the grid,
 
 And if your battery reports its usable capacity, you can now pick that sensor for the battery capacity, instead of typing in a number. Useful for batteries whose capacity changes over time.
 
-<img src='/images/blog/2026-12/temp-energy-batteries.png' alt='Screenshot of the Electricity tab of the Energy dashboard with two home batteries. The usage graph shows, per hour, the energy from the grid and solar, and how much each battery charged and discharged, with a tooltip for 12:00 to 1:00 PM. The energy distribution card shows the flows between solar, grid, battery, and home.' class='no-shadow' />
+<img src='/images/blog/2026-12/energy-batteries.png' alt='Screenshot of the Electricity tab of the Energy dashboard with two home batteries. The usage graph shows, per hour, the energy from the grid and solar, and how much each battery charged and discharged, with a tooltip for 12:00 to 1:00 PM. The energy distribution card shows the flows between solar, grid, battery, and home.' class='no-shadow' />
 
 Thanks, [@MindFreeze] and [@thomasvt1]!
 
@@ -249,7 +249,7 @@ Who hasn't added a new smart plug and forgotten to add it to the Energy dashboar
 
 {% my config_energy title="**Settings** > **Energy**" %} now tells you. It lists the energy, gas, and water meters that keep track of your usage, but aren't in your Energy dashboard yet, on the tab they belong to. Pick where each one belongs, like grid consumption, solar production, or an individual device, and select **Add**. Not interested? Select **Dismiss**, and it won't bother you again.
 
-<img src='/images/blog/2026-12/energy-suggestions.png' alt='Screenshot of the Electricity tab of the energy settings, saying that 32 meters are not in the energy dashboard yet. Each meter, like the energy of the shutters in the laundry room, kitchen, and living room, has an Add as menu, an Add button, and a Dismiss button. One Add as menu is open, with the options Grid consumption, Return to grid, Solar production, Battery charging, Battery discharging, Home consumption, and Individual device.' class='no-shadow' />
+<img src='/images/blog/2026-12/energy-suggestions.png' alt='Screenshot of the Electricity tab of the energy settings, saying that 31 meters are not in the energy dashboard yet, with a Dismiss all button. Each meter, like the energy of the shutter in the kitchen and the curtains in the living room, has an Add as menu, an Add button, and a Dismiss button. For the first three meters, Individual device is selected in the Add as menu.' class='no-shadow' />
 
 Thanks, [@erwindouna]!
 
@@ -777,7 +777,7 @@ Restarting Home Assistant used to be a bit of a waiting game. A message told you
 
 Now, while Home Assistant starts, select the info button on the startup message to see what is going on, live. How many integrations are set up, which ones are setting up right now and for how long, and which ones failed. Once Home Assistant is up and running, it tells you if any integration needs your attention. The details show how long the startup took and which integrations were the slowest. So the next time a restart takes forever, you know who to blame. 😉
 
-<img src='/images/blog/2026-12/startup-details.png' alt='Screenshot of the startup details dialog while Home Assistant starts. It shows 122 of 160 integrations set up after 29 seconds, with a progress bar, and a list of the integrations that are setting up right now, like Sonos, Z-Wave, and Synology DSM, each with how long it has been setting up.' class='no-shadow' />
+<img src='/images/blog/2026-12/startup-details.png' alt='Screenshot of the startup details dialog while Home Assistant starts. It shows 152 of 159 integrations set up after 47 seconds, with a progress bar, and a list of the integrations that are setting up right now, like Bravia Theatre, Synology DSM, and Yoto, each with how long it has been setting up.' class='no-shadow' />
 
 #### Is this integration healthy?
 
