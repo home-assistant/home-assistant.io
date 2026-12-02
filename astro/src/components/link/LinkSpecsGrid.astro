@@ -4,9 +4,17 @@
 // ("Specs" grid in the marketing design system): white cards on the
 // section's HA White, lifting slightly on hover; two columns, one
 // below 601px.
+//
+// A card can have an icon (src/lib/icons.ts) above its title, in a
+// blue ring as on the Connect product pages' feature cards. The ring
+// fills light blue while the pointer is over the card.
+import Icon from "../Icon.astro";
+import type { IconName } from "../../lib/icons";
+
 interface Item {
   title: string;
   text: string;
+  icon?: IconName;
 }
 
 interface Props {
@@ -19,8 +27,13 @@ const { items, cols = 2 } = Astro.props;
 
 <ul class="specs-grid" style={`--cols:${cols}`}>
   {
-    items.map(({ title, text }, i) => (
+    items.map(({ title, text, icon }, i) => (
       <li class="specs-item" data-reveal data-delay={String(i % 2)}>
+        {icon && (
+          <span class="specs-item__ring">
+            <Icon name={icon} />
+          </span>
+        )}
         <div class="specs-item__head">
           <h4>{title}</h4>
         </div>
@@ -57,6 +70,22 @@ const { items, cols = 2 } = Astro.props;
       0 0 0 1px var(--banner-stroke),
       0 16px 32px -20px #002e3e4d;
   }
+  .specs-item__ring {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 8px;
+    border: 1px solid var(--ha-blue);
+    border-radius: 50%;
+    color: var(--icon-active);
+    font-size: 24px;
+    transition: background-color 0.2s ease;
+  }
+  .specs-item:hover .specs-item__ring {
+    background: var(--light-blue);
+  }
   .specs-item h4 {
     padding: 4px 0;
     font-size: var(--h4);
@@ -83,9 +112,15 @@ const { items, cols = 2 } = Astro.props;
       padding: 20px;
       border-radius: var(--r-s);
     }
+    .specs-item__ring {
+      width: 40px;
+      height: 40px;
+      font-size: 20px;
+    }
   }
   @media (prefers-reduced-motion: reduce) {
-    .specs-item {
+    .specs-item,
+    .specs-item__ring {
       transition: none;
     }
     .specs-item:hover {

@@ -4,6 +4,7 @@
 import type { ComparePoint } from "../../components/link/LinkCompare.astro";
 import type { SpecGroup } from "../../components/link/LinkSpecs.astro";
 import type { FaqItem } from "../../components/link/LinkFaq.astro";
+import type { IconName } from "../../lib/icons";
 
 // Where every "Get Link" and free trial button leads: Nabu Casa's
 // sign-up page.
@@ -42,29 +43,36 @@ export const compareRows: [ComparePoint, ComparePoint][] = [
   ],
 ];
 
-// "Extra features with every subscription".
-export const extras = [
+// "Extra features with every subscription". `icon` names an icon in
+// src/lib/icons.ts.
+export const extras: { icon: IconName; title: string; text: string }[] = [
   {
+    icon: "cloud-upload",
     title: "Offsite backup",
     text: "Save an encrypted copy of your setup, so you can restore if needed.",
   },
   {
+    icon: "speaker-message",
     title: "Alexa and Google Home",
     text: "Control Home Assistant devices using the speakers you already own.",
   },
   {
+    icon: "play-network",
     title: "Smooth streaming",
     text: "Check cameras and play your music while away, even over tricky networks.",
   },
   {
+    icon: "microphone-message",
     title: "Voice processing",
     text: "Build your own voice assistant that understands over 50 languages.",
   },
   {
+    icon: "face-agent",
     title: "Help from humans",
     text: "Get support with anything Link-related from a dedicated team.",
   },
   {
+    icon: "tools",
     title: "Advanced tools",
     text: "Connect other apps with secure webhooks, and use your own domain.",
   },
