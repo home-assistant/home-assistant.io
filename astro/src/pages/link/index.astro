@@ -34,7 +34,11 @@ import {
 
 // The hero photo is a CSS background (it is decoration behind the
 // text, positioned against the hero's height), so it is optimized here.
+// Phones get a smaller copy, as the photo sits behind a white wash
+// there. Both are preloaded in the head (each for its own widths), so
+// the browser fetches the page's largest image without waiting for CSS.
 const hero = await getImage({ src: heroSource, width: 1920, format: "webp", quality: 85 });
+const heroSmall = await getImage({ src: heroSource, width: 1280, format: "webp", quality: 75 });
 
 const links = [
   { label: "Features", href: "#features" },
@@ -49,6 +53,10 @@ const links = [
   description="Reach your Home Assistant securely from anywhere. Every Home Assistant Link subscription helps fund the development of Home Assistant and other open source projects."
   stickyHeader={false}
 >
+  <Fragment slot="head">
+    <link rel="preload" as="image" href={hero.src} media="(min-width: 768px)" fetchpriority="high" />
+    <link rel="preload" as="image" href={heroSmall.src} media="(max-width: 767px)" fetchpriority="high" />
+  </Fragment>
   <div class="link-page">
     <div class="top-banner" role="note">
       <div class="wrap">
@@ -62,7 +70,7 @@ const links = [
 
     <main id="main">
       <!-- Hero -->
-      <section class="hero" id="top" style={`--hero-img: url(${hero.src})`}>
+      <section class="hero" id="top" style={`--hero-img-lg: url(${hero.src}); --hero-img-sm: url(${heroSmall.src})`}>
         <div class="hero__bg" aria-hidden="true"></div>
         <div class="wrap hero__grid">
           <div class="hero__copy">
@@ -522,6 +530,9 @@ const links = [
     background-color: #fff;
     position: relative;
   }
+  .hero {
+    --hero-img: var(--hero-img-lg);
+  }
   .hero__bg {
     position: absolute;
     inset: 0;
@@ -834,6 +845,9 @@ const links = [
     }
   }
   @media (max-width: 767px) {
+    .hero {
+      --hero-img: var(--hero-img-sm);
+    }
     .tinker {
       padding: 24px 20px;
       border-radius: var(--r-s);
