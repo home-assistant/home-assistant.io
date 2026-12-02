@@ -80,7 +80,7 @@ the configuration section below.
 
 ## Data updates
 
-The integration {% term polling polls %} the VeSync cloud every 60 seconds. The weekly, monthly, and yearly energy use of outlets is fetched every 6 hours. Firmware updates are checked when the integration starts and then once every 24 hours. New devices added to your VeSync account are picked up once an hour and added to Home Assistant automatically. Devices removed from your account are removed from Home Assistant at the same time, and when the integration starts.
+The integration {% term polling polls %} the VeSync cloud every 60 seconds. The weekly, monthly, and yearly energy use of outlets is fetched every 6 hours. Firmware updates are checked when the integration starts and then once every 24 hours. New devices added to your VeSync account are picked up once an hour and added to Home Assistant automatically. Devices removed from your account are removed from Home Assistant during the same hourly check, and when the integration starts.
 
 ## Removing the integration
 
