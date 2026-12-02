@@ -2,8 +2,9 @@
 
 Working notes for the Home Assistant Link landing page at `/link/`.
 Home Assistant Link is the new name for Home Assistant Cloud. The old
-`/cloud/` page redirects here (301, in `source/_redirects`), and the
-site footer links here. The `/cloud/` sub-pages, such as
+overview page (`source/cloud/index.markdown`) is removed: `/cloud` and
+`/cloud/` redirect here (301, in `source/_redirects`), and the site
+footer links here. The documentation sub-pages, such as
 `/cloud/alexa/`, are not affected.
 
 ## Status
