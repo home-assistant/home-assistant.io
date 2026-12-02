@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "2026.12 Beta: Under cover 🪟"
+title: "2026.12: Under cover 🪟"
 description: "A redesigned cover dialog you can grab, Home Assistant Cloud becomes Home Assistant Link, buttons you can hold, next-generation voice to try, a look at what fills your database, and 15 new integrations!"
-date: 2026-11-25 00:00:00
+date: 2026-12-02 00:00:00
 date_formatted: "December 2, 2026"
 author: Franck Nijhof
 author_twitter: frenck
@@ -10,61 +10,10 @@ comments: true
 categories:
   - Release-Notes
   - Core
-og_image: /images/blog/2026-12/beta-social.png
+og_image: /images/blog/2026-12/social.png
 ---
 
 <lite-youtube videoid="mTs3nH1O5zc" videotitle="Home Assistant 2026.12 Release Party"></lite-youtube>
-
-{% note %}
-
-**Welcome to the beta release notes for Home Assistant 2026.12** 🎉
-
-<br />
-
-Please note that these release notes are a work in progress. 👷‍♀️ We will be
-completing them over the next couple of days. Not all features might be final
-yet, and some features _**may not** make it into the final release_.
-
-<br />
-
-**Want to help test the beta?** Awesome! ❤️ We have documented how you
-[can join our beta channel and install the beta here](/common-tasks/os/#running-a-beta-version).
-
-<br />
-
-While running the beta, we highly recommend joining our _#beta_ channel on
-the [Home Assistant Discord chat](/join-chat)! 💬 Most developers and beta
-testers are in this channel during the beta period to share experiences, ideas,
-and iterate over new features, fine-tuning them before the final release.
-It's a really fun place to hang out. 😎
-
-<br />
-
-**Reporting issues**: As this is a beta test, you might encounter unexpected
-behavior or issues. 🐞 We use the GitHub issue tracker to track beta issues.
-You can find our issue trackers and the reported issues during beta here:
-
-<br />
-
-- [Report(ed) beta **dashboards/UI/frontend** issues](https://github.com/home-assistant/frontend/milestone/151)
-- [Report(ed) beta **integrations/automations/backend/core** issues](https://github.com/home-assistant/core/milestone/851)
-- [Report(ed) beta **documentation** issues](https://github.com/home-assistant/home-assistant.io/milestone/157)
-
-🙏 When reporting issues, **make sure to mention the exact beta version you are
-running** in the issue description. This will help us identify and track the
-issue correctly. Read more about [reporting issues here](/help/reporting_issues/).
-
-<br />
-
-Issues introduced in the beta are processed with priority. 🔝
-
-{% endnote %}
-
-{% tip %}
-
-Don't forget to [join our release party live stream on YouTube](https://www.youtube.com/watch?v=mTs3nH1O5zc) on December 2, 2026, at 20:00 GMT / 12:00 PT / 21:00 CET!
-
-{% endtip %}
 
 Home Assistant 2026.12! 🎉
 
@@ -86,7 +35,7 @@ Whatever you celebrate, I wish you and everyone in your home happy holidays and 
 
 See you in January!
 
-Enjoy the (beta) release!
+Enjoy the release!
 
 ../Frenck
 
