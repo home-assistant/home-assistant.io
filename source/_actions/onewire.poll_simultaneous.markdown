@@ -35,7 +35,7 @@ Conversion wait time:
   description: Override the wait delay after triggering the simultaneous conversion, in seconds (`0.1`–`2.0`). By default, derived from the highest configured sensor precision (for example, `0.45 s` for 11-bit, `0.85 s` for 12-bit or default).
   required: false
 Include parasitic sensors:
-  description: Also poll parasitically powered sensors and sensors behind `1F` couplers sequentially using their regular path.
+  description: Also poll parasitically powered sensors and sensors behind `1F` couplers sequentially using their regular path. Enabled by default.
   required: false
 {% endoptions_ui %}
 
@@ -101,3 +101,66 @@ parasitic: 3
 - If you use this action in a periodic automation on a large bus, disable automatic polling for the 1-Wire integration in **System options** so Home Assistant does not interleave sequential 30-second polls with simultaneous broadcasts.
 - If you rely on a reduced conversion wait (for example, 9-bit or 11-bit precision) with automatic polling disabled, make sure each sensor's stored resolution (`tempres`) matches the configured precision; after a bus power-cycle, sensors revert to their EEPROM default (typically 12-bit).
 - Sensors behind `1F` (DS2409) couplers are polled sequentially rather than via the root-bus broadcast, because DS2409 couplers isolate inactive branches.
+
+{% include actions/try_it.md %}
+
+{% include actions/more_examples.md %}
+
+### Automation: Poll a large 1-Wire bus on a fixed schedule
+
+When you disable automatic polling for a large bus, trigger simultaneous polling every 30 seconds instead.
+
+- **Trigger**: Time pattern, every 30 seconds
+- **Action**: 1-Wire: Poll temperature sensors simultaneously
+
+{% details "YAML example for periodic large-bus polling" %}
+
+{% example %}
+automation: |
+  alias: "Poll 1-Wire temperature sensors every 30 seconds"
+  triggers:
+    - trigger: time_pattern
+      seconds: "/30"
+  actions:
+    - action: onewire.poll_simultaneous
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Poll and inspect the response counts
+
+Store the action result in a response variable to check how many externally powered and parasitic sensors were updated, for example to alert if no sensors responded.
+
+- **Trigger**: Time pattern, every 5 minutes
+- **Action**: 1-Wire: Poll temperature sensors simultaneously
+  - **Response variable**: `poll_result`
+- **If-then**: Check `{% raw %}{{ poll_result.powered + poll_result.parasitic == 0 }}{% endraw %}` and send a notification
+
+{% details "YAML example using a response variable" %}
+
+{% example %}
+automation: |
+  alias: "Alert if simultaneous 1-Wire poll updates no sensors"
+  triggers:
+    - trigger: time_pattern
+      minutes: "/5"
+  actions:
+    - action: onewire.poll_simultaneous
+      response_variable: poll_result
+    - if:
+        - condition: template
+          value_template: "{{ poll_result.powered + poll_result.parasitic == 0 }}"
+      then:
+        - action: notify.send_message
+          target:
+            entity_id: notify.my_device
+          data:
+            message: >
+              1-Wire simultaneous poll returned 0 updated sensors.
+{% endexample %}
+
+{% enddetails %}
+
+{% include actions/stuck.md %}
+
+{% include actions/related.md %}
