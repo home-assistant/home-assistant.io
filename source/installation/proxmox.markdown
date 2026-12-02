@@ -88,7 +88,9 @@ The installer only sends your password after you select **Trust and connect**.
 To make sure the installer is connected to your own server, compare the certificate fingerprint:
 
 1. In the Proxmox web interface, select your node, then go to **System** > **Certificates**.
-2. Compare the fingerprint in Proxmox with the **Certificate fingerprint (SHA-256)** in the installer.
+2. Under **Certificates**, select the certificate, then select **View Certificate**.
+   - If the list has `pveproxy-ssl.pem`, select that certificate. Otherwise, select `pve-ssl.pem`.
+3. Compare the fingerprint in Proxmox with the **Certificate fingerprint (SHA-256)** in the installer.
    - If the fingerprints match, select **Trust and connect**.
    - If the fingerprints don't match, or you didn't expect the question, select **Cancel**.
 
