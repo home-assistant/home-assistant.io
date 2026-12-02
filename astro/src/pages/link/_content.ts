@@ -219,7 +219,7 @@ export const faq: FaqItem[] = [
   {
     question: "Why is it run by Nabu Casa?",
     answer:
-      "Nabu Casa is one of the Open Home Foundation’s commercial partners. Nabu Casa runs Link on behalf of the foundation, which allows it to solely focus on our nonprofit mission. Nabu Casa has years of experience and expertise running the subscription.",
+      "Nabu Casa is one of the Open Home Foundation’s commercial partners. Nabu Casa runs Link on behalf of the foundation, which allows it to solely focus on our non-profit mission. Nabu Casa has years of experience and expertise running the subscription.",
   },
   {
     question: "Does my subscription support the open source community?",
