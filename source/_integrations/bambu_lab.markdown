@@ -59,7 +59,7 @@ To set up the integration, you need three things from your printer. You can find
 
 The printer does not have to be in LAN only mode.
 
-To pause, resume, or stop a print from Home Assistant, a printer with recent firmware has to be in developer mode. Developer mode needs LAN only mode, which disconnects the printer from the Bambu Lab cloud. You turn on both in the network settings on the screen of the printer. Without developer mode, you can still follow the printer and control its light.
+To pause, resume, or stop a print from Home Assistant, a printer with recent firmware has to be in developer mode. Developer mode needs LAN only mode, which disconnects the printer from the Bambu Lab cloud. You turn on both in the network settings on the screen of the printer. Without developer mode, you can still follow the printer and control its light, but Home Assistant does not add the buttons for such a printer.
 
 Some printers serve the video of their camera as a stream, which is turned off by default. To see the camera of such a printer in Home Assistant, turn on the video stream for your local network in the settings of the printer.
 
@@ -84,18 +84,18 @@ The **Bambu Lab** integration adds your printer as a device, with the following 
 
 - **Pause print**
   - **Description**: Pauses the print.
-  - **Available for printers**: all
+  - **Available for printers**: Printers that accept commands from Home Assistant.
   - **Remarks**: Only available while the printer is printing.
 - **Resume print**
   - **Description**: Resumes a paused print.
-  - **Available for printers**: all
+  - **Available for printers**: Printers that accept commands from Home Assistant.
   - **Remarks**: Only available while the print is paused.
 - **Stop print**
   - **Description**: Stops the print. A stopped print cannot be resumed.
-  - **Available for printers**: all
+  - **Available for printers**: Printers that accept commands from Home Assistant.
   - **Remarks**: Only available while the printer is printing, or while the print is paused.
 
-The buttons are unavailable while the printer only accepts commands in developer mode, and developer mode is off.
+Home Assistant only adds the buttons when the printer accepts commands. A printer with recent firmware only does that in developer mode, as described in the [prerequisites](#prerequisites). If you turn on developer mode after you set up the printer, reload the integration to get the buttons.
 
 ### Cameras
 
@@ -302,6 +302,25 @@ A printer with a video stream only serves it on your network when it is turned o
 
 {% enddetails %}
 
+{% details "The buttons are missing" %}
+
+### Symptom: The printer has no buttons to pause, resume, or stop a print
+
+The sensors of the printer show values, but the printer has no **Pause print**, **Resume print**, and **Stop print** buttons.
+
+#### Description
+
+Home Assistant only adds the buttons when the printer accepts commands. A printer with recent firmware only accepts commands in developer mode.
+
+#### Resolution
+
+1. Turn on developer mode on your printer, as described in the [prerequisites](#prerequisites).
+2. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select the **Bambu Lab** integration.
+3. On your printer, select the three dots {% icon "mdi:dots-vertical" %} menu, then select **Reload**.
+   - Result: The buttons are added to the printer.
+
+{% enddetails %}
+
 {% details "The buttons are unavailable" %}
 
 ### Symptom: The buttons are unavailable, while the sensors work
@@ -310,13 +329,12 @@ The sensors of the printer show values, but **Pause print**, **Resume print**, o
 
 #### Description
 
-A button is only available when the printer can do what it asks. For example, you cannot pause a print while the printer is not printing. When the buttons stay unavailable during a print, the printer only accepts commands in developer mode.
+A button is only available when the printer can do what it asks. For example, you cannot pause a print while the printer is not printing. The buttons also become unavailable when you turn off developer mode on a printer that needs it.
 
 #### Resolution
 
 1. Check the **Print status** sensor. **Pause print** needs it to be **Printing**, and **Resume print** needs it to be **Paused**.
-2. If the buttons stay unavailable during a print, turn on developer mode on your printer, as described in the [prerequisites](#prerequisites).
-   - Result: The buttons become available without restarting Home Assistant.
+2. If the buttons stay unavailable during a print, check that developer mode is still on, as described in the [prerequisites](#prerequisites).
 
 {% enddetails %}
 
