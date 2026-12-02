@@ -5,9 +5,10 @@
 // person's name and role. Ported as is from the Link concept artifact,
 // where it fills the media side of "Brought to you by Nabu Casa".
 //
-// Each column's faces are rendered twice, one set above the other, and
-// the track moves up by one set before looping, so it never shows a
-// gap. With reduced motion the columns stand still, each held where its
+// Each column's faces are rendered four times, one set above the
+// other, and the track moves up by one set before looping. Three sets
+// are always taller than the box, even on the smallest phones where
+// one set is only half its height, so it never shows a gap. With reduced motion the columns stand still, each held where its
 // delay starts it so they stay staggered, and the faces don't grow on
 // hover. A pause button in the corner stops and restarts the columns
 // for everyone else, so keyboard and touch users can stop them too
@@ -47,7 +48,7 @@ const photo = (name: string) => {
       columns.map(({ duration, delay, people }) => (
         <div class="ts-col" aria-hidden="true">
           <div class="ts-track" style={`--dur:${duration}s;--delay:${delay}s`}>
-            {[0, 1].map(() => (
+            {[0, 1, 2, 3].map(() => (
               <div class="ts-set">
                 {people.map(({ photo: file, name, title }) => (
                   <Image
@@ -195,7 +196,9 @@ const photo = (name: string) => {
       transform: translateY(0);
     }
     to {
-      transform: translateY(calc(-50% - 5px));
+      /* One set and one gap: the track is four sets and three gaps,
+         so that is a quarter of the track plus a quarter of a gap. */
+      transform: translateY(calc((-100% - 10px) / 4));
     }
   }
   /* Pausing, not removing, the animation keeps each column at the
