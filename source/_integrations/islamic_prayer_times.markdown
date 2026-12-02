@@ -6,7 +6,7 @@ ha_domain: islamic_prayer_times
 
 The **Islamic Prayer Times** {% term integration %} provides calculated prayer times, a read-only prayer calendar, and sensors for the current and next prayer. You can use these entities to display a daily schedule and create automations at prayer boundaries.
 
-Prayer times are calculated for the location you select during setup. You can add the integration more than once to follow different locations. If you do, give their calendar entities distinct names, such as **Home prayers** and **Office prayers**.
+Prayer times are calculated for the location you select during setup. You can add the integration more than once to follow different locations. Every calendar is named **Islamic Prayer Times**, so rename the calendar entities, for example to **Home prayers** and **Office prayers**, to tell them apart.
 
 Supported calculation methods include:
 
@@ -114,7 +114,7 @@ Five additional sensors use the same prayer windows as the calendar:
 
 **Next prayer** always means a prayer whose start is still in the future. During Fajr, for example, the next prayer is Dhuhr. During a gap, **Current prayer** shows **Between prayers**, its start and end sensors are unavailable, and the next-prayer sensors still identify the upcoming prayer. If prayer windows overlap, **Current prayer** follows the first active calendar window in start-time order.
 
-For templates and YAML automations, the stored prayer states are `fajr`, `dhuhr`, `asr`, `maghrib`, and `isha`. The stored state for **Between prayers** is `between_prayers`.
+For templates and YAML automations, the state values of **Current prayer** are `fajr`, `dhuhr`, `asr`, `maghrib`, and `isha`, and `between_prayers` when no prayer is active. **Next prayer** uses the same values, without `between_prayers`.
 
 The three start/end sensors contain timestamps rather than continuously updated durations. To show elapsed or remaining time, display them as relative times in a dashboard card that supports this, such as an [Entities card](/dashboards/entities/#options-for-entities). **Current prayer started** gives elapsed time; **Current prayer ends** gives time remaining in the active window; **Next prayer starts** gives time until the next prayer.
 
@@ -127,6 +127,10 @@ A conversation agent powered by a large language model with access to Home Assis
 [Expose the calendar entity to Assist](/voice_control/voice_remote_expose_devices/) for each location you want the assistant to access. The individual prayer-time and current/next sensors do not need to be exposed for calendar queries. You can keep them hidden or disabled. To stop access to a location's calendar, remove its exposure to Assist.
 
 For a calendar named **Home prayers**, you could ask your agent, "What is next on the Home prayers calendar?" or "What is on the Home prayers calendar today?"
+
+## Data updates
+
+The integration calculates prayer times in Home Assistant and doesn't use a cloud service. The calendar and the current and next prayer sensors update when a prayer window starts or ends, without {% term polling %}.
 
 ## Known limitations
 
