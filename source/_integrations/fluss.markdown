@@ -48,9 +48,44 @@ If you don't have a sensor installed yet and would like to see the open or close
 
 The integration {% term polling polls %} the Fluss+ cloud API every 30 minutes for updated device status. After you open or close a cover, the integration also schedules an additional status refresh, so the entity reflects its new position without waiting for the next scheduled poll.
 
-If the Fluss+ cloud API refuses a status request, for example because the account has reached its API usage limit for the current billing cycle, the integration keeps running. In that case, buttons stay available and covers report as unavailable until a status request succeeds again. Home Assistant logs an informational message the first time a device's status cannot be read, and logs again when that status is available, so a long outage is not repeated on every update. Pressing a button reports the error that the API returns.
 
-If the API rejects the API key itself, the integration asks you to reauthenticate instead of treating the device as temporarily unreachable.
+## Troubleshooting
+
+{% details "The cover is unavailable, but the button works" %}
+
+### Symptom: The cover is unavailable, but the button still works
+
+The cover entity of a Fluss+ device is unavailable, while its button is available.
+
+#### Description
+
+The Fluss+ cloud API refused the status request, for example because your account reached its API usage limit for the current billing cycle.
+The integration keeps running, so the buttons stay available. The cover can't show a position without a status, so it becomes unavailable.
+
+#### Resolution
+
+1. Check the API usage of your Fluss+ account for the current billing cycle.
+2. Wait. The integration requests the status again every 30 minutes, and the cover becomes available as soon as a request succeeds.
+
+If the limit is reached, pressing a button shows the error that the Fluss+ API returns.
+
+{% enddetails %}
+
+{% details "Home Assistant asks you to reauthenticate" %}
+
+### Symptom: Home Assistant asks you to reauthenticate
+
+Home Assistant shows a repair or a notification that the Fluss+ integration needs to be reauthenticated.
+
+#### Description
+
+The Fluss+ cloud API rejected your API key.
+
+#### Resolution
+
+Follow the prompt and enter a valid [API key](https://support.fluss.io/portal/en/kb/articles/how-to-get-an-api-key-on-fluss-plus).
+
+{% enddetails %}
 
 ## Removing the integration
 
