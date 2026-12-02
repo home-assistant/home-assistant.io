@@ -80,7 +80,7 @@ const links = [
                 <LinkCta href={signUp}>Try it free for 31 days</LinkCta>
               </span>
               <span class="cta-single">
-                <LinkCta href="#features" variant="secondary" outline icon>See the features</LinkCta>
+                <LinkCta href="#features" variant="secondary" outline icon>See features</LinkCta>
               </span>
             </div>
             <p class="hero__req">
@@ -607,29 +607,46 @@ const links = [
     padding-bottom: 40px;
   }
 
-  /* "Designed and run by" ("Banner small"). */
+  /* "Designed and run by" ("Banner small"). Sized like the AUX-2
+     page's collaboration badge: the text sits 8px from the logo, and
+     the text, logo and padding step up at 480px and 992px. */
   .banner-small {
     display: inline-flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 12px;
-    padding: 12px 20px;
+    gap: 8px;
+    padding: 12px;
     border-radius: var(--r-xs);
     background: var(--banner-bg);
     border: 1px solid var(--banner-stroke);
     backdrop-filter: blur(2px);
     font-family: var(--fonts-primary);
-    font-size: var(--body-m);
-    line-height: 1.2;
+    font-size: 0.75rem;
+    line-height: 1.5;
     color: var(--text-display);
   }
   .run-by__label {
     color: var(--text-display);
     white-space: nowrap;
+    padding-block: 4px;
   }
   .banner-small img {
-    width: 110px;
-    height: auto;
+    width: auto;
+    height: 1rem;
+  }
+  @media (min-width: 480px) {
+    .banner-small img {
+      height: 1.125rem;
+    }
+  }
+  @media (min-width: 992px) {
+    .banner-small {
+      font-size: 1rem;
+      padding: 8px 24px;
+    }
+    .banner-small img {
+      height: 1.25rem;
+    }
   }
 
   .intro {
@@ -847,7 +864,6 @@ const links = [
     }
     .banner-small {
       border-radius: var(--r-xxs);
-      font-size: var(--body-s);
     }
   }
 </style>
