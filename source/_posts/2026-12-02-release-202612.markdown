@@ -17,7 +17,7 @@ og_image: /images/blog/2026-12/social.png
 
 Home Assistant 2026.12! 🎉
 
-Two months ago, I told you Home Assistant Cloud was on its way to becoming Home Assistant Link, and that the change was planned for December. Well, it's December. 😄 As of this release, [it's official](#home-assistant-cloud-is-now-home-assistant-link). Same service, and nothing for you to do. And because I still regularly meet people who think Nabu Casa owns Home Assistant (it doesn't), that section also explains who is who.
+Two months ago, I told you Home Assistant Cloud was on its way to becoming [Home Assistant Link](/link/), and that the change was planned for December. Well, it's December. 😄 As of this release, [it's official](#home-assistant-cloud-is-now-home-assistant-link). Same service, and nothing for you to do. And because I still regularly meet people who think Nabu Casa owns Home Assistant (it doesn't), that section also explains who is who.
 
 You might have guessed my favorite from the title: [the new cover dialog](#a-cover-dialog-you-can-grab). 🪟 Our old one worked, but that upside-down slider never made much sense for a garage door. The new one draws your actual cover, and you control it by grabbing that drawing. A while back, I asked on the roadmap if we could try to get this shipped in 2026.12. A whole group of people made it happen: designers, product people, developers, and many of you who tried the prototype and gave feedback. Thank you!
 
