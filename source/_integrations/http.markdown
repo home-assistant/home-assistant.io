@@ -158,7 +158,7 @@ After a ban is added, a persistent notification appears in the Home Assistant fr
 
 ### Managing banned IP addresses
 
-Home Assistant stores the banned IP addresses itself. To see them, go to {% my network title="**Settings** > **System** > **Network**" %} and find the **Banned IP addresses** section. It lists each banned IP address with the time it was banned.
+Home Assistant stores the banned IP addresses itself. To see them, go to {% my network title="**Settings** > **System** > **Network**" %} and find the **Banned IP addresses** section. It lists each banned IP address with the time it was banned. When known, it also shows the device name and the app or browser of the login attempt that caused the ban.
 
 IP bans do not expire automatically. To remove a ban, select **Unban** next to the IP address and confirm. The change applies right away, without a restart. You can also use the [`http.unban` action](#action-httpunban).
 
