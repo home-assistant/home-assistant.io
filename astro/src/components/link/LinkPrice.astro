@@ -84,6 +84,32 @@ const plans = [
     flex-direction: column;
     align-items: center;
     text-align: center;
+    isolation: isolate;
+    position: relative;
+  }
+  /* A blue glow behind the price, as on the Connect pages (AUX-2's
+     ConnectPrice). An ellipse that fits the section's height, so it
+     fades out before the edges and never spills onto the section
+     above. It grows slightly as the block scrolls into view. */
+  .price-section::before {
+    background: radial-gradient(
+      ellipse closest-side,
+      rgb(24 188 242 / 30%),
+      rgb(24 188 242 / 10%) 55%,
+      transparent
+    );
+    content: "";
+    inset: 0 auto;
+    left: 50%;
+    pointer-events: none;
+    position: absolute;
+    transform: translateX(-50%);
+    transition: transform 1.5s ease-out;
+    width: min(100%, 44rem);
+    z-index: -1;
+  }
+  :global(.js-reveal [data-reveal]:not(.is-in)) .price-section::before {
+    transform: translateX(-50%) scale(0.85);
   }
   .price-section__title {
     padding: 12px 0;
