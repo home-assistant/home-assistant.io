@@ -28,7 +28,6 @@ import {
   prices,
   priceNote,
   compareRows,
-  peaceOfMind,
   specs,
   faq,
   team,
@@ -112,11 +111,9 @@ const links = [
           <div class="intro" data-reveal>
             <h2 id="features-h">Remote access is just the start</h2>
             <p class="subtitle">
-              Home Assistant runs locally in your home, so everything stays
-              private and under your control. But what happens when you’re
-              away and need to check a camera or switch off a light you left
-              on? Many smart home clouds make you trade your privacy for that
-              kind of convenience. Link gives you both:
+              Most smart home cloud services make you trade privacy for the
+              convenience of reaching your setup when you’re away from home.
+              Link gives you both:
             </p>
           </div>
           <div class="cards">
@@ -124,13 +121,12 @@ const links = [
               <LinkLabel>Ease</LinkLabel>
               <ul class="ticks">
                 <li>
-                  <strong>Set up in a couple of clicks</strong> – No ports,
-                  certificates, or networking to configure.
+                  <strong>Set up Link in a couple of clicks</strong> – No
+                  ports, certificates, or networking to configure.
                 </li>
                 <li>
-                  <strong>Connect apps automatically</strong> – Once you’ve
-                  installed the Home Assistant app on iOS or Android, Link sets
-                  it up to work away from home.
+                  <strong>Connect app automatically</strong> – If you use the
+                  Home Assistant app, Link sets it up to work remotely.
                 </li>
               </ul>
             </article>
@@ -139,13 +135,11 @@ const links = [
               <ul class="ticks">
                 <li>
                   <strong>Keep your data to yourself</strong> – Connection is
-                  end-to-end encrypted, so no one else, including Nabu Casa, can
-                  access it.
+                  end-to-end encrypted, so no one else can access it.
                 </li>
                 <li>
-                  <strong>Stay close to home</strong> – Your connection runs
-                  through the nearest available server, which keeps things
-                  responsive too.
+                  <strong>Stay close to home</strong> – Runs through the nearest
+                  available server, keeping things responsive.
                 </li>
               </ul>
             </article>
@@ -160,6 +154,11 @@ const links = [
             <h2 id="extras-h">Extra features with every subscription</h2>
           </div>
           <LinkSpecsGrid items={extras} cols={3} />
+          <div class="cta-double cta-double--center extras__cta" data-reveal>
+            <span class="cta-single">
+              <LinkCta href={signUp}>Start your free trial</LinkCta>
+            </span>
+          </div>
         </div>
       </section>
 
@@ -171,10 +170,10 @@ const links = [
               <LinkLabel>Voice assistants</LinkLabel>
               <h2 id="assistants-h">Use what you already own</h2>
               <p class="lead">
-                There’s no need to throw out Google Assistant or Amazon Alexa
-                speakers just because you’ve moved to Home Assistant. You paid
-                for them – what you do with them is your choice. Link gives you
-                options:
+                If you’re moving to Home Assistant from another platform there’s
+                no need to throw out existing Google Assistant or Amazon Alexa
+                speakers. You paid for them – what you do with them is your
+                choice. Link gives you options:
               </p>
             </div>
             <div class="tinker__body">
@@ -182,13 +181,13 @@ const links = [
                 <li>
                   <strong>Keep existing speakers working</strong> – Link
                   connects Alexa and Google Assistant to Home Assistant, so you
-                  can control your devices with your voice, with no complicated
+                  can control your devices with your voice, with no complex
                   setup.
                 </li>
                 <li>
                   <strong>Decide what they control</strong> – Choose which
-                  devices Google and Amazon can use. Let them handle the lights,
-                  but not the front door lock for example.
+                  devices Google and Amazon can use: let them handle the lights,
+                  but not the front door lock.
                 </li>
                 <li>
                   <strong>Switch to your own voice assistant</strong> – If
@@ -216,23 +215,17 @@ const links = [
         </div>
       </section>
 
-      <!-- Peace of mind, wherever you are -->
-      <section class="peace" id="peace" aria-labelledby="peace-h">
+      <!-- Keen to customize further? -->
+      <section class="customize" id="customize" aria-labelledby="customize-h">
         <div class="wrap">
-          <div class="intro" data-reveal>
-            <h2 id="peace-h">Peace of mind, wherever you are</h2>
-            <p class="subtitle">
-              Your personal smart home setup deserves to be protected. Link
-              lets you make the most of Home Assistant without the hassle, so
-              you can relax whether you’re home or away.
-            </p>
-          </div>
-          <LinkSpecsGrid items={peaceOfMind} />
-          <aside class="tinker" aria-labelledby="tinker-h" data-reveal>
+          <div class="tinker" data-reveal>
             <div class="tinker__head">
               <LinkLabel variant="secondary">For power users</LinkLabel>
-              <h3 id="tinker-h">Keen to customize further?</h3>
-              <p class="lead">Link has a few extra tools for experienced users to explore…</p>
+              <h2 id="customize-h">Keen to customize further?</h2>
+              <p class="lead">
+                There’s more under the hood for Home Assistant users who want
+                to experiment…
+              </p>
             </div>
             <div class="tinker__body">
               <ul class="ticks">
@@ -246,10 +239,10 @@ const links = [
                 </li>
               </ul>
               <p class="tinker__more">
-                More features are on the way – discover the <a href="#specs">technical details</a> at the bottom of the page.
+                More features are on the way – dive into the <a href="#specs">technical details</a>.
               </p>
             </div>
-          </aside>
+          </div>
         </div>
       </section>
 
@@ -733,11 +726,13 @@ const links = [
 
   /* Peace of mind, and the power users' box. */
   .extras,
-  .peace {
+  .customize {
     background: var(--ha-white);
   }
+  .extras__cta {
+    margin-top: 40px;
+  }
   .tinker {
-    margin-top: 48px;
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
     gap: 24px 64px;
@@ -749,7 +744,6 @@ const links = [
   }
   /* "Use what you already own" uses the same box, in HA White. */
   .tinker--section {
-    margin-top: 0;
     background: var(--ha-white);
     box-shadow: none;
   }
@@ -821,7 +815,6 @@ const links = [
       pointer-events: none;
     }
     .tinker {
-      margin-top: 32px;
       padding: 24px 20px;
       border-radius: var(--r-s);
     }

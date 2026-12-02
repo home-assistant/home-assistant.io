@@ -46,42 +46,27 @@ export const compareRows: [ComparePoint, ComparePoint][] = [
 export const extras = [
   {
     title: "Offsite backup",
-    text: "Save an encrypted copy of your setup, so you can restore it if anything goes wrong.",
+    text: "Save an encrypted copy of your setup, so you can restore if needed.",
   },
   {
     title: "Alexa and Google Home",
-    text: "Control your Home Assistant devices using the speakers you already own.",
+    text: "Control Home Assistant devices using the speakers you already own.",
   },
   {
     title: "Smooth streaming",
-    text: "Check your cameras and play your music while away, even on tricky networks.",
+    text: "Check cameras and play your music while away, even over tricky networks.",
   },
   {
     title: "Voice processing",
-    text: "Build your own voice assistant that understands and speaks over 50 languages.",
+    text: "Build your own voice assistant that understands over 50 languages.",
   },
   {
     title: "Help from humans",
     text: "Get support with anything Link-related from a dedicated team.",
   },
-];
-
-export const peaceOfMind = [
   {
-    title: "Safeguard your setup",
-    text: "If something goes wrong, you won’t have to start from scratch. Link saves your latest backup off-site, encrypted with your key, with up to 5 GB of storage.",
-  },
-  {
-    title: "Keep an eye on home",
-    text: "Check your security camera feeds when you’re out, even on networks where streams usually don’t load. Link helps route them through privately.",
-  },
-  {
-    title: "Listen to Music Assistant on the go",
-    text: "Link gives you a simple way to remotely access the music files you store at home.",
-  },
-  {
-    title: "Know help is at hand",
-    text: "If you run into problems with Link, Nabu Casa’s support team of real people is ready to help.",
+    title: "Advanced tools",
+    text: "Connect other apps with secure webhooks, and use your own domain.",
   },
 ];
 
@@ -199,7 +184,7 @@ export const faq: FaqItem[] = [
   {
     question: "Can you access my home’s data?",
     answer:
-      "No, Link is fully private and end-to-end encrypted. You hold the key, which means we cannot see your data, and your connection is relayed through a server close to your home.",
+      "No, Link is fully private and end-to-end encrypted. You hold the key, which means Nabu Casa cannot see your data, and your connection is relayed through a server close to your home.",
   },
   {
     question: "Where are your servers?",
@@ -209,7 +194,7 @@ export const faq: FaqItem[] = [
   {
     question: "How do off-site backups work?",
     answer:
-      "Once you set up backups, your system will automatically send your latest backup to our server. You get up to 5 GB of total storage for your backup. We cannot access your data, as it is fully encrypted with your personal key.",
+      "Once you set up backups, your system will automatically send your latest backup to our server. You get up to 5 GB of total storage for your backup. Nabu Casa cannot access your data, as it is fully encrypted with your personal key.",
   },
   {
     question: "How is media streaming improved?",
