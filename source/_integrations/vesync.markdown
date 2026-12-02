@@ -216,7 +216,7 @@ To prepare a cook from Home Assistant, choose the cooking mode, temperature, and
 | `cook_time`             | Number for the cooking time in minutes, within the limits of the selected cooking mode |
 | `send_cook`             | Button that sends the cooking mode, temperature, and time to the air fryer             |
 
-Choosing a cooking mode sets the temperature and time to the defaults of that mode, as in the VeSync app. The values are kept in Home Assistant until you send them; changing them does not change the running cook. Sending is not possible while the basket is cooking or paused. Stop the cook first.
+Choosing a cooking mode sets the temperature and time to the defaults of that mode, as in the VeSync app. The values are kept in Home Assistant until you send them; changing them does not change the running cook. You can only send a cook while the basket is idle or has finished its cook. If the basket is cooking, paused, pulled out, or already waiting for the start button, stop the cook or put the basket back in first.
 
 On dual-basket air fryers, these entities are available once per basket, such as **Basket 2 cooking mode** and **Basket 2 send to fryer**.
 
