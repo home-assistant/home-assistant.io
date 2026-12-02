@@ -56,10 +56,10 @@ To set up Home Assistant on Proxmox, follow these steps:
    ![The Home Assistant Installer at step 1 of 6, downloading Home Assistant OS. A progress bar shows 0 of 419.4 MB.](/images/installation/proxmox/04-progress.png)
    - Result: The installer shows **You're all set!**, with the address of Home Assistant.
    - If the installer enabled the import content type on a storage, the screen also lists those storages.
-8. To go to Home Assistant, select the address that the installer shows.
-   - Result: Home Assistant opens in your browser.
 
    ![The You're all set! screen of the Home Assistant Installer. The next steps are to wait a few minutes, to open 192.168.1.150 in your browser, and to create your user account. A warning says that the installer enabled the import content type on the local storage.](/images/installation/proxmox/05-success.png)
+8. To go to Home Assistant, select the address that the installer shows.
+   - Result: Home Assistant opens in your browser.
 
 With the Home Assistant Operating System installed and accessible, you can continue with onboarding.
 
