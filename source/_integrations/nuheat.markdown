@@ -18,7 +18,7 @@ The integration has been tested with [NuHeat Signature](https://www.nuheat.com/p
 
 {% include integrations/config_flow.md %}
 
-Follow the sign-in steps to authorize access to your NuHeat account. Home Assistant discovers the thermostats linked to that account; you do not need to enter each thermostat's serial number.
+Follow the sign-in steps to authorize access to your NuHeat account. Home Assistant discovers the linked thermostats during setup.
 
 ### Reconnecting an existing NuHeat integration
 
@@ -84,7 +84,7 @@ Use the preset values `Run Schedule`, `Temporary Hold`, and `Permanent Hold` whe
 
 ## Data updates
 
-The integration polls the NuHeat cloud every five minutes. After a command, it also schedules a delayed read. Home Assistant displays the latest cloud-reported settings, so you may briefly see the previous value while the cloud updates. It does not automatically repeat the heating command.
+The integration polls the NuHeat cloud every five minutes and schedules a delayed read after a command. Home Assistant displays the latest cloud-reported settings, so you may briefly see the previous value while the cloud updates. If you follow a successful setpoint change immediately with a hold command, the hold can use the submitted setpoint while the cloud catches up. Home Assistant does not automatically repeat a heating command.
 
 ## Known limitations
 
