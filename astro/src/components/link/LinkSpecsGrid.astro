@@ -35,7 +35,7 @@ const { items, cols = 2 } = Astro.props;
           </span>
         )}
         <div class="specs-item__head">
-          <h4>{title}</h4>
+          <h3>{title}</h3>
         </div>
         <p class="specs-item__body">{text}</p>
       </li>
@@ -86,7 +86,7 @@ const { items, cols = 2 } = Astro.props;
   .specs-item:hover .specs-item__ring {
     background: var(--light-blue);
   }
-  .specs-item h4 {
+  .specs-item h3 {
     padding: 4px 0;
     font-size: var(--h4);
     letter-spacing: var(--h34-ls);
