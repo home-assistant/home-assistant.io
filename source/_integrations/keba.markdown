@@ -28,6 +28,27 @@ Host:
 
 Home Assistant talks to the charging station from UDP port 7090, so one charging station can be set up, and no other program on the same machine can use that port.
 
+## Configuration options
+
+The integration provides the following configuration options:
+
+{% configuration_basic %}
+RFID tag:
+  description: The tag the **Authorize** and **Deauthorize** actions and the lock use. 1 to 16 hexadecimal characters. The default is `00845500`.
+Refresh interval:
+  description: How often the data of the charging station is fetched, in seconds. The default is 5 seconds, the same as in the official mobile app.
+Enable failsafe mode:
+  description: Sets the failsafe mode each time the charging station is set up. While this is off, the failsafe mode of the charging station is switched off at each setup.
+Failsafe timeout:
+  description: The time in seconds without a **Set current** action after which the charging station falls back to the fallback current. Between 10 and 600 seconds. Make sure to call the **Set current** action regularly within this time.
+Failsafe fallback current:
+  description: The current in A the charging station falls back to after the timeout. Between 6 A and 63 A, or 0 to stop charging.
+Keep failsafe mode after the charging station restarts:
+  description: Stores the failsafe settings in the charging station, so they survive a restart of it.
+{% endconfiguration_basic %}
+
+Saving the options reloads the integration, which applies the failsafe settings.
+
 ## YAML configuration
 
 Configuring this integration in {% term "`configuration.yaml`" %} is deprecated. An existing `keba:` entry is imported automatically the first time Home Assistant starts after the update, with all its settings, and the entities keep their entity IDs, history and statistics. Remove the entry from your {% term "`configuration.yaml`" %} afterwards.
