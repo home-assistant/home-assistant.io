@@ -45,7 +45,7 @@ Home Assistant stores the timestamp in UTC, for example, `2026-01-01T12:00:00.12
 In addition, the entity can have the following states. Each item shows the interface label, followed by the stored state:
 
 - **Unavailable** (`unavailable`): The entity is currently unavailable.
-- **Unknown** (`unknown`): The state is not yet known.
+- **Unknown** (`unknown`): The state is not yet known. A receiver stays **Unknown** until an {% term integration %} recognizes a received signal.
 
 Because the {% term state %} of an infrared entity is a timestamp, you can use it to track when the emitter last sent a command, or when the receiver last picked up a signal that an integration recognized. Signals that no integration recognizes, such as infrared noise or a remote for a device that is not set up in Home Assistant, do not change the receiver's state. The logbook can also show context about which {% term integration %} or {% term action %} triggered the IR event.
 
