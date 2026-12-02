@@ -1035,7 +1035,7 @@ style:
 
 ## Time
 
-Widget that displays hour, minute, and AM/PM dropdowns to set the time for the [time](/integrations/time), [datetime](/integrations/datetime), and [input datetime](/integrations/input_datetime) entities. For datetime and input datetime entities with a date, only the time changes and the date is kept.
+Widget that displays hour and minute dropdowns to set the time for the [time](/integrations/time), [datetime](/integrations/datetime), and [input datetime](/integrations/input_datetime) entities. Input datetime entities need to include a time. When the time is shown in 12-hour format, an AM/PM dropdown is shown as well. For datetime and input datetime entities with a date, only the time changes and the date is kept.
 
 {% include dashboard/demo.html demo="feature_time" caption="The tile card with the time feature." %}
 
