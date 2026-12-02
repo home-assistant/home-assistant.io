@@ -32,7 +32,7 @@ Entities:
   description: Optional subset of 1-Wire temperature sensor entities to update. Defaults to all enabled eligible temperature sensors.
   required: false
 Conversion wait time:
-  description: Override the wait delay after triggering the simultaneous conversion, in seconds (`0.1`–`2.0`). By default, derived from the highest configured sensor precision (for example, `0.45 s` for 11-bit, `0.85 s` for 12-bit or default).
+  description: Override the wait delay after triggering the simultaneous conversion, in seconds (`0.1`–`2.0`). By default, derived from the highest enabled **Temperature resolution** (`tempres`) entity, or `0.85 s` (12-bit) when unknown.
   required: false
 Include parasitic sensors:
   description: Also poll parasitically powered sensors and sensors behind `1F` couplers sequentially using their regular path. Enabled by default.
@@ -69,8 +69,9 @@ conversion_wait:
   description: >
     Override the delay in seconds (`0.1`–`2.0`) after triggering the
     simultaneous conversion. Defaults to a value derived from the highest
-    configured sensor precision (`0.15` for 9-bit, `0.25` for 10-bit, `0.45` for
-    11-bit, `0.85` for 12-bit or default).
+    known hardware resolution on enabled `tempres` select entities (`0.15` for
+    9-bit, `0.25` for 10-bit, `0.45` for 11-bit, `0.85` for 12-bit), or
+    `0.85` when unknown.
   required: false
   type: float
 include_parasitic:
