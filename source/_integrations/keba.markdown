@@ -28,9 +28,13 @@ Host:
 
 Home Assistant talks to the charging station from UDP port 7090, so one charging station can be set up, and no other program on the same machine can use that port.
 
-## YAML configuration
+## Migrating from YAML configuration
 
-Configuring this integration in {% term "`configuration.yaml`" %} is deprecated. An existing `keba:` entry is imported automatically the first time Home Assistant starts after the update, with all its settings, and the entities keep their entity IDs, history and statistics. Remove the entry from your {% term "`configuration.yaml`" %} afterwards.
+If you previously set up this integration with a `keba:` entry in {% term "`configuration.yaml`" %}, that entry is imported automatically the first time Home Assistant starts after the update, with all its settings. The entities keep their entity IDs, history and statistics. A repair issue is created to remind you that the `keba:` YAML configuration is deprecated.
+
+After the import, remove the `keba:` entry from {% term "`configuration.yaml`" %} and restart Home Assistant.
+
+Only the `keba:` entry is deprecated. A notifier for the display is still set up in {% term "`configuration.yaml`" %}, under `notify:`, as described in [Notifications](#notifications). Keep that entry.
 
 If the charging station could not be reached during that start, nothing is imported and a repair issue tells you so. The import is tried again each time Home Assistant restarts.
 
@@ -61,7 +65,7 @@ name:
   type: string
 {% endconfiguration %}
 
-Give the notifier a name. Without one it uses `notify.notify`, which another integration, for example the mobile app, has usually taken already; your text then goes there and not to the charging station.
+Give the notifier a name, and use the `notify.NOTIFIER_NAME` action to show text on the charging station. A notifier without a name can only be reached through `notify.notify`, which is a shorthand for the first notify action Home Assistant can find. If you have another notifier, for example the mobile app, the text might be sent there and not to the charging station.
 
 ### Usage
 
