@@ -222,7 +222,7 @@ The camera dialog now has a player of its own, with the same controls everywhere
 
 - **Zoom in.** Pinch, double-click, or hold <kbd>Ctrl</kbd> or <kbd>Cmd</kbd> and scroll to zoom in on the details. Drag to look around. A small map shows which part of the image you are looking at.
 - **Picture in picture.** Keep the camera in a small floating window, so you can keep an eye on the front door while you do something else. This now also works for MJPEG cameras.
-- **See how it connects.** There are different ways a video stream can reach you, like WebRTC, HLS, or MJPEG. A badge shows whether the stream is live. Select it to see which connection your camera uses, with an explanation of what that means.
+- **See how it connects.** There are different ways a video stream can reach you, like WebRTC, HLS, or MJPEG. A badge shows the stream state. Select it to see which connection your camera uses, with an explanation of what that means.
 - **The screen stays on** while the camera is open, so your tablet doesn't go to sleep while you watch who's at the door.
 
 <img src='/images/blog/2026-12/camera-player.png' alt='Screenshot of the new camera player in the dialog of an entrance camera. A Live badge shows in the top left corner of the live view, a button to unmute the sound in the bottom left corner, and buttons for picture in picture and full screen in the bottom right corner.' class='no-shadow' />
