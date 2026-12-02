@@ -104,7 +104,8 @@ Follow these steps to edit an area.
    - Select **Add picture** to add an image representing that area.
    - Under **Aliases**, add alternative names.
      - Aliases are alternative names used in [voice assistants](/voice_control/aliases/) to refer to an area, entity, or floor.
-   - Under **Related sensors**, select a **Temperature sensor** and a **Humidity sensor** that represent the area.
+   - Under **Related sensors**, select a **Temperature sensor**, a **Humidity sensor**, and an **Occupancy sensor** that represent the area.
+     - For the **Occupancy sensor**, you can select a motion or occupancy sensor that is in the area.
 
 ## Editing an area from the area dashboard
 
