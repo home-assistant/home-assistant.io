@@ -2,7 +2,7 @@
 // "Link does things differently": Home Assistant Link beside Big Tech
 // clouds, row by row, on the page's navy. Ported as is from the Link
 // concept artifact: Link's column is tinted HA Blue with a happy blue
-// house on each point (it hops, grins and blinks on hover), the other
+// house on each point (it hops, grins and blinks when its row is hovered), the other
 // column has a sad orange house (it droops). The rows are an ARIA table, so each pair reads as
 // one row to screen readers.
 export interface ComparePoint {
@@ -94,6 +94,34 @@ const frown = "M44,96.88c0-8.84,7.16-16,16-16s16,7.16,16,16";
   .col--link {
     background: #18bcf214;
   }
+  /* Hovering a row lights up both of its cells, so the two points read
+     as a pair. The highlight is a layer between each cell's background
+     and its content, so Link's blue strip stays unbroken. */
+  .row:not(.row--head) .col {
+    position: relative;
+    isolation: isolate;
+  }
+  .row:not(.row--head) .col::before {
+    content: "";
+    position: absolute;
+    inset: 4px 10px 12px;
+    z-index: -1;
+    border-radius: var(--r-m);
+    opacity: 0;
+    transition: opacity 0.2s ease-in-out;
+    pointer-events: none;
+  }
+  .row:not(.row--head) .col--link::before {
+    background: #18bcf21f;
+    box-shadow: inset 0 0 0 1px #18bcf266;
+  }
+  .row:not(.row--head) .col--cloud::before {
+    background: #ffffff0d;
+    box-shadow: inset 0 0 0 1px #ffffff29;
+  }
+  .row:not(.row--head):hover .col::before {
+    opacity: 1;
+  }
   .row--head .col {
     padding-top: 24px;
     padding-bottom: 8px;
@@ -173,13 +201,13 @@ const frown = "M44,96.88c0-8.84,7.16-16,16-16s16,7.16,16,16";
     transform-origin: 50% 50%;
   }
   /* Link's house hops, grins and blinks once on hover. */
-  .col--link:hover .casita__body {
+  .row:hover .col--link .casita__body {
     animation: casita-hop 0.9s cubic-bezier(0.3, 0, 0.3, 1) 1;
   }
-  .col--link:hover .casita__mouth {
+  .row:hover .col--link .casita__mouth {
     animation: casita-grin 0.9s ease-in-out 1;
   }
-  .col--link:hover .casita__eyes {
+  .row:hover .col--link .casita__eyes {
     animation: casita-blink 0.9s ease-in-out 1;
   }
   /* The other house droops while hovered. */
@@ -187,10 +215,10 @@ const frown = "M44,96.88c0-8.84,7.16-16,16-16s16,7.16,16,16";
   .mark--cloud .casita__eyes {
     transition: transform 0.5s ease-in-out;
   }
-  .col--cloud:hover .casita__body {
+  .row:hover .col--cloud .casita__body {
     transform: rotate(-6deg) translateY(3%);
   }
-  .col--cloud:hover .casita__eyes {
+  .row:hover .col--cloud .casita__eyes {
     transform: translateY(12%) scaleY(0.75);
   }
   @media (prefers-reduced-motion: reduce) {
@@ -210,6 +238,9 @@ const frown = "M44,96.88c0-8.84,7.16-16,16-16s16,7.16,16,16";
     }
     .row--head .col {
       padding-top: 14px;
+    }
+    .row:not(.row--head) .col::before {
+      inset: 2px 4px 6px;
     }
     .head {
       padding: 6px 10px;
