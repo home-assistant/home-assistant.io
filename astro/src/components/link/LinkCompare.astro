@@ -37,38 +37,42 @@ const frown = "M44,96.88c0-8.84,7.16-16,16-16s16,7.16,16,16";
   </div>
   {
     rows.map(([link, cloud]) => (
-      <div class="row" role="row" data-reveal>
+      <div class="row" role="row">
         <div class="col col--link" role="cell">
-          <div class="specs-item__head">
-            <svg class="mark mark--link casita" viewBox="0 0 120 116.88" aria-hidden="true">
-              <g class="casita__body">
-                <path d={body} fill="#18bcf2" />
-                <g class="casita__eyes">
-                  <circle cx="33" cy="65.88" r="8" fill="#f2f4f9" />
-                  <circle cx="87" cy="65.88" r="8" fill="#f2f4f9" />
+          <div class="cell" data-reveal>
+            <div class="specs-item__head">
+              <svg class="mark mark--link casita" viewBox="0 0 120 116.88" aria-hidden="true">
+                <g class="casita__body">
+                  <path d={body} fill="#18bcf2" />
+                  <g class="casita__eyes">
+                    <circle cx="33" cy="65.88" r="8" fill="#f2f4f9" />
+                    <circle cx="87" cy="65.88" r="8" fill="#f2f4f9" />
+                  </g>
+                  <path class="casita__mouth" d={smile} fill="#f2f4f9" />
                 </g>
-                <path class="casita__mouth" d={smile} fill="#f2f4f9" />
-              </g>
-            </svg>
-            <h4>{link.title}</h4>
+              </svg>
+              <h4>{link.title}</h4>
+            </div>
+            <p class="specs-item__body">{link.text}</p>
           </div>
-          <p class="specs-item__body">{link.text}</p>
         </div>
         <div class="col col--cloud" role="cell">
-          <div class="specs-item__head">
-            <svg class="mark mark--cloud casita" viewBox="0 0 120 116.88" aria-hidden="true">
-              <g class="casita__body">
-                <path d={body} fill="#f7931e" />
-                <g class="casita__eyes">
-                  <circle cx="33" cy="65.88" r="8" fill="#f2f4f9" />
-                  <circle cx="87" cy="65.88" r="8" fill="#f2f4f9" />
+          <div class="cell" data-reveal>
+            <div class="specs-item__head">
+              <svg class="mark mark--cloud casita" viewBox="0 0 120 116.88" aria-hidden="true">
+                <g class="casita__body">
+                  <path d={body} fill="#f7931e" />
+                  <g class="casita__eyes">
+                    <circle cx="33" cy="65.88" r="8" fill="#f2f4f9" />
+                    <circle cx="87" cy="65.88" r="8" fill="#f2f4f9" />
+                  </g>
+                  <path class="casita__mouth" d={frown} fill="none" stroke="#f2f4f9" stroke-width="6" />
                 </g>
-                <path class="casita__mouth" d={frown} fill="none" stroke="#f2f4f9" stroke-width="6" />
-              </g>
-            </svg>
-            <h4>{cloud.title}</h4>
+              </svg>
+              <h4>{cloud.title}</h4>
+            </div>
+            <p class="specs-item__body">{cloud.text}</p>
           </div>
-          <p class="specs-item__body">{cloud.text}</p>
         </div>
       </div>
     ))
@@ -93,6 +97,13 @@ const frown = "M44,96.88c0-8.84,7.16-16,16-16s16,7.16,16,16";
   }
   .col--link {
     background: #18bcf214;
+  }
+  /* Only the cell contents fade up on scroll (data-reveal). The cells
+     themselves stay put, so Link's blue strip never splits apart. */
+  .cell {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
   }
   /* Hovering a row lights up both of its cells, so the two points read
      as a pair. The highlight is a layer between each cell's background
