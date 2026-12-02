@@ -89,8 +89,8 @@ include_parasitic:
 
 When you provide a response variable, the action returns a mapping with two integer fields:
 
-- `powered`: number of externally powered root-bus sensors polled simultaneously.
-- `parasitic`: number of parasitic and coupler-branch sensors polled sequentially.
+- `powered`: number of externally powered root-bus sensors successfully polled simultaneously.
+- `parasitic`: number of parasitic and coupler-branch sensors successfully polled sequentially.
 
 ```yaml
 powered: 27
