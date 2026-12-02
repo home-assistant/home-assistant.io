@@ -75,7 +75,7 @@ The **Camera light** entity switches the light of an Eyes Outdoor camera on and 
 
 ### Gen2 camera lights
 
-Gen2 outdoor cameras provide the dimmable lights **Front light**, **Top LED** and **Bottom LED**. The Top LED and Bottom LED support a color, the Front light a white balance. Setting a brightness of 0 turns a light off.
+Gen2 outdoor cameras provide the dimmable lights **Front light**, **Top LED** and **Bottom LED**. Setting a brightness of 0 turns a light off. The color or white balance configured on the camera is kept.
 
 ## Data updates
 
