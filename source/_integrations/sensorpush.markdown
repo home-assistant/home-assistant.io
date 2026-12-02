@@ -22,8 +22,18 @@ The SensorPush integration will automatically discover devices once the [Bluetoo
 
 ## Troubleshooting
 
-### Entities become unavailable after a battery change
+{% details "Entities become unavailable after a battery change" %}
 
-Changing an HT1's battery, or its battery running low, can reset its clock. Until its clock is set again, the sensor keeps broadcasting but stops sending readings. When a sensor is still in range but none of its readings have changed for 3 hours, Home Assistant marks its entities as unavailable instead of showing the last values.
+### Symptom: An HT1's entities are unavailable while the sensor is in range
 
-To get readings again, open the SensorPush app near the sensor. The app sets the sensor's clock when it connects, and readings resume within a few seconds.
+After you change an HT1's battery, or when its battery is low, its entities become unavailable even though the sensor is nearby.
+
+#### Description
+
+A battery change or a low battery can reset an HT1's clock. Until its clock is set again, the sensor keeps broadcasting but stops sending readings. When a sensor is still in range but none of its readings have changed for 3 hours, Home Assistant marks its entities as unavailable instead of showing the last values.
+
+#### Resolution
+
+Open the SensorPush app near the sensor. The app sets the sensor's clock when it connects, and readings resume within a few seconds.
+
+{% enddetails %}
