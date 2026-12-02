@@ -4,7 +4,7 @@ ha_release: 0.115
 ha_domain: nightscout
 ---
 
-The **Nightscout** {% term integration %} allows you to view your CGM data from [Nightscout](http://www.nightscout.info/) in Home Assistant.
+The **Nightscout** {% term integration %} allows you to view your CGM data from [Nightscout](https://nightscout.github.io/) in Home Assistant.
 
 {% include integrations/config_flow.md %}
 

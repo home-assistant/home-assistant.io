@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "2021.2: Z-Wave... JS!"
-description: "Z-Wave JS is here! We now have DHCP discovery, new Blueprint selectors, Cloud TTS settings and less cluttering without badges."
+description: "Z-Wave JS is here! We now have DHCP discovery, new Blueprint selectors, Link TTS settings and less cluttering without badges."
 date: 2021-02-03 00:00:00
 date_formatted: "February 3, 2021"
 author: Franck Nijhof
@@ -46,7 +46,7 @@ Enjoy the release!
 - [No more badges in auto generated dashboards](#no-more-badges-in-auto-generated-dashboards)
 - [DHCP Discovery](#dhcp-discovery)
 - [New Blueprint selectors](#new-blueprint-selectors)
-- [Cloud Text to Speech settings](#cloud-text-to-speech-settings)
+- [Link Text to Speech settings](#link-text-to-speech-settings)
 - [Other noteworthy changes](#other-noteworthy-changes)
 - [New Integrations](#new-integrations)
 - [New Platforms](#new-platforms)
@@ -256,19 +256,19 @@ Screenshot of the text selectors.
 Screenshot of the object selector, giving a YAML input field.
 </p>
 
-## Cloud text-to-speech settings
+## Link text-to-speech settings
 
 Nabu Casa has been offering an amazing text-to-speech service for a while now,
 yet it was hard to find, and even harder to setup and use.
 
 To fix this, a new settings UI has been added where you can select the default
 language and gender to use for the text-to-speech service, so you no longer have
-to attach that to every service call. You can find it in the Home Assistant Cloud
+to attach that to every service call. You can find it in the Home Assistant Link (formerly known as Home Assistant Cloud)
 panel.
 
 <p class='img'>
-<img src='/images/blog/2021-02/tts.png' alt='Screenshot of Cloud TTS options'>
-Screenshot of Cloud TTS options.
+<img src='/images/blog/2021-02/tts.png' alt='Screenshot of Link TTS options'>
+Screenshot of Link TTS options.
 </p>
 
 We also added the ability to try the chosen settings right in your browser.

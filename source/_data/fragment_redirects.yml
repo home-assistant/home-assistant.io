@@ -281,6 +281,7 @@
 "/docs/configuration/troubleshooting/":
   disable-debug-logging-and-download-logs: /docs/configuration/troubleshooting/#disabling-debug-logging-and-downloading-the-log
   download-diagnostics: /docs/configuration/troubleshooting/#downloading-diagnostics
+  asking-ai-to-help-find-a-problem: /docs/configuration/troubleshooting/#troubleshooting-with-ai
 "/docs/energy/faq/":
   troubleshooting-missing-entities: /docs/energy/faq/#symptom-the-sensor-doesnt-appear-in-the-selection-list
 "/integrations/ollama/":
@@ -304,3 +305,37 @@
 "/voice_control/assist_create_open_ai_personality/":
   creating-a-voice-assistant-personality-with-an-llm-based-conversation-agent: /voice_control/assist_create_open_ai_personality/#creating-an-assistant-with-an-ai-personality
   prerequisites: /voice_control/assist_create_open_ai_personality/#creating-an-assistant-with-an-ai-personality
+"/installation/linux/":
+  no-access-to-the-frontend: /installation/linux/#symptom-home-assistant-doesnt-open-on-other-devices
+# Blog post headings renamed from Home Assistant Cloud to Home Assistant Link.
+"/blog/2018/09/17/thinking-big/":
+  is-home-assistant-cloud-open-source: /blog/2018/09/17/thinking-big/#is-home-assistant-link-open-source
+"/blog/2018/12/12/release-84/":
+  cloud-webhooks: /blog/2018/12/12/release-84/#webhooks
+"/blog/2019/11/22/state-of-the-union/":
+  voice-for-home-assistant-cloud: /blog/2019/11/22/state-of-the-union/#voice-for-home-assistant-link
+"/blog/2020/09/17/release-115/":
+  improved-ways-of-exposing-entities-via-home-assistant-cloud: /blog/2020/09/17/release-115/#improved-ways-of-exposing-entities-via-home-assistant-link
+"/blog/2020/12/13/release-202012/":
+  new-neural-voices-for-nabu-casa-cloud-tts: /blog/2020/12/13/release-202012/#new-neural-voices-for-home-assistant-link-tts
+"/blog/2021/02/03/release-20212/":
+  cloud-text-to-speech-settings: /blog/2021/02/03/release-20212/#link-text-to-speech-settings
+"/blog/2023/04/27/year-of-the-voice-chapter-2/":
+  voice-assistant-powered-by-home-assistant-cloud: /blog/2023/04/27/year-of-the-voice-chapter-2/#voice-assistant-powered-by-home-assistant-link
+"/blog/2024/06/12/roadmap-2024h1/":
+  home-assistant-cloud-peace-of-mind: /blog/2024/06/12/roadmap-2024h1/#home-assistant-link-peace-of-mind
+  later-priority-cloud-monitoring: /blog/2024/06/12/roadmap-2024h1/#later-priority-monitoring-with-link
+"/blog/2024/11/14/roadmap-2024h2/":
+  home-assistant-cloud: /blog/2024/11/14/roadmap-2024h2/#home-assistant-link
+"/blog/2025/01/03/release-20251/":
+  home-assistant-cloud-backups-: /blog/2025/01/03/release-20251/#home-assistant-link-backups-
+"/blog/2025/04/02/release-20254/":
+  onboarding-with-a-home-assistant-cloud-backup: /blog/2025/04/02/release-20254/#onboarding-with-a-home-assistant-link-backup
+"/blog/2025/05/07/release-20255/":
+  lots-of-new-text-to-speech-voice-variants-for-home-assistant-cloud-subscribers: /blog/2025/05/07/release-20255/#lots-of-new-text-to-speech-voice-variants-for-home-assistant-link-subscribers
+"/blog/2025/08/06/release-20258/":
+  streaming-text-to-speech-for-home-assistant-cloud: /blog/2025/08/06/release-20258/#streaming-text-to-speech-for-home-assistant-link
+"/blog/2026/08/05/release-20268/":
+  home-assistant-cloud-now-easier-to-explore: /blog/2026/08/05/release-20268/#home-assistant-link-now-easier-to-explore
+"/blog/2026/09/02/release-20269/":
+  home-assistant-cloud: /blog/2026/09/02/release-20269/#home-assistant-link
