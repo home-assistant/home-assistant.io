@@ -112,7 +112,7 @@ To create a USB installer, follow these steps:
    - Enter your password when your computer asks for it.
    - Result: The installer downloads Home Assistant OS, writes the USB stick, and checks it.
    - Result: The installer shows **Your USB stick is ready**.
-8. Continue with [Installing Home Assistant from the USB installer](#installing-home-assistant-from-the-usb-installer).
+8. Keep the installer open and continue with [Installing Home Assistant from the USB installer](#installing-home-assistant-from-the-usb-installer).
 
 #### Installing Home Assistant from the USB installer
 
@@ -132,7 +132,8 @@ To install Home Assistant from the USB installer, follow these steps:
    - Result: The mini PC shows the Home Assistant Installer, with a list of disks.
 3. On the mini PC, select the drive for Home Assistant, then select **Erase and install**.
    - Use the arrow keys and <kbd>Enter</kbd>.
-   - Disks that can't be used are not listed. For example, the USB stick itself, or a disk with less than 32&nbsp;GB.
+   - The list shows which disks can't be used, and why. For example, **Can't be used: smaller than 32 GB**.
+   - Some devices are listed under **Not shown:** instead. For example, the USB stick itself, other USB drives, SD cards, and disks without 512-byte sectors.
    - Result: The USB stick writes Home Assistant OS to the drive. Keep the USB stick connected.
    - Result: The mini PC shows **Home Assistant OS is installed**.
 4. Remove the USB stick from the mini PC, then select **Restart**.
@@ -271,6 +272,8 @@ To change the boot order, follow these steps:
 
 {% include installation/accessing_home_assistant.md device="mini PC" %}
 
+{% include installation/container.md %}
+
 ## Troubleshooting
 
 {% details "The Home Assistant Installer doesn't work on my computer" %}
@@ -281,7 +284,10 @@ The Home Assistant Installer doesn't run on your computer, or it can't install H
 
 #### Resolution
 
-Write the {% term "Home Assistant Operating System" %} image yourself.
+First, check [Troubleshooting the Home Assistant Installer](/installation/installer/#troubleshooting).
+It covers a blocked network, the request limit of GitHub, and a drive that is in use.
+
+If that doesn't help, write the {% term "Home Assistant Operating System" %} image yourself.
 Before you start, [prepare your mini PC](#preparing-your-mini-pc).
 If you only need the image, [download the image][generic-x86-64].
 
@@ -334,8 +340,10 @@ To install Home Assistant OS from Ubuntu on a USB flash drive, follow these step
         ![Restore disk image: Restoring...](/images/installation/haos_restoring.png)
 8. Once the Home Assistant Operating System is installed, shut down the system.
    - Once Ubuntu has been shut down, remove the USB flash drive (Ubuntu will inform you when this is the case).
-   - Your Home Assistant server is now set up and you can start using it.
-   - To use it, continue with [Starting up your mini PC](#starting-up-your-mini-pc).
+9. Power on the mini PC.
+   - If the mini PC starts another operating system instead of Home Assistant, move the drive with Home Assistant to the top of the boot order. For the steps, refer to [Changing the boot order of your mini PC](#changing-the-boot-order-of-your-mini-pc).
+10. In the browser of your computer, go to <a href="http://homeassistant.local" target="_blank">homeassistant.local</a>.
+    - If Home Assistant doesn't open, try the other addresses in [Accessing Home Assistant](#accessing-home-assistant).
 
 ##### Writing the image with balenaEtcher
 
@@ -364,7 +372,7 @@ To write the image to the drive with balenaEtcher, follow these steps:
 6. Extract the file you just downloaded.
 7. Select **Flash from file** and select the image you just extracted.
    - Do not use **Flash from URL**. It does not work on some systems.
-    ![Screenshot of balenaEtcher showing flash from URL selected.](/images/installation/etcher1_file.png)
+    ![Screenshot of balenaEtcher showing Flash from file selected.](/images/installation/etcher1_file.png)
 8. **Select target**.
     ![Screenshot of balenaEtcher showing the select target button highlighted.](/images/installation/etcher3.png)
 9. Select the boot medium (storage device) you want to use for your installation.
@@ -406,5 +414,3 @@ Or else, the BIOS might provide you with a tool to add boot options, there you c
 {% enddetails %}
 
 [generic-x86-64]: {{release_url}}/{{site.data.version_data.hassos['generic-x86-64']}}/haos_generic-x86-64-{{site.data.version_data.hassos['generic-x86-64']}}.img.xz
-
-{% include installation/container.md %}
