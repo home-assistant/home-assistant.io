@@ -29,7 +29,7 @@ Bluetooth scanner mode:
 
 There are four generations of devices and all generations are supported by this integration. There are some differences in how devices should be configured and in the naming of entities and devices between generations.
 
-Shelly BLU series devices (for example, Shelly BLU H&T) are not supported; please use the BTHome integration to configure such devices with Home Assistant. The exception to this is Shelly BLU TRV, which is supported by this integration via Shelly BLU Gateway Gen3 or other Shelly devices with built-in BLU TRV support.
+Shelly BLU series devices (for example, Shelly BLU H&T) are not supported; please use the BTHome integration to configure such devices with Home Assistant. The exception to this is Shelly BLU TRV, which is supported by this integration via Shelly BLU Gateway Gen3 or Shelly IR Controller Gen4.
 
 ## Shelly Enhanced Security
 
@@ -170,7 +170,7 @@ Examples:
 The integration also creates a child device for every IR device, even if there is only one. The child device is named after the IR device, or `IR Device` followed by its ID if the IR device has no name.
 
 {% note %}
-Shelly BLU TRV devices are not child devices. A BLU TRV is a separate physical device that Home Assistant reaches through a Shelly BLU Gateway Gen3 or another Shelly device with built-in BLU TRV support. The integration creates it as a sub-device connected through that Shelly device. Unlike a child device, a BLU TRV has its own model and firmware, and it does not inherit the area of the Shelly device it connects through.
+Shelly BLU TRV devices are not child devices. A BLU TRV is a separate physical device that Home Assistant reaches through a Shelly BLU Gateway Gen3 or Shelly IR Controller Gen4. The integration creates it as a sub-device connected through that Shelly device. Unlike a child device, a BLU TRV has its own model and firmware, and it does not inherit the area of the Shelly device it connects through.
 {% endnote %}
 
 ## Cover entities
@@ -466,6 +466,33 @@ The integration also creates two binary sensors:
 
 - Safety switch lock state. When locked, the device can't be controlled remotely.
 - Output state.
+
+## Shelly IR Controller Gen4
+
+The [Shelly IR Controller Gen4](https://kb.shelly.cloud/knowledge-base/shelly-ir-controller-gen4) sends infrared (IR) signals to control appliances such as TVs, air conditioners, and audio systems.
+It can also learn IR codes from your existing handheld remotes.
+
+### IR devices and IR codes
+
+In the Shelly app or the web interface of the device, you can add IR devices, such as a TV, and store IR codes for each of them.
+The integration creates a child device for every IR device, and a `button` entity for every IR code stored for that IR device.
+Pressing the button sends the IR code to your appliance.
+
+When you add, rename, or remove IR devices or IR codes on the Shelly device, Home Assistant updates the child devices and buttons automatically.
+
+### Infrared entities
+
+The integration also creates infrared entities for the Shelly IR Controller Gen4:
+
+- **Infrared emitter**: Allows other integrations to send IR commands through the Shelly device.
+- **Infrared receiver**: Allows other integrations to receive IR signals picked up by the Shelly device, for example from a handheld remote.
+
+With these entities, you can use the Shelly IR Controller Gen4 as an [infrared remote adapter](/connectivity/infrared/#infrared-remote-adapters) for integrations that control infrared devices, such as [LG Infrared](/integrations/lg_infrared/) or [Samsung Infrared](/integrations/samsung_infrared/).
+For more details, refer to the [Infrared](/integrations/infrared/) integration.
+
+The **Infrared receiver** entity is only created when RAW receive is enabled on the Shelly device.
+If RAW receive is disabled and the device runs up-to-date firmware, Home Assistant shows a repair issue for the device.
+To enable RAW receive from Home Assistant, open the repair issue and select **Enable RAW receive**.
 
 ## Shelly Thermostatic Radiator Valve (TRV)
 
