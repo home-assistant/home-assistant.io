@@ -35,7 +35,7 @@ After the import, remove the Bizkaibus entries from your {% term "`configuration
 
 ## Supported functionality
 
-Each stop you add appears as a service in Home Assistant, named after the stop ID and the stop name.
+Each stop you add creates a service device in Home Assistant, named after the stop ID and the stop name.
 
 ### Sensors
 
