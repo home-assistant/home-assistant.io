@@ -58,7 +58,7 @@ The following screenshots are from a 7th generation Intel NUC system. The BIOS m
 To prepare your mini PC, follow these steps:
 
 1. With the mini PC powered off, connect a keyboard, a screen, and an Ethernet cable to the mini PC.
-   - Connect the other end of the Ethernet cable to your router or a network switch. Use the same network as your computer, and make sure that network has internet access.
+   - Connect the other end of the Ethernet cable to your router or a network switch. Use the same network as your computer, and make sure that your network has internet access.
 2. To enter the BIOS, power on your mini PC and repeatedly press the `F2` key (on some systems this might be `Del`, `Esc`, `F1`, or `F10`).
    - Start pressing the key right after you power on the mini PC. If the mini PC starts its operating system instead, power it off and try again, or try another key.
 
@@ -183,7 +183,7 @@ To write Home Assistant to the drive of your mini PC, follow these steps:
 Follow these steps if you wrote Home Assistant to the drive of your mini PC from your computer. For example, with the Home Assistant Installer or with balenaEtcher.
 
 1. Install the drive in your mini PC.
-2. If the Ethernet cable isn't connected, connect one end to your mini PC and the other end to your router or a network switch. Use the same network as your computer, and make sure that network has internet access.
+2. If the Ethernet cable isn't connected, connect one end to your mini PC and the other end to your router or a network switch. Use the same network as your computer, and make sure that your network has internet access.
 3. Power on the mini PC.
    - If you have a screen connected to the mini PC, after a minute or so the Home Assistant welcome banner appears.
    - If the mini PC starts another operating system instead of Home Assistant, move the drive with Home Assistant to the top of the boot order. For the steps, refer to [Changing the boot order of your mini PC](#changing-the-boot-order-of-your-mini-pc).
