@@ -94,9 +94,9 @@ While we recommend using the {% term "Home Assistant Operating System" %}, you c
 
 ## Troubleshooting
 
-{% details "The Home Assistant Installer doesn't work on your computer" %}
+{% details "The Home Assistant Installer doesn't work on my computer" %}
 
-### Symptom: The Home Assistant Installer doesn't work on your computer
+### Symptom: The Home Assistant Installer doesn't work on my computer
 
 The Home Assistant Installer doesn't run on your computer, or it can't write Home Assistant to your SD card.
 
@@ -105,7 +105,7 @@ The Home Assistant Installer doesn't run on your computer, or it can't write Hom
 Write Home Assistant to your SD card with Raspberry Pi Imager instead:
 
 1. Download and install the Raspberry Pi Imager on your computer as described under [https://www.raspberrypi.com/software/](https://www.raspberrypi.com/software/).
-   - If Raspberry Pi Imager is not supported by your platform, refer to **Raspberry Pi Imager doesn't work on your computer** below.
+   - If Raspberry Pi Imager is not supported by your platform, refer to **Raspberry Pi Imager doesn't work on my computer** below.
 2. Open the Raspberry Pi Imager and select **OS**.
     ![Open Raspberry Pi Imager](/images/installation/rpi_imager_start.png)
 3. Choose the operating system type:
@@ -135,9 +135,9 @@ Home Assistant is reachable within a few minutes after connecting the Raspberry 
 
 {% enddetails %}
 
-{% details "Raspberry Pi Imager doesn't work on your computer" %}
+{% details "Raspberry Pi Imager doesn't work on my computer" %}
 
-### Symptom: Raspberry Pi Imager doesn't work on your computer
+### Symptom: Raspberry Pi Imager doesn't work on my computer
 
 Raspberry Pi Imager is not supported by your platform.
 
