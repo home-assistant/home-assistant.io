@@ -1248,6 +1248,12 @@ Cover entities restore their last known position and tilt angle after Home Assis
 
 A restored position is reported as an assumed state until the cover receives a position from the KNX bus or is moved.
 
+On some covers, like many venetian blinds, the slats are open in the middle and closed at both ends.
+For these covers, set **Open tilt position** to 50% and select both 0% and 100% as **Closed tilt positions** in the **Tilt** section of the cover.
+Home Assistant then opens, closes, and toggles the tilt at the right positions.
+These settings are used by covers that have a tilt angle group address for sending.
+See [tilt positions](/integrations/cover/#tilt-positions) for details.
+
 Cover entities can be created from the frontend in the KNX panel or via YAML.
 
 {% details "Configuration of KNX cover entities via YAML" %}
@@ -1274,6 +1280,16 @@ knx:
       angle_state_address: "3/1/6"
       travelling_time_down: 40
       travelling_time_up: 40
+    # Venetian blinds with slats that are open in the middle
+    - name: "Office blinds"
+      move_long_address: "3/2/1"
+      move_short_address: "3/2/4"
+      angle_address: "3/2/5"
+      angle_state_address: "3/2/6"
+      open_tilt_position: 50
+      closed_tilt_positions:
+        - 0
+        - 100
 ```
 
 See also the [common entity configuration options](#common-entity-configuration-options).
@@ -1332,6 +1348,16 @@ invert_angle:
   required: false
   default: false
   type: boolean
+open_tilt_position:
+  description: The tilt position where the slats are open, from 0 to 100. This is the tilt position in Home Assistant. With the default `invert_angle`, a tilt position of 100 is sent as 0% to the KNX bus. See [tilt positions](/integrations/cover/#tilt-positions).
+  required: false
+  default: 100
+  type: integer
+closed_tilt_positions:
+  description: "The tilt positions where the slats are closed: `0`, `100`, or both. If the slats are closed at both positions, closing the tilt moves them to the position nearest to the current tilt. See [tilt positions](/integrations/cover/#tilt-positions)."
+  required: false
+  default: 0
+  type: [integer, list]
 device_class:
   description: Sets the [class of the device](/integrations/cover/#device-class), changing the device state and icon that is displayed on the frontend.
   required: false
