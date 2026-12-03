@@ -23,7 +23,7 @@ This tutorial assumes that you have [installed Home Assistant](/installation/) a
    - Result: The **Add device or integration** dialog opens.
    - Under **Add a device**, you find the devices that Home Assistant discovered. If you use Zigbee, Z-Wave, or Matter, you also find buttons to add a device of that type.
    - Under **Browse**, you find all integrations by category. To find them by brand instead, select **Browse by: Category** and select **Brand**.
-   - To only show integrations that work without the internet, select **Connection: All** and select **Local**.
+   - To only show integrations that work without a cloud service, select **Connection: All** and select **Local**.
    - You can also open this dialog from a dashboard: select **Add to Home Assistant** {% icon "mdi:plus" %} > **Add device or integration**.
 4. In the search field, type `workd` and select the **Workday** integration.
 5. Select your country, and then select **Submit**.
