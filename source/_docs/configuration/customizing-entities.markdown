@@ -16,6 +16,7 @@ You can personalize these elements or modify other attributes, such as the icon.
 
 To organize your Home Assistant setup, use short names for floors, areas, devices, and entities.
 Assign devices to areas and areas to floors instead of repeating their location in every name.
+To avoid repeated names, don't include the area name in a device name, and don't include the area or device name in an entity name.
 Home Assistant can use this information when it creates new entity IDs.
 
 An _entity name_ identifies the specific function or data point, such as `Temperature` or `Power`.
@@ -206,3 +207,65 @@ If the integration for your device doesn't support child devices yet, you can as
 You can see which devices belong together in several places, for example, on the page of a parent device, which lists its child devices, and on the page of a child device, which shows the device it is part of.
 
 By default, new entity IDs include the name of the parent device. For more information, refer to [Changing the entity ID format for new entities](#changing-the-entity-id-format-for-new-entities).
+
+## Troubleshooting
+
+{% details "The device name appears twice in the name of an entity" %}
+
+### Symptom
+
+An entity is shown with the device name, or part of it, twice, such as `Tasmota Lavalamp Lavalamp`.
+
+#### Description
+
+Home Assistant shows the device name in front of the entity name.
+If the entity name also contains the device name, that part appears twice.
+
+#### Resolution
+
+1. Open the settings of the entity, as described in [Changing the attributes of an entity](#changing-the-attributes-of-an-entity).
+2. Remove the device name from the entity name, so that it only describes the function, such as `Light`.
+   - If the entity represents the main function of its device, turn on **Main entity of the device** instead. The entity is then shown with only the device name.
+3. Select **Update**.
+
+{% enddetails %}
+
+{% details "The device name is shown in front of an entity name I entered" %}
+
+### Symptom
+
+You entered a name for an entity, but Home Assistant shows the device name in front of it.
+
+#### Description
+
+By default, Home Assistant shows the device name together with the entity name, so that you can tell the entities of different devices apart.
+For more information, refer to the [recommendations on entity naming and related elements](#recommendations-on-entity-naming-and-related-elements).
+
+#### Resolution
+
+Choose the fix that fits your device:
+
+- If the entity represents the main function of a device, such as the switch of a smart plug, [rename the device](#renaming-a-device) and turn on **Main entity of the device** for the entity.
+- If the device is named after its hardware, such as `athom_sw04_01`, [rename the device](#renaming-a-device) to a name that helps you identify it.
+- If the entity measures or controls something in a different area than its device, such as a channel of a multi-channel relay in your fuse box, [assign the entity its own area](/docs/organizing/areas/#to-assign-an-entity-to-a-different-area-than-its-device). The device name is then left out.
+- If you only want a shorter name on one dashboard card, [set the name on the card](/dashboards/naming/). The entity name stays the same everywhere else.
+
+{% enddetails %}
+
+{% details "A `friendly_name` set with `customize` in YAML isn't shown" %}
+
+### Symptom
+
+You set a `friendly_name` for an entity with `customize` in your {% term "`configuration.yaml`" %} file, but dashboards show a different name.
+
+#### Description
+
+If an entity has a unique ID, Home Assistant shows the name from the entity settings instead of the `friendly_name` from `customize`.
+The `friendly_name` is only shown for entities without a unique ID, which you can't rename in the UI.
+
+#### Resolution
+
+Rename the entity in the UI, as described in [Changing the attributes of an entity](#changing-the-attributes-of-an-entity).
+Enter only the entity name, without the device name.
+
+{% enddetails %}
