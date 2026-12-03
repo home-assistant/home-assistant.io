@@ -54,10 +54,11 @@ Change the address when your Smart Hub gets a new IP address that Home Assistant
 3. Enter the new IP address or hostname of the Smart Hub in the **Host** field, and select **Submit**.
    - Result: Home Assistant saves the new address, and the iZone entities stay available.
 
-If the address belongs to a different iZone controller, the form tells you which controller it found, and you can enter another address.
-If that other controller is already set up with a different address, Home Assistant saves the new address for that controller instead, and the controller you're reconfiguring keeps its address.
+If the address belongs to a different iZone controller that's already set up with another address, Home Assistant saves the new address for that controller instead.
+The controller you're reconfiguring keeps its address.
+If the address belongs to any other controller, the form tells you which controller it found, and you can enter another address.
 
-You can also choose **Enter host** when you add the integration, and enter the address of a controller that's already set up.
+You can also choose **Enter host** when you add the integration, and enter a new address for a controller that's already set up.
 Home Assistant then offers to save the new address for that controller.
 
 If you enter a hostname, Home Assistant keeps it.
