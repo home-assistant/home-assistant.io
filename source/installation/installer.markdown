@@ -3,7 +3,7 @@ title: "Home Assistant Installer"
 description: "What is the Home Assistant Installer, how it works and what you can do with it."
 ---
 
-The Home Assistant Installer is an app for your computer that allows to install and run Home Assistant in the hardware or virtual machine that you choose.
+The Home Assistant Installer is an app for your computer that allows to install and run Home Assistant on the hardware or virtual machine that you choose.
 
 For example, the installer can write the {% term "Home Assistant Operating System" %} to the SD card of a Raspberry Pi. It downloads the latest version, checks its signature, and checks what it wrote to the drive. When it's done, the installer finds your new Home Assistant on the network and opens it for you.
 
