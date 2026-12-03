@@ -89,6 +89,8 @@ export default defineConfig({
           "open-home-foundation/logo/screen/lockup/main/monochrome/dark/svg",
         "open-home-foundation-lockup-monochrome-light.svg":
           "open-home-foundation/logo/screen/lockup/main/monochrome/light/svg",
+        "open-home-foundation-lockup-inline-monochrome-light.svg":
+          "open-home-foundation/logo/screen/lockup/inline/monochrome/light/svg",
       },
     }),
   ],

@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "2025.5: Two Million Strong and Getting Better"
-description: "Celebrating 2 million users with quality of life improvements! Enjoy smarter backups with per-location retention, Z-Wave Long Range support, an improved entity picking experience, tons of new voices for Home Assistant Cloud, and the ability to just paste YAML into your automations."
+description: "Celebrating 2 million users with quality of life improvements! Enjoy smarter backups with per-location retention, Z-Wave Long Range support, an improved entity picking experience, tons of new voices for Home Assistant Link, and the ability to just paste YAML into your automations."
 date: 2025-05-07 00:00:00
 date_formatted: "May 7, 2025"
 author: Franck Nijhof
@@ -44,7 +44,7 @@ quality of life improvements that I'm sure you will love. 🥰
 The quest for a great backup system is continuing this release, shipping
 quite the list of improvements, most notably the ability to set a retention
 policy per backup location! [Nabu Casa](https://nabucasa.com) throws in a
-whole bunch of new text-to-speech voice variants 🗣️ [included in your Home Assistant Cloud subscription](https://www.nabucasa.com/config/tts/),
+whole bunch of new text-to-speech voice variants 🗣️ [included in your Home Assistant Link subscription](https://www.nabucasa.com/config/tts/) (formerly known as Home Assistant Cloud),
 allowing your announcements to sound, for example, sad or happy!
 
 But... there is more! Z-Wave gets Long Range support 📶, you can now copy and
@@ -62,7 +62,7 @@ Enjoy the release!
   - [Backup before upgrading the Home Assistant Operating System](#backup-before-upgrading-the-home-assistant-operating-system)
   - [Set the default backup preference for upgrades](#set-the-default-backup-preference-for-upgrades)
   - [Waiting for the backup to finish on restarts](#waiting-for-the-backup-to-finish-on-restarts)
-- [Lots of new text-to-speech voice variants for Home Assistant Cloud subscribers](#lots-of-new-text-to-speech-voice-variants-for-home-assistant-cloud-subscribers)
+- [Lots of new text-to-speech voice variants for Home Assistant Link subscribers](#lots-of-new-text-to-speech-voice-variants-for-home-assistant-link-subscribers)
 - [Picking entities](#picking-entities)
 - [Z-Wave Long Range support and improved Smart Start](#z-wave-long-range-support-and-improved-smart-start)
 - [Integrations](#integrations)
@@ -148,9 +148,9 @@ Another small but important improvement is that if you initiate a restart of Hom
 This prevents the unintended situation where a backup is in progress, and you
 abort the process by restarting Home Assistant.
 
-## Lots of new text-to-speech voice variants for Home Assistant Cloud subscribers
+## Lots of new text-to-speech voice variants for Home Assistant Link subscribers
 
-If you are subscribed to [Home Assistant Cloud](https://www.nabucasa.com), you
+If you are subscribed to [Home Assistant Link](https://www.nabucasa.com), you
 not only get [backup storage included](https://www.nabucasa.com/config/backups/),
 but you also get access to the most speedy, super accurate [text-to-speech](https://www.nabucasa.com/config/tts/)
 available. If you haven’t tried it yet, now is the perfect time to sign up for the 30-day trial!
@@ -161,7 +161,7 @@ now choose between different voice styles and tones, such as "friendly",
 "angry", "sad", "whisper", etc., allowing you to customize your announcements to
 fit the mood and context of the situation.
 
-<img class="no-shadow" alt="Screenshot showing a glimpse of the new voice variants for available for Home Assistant Cloud subscribers." src="/images/blog/2025-05/new-voice-variants-for-home-assistant-cloud.png" />
+<img class="no-shadow" alt="Screenshot showing a glimpse of the new voice variants for available for Home Assistant Link subscribers." src="/images/blog/2025-05/new-voice-variants-for-home-assistant-cloud.png" />
 
 <br /><br />
 

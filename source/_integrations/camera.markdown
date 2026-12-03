@@ -12,7 +12,7 @@ The **Camera** {% term integration %} allows you to use IP cameras with Home Ass
 
 If your camera supports it, and the [`stream`](/integrations/stream) integration is set up, you will be able to stream your cameras in the frontend and on supported media players.
 
-The `Preload stream` option will start the camera feed on Home Assistant startup and continue to keep the stream alive. This will result in reduced latency when opening the stream in the frontend, as well as when using the `play_stream` action or Google Assistant integration. It does, however, utilize more resources on your machine, so it is recommended to check CPU usage if you plan to use this feature.
+The `Preload stream` option will start the camera feed on Home Assistant startup and continue to keep the stream alive. This will result in reduced latency when opening the stream in the frontend, as well as when using the `play_stream` action or Google Home integration. It does, however, utilize more resources on your machine, so it is recommended to check CPU usage if you plan to use this feature.
 
 <p class='img'>
   <img src='/images/integrations/camera/preload-stream.png' alt='Screenshot showing Preload Stream option in Home Assistant front end.'>
@@ -32,13 +32,14 @@ With two-way audio, you can talk to people near a camera or doorbell while you w
 Prerequisites:
 
 - The camera or doorbell supports two-way audio.
-- The integration of the camera supports two-way audio, such as [Matter](/integrations/matter/) or [Reolink](/integrations/reolink/). Some integrations have extra requirements, so check the documentation of your camera's integration.
+- The integration of the camera supports two-way audio, such as [Matter](/integrations/matter/), [Reolink](/integrations/reolink/), or [Ring](/integrations/ring/). Some integrations have extra requirements, so check the documentation of your camera's integration.
 - Home Assistant can stream the camera using WebRTC.
 
-  This is the case if the integration of the camera supports WebRTC, such as [Matter](/integrations/matter/), or if the [`go2rtc`](/integrations/go2rtc/) integration is set up. On {% term "Home Assistant Operating System" %} and {% term "Home Assistant Container" %}, `go2rtc` is set up by default if your configuration includes [`default_config`](/integrations/default_config/). If you see the **Start talking** button, this requirement is met.
+  This is the case if the integration of the camera supports WebRTC, such as [Matter](/integrations/matter/) or [Ring](/integrations/ring/), or if the [`go2rtc`](/integrations/go2rtc/) integration is set up. On {% term "Home Assistant Operating System" %} and {% term "Home Assistant Container" %}, `go2rtc` is set up by default if your configuration includes [`default_config`](/integrations/default_config/). If you see the **Start talking** button, this requirement is met.
 - You open Home Assistant in one of these ways:
   - In a browser or a Home Assistant app, using an HTTPS address. Browsers only allow access to the microphone over a secure connection.
   - In the Home Assistant app on iPhone or iPad, version 2026.10.3 or later. The app also supports two-way audio over HTTP.
+  - In the Home Assistant app on Android, version 2026.12.1 or later. The app also supports two-way audio over HTTP.
 
 To talk through a camera:
 
@@ -107,8 +108,9 @@ Browsers only allow access to the microphone over a secure connection. You opene
 
 #### Resolution
 
-- Open Home Assistant using an HTTPS address, for example through [Home Assistant Cloud](/cloud/).
+- Open Home Assistant using an HTTPS address, for example through [Home Assistant Link](/link/).
 - If you use an iPhone or iPad, update the Home Assistant app to version 2026.10.3 or later. This version supports two-way audio over HTTP.
+- If you use an Android device, update the Home Assistant app to version 2026.12.1 or later. This version supports two-way audio over HTTP.
 
 When the problem is solved, you can select **Start talking**.
 
