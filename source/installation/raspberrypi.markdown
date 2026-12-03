@@ -43,14 +43,14 @@ Once the installation is complete, you can [access Home Assistant](#accessing-ho
 Prerequisites:
 
 - The hardware listed under [Suggested hardware](#suggested-hardware).
-- The Home Assistant Installer on your computer. For the steps, refer to the section for your computer: [Windows](/installation/installer/#windows), [macOS](/installation/installer/#macos), or [Linux](/installation/installer/#linux).
+- The Home Assistant Installer on your computer. For the steps, refer to the section for your computer: [Windows](/installation/using-installer/#windows), [macOS](/installation/using-installer/#macos), or [Linux](/installation/using-installer/#linux).
 
 To write Home Assistant to your SD card with the Home Assistant Installer:
 
 1. Insert the SD card into your computer.
    - The installer erases everything on the SD card when it writes Home Assistant in step 8. If the card has files that you want to keep, copy them first.
 2. Start the Home Assistant Installer and select **Let's go**.
-   - For the steps, refer to the section for your computer: [Windows](/installation/installer/#windows), [macOS](/installation/installer/#macos), or [Linux](/installation/installer/#linux).
+   - For the steps, refer to the section for your computer: [Windows](/installation/using-installer/#windows), [macOS](/installation/using-installer/#macos), or [Linux](/installation/using-installer/#linux).
 3. On the **What would you like to install on?** screen, select **Raspberry Pi & other boards**.
 4. On the **Select your device** screen, select your Raspberry Pi.
 5. Under **Select your drive**, select your SD card.

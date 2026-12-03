@@ -1,7 +1,7 @@
 After you have installed Home Assistant on your {{ include.device }}, follow these steps to open it from the Home Assistant Installer:
 
 1. Open the Home Assistant Installer.
-   - If you closed it, start it again. For the steps, refer to the section for your computer: [Windows](/installation/installer/#windows), [macOS](/installation/installer/#macos), or [Linux](/installation/installer/#linux).
+   - If you closed it, start it again. For the steps, refer to the section for your computer: [Windows](/installation/using-installer/#windows), [macOS](/installation/using-installer/#macos), or [Linux](/installation/using-installer/#linux).
 2. Select **Open Home Assistant**.
    - The installer shows this button when your {{ include.device }} is ready.
    - If you started the installer again, it shows your new Home Assistant on its welcome screen instead, marked **Not set up yet**. Select it there.
