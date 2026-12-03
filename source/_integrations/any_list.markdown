@@ -124,24 +124,6 @@ An internet connection is required because all data is synchronized through AnyL
 
 ## Troubleshooting
 
-{% details "Can't sign in to AnyList" %}
-
-### Symptom: "Invalid authentication" or a request to sign in again
-
-Home Assistant shows "Invalid authentication" while setting up AnyList, or asks you to sign in again after the integration was previously working.
-
-#### Description
-
-The sign-in credentials were not accepted, or the saved authentication is no longer valid.
-
-#### Resolution
-
-1. Check that you can sign in to the [AnyList website](https://www.anylist.com/) using the same email address and password.
-2. If setup failed, enter those credentials again in Home Assistant.
-3. If the integration was already set up, follow the reauthentication prompt in Home Assistant to sign in again.
-
-{% enddetails %}
-
 {% details "Can't connect to AnyList" %}
 
 ### Symptom: "Failed to connect" or unavailable shopping lists
