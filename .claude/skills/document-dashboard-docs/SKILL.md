@@ -68,4 +68,4 @@ The comments in `source/_includes/dashboard/demo.html` and at the top of `source
 
 - Ideally, write one documentation pull request for each frontend pull request, and link them to each other. The repository instructions say where the parent link goes, and the pull request template has the checklist.
 - Target `next` for a new card, feature, or option that is not released yet. Target `current` for fixes to what is already released. The repository instructions have the rule.
-- Run `pnpm run markdown:lint` and `pnpm run textlint` before you hand the change over.
+- Run `npx pnpm run markdown:lint` and `npx pnpm run textlint` before you hand the change over.
