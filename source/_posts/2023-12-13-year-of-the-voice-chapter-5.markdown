@@ -20,7 +20,7 @@ At the start of 2023, Home Assistant had basic text-based control for some devic
 - Android phones, tablets, and smart watches
 - Old school analog phones ([with an adapter][phone-tutorial])
 
-Home Assistant users can now create multiple voice assistants by mixing and matching components of a voice "pipeline". Home Assistant Cloud subscribers automatically gain access to high-quality voice components in over 130 languages and dialects. Fully local components are available as well, such as our [Piper] text-to-speech system, allowing for 100% offline voice control.
+Home Assistant users can now create multiple voice assistants by mixing and matching components of a voice "pipeline". Home Assistant Link (formerly known as Home Assistant Cloud) subscribers automatically gain access to high-quality voice components in over 130 languages and dialects. Fully local components are available as well, such as our [Piper] text-to-speech system, allowing for 100% offline voice control.
 
 In [Chapter 4], we added wake word processing directly into Home Assistant by leveraging the [openWakeWord] project. This allowed tiny voice satellites such as the [M5 ATOM Echo Development Kit][m5-tutorial] to offload wake word detection by streaming audio to a Home Assistant server. The community has been hard at work training a variety of [custom wake words][community-wake-words] that everyone can use to make their voice experience unique.
 
@@ -112,7 +112,7 @@ On the roadmap for next year, we're planning things like local wake word detecti
 
 ## Thank you
 
-Thank you to the Home Assistant community for subscribing to [Home Assistant Cloud][nabucasa] to support Year of the Voice and development of Home Assistant, ESPHome and other projects in general.
+Thank you to the Home Assistant community for subscribing to [Home Assistant Link][nabucasa] to support Year of the Voice and development of Home Assistant, ESPHome and other projects in general.
 
 Thanks to our language leaders for extending the sentence support to all the various languages.
 

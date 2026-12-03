@@ -12,14 +12,14 @@ og_image: /images/blog/2024-06-roadmap-2024h1/banner.png
 
 <p><img src='/images/blog/2024-06-roadmap-2024h1/banner.png' class='no-shadow' alt='Banner for Roadmap 2024 Midyear Update'/></p>
 
-During our [State of the Open Home livestream](https://www.youtube.com/watch?v=oa__fLArsFk&amp;t=7649s) in April, we presented our roadmaps for Home Assistant, open protocols, and Home Assistant Cloud. If you’re not sure what a roadmap is, or why we aren’t just listing features and dates - please read our intro to [Home Assistant Roadmaps](/blog/2024/06/12/roadmap-introduction).
+During our [State of the Open Home livestream](https://www.youtube.com/watch?v=oa__fLArsFk&amp;t=7649s) in April, we presented our roadmaps for Home Assistant, open protocols, and Home Assistant Link (formerly known as Home Assistant Cloud). If you’re not sure what a roadmap is, or why we aren’t just listing features and dates - please read our intro to [Home Assistant Roadmaps](/blog/2024/06/12/roadmap-introduction).
 
 There has already been a lot of great discussion about these roadmaps in the community, and we would really like to encourage you to give your thoughts in the comments of this blog - as they will inform [how the roadmap evolves over time](/blog/2024/06/12/roadmap-introduction/#how-are-roadmaps-made).
 
 You can skip straight to the sections you’re most interested:
 
 * [Home Assistant: “A Home-Approved Smart Home”](#home-assistant-a-home-approved-smart-home)
-* [Home Assistant Cloud: “Peace of Mind”](#home-assistant-cloud-peace-of-mind)
+* [Home Assistant Link: “Peace of Mind”](#home-assistant-link-peace-of-mind)
 * [Open standards: “Certified Quality”](#open-standards-certified-quality)
 
 ~ [Madelena](https://github.com/madelena) & [JLo](https://github.com/jlpouffier)
@@ -100,13 +100,13 @@ In order to help AI make better decisions, we need a better understanding of the
 
 * * *
 
-## Home Assistant Cloud: “Peace of Mind”
+## Home Assistant Link: “Peace of Mind”
 
-[Home Assistant Cloud](https://www.nabucasa.com/), powered by our commercial partner Nabu Casa brings, to the many, the hard-to-reach features of Home Assistant usually reserved for power users with expensive hardware at home, with no compromise on privacy.
+[Home Assistant Link](https://www.nabucasa.com/), powered by our commercial partner Nabu Casa brings, to the many, the hard-to-reach features of Home Assistant usually reserved for power users with expensive hardware at home, with no compromise on privacy.
 
-Currently, Home Assistant Cloud provides the simplest and safest way to access your Home Assistant instance anywhere in the world and connect to third-party cloud-connected voice assistants, like Google’s and Alexa’s offerings. Our newest ability added to Cloud is the ability to offload the resource-intensive tasks of speech-to-text and text-to-speech. This allows our users to have power-efficient hardware at home, like the Home Assistant Green, which uses three watts and performs tasks usually reserved for hundred-watt home servers.
+Currently, Home Assistant Link provides the simplest and safest way to access your Home Assistant instance anywhere in the world and connect to third-party cloud-connected voice assistants, like Google’s and Alexa’s offerings. Our newest ability added to Link is the ability to offload the resource-intensive tasks of speech-to-text and text-to-speech. This allows our users to have power-efficient hardware at home, like the Home Assistant Green, which uses three watts and performs tasks usually reserved for hundred-watt home servers.
 
-For the next phase of Home Assistant Cloud, we want to continue to build features that adhere to our mission, as stated above. The theme for the upcoming initiatives revolve around providing peace of mind for our users:
+For the next phase of Home Assistant Link, we want to continue to build features that adhere to our mission, as stated above. The theme for the upcoming initiatives revolve around providing peace of mind for our users:
 
 #### Current priority: Hardening security
 
@@ -115,11 +115,11 @@ We want to harden our security, providing more control for remote access and Two
 #### Next priority: Encrypted cloud backup
 This would allow users to have a more resilient installation of Home Assistant, so if your instance completely breaks down, it can be restored from the cloud.
 
-#### Later priority: Cloud monitoring
+#### Later priority: Monitoring with Link
 
 If your Home Assistant instance goes down, we’ll be able to detect it and send an email notification. This will allow you to monitor your downtime, and hopefully avoid more of it in the future, keeping your whole family happy 😁.
 
-If you are currently a subscriber of Home Assistant Cloud, thank you again for your generous support of our project, and please let us know what we can do to improve our service. If you haven’t subscribed yet, you can check it out [here](https://nabucasa.com)!
+If you are currently a subscriber of Home Assistant Link, thank you again for your generous support of our project, and please let us know what we can do to improve our service. If you haven’t subscribed yet, you can check it out [here](https://nabucasa.com)!
 
 * * *
 

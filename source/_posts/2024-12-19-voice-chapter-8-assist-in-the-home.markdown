@@ -77,7 +77,7 @@ Wake Words are the unique phrases that initiate a voice assistant to listen and 
 
 <p class='img'><img src='/images/blog/2024-12-voice-chapter-8/voice-pipeline.png' alt="Timer animation video">The Assist pipeline in all its glory</a>
 
-Assist can't understand spoken words and needs something to take that audio and turn it into text - all this together is called an Assist pipeline. This speech processing is really CPU intensive, so it can't happen on the Voice Assistant Hardware, and sometimes your Home Assistant system can't even handle it. One important step we made was adding speech-to-text and text-to-speech capabilities to [Home Assistant Cloud](/cloud/), which allows low-powered Home Assistant hardware to offload speech processing to the cloud. Home Assistant Cloud doesn't store or use this data to train on - clouds don't get any more private than ours. It is also the most accurate and power-efficient way to process speech. We've put considerable effort into local speech processing, building the add-ons and a new protocol they use to speak to Home Assistant, but they are very reliant on language support from the community.
+Assist can't understand spoken words and needs something to take that audio and turn it into text - all this together is called an Assist pipeline. This speech processing is really CPU intensive, so it can't happen on the Voice Assistant Hardware, and sometimes your Home Assistant system can't even handle it. One important step we made was adding speech-to-text and text-to-speech capabilities to [Home Assistant Link](/cloud/) (formerly known as Home Assistant Cloud), which allows low-powered Home Assistant hardware to offload speech processing to the cloud. Home Assistant Link doesn't store or use this data to train on - clouds don't get any more private than ours. It is also the most accurate and power-efficient way to process speech. We've put considerable effort into local speech processing, building the add-ons and a new protocol they use to speak to Home Assistant, but they are very reliant on language support from the community.
 
 ### Language support
 
@@ -95,7 +95,7 @@ There is one area that holds back the rest of our language support more than oth
 
 We're always looking for new solutions for low-powered hardware, and are now building another tool that uses much less complex sentence recognition. This could even run on a Raspberry Pi 4, but it would only be able to identify predefined sentences, so if you go off script you may need to call in an AI to help Assist understand your needs. Our language leaders are hard at work putting together the needed translations, but if you want to learn more visit [Rhasspy Speech](https://github.com/rhasspy/rhasspy-speech).
 
-In general, even when your language is supported, you'll almost always get better results from Home Assistant Cloud. Use the free trial to see what works best for you. Also, you can use both, we know someone using an automation to switch the Assist pipeline to an all local setup when their internet is down.
+In general, even when your language is supported, you'll almost always get better results from Home Assistant Link. Use the free trial to see what works best for you. Also, you can use both, we know someone using an automation to switch the Assist pipeline to an all local setup when their internet is down.
 
 ### AI and Assist
 
