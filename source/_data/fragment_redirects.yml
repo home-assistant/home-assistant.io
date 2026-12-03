@@ -305,6 +305,12 @@
 "/voice_control/assist_create_open_ai_personality/":
   creating-a-voice-assistant-personality-with-an-llm-based-conversation-agent: /voice_control/assist_create_open_ai_personality/#creating-an-assistant-with-an-ai-personality
   prerequisites: /voice_control/assist_create_open_ai_personality/#creating-an-assistant-with-an-ai-personality
+"/installation/raspberrypi/":
+  write-the-image-to-your-sd-card: /installation/raspberrypi/#writing-home-assistant-to-your-sd-card
+  install-home-assistant-operating-system: /installation/raspberrypi/#installing-home-assistant-operating-system
+  start-up-your-raspberry-pi: /installation/raspberrypi/#starting-up-your-raspberry-pi
+  access-home-assistant: /installation/raspberrypi/#accessing-home-assistant
+  downloading-the-home-assistant-image: /installation/raspberrypi/#troubleshooting
 "/installation/odroid/":
   write-the-image-to-your-boot-medium: /installation/odroid/#writing-home-assistant-to-your-boot-medium
   install-home-assistant-operating-system: /installation/odroid/#installing-home-assistant-operating-system
