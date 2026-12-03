@@ -78,16 +78,20 @@ The **LIFX** integration provides the following entities.
 - **Uplight** and **Downlight**
   - **Description**: Control the two components of a LIFX Ceiling. The uplight shines onto the ceiling, and the downlight lights the room.
   - **Available for**: LIFX Ceiling lights
-  - **Remarks**: Disabled by default. Refer to [Ceiling and Mirror components](#ceiling-and-mirror-components).
+  - **Remarks**: Hidden by default. Refer to [Ceiling and Mirror components](#ceiling-and-mirror-components).
 
 - **Front** and **Back**
   - **Description**: Control the two components of a LIFX Mirror. The front light is a ring around the mirror glass that faces into the room. The backlight glows onto the wall behind the mirror.
   - **Available for**: LIFX Mirror lights
-  - **Remarks**: Disabled by default. Refer to [Ceiling and Mirror components](#ceiling-and-mirror-components).
+  - **Remarks**: Hidden by default. Refer to [Ceiling and Mirror components](#ceiling-and-mirror-components).
 
 #### Ceiling and Mirror components
 
-By default, the LIFX Ceiling and LIFX Mirror each show as a single light. Each also has two components that you can enable and control separately. The main light entity always controls the whole light. Enabling or disabling one component's light entity does the same to the other. Home Assistant needs to know the state of each component when it controls the other, for example to decide whether turning one off should power off the whole light. Disabling the main light entity also disables its components, and enabling a component also enables the main light entity.
+By default, the LIFX Ceiling and LIFX Mirror each show as a single light. Each also has two components with their own light entities, which are [hidden](/docs/configuration/customizing-entities/#hidden-entities) by default. A hidden component still works when an automation, script, or action selects its entity. Actions that target an area, a device, or a label skip hidden entities, so they only control the main light entity. To see a component on your dashboards and in the dialog of the main light entity, [show its entity](/docs/configuration/customizing-entities/#hiding-an-entity).
+
+The main light entity always controls the whole light. Disabling one component's light entity also disables the other, and enabling one enables the other. Home Assistant needs to know the state of each component when it controls the other, for example to decide whether turning one off should power off the whole light. Disabling the main light entity also disables its components, and enabling a component also enables the main light entity.
+
+If you added your Ceiling or Mirror before the components were hidden by default, its component entities are disabled instead. To use them, [enable](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) one component's entity. The other component is enabled with it.
 
 - Turning off one component leaves the other as is. If one component is off and the other is turned off, the main light entity will be powered off instead.
 - Home Assistant tries to turn a component back on with the color and brightness it had when it was turned off, even after a restart. This is not always possible. If the color was changed in the LIFX app in the meantime, the component turns on with the new color. If Home Assistant does not know the brightness, it uses the brightness of the other component. If that is not possible, it sets the component to 80% brightness.
