@@ -72,7 +72,7 @@ You can select them directly in the Energy dashboard configuration.
 
 ### Energy dashboard
 
-Use the imported statistics in the [Energy dashboard](/docs/energy/) to include historical consumption and production from inexogy.
+Use the imported statistics in the [Energy dashboard](/docs/energy/) to include correctly timestamped historical consumption and production from inexogy.
 
 #### Adding imported statistics to the Energy dashboard
 
