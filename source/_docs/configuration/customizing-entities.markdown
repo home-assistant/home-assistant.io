@@ -173,6 +173,9 @@ For example, a temperature sensor on a thermostat in the living room might have 
 By default, the format uses the area, parent device, device, and entity name, in that order.
 For more information about parent devices, refer to [Parent and child devices](#parent-and-child-devices).
 Parts without a value are left out.
+The entity ID format only applies to entity IDs.
+It doesn't change the names shown in the UI.
+For example, the area is part of the default entity ID format, but it's not part of the name that Home Assistant shows on dashboards.
 To get the most out of the default entity ID format, check the [recommendations on entity naming and related elements](#recommendations-on-entity-naming-and-related-elements).
 
 However, you can change the default format of entity IDs by defining which parts will be used and its order. The new format that you set will only be used when Home Assistant generates a new entity ID, so existing entities keep their current entity IDs. You can still rename the entity IDs afterwards in the entity settings.
@@ -190,6 +193,12 @@ To change the format:
 If you want to go back to the default format, select **Reset to default**.
 
 When you recreate the entity IDs for a device, Home Assistant will use the new format to generate them.
+
+{% tip %}
+If your device names already include the area, such as `Kitchen light switch` for a device in your kitchen, the area appears twice in new entity IDs, such as `switch.kitchen_kitchen_light_switch`.
+To avoid this, remove **Area** from the format before you add devices or recreate entity IDs.
+You can also remove the area from the device names first, and then recreate their entity IDs.
+{% endtip %}
 
 ## Customizing an entity in YAML
 
