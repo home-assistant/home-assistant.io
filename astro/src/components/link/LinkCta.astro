@@ -1,0 +1,166 @@
+---
+// Call to action of the Home Assistant Link page: a pill link or
+// button, filled or outlined, optionally with the arrow in a circle.
+// Ported as is from the Link concept artifact (made with the marketing
+// machine from the "Call to actions" component of the marketing design
+// system), so the page keeps the concept's sizes: 38px tall, 14px text,
+// 32px and 12px on phones.
+//
+// A `<button>` with `aria-pressed` is a toggle (the price section's
+// Monthly and Yearly).
+interface Props {
+  href?: string;
+  variant?: "default" | "secondary";
+  outline?: boolean;
+  icon?: boolean;
+  [attribute: string]: unknown;
+}
+
+const {
+  href,
+  variant = "default",
+  outline = false,
+  icon = false,
+  ...attributes
+} = Astro.props;
+const Tag = href ? "a" : "button";
+const external = typeof href === "string" && href.startsWith("http");
+---
+
+<Tag
+  class:list={[
+    "cta",
+    `cta--${variant}`,
+    outline ? "cta--outline" : "cta--fill",
+    { "cta--icon": icon },
+  ]}
+  href={href}
+  rel={external ? "noopener" : undefined}
+  type={href ? undefined : "button"}
+  {...attributes}
+>
+  <span class="cta__text"><slot /></span>
+  {
+    icon && (
+      <span class="cta__icon">
+        <svg width="10.5" height="8.75" viewBox="0 0 10.5 8.75" fill="none" aria-hidden="true">
+          <path
+            d="M6.125 8.75L10.5 4.375L6.125 0L4.85625 1.225L7.13125 3.5L1.5299e-07 3.5L2.29485e-07 5.25L7.13125 5.25L4.85625 7.525L6.125 8.75Z"
+            fill="#002E3E"
+          />
+        </svg>
+      </span>
+    )
+  }
+</Tag>
+
+<style>
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    height: 38px;
+    padding: 12px 24px;
+    border-radius: var(--r-full);
+    border: 1px solid transparent;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease,
+      transform 0.2s ease;
+    font: inherit;
+  }
+  .cta__text {
+    font-family: var(--fonts-secondary);
+    font-stretch: 99%;
+    font-weight: 600;
+    font-size: var(--cta);
+    line-height: 1;
+  }
+  .cta--icon {
+    padding-right: 8px;
+  }
+  .cta__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 40px;
+    padding: 5px;
+    background: #fff;
+  }
+  .cta__icon svg {
+    display: block;
+    width: 10.5px;
+    height: 8.75px;
+  }
+  .cta--default.cta--fill {
+    background: var(--cta-default);
+    color: var(--text-display);
+  }
+  .cta--secondary.cta--fill {
+    background: var(--cta-secondary);
+    color: #fff;
+  }
+  .cta--outline {
+    background: transparent;
+    border-color: var(--cta-secondary);
+    color: var(--text-display);
+  }
+  .cta--outline .cta__icon {
+    background: var(--cta-secondary);
+  }
+  .cta--outline .cta__icon path {
+    fill: #fff;
+  }
+  .cta--fill:hover {
+    background: var(--cta-secondary-hover);
+    color: #fff;
+  }
+  .cta--outline:hover {
+    border-color: var(--cta-secondary-hover);
+  }
+  .cta:active {
+    transform: translateY(1px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cta {
+      transition: none;
+    }
+    .cta:active {
+      transform: none;
+    }
+  }
+  .cta:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 4px var(--cta-focus-stroke);
+  }
+  button.cta[aria-pressed="true"] {
+    background: var(--cta-default);
+    color: var(--text-display);
+    border-color: var(--cta-default);
+  }
+  button.cta[aria-pressed="false"] {
+    background: transparent;
+    color: #fff;
+    border-color: #fff;
+  }
+  button.cta[aria-pressed="false"]:hover {
+    border-color: var(--cta-default);
+  }
+  @media (max-width: 767px) {
+    .cta {
+      height: 32px;
+      padding: 12px;
+      gap: 8px;
+    }
+    .cta--icon {
+      padding-right: 4px;
+    }
+  }
+</style>

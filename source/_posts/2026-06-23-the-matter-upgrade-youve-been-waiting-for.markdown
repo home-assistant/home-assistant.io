@@ -20,7 +20,7 @@ After four months of beta testing, with our community fixing bugs and contributi
 
 <!--more-->
 
-The Open Home Foundation invests in important technology to make open alternatives possible, and our work is funded in part by everyone who subscribes to [Home Assistant Cloud](/cloud/) and buys official hardware from our commercial partners. The launch of a new Matter experience in Home Assistant shows what's possible with your support. 💪
+The Open Home Foundation invests in important technology to make open alternatives possible, and our work is funded in part by everyone who subscribes to [Home Assistant Link](/cloud/) (formerly known as Home Assistant Cloud) and buys official hardware from our commercial partners. The launch of a new Matter experience in Home Assistant shows what's possible with your support. 💪
 
 <p class='img'><img src='/images/blog/2026-06-the-matter-upgrade-youve-been-waiting-for/image1.webp' alt="Ingo Fischer presenting at CSA events">
 Presenting the matter.js plans at the Connectivity Standards Alliance (CSA) Member Meeting in November 2025 (right), and returning in March 2026 as an Outstanding Contributor Award recipient (left).

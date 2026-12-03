@@ -66,7 +66,7 @@ We have released a new Android app! [Download it here.](https://play.google.com/
 
 We've made it easier in Home Assistant for integrations to use OAuth2 account linking. This is available starting Home Assistant 0.102. Somfy is the first partner to use it.
 
-It works using a small cloud service provided by Home Assistant Cloud. It is available to all users for free, no cloud account necessary.
+It works using a small cloud service provided by Home Assistant Link (formerly known as Home Assistant Cloud). It is available to all users for free, no cloud account necessary.
 
 <div class='videoWrapper'>
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/y0SECWUVR-M" frameborder="0" allowfullscreen></iframe>
@@ -100,9 +100,9 @@ For more information, check [the announcement blog](/blog/2019/11/20/privacy-foc
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/8VFZiHcjp78" frameborder="0" allowfullscreen></iframe>
 </div>
 
-### Voice for Home Assistant Cloud
+### Voice for Home Assistant Link
 
-Nabu Casa has introduced a new beta service providing speech-to-text and text-to-speech services to Home Assistant Cloud subscribers powered by Azure Cognitive Services. This will make it easy to get started with Ada or use it to send spoken notifications to speakers in your house.
+Nabu Casa has introduced a new beta service providing speech-to-text and text-to-speech services to Home Assistant Link subscribers powered by Azure Cognitive Services. This will make it easy to get started with Ada or use it to send spoken notifications to speakers in your house.
 
 ### Z-Wave
 

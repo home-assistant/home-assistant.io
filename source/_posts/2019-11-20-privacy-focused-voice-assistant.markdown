@@ -15,7 +15,7 @@ TL;DR:
 
 - Teamed up with [Almond](https://almond.stanford.edu/), available in Home Assistant 0.102.
 - Introducing [Ada](https://github.com/home-assistant/ada), voice assistant powered by Home Assistant integrations. Available as Hass.io add-on.
-- New beta speech-to-text and text-to-speech service for Home Assistant Cloud subscribers.
+- New beta speech-to-text and text-to-speech service for Home Assistant Link (formerly known as Home Assistant Cloud) subscribers.
 
 ---
 
@@ -65,7 +65,7 @@ Ada is still very much in the beginning. We'll be working on improving it. If yo
 
 Ada is also available as a [Hass.io](http://hass.io) add-on. This means that you can plug a microphone and speakers into your Raspberry Pi and turn Hass.io into a full, privacy-focused, voice assistant.
 
-To make it easier to add speech-to-text and text-to-speech integrations to your system, Nabu Casa is introducing a new beta service offering speech-to-text and text-to-speech services to Home Assistant Cloud subscribers, powered by Azure Cognitive Services.
+To make it easier to add speech-to-text and text-to-speech integrations to your system, Nabu Casa is introducing a new beta service offering speech-to-text and text-to-speech services to Home Assistant Link subscribers, powered by Azure Cognitive Services.
 
 <div class='videoWrapper'>
 <iframe width="560" height="315" src="https://www.youtube.com/embed/8VFZiHcjp78" frameborder="0" allowfullscreen></iframe>

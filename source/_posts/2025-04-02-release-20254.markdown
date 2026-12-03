@@ -59,7 +59,7 @@ Enjoy the release!
   - [Improved Voice Wizard](#improved-voice-wizard)
   - [Continued conversation with LLMs](#continued-conversation-with-llms)
   - [Starting conversations](#starting-conversations)
-- [Onboarding with a Home Assistant Cloud backup](#onboarding-with-a-home-assistant-cloud-backup)
+- [Onboarding with a Home Assistant Link backup](#onboarding-with-a-home-assistant-link-backup)
 - [Integrations](#integrations)
   - [New integrations](#new-integrations)
   - [Noteworthy improvements to existing integrations](#noteworthy-improvements-to-existing-integrations)
@@ -257,9 +257,9 @@ delayed, giving you extra time to grab that coffee before heading out. ☕
 
 [pve]: /voice-pe/
 
-## Onboarding with a Home Assistant Cloud backup
+## Onboarding with a Home Assistant Link backup
 
-If you are a user of [Home Assistant Cloud by Nabu Casa][cloud], it means
+If you are a user of [Home Assistant Link by Nabu Casa][cloud] (formerly known as Home Assistant Cloud), it means
 you can safely store a backup of your Home Assistant installation in the cloud
 as part of your subscription. A really convenient service that ensures you always
 have a secure and worry-free backup of your Home Assistant installation, no
@@ -267,14 +267,14 @@ matter what happens.
 
 Now, let’s say something did happen, maybe a hardware failure, or maybe you
 are migrating to a new [Home Assistant Green](/green/), as of this release, you can
-directly restore your backup from the Home Assistant Cloud during the
+directly restore your backup from Home Assistant Link during the
 onboarding process of your new Home Assistant installation.
 
 This means you can get up and running with your new Home Assistant installation
 in no time, with all your settings, automations, and integrations restored from
 your backup.
 
-<img class="no-shadow" alt="Screenshot showing the restore from Nabu Casa's Home Assistant Cloud during set up" src="/images/blog/2025-04/restore-from-cloud.png" />
+<img class="no-shadow" alt="Screenshot showing the restore from Nabu Casa's Home Assistant Link during set up" src="/images/blog/2025-04/restore-from-cloud.png" />
 
 [cloud]: https://www.nabucasa.com/
 

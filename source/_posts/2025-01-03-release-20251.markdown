@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "2025.1: Backing Up into 2025!"
-description: "A complete overhaul of the backup system, including Home Assistant Cloud backup storage, retention policies, and fully extendable by integrations. Lots of Month of 'What the Heck?!' improvements, new integrations, and more!"
+description: "A complete overhaul of the backup system, including Home Assistant Link backup storage, retention policies, and fully extendable by integrations. Lots of Month of 'What the Heck?!' improvements, new integrations, and more!"
 date: 2025-01-03 00:00:00
 date_formatted: "January 3, 2025"
 author: Franck Nijhof
@@ -28,7 +28,7 @@ which has been in the works for months! And I'm not just talking about some
 user interface changes—no, we are talking about a complete overhaul from front
 to back!
 
-Automated backups, encrypted Home Assistant Cloud backup storage, retention
+Automated backups, encrypted Home Assistant Link (formerly known as Home Assistant Cloud) backup storage, retention
 policies, configuration wizards, and even the ability for integrations to offer
 backup storage locations! 🤯
 
@@ -47,7 +47,7 @@ Enjoy the release!
 - [Overhaul of the backup system](#overhaul-of-the-backup-system)
   - [Automated backups 🤖](#automated-backups-)
   - [Triggering an off-schedule automated backup 👆](#triggering-an-off-schedule-automated-backup-)
-  - [Home Assistant Cloud backups 😎](#home-assistant-cloud-backups-)
+  - [Home Assistant Link backups 😎](#home-assistant-link-backups-)
   - [Backup locations are extendable by design 🧩](#backup-locations-are-extendable-by-design-)
   - [Encrypted backups by default 🔒](#encrypted-backups-by-default-)
   - [Restoring backups available to all installation methods 🤗](#restoring-backups-available-to-all-installation-methods-)
@@ -142,28 +142,28 @@ all your backup settings in a single click. However, the ability to create
 manual backups also still exists. This allows you to create a very specific
 backup with the exact contents you want to have in it.
 
-### Home Assistant Cloud backups 😎
+### Home Assistant Link backups 😎
 
-Are you a [Home Assistant Cloud by Nabu Casa] subscriber? Then you're in for a
+Are you a [Home Assistant Link by Nabu Casa] subscriber? Then you're in for a
 treat! You can now automatically store your latest, fully encrypted, backup in
-your Home Assistant Cloud account.
+your Home Assistant Link account.
 
 **This feature provides 5GB of storage at no extra cost, offering fully
 encrypted off-site protection for your data! 🎁**
 
-<img class="no-shadow" alt="Home Assistant Cloud is now a backup target location, that is included with the Home Assistant Cloud subscription at no additional costs" src="/images/blog/2025-01/backups-home-assistant-cloud.png" />
+<img class="no-shadow" alt="Home Assistant Link is now a backup target location, that is included with the Home Assistant Link subscription at no additional costs" src="/images/blog/2025-01/backups-home-assistant-cloud.png" />
 
 The backup can be downloaded from Home Assistant itself, but also from the
-[Home Assistant Cloud account page](https://account.nabucasa.com/) @ Nabu Casa
+[Home Assistant Link account page](https://account.nabucasa.com/) @ Nabu Casa
 in case you need it. This way, you can always access your latest backup, even
 in case your Home Assistant hardware completely fails.
 
-[Home Assistant Cloud by Nabu Casa]: https://www.nabucasa.com/
+[Home Assistant Link by Nabu Casa]: https://www.nabucasa.com/
 
 ### Backup locations are extendable by design 🧩
 
 So, automated backups can be stored on your local disk and in Home Assistant
-Cloud, but what if you want to store your backups somewhere else?
+Link, but what if you want to store your backups somewhere else?
 
 Choice is an important aspect of Home Assistant; we want to make everything as
 flexible as possible without vendor lock-in. Therefore, the backup system
@@ -184,7 +184,7 @@ prefer and trust.
 
 ### Encrypted backups by default 🔒
 
-With the addition of Home Assistant Cloud as an off-site backup location, and
+With the addition of Home Assistant Link as an off-site backup location, and
 the potential for integrations to offer even more (off-site) backup locations,
 security has become more important than ever. Your backups not only contain the
 access credentials to your smart home devices but also the history of your home,
@@ -215,7 +215,7 @@ No matter how you run Home Assistant, even if you use our containers in a Docker
 environment, you can now restore your Home Assistant backups.
 
 This also means you can restore backups from local storage, Home Assistant
-Cloud, or any future backup locations added through integrations.
+Link, or any future backup locations added through integrations.
 
 As a matter of fact, all backup features, including everything we release today,
 will be available regardless of the installation method you are using. We want
