@@ -251,7 +251,7 @@ Write Home Assistant to your boot medium with balenaEtcher instead:
 5. Extract the file you just downloaded.
 6. Select **Flash from file** and select the image you just extracted.
    - Do not use **Flash from URL**. It does not work on some systems.
-    ![Screenshot of balenaEtcher showing flash from URL selected.](/images/installation/etcher1_file.png)
+    ![Screenshot of balenaEtcher showing Flash from file selected.](/images/installation/etcher1_file.png)
 7. **Select target**.
     ![Screenshot of balenaEtcher showing the select target button highlighted.](/images/installation/etcher3.png)
 8. Select the boot medium (eMMC module or SD card) you want to use for your installation.
