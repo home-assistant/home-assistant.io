@@ -27,7 +27,7 @@ The installation has two parts:
    - [Method 2: Writing the drive of your mini PC](#method-2-writing-the-drive-of-your-mini-pc): You take the drive out of the mini PC and connect the drive to your computer with a USB adapter. The installer writes Home Assistant to the drive.
    - [Method 3: Installing with an ISO file](#method-3-installing-with-an-iso-file): The installer saves an ISO file. You write the file to a USB stick with another tool, burn it to a disc, or attach it to a virtual machine.
 
-If the installer doesn't work for you, refer to [The Home Assistant Installer doesn't work on your computer](#symptom-the-home-assistant-installer-doesnt-work-on-your-computer).
+If the installer doesn't work for you, refer to [The Home Assistant Installer doesn't work on my computer](#symptom-the-home-assistant-installer-doesnt-work-on-my-computer).
 
 Prerequisites:
 
@@ -272,9 +272,9 @@ To change the boot order, follow these steps:
 
 ## Troubleshooting
 
-{% details "The Home Assistant Installer doesn't work on your computer" %}
+{% details "The Home Assistant Installer doesn't work on my computer" %}
 
-### Symptom: The Home Assistant Installer doesn't work on your computer
+### Symptom: The Home Assistant Installer doesn't work on my computer
 
 The Home Assistant Installer doesn't run on your computer, or it can't install Home Assistant on your mini PC.
 

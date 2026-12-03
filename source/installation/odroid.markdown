@@ -209,9 +209,9 @@ This way, the device starts in the UMS mode on the next boot with the SD card re
 
 ## Troubleshooting
 
-{% details "The Home Assistant Installer doesn't work on your computer" %}
+{% details "The Home Assistant Installer doesn't work on my computer" %}
 
-### Symptom: The Home Assistant Installer doesn't work on your computer
+### Symptom: The Home Assistant Installer doesn't work on my computer
 
 The Home Assistant Installer doesn't run on your computer, or it can't write Home Assistant to your boot medium.
 
