@@ -10,6 +10,7 @@ There is currently support for the following device types within Home Assistant:
 
 - [Media player](/integrations/media_player/)
 - [Notifications](/integrations/notify/)
+- [Sensor](/integrations/sensor/)
 - [Switch](/integrations/switch/)
 
 To begin with enable *LG Connect Apps* feature in *Network* settings of the TV.
@@ -58,6 +59,12 @@ The **LG webOS TV** integration provides the following entities.
 - **TV media player**
   - **Description**: Controls your TV. Use it to turn the TV off, change the volume, switch the source or channel, and control playback.
   - **Remarks**: This entity takes the name of your TV.
+
+### Sensors
+
+- **Screen state** (disabled by default)
+  - **Description**: Shows what the TV screen is doing: **Active**, **Screen saver**, or **Screen off**. The TV starts its screen saver after a few minutes without playback or remote input, so you can use this sensor to find out whether anyone is watching. For example, you can turn the TV off when it has shown the screen saver for 30 minutes. You have to [enable this entity](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) before you can use it.
+  - **Remarks**: This entity is unavailable when the TV is off. If the TV reports a screen state that isn't listed here, the sensor shows as unknown.
 
 ### Switches
 
