@@ -14,15 +14,7 @@ related:
 
 The gauge card is a basic card that allows visually seeing sensor data.
 
-<p class='img'>
-<img src='/images/dashboards/gauge_card.gif' alt='Screenshot of the Gauge card'>
-Screenshot of the gauge card.
-</p>
-
-<p class='img'>
-<img src='/images/dashboards/gauge_needle_card.png' alt='Screenshot of the Gauge card in needle mode'>
-Screenshot of the gauge card in needle mode.
-</p>
+{% include dashboard/demo.html demo="gauge_top" caption="The gauge card, and the gauge card in needle mode." %}
 
 All options for this card can be configured via the user interface.
 

@@ -859,7 +859,9 @@ heights:
   calendar_top: 632
   todo_list_top: 532
   area_top: 312
+  light_top: 255
   light_names: 255
+  gauge_top: 178
   gauge_name_unit: 194
   gauge_segments: 194
 
@@ -1721,6 +1723,17 @@ demos:
       grid_options:
         columns: 6
 
+  # Light card, the cards at the top of source/_dashboards/light.markdown
+  light_top:
+    - type: light
+      entity: light.bedroom
+      grid_options:
+        columns: 6
+    - type: light
+      entity: light.office
+      grid_options:
+        columns: 6
+
   # Light card, the names example of source/_dashboards/light.markdown
   light_names:
     - type: light
@@ -1731,6 +1744,28 @@ demos:
     - type: light
       entity: light.office
       name: My Office
+      grid_options:
+        columns: 6
+
+  # Gauge card, the cards at the top of source/_dashboards/gauge.markdown: a
+  # gauge, and a gauge in needle mode with colored segments
+  gauge_top:
+    - type: gauge
+      entity: sensor.cpu_usage
+      grid_options:
+        columns: 6
+    - type: gauge
+      entity: sensor.kitchen_humidity
+      needle: true
+      min: 20
+      max: 80
+      segments:
+        - from: 0
+          color: "#43a047"
+        - from: 50
+          color: "#ffa600"
+        - from: 70
+          color: "#db4437"
       grid_options:
         columns: 6
 
