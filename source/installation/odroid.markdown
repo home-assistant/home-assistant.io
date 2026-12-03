@@ -51,7 +51,7 @@ Prerequisites:
 - A way to connect the boot medium to your computer:
   - For an eMMC module: a USB eMMC adapter.
   - For an SD card: an SD card reader, if your computer doesn't have one.
-- The Home Assistant Installer on your computer. For the steps, refer to the section for your computer: [Windows](/installation/installer/#windows), [macOS](/installation/installer/#macos), or [Linux](/installation/installer/#linux).
+- The Home Assistant Installer on your computer. For the steps, refer to the section for your computer: [Windows](/installation/using-installer/#windows), [macOS](/installation/using-installer/#macos), or [Linux](/installation/using-installer/#linux).
 
 To write Home Assistant to your boot medium with the Home Assistant Installer:
 
@@ -63,7 +63,7 @@ To write Home Assistant to your boot medium with the Home Assistant Installer:
      - The ODROID-M1 can't start from an NVMe drive. You can add one as a data disk after the installation.
    - The installer erases everything on the boot medium when it writes Home Assistant in step 6. If the boot medium has files that you want to keep, copy them first.
 2. Start the Home Assistant Installer and select **Let's go**.
-   - For the steps, refer to the section for your computer: [Windows](/installation/installer/#windows), [macOS](/installation/installer/#macos), or [Linux](/installation/installer/#linux).
+   - For the steps, refer to the section for your computer: [Windows](/installation/using-installer/#windows), [macOS](/installation/using-installer/#macos), or [Linux](/installation/using-installer/#linux).
 3. Select **Raspberry Pi & other boards** and select your ODROID.
 4. Under **Select your drive**, select your boot medium.
    - Check the size and model of the drive, so that you don't erase another drive.
