@@ -921,6 +921,8 @@ heights:
   feature_precipitation_forecast: 120
   tile_sections: 507
   view_types: 480
+  view_sections: 809
+  view_panel: 191
   # A section row is 56, with 8 between rows.
   clock_default: 56
   clock_large: 120
@@ -2126,6 +2128,93 @@ demos:
               entity: switch.kettle
               view_layout:
                 position: sidebar
+
+  # The view at the top of the view type pages in source/_dashboards:
+  # sections.markdown and panel.markdown. Not masonry or sidebar, as those
+  # views lay out their columns for the window width, not the demo's.
+  view_sections:
+    view:
+      type: sections
+      max_columns: 3
+      badges:
+        - type: entity
+          entity: sensor.outside_temperature
+        - type: entity
+          entity: sensor.living_room_humidity
+        - type: entity
+          entity: person.anne_therese
+      sections:
+        - type: grid
+          cards:
+            - type: heading
+              heading: Living room
+              icon: mdi:sofa
+              badges:
+                - type: entity
+                  entity: sensor.living_room_temperature
+            - type: tile
+              entity: light.floor_lamp
+            - type: tile
+              entity: light.spotlights
+              features:
+                - type: light-brightness
+            - type: tile
+              entity: light.bar_lamp
+            - type: tile
+              entity: cover.blinds
+            - type: tile
+              entity: media_player.speaker
+        - type: grid
+          cards:
+            - type: heading
+              heading: Kitchen
+              icon: mdi:fridge
+            - type: tile
+              entity: light.kitchen_ceiling
+            - type: tile
+              entity: light.kitchen_counter
+            - type: tile
+              entity: fan.kitchen_fan
+            - type: tile
+              entity: switch.kettle
+            - type: tile
+              entity: sensor.kitchen_temperature
+            - type: tile
+              entity: sensor.kitchen_air_humidity
+        - type: grid
+          cards:
+            - type: heading
+              heading: Climate
+              icon: mdi:thermometer
+            - type: tile
+              entity: sun.sun
+            - type: tile
+              entity: sensor.rain
+            - type: tile
+              entity: climate.downstairs
+              state_content:
+                - preset_mode
+                - current_temperature
+              features:
+                - type: target-temperature
+            - type: tile
+              entity: climate.upstairs
+              state_content:
+                - preset_mode
+                - current_temperature
+              features:
+                - type: target-temperature
+
+  view_panel:
+    view:
+      type: panel
+      cards:
+        - type: horizontal-stack
+          cards:
+            - type: thermostat
+              entity: climate.living_room
+            - type: humidifier
+              entity: humidifier.bedroom_humidifier
 
   # Tile card, the examples of source/_dashboards/tile.markdown
   tile_cover:
