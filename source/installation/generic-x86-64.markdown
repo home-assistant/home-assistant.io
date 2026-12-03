@@ -36,7 +36,7 @@ Prerequisites:
 - A drive in the mini PC for Home Assistant, with at least 32&nbsp;GB. For example, an SSD or NVMe drive.
   - The drive must support 512-byte logical sectors (512n or 512e). Most drives support this. Some NVMe SSDs and hard drives only use native 4K sectors (4Kn). Home Assistant OS can't start from these drives.
 - An Ethernet cable that connects the mini PC to your network. The network needs internet access, because Home Assistant downloads its latest version on the first start.
-- The Home Assistant Installer on your computer. For the steps, refer to the section for your computer: [Windows](/installation/installer/#windows), [macOS](/installation/installer/#macos), or [Linux](/installation/installer/#linux).
+- The Home Assistant Installer on your computer. For the steps, refer to the section for your computer: [Windows](/installation/using-installer/#windows), [macOS](/installation/using-installer/#macos), or [Linux](/installation/using-installer/#linux).
 
 ### Preparing your mini PC
 
@@ -284,7 +284,7 @@ The Home Assistant Installer doesn't run on your computer, or it can't install H
 
 #### Resolution
 
-First, check [Troubleshooting the Home Assistant Installer](/installation/installer/#troubleshooting).
+First, check [Troubleshooting the Home Assistant Installer](/installation/using-installer/#troubleshooting).
 It covers a blocked network, the request limit of GitHub, and a drive that is in use.
 
 If that doesn't help, write the {% term "Home Assistant Operating System" %} image yourself.
