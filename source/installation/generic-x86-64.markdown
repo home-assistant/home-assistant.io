@@ -166,6 +166,7 @@ To write Home Assistant to the drive of your mini PC, follow these steps:
 3. On the **What would you like to install on?** screen, select **Mini PC or other computer**.
 4. On the **How will you install?** screen, select **Write the mini PC's drive here**.
 5. On the **Which processor does your mini PC have?** screen, select **Intel/AMD (x86-64)**.
+   - The **ARM (aarch64)** option is for ARM64 computers with UEFI firmware. For example, Ampere-based servers. This guide doesn't cover them. For these computers, refer to [Generic systems](https://contributors.home-assistant.io/os/operating-system/generic/) in the developer documentation.
 6. Under **Select your drive**, select the drive of the mini PC, then select **Next**.
    - Check the size and model of the drive, so that you don't erase another drive.
    - If the drive isn't listed, select **Refresh**.
