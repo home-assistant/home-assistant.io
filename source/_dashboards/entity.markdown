@@ -42,7 +42,7 @@ name:
   required: false
   description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [naming documentation](/dashboards/naming/).
   type: [string, map, list]
-  default: Entity name.
+  default: "[Default name of the entity](/dashboards/naming/#default-name)"
 icon:
   required: false
   description: Overwrites icon.
