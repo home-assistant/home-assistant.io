@@ -534,11 +534,12 @@ entities:
       friendly_name: Movement Backyard
       device_class: motion
   - entity_id: light.bed_light
-    state: "off"
+    state: "on"
     attributes:
       friendly_name: Bed Light
       supported_color_modes:
         - onoff
+      color_mode: onoff
   - entity_id: binary_sensor.basement_floor_wet
     state: "off"
     attributes:
@@ -751,6 +752,72 @@ entities:
       friendly_name: Office fan
       supported_features: 1
 
+  # Tile card, the examples of source/_dashboards/tile.markdown, with the
+  # entities above
+  - entity_id: person.anne_therese
+    state: home
+    attributes:
+      friendly_name: Anne Therese
+  - entity_id: vacuum.ground_floor
+    state: docked
+    attributes:
+      friendly_name: Ground floor
+      supported_features: 12308
+
+  # Alert card, source/_dashboards/alert.markdown, with the entities above
+  - entity_id: alarm_control_panel.security
+    state: armed_away
+    attributes:
+      friendly_name: Security
+      code_arm_required: false
+      supported_features: 3
+  - entity_id: binary_sensor.garden_motion
+    state: "on"
+    attributes:
+      friendly_name: Garden Motion
+      device_class: motion
+  - entity_id: binary_sensor.kitchen_leak
+    state: "on"
+    attributes:
+      friendly_name: Kitchen leak
+      device_class: moisture
+  - entity_id: binary_sensor.front_door
+    state: "on"
+    attributes:
+      friendly_name: Front door
+      device_class: door
+  - entity_id: alarm_control_panel.home
+    state: triggered
+    attributes:
+      friendly_name: Home
+      code_arm_required: false
+      supported_features: 3
+
+  # Entity filter card, source/_dashboards/entity-filter.markdown, with the
+  # entities above
+  - entity_id: light.kitchen_lights
+    state: "on"
+    attributes:
+      friendly_name: Kitchen Lights
+      supported_color_modes:
+        - onoff
+      color_mode: onoff
+  - entity_id: device_tracker.demo_paulus
+    state: not_home
+    attributes:
+      friendly_name: Paulus
+      source_type: gps
+  - entity_id: device_tracker.demo_anne_therese
+    state: home
+    attributes:
+      friendly_name: Anne Therese
+      source_type: gps
+  - entity_id: device_tracker.demo_home_boy
+    state: home
+    attributes:
+      friendly_name: Home Boy
+      source_type: gps
+
 areas:
   - area_id: kitchen
     name: Kitchen
@@ -862,6 +929,21 @@ heights:
   light_names: 255
   gauge_name_unit: 194
   gauge_segments: 194
+  tile_cover: 56
+  tile_icon_color: 56
+  tile_vertical: 120
+  tile_state_content: 56
+  tile_vacuum_commands: 120
+  shortcut_url: 56
+  shortcut_assist: 56
+  shortcut_action: 56
+  shortcut_vertical: 120
+  alert_top: 120
+  alert_leak: 56
+  alert_front_door: 56
+  alert_vertical: 120
+  entity_filter_lights: 122
+  entity_filter_people: 179
 
 demos:
   # Card features, one tile card each, with the feature of the example on
@@ -1887,3 +1969,127 @@ demos:
               entity: switch.kettle
               view_layout:
                 position: sidebar
+
+  # Tile card, the examples of source/_dashboards/tile.markdown
+  tile_cover:
+    - type: tile
+      entity: cover.kitchen_window
+
+  tile_icon_color:
+    - type: tile
+      entity: light.bedroom
+      icon: mdi:lamp
+      color: yellow
+
+  tile_vertical:
+    - type: tile
+      entity: person.anne_therese
+      vertical: true
+      hide_state: true
+
+  tile_state_content:
+    - type: tile
+      entity: light.living_room
+      state_content:
+        - state
+        - brightness
+        - last-changed
+
+  tile_vacuum_commands:
+    - type: tile
+      entity: vacuum.ground_floor
+      features:
+        - type: vacuum-commands
+          commands:
+            - start_pause
+            - return_home
+
+  # Shortcut card, the examples of source/_dashboards/shortcut.markdown. Not
+  # the first, as the embed has no view to take the label and icon from.
+  shortcut_url:
+    - type: shortcut
+      label: Home Assistant docs
+      icon: mdi:book-open-variant
+      tap_action:
+        action: url
+        url_path: https://www.home-assistant.io
+
+  shortcut_assist:
+    - type: shortcut
+      tap_action:
+        action: assist
+
+  shortcut_action:
+    - type: shortcut
+      label: Good night
+      description: Turn off all lights
+      color: indigo
+      tap_action:
+        action: perform-action
+        perform_action: script.good_night
+
+  shortcut_vertical:
+    - type: shortcut
+      label: Kitchen
+      vertical: true
+      tap_action:
+        action: navigate
+        navigation_path: /lovelace/kitchen
+
+  # Alert card, source/_dashboards/alert.markdown: the cards at the top, with
+  # red, orange, amber and no color, then the examples
+  alert_top:
+    - type: alert
+      entity: binary_sensor.movement_backyard
+      alert_color: red
+    - type: alert
+      entity: alarm_control_panel.security
+      clear_color: orange
+    - type: alert
+      entity: lock.kitchen_door
+      alert_color: amber
+    - type: alert
+      entity: binary_sensor.garden_motion
+      alert_color: none
+
+  alert_leak:
+    - type: alert
+      entity: binary_sensor.kitchen_leak
+
+  alert_front_door:
+    - type: alert
+      entity: binary_sensor.front_door
+      clear_color: green
+      alert_color: deep-orange
+      pulse: true
+
+  alert_vertical:
+    - type: alert
+      entity: alarm_control_panel.home
+      name: Alarm
+      vertical: true
+
+  # Entity filter card, source/_dashboards/entity-filter.markdown: the lights
+  # that are on, at the top and in the string filter example, and the people
+  # at home in a glance card
+  entity_filter_lights:
+    - type: entity-filter
+      entities:
+        - entity: light.bed_light
+          name: Bed
+        - light.kitchen_lights
+        - light.ceiling_lights
+      state_filter:
+        - "on"
+
+  entity_filter_people:
+    - type: entity-filter
+      entities:
+        - device_tracker.demo_paulus
+        - device_tracker.demo_anne_therese
+        - device_tracker.demo_home_boy
+      state_filter:
+        - home
+      card:
+        type: glance
+        title: People at home
