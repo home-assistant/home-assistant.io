@@ -107,10 +107,14 @@ features_position:
 
 Alternatively, the card can be configured using YAML:
 
+{% include dashboard/demo.html demo="tile_cover" caption="The tile card." %}
+
 ```yaml
 type: tile
 entity: cover.kitchen_window
 ```
+
+{% include dashboard/demo.html demo="tile_icon_color" caption="The tile card with its own icon and color." %}
 
 ```yaml
 type: tile
@@ -125,12 +129,16 @@ entity: person.anne_therese
 show_entity_picture: true
 ```
 
+{% include dashboard/demo.html demo="tile_vertical" caption="A vertical tile card without the state." %}
+
 ```yaml
 type: tile
 entity: person.anne_therese
 vertical: true
 hide_state: true
 ```
+
+{% include dashboard/demo.html demo="tile_state_content" caption="The tile card showing the state, brightness, and when it last changed." %}
 
 ```yaml
 type: tile
@@ -140,6 +148,8 @@ state_content:
   - brightness
   - last-changed
 ```
+
+{% include dashboard/demo.html demo="tile_vacuum_commands" caption="The tile card with the vacuum commands feature." %}
 
 ```yaml
 type: tile
