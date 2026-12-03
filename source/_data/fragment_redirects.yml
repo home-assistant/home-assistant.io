@@ -318,7 +318,7 @@
 "/installation/generic-x86-64/":
   install-home-assistant-operating-system: /installation/generic-x86-64/#installing-home-assistant-operating-system
   configure-the-bios-on-your-x86-64-hardware: /installation/generic-x86-64/#preparing-your-mini-pc
-  write-haos-onto-your-x86-64-hardware: /installation/generic-x86-64/#installing-without-the-home-assistant-installer
+  write-haos-onto-your-x86-64-hardware: /installation/generic-x86-64/#symptom-the-home-assistant-installer-doesnt-work-on-your-computer
   method-1-installing-haos-via-ubuntu-booting-from-a-usb-flash-drive: /installation/generic-x86-64/#installing-from-ubuntu-on-a-usb-flash-drive
   required-material: /installation/generic-x86-64/#installing-from-ubuntu-on-a-usb-flash-drive
   to-install-haos-via-ubuntu-from-a-usb-flash-drive: /installation/generic-x86-64/#installing-from-ubuntu-on-a-usb-flash-drive

@@ -27,7 +27,7 @@ The installation has two parts:
    - [Method 2: Writing the drive of your mini PC](#method-2-writing-the-drive-of-your-mini-pc): You take the drive out of the mini PC and connect the drive to your computer with a USB adapter. The installer writes Home Assistant to the drive.
    - [Method 3: Installing with an ISO file](#method-3-installing-with-an-iso-file): The installer saves an ISO file. You write the file to a USB stick with another tool, burn it to a disc, or attach it to a virtual machine.
 
-If the installer doesn't work for you, refer to [Installing without the Home Assistant Installer](#installing-without-the-home-assistant-installer).
+If the installer doesn't work for you, refer to [The Home Assistant Installer doesn't work on your computer](#symptom-the-home-assistant-installer-doesnt-work-on-your-computer).
 
 Prerequisites:
 
@@ -270,18 +270,26 @@ To change the boot order, follow these steps:
 
 {% include installation/accessing_home_assistant.md device="mini PC" %}
 
-## Installing without the Home Assistant Installer
+## Troubleshooting
 
-If the Home Assistant Installer doesn't work for you, you can write the {% term "Home Assistant Operating System" %} image yourself.
+{% details "The Home Assistant Installer doesn't work on your computer" %}
+
+### Symptom: The Home Assistant Installer doesn't work on your computer
+
+The Home Assistant Installer doesn't run on your computer, or it can't install Home Assistant on your mini PC.
+
+#### Resolution
+
+Write the {% term "Home Assistant Operating System" %} image yourself.
 Before you start, [prepare your mini PC](#preparing-your-mini-pc).
 If you only need the image, [download the image][generic-x86-64].
 
-There are 2 methods:
+Use one of the following methods:
 
 - [Installing from Ubuntu on a USB flash drive](#installing-from-ubuntu-on-a-usb-flash-drive): You start the mini PC from a USB flash drive with Ubuntu and write the image from there. This also works on laptops and PCs with internal drives.
 - [Writing the image with Balena Etcher](#writing-the-image-with-balena-etcher): You write the image directly to the drive from your computer. This needs a USB adapter for the drive.
 
-### Installing from Ubuntu on a USB flash drive
+##### Installing from Ubuntu on a USB flash drive
 
 Prerequisites:
 
@@ -328,7 +336,7 @@ To install Home Assistant OS from Ubuntu on a USB flash drive, follow these step
    - Your Home Assistant server is now set up and you can start using it.
    - To use it, continue with [Starting up your mini PC](#starting-up-your-mini-pc).
 
-### Writing the image with Balena Etcher
+##### Writing the image with Balena Etcher
 
 Prerequisites:
 
@@ -367,7 +375,7 @@ To write the image to the drive with Balena Etcher, follow these steps:
     ![Screenshot of the Etcher software showing that the installation has completed.](/images/installation/etcher6.png)
 11. Continue with [Starting up your mini PC](#starting-up-your-mini-pc).
 
-## Troubleshooting
+{% enddetails %}
 
 {% details "The mini PC can't find a bootable medium" %}
 
