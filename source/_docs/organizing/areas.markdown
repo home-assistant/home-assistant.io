@@ -132,3 +132,34 @@ Follow these steps to delete an area. It will be removed from the floor it was a
 3. To confirm, select **Delete**.
    - Result: The area is deleted. Its devices are no longer assigned to any area.
 4. Adjust or delete the automations and scripts that used this area, and assign its devices to a new area.
+
+## Troubleshooting
+
+{% details "Entity … has an area but no name of its own" %}
+
+### Symptom: "Entity … has an area but no name of its own"
+
+Under {% my repairs title="**Settings** > **System** > **Repairs**" %}, Home Assistant shows **Entity … has an area but no name of its own**. The title shows the entity ID of the affected entity.
+
+#### Description
+
+An entity without a name of its own is the main entity of its device.
+It represents the device, so it's shown with the name of the device and always uses the area of the device.
+The affected entity has no name of its own, but it has an area of its own, and Home Assistant doesn't support that combination.
+This can happen, for example, when the integration that provides the entity removes the entity's name.
+
+#### Resolution
+
+Decide whether the entity should stay the main entity of its device, or have its own name and area:
+
+1. In the repair, select **entity settings**.
+2. Choose one of the following:
+   - To keep the entity as the main entity of its device, turn on **Use device area**.
+     The entity is then in the same area as its device, and is still shown with the name of the device.
+   - To keep the entity in its own area, turn off **Main entity of the device**, and enter a **Name** for the entity.
+     The entity then keeps its own area, and is shown with its own name, without the name of the device.
+     For more information, refer to [Recommendations on entity naming and related elements](/docs/configuration/customizing-entities/#recommendations-on-entity-naming-and-related-elements).
+3. Select **Update**.
+   - Result: The repair goes away.
+
+{% enddetails %}
