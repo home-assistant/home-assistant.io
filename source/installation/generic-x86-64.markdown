@@ -178,7 +178,7 @@ To write Home Assistant to the drive of your mini PC, follow these steps:
 
 #### Starting up your mini PC
 
-Follow these steps if you wrote Home Assistant to the drive of your mini PC from your computer. For example, with the Home Assistant Installer or with Balena Etcher.
+Follow these steps if you wrote Home Assistant to the drive of your mini PC from your computer. For example, with the Home Assistant Installer or with balenaEtcher.
 
 1. Install the drive in your mini PC.
 2. If the Ethernet cable isn't connected, connect one end to your mini PC and the other end to your router or a network switch. Use the same network as your computer, and make sure that network has internet access.
@@ -287,7 +287,7 @@ If you only need the image, [download the image][generic-x86-64].
 Use one of the following methods:
 
 - [Installing from Ubuntu on a USB flash drive](#installing-from-ubuntu-on-a-usb-flash-drive): You start the mini PC from a USB flash drive with Ubuntu and write the image from there. This also works on laptops and PCs with internal drives.
-- [Writing the image with Balena Etcher](#writing-the-image-with-balena-etcher): You write the image directly to the drive from your computer. This needs a USB adapter for the drive.
+- [Writing the image with balenaEtcher](#writing-the-image-with-balenaetcher): You write the image directly to the drive from your computer. This needs a USB adapter for the drive.
 
 ##### Installing from Ubuntu on a USB flash drive
 
@@ -336,7 +336,7 @@ To install Home Assistant OS from Ubuntu on a USB flash drive, follow these step
    - Your Home Assistant server is now set up and you can start using it.
    - To use it, continue with [Starting up your mini PC](#starting-up-your-mini-pc).
 
-##### Writing the image with Balena Etcher
+##### Writing the image with balenaEtcher
 
 Prerequisites:
 
@@ -344,13 +344,13 @@ Prerequisites:
 - A USB adapter for the drive of the mini PC.
 - An internet connection.
 
-To write the image to the drive with Balena Etcher, follow these steps:
+To write the image to the drive with balenaEtcher, follow these steps:
 
 1. **Notice**: This procedure will write the {% term "Home Assistant Operating System" %} onto your device.
    - This means you will lose all the data as well as the previously installed operating system.
    - Back up your data before continuing with the next step.
 2. Attach the Home Assistant boot medium (storage device) to your computer.
-3. Download and start <a href="https://www.balena.io/etcher" target="_blank">Balena Etcher</a>. You may need to run it with administrator privileges on Windows.
+3. Download and start <a href="https://www.balena.io/etcher" target="_blank">balenaEtcher</a>. You may need to run it with administrator privileges on Windows.
 4. Download the image to your computer.
    - Copy the URL for the image.
 
@@ -363,16 +363,16 @@ To write the image to the drive with Balena Etcher, follow these steps:
 6. Extract the file you just downloaded.
 7. Select **Flash from file** and select the image you just extracted.
    - Do not use **Flash from URL**. It does not work on some systems.
-    ![Screenshot of the Etcher software showing flash from URL selected.](/images/installation/etcher1_file.png)
+    ![Screenshot of balenaEtcher showing flash from URL selected.](/images/installation/etcher1_file.png)
 8. **Select target**.
-    ![Screenshot of the Etcher software showing the select target button highlighted.](/images/installation/etcher3.png)
+    ![Screenshot of balenaEtcher showing the select target button highlighted.](/images/installation/etcher3.png)
 9. Select the boot medium (storage device) you want to use for your installation.
-    ![Screenshot of the Etcher software showing the targets available.](/images/installation/etcher4.png)
+    ![Screenshot of balenaEtcher showing the targets available.](/images/installation/etcher4.png)
 10. Select **Flash!** to start writing the image.
     - If the operation fails, decompress the .xz file and try again.
-    ![Screenshot of the Etcher software showing the Flash button highlighted.](/images/installation/etcher5.png)
-    - When Balena Etcher has finished writing the image, you will see a confirmation.
-    ![Screenshot of the Etcher software showing that the installation has completed.](/images/installation/etcher6.png)
+    ![Screenshot of balenaEtcher showing the Flash button highlighted.](/images/installation/etcher5.png)
+    - When balenaEtcher has finished writing the image, you will see a confirmation.
+    ![Screenshot of balenaEtcher showing that the installation has completed.](/images/installation/etcher6.png)
 11. Continue with [Starting up your mini PC](#starting-up-your-mini-pc).
 
 {% enddetails %}

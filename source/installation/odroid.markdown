@@ -34,7 +34,7 @@ Related components:
 
 This guide shows how to install the {% term "Home Assistant Operating System" %} onto your ODROID.
 The recommended way is the [Home Assistant Installer](/installation/installer/).
-If the installer doesn't work for you, use Balena Etcher instead. For the steps, refer to [Troubleshooting](#troubleshooting).
+If the installer doesn't work for you, use balenaEtcher instead. For the steps, refer to [Troubleshooting](#troubleshooting).
 
 The installation has the following parts:
 
@@ -147,7 +147,7 @@ This configures the ODROID-N2+ and OTG to act as a memory card reader:
 
 1. When the ODROID-N2+ shows up as a drive on your computer, write Home Assistant to it with the Home Assistant Installer.
    - For the steps, refer to [Writing Home Assistant to your boot medium](#writing-home-assistant-to-your-boot-medium). Under **Select your drive**, select the ODROID-N2+.
-   - If you use [Balena Etcher](https://www.balena.io/etcher/) instead, use the latest stable version of Home Assistant OS for the [ODROID-N2+](https://github.com/home-assistant/operating-system/releases/download/{{site.data.version_data.hassos['odroid-n2']}}/haos_odroid-n2-{{site.data.version_data.hassos['odroid-n2']}}.img.xz) (haos_odroid-n2-{{site.data.version_data.hassos['odroid-n2']}}.img.xz).
+   - If you use [balenaEtcher](https://www.balena.io/etcher/) instead, use the latest stable version of Home Assistant OS for the [ODROID-N2+](https://github.com/home-assistant/operating-system/releases/download/{{site.data.version_data.hassos['odroid-n2']}}/haos_odroid-n2-{{site.data.version_data.hassos['odroid-n2']}}.img.xz) (haos_odroid-n2-{{site.data.version_data.hassos['odroid-n2']}}.img.xz).
    - In Balena, use **Flash from file**. **Flash from URL** does not work on all systems.
 2. When the installer has finished writing, disconnect the ODROID-N2+ from your computer.
    - Remove the power cable.
@@ -174,9 +174,9 @@ Prerequisites:
 ### Booting into mass-storage mode
 
 1. Download [ODROID-M1S_EMMC2UMS.img](https://dn.odroid.com/RK3566/ODROID-M1S/Installer/ODROID-M1S_EMMC2UMS.img).
-2. Use [balena Etcher](https://www.balena.io/etcher/) or another tool to flash the UMS utility onto an SD card.
+2. Use [balenaEtcher](https://www.balena.io/etcher/) or another tool to flash the UMS utility onto an SD card.
    - Use **Flash from file**. **Flash from URL** does not work on all systems.
-      (balena Etcher complains that something went wrong during flashing. You can ignore this message)
+      (balenaEtcher complains that something went wrong during flashing. You can ignore this message)
 3. Insert that SD card into your ODROID-M1S.
 4. Connect the ODROID-M1S to your computer with the USB 2.0 to micro-USB cable.
 5. Connect the power to start the ODROID-M1S.
@@ -186,7 +186,7 @@ Prerequisites:
 
 1. When the ODROID-M1S shows up as a drive on your computer, write Home Assistant to it with the Home Assistant Installer.
    - For the steps, refer to [Writing Home Assistant to your boot medium](#writing-home-assistant-to-your-boot-medium). Under **Select your drive**, select the ODROID-M1S.
-   - If you use [Balena Etcher](https://www.balena.io/etcher/) instead, use the latest stable version of Home Assistant OS for the [ODROID-M1S](https://github.com/home-assistant/operating-system/releases/download/{{site.data.version_data.hassos['odroid-m1s']}}/haos_odroid-m1s-{{site.data.version_data.hassos['odroid-m1s']}}.img.xz).
+   - If you use [balenaEtcher](https://www.balena.io/etcher/) instead, use the latest stable version of Home Assistant OS for the [ODROID-M1S](https://github.com/home-assistant/operating-system/releases/download/{{site.data.version_data.hassos['odroid-m1s']}}/haos_odroid-m1s-{{site.data.version_data.hassos['odroid-m1s']}}.img.xz).
 2. When the installer has finished writing, disconnect the power and USB cables, and remove the SD card with the EMMC2UMS image.
 3. Continue with [Starting up your ODROID](#starting-up-your-odroid).
 
@@ -217,14 +217,14 @@ The Home Assistant Installer doesn't run on your computer, or it can't write Hom
 
 #### Resolution
 
-Write Home Assistant to your boot medium with Balena Etcher instead:
+Write Home Assistant to your boot medium with balenaEtcher instead:
 
 1. **Notice**: This procedure writes the {% term "Home Assistant Operating System" %} onto your device.
    - This means you lose all the data as well as the previously installed operating system.
    - Back up your data before continuing with the next step.
 2. Attach the Home Assistant boot medium (eMMC module or SD card) to your computer.
    - For the notes on the ODROID-N2+, ODROID-M1S, and ODROID-M1, refer to step 1 of [Writing Home Assistant to your boot medium](#writing-home-assistant-to-your-boot-medium).
-3. Download and start <a href="https://www.balena.io/etcher" target="_blank">Balena Etcher</a>. You may need to run it with administrator privileges on Windows.
+3. Download and start <a href="https://www.balena.io/etcher" target="_blank">balenaEtcher</a>. You may need to run it with administrator privileges on Windows.
 4. Download the image to your computer.
    - Copy the URL for the image. Make sure to select the correct link for your version of ODROID.
     {% tabbed_block %}
@@ -251,16 +251,16 @@ Write Home Assistant to your boot medium with Balena Etcher instead:
 5. Extract the file you just downloaded.
 6. Select **Flash from file** and select the image you just extracted.
    - Do not use **Flash from URL**. It does not work on some systems.
-    ![Screenshot of the Etcher software showing flash from URL selected.](/images/installation/etcher1_file.png)
+    ![Screenshot of balenaEtcher showing flash from URL selected.](/images/installation/etcher1_file.png)
 7. **Select target**.
-    ![Screenshot of the Etcher software showing the select target button highlighted.](/images/installation/etcher3.png)
+    ![Screenshot of balenaEtcher showing the select target button highlighted.](/images/installation/etcher3.png)
 8. Select the boot medium (eMMC module or SD card) you want to use for your installation.
-    ![Screenshot of the Etcher software showing the targets available.](/images/installation/etcher4.png)
+    ![Screenshot of balenaEtcher showing the targets available.](/images/installation/etcher4.png)
 9. Select **Flash!** to start writing the image.
     - If the operation fails, decompress the .xz file and try again.
-    ![Screenshot of the Etcher software showing the Flash button highlighted.](/images/installation/etcher5.png)
-    - When Balena Etcher has finished writing the image, you see a confirmation.
-    ![Screenshot of the Etcher software showing that the installation has completed.](/images/installation/etcher6.png)
+    ![Screenshot of balenaEtcher showing the Flash button highlighted.](/images/installation/etcher5.png)
+    - When balenaEtcher has finished writing the image, you see a confirmation.
+    ![Screenshot of balenaEtcher showing that the installation has completed.](/images/installation/etcher6.png)
 
 Then continue with [Starting up your ODROID](#starting-up-your-odroid).
 
