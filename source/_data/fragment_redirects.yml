@@ -305,6 +305,26 @@
 "/voice_control/assist_create_open_ai_personality/":
   creating-a-voice-assistant-personality-with-an-llm-based-conversation-agent: /voice_control/assist_create_open_ai_personality/#creating-an-assistant-with-an-ai-personality
   prerequisites: /voice_control/assist_create_open_ai_personality/#creating-an-assistant-with-an-ai-personality
+"/installation/installer/":
+  what-the-home-assistant-installer-can-set-up: /installation/installer/#supported-hardware-and-virtual-machines
+  windows: /installation/using-installer/#windows
+  adding-the-home-assistant-installer-to-your-windows-computer: /installation/using-installer/#adding-the-home-assistant-installer-to-your-windows-computer
+  starting-the-home-assistant-installer-on-windows: /installation/using-installer/#starting-the-home-assistant-installer-on-windows
+  updating-the-home-assistant-installer-on-windows: /installation/using-installer/#updating-the-home-assistant-installer-on-windows
+  removing-the-home-assistant-installer-from-your-windows-computer: /installation/using-installer/#removing-the-home-assistant-installer-from-your-windows-computer
+  macos: /installation/using-installer/#macos
+  linux: /installation/using-installer/#linux
+  downloading-the-home-assistant-installer-on-linux: /installation/using-installer/#downloading-the-home-assistant-installer-on-linux
+  starting-the-home-assistant-installer-on-linux: /installation/using-installer/#starting-the-home-assistant-installer-on-linux
+  updating-the-home-assistant-installer-on-linux: /installation/using-installer/#updating-the-home-assistant-installer-on-linux
+  removing-the-home-assistant-installer-from-your-linux-computer: /installation/using-installer/#removing-the-home-assistant-installer-from-your-linux-computer
+  troubleshooting: /installation/using-installer/#troubleshooting
+"/installation/raspberrypi/":
+  write-the-image-to-your-sd-card: /installation/raspberrypi/#writing-home-assistant-to-your-sd-card
+  install-home-assistant-operating-system: /installation/raspberrypi/#installing-home-assistant-operating-system
+  start-up-your-raspberry-pi: /installation/raspberrypi/#starting-up-your-raspberry-pi
+  access-home-assistant: /installation/raspberrypi/#accessing-home-assistant
+  downloading-the-home-assistant-image: /installation/raspberrypi/#troubleshooting
 "/installation/odroid/":
   write-the-image-to-your-boot-medium: /installation/odroid/#writing-home-assistant-to-your-boot-medium
   install-home-assistant-operating-system: /installation/odroid/#installing-home-assistant-operating-system
