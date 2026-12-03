@@ -187,6 +187,8 @@ Follow these steps if you wrote Home Assistant to the drive of your mini PC from
    - If the mini PC starts another operating system instead of Home Assistant, move the drive with Home Assistant to the top of the boot order. For the steps, refer to [Changing the boot order of your mini PC](#changing-the-boot-order-of-your-mini-pc).
 4. If you used the Home Assistant Installer, select **Next** in it.
    - Result: The installer looks for your mini PC on the network. Keep the mini PC powered.
+5. If you wrote the drive without the Home Assistant Installer, in the browser of your computer, go to <a href="http://homeassistant.local" target="_blank">homeassistant.local</a>.
+   - If Home Assistant doesn't open, try the other addresses in [Accessing Home Assistant](#accessing-home-assistant).
 
 ### Method 3: Installing with an ISO file
 
@@ -266,28 +268,7 @@ To change the boot order, follow these steps:
 
 ## Accessing Home Assistant
 
-To access your new Home Assistant:
-
-1. Open the Home Assistant Installer.
-   - If you closed it, start it again. For the steps, refer to the section for your computer: [Windows](/installation/installer/#windows), [macOS](/installation/installer/#macos), or [Linux](/installation/installer/#linux).
-2. Select **Open Home Assistant**.
-   - The installer shows this button when your mini PC is ready.
-   - If you started the installer again, it shows your new Home Assistant on its welcome screen instead, marked **Not set up yet**. Select it there.
-   - If the installer shows **Your device didn't show up**, follow the tips that it shows. For example, make sure that your computer is on the same network as your mini PC, not on a guest network or a VPN.
-   - Result: Home Assistant opens in your browser.
-
-You can also enter <a href="http://homeassistant.local" target="_blank">homeassistant.local</a> in the browser of your computer.
-
-{% note %}
-If you are running an older Windows version or have a stricter network configuration, you might need to access Home Assistant at <a href="http://homeassistant" target="_blank">homeassistant</a> or `http://X.X.X.X` (replace X.X.X.X with your mini PC’s IP address).
-
-If Home Assistant does not open without a port number, try <a href="http://homeassistant.local:8123" target="_blank">homeassistant.local:8123</a>, <a href="http://homeassistant:8123" target="_blank">homeassistant:8123</a>, or `http://X.X.X.X:8123`.
-If port `80` is already in use, for example, if you use a reverse proxy, Home Assistant uses port `8123`.
-{% endnote %}
-
-With the Home Assistant Operating System installed and accessible, you can continue with onboarding.
-
-{% include getting-started/next_step.html step="Onboarding" link="/getting-started/onboarding/" %}
+{% include installation/accessing_home_assistant.md device="mini PC" %}
 
 ## Installing without the Home Assistant Installer
 
