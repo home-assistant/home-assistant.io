@@ -63,7 +63,7 @@ The **LG webOS TV** integration provides the following entities.
 ### Sensors
 
 - **Screen state** (disabled by default)
-  - **Description**: Shows what the TV screen is doing: **Active**, **Screen saver**, or **Screen off**. The TV starts its screen saver after a few minutes without playback or remote input, so you can use this sensor to find out whether anyone is watching. For example, you can turn the TV off when it has shown the screen saver for 30 minutes. You have to [enable this entity](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) before you can use it.
+  - **Description**: Shows what the TV screen is doing: **Active**, **Screen saver**, or **Screen off**. The TV starts its screen saver after a few minutes without playback or remote input, so you can use this sensor to detect when the TV is inactive. For example, you can turn the TV off when it has shown the screen saver for 30 minutes. You have to [enable this entity](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) before you can use it.
   - **Remarks**: This entity is unavailable when the TV is off. If the TV reports a screen state that isn't listed here, the sensor shows as unknown.
 
 ### Switches
