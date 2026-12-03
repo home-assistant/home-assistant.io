@@ -158,7 +158,7 @@ capability to use WebRTC for peer-to-peer connections whenever possible. If you 
 
 Sometimes, a direct connection between the client (like your browser
 or mobile app) and the camera is not possible; in those situations, the camera
-stream needs to be relayed by an external server. [Home Assistant Cloud] now
+stream needs to be relayed by an external server. [Home Assistant Link] (formerly known as Home Assistant Cloud) now
 provides this relay server ([TURN server]), and it's **included as one of the many benefits**
 available to all subscribers!
 
@@ -169,7 +169,7 @@ you can always see your camera feeds.
 
 So, after reading all of this, what changed? Well, camera feeds will do everything they did before, but will be faster, more responsive, and less delayed! 🎉
 
-[Home Assistant Cloud]: /cloud/
+[Home Assistant Link]: /cloud/
 [STUN servers]: https://en.wikipedia.org/wiki/STUN
 [TURN server]: https://en.wikipedia.org/wiki/Traversal_Using_Relays_around_NAT
 [The Open Home Foundation]: https://www.openhomefoundation.org/

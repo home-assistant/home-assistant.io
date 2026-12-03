@@ -17,7 +17,7 @@ The **Model Context Protocol** (<abbr title="Model Context Protocol">MCP</abbr>)
 With this integration, Home Assistant is the MCP _server_. It offers its {% term "AI tools" %} to the AI app. The AI tools are grouped into sets. Unless you change the settings, the AI app can use all sets of AI tools. Home Assistant has two built-in sets of AI tools:
 
 - **Device control**: Reads and controls the {% term entities %} you expose to voice assistants, on the {% my voice_assistants title="exposed entities page" %}.
-- **Home Assistant**: Looks into and manages Home Assistant itself. It can read all entities, logs, and history, list and reload integrations, and perform any action. Only administrators can use it.
+- **Home Assistant**: Looks into and manages Home Assistant itself. It can read all entities, logs, and history, and your automations, scripts, and scenes. It can perform any action. It can also add and change integrations, organize your areas, floors, labels, devices, and entities, change your energy settings, and fix repair issues. For the full list, refer to [List of Home Assistant AI tools](/integrations/llm/#list-of-home-assistant-ai-tools). Only administrators can use it.
 
 Integrations can add more sets of AI tools. For example, [KNX](/integrations/knx/) adds a **KNX** set.
 
@@ -41,7 +41,7 @@ If you want your Home Assistant {% term "conversation agent" %} to use AI tools 
      - The **Main URL** exposes the sets of {% term "AI tools" %} that you choose in the [configuration options](#configuration-options).
      - Under **Individual URLs**, each set of AI tools has its own URL.
 - An {% term "AI app" %} that supports MCP servers.
-- If the AI app runs in the cloud, for example when you use it through a website, your Home Assistant instance must be accessible from the internet. Use [Home Assistant Cloud](/integrations/cloud/) or another method of [remote access](/docs/configuration/remote/).
+- If the AI app runs in the cloud, for example when you use it through a website, your Home Assistant instance must be accessible from the internet. Use [Home Assistant Link](/integrations/cloud/) or another method of [remote access](/docs/configuration/remote/).
 
 For detailed configuration instructions, refer to the [Client configuration](#client-configuration) section.
 
@@ -235,7 +235,7 @@ This can occur for two reasons:
 1. Go to {% my network title="**Settings** > **System** > **Network**" %} and make sure that the **External URL** (or **Internal URL**) matches the exact hostname and scheme used by the AI app to reach Home Assistant.
 2. If using a reverse proxy or tunnel (such as Cloudflare Tunnel), make sure Home Assistant is configured to trust forwarded headers from the proxy. See [Reverse proxies in the HTTP integration documentation](/integrations/http/#reverse-proxies) for details on configuring **Trust X-Forwarded-For** and **Trusted proxies**.
 3. If the AI app supports manual OAuth configuration (such as ChatGPT's user-defined OAuth client), enter the authorization and token endpoints manually rather than relying on automatic discovery.
-4. Using [Home Assistant Cloud](/integrations/cloud/) (`https://<your-id>.ui.nabu.casa`) avoids reverse-proxy and tunnel configuration pitfalls because it automatically handles canonical hostnames and SSL termination.
+4. Using [Home Assistant Link](/integrations/cloud/) (`https://<your-id>.ui.nabu.casa`) avoids reverse-proxy and tunnel configuration pitfalls because it automatically handles canonical hostnames and SSL termination.
 
 ## Removing the integration
 

@@ -43,7 +43,7 @@ It's important to note that the actuators and control unit involve mains electri
 
 To use these devices with Home Assistant, you need a [Zigbee adapter](/connect/zbt-2) (a USB dongle that allows everything to communicate), and to enable Home Assistant's built-in [Zigbee Home Automation (ZHA)](/integrations/zha/) integration, which takes care of the rest. ZHA is supported by the Open Home Foundation, with full-time developers dedicated to working on it and helping certify new Works with Home Assistant Zigbee devices.
 
-If you'd like to support this work, a <a href="https://www.nabucasa.com/" target="_blank" rel="noopener">Home Assistant Cloud subscription</a> helps fund ZHA and the wider Open Home Foundation mission -- all while giving you secure, remote access to your smart home.
+If you'd like to support this work, a <a href="https://www.nabucasa.com/" target="_blank" rel="noopener">Home Assistant Link subscription</a> (formerly known as Home Assistant Cloud) helps fund ZHA and the wider Open Home Foundation mission -- all while giving you secure, remote access to your smart home.
 
 We hope ubisys's inclusion in the program means more Home Assistant users can upgrade their smart homes without starting from scratch -- and with our <a href="https://works-with.home-assistant.io/certified-products/" target="_blank" rel="noopener">certified device list</a> growing all the time, there's never been more ways to build the way you want. We look forward to seeing what you get up to! 👀
 

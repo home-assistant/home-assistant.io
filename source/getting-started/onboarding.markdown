@@ -43,7 +43,7 @@ To create an account for your new installation:
 
 To restore a backup of a previous installation:
 
-1. On the welcome screen, under **Or restore**, select **Upload backup** or **Home Assistant Cloud**.
+1. On the welcome screen, under **Or restore**, select **Upload backup** or **Home Assistant Link**.
 2. Refer to [Restoring a backup during onboarding](/common-tasks/general/backups/#restoring-a-backup-during-onboarding) for the steps.
    - If you have a Home Assistant Yellow, follow the [Yellow documentation on restoring or migrating from a backup](https://support.nabucasa.com/hc/articles/25454643790237).
    - If you have a Home Assistant Green, follow the [Green documentation on restoring or migrating from a backup](https://support.nabucasa.com/hc/articles/25160431579165).

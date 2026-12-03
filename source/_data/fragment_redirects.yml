@@ -8,12 +8,12 @@
   preparing-for-a-backup: /common-tasks/general/backups/#preparing-for-a-backup
   setting-up-an-automatic-backup-process: /common-tasks/general/backups/#setting-up-an-automatic-backup-process
   defining-backup-locations: /common-tasks/general/backups/#defining-backup-locations
-  about-the-backup-storage-on-home-assistant-cloud: /common-tasks/general/backups/#about-the-backup-storage-on-home-assistant-cloud
+  about-the-backup-storage-on-home-assistant-cloud: /common-tasks/general/backups/#about-the-backup-storage-on-home-assistant-link
   to-define-the-backup-location-for-automatic-backups: /common-tasks/general/backups/#to-define-the-backup-location-for-automatic-backups
   creating-a-backup-automation-using-the-backup-action: /common-tasks/general/backups/#creating-a-backup-automation-using-the-backup-action
   creating-a-manual-backup: /common-tasks/general/backups/#creating-a-manual-backup
   downloading-your-local-backups: /common-tasks/general/backups/#downloading-your-local-backups
-  downloading-a-backup-from-home-assistant-cloud: /common-tasks/general/backups/#downloading-a-backup-from-home-assistant-cloud
+  downloading-a-backup-from-home-assistant-cloud: /common-tasks/general/backups/#downloading-a-backup-from-home-assistant-link
   app-update-backups: /common-tasks/general/backups/#app-update-backups
   changing-app-update-backup-settings: /common-tasks/general/backups/#changing-app-update-backup-settings
   deleting-obsolete-backups: /common-tasks/general/backups/#deleting-obsolete-backups
@@ -29,6 +29,29 @@
   enabling-entities: /docs/configuration/customizing-entities/#disabling-or-enabling-an-entity
   to-enable-or-disable-a-single-entity: /docs/configuration/customizing-entities/#disabling-or-enabling-an-entity
   to-enable-or-disable-multiple-entities: /docs/configuration/customizing-entities/#disabling-or-enabling-an-entity
+"/common-tasks/general/backups/":
+  about-the-backup-storage-on-home-assistant-cloud: /common-tasks/general/backups/#about-the-backup-storage-on-home-assistant-link
+  downloading-a-backup-from-home-assistant-cloud: /common-tasks/general/backups/#downloading-a-backup-from-home-assistant-link
+  to-download-a-home-assistant-cloud-backup-from-the-backups-page: /common-tasks/general/backups/#to-download-a-home-assistant-link-backup-from-the-backups-page
+  to-download-a-backup-from-your-home-assistant-cloud-account: /common-tasks/general/backups/#to-download-a-backup-from-your-home-assistant-link-account
+  to-delete-a-backup-from-your-home-assistant-cloud-account: /common-tasks/general/backups/#to-delete-a-backup-from-your-home-assistant-link-account
+"/integrations/google_assistant/":
+  automatic-setup-via-home-assistant-cloud: /integrations/google_assistant/#automatic-setup-via-home-assistant-link
+  manual-setup-if-you-dont-have-home-assistant-cloud: /integrations/google_assistant/#manual-setup-if-you-dont-have-home-assistant-link
+"/integrations/alexa/":
+  automatic-setup-via-home-assistant-cloud: /integrations/alexa/#automatic-setup-via-home-assistant-link
+"/integrations/telegram_bot/":
+  home-assistant-cloud: /integrations/telegram_bot/#home-assistant-link
+"/integrations/config/":
+  home-assistant-cloud: /integrations/config/#home-assistant-link
+"/integrations/cloud/":
+  home-assistant-cloud-automation-examples: /integrations/cloud/#home-assistant-link-automation-examples
+"/triggers/webhook/":
+  using-a-webhook-with-home-assistant-cloud: /triggers/webhook/#using-a-webhook-with-home-assistant-link
+"/docs/configuration/remote/":
+  home-assistant-cloud: /docs/configuration/remote/#home-assistant-link
+"/more-info/no-url-available/":
+  using-nabu-casa-home-assistant-cloud: /more-info/no-url-available/#using-nabu-casa-home-assistant-link
 "/common-tasks/general/logs/":
   viewing-the-logs-of-other-parts-of-the-system: /common-tasks/os/logs/#viewing-the-logs-of-other-parts-of-the-system
   viewing-the-logs-of-an-earlier-startup: /common-tasks/os/logs/#viewing-the-logs-of-an-earlier-startup
@@ -286,5 +309,69 @@
 "/voice_control/assist_create_open_ai_personality/":
   creating-a-voice-assistant-personality-with-an-llm-based-conversation-agent: /voice_control/assist_create_open_ai_personality/#creating-an-assistant-with-an-ai-personality
   prerequisites: /voice_control/assist_create_open_ai_personality/#creating-an-assistant-with-an-ai-personality
+"/installation/installer/":
+  what-the-home-assistant-installer-can-set-up: /installation/installer/#supported-hardware-and-virtual-machines
+  windows: /installation/using-installer/#windows
+  adding-the-home-assistant-installer-to-your-windows-computer: /installation/using-installer/#adding-the-home-assistant-installer-to-your-windows-computer
+  starting-the-home-assistant-installer-on-windows: /installation/using-installer/#starting-the-home-assistant-installer-on-windows
+  updating-the-home-assistant-installer-on-windows: /installation/using-installer/#updating-the-home-assistant-installer-on-windows
+  removing-the-home-assistant-installer-from-your-windows-computer: /installation/using-installer/#removing-the-home-assistant-installer-from-your-windows-computer
+  macos: /installation/using-installer/#macos
+  linux: /installation/using-installer/#linux
+  downloading-the-home-assistant-installer-on-linux: /installation/using-installer/#downloading-the-home-assistant-installer-on-linux
+  starting-the-home-assistant-installer-on-linux: /installation/using-installer/#starting-the-home-assistant-installer-on-linux
+  updating-the-home-assistant-installer-on-linux: /installation/using-installer/#updating-the-home-assistant-installer-on-linux
+  removing-the-home-assistant-installer-from-your-linux-computer: /installation/using-installer/#removing-the-home-assistant-installer-from-your-linux-computer
+  troubleshooting: /installation/troubleshooting/
+"/installation/raspberrypi/":
+  write-the-image-to-your-sd-card: /installation/raspberrypi/#writing-home-assistant-to-your-sd-card
+  install-home-assistant-operating-system: /installation/raspberrypi/#installing-home-assistant-operating-system
+  start-up-your-raspberry-pi: /installation/raspberrypi/#starting-up-your-raspberry-pi
+  access-home-assistant: /installation/raspberrypi/#accessing-home-assistant
+  downloading-the-home-assistant-image: /installation/raspberrypi/#troubleshooting
+"/installation/odroid/":
+  write-the-image-to-your-boot-medium: /installation/odroid/#writing-home-assistant-to-your-boot-medium
+  install-home-assistant-operating-system: /installation/odroid/#installing-home-assistant-operating-system
+  start-up-your-odroid: /installation/odroid/#starting-up-your-odroid
+  boot-into-mass-storage-mode: /installation/odroid/#booting-into-mass-storage-mode
+  what-you-will-need: /installation/odroid/#flashing-an-odroid-n2
+  what-you-will-need-1: /installation/odroid/#flashing-an-odroid-m1s
+  flashing-home-assistant: /installation/odroid/#writing-home-assistant-to-the-emmc
+  flashing-home-assistant-m1s: /installation/odroid/#writing-home-assistant-to-the-emmc-of-the-odroid-m1s
+  hk-recovery: /installation/odroid/#restoring-the-hardkernel-bootloader
 "/installation/linux/":
   no-access-to-the-frontend: /installation/linux/#symptom-home-assistant-doesnt-open-on-other-devices
+# Blog post headings renamed from Home Assistant Cloud to Home Assistant Link.
+"/blog/2018/09/17/thinking-big/":
+  is-home-assistant-cloud-open-source: /blog/2018/09/17/thinking-big/#is-home-assistant-link-open-source
+"/blog/2018/12/12/release-84/":
+  cloud-webhooks: /blog/2018/12/12/release-84/#webhooks
+"/blog/2019/11/22/state-of-the-union/":
+  voice-for-home-assistant-cloud: /blog/2019/11/22/state-of-the-union/#voice-for-home-assistant-link
+"/blog/2020/09/17/release-115/":
+  improved-ways-of-exposing-entities-via-home-assistant-cloud: /blog/2020/09/17/release-115/#improved-ways-of-exposing-entities-via-home-assistant-link
+"/blog/2020/12/13/release-202012/":
+  new-neural-voices-for-nabu-casa-cloud-tts: /blog/2020/12/13/release-202012/#new-neural-voices-for-home-assistant-link-tts
+"/blog/2021/02/03/release-20212/":
+  cloud-text-to-speech-settings: /blog/2021/02/03/release-20212/#link-text-to-speech-settings
+"/blog/2023/04/27/year-of-the-voice-chapter-2/":
+  voice-assistant-powered-by-home-assistant-cloud: /blog/2023/04/27/year-of-the-voice-chapter-2/#voice-assistant-powered-by-home-assistant-link
+"/blog/2024/06/12/roadmap-2024h1/":
+  home-assistant-cloud-peace-of-mind: /blog/2024/06/12/roadmap-2024h1/#home-assistant-link-peace-of-mind
+  later-priority-cloud-monitoring: /blog/2024/06/12/roadmap-2024h1/#later-priority-monitoring-with-link
+"/blog/2024/11/14/roadmap-2024h2/":
+  home-assistant-cloud: /blog/2024/11/14/roadmap-2024h2/#home-assistant-link
+"/blog/2025/01/03/release-20251/":
+  home-assistant-cloud-backups-: /blog/2025/01/03/release-20251/#home-assistant-link-backups-
+"/blog/2025/04/02/release-20254/":
+  onboarding-with-a-home-assistant-cloud-backup: /blog/2025/04/02/release-20254/#onboarding-with-a-home-assistant-link-backup
+"/blog/2025/05/07/release-20255/":
+  lots-of-new-text-to-speech-voice-variants-for-home-assistant-cloud-subscribers: /blog/2025/05/07/release-20255/#lots-of-new-text-to-speech-voice-variants-for-home-assistant-link-subscribers
+"/blog/2025/08/06/release-20258/":
+  streaming-text-to-speech-for-home-assistant-cloud: /blog/2025/08/06/release-20258/#streaming-text-to-speech-for-home-assistant-link
+"/blog/2026/08/05/release-20268/":
+  home-assistant-cloud-now-easier-to-explore: /blog/2026/08/05/release-20268/#home-assistant-link-now-easier-to-explore
+"/blog/2026/09/02/release-20269/":
+  home-assistant-cloud: /blog/2026/09/02/release-20269/#home-assistant-link
+"/integrations/llm/":
+  what-the-home-assistant-ai-tools-can-reach: /integrations/llm/#what-the-home-assistant-ai-tools-can-do

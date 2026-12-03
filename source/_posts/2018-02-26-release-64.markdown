@@ -15,7 +15,7 @@ og_image: /images/blog/2018-02-0.64/components.png
 
 🎉 1000 integrations, 1000 integrations, 1000 integrations! 🎉
 
-That's right, Home Assistant 0.64 is here! In case you have missed our latest [Cloud update](/blog/2018/02/19/cloud-update/), the Home Assistant Alexa skill is now live in all regions and we're working with Google in getting the Smart Home skill for Google Assistant approved. Exciting times!
+That's right, Home Assistant 0.64 is here! In case you have missed our latest [Home Assistant Link update](/blog/2018/02/19/cloud-update/) (formerly known as Home Assistant Cloud), the Home Assistant Alexa skill is now live in all regions and we're working with Google in getting the Smart Home skill for Google Assistant approved. Exciting times!
 
 In the meanwhile, some great new integrations have landed, including yet another car 🚗 This time it's BMW.
 

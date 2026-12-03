@@ -52,7 +52,7 @@ The integration creates a **Transaction** {% term event %} {% term entity %} for
 
 The complete transaction data provided by Monzo is available in the event entity's `data` attribute for use in automations. By default, Home Assistant also stores this data in the recorder history.
 
-Transaction events require either [Home Assistant Cloud](/cloud/) or an external URL configured under {% my network title="**Settings** > **System** > **Network**" %} that is accessible from the web.
+Transaction events require either [Home Assistant Link](/link/) or an external URL configured under {% my network title="**Settings** > **System** > **Network**" %} that is accessible from the web.
 
 {% include integrations/actions.md %}
 
@@ -90,7 +90,7 @@ If Home Assistant cannot register a webhook, account and pot sensors continue to
 
 ## Known limitations
 
-- Transaction events require either [Home Assistant Cloud](/cloud/) or an external URL configured under {% my network title="**Settings** > **System** > **Network**" %} that is accessible from the web.
+- Transaction events require either [Home Assistant Link](/link/) or an external URL configured under {% my network title="**Settings** > **System** > **Network**" %} that is accessible from the web.
 - Pot transfers only work between a pot and its associated account in the same Monzo connection.
 - Loan, Flex, and Rewards accounts do not support pot transfers.
 - You cannot withdraw from a pot that has **Added security** enabled. Use the Monzo app to withdraw from that pot.
@@ -110,7 +110,7 @@ Monzo can also show this error if Home Assistant is using saved credentials for 
 
 #### Resolution
 
-In the [Monzo developer portal](https://developers.monzo.com/), open the OAuth client used by Home Assistant and set **Redirect URLs** to `https://my.home-assistant.io/redirect/oauth`. Use this URL exactly as shown. Do not replace it with a local or Home Assistant Cloud URL. Then, retry authentication in Home Assistant.
+In the [Monzo developer portal](https://developers.monzo.com/), open the OAuth client used by Home Assistant and set **Redirect URLs** to `https://my.home-assistant.io/redirect/oauth`. Use this URL exactly as shown. Do not replace it with a local or Home Assistant Link URL. Then, retry authentication in Home Assistant.
 
 If the redirect URL is correct, [check the saved Monzo application credentials](/integrations/application_credentials/#to-view-stored-application-credentials) and compare the client ID with the one in the Monzo developer portal.
 If the IDs differ, remove the existing Monzo entry, [delete the saved application credentials](/integrations/application_credentials/#deleting-application-credentials), add the correct credentials using [these manual setup instructions](/integrations/application_credentials/#manual-setup), and add the Monzo integration again.
@@ -141,7 +141,7 @@ Monzo must be able to reach the Home Assistant webhook from the web. Balance sen
 
 #### Resolution
 
-Use [Home Assistant Cloud](/cloud/) or configure a publicly accessible external URL under {% my network title="**Settings** > **System** > **Network**" %}. Home Assistant automatically retries webhook registration after temporary failures.
+Use [Home Assistant Link](/link/) or configure a publicly accessible external URL under {% my network title="**Settings** > **System** > **Network**" %}. Home Assistant automatically retries webhook registration after temporary failures.
 
 ### A pot transfer fails
 

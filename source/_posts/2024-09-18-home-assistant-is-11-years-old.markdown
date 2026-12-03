@@ -22,7 +22,7 @@ I've said it before, but Home Assistant would be nothing without its community. 
 
 Missy co-hosted the stream with creator and Home Assistant community member Andrej Broz, better known as [Bearded Tinker](https://www.youtube.com/c/BeardedTinker). Together they threw a barrage of questions at [Frenck](https://github.com/frenck) and [myself](https://github.com/balloob) - we didn't see any of them ahead of time so our responses don't get any more real than that. It was a lot of fun, and there was even a little announcement slipped in there, so [please check it out](https://www.youtube.com/watch?v=iE8yFUvQ2e4).
 
-We can't thank our community enough for the past 11 years. You are the engine driving forward Home Assistant. You put in your spare time to test, fix, build, and share your ideas. You fund our work by subscribing to [Home Assistant Cloud](/cloud/), which allows us to devote our full attention to you, and never have to answer to a bunch of investors. We couldn't do it without you.
+We can't thank our community enough for the past 11 years. You are the engine driving forward Home Assistant. You put in your spare time to test, fix, build, and share your ideas. You fund our work by subscribing to [Home Assistant Link](/cloud/) (formerly known as Home Assistant Cloud), which allows us to devote our full attention to you, and never have to answer to a bunch of investors. We couldn't do it without you.
 
 <!--more-->
 

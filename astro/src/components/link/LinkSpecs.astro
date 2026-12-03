@@ -1,0 +1,130 @@
+---
+// Technical details of Home Assistant Link, in groups ("Remote
+// access", "Backup", …), each a list of terms and descriptions. Ported
+// as is from the Link concept artifact: a hairline above each group,
+// the group's name in the first column and its rows beside it, two to
+// a line; the name goes above them below 1001px, and the rows stack
+// below 768px. Descriptions are HTML (for `<code>`).
+export interface SpecGroup {
+  title: string;
+  rows: { term: string; text: string }[];
+}
+
+interface Props {
+  groups: SpecGroup[];
+}
+
+const { groups } = Astro.props;
+---
+
+<div class="spec-groups">
+  {
+    groups.map(({ title, rows }) => (
+      <div class="spec-group" data-reveal>
+        <h3 class="spec-group__title">{title}</h3>
+        <dl class="spec-list">
+          {rows.map(({ term, text }) => (
+            <div class="spec-row">
+              <dt>{term}</dt>
+              <dd set:html={text} />
+            </div>
+          ))}
+        </dl>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .spec-groups {
+    display: grid;
+    gap: 28px;
+  }
+  .spec-group {
+    display: grid;
+    grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+    gap: 0 32px;
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
+  }
+  .spec-group__title {
+    font-size: var(--body-m);
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.3;
+    padding: 2px 0;
+  }
+  .spec-list {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 40px;
+    align-content: start;
+  }
+  .spec-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--banner-stroke);
+  }
+  .spec-row:nth-child(-n + 2) {
+    padding-top: 2px;
+  }
+  /* No line under the last row of each column. */
+  .spec-row:last-child,
+  .spec-row:nth-last-child(2):nth-child(odd) {
+    border-bottom: 0;
+  }
+  .spec-row :global(code) {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12.5px;
+    background: var(--ha-white);
+    border-radius: 4px;
+    padding: 1px 5px;
+    color: var(--text-display);
+    word-break: break-word;
+  }
+  .spec-row dt {
+    font-family: var(--fonts-secondary);
+    font-stretch: 99%;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 1.35;
+    color: var(--text-heading);
+  }
+  .spec-row dd {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--text-body);
+    max-width: 640px;
+  }
+  .spec-row dd :global(a) {
+    color: var(--text-display);
+  }
+  @media (max-width: 1000px) {
+    .spec-group {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+  }
+  @media (max-width: 767px) {
+    .spec-groups {
+      gap: 24px;
+    }
+    .spec-list {
+      grid-template-columns: 1fr;
+    }
+    .spec-row {
+      gap: 2px;
+      padding: 10px 0;
+    }
+    .spec-row:nth-child(2) {
+      padding-top: 10px;
+    }
+    .spec-row:nth-last-child(2):nth-child(odd) {
+      border-bottom: 1px solid var(--banner-stroke);
+    }
+  }
+</style>

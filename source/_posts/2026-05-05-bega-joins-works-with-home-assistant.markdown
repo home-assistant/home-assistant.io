@@ -40,7 +40,7 @@ This also makes BEGA an interesting choice if you're thinking about illuminating
 
 We mentioned BEGA Smart runs on Zigbee, but if that's new to you, here's what it means. Zigbee is basically a short-range wireless communication standard: like Wi-Fi, but designed specifically for smart home devices. Unlike Wi-Fi however, it's an open standard, so isn't run by one specific company, and connects directly to Home Assistant without needing a router or internet connection. It's also a mesh protocol, which means the more devices you add to your network, the stronger and more reliable it gets – handy for lighting that's spread across your home and garden.
 
-And on that subject, if you want to dim the patio lights from your sofa, or check they're off while you're away, <a href="https://www.nabucasa.com/" target="_blank" rel="noopener">Home Assistant Cloud</a> can help – providing secure remote access wherever you are (your subscription helps fund the Works with Home Assistant program too!).
+And on that subject, if you want to dim the patio lights from your sofa, or check they're off while you're away, <a href="https://www.nabucasa.com/" target="_blank" rel="noopener">Home Assistant Link</a> (formerly known as Home Assistant Cloud) can help – providing secure remote access wherever you are (your subscription helps fund the Works with Home Assistant program too!).
 
 <p class='img'>
 <img src="/images/blog/2026-05-bega/image3.webp" alt="The path to enlightenment, with BEGA devices.">

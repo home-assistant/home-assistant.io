@@ -6,34 +6,6 @@
 
 Follow this guide if you want to get started with Home Assistant easily or if you have little to no Linux experience.
 
-{% if page.installation_type == 'odroid' %}
-
-## Suggested hardware
-
-You will need a few things to get started with installing Home Assistant. The links below lead to Ameridroid. If you’re not in the US, you should be able to find these items in web stores in your country.
-
-To get started, we suggest the ODROID-N2+, the board that powers our [Home Assistant Blue](/blue/), or the ODROID-M1.
-
-If unavailable, we also recommend the [ODROID-C4](https://ameridroid.com/products/odroid-c4).
-
-Boards:
-
-- ODROID-N2+, [2 GB RAM](https://ameridroid.com/products/odroid-n2-plus?variant=40371828719650) or [4 GB RAM](https://ameridroid.com/products/odroid-n2-plus?variant=40371828752418)
-- [ODROID-C4](https://ameridroid.com/products/odroid-c4)
-- [ODROID-M1](https://ameridroid.com/products/odroid-M1)
-- ODROID-M1S, [4 GB RAM](https://ameridroid.com/products/odroid-m1s?variant=47425396474135) or [8 GB RAM](https://ameridroid.com/products/odroid-m1s?variant=47425396506903)
-
-Related components:
-
-- [Power Supply](https://ameridroid.com/products/12v-2a-power-supply-plug)
-- [CR2032 Coin Cell](https://ameridroid.com/products/rtc-bios-battery)
-- [eMMC Module](https://ameridroid.com/products/emmc-module-n2-linux-red-dot)
-- [Case](https://ameridroid.com/products/odroid-n2-case)
-
-*These are affiliated links. We get commissions for purchases made through links in this post.*
-
-{% endif %}
-
 {% if page.installation_type == 'generic-x86-64' %}
 
 {% important %}
@@ -163,13 +135,6 @@ Use this method only if Method 1 does not work for you.
    - This means you will lose all the data as well as the previously installed operating system.
    - Back up your data before continuing with the next step.
 2. Attach the Home Assistant boot medium ({{site.installation.types[page.installation_type].installation_media}}) to your computer.
-    {% if page.installation_type == 'odroid' %}
-      If you are using ODROID-M1, note that booting from NVMe is not supported. If you want to boot from eMMC, [update the firmware](https://github.com/home-assistant/operating-system/blob/dev/Documentation/boards/hardkernel/odroid-m1.md) before installing the image.
-
-      If you are using a [Home Assistant Blue](/blue) or ODROID-N2+, you can [attach your device directly](/installation/odroid#flashing-an-odroid-n2).
-
-      If you are using an ODROID-M1S, you need to follow this guide to [boot your device into UMS mode](/installation/odroid#flashing-an-odroid-m1s).
-    {% endif %}
 3. Download and start <a href="https://www.balena.io/etcher" target="_blank">Balena Etcher</a>. You may need to run it with administrator privileges on Windows.
 4. Download the image to your computer.
    - Copy the URL for the image.
@@ -184,14 +149,6 @@ Use this method only if Method 1 does not work for you.
         ```text
         {{release_url}}/{{site.data.version_data.hassos[variant.key]}}/haos_{{ variant.key }}-{{site.data.version_data.hassos[variant.key]}}.img.xz
         ```
-
-        {% if variant.key == "odroid-n2" %}
-        [Guide: Flashing ODROID-N2 using OTG-USB](/installation/odroid#flashing-an-odroid-n2)
-        {% elsif variant.key == "odroid-m1s" %}
-        [Guide: Flashing ODROID-M1S using OTG-USB](/installation/odroid#flashing-an-odroid-m1s)
-        {% elsif variant.key == "rpi4" or variant.key == "rpi3" %}
-          *(64-bit is recommended)*
-        {% endif %}
 
     {% endfor %}
     {% endtabbed_block %}
@@ -275,12 +232,5 @@ If port `80` is already in use, for example, if you use a reverse proxy, Home As
 With the Home Assistant Operating System installed and accessible, you can continue with onboarding.
 
 {% include getting-started/next_step.html step="Onboarding" link="/getting-started/onboarding/" %}
-
-{% if page.installation_type == 'odroid' %}
-
-{% include common-tasks/flashing_n2_otg.md %}
-{% include common-tasks/flashing_m1s_otg.md %}
-
-{% endif %}
 
 [generic-x86-64]: {{release_url}}/{{site.data.version_data.hassos['generic-x86-64']}}/haos_generic-x86-64-{{site.data.version_data.hassos['generic-x86-64']}}.img.xz
