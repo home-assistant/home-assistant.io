@@ -239,6 +239,10 @@ entities:
         - Delicates
         - Heavy duty
         - Quick wash
+  - entity_id: time.wake_up_alarm
+    state: "07:30:00"
+    attributes:
+      friendly_name: Wake-up alarm
   # Paused, as an active timer counts down to a fixed time that would be past
   - entity_id: timer.laundry
     state: paused
@@ -534,11 +538,12 @@ entities:
       friendly_name: Movement Backyard
       device_class: motion
   - entity_id: light.bed_light
-    state: "off"
+    state: "on"
     attributes:
       friendly_name: Bed Light
       supported_color_modes:
         - onoff
+      color_mode: onoff
   - entity_id: binary_sensor.basement_floor_wet
     state: "off"
     attributes:
@@ -563,6 +568,34 @@ entities:
       friendly_name: Dining Ceiling
       supported_color_modes:
         - onoff
+  # The buttons on a vertical stack card of source/_dashboards/button.markdown
+  - entity_id: input_select.living_room_scene
+    state: TV
+    attributes:
+      friendly_name: Living room scene
+      options:
+        - TV
+        - Movie
+        - Reading
+        - "Off"
+  - entity_id: script.netflix
+    state: "off"
+    attributes:
+      friendly_name: Netflix
+      icon: mdi:netflix
+  - entity_id: script.youtube
+    state: "off"
+    attributes:
+      friendly_name: YouTube
+      icon: mdi:youtube
+  - entity_id: script.wake_on_lan
+    state: "off"
+    attributes:
+      friendly_name: Wake on LAN
+  - entity_id: script.sleep
+    state: "off"
+    attributes:
+      friendly_name: Sleep
 
   # Sensor, thermostat, humidifier, alarm panel and plant status cards, see
   # their pages in source/_dashboards
@@ -751,6 +784,72 @@ entities:
       friendly_name: Office fan
       supported_features: 1
 
+  # Tile card, the examples of source/_dashboards/tile.markdown, with the
+  # entities above
+  - entity_id: person.anne_therese
+    state: home
+    attributes:
+      friendly_name: Anne Therese
+  - entity_id: vacuum.ground_floor
+    state: docked
+    attributes:
+      friendly_name: Ground floor
+      supported_features: 12308
+
+  # Alert card, source/_dashboards/alert.markdown, with the entities above
+  - entity_id: alarm_control_panel.security
+    state: armed_away
+    attributes:
+      friendly_name: Security
+      code_arm_required: false
+      supported_features: 3
+  - entity_id: binary_sensor.garden_motion
+    state: "on"
+    attributes:
+      friendly_name: Garden Motion
+      device_class: motion
+  - entity_id: binary_sensor.kitchen_leak
+    state: "on"
+    attributes:
+      friendly_name: Kitchen leak
+      device_class: moisture
+  - entity_id: binary_sensor.front_door
+    state: "on"
+    attributes:
+      friendly_name: Front door
+      device_class: door
+  - entity_id: alarm_control_panel.home
+    state: triggered
+    attributes:
+      friendly_name: Home
+      code_arm_required: false
+      supported_features: 3
+
+  # Entity filter card, source/_dashboards/entity-filter.markdown, with the
+  # entities above
+  - entity_id: light.kitchen_lights
+    state: "on"
+    attributes:
+      friendly_name: Kitchen Lights
+      supported_color_modes:
+        - onoff
+      color_mode: onoff
+  - entity_id: device_tracker.demo_paulus
+    state: not_home
+    attributes:
+      friendly_name: Paulus
+      source_type: gps
+  - entity_id: device_tracker.demo_anne_therese
+    state: home
+    attributes:
+      friendly_name: Anne Therese
+      source_type: gps
+  - entity_id: device_tracker.demo_home_boy
+    state: home
+    attributes:
+      friendly_name: Home Boy
+      source_type: gps
+
 areas:
   - area_id: kitchen
     name: Kitchen
@@ -809,6 +908,7 @@ heights:
   feature_select_options: 120
   feature_target_humidity: 120
   feature_target_temperature: 120
+  feature_time: 120
   feature_timer_actions: 120
   feature_timer_presets: 120
   feature_timer_progress: 120
@@ -824,8 +924,11 @@ heights:
   feature_area_controls: 184
   feature_temperature_forecast: 120
   feature_precipitation_forecast: 120
+  tile_feature_grid: 184
   tile_sections: 507
   view_types: 480
+  view_sections: 809
+  view_panel: 191
   # A section row is 56, with 8 between rows.
   clock_default: 56
   clock_large: 120
@@ -841,6 +944,9 @@ heights:
   date_tokyo: 56
   button_top: 120
   button_script: 120
+  button_vertical_stack: 183
+  badges_top: 152
+  badges_alert: 152
   entity_top: 248
   entities_buttons_row: 186
   glance_sample: 280
@@ -859,9 +965,26 @@ heights:
   calendar_top: 632
   todo_list_top: 532
   area_top: 312
+  light_top: 255
   light_names: 255
+  gauge_top: 178
   gauge_name_unit: 194
   gauge_segments: 194
+  tile_cover: 56
+  tile_icon_color: 56
+  tile_vertical: 120
+  tile_state_content: 56
+  tile_vacuum_commands: 120
+  shortcut_url: 56
+  shortcut_assist: 56
+  shortcut_action: 56
+  shortcut_vertical: 120
+  alert_top: 120
+  alert_leak: 56
+  alert_front_door: 56
+  alert_vertical: 120
+  entity_filter_lights: 122
+  entity_filter_people: 179
 
 demos:
   # Card features, one tile card each, with the feature of the example on
@@ -1266,6 +1389,14 @@ demos:
         - type: target-temperature
           style: slider
 
+  feature_time:
+    - type: tile
+      entity: time.wake_up_alarm
+      grid_options:
+        columns: 12
+      features:
+        - type: time-set
+
   feature_timer_actions:
     - type: tile
       entity: timer.laundry
@@ -1423,6 +1554,29 @@ demos:
           days_to_show: 7
           precipitation_type: amount
 
+  # Tile cards with features, at the top of source/dashboards/features.markdown
+  # and in the features part of source/dashboards/cards.markdown
+  tile_feature_grid:
+    - type: tile
+      entity: light.reading_lamp
+      grid_options:
+        columns: 6
+      features:
+        - type: light-brightness
+        - type: light-color-temp
+    - type: tile
+      entity: climate.living_room
+      grid_options:
+        columns: 6
+      features:
+        - type: climate-hvac-modes
+          hvac_modes:
+            - heat
+            - cool
+            - dry
+            - "off"
+        - type: target-temperature
+
   # Clock card, the examples of source/_dashboards/clock.markdown
   clock_default:
     - type: clock
@@ -1530,6 +1684,97 @@ demos:
         perform_action: script.turn_on
         data:
           entity_id: script.turn_off_lights
+
+  button_vertical_stack:
+    - type: vertical-stack
+      grid_options:
+        columns: 12
+      cards:
+        - entities:
+            - entity: input_select.living_room_scene
+              name: Scene
+          show_header_toggle: false
+          type: entities
+        - type: horizontal-stack
+          cards:
+            - name: Watch Netflix
+              entity: script.netflix
+              type: button
+              tap_action:
+                action: toggle
+              hold_action:
+                action: more-info
+              show_name: true
+              show_icon: true
+            - name: Watch YouTube
+              entity: script.youtube
+              type: button
+              tap_action:
+                action: toggle
+              hold_action:
+                action: more-info
+              show_name: true
+              show_icon: true
+            - name: Wake PC
+              entity: script.wake_on_lan
+              type: button
+              tap_action:
+                action: toggle
+              icon: mdi:desktop-tower
+              show_name: true
+              show_icon: true
+              show_state: false
+            - name: Go to sleep
+              entity: script.sleep
+              type: button
+              tap_action:
+                action: toggle
+              icon: mdi:sleep
+              hold_action:
+                action: more-info
+              show_name: true
+              show_icon: true
+
+  # Badges, the badges at the top of source/dashboards/badges.markdown and
+  # the alert badges there, in a sections view without sections
+  badges_top:
+    view:
+      type: sections
+      badges:
+        - type: entity
+          entity: sensor.outside_temperature
+        - type: entity
+          entity: light.living_room
+          show_name: true
+          state_content:
+            - state
+            - brightness
+        - type: entity
+          entity: media_player.living_room_speaker
+          show_name: true
+          state_content:
+            - media_artist
+            - media_title
+        - type: entity
+          entity: vacuum.downstairs_vacuum
+      sections: []
+
+  badges_alert:
+    view:
+      type: sections
+      badges:
+        - type: alert
+          entity: binary_sensor.movement_backyard
+          alert_color: red
+        - type: alert
+          entity: alarm_control_panel.alarm
+          clear_color: orange
+        - type: alert
+          entity: lock.kitchen_door
+          alert_color: amber
+        - type: alert
+          entity: binary_sensor.basement_floor_wet
+      sections: []
 
   # Entity card, source/_dashboards/entity.markdown
   entity_top:
@@ -1721,6 +1966,17 @@ demos:
       grid_options:
         columns: 6
 
+  # Light card, the cards at the top of source/_dashboards/light.markdown
+  light_top:
+    - type: light
+      entity: light.bedroom
+      grid_options:
+        columns: 6
+    - type: light
+      entity: light.office
+      grid_options:
+        columns: 6
+
   # Light card, the names example of source/_dashboards/light.markdown
   light_names:
     - type: light
@@ -1731,6 +1987,28 @@ demos:
     - type: light
       entity: light.office
       name: My Office
+      grid_options:
+        columns: 6
+
+  # Gauge card, the cards at the top of source/_dashboards/gauge.markdown: a
+  # gauge, and a gauge in needle mode with colored segments
+  gauge_top:
+    - type: gauge
+      entity: sensor.cpu_usage
+      grid_options:
+        columns: 6
+    - type: gauge
+      entity: sensor.kitchen_humidity
+      needle: true
+      min: 20
+      max: 80
+      segments:
+        - from: 0
+          color: "#43a047"
+        - from: 50
+          color: "#ffa600"
+        - from: 70
+          color: "#db4437"
       grid_options:
         columns: 6
 
@@ -1887,3 +2165,214 @@ demos:
               entity: switch.kettle
               view_layout:
                 position: sidebar
+
+  # The view at the top of the view type pages in source/_dashboards:
+  # sections.markdown and panel.markdown. Not masonry or sidebar, as those
+  # views lay out their columns for the window width, not the demo's.
+  view_sections:
+    view:
+      type: sections
+      max_columns: 3
+      badges:
+        - type: entity
+          entity: sensor.outside_temperature
+        - type: entity
+          entity: sensor.living_room_humidity
+        - type: entity
+          entity: person.anne_therese
+      sections:
+        - type: grid
+          cards:
+            - type: heading
+              heading: Living room
+              icon: mdi:sofa
+              badges:
+                - type: entity
+                  entity: sensor.living_room_temperature
+            - type: tile
+              entity: light.floor_lamp
+            - type: tile
+              entity: light.spotlights
+              features:
+                - type: light-brightness
+            - type: tile
+              entity: light.bar_lamp
+            - type: tile
+              entity: cover.blinds
+            - type: tile
+              entity: media_player.speaker
+        - type: grid
+          cards:
+            - type: heading
+              heading: Kitchen
+              icon: mdi:fridge
+            - type: tile
+              entity: light.kitchen_ceiling
+            - type: tile
+              entity: light.kitchen_counter
+            - type: tile
+              entity: fan.kitchen_fan
+            - type: tile
+              entity: switch.kettle
+            - type: tile
+              entity: sensor.kitchen_temperature
+            - type: tile
+              entity: sensor.kitchen_air_humidity
+        - type: grid
+          cards:
+            - type: heading
+              heading: Climate
+              icon: mdi:thermometer
+            - type: tile
+              entity: sun.sun
+            - type: tile
+              entity: sensor.rain
+            - type: tile
+              entity: climate.downstairs
+              state_content:
+                - preset_mode
+                - current_temperature
+              features:
+                - type: target-temperature
+            - type: tile
+              entity: climate.upstairs
+              state_content:
+                - preset_mode
+                - current_temperature
+              features:
+                - type: target-temperature
+
+  view_panel:
+    view:
+      type: panel
+      cards:
+        - type: horizontal-stack
+          cards:
+            - type: thermostat
+              entity: climate.living_room
+            - type: humidifier
+              entity: humidifier.bedroom_humidifier
+
+  # Tile card, the examples of source/_dashboards/tile.markdown
+  tile_cover:
+    - type: tile
+      entity: cover.kitchen_window
+
+  tile_icon_color:
+    - type: tile
+      entity: light.bedroom
+      icon: mdi:lamp
+      color: yellow
+
+  tile_vertical:
+    - type: tile
+      entity: person.anne_therese
+      vertical: true
+      hide_state: true
+
+  tile_state_content:
+    - type: tile
+      entity: light.living_room
+      state_content:
+        - state
+        - brightness
+        - last-changed
+
+  tile_vacuum_commands:
+    - type: tile
+      entity: vacuum.ground_floor
+      features:
+        - type: vacuum-commands
+          commands:
+            - start_pause
+            - return_home
+
+  # Shortcut card, the examples of source/_dashboards/shortcut.markdown. Not
+  # the first, as the embed has no view to take the label and icon from.
+  shortcut_url:
+    - type: shortcut
+      label: Home Assistant docs
+      icon: mdi:book-open-variant
+      tap_action:
+        action: url
+        url_path: https://www.home-assistant.io
+
+  shortcut_assist:
+    - type: shortcut
+      tap_action:
+        action: assist
+
+  shortcut_action:
+    - type: shortcut
+      label: Good night
+      description: Turn off all lights
+      color: indigo
+      tap_action:
+        action: perform-action
+        perform_action: script.good_night
+
+  shortcut_vertical:
+    - type: shortcut
+      label: Kitchen
+      vertical: true
+      tap_action:
+        action: navigate
+        navigation_path: /lovelace/kitchen
+
+  # Alert card, source/_dashboards/alert.markdown: the cards at the top, with
+  # red, orange, amber and no color, then the examples
+  alert_top:
+    - type: alert
+      entity: binary_sensor.movement_backyard
+      alert_color: red
+    - type: alert
+      entity: alarm_control_panel.security
+      clear_color: orange
+    - type: alert
+      entity: lock.kitchen_door
+      alert_color: amber
+    - type: alert
+      entity: binary_sensor.garden_motion
+      alert_color: none
+
+  alert_leak:
+    - type: alert
+      entity: binary_sensor.kitchen_leak
+
+  alert_front_door:
+    - type: alert
+      entity: binary_sensor.front_door
+      clear_color: green
+      alert_color: deep-orange
+      pulse: true
+
+  alert_vertical:
+    - type: alert
+      entity: alarm_control_panel.home
+      name: Alarm
+      vertical: true
+
+  # Entity filter card, source/_dashboards/entity-filter.markdown: the lights
+  # that are on, at the top and in the string filter example, and the people
+  # at home in a glance card
+  entity_filter_lights:
+    - type: entity-filter
+      entities:
+        - entity: light.bed_light
+          name: Bed
+        - light.kitchen_lights
+        - light.ceiling_lights
+      state_filter:
+        - "on"
+
+  entity_filter_people:
+    - type: entity-filter
+      entities:
+        - device_tracker.demo_paulus
+        - device_tracker.demo_anne_therese
+        - device_tracker.demo_home_boy
+      state_filter:
+        - home
+      card:
+        type: glance
+        title: People at home

@@ -93,7 +93,7 @@ The component of your remote adapter that sends out IR signals. This is the same
 
 #### Infrared receiver
 
-The component of your remote adapter that catches IR signals sent by a device like a handheld remote. Home Assistant can use those signals, for example to update the entity's {% term state %} or trigger {% term automations %}. Each receiver appears as an infrared {% term entity %}.
+The component of your remote adapter that catches IR signals sent by a device like a handheld remote. Home Assistant can use those signals, for example to update the entity's {% term state %} or trigger {% term automations %}. The receiver's state only updates for signals that an {% term integration %} recognizes. Each receiver appears as an infrared {% term entity %}.
 
 ### Infrared-controlled device
 
@@ -156,7 +156,10 @@ You send a signal from a handheld remote, but the infrared receiver's {% term st
 
 To resolve this issue, try the following steps:
 
-1. Aim the handheld remote directly at the infrared receiver.
-2. Move closer to the receiver and make sure nothing blocks the path.
-3. Replace the batteries in the handheld remote if signals are weak or intermittent.
-4. Reduce infrared interference from strong sunlight or other infrared sources near the receiver.
+1. Make sure an {% term integration %} recognizes the signal:
+   - The receiver's state only updates when an integration recognizes the received signal. Signals from a remote that no integration handles do not change the state.
+   - Set up the integration for the infrared-controlled device that the remote belongs to, such as [LG Infrared](/integrations/lg_infrared/), and select this receiver as its **Infrared receiver**.
+2. Aim the handheld remote directly at the infrared receiver.
+3. Move closer to the receiver and make sure nothing blocks the path.
+4. Replace the batteries in the handheld remote if signals are weak or intermittent.
+5. Reduce infrared interference from strong sunlight or other infrared sources near the receiver.

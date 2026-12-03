@@ -10,10 +10,7 @@ related:
 
 The Clock card shows the current time in a variety of formats, sizes and time zones.
 
-<p class='img'>
-<img src='/images/dashboards/clock_card_large.png' alt='Screenshot of the clock card'>
-Screenshot of the clock card
-</p>
+{% include dashboard/demo.html demo="clock_large" caption="A large clock card." %}
 
 All options for this card can be configured via the user interface.
 

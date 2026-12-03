@@ -22,10 +22,7 @@ related:
 The sections view lets you organize your cards in sections on a grid.
 You can group cards without using horizontal or vertical stack cards.
 
-<p class='img'>
-    <img src="/images/dashboards/section_view.png" alt="A fully populated dashboard in Sections view layout"/>
-    A fully populated dashboard in Sections view layout
-</p>
+{% include dashboard/demo.html demo="view_sections" caption="A sections view with badges and three sections." %}
 
 ## Creating a sections view
 
