@@ -81,7 +81,7 @@ Each device adds a set of sensors to Home Assistant.
     - Separate sensors for each direction of the grid, load, and battery power, such as grid import and grid export
     - The meter mode of the system
     - Whether the battery is in standby, on Gen24 devices with a battery
-    - The battery mode of each inverter with a battery, for example to tell a battery calibration from unexpected grid charging. [Disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
+    - The battery mode of each inverter that reports one, for example to tell a battery calibration from unexpected grid charging. [Disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
     - Whether the system is currently supplying backup power during a grid outage, on Gen24, Tauro, and Verto devices with backup power configured
     - Photovoltaic production
     - Current relative self-consumption of produced energy
@@ -95,7 +95,7 @@ Each device adds a set of sensors to Home Assistant.
 
 - Meter
 
-  Detailed information about energy, power, current, voltage, frequency, and power factor, if supported, split among the phases, and the location the meter is installed in.
+  Detailed information about energy, power, current, voltage, frequency, and power factor, and the location the meter is installed in. Power, current, voltage, and power factor are also split among the phases, if supported.
   Updated every minute.
 
 - Ohmpilot
