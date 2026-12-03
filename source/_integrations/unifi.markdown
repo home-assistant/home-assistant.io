@@ -116,6 +116,15 @@ Create entities from network clients:
   description: "Select which network clients to create entities from."
 {% endconfiguration_basic %}
 
+## Child devices
+
+The entities of a port of a UniFi network device, such as a switch, or of an outlet of a UniFi power device, such as the USP-PDU-Pro, belong to a [child device](/docs/configuration/customizing-entities/#parent-and-child-devices) for that port or outlet.
+For example, the PoE control of a port belongs to the child device of that port.
+The UniFi device itself is the parent device.
+Home Assistant shows the entities of a child device with the name of the parent device in front.
+To tell the ports or outlets apart, you can [rename a child device](/docs/configuration/customizing-entities/#renaming-a-device), for example to `Access point`, or [assign it its own area](/docs/organizing/areas/#to-assign-a-device-to-an-area).
+When a child device has its own area, Home Assistant leaves out the name of the parent device.
+
 ## Button
 
 The Button entities will only be available and usable if the integration has a UniFi Network account with administrator privileges.

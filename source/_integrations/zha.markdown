@@ -325,6 +325,13 @@ Some devices can be auto-discovered, which can simplify the ZHA setup process. T
 
 Additional devices in the [Compatible hardware](/connectivity/zigbee/#zigbee-adapters) section may be discoverable, however, only devices that have been confirmed discoverable are listed above.
 
+## Child devices
+
+Some Zigbee devices with several outputs, such as a multi-gang wall switch, are added with a [child device](/docs/configuration/customizing-entities/#parent-and-child-devices) for each output, such as `Channel 1` or `Left`.
+Home Assistant shows the entities of a child device with the name of the parent device in front.
+To tell the outputs apart, you can [rename a child device](/docs/configuration/customizing-entities/#renaming-a-device), for example to `Lamp`, or [assign it its own area](/docs/organizing/areas/#to-assign-a-device-to-an-area).
+When a child device has its own area, Home Assistant leaves out the name of the parent device.
+
 {% include integrations/actions.md %}
 
 ## Zigbee groups and binding devices
