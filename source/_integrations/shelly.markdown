@@ -482,7 +482,7 @@ When you add, rename, or remove IR devices or IR codes on the Shelly device, Hom
 
 ### Infrared entities
 
-The integration also creates infrared entities on the Shelly IR Controller Gen4 device itself:
+The integration also creates infrared entities for the Shelly IR Controller Gen4:
 
 - **Infrared emitter**: Allows other integrations to send IR commands through the Shelly device.
 - **Infrared receiver**: Allows other integrations to receive IR signals picked up by the Shelly device, for example from a handheld remote.
