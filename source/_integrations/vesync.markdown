@@ -379,6 +379,13 @@ Weekly, monthly, and yearly outlet energy use is fetched every 6 hours, and firm
 - The 10A WiFi Outlet (ESW10) has no energy monitoring, so its power and energy sensors do not show values.
 - The WYLDR Smart Plug (WYLDR16A1081) has no energy history, so its weekly, monthly, and yearly energy sensors do not show values.
 
+
+## Known limitations
+
+- The Multicolor Bulb (ESL100MC) only supports brightness, and the Valceno WiFi Bulb (XYD0001) only supports brightness and color temperature. Color control isn't available for either.
+- The 10A WiFi Outlet (ESW10) has no energy monitoring.
+- The WYLDR Smart Plug (WYLDR16A1081) has no energy history, so its weekly, monthly, and yearly energy sensors don't show values.
+
 ## Removing the integration
 
 This integration follows standard integration removal. No extra steps are required.
