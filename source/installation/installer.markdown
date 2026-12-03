@@ -1,11 +1,11 @@
 ---
 title: "Home Assistant Installer"
-description: "What is the Home Assistant Installer, how it works and what you can do with it."
+description: "What the Home Assistant Installer is, how it works, and what you can do with it."
 ---
 
 The Home Assistant Installer is an app for your computer that allows to install and run Home Assistant on the hardware or virtual machine that you choose.
 
-For example, the installer can write the {% term "Home Assistant Operating System" %} to the SD card of a Raspberry Pi. It downloads the latest version, checks its signature, and checks what it wrote to the drive. When it's done, the installer finds your new Home Assistant on the network and opens it for you.
+For example, the installer can write the {% term "Home Assistant Operating System" %} to the SD card of a Raspberry Pi. It downloads the latest version, checks its signature, and checks what it wrote to the drive. When it's done, the installer finds your new Home Assistant on the network, and you can open it from there.
 
 ## How the Home Assistant Installer works
 
@@ -16,8 +16,7 @@ Installing Home Assistant with the Home Assistant Installer requires two main co
 
 For example, your laptop runs the installer, and a Raspberry Pi runs Home Assistant.
 
-The hardware that runs Home Assistant stays on all the time, because Home Assistant controls your home around the clock. Therefore, the {% term "Home Assistant Operating System" %} uses that entire hardware resources.
-
+The hardware that runs Home Assistant stays on all the time, because Home Assistant controls your home around the clock. The {% term "Home Assistant Operating System" %} uses the whole hardware resources.
 If you choose a computer to install and run Home Assistant, the installer erases the computer drive, so don't use a computer that you still need for other things.
 If you use a virtual machine to install and run Home Assistant, only the virtual machine is used, not the server or Mac that it runs on.
 To find out which hardware you can use, refer to the [supported hardware and virtual machines](#supported-hardware-and-virtual-machines).
