@@ -25,7 +25,7 @@ of which the result, to me personally, makes tons of sense. It took me a bit
 to get used to, but honestly I like it! 🤩
 
 Meanwhile, at [Nabu Casa], they released annual subscriptions for Home Assistant
-Cloud worldwide (except for Canada, the UK, and the EU, they will follow soon with
+Link (formerly known as Home Assistant Cloud) worldwide (except for Canada, the UK, and the EU, they will follow soon with
 local currency support).
 
 I'm also very excited to present you with a whole lot of new powerful

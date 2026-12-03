@@ -76,7 +76,7 @@ Here is a quick summary of [all that has been announced][chapter2], linked to
 the place you can read more about each of them:
 
 - [Compose your own voice assistant using the new assist pipelines](/blog/2023/04/27/year-of-the-voice-chapter-2/#composing-voice-assistants)
-- [Voice Assistant powered by Home Assistant Cloud](/blog/2023/04/27/year-of-the-voice-chapter-2/#voice-assistant-powered-by-home-assistant-cloud)
+- [Voice Assistant powered by Home Assistant Link](/blog/2023/04/27/year-of-the-voice-chapter-2/#voice-assistant-powered-by-home-assistant-link) (formerly known as Home Assistant Cloud)
 - [Fully local text-to-speech using Piper](/blog/2023/04/27/year-of-the-voice-chapter-2/#piper-our-new-model-for-high-quality-local-text-to-speech)
 - [Fully local speech-to-text using OpenAI Whisper](/blog/2023/04/27/year-of-the-voice-chapter-2/#local-speech-to-text-with-openai-whisper)
 - [The Wyoming protocol and integration](/blog/2023/04/27/year-of-the-voice-chapter-2/#wyoming-the-voice-assistant-glue)
@@ -124,7 +124,7 @@ manage the entity's aliases.
 <img class="no-shadow" src='/images/blog/2023-05/voice-assistants-expose-entities-settings.png' alt='Screenshot showing the new expose entities tab in the voice assistants menu.'>
 
 This currently supports our [Assist](/voice_control/), and Amazon Alexa and
-Google Assistant via Home Assistant Cloud.
+Google Assistant via Home Assistant Link.
 
 ## Improved entity setting
 

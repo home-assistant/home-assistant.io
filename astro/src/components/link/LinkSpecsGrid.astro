@@ -1,0 +1,130 @@
+---
+// A grid of plain cards, each a short title and a sentence ("Peace of
+// mind, wherever you are"). Ported as is from the Link concept artifact
+// ("Specs" grid in the marketing design system): white cards on the
+// section's HA White, lifting slightly on hover; two columns, one
+// below 601px.
+//
+// A card can have an icon (src/lib/icons.ts) above its title, in a
+// blue ring as on the Connect product pages' feature cards. The ring
+// fills light blue while the pointer is over the card.
+import Icon from "../Icon.astro";
+import type { IconName } from "../../lib/icons";
+
+interface Item {
+  title: string;
+  text: string;
+  icon?: IconName;
+}
+
+interface Props {
+  items: Item[];
+  cols?: number;
+}
+
+const { items, cols = 2 } = Astro.props;
+---
+
+<ul class="specs-grid" style={`--cols:${cols}`}>
+  {
+    items.map(({ title, text, icon }, i) => (
+      <li class="specs-item" data-reveal data-delay={String(i % 2)}>
+        {icon && (
+          <span class="specs-item__ring">
+            <Icon name={icon} />
+          </span>
+        )}
+        <div class="specs-item__head">
+          <h3>{title}</h3>
+        </div>
+        <p class="specs-item__body">{text}</p>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .specs-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    gap: 24px;
+  }
+  .specs-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 32px;
+    border-radius: var(--r-m);
+    background: #fff;
+    box-shadow: 0 0 0 1px var(--banner-stroke);
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+  .specs-item:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 0 0 1px var(--banner-stroke),
+      0 16px 32px -20px #002e3e4d;
+  }
+  .specs-item__ring {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 8px;
+    border: 1px solid var(--ha-blue);
+    border-radius: 50%;
+    color: var(--icon-active);
+    font-size: 24px;
+    transition: background-color 0.2s ease;
+  }
+  .specs-item:hover .specs-item__ring {
+    background: var(--light-blue);
+  }
+  .specs-item h3 {
+    padding: 4px 0;
+    font-size: var(--h4);
+    letter-spacing: var(--h34-ls);
+    color: var(--text-heading);
+  }
+  .specs-item__body {
+    padding: 4px 0;
+    font-size: var(--body-m);
+    line-height: 1.3;
+    color: var(--text-body);
+  }
+  @media (max-width: 960px) {
+    .specs-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 600px) {
+    .specs-grid {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .specs-item {
+      padding: 20px;
+      border-radius: var(--r-s);
+    }
+    .specs-item__ring {
+      width: 40px;
+      height: 40px;
+      font-size: 20px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .specs-item,
+    .specs-item__ring {
+      transition: none;
+    }
+    .specs-item:hover {
+      transform: none;
+    }
+  }
+</style>
