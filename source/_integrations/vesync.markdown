@@ -32,8 +32,8 @@ The model numbers in parentheses identify specific regional variants of each pro
 
 - Etekcity Soft White Dimmable Bulb (ESL100)
 - Etekcity Cool-to-Warm White Bulb (ESL100CW)
-- Etekcity Multicolor Bulb (ESL100MC): brightness only, color control is not available
-- Valceno WiFi Bulb (XYD0001): brightness and color temperature only, color control is not available
+- Etekcity Multicolor Bulb (ESL100MC)
+- Valceno WiFi Bulb (XYD0001)
 
 ### Wall switches
 
@@ -99,6 +99,13 @@ Before you can use this {% term integration %}, all devices must be registered w
 Once registration is complete, continue with the steps described in the configuration section below.
 
 {% include integrations/config_flow.md %}
+
+{% configuration_basic %}
+Email:
+  description: "The email address of your VeSync account."
+Password:
+  description: "The password of your VeSync account."
+{% endconfiguration_basic %}
 
 ## Supported functionality
 
@@ -324,8 +331,6 @@ Each outlet is added as a device with the following entities.
 
 The power and energy sensors are created for all outlets.
 They only show values on outlets with energy monitoring.
-The 10A WiFi Outlet (ESW10) has no energy monitoring.
-The WYLDR Smart Plug (WYLDR16A1081) has no energy history, so its weekly, monthly, and yearly energy sensors do not show values.
 You can use the energy sensors in the [energy dashboard](/docs/energy/).
 
 - **Current power**
@@ -356,7 +361,16 @@ You can use the energy sensors in the [energy dashboard](/docs/energy/).
 
 ## Data updates
 
-The integration {% term polling polls %} the VeSync cloud every 60 seconds. The weekly, monthly, and yearly energy use of outlets is fetched every 6 hours.
+The integration {% term polling polls %} the VeSync cloud every 60 seconds.
+Weekly, monthly, and yearly outlet energy use is fetched every 6 hours, and firmware information is checked every 24 hours.
+
+## Known limitations
+
+- Two-factor authentication is not supported. Turn it off for your VeSync account before you set up the integration.
+- The Multicolor Bulb (ESL100MC) supports brightness only. Color control is not available.
+- The Valceno WiFi Bulb (XYD0001) supports brightness and color temperature only. Color control is not available.
+- The 10A WiFi Outlet (ESW10) has no energy monitoring, so its power and energy sensors do not show values.
+- The WYLDR Smart Plug (WYLDR16A1081) has no energy history, so its weekly, monthly, and yearly energy sensors do not show values.
 
 ## Removing the integration
 
