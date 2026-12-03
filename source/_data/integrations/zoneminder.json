@@ -2,13 +2,17 @@
   "domain": "zoneminder",
   "name": "ZoneMinder",
   "codeowners": [
-    "@rohankapoorcom",
-    "@nabbi"
+    "@SteveGilvarry",
+    "@nabbi",
+    "@rohankapoorcom"
   ],
   "iot_class": "local_polling",
   "quality_scale": "legacy",
   "categories": [
     "security_safety.cameras"
+  ],
+  "connectivity": [
+    "network"
   ],
   "platforms": [
     "binary_sensor",

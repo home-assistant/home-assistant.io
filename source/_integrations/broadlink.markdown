@@ -1,27 +1,7 @@
 ---
-title: Broadlink
 description: Instructions on setting up Broadlink within Home Assistant.
-ha_categories:
-  - buttons_remotes
-  - plugs_switches
 ha_release: 0.35
-ha_iot_class: Local Polling
-ha_codeowners:
-  - '@danielhiversen'
-  - '@felipediel'
-  - '@L-I-Am'
 ha_domain: broadlink
-ha_config_flow: true
-ha_platforms:
-  - climate
-  - light
-  - remote
-  - select
-  - sensor
-  - switch
-  - time
-ha_dhcp: true
-ha_integration_type: device
 related:
   - docs: /docs/configuration/
     title: Configuration file
@@ -51,8 +31,10 @@ The {% term entities %} have the same name as the device by default. To change t
 
 The {% term entities %} are divided into the following subdomains:
 
+- [Binary sensor](#binary-sensor)
 - [Climate](#climate)
 - [Infrared](#infrared)
+- [Number](#number)
 - [Radio frequency](#radio-frequency)
 - [Remote](#remote)
 - [Select](#select)
@@ -61,9 +43,13 @@ The {% term entities %} are divided into the following subdomains:
 - [Light](#light)
 - [Time](#time)
 
+## Binary sensor
+
+The `binary_sensor` {% term entity %} shows the status of the heating output of a Broadlink thermostat. When the heating output is on, the entity is on. Home Assistant creates this entity automatically when you configure a thermostat.
+
 ## Climate
 
-The `climate` entities allow you to monitor and control Broadlink thermostats.
+The `climate` entities allow you to monitor and control Broadlink thermostats. The minimum and maximum setpoints of the thermostat set the range of the target temperature. Refer to [Number](#number).
 
 ## Infrared
 
@@ -72,9 +58,25 @@ The `infrared` {% term entities %} allow other integrations to transmit IR comma
 The `infrared` entity is complementary to the `remote` entity. Both are created for IR-capable devices. Refer to the [Infrared integration](/integrations/infrared/) for more information.
 The existing `remote.learn_command` and `remote.send_command` actions described below are unaffected and remain available for working with learned IR codes.
 
+## Number
+
+The `number` {% term entities %} set the setpoint limits of a Broadlink thermostat:
+
+- **Minimum setpoint**: The lowest target temperature that you can set on the thermostat.
+- **Maximum setpoint**: The highest target temperature that you can set on the thermostat.
+
+You can set each limit from 5 °C to 99 °C, in steps of 1 °C. The minimum setpoint must not be higher than the maximum setpoint. Home Assistant creates these entities automatically when you configure a thermostat.
+
 ## Radio frequency
 
-The `radio_frequency` {% term entity %} allows other integrations to send RF commands through your Broadlink device. It is created automatically for `RM pro` and `RM4 pro` devices, which include an RF transmitter. The supported bands are 433 MHz (433.05–434.79 MHz) and 315 MHz (314.95–315.25 MHz).
+The `radio_frequency` {% term entity %} allows other integrations to send RF commands through your Broadlink device. It is created automatically for devices that include an RF transmitter: `RM pro`, `RM pro+`, `RM plus`, `RM4 pro` and `RM4C pro`.
+
+The frequencies you can send on depend on the model:
+
+- `RM4 pro` and `RM4C pro`: 305 to 335 MHz and 431 to 438 MHz. The device sends on the exact frequency the command asks for.
+- `RM pro`, `RM pro+` and `RM plus`: 314.95 to 315.25 MHz and 433.05 to 434.79 MHz. The command selects the band, and the device sends on its own frequency within that band.
+
+The `RM4 pro` ranges were measured on one `RM4 pro`. They are the frequencies the device can tune to, not the ones that are allowed everywhere. Which frequencies you may transmit on depends on the rules where you live, and following them is up to you.
 
 This entity is intended for use by device-specific integrations that control RF appliances, such as range hoods, garage doors, or smart blinds. When you set up such an integration, you can select your Broadlink RF entity as the transmitter. Refer to the [Radio Frequency](/integrations/radio_frequency/) integration for more information.
 

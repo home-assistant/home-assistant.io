@@ -1,21 +1,7 @@
 ---
-title: LED Infrared
 description: Integration to control LED infrared lights using an infrared emitter and to receive commands from a remote using an infrared receiver.
-ha_categories:
-  - lighting
 ha_release: 2026.8
-ha_iot_class: Assumed State
-ha_codeowners:
-  - '@tr4nt0r'
 ha_domain: led_infrared
-ha_config_flow: true
-ha_platforms:
-  - button
-  - diagnostics
-  - event
-  - light
-ha_integration_type: device
-ha_quality_scale: platinum
 ---
 
 The **LED Infrared** {% term integration %} lets you control lights with any infrared emitter that has been previously configured in Home Assistant. It can also receive commands from a remote when you have an infrared receiver set up, allowing you to use the remote to trigger automations in Home Assistant.
@@ -225,8 +211,7 @@ The following example demonstrates how to automate an LED Infrared device. For a
 
 ### Automation: Turning on the LED strip at night
 
-- **Trigger**: Sun: after sunset
-  - **Target**: Optional trigger target if needed
+- **Trigger**: Sunset
 - **Condition**: Optional condition if needed
 - **Action**: Turn on light
 
@@ -236,8 +221,7 @@ The following example demonstrates how to automate an LED Infrared device. For a
 automation: |
   alias: "Turn on the LEDs during the night"
   triggers:
-    - trigger: sun
-      event: sunset
+    - trigger: sun.sunset
   actions:
     - action: light.turn_on
       target:
@@ -256,7 +240,7 @@ If your LED Infrared setup is not working as expected, first make sure the infra
 
 Some remotes can use overlapping infrared codes with other devices, which may cause the same code to be interpreted for different functions. If you notice unexpected behavior, try isolating the remote or checking whether another infrared device is using similar codes.
 
-For additional troubleshooting steps and guidance, see the [infrared troubleshooting](/integrations/infrared/#troubleshooting) section.
+For additional troubleshooting steps and guidance, see the [infrared troubleshooting](/connectivity/infrared/#troubleshooting) section.
 
 If you need to report an issue, enable [debug logging](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics), then reload the integration. Reproduce the issue, disable debug logging, and attach the automatically downloaded debug log to your report.
 

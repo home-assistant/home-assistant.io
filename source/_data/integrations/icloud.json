@@ -4,7 +4,8 @@
   "integration_type": "hub",
   "codeowners": [
     "@Quentame",
-    "@nzapponi"
+    "@nzapponi",
+    "@timlaing"
   ],
   "config_flow": true,
   "iot_class": "cloud_polling",
@@ -13,9 +14,15 @@
     "productivity_information.calendars_todos",
     "productivity_information.documents_photos"
   ],
+  "connectivity": [
+    "cloud"
+  ],
   "platforms": [
+    "binary_sensor",
+    "button",
     "calendar",
     "device_tracker",
+    "diagnostics",
     "sensor",
     "todo"
   ]

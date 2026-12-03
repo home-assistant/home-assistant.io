@@ -23,10 +23,7 @@ The card supports alarm control panel, binary sensor, cover, and lock entities. 
 
 The rest of the time, the card uses the clear color, if you set one, and doesn't pulse. To hide the card when nothing needs attention, add a [visibility condition](/dashboards/cards/#showing-or-hiding-a-card-or-badge-conditionally) on the entity's state.
 
-<p class='img'>
-  <img src='/images/dashboards/alert_card.png' alt='Screenshot of alert cards'>
-  Alert cards with red, orange, amber, and no color.
-</p>
+{% include dashboard/demo.html demo="alert_top" caption="Alert cards with red, orange, amber, and no color." %}
 
 {% include dashboard/edit_dashboard.md %}
 
@@ -36,7 +33,7 @@ The rest of the time, the card uses the clear color, if you set one, and doesn't
 Entity:
   description: The entity to show. Only alarm control panel, binary sensor, cover, and lock entities are supported.
 Alert:
-  description: The clear color while the entity isn't in an alert state, the alert color while it is (red by default), and whether the background pulses during an alert. Colors accept a [color token](/dashboards/tile/#available-colors) or a hex color code. With no color, the background isn't colored and the icon is gray. When reduced motion is turned on in your system settings, a pulsing background stays tinted instead.
+  description: The clear color while the entity isn't in an alert state, the alert color while it is (the state color by default), and whether the background pulses during an alert. Colors accept a [color token](/dashboards/tile/#available-colors) or a hex color code. With no color, the background isn't colored and the icon is gray. When reduced motion is turned on in your system settings, a pulsing background stays tinted instead.
 Content:
   description: The name, icon, and layout, and whether to hide the state. These options work the same as on the [tile card](/dashboards/tile/).
 Interactions:
@@ -58,7 +55,7 @@ entity:
   type: string
 name:
   required: false
-  description: Overwrites friendly name. Can be a string, or a name configuration object. See [naming documentation](/dashboards/naming/).
+  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [naming documentation](/dashboards/naming/).
   type: [string, map, list]
 icon:
   required: false
@@ -66,14 +63,14 @@ icon:
   type: string
 clear_color:
   required: false
-  description: The color of the icon and background when the entity isn't in an alert state. Accepts a [color token](/dashboards/tile/#available-colors) or hex color code. Set to `none` for no color.
+  description: The color of the icon and background when the entity isn't in an alert state. Accepts `state`, a [color token](/dashboards/tile/#available-colors), or hex color code. Set to `none` for no color.
   type: string
   default: none
 alert_color:
   required: false
   description: The color of the icon and background while the entity is in an alert state. Accepts the same values as `clear_color`.
   type: string
-  default: red
+  default: state
 pulse:
   required: false
   description: Animates the colored background while the entity is in an alert state.
@@ -107,12 +104,16 @@ double_tap_action:
 
 A red alert for a leak, using the default color:
 
+{% include dashboard/demo.html demo="alert_leak" caption="An alert for a leak." %}
+
 ```yaml
 type: alert
 entity: binary_sensor.kitchen_leak
 ```
 
 A pulsing alert for the front door, which is green while the door is closed:
+
+{% include dashboard/demo.html demo="alert_front_door" caption="A pulsing alert while the front door is open." %}
 
 ```yaml
 type: alert
@@ -136,6 +137,8 @@ visibility:
 ```
 
 A vertical alert for the alarm, with its own name:
+
+{% include dashboard/demo.html demo="alert_vertical" caption="A vertical alert for a triggered alarm." %}
 
 ```yaml
 type: alert

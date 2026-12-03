@@ -1,32 +1,7 @@
 ---
-title: Home Connect
 description: Instructions on how to set up the Home Connect integration within Home Assistant.
-ha_categories:
-  - appliances_cleaning
-  - climate.heat_pumps_air_conditioning
-ha_iot_class: Cloud Push
 ha_release: '0.110'
 ha_domain: home_connect
-ha_quality_scale: platinum
-ha_codeowners:
-  - '@DavidMStraub'
-  - '@Diegorro98'
-  - '@MartinHjelmare'
-ha_config_flow: true
-ha_platforms:
-  - binary_sensor
-  - button
-  - climate
-  - diagnostics
-  - fan
-  - light
-  - number
-  - select
-  - sensor
-  - switch
-ha_integration_type: hub
-ha_zeroconf: true
-ha_dhcp: true
 ---
 
 The **Home Connect** {% term integration %} allows users to integrate their home appliances supporting the Home Connect standard for Bosch and Siemens using the [official cloud API](https://developer.home-connect.com).
@@ -878,6 +853,14 @@ Both entities can use these options, but the availability of these will depend o
 This sensor will be available only if the program is running
 {% endnote %}
 
+- **Program running time**:
+  - **Description**: Represents how long the current program has been running, in minutes, as reported by the appliance. The time while the program is paused isn't counted. The appliance reports the running time about once per minute.
+  - **Availability**: Hood, Oven
+
+{% note %}
+This sensor is only available while a program is running or paused.
+{% endnote %}
+
 - **Program progress**:
   - **Description**: Represents the progress of the program.
   - **Availability**: Coffee maker, Hood, Oven, Warming drawer, Dishwasher, Dryer, Washer, Washer dryer
@@ -905,7 +888,7 @@ This sensor will be available only if the program is running
     </details>
 - **Door state**:
   - **Description**: Represents the current state of the door.
-  - **Availability**: Oven, Dishwasher, Dryer, Washer, Washer dryer, Freezer, Fridge freezer, Refrigerator, Wine cooler
+  - **Availability**: Oven, Dishwasher, Dryer, Washer, Washer dryer, Freezer, Fridge freezer, Refrigerator, Wine cooler. On freezers, fridge freezers, refrigerators, and wine coolers that report their compartment doors, this sensor is disabled by default because it may not follow the doors: use their door [binary sensors](#binary-sensor) instead.
   - <details>
     <summary><b>Options:</b> (click to view)</summary>
 
@@ -982,7 +965,7 @@ It is not recommended to use the **Current cavity temperature** sensor because t
 #### Event sensors
 
 {% important %}
-The integration adds all the event sensors supported by the appliance type, but they are [disabled by default](/docs/configuration/customizing-devices/#disabling-or-enabling-an-entity) because not every appliance supports all of them.
+The integration adds all the event sensors supported by the appliance type, but they are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) because not every appliance supports all of them.
 {% endimportant %}
 
 {% details "Event sensor options" %}

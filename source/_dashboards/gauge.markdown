@@ -14,15 +14,7 @@ related:
 
 The gauge card is a basic card that allows visually seeing sensor data.
 
-<p class='img'>
-<img src='/images/dashboards/gauge_card.gif' alt='Screenshot of the Gauge card'>
-Screenshot of the gauge card.
-</p>
-
-<p class='img'>
-<img src='/images/dashboards/gauge_needle_card.png' alt='Screenshot of the Gauge card in needle mode'>
-Screenshot of the gauge card in needle mode.
-</p>
+{% include dashboard/demo.html demo="gauge_top" caption="The gauge card, and the gauge card in needle mode." %}
 
 All options for this card can be configured via the user interface.
 
@@ -47,7 +39,7 @@ attribute:
   type: string
 name:
   required: false
-  description: Overwrites friendly name. Can be a string, or a name configuration object. See [naming documentation](/dashboards/naming/).
+  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [naming documentation](/dashboards/naming/).
   type: [string, map, list]
   default: Entity name
 unit:
@@ -108,6 +100,10 @@ segments:
       required: false
       description: Label of the segment. This will be shown instead of the value.
       type: string
+color:
+  required: false
+  description: Color of the gauge. Ignored when severity or segments is provided. May be any CSS color declaration like "red", "#0000FF" or "rgb(255, 120, 0)".
+  type: string
 tap_action:
   required: false
   description: Action taken on card tap. See [action documentation](/dashboards/actions/#tap-action).
@@ -133,10 +129,7 @@ unit: '%'
 entity: sensor.cpu_usage
 ```
 
-<p class='img'>
-<img src='/images/dashboards/gauge_card.gif' alt='Screenshot of the gauge card with custom title and unit of measurement'>
-Screenshot of the gauge card with custom title and unit of measurement.
-</p>
+{% include dashboard/demo.html demo="gauge_name_unit" caption="The gauge card with a custom name and unit of measurement." %}
 
 Define the severity map:
 
@@ -153,10 +146,7 @@ severity:
 
 Multiple segments:
 
-<p class='img'>
-<img src='/images/dashboards/gauge_segments.png' alt='Screenshot of the gauge card with multiple colored segments.'>
-Screenshot of the gauge card with multiple colored segments.
-</p>
+{% include dashboard/demo.html demo="gauge_segments" caption="The gauge card with multiple colored segments." %}
 
 ```yaml
 type: gauge

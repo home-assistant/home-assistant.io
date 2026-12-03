@@ -1,37 +1,7 @@
 ---
-title: Template
 description: Instructions on how to create template entities in Home Assistant.
-ha_categories:
-  - helpers.calculate_value
 ha_release: 0.12
-ha_iot_class: Local Push
-ha_quality_scale: internal
-ha_codeowners:
-  - '@Petro31'
-  - '@home-assistant/core'
 ha_domain: template
-ha_platforms:
-  - alarm_control_panel
-  - binary_sensor
-  - button
-  - climate
-  - cover
-  - device_tracker
-  - event
-  - fan
-  - image
-  - light
-  - lock
-  - number
-  - select
-  - sensor
-  - switch
-  - update
-  - vacuum
-  - water_heater
-  - weather
-ha_integration_type: helper
-ha_config_flow: true
 related:
   - docs: /docs/templating/
     title: About templating
@@ -62,6 +32,7 @@ There is currently support for the following entity types within Home Assistant:
 - [Image](#image)
 - [Light](#light)
 - [Lock](#lock)
+- [Media player](#media-player)
 - [Number](#number)
 - [Select](#select)
 - [Sensor](#sensor)
@@ -126,6 +97,12 @@ If you want more control over when an entity updates, you can define triggers. T
 Whenever a trigger reacts, all related entities re-render and have access to [the trigger data](/docs/automation/trigger-data/) in the templates.
 
 Trigger-based entities do not automatically update when states referenced in the templates change. This functionality can be added back by defining a [State changed trigger](/docs/automation/trigger/#state-trigger) for each entity that you want to trigger updates.
+
+A **State changed** trigger without `from`, `to`, `not_from`, or `not_to` also fires when only an attribute of the entity changes. To fire only when the state itself changes, add `to: null`. For details, see the [State changed trigger](/triggers/state/#good-to-know).
+
+{% important %}
+Be careful with a trigger for this template entity itself, or for an entity whose state or attributes are calculated from it. Unless the template stops changing after an update, each update fires the trigger again and the loop can make Home Assistant unresponsive.
+{% endimportant %}
 
 The state, including attributes, of trigger-based template entities is restored when Home Assistant is restarted. This doesn't apply to buttons, images, and update entities.
 
@@ -452,7 +429,7 @@ binary_sensor:
   type: list
   keys:
     attributes:
-      description: Defines templates for attributes of the entity.
+      description: Defines templates for attributes of the entity. The `device_class` attribute is not allowed inside the attributes map. Use the `device_class` option instead.
       required: false
       type: [map, template]
       keys:
@@ -1007,6 +984,11 @@ cover:
       description: Defines an action to close the cover.
       required: inclusive
       type: action
+    closed_tilt_positions:
+      description: Defines a template for the tilt positions where the slats are closed. The template must return a list with `0`, `100`, or both, for example `"{{ [0, 100] }}"`. If `closed_tilt_positions` is specified, `set_cover_tilt_position` must also be specified. For details, refer to [Cover tilt positions](#cover-tilt-positions).
+      required: false
+      type: template
+      default: "[0]"
     device_class:
       description: Sets the [class of the device](/integrations/cover/#device-class), changing the device state and icon that is displayed in the UI.
       required: false
@@ -1015,6 +997,11 @@ cover:
       description: Defines an action to open the cover. If `open_cover` is specified, `close_cover` must also be specified. At least one of `open_cover` and `set_cover_position` must be specified.
       required: inclusive
       type: action
+    open_tilt_position:
+      description: Defines a template for the tilt position where the slats are open. Legal values are numbers between `0` and `100`. If `open_tilt_position` is specified, `set_cover_tilt_position` must also be specified. For details, refer to [Cover tilt positions](#cover-tilt-positions).
+      required: false
+      type: template
+      default: 100
     optimistic:
       description: Force cover position to use [optimistic mode](#cover-optimistic-mode).
       required: false
@@ -1025,7 +1012,7 @@ cover:
       required: false
       type: template
     set_cover_position:
-      description: Defines an action to set to a cover position (between `0` and `100`). The variable `position` contains the entity's set position. If `supported_speeds` is specified, the variable `speed` contains the requested speed.
+      description: Defines an action to set to a cover position (between `0` and `100`). The variable `position` contains the entity's set position. If `supported_speeds` is specified, the variable `speed` contains the requested speed if it is in `supported_speeds`.
       required: false
       type: action
     set_cover_tilt_position:
@@ -1041,11 +1028,15 @@ cover:
       required: false
       type: action
     supported_speeds:
-      description: List of speeds the cover supports, for example `normal` and `fast`. If specified, the `open_cover`, `close_cover`, and `set_cover_position` actions receive the requested speed in the variable `speed`. The variable is `none` if no speed was requested.
+      description: List of speeds the cover supports, for example `normal` and `fast`. If specified, the `open_cover`, `close_cover`, and `set_cover_position` actions receive the requested speed in the variable `speed`. The variable is `none` if no speed or a speed not in `supported_speeds` was requested.
       required: false
       type: [string, list]
     tilt:
-      description: Defines a template to get the tilt state of the cover. Legal values are numbers between `0` (closed) and `100` (open). If the template produces a `None` value, the current tilt state is set to `unknown`.
+      description: Defines a template to get the tilt state of the cover. Legal values are numbers between `0` and `100`. By default, `0` is closed and `100` is open. To change this, use `open_tilt_position` and `closed_tilt_positions`. If the template produces a `None` value, the current tilt state is set to `unknown`. If `tilt` is specified, `set_cover_tilt_position` must also be specified.
+      required: false
+      type: template
+    tilt_end_angle:
+      description: Defines a template for the angle of the slats at tilt position `100`. Legal values are numbers between `-90` and `90` degrees. If `tilt_end_angle` is specified, `tilt_start_angle` and `set_cover_tilt_position` must also be specified.
       required: false
       type: template
     tilt_optimistic:
@@ -1053,6 +1044,10 @@ cover:
       required: false
       type: boolean
       default: false
+    tilt_start_angle:
+      description: Defines a template for the angle of the slats at tilt position `0`. Legal values are numbers between `-90` and `90` degrees. At `0` degrees, the slats let the most light through. At `-90` and `90` degrees, they lie flat. If `tilt_start_angle` is specified, `tilt_end_angle` and `set_cover_tilt_position` must also be specified.
+      required: false
+      type: template
 
 {% endconfiguration %}
 
@@ -1118,6 +1113,47 @@ template:
 ### Cover Optimistic Mode
 
 In optimistic mode, the cover position state is maintained internally. This mode is automatically enabled if neither `state` or `position` are specified. Note that this is unlikely to be very reliable without some feedback mechanism, since there is otherwise no way to know if the cover is moving properly. The cover can be forced into optimistic mode by using the `optimistic` attribute. There is an equivalent mode for `tilt_position` that is enabled when `tilt` is not specified or when the `tilt_optimistic` attribute is used.
+
+### Cover tilt positions
+
+By default, the slats of a template cover are closed at tilt position `0` and open at `100`. Some covers work differently. For example, the slats of many venetian blinds are open in the middle and closed at both ends. To describe this, use the `open_tilt_position` and `closed_tilt_positions` options. If you know the angles of the slats, use `tilt_start_angle` and `tilt_end_angle` instead. For more background, refer to [Tilt positions](/integrations/cover/#tilt-positions).
+
+These options change how the cover handles tilt actions:
+
+- [Open cover tilt](/actions/cover.open_cover_tilt/) moves the slats to the open tilt position.
+- [Close cover tilt](/actions/cover.close_cover_tilt/) moves the slats to the closed tilt position. If the slats are closed at both ends, the cover closes them at the end on the same side of the open position as the current tilt. This way, the slats don't turn through the open position. If the current tilt is unknown, the slats close at `0`.
+- [Toggle cover tilt](/actions/cover.toggle_cover_tilt/) and scenes also use these positions.
+
+If the values don't fit together, for example when the open position is also listed as a closed position, Home Assistant logs an error and uses the default tilt positions.
+
+Because the options are templates, a template cover that wraps another cover can pass on the tilt positions of that cover:
+
+```yaml
+template:
+  - cover:
+      - name: "Living room blind"
+        state: "{{ states('cover.blind_motor') }}"
+        tilt: >
+          {{ state_attr('cover.blind_motor', 'current_tilt_position') }}
+        open_tilt_position: >
+          {{ state_attr('cover.blind_motor', 'open_tilt_position') }}
+        closed_tilt_positions: >
+          {{ state_attr('cover.blind_motor', 'closed_tilt_positions') }}
+        open_cover:
+          - action: cover.open_cover
+            target:
+              entity_id: cover.blind_motor
+        close_cover:
+          - action: cover.close_cover
+            target:
+              entity_id: cover.blind_motor
+        set_cover_tilt_position:
+          - action: cover.set_cover_tilt_position
+            target:
+              entity_id: cover.blind_motor
+            data:
+              tilt_position: "{{ tilt }}"
+```
 
 ### Combining `state` and `position` templates
 
@@ -1276,6 +1312,23 @@ template:
         location_accuracy: "{{ trigger.json.resolution }}"
 ```
 
+### State based device tracker - Presence from a router binary sensor
+
+This example sets presence from another entity, such as a router binary sensor, using `in_zones`.
+
+```yaml
+# Example configuration.yaml entry
+template:
+  - device_tracker:
+      - name: Phone on Wi-Fi
+        unique_id: phone_on_wifi
+        in_zones: >-
+          {{ ['zone.home'] if is_state('binary_sensor.phone_home', 'on')
+             else [] }}
+```
+
+The `in_zones` template must return a list of zone entity IDs, not `home` or `not_home`. An empty list makes the state `not_home`. This is also a way to move away from the `device_tracker.see` action for presence that is not GPS based.
+
 ## Event
 
 The template event platform allows you to create events with templates to define the state.
@@ -1306,7 +1359,7 @@ event:
   type: list
   keys:
     attributes:
-      description: Defines templates for attributes of the entity. The `event_type` and `event_types` attributes are not allowed inside the attributes map.
+      description: Defines templates for attributes of the entity. The `device_class`, `event_type`, and `event_types` attributes are not allowed inside the attributes map. Use the options with the same names instead.
       required: false
       type: [map, template]
       keys:
@@ -1420,11 +1473,11 @@ fan:
       required: false
       type: template
     preset_mode:
-      description: Defines a template to get the preset mode of the fan.
+      description: Defines a template to get the preset mode of the fan. Must render a value in `preset_modes`. If `preset_mode` is specified, `preset_modes` and `set_preset_mode` must also be specified.
       required: false
       type: template
     preset_modes:
-      description: List of preset modes the fan is capable of. This is an arbitrary list of strings.
+      description: List of preset modes the fan is capable of. This is an arbitrary list of strings. If `preset_modes` is specified, `set_preset_mode` must also be specified.
       required: false
       type: [string, list]
     set_percentage:
@@ -1432,7 +1485,7 @@ fan:
       required: false
       type: action
     set_preset_mode:
-      description: Defines an action to run when the fan is given a preset command.
+      description: Defines an action to run when the fan is given a preset command. Receives the variable `preset_mode`. If `set_preset_mode` is specified, `preset_modes` must also be specified.
       required: false
       type: action
     set_oscillating:
@@ -1745,15 +1798,15 @@ Actions on turn on:
 Actions on turn off:
   description: The action or actions run when the light is turned off.
 Brightness level:
-  description: A template for the light's brightness.
+  description: A template for the light's brightness. Requires **Actions on set level**.
 Actions on set level:
   description: The action or actions run when a brightness change is requested.
 HS color:
-  description: A template that gets the light's color (hue and saturation).
+  description: A template that gets the light's color (hue and saturation). Requires **Actions on set HS color**.
 Actions on set HS color:
   description: The action or actions run when a light's color change is requested.
 Color temperature:
-  description: A template that gets the light's color temperature in mireds.
+  description: A template that gets the light's color temperature in kelvin. Requires **Actions on set color temperature**.
 Actions on set color temperature:
   description: The action or actions run when a color temperature change is requested.
 Device:
@@ -1791,42 +1844,42 @@ light:
       type: template
       default: optimistic
     hs:
-      description: Defines a template to get the HS color of the light. Must render a tuple (hue, saturation).
+      description: Defines a template to get the HS color of the light. Must render a tuple (hue, saturation). If `hs` is specified, `set_hs` must also be specified.
       required: false
       type: template
       default: optimistic
     level:
-      description: Defines a template to get the brightness of the light.
+      description: Defines a template to get the brightness of the light. If `level` is specified, `set_level` must also be specified.
       required: false
       type: template
       default: optimistic
-    min_mireds:
-      description: Defines a template to get the minimum mired value of the light.
+    min_kelvin:
+      description: Defines a template to get the lowest (warmest) color temperature the light supports, in kelvin. Must render a number of at least `1`. If the template doesn't render a valid number, the light uses the default range of 2000 K to 6535 K. If `min_kelvin` is higher than `max_kelvin`, the light also uses the default range.
       required: false
       type: template
-      default: optimistic
-    max_mireds:
-      description: Defines a template to get the maximum mired value of the light.
+      default: 2000
+    max_kelvin:
+      description: Defines a template to get the highest (coolest) color temperature the light supports, in kelvin. Must render a number of at least `1`. If the template doesn't render a valid number, the light uses the default range of 2000 K to 6535 K.
       required: false
       type: template
-      default: optimistic
+      default: 6535
     optimistic:
       description: Flag that defines if the light works in optimistic mode. When enabled, the light's state updates immediately when it's changed through the UI or actions, without waiting for the template defined in `state` to update. When disabled, the light updates only when the `state` template returns a new value. If you don't set `optimistic` and don't define a `state` template, the light works in optimistic mode.
       required: false
       type: boolean
       default: "`true` without a `state` template, otherwise `false`"
     rgb:
-      description: Defines a template to get the RGB color of the light. Must render a tuple or a list (red, green, blue).
+      description: Defines a template to get the RGB color of the light. Must render a tuple or a list (red, green, blue). If `rgb` is specified, `set_rgb` must also be specified.
       required: false
       type: template
       default: optimistic
     rgbw:
-      description: Defines a template to get the RGBW color of the light. Must render a tuple or a list (red, green, blue, white).
+      description: Defines a template to get the RGBW color of the light. Must render a tuple or a list (red, green, blue, white). If `rgbw` is specified, `set_rgbw` must also be specified.
       required: false
       type: template
       default: optimistic
     rgbww:
-      description: Defines a template to get the RGBWW color of the light. Must render a tuple or a list (red, green, blue, cold white, warm white).
+      description: Defines a template to get the RGBWW color of the light. Must render a tuple or a list (red, green, blue, cold white, warm white). If `rgbww` is specified, `set_rgbww` must also be specified.
       required: false
       type: template
       default: optimistic
@@ -1872,8 +1925,8 @@ light:
       required: false
       type: template
       default: false
-    temperature:
-      description: Defines a template to get the color temperature of the light. The template must return the color temperature in mireds. If you are using a `color_temp_kelvin` attribute from another source, convert the value to mireds by dividing 1000000 by the `color_temp_kelvin` result.
+    temperature_kelvin:
+      description: Defines a template to get the color temperature of the light, in kelvin. Must render a number between `min_kelvin` and `max_kelvin`. The value is rounded to a whole number. If `temperature_kelvin` is specified, `set_temperature` must also be specified.
       required: false
       type: template
       default: optimistic
@@ -1886,7 +1939,7 @@ light:
       required: true
       type: action
     xy:
-      description: Defines a template to get the XY color of the light. Must render a tuple or a list (X, Y).
+      description: Defines a template to get the XY color of the light. Must render a tuple or a list (X, Y). If `xy` is specified, `set_xy` must also be specified.
       required: false
       type: template
       default: optimistic
@@ -1902,7 +1955,7 @@ template:
       - name: "Theater Lights"
         level: "{{ state_attr('sensor.theater_brightness', 'lux') | int }}"
         state: "{{ state_attr('sensor.theater_brightness', 'lux') | int > 0 }}"
-        temperature: "{{states('input_number.temperature_input') | int}}"
+        temperature_kelvin: "{{ states('input_number.temperature_input') | int }}"
         hs: "({{states('input_number.h_input') | int}}, {{states('input_number.s_input') | int}})"
         effect_list: "{{ state_attr('light.led_strip', 'effect_list') }}"
         effect: "{{ state_attr('light.led_strip', 'effect') }}"
@@ -1916,9 +1969,10 @@ template:
             brightness: "{{ brightness }}"
         set_temperature:
           action: input_number.set_value
-          data:
-            value: "{{ color_temp }}"
+          target:
             entity_id: input_number.temperature_input
+          data:
+            value: "{{ color_temp_kelvin }}"
         set_hs:
           - action: input_number.set_value
             data:
@@ -1960,7 +2014,7 @@ template:
       - name: "Theater Lights"
         level: "{{ state_attr('sensor.theater_brightness', 'lux') | int }}"
         state: "{{ state_attr('sensor.theater_brightness', 'lux') | int > 0 }}"
-        temperature: "{{states('input_number.temperature_input') | int}}"
+        temperature_kelvin: "{{ states('input_number.temperature_input') | int }}"
         hs: "({{states('input_number.h_input') | int}}, {{states('input_number.s_input') | int}})"
         effect_list: "{{ state_attr('light.led_strip', 'effect_list') }}"
         effect: "{{ state_attr('light.led_strip', 'effect') }}"
@@ -1974,9 +2028,10 @@ template:
             brightness: "{{ brightness }}"
         set_temperature:
           action: input_number.set_value
-          data:
-            value: "{{ color_temp }}"
+          target:
             entity_id: input_number.temperature_input
+          data:
+            value: "{{ color_temp_kelvin }}"
         set_hs:
           - action: input_number.set_value
             data:
@@ -2375,6 +2430,324 @@ In `secrets.yaml`:
 garage_door_pin: "1234"
 ```
 
+## Media player
+
+The template media player platform allows you to create media players with templates to define the state and media information, and scripts to define each action. Use it to combine several devices into one media player, such as a TV and a sound bar, or to control a device that doesn't have its own media player entity.
+
+The media player shows only the controls for the actions you define. For example, if you define actions for play and pause, but not for next track, the media player shows **Play** and **Pause** controls, but no **Next track** control.
+
+Media player entities can be created from the frontend in the Helpers section or via YAML.
+
+### Options in the UI
+
+{% configuration_basic %}
+Name:
+  description: The name of the media player.
+State:
+  description: A template that gets the media player's state. Valid values are `off`, `on`, `idle`, `playing`, `paused`, and `buffering`. If you leave this empty, the state follows the actions you run. For details, see [Media player optimistic mode](#media-player-optimistic-mode).
+Actions on turn on:
+  description: The action or actions run when the media player is turned on.
+Actions on turn off:
+  description: The action or actions run when the media player is turned off.
+Volume level:
+  description: A template that gets the media player's volume level. Valid values are numbers between `0` and `1`.
+Muted:
+  description: A template that gets whether the media player is muted.
+Actions on set volume:
+  description: The action or actions run when the volume is set. The new volume level is available in the `volume_level` variable.
+Actions on volume up:
+  description: The action or actions run when the volume is turned up. If you set this, you must also set **Actions on volume down**.
+Actions on volume down:
+  description: The action or actions run when the volume is turned down. If you set this, you must also set **Actions on volume up**.
+Actions on mute:
+  description: The action or actions run when the media player is muted or unmuted. Whether to mute or unmute is available in the `is_volume_muted` variable.
+Actions on play:
+  description: The action or actions run when the media player is given a play command.
+Actions on pause:
+  description: The action or actions run when the media player is paused.
+Actions on stop:
+  description: The action or actions run when the media player is stopped.
+Actions on next track:
+  description: The action or actions run when the media player is given a next track command.
+Actions on previous track:
+  description: The action or actions run when the media player is given a previous track command.
+Source:
+  description: A template that gets the media player's current source, for example, the input of a TV or receiver. The source must be one of the sources in **Source list**. If you set this, you must also set **Source list**.
+Source list:
+  description: A template that gets the list of sources the media player supports.
+Actions on select source:
+  description: The action or actions run when a source is selected. The selected source is available in the `source` variable. If you set this, you must also set **Source list**.
+Device class:
+  description: The [type of media player](/integrations/media_player/#device-class), such as a TV, speaker, receiver, or projector. You can only set this when you create the helper.
+Device:
+  description: An existing device to attach this helper to.
+Availability:
+  description: A template that gets the available state of the entity. You find this option under **Additional options**.
+{% endconfiguration_basic %}
+
+### Options in YAML
+
+In YAML, you can also define media information, such as the title and artist of what's playing, and actions for features like seeking, shuffle, repeat, and sound modes.
+
+{% configuration media_player %}
+media_player:
+  description: List of media players
+  required: true
+  type: list
+  keys:
+    app_id:
+      description: Defines a template to get the ID of the app that is currently playing.
+      required: false
+      type: template
+    app_name:
+      description: Defines a template to get the name of the app that is currently playing.
+      required: false
+      type: template
+    attributes:
+      description: >
+        Defines templates for attributes of the entity. The following attributes are not allowed inside the attributes map: `app_id`, `app_name`, `device_class`, `entity_picture_local`, `group_members`, `is_volume_muted`, `media_album_artist`, `media_album_name`, `media_artist`, `media_channel`, `media_content_id`, `media_content_type`, `media_duration`, `media_episode`, `media_playlist`, `media_position`, `media_position_updated_at`, `media_season`, `media_series_title`, `media_title`, `media_track`, `repeat`, `shuffle`, `sound_mode`, `sound_mode_list`, `source`, `source_list`, and `volume_level`.
+      required: false
+      type: [map, template]
+      keys:
+        "attribute: template":
+          description: The attribute and corresponding template.
+          required: true
+          type: template
+    clear_playlist:
+      description: Defines an action to run when the media player is given a clear playlist command.
+      required: false
+      type: action
+    device_class:
+      description: Sets the [class of the device](/integrations/media_player/#device-class), changing the device state and icon that is displayed on the UI. Valid values are `tv`, `speaker`, `receiver`, and `projector`.
+      required: false
+      type: string
+    is_volume_muted:
+      description: Defines a template to get whether the media player is muted. The template must return a boolean value.
+      required: false
+      type: template
+    media_album_artist:
+      description: Defines a template to get the album artist of the current media.
+      required: false
+      type: template
+    media_album_name:
+      description: Defines a template to get the album name of the current media.
+      required: false
+      type: template
+    media_artist:
+      description: Defines a template to get the artist of the current media.
+      required: false
+      type: template
+    media_channel:
+      description: Defines a template to get the channel that is currently playing.
+      required: false
+      type: template
+    media_content_id:
+      description: Defines a template to get the content ID of the current media.
+      required: false
+      type: template
+    media_content_type:
+      description: Defines a template to get the content type of the current media, for example, `music`, `tvshow`, or `movie`.
+      required: false
+      type: template
+    media_duration:
+      description: Defines a template to get the duration of the current media, in seconds. The template must return a whole number of `0` or higher.
+      required: false
+      type: template
+    media_episode:
+      description: Defines a template to get the episode of the current TV show.
+      required: false
+      type: template
+    media_image_url:
+      description: Defines a template to get the URL of an image for the current media, such as album art. While the media player is not `off`, this image is used as the entity picture. Otherwise, the image defined in `picture` is used.
+      required: false
+      type: template
+    media_next_track:
+      description: Defines an action to run when the media player is given a next track command.
+      required: false
+      type: action
+    media_pause:
+      description: Defines an action to run when the media player is paused.
+      required: false
+      type: action
+    media_play:
+      description: Defines an action to run when the media player is given a play command.
+      required: false
+      type: action
+    media_playlist:
+      description: Defines a template to get the title of the playlist that is currently playing.
+      required: false
+      type: template
+    media_position:
+      description: Defines a template to get the playback position of the current media, in seconds. The template must return a whole number of `0` or higher. While the media player is `playing`, Home Assistant estimates the position between template updates.
+      required: false
+      type: template
+    media_previous_track:
+      description: Defines an action to run when the media player is given a previous track command.
+      required: false
+      type: action
+    media_season:
+      description: Defines a template to get the season of the current TV show.
+      required: false
+      type: template
+    media_seek:
+      description: Defines an action to run when the media player is given a seek command. The position to seek to, in seconds, is available in the `seek_position` variable.
+      required: false
+      type: action
+    media_series_title:
+      description: Defines a template to get the title of the current TV show.
+      required: false
+      type: template
+    media_stop:
+      description: Defines an action to run when the media player is stopped.
+      required: false
+      type: action
+    media_title:
+      description: Defines a template to get the title of the current media.
+      required: false
+      type: template
+    media_track:
+      description: Defines a template to get the track number of the current media. The template must return a whole number of `0` or higher.
+      required: false
+      type: template
+    optimistic:
+      description: Flag that defines if the media player works in optimistic mode. When enabled, the media player's state updates immediately when a command is sent through the UI or actions, without waiting for the template defined in `state` to update. When disabled, the media player updates only when the `state` template returns a new value. If you don't set `optimistic` and don't define a `state` template, the media player works in optimistic mode.
+      required: false
+      type: boolean
+      default: "`true` without a `state` template, otherwise `false`"
+    play_media:
+      description: Defines an action to run when the media player is asked to play specific media. The media is available in the `media_content_type` and `media_content_id` variables. Any other options sent with the command, such as `enqueue` and `announce`, are available as variables with the same name.
+      required: false
+      type: action
+    repeat:
+      description: Defines a template to get the repeat mode of the media player. Valid values are `off`, `all`, and `one`.
+      required: false
+      type: template
+    repeat_set:
+      description: Defines an action to run when the repeat mode is changed. The new repeat mode is available in the `repeat` variable.
+      required: false
+      type: action
+    select_sound_mode:
+      description: Defines an action to run when a sound mode is selected. The selected sound mode is available in the `sound_mode` variable. Requires `sound_mode_list`.
+      required: false
+      type: action
+    select_source:
+      description: Defines an action to run when a source is selected. The selected source is available in the `source` variable. Requires `source_list`.
+      required: false
+      type: action
+    shuffle:
+      description: Defines a template to get whether shuffle is enabled. The template must return a boolean value.
+      required: false
+      type: template
+    shuffle_set:
+      description: Defines an action to run when shuffle is turned on or off. The new value is available in the `shuffle` variable.
+      required: false
+      type: action
+    sound_mode:
+      description: Defines a template to get the current sound mode of the media player. The sound mode must be one of the values returned by `sound_mode_list`. Requires `sound_mode_list`.
+      required: false
+      type: template
+    sound_mode_list:
+      description: Defines a template to get the list of sound modes the media player supports. The template must return a list of strings.
+      required: false
+      type: template
+    source:
+      description: Defines a template to get the current source of the media player. The source must be one of the values returned by `source_list`. Requires `source_list`.
+      required: false
+      type: template
+    source_list:
+      description: Defines a template to get the list of sources the media player supports. The template must return a list of strings.
+      required: false
+      type: template
+    state:
+      description: Defines a template to set the state of the media player. Valid output values from the template are `off`, `on`, `idle`, `playing`, `paused`, and `buffering`, which are directly mapped to the corresponding states. In addition, `1`, `true`, `yes`, `on`, and `enable` are valid as synonyms to `on` while `0`, `false`, `no`, `off`, and `disable` are valid as synonyms to `off`. If the template produces a `None` value, the state is set to `unknown`.
+      required: false
+      default: optimistic
+      type: template
+    turn_off:
+      description: Defines an action to run when the media player is turned off.
+      required: false
+      type: action
+    turn_on:
+      description: Defines an action to run when the media player is turned on.
+      required: false
+      type: action
+    volume_down:
+      description: Defines an action to run when the volume is turned down. Requires `volume_up`.
+      required: inclusive
+      type: action
+    volume_level:
+      description: Defines a template to get the volume level of the media player. The template must return a number between `0` and `1`.
+      required: false
+      type: template
+    volume_mute:
+      description: Defines an action to run when the media player is muted or unmuted. Whether to mute or unmute is available in the `is_volume_muted` variable.
+      required: false
+      type: action
+    volume_set:
+      description: Defines an action to run when the volume is set. The new volume level, between `0` and `1`, is available in the `volume_level` variable.
+      required: false
+      type: action
+    volume_up:
+      description: Defines an action to run when the volume is turned up. Requires `volume_down`.
+      required: inclusive
+      type: action
+{% endconfiguration %}
+
+### YAML examples
+
+```yaml
+# Example state-based configuration.yaml entry
+template:
+  - media_player:
+      - name: "Living room TV"
+        device_class: tv
+        state: "{{ states('remote.living_room_tv') }}"
+        turn_on:
+          action: remote.turn_on
+          target:
+            entity_id: remote.living_room_tv
+        turn_off:
+          action: remote.turn_off
+          target:
+            entity_id: remote.living_room_tv
+```
+
+```yaml
+# Example trigger-based configuration.yaml entry
+template:
+  - triggers:
+      - trigger: state
+        entity_id: remote.living_room_tv
+    media_player:
+      - name: "Living room TV"
+        device_class: tv
+        state: "{{ trigger.to_state.state }}"
+        turn_on:
+          action: remote.turn_on
+          target:
+            entity_id: remote.living_room_tv
+        turn_off:
+          action: remote.turn_off
+          target:
+            entity_id: remote.living_room_tv
+```
+
+### Media player optimistic mode
+
+In optimistic mode, the media player assumes each command succeeds and updates its state right away:
+
+- **Turn on** sets the state to `on`.
+- **Turn off** sets the state to `off`.
+- **Play** and **Play media** set the state to `playing`.
+- **Pause** sets the state to `paused`.
+- **Stop** sets the state to `idle`.
+
+The volume level, muted, source, sound mode, shuffle, and repeat values work the same way. If you define the action for one of these, but not its template, the value updates right away when the action runs. For example, if you define `volume_set` but not `volume_level`, the volume level changes to the new value as soon as you set the volume.
+
+### Media player volume steps
+
+If you define `volume_set` and `volume_level`, but not `volume_up` and `volume_down`, the volume up and volume down commands still work. They change the volume level by 10% and run the `volume_set` action.
+
 ## Number
 
 The template number platform allows you to create number entities with templates to define the state and scripts to define each action.
@@ -2453,7 +2826,7 @@ number:
       type: template
       default: optimistic
     unit_of_measurement:
-      description: Defines the units of measurement of the number, if any.
+      description: Defines the units of measurement of the number, if any. When a `device_class` is set, the unit must be one of the [units listed for that device class](/integrations/number/#list-of-available-device-classes).
       required: false
       type: string
       default: None
@@ -2672,7 +3045,7 @@ sensor:
   type: list
   keys:
     attributes:
-      description: Defines templates for attributes of the entity.
+      description: Defines templates for attributes of the entity. The `device_class`, `state_class`, and `last_reset` attributes are not allowed inside the attributes map. Use the options with the same names instead.
       required: false
       type: [map, template]
       keys:
@@ -2695,12 +3068,12 @@ sensor:
       required: true
       type: template
     state_class:
-      description: "The [state_class](https://contributors.home-assistant.io/core/entities/sensor/#state-classes) of the sensor. This also displays the value based on the user profile number format setting and influences the graphical presentation in the history visualization as a continuous value. If you desire to include the sensor in {% term "Long-term statistics" %}, include this key and assign the appropriate value."
+      description: "The [state_class](/integrations/sensor/#state-class) of the sensor. This also displays the value based on the user profile number format setting and influences the graphical presentation in the history visualization as a continuous value. If you desire to include the sensor in {% term "Long-term statistics" %}, include this key and assign the appropriate value."
       required: false
       type: string
       default: None
     unit_of_measurement:
-      description: "Defines the units of measurement of the sensor, if any. This also displays the value based on the user profile number format setting and influences the graphical presentation in the history visualization as a continuous value."
+      description: "Defines the units of measurement of the sensor, if any. When a `device_class` is set, the unit must be one of the [units listed for that device class](/integrations/sensor/#list-of-available-device-classes). This also displays the value based on the user profile number format setting and influences the graphical presentation in the history visualization as a continuous value."
       required: false
       type: string
       default: None
@@ -3191,11 +3564,11 @@ State:
 Actions on start:
   description: The action or actions run when the vacuum is started.
 Fan speed:
-  description: A template that gets the vacuum's current fan speed.
+  description: A template that gets the vacuum's current fan speed. Requires **Fan speeds** and **Actions on set fan speed**.
 Fan speeds:
-  description: The list of fan speeds the vacuum supports.
+  description: The list of fan speeds the vacuum supports. Requires **Actions on set fan speed**.
 Actions on set fan speed:
-  description: The action or actions run when the fan speed is changed.
+  description: The action or actions run when the fan speed is changed. Requires **Fan speeds**.
 Actions on stop:
   description: The action or actions run when the vacuum is stopped.
 Actions on pause:
@@ -3221,7 +3594,7 @@ vacuum:
   type: list
   keys:
     attributes:
-      description: Defines templates for attributes of the entity. The `fan_speed` and `fan_speed_list` attributes are not allowed inside the attributes map.
+      description: Defines templates for attributes of the entity. The `fan_speed` and `fan_speed_list` attributes are not allowed inside the attributes map. Use the `fan_speed` and `fan_speeds` options instead.
       required: false
       type: [map, template]
       keys:
@@ -3238,11 +3611,12 @@ vacuum:
       required: false
       type: action
     fan_speed:
-      description: Defines a template to get the fan speed of the vacuum.
+      description: Defines a template to get the fan speed of the vacuum. Must render a value in `fan_speeds`. If `fan_speed` is specified, `fan_speeds` and `set_fan_speed` must also be specified.
       required: false
       type: template
+      default: optimistic
     fan_speeds:
-      description: List of fan speeds supported by the vacuum.
+      description: List of fan speeds supported by the vacuum. If `fan_speeds` is specified, `set_fan_speed` must also be specified.
       required: false
       type: [string, list]
     locate:
@@ -3267,7 +3641,7 @@ vacuum:
       required: inclusive
       type: template
     set_fan_speed:
-      description: Defines an action to run when the vacuum is given a command to set the fan speed.
+      description: Defines an action to run when the vacuum is given a command to set the fan speed. Receives the variable `fan_speed`. If `set_fan_speed` is specified, `fan_speeds` must also be specified.
       required: false
       type: action
     start:
@@ -3610,7 +3984,7 @@ weather:
       required: false
       type: template
     condition:
-      description: The current weather condition.
+      description: The current weather condition. It must resolve to one of Home Assistant's [recognized weather conditions](/integrations/weather/#condition-mapping).
       required: true
       type: template
     dew_point:

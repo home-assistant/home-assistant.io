@@ -1,27 +1,10 @@
 ---
-title: Sunricher DALI
 description: Instructions on how to integrate Sunricher DALI with Home Assistant.
-ha_categories:
-  - lighting.lighting_systems
 ha_release: 2025.11
-ha_iot_class: Local Push
-ha_config_flow: true
-ha_codeowners:
-  - '@niracler'
 ha_domain: sunricher_dali
-ha_platforms:
-  - binary_sensor
-  - button
-  - diagnostics
-  - light
-  - scene
-  - sensor
-ha_integration_type: hub
-ha_quality_scale: silver
 related:
   - url: https://www.sunricher.com/din-rail-ethernet-dali-gateway-sr-gw-eda.html
     title: SR-GW-EDA DALI Gateway
-ha_dhcp: true
 ---
 
 The **Sunricher DALI** {% term integration %} allows you to control and monitor DALI lighting devices connected to [Sunricher](https://www.sunricher.com/) gateways. The integration receives real-time push updates to keep entity states synchronized.
@@ -88,6 +71,15 @@ DALI motion sensor devices create two binary sensor entities:
 ### Buttons
 
 Each DALI lighting device has an **Identify** button. Pressing this button triggers the physical device to blink briefly, helping you locate a specific fixture in an installation with many lights. This is useful during initial setup or troubleshooting.
+
+### Events
+
+DALI-2 push-button panels (2-, 4-, 6-, and 8-key models) connected to the gateway create one event entity per physical button. Each button entity reports the following events for use in automations:
+
+- **Single press**: A single short press of the button.
+- **Double press**: A double press of the button (reported as a multi-press event with a press count of 2).
+- **Long press start**: Pressing and holding the button.
+- **Long press end**: Releasing the button after a long press.
 
 ## Data updates
 

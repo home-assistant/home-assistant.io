@@ -1,22 +1,10 @@
 ---
-title: Alpha Bidet Infrared
-description: Integration to control Alpha Bidet bidet seats using an infrared transmitter.
-ha_categories:
-  - health_wellbeing
+description: Integration to control Alpha Bidet bidet seats using an infrared emitter.
 ha_release: '2026.11'
-ha_iot_class: Assumed State
-ha_codeowners:
-  - '@eseverson'
 ha_domain: alpha_bidet_infrared
-ha_config_flow: true
-ha_platforms:
-  - button
-  - select
-ha_integration_type: device
-ha_quality_scale: bronze
 ---
 
-The **Alpha Bidet Infrared** {% term integration %} lets you control an Alpha Bidet bidet seat using any infrared transmitter previously configured in Home Assistant. It sends the same infrared commands as the bidet's wireless remote.
+The **Alpha Bidet Infrared** {% term integration %} lets you control an Alpha Bidet bidet seat using any infrared emitter previously configured in Home Assistant. It sends the same infrared commands as the bidet's wireless remote.
 
 Because the integration communicates over infrared, it operates in a one-way, fire-and-forget fashion: commands are sent to the bidet but there is no feedback channel to confirm the current state. The integration therefore uses assumed states, and restores the last water and seat temperature it sent after a restart.
 
@@ -42,11 +30,22 @@ For example, you can use an ESPHome device with an IR LED pointed at your bidet.
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
-Infrared transmitter:
-  description: The infrared transmitter entity to use for sending commands. This must be an entity provided by a hardware integration (such as ESPHome) that has already been set up with an IR transmitter. Each infrared transmitter can control one bidet.
+Infrared emitter:
+  description: The infrared emitter entity to use for sending commands. This must be an entity provided by a hardware integration (such as ESPHome) that has already been set up with an IR emitter. Each infrared emitter can control one bidet.
 Bidet model:
   description: The Alpha Bidet model to control, which determines the IR command set the integration uses.
 {% endconfiguration_basic %}
+
+## Reconfiguring the integration
+
+If you replace your infrared emitter, or want the bidet controlled by a different one, you can update the device without removing and re-adding the integration.
+
+1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
+2. Find the **Alpha Bidet Infrared** integration and select it.
+3. Next to the bidet you want to change, select the three dots {% icon "mdi:dots-vertical" %} menu and choose **Reconfigure**.
+4. Select the new infrared emitter and select **Submit**.
+
+The same rules as during setup apply: each infrared emitter can control one bidet. Changing the emitter keeps the bidet's entities and their entity IDs, so your dashboards and automations keep working. The bidet model cannot be changed. To switch models, [remove the integration](#removing-the-integration) and add it again.
 
 ## Supported functionality
 
@@ -159,7 +158,7 @@ Functions that are only on the bidet's control panel, such as power, the nightli
 
 ### Infrared transmission
 
-The infrared transmitter needs a clear line of sight to the bidet's receiver. A blocked or missed command is not reported.
+The infrared emitter needs a clear line of sight to the bidet's receiver. A blocked or missed command is not reported.
 
 ## Removing the integration
 

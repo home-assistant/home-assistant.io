@@ -11,8 +11,12 @@
   "categories": [
     "energy.energy_prices"
   ],
+  "connectivity": [
+    "cloud"
+  ],
   "platforms": [
     "binary_sensor",
+    "diagnostics",
     "sensor"
   ]
 }

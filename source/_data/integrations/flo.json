@@ -10,8 +10,12 @@
   "categories": [
     "water.meters_leak_detection"
   ],
+  "connectivity": [
+    "cloud"
+  ],
   "platforms": [
     "binary_sensor",
+    "event",
     "sensor",
     "switch"
   ]
