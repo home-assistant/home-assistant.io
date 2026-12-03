@@ -8,7 +8,7 @@ Retrieve ferry departure information from [Trafikverket](https://www.trafikverke
 
 ## Prerequisites
 
-Please click [here](https://data.trafikverket.se/) and register to obtain the API key.
+To get an API key, [register on the Trafikverket open data portal](https://data.trafikverket.se/).
 
 {% include integrations/config_flow.md %}
 
