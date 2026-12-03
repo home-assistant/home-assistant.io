@@ -101,6 +101,13 @@ Once registration is complete, continue with the steps described in the configur
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
+Username:
+  description: "The email address of your VeSync account."
+Password:
+  description: "The password of your VeSync account."
+{% endconfiguration_basic %}
+
+{% configuration_basic %}
 Email:
   description: "The email address of your VeSync account."
 Password:
