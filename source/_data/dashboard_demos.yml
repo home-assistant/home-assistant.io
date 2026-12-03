@@ -924,6 +924,7 @@ heights:
   feature_area_controls: 184
   feature_temperature_forecast: 120
   feature_precipitation_forecast: 120
+  tile_feature_grid: 184
   tile_sections: 507
   view_types: 480
   view_sections: 809
@@ -1552,6 +1553,29 @@ demos:
           forecast_type: daily
           days_to_show: 7
           precipitation_type: amount
+
+  # Tile cards with features, at the top of source/dashboards/features.markdown
+  # and in the features part of source/dashboards/cards.markdown
+  tile_feature_grid:
+    - type: tile
+      entity: light.reading_lamp
+      grid_options:
+        columns: 6
+      features:
+        - type: light-brightness
+        - type: light-color-temp
+    - type: tile
+      entity: climate.living_room
+      grid_options:
+        columns: 6
+      features:
+        - type: climate-hvac-modes
+          hvac_modes:
+            - heat
+            - cool
+            - dry
+            - "off"
+        - type: target-temperature
 
   # Clock card, the examples of source/_dashboards/clock.markdown
   clock_default:
