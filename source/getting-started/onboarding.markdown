@@ -11,6 +11,7 @@ In your browser, open the address shown in your installation guide.
 
 - For {% term "Home Assistant Operating System" %}, this is usually `http://homeassistant.local/`.
   - If Home Assistant does not open at that address, try `http://homeassistant.local:8123/`.
+  - If neither address opens, check your router's web interface for the IP address of your Home Assistant device. Then try `http://x.x.x.x/`, and if needed `http://x.x.x.x:8123/`, replacing `x.x.x.x` with that IP address.
   - Result: You now see the **Preparing Home Assistant** page, while Home Assistant downloads its latest version. This might take 20 minutes or more, depending on your hardware and internet connection. Once preparation is finished, the welcome screen is shown.
 - For {% term "Home Assistant Container" %}, this is usually `http://YOUR_HOST:8123`, where `YOUR_HOST` is the host name or IP address of the computer running Home Assistant Container.
   - Result: The welcome screen is shown.
@@ -42,7 +43,7 @@ To create an account for your new installation:
 
 To restore a backup of a previous installation:
 
-1. On the welcome screen, under **Or restore**, select **Upload backup** or **Home Assistant Cloud**.
+1. On the welcome screen, under **Or restore**, select **Upload backup** or **Home Assistant Link**.
 2. Refer to [Restoring a backup during onboarding](/common-tasks/general/backups/#restoring-a-backup-during-onboarding) for the steps.
    - If you have a Home Assistant Yellow, follow the [Yellow documentation on restoring or migrating from a backup](https://support.nabucasa.com/hc/articles/25454643790237).
    - If you have a Home Assistant Green, follow the [Green documentation on restoring or migrating from a backup](https://support.nabucasa.com/hc/articles/25160431579165).

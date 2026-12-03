@@ -1,11 +1,11 @@
 ---
-title: "Cloud Update"
+title: "Link Update"
 description: "Alexa skill now live in Germany, UK, Canada, Australia and India."
 date: 2018-02-19 01:00:00
 date_formatted: "February 19, 2018"
 author: Paulus Schoutsen
 author_twitter: balloob
-categories: Cloud
+categories: Home Assistant Link
 ---
 
 We're happy to announce that the Home Assistant skill is now available in Canada, UK, Germany, India and Australia! Check it out in the [Amazon Alexa Skill store][alexa skill].

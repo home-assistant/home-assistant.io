@@ -83,7 +83,7 @@ The model numbers in parentheses identify specific regional variants of each pro
 - Cosori Smart 3.7 and 5.8 Qt. Air Fryer (CS137-AF, CS158-AF)
 - Cosori TurboBlaze 6 Qt. Air Fryer (CAF-DC601S)
 - Cosori Dual Blaze 6.8 Qt. Air Fryer (CAF-P583S)
-- Cosori Dual Air Fryer (CAF-TF101S, CAF-TF102S)
+- Cosori Twinfry Dual Air Fryer (CAF-TF101S, CAF-TF102S)
 - Cosori Turbo Tower Pro Smart Air Fryer (CAF-DC111S)
 
 ## Unsupported devices
@@ -99,13 +99,6 @@ Before you can use this {% term integration %}, all devices must be registered w
 Once registration is complete, continue with the steps described in the configuration section below.
 
 {% include integrations/config_flow.md %}
-
-{% configuration_basic %}
-Username:
-  description: "The email address of your VeSync account."
-Password:
-  description: "The password of your VeSync account."
-{% endconfiguration_basic %}
 
 {% configuration_basic %}
 Email:
@@ -128,16 +121,16 @@ On air fryers with two baskets, the button and sensor entities are created once 
 #### Binary sensors
 
 - **Sync baskets**
-  - **Description**: Shows whether the sync mode from the VeSync app is on, so that both baskets finish cooking at the same time.
+  - **Description**: Shows whether both baskets use the same settings.
   - **Available for**: Air fryers with two baskets.
 
 #### Buttons
 
 - **Stop cooking**
-  - **Description**: Stops the current cooking program.
+  - **Description**: Stops cooking or preheating.
   - **Available for**: All air fryers.
 - **Pause cooking** and **Resume cooking**
-  - **Description**: Pauses the current cooking program, or resumes a paused program.
+  - **Description**: Pauses cooking, or resumes paused cooking with the remaining time.
   - **Available for**: Smart 3.7 and 5.8 Qt. Air Fryer and Turbo Tower Pro Smart Air Fryer.
 
 #### Sensors
@@ -152,7 +145,7 @@ On air fryers with two baskets, the button and sensor entities are created once 
 - **Cooking set time**
   - **Description**: The cooking time that is set for the current program.
 - **Cooking end**
-  - **Description**: The time when the current program finishes. The value is unknown while cooking is paused or stopped.
+  - **Description**: The time when the current program finishes, preheating included. The value is unknown while cooking is paused or stopped.
 - **Preheating set time**
   - **Description**: The preheating time that is set for the current program.
   - **Available for**: Smart 3.7 and 5.8 Qt. Air Fryer and TurboBlaze 6 Qt. Air Fryer.
@@ -213,7 +206,7 @@ Each air purifier is added as a device with the following entities.
   - **Description**: Locks or unlocks the buttons on the device.
   - **Available for**: Air purifiers that report their child lock status.
 - **Light detection**
-  - **Description**: When turned on, the air purifier adjusts its display and fan when the room gets dark.
+  - **Description**: When turned on, the air purifier responds to the light level in the room.
   - **Available for**: Vital 200S and EverestAir.
 
 ### Fans
@@ -242,7 +235,7 @@ Each fan is added as a device with the following entities.
   - **Description**: Locks or unlocks the buttons on the device.
   - **Available for**: Fans that report their child lock status.
 - **Mute**
-  - **Description**: Turns the button sounds on or off.
+  - **Description**: Mutes the sounds the device makes.
   - **Available for**: Classic 42-Inch Tower Fan.
 
 ### Humidifiers
@@ -266,7 +259,7 @@ Each humidifier is added as a device with the following entities.
 #### Lights
 
 - **Night light**
-  - **Description**: Turns the color night light on or off, and sets its brightness and color.
+  - **Description**: Turns the color night light on or off, and sets its brightness and color. You can control the night light while mist output is off.
   - **Available for**: OasisMist 4.5L (LUH-O451S-WEU).
 
 #### Numbers
@@ -373,18 +366,11 @@ Weekly, monthly, and yearly outlet energy use is fetched every 6 hours, and firm
 
 ## Known limitations
 
-- Two-factor authentication is not supported. Turn it off for your VeSync account before you set up the integration.
-- The Multicolor Bulb (ESL100MC) supports brightness only. Color control is not available.
-- The Valceno WiFi Bulb (XYD0001) supports brightness and color temperature only. Color control is not available.
-- The 10A WiFi Outlet (ESW10) has no energy monitoring, so its power and energy sensors do not show values.
-- The WYLDR Smart Plug (WYLDR16A1081) has no energy history, so its weekly, monthly, and yearly energy sensors do not show values.
-
-
-## Known limitations
-
+- Two-factor authentication isn't supported. Turn it off for your VeSync account before you set up the integration.
 - The Multicolor Bulb (ESL100MC) only supports brightness, and the Valceno WiFi Bulb (XYD0001) only supports brightness and color temperature. Color control isn't available for either.
 - The 10A WiFi Outlet (ESW10) has no energy monitoring.
 - The WYLDR Smart Plug (WYLDR16A1081) has no energy history, so its weekly, monthly, and yearly energy sensors don't show values.
+- The night light of the OasisMist 4.5L can't be dimmed below 40% brightness.
 
 ## Removing the integration
 

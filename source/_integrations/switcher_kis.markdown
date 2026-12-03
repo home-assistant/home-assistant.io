@@ -89,21 +89,16 @@ For Switcher light control devices (Switcher Runner S11, Switcher Runner S12, an
 
 ### Sensors
 
-For Switcher power control devices (Switcher Power Plug, Switcher Touch, Switcher V2/V4, Switcher Mini, Switcher Heater) the integration provides the following sensors:
-| Sensor Name         | Description                                            | Example           |
-| ------------------- | ------------------------------------------------------ | ----------------- |
-| `Auto Shutdown`*    | The auto shutdown time limit configured on the device  | 01:30:00          |
-| `Remaining Time`*   | Time remaining to shutdown (auto or timer)             | 01:29:41          |
-| `Electric Current`  | The electric current in amps                           | 12.5 A            |
-| `Power Consumption` | The power consumption in watts                         | 2756 W            |
+For Switcher power control devices (Switcher Power Plug, Switcher Touch, Switcher V2/V4, Switcher Mini, Switcher Heater), the integration provides the following sensors:
 
-*Currently not supported for Switcher Power Plug
+- **Shutdown time**: The date and time when the device will turn off, either by auto shutdown or by a timer. The sensor is **Unknown** when no timer is running. Not available for Switcher Power Plug.
+- **Auto-off**: The auto shutdown time limit configured on the device, shown in minutes by default. This sensor is disabled by default. Not available for Switcher Power Plug.
+- **Electric current**: The electric current in amperes, for example 12.5 A.
+- **Power consumption**: The power consumption in watts, for example 2756 W.
 
-For Switcher Breeze the integration provides the following sensor:
-| Sensor Name           | Description                                            | Example           |
-| --------------------- | ------------------------------------------------------ | ----------------- |
-| `Current temperature` | The current temperature in celsius                     | 25.0 °C           |
+For Switcher Breeze, the integration provides the following sensor:
 
+- **Current temperature**: The current temperature in degrees Celsius, for example 25.0 °C.
 
 ### Switches
 
@@ -260,6 +255,35 @@ automation: |
 
 {% enddetails %}
 
+### Show the remaining time as a countdown
+
+The **Shutdown time** sensor shows when the device will turn off. If you prefer a countdown in `HH:MM:SS` format, you can create a [template sensor](/integrations/template/) based on the **Shutdown time** sensor. The example below updates every 5 seconds and shows `00:00:00` when no timer is running. Replace `sensor.water_heater_shutdown_time` with the entity ID of your **Shutdown time** sensor.
+
+Add the following to your {% term "`configuration.yaml`" %}:
+
+{% include integrations/restart_ha_after_config_inclusion.md %}
+
+```yaml
+template:
+  - triggers:
+      - trigger: time_pattern
+        seconds: "/5"
+      - trigger: state
+        entity_id: sensor.water_heater_shutdown_time
+    sensor:
+      - name: "Water heater remaining time"
+        unique_id: water_heater_remaining_time
+        icon: mdi:av-timer
+        state: >
+          {% set entity = 'sensor.water_heater_shutdown_time' %}
+          {% set s = 0 %}
+          {% if has_value(entity) %}
+            {% set left = states(entity) | as_datetime - now() %}
+            {% set s = [left.total_seconds() | int, 0] | max %}
+          {% endif %}
+          {{ '%02d:%02d:%02d' % (s // 3600, s % 3600 // 60, s % 60) }}
+```
+
 ## Data updates
 
 Switcher devices push their state to Home Assistant. Each device broadcasts its current status on the local network every few seconds, and the integration updates the entities as soon as a broadcast is received. There is no polling.
@@ -271,7 +295,7 @@ If Home Assistant does not receive a broadcast from a device for 30 seconds, the
 - The integration relies on broadcasts from the Switcher devices, so Home Assistant and the devices need to be on the same local network. If they are on different networks, like separate VLANs or subnets, you need to forward the broadcast traffic between them. For details, see [Devices are not discovered or become unavailable](#devices-are-not-discovered-or-become-unavailable).
 - The Switcher Breeze picks up commands from the air conditioner's own remote to keep its state up to date. If it misses a command, for example because the remote was not pointed toward it, the state in Home Assistant can go out of sync. Use the **Assume on** and **Assume off** buttons to correct it. To correct it automatically, see [Keep the air conditioner state in sync using a power sensor](#automation-keep-the-air-conditioner-state-in-sync-using-a-power-sensor).
 - The Switcher Breeze climate entity is only created if the integration supports the air conditioner remote selected in the Switcher app. If the remote is not supported, a warning is logged and no climate entity is created.
-- The **Set auto-off** and **Turn on with timer** actions, and the **Auto Shutdown** and **Remaining Time** sensors, are not available for the Switcher Power Plug.
+- The **Set auto-off** and **Turn on with timer** actions, and the **Shutdown time** and **Auto-off** sensors, are not available for the Switcher Power Plug.
 - Switcher lights can only be turned on and off. Brightness and color control are not supported.
 - The integration does not support changing device settings that are only available in the Switcher app, like schedules.
 
