@@ -12,7 +12,7 @@ For example, the installer can write the {% term "Home Assistant Operating Syste
 Installing Home Assistant with the Home Assistant Installer requires two main components:
 
 - The computer where you download and run the Home Assistant Installer.
-- The [supported hardware or virtual machine](#supported-hardware-or-virtual-machine) where {% term "Home Assistant Operating System" %} is installed and that runs Home Assistant.
+- The [supported hardware or virtual machine](#supported-hardware-and-virtual-machines) where {% term "Home Assistant Operating System" %} is installed and that runs Home Assistant.
 
 For example, your laptop runs the installer, and a Raspberry Pi runs Home Assistant.
 
