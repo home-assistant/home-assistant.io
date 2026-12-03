@@ -66,7 +66,8 @@ When you assign a device to an area, its entities are in that area too, unless y
 3. Turn off **Use device area**, select the area, and then select **Update**.
    - An entity without a name of its own always uses the area of its device.
 
-An entity with its own area works like any other entity in that area. Keep the following in mind:
+An entity with its own area belongs to that area, for example, when you target the area in an automation.
+Assigning an entity its own area also has these effects:
 
 - The entity keeps its own area when you move its device to another area later.
   To make the entity follow the area of its device again, turn on **Use device area** in the entity settings.
