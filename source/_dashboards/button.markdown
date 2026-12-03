@@ -149,12 +149,9 @@ tap_action:
 
 Example of 4 buttons on a vertical stack card:
 
-<p class='img'>
-<img src='/images/dashboards/buttons_on_vertical_stack_card.png' alt='Screenshot of a vertical stack card with 4 buttons and an entity selector'>
-Screenshot of a vertical stack card with 4 buttons and an entity selector.
-</p>
+{% include dashboard/demo.html demo="button_vertical_stack" caption="A vertical stack card with 4 buttons and an entity selector." %}
 
-The image shows a vertical stack card with 4 buttons arranged in a horizontal stack card and an entity selector. The buttons use the toggle action to run a script, for example, the Netflix script, which starts up the TV and opens Netflix. To learn how to create scripts, refer to [scripts](/docs/script/).
+The demo shows a vertical stack card with 4 buttons arranged in a horizontal stack card and an entity selector. The buttons use the toggle action to run a script, for example, the Netflix script, which starts up the TV and opens Netflix. To learn how to create scripts, refer to [scripts](/docs/script/).
 
 ```yaml
 type: vertical-stack

@@ -564,6 +564,34 @@ entities:
       friendly_name: Dining Ceiling
       supported_color_modes:
         - onoff
+  # The buttons on a vertical stack card of source/_dashboards/button.markdown
+  - entity_id: input_select.living_room_scene
+    state: TV
+    attributes:
+      friendly_name: Living room scene
+      options:
+        - TV
+        - Movie
+        - Reading
+        - "Off"
+  - entity_id: script.netflix
+    state: "off"
+    attributes:
+      friendly_name: Netflix
+      icon: mdi:netflix
+  - entity_id: script.youtube
+    state: "off"
+    attributes:
+      friendly_name: YouTube
+      icon: mdi:youtube
+  - entity_id: script.wake_on_lan
+    state: "off"
+    attributes:
+      friendly_name: Wake on LAN
+  - entity_id: script.sleep
+    state: "off"
+    attributes:
+      friendly_name: Sleep
 
   # Sensor, thermostat, humidifier, alarm panel and plant status cards, see
   # their pages in source/_dashboards
@@ -908,6 +936,9 @@ heights:
   date_tokyo: 56
   button_top: 120
   button_script: 120
+  button_vertical_stack: 183
+  badges_top: 152
+  badges_alert: 152
   entity_top: 248
   entities_buttons_row: 186
   glance_sample: 280
@@ -1614,6 +1645,97 @@ demos:
         perform_action: script.turn_on
         data:
           entity_id: script.turn_off_lights
+
+  button_vertical_stack:
+    - type: vertical-stack
+      grid_options:
+        columns: 12
+      cards:
+        - entities:
+            - entity: input_select.living_room_scene
+              name: Scene
+          show_header_toggle: false
+          type: entities
+        - type: horizontal-stack
+          cards:
+            - name: Watch Netflix
+              entity: script.netflix
+              type: button
+              tap_action:
+                action: toggle
+              hold_action:
+                action: more-info
+              show_name: true
+              show_icon: true
+            - name: Watch YouTube
+              entity: script.youtube
+              type: button
+              tap_action:
+                action: toggle
+              hold_action:
+                action: more-info
+              show_name: true
+              show_icon: true
+            - name: Wake PC
+              entity: script.wake_on_lan
+              type: button
+              tap_action:
+                action: toggle
+              icon: mdi:desktop-tower
+              show_name: true
+              show_icon: true
+              show_state: false
+            - name: Go to sleep
+              entity: script.sleep
+              type: button
+              tap_action:
+                action: toggle
+              icon: mdi:sleep
+              hold_action:
+                action: more-info
+              show_name: true
+              show_icon: true
+
+  # Badges, the badges at the top of source/dashboards/badges.markdown and
+  # the alert badges there, in a sections view without sections
+  badges_top:
+    view:
+      type: sections
+      badges:
+        - type: entity
+          entity: sensor.outside_temperature
+        - type: entity
+          entity: light.living_room
+          show_name: true
+          state_content:
+            - state
+            - brightness
+        - type: entity
+          entity: media_player.living_room_speaker
+          show_name: true
+          state_content:
+            - media_artist
+            - media_title
+        - type: entity
+          entity: vacuum.downstairs_vacuum
+      sections: []
+
+  badges_alert:
+    view:
+      type: sections
+      badges:
+        - type: alert
+          entity: binary_sensor.movement_backyard
+          alert_color: red
+        - type: alert
+          entity: alarm_control_panel.alarm
+          clear_color: orange
+        - type: alert
+          entity: lock.kitchen_door
+          alert_color: amber
+        - type: alert
+          entity: binary_sensor.basement_floor_wet
+      sections: []
 
   # Entity card, source/_dashboards/entity.markdown
   entity_top:
