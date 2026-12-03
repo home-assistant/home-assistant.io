@@ -49,7 +49,7 @@ To add the Home Assistant Installer to your Windows computer:
 1. Go to the [releases of the Home Assistant Installer](https://github.com/home-assistant/installer/releases).
 2. Under **Assets** of the newest release, download the file that ends in `_x64-setup.exe`.
 3. Double-click the downloaded `.exe` file.
-- If Smart App Control blocks the run, go to **Settings** > **Privacy & security** > **Windows Security** > **App & browser control**, select **Smart App Control settings** and turn it **Off** .
+   - If Smart App Control blocks the run, go to **Settings** > **Privacy & security** > **Windows Security** > **App & browser control**, select **Smart App Control settings** and turn it **Off**.
    - If Windows shows **Windows protected your PC**, select **More info**, then **Run anyway**.
    - Result: The setup of the Home Assistant Installer opens on its welcome screen. The setup adds the installer for your user account only, so it doesn't ask for an administrator password.
 4. Select **Next**.
@@ -74,7 +74,6 @@ To start the Home Assistant Installer on Windows:
    - If you select a drive to write to: 
      - The installer asks to restart as administrator. Select **Restart as administrator**, then select **Yes** when Windows asks whether the app may make changes to your device. The installer opens again on the same step, with your choices kept.
      - After the installer has written the drive, Windows might offer to format it. Select **Cancel**.
-   - After the installer has written the drive, Windows may offer to format it. Select **Cancel**.
 
 ### Updating the Home Assistant Installer on Windows
 
