@@ -239,6 +239,10 @@ entities:
         - Delicates
         - Heavy duty
         - Quick wash
+  - entity_id: time.wake_up_alarm
+    state: "07:30:00"
+    attributes:
+      friendly_name: Wake-up alarm
   # Paused, as an active timer counts down to a fixed time that would be past
   - entity_id: timer.laundry
     state: paused
@@ -904,6 +908,7 @@ heights:
   feature_select_options: 120
   feature_target_humidity: 120
   feature_target_temperature: 120
+  feature_time: 120
   feature_timer_actions: 120
   feature_timer_presets: 120
   feature_timer_progress: 120
@@ -1382,6 +1387,14 @@ demos:
       features:
         - type: target-temperature
           style: slider
+
+  feature_time:
+    - type: tile
+      entity: time.wake_up_alarm
+      grid_options:
+        columns: 12
+      features:
+        - type: time-set
 
   feature_timer_actions:
     - type: tile

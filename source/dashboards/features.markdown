@@ -1033,6 +1033,28 @@ style:
   default: buttons
 {% endconfiguration %}
 
+## Time
+
+Widget that displays hour and minute dropdowns to set the time for the [time](/integrations/time), [datetime](/integrations/datetime), and [input datetime](/integrations/input_datetime) entities. Input datetime entities need to include a time. When the time is shown in 12-hour format, an AM/PM dropdown is shown as well. For datetime and input datetime entities with a date, only the time changes and the date is kept.
+
+{% include dashboard/demo.html demo="feature_time" caption="The tile card with the time feature." %}
+
+```yaml
+features:
+  - type: "time-set"
+```
+
+{% configuration features %}
+type:
+  required: true
+  description: "`time-set`"
+  type: string
+time_format:
+  required: false
+  description: "The time format to show. It can be `language`, `system`, `12`, or `24`. Use `24` for times that are durations rather than a time of day. If not set, it follows the time format in your user profile."
+  type: string
+{% endconfiguration %}
+
 ## Timer actions
 
 Widget that displays buttons to start, pause, cancel, and finish a [timer](/integrations/timer). Buttons are only enabled when the action is valid for the current timer state. While the timer is running, the start button becomes a restart button, which restarts the timer with the duration it was last started with, ignoring the remaining time.
