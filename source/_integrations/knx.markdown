@@ -157,6 +157,20 @@ knx:
 
 Please see the dedicated platform sections below about how to configure them correctly.
 
+### Entity suggestions
+
+Instead of setting up every entity by hand, you can let the KNX panel suggest entities for your installation. Suggestions need [project data](#project-data), so upload your ETS project file in the KNX panel first.
+
+To see the suggestions, go to **Entities** in the KNX panel and add an entity. On the page where you select the entity type, select **Show suggestions**. You can adjust the suggested names, select the suggestions you want, and create all of them at once.
+
+Suggestions come from three sources:
+
+- **Existing entities**: The configuration of an entity you already set up in the KNX panel, suggested for channels that are wired the same way on the same device and on identically programmed devices.
+- **Functional blocks**: Information about the channels of a device that newer KNX application programs provide.
+- **Building functions**: The functions you added to the rooms of the building structure in ETS, like lights, sun protection, heating, and sockets.
+
+If a suggestion uses group addresses that one of your entities already uses, the panel marks it and names that entity.
+
 ### Group addresses
 
 Group addresses are configured as strings or integers in the format "1/2/3" for 3-level GA-structure, "1/2" for 2-level GA-structure or "1" for free GA-structure.
@@ -275,7 +289,7 @@ States of diagnostic entities of the "KNX Interface" device are {% term polling 
 
 ## Project data
 
-Project data has the group addresses of your installation with their names and data point types, its devices, and its building structure. With it, the KNX integration decodes telegrams, names group addresses in the group monitor and in trigger data, and suggests entities. You can upload a project file in the KNX panel.
+Project data has the group addresses of your installation with their names and data point types, its devices, and its building structure. With it, the KNX integration decodes telegrams, names group addresses in the group monitor and in trigger data, and [suggests entities](#entity-suggestions). You can upload a project file in the KNX panel.
 
 ### Providing project data from another program
 
@@ -526,7 +540,7 @@ These tools set up and manage KNX entities the same way the KNX panel does.
 
 `list_entity_suggestions`, `get_entity_schema`, `validate_entity`, `create_entity`, and `create_device` create entities.
 An agent can create an entity from a suggestion.
-Suggestions are based on your project file and on the KNX entities you already have.
+[Suggestions](#entity-suggestions) are based on your project file and on the KNX entities you already have.
 An agent can also put a configuration together from the group addresses of your installation, or adjust a suggestion.
 `validate_entity` checks a configuration without creating anything.
 `create_device` adds a new Home Assistant {% term device %} that the agent can assign entities to, so entities that belong together are grouped.
