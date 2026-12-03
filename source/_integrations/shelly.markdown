@@ -493,7 +493,6 @@ For more details, refer to the [Infrared](/integrations/infrared/) integration.
 The **Infrared receiver** entity is only created when RAW receive is enabled on the Shelly device.
 If RAW receive is disabled and the device runs up-to-date firmware, Home Assistant shows a repair issue for the device.
 To enable RAW receive from Home Assistant, open the repair issue and select **Enable RAW receive**.
-If you see neither the entity nor the repair issue, update the firmware of the Shelly device.
 
 ## Shelly Thermostatic Radiator Valve (TRV)
 
