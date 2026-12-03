@@ -97,6 +97,10 @@ Username:
   description: The username for the account you created on your OpenWrt device. Use the dedicated `hass` user rather than `root` to follow the principle of least privilege.
 Password:
   description: The password for the user above.
+Uses an SSL certificate:
+  description: Connects to your OpenWrt device over HTTPS instead of HTTP. By default, off.
+Verify SSL certificate:
+  description: Checks the SSL certificate of your OpenWrt device when you connect over HTTPS. OpenWrt uses a self-signed certificate by default, so you might need to turn this off. By default, on.
 DHCP software:
   description: "The DHCP software used in your OpenWrt device: `dnsmasq`, `odhcpd`, or `none`. Use `none` if neither service is used on the device, for example, if it's a bridged access point."
 {% endconfiguration_basic %}

@@ -54,9 +54,9 @@ Screenshot of the new Assist debug tool.
 [Assist Pipeline integration]: https://www.home-assistant.io/integrations/assist_pipeline/
 [Assist dialog]: /voice_control/
 
-## Voice Assistant powered by Home Assistant Cloud
+## Voice Assistant powered by Home Assistant Link
 
-The [Home Assistant Cloud][nc] subscription, besides end-to-end encrypted remote connection, includes state of the art speech-to-text and text-to-speech services. This allows your voice assistant to speak 130+ languages (including dialects like Peruvian Spanish) and is extremely fast to respond. Sample:
+The [Home Assistant Link][nc] (formerly known as Home Assistant Cloud) subscription, besides end-to-end encrypted remote connection, includes state of the art speech-to-text and text-to-speech services. This allows your voice assistant to speak 130+ languages (including dialects like Peruvian Spanish) and is extremely fast to respond. Sample:
 
 <audio preload controls src="/images/assist/ha_cloud.mp3"></audio>
 
@@ -64,7 +64,7 @@ As a subscriber, you can directly start using voice in Home Assistant. You will 
 
 In addition to high quality speech-to-text and text-to-speech for your voice assistants, you will also be supporting the development of Home Assistant itself.
 
-[Join Home Assistant Cloud today][nc]
+[Join Home Assistant Link today][nc]
 
 [nc]: https://www.nabucasa.com
 

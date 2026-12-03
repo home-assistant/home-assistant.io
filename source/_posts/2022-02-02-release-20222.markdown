@@ -82,11 +82,11 @@ Before we dive into this release, we have some news and updates from
 
 ### Annual subscriptions now available for the United States <!-- omit in toc -->
 
-The ability to subscribe to [Home Assistant Cloud](https://www.nabucasa.com)
+The ability to subscribe to [Home Assistant Link](https://www.nabucasa.com) (formerly known as Home Assistant Cloud)
 anually, was one of the most requested features since Nabu Casa was founded and has been
 announced at the [State of the Open Home](/state-of-the-open-home/) in December.
 
-As of today, annual subscriptions to Home Assistant Cloud are available
+As of today, annual subscriptions to Home Assistant Link are available
 for the United States. 🎉
 
 [Read more about the announcement on the Nabu Casa website](https://www.nabucasa.com/more-info/subscriptions-feb-22/)
@@ -94,7 +94,7 @@ for the United States. 🎉
 ### Improved infrastructure<!-- omit in toc -->
 
 Nabu Casa's new payment system is part of revamped cloud system that they are
-rolling out, and this will bring more improvements to the Home Assistant Cloud
+rolling out, and this will bring more improvements to the Home Assistant Link
 services.
 
 They already improved our remote access infrastructure to make sure it's routing
@@ -368,7 +368,7 @@ noteworthy changes this release:
 - The Google Assistant integration can now be set up to use local
   fulfillment, thanks to [@LoekSangers]! Please note that this only applies to
   manual setups. This is already handled automatically when using the Home
-  Assistant Cloud.
+  Assistant Link.
 - ZHA devices now have identify buttons, so you know which light you are
   dealing with, thanks [@dmulcahey]! (Tip: also nice for visual notifications)
 - We now enable Low Latency HLS (LL-HLS) by default to lower stream latency.

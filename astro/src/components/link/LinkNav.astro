@@ -1,0 +1,275 @@
+---
+// Product bar of the Home Assistant Link page: "Home Assistant Link",
+// links to the page's sections and a "Get Link" button. Ported as is
+// from the Link concept artifact:
+//   - Place it first in the page, before the hero. It sticks to the top
+//     of the window and overlaps the hero (a negative margin as tall as
+//     the bar, `--nav-h`, measured by the script), transparent until
+//     the page scrolls, then frosted white with a hairline (is-stuck).
+//   - Below 961px the links fold into a menu behind a round HA Blue
+//     button; the "Get Link" button stays (below 341px it moves into
+//     the menu). The menu comes after the button in the page, so the
+//     keyboard reaches its links straight after opening it.
+// The page's site header should scroll away (Site's `stickyHeader`
+// off), so only this bar stays on top.
+import LinkCta from "./LinkCta.astro";
+
+interface Link {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  links: Link[];
+  ctaHref: string;
+  ctaLabel: string;
+}
+
+const { links, ctaHref, ctaLabel } = Astro.props;
+---
+
+<div class="nav-bar" data-link-nav>
+  <div class="wrap nav-bar__inner">
+    <a class="nav-bar__logo" href="#top" aria-label="Home Assistant Link, back to top">
+      <span class="ha">Home Assistant</span>{" "}<span class="product">Link</span>
+    </a>
+    <div class="nav-bar__mobile">
+      <LinkCta href={ctaHref}>{ctaLabel}</LinkCta>
+      <button
+        class="menu-btn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="link-nav-links"
+        aria-label="Open menu"
+      >
+        <span>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M3 18V16H21V18H3ZM3 13V11H21V13H3ZM3 8V6H21V8H3Z" fill="#002E3E" />
+          </svg>
+        </span>
+      </button>
+    </div>
+    <nav aria-label="Page">
+      <ul class="nav-links" id="link-nav-links">
+        {
+          links.map(({ label, href }) => (
+            <li>
+              <a class="link" href={href}>
+                {label}
+              </a>
+            </li>
+          ))
+        }
+        <li class="nav-links__cta">
+          <LinkCta href={ctaHref}>{ctaLabel}</LinkCta>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<script>
+  // The menu button opens and closes the folded links; choosing a link
+  // or pressing Escape closes them. The links come right after the
+  // button in the page, so Tab moves from the button into the menu.
+  const button = document.querySelector<HTMLButtonElement>(".menu-btn");
+  const links = document.getElementById("link-nav-links");
+  const setOpen = (open: boolean) => {
+    button?.setAttribute("aria-expanded", String(open));
+    button?.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    links?.classList.toggle("is-open", open);
+  };
+  const isOpen = () => button?.getAttribute("aria-expanded") === "true";
+  button?.addEventListener("click", () => setOpen(!isOpen()));
+  links?.querySelectorAll("a").forEach((link) =>
+    link.addEventListener("click", () => setOpen(false)),
+  );
+  document
+    .querySelector("[data-link-nav]")
+    ?.addEventListener("keydown", (event) => {
+      if ((event as KeyboardEvent).key !== "Escape" || !isOpen()) return;
+      setOpen(false);
+      button?.focus();
+    });
+
+  // Measure the bar (--nav-h: the hero starts under it) and frost it
+  // once it sticks to the top of the window.
+  const bar = document.querySelector<HTMLElement>("[data-link-nav]");
+  if (bar) {
+    const measure = () =>
+      document.documentElement.style.setProperty(
+        "--nav-h",
+        `${bar.offsetHeight}px`,
+      );
+    const stick = () =>
+      bar.classList.toggle(
+        "is-stuck",
+        window.scrollY > 0 && bar.getBoundingClientRect().top <= 0.5,
+      );
+    addEventListener("scroll", stick, { passive: true });
+    addEventListener("resize", () => {
+      measure();
+      stick();
+    });
+    measure();
+    stick();
+  }
+</script>
+
+<style>
+  .nav-bar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: transparent;
+    backdrop-filter: none;
+    border-bottom: 1px solid transparent;
+    margin-bottom: calc(var(--nav-h, 87px) * -1);
+    transition:
+      background 0.25s,
+      border-color 0.25s,
+      backdrop-filter 0.25s;
+  }
+  .nav-bar.is-stuck {
+    background: #ffffffeb;
+    backdrop-filter: blur(8px);
+    border-bottom-color: var(--banner-stroke);
+  }
+  .nav-bar__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 80px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+  .nav-bar__logo {
+    text-decoration: none;
+    font-family: var(--fonts-primary);
+    font-size: 28px;
+    color: var(--text-display);
+    white-space: nowrap;
+  }
+  .nav-bar__logo .ha {
+    font-weight: 600;
+  }
+  .nav-bar__logo .product {
+    font-weight: 300;
+  }
+  .nav-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .link {
+    font-family: var(--fonts-primary);
+    font-weight: 500;
+    font-size: var(--menu);
+    color: var(--text-display);
+    text-decoration: none;
+    line-height: 1;
+  }
+  .link:hover {
+    color: var(--cta-secondary-hover);
+  }
+  .nav-links__cta {
+    padding: 4px;
+  }
+  .nav-bar__mobile {
+    display: none;
+    align-items: center;
+    gap: 8px;
+  }
+  .menu-btn {
+    width: 32px;
+    height: 32px;
+    padding: 4px;
+    border: 0;
+    border-radius: var(--r-full);
+    background: var(--cta-default);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .menu-btn span {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3px;
+  }
+  .menu-btn svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+  }
+  @media (max-width: 960px) {
+    .nav-bar__inner {
+      min-height: 64px;
+      padding-top: 12px;
+      padding-bottom: 12px;
+    }
+    .nav-bar__logo {
+      font-size: 22px;
+    }
+    .nav-bar__mobile {
+      display: flex;
+    }
+    nav {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
+    }
+    .nav-links {
+      display: none;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      background: #fff;
+      border-bottom: 1px solid var(--banner-stroke);
+      padding: 8px var(--margin) 16px;
+    }
+    .nav-links.is-open {
+      display: flex;
+    }
+    .nav-links li {
+      border-bottom: 1px solid var(--banner-stroke);
+    }
+    .link {
+      display: block;
+      padding: 16px 0;
+      font-size: 16px;
+    }
+    .nav-links__cta {
+      display: none;
+    }
+  }
+  /* Small phones: a smaller name, so the bar fits without pushing the
+     menu button off the screen. */
+  @media (max-width: 400px) {
+    .nav-bar__inner {
+      gap: 12px;
+    }
+    .nav-bar__logo {
+      font-size: 18px;
+    }
+  }
+  /* The narrowest screens: "Get Link" moves from the bar into the menu. */
+  @media (max-width: 340px) {
+    .nav-bar__mobile > :global(.cta) {
+      display: none;
+    }
+    .nav-links .nav-links__cta {
+      display: block;
+      border-bottom: 0;
+      padding: 16px 0 0;
+    }
+  }
+</style>

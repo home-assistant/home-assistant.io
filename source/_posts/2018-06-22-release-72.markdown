@@ -38,7 +38,7 @@ Screenshot of the Nest config entry.
 
 And as if this releases even needs more cool stuff, the Insteon integration now supports X10 thanks to [@teharris1]. It was a frequent requested feature from the Insteon community.
 
-And finally, we'll be extending the open beta for Home Assistant Cloud until the first of September.
+And finally, we'll be extending the open beta for Home Assistant Link (formerly known as Home Assistant Cloud) until the first of September.
 
 Enjoy this release and have a good weekend all!
 
