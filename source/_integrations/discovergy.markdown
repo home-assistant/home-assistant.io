@@ -78,8 +78,11 @@ Use the imported statistics in the [Energy dashboard](/docs/energy/) to include 
 
 1. Go to {% my config_energy title="**Settings** > **Dashboards** > **Energy**" %}.
 2. Select the imported statistics for your meter:
-   - For electricity, add or edit a grid connection under **Electricity grid**. Select `Electricity <street> <number> consumption` for energy consumed from the grid and, if available, `Electricity <street> <number> production` for energy returned to the grid.
-   - For gas, add or edit a source under **Gas consumption** and select `Gas <street> <number> consumption`.
+
+   - For electricity, add or edit a grid connection under **Electricity grid**.
+     Select **Electricity STREET_NAME STREET_NUMBER consumption** for energy consumed from the grid and, if available, **Electricity STREET_NAME STREET_NUMBER production** for energy returned to the grid.
+   - For gas, add or edit a source under **Gas consumption** and select **Gas STREET_NAME STREET_NUMBER consumption**.
+
 3. Save your changes.
 
 Once the import completes, you can select earlier dates in the Energy dashboard to view the imported history.
