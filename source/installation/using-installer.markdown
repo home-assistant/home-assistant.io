@@ -26,7 +26,7 @@ On each operating system, you download the installer, start it, and follow the s
 Those steps are the same on every operating system.
 Only how you download, start, update, and remove the installer differs, and how it gets permission to write to the drive.
 
-### On Linux
+### Linux
 
 On Linux, the Home Assistant Installer comes as an AppImage. An AppImage is a single file that you can start without installing it. The releases page also has `.deb` and `.rpm` packages, but this page describes the AppImage.
 
@@ -90,9 +90,9 @@ To remove the Home Assistant Installer from your Linux computer:
 2. Right-click the file and select **Move to Trash**.
    - Result: The installer is removed. The Home Assistant images that it downloaded are already gone, because the installer deletes them when it closes.
 
-### On macOS
+### MacOS
 
-### On Windows
+### Windows
 
 ### Troubleshooting
 

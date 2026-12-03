@@ -1,6 +1,6 @@
 ---
 title: "Home Assistant Installer"
-description: "What is the Home Assistant Installer, how it works and what you can do with it. The installer sets up Home Assistant on your hardware, step by step."
+description: "What is the Home Assistant Installer, how it works and what you can do with it."
 ---
 
 The Home Assistant Installer is an app for your computer that allows to install and run Home Assistant in the hardware or virtual machine that you choose.
@@ -12,7 +12,7 @@ For example, the installer can write the {% term "Home Assistant Operating Syste
 Installing Home Assistant with the Home Assistant Installer requires two main components:
 
 - The computer where you download and run the Home Assistant Installer.
-- The [supported hardware or virtual machine](#supported-hardware-or-virtual-machine) where {% term "Home Assistant Operating System" %} is installed and that will run Home Assistant.
+- The [supported hardware or virtual machine](#supported-hardware-or-virtual-machine) where {% term "Home Assistant Operating System" %} is installed and that runs Home Assistant.
 
 For example, your laptop runs the installer, and a Raspberry Pi runs Home Assistant.
 
@@ -20,7 +20,7 @@ The hardware that runs Home Assistant stays on all the time, because Home Assist
 
 If you choose a computer to install and run Home Assistant, the installer erases the computer drive, so don't use a computer that you still need for other things.
 If you use a virtual machine to install and run Home Assistant, only the virtual machine is used, not the server or Mac that it runs on.
-To find out which hardware you can use, refer to the [supported hardware and virual machines](#supported-hardware-and-virtual-machines).
+To find out which hardware you can use, refer to the [supported hardware and virtual machines](#supported-hardware-and-virtual-machines).
 
 The installation with the Home Assistant Installer has the following stages:
 
@@ -28,7 +28,7 @@ The installation with the Home Assistant Installer has the following stages:
    - For example, put the SD card of your Raspberry Pi in your computer, or make sure your Proxmox server is running.
    - For what you need, refer to the installation guide of your system. For example, [Raspberry Pi](/installation/raspberrypi/).
 2. Get the Home Assistant Installer on your computer, start it, and follow its steps.
-   - For the steps, refer to the section for your computer: [Windows](#windows), [macOS](#macos), or [Linux](#linux).
+   - For the steps, refer to the section for your computer: [Windows](/installation/using-installer/#windows), [macOS](/installation/using-installer/#macos), or [Linux](/installation/using-installer/#linux).
    - Result: The installer sets up the {% term "Home Assistant Operating System" %} on your system. When Home Assistant is ready, the installer finds it on your network, and you can open it.
 
 Refer to [Using the Home Assistant Installer](/installation/using-installer/) for the steps on how to install Home Assistant on your hardware or virtual machine.
