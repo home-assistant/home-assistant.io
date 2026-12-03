@@ -16,8 +16,8 @@ You can personalize these elements or modify other attributes, such as the icon.
 
 To organize your Home Assistant setup, use short names for floors, areas, devices, and entities.
 Assign devices to areas and areas to floors instead of repeating their location in every name.
-To avoid repeated names, don't include the area name in a device name, and don't include the area or device name in an entity name.
 Home Assistant can use this information when it creates new entity IDs.
+To avoid repeated names, don't include the area name in a device name, and don't include the area or device name in an entity name.
 
 An _entity name_ identifies the specific function or data point, such as `Temperature` or `Power`.
 By default, when an entity belongs to a device, Home Assistant displays the device name with the entity name, such as `Thermostat Temperature`.
