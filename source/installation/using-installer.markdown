@@ -8,7 +8,7 @@ You can use the Home Assistant Installer to install Home Assistant on the hardwa
 The installation has two main steps:
 
 1. [Prepare the hardware or virtual machine that will run Home Assistant](#step-1-prepare-the-machine-that-will-run-home-assistant).
-2. [Download and run the Home Assistant Installer on your computer](#step-2-download-and-run-the-home-assistant-installer).
+2. [Use and remove the Home Assistant Installer from your computer](#step-2-use-and-remove-the-home-assistant-installer).
 
 ## Step 1: Prepare the machine that will run Home Assistant
 
@@ -18,7 +18,7 @@ Before you start the Home Assistant Installer, prepare the hardware device or vi
 
 ### ODROID
 
-## Step 2: Download and run the Home Assistant Installer
+## Step 2: Use and remove the Home Assistant Installer
 
 The Home Assistant Installer runs on your computer, not on the device that will run Home Assistant.
 It's available for Windows, macOS, and Linux.
@@ -57,7 +57,7 @@ To download the Home Assistant Installer on Linux:
 
 #### Starting the Home Assistant Installer on Linux
 
-Start the Home Assistant Installer when the system that will run Home Assistant is ready. For what to prepare, refer to [How the Home Assistant Installer works](#how-the-home-assistant-installer-works).
+Start the Home Assistant Installer when the system that will run Home Assistant is ready. For what to prepare, refer to [Step 1: Prepare the machine that will run Home Assistant](#step-1-prepare-the-machine-that-will-run-home-assistant).
 
 To start the Home Assistant Installer on Linux:
 
@@ -90,13 +90,13 @@ To remove the Home Assistant Installer from your Linux computer:
 2. Right-click the file and select **Move to Trash**.
    - Result: The installer is removed. The Home Assistant images that it downloaded are already gone, because the installer deletes them when it closes.
 
-### MacOS
+### macOS
 
 ### Windows
 
-### Troubleshooting
+## Troubleshooting
 
-{% details "Cannot reach version.home-assistant.io, GitHub, or Sigstore" %}
+{% details "Cannot reach version.home-assistant.io, GitHub release information, or Sigstore" %}
 
 The Home Assistant Installer needs these services to download Home Assistant and check its signature. If it can't reach one of them, your computer's network is blocking the connection.
 
