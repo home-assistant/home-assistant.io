@@ -94,6 +94,73 @@ To remove the Home Assistant Installer from your Linux computer:
 
 ### Windows
 
+On Windows, the Home Assistant Installer comes as a setup file (`.exe`).
+
+#### Adding the Home Assistant Installer to your Windows computer
+
+Prerequisites:
+
+- A computer with Windows 10 or 11 and a 64-bit Intel or AMD processor.
+- The password of an administrator account on the computer. The installer needs administrator access when it writes to a drive.
+- An internet connection. The setup downloads Microsoft Edge WebView2 if your computer doesn't have it yet. The installer looks up the latest version of the {% term "Home Assistant Operating System" %} on `version.home-assistant.io`, downloads it from GitHub, and checks its signature with Sigstore.
+
+To add the Home Assistant Installer to your Windows computer:
+
+1. Go to the [releases of the Home Assistant Installer](https://github.com/home-assistant/installer/releases).
+2. Under **Assets** of the newest release, download the file that ends in `_x64-setup.exe`.
+3. Double-click the downloaded `.exe` file.
+   - If Smart App Control blocks the run, go to **Settings** > **Privacy & security** > **Windows Security** > **App & browser control**, select **Smart App Control settings** and turn it **Off**.
+   - If Windows shows **Windows protected your PC**, select **More info**, then **Run anyway**.
+   - Result: The setup of the Home Assistant Installer opens on its welcome screen. The setup adds the installer for your user account only, so it doesn't ask for an administrator password.
+4. Select **Next**.
+5. Keep the suggested folder and select **Install**.
+   - If your computer doesn't have Microsoft Edge WebView2 yet, the setup downloads and installs it first.
+6. When the setup shows **Installation Complete**, select **Next**.
+7. On the last screen, select **Finish**.
+   - To start the installer right away, keep **Run Home Assistant Installer** selected.
+   - To add a shortcut to your desktop, select **Create desktop shortcut** first.
+   - Result: The Home Assistant Installer is in your **Start** menu.
+
+#### Starting the Home Assistant Installer on Windows
+
+Start the Home Assistant Installer when the system that will run Home Assistant is ready. For what to prepare, refer to [Step 1: Prepare the machine that will run Home Assistant](#step-1-prepare-the-machine-that-will-run-home-assistant).
+
+To start the Home Assistant Installer on Windows:
+
+1. Open the **Start** menu and select **Home Assistant Installer**.
+   - Result: The installer opens on its welcome screen.
+2. Select **Let's go** and follow the steps in the installer.
+   - Below **Let's go**, the installer lists the Home Assistant systems it finds on your network. You don't need to select one of them. Selecting one only opens it in your browser.
+   - If you select a drive to write to: 
+     - The installer asks to restart as administrator. Select **Restart as administrator**, then select **Yes** when Windows asks whether the app may make changes to your device. The installer opens again on the same step, with your choices kept.
+     - After the installer has written the drive, Windows might offer to format it. Select **Cancel**.
+
+#### Updating the Home Assistant Installer on Windows
+
+When a new version of the Home Assistant Installer is available, the installer shows a message at the top of its welcome screen: "A new version of the installer is available".
+
+To update the Home Assistant Installer on Windows:
+
+1. [Start the Home Assistant Installer](#starting-the-home-assistant-installer-on-windows).
+2. In the message at the top of the welcome screen, select **Update and restart**.
+   - To see what changed first, select **What's new**.
+   - Result: The installer downloads the new version, checks its signature, and closes. A setup window shows the progress of the update, then the installer starts again. You don't need to select anything.
+   - Troubleshooting: If the update can't be installed, download the new version as described in [Adding the Home Assistant Installer to your Windows computer](#adding-the-home-assistant-installer-to-your-windows-computer).
+
+#### Removing the Home Assistant Installer from your Windows computer
+
+After you've set up Home Assistant, you can remove the Home Assistant Installer. Your Home Assistant keeps working.
+
+To remove the Home Assistant Installer from your Windows computer:
+
+1. Go to **Settings** > **Apps** > **Installed apps**.
+2. Next to **Home Assistant Installer**, select the three dots {% icon "mdi:dots-horizontal" %} > **Uninstall**, and confirm with **Uninstall**.
+   - On Windows 10, go to **Settings** > **Apps** > **Apps & features** instead. Select **Home Assistant Installer**, then select **Uninstall** twice.
+   - Result: The uninstall window of the Home Assistant Installer opens.
+3. Select **Uninstall**.
+   - To also remove the settings of the installer, select **Delete the application data** first.
+   - Result: The installer is removed.
+
 ## Troubleshooting
 
 {% details "Cannot reach version.home-assistant.io, GitHub release information, or Sigstore" %}
