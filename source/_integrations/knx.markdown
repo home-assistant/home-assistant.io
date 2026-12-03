@@ -159,7 +159,7 @@ Please see the dedicated platform sections below about how to configure them cor
 
 ### Entity suggestions
 
-Instead of setting up every entity by hand, you can let the KNX panel suggest entities for your installation. Suggestions need [project data](#project-data), so upload your ETS project file in the KNX panel first.
+Instead of setting up every entity by hand, you can let the KNX panel suggest entities for your installation. Suggestions are based on [project data](#project-data). If the KNX integration doesn't have any yet, upload your ETS project file in the KNX panel first.
 
 To see the suggestions, go to **Entities** in the KNX panel and add an entity. On the page where you select the entity type, select **Show suggestions**. You can adjust the suggested names, select the suggestions you want, and create all of them at once.
 
