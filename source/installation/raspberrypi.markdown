@@ -143,7 +143,7 @@ Raspberry Pi Imager is not supported by your platform.
 
 #### Resolution
 
-Download the Home Assistant image and write it with another imaging tool, such as Balena Etcher:
+Download the Home Assistant image and write it with another imaging tool, such as balenaEtcher:
 
 1. Copy the correct URL for the Raspberry Pi 4 or 5 (Note: there are two different links below!):
 
