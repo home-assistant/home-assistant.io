@@ -303,11 +303,11 @@ You said the name of an entity, such as "turn on the light", but Assist controll
 
 #### Description
 
-The name of the entity also describes a kind of device, such as `Light` or `Fan`. If the entity isn't in the area that your sentence points to, Assist controls the matching entities in that area instead. If you don't say an area, this is the area of the voice satellite. For details, refer to [When a name also describes a kind of device](/voice_control/aliases/#when-a-name-also-describes-a-kind-of-device).
+The name of the entity also describes a kind of device, such as `Light` or `Fan`. If the entity isn't in the area or on the floor that your sentence points to, Assist controls the matching entities there instead. If you don't say an area or a floor, this is the area of the voice satellite. For details, refer to [When a name also describes a kind of device](/voice_control/aliases/#when-a-name-also-describes-a-kind-of-device).
 
 #### Resolution
 
-1. Say the area of the entity in your sentence. For example, "turn on the kitchen light".
+1. Say the area or the floor of the entity in your sentence. For example, "turn on the kitchen light".
 2. If you want to control the entity from anywhere, give it a name or an alias that doesn't describe a kind of device, such as `Desk lamp`. For the steps, refer to [Adding an alias of an entity](/voice_control/aliases/#adding-an-alias-of-an-entity).
 3. Say the sentence again.
    - Result: Assist controls the entity.

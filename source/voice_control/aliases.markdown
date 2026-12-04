@@ -86,13 +86,14 @@ Assist uses the area that your sentence points to:
 - If you don't, Assist uses the area of the voice satellite that you talk to.
 - If there is no area to use, for example, because the voice satellite has no area, Assist uses the entity with the matching name.
 
-If the entity with the matching name is in that area, Assist controls the entity. If it isn't, Assist controls the matching entities in that area instead. Only if that area has no matching entities does Assist use the entity with the matching name, wherever it is.
+If the entity with the matching name is in that area, or in an area on that floor, Assist controls the entity. If it isn't, Assist controls the matching entities in that area or on that floor instead. Only if that area or floor has no matching entities does Assist use the entity with the matching name, wherever it is.
 
 For example, you have a light called `Light` in the kitchen, and other lights in the bedroom. You talk to a voice satellite in the bedroom:
 
 - "Turn on the light" turns on the lights in the bedroom, not the light called `Light` in the kitchen.
 - "Turn on the kitchen light" turns on the light called `Light` in the kitchen.
 - If the bedroom has no lights, "turn on the light" turns on the light called `Light` in the kitchen.
+- If the kitchen is on the downstairs floor, "turn on the light on the downstairs floor" turns on the light called `Light` in the kitchen. If the light called `Light` were upstairs instead, the same sentence would turn on the lights downstairs.
 
 An entity that has no area works the same way as an entity in another area. If the entity has no area of its own, Assist uses the area of its device.
 
