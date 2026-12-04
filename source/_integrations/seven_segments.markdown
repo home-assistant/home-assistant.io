@@ -117,11 +117,12 @@ image_processing:
 With the help of a [template sensor](/integrations/template), the value can be shown as badge.
 
 ```yaml
-sensor:
-  - platform: template
-    sensors:
-      power_meter:
-        value_template: "{{ states('image_processing.sevensegment_ocr_seven_segments') }}"
-        friendly_name: "Ampere"
+# Example configuration.yaml entry
+template:
+  - sensor:
+      - name: "Ampere"
+        unique_id: power_meter
+        state: >
+          {{ states('image_processing.sevensegment_ocr_seven_segments') }}
         unit_of_measurement: "A"
 ```
