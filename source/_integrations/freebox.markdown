@@ -8,7 +8,7 @@ The **Freebox** {% term integration %} allows you to observe and control [Freebo
 
 There is currently support for the following device types within Home Assistant:
 
-- [Sensor](#sensor) with metrics for connection speed, internal temperature, free partition space, missed calls, and LAN ports
+- [Sensor](#sensor) with metrics for connection speed, downloaded and uploaded data, internal temperature, free partition space, missed calls, and LAN ports
 - [Binary sensor](#binary-sensor) for monitoring RAID array health and LAN port links
 - [Device tracker](#presence-detection) for connected devices
 - [Switch](#switch) to control Wi-Fi
