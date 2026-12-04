@@ -38,7 +38,7 @@ For detailed information on configuring unsupported or custom devices, consult t
 ### Required manual input
 
 When you manually add an ESPHome device, the first form asks for its host and port.
-Home Assistant then connects to the device and requests an encryption key or password in a separate step, if needed.
+Home Assistant then connects to the device and requests an encryption key in a separate step, if needed.
 
 {% configuration_basic %}
 
@@ -51,10 +51,8 @@ Port:
 
 If the device requires encryption and Home Assistant cannot obtain a working key automatically, a separate form asks for the **Encryption key**.
 Enter the key from the device's ESPHome configuration under `api` > `encryption` > `key`.
-For a device using password authentication, a separate form asks for the **Password** configured under `api` > `password`.
-Password authentication is deprecated; use API encryption for new device configurations.
 
-If setup stops with "Unable to connect to the ESPHome device" before asking for credentials, follow the [connection troubleshooting steps](#troubleshooting).
+If setup stops with "Unable to connect to the ESPHome device" before asking for an encryption key, follow the [connection troubleshooting steps](#troubleshooting).
 
 For more information, see the [ESPHome Native API Component documentation](https://esphome.io/components/api/).
 
@@ -189,7 +187,7 @@ The entity will be named `Hálószoba klíma Árvíztűrő tükörfúrógép` an
 
 ### Symptom
 
-After you enter **Host** and **Port**, setup reports "Unable to connect to the ESPHome device" and does not ask for an encryption key or password.
+After you enter **Host** and **Port**, setup reports "Unable to connect to the ESPHome device" and does not ask for an encryption key.
 
 #### Description
 
@@ -202,7 +200,7 @@ This error can occur when the address or port is incorrect, the device is unreac
 2. Check **Port**. The native API uses port `6053` by default. If you changed `api` > `port` in the device configuration, enter that port instead.
 3. If you manage the device's firmware, check that its ESPHome configuration includes the [native API component](https://esphome.io/components/api/). After adding or changing the `api` section, install the updated firmware on the device; saving the YAML file alone does not update the running firmware.
 4. If Home Assistant and the device are on separate networks, check that your network rules allow Home Assistant to connect to the device's API port over TCP.
-5. Retry setup. Once Home Assistant reaches the API, it can request any credentials it still needs.
+5. Retry setup. Once Home Assistant reaches the API, it can request the encryption key if it still needs it.
 
 {% enddetails %}
 
