@@ -1,7 +1,7 @@
 {
   "domain": "collection_image",
   "name": "Collection image",
-  "integration_type": "service",
+  "integration_type": "helper",
   "codeowners": [
     "@karwosts"
   ],
