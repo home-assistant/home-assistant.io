@@ -98,7 +98,12 @@ To also show the time when the timer finishes:
    - **Finishes at** is only in the **State content** list while the timer is active.
 2. Edit your dashboard and open the tile card or badge for the timer.
 3. Under **State content**, add **Finishes at**.
-4. Select **Save**.
+4. Optional: To change how the finish time is shown, select a **Time format**.
+   - By default, the date and the time are shown. To show only the time, which fits better on a small card, select **Time**.
+   - To make the text shorter or longer, select a **Time format style**.
+5. Select **Save**.
+
+In YAML, use the [`time_format`](/dashboards/tile/#time_format) option of the card or badge, for example, `time_format: time`.
 
 ## Timer automation examples
 
