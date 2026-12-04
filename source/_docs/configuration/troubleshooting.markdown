@@ -285,27 +285,19 @@ Debug logging writes many messages, which uses disk space. Turn it off as soon a
 Debug logging stays on if you restart Home Assistant once, so the log also shows what happens during startup. After the next restart, it's off again.
 
 1. Go to {% my integrations title="**Settings** > **Devices & services**" %}, and select the integration.
+   - If the problem happens while you set up the integration, it isn't listed yet. To turn on debug logging before you add it, open its page directly: add `/config/integrations/integration/<domain>` to the address of your Home Assistant. Replace `<domain>` with the last part of the address of the integration's documentation page. For example, for `https://www.home-assistant.io/integrations/hue/`, use `hue`.
 2. Select **Menu** {% icon "mdi:dots-vertical" %} > **Enable debug logging**.
    - Result: The integration page shows **Debug logging enabled**.
 3. Make the problem happen again. If you want to follow the messages as they come in while you reproduce the problem, see [Viewing the live log of an integration](#viewing-the-live-log-of-an-integration).
-   - For example, run the automation that fails, or use the device that doesn't respond.
+   - For example, run the automation that fails, use the device that doesn't respond, or [add the integration](/getting-started/integration/#adding-integrations) again.
 4. To get the log, continue with [Disabling debug logging and downloading the log](#disabling-debug-logging-and-downloading-the-log).
-
-### Enabling debug logging before setting up an integration
-
-If the problem happens while you set up an integration, you can turn on debug logging before you add the integration. This way, the log shows what happens during the setup.
-
-1. In your browser, open the page of the integration in Home Assistant: add `/config/integrations/integration/<domain>` to the address of your Home Assistant, and replace `<domain>` with the domain of the integration.
-   - The domain is the last part of the address of the documentation page of the integration. For example, for `https://www.home-assistant.io/integrations/hue/`, the domain is `hue`.
-2. Select **Menu** {% icon "mdi:dots-vertical" %} > **Enable debug logging**.
-3. [Add the integration](/getting-started/integration/#adding-integrations) and make the problem happen again.
-4. To get the log, open the page of the integration again, and continue with [Disabling debug logging and downloading the log](#disabling-debug-logging-and-downloading-the-log).
 
 ### Disabling debug logging and downloading the log
 
 When you turn off debug logging, the integration page offers the log for download. The log contains all messages of Home Assistant, including the debug messages of the integration.
 
 1. Go to {% my integrations title="**Settings** > **Devices & services**" %}, and select the integration.
+   - If the integration isn't set up, open its page directly, as described in [Enabling debug logging](#enabling-debug-logging).
 2. Select **Menu** {% icon "mdi:dots-vertical" %} > **Disable debug logging**.
    - You can also select **Disable** next to **Debug logging enabled**.
    - Result: The integration page shows **Debug log ready**. The message stays until you close it, turn on debug logging again, or leave the page.
