@@ -217,6 +217,26 @@ Generation 2+ devices with a physical input provide an **Input lock** switch. Wh
 
 The switch is created for every switch or cover channel that supports it. This entity is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity). Changes made in the Shelly app or web interface are reflected in Home Assistant as well.
 
+## Switch usage counters
+
+Generation 2+ switch channels that report usage counters get the following diagnostic sensors:
+
+- **Total runtime**: How long the output has been on.
+- **Switching cycles**: How many times the output has been turned on.
+- **Runtime above power threshold**: How long the output has been on while its power was above the threshold set on the device.
+
+The runtime sensors show hours by default. The integration only creates the sensors that the device firmware reports. These entities are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
+
+## LED mode of plugs and power strips
+
+Generation 2+ plugs and power strips with LED settings provide an **LED mode** select entity. Use it to choose what the LED shows:
+
+- **Power consumption**: The LED shows the power consumption.
+- **Switch state**: The LED shows whether the output is on or off.
+- **Off**: The LED is off.
+
+Changes made in the Shelly app or web interface are reflected in Home Assistant without reloading the device.
+
 ## Media player entities
 
 Wall Display devices with firmware 2.2 or newer can function as media players. The integration creates media player entities for them.
