@@ -78,9 +78,12 @@ The Marketplace opens to the catalog. To find a project:
 
 - Use **Search** to look for a name, a description, or the name of a repository.
 - Use **Filters** to show specific content types or only installed projects.
+- Use the category filter to find integrations by what they do. Selecting a parent category also includes its subcategories. This filter is available when the listed repositories provide category information; projects without that information do not match a selected category.
 - Use **Sort by** to order the list, for example by the number of GitHub stars or by recent activity.
 
 Select a repository to open its page. It shows the project description, available version, author, and links to the source code and issue tracker. Use this information to decide whether you trust the project.
+
+The repository list also has an optional **Categories** column. It is hidden by default and shows the categories provided by each integration. These categories describe the integration's purpose; they are separate from content types such as integrations, dashboards, themes, and templates.
 
 Repositories that recently joined the catalog are marked as new. To clear that mark for all of them, select the three dots {% icon "mdi:dots-vertical" %} menu in the upper-right corner, then select **Dismiss new repositories**.
 
