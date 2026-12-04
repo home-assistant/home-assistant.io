@@ -1,7 +1,7 @@
 ---
 title: "Infrared"
 connectivity: infrared
-description: "Control infrared devices, like TVs and air conditioners, from Home Assistant with an infrared remote adapter."
+description: "Infrared uses invisible light to send commands to devices such as TVs and air conditioners. It needs a clear line of sight."
 related:
   - docs: /integrations/infrared/
     title: Infrared integration
@@ -23,7 +23,7 @@ An infrared remote adapter is a small device that sends and receives infrared si
 - These integrations also provide infrared remote adapters:
   - [Zigbee Home Automation](/integrations/zha/): Zigbee infrared emitters and receivers.
   - [Broadlink](/integrations/broadlink/#infrared): Broadlink universal remotes with infrared, such as the RM mini and RM4 pro.
-  - [Shelly](/integrations/shelly/): Shelly devices with built-in infrared.
+  - [Shelly](/integrations/shelly/#shelly-ir-controller-gen4): Shelly devices with built-in infrared, such as the Shelly IR Controller Gen4.
   - [SMLIGHT](/integrations/smlight/#infrared): SLZB-Ultima devices.
   - [MQTT](/integrations/infrared.mqtt/): infrared emitters and receivers that you connect through MQTT.
 

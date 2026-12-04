@@ -1,7 +1,7 @@
 ---
 title: "Bluetooth"
 connectivity: bluetooth
-description: "Connect Bluetooth Low Energy devices to Home Assistant with a Bluetooth adapter or a Bluetooth proxy."
+description: "Bluetooth is a short-range wireless technology. Sensors, locks, and plant monitors often use its low-power version, Bluetooth Low Energy."
 related:
   - docs: /integrations/bluetooth/
     title: Bluetooth integration
@@ -48,7 +48,7 @@ You can see all your Bluetooth adapters and proxies in one place from the **Blue
 2. Under **My network**, you can see an overview of your Bluetooth setup, split into adapters, connections, and advertisements.
    - To open the network map, select **Show map**. The map shows how your Bluetooth devices connect to Home Assistant through your scanners. A legend distinguishes between Home Assistant, scanners, known devices, and unknown devices. Select a device to highlight its connections, or use the search box to find a specific device.
 3. To view your scanners, select **Adapters**. For each one, you can see its name, area, state, and capabilities.
-   - To change the settings of a specific scanner, select the {% icon "mdi:cog-outline" %} cogwheel icon next to it.
+   - To change the settings of a specific scanner, select the {% icon "mdi:cog-outline" %} cogwheel icon next to it. For a Bluetooth proxy, this opens the options of the integration that provides it, such as ESPHome. For details, refer to [Configuration options](/integrations/bluetooth/#configuration-options).
    - To view more details, select a scanner to open its device page.
 
 ## Installing a USB Bluetooth adapter
@@ -233,7 +233,7 @@ Integrations that have followed the [Best practices for library authors](https:/
 
 ## Scanning modes
 
-Each Bluetooth adapter can be configured to use one of three scanning modes. **Auto** is recommended for most setups. To change it, follow the steps in [Configuration options](/integrations/bluetooth/#configuration-options).
+Each Bluetooth adapter can be configured to use one of three scanning modes. **Auto** is recommended for most setups. To change it, follow the steps in [Configuration options](/integrations/bluetooth/#configuration-options). This also works for ESPHome and Shelly Bluetooth proxies, which have the same scanning modes. Shelly proxies also have a **Disabled** mode, which turns the Bluetooth scanner off.
 
 - **Auto**: Listens passively most of the time and only briefly switches to active scanning when a device or integration needs more details. Compared to running continuously active, this saves around 95 to 96 percent of the scan-related battery drain on your Bluetooth devices while still discovering devices and updates quickly.
 - **Active**: Continuously asks devices for full information. Updates are the fastest, but it uses more battery on the devices around you.

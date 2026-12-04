@@ -47,6 +47,8 @@ Select an item in the list or on the map to see its details. The map moves to th
 
 The activity shows the five most recent entries. To see up to twenty, select **Show more**. The activity uses the [History](/integrations/history/) integration.
 
+To get directions to the item, select **Directions** {% icon "mdi:directions" %}. On an iPhone or iPad, this opens Apple Maps. On Android, you can choose which navigation app to open. On other devices, it opens directions on OpenStreetMap. The button is only shown when Home Assistant knows the location of the item.
+
 To open the more-info dialog of the item, select **More info**. To go back to the list, select **Back** {% icon "mdi:arrow-left" %}. The map then returns to where it was before you selected the item. If you select the map instead, the item is deselected and the map stays where it is.
 
 ## Adding the map card to a dashboard
@@ -88,7 +90,7 @@ Appearance:
     Theme mode:
       description: "**Auto**, **Light**, or **Dark** (`theme_mode`). **Auto** follows your theme."
     Map style:
-      description: "The look of the map: **Default**, **Colorful**, **Natural**, **Muted**, **Gray**, or **Toner** (`map_style`). Each style has a light and a dark version. The **Theme mode** decides which version is shown. On devices that can't show the detailed map, such as some older tablets, a simpler map is shown, and the map style has no effect. To adjust a style further, for example its colors, use YAML. For more information, refer to [options for a custom map style](#options-for-a-custom-map-style)."
+      description: "The look of the map: **Default**, **Colorful**, **Natural**, **Muted**, **Gray**, **Toner**, or **Neon** (`map_style`). Most styles have a light and a dark version, and the **Theme mode** decides which version is shown. **Neon** only has a dark version, so it is always dark. On devices that can't show the detailed map, such as some older tablets, a simpler map is shown, and the map style has no effect. To adjust a style further, for example its colors, use YAML. For more information, refer to [options for a custom map style](#options-for-a-custom-map-style)."
     Hours to show:
       description: "Shows the path of the previous locations of your entities for the given number of hours (`hours_to_show`)."
     Scale ruler:
@@ -188,7 +190,7 @@ theme_mode:
   default: 'auto'
 map_style:
   required: false
-  description: 'The style of the map: `default`, `colorful`, `natural`, `muted`, `gray`, or `toner`. To adjust a style, use a map instead of a style name. For more information, refer to [options for a custom map style](#options-for-a-custom-map-style). On devices that can''t show the detailed map, such as some older tablets, a simpler map is shown, and `map_style` has no effect.'
+  description: 'The style of the map: `default`, `colorful`, `natural`, `muted`, `gray`, `toner`, or `neon`. The `neon` style only has a dark version, so it is always dark, whatever the `theme_mode`. To adjust a style, use a map instead of a style name. For more information, refer to [options for a custom map style](#options-for-a-custom-map-style). On devices that can''t show the detailed map, such as some older tablets, a simpler map is shown, and `map_style` has no effect.'
   type: [string, map]
   default: default
 hours_to_show:
@@ -235,7 +237,7 @@ If you define `map_style` as a map instead of a style name, you can start from o
 {% configuration %}
 base:
   required: false
-  description: "The style to start from: `default`, `colorful`, `natural`, `muted`, `gray`, or `toner`."
+  description: "The style to start from: `default`, `colorful`, `natural`, `muted`, `gray`, `toner`, or `neon`."
   type: string
   default: default
 colors:

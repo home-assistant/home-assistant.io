@@ -1,0 +1,902 @@
+---
+// Landing page for Home Assistant Link, the subscription formerly called
+// Home Assistant Cloud. A faithful port of the Link concept artifact
+// made with the marketing machine: same sections, copy, components,
+// styles and interactions. Only the site's own header and footer are
+// the website's. Build notes: astro/docs/link.md.
+//
+// Served at /link/ (served-routes.json), where the old Jekyll overview
+// page was. /cloud and /cloud/ redirect here (source/_redirects); the
+// documentation sub-pages, such as /link/alexa/, stay where they are.
+import { getImage } from "astro:assets";
+import Site from "../../layouts/Site.astro";
+import LinkNav from "../../components/link/LinkNav.astro";
+import LinkCta from "../../components/link/LinkCta.astro";
+import LinkLabel from "../../components/link/LinkLabel.astro";
+import LinkCompare from "../../components/link/LinkCompare.astro";
+import LinkSpecsGrid from "../../components/link/LinkSpecsGrid.astro";
+import LinkPrice from "../../components/link/LinkPrice.astro";
+import LinkBannerBig from "../../components/link/LinkBannerBig.astro";
+import LinkTeamStream from "../../components/link/LinkTeamStream.astro";
+import LinkFaq from "../../components/link/LinkFaq.astro";
+import nabuCasa from "../../assets/collaboration/nabu-casa-dark.svg";
+import heroSource from "../../assets/link/hero.webp";
+import {
+  signUp,
+  renameAnnouncement,
+  prices,
+  priceNote,
+  compareRows,
+  faq,
+  team,
+  extras,
+} from "./_content";
+
+// The hero photo is a CSS background (it is decoration behind the
+// text, positioned against the hero's height), so it is optimized here.
+// Phones get a smaller copy, as the photo sits behind a white wash
+// there. Both are preloaded in the head (each for its own widths), so
+// the browser fetches the page's largest image without waiting for CSS.
+const hero = await getImage({ src: heroSource, width: 1920, format: "webp", quality: 85 });
+const heroSmall = await getImage({ src: heroSource, width: 1280, format: "webp", quality: 75 });
+
+const links = [
+  { label: "Features", href: "#features" },
+  { label: "Why Link", href: "#different" },
+  { label: "Pricing", href: "#pricing" },
+  { label: "FAQ", href: "#faq" },
+];
+---
+
+<Site
+  title="Home Assistant Link"
+  description="Reach your Home Assistant securely from anywhere. Every Home Assistant Link subscription helps fund the development of Home Assistant and other open source projects."
+  stickyHeader={false}
+>
+  <Fragment slot="head">
+    <link rel="preload" as="image" href={hero.src} media="(min-width: 768px)" fetchpriority="high" />
+    <link rel="preload" as="image" href={heroSmall.src} media="(max-width: 767px)" fetchpriority="high" />
+  </Fragment>
+  <div class="link-page">
+    <div class="top-banner" role="note">
+      <div class="wrap">
+        <p>
+          Formerly called Home Assistant Cloud. Same subscription, new name – <a href={renameAnnouncement}>learn more here</a>
+        </p>
+      </div>
+    </div>
+
+    <LinkNav links={links} ctaHref={signUp} ctaLabel="Get Link" />
+
+    <main id="main">
+      <!-- Hero -->
+      <section class="hero" id="top" style={`--hero-img-lg: url(${hero.src}); --hero-img-sm: url(${heroSmall.src})`}>
+        <div class="hero__bg" aria-hidden="true"></div>
+        <div class="wrap hero__grid">
+          <div class="hero__copy">
+            <h1>The easy and private Link to your home</h1>
+            <p class="subtitle">
+              Reach your Home Assistant securely from anywhere – every
+              subscription helps fund the development of Home Assistant and
+              other open source projects.
+            </p>
+            <p class="hero__price">
+              <strong>{prices.month.usd}</strong> a month or <strong>{prices.year.usd}</strong> a year
+            </p>
+            <div class="cta-double">
+              <span class="cta-single">
+                <LinkCta href={signUp}>Try it free for 31 days</LinkCta>
+              </span>
+              <span class="cta-single">
+                <LinkCta href="#features" variant="secondary" outline icon>See features</LinkCta>
+              </span>
+            </div>
+            <p class="hero__req">
+              You’ll need to have Home Assistant up and running to take
+              advantage of Link: <a href="/getting-started/">Here’s how to get started</a>.
+            </p>
+          </div>
+        </div>
+        <div class="wrap hero__foot">
+          <div class="banner-small run-by">
+            <span class="run-by__label">Provided and operated by</span>
+            <img
+              src={nabuCasa.src}
+              width="110"
+              height="20"
+              alt="Nabu Casa"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- Remote access is just the start -->
+      <section class="features" id="features" aria-labelledby="features-h">
+        <div class="wrap">
+          <div class="intro" data-reveal>
+            <h2 id="features-h">Remote access is just the start</h2>
+            <p class="subtitle">
+              Most smart home cloud services make you trade privacy for the
+              convenience of reaching your setup when you’re away from home.
+              Link gives you both:
+            </p>
+          </div>
+          <div class="cards">
+            <div class="card" data-reveal>
+              <LinkLabel>Ease</LinkLabel>
+              <ul class="ticks">
+                <li>
+                  <strong>Set up Link in a couple of clicks</strong> – No
+                  ports, certificates, or networking to configure.
+                </li>
+                <li>
+                  <strong>Connect app automatically</strong> – If you use the
+                  Home Assistant app, Link sets it up to work remotely.
+                </li>
+              </ul>
+            </div>
+            <div class="card" data-reveal data-delay="2">
+              <LinkLabel variant="secondary">Privacy</LinkLabel>
+              <ul class="ticks">
+                <li>
+                  <strong>Keep your data to yourself</strong> – Connection is
+                  end-to-end encrypted, so no one else can access it.
+                </li>
+                <li>
+                  <strong>Stay close to home</strong> – Runs through the nearest
+                  available server, keeping things responsive.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Extra features with every subscription -->
+      <section class="extras" id="extras" aria-labelledby="extras-h">
+        <div class="wrap">
+          <div class="intro" data-reveal>
+            <h2 id="extras-h">Extra features with every subscription</h2>
+          </div>
+          <LinkSpecsGrid items={extras} cols={3} />
+          <div class="cta-double cta-double--center extras__cta" data-reveal>
+            <span class="cta-single">
+              <LinkCta href={signUp}>Start your free trial</LinkCta>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Use what you already own -->
+      <section class="assistants" id="assistants" aria-labelledby="assistants-h">
+        <div class="wrap">
+          <div class="tinker tinker--section" data-reveal>
+            <div class="tinker__head">
+              <LinkLabel>Voice assistants</LinkLabel>
+              <h2 id="assistants-h">Use what you already own</h2>
+              <p class="lead">
+                If you’re moving to Home Assistant from another platform there’s
+                no need to throw out existing Google Assistant or Amazon Alexa
+                speakers. You paid for them – what you do with them is your
+                choice. Link gives you options:
+              </p>
+            </div>
+            <div class="tinker__body">
+              <ul class="ticks">
+                <li>
+                  <strong>Keep existing speakers working</strong> – Link
+                  connects Alexa and Google Assistant to Home Assistant, so you
+                  can control your devices with your voice, with no complex
+                  setup.
+                </li>
+                <li>
+                  <strong>Decide what they control</strong> – Choose which
+                  devices Google and Amazon can use: let them handle the lights,
+                  but not the front door lock.
+                </li>
+                <li>
+                  <strong>Switch to your own voice assistant</strong> – If
+                  you’re ready to replace, Link helps you build a private voice
+                  assistant that speaks more languages, more accurately, than
+                  running it on your own hardware.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Link does things differently (side-by-side comparison) -->
+      <section class="compare" id="different" aria-labelledby="different-h">
+        <div class="wrap">
+          <div class="compare__head" data-reveal>
+            <h2 id="different-h">Link does things differently</h2>
+            <p class="subtitle">
+              Most Big Tech clouds are built to lock you in and profit from your
+              data. Link is built to give you freedom.
+            </p>
+          </div>
+          <LinkCompare rows={compareRows} ours="Home Assistant Link" theirs="Big Tech clouds" />
+        </div>
+      </section>
+
+      <!-- Keen to customize further? -->
+      <section class="customize" id="customize" aria-labelledby="customize-h">
+        <div class="wrap">
+          <div class="tinker" data-reveal>
+            <div class="tinker__head">
+              <LinkLabel variant="secondary">For power users</LinkLabel>
+              <h2 id="customize-h">Keen to customize further?</h2>
+              <p class="lead">
+                There’s more under the hood for Home Assistant users who want
+                to experiment…
+              </p>
+            </div>
+            <div class="tinker__body">
+              <ul class="ticks">
+                <li>
+                  <strong>Automate with secure webhooks</strong> – Connect
+                  external apps and services without exposing your home network.
+                </li>
+                <li>
+                  <strong>Use your own domain</strong> – Reach Home Assistant at
+                  your own URL instead of the default Link address.
+                </li>
+              </ul>
+              <p class="tinker__more">
+                More features are on the way – dive into the <a href="/integrations/cloud/">technical details</a>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pricing -->
+      <section class="pricing" id="pricing" aria-label="Pricing">
+        <div class="wrap" data-reveal>
+          <LinkPrice
+            title="Try it free for 31 days!"
+            month={prices.month}
+            year={prices.year}
+            ctaHref={signUp}
+            ctaLabel="Start your free trial"
+            note={priceNote}
+          />
+        </div>
+      </section>
+
+      <!-- Brought to you by Nabu Casa -->
+      <section class="fund">
+        <div class="wrap">
+          <LinkBannerBig title="Brought to you by Nabu Casa">
+            <LinkTeamStream slot="media" columns={team} />
+            <p>
+              As a commercial partner of the Open Home Foundation, <a href="https://www.nabucasa.com/">Nabu Casa</a> contributes
+              the majority of net profits from licensed Home Assistant products
+              to supporting the foundation and its projects like Home
+              Assistant, ESPHome, and Music Assistant.
+            </p>
+          </LinkBannerBig>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="faq-sec" id="faq" aria-labelledby="faq-h">
+        <div class="wrap">
+          <h2 id="faq-h">FAQ</h2>
+          <LinkFaq items={faq} />
+        </div>
+      </section>
+
+      <!-- Closing CTA -->
+      <section class="closing">
+        <div class="wrap closing__inner" data-reveal>
+          <h2>The easy and private Link to your home</h2>
+          <div class="cta-double cta-double--center">
+            <span class="cta-single">
+              <LinkCta href={signUp}>Get Link</LinkCta>
+            </span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</Site>
+
+<script>
+  // Fade blocks up as they scroll into view (styles: .js-reveal and
+  // .is-in). With reduced motion, or without IntersectionObserver, they
+  // simply show.
+  const blocks = document.querySelectorAll("[data-reveal]");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduced && "IntersectionObserver" in window) {
+    document.documentElement.classList.add("js-reveal");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-in");
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.15 },
+    );
+    blocks.forEach((block) => observer.observe(block));
+
+    // A jump to a section (a page nav link, or a URL with a #) shows its
+    // blocks at once, so it never lands on a blank section mid-fade.
+    const revealTarget = () => {
+      const target = location.hash && document.getElementById(location.hash.slice(1));
+      if (!target) return;
+      target.querySelectorAll("[data-reveal]").forEach((block) => {
+        block.classList.add("is-in");
+        observer.unobserve(block);
+      });
+    };
+    addEventListener("hashchange", revealTarget);
+    revealTarget();
+  }
+</script>
+
+<style>
+  /* The concept's design tokens (the marketing design system's
+     variables) and base styles, for this page only. Fonts map to the
+     site's Figtree and Instrument Sans. */
+  .link-page {
+    --fonts-primary: var(--font-heading);
+    --fonts-secondary: var(--font-sans);
+    --text-display: #002e3e;
+    --text-heading: #002e3e;
+    --text-subtitle: #002e3e;
+    --text-body: #4f606e;
+    --text-on-dark-heading: #ffffff;
+    --text-on-dark-body: #aaabae;
+    --cta-default: #18bcf2;
+    --cta-secondary: #002e3e;
+    --cta-secondary-hover: #006895;
+    --cta-focus-stroke: #7bd4fb;
+    --label-default: #18bcf2;
+    --label-secondary: #002e3e;
+    --label-tertiary: #b9e6fc;
+    --icon-active: #006895;
+    --line: #4f606e;
+    --banner-bg: rgba(0, 0, 0, 0.03);
+    --banner-stroke: rgba(0, 0, 0, 0.08);
+    --chips-bg: #ffffff;
+    --ha-blue: #18bcf2;
+    --ha-white: #f2f4f9;
+    --ha-black: #1d2126;
+    --light-blue: #ccf2ff;
+    --r-xxs: 4px;
+    --r-xs: 8px;
+    --r-s: 12px;
+    --r-m: 16px;
+    --r-full: 40px;
+    --margin: 120px;
+    --h1: 56px;
+    --h1-ls: -2px;
+    --h2: 40px;
+    --h2-ls: -2px;
+    --h3: 28px;
+    --h34-ls: -1px;
+    --h4: 20px;
+    --subtitle-m: 28px;
+    --subtitle-s: 20px;
+    --body-m: 16px;
+    --body-s: 12px;
+    --cta: 14px;
+    --menu: 14px;
+    --label: 12px;
+
+    background: #fff;
+    color: var(--text-body);
+    font-family: var(--fonts-secondary);
+    font-stretch: 99%;
+    font-size: var(--body-m);
+    line-height: 1.2;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  @media (max-width: 767px) {
+    .link-page {
+      --h1: 32px;
+      --h1-ls: -1px;
+      --h2: 28px;
+      --h2-ls: -1px;
+      --h3: 20px;
+      --h4: 16px;
+      --subtitle-m: 20px;
+      --subtitle-s: 18px;
+      --cta: 12px;
+      --menu: 12px;
+      --margin: 20px;
+    }
+  }
+  @media (min-width: 768px) and (max-width: 1100px) {
+    .link-page {
+      --margin: 40px;
+    }
+  }
+
+  /* Base styles, at zero specificity (:where) so every component's own
+     styles win over them, as they did in the concept. */
+  :where(.link-page) :global(:where(*, *::before, *::after)) {
+    box-sizing: border-box;
+  }
+  :where(.link-page) :global(:where(h1, h2, h3, h4)) {
+    font-family: var(--fonts-primary);
+    color: var(--text-heading);
+    font-weight: 600;
+    margin: 0;
+    line-height: 1;
+  }
+  :where(.link-page) :global(:where(p)) {
+    margin: 0;
+  }
+  :where(.link-page) :global(:where(a)) {
+    color: inherit;
+  }
+  :where(.link-page) :global(:where(img, svg)) {
+    display: block;
+    max-width: 100%;
+  }
+  .link-page :global(.wrap) {
+    width: 100%;
+    max-width: calc(1200px + 2 * var(--margin));
+    margin: 0 auto;
+    padding: 0 var(--margin);
+  }
+  .link-page :global(.sr-only) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .link-page :global(:focus-visible) {
+    outline: 3px solid var(--cta-focus-stroke);
+    outline-offset: 2px;
+  }
+  :global(.js-reveal) .link-page :global([data-reveal]) {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 0.6s ease,
+      transform 0.6s ease;
+  }
+  :global(.js-reveal) .link-page :global([data-reveal].is-in) {
+    opacity: 1;
+    transform: none;
+  }
+  :global(.js-reveal) .link-page :global([data-reveal][data-delay="1"]) {
+    transition-delay: 0.1s;
+  }
+  :global(.js-reveal) .link-page :global([data-reveal][data-delay="2"]) {
+    transition-delay: 0.25s;
+  }
+
+  .top-banner {
+    background: var(--ha-white);
+    border-bottom: 1px solid var(--banner-stroke);
+    font-family: var(--fonts-primary);
+    font-size: var(--body-s);
+    line-height: 1.3;
+    color: var(--text-display);
+    text-align: center;
+  }
+  .top-banner p {
+    margin: 0;
+    padding: 10px 0;
+  }
+  .top-banner a {
+    color: var(--text-display);
+    font-weight: 600;
+  }
+
+  /* Sections. */
+  section {
+    padding: 96px 0;
+  }
+  h2 {
+    font-size: var(--h2);
+    letter-spacing: var(--h2-ls);
+    line-height: 1.05;
+  }
+  .subtitle {
+    font-family: var(--fonts-primary);
+    font-weight: 500;
+    font-size: var(--subtitle-s);
+    line-height: 1.3;
+    color: var(--text-body);
+  }
+  .lead {
+    font-family: var(--fonts-primary);
+    font-weight: 500;
+    font-size: var(--subtitle-s);
+    line-height: 1.3;
+    color: var(--text-subtitle);
+  }
+  .cta-double {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+  }
+  .cta-double--center {
+    justify-content: center;
+  }
+  .cta-single {
+    padding: 4px;
+    display: inline-flex;
+  }
+
+  /* Hero: the photo sits right, behind white washes that keep the text
+     readable, sized against the hero's height. The hero grows with its
+     content, so the photo layer is its own size container. */
+  .hero {
+    min-height: clamp(600px, 78vh, 800px);
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    background-color: #fff;
+    position: relative;
+  }
+  .hero {
+    --hero-img: var(--hero-img-lg);
+  }
+  .hero__bg {
+    position: absolute;
+    inset: 0;
+    container-type: size;
+    pointer-events: none;
+  }
+  .hero__bg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    --ih: 133cqh;
+    --iw: calc(var(--ih) * 1.7778);
+    background-image:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.7) 0, rgba(255, 255, 255, 0) 150px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.82) 38%, rgba(255, 255, 255, 0) 62%),
+      linear-gradient(90deg, #fff calc(100cqw - var(--iw)), rgba(255, 255, 255, 0) calc(100cqw - var(--iw) * 0.6)),
+      var(--hero-img);
+    background-repeat: no-repeat;
+    background-size:
+      100% 100%,
+      100% 100%,
+      100% 100%,
+      auto var(--ih);
+    background-position:
+      0 0,
+      0 0,
+      0 0,
+      right calc(50cqh - 0.377 * var(--ih));
+  }
+  .hero > .wrap {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+  }
+  .hero {
+    padding-top: var(--nav-h, 87px);
+  }
+  .hero__grid {
+    flex: 1;
+    align-content: center;
+    display: grid;
+    grid-template-columns: minmax(0, 640px);
+    gap: 64px;
+    align-items: center;
+  }
+  .hero__copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+  /* The subtitle ends before the phone in the photo. */
+  .hero .subtitle {
+    max-width: 520px;
+  }
+  .hero h1 {
+    font-size: var(--h1);
+    letter-spacing: var(--h1-ls);
+    line-height: 1;
+    color: var(--text-display);
+  }
+  .hero__price {
+    font-family: var(--fonts-primary);
+    font-weight: 500;
+    font-size: var(--subtitle-s);
+    line-height: 1.3;
+    color: var(--text-subtitle);
+  }
+  .hero__price strong {
+    font-weight: 700;
+    color: var(--text-display);
+  }
+  .hero__req {
+    font-size: var(--body-m);
+    line-height: 1.4;
+    color: var(--text-body);
+    max-width: 520px;
+  }
+  .hero__req a {
+    color: var(--text-display);
+    font-weight: 600;
+  }
+  .hero > .wrap.hero__foot {
+    display: flex;
+    padding-top: 32px;
+    padding-bottom: 40px;
+  }
+
+  /* "Provided and operated by" ("Banner small"). Sized like the AUX-2
+     page's collaboration badge: the text sits 8px from the logo, and
+     the text, logo and padding step up at 480px and 992px. */
+  .banner-small {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 12px;
+    border-radius: var(--r-xs);
+    background: var(--banner-bg);
+    border: 1px solid var(--banner-stroke);
+    backdrop-filter: blur(2px);
+    font-family: var(--fonts-primary);
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: var(--text-display);
+  }
+  .run-by__label {
+    color: var(--text-display);
+    white-space: nowrap;
+    padding-block: 4px;
+  }
+  .banner-small img {
+    width: auto;
+    height: 1rem;
+  }
+  @media (min-width: 480px) {
+    .banner-small img {
+      height: 1.125rem;
+    }
+  }
+  @media (min-width: 992px) {
+    .banner-small {
+      font-size: 1rem;
+      padding: 8px 24px;
+    }
+    .banner-small img {
+      height: 1.25rem;
+    }
+  }
+
+  .intro {
+    display: grid;
+    gap: 20px;
+    max-width: 820px;
+    margin-bottom: 48px;
+  }
+
+  /* Remote access is just the start. */
+  .cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .card {
+    background: var(--ha-white);
+    border-radius: var(--r-m);
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  /* Ticked lists. */
+  .ticks {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 14px;
+  }
+  .ticks li {
+    position: relative;
+    padding-left: 32px;
+    font-size: var(--body-m);
+    line-height: 1.35;
+    color: var(--text-body);
+  }
+  .ticks strong {
+    color: var(--text-display);
+    font-weight: 600;
+  }
+  /* The tick's circle and check are centered on the first line. */
+  .ticks li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: calc((1.35em - 20px) / 2);
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--light-blue);
+  }
+  .ticks li::after {
+    content: "";
+    position: absolute;
+    left: 10px;
+    top: calc(1.35em / 2);
+    width: 9px;
+    height: 5px;
+    box-sizing: border-box;
+    border-left: 2px solid var(--text-display);
+    border-bottom: 2px solid var(--text-display);
+    transform: translate(-50%, -70%) rotate(-45deg);
+  }
+
+  /* Link does things differently. */
+  .compare {
+    background: var(--cta-secondary);
+  }
+  .compare__head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 56px;
+    max-width: 820px;
+  }
+  .compare h2 {
+    color: var(--text-on-dark-heading);
+  }
+  .compare .subtitle {
+    color: var(--text-on-dark-body);
+  }
+
+  /* Peace of mind, and the power users' box. */
+  .extras,
+  .customize {
+    background: var(--ha-white);
+  }
+  .extras__cta {
+    margin-top: 40px;
+  }
+  .tinker {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    gap: 24px 64px;
+    align-items: start;
+    padding: 40px;
+    border-radius: var(--r-m);
+    background: var(--light-blue);
+    box-shadow: inset 0 0 0 1px #18bcf259;
+  }
+  /* "Use what you already own" uses the same box, in HA White. */
+  .tinker--section {
+    background: var(--ha-white);
+    box-shadow: none;
+  }
+  .tinker.tinker--section .ticks li::before {
+    background: var(--light-blue);
+  }
+  .tinker__head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .tinker h3 {
+    font-size: var(--h3);
+    letter-spacing: var(--h34-ls);
+  }
+  .tinker__body {
+    display: grid;
+    gap: 20px;
+  }
+  .tinker .ticks li::before {
+    background: #fff;
+  }
+  .tinker__more {
+    font-size: var(--body-m);
+    line-height: 1.4;
+    color: var(--text-body);
+  }
+  .tinker__more a {
+    color: var(--text-display);
+    font-weight: 600;
+  }
+
+  .pricing {
+    padding-bottom: 48px;
+  }
+  .faq-sec {
+    background: var(--ha-white);
+  }
+  .faq-sec h2 {
+    margin-bottom: 8px;
+  }
+  /* The page colour, so the closing block runs into the footer skyline. */
+  .closing {
+    background: var(--color-page);
+  }
+  .closing__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 24px;
+  }
+
+  @media (max-width: 1000px) {
+    .tinker {
+      grid-template-columns: 1fr;
+    }
+    .hero__grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+    .cards {
+      grid-template-columns: 1fr;
+    }
+    /* With one column the text runs across the photo, so the photo
+       sits behind a white wash, as on phones. */
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0, rgba(255, 255, 255, 0.78) 30%, rgba(255, 255, 255, 0.78) 100%);
+      pointer-events: none;
+    }
+  }
+  @media (max-width: 767px) {
+    .hero {
+      --hero-img: var(--hero-img-sm);
+    }
+    .tinker {
+      padding: 24px 20px;
+      border-radius: var(--r-s);
+    }
+    section {
+      padding: 64px 0;
+    }
+    .hero {
+      padding: 32px 0;
+      padding-top: var(--nav-h, 87px);
+    }
+    .hero__copy {
+      gap: 16px;
+    }
+    .cta-double {
+      gap: 8px;
+    }
+    .cta-single {
+      padding: 6px;
+    }
+    .intro {
+      margin-bottom: 24px;
+    }
+    .card {
+      padding: 24px 20px;
+      border-radius: var(--r-s);
+    }
+    .compare__head {
+      margin-bottom: 32px;
+    }
+    .hero > .wrap.hero__foot {
+      padding-top: 24px;
+      padding-bottom: 0;
+    }
+    .banner-small {
+      border-radius: var(--r-xxs);
+    }
+  }
+</style>

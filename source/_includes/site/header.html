@@ -42,8 +42,9 @@
         </ul>
       </li>
       <li>
-        <a {% if root == 'hardware' or root == 'green' or root == 'connect' or root == 'voice-pe' or root == 'yellow' or root == 'connectzbt1' %}class="active"{% endif %} href="/hardware/">Our hardware {% icon "mdi:chevron-down" %}</a>
+        <a {% if root == 'products' or root == 'hardware' or root == 'green' or root == 'connect' or root == 'voice-pe' or root == 'yellow' or root == 'connectzbt1' %}class="active"{% endif %} href="/products/">Products {% icon "mdi:chevron-down" %}</a>
         <ul>
+          <li><a href="/link/">Home Assistant Link</a></li>
           <li><a href="/green/">Home Assistant Green</a></li>
           <li><a href="/connect/zbt-2/">Connect ZBT-2</a></li>
           <li><a href="/connect/zwa-2/">Connect ZWA-2</a></li>
@@ -54,8 +55,6 @@
       <li><a {% if root == 'integrations' %}class="active"{% endif %} href="/integrations/">Integrations</a></li>
       <li><a {% if root == 'blog' %}class="active"{% endif %} href="/blog/">Blog</a></li>
       <li><a {% if root == 'help' %}class="active"{% endif %} href="/help/">Need help?</a></li>
-      {%- comment -%} Temporary, for the Month of "What the Heck?!". Remove it here and in astro/src/components/SiteHeader.astro when the month is over. {%- endcomment %}
-      <li><a {% if root == 'what-the-heck' %}class="active"{% endif %} href="/what-the-heck/">What the Heck?!</a></li>
       <li class="nav-search">
         <div class="docsearch" id="docsearch"></div>
       </li>

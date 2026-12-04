@@ -96,7 +96,7 @@ navigating you around this release.
 - [Template developer tools](#template-developer-tools)
 - [Reload everything YAML](#reload-everything-yaml)
 - [User password change](#user-password-change)
-- [Improved ways of exposing entities via Home Assistant Cloud](#improved-ways-of-exposing-entities-via-home-assistant-cloud)
+- [Improved ways of exposing entities via Home Assistant Link](#improved-ways-of-exposing-entities-via-home-assistant-link)
 - [Add card by entities](#add-card-by-entities)
 - [Order entities in Lovelace UI editor](#order-entities-in-lovelace-ui-editor)
 - [Other noteworthy changes](#other-noteworthy-changes)
@@ -752,10 +752,10 @@ the system!
 As a owner, you can now change a password of a user.
 </p>
 
-## Improved ways of exposing entities via Home Assistant Cloud
+## Improved ways of exposing entities via Home Assistant Link
 
 This release brings an update to the way you can expose entities to Google
-Assistant and Amazon Alexa via Home Assistant Cloud.
+Assistant and Amazon Alexa via Home Assistant Link (formerly known as Home Assistant Cloud).
 
 With the new panel, you can now set on a domain level if entities should be
 exposed/not exposed by default. You can still override this on a per-entity
@@ -1183,16 +1183,16 @@ that contains code that breaks Home Assistant.
 </details>
 
 <details>
-  <summary><b>Home Assistant Cloud for older Android devices</b></summary>
+  <summary><b>Home Assistant Link for older Android devices</b></summary>
   <p>
 
-Home Assistant Cloud uses Let's Encrypt to provide SSL certificates for your
+Home Assistant Link uses Let's Encrypt to provide SSL certificates for your
 instance. Let's Encrypt is changing the way they sign their certificates at
 the end of the month which breaks support for older Android devices
 (older than Android 7.1).
 
 This release includes an update to make the certificates used by Home Assistant
-Cloud backward compatible. This relies on a feature that Let's Encrypt
+Link backward compatible. This relies on a feature that Let's Encrypt
 provides, which will expire in September 2021.
 
 If you use an older Android device and cannot upgrade to Home Assistant 0.115

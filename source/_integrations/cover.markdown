@@ -28,7 +28,7 @@ The device class of a cover determines the icon shown for each state. The state 
 
 ## Device class
 
-The device class tells Home Assistant what kind of cover an entity is, such as a garage door or curtains. Home Assistant uses the device class to choose the icon and the arrows on the open and close buttons. The device class also decides where you can use the cover, such as in triggers and conditions, in [Assist](/voice_control/), on the [Security dashboard](/dashboards/dashboards/#security-dashboard), or in voice assistants. If a cover doesn't show up where you expect it, check its device class.
+The device class tells Home Assistant what kind of cover an entity is, such as a garage door or curtains. Home Assistant uses the device class to choose the icon and the arrows on the open and close buttons. In the more-info dialog, it chooses the drawing of the cover. For example, a cover with the **Garage** device class shows a garage door. Doors, windows, dampers, and covers without a device class show a plain panel. When you control the tilt of a cover, the dialog shows slats for every device class. The device class also decides where you can use the cover, such as in triggers and conditions, in [Assist](/voice_control/), on the [Security dashboard](/dashboards/dashboards/#security-dashboard), or in voice assistants. If a cover doesn't show up where you expect it, check its device class.
 
 The integration that provides the cover sets the device class. When you create a cover yourself with a [template helper](/integrations/template/), you choose the device class.
 
@@ -39,11 +39,11 @@ The integration that provides the cover sets the device class. When you create a
 
 ### List of available device classes
 
-A cover without a device class is a generic cover and shows {% icon "mdi:window-open" %}.
+A cover without a device class is a generic cover and shows {% icon "mdi:dock-top" %}.
 
 Each item shows the name you see in the Home Assistant interface, followed by the device class as Home Assistant stores it. The icons show an open cover. If the device class has its own triggers and conditions, they're listed below the item.
 
-- {% icon "mdi:window-open" %} **Awning** (`awning`): An awning, such as an exterior retractable window, door, or patio cover. Awnings use the same icon as a generic cover.
+- {% icon "mdi:awning" %} **Awning** (`awning`): An awning, such as an exterior retractable window, door, or patio cover.
   - Triggers: [Awning closed](/triggers/cover.awning_closed/), [Awning opened](/triggers/cover.awning_opened/)
   - Conditions: [Awning is closed](/conditions/cover.awning_is_closed/), [Awning is open](/conditions/cover.awning_is_open/)
 - {% icon "mdi:blinds-horizontal" %} **Blind** (`blind`): Blinds, which are linked slats that expand or collapse to cover an opening or may be tilted to partially cover an opening, such as window blinds.
@@ -68,7 +68,7 @@ Each item shows the name you see in the Home Assistant interface, followed by th
 - {% icon "mdi:window-shutter-open" %} **Shutter** (`shutter`): Shutters, which are linked slats that can be raised or lowered to cover an opening, such as window or door roller shutters. Some shutters, for example, some indoor or exterior window shutters, swing out or in to cover an opening or may be tilted to provide partial cover.
   - Triggers: [Shutter closed](/triggers/cover.shutter_closed/), [Shutter opened](/triggers/cover.shutter_opened/)
   - Conditions: [Shutter is closed](/conditions/cover.shutter_is_closed/), [Shutter is open](/conditions/cover.shutter_is_open/)
-- {% icon "mdi:window-open" %} **Window** (`window`): A physical window that opens and closes or may tilt.
+- {% icon "mdi:window-open-variant" %} **Window** (`window`): A physical window that opens and closes or may tilt.
   - Triggers: [Window closed](/triggers/window.closed/), [Window opened](/triggers/window.opened/)
   - Conditions: [Window is closed](/conditions/window.is_closed/), [Window is open](/conditions/window.is_open/)
 
@@ -83,6 +83,32 @@ You can only change the device class in the UI if the cover has a unique ID. A c
 3. Under **Show as**, select the type that matches your device.
 4. Select **Update**.
    - Result: The cover shows up as the new type in triggers and dashboards.
+
+## Tilt positions
+
+The tilt position of a cover goes from 0 to 100. On most covers, the slats are closed at 0 and open at 100. Some covers work differently. For example, the slats of many venetian blinds are open in the middle, at 50. They are closed at both ends, at 0 and at 100.
+
+The integration that provides the cover tells Home Assistant where the slats are open and where they are closed. Some integrations tell Home Assistant the angles of the slats instead. Home Assistant then works out the positions from the angles. Home Assistant uses the positions in the following places:
+
+- [Toggle cover tilt](/actions/cover.toggle_cover_tilt/) opens the slats when they are at a closed position. Otherwise, it closes them.
+- [Open cover tilt](/actions/cover.open_cover_tilt/) moves the slats to the position where they are open.
+- The more-info dialog draws the slats at their angle. If the integration doesn't tell Home Assistant the angles, the dialog estimates them from the open position. When the slats are open, you can't select the open tilt button. When they are closed, you can't select the close tilt button.
+  - If a cover can open and close its slats, but can't set a tilt position, the dialog shows a handle on the drawing. To open or close the slats, drag the handle past halfway and release it. Or select the other half of the drawing.
+  - While the cover moves the slats, the dialog shows **Requested open** or **Requested closed**.
+- The [cover tilt position](/dashboards/features/#cover-tilt-position) card feature shows where the slats are open.
+
+If the integration tells Home Assistant neither the positions nor the angles, the slats are open at 100 and closed at 0.
+
+### Tilt positions in templates
+
+Covers that can be set to a tilt position have the following attributes:
+
+- `open_tilt_position`: The tilt position where the slats are open.
+- `closed_tilt_positions`: The tilt positions where the slats are closed. This is `[0]`, `[100]`, or `[0, 100]`.
+- `tilt_start_angle`: The angle of the slats at tilt position 0, from -90 to 90 degrees. At 0 degrees, the slats let the most light through. At -90 and 90 degrees, they lie flat.
+- `tilt_end_angle`: The angle of the slats at tilt position 100, from -90 to 90 degrees.
+
+Only covers whose integration knows the angles of the slats have `tilt_start_angle` and `tilt_end_angle`.
 
 {% include integrations/triggers.md %}
 

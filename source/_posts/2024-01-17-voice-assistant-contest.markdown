@@ -101,7 +101,7 @@ The community will also get a chance to vote for a favorite entry. The choice of
 
 ## Thank you
 
-Thank you to the Home Assistant community for subscribing to Home Assistant Cloud to support Year of the Voice and the development of Home Assistant, ESPHome, and other projects in general.
+Thank you to the Home Assistant community for subscribing to Home Assistant Link (formerly known as Home Assistant Cloud) to support Year of the Voice and the development of Home Assistant, ESPHome, and other projects in general.
 
 We are looking forward to seeing what you will build and we are looking forward to having you on the livestream with us on the 10th of April.
 

@@ -68,6 +68,21 @@ password:
   description: The password for your given admin account.
   required: true
   type: string
+port:
+  description: The SSH port of your router.
+  required: false
+  type: integer
+  default: 22
 {% endconfiguration %}
 
 See the [device tracker integration page](/integrations/device_tracker/) for instructions how to configure the people to be tracked.
+
+## How presence detection works
+
+Home Assistant connects to your router over SSH and reads its ARP table with the `show ip arp` command.
+For each device in the ARP table, it creates a device tracker, identified by the MAC address of the device.
+The integration does not create any other entities.
+
+- A device is shown as **Home** when its ARP entry on the router is less than one minute old, and **Away** otherwise.
+- ARP entries without an age, such as the router's own interfaces, are ignored.
+- The router does not provide device names, so each tracker is named after its MAC address.

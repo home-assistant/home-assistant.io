@@ -95,7 +95,7 @@ Assist can do something almost no other voice assistant can achieve - *it can ru
 
 <p class='img'><img src='/images/blog/2024-12-vpe/local-cloud.png' style='border: 0;box-shadow: none;' alt="graphic of local vs cloud">Diagram of cloud vs local speech processing</p>
 
-If you use low-powered Home Assistant hardware, there is an easy and affordable internet-based solution; [Home Assistant Cloud](/cloud/). This privacy-focused service allows you to offload your speech-to-text and text-to-speech processing, all while being very responsive and keeping your energy bill low. Speech-to-text is the harder of the two to run locally, and our cloud processing is almost always more accurate for more languages (visit our [language support checker here](/voice-pe/#language-support)).
+If you use low-powered Home Assistant hardware, there is an easy and affordable internet-based solution; [Home Assistant Link](/cloud/) (formerly known as Home Assistant Cloud). This privacy-focused service allows you to offload your speech-to-text and text-to-speech processing, all while being very responsive and keeping your energy bill low. Speech-to-text is the harder of the two to run locally, and our cloud processing is almost always more accurate for more languages (visit our [language support checker here](/voice-pe/#language-support)).
 
 Our goal is for Assist to run easily, affordably, and fully locally for all languages. As someone who has seen the rapid development of this technology over the past several years, I'm optimistic that this will happen, but until then, many languages have a good range of choices that provide strong privacy.
 
@@ -115,7 +115,7 @@ We've also made it quite painless to open, with easy-to-access screws and no cli
 
 ### Community-driven
 
-The beauty of Home Assistant and ESPHome is that you are never alone when fixing an issue or adding a feature. We made this device so the community could start working more closely together on voice; we even considered calling it the *Community* edition. Ultimately, it is the community driving forward voice - either by taking part in its development or supporting its development by buying official hardware or Home Assistant Cloud. So much has already been done for voice, and I can't wait to see the advancements we make together.
+The beauty of Home Assistant and ESPHome is that you are never alone when fixing an issue or adding a feature. We made this device so the community could start working more closely together on voice; we even considered calling it the *Community* edition. Ultimately, it is the community driving forward voice - either by taking part in its development or supporting its development by buying official hardware or Home Assistant Link. So much has already been done for voice, and I can't wait to see the advancements we make together.
 
 ## Conclusion
 
