@@ -36,7 +36,7 @@ Satellites and wake words that are not supported keep working exactly as they do
    - Result: After a moment, the firmware update entity of the device offers the beta firmware.
 4. Under **Configuration**, select the firmware update entity.
    - This entity doesn't have a name of its own, so it is listed with the name of your device. Its state is **Up-to-date** or **Update available**.
-5. Select **Install**.
+5. Select **Update**.
 
 ## Turning on next-generation voice
 
