@@ -15,7 +15,7 @@ The Home Assistant Installer runs on your computer, not on the Proxmox server.
 Prerequisites:
 
 - Proxmox VE 8.4.1 or later.
-- The [Home Assistant Installer](/installation/installer/) on your computer.
+- The [Home Assistant Installer](/installation/using-installer/#step-2-use-and-remove-the-home-assistant-installer) on your computer.
   - Your computer must be able to open the Proxmox web interface.
   - Your computer needs an internet connection. The installer downloads the Home Assistant Operating System image to your computer, then uploads the image to your Proxmox server.
 - The address of your Proxmox server, the same one you use to open the Proxmox web interface. For example, `https://192.168.1.100:8006`.
