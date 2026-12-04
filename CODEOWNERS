@@ -183,6 +183,7 @@ source/_integrations/cambridge_audio.markdown @noahhusby
 source/_integrations/camera.markdown @home-assistant/core
 source/_integrations/camera.mqtt.markdown @emontnemery @jbouwh @bdraco
 source/_integrations/carrier.markdown @chemelli74 @rokam
+source/_integrations/casatelli.markdown @dotvav
 source/_integrations/casper_glow.markdown @mikeodr
 source/_integrations/cast.markdown @emontnemery
 source/_integrations/ccm15.markdown @ocalvo
@@ -383,6 +384,7 @@ source/_integrations/flow_it.markdown @albertogeniola
 source/_integrations/flume.markdown @ChrisMandich @bdraco @jeeftor
 source/_integrations/fluss.markdown @fluss @Marcello17
 source/_integrations/flux_led.markdown @icemanch
+source/_integrations/fonte_flamme.markdown @dotvav
 source/_integrations/foreca.markdown @EetuPelkonen @hyvatti-foreca
 source/_integrations/forecast_solar.markdown @klaasnicolaas @frenck
 source/_integrations/forked_daapd.markdown @uvjustin
@@ -432,6 +434,7 @@ source/_integrations/gitter.markdown @PaarthShah
 source/_integrations/glances.markdown @engrbm87
 source/_integrations/go2rtc.markdown @home-assistant/core
 source/_integrations/goalzero.markdown @tkdrob
+source/_integrations/godin.markdown @dotvav
 source/_integrations/gogogate2.markdown @vangorra
 source/_integrations/goodwe.markdown @mletenay @starkillerOG
 source/_integrations/google.markdown @allenporter
@@ -581,6 +584,7 @@ source/_integrations/intent_script.markdown @arturpragacz
 source/_integrations/intesis_modbus.markdown @TimoPtr
 source/_integrations/intesishome.markdown @jnimmo
 source/_integrations/inventor.markdown @chemelli74 @rokam
+source/_integrations/invicta.markdown @dotvav
 source/_integrations/iometer.markdown @jukrebs
 source/_integrations/ios.markdown @robbiet480
 source/_integrations/iotawatt.markdown @gtdiehl @jyavenard @agners
@@ -606,6 +610,7 @@ source/_integrations/ituran.markdown @shmuelzon
 source/_integrations/izone.markdown @Swamp-Ig
 source/_integrations/jellyfin.markdown @RunC0deRun @ctalkington
 source/_integrations/jewish_calendar.markdown @tsvi
+source/_integrations/jotul.markdown @dotvav
 source/_integrations/justnimbus.markdown @kvanzuijlen
 source/_integrations/jvc_projector.markdown @SteveEasley
 source/_integrations/kaco_modbus.markdown @g4bri3lDev
@@ -1007,6 +1012,7 @@ source/_integrations/roomba.markdown @pschmitt @cyr-ius @shenxn
 source/_integrations/roon.markdown @pavoni
 source/_integrations/rotenso.markdown @chemelli74 @rokam
 source/_integrations/route_b_smart_meter.markdown @SeraphicRav
+source/_integrations/royal1915.markdown @dotvav
 source/_integrations/rpi_power.markdown @shenxn @swetoast
 source/_integrations/rss_feed_template.markdown @home-assistant/core
 source/_integrations/ruckus_unleashed.markdown @lanrat @ms264556 @gabe565
@@ -1239,6 +1245,7 @@ source/_integrations/triggercmd.markdown @rvmey
 source/_integrations/trimlight.markdown @spdevpro @bsholy
 source/_integrations/trmnl.markdown @joostlek
 source/_integrations/tts.markdown @home-assistant/core
+source/_integrations/turbofonte.markdown @dotvav
 source/_integrations/tuya.markdown @Tuya @zlinoliver
 source/_integrations/twentemilieu.markdown @frenck
 source/_integrations/twinkly.markdown @dr1rrb @Robbie1221 @Olen
@@ -1339,6 +1346,7 @@ source/_integrations/wmspro.markdown @mback2k
 source/_integrations/wolflink.markdown @adamkrol93 @EnjoyingM
 source/_integrations/workday.markdown @fabaff @gjohansson-ST
 source/_integrations/worldclock.markdown @fabaff
+source/_integrations/wpalacontrol.markdown @dotvav
 source/_integrations/ws66i.markdown @ssaenger
 source/_integrations/wsdot.markdown @ucodery
 source/_integrations/wyoming.markdown @synesthesiam
