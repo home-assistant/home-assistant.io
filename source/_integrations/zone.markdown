@@ -58,7 +58,7 @@ If you have configured the zone or some of the general settings in YAML, as desc
    - Enter the GPS coordinates in **Latitude** and **Longitude**.
    - Drag the icon on the map.
 
-   Searches are sent directly to [OpenStreetMap](https://www.openstreetmap.org/), which might receive your IP address. Home Assistant doesn't store the address, only the coordinates.
+   Searches are sent directly to [OpenStreetMap](https://www.openstreetmap.org/), which might receive your IP address. For details, refer to the [OpenStreetMap privacy policy](https://osmfoundation.org/wiki/Privacy_Policy). Home Assistant doesn't store the address, only the coordinates.
 
    To change the zone radius, drag the handle on the edge of the zone circle or edit the **Radius** in meters.
 
