@@ -1283,12 +1283,6 @@ knx:
       angle_state_address: "3/1/6"
       travelling_time_down: 40
       travelling_time_up: 40
-    # Venetian blinds with slats that are open in the middle
-    - name: "Office blinds"
-      move_long_address: "3/2/1"
-      move_short_address: "3/2/4"
-      angle_address: "3/2/5"
-      angle_state_address: "3/2/6"
       open_tilt_position: 50
 ```
 
