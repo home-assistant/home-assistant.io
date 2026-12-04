@@ -133,7 +133,7 @@ double_tap_action:
 
 ## Alert badge
 
-The alert badge is the badge version of the [alert card](/dashboards/alert/). It highlights an entity that needs attention, showing its name and state over a colored background that can pulse to draw the eye. By default, selecting the badge opens the more info dialog. This badge supports [actions](/dashboards/actions/).
+The alert badge is the badge version of the [alert card](/dashboards/alert/). It highlights an entity that needs attention, showing its name and state over a colored background that can pulse to draw the eye. By default, selecting the badge opens the {% term "more info dialog" %}. This badge supports [actions](/dashboards/actions/).
 
 Like the card, it supports alarm control panel, binary sensor, cover, and lock entities, and only shows its color and pulse while the entity is in an [alert state](/dashboards/alert/). The rest of the time, it uses the clear color, if you set one. To hide the badge when nothing needs attention, add a [visibility condition](/dashboards/cards/#showing-or-hiding-a-card-or-badge-conditionally) on the entity's state.
 

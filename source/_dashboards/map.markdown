@@ -49,7 +49,7 @@ The activity shows the five most recent entries. To see up to twenty, select **S
 
 To get directions to the item, select **Directions** {% icon "mdi:directions" %}. On an iPhone or iPad, this opens Apple Maps. On Android, you can choose which navigation app to open. On other devices, it opens directions on OpenStreetMap. The button is only shown when Home Assistant knows the location of the item.
 
-To open the more info dialog of the item, select **More info**. To go back to the list, select **Back** {% icon "mdi:arrow-left" %}. The map then returns to where it was before you selected the item. If you select the map instead, the item is deselected and the map stays where it is.
+To open the {% term "more info dialog" %} of the item, select **More info**. To go back to the list, select **Back** {% icon "mdi:arrow-left" %}. The map then returns to where it was before you selected the item. If you select the map instead, the item is deselected and the map stays where it is.
 
 ## Adding the map card to a dashboard
 

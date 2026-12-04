@@ -88,7 +88,7 @@ Prerequisites:
 
 To talk through a camera:
 
-1. Open the more info dialog of the camera. For example, select the camera on your dashboard.
+1. Open the {% term "more info dialog" %} of the camera. For example, select the camera on your dashboard.
 2. Below the live stream, select **Start talking**. The first time you do this, your browser or app asks for permission to use the microphone. Allow access.
 
    The button changes to **Stop talking**. People near the camera can now hear you.
@@ -137,7 +137,7 @@ To make the button appear:
 2. Check the documentation of the integration of your camera to see if it supports two-way audio.
 3. Make sure Home Assistant can stream the camera using WebRTC. On {% term "Home Assistant Operating System" %} and {% term "Home Assistant Container" %}, the [go2rtc](/integrations/go2rtc/) integration provides WebRTC for your cameras. It's set up automatically if your configuration includes [`default_config`](/integrations/default_config/).
 
-When all of these are true, the **Start talking** button appears the next time you open the more info dialog of the camera.
+When all of these are true, the **Start talking** button appears the next time you open the {% term "more info dialog" %} of the camera.
 
 {% enddetails %}
 

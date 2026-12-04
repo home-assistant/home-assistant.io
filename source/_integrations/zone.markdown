@@ -47,7 +47,7 @@ If you have configured the zone or some of the general settings in YAML, as desc
    - On a wide screen, your zones are also shown on a map next to the list. Select a zone in the list to zoom the map to it. Point at a zone on the map to see its name.
 2. To edit an existing zone, select the edit {% icon "mdi:edit" %} button. To add a new zone, select **Create zone**.
    - On a wide screen, the new zone starts at the center of the map. Move the map to the right place before you select **Create zone**.
-   - To add a zone where a person is right now, open the more info dialog of the [person](/integrations/person/) and select **Create zone from current location**.
+   - To add a zone where a person is right now, open the {% term "more info dialog" %} of the [person](/integrations/person/) and select **Create zone from current location**.
 3. Give your zone a name, for example `Nina's office`, or `school`.
    - The home zone always has the name of your Home Assistant installation. To change the name of the home, go to {% my general title="**Settings** > **System** > **General**" %}.
 4. Pick any icon from [Material Design Icons](https://pictogrammers.com/library/mdi/) and prefix the name with `mdi:`.
