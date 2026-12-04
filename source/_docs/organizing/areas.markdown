@@ -105,7 +105,7 @@ Follow these steps to edit an area.
    - Under **Aliases**, add alternative names.
      - Aliases are alternative names used in [voice assistants](/voice_control/aliases/) to refer to an area, entity, or floor.
    - Under **Related sensors**, select a **Temperature sensor**, a **Humidity sensor**, and an **Occupancy sensor** that represent the area.
-     - For the **Occupancy sensor**, you can select a motion or occupancy sensor that is in the area.
+     - The **Occupancy sensor** shows whether the area is in use. Only motion and occupancy sensors that are in this area, directly or through their device, are listed.
 
 ## Editing an area from the area dashboard
 
