@@ -29,6 +29,9 @@ The **Notifications for Android TV / Fire TV** {% term integration %} adds a not
 
 You can send a basic message, or add images and icons for camera snapshots, reminders, and status updates.
 
+For images hosted on a remote server, use Downloader to save the image to a local media directory before sending it.
+Follow [Sending downloaded images to Android TV or Fire TV](/integrations/downloader/#sending-downloaded-images-to-android-tv-or-fire-tv) to select the downloaded image and send the notification after the download succeeds.
+
 To send a notification from an automation or a script:
 
 1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
