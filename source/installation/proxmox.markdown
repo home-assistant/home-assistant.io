@@ -114,6 +114,32 @@ Home Assistant doesn't need the content type anymore. If nothing else on your Pr
 3. Under **Content**, deselect **Import**. Keep the other content types selected.
 4. Select **OK**.
 
+## Using a Proxmox account other than root
+
+If you don't want to use the `root@pam` account, you can use another Proxmox account.
+Before it creates the virtual machine, the installer checks that the account has the permissions it needs.
+If a permission is missing, the installer names the permission and the path where it's missing.
+
+In the following paths, replace `VM_ID`, `STORAGE`, and `BRIDGE` with your own values.
+The account needs these permissions:
+
+- On the virtual machine, `/vms/VM_ID`:
+  `VM.Allocate`, `VM.Config.CPU`, `VM.Config.Memory`, `VM.Config.Options`, `VM.Config.HWType`, `VM.Config.Network`, `VM.Config.Disk`, and `VM.PowerMgmt`.
+- On the storage for the disk of the virtual machine, `/storage/STORAGE`:
+  `Datastore.AllocateSpace`.
+- On the storage with the **Import** content type, `/storage/STORAGE`:
+  `Datastore.AllocateTemplate`, plus one of `Datastore.Allocate`, `Datastore.AllocateSpace`, or `Datastore.Audit`.
+- On the network bridge, `/sdn/zones/localnetwork/BRIDGE`:
+  `SDN.Use`.
+  - If you use a <abbr title="virtual local area network">VLAN</abbr> tag, add the tag to the end of the path, for example `/sdn/zones/localnetwork/vmbr0/20`.
+  - For an <abbr title="software-defined networking">SDN</abbr> VNet, replace `localnetwork` with the zone of the VNet.
+    The account also needs `SDN.Audit` on the VNet.
+- Optional: to let the installer enable the **Import** content type for you, `Datastore.Allocate` on `/storage`.
+- Optional: permission to read the QEMU guest agent of the virtual machine.
+  The installer reads the address of Home Assistant from the guest agent.
+  Without this permission, Home Assistant still starts, but the installer can't show its address.
+  Open `http://homeassistant.local:8123` after a few minutes, or look up the address of the virtual machine in Proxmox.
+
 ## Troubleshooting
 
 For problems with the Home Assistant Installer, refer to [Troubleshooting installation problems](/installation/troubleshooting/).

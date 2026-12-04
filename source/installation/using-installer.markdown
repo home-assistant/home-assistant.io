@@ -250,6 +250,8 @@ To install Home Assistant on your hardware or virtual machine, you need to run t
 
 ### Proxmox VE server
 
+For the steps, refer to [Setting up Home Assistant on Proxmox](/installation/proxmox/#setting-up-home-assistant-on-proxmox).
+
 ## Step 4: Remove the Home Assistant Installer from your computer
 
 After you've set up Home Assistant, you can remove the Home Assistant Installer. Your Home Assistant keeps working.
