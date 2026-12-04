@@ -119,9 +119,9 @@ Withings lists basal metabolic rate as requiring its Advanced Biomarkers API pla
 
 The **Metabolic age** sensor shows the metabolic age that Withings estimates for you, in years. It is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) and is created only when Withings returns this measurement. To find out which devices measure it, see [Withings' available health data](https://developer.withings.com/developer-guide/v3/data-api/all-available-health-data/).
 
-### Additional sleep sensors
+### Sleep sensors that are disabled by default
 
-The following sleep sensors show data from your last night's sleep. They are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity). Like the other sleep sensors, they are only created if the {% term integration %} can find sleep data for you within the last day.
+The following sleep sensors show data from your last night's sleep. They are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity). Like all sleep sensors, they are only created if there is sleep data from the last day.
 
 - **Total sleep time**: How long you slept, in hours.
 - **Time in bed**: How long you were in bed, in hours.
