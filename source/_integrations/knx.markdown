@@ -1250,6 +1250,8 @@ A restored position is reported as an assumed state until the cover receives a p
 
 On some covers, like many venetian blinds, the slats are open in the middle and closed at both ends.
 For these covers, set **Open tilt position** in the **Tilt** section of the cover, for example to 50%.
+**Open tilt position** is the tilt position in Home Assistant, where 100% is the default open position.
+Unless **Invert angle** is enabled, a tilt position of 100% in Home Assistant is a tilt angle of 0% in KNX, and 0% in Home Assistant is 100% in KNX.
 Home Assistant then treats the slats as closed at both 0% and 100%, and opens, closes, and toggles the tilt at the right positions.
 When you close the tilt, the slats move to the end that doesn't take them through the open position.
 These settings are used by covers that have a tilt angle group address for sending.
