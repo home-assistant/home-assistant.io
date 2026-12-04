@@ -126,9 +126,9 @@ To start the Home Assistant Installer on macOS:
    - Result: The installer opens on its welcome screen.
 2. Select **Let's go** and follow the steps in the installer.
    - Below **Let's go**, the installer lists the Home Assistant systems it finds on your network. You don't need to select one of them. Selecting one only opens it in your browser.
-   - The first time the installer writes to an SD card or USB drive, macOS asks whether it may access removable volumes. Select **Allow**.
-   - When the installer writes to a drive, enter the password of an administrator when your Mac asks for it.
-   - After the installer has written the drive, macOS may say that it can't read the disk. Select **Eject**, not **Initialize**.
+   - When the installer writes to a drive, your Mac asks for the password of an administrator. Enter it.
+   - The first time the installer writes to an SD card or USB drive, macOS also asks whether it may access removable volumes. Select **Allow**. If you selected **Don't Allow**, refer to [macOS blocked access to the drive](/installation/troubleshooting/#symptom-macos-blocked-access-to-the-drive).
+   - After the installer has written the drive, macOS might show a message that it can't read the disk. Select **Eject**, not **Initialize**.
 
 #### Updating the Home Assistant Installer on macOS
 
