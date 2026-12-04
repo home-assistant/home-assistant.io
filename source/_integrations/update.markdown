@@ -3,6 +3,8 @@ description: Instructions on how to use update entities with Home Assistant.
 ha_release: 2022.4
 ha_domain: update
 related:
+  - docs: /common-tasks/general/updating/
+    title: Updating Home Assistant, apps, and devices
   - docs: /docs/configuration/customizing-entities/
     title: Customizing devices
   - docs: /dashboards/
