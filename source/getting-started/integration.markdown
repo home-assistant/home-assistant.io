@@ -42,7 +42,7 @@ Along the way, you learn the following:
 Each integration has its own page. It lists the entries of the integration, and what each entry provides.
 
 1. On the **Integrations** page, select **Workday**.
-   - Result: The integration page opens. It lists your Workday entry, named after your country and region. For example, **Workday Sensor US**.
+   - Result: The integration page opens. It lists your Workday entry, named after your country and region. For example, **Workday Sensor US**, or **Workday Sensor US CA** if you selected a region.
 2. On the entry, select **1 service**.
    - Result: The service page opens. It shows the following:
      - The two {% term entities %} of Workday: a binary sensor that shows whether tomorrow is a workday, and a calendar.
