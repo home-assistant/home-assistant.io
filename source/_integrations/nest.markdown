@@ -743,13 +743,15 @@ To repair the subscriber:
   2. In Home Assistant, go to **{% my integrations title="Settings > Devices & services" %} > Nest**, open the integration entry menu, and select **Reconfigure** to select or create a Pub/Sub topic and subscription.
   3. (Optional) To prevent future expirations, go to your [Google Cloud Console Pub/Sub subscription page](https://console.cloud.google.com/cloudpubsub/subscription/list) and edit the Pub/Sub subscription created by Nest to not expire by default.
 
-#### Symptom: Reconfigure fails with a 401 error when creating a Pub/Sub subscription
+{% details "Reconfigure fails with a 401 error when creating a Pub/Sub subscription" %}
 
-##### Description
+### Symptom: Reconfigure fails with a 401 error when creating a Pub/Sub subscription
+
+#### Description
 
 When you run **Reconfigure** and select a new Pub/Sub topic, Home Assistant attempts to create a new Pub/Sub subscription automatically if you do not select an existing one. If your account lacks permission for automatic subscription creation, the step fails with a `401` error.
 
-##### Resolution
+#### Resolution
 
 Create a **Pull** subscription on the new topic in Google Cloud Console first, then select it during reconfiguration:
 
@@ -758,6 +760,7 @@ Create a **Pull** subscription on the new topic in Google Cloud Console first, t
   3. Return to Home Assistant, go to **{% my integrations title="Settings > Devices & services" %} > Nest**, open the integration entry menu, and select **Reconfigure**.
   4. Select the new Pub/Sub topic, then select the **Pull** subscription you just created when prompted to choose a subscription.
 
+{% enddetails %}
 ### Nest integration data issues
 
 #### Symptom: Not receiving camera motion and person events
