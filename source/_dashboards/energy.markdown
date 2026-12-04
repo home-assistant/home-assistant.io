@@ -233,6 +233,46 @@ combine_sources:
 type: energy-gas-graph
 ```
 
+## Gas devices detail graph
+
+The **Gas devices detail graph** card shows the gas usage of your individual devices on a time scale, in the unit of your gas sources. Untracked consumption is what your gas sources used that none of the devices account for.
+
+This card displays historical gas data based on the selected date range from the energy date picker.
+
+### YAML configuration
+
+The following YAML options are available:
+
+{% configuration %}
+type:
+  required: true
+  description: "`gas-devices-detail-graph`"
+  type: string
+collection_key:
+  required: false
+  description: "Collection key to use for the card. This links the card to a specific energy dashboard collection. If not provided, defaults to the current dashboard page URL."
+  type: string
+title:
+  required: false
+  description: The title of the card.
+  type: string
+max_devices:
+  required: false
+  description: By default, this card will show all your gas devices. Optionally, the number of devices can be limited by adding the `max_devices` option and specifying the maximum number of devices to show. If there are more devices available than shown, the devices with the highest gas usage are shown.
+  type: integer
+expand_legend:
+  required: false
+  description: Show all legend items when the card loads. By default, a long legend is collapsed and you select **More** to see the remaining items, which can hide entries such as untracked consumption.
+  type: boolean
+  default: false
+{% endconfiguration %}
+
+### Example
+
+```yaml
+type: gas-devices-detail-graph
+```
+
 ## Gas Sankey graph
 
 <p class='img'>
@@ -1121,9 +1161,12 @@ type: water-total
 
 By default, all energy cards on the current dashboard are linked together. Any `energy-date-selection` cards on this dashboard control what data is shown. If there are none, a default date of today is used. When you add multiple date selection cards, they always show the same date. Any `energy-date-selection` card on a different dashboard does not affect energy cards on the current dashboard.
 
-To enable multiple different date selections on the same dashboard, they must be linked to different collections. This is done using the `collection_key` parameter, either in the visual editor or in the card YAML, with a value of any custom string that begins with `energy_` (strings that do not start with `energy_` will generate an error).
+To show different dates on the same dashboard, link the cards to different collections with the `collection_key` option.
+All energy cards support `collection_key`.
+Each key starts with `energy_`, followed by any text you choose, like `energy_2`.
 
-All energy cards support use of `collection_key` option.
+- In the visual editor, the **Energy card collection key** field already shows `energy_`, so enter only the part after it, like `2`.
+- In YAML, enter the full key, like `energy_2`. A key that doesn't start with `energy_` causes an error.
 
 ### Examples
 

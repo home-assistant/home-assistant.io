@@ -37,6 +37,12 @@ For each Airzone system (HVAC machine), the following *binary sensors* are creat
 | :------------------ | :--------------------------------- |
 | problems            | System has errors or warnings.     |
 
+For the Airzone WebServer, the following *binary sensors* are created:
+
+| Condition           | Description                        |
+| :------------------ | :--------------------------------- |
+| cloud_connected     | WebServer is connected to Airzone Cloud. Diagnostic sensor. |
+
 For each Airzone zone (thermostat), the following *binary sensors* are created:
 
 | Condition           | Description                        |
@@ -85,6 +91,7 @@ For the Airzone WebServer, the following *sensors* are created:
 
 | Condition           | Description                        |
 | :------------------ | :--------------------------------- |
+| interface           | Network interface in use: Ethernet or Wi-Fi. Diagnostic sensor. |
 | rssi                | WiFi RSSI.                         |
 
 For each Airzone zone (thermostat), the following *sensors* are created:
@@ -94,12 +101,19 @@ For each Airzone zone (thermostat), the following *sensors* are created:
 | battery             | Current zone thermostat battery.         |
 | eco_adapt           | Eco-Adapt mode: off, manual, A, A+, or A++. Diagnostic sensor. |
 | humidity            | Current zone relative humidity.          |
+| outdoor_temperature | Current outdoor temperature.             |
+| return_temperature  | Current return temperature. Diagnostic sensor. |
 | temperature         | Current zone temperature.                |
 | signal_strength     | Current zone thermostat signal strength. |
 
 ## Switch
 
-For each Airzone zone (thermostat), a *switch entity* is created.
+For each Airzone zone (thermostat), the following *switch entities* are created:
+
+| Condition           | Description                                                  |
+| :------------------ | :----------------------------------------------------------- |
+| power               | Turns the zone on or off.                                    |
+| anti_freeze         | Anti-freeze protection. Only created for zones that support it. |
 
 ## Water heater
 

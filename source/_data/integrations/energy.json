@@ -3,7 +3,7 @@
   "name": "Energy",
   "integration_type": "system",
   "codeowners": [
-    "@home-assistant/core"
+    "@home-assistant/frontend"
   ],
   "iot_class": "calculated",
   "quality_scale": "internal",

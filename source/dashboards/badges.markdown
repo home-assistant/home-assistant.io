@@ -16,10 +16,7 @@ related:
 
 Badges are small widgets that sit at the top of a dashboard view, above all the cards. They give you an at-a-glance overview of entity states. This is perfect for things like temperatures, open windows, or who is home.
 
-<p class="img">
-  <img src="/images/dashboards/badges.png" alt="Badges">
-  Badges at the top of a panel.
-</p>
+{% include dashboard/demo.html demo="badges_top" caption="Badges at the top of a view." %}
 
 ## Adding a badge to your dashboard
 
@@ -76,7 +73,7 @@ entity:
   type: string
 name:
   required: false
-  description: Overwrites friendly name. Can be a string, or a name configuration object. See [naming documentation](/dashboards/naming/).
+  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [naming documentation](/dashboards/naming/).
   type: [string, map, list]
 icon:
   required: false
@@ -137,10 +134,7 @@ The alert badge is the badge version of the [alert card](/dashboards/alert/). It
 
 Like the card, it supports alarm control panel, binary sensor, cover, and lock entities, and only shows its color and pulse while the entity is in an [alert state](/dashboards/alert/). The rest of the time, it uses the clear color, if you set one. To hide the badge when nothing needs attention, add a [visibility condition](/dashboards/cards/#showing-or-hiding-a-card-or-badge-conditionally) on the entity's state.
 
-<p class="img">
-  <img src="/images/dashboards/alert_badge.png" alt="Screenshot of alert badges">
-  Alert badges with red, orange, amber, and no color.
-</p>
+{% include dashboard/demo.html demo="badges_alert" caption="Alert badges with red, orange, amber, and no color." %}
 
 ```yaml
 type: alert
@@ -159,7 +153,7 @@ entity:
   type: string
 name:
   required: false
-  description: Overwrites friendly name. Can be a string, or a name configuration object. See [naming documentation](/dashboards/naming/).
+  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [naming documentation](/dashboards/naming/).
   type: [string, map, list]
 icon:
   required: false
@@ -326,7 +320,7 @@ entity:
   type: string
 name:
   required: false
-  description: Overwrites friendly name. Can be a string, or a name configuration object. See [naming documentation](/dashboards/naming/).
+  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [naming documentation](/dashboards/naming/).
   type: [string, map, list]
 icon:
   required: false
