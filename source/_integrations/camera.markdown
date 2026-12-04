@@ -23,7 +23,8 @@ The `Preload stream` option will start the camera feed on Home Assistant startup
 
 To watch the live stream of a camera, select the camera, for example on your dashboard. The camera dialog opens and plays the stream.
 
-- The dialog is as wide as the picture fits on your screen. On a phone, the picture fills the dialog.
+- On larger screens, the dialog is as wide as the picture fits on your screen.
+- On small screens, such as a phone, the dialog opens from the bottom and uses the full height of the screen. The picture is in the middle, with black bars around it, and you can zoom in on the whole area.
 - While the dialog is open, the screen of your device stays on. Some browsers don't allow this, for example, when you don't use HTTPS or when the battery saver is on.
 
 ### Using the player controls
@@ -54,7 +55,7 @@ Home Assistant can stream a camera in different ways. It starts with the connect
 
 The dialog lists the connections that the camera supports. The connection that is used shows **In use**. A connection that Home Assistant is switching to shows **Connecting**.
 
-- **WebRTC**: Real-time video with the lowest delay, usually below a second. The video takes the most direct way from the camera to your device, which can need extra network setup when you are away from home. WebRTC is needed to [talk through a camera](#talking-through-a-camera).
+- **WebRTC**: Real-time video with the lowest delay, usually below a second. The video takes the most direct path from the camera to your device, which might require extra network setup when you are away from home. WebRTC is needed to [talk through a camera](#talking-through-a-camera).
   - If you use [Home Assistant Link](/integrations/cloud/), it can help WebRTC connect when you are away from home. Then WebRTC shows **Enhanced by Home Assistant Link**.
 - **HLS**: The video is sent in short pieces through Home Assistant. It works on almost every network and device, but is a few seconds behind. HLS is used while WebRTC connects, or when WebRTC is not available.
 - **MJPEG**: A series of still images, without sound. MJPEG is used when the camera has no video stream, or when the other connections failed.
