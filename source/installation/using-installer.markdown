@@ -18,9 +18,15 @@ Before you start the Home Assistant Installer, prepare the hardware device or vi
 
 ### Raspberry Pi
 
-### ODROID
+Before you start the Home Assistant Installer, prepare the [suggested hardware](/installation/raspberrypi/#suggested-hardware).
 
+### ODROID-N2+
 
+Before you start the Home Assistant Installer, follow the steps in [Flashing an ODROID-N2](/installation/odroid/#flashing-an-odroid-n2).
+
+### ODROID-M1S
+
+Before you start the Home Assistant Installer, follow the steps in 
 
 ### Proxmox VE server
 
