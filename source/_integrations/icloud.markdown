@@ -63,7 +63,15 @@ To resolve this issue:
 
 {% details "General connection or setup issues" %}
 
-### Resolution
+### Symptom: Connection or authentication continues to fail
+
+When trying to set up or reconnect the iCloud integration, authentication or data updates fail repeatedly even after verifying your Apple Account credentials and two-factor verification code.
+
+#### Description
+
+Cached iCloud session files stored in Home Assistant's configuration directory can become stale or corrupted, preventing the integration from completing setup or maintaining a valid session.
+
+#### Resolution
 
 Delete the integration's stored configuration files (typically located in `/config/.storage/icloud`), restart Home Assistant, and retry setting up the integration.
 
