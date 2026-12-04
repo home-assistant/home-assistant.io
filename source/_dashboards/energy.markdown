@@ -114,6 +114,7 @@ type: energy-compare-card
 The energy usage graph card shows the amount of energy your house has consumed, and from what source this energy came.
 It will also show the amount of energy you have returned to the grid.
 The legend lets you show or hide individual components in the graph, like solar and battery, so you can focus on grid usage.
+When the card has a title and your grid sources include cost or export compensation data, the card header also shows the net grid cost for the selected period (grid import cost minus export compensation) alongside the total energy consumed.
 
 ### YAML configuration
 
@@ -130,7 +131,7 @@ collection_key:
   type: string
 title:
   required: false
-  description: When defined, shows a card header with the title string and total energy consumed chip.
+  description: When defined, shows a card header with the title string, a total energy consumed chip, and, when grid cost data is configured, a net grid cost chip.
   type: string
 show_legend:
   required: false
