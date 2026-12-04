@@ -272,6 +272,19 @@ When an integration doesn't work as expected, check its health first. The health
    - The repairs, the log messages, and the startup time are for the entire integration, not for one entry. If you set up the integration more than once, they can come from another entry.
 4. If the health check doesn't show the cause, [turn on debug logging](#enabling-debug-logging), or [download diagnostics](#downloading-diagnostics).
 
+## Home Assistant takes a long time to start
+
+If Home Assistant takes a long time to start, find out which integrations slow it down or fail to set up.
+
+1. While Home Assistant starts, select {% icon "mdi:information-outline" %} **Startup details** in the **Home Assistant is starting** message at the bottom of the screen.
+   - The dialog shows which integrations are being set up at this moment, and for how long.
+   - After startup, it shows the slowest integrations and the integrations that failed to set up.
+   - For details, refer to [Following the startup of Home Assistant](/more-info/system-information/#following-the-startup-of-home-assistant).
+2. If startup is already finished, check the [integration startup times](/more-info/system-information/#viewing-integration-startup-times).
+3. For an integration that is slow or failed to set up, [check its health](#checking-the-health-of-an-integration).
+   - It often waits for a device or service that doesn't respond. Check that the device is on and connected to your network.
+4. If the cause is still unclear, [turn on debug logging](#enabling-debug-logging) for the integration, and restart Home Assistant. Debug logging stays on during the next startup.
+
 ## Debug logs and diagnostics
 
 When an integration doesn't work as expected, debug logs and diagnostics help find the cause. Debug logs show in detail what the integration does. Diagnostics describe how the integration is set up. Before you collect them, [check the health of the integration](#checking-the-health-of-an-integration).
