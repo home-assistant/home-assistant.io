@@ -94,7 +94,7 @@ An event entity is created when an infrared receiver is configured. It fires an 
 - **Received command**
   - **Description**: Fires when a command from an LG TV remote is decoded from the infrared receiver. The fired event type matches the button pressed on the remote.
   - **Event types**:
-    - Navigation: `app`, `back`, `exit`, `guide`, `home`, `info`, `list`, `live_menu`, `menu`, `my_apps`, `nav_down`, `nav_left`, `nav_right`, `nav_up`, `ok`, `recent`, `settings`, `user_guide`
+    - Navigation: `app`, `back`, `down`, `exit`, `guide`, `home`, `info`, `left`, `list`, `live_menu`, `menu`, `my_apps`, `ok`, `recent`, `right`, `settings`, `up`, `user_guide`
     - Inputs and channels: `channel_down`, `channel_list`, `channel_up`, `dash`, `favorite`, `flashback`, `hdmi_1`, `hdmi_2`, `hdmi_3`, `hdmi_4`, `input`, `program_guide`, `tv`, `tv_pc`
     - Playback: `fast_forward`, `pause`, `play`, `record`, `rewind`, `stop`
     - Volume and audio: `audio_description`, `mute`, `sap`, `sound_mode`, `subtitle`, `text`, `text_option`, `volume_down`, `volume_up`
