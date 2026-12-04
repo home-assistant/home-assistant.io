@@ -46,6 +46,18 @@ After adding new devices to your Tuya account through the Smart Life or Tuya Sma
 3. Click the three dots menu
 4. Select **Reload**
 
+## Supported functionality
+
+The **Tuya** integration creates entities based on the device category and the data points reported by the Tuya cloud for each device. Supported categories and notable device-specific entities include:
+
+- **Air conditioners**: Climate controls, along with **Eco mode** and **Sleep** switches where supported by the model.
+- **Cameras and pet feeders**: Live camera feeds and camera controls (including `cdsxj` camera models), plus **Food level** sensors and **Feed blocked** or **Food stuck** binary sensors on pet feeders with cameras.
+- **Circuit breakers, smart electricity meters, and power clamps**: Power, energy, voltage, and current sensors, **Leakage current** and **Temperature** sensors, relay controls, and fault or alarm binary sensors (such as **Overcurrent**, **Overvoltage**, **Undervoltage**, **Overload**, **Short circuit**, and **Leakage current alarm**).
+- **EV chargers**: Charging status (**Status** sensor), **Charging mode** select, **Charging current** number, and charging sensors.
+- **Fresh air ventilators**: Fan and ventilation controls, including TION Breezer fresh air ventilators.
+- **Presence sensors**: Occupancy detection, along with **Fall** and **Drop** binary sensors on sensors that support fall detection.
+- **Standing desks**: Desk **Height** number, preset **Level** select, and **Up/Down** movement control.
+
 ## Scenes
 
 Tuya supports scenes in their app. These allow triggering some of the more complex modes of various devices such as light changing effects. Scenes created in the Tuya app will automatically appear in the Scenes list in Home Assistant the next time the integration updates.
