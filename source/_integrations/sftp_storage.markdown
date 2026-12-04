@@ -60,9 +60,9 @@ A new password or private key replaces both of the old ones. For example, if you
 
 If no tip here resolves your issue, [open a bug](https://github.com/home-assistant/core/issues/new?template=bug_report.yml&integration_name=SFTP%20Storage&integration_link=https%3A%2F%2Fwww.home-assistant.io%2Fintegrations%2Fsftp_storage) and include the [debug logs](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics).
 
-### The SSH server rejects the login
+{% details "The SSH server rejects the login" %}
 
-#### Symptom: "Authentication failed for _username_@_host_"
+### Symptom: "Authentication failed for _username_@_host_. Check the password or private key"
 
 Backups can't be uploaded or listed, and the integration shows this error.
 
@@ -78,9 +78,11 @@ To resolve this issue, try the following steps:
 2. If the password or key has changed, [reconfigure](#reconfiguration) the integration with the new one.
 3. If you use a private key, make sure it is not protected by a passphrase.
 
-### Home Assistant can't reach the SSH server
+{% enddetails %}
 
-#### Symptom: "Cannot connect to the SSH server _host_"
+{% details "Home Assistant can't reach the SSH server" %}
+
+### Symptom: "Cannot connect to the SSH server _host_"
 
 The integration doesn't load, or backups to this location fail.
 
@@ -96,9 +98,11 @@ To resolve this issue, try the following steps:
 2. Check that SSH is running on the port you entered. This is usually 22.
 3. Check that no firewall blocks connections from Home Assistant to that port.
 
-### The backup folder can't be opened
+{% enddetails %}
 
-#### Symptom: "Cannot open the backup location _path_ on _host_"
+{% details "The backup folder can't be opened" %}
+
+### Symptom: "Cannot open the backup location _path_ on _host_. Make sure the directory exists and the user can access it"
 
 #### Description
 
@@ -112,9 +116,11 @@ To resolve this issue, try the following steps:
 2. Make sure the user can read and write in that folder.
 3. If the backups have moved to another folder, add the integration again with the new path, and then remove the old entry.
 
-### The server doesn't allow SFTP
+{% enddetails %}
 
-#### Symptom: "Cannot open an SFTP session on _host_"
+{% details "The server doesn't allow SFTP" %}
+
+### Symptom: "Cannot open an SFTP session on _host_"
 
 #### Description
 
@@ -126,6 +132,8 @@ To resolve this issue, try the following steps:
 
 1. Make sure SFTP is turned on. On a NAS, this is usually a setting next to SSH. On a Linux server, check that `sshd_config` has a `Subsystem sftp` line.
 2. Make sure the user is allowed to use SFTP.
+
+{% enddetails %}
 
 ## Removing the integration
 
