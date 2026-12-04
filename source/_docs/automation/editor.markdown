@@ -209,7 +209,7 @@ After creating an automation and adding a trigger, condition, or action that tar
 5. From the entities list, select an entity to check its details.
    - Result: A dialog opens with more information about the entity.
 
-If a trigger, condition, or action has a single entity as the target, instead of a floor, area, device, or label, select it from the row to open the entity details dialog.
+If a trigger, condition, or action has a single entity as the target, instead of a floor, area, device, or label, select it from the row to open the more info dialog of the entity.
 
 ## Adding notes to an automation
 

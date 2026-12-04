@@ -2,7 +2,7 @@
 type: card
 title: "Tile card"
 sidebar_label: Tile
-description: "The tile card gives you a quick overview of an entity. The card allows you to toggle the entity, show the more-info dialog, or custom actions."
+description: "The tile card gives you a quick overview of an entity. The card allows you to toggle the entity, show the more info dialog, or custom actions."
 related:
   - docs: /dashboards/actions/
     title: Card actions
@@ -14,7 +14,7 @@ related:
     title: Dashboard cards
 ---
 
-The tile card gives you a quick overview of an {% term entity %}. The card allows you to add tap actions, and features to control the entity. You can also select the {% term entity %} to open the **More info** dialog. A badge is shown for some {% term entities %} like the [climate](/integrations/climate) or [person](/integrations/person) {% term entities %}.
+The tile card gives you a quick overview of an {% term entity %}. The card allows you to add tap actions, and features to control the entity. You can also select the {% term entity %} to open the more info dialog. A badge is shown for some {% term entities %} like the [climate](/integrations/climate) or [person](/integrations/person) {% term entities %}.
 
 <p class='img'>
   <img src='/images/dashboards/tile_card_tap_action.webp' alt='Screenshot of tile cards'>
@@ -73,7 +73,7 @@ time_format:
   type: [string, map]
 tap_action:
   required: false
-  description: Action taken on card tap. See [action documentation](/dashboards/actions/#tap-action). By default, it will show the "more-info" dialog.
+  description: Action taken on card tap. See [action documentation](/dashboards/actions/#tap-action). By default, it will show the more info dialog.
   type: map
 hold_action:
   required: false
@@ -85,7 +85,7 @@ double_tap_action:
   type: map
 icon_tap_action:
   required: false
-  description: Action taken on icon card tap. See [action documentation](/dashboards/actions/#tap-action). By default, it will `toggle` the entity (if possible), otherwise, show the "more-info" dialog.
+  description: Action taken on icon card tap. See [action documentation](/dashboards/actions/#tap-action). By default, it will `toggle` the entity (if possible), otherwise, show the more info dialog.
   type: map
 icon_hold_action:
   required: false
