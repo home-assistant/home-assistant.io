@@ -19,7 +19,7 @@ The integration works with Sony TVs that use the standard Sony infrared command 
 
 ### Blu-ray players
 
-The integration also supports many Sony Blu-ray players, such as the UBP-X700. IRDB and Flipper-IRDB database confirm support for players manufactured from 2009 onwards.
+The integration uses codes shared by many Sony Blu-ray players manufactured from 2009 onward, including the UBP-X700. IRDB and Flipper-IRDB databases confirm support for many different models.
 
 {% details "Example compatible Blu-ray remotes" %}
 
