@@ -1,9 +1,8 @@
 - title: TrueNAS
   content: |
 
-    Begin by downloading the **.qcow2.xz** image above and decompressing it until you have a **.qcow2** file (use **Extract all** in Windows), then copy the decompressed image to your TrueNAS server.
-
-    In the TrueNAS UI, select **Virtual Machines** from the left-hand menu and select **Add** to begin creating a virtual machine.
+    1. Download the **.qcow2.xz** image above and decompress it until you have a **.qcow2** file (use **Extract all** in Windows), then copy the decompressed image to your TrueNAS server.
+    2. In the TrueNAS UI, select **Virtual Machines** from the left-hand menu and select **Add** to begin creating a virtual machine.
     The following are the minimal recommended settings intended for new users.
     Additional fields not mentioned can be safely left at their default values.
     Most of these settings, including CPU cores, memory, and disk size, can be adjusted later as your installation grows.
