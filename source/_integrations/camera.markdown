@@ -19,7 +19,7 @@ The `Preload stream` option will start the camera feed on Home Assistant startup
   Example showing the Preload Stream option in the camera dialog.
 </p>
 
-## Watching the live stream
+### Watching the live stream
 
 To watch the live stream of a camera, select the camera, for example on your dashboard. The camera dialog opens and plays the stream.
 
@@ -27,19 +27,19 @@ To watch the live stream of a camera, select the camera, for example on your das
 - On small screens, such as a phone, the dialog opens from the bottom and uses the full height of the screen. The picture is in the middle, with black bars around it, and you can zoom in on the whole area.
 - While the dialog is open, the screen of your device stays on. Some browsers don't allow this, for example, when you don't use HTTPS or when the battery saver is on.
 
-### Using the player controls
+#### Using the player controls
 
 The controls show when you move the mouse over the picture or tap it. They hide again after 3 seconds.
 
-- **Status**: At the top of the picture, the status shows **Connecting**, **Live**, **Unavailable**, or **Disconnected**. If the stream isn't live, the status stays visible. To see how the stream is connected, select the status. For details, refer to [Checking the stream connection](#checking-the-stream-connection).
+- Status: At the top of the picture, the status shows **Connecting**, **Live**, **Unavailable**, or **Disconnected**. If the stream isn't live, the status stays visible. To see how the stream is connected, select the status. For details, refer to [Checking the stream connection](#checking-the-stream-connection).
 - **Mute** {% icon "mdi:volume-high" %} or **Unmute** {% icon "mdi:volume-off" %}: Turns the sound of the camera off or on. This button is only shown if the stream has sound. While the sound is off, the button stays visible.
 - **Picture in picture** {% icon "mdi:picture-in-picture-bottom-right" %}: Shows the stream in a small window that stays on top of other windows. This also works for cameras that only show still images. This button is only shown if your browser supports picture in picture.
 - **Full screen** {% icon "mdi:fullscreen" %}: Shows the stream on the full screen.
 - **Play** {% icon "mdi:play" %}: If the stream is paused, for example, because your browser didn't start it, select **Play**.
 
-In the Home Assistant app on Android, the app can play the stream in its own player. Then the controls and zooming described here are not available.
+In the Home Assistant app on Android, the app can play an HLS stream in its own player. Then the controls and zooming described here are not available.
 
-### Zooming in on the picture
+#### Zooming in on the picture
 
 To see part of the picture in more detail, zoom in:
 
@@ -49,7 +49,7 @@ To see part of the picture in more detail, zoom in:
 
 While zoomed in, drag the picture to move around. A small map shows which part of the picture you are looking at. To zoom out, select **Reset zoom** {% icon "mdi:magnify-minus-outline" %}, or double-click the picture again.
 
-### Checking the stream connection
+#### Checking the stream connection
 
 Home Assistant can stream a camera in different ways. It starts with the connection that works most reliably, and switches to a faster one as soon as it is ready. To see which connection is used, select the status at the top of the picture. The **Stream connection** dialog opens.
 
