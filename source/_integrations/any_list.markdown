@@ -58,9 +58,14 @@ These examples use an AnyList shopping list with the entity ID `todo.groceries`.
 
 If a device has a sensor that reports its battery level, you can add replacement batteries to AnyList when the battery drops below 20%. Replace `sensor.front_door_battery` with your battery sensor and change the item name to the type of battery you need.
 
-- **Trigger**: Battery level below 20%
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Front door battery
+  - **Below**: `20` 
+  
+
 - **Action**: Add to-do list item
   - **Target**: Your AnyList shopping list
+  - **Item name**: `Replacement batteries`
 
 {% details "YAML example for adding replacement batteries" %}
 
@@ -85,8 +90,12 @@ automation: |
 
 The state of each AnyList to-do list shows the number of incomplete items. This automation creates a notification in Home Assistant when the number of incomplete items increases from fewer than 10 to 10 or more.
 
-- **Trigger**: More than 9 incomplete items in your AnyList list
-- **Action**: Create a persistent notification
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Groceries list
+  - **Above**: `9`
+- **Action**: Persistent Notification: Create persistent notification
+  - **Message**: `There are at least 10 items on the grocery list.`
+  - **Title**: `Time to go shopping`
 
 {% details "YAML example for a shopping reminder" %}
 
