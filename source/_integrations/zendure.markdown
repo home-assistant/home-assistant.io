@@ -78,7 +78,7 @@ The following diagnostic sensors are also available:
 
 {% details "Can't set up the device" %}
 
-#### Symptom: "This Zendure model is not supported yet"
+### Symptom: "This Zendure model is not supported yet"
 
 When you try to set up the integration, the form shows "This Zendure model is not supported yet".
 
@@ -94,7 +94,7 @@ You can't add this model yet. Support for more models will be added later.
 
 {% details "Failed to connect" %}
 
-#### Symptom: "Failed to connect"
+### Symptom: "Failed to connect"
 
 When you try to set up the integration, the form shows "Failed to connect".
 
@@ -113,7 +113,7 @@ Home Assistant can't reach the device on your network.
 
 {% details "The device becomes unavailable after its IP address changed" %}
 
-#### Symptom
+### Symptom
 
 All entities of the device show as unavailable, and the device has a new IP address in your router.
 
@@ -131,7 +131,7 @@ The integration connects to the IP address or hostname you entered during setup.
 
 {% details "Entities briefly become unavailable" %}
 
-#### Symptom
+### Symptom
 
 All entities of the device show as unavailable for a short time, then recover.
 
