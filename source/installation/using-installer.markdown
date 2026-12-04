@@ -135,6 +135,56 @@ To start the Home Assistant Installer on Linux:
 
 ### macOS
 
+#### Adding the Home Assistant Installer to your Mac
+
+Prerequisites:
+
+- A Mac with macOS 14.5 or newer.
+- The password of an administrator account on the Mac. The installer asks for it when it writes to a drive.
+- An internet connection. The installer looks up the latest version of the {% term "Home Assistant Operating System" %} on `version.home-assistant.io`, downloads it from GitHub, and checks its signature with Sigstore.
+
+To add the Home Assistant Installer to your Mac:
+
+1. Go to the [releases of the Home Assistant Installer](https://github.com/home-assistant/installer/releases).
+2. Under **Assets** of the newest release, download the file that ends in `_universal.dmg`.
+3. Double-click the downloaded `.dmg` file.
+   - Result: A window opens showing the `Home Assistant Installer.app` file and a shortcut to the **Applications** folder.
+4. In that window, drag the `Home Assistant Installer.app` file onto the **Applications** folder shortcut.
+   - Result: macOS copies the installer to your **Applications** folder.
+   - Don't start the installer from this window. The installer can only update itself when it's in the **Applications** folder.
+5. In the **Finder** sidebar, select the eject button next to **Home Assistant Installer**.
+   - Result: The disk image is closed. You can delete the `.dmg` file.
+
+#### Updating the Home Assistant Installer on macOS
+
+When a new version of the Home Assistant Installer is available, the installer shows a message at the top of its welcome screen: "A new version of the installer is available".
+
+To update the Home Assistant Installer on macOS:
+
+1. [Start the Home Assistant Installer](#starting-the-home-assistant-installer-on-macos).
+2. In the message at the top of the welcome screen, select **Update and restart**.
+   - To see what changed first, select **What's new**.
+   - If the message says to move the installer to your **Applications** folder first, quit the installer. Then drag it to the **Applications** folder and start it from there.
+   - Enter the password of an administrator if your Mac asks for it.
+   - Result: The installer downloads the new version, checks its signature, replaces the app, and restarts.
+   - Troubleshooting: If the update can't be installed, download the new version as described in [Adding the Home Assistant Installer to your Mac](#adding-the-home-assistant-installer-to-your-mac).
+
+#### Starting the Home Assistant Installer on macOS
+
+Start the Home Assistant Installer when the system that will run Home Assistant is ready. For what to prepare, refer to [Step 1: Prepare the machine that will run Home Assistant](#step-1-prepare-the-machine-that-will-run-home-assistant).
+
+To start the Home Assistant Installer on macOS:
+
+1. In the **Finder**, open the **Applications** folder and double-click the `Home Assistant Installer.app` file.
+   - The first time you start the installer, macOS asks whether it may find devices on your local network. Select **Allow**. The installer needs this to find your new Home Assistant and to show the Home Assistant systems you already have.
+   - If you selected **Don't Allow**, go to **System Settings** > **Privacy & Security** > **Local Network** and turn on **Home Assistant Installer**.
+   - Result: The installer opens on its welcome screen.
+2. Select **Let's go** and follow the steps in the installer.
+   - Below **Let's go**, the installer lists the Home Assistant systems it finds on your network. You don't need to select one of them. Selecting one only opens it in your browser.
+   - When the installer writes to a drive, your Mac asks for the password of an administrator. Enter it.
+   - The first time the installer writes to an SD card or USB drive, macOS also asks whether it may access removable volumes. Select **Allow**. If you selected **Don't Allow**, refer to [macOS blocked access to the drive](/installation/troubleshooting/#symptom-macos-blocked-access-to-the-drive).
+   - After the installer has written the drive, macOS might show a message that it can't read the disk. Select **Eject**, not **Initialize**.
+
 ### Windows
 
 On Windows, the Home Assistant Installer comes as a setup file (`.exe`).
@@ -164,6 +214,18 @@ To add the Home Assistant Installer to your Windows computer:
    - To add a shortcut to your desktop, select **Create desktop shortcut** first.
    - Result: The Home Assistant Installer is in your **Start** menu.
 
+#### Updating the Home Assistant Installer on Windows
+
+When a new version of the Home Assistant Installer is available, the installer shows a message at the top of its welcome screen: "A new version of the installer is available".
+
+To update the Home Assistant Installer on Windows:
+
+1. [Start the Home Assistant Installer](#starting-the-home-assistant-installer-on-windows).
+2. In the message at the top of the welcome screen, select **Update and restart**.
+   - To see what changed first, select **What's new**.
+   - Result: The installer downloads the new version, checks its signature, and closes. A setup window shows the progress of the update, then the installer starts again. You don't need to select anything.
+   - Troubleshooting: If the update can't be installed, download the new version as described in [Adding the Home Assistant Installer to your Windows computer](#adding-the-home-assistant-installer-to-your-windows-computer).
+
 #### Starting the Home Assistant Installer on Windows
 
 Start the Home Assistant Installer when the system that will run Home Assistant is ready. For what to prepare, refer to [Step 1: Prepare the machine that will run Home Assistant](#step-1-prepare-the-machine-that-will-run-home-assistant).
@@ -177,18 +239,6 @@ To start the Home Assistant Installer on Windows:
    - If you select a drive to write to: 
      - The installer asks to restart as administrator. Select **Restart as administrator**, then select **Yes** when Windows asks whether the app may make changes to your device. The installer opens again on the same step, with your choices kept.
      - After the installer has written the drive, Windows might offer to format it. Select **Cancel**.
-
-#### Updating the Home Assistant Installer on Windows
-
-When a new version of the Home Assistant Installer is available, the installer shows a message at the top of its welcome screen: "A new version of the installer is available".
-
-To update the Home Assistant Installer on Windows:
-
-1. [Start the Home Assistant Installer](#starting-the-home-assistant-installer-on-windows).
-2. In the message at the top of the welcome screen, select **Update and restart**.
-   - To see what changed first, select **What's new**.
-   - Result: The installer downloads the new version, checks its signature, and closes. A setup window shows the progress of the update, then the installer starts again. You don't need to select anything.
-   - Troubleshooting: If the update can't be installed, download the new version as described in [Adding the Home Assistant Installer to your Windows computer](#adding-the-home-assistant-installer-to-your-windows-computer).
 
 ## Step 3: Install Home Assistant on your machine
 
@@ -215,6 +265,17 @@ To remove the Home Assistant Installer from your Linux computer:
 2. Right-click the file and select **Move to Trash**.
    - Result: The installer is removed. The Home Assistant images that it downloaded are already gone, because the installer deletes them when it closes.
 
+### Removing the Home Assistant Installer from your Mac
+
+After you've set up Home Assistant, you can remove the Home Assistant Installer. Your Home Assistant keeps working.
+
+To remove the Home Assistant Installer from your Mac:
+
+1. In the **Finder**, open the **Applications** folder.
+2. Drag the `Home Assistant Installer.app` file to the **Trash**.
+   - Don't remove `Home Assistant.app`. That's the {% term "Home Assistant Companion app" %}, which you use to control your home.
+   - Result: The installer is removed. The Home Assistant images that it downloaded are already gone, because the installer deletes them when it closes.
+
 ### Removing the Home Assistant Installer on Windows
 
 To remove the Home Assistant Installer from your Windows computer:
@@ -226,104 +287,8 @@ To remove the Home Assistant Installer from your Windows computer:
 3. Select **Uninstall**.
    - To also remove the settings of the installer, select **Delete the application data** first.
    - Result: The installer is removed.
-
-On Windows, the Home Assistant Installer comes as a setup file (`.exe`).
-
-#### Adding the Home Assistant Installer to your Windows computer
-
-Prerequisites:
-
-- A computer with Windows 10 or 11 and a 64-bit Intel or AMD processor.
-- The password of an administrator account on the computer. The installer needs administrator access when it writes to a drive.
-- An internet connection. The setup downloads Microsoft Edge WebView2 if your computer doesn't have it yet. The installer looks up the latest version of the {% term "Home Assistant Operating System" %} on `version.home-assistant.io`, downloads it from GitHub, and checks its signature with Sigstore.
-
-To add the Home Assistant Installer to your Windows computer:
-
-1. Go to the [releases of the Home Assistant Installer](https://github.com/home-assistant/installer/releases).
-2. Under **Assets** of the newest release, download the file that ends in `_x64-setup.exe`.
-3. Double-click the downloaded `.exe` file.
-   - If Smart App Control blocks the run, go to **Settings** > **Privacy & security** > **Windows Security** > **App & browser control**, select **Smart App Control settings** and turn it **Off**.
-   - If Windows shows **Windows protected your PC**, select **More info**, then **Run anyway**.
-   - Result: The setup of the Home Assistant Installer opens on its welcome screen. The setup adds the installer for your user account only, so it doesn't ask for an administrator password.
-4. Select **Next**.
-5. Keep the suggested folder and select **Install**.
-   - If your computer doesn't have Microsoft Edge WebView2 yet, the setup downloads and installs it first.
-6. When the setup shows **Installation Complete**, select **Next**.
-7. On the last screen, select **Finish**.
-   - To start the installer right away, keep **Run Home Assistant Installer** selected.
-   - To add a shortcut to your desktop, select **Create desktop shortcut** first.
-   - Result: The Home Assistant Installer is in your **Start** menu.
-
-#### Starting the Home Assistant Installer on Windows
-
-Start the Home Assistant Installer when the system that will run Home Assistant is ready. For what to prepare, refer to [Step 1: Prepare the machine that will run Home Assistant](#step-1-prepare-the-machine-that-will-run-home-assistant).
-
-To start the Home Assistant Installer on Windows:
-
-1. Open the **Start** menu and select **Home Assistant Installer**.
-   - Result: The installer opens on its welcome screen.
-2. Select **Let's go** and follow the steps in the installer.
-   - Below **Let's go**, the installer lists the Home Assistant systems it finds on your network. You don't need to select one of them. Selecting one only opens it in your browser.
-   - If you select a drive to write to: 
-     - The installer asks to restart as administrator. Select **Restart as administrator**, then select **Yes** when Windows asks whether the app may make changes to your device. The installer opens again on the same step, with your choices kept.
-     - After the installer has written the drive, Windows might offer to format it. Select **Cancel**.
-
-#### Updating the Home Assistant Installer on Windows
-
-When a new version of the Home Assistant Installer is available, the installer shows a message at the top of its welcome screen: "A new version of the installer is available".
-
-To update the Home Assistant Installer on Windows:
-
-1. [Start the Home Assistant Installer](#starting-the-home-assistant-installer-on-windows).
-2. In the message at the top of the welcome screen, select **Update and restart**.
-   - To see what changed first, select **What's new**.
-   - Result: The installer downloads the new version, checks its signature, and closes. A setup window shows the progress of the update, then the installer starts again. You don't need to select anything.
-   - Troubleshooting: If the update can't be installed, download the new version as described in [Adding the Home Assistant Installer to your Windows computer](#adding-the-home-assistant-installer-to-your-windows-computer).
-
-#### Removing the Home Assistant Installer from your Windows computer
-
-After you've set up Home Assistant, you can remove the Home Assistant Installer. Your Home Assistant keeps working.
-
-To remove the Home Assistant Installer from your Windows computer:
-
-1. Go to **Settings** > **Apps** > **Installed apps**.
-2. Next to **Home Assistant Installer**, select the three dots {% icon "mdi:dots-horizontal" %} > **Uninstall**, and confirm with **Uninstall**.
-   - On Windows 10, go to **Settings** > **Apps** > **Apps & features** instead. Select **Home Assistant Installer**, then select **Uninstall** twice.
-   - Result: The uninstall window of the Home Assistant Installer opens.
-3. Select **Uninstall**.
-   - To also remove the settings of the installer, select **Delete the application data** first.
-   - Result: The installer is removed.
+On macOS, the Home Assistant Installer comes as a disk image (`.dmg`). The same disk image works on Macs with Apple silicon and on Macs with an Intel processor.
 
 ## Troubleshooting
 
-{% details "Cannot reach version.home-assistant.io, GitHub release information, or Sigstore" %}
-
-The Home Assistant Installer needs these services to download Home Assistant and check its signature. If it can't reach one of them, your computer's network is blocking the connection.
-
-To resolve this, try the following steps:
-
-1. Check that your computer is connected to the internet.
-2. If you use a VPN, a firewall, or a DNS filter, make sure it allows `github.com`, `githubusercontent.com`, `home-assistant.io`, and `sigstore.dev`, including their subdomains.
-   - To create a USB installer for a mini PC, also allow `alpinelinux.org`.
-3. If your network has a sign-in page, for example in a hotel, sign in first.
-4. In the installer, try again.
-
-{% enddetails %}
-
-{% details "GitHub's request limit has been reached for this network" %}
-
-GitHub limits how often a network can request release information. Wait the number of minutes that the message shows, then try again.
-
-{% enddetails %}
-
-{% details "The drive is in use" %}
-
-The installation stops with the message "The drive is in use. Close any applications using it, then try again." Before it writes to the drive, the Home Assistant Installer needs to be the only app that uses the drive. Another app still has the drive open. For example, a **Files** window that shows the SD card.
-
-To resolve this, try the following steps:
-
-1. Close every **Files** window and every terminal that shows the drive.
-2. Close other apps that work with drives. For example, **Disks** or Raspberry Pi Imager.
-3. In the installer, select **Try again**.
-
-{% enddetails %}
+For problems with the Home Assistant Installer, refer to [Troubleshooting installation problems](/installation/troubleshooting/). For example, that page helps when the installer doesn't list your drive or can't download Home Assistant.

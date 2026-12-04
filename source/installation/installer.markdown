@@ -39,5 +39,5 @@ The Home Assistant Installer guides you through setting up the {% term "Home Ass
 - **Raspberry Pi & other boards**: Single board computers, like a [Raspberry Pi](/installation/raspberrypi/) or an [ODROID](/installation/odroid/).
 - **Mini PC or other computer**: A small computer, like an Intel NUC, or a PC that you no longer use.
 - **Home Assistant hardware**: Reinstall Home Assistant on Home Assistant Green, Yellow, or Blue.
-- **Proxmox server**: A virtual machine on your Proxmox virtualization server.
+- **Proxmox server**: A virtual machine on your [Proxmox](/installation/proxmox/) virtualization server.
 - **Virtual machine**: A virtual machine in the free UTM app, on a Mac with Apple silicon.
