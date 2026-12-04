@@ -95,11 +95,14 @@ If none of these sounds like your situation, you probably don't need a helper ye
    - To narrow down the list, select a category: **Inputs**, **Time**, **Calculations**, or **Other**. Helpers from custom integrations are listed under **Other**.
    - You can also type in **Search for a helper**. To select the first match, press **Enter**.
 4. Enter a name, and fill in the other options.
-5. Optionally, select an **Area** for the helper.
-   - For simple helpers, such as a toggle or a counter, the **Area** field is part of the form.
-   - For other helpers, you can select the area after you create the helper, in the success step. This step shows only if the helper isn't part of a device. A helper that is part of a device uses the area of that device.
-6. Select **Create** or **Submit**, depending on the type of helper.
-   - Home Assistant then shows the new helper. If the helper created one device, its device page opens. Otherwise, the dialog of the new helper opens, so you can check it right away.
+   - For simple helpers, such as a toggle or a counter, you can also select an **Area** in this form.
+5. Select **Create** or **Submit**, depending on the type of helper.
+   - For simple helpers, Home Assistant now shows the new helper. For the other helpers, continue with the next step.
+6. For other helpers, a last step confirms that the helper was created.
+   - If the helper isn't part of a device, you can select an **Area** for it here.
+   - If the helper is part of a device, you can select the area of the device instead. The helper then uses the area of that device.
+   - Select **Finish**. If the helper is part of a device and you didn't select an area, this button is called **Skip and finish**.
+   - Result: Home Assistant shows the new helper. If the helper created one device, its device page opens. Otherwise, the dialog of the new helper opens, so you can check it right away.
 
 Some places let you create a helper right where you need it. For example, if a field asks for a toggle, a number, or a dropdown, the list of entities offers to create a new helper of that type. When you create a helper this way, it is selected in the field, and Home Assistant doesn't open its page or dialog.
 
