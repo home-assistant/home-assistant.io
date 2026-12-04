@@ -64,6 +64,9 @@ The following are added as diagnostic entities on the **Built-in battery** devic
 
 On the power station:
 
+- **Total battery SoC**: The charge level across all battery packs, the built-in one included.
+- **Battery status**: Whether the batteries are idle, charging, or discharging.
+- **Time to full charge**, **Time to empty**: The device's own estimates. Time to full charge is only shown while the batteries charge, and time to empty while they discharge; the device does not update them otherwise.
 - **AC output power**, **AC output voltage**, **AC output current**, **Total AC output energy**: What the device is feeding to AC loads.
 - **PV 1 input voltage**, **PV 1 input current**, **PV 1 input power**, and the same for **PV 2** to **PV 4**: Each of the four solar inputs (MPPT trackers). An input with no panel connected reads 0.
 - **PV AC power**, **PV AC energy**, **Total PV input power**, **Total PV input energy**: Combined solar production.
@@ -72,7 +75,7 @@ On the power station:
 - **Inverter status**: The inverter's current status.
 - **Inverter voltage**, **Inverter current**, **Total inverter power**: The inverter's output. The power is negative while the inverter charges the battery.
 
-The following are added as diagnostic entities on the power station: **Inverter count**, **PV 1 input type** to **PV 4 input type**, **DC PV input count**.
+The following are added as diagnostic entities on the power station: **Total battery SoH**, **Battery pack count**, **Inverter count**, **PV 1 input type** to **PV 4 input type**, **DC PV input count**.
 
 The device page links to the power station's own web interface. The serial number appears on the device's info page too, alongside the ARM, DSP, and IoT module firmware versions, and the built-in battery's BMS firmware version when the device reports one ({% my integrations title="**Settings** > **Devices & services**" %}, select the integration entry, then the device) - neither is a sensor.
 
@@ -83,11 +86,19 @@ The device page links to the power station's own web interface. The serial numbe
 
 The charge and discharge limits are configuration entities. The controls are read every 60 seconds, so a change made in the BLUETTI app shows up within a minute. They are unavailable while the power station cannot be read.
 
+### Expansion packs
+
+Each BC260 expansion pack is added as a device of its own, **Expansion pack 1** to **Expansion pack 5**, under the power station. It has the same sensors as the **Built-in battery** device: voltage, current, SoC, SoH, cycle count, cell and temperature sensor counts, and charged and discharged energy. A pack is added as soon as it answers, including one attached later. A pack is numbered after the slot it was first seen in and keeps that name, and its entities follow it by its serial number, even if it moves to another slot. Its device page shows the pack's model and firmware version once it reports them.
+
+A pack that is no longer attached is not removed by itself, because it may only be silent for a while. Delete it from its device page. If it answers again later, it is added back.
+
 ## Data updates
 
 The **BLUETTI Modbus** integration {% term polling polls %} the device every 15 seconds. This device's Modbus TCP interface has been found to become unresponsive when polled more often, so the interval is not configurable.
 
 Home Assistant keeps one Modbus connection per address and shares it between the integrations that use it. If the device does not answer a poll, its {% term entity entities %} become unavailable. Home Assistant does not keep showing the last known reading as if it were current.
+
+The expansion packs are read with each poll. A pack that does not answer only makes its own entities unavailable.
 
 ## Known limitations
 
@@ -99,7 +110,7 @@ Home Assistant keeps one Modbus connection per address and shares it between the
 
 ### Battery packs
 
-- The battery pack summary (charge level and state of health across all packs, the pack count, the battery status, and the time to full or empty) is not available yet, and neither are BC260 expansion packs.
+- A BC260 expansion pack that the power station knows but that reports nothing answers with its serial number only. Its entities stay unavailable until it reports again. BLUETTI has confirmed this as a firmware issue.
 
 ### Phase measurements
 
