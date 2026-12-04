@@ -78,6 +78,15 @@ Button entities are created when an infrared emitter is configured. Each button 
 - **Info**, **Guide**
 - **0** through **9**
 
+Many LG remotes do not have the following keys, so these buttons are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity). Enable the ones your remote has.
+
+- **TV**, **TV/PC**
+- **Channel list**, **Favorite**, **Flashback**, **Program guide**, **Live menu**, **Dash**
+- **App**, **My apps**, **Recent**, **User guide**
+- **Picture mode**, **Sound mode**, **AV mode**, **3D**, **Picture-in-picture**
+- **Audio description**, **Teletext option**, **SIMPLINK**
+- **Record**, **Sleep**, **Auto config**
+
 #### Events
 
 An event entity is created when an infrared receiver is configured. It fires an event each time an LG TV remote command is received, so you can use the remote to trigger automations in Home Assistant.
@@ -85,14 +94,15 @@ An event entity is created when an infrared receiver is configured. It fires an 
 - **Received command**
   - **Description**: Fires when a command from an LG TV remote is decoded from the infrared receiver. The fired event type matches the button pressed on the remote.
   - **Event types**:
-    - Navigation: `back`, `exit`, `guide`, `home`, `info`, `list`, `menu`, `nav_down`, `nav_left`, `nav_right`, `nav_up`, `ok`, `settings`
-    - Inputs and channels: `channel_down`, `channel_up`, `hdmi_1`, `hdmi_2`, `hdmi_3`, `hdmi_4`, `input`
-    - Playback: `fast_forward`, `pause`, `play`, `rewind`, `stop`
-    - Volume and audio: `mute`, `sap`, `subtitle`, `text`, `volume_down`, `volume_up`
+    - Navigation: `app`, `back`, `exit`, `guide`, `home`, `info`, `list`, `live_menu`, `menu`, `my_apps`, `nav_down`, `nav_left`, `nav_right`, `nav_up`, `ok`, `recent`, `settings`, `user_guide`
+    - Inputs and channels: `channel_down`, `channel_list`, `channel_up`, `dash`, `favorite`, `flashback`, `hdmi_1`, `hdmi_2`, `hdmi_3`, `hdmi_4`, `input`, `program_guide`, `tv`, `tv_pc`
+    - Playback: `fast_forward`, `pause`, `play`, `record`, `rewind`, `stop`
+    - Volume and audio: `audio_description`, `mute`, `sap`, `sound_mode`, `subtitle`, `text`, `text_option`, `volume_down`, `volume_up`
     - Power: `power`, `power_off`, `power_on`
     - Number keys: `num_0` through `num_9`
     - Color buttons: `blue`, `green`, `red`, `yellow`
-    - Other LG commands: `aspect`, `ez_adjust`, `in_start`
+    - Picture: `aspect`, `av_mode`, `picture_mode`, `pip`, `three_d`
+    - Other LG commands: `auto_config`, `ez_adjust`, `in_start`, `simplink`, `sleep`
     - `unknown` for any LG command that is not recognized
   - **Remarks**: Only commands using the LG infrared address are processed. Signals from other remotes are ignored.
 
