@@ -12,21 +12,6 @@ Each logging entry is in this form:
 [timestamp] [level] [thread] [namespace] [message]
 ```
 
-## Filtering logs in the UI
-
-1. Go to {% my logs title="**Settings** > **System** > **Logs**" %} and select the Home Assistant Core log provider.
-2. Use **Search logs** to find a message.
-3. Open the filter pane and select an integration to narrow the list. The badges next to each integration show its log entry counts by severity. Repeated occurrences of the same entry count once.
-4. Under **Level**, select **Critical**, **Error**, or **Warning** to show entries at those levels. You can select more than one level.
-
-The level filter applies to condensed Core logs, not raw logs or other log providers.
-If you switch to raw logs, the level filter is hidden; switching back restores it.
-These display filters do not change which messages Home Assistant records. To change that, use the [logging configuration](#yaml-configuration).
-
-When you reopen Core logs without filters in the link, Home Assistant restores your search and integration and level filters for the current browser session.
-Your choice of raw or condensed view is also remembered across browser sessions.
-Opening a link with explicit log filters uses those filters without replacing your saved choices.
-
 ## YAML configuration
 
 To enable the `logger` integration in your installation,
@@ -150,7 +135,9 @@ To learn more about Regular Expression, see the [Python documentation](https://d
 
 ## Viewing logs
 
-The primary way to view logs is through the Home Assistant UI. Go to {% my logs title="**Settings** > **System** > **Logs**" %} and select **Home Assistant Core**. To see the full unformatted log output, enable **Show raw logs** at the top of the page. You can also download the log file from this page.
+The primary way to view logs is through the Home Assistant UI. Go to {% my logs title="**Settings** > **System** > **Logs**" %} and select **Home Assistant Core**. To see the full unformatted log output, select **Menu** {% icon "mdi:dots-vertical" %} > **Show raw logs**. You can also download the log file from this page.
+
+To find messages, use **Search logs**. To see only the messages of some integrations or levels, select **Filters**. These filters only change what the page shows, not what Home Assistant writes to the log. To change that, use the [logging configuration](#yaml-configuration). For the steps, and for how the page remembers your search and filters, refer to [Viewing the logs](/common-tasks/general/logs/#viewing-the-logs).
 
 ### Viewing logs on Home Assistant OS
 
