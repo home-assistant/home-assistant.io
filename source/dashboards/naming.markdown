@@ -1,5 +1,5 @@
 ---
-title: "Card naming"
+title: "Entity names on dashboard cards"
 description: "Customize how entity names are displayed on dashboard cards."
 related:
   - docs: /dashboards/tile/
@@ -27,6 +27,9 @@ For example, a `Power` entity of a smart plug device called `Coffee machine` is 
 If the entity represents the main function of its device and you [turned on the attribute](/docs/configuration/customizing-entities/#changing-the-attributes-of-an-entity) **Main entity of the device**, it has the device name and is shown as `Coffee machine`.
 
 Some parts are left out when they would not help to identify the entity:
+
+- An entity without a device is shown by its own name.
+- Area and floor names are not added to the default name. You can include them explicitly using the name configuration described below.
 
 - If you assign the entity to an area directly, instead of letting it use the area of its device, the device name is left out.
   For example, the `Outdoor temperature` sensor of a device called `Heating controller` is shown as `Heating controller Outdoor temperature`.
