@@ -1,29 +1,7 @@
 ---
-title: EZVIZ
 description: Integrate EZVIZ camera within Home Assistant.
 ha_release: 0.107
-ha_category:
-  - Camera
-  - Update
-ha_iot_class: Cloud Polling
 ha_domain: ezviz
-ha_codeowners:
-  - '@RenierM26'
-ha_config_flow: true
-ha_platforms:
-  - alarm_control_panel
-  - binary_sensor
-  - button
-  - camera
-  - image
-  - light
-  - number
-  - select
-  - sensor
-  - siren
-  - switch
-  - update
-ha_integration_type: integration
 related:
   - docs: /dashboards/picture-glance/#creating-a-card-to-control-the-camera
     title: Controlling the camera from the dashboard
@@ -32,7 +10,7 @@ related:
 The **EZVIZ** integration uses the ezvizlife.com API to interact with the devices.
 It also exposes an RTSP stream, by using the local camera IPs (so the device hosting Home Assistant has to be able to access the local IP of the cameras).
 
-As there is no official documentation for the API, the integration retrieves data from the API used in the EZVIZ mobile app, [hosted here](https://apiieu.ezvizlife.com).
+The integration retrieves data from the API used in the EZVIZ mobile app, [hosted here](https://apiieu.ezvizlife.com).
 
 The password for each camera is usually written near the QR code. This could be underneath the device or in the user manual. It is usually referred to as the camera "verification code".
 
@@ -45,6 +23,8 @@ The local RTSP server on your camera needs to be enabled. To do that:
 - Select the gear-like icon in the top-right corner > **Local Server Settings** > **enable RTSP**.
 
 {% include integrations/config_flow.md %}
+
+If two-step verification is enabled on your EZVIZ account, EZVIZ sends you a verification code during setup. Enter this code in the **Verification code** field to finish the setup.
 
 Your cameras will now show under integration options as "discovered devices". Please complete the setup for each camera to see the video stream within Home Assistant.
 
@@ -117,8 +97,21 @@ A light entity will be added to cameras + light combos. You can turn it on/off a
 
 The image entity represents the last detected event from a camera and visually represents the event within Home Assistant.
 
+### Motion event entity
+
+Each camera has a motion event entity. It fires every time the camera reports a new alarm, so you can use it to trigger automations on a detection. Doorbell rings and unlocks, which EZVIZ doorbells and intercoms also report as alarms, do not fire it.
+
+The event carries the alarm in its attributes:
+
+- `alarm_time`: the time of the alarm as reported by EZVIZ, for example `2026-11-17 12:00:20`.
+- `alarm_type_code`: the alarm code reported by EZVIZ, for example `10079`.
+- `alarm_type_name`: the alarm name reported by EZVIZ, for example `Smart Detection Alarm`.
+
+The integration reads the last alarm when it polls the EZVIZ API, every 30 seconds. An event can therefore arrive up to about 30 seconds after the detection, and if the camera reports more than one alarm between two polls, only the latest one fires an event. The alarm that is already present when Home Assistant starts is not fired as a new event.
+
 {% include integrations/actions.md %}
 
 ## Troubleshooting
 
-- `authentication failed`: The authentication requires an EZVIZ account with two-step verification disabled. Google, Facebook, TikTok, or other Oauth-based accounts will not work.
+- `authentication failed`: Google, Facebook, TikTok, or other OAuth-based accounts will not work. Use an EZVIZ account that signs in with a username and password.
+- `The verification code is invalid or has expired`: Enter the latest code that EZVIZ sent you. If the code still does not work, start the setup again to receive a new code.
