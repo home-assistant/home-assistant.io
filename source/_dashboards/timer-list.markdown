@@ -12,7 +12,7 @@ related:
     title: Dashboard cards
 ---
 
-The timer list card shows the timers of a [timer list](/integrations/timer_list/) {% term entity %}. Each timer shows its remaining time, which counts down live, and a progress bar. From the card, you can start new timers and pause, resume, extend, or cancel running ones.
+The timer list card shows the timers of a [timer list](/integrations/timer_list/) {% term entity %}. Each timer shows its remaining time, which counts down live, and a progress bar. From the card, you can start new timers. You can also pause active timers, resume paused timers, add time to active or paused timers, and cancel timers.
 
 A timer list is provided by another {% term integration %}. If you don't have any timer list entities, the card has nothing to show.
 
@@ -32,9 +32,9 @@ A timer list is provided by another {% term integration %}. If you don't have an
 - **Add time**: Select **+1:00** to add one minute to the timer.
 - **Cancel a timer**: Select the close {% icon "mdi:close" %} button next to the timer.
 
-When a timer finishes, it shows _(finished)_ after its name and moves to the top of the list. It stays visible for 5 minutes, so you can see which timer just went off. To remove it earlier, select the close {% icon "mdi:close" %} button. Running timers come next, followed by paused timers. Within each group, the timer that finishes first is at the top.
+When a timer finishes, it shows _(finished)_ after its name and moves to the top of the list. It stays visible for 5 minutes, so you can see which timer just went off. To remove it earlier, select the close {% icon "mdi:close" %} button. Active timers come next, followed by paused timers. Within each group, the timer that finishes first is at the top.
 
-If no timers are running, paused, or recently finished, the card shows **No active timers**.
+If no timers are active, paused, or recently finished, the card shows **No active timers**.
 
 Not every integration supports every feature. The card only shows the buttons that the timer list supports. For example, if the timer list can't pause timers, the pause button is not shown.
 
