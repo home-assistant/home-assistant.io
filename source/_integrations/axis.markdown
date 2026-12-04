@@ -52,7 +52,7 @@ The following sensor types are supported:
 
 ## Button
 
-Each device has a **Restart** button that reboots it. Restarting requires the user Home Assistant uses for the device to have administrator privileges; with a viewer or operator user, pressing the button shows an error. The device is unavailable while it restarts.
+Each device, except Axis Companion devices, has a **Restart** button that reboots it. Restarting requires the user Home Assistant uses for the device to have administrator privileges; with a viewer or operator user, pressing the button shows an error. The device is unavailable while it restarts.
 
 ## Camera
 
