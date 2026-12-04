@@ -19,6 +19,50 @@ The `Preload stream` option will start the camera feed on Home Assistant startup
   Example showing the Preload Stream option in the camera dialog.
 </p>
 
+## Watching the live stream
+
+To watch the live stream of a camera, select the camera, for example on your dashboard. The camera dialog opens and plays the stream.
+
+- The dialog is as wide as the picture fits on your screen. On a phone, the picture fills the dialog.
+- While the dialog is open, the screen of your device stays on. Some browsers don't allow this, for example, when you don't use HTTPS or when the battery saver is on.
+
+### Using the player controls
+
+The controls show when you move the mouse over the picture or tap it. They hide again after 3 seconds.
+
+- **Status**: At the top of the picture, the status shows **Connecting**, **Live**, **Unavailable**, or **Disconnected**. If the stream isn't live, the status stays visible. To see how the stream is connected, select the status. For details, refer to [Checking the stream connection](#checking-the-stream-connection).
+- **Mute** {% icon "mdi:volume-high" %} or **Unmute** {% icon "mdi:volume-off" %}: Turns the sound of the camera off or on. This button is only shown if the stream has sound. While the sound is off, the button stays visible.
+- **Picture in picture** {% icon "mdi:picture-in-picture-bottom-right" %}: Shows the stream in a small window that stays on top of other windows. This also works for cameras that only show still images. This button is only shown if your browser supports picture in picture.
+- **Full screen** {% icon "mdi:fullscreen" %}: Shows the stream on the full screen.
+- **Play** {% icon "mdi:play" %}: If the stream is paused, for example, because your browser didn't start it, select **Play**.
+
+In the Home Assistant app on Android, the app can play the stream in its own player. Then the controls and zooming described here are not available.
+
+### Zooming in on the picture
+
+To see part of the picture in more detail, zoom in:
+
+- On a touchscreen, pinch with two fingers.
+- With a mouse or touchpad, hold <kbd>Ctrl</kbd>, or <kbd>Cmd</kbd> on a Mac, and scroll. On a touchpad, you can also pinch. Scrolling without <kbd>Ctrl</kbd> or <kbd>Cmd</kbd> scrolls the page, and the player shows a hint.
+- Double-click a point in the picture to zoom in on it.
+
+While zoomed in, drag the picture to move around. A small map shows which part of the picture you are looking at. To zoom out, select **Reset zoom** {% icon "mdi:magnify-minus-outline" %}, or double-click the picture again.
+
+### Checking the stream connection
+
+Home Assistant can stream a camera in different ways. It starts with the connection that works most reliably, and switches to a faster one as soon as it is ready. To see which connection is used, select the status at the top of the picture. The **Stream connection** dialog opens.
+
+The dialog lists the connections that the camera supports. The connection that is used shows **In use**. A connection that Home Assistant is switching to shows **Connecting**.
+
+- **WebRTC**: Real-time video with the lowest delay, usually below a second. The video takes the most direct way from the camera to your device, which can need extra network setup when you are away from home. WebRTC is needed to [talk through a camera](#talking-through-a-camera).
+  - If you use [Home Assistant Link](/integrations/cloud/), it can help WebRTC connect when you are away from home. Then WebRTC shows **Enhanced by Home Assistant Link**.
+- **HLS**: The video is sent in short pieces through Home Assistant. It works on almost every network and device, but is a few seconds behind. HLS is used while WebRTC connects, or when WebRTC is not available.
+- **MJPEG**: A series of still images, without sound. MJPEG is used when the camera has no video stream, or when the other connections failed.
+
+Connections that the camera doesn't support are listed under **Not supported by this camera**.
+
+If the stream doesn't play, the dialog also shows why. For example, the camera is unavailable, the connection to Home Assistant was lost, or the video streams couldn't be started, so still images are shown instead.
+
 ## Two-way audio
 
 {% labs %}
