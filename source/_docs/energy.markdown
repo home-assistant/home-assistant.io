@@ -12,21 +12,6 @@ The Energy dashboard works with electricity, gas, and water. For each one, your 
 
 Home Assistant is open and works with hardware from many different brands, so you are not locked into one ecosystem. Any energy monitor, smart plug, solar inverter, or utility meter that integrates with Home Assistant can feed data into the Energy dashboard.
 
-## Managing suggested meters
-
-The energy settings suggest compatible meters that are not yet included in your Energy dashboard.
-Open {% my config_energy title="energy settings" %} and select the tab for the type of meter you want to manage.
-
-- Select a meter's name to open its more-info dialog and inspect it before adding it.
-- Choose where the meter belongs under **Add as**, then select **Add** to configure it.
-- Select **Dismiss** to hide one suggestion, or **Dismiss all** to dismiss all suggestions on the current tab, including those behind **Show more**. Dismissing a suggestion does not delete the sensor.
-
-To bring back a dismissed suggestion:
-
-1. Open the three dots {% icon "mdi:dots-vertical" %} menu on the energy settings page and select **Show dismissed meters**. The menu item includes the number of dismissed meters on the current tab and appears only when there are dismissed meters.
-2. Under **Dismissed meters**, select **Restore** to suggest a meter again. You can also choose **Add as** and **Add** to configure it directly.
-3. To hide the dismissed list again, select **Hide dismissed meters** from the same menu.
-
 ## Setting up the Energy dashboard
 
 To add energy data to the dashboard, start with the type of source or device you want to track:
@@ -55,6 +40,7 @@ If a meter you expect is missing, see [The sensor doesn't appear in the selectio
 1. Go to {% my config_energy title="**Settings** > **Dashboards** > **Energy**" %}.
 2. Open the **Electricity**, **Gas**, or **Water** tab.
    - If there are meters to suggest, they are listed at the top of the tab.
+   - To check a meter before you add it, select its name. This opens its more-info dialog.
 3. If a meter has an **Add as** list, choose what the meter measures, such as **Grid consumption**, **Solar production**, or **Individual device**.
 4. Select **Add**.
    - The settings for that source or device open, with the meter already selected.
@@ -62,7 +48,16 @@ If a meter you expect is missing, see [The sensor doesn't appear in the selectio
    - Result: The meter is added to your Energy dashboard.
 
 If you don't want to add a meter, select **Dismiss**.
-The meter is no longer suggested to you, but you can still add it manually.
+The meter is no longer suggested to you, but you can still add it manually. Dismissing a meter does not delete its sensor.
+To dismiss all suggestions on the tab, including the ones behind **Show more**, select **Dismiss all**.
+
+To have a dismissed meter suggested again:
+
+1. On the tab of the meter, select the three dots {% icon "mdi:dots-vertical" %} menu > **Show dismissed meters**.
+   - The menu item shows how many meters you dismissed on this tab. It is only shown if you dismissed a meter.
+2. Under **Dismissed meters**, select **Restore** next to the meter.
+   - To add the meter right away instead, choose what it measures under **Add as**, and select **Add**.
+3. To hide the list again, select the three dots {% icon "mdi:dots-vertical" %} menu > **Hide dismissed meters**.
 
 ## Customizing the Energy dashboard
 
