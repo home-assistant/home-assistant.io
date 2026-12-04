@@ -293,6 +293,7 @@ source/_integrations/duckdns.markdown @tr4nt0r
 source/_integrations/duco.markdown @ronaldvdmeer
 source/_integrations/duotecno.markdown @cereal2nd
 source/_integrations/duquesne_light.markdown @tronikos
+source/_integrations/dvla.markdown @jampez77
 source/_integrations/dwd_weather_warnings.markdown @runningman84 @stephan192
 source/_integrations/dynalite.markdown @ziv1234
 source/_integrations/dyson_infrared.markdown @elax46
@@ -331,7 +332,7 @@ source/_integrations/emulated_kasa.markdown @kbickar
 source/_integrations/energenie_power_sockets.markdown @gnumpi
 source/_integrations/energie_vanons.markdown @klaasnicolaas
 source/_integrations/energieleser.markdown @AjinkyaGokhale @NiccoFink @rohit0407org
-source/_integrations/energy.markdown @home-assistant/core
+source/_integrations/energy.markdown @home-assistant/frontend
 source/_integrations/energyid.markdown @JrtPec @Molier
 source/_integrations/energyzero.markdown @klaasnicolaas
 source/_integrations/engie_be.markdown @DaanVervacke
@@ -722,7 +723,7 @@ source/_integrations/meater.markdown @Sotolotl @emontnemery
 source/_integrations/medcom_ble.markdown @elafargue
 source/_integrations/media_extractor.markdown @joostlek
 source/_integrations/media_player.markdown @home-assistant/core
-source/_integrations/media_source.markdown @hunterjm
+source/_integrations/media_source.markdown @home-assistant/core @hunterjm
 source/_integrations/mediaroom.markdown @dgomes
 source/_integrations/melcloud.markdown @erwindouna
 source/_integrations/melcloud_home.markdown @erwindouna
@@ -1172,7 +1173,6 @@ source/_integrations/synology_srm.markdown @aerialls
 source/_integrations/system_bridge.markdown @timmo001
 source/_integrations/systemmonitor.markdown @gjohansson-ST
 source/_integrations/systemnexa2.markdown @konsulten
-source/_integrations/tado.markdown @erwindouna
 source/_integrations/tag.markdown @home-assistant/core
 source/_integrations/tag.mqtt.markdown @emontnemery @jbouwh @bdraco
 source/_integrations/tailscale.markdown @frenck
@@ -1370,6 +1370,7 @@ source/_integrations/youtube.markdown @joostlek
 source/_integrations/zabbix.markdown @kruton
 source/_integrations/zamg.markdown @killer0071234
 source/_integrations/zbox_hub.markdown @rappenze
+source/_integrations/zendure.markdown @shinecodes-lala
 source/_integrations/zeroconf.markdown @bdraco
 source/_integrations/zerproc.markdown @emlove
 source/_integrations/zeversolar.markdown @kvanzuijlen @mhuiskes
@@ -2223,10 +2224,6 @@ source/_actions/system_bridge.power_command.markdown @timmo001
 source/_actions/system_bridge.send_keypress.markdown @timmo001
 source/_actions/system_bridge.send_message.markdown @timmo001
 source/_actions/system_bridge.send_text.markdown @timmo001
-source/_actions/tado.add_meter_reading.markdown @erwindouna
-source/_actions/tado.set_climate_temperature_offset.markdown @erwindouna
-source/_actions/tado.set_climate_timer.markdown @erwindouna
-source/_actions/tado.set_water_heater_timer.markdown @erwindouna
 source/_actions/tankerkoenig.get_opening_times.markdown @guillempages @mib1185 @jpbede
 source/_actions/telegram_bot.answer_callback_query.markdown @hanwg
 source/_actions/telegram_bot.delete_message.markdown @hanwg
