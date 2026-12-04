@@ -400,7 +400,7 @@ type:
 
 Widget that displays a dropdown with favorite positions for a [cover](/integrations/cover).
 
-You can customize favorites in a cover's more info dialog. To edit them, press and hold a favorite.
+You can customize favorites in a cover's {% term "more info dialog" %}. To edit them, press and hold a favorite.
 
 {% include dashboard/demo.html demo="feature_cover_position_favorite" caption="The tile card with the cover favorite positions feature." %}
 
@@ -438,7 +438,7 @@ type:
 
 Widget that displays a dropdown with favorite tilt positions for a [cover](/integrations/cover).
 
-You can customize favorites in a cover's more info dialog. To edit them, press and hold a favorite.
+You can customize favorites in a cover's {% term "more info dialog" %}. To edit them, press and hold a favorite.
 
 {% include dashboard/demo.html demo="feature_cover_tilt_favorite" caption="The tile card with the cover favorite tilt positions feature." %}
 
@@ -712,7 +712,7 @@ controls:
 
 Widget that displays a set of buttons to select a color for a [light](/integrations/light) from a list of favorites.
 
-You can customize favorites in a light's more info dialog. The feature shows as many favorites as fit in the available width, following the favorites' sort order.
+You can customize favorites in a light's {% term "more info dialog" %}. The feature shows as many favorites as fit in the available width, following the favorites' sort order.
 
 {% include dashboard/demo.html demo="feature_light_color_favorites" caption="The tile card with the light color favorites feature." %}
 
@@ -1064,7 +1064,7 @@ actions:
 
 Widget that displays the preset durations of a [timer](/integrations/timer). Selecting a preset starts the timer with that duration. Presets can be shown as a row of buttons or as a dropdown.
 
-Presets belong to the timer entity and are managed in its more info dialog, that you open by selecting the entity. Then go to **Menu** {% icon "mdi:dots-vertical" %} > **Edit presets** to add, edit, delete, or reorder them. A timer has no presets until you add some, and the widget is hidden while the list is empty.
+Presets belong to the timer entity and are managed in its {% term "more info dialog" %}, that you open by selecting the entity. Then go to **Menu** {% icon "mdi:dots-vertical" %} > **Edit presets** to add, edit, delete, or reorder them. A timer has no presets until you add some, and the widget is hidden while the list is empty.
 
 {% include dashboard/demo.html demo="feature_timer_presets" caption="The tile card with the timer presets feature." %}
 
@@ -1252,7 +1252,7 @@ type:
 
 Widget that displays a dropdown with favorite positions for a [valve](/integrations/valve).
 
-You can customize favorites in a valve's more info dialog. To edit them, press and hold a favorite.
+You can customize favorites in a valve's {% term "more info dialog" %}. To edit them, press and hold a favorite.
 
 {% include dashboard/demo.html demo="feature_valve_position_favorite" caption="The tile card with the valve favorite positions feature." %}
 

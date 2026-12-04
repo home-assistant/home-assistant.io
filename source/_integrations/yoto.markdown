@@ -43,7 +43,7 @@ The integration provides one media player entity per Yoto player. Each entity su
 
 Yoto players cannot be powered on or woken remotely. While a player is offline, its media player, sensors, and binary sensors show as unavailable. The day and night mode settings stay available, because they come from the Yoto cloud rather than the player.
 
-To browse your Yoto card library, open the more info dialog of the Yoto player and select the browse media button. From there, you can select a card, chapter, or track to start playback.
+To browse your Yoto card library, open the {% term "more info dialog" %} of the Yoto player and select the browse media button. From there, you can select a card, chapter, or track to start playback.
 
 To start playback from a script or automation, call the [`media_player.play_media`](/integrations/media_player/#action-media_playerplay_media) action with `media_content_type: music` and a `yoto://` URI:
 

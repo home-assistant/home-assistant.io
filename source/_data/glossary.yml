@@ -539,6 +539,20 @@
     Matter is an open-source standard that defines how to control smart home
     devices on a Wi-Fi or Thread network.
   link: /integrations/matter
+- term: More info dialog
+  definition: >-
+    The more info dialog opens when you select an entity, for example, in a
+    list of entities or on a dashboard card. It shows the state of the entity.
+    Depending on the entity, it also shows controls, such as a brightness
+    slider for a light, or a history graph, such as for a sensor. The dialog
+    has no title of its own. Its header shows the name of the entity, and its
+    area and device, if it has them.
+  excerpt: >-
+    The more info dialog opens when you select an entity, for example, in a
+    list of entities or on a dashboard card.
+  aliases:
+    - more info dialogs
+    - more-info dialog
 - term: Notification
   definition: >-
     You can use notifications to send messages, pictures, and more, to devices.
