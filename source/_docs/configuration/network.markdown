@@ -128,7 +128,7 @@ At the `ha >` prompt, you enter the commands directly. You don't need to type `h
      network update wlan0 --wifi-mode infrastructure --wifi-ssid "MyWiFi" --wifi-auth wpa-psk --wifi-psk "password" --ipv4-method auto
      ```
 
-     If your network only allows WPA3, use `--wifi-auth sae` instead.
+     If your network uses WPA3-Personal (SAE), use `--wifi-auth sae` instead.
 
    - To change the hostname, enter `host options --hostname kitchen`.
 
