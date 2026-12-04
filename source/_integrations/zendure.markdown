@@ -32,7 +32,7 @@ Other Zendure models are not supported yet. Adding an unsupported model fails wi
 
 ## Prerequisites
 
-- The device is connected to your Wi-Fi network with the Zendure app.
+- The device is on your Wi-Fi network.
 - Home Assistant can reach the device over your network (HTTP, port 80 on the device).
 - We recommend reserving a fixed IP address for the device in your router (DHCP reservation). See [Troubleshooting](#troubleshooting).
 
