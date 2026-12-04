@@ -1349,7 +1349,7 @@ invert_angle:
   default: false
   type: boolean
 open_tilt_position:
-  description: The tilt position where the slats are open, from 0 to 100. This is the tilt position in Home Assistant. With the default `invert_angle`, a tilt position of 100 is sent as 0% to the KNX bus. The slats are closed at 0 if they are open at 100, closed at 100 if they are open at 0, and closed at both 0 and 100 for any value in between. See [tilt positions](/integrations/cover/#tilt-positions).
+  description: The tilt position where the slats are open, from 0 to 100. This is the tilt position in Home Assistant. When `invert_angle` is `false` (the default), a tilt position of 100 is sent as 0% to the KNX bus. The slats are closed at 0 if they are open at 100, closed at 100 if they are open at 0, and closed at both 0 and 100 for any value in between. See [tilt positions](/integrations/cover/#tilt-positions).
   required: false
   default: 100
   type: integer
