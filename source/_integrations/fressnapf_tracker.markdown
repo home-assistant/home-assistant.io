@@ -24,6 +24,14 @@ The **Fressnapf Tracker** integration provides the following entities.
   - **Description**: Allows you to turn on the flashlight of the tracker to help locate your pet in the dark.
 - **Sleep mode**
   - **Description**: Allows you to control the sleep mode of the tracker to conserve battery.
+- **Last seen**
+  - **Description**: Shows when the tracker was last seen.
+- **Seen recently**
+  - **Description**: Indicates whether the tracker has moved recently. You can only turn on the **Flashlight** while this is on.
+- **Subscription end**
+  - **Description**: Shows when the subscription of the tracker ends.
+
+**Last seen**, **Seen recently**, and **Subscription end** are diagnostic entities. You find them under **Diagnostic** on the device page of the tracker.
   
 ## Prerequisites
 
