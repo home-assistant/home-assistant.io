@@ -31,6 +31,18 @@ This tutorial assumes that you have [installed Home Assistant](/installation/) a
 8. You now see the **Workday** integration in the list.
    - {% icon "mdi:party-popper" %} Congratulations! You've added your first integration. Job done.
 
+## Finding a device or integration
+
+The **Add integration** dialog lets you search for an integration by name or explore the available options.
+You can also open it from a dashboard's three dots {% icon "mdi:dots-vertical" %} menu by selecting **Add device or integration**.
+
+- Select **Discovered**, when shown, to set up devices Home Assistant has found on your network.
+- Use the Zigbee, Z-Wave, or Matter shortcuts to start adding a device using that protocol. The setup flow guides you through any required integration setup.
+- Use **Browse by** to switch between **Brand** and **Category**. Categories help you find integrations by what they do, even if you do not know the brand or integration name.
+- Use **Connection** to show **Local**, **Cloud**, or **All** integrations.
+
+After selecting a device or integration, follow its setup instructions.
+
 ## Looking at integration details
 
 1. Select the **Workday** integration.
