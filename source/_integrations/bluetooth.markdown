@@ -132,8 +132,9 @@ Home Assistant can use your Bluetooth adapter, but only with limited functions. 
 #### Resolution
 
 1. Go to {% my info title="**Settings** > **About**" %} and check the **Installation method**.
-2. If it says **Home Assistant Container** or **Unsupported Third Party Container**, add the required permissions to your container. Follow the steps in [Additional details for Container](#additional-details-for-container), then recreate the container with the new settings. For example, with Docker Compose, run `docker compose up -d`. Restarting the container isn't enough, because Docker only applies the new permissions when it creates the container.
+2. If it says **Home Assistant Container** or **Unsupported Third Party Container**:
    - If you run a **rootless container** (for example, rootless Podman or rootless Docker), adding `NET_ADMIN` and `NET_RAW` cannot enable Bluetooth management because Linux evaluates `AF_BLUETOOTH` management capabilities against the initial user namespace. Run a rootful container, switch to [Home Assistant Operating System](/installation/), or use a [Bluetooth proxy](/connectivity/bluetooth/#bluetooth-proxies).
+   - Otherwise, add the required permissions to your container. Follow the steps in [Additional details for Container](#additional-details-for-container), then recreate the container with the new settings. For example, with Docker Compose, run `docker compose up -d`. Restarting the container isn't enough, because Docker only applies the new permissions when it creates the container.
 3. If it says **Home Assistant OS** or **Home Assistant Supervised**, you don't need to change any permissions yourself, because they're set up automatically. If you still see the repair, [report the issue](/help/reporting_issues/) and include your [system information](/more-info/system-information/).
 
 {% enddetails %}
