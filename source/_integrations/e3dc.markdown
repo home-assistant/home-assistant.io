@@ -121,11 +121,11 @@ The power station's own inverter gets its own device, **Inverter 1**, as a part 
 - **Active power L1** to **L3**, and **DC power 1** to **3** for its DC trackers, in watts.
 - The apparent power, reactive power, voltage and current per phase, the frequency, and the voltage and current of each DC tracker. They are disabled by default.
 
-Power meters and additional inverters appear as soon as the power station reports them, including ones you add later. The integration looks for inverter slots when it starts. If a slot doesn't answer then, reload the integration once its inverter is connected.
+Power meters appear as soon as the power station reports them, including ones you add later. An additional inverter that you connect later appears within 10 minutes.
 
 ## Data updates
 
-The integration polls the power station every 5 seconds.
+The integration polls the power station every 5 seconds. Every 10 minutes, it also looks for additional inverters that were connected since it started.
 
 ## Troubleshooting
 
