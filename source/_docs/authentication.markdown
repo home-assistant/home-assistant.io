@@ -1,6 +1,6 @@
 ---
 title: "Authentication"
-description: "Documentation on authentication in Home Assistant."
+description: "Overview of Home Assistant user accounts, cloud accounts, login screens, and password management."
 
 related:
   - docs: /docs/configuration/user-configuration/
@@ -15,9 +15,20 @@ related:
 
 The authentication system secures access to Home Assistant.
 
+## Accounts and passwords overview
+
+Home Assistant uses separate accounts for signing in to your Home Assistant system and for optional cloud services. Knowing which account a sign-in prompt asks for helps avoid failed logins and password manager mix-ups.
+
+- **Home Assistant user account**: Created during [onboarding](/getting-started/onboarding/) or under [People and user configuration](/docs/configuration/user-configuration/). It uses a **username** (lowercase letters with no spaces, not an email address) and a password stored on your Home Assistant system. Use this account on the Home Assistant login screen whether you connect locally, over a remote URL (including a Home Assistant Cloud remote URL), or through the Home Assistant Companion app.
+- **Home Assistant Cloud (Nabu Casa) account**: Created separately if you subscribe to [Home Assistant Cloud](/cloud/). It uses an **email address** and its own password. Use this account only to connect your system under **Settings** > **Home Assistant Cloud** or to sign in to the Nabu Casa account portal, not on your Home Assistant login screen.
+
+{% tip %}
+If you use a password manager, save your Home Assistant user account (username and password) separately from your Home Assistant Cloud account (email and password). When connecting remotely through a Home Assistant Cloud URL or the Companion app, Home Assistant still asks for your Home Assistant username and password, not your Nabu Casa email.
+{% endtip %}
+
 ## Login screen
 
-You are greeted with a log in screen, asking you for username and password.
+When you open Home Assistant, you are greeted with a login screen asking for your Home Assistant **username** and **password**. If you forgot your username or password, refer to [Help, I'm locked out!](/docs/locked_out/).
 
 <img src='/images/docs/authentication/login-outside-local-network.png' alt='Screenshot of the login screen, when logging in from within the local network' style='border: 0;box-shadow: none;'>
 
