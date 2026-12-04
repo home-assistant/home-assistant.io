@@ -335,6 +335,17 @@
   flashing-home-assistant: /installation/odroid/#writing-home-assistant-to-the-emmc
   flashing-home-assistant-m1s: /installation/odroid/#writing-home-assistant-to-the-emmc-of-the-odroid-m1s
   hk-recovery: /installation/odroid/#restoring-the-hardkernel-bootloader
+"/installation/generic-x86-64/":
+  install-home-assistant-operating-system: /installation/generic-x86-64/#installing-home-assistant-operating-system
+  configure-the-bios-on-your-x86-64-hardware: /installation/generic-x86-64/#preparing-your-mini-pc
+  write-haos-onto-your-x86-64-hardware: /installation/generic-x86-64/#installing-home-assistant-operating-system
+  method-1-installing-haos-via-ubuntu-booting-from-a-usb-flash-drive: /installation/generic-x86-64/#installing-from-ubuntu-on-a-usb-flash-drive
+  required-material: /installation/generic-x86-64/#installing-from-ubuntu-on-a-usb-flash-drive
+  to-install-haos-via-ubuntu-from-a-usb-flash-drive: /installation/generic-x86-64/#installing-from-ubuntu-on-a-usb-flash-drive
+  method-2-installing-haos-directly-from-a-boot-medium: /installation/generic-x86-64/#writing-the-image-with-balenaetcher
+  required-material-1: /installation/generic-x86-64/#writing-the-image-with-balenaetcher
+  write-the-image-to-your-boot-medium: /installation/generic-x86-64/#writing-the-image-with-balenaetcher
+  start-up-your-generic-x86-64: /installation/generic-x86-64/#starting-up-your-mini-pc
 "/installation/linux/":
   no-access-to-the-frontend: /installation/linux/#symptom-home-assistant-doesnt-open-on-other-devices
 # Blog post headings renamed from Home Assistant Cloud to Home Assistant Link.
