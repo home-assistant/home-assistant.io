@@ -101,7 +101,7 @@ On Debian based host systems, the `sudo apt-get -y install bluez` command will i
 
 ## Configuration options
 
-The **Adapters** page lists your local Bluetooth adapters and your [Bluetooth proxies](/connectivity/bluetooth/#bluetooth-proxies). You can open the options of both from there.
+The **Adapters** page lists your local Bluetooth adapters and your [Bluetooth proxies](/connectivity/bluetooth/#bluetooth-proxies). If an adapter or proxy has options, a {% icon "mdi:cog-outline" %} cogwheel icon is shown next to it.
 
 1. In Home Assistant, go to {% my config_bluetooth title="**Settings** > **Connectivity** > **Bluetooth**" %}.
 2. Select **Adapters**.
