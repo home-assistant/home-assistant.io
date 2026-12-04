@@ -28,6 +28,18 @@ All options for this card can be configured via the user interface.
 
 {% include dashboard/edit_dashboard.md %}
 
+## Colors of the gauge
+
+In the card editor, use **Color mode** to choose how the gauge is colored:
+
+- **Single color**: The gauge always has the same color. Select a color, or keep the default **Info color**.
+- **Severity**: The gauge is green, yellow, or red, depending on the value. Enter the value from which each color starts.
+- **Segments**: Define your own ranges. For each segment, enter the value it starts **From**, select a **Color**, and optionally enter a **Label**.
+
+If **Display as needle gauge** is turned on, the severity colors or segments are shown as colored bands along the gauge, and the needle points at the value. Otherwise, the whole gauge takes the color of the range that the value is in.
+
+Color names such as `red`, `green`, or `amber` are theme colors and follow your theme. To use an exact color instead, enter a hex color code, for example, `#FF0000`.
+
 ## YAML configuration
 
 The following YAML options are available when you use YAML mode or just prefer to use YAML in the code editor in the UI.
@@ -71,7 +83,7 @@ max:
   default: 100
 needle:
   required: false
-  description: Show the gauge as a needle gauge. Required to be set to true, if using segments.
+  description: Show the gauge as a needle gauge. Severity colors and segments are shown as colored bands along the gauge.
   type: boolean
   default: false
 severity:
@@ -93,7 +105,7 @@ severity:
       type: integer
 segments:
   required: false
-  description: List of colors and their corresponding start values. Segments will override the severity settings. Needle required to be true.
+  description: List of colors and their corresponding start values. Segments override the severity settings.
   type: list
   keys:
     from:
@@ -102,7 +114,7 @@ segments:
       type: integer
     color:
       required: true
-      description: Color of the segment, may be any CSS color declaration like "red", "#0000FF" or "rgb(255, 120, 0)".
+      description: "Color of the segment. Can be a theme color, such as `red`, which follows your theme, or any CSS color, such as `#0000FF` or `rgb(255, 120, 0)`."
       type: string
     label:
       required: false
@@ -110,7 +122,7 @@ segments:
       type: string
 color:
   required: false
-  description: Color of the gauge. Ignored when severity or segments is provided. May be any CSS color declaration like "red", "#0000FF" or "rgb(255, 120, 0)".
+  description: "Color of the gauge. Ignored when severity or segments is provided. Can be a theme color, such as `red`, which follows your theme, or any CSS color, such as `#0000FF` or `rgb(255, 120, 0)`."
   type: string
 tap_action:
   required: false
