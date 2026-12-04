@@ -23,4 +23,11 @@ Some solar inverters have APIs that can be read by Home Assistant.
 
 If you add a **Solar production power** sensor, use a single sensor that reports production as a positive value. Solar sources do not have a **Type of power measurement** setting.
 
+### Creating an energy sensor from a power sensor
+
+The Energy dashboard tracks solar production in kWh.
+If your inverter or CT clamp only reports power, measured in W or kW, Home Assistant can create the energy sensor for you when you add the power sensor as your solar production.
+For the steps, see [Using a power sensor or a flow rate sensor](/docs/energy/faq/#using-a-power-sensor-or-a-flow-rate-sensor).
+
+If you want to choose the sensor settings yourself, create it first with the [Integration (Riemann sum integral)](/integrations/integration/#energy) integration, then add it as your solar production.
 [Energy integrations](/integrations/#energy)
