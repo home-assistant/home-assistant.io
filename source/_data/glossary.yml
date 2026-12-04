@@ -541,15 +541,13 @@
   link: /integrations/matter
 - term: More info dialog
   definition: >-
-    The more info dialog opens when you select an entity, for example, in a
-    list of entities or on a dashboard card. It shows the state of the entity.
-    Depending on the entity, it also shows controls, such as a brightness
-    slider for a light, or a history graph, such as for a sensor. The dialog
-    has no title of its own. Its header shows the name of the entity, and its
+    A dialog that shows information about a single entity. It opens when you
+    select an entity in a list of entities or on a dashboard. It shows the
+    state of the entity. Depending on the entity, it also shows controls, a
+    history graph, or both. The header shows the name of the entity, and its
     area and device, if it has them.
   excerpt: >-
-    The more info dialog opens when you select an entity, for example, in a
-    list of entities or on a dashboard card.
+    A dialog that shows information about a single entity.
   aliases:
     - more info dialogs
     - more-info dialog
