@@ -10,10 +10,13 @@ The integration fetches each country's public MeteoAlarm feed every 5 minutes. N
 
 ## Prerequisites
 
-You need the name of your region as MeteoAlarm uses it, or its EMMA_ID code:
+You need the name of your region as MeteoAlarm uses it, or its EMMA_ID code.
+An EMMA_ID identifies a warning region, not an individual address.
+Codes such as `DK008` or `ES098` have five characters: a two-letter country code followed by three digits.
 
-- Open [MeteoAlarm](https://meteoalarm.org) and find your region on the map. Its name is shown when you select it.
-- Alternatively, look up the region's EMMA_ID code, such as `ES098` for Sierra Sur de Sevilla, with the [MeteoAlarm EMMA_ID region explorer](https://saratoga-weather.org/meteoalarm-map/).
+1. Open the [MeteoAlarm EMMA_ID region explorer](https://saratoga-weather.org/meteoalarm-map/) and search for your address, or zoom in on your location.
+2. Hover over the area containing your location. The tooltip shows **EMMA_ID**, for example `DK008`, and **Name**, the region name. The coordinates labeled **Center** describe the region's center, and **LAT** and **LON** below the map show the cursor position. These coordinates are not the EMMA_ID code.
+3. When adding the integration in Home Assistant, enter the code, such as `DK008`, in the **Region** field. Alternatively, enter the region name shown in the tooltip.
 
 A code is the safest choice: some names appear in more than one region, and the name is matched as a regular expression. In Spain, for example, land and coastal regions often have similar names, such as "Ceuta" and "Costa - Ceuta", so the name "Ceuta" also matches the coastal region.
 
@@ -168,7 +171,7 @@ MeteoAlarm's feeds only list regions that currently have a warning, so Home Assi
 #### Resolution
 
 1. Look up your region's EMMA_ID code, as described under [Prerequisites](#prerequisites).
-2. Remove the region and add it again with its EMMA_ID code.
+2. Remove the region and add it again with its EMMA_ID code in the **Region** field.
 
 {% enddetails %}
 
