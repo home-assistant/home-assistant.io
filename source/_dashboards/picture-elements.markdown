@@ -23,7 +23,26 @@ The cards allow you to position icons or text and even buttons on an image based
 
 {% include dashboard/edit_dashboard.md %}
 
-In the preview of the card configuration dialog, you can select the element and drag it where you want it. The `left` and `top` values in **Style** are automatically updated.
+## Positioning elements in the card editor
+
+In the preview of the card configuration dialog, you can move elements on the image instead of typing their position:
+
+- To open the settings of an element, select it. The selected element is outlined.
+- To move an element, drag it. Elements that cover more than half of the image, like a floor plan overlay, can only be dragged after you select them. This way, you don't move them by accident.
+- To move the selected element to a specific spot, select that spot on the image.
+
+The center of the element stays on the image while you move it. The position in **Style** is updated in percent, rounded to one decimal:
+
+- If the element is placed from the right or bottom edge of the image with `right` or `bottom`, those values are updated. This is common on dashboards for right-to-left languages.
+- Otherwise, the `left` and `top` values are updated. New elements also use `left` and `top`.
+
+You can't move an element in the preview if its style:
+
+- Sets both `left` and `right`, or both `top` and `bottom`
+- Uses `inset`, or a value that isn't a percentage, like `20px` or a `calc()` value
+- Uses a `position` other than `absolute`
+
+You also can't move a [conditional element](#conditional-element) in the preview. To move these elements, change their style in YAML.
 
 ## YAML configuration
 
