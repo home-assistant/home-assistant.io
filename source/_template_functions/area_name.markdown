@@ -1,7 +1,7 @@
 ---
 title: "Get area name: area_name"
 function_name: "area_name"
-description: "Returns the friendly name of an area from its ID, entity ID, or device ID."
+description: "Returns the name of an area from its ID, entity ID, or device ID."
 available_as:
   - function
   - filter
@@ -16,7 +16,7 @@ related_functions:
   - areas
 ---
 
-The `area_name` template function returns the friendly, human-readable name of an {% term area %}. You can give it an area ID, an {% term entity %} ID, or a {% term device %} ID, and it tells you the name of the area it belongs to.
+The `area_name` template function returns the name of an {% term area %}, as shown in the UI. You can give it an area ID, an {% term entity %} ID, or a {% term device %} ID, and it tells you the name of the area it belongs to.
 
 This is especially useful for building dynamic messages and {% term notifications %}. Instead of showing a technical area ID like `living_room`, you can show the actual name _"Living Room"_ that you (or whoever receives the message) recognize. For example, when motion is detected, your notification can say _"Motion detected in the Living Room"_ by looking up the area name of the {% term sensor %} that triggered.
 
@@ -48,7 +48,7 @@ The following parameters can be provided to this function.
 {% function_parameters %}
 lookup_value:
   description: >
-    The area ID, entity ID, or device ID to look up. Returns the friendly name of the area, or `None` if no matching area is found.
+    The area ID, entity ID, or device ID to look up. Returns the name of the area, or `None` if no matching area is found.
   required: true
   type: string
 {% endfunction_parameters %}
@@ -57,7 +57,7 @@ lookup_value:
 
 - Returns `None` when the lookup value does not match an area, entity, or device.
 - When an entity or device has no area assigned, the result is `None`.
-- The name reflects the current area label, so renaming an area updates the output immediately.
+- The name reflects the current name of the area, so renaming an area updates the output immediately.
 
 {% include template_functions/try_it.md %}
 

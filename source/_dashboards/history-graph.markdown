@@ -134,3 +134,17 @@ entities:
   - entity: sensor.attic_temperature
     name: "Attic"
 ```
+
+Instead of typing a name for each entity, you can use a [name object](/dashboards/naming/#name-object) to build the name from the area, device, or entity. This example shows the area of each sensor in the legend, instead of the default name that starts with the device name. If you later rename an area, the legend updates automatically.
+
+```yaml
+type: history-graph
+title: "Humidity per room"
+entities:
+  - entity: sensor.living_room_sensor_humidity
+    name:
+      type: area
+  - entity: sensor.bedroom_sensor_humidity
+    name:
+      type: area
+```
