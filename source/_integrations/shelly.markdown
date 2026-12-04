@@ -547,9 +547,33 @@ Please check from the device Web UI that the configured server is reachable.
 
 ## Troubleshooting
 
+### Collecting debug logs
+
 1. [Enable debug logging](/docs/configuration/troubleshooting/#enabling-debug-logging).
 2. Take necessary steps/actions to replicate the issue.
 3. [Disable debug logging and download logs](/docs/configuration/troubleshooting/#disable-debug-logging-and-download-logs).
+
+{% details "Unsupported firmware" %}
+
+### Symptom: "Unsupported firmware for device"
+
+Home Assistant shows a repair issue named **Unsupported firmware for device** followed by the device name. You can find it in {% my repairs title="**Settings** > **System** > **Repairs**" %}.
+
+#### Description
+
+Each Shelly model needs a minimum firmware version to work with Home Assistant, and your device runs older firmware.
+
+- For devices that are always online, the integration creates only the firmware update entity.
+- For battery-powered devices, the entities don't receive new data until the firmware is updated.
+
+#### Resolution
+
+- For devices that are always online, open the repair issue and select **Submit**. The device updates to the latest stable firmware. If the device does not offer an update, check that it can reach the internet, including its gateway, DNS server, and time settings, and then restart the device.
+- Battery-powered devices sleep most of the time, so Home Assistant cannot start the update for them. Update the firmware from the Shelly app or the device's web interface.
+
+After the device runs supported firmware, the integration finishes setting up the device automatically and creates all entities. You don't need to do anything else.
+
+{% enddetails %}
 
 ## Known issues and limitations
 
