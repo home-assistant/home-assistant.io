@@ -3,7 +3,7 @@ title: Zendure
 description: Instructions on how to integrate Zendure energy storage devices into Home Assistant.
 ha_categories:
   - energy.solar_batteries
-ha_release: 2026.12
+ha_release: 2027.1
 ha_iot_class: Local Polling
 ha_config_flow: true
 ha_codeowners:
@@ -15,7 +15,9 @@ ha_integration_type: device
 ha_quality_scale: bronze
 ---
 
-The **Zendure** {% term integration %} lets you monitor Zendure home energy storage systems, such as the SolarFlow 2400 AC+, directly over your local network. It reads the battery level and the solar, grid, battery and home power flows of the device.
+The **Zendure** {% term integration %} lets you monitor [Zendure](https://zendure.com/) home energy storage systems, such as the SolarFlow 2400 AC+, directly over your local network.
+It reads the battery level and the solar, grid, battery, and home power flows of the device.
+You can use it to track your battery in the [energy dashboard](/home-energy-management/), or to start automations based on the battery level.
 
 All communication stays on your local network. The integration does not use the Zendure cloud and does not need a Zendure account or app token.
 
@@ -32,7 +34,7 @@ Other Zendure models are not supported yet. Adding an unsupported model fails wi
 
 - The device is connected to your Wi-Fi network with the Zendure app.
 - Home Assistant can reach the device over your network (HTTP, port 80 on the device).
-- We recommend reserving a fixed IP address for the device in your router (DHCP reservation). See [The device becomes unavailable after its IP address changed](#the-device-becomes-unavailable-after-its-ip-address-changed).
+- We recommend reserving a fixed IP address for the device in your router (DHCP reservation). See [Troubleshooting](#troubleshooting).
 
 {% include integrations/config_flow.md %}
 
@@ -74,22 +76,75 @@ The following diagnostic sensors are also available:
 
 ## Troubleshooting
 
-### Can't set up the device
+{% details "Can't set up the device" %}
 
-- Check that the device answers: open `http://<device-ip>/properties/report` in a browser on the same network. It should return JSON.
-- If you get "This Zendure model is not supported yet", your model is not on the [supported devices](#supported-devices) list.
+#### Symptom: "This Zendure model is not supported yet"
 
-### The device becomes unavailable after its IP address changed
+When you try to set up the integration, the form shows "This Zendure model is not supported yet".
+
+#### Description
+
+Your model is not on the [supported devices](#supported-devices) list.
+
+#### Resolution
+
+You can't add this model yet. Support for more models will be added later.
+
+{% enddetails %}
+
+{% details "Failed to connect" %}
+
+#### Symptom: "Failed to connect"
+
+When you try to set up the integration, the form shows "Failed to connect".
+
+#### Description
+
+Home Assistant can't reach the device on your network.
+
+#### Resolution
+
+1. Make sure the device is powered on and connected to your Wi-Fi network.
+2. In a browser on the same network, open `http://<device-ip>/properties/report`.
+   - If the page shows device data, check that Home Assistant is on the same network as the device.
+   - If the page doesn't load, check the IP address in your router's list of connected devices.
+
+{% enddetails %}
+
+{% details "The device becomes unavailable after its IP address changed" %}
+
+#### Symptom
+
+All entities of the device show as unavailable, and the device has a new IP address in your router.
+
+#### Description
+
+The integration connects to the IP address or hostname you entered during setup. If the router gives the device a new IP address, Home Assistant can no longer reach it.
+
+#### Resolution
 
 1. Reserve a fixed IP address for the device in your router.
-2. Add the device again with its new IP address. Home Assistant recognizes it by its serial number and updates the address of the existing entry, so you keep your entities and their history.
+2. [Remove the device](#removing-the-integration) from Home Assistant.
+3. Add it again with its new IP address.
 
-### Entities briefly become unavailable
+{% enddetails %}
 
-If the device does not answer a poll within 5 seconds, all its entities show as unavailable until the next successful poll. Occasional short drops usually come from a weak or busy Wi-Fi connection:
+{% details "Entities briefly become unavailable" %}
 
-- Check the device's **Signal strength** sensor (enable it first, it is disabled by default).
-- Move the access point closer, or reserve a fixed IP address for the device.
+#### Symptom
+
+All entities of the device show as unavailable for a short time, then recover.
+
+#### Description
+
+If the device does not answer a poll within 5 seconds, its entities show as unavailable until the next successful poll. This usually comes from a weak or busy Wi-Fi connection.
+
+#### Resolution
+
+1. Enable the **Signal strength** sensor of the device. It is disabled by default.
+2. If the signal is weak, move the device or your Wi-Fi access point closer together.
+
+{% enddetails %}
 
 ## Removing the integration
 
