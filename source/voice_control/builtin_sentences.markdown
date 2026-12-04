@@ -295,11 +295,11 @@ Assist found the {% term entity %}, but the entity isn't exposed to Assist. Assi
 
 {% enddetails %}
 
-{% details "Assist controls other entities than the one with the name you said" %}
+{% details "Assist controls other entities instead of the one you named" %}
 
 <h3 class="no_toc">Symptom</h3>
 
-You said the name of an entity, such as "turn on the light", but Assist controlled the matching entities in the area of the voice satellite instead.
+You used the name of an entity, such as `Light` in "turn on the light", but Assist controlled the matching entities in the area of the voice satellite instead.
 
 #### Description
 

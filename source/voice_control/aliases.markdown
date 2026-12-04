@@ -76,17 +76,19 @@ This allows you to say "turn on the lamp in the living room", or simply "turn on
 
 Don’t worry if you also have a Bedroom lamp. You can alias that one Lamp as well, as it would get matched only when in conjunction with the area name (Living room or Bedroom).
 
-### When a name also describes a kind of device
+## When a name also describes a kind of device
 
-Some names also describe a kind of device. For example, you might call a light in the kitchen `Light`, or a fan `Fan`. Then "turn on the light" can mean the entity called `Light`, or the lights in an area.
+If the name of an entity also describes a kind of device, such as `Light` or `Fan`, Assist first controls the matching entities in the area that your sentence points to. It only uses the entity with that name if the entity is in that area, or if the area has no matching entities.
 
-Assist uses the area that your sentence points to:
+For example, if a light in the kitchen is called `Light`, "turn on the light" can mean that light, or the lights in an area.
+
+To decide which area your sentence points to, Assist checks the following, in this order:
 
 - If you say an area or a floor, Assist uses that area or floor.
 - If you don't, Assist uses the area of the voice satellite that you talk to.
 - If there is no area to use, for example, because the voice satellite has no area, Assist uses the entity with the matching name.
 
-If the entity with the matching name is in that area, or in an area on that floor, Assist controls the entity. If it isn't, Assist controls the matching entities in that area or on that floor instead. Only if that area or floor has no matching entities does Assist use the entity with the matching name, wherever it is.
+If the entity has no area of its own, Assist uses the area of its device. If neither has an area, Assist treats the entity as being in another area.
 
 For example, you have a light called `Light` in the kitchen, and other lights in the bedroom. You talk to a voice satellite in the bedroom:
 
@@ -95,8 +97,6 @@ For example, you have a light called `Light` in the kitchen, and other lights in
 - If the bedroom has no lights, "turn on the light" turns on the light called `Light` in the kitchen.
 - If the kitchen is on the downstairs floor, "turn on the light on the downstairs floor" turns on the light called `Light` in the kitchen. If the light called `Light` were upstairs instead, the same sentence would turn on the lights downstairs.
 
-An entity that has no area works the same way as an entity in another area. If the entity has no area of its own, Assist uses the area of its device.
-
 To control an entity from anywhere, give it a name or an alias that doesn't describe a kind of device, such as `Desk lamp`. Assist always uses an entity with such a name.
 
-This only applies to the built-in sentences. Your own [custom sentences](/voice_control/custom_sentences/) work as before.
+This only applies to the built-in sentences. Your own [custom sentences](/voice_control/custom_sentences/) aren't affected.
