@@ -39,11 +39,11 @@ The integration that provides the cover sets the device class. When you create a
 
 ### List of available device classes
 
-A cover without a device class is a generic cover and shows {% icon "mdi:window-open" %}.
+A cover without a device class is a generic cover and shows {% icon "mdi:dock-top" %}.
 
 Each item shows the name you see in the Home Assistant interface, followed by the device class as Home Assistant stores it. The icons show an open cover. If the device class has its own triggers and conditions, they're listed below the item.
 
-- {% icon "mdi:window-open" %} **Awning** (`awning`): An awning, such as an exterior retractable window, door, or patio cover. Awnings use the same icon as a generic cover.
+- {% icon "mdi:awning" %} **Awning** (`awning`): An awning, such as an exterior retractable window, door, or patio cover.
   - Triggers: [Awning closed](/triggers/cover.awning_closed/), [Awning opened](/triggers/cover.awning_opened/)
   - Conditions: [Awning is closed](/conditions/cover.awning_is_closed/), [Awning is open](/conditions/cover.awning_is_open/)
 - {% icon "mdi:blinds-horizontal" %} **Blind** (`blind`): Blinds, which are linked slats that expand or collapse to cover an opening or may be tilted to partially cover an opening, such as window blinds.
@@ -68,7 +68,7 @@ Each item shows the name you see in the Home Assistant interface, followed by th
 - {% icon "mdi:window-shutter-open" %} **Shutter** (`shutter`): Shutters, which are linked slats that can be raised or lowered to cover an opening, such as window or door roller shutters. Some shutters, for example, some indoor or exterior window shutters, swing out or in to cover an opening or may be tilted to provide partial cover.
   - Triggers: [Shutter closed](/triggers/cover.shutter_closed/), [Shutter opened](/triggers/cover.shutter_opened/)
   - Conditions: [Shutter is closed](/conditions/cover.shutter_is_closed/), [Shutter is open](/conditions/cover.shutter_is_open/)
-- {% icon "mdi:window-open" %} **Window** (`window`): A physical window that opens and closes or may tilt.
+- {% icon "mdi:window-open-variant" %} **Window** (`window`): A physical window that opens and closes or may tilt.
   - Triggers: [Window closed](/triggers/window.closed/), [Window opened](/triggers/window.opened/)
   - Conditions: [Window is closed](/conditions/window.is_closed/), [Window is open](/conditions/window.is_open/)
 
