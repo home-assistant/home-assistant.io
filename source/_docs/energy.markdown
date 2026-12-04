@@ -40,7 +40,7 @@ If a meter you expect is missing, see [The sensor doesn't appear in the selectio
 1. Go to {% my config_energy title="**Settings** > **Dashboards** > **Energy**" %}.
 2. Open the **Electricity**, **Gas**, or **Water** tab.
    - If there are meters to suggest, they are listed at the top of the tab.
-   - To check a meter before you add it, select its name. This opens its more-info dialog.
+   - To check a meter before you add it, select its name. This opens its more info dialog.
 3. If a meter has an **Add as** list, choose what the meter measures, such as **Grid consumption**, **Solar production**, or **Individual device**.
 4. Select **Add**.
    - The settings for that source or device open, with the meter already selected.
@@ -49,13 +49,13 @@ If a meter you expect is missing, see [The sensor doesn't appear in the selectio
 
 If you don't want to add a meter, select **Dismiss**.
 The meter is no longer suggested to you, but you can still add it manually. Dismissing a meter does not delete its sensor.
-To dismiss all suggestions on the tab, including the ones behind **Show more**, select **Dismiss all**.
+When more than three meters are suggested on the tab, you can select **Dismiss all** to dismiss all suggestions on that tab, including the ones behind **Show more**.
 
 To have a dismissed meter suggested again:
 
 1. On the tab of the meter, select the three dots {% icon "mdi:dots-vertical" %} menu > **Show dismissed meters**.
    - The menu item shows how many meters you dismissed on this tab. It is only shown if you dismissed a meter.
-2. Under **Dismissed meters**, select **Restore** next to the meter.
+2. Under **Dismissed** (or **Dismissed meters** when no active suggestions remain), select **Restore** next to the meter.
    - To add the meter right away instead, choose what it measures under **Add as**, and select **Add**.
 3. To hide the list again, select the three dots {% icon "mdi:dots-vertical" %} menu > **Hide dismissed meters**.
 
