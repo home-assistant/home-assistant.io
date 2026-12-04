@@ -12,6 +12,21 @@ Each logging entry is in this form:
 [timestamp] [level] [thread] [namespace] [message]
 ```
 
+## Filtering logs in the UI
+
+1. Go to {% my logs title="**Settings** > **System** > **Logs**" %} and select the Home Assistant Core log provider.
+2. Use **Search logs** to find a message.
+3. Open the filter pane and select an integration to narrow the list. The badges next to each integration show its log entry counts by severity. Repeated occurrences of the same entry count once.
+4. Under **Level**, select **Critical**, **Error**, or **Warning** to show entries at those levels. You can select more than one level.
+
+The level filter applies to condensed Core logs, not raw logs or other log providers.
+If you switch to raw logs, the level filter is hidden; switching back restores it.
+These display filters do not change which messages Home Assistant records. To change that, use the [logging configuration](#yaml-configuration).
+
+When you reopen Core logs without filters in the link, Home Assistant restores your search and integration and level filters for the current browser session.
+Your choice of raw or condensed view is also remembered across browser sessions.
+Opening a link with explicit log filters uses those filters without replacing your saved choices.
+
 ## YAML configuration
 
 To enable the `logger` integration in your installation,
