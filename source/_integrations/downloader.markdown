@@ -48,9 +48,16 @@ Prerequisites:
 - The Notifications for Android TV / Fire TV integration set up for your TV.
 - Downloader configured to save files in a local media directory that exists and is writable by Home Assistant. On Home Assistant OS, you can use `/media`.
 
-1. Use the [**Download file**](/actions/downloader.download_file/) action to download the image. Enter the remote image URL in **URL**, set **Filename** to a fixed name such as `tv_notification.jpg`, and turn on **Overwrite** to replace the image on each download.
+1. Use the [**Download file**](/actions/downloader.download_file/) action to download the image. Enter the remote image URL in **URL**, set **Filename** to a fixed name such as `tv_notification.jpg`, and turn on **Overwrite** to replace the image on each download. The following steps use `https://example.com/image.jpg` as an example URL; replace it with your image's URL in both the download action and the event filter.
 2. After the first successful download, open **Media**, select **Web browser** in the player list, and check that the image appears under **My media**.
-3. Create an automation with an [event trigger](/docs/automation/trigger/#event-trigger) for `downloader_download_completed`. Filter the event data by both the image's `url` and `filename` so other downloads do not send a TV notification.
+3. Create an automation with an [event trigger](/docs/automation/trigger/#event-trigger). Set **Event type** to `downloader_download_completed`. In **Event data**, enter:
+
+   ```yaml
+   url: "https://example.com/image.jpg"
+   filename: "tv_notification.jpg"
+   ```
+
+   Use exactly the same URL and filename as in step 1, including any query parameters in the URL. The filename is the value of **Filename**, not the full file path. Matching both values prevents other downloads from sending a TV notification.
 4. Add the [**Notifications for Android TV / Fire TV: Send a notification message**](/actions/nfandroidtv.send_message/) action. Select your TV's notify entity, enter a message, and select the downloaded image from **My media** in the **Image** picker.
 5. Save the automation and run the download action again. When the download completes, the notification appears on the TV with the updated image.
 
