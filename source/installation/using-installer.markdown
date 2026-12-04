@@ -148,6 +148,8 @@ To start the Home Assistant Installer on Linux:
 
 ### macOS
 
+On macOS, the Home Assistant Installer comes as a disk image (`.dmg`). The same disk image works on Macs with Apple silicon and on Macs with an Intel processor.
+
 #### Adding the Home Assistant Installer to your Mac
 
 Prerequisites:
@@ -310,7 +312,6 @@ To remove the Home Assistant Installer from your Windows computer:
 3. Select **Uninstall**.
    - To also remove the settings of the installer, select **Delete the application data** first.
    - Result: The installer is removed.
-On macOS, the Home Assistant Installer comes as a disk image (`.dmg`). The same disk image works on Macs with Apple silicon and on Macs with an Intel processor.
 
 ## Troubleshooting
 
