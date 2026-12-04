@@ -65,7 +65,7 @@ A key entity reports two event types:
 The entities report every press and release, whatever you selected under **Key event types**. That option only applies to the [events](#events) described below. The entities are unavailable while the device is disconnected.
 
 {% note %}
-A keyboard or remote only tells Home Assistant when a key goes down and when it comes back up. Because of that, the **Button pressed** trigger fires when you release the key, and the **Number of presses** option and the **Button held** and **Button hold ended** triggers do not work with these entities.
+The key entities only report when a key is pressed and when it is released. Because of that, the **Button pressed** trigger fires when you release the key, and only for a single press: with **Number of presses** set to a double press or more, it never fires. The **Button held** and **Button hold ended** triggers do not work with these entities. To act on a held key, select `key_hold` under **Key event types** and use the [`keyboard_remote_command_received`](#keyboard-remote-command-received) event instead.
 {% endnote %}
 
 ## Events
