@@ -27,16 +27,17 @@ A timer list is provided by another {% term integration %}. If you don't have an
 
 ## Using the card
 
-- **Start a timer**: Select **Add timer** at the top of the card. Enter a **Duration** and, optionally, a **Name**, then select **Start**. Timers without a name are shown with their original duration, for example _5 minutes_.
-- **Pause or resume a timer**: Select the pause {% icon "mdi:pause" %} or play {% icon "mdi:play" %} button next to the timer. A paused timer shows _(paused)_ after its name.
-- **Add time**: Select **+1:00** to add one minute to the timer.
-- **Cancel a timer**: Select the close {% icon "mdi:close" %} button next to the timer.
+- To start a timer, select **Add timer** at the top of the card. Enter a **Duration** and, optionally, a **Name**. Then select **Start**.
+  - A timer without a name is shown with its original duration, for example, **5 minutes**.
+- To pause or resume a timer, select **Pause** {% icon "mdi:pause" %} or **Resume** {% icon "mdi:play" %} next to the timer. A paused timer shows **(paused)** after its name.
+- To add one minute to a timer, select **+1:00**.
+- To cancel a timer, select **Cancel** {% icon "mdi:close" %} next to the timer.
 
-When a timer finishes, it shows _(finished)_ after its name and moves to the top of the list. It stays visible for 5 minutes, so you can see which timer just went off. To remove it earlier, select the close {% icon "mdi:close" %} button. Active timers come next, followed by paused timers. Within each group, the timer that finishes first is at the top.
+When a timer finishes, it shows **(finished)** after its name and moves to the top of the list. It stays visible for 5 minutes, so you can see which timer just went off. To remove it earlier, select **Remove** {% icon "mdi:close" %}. Active timers come next, followed by paused timers. Within each group, the timer that finishes first is at the top.
 
 If no timers are active, paused, or recently finished, the card shows **No active timers**.
 
-Not every integration supports every feature. The card only shows the buttons that the timer list supports. For example, if the timer list can't pause timers, the pause button is not shown.
+Not every integration supports every feature. The card only shows the buttons that the timer list supports. For example, if the timer list can't pause timers, the **Pause** button is not shown.
 
 ### Timer list dialog
 
