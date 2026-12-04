@@ -78,6 +78,7 @@ This platform offers you sensors to monitor a Freebox router.
 The monitored metrics are:
 - Internal temperature
 - Upload and download rates (in kB/s)
+- Downloaded and uploaded data since the connection came up (in GB)
 - Free partition space of used disks
 - Number of missed calls
 - Link speed of each LAN port, in Mbit/s
