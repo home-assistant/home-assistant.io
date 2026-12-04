@@ -47,11 +47,11 @@ When trying to authenticate or verify a two-factor verification code, you see an
 Failed to verify verification code: You must accept the updated terms of service to continue. Set --accept-terms to accept them.
 ```
 
-### Description
+#### Description
 
 Apple has updated its iCloud Terms and Conditions for your Apple Account. Until those terms are accepted, Apple blocks third-party iCloud clients—including Home Assistant's iCloud integration—from completing authentication.
 
-### Resolution
+#### Resolution
 
 To resolve this issue:
 
