@@ -31,7 +31,7 @@ The **Fressnapf Tracker** integration provides the following entities.
 - **Subscription end**
   - **Description**: Shows when the subscription of the tracker ends.
 
-**Last seen**, **Seen recently**, and **Subscription end** are diagnostic entities. You find them under **Diagnostic** on the device page of the tracker.
+**Battery**, **Charging status**, **Last seen**, **Seen recently**, and **Subscription end** are diagnostic entities. You find them under **Diagnostic** on the device page of the tracker.
   
 ## Prerequisites
 
