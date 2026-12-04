@@ -61,8 +61,6 @@ If a device has a sensor that reports its battery level, you can add replacement
 - **Trigger**: Numeric state crossed threshold
   - **Entity**: Front door battery
   - **Below**: `20` 
-  
-
 - **Action**: Add to-do list item
   - **Target**: Your AnyList shopping list
   - **Item name**: `Replacement batteries`
