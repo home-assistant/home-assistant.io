@@ -226,34 +226,4 @@ To remove the Home Assistant Installer from your Windows computer:
 
 ## Troubleshooting
 
-{% details "Cannot reach version.home-assistant.io, GitHub release information, or Sigstore" %}
-
-The Home Assistant Installer needs these services to download Home Assistant and check its signature. If it can't reach one of them, your computer's network is blocking the connection.
-
-To resolve this, try the following steps:
-
-1. Check that your computer is connected to the internet.
-2. If you use a VPN, a firewall, or a DNS filter, make sure it allows `github.com`, `githubusercontent.com`, `home-assistant.io`, and `sigstore.dev`, including their subdomains.
-   - To create a USB installer for a mini PC, also allow `alpinelinux.org`.
-3. If your network has a sign-in page, for example in a hotel, sign in first.
-4. In the installer, try again.
-
-{% enddetails %}
-
-{% details "GitHub's request limit has been reached for this network" %}
-
-GitHub limits how often a network can request release information. Wait the number of minutes that the message shows, then try again.
-
-{% enddetails %}
-
-{% details "The drive is in use" %}
-
-The installation stops with the message "The drive is in use. Close any applications using it, then try again." Before it writes to the drive, the Home Assistant Installer needs to be the only app that uses the drive. Another app still has the drive open. For example, a **Files** window that shows the SD card.
-
-To resolve this, try the following steps:
-
-1. Close every **Files** window and every terminal that shows the drive.
-2. Close other apps that work with drives. For example, **Disks** or Raspberry Pi Imager.
-3. In the installer, select **Try again**.
-
-{% enddetails %}
+For problems with the Home Assistant Installer, refer to [Troubleshooting installation problems](/installation/troubleshooting/). For example, that page helps when the installer doesn't list your drive or can't download Home Assistant.

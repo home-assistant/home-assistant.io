@@ -278,6 +278,10 @@
 # the browser keeps the anchor.
 "/installation/":
   snapshots: /common-tasks/general/backups/
+"/installation/troubleshooting/":
+  cant-access-home-assistant-in-my-browser: /installation/troubleshooting/#symptom-cant-access-home-assistant-in-your-browser
+  error-installing-home-assistant: /installation/troubleshooting/#symptom-error-installing-home-assistant
+  stuck-at-preparing-home-assistant: /installation/troubleshooting/#symptom-stuck-at-preparing-home-assistant
 "/docs/configuration/troubleshooting/":
   disable-debug-logging-and-download-logs: /docs/configuration/troubleshooting/#disabling-debug-logging-and-downloading-the-log
   download-diagnostics: /docs/configuration/troubleshooting/#downloading-diagnostics
@@ -318,7 +322,7 @@
   starting-the-home-assistant-installer-on-linux: /installation/using-installer/#starting-the-home-assistant-installer-on-linux
   updating-the-home-assistant-installer-on-linux: /installation/using-installer/#updating-the-home-assistant-installer-on-linux
   removing-the-home-assistant-installer-from-your-linux-computer: /installation/using-installer/#removing-the-home-assistant-installer-from-your-linux-computer
-  troubleshooting: /installation/using-installer/#troubleshooting
+  troubleshooting: /installation/troubleshooting/
 "/installation/raspberrypi/":
   write-the-image-to-your-sd-card: /installation/raspberrypi/#writing-home-assistant-to-your-sd-card
   install-home-assistant-operating-system: /installation/raspberrypi/#installing-home-assistant-operating-system
