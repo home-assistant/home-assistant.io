@@ -22,11 +22,18 @@ Before you start the Home Assistant Installer, prepare the [suggested hardware](
 
 ### ODROID-N2+
 
-Before you start the Home Assistant Installer, follow the steps in [Flashing an ODROID-N2](/installation/odroid/#flashing-an-odroid-n2).
+Before you start the Home Assistant Installer:
+
+1. Check the introduction and prerequisites in [Flashing an ODROID-N2](/installation/odroid/#flashing-an-odroid-n2).
+2. Follow the steps in [Enabling SPI boot mode](/installation/odroid/#enabling-spi-boot-mode).
+3. Follow the steps in [Enabling USB drive mode](/installation/odroid/#enabling-usb-drive-mode).
 
 ### ODROID-M1S
 
-Before you start the Home Assistant Installer, follow the steps in 
+Before you start the Home Assistant Installer:
+
+1. Check the introduction and prerequisites in [Flashing an ODROID-M1S ](/installation/odroid/#flashing-an-odroid-m1s).
+2. Follow the steps in [Booting into mass-storage mode](/installation/odroid/#booting-into-mass-storage-mode).
 
 ### Proxmox VE server
 
@@ -252,7 +259,15 @@ To install Home Assistant on your hardware or virtual machine, you need to run t
 
 ### Raspberry Pi
 
-### ODROID
+Follow the steps in [Writing Home Assistant to your SD card](/installation/raspberrypi/#writing-home-assistant-to-your-sd-card).
+
+### ODROID-N2+
+
+Follow the steps in [Writing Home Assistant to your boot medium](/installation/odroid/#writing-home-assistant-to-your-boot-medium).
+
+### ODROID-M1S
+
+Follow the steps in [Writing Home Assistant to your boot medium](/installation/odroid/#writing-home-assistant-to-your-boot-medium).
 
 ### Proxmox VE server
 
