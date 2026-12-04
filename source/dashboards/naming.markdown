@@ -28,6 +28,8 @@ If the entity represents the main function of its device and you [turned on the 
 
 Some parts are left out when they would not help to identify the entity:
 
+- An entity without a device is shown by its own name.
+- Area and floor names are not added to the default name. To show them, use the name configuration described below.
 - If you assign the entity to an area directly, instead of letting it use the area of its device, the device name is left out.
   For example, the `Outdoor temperature` sensor of a device called `Heating controller` is shown as `Heating controller Outdoor temperature`.
   If you assign the sensor to your outdoor area, it's shown as `Outdoor temperature`. 
