@@ -5,7 +5,7 @@ description: "Home Assistant takes its security seriously. This page contains in
 
 Home Assistant takes its security seriously. We will do everything in our power to ensure that our users are safe.
 
-This page is intended to provide information about how to report security issues with us, and how they are handled. Additionally, it provides details about reported security issues we have [handled in the past](#past-advisories).
+This page is intended to provide information about how to report security issues with us, how they are handled, and how to [subscribe to security updates](#subscribing-to-security-updates). Additionally, it provides details about reported security issues we have [handled in the past](#past-advisories).
 
 ## Reporting a vulnerability
 
@@ -57,6 +57,14 @@ We will publish GitHub Security Advisories and through those, will also request 
 ### Bounties
 
 As an open source project, Home Assistant cannot offer bounties for security vulnerabilities. However, if so desired, we of course will credit the discoverer of a vulnerability.
+
+## Subscribing to security updates
+
+You can stay informed about new Home Assistant security advisories and disclosures using any of the following options:
+
+- **GitHub security alerts**: Go to the [Home Assistant Core repository](https://github.com/home-assistant/core) on GitHub, select **Watch**, select **Custom**, and enable **Security alerts**. Notifications are delivered based on your [GitHub notification settings](https://github.com/settings/notifications).
+- **GitHub Security Advisories**: Review published advisories on the [Home Assistant Core Security Advisories](https://github.com/home-assistant/core/security/advisories) page.
+- **Home Assistant blog feed**: Subscribe to the [Home Assistant blog Atom feed](/atom.xml) in your feed reader to follow release announcements and security disclosure posts.
 
 ## Past advisories
 
