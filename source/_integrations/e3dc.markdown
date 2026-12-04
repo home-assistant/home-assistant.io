@@ -89,7 +89,7 @@ These sensors depend on the installed hardware:
 - **Grid power L1**, **Grid power L2** and **Grid power L3**, the power per phase at the grid connection point, if a power meter measures it. They are disabled by default.
 - **Emergency power**, if the power station supports emergency power. It shows whether emergency power is active, inactive or not available. On the S10 E and S10 E PRO, **Motor switch off** means the emergency power motor switch is not in its on position.
 
-These sensors appear as soon as the power station reports the hardware. The integration only checks for a wallbox when it starts, so reload it after you add one.
+These sensors appear as soon as the power station reports the hardware.
 
 These sensors depend on the firmware:
 
@@ -107,6 +107,15 @@ The power station device has these binary sensors:
 - **Charging limited by forecast**: the weather forecast holds back charging capacity for the expected sunshine. This shows whether that is happening right now, not whether the forecast setting is on.
 - **Feed-in limited**: output is throttled because the maximum feed-in was reached.
 - **Charging lockout period** and **Discharging lockout period**: a lockout time from **Smart Charge** is active. Disabled by default.
+
+### Wallboxes
+
+Each E3/DC wallbox the power station reaches gets its own device, connected through the power station. The device is named after the wallbox's slot in the power station's wallbox setup, such as **Wallbox 1**. Each wallbox has these binary sensors:
+
+- **Charging**: a vehicle is charging.
+- **Type 2 plug**: the Type 2 plug is plugged in. The Multi Connect I, Multi Connect II and efy report it only while the plug is also connected to a vehicle.
+
+Wallboxes appear as soon as the power station reports them, and their sensors become unavailable when it no longer reaches them. If the E3/DC app shows a wallbox that Home Assistant doesn't, check that the IP address in the power station's wallbox settings is the wallbox's current address.
 
 ### Power meters and inverters
 
