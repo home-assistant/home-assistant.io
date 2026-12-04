@@ -39,10 +39,13 @@ The center of the element stays on the image while you move it. The position in 
 You can't move an element in the preview if its style:
 
 - Sets both `left` and `right`, or both `top` and `bottom`
-- Uses `inset`, or a `left`, `right`, `top`, or `bottom` value that isn't a percentage, like `20px` or a `calc()` value. Other style properties, such as `font-size: 20px` or `color`, don't stop you from moving the element.
+- Uses `inset`
+- Has a `left`, `right`, `top`, or `bottom` value that isn't a percentage, like `20px` or a `calc()` value
 - Uses a `position` other than `absolute`
 
-You also can't move a [conditional element](#conditional-element) in the preview. To move these elements, change their style in YAML.
+Other style properties, such as `font-size: 20px` or `color`, don't stop you from moving the element.
+
+You also can't move a [conditional element](#conditional-element) in the preview. To move the elements inside it, change their style in YAML.
 
 ## YAML configuration
 
