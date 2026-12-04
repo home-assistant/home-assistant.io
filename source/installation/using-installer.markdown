@@ -73,11 +73,11 @@ To prepare your Proxmox VE server:
 3. Go to **Datacenter** > **Storage** and check the **Content** column.
    - One storage needs **Disk image**. On a new Proxmox server, `local-lvm` or `local-zfs` has it.
 4. Enable the import content type on a directory storage.
+   - You can skip this step. If no storage has the import content type, the installer offers to enable it for you during the installation.
    - On a new Proxmox server, the import content type is usually not enabled yet.
    - Select the storage, for example `local`, then select **Edit**.
    - Under **Content**, select **Import**. Keep the other content types selected.
    - Select **OK**.
-   - Or skip this step. If no storage has the import content type, the installer offers to enable it for you during the installation.
    - Result: Your Proxmox VE server is ready. Next, [use the Home Assistant Installer](#step-2-download-and-start-the-home-assistant-installer).
 
 {% note %}
