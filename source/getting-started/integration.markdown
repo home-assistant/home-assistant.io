@@ -33,8 +33,8 @@ Along the way, you learn the following:
    - **Days to include** lists the days that you work, Monday to Friday. For example, if you don't work on Mondays, remove Monday.
    - Set **Offset** to `1`. The sensor then shows whether tomorrow is a workday. You need this for the automation tutorial.
    - To add the holidays of your region, open **Country settings** and select your region under **Subdivision of country**.
-6. In the **Name and assign** dialog, select **Finish**.
-   - You can add Workday to an {% term area %} here, but you don't need to. Workday isn't tied to a room.
+6. In the **Name and assign** dialog, select **Skip and finish**.
+   - You can add Workday to an {% term area %} here, but you don't need to. Workday isn't tied to a room. If you select an area, the button changes to **Finish**.
    - Result: **Workday** is in the list on the **Integrations** page.
 
 ## Step 2: Find the Workday entities
@@ -42,10 +42,10 @@ Along the way, you learn the following:
 Each integration has its own page. It lists the entries of the integration, and what each entry provides.
 
 1. On the **Integrations** page, select **Workday**.
-   - Result: The integration page opens. It lists your Workday entry, named after your country. For example, **Workday Sensor US**.
+   - Result: The integration page opens. It lists your Workday entry, named after your country and region. For example, **Workday Sensor US**.
 2. On the entry, select **1 service**.
    - Result: The service page opens. It shows the following:
-     - The two {% term entities %} of Workday: a binary sensor that is on when the day is a workday, and a calendar.
+     - The two {% term entities %} of Workday: a binary sensor that shows whether tomorrow is a workday, and a calendar.
      - The automations, scripts, and scenes that use the service.
      - The activity of the service, like changes and updates.
 
@@ -69,7 +69,7 @@ You've added your first integration. You're now ready to use **Workday** in an a
 - Use the Workday sensor in the [automation tutorial](/getting-started/automation/).
 - Add Workday again for another country. For example, to know when your colleagues in another country have a holiday. On the Workday integration page, select **Add service** and follow the same steps as in [Step 1](#step-1-add-the-workday-integration).
 - Add the devices that Home Assistant discovered. For example, smart TVs, printers, or speakers. On the **Integrations** page, under **Discovered**, select **Add** on the device, then follow the steps on screen.
-- Find other integrations in the **Add device or integration** dialog. To open it, go to {% my integrations title="**Settings** > **Devices & services**" %} and select **Add integration**. Or, on a dashboard, select **Add to Home Assistant** {% icon "mdi:plus" %} > **Add device or integration**. In the dialog, you can do the following:
+- Find other integrations in the **Add device or integration** dialog. You can also open it from a dashboard: select **Add to Home Assistant** {% icon "mdi:plus" %} > **Add device or integration**. In the dialog, you can do the following:
   - Under **Add a device**, select **Discovered** to see the devices that Home Assistant found. If you use Zigbee, Z-Wave, or Matter, you also find buttons to add a device of that type.
   - Under **Browse**, you find all integrations by category. To find them by brand instead, select **Browse by: Category** and select **Brand**.
   - To only show integrations that work without a cloud service, select **Connection: All** and select **Local**.
