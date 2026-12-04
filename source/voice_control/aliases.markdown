@@ -75,3 +75,27 @@ If an entity name includes the area, such as `Living room lamp`, add a simplifie
 This allows you to say "turn on the lamp in the living room", or simply "turn on the lamp" when asking a satellite in the living room.
 
 Don’t worry if you also have a Bedroom lamp. You can alias that one Lamp as well, as it would get matched only when in conjunction with the area name (Living room or Bedroom).
+
+### When a name also describes a kind of device
+
+Some names also describe a kind of device. For example, you might call a light in the kitchen `Light`, or a fan `Fan`. Then "turn on the light" can mean the entity called `Light`, or the lights in an area.
+
+Assist uses the area that your sentence points to:
+
+- If you say an area or a floor, Assist uses that area or floor.
+- If you don't, Assist uses the area of the voice satellite that you talk to.
+- If there is no area to use, for example, because the voice satellite has no area, Assist uses the entity with the matching name.
+
+If the entity with the matching name is in that area, Assist controls the entity. If it isn't, Assist controls the matching entities in that area instead. Only if that area has no matching entities does Assist use the entity with the matching name, wherever it is.
+
+For example, you have a light called `Light` in the kitchen, and other lights in the bedroom. You talk to a voice satellite in the bedroom:
+
+- "Turn on the light" turns on the lights in the bedroom, not the light called `Light` in the kitchen.
+- "Turn on the kitchen light" turns on the light called `Light` in the kitchen.
+- If the bedroom has no lights, "turn on the light" turns on the light called `Light` in the kitchen.
+
+An entity that has no area works the same way as an entity in another area. If the entity has no area of its own, Assist uses the area of its device.
+
+To control an entity from anywhere, give it a name or an alias that doesn't describe a kind of device, such as `Desk lamp`. Assist always uses an entity with such a name.
+
+This only applies to the built-in sentences. Your own [custom sentences](/voice_control/custom_sentences/) work as before.

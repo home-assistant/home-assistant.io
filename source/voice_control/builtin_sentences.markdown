@@ -295,6 +295,25 @@ Assist found the {% term entity %}, but the entity isn't exposed to Assist. Assi
 
 {% enddetails %}
 
+{% details "Assist controls other entities than the one with the name you said" %}
+
+<h3 class="no_toc">Symptom</h3>
+
+You said the name of an entity, such as "turn on the light", but Assist controlled the matching entities in the area of the voice satellite instead.
+
+#### Description
+
+The name of the entity also describes a kind of device, such as `Light` or `Fan`. If the entity isn't in the area that your sentence points to, Assist controls the matching entities in that area instead. If you don't say an area, this is the area of the voice satellite. For details, refer to [When a name also describes a kind of device](/voice_control/aliases/#when-a-name-also-describes-a-kind-of-device).
+
+#### Resolution
+
+1. Say the area of the entity in your sentence. For example, "turn on the kitchen light".
+2. If you want to control the entity from anywhere, give it a name or an alias that doesn't describe a kind of device, such as `Desk lamp`. For the steps, refer to [Adding an alias of an entity](/voice_control/aliases/#adding-an-alias-of-an-entity).
+3. Say the sentence again.
+   - Result: Assist controls the entity.
+
+{% enddetails %}
+
 ## More sentences
 
 You can extend the [built-in sentences](https://github.com/home-assistant/intents/tree/main/sentences) or [add your own](/voice_control/custom_sentences) to trigger any action in Home Assistant.
