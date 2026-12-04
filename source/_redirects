@@ -889,6 +889,9 @@ layout: null
 /actions/izone.airflow_max /integrations/izone/#zone-dampers 301
 /actions/izone.airflow_min /integrations/izone/#zone-dampers 301
 
+# Deprecated LIFX Sky action, replaced by one action for each sky type
+/actions/lifx.effect_sky /integrations/lifx/#light-effects 301
+
 # Template function category pages merged into index
 /template-functions/category/area/ /template-functions/#area
 /template-functions/category/collection/ /template-functions/#collection
