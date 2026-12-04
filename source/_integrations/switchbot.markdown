@@ -346,9 +346,11 @@ template:
               entity_id: cover.example_blinds
             data:
               tilt_position: 0
+        # 0% and 100% tilt are both closed, 50% tilt is fully open
         position: >
-          {{ state_attr('cover.example_blinds', 'current_tilt_position')
-             | int(0) * 2 }}
+          {% set tilt = state_attr('cover.example_blinds',
+                                   'current_tilt_position') | int(0) %}
+          {{ 100 - (tilt - 50) | abs * 2 }}
         set_cover_position:
           - action: cover.set_cover_tilt_position
             target:
@@ -357,7 +359,7 @@ template:
               tilt_position: "{{ position / 2 }}"
 ```
 
-The `position` variable in `set_cover_position` only exists while Home Assistant sets the position of the template cover. If you test this template in the template editor, it shows an error that `position` is undefined. This is expected.
+The `position` template shows both closed tilt positions as closed, so the template cover stays between 0% and 100%. The `position` variable in `set_cover_position` only exists while Home Assistant sets the position of the template cover. If you test this template in the template editor, it shows an error that `position` is undefined. This is expected.
 
 #### Roller Shade
 The Roller Shade is exposed as a cover entity with control of the position only:

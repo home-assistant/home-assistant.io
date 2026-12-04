@@ -122,6 +122,7 @@ template:
   - sensor:
       - name: "Ampere"
         unique_id: power_meter
+        default_entity_id: sensor.power_meter
         state: >
           {{ states('image_processing.sevensegment_ocr_seven_segments') }}
         unit_of_measurement: "A"
