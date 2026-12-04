@@ -101,11 +101,14 @@ On Debian based host systems, the `sudo apt-get -y install bluez` command will i
 
 ## Configuration options
 
+The **Adapters** page lists your local Bluetooth adapters and your [Bluetooth proxies](/connectivity/bluetooth/#bluetooth-proxies). You can open the options of both from there.
+
 1. In Home Assistant, go to {% my config_bluetooth title="**Settings** > **Connectivity** > **Bluetooth**" %}.
 2. Select **Adapters**.
-3. On the adapter of interest, select the {% icon "mdi:cog-outline" %} cogwheel icon, then select your options.
-   - Not all adapters have configuration options. If you don't see a cogwheel icon, your adapter does not support configuration options.
-   - Under **Scanning mode**, pick **Auto**, **Active**, or **Passive**. For what each mode does, refer to [Scanning modes](/connectivity/bluetooth/#scanning-modes).
+3. Next to the adapter or proxy, select the {% icon "mdi:cog-outline" %} cogwheel icon, then select your options.
+   - For a local adapter, this opens the Bluetooth options. Under **Scanning mode**, pick **Auto**, **Active**, or **Passive**. For what each mode does, refer to [Scanning modes](/connectivity/bluetooth/#scanning-modes).
+   - For a Bluetooth proxy, this opens the options of the integration that provides the proxy, such as [ESPHome](/integrations/esphome/#bluetooth-proxy-scanning-mode) or [Shelly](/integrations/shelly/). When you hover over the icon, it shows the name of that integration, for example, **Configure ESPHome options**. These are the same options that you get when you select **Configure** on the integration entry of the device. For example, for an ESPHome proxy, you can change the **Bluetooth scanning mode** here.
+   - If there is no cogwheel icon next to a proxy, the integration that provides it has no options.
 
 ## Troubleshooting
 
