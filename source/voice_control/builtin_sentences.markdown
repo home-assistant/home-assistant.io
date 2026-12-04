@@ -153,7 +153,7 @@ To send a vacuum to clean an area, the vacuum must support cleaning areas, and i
 - *broadcast that dinner is ready*
   - Plays the message on all other voice satellites that can play announcements. For example, [Home Assistant Voice Preview Edition](/voice-pe/) can. Analog phones that you connect through [Voice over IP](/integrations/voip/) don't get the message.
 
-The built-in conversation agent always plays the message on all of these voice satellites. To play it in one area or on one floor only, use an AI conversation agent that has the **Device control** AI tools. Then you can say, for example:
+The built-in conversation agent always plays the message on all of these voice satellites. To play it in one area or on one floor only, use an AI {% term "conversation agent" %} that uses the [**Device control**](/integrations/llm/#sets-of-ai-tools) set of AI tools. Then you can say, for example:
 
 - *tell the kitchen that dinner is ready*
   - Plays the message on the voice satellites in the area called Kitchen.
