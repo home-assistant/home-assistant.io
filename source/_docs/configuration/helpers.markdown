@@ -99,10 +99,10 @@ If none of these sounds like your situation, you probably don't need a helper ye
 5. Select **Create** or **Submit**, depending on the type of helper.
    - For simple helpers, Home Assistant now shows the new helper. For the other helpers, continue with the next step.
 6. For other helpers, a last step confirms that the helper was created.
-   - If the helper isn't part of a device, you can select an **Area** for it here.
-   - If the helper is part of a device, you can select the area of the device instead. The helper then uses the area of that device.
-   - Select **Finish**. If the helper is part of a device and you didn't select an area, this button is called **Skip and finish**.
-   - Result: Home Assistant shows the new helper. If the helper created one device, its device page opens. Otherwise, the dialog of the new helper opens, so you can check it right away.
+   - If the helper isn't linked to a device, you can select an **Area** for it.
+   - If the helper is linked to a device, it uses the area of that device.
+7. Select **Finish**.
+   - Result: If the helper is linked to a device, the device page opens. If the helper has one entity, its dialog opens, so you can check it right away.
 
 Some places let you create a helper right where you need it. For example, if a field asks for a toggle, a number, or a dropdown, the list of entities offers to create a new helper of that type. When you create a helper this way, it is selected in the field, and Home Assistant doesn't open its page or dialog.
 
