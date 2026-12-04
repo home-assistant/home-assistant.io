@@ -33,8 +33,9 @@ This tutorial assumes that you have [installed Home Assistant](/installation/) a
 
 ## Finding a device or integration
 
-The **Add integration** dialog lets you search for an integration by name or explore the available options.
-You can also open it from a dashboard's three dots {% icon "mdi:dots-vertical" %} menu by selecting **Add device or integration**.
+When you select **Add integration**, the **Add device or integration** dialog opens.
+Use the search field to find brands, categories, integrations, and helpers, or explore the available options.
+You can also open the dialog from a dashboard's three dots {% icon "mdi:dots-vertical" %} menu by selecting **Add device or integration**.
 
 - Select **Discovered**, when shown, to set up devices Home Assistant has found on your network.
 - Use the Zigbee, Z-Wave, or Matter shortcuts to start adding a device using that protocol. The setup flow guides you through any required integration setup.
