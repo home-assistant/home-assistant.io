@@ -12,10 +12,7 @@ related:
 
 The panel view must have exactly one card. This card is rendered full-width.
 
-<p class='img'>
-<img src='/images/dashboards/panel_view.png' alt='Screenshot of the panel view'>
-Screenshot of the panel view.
-</p>
+{% include dashboard/demo.html demo="view_panel" caption="A panel view with a horizontal stack card." %}
 
 This view doesn't have support for badges.
 

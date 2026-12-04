@@ -17,7 +17,9 @@
   "platforms": [
     "button",
     "climate",
+    "cover",
     "diagnostics",
+    "light",
     "number",
     "sensor"
   ],

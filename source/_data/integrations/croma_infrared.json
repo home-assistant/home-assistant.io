@@ -7,7 +7,7 @@
   ],
   "config_flow": true,
   "iot_class": "assumed_state",
-  "quality_scale": "bronze",
+  "quality_scale": "platinum",
   "categories": [
     "media_entertainment.tv_streaming"
   ],
@@ -15,6 +15,7 @@
     "infrared"
   ],
   "platforms": [
+    "button",
     "diagnostics",
     "media_player"
   ]
