@@ -121,7 +121,7 @@ The **Metabolic age** sensor shows the metabolic age that Withings estimates for
 
 ### Additional sleep sensors
 
-The following sleep sensors show the data of your last night. They are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity). Like the other sleep sensors, they are only created if the {% term integration %} can find sleep data for you within the last day.
+The following sleep sensors show data from your last night's sleep. They are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity). Like the other sleep sensors, they are only created if the {% term integration %} can find sleep data for you within the last day.
 
 - **Total sleep time**: How long you slept, in hours.
 - **Time in bed**: How long you were in bed, in hours.
