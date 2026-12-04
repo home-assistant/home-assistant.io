@@ -93,6 +93,8 @@ The integration that provides the cover tells Home Assistant where the slats are
 - [Toggle cover tilt](/actions/cover.toggle_cover_tilt/) opens the slats when they are at a closed position. Otherwise, it closes them.
 - [Open cover tilt](/actions/cover.open_cover_tilt/) moves the slats to the position where they are open.
 - The more-info dialog draws the slats at their angle. If the integration doesn't tell Home Assistant the angles, the dialog estimates them from the open position. When the slats are open, you can't select the open tilt button. When they are closed, you can't select the close tilt button.
+  - If a cover can open and close its slats, but can't set a tilt position, the dialog shows a handle on the drawing. To open or close the slats, drag the handle past halfway and release it. Or select the other half of the drawing.
+  - While the cover moves the slats, the dialog shows **Requested open** or **Requested closed**.
 - The [cover tilt position](/dashboards/features/#cover-tilt-position) card feature shows where the slats are open.
 
 If the integration tells Home Assistant neither the positions nor the angles, the slats are open at 100 and closed at 0.
