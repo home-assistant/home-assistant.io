@@ -99,7 +99,6 @@ On macOS, the Home Assistant Installer comes as a disk image (`.dmg`). The same 
 Prerequisites:
 
 - A Mac with macOS 14.5 or newer.
-  - To install Home Assistant in a virtual machine with the UTM app, you need a Mac with Apple silicon.
 - The password of an administrator account on the Mac. The installer asks for it when it writes to a drive.
 - An internet connection. The installer looks up the latest version of the {% term "Home Assistant Operating System" %} on `version.home-assistant.io`, downloads it from GitHub, and checks its signature with Sigstore.
 
@@ -130,7 +129,6 @@ To start the Home Assistant Installer on macOS:
    - The first time the installer writes to an SD card or USB drive, macOS asks whether it may access removable volumes. Select **Allow**.
    - When the installer writes to a drive, enter the password of an administrator when your Mac asks for it.
    - After the installer has written the drive, macOS may say that it can't read the disk. Select **Eject**, not **Initialize**.
-   - If you install Home Assistant in a virtual machine with UTM, macOS asks whether the installer may control UTM. Select **Allow**. If you selected **Don't Allow**, go to **System Settings** > **Privacy & Security** > **Automation**, and under **Home Assistant Installer**, turn on **UTM**.
 
 #### Updating the Home Assistant Installer on macOS
 
