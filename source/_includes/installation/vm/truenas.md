@@ -13,14 +13,14 @@
        - **Name**: VM name. This name is also used to generate the disk image name created below.
        - **System Clock**: Select **UTC** (recommended to minimize potential time sync issues).
        - **Boot Method**: Select **UEFI**.
-       - **Enable Secure Boot**: Leave unchecked.
-       - **Enable Trusted Platform Module (TPM)**: Leave unchecked.
-       - **Start on Boot**: Leave checked.
+       - **Enable Secure Boot**: Keep unchecked.
+       - **Enable Trusted Platform Module (TPM)**: Keep unchecked.
+       - **Start on Boot**: Keep checked.
        - **Enable Display (VNC)**: Uncheck.
     2. Under **CPU and Memory**, enter the following values:
-       - **Virtual CPUs**: Leave set to **1**.
+       - **Virtual CPUs**: Keep set to **1**.
        - **Cores**: Set to at least **2**.
-       - **Threads**: Leave set to **1**.
+       - **Threads**: Keep set to **1**.
        - **CPU Mode**: Select **Host Passthrough**.
        - **Memory Size**: Set to at least **2 GB**.
     3. Under **Disks**, enter the following values:
@@ -33,6 +33,6 @@
     4. Under **Network Interface**, enter the following values:
        - **Adapter Type**: Select **VirtIO**.
        - **Attach NIC**: Select a network interface (a bridge such as **br0** is recommended to avoid mDNS or multicast discovery issues and so the VM can communicate with TrueNAS).
-    5. Under **Installation Media**, leave the default settings and select **Next**.
-    6. Under **GPU**, leave the default settings and select **Next**.
+    5. Under **Installation Media**, keep the default settings and select **Next**.
+    6. Under **GPU**, keep the default settings and select **Next**.
     7. Under **Confirm Options**, review the settings and select **Save**.
