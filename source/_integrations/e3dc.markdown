@@ -123,7 +123,7 @@ The power station's own inverter gets its own device, **Inverter 1**, as a part 
 
 Power meters and additional inverters appear as soon as the power station reports them, including ones you add later. The integration looks for inverter slots when it starts. If a slot doesn't answer then, reload the integration once its inverter is connected.
 
-If the power station no longer reports a power meter or an additional inverter, its sensors become unavailable. To remove its device, go to the device page, select the three-dot menu {% icon "mdi:dots-vertical" %} and choose **Delete**. If the power station reports the part again later, its device comes back.
+If the power station no longer reports a power meter or an additional inverter, its sensors become unavailable. An additional inverter also stops reporting while it sleeps, for example at night. Its sensors come back when it wakes up. If you removed a part for good, you can delete its device. Go to the device page, select the three-dot menu {% icon "mdi:dots-vertical" %} and choose **Delete**. If the power station reports the part again later, its device comes back.
 
 ## Data updates
 
