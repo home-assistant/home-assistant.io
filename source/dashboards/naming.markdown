@@ -1,7 +1,9 @@
 ---
-title: "Card naming"
-description: "Customize how entity names are displayed on dashboard cards."
+title: "Entity and card naming"
+description: "Learn how default entity names are built and how to customize how names are displayed on dashboard cards and badges."
 related:
+  - docs: /docs/configuration/customizing-entities/
+    title: Customizing entities
   - docs: /dashboards/tile/
     title: Tile card
   - docs: /dashboards/button/
@@ -10,7 +12,7 @@ related:
     title: Entities card
 ---
 
-All dashboard cards and badges that use an entity support flexible name configuration. This allows you to display custom text, show contextual information like area or device names, or show only the entity name.
+Home Assistant builds each entity's default display name from its entity, device, and parent device names, and all dashboard cards and badges that use an entity support flexible name configuration. This allows you to display custom text, show contextual information such as area or device names, or show only the entity name.
 
 The name configuration helps you avoid redundant information (like repeating device names on every card) and create more contextual, easier-to-understand dashboards.
 

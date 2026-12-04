@@ -8,6 +8,8 @@ related:
     title: Dashboard views
   - docs: /dashboards/actions/
     title: Badge actions
+  - docs: /dashboards/naming/
+    title: Entity and card naming
   - docs: /dashboards/cards/#showing-or-hiding-a-card-or-badge-conditionally
     title: Showing or hiding a badge conditionally
   - docs: /dashboards/heading/#heading-badges
