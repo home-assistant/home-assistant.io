@@ -13,7 +13,13 @@ related:
 
 The **AnyList** {% term integration %} connects your [AnyList](https://www.anylist.com/) shopping lists to Home Assistant. Each AnyList shopping list is represented by a Home Assistant to-do list entity.
 
-You can add, rename, complete, uncomplete, edit the description of, and remove shopping-list items from Home Assistant. Lists created, renamed, or removed in AnyList are reflected in Home Assistant without reconfiguring the integration.
+You can add, rename, complete, reopen, edit, and remove shopping-list items from Home Assistant. Lists created, renamed, or removed in AnyList are reflected in Home Assistant without reconfiguring the integration.
+
+## How you can use this integration
+
+- Keep your shopping lists on a Home Assistant dashboard while managing the same lists in the AnyList app.
+- Automatically add supplies to a shopping list when a device reports that they need replacing.
+- Get a reminder when your shopping list has enough incomplete items to plan a shopping trip.
 
 ## Prerequisites
 
@@ -30,7 +36,9 @@ Password:
   description: "The password used to sign in to your AnyList account."
 {% endconfiguration_basic %}
 
-## To-do lists
+## Supported functionality
+
+### To-do lists
 
 The integration creates one to-do list entity for each AnyList shopping list. The entity state is the number of incomplete items in that list.
 
@@ -40,11 +48,76 @@ The following item properties are synchronized:
 - Completed or incomplete status
 - Description
 
-Changes made in Home Assistant are sent to AnyList immediately. Changes made in AnyList are delivered to Home Assistant through AnyList's realtime connection.
+## AnyList automation examples
+
+These examples use an AnyList shopping list with the entity ID `todo.groceries`. Replace it with your own list's entity ID. You can create the automations under {% my automations title="**Settings** > **Automations & scenes**" %}.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Add batteries to your shopping list
+
+If a device has a sensor that reports its battery level, you can add replacement batteries to AnyList when the battery drops below 20%. Replace `sensor.front_door_battery` with your battery sensor and change the item name to the type of battery you need.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Front door battery
+  - **Below**: `20` 
+- **Action**: Add to-do list item
+  - **Target**: Your AnyList shopping list
+  - **Item name**: `Replacement batteries`
+
+{% details "YAML example for adding replacement batteries" %}
+
+{% example %}
+automation: |
+  alias: "Add replacement batteries to AnyList"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.front_door_battery
+      below: 20
+  actions:
+    - action: todo.add_item
+      target:
+        entity_id: todo.groceries
+      data:
+        item: "Replacement batteries"
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Remind yourself to go shopping
+
+The state of each AnyList to-do list shows the number of incomplete items. This automation creates a notification in Home Assistant when the number of incomplete items increases from fewer than 10 to 10 or more.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Groceries list
+  - **Above**: `9`
+- **Action**: Persistent Notification: Create persistent notification
+  - **Message**: `There are at least 10 items on the grocery list.`
+  - **Title**: `Time to go shopping`
+
+{% details "YAML example for a shopping reminder" %}
+
+{% example %}
+automation: |
+  alias: "Remind me to go shopping"
+  triggers:
+    - trigger: numeric_state
+      entity_id: todo.groceries
+      above: 9
+  actions:
+    - action: persistent_notification.create
+      data:
+        title: "Time to go shopping"
+        message: "There are at least 10 items on the grocery list."
+{% endexample %}
+
+{% enddetails %}
+
+## Data updates
+
+Changes made in Home Assistant are sent to AnyList immediately. Changes made in AnyList are delivered to Home Assistant through AnyList's realtime connection, without periodic polling.
 
 ## Known limitations
-
-### Supported features
 
 The integration exposes AnyList shopping lists only. Recipes and meal planning are not included.
 
@@ -55,6 +128,44 @@ AnyList does not provide a public API. Changes to the AnyList service may tempor
 ### Internet connection
 
 An internet connection is required because all data is synchronized through AnyList's cloud service.
+
+## Troubleshooting
+
+{% details "Can't connect to AnyList" %}
+
+### Symptom: "Failed to connect" or unavailable shopping lists
+
+Home Assistant shows "Failed to connect" during setup, or your AnyList entities become unavailable.
+
+#### Description
+
+Home Assistant cannot reach the AnyList cloud service, which may be caused by a network problem or a temporary service outage.
+
+#### Resolution
+
+1. Check that Home Assistant has an internet connection.
+2. Check whether your shopping lists are accessible in the AnyList app or website. If AnyList is temporarily unavailable, try again when the service is working.
+3. If the problem continues after connectivity is restored, check {% my logs title="**Settings** > **System** > **Logs**" %} for errors related to AnyList.
+
+{% enddetails %}
+
+{% details "A shopping list is missing" %}
+
+### Symptom: An AnyList shopping list is missing
+
+A list visible in AnyList does not appear as a to-do list in Home Assistant.
+
+#### Description
+
+Home Assistant only shows shopping lists from the AnyList account used during setup. A list that has not synchronized yet will not appear.
+
+#### Resolution
+
+1. Check that the missing list is a shopping list. Recipes and meal plans are not supported.
+2. Confirm that Home Assistant is connected to the AnyList account that contains the list.
+3. If the list still does not appear, reload the AnyList integration under {% my integrations title="**Settings** > **Devices & services**" %} to request a fresh synchronization.
+
+{% enddetails %}
 
 ## Removing the integration
 
