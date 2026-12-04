@@ -92,6 +92,69 @@ To remove the Home Assistant Installer from your Linux computer:
 
 ### macOS
 
+On macOS, the Home Assistant Installer comes as a disk image (`.dmg`). The same disk image works on Macs with Apple silicon and on Macs with an Intel processor.
+
+#### Adding the Home Assistant Installer to your Mac
+
+Prerequisites:
+
+- A Mac with macOS 14.5 or newer.
+- The password of an administrator account on the Mac. The installer asks for it when it writes to a drive.
+- An internet connection. The installer looks up the latest version of the {% term "Home Assistant Operating System" %} on `version.home-assistant.io`, downloads it from GitHub, and checks its signature with Sigstore.
+
+To add the Home Assistant Installer to your Mac:
+
+1. Go to the [releases of the Home Assistant Installer](https://github.com/home-assistant/installer/releases).
+2. Under **Assets** of the newest release, download the file that ends in `_universal.dmg`.
+3. Double-click the downloaded `.dmg` file.
+   - Result: A window opens showing the `Home Assistant Installer.app` file and a shortcut to the **Applications** folder.
+4. In that window, drag the `Home Assistant Installer.app` file onto the **Applications** folder shortcut.
+   - Result: macOS copies the installer to your **Applications** folder.
+   - Don't start the installer from this window. The installer can only update itself when it's in the **Applications** folder.
+5. In the **Finder** sidebar, select the eject button next to **Home Assistant Installer**.
+   - Result: The disk image is closed. You can delete the `.dmg` file.
+
+#### Starting the Home Assistant Installer on macOS
+
+Start the Home Assistant Installer when the system that will run Home Assistant is ready. For what to prepare, refer to [Step 1: Prepare the machine that will run Home Assistant](#step-1-prepare-the-machine-that-will-run-home-assistant).
+
+To start the Home Assistant Installer on macOS:
+
+1. In the **Finder**, open the **Applications** folder and double-click the `Home Assistant Installer.app` file.
+   - The first time you start the installer, macOS asks whether it may find devices on your local network. Select **Allow**. The installer needs this to find your new Home Assistant and to show the Home Assistant systems you already have.
+   - If you selected **Don't Allow**, go to **System Settings** > **Privacy & Security** > **Local Network** and turn on **Home Assistant Installer**.
+   - Result: The installer opens on its welcome screen.
+2. Select **Let's go** and follow the steps in the installer.
+   - Below **Let's go**, the installer lists the Home Assistant systems it finds on your network. You don't need to select one of them. Selecting one only opens it in your browser.
+   - When the installer writes to a drive, your Mac asks for the password of an administrator. Enter it.
+   - The first time the installer writes to an SD card or USB drive, macOS also asks whether it may access removable volumes. Select **Allow**. If you selected **Don't Allow**, refer to [macOS blocked access to the drive](/installation/troubleshooting/#symptom-macos-blocked-access-to-the-drive).
+   - After the installer has written the drive, macOS might show a message that it can't read the disk. Select **Eject**, not **Initialize**.
+
+#### Updating the Home Assistant Installer on macOS
+
+When a new version of the Home Assistant Installer is available, the installer shows a message at the top of its welcome screen: "A new version of the installer is available".
+
+To update the Home Assistant Installer on macOS:
+
+1. [Start the Home Assistant Installer](#starting-the-home-assistant-installer-on-macos).
+2. In the message at the top of the welcome screen, select **Update and restart**.
+   - To see what changed first, select **What's new**.
+   - If the message says to move the installer to your **Applications** folder first, quit the installer. Then drag it to the **Applications** folder and start it from there.
+   - Enter the password of an administrator if your Mac asks for it.
+   - Result: The installer downloads the new version, checks its signature, replaces the app, and restarts.
+   - Troubleshooting: If the update can't be installed, download the new version as described in [Adding the Home Assistant Installer to your Mac](#adding-the-home-assistant-installer-to-your-mac).
+
+#### Removing the Home Assistant Installer from your Mac
+
+After you've set up Home Assistant, you can remove the Home Assistant Installer. Your Home Assistant keeps working.
+
+To remove the Home Assistant Installer from your Mac:
+
+1. In the **Finder**, open the **Applications** folder.
+2. Drag the `Home Assistant Installer.app` file to the **Trash**.
+   - Don't remove `Home Assistant.app`. That's the {% term "Home Assistant Companion app" %}, which you use to control your home.
+   - Result: The installer is removed. The Home Assistant images that it downloaded are already gone, because the installer deletes them when it closes.
+
 ### Windows
 
 On Windows, the Home Assistant Installer comes as a setup file (`.exe`).
