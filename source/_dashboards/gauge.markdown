@@ -88,7 +88,7 @@ needle:
   default: false
 severity:
   required: false
-  description: Allows setting of colors for different numbers.
+  description: Colors the gauge green, yellow, or red, depending on the value. Ignored when segments are provided. With `needle` set to `true`, the colors are shown as bands along the gauge. Otherwise, the whole gauge takes the color of the range that the value is in.
   type: map
   keys:
     green:
@@ -124,6 +124,7 @@ color:
   required: false
   description: "Color of the gauge. Ignored when severity or segments is provided. Can be a theme color, such as `red`, which follows your theme, or any CSS color, such as `#0000FF` or `rgb(255, 120, 0)`."
   type: string
+  default: Info color of your theme
 tap_action:
   required: false
   description: Action taken on card tap. See [action documentation](/dashboards/actions/#tap-action).
