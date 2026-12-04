@@ -1248,13 +1248,12 @@ Cover entities restore their last known position and tilt angle after Home Assis
 
 A restored position is reported as an assumed state until the cover receives a position from the KNX bus or is moved.
 
-On some covers, like many venetian blinds, the slats are open in the middle and closed at both ends.
-For these covers, set **Open tilt position** in the **Tilt** section of the cover, for example to 50%.
-**Open tilt position** is the tilt position in Home Assistant, where 100% is the default open position.
-Unless **Invert angle** is enabled, a tilt position of 100% in Home Assistant is a tilt angle of 0% in KNX, and 0% in Home Assistant is 100% in KNX.
-Home Assistant then treats the slats as closed at both 0% and 100%, and opens, closes, and toggles the tilt at the right positions.
-When you close the tilt, the slats move to the end that doesn't take them through the open position.
-These settings are used by covers that have a tilt angle group address for sending.
+On some covers, like many venetian blinds, the slats are open somewhere between the two ends.
+For these covers, set **Open tilt position** in the **Tilt** section to the tilt position at which the slats are horizontal, for example 50%.
+Opening the tilt then moves the slats to this position, and Home Assistant treats them as closed at both 0% and 100%.
+Closing the tilt moves the slats to the end that doesn't take them through the open position.
+The value is a tilt position in Home Assistant: unless **Invert angle** is enabled, 100% in Home Assistant is 0% in KNX.
+This setting applies to covers with a tilt angle group address.
 See [tilt positions](/integrations/cover/#tilt-positions) for details.
 
 Cover entities can be created from the frontend in the KNX panel or via YAML.
