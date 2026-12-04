@@ -6,14 +6,14 @@ ha_domain: imou
 
 The **Imou** {% term integration %} connects to the [Imou Open Platform](https://open.imoulife.com) using your App ID and App secret. Devices linked to your platform account are discovered automatically.
 
-Channel devices expose **Live view SD** and **Live view HD** camera entities. Depending on what the cloud API reports for each device, the integration also creates alarm control panel, button, switch, siren, select, binary sensor, and sensor entities. See [Supported functionality](#supported-functionality) for the full list.
+Channel devices expose **Live view SD** and **Live view HD** camera entities. Depending on what the cloud API reports for each device, the integration also creates alarm control panel, button, switch, siren, select, number, binary sensor, and sensor entities. See [Supported functionality](#supported-functionality) for the full list.
 
 ## Use cases
 
 - Watch a live stream or a still image from a camera that is online.
 - See whether a camera, gateway, or plug is online, sleeping, or upgrading.
 - Arm or disarm a supported gateway.
-- Turn a supported plug on or off, and read its power use.
+- Turn a supported plug on or off, set a countdown timer, and read its power use.
 - Get a notification when a supported door or window contact opens.
 
 ## Supported devices
@@ -157,6 +157,14 @@ When the cloud API reports that a contact state is supported for a device, the i
 
 - **Door**: Open or closed state of a door or window contact on supported devices.
 
+
+### Numbers
+
+When the cloud API reports that a plug supports a countdown timer, the integration exposes a **Countdown timer** number entity under **Configuration**.
+
+- Set the value in minutes (0–1440). `0` clears the timer.
+- Remaining time counts down on this Home Assistant between cloud status polls.
+
 ### Sensors
 
 When the cloud API reports that a measurement is supported for a device, the integration exposes sensor entities. Only supported sensor types are created for each device.
@@ -179,7 +187,7 @@ The integration {% term polling polls %} the Imou cloud every 2 minutes. Each po
 
 - A device you add in the Imou app or Open Platform is added on the next poll, including its entities.
 - A device you remove from the account is removed from Home Assistant, including its entities.
-- A command, such as a switch, button, select, siren, or alarm control panel action, is sent immediately. Measurements such as battery, power, and online status update on the next poll.
+- A command, such as a switch, button, select, number, siren, or alarm control panel action, is sent immediately. Measurements such as battery, power, and online status update on the next poll.
 
 ## Examples
 
