@@ -8,6 +8,8 @@ related:
     title: Card features
   - docs: /dashboards/header-footer/
     title: Card header and footer widgets
+  - docs: /dashboards/naming/
+    title: Entity and card naming
   - docs: /dashboards/views/
     title: Views
   - docs: /dashboards/
@@ -59,6 +61,7 @@ A card can be added to a dashboard directly from the view where you want to have
 7. If you want this card to be visible only to specific users or under a certain condition, you can [define those conditions](#showing-or-hiding-a-card-or-badge-conditionally).
 8. If you are adding this card to a [sections view](/dashboards/sections/), on the **Layout** tab, you can [resize the card](#resizing-a-card).
 9. Customize your card:
+   - [customize the displayed name](/dashboards/naming/).
    - [define card actions](/dashboards/actions/).
    - [define header and footer](/dashboards/header-footer/)
    - [customize features](/dashboards/features/#customizing-features).

@@ -8,6 +8,8 @@ related:
     title: Dashboard views
   - docs: /dashboards/actions/
     title: Badge actions
+  - docs: /dashboards/naming/
+    title: Entity and card naming
   - docs: /dashboards/cards/#showing-or-hiding-a-card-or-badge-conditionally
     title: Showing or hiding a badge conditionally
   - docs: /dashboards/heading/#heading-badges
@@ -76,7 +78,7 @@ entity:
   type: string
 name:
   required: false
-  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [naming documentation](/dashboards/naming/).
+  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [Entity and card naming](/dashboards/naming/).
   type: [string, map, list]
 icon:
   required: false
@@ -159,7 +161,7 @@ entity:
   type: string
 name:
   required: false
-  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [naming documentation](/dashboards/naming/).
+  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [Entity and card naming](/dashboards/naming/).
   type: [string, map, list]
 icon:
   required: false
@@ -326,7 +328,7 @@ entity:
   type: string
 name:
   required: false
-  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [naming documentation](/dashboards/naming/).
+  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [Entity and card naming](/dashboards/naming/).
   type: [string, map, list]
 icon:
   required: false

@@ -8,6 +8,8 @@ related:
     title: Creating a new dashboard
   - docs: /dashboards/cards/
     title: About cards
+  - docs: /dashboards/naming/
+    title: Entity and card naming
   - url: https://demo.home-assistant.io
     title: Interactive dashboard demo
   - url: https://home-assistant-cards.bessarabov.com/
@@ -24,7 +26,7 @@ You can customize your dashboard using various options:
 
 - Different card types to visualize your data and control your smart home devices.
 - [Themes](/integrations/frontend/#defining-themes) (even at a per card basis).
-- Override names and icons of entities.
+- Override [names](/dashboards/naming/) and icons of entities.
 - Use custom cards from our amazing community.
 
 <p class='img'>

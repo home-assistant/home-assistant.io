@@ -2,6 +2,8 @@
 title: "Customizing entities"
 description: "Rename or hide entities, choose how new entity IDs are created, and change entity icons or other properties."
 related:
+  - docs: /dashboards/naming/
+    title: Entity and card naming
   - docs: /integrations/homeassistant/
   - docs: /docs/configuration/
     title: configuration.yaml file
