@@ -19,6 +19,14 @@ The Hue concept is based on Rooms and Zones. Although the underlying Hue lights 
 
 Home Assistant creates lights for each Hue zone and room automatically but disables them by default. To enable them, go to {% my integrations title="**Settings** > **Devices & services**" %}, select the **Philips Hue** integration, and enable the grouped light entities you want to use.
 
+## Gradient lights
+
+A Hue gradient light, such as a gradient lightstrip, can show several colors at once. On a V2 bridge (square shape), Home Assistant creates an extra light entity for each color point of the gradient, named **Segment 1**, **Segment 2**, and so on. The number of segments depends on how many color points the light supports. With these entities, you can set the color of each part of the light separately, for example, in an automation or a scene.
+
+- A segment only sets its own color. Turning a segment on or off, and changing its brightness, applies to the whole light, because the Hue bridge can't control these for each segment.
+- The segment entities are [hidden](/docs/configuration/customizing-entities/#hiding-an-entity) by default. A command that targets the area or the device of the light only reaches the main light, not each segment. To set the color of a segment, select the segment entity itself, for example, as the target of a `light.turn_on` action.
+- If you set the color of several segments at the same time, Home Assistant sends them to the bridge together.
+
 ## Scenes
 
 You can create, edit, and delete Hue scenes from the official Hue app on iOS and Android. Each room and zone can have its own scenes, and there is a large library of preset scenes for specific moods. These Hue scenes are automatically imported into Home Assistant and available as scene entities. Creating or editing Hue scenes in Home Assistant is not supported.
