@@ -30,6 +30,7 @@ Verify SSL certificate:
 The following is available as sensors:
 
 - Device plugged in
+- Motion detected (see [Motion sensor](#motion-sensor))
 - Kiosk mode enabled/disabled
 - Battery level
 - Current page
@@ -135,12 +136,23 @@ automation: |
 {% endexample %}
 
 {% enddetails %}
+### Motion sensor
+
+The motion sensor shows when the camera of your device detects motion. Fully Kiosk Browser only reports motion through MQTT, so the sensor only works when all of the following apply:
+
+- The [MQTT integration](/integrations/mqtt/) is set up in Home Assistant.
+- In the Fully Kiosk Browser app, under **Settings** > **Other Settings** > **MQTT Integration**, **Enable MQTT** is turned on and the app is connected to the same MQTT broker as Home Assistant.
+- In the Fully Kiosk Browser app, under **Settings** > **Motion Detection**, **Enable Visual Motion Detection** is turned on. You can also use the **Motion detection** switch in Home Assistant for this.
+
+The sensor is only added when MQTT is turned on in the app. If you turned on MQTT in the app after setting up the integration, reload the integration to add the motion sensor. If the MQTT integration is not set up in Home Assistant, the sensor is shown as unavailable.
+
+Fully Kiosk Browser reports when motion is detected, but not when it stops. The sensor therefore turns off again when no motion has been reported for 10 seconds.
 
 {% include integrations/actions.md %}
 
 ## Data updates
 
-The integration {% term polling polls %} each Fully Kiosk Browser device every 30 seconds.
+The integration {% term polling polls %} each Fully Kiosk Browser device every 30 seconds. If MQTT is enabled in the Fully Kiosk Browser app and the [MQTT integration](/integrations/mqtt/) is set up, the motion sensor, the screen switch, and the screensaver switch are updated immediately.
 
 For app updates, the integration also checks the update feed on the Fully website every 12 hours.
 This check is shared between all your devices.

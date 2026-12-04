@@ -21,6 +21,7 @@ source/_integrations/adax.markdown @danielhiversen @lazytarget
 source/_integrations/adguard.markdown @frenck
 source/_integrations/ads.markdown @mrpasztoradam
 source/_integrations/advantage_air.markdown @Bre77
+source/_integrations/aeg.markdown @electrolux-oss
 source/_integrations/aemet.markdown @Noltari
 source/_integrations/aep_ohio.markdown @tronikos
 source/_integrations/aep_texas.markdown @tronikos
@@ -47,6 +48,7 @@ source/_integrations/airzone_cloud.markdown @Noltari
 source/_integrations/aladdin_connect.markdown @swcloudgenie
 source/_integrations/alarm_control_panel.markdown @home-assistant/core
 source/_integrations/alarm_control_panel.mqtt.markdown @emontnemery @jbouwh @bdraco
+source/_integrations/alarmdecoder.markdown @pleasantone
 source/_integrations/alert.markdown @home-assistant/core @frenck
 source/_integrations/alexa.flash_briefings.markdown @home-assistant/cloud @ochlocracy @jbouwh
 source/_integrations/alexa.intent.markdown @home-assistant/cloud @ochlocracy @jbouwh
@@ -125,11 +127,13 @@ source/_integrations/backup.markdown @home-assistant/core
 source/_integrations/baf.markdown @bdraco @jfroy
 source/_integrations/balay.markdown @DavidMStraub @Diegorro98 @MartinHjelmare
 source/_integrations/balboa.markdown @garbled1 @natekspencer
+source/_integrations/bambu_lab.markdown @joostlek @piitaya
 source/_integrations/bang_olufsen.markdown @mj23000
 source/_integrations/battery.markdown @home-assistant/core
 source/_integrations/bauknecht.markdown @abmantis @mkmer
 source/_integrations/bayesian.markdown @HarvsG
 source/_integrations/bayrol_neopool.markdown @svasek
+source/_integrations/benq_projector_infrared.markdown @rrooggiieerr
 source/_integrations/besen.markdown @moryoav
 source/_integrations/beverly.markdown @chemelli74 @rokam
 source/_integrations/bge.markdown @tronikos
@@ -172,6 +176,7 @@ source/_integrations/bubendorff.markdown @cgtobi
 source/_integrations/bugu.markdown @chemelli74 @rokam
 source/_integrations/buienradar.markdown @mjj4791 @ties @Robbie1221
 source/_integrations/burbank_water_and_power.markdown @tronikos
+source/_integrations/busybar.markdown @truetug @gornekich
 source/_integrations/button.markdown @home-assistant/core
 source/_integrations/button.mqtt.markdown @emontnemery @jbouwh @bdraco
 source/_integrations/bwt.markdown @lmaertin
@@ -196,6 +201,7 @@ source/_integrations/cisco_mobility_express.markdown @fbradyirl
 source/_integrations/cisco_webex_teams.markdown @fbradyirl
 source/_integrations/climate.markdown @home-assistant/core
 source/_integrations/climate.mqtt.markdown @emontnemery @jbouwh @bdraco
+source/_integrations/cloud.markdown @home-assistant/cloud
 source/_integrations/cloudflare.markdown @ludeeus @ctalkington
 source/_integrations/cloudflare_r2.markdown @corrreia
 source/_integrations/co2signal.markdown @jpbede @VIKTORVAV99
@@ -231,6 +237,7 @@ source/_integrations/cync.markdown @Kinachi249
 source/_integrations/dacia.markdown @epenet
 source/_integrations/dagen_neopool.markdown @svasek
 source/_integrations/daikin.markdown @fredrike
+source/_integrations/daikin_infrared.markdown @javitonino
 source/_integrations/data_grand_lyon.markdown @Crocmagnon
 source/_integrations/datadog.markdown @bm1549
 source/_integrations/date.markdown @home-assistant/core
@@ -308,6 +315,7 @@ source/_integrations/eheimdigital.markdown @autinerd
 source/_integrations/ekeybionyx.markdown @richardpolzer
 source/_integrations/electrasmart.markdown @jafar-atili @noamokman
 source/_integrations/electric_kiwi.markdown @mikey0000
+source/_integrations/electrolux.markdown @electrolux-oss
 source/_integrations/elevenlabs.markdown @sorgfresser
 source/_integrations/elgato.markdown @frenck
 source/_integrations/elkm1.markdown @gwww @bdraco
@@ -322,7 +330,7 @@ source/_integrations/emulated_hue.markdown @bdraco @Tho85
 source/_integrations/emulated_kasa.markdown @kbickar
 source/_integrations/energenie_power_sockets.markdown @gnumpi
 source/_integrations/energie_vanons.markdown @klaasnicolaas
-source/_integrations/energieleser.markdown @AjinkyaGokhale @NiccoFink
+source/_integrations/energieleser.markdown @AjinkyaGokhale @NiccoFink @rohit0407org
 source/_integrations/energy.markdown @home-assistant/core
 source/_integrations/energyid.markdown @JrtPec @Molier
 source/_integrations/energyzero.markdown @klaasnicolaas
@@ -387,6 +395,7 @@ source/_integrations/freebox.markdown @Quentame
 source/_integrations/freedompro.markdown @stefano055415
 source/_integrations/freshr.markdown @SierraNL
 source/_integrations/fressnapf_tracker.markdown @eifinger
+source/_integrations/frigidaire.markdown @electrolux-oss
 source/_integrations/fritz.markdown @AaronDavidSchneider @chemelli74 @mib1185
 source/_integrations/fritzbox.markdown @mib1185 @flabbamann
 source/_integrations/fronius.markdown @farmio
@@ -395,6 +404,7 @@ source/_integrations/frontier_silicon.markdown @wlcrs
 source/_integrations/fuelprices_dk.markdown @MTrab
 source/_integrations/fujitsu_anywair.markdown @Bre77
 source/_integrations/fujitsu_fglair.markdown @crevetor
+source/_integrations/fujitsu_infrared.markdown @Dr-Blank
 source/_integrations/fully_kiosk.markdown @cgarwood
 source/_integrations/fumis.markdown @frenck
 source/_integrations/fyta.markdown @dontinelli
@@ -583,7 +593,7 @@ source/_integrations/ipma.markdown @dgomes
 source/_integrations/ipp.markdown @ctalkington @brianegge
 source/_integrations/iqvia.markdown @bachya
 source/_integrations/irish_rail_transport.markdown @ttroy50
-source/_integrations/irm_kmi.markdown @jdejaegh
+source/_integrations/irm_kmi.markdown @jdejaegh @YP30
 source/_integrations/iron_os.markdown @tr4nt0r
 source/_integrations/isal.markdown @bdraco
 source/_integrations/iseo_argo_ble.markdown @FezVrasta
@@ -679,6 +689,7 @@ source/_integrations/lock.mqtt.markdown @emontnemery @jbouwh @bdraco
 source/_integrations/logbook.markdown @home-assistant/core
 source/_integrations/logger.markdown @home-assistant/core
 source/_integrations/lojack.markdown @devinslick
+source/_integrations/london_air.markdown @MichaelMKKelly
 source/_integrations/london_underground.markdown @jpbede
 source/_integrations/lookin.markdown @ANMalko @bdraco
 source/_integrations/loqed.markdown @mikewoudenberg
@@ -717,6 +728,7 @@ source/_integrations/melcloud.markdown @erwindouna
 source/_integrations/melcloud_home.markdown @erwindouna
 source/_integrations/melissa.markdown @kennedyshead
 source/_integrations/melnor.markdown @vanstinator
+source/_integrations/meraki.markdown @felixblang
 source/_integrations/met.markdown @danielhiversen
 source/_integrations/met_eireann.markdown @DylanGore
 source/_integrations/meteo_france.markdown @oncleben31 @Quentame
@@ -725,6 +737,7 @@ source/_integrations/meteoalarm.markdown @rolfberkenbosch @mastermc0 @jjprz
 source/_integrations/meteoclimatic.markdown @adrianmo
 source/_integrations/metoffice.markdown @MrHarcombe @avee87
 source/_integrations/microbees.markdown @microBeesTech
+source/_integrations/microsoft.markdown @mib1185
 source/_integrations/midea.markdown @chemelli74 @rokam
 source/_integrations/miele.markdown @astrandb
 source/_integrations/mijn_farmad_apotheek.markdown @DaanVervacke
@@ -829,6 +842,7 @@ source/_integrations/occupancy.markdown @home-assistant/core
 source/_integrations/octoprint.markdown @rfleming71
 source/_integrations/ogemray.markdown @bieniu @thecode @chemelli74 @bdraco
 source/_integrations/ogeneral.markdown @crevetor
+source/_integrations/ogeneral_infrared.markdown @Dr-Blank
 source/_integrations/ohmconnect.markdown @robbiet480
 source/_integrations/ohme.markdown @dan-r
 source/_integrations/okok_scale.markdown @rrooggiieerr
@@ -875,6 +889,7 @@ source/_integrations/ovo_energy.markdown @timmo001
 source/_integrations/p1_monitor.markdown @klaasnicolaas
 source/_integrations/paj_gps.markdown @skipperro
 source/_integrations/palazzetti.markdown @dotvav
+source/_integrations/panasonic_viera.markdown @jerome-pouiller
 source/_integrations/panel_custom.markdown @home-assistant/frontend
 source/_integrations/paperless_ngx.markdown @fvgarrel
 source/_integrations/pcs_lighting.markdown @gwww
@@ -900,6 +915,7 @@ source/_integrations/plaato.markdown @JohNan
 source/_integrations/playstation_network.markdown @jackjpowell @tr4nt0r
 source/_integrations/plex.markdown @jjlawren
 source/_integrations/plugwise.markdown @CoMPaTech @bouwew
+source/_integrations/plus_home.markdown @electrolux-oss
 source/_integrations/point.markdown @fredrike
 source/_integrations/pooldose.markdown @lmaertin
 source/_integrations/poolsense.markdown @haemishkyd
@@ -1108,6 +1124,7 @@ source/_integrations/sonarr.markdown @ctalkington
 source/_integrations/songpal.markdown @rytilahti @shenxn
 source/_integrations/sonos.markdown @peterager @jjlawren
 source/_integrations/sony_infrared.markdown @googanhiem
+source/_integrations/sony_tv_rs232.markdown @bbangert
 source/_integrations/soundtouch.markdown @kroimon
 source/_integrations/spaceapi.markdown @fabaff
 source/_integrations/specialized_turbo.markdown @JamieMagee
@@ -1191,6 +1208,7 @@ source/_integrations/thread.markdown @home-assistant/core
 source/_integrations/threema.markdown @LukasQ
 source/_integrations/tibber.markdown @danielhiversen
 source/_integrations/tile.markdown @bachya
+source/_integrations/tile_ble.markdown @joostlek
 source/_integrations/tilt_ble.markdown @apt-itude
 source/_integrations/tilt_pi.markdown @michaelheyman
 source/_integrations/time.markdown @home-assistant/core
@@ -1373,6 +1391,7 @@ source/_actions/abrp.send_telemetry.markdown @mtandersson
 source/_actions/adguard.add_url.markdown @frenck
 source/_actions/adguard.disable_url.markdown @frenck
 source/_actions/adguard.enable_url.markdown @frenck
+source/_actions/adguard.pause_protection.markdown @frenck
 source/_actions/adguard.refresh.markdown @frenck
 source/_actions/adguard.remove_url.markdown @frenck
 source/_actions/ads.write_data_by_name.markdown @mrpasztoradam
@@ -1393,6 +1412,8 @@ source/_actions/alarm_control_panel.alarm_arm_night.markdown @home-assistant/cor
 source/_actions/alarm_control_panel.alarm_arm_vacation.markdown @home-assistant/core
 source/_actions/alarm_control_panel.alarm_disarm.markdown @home-assistant/core
 source/_actions/alarm_control_panel.alarm_trigger.markdown @home-assistant/core
+source/_actions/alarmdecoder.alarm_keypress.markdown @pleasantone
+source/_actions/alarmdecoder.alarm_toggle_chime.markdown @pleasantone
 source/_actions/alert.toggle.markdown @home-assistant/core @frenck
 source/_actions/alert.turn_off.markdown @home-assistant/core @frenck
 source/_actions/alert.turn_on.markdown @home-assistant/core @frenck
@@ -1466,6 +1487,8 @@ source/_actions/climate.set_temperature.markdown @home-assistant/core
 source/_actions/climate.toggle.markdown @home-assistant/core
 source/_actions/climate.turn_off.markdown @home-assistant/core
 source/_actions/climate.turn_on.markdown @home-assistant/core
+source/_actions/cloud.remote_connect.markdown @home-assistant/cloud
+source/_actions/cloud.remote_disconnect.markdown @home-assistant/cloud
 source/_actions/collection_image.select_first.markdown @karwosts
 source/_actions/collection_image.select_image.markdown @karwosts
 source/_actions/collection_image.select_last.markdown @karwosts
@@ -1526,6 +1549,7 @@ source/_actions/elkm1.set_time.markdown @gwww @bdraco
 source/_actions/elkm1.speak_phrase.markdown @gwww @bdraco
 source/_actions/elkm1.speak_word.markdown @gwww @bdraco
 source/_actions/elkm1.switch_output_turn_on_for.markdown @gwww @bdraco
+source/_actions/energyid.get_directive_schedule.markdown @JrtPec @Molier
 source/_actions/energyzero.get_energy_prices.markdown @klaasnicolaas
 source/_actions/energyzero.get_gas_prices.markdown @klaasnicolaas
 source/_actions/environment_canada.get_alerts.markdown @gwww @michaeldavie
@@ -1558,8 +1582,11 @@ source/_actions/flo.set_sleep_mode.markdown @dmulcahey
 source/_actions/flux_led.set_custom_effect.markdown @icemanch
 source/_actions/flux_led.set_music_mode.markdown @icemanch
 source/_actions/flux_led.set_zones.markdown @icemanch
+source/_actions/foreca.get_15_minute_forecast.markdown @EetuPelkonen @hyvatti-foreca
 source/_actions/foreca.get_3_hour_forecast.markdown @EetuPelkonen @hyvatti-foreca
+source/_actions/foreca.get_air_quality_forecast.markdown @EetuPelkonen @hyvatti-foreca
 source/_actions/foreca.get_forecasts_extra.markdown @EetuPelkonen @hyvatti-foreca
+source/_actions/foreca.get_minute_forecast.markdown @EetuPelkonen @hyvatti-foreca
 source/_actions/forecast_solar.get_forecast.markdown @klaasnicolaas @frenck
 source/_actions/foscam.ptz.markdown @Foscam-wangzhengyu
 source/_actions/foscam.ptz_preset.markdown @Foscam-wangzhengyu
@@ -1747,6 +1774,7 @@ source/_actions/insteon.x10_all_lights_on.markdown @teharris1 @ssyrell @connorga
 source/_actions/insteon.x10_all_units_off.markdown @teharris1 @ssyrell @connorgallopo
 source/_actions/intent_script.reload.markdown @arturpragacz
 source/_actions/iperf3.speedtest.markdown @rohankapoorcom
+source/_actions/irm_kmi.get_forecasts_radar.markdown @jdejaegh @YP30
 source/_actions/isy994.delete_zwave_lock_user_code.markdown @bdraco @shbatm
 source/_actions/isy994.get_zwave_parameter.markdown @bdraco @shbatm
 source/_actions/isy994.rename_node.markdown @bdraco @shbatm
@@ -1779,6 +1807,7 @@ source/_actions/kiosker.set_blackout.markdown @Claeysson
 source/_actions/knx.event_register.markdown @Julius2342 @farmio @marvin-w
 source/_actions/knx.exposure_register.markdown @Julius2342 @farmio @marvin-w
 source/_actions/knx.read.markdown @Julius2342 @farmio @marvin-w
+source/_actions/knx.reload.markdown @Julius2342 @farmio @marvin-w
 source/_actions/knx.save_scene.markdown @Julius2342 @farmio @marvin-w
 source/_actions/knx.send.markdown @Julius2342 @farmio @marvin-w
 source/_actions/kodi.add_to_playlist.markdown @OnFreund
@@ -1908,8 +1937,10 @@ source/_actions/music_assistant.get_library.markdown @music-assistant @arturprag
 source/_actions/music_assistant.get_queue.markdown @music-assistant @arturpragacz
 source/_actions/music_assistant.play_announcement.markdown @music-assistant @arturpragacz
 source/_actions/music_assistant.play_media.markdown @music-assistant @arturpragacz
+source/_actions/music_assistant.play_queue_item.markdown @music-assistant @arturpragacz
 source/_actions/music_assistant.search.markdown @music-assistant @arturpragacz
 source/_actions/music_assistant.transfer_queue.markdown @music-assistant @arturpragacz
+source/_actions/myuplink.get_datapoints.markdown @pajzo @astrandb
 source/_actions/myuplink.set_datapoint.markdown @pajzo @astrandb
 source/_actions/neopool.get_device_time.markdown @svasek
 source/_actions/neopool.set_device_time.markdown @svasek
@@ -2127,6 +2158,7 @@ source/_actions/simplisafe.set_system_properties.markdown @bachya
 source/_actions/siren.toggle.markdown @home-assistant/core @raman325
 source/_actions/siren.turn_off.markdown @home-assistant/core @raman325
 source/_actions/siren.turn_on.markdown @home-assistant/core @raman325
+source/_actions/skoda.get_image_url.markdown @TomVSB @DavidMagyarics @dvx76
 source/_actions/smarttub.reset_reminder.markdown @mdz
 source/_actions/smarttub.set_primary_filtration.markdown @mdz
 source/_actions/smarttub.set_secondary_filtration.markdown @mdz
@@ -2173,6 +2205,7 @@ source/_actions/stookwijzer.get_forecast.markdown @fwestenberg
 source/_actions/surepetcare.set_lock_state.markdown @benleb @danielhiversen
 source/_actions/surepetcare.set_pet_location.markdown @benleb @danielhiversen
 source/_actions/swiss_public_transport.fetch_connections.markdown @fabaff @miaucl
+source/_actions/swiss_public_transport.fetch_departures.markdown @fabaff @miaucl
 source/_actions/switch.toggle.markdown @home-assistant/core
 source/_actions/switch.turn_off.markdown @home-assistant/core
 source/_actions/switch.turn_on.markdown @home-assistant/core
@@ -2250,6 +2283,7 @@ source/_actions/todo.remove_completed_items.markdown @home-assistant/core
 source/_actions/todo.remove_item.markdown @home-assistant/core
 source/_actions/todo.update_item.markdown @home-assistant/core
 source/_actions/todoist.new_task.markdown @boralyl
+source/_actions/tomorrowio.get_minute_forecast.markdown @raman325 @lymanepp
 source/_actions/totalconnect.arm_away_instant.markdown @austinmroczek
 source/_actions/totalconnect.arm_home_instant.markdown @austinmroczek
 source/_actions/tplink.random_effect.markdown @rytilahti @bdraco @sdb9696
@@ -2316,6 +2350,7 @@ source/_actions/vesync.update_devices.markdown @markperdue @webdjoe @thegardenmo
 source/_actions/vicare.get_circulation_schedule.markdown @CFenner @lackas
 source/_actions/vicare.set_circulation_schedule.markdown @CFenner @lackas
 source/_actions/vicare.set_vicare_mode.markdown @CFenner @lackas
+source/_actions/victron_remote_monitoring.get_forecast.markdown @AndyTempel
 source/_actions/vizio.send_text.markdown @raman325
 source/_actions/vizio.update_setting.markdown @raman325
 source/_actions/volvo.get_image_url.markdown @thomasddn
@@ -2327,6 +2362,7 @@ source/_actions/water_heater.turn_on.markdown @home-assistant/core
 source/_actions/watts.activate_timer_mode.markdown @theobld-ww @devender-verma-ww @ssi-spyro
 source/_actions/waze_travel_time.get_travel_times.markdown @eifinger
 source/_actions/weather.get_forecasts.markdown @home-assistant/core
+source/_actions/webdav.upload.markdown @jpbede
 source/_actions/webostv.button.markdown @thecode
 source/_actions/webostv.command.markdown @thecode
 source/_actions/webostv.select_sound_output.markdown @thecode
@@ -2389,6 +2425,7 @@ source/_actions/zha.warning_device_warn.markdown @dmulcahey @adminiuga @puddly @
 source/_actions/zone.reload.markdown @home-assistant/core
 source/_actions/zoneminder.set_run_state.markdown @SteveGilvarry @nabbi @rohankapoorcom
 source/_actions/zonneplan.get_electricity_prices.markdown @erwindouna
+source/_actions/zonneplan.get_gas_prices.markdown @erwindouna
 source/_actions/zwave_js.bulk_set_partial_config_parameters.markdown @home-assistant/z-wave
 source/_actions/zwave_js.clear_lock_usercode.markdown @home-assistant/z-wave
 source/_actions/zwave_js.delete_all_credentials.markdown @home-assistant/z-wave

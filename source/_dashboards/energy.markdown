@@ -233,6 +233,46 @@ combine_sources:
 type: energy-gas-graph
 ```
 
+## Gas devices detail graph
+
+The **Gas devices detail graph** card shows the gas usage of your individual devices on a time scale, in the unit of your gas sources. Untracked consumption is what your gas sources used that none of the devices account for.
+
+This card displays historical gas data based on the selected date range from the energy date picker.
+
+### YAML configuration
+
+The following YAML options are available:
+
+{% configuration %}
+type:
+  required: true
+  description: "`gas-devices-detail-graph`"
+  type: string
+collection_key:
+  required: false
+  description: "Collection key to use for the card. This links the card to a specific energy dashboard collection. If not provided, defaults to the current dashboard page URL."
+  type: string
+title:
+  required: false
+  description: The title of the card.
+  type: string
+max_devices:
+  required: false
+  description: By default, this card will show all your gas devices. Optionally, the number of devices can be limited by adding the `max_devices` option and specifying the maximum number of devices to show. If there are more devices available than shown, the devices with the highest gas usage are shown.
+  type: integer
+expand_legend:
+  required: false
+  description: Show all legend items when the card loads. By default, a long legend is collapsed and you select **More** to see the remaining items, which can hide entries such as untracked consumption.
+  type: boolean
+  default: false
+{% endconfiguration %}
+
+### Example
+
+```yaml
+type: gas-devices-detail-graph
+```
+
 ## Gas Sankey graph
 
 <p class='img'>

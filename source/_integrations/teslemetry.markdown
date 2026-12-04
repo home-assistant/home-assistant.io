@@ -38,6 +38,17 @@ You only need to do this once per vehicle. If Home Assistant's key is later remo
 
 When the vehicle is within Bluetooth range, its commands use the local connection first, with an automatic fallback to the cloud when needed. This can make commands like locking, unlocking, or flashing the lights feel noticeably faster. When the vehicle is away, its commands use the cloud, and it switches back to Bluetooth on its own when it returns.
 
+### Re-approving the Bluetooth key
+
+If the vehicle stops accepting Home Assistant's key, for example because the key was removed from the vehicle's **Locks** screen, its commands keep working through the cloud and Home Assistant raises a repair for that vehicle. To fix it:
+
+1. Go to {% my repairs title="**Settings** > **System** > **Repairs**" %} and select the **Re-approve the Bluetooth key** repair for the vehicle.
+2. Make sure the vehicle is within Bluetooth range, then select **Submit**. Home Assistant checks the key over Bluetooth, which works even while the vehicle is asleep. If the vehicle accepts the key again, the repair is resolved.
+3. If the vehicle still rejects the key, Home Assistant continues into the vehicle's Bluetooth reconfiguration. Select **Submit** to look for the vehicle over Bluetooth.
+4. When prompted, select **Submit**, then approve Home Assistant's virtual key by placing your key card against the center console card reader of the vehicle.
+
+You can also start the reconfiguration yourself: go to {% my integrations title="**Settings** > **Devices & services**" %}, select the **Teslemetry** integration, and on the vehicle's Bluetooth entry, select the cogwheel {% icon "mdi:cog-outline" %} (**Reconfigure local vehicle**).
+
 ### Bluetooth connectivity sensors
 
 Each vehicle paired for Bluetooth control gets two diagnostic binary sensors. Vehicles without Bluetooth control don't have them.
@@ -56,6 +67,8 @@ To fully revoke Home Assistant's access:
 3. When prompted, confirm the removal by tapping an authenticated key card or key fob against the center console card reader.
 
 If you use other apps that also connect to the vehicle over a virtual key, they'll appear in the same list, so make sure you remove the correct one.
+
+If you remove the key from the vehicle but keep the vehicle's Bluetooth pairing in Home Assistant, Home Assistant raises a repair the next time a command is rejected over Bluetooth. Remove the vehicle's pairing from the Teslemetry integration as well to stop using Bluetooth for it.
 
 ## Local Powerwall control
 
@@ -76,6 +89,7 @@ To pair your Powerwall or Backup Gateway:
 3. Under **Energy site**, choose the site whose Powerwall you want to control over your local network, then continue.
 4. On the **Approve the local access key** step, flick the On/Off switch on your primary Powerwall off and back on to approve Home Assistant's access, then continue. You only need to do this once.
 5. On the **Connect to your Powerwall system** step, confirm the local network address that Home Assistant discovered, or edit it if needed, and enter your Powerwall's Wi-Fi password in the **Password** field. Only the last 5 characters are needed - find them on the QR label behind the front cover of your Powerwall 3, or behind the Backup Gateway door on Powerwall 2.
+   If your site has a Backup Gateway 1, Home Assistant asks for its full gateway password instead.
 
 Once paired, Home Assistant stores your Powerwall's address and password and sends energy commands to it directly, falling back to the cloud automatically whenever your Powerwall can't be reached.
 
@@ -453,6 +467,14 @@ If your Teslemetry authentication token becomes invalid or expires, Home Assista
 ### Timeouts
 
 Timeouts can occur due to connection issues between Home Assistant, Teslemetry, Tesla, or the vehicle itself (e.g., the vehicle is in an area with poor cellular reception). These are often temporary. If timeouts persist, please contact `support@teslemetry.com`.
+
+### Streaming allowance exceeded
+
+Each Teslemetry plan includes a streaming allowance for each vehicle. If the streaming configuration Home Assistant requests for a vehicle is over that allowance, Teslemetry refuses it, and Home Assistant raises a repair issue that names the vehicle. The streaming values in the refused configuration do not update. To fix it, do at least one of the following, then reload the integration:
+
+- Disable the entities of that vehicle you do not need, so that Home Assistant stops requesting their fields.
+- On the **Fields** page for the vehicle in the [Teslemetry Console](https://teslemetry.com/console), remove fields or raise their **Minimum Interval Seconds**. Home Assistant requests a removed field again while its entity is enabled.
+- Move the vehicle to a higher Teslemetry plan.
 
 ## Examples
 

@@ -52,7 +52,7 @@ The integration does not connect to your vehicle directly. It uses the telemetry
 
 - An [A Better Routeplanner](https://abetterrouteplanner.com/) account.
 - At least one vehicle in your ABRP garage.
-- The [Home Assistant Link](/integrations/link/) integration loaded. It is included in `default_config:`, which is enabled by default. If you removed `default_config:` from your {% term "configuration.yaml" %}, add `cloud:` instead.
+- The [Home Assistant Link](/integrations/cloud/) integration loaded. It is included in `default_config:`, which is enabled by default. If you removed `default_config:` from your {% term "configuration.yaml" %}, add `cloud:` instead.
 
 {% include integrations/config_flow.md %}
 
@@ -72,23 +72,58 @@ The device card shows a human-friendly vehicle name when ABRP has a catalog matc
 
 ### Sensors
 
-- **SoC**: Battery charge percentage.
-- **SoE**: Estimated battery energy.
+- **SoC**: Battery charge percentage. For details, refer to [State of charge and state of energy](#state-of-charge-and-state-of-energy).
+- **SoE**: Estimated battery energy, shown in kilowatt-hours (kWh) by default. For details, refer to [State of charge and state of energy](#state-of-charge-and-state-of-energy).
 - **Range**: Estimated remaining driving range.
 - **Power**: Current charging or discharging power.
+- **HVAC power**: Power used by heating and air conditioning.
 - **Charging state**: Whether the vehicle is charging and how. Possible states are:
-
-    - **Charging (AC)**
-    - **Charging (DC)**
+- **Charging state**: Whether the vehicle is charging and how. For details, refer to [AC and DC charging](#ac-and-dc-charging). Possible states are:
+    - **Charging (AC)**: The vehicle is charging from an AC charger.
+    - **Charging (DC)**: The vehicle is charging from a DC fast charger.
     - **Charging**: The vehicle is charging, but the charging type is unknown.
-    - **Plugged in**
-    - **Not charging**
+    - **Plugged in**: The vehicle is connected to a charger but not charging.
+    - **Not charging**: The vehicle is not charging and is not reported as plugged in.
 - **Voltage**: Battery pack voltage.
+- **Current**: Battery pack current.
 - **Battery temperature**: Battery pack temperature.
+- **Minimum battery temperature**: Lowest battery cell temperature. This sensor is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
+- **Maximum battery temperature**: Highest battery cell temperature. This sensor is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
+- **Cabin temperature**: Temperature inside the vehicle.
+- **External temperature**: Outside air temperature.
+- **Driving state**: The gear the vehicle is in. Possible states are:
+
+    - **Park**
+    - **Reverse**
+    - **Neutral**
+    - **Drive**
 - **Odometer**: Total distance driven.
 - **Calibrated ref cons**: ABRP's calibrated [reference consumption](https://abrp.featurebase.app/articles/3305478-reference-consumption) for the vehicle, in energy per distance. A steady-state baseline tuned from live data, not real-time consumption.
 - **State of health**: Estimated battery health percentage.
 - **Battery capacity**: Estimated usable battery capacity.
+
+#### State of charge and state of energy
+
+The **SoC** and **SoE** sensors both describe how full your battery is, but they measure it in different ways.
+
+- **SoC** (state of charge) is the battery level as a percentage of the total usable battery. A value of `80` means the usable battery is 80% full.
+- **SoE** (state of energy) is the amount of energy left in the battery, in kilowatt-hours (kWh). A value of `45` means about 45 kWh is available.
+
+Use **SoC** for simple battery-level automations, like a notification when the battery is low. Use **SoE** when you want the amount of energy instead of a percentage.
+
+ABRP reports these values from your vehicle's data source, so a vehicle might report one and not the other. A sensor appears after ABRP receives its first value.
+
+#### AC and DC charging
+
+The **Charging state** sensor reports whether your vehicle is charging. When ABRP knows the charging type, the sensor also reports it.
+
+- **Charging (AC)**: The vehicle is charging with alternating current (AC), for example from a wall box or a public AC charge point. The vehicle's onboard charger converts AC to the DC power the battery needs.
+- **Charging (DC)**: The vehicle is charging with direct current (DC), from a DC fast charger. The charger supplies DC power directly to the battery.
+- **Charging**: The vehicle is charging, but ABRP does not know the charging type.
+
+The other states, **Plugged in** and **Not charging**, do not describe a charging type. ABRP reports the state from your vehicle's data source, so the available states depend on what your vehicle shares.
+
+You can use the charging state in automations, for example to be notified when your vehicle starts DC fast charging.
 
 ### Device tracker
 
@@ -204,7 +239,7 @@ Each sensor shows the newest value ABRP has for your vehicle. Some telemetry, li
 
 The device tracker updates when ABRP receives a new position for your vehicle.
 
-The integration also checks your ABRP garage every hour. New vehicles, including vehicles shared with you, are added automatically, and their sensors appear when the vehicle first reports data. If you rename a vehicle in ABRP, its device name updates too, unless you renamed the device in Home Assistant.
+The integration also checks your ABRP garage every hour. New vehicles, including vehicles shared with you, are added automatically, and their sensors appear when the vehicle first reports data. If you rename a vehicle in ABRP, its device name updates too, unless you renamed the device in Home Assistant. Vehicles that leave your garage are removed automatically. For details, see [Removing a vehicle](#removing-a-vehicle).
 
 ## Known limitations
 
@@ -214,15 +249,11 @@ The integration does not control your vehicle. It can send telemetry to ABRP, bu
 
 ### Telemetry availability
 
-Data freshness depends on ABRP and your vehicle manufacturer data source. Some entities appear only after the first value is received.
+Data freshness and accuracy depend on ABRP and your vehicle manufacturer data source. Which sensors a vehicle gets depends on the data ABRP receives for it, so some vehicles never get certain sensors. Some entities appear only after the first value is received.
 
 ### Vehicle location
 
 The location is shown as ABRP reports it. For vehicles without a direct connection to ABRP, the position can come from the ABRP phone app, so the device tracker shows your phone's location instead.
-
-### Removed vehicles
-
-Vehicles you remove from your ABRP garage, or that are no longer shared with you, are not removed automatically. They stay in Home Assistant until you reload the integration.
 
 ### Vehicle make and model
 
@@ -259,7 +290,7 @@ After you sign in, the integration reloads and your entities update again.
 
 ### Setup stops with a message about default_config
 
-If setup stops and asks you to run Home Assistant with `default_config` enabled, the [Home Assistant Link](/integrations/link/) integration is not loaded. Add `default_config:` or `cloud:` to your {% term "configuration.yaml" %}, restart Home Assistant, and add the integration again.
+If setup stops and asks you to run Home Assistant with `default_config` enabled, the [Home Assistant Link](/integrations/cloud/) integration is not loaded. Add `default_config:` or `cloud:` to your {% term "configuration.yaml" %}, restart Home Assistant, and add the integration again.
 
 ### Sensor states appear stale
 
@@ -282,3 +313,15 @@ If you need help, use the [Home Assistant Community forums](https://community.ho
 This integration follows the standard integration removal process.
 
 {% include integrations/remove_device_service.md %}
+
+### Removing a vehicle
+
+When a vehicle leaves your ABRP garage, Home Assistant removes its device and entities automatically. This happens when you remove the vehicle from your garage, or when the owner stops sharing it with you.
+
+Home Assistant checks your garage when the integration loads and every hour after that, so removal can take up to about an hour. If ABRP cannot be reached during a check, nothing is removed.
+
+If you removed all vehicles from your ABRP garage, Home Assistant does not remove them automatically. In that case, remove the integration entry for that ABRP account.
+
+If you set up more than one ABRP account and a vehicle is shared with several of them, the vehicle is only removed from the account whose garage it left.
+
+If the vehicle comes back to your garage, it is added again at the next garage check.
