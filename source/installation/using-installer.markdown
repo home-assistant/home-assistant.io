@@ -91,7 +91,7 @@ The Home Assistant Installer runs on your computer, not on the device that will 
 It's available for Windows, macOS, and Linux.
 On each operating system, you download the installer, start it, and follow the steps in its window.
 Those steps are the same on every operating system.
-Only how you download, start, update, and remove the installer differs, and how it gets permission to write to the drive.
+Only how you download, start, and update the installer differs, and how it gets permission to write to the drive.
 
 ### Linux
 
@@ -281,8 +281,6 @@ After you've set up Home Assistant, you can remove the Home Assistant Installer.
 
 ### Removing the Home Assistant Installer on Linux
 
-After you've set up Home Assistant, you can remove the Home Assistant Installer. Your Home Assistant keeps working.
-
 To remove the Home Assistant Installer from your Linux computer:
 
 1. In the **Files** app, go to the folder where you saved the `.AppImage` file.
@@ -291,8 +289,6 @@ To remove the Home Assistant Installer from your Linux computer:
    - Result: The installer is removed. The Home Assistant images that it downloaded are already gone, because the installer deletes them when it closes.
 
 ### Removing the Home Assistant Installer from your Mac
-
-After you've set up Home Assistant, you can remove the Home Assistant Installer. Your Home Assistant keeps working.
 
 To remove the Home Assistant Installer from your Mac:
 
