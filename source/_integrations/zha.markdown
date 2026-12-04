@@ -127,7 +127,7 @@ The following information is shown:
 
 ### Checking the health of your Zigbee network
 
-The network health page shows how well your Zigbee devices are connected, and which devices need your attention. The coordinator itself isn't included.
+The network health page shows how well your Zigbee devices are connected and which devices need your attention. The coordinator itself isn't included. To check the ZHA integration itself, for example, whether it is set up and whether it has errors in the log, refer to [Checking the health of an integration](/docs/configuration/troubleshooting/#checking-the-health-of-an-integration).
 
 1. Go to {% my config_zha title="**Settings** > **Connectivity** > **Zigbee**" %}.
    - If devices need your attention, the **Network health** entry shows how many, for example, **2 devices need attention**.
@@ -642,7 +642,7 @@ Be aware that OTAU (Over-The-Air Upgrade) of Zigbee devices typically takes arou
 
 To visualize device links in your Zigbee network topology, go to {% my config_zha title="**Settings** > **Connectivity** > **Zigbee**" %} and select **Show map**.
 
-To find the devices that are offline, have a weak signal, or a low battery, use the [network health page](#checking-the-health-of-your-zigbee-network) first.
+To find devices that are offline, have a weak signal, or have a low battery, use the [network health page](#checking-the-health-of-your-zigbee-network).
 
 The network visualization can help to identify devices with poor connection (that is, low values on the link). You will need to look at the ZHA logs to find more detailed information required for troubleshooting.
 
