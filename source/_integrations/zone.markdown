@@ -152,7 +152,7 @@ This reduces false arrivals from devices near a zone that report poor GPS accura
 Keep in mind:
 
 - When you enable or disable the feature, zone states are updated right away. This can run automations that are triggered by entering or leaving a zone.
-- If a device reports the zones it is in itself, such as the [Home Assistant Companion app](https://companion.home-assistant.io/) can, Home Assistant uses those zones. This feature doesn't change them.
+- Some devices report which zones they are in. For example, the [Home Assistant Companion app](https://companion.home-assistant.io/) can do this. For these devices, Home Assistant uses the zones that the device reports, and this feature doesn't apply.
 - Home Assistant keeps the previous zone state only while it runs. After a restart, a device whose first location only partly overlaps a zone counts as outside that zone.
 
 ## State
