@@ -67,6 +67,14 @@ On the entities page, the **Status** filter groups opposite statuses in pairs:
 
 Selecting the name of a pair selects both of its statuses. A disabled entity counts as **Unavailable**, as it has no state while it is disabled.
 
+### Filtering entities by device class
+
+On the entities page, the **Device class** filter shows only entities of the [device classes](/integrations/homeassistant/#device-class) you select, such as **Temperature** or **Motion**. You can select more than one device class.
+
+The device class comes from the state of the entity. A disabled entity has no state, so it doesn't match any device class.
+
+You can also type the name of a device class in the search field above the table to find entities of that device class.
+
 ## Grouping and sorting items in a table
 
 Grouping puts related items together under a shared heading. Unlike filtering, it doesn't hide anything: all items stay in the table.
@@ -93,5 +101,12 @@ You can choose which columns a table shows, and in which order.
 4. To go back to the original layout, select **Restore defaults**.
 
    ![Screencast showing how to show, hide, and rearrange columns](/images/organizing/customize_columns.webp)
+
+Some columns are hidden by default. For example:
+
+- In the entities table, the **Device class** column shows the device class of each entity.
+- In the devices table, the **Serial number** column shows the serial number of each device, if the integration provides one.
+
+Like other columns, you can sort the table by these columns, and the search field also finds text in them.
 
 Home Assistant remembers how you set up each table, including sorting, grouping, and columns. These settings are stored in your browser, so on another device or browser you start with the default layout.
