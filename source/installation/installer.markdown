@@ -21,7 +21,7 @@ If you choose a computer to install and run Home Assistant, the installer erases
 If you use a virtual machine to install and run Home Assistant, only the virtual machine is used, not the server or Mac that it runs on.
 To find out which hardware you can use, refer to the [supported hardware and virtual machines](#supported-hardware-and-virtual-machines).
 
-The installation with the Home Assistant Installer has the following stages:
+The installation with the Home Assistant Installer has the following main stages:
 
 1. Prepare the system that will run Home Assistant.
    - For example, put the SD card of your Raspberry Pi in your computer, or make sure your Proxmox server is running.

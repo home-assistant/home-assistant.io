@@ -5,10 +5,12 @@ description: "How to use the Home Assistant Installer to set up Home Assistant o
 
 You can use the Home Assistant Installer to install Home Assistant on the hardware or virtual machine of your choice.
 
-The installation has two main steps:
+The installation has four main steps:
 
 1. [Prepare the hardware or virtual machine that will run Home Assistant](#step-1-prepare-the-machine-that-will-run-home-assistant).
-2. [Use and remove the Home Assistant Installer from your computer](#step-2-use-and-remove-the-home-assistant-installer).
+2. [Download and start the Home Assistant Installer on your computer](#step-2-download-and-start-the-home-assistant-installer).
+3. [Run the Home Assistant Installer](#step-3-install-home-assistant-on-your-machine).
+4. [Remove the Home Assistant Installer from your computer](#step-4-remove-the-home-assistant-installer-from-your-computer).
 
 ## Step 1: Prepare the machine that will run Home Assistant
 
@@ -16,15 +18,80 @@ Before you start the Home Assistant Installer, prepare the hardware device or vi
 
 ### Raspberry Pi
 
-### ODROID
+Before you start the Home Assistant Installer, prepare the [suggested hardware](/installation/raspberrypi/#suggested-hardware).
 
-## Step 2: Use and remove the Home Assistant Installer
+### ODROID-N2+
+
+Before you start the Home Assistant Installer:
+
+1. Check the introduction and prerequisites in [Flashing an ODROID-N2](/installation/odroid/#flashing-an-odroid-n2).
+2. Follow the steps in [Enabling SPI boot mode](/installation/odroid/#enabling-spi-boot-mode).
+3. Follow the steps in [Enabling USB drive mode](/installation/odroid/#enabling-usb-drive-mode).
+
+### ODROID-M1S
+
+Before you start the Home Assistant Installer:
+
+1. Check the introduction and prerequisites in [Flashing an ODROID-M1S ](/installation/odroid/#flashing-an-odroid-m1s).
+2. Follow the steps in [Booting into mass-storage mode](/installation/odroid/#booting-into-mass-storage-mode).
+
+### Proxmox VE server
+
+If you have a Proxmox VE server, you can run Home Assistant in a virtual machine on that server.
+The {% term "Home Assistant Operating System" %} runs in the virtual machine, next to the other virtual machines and containers on your server.
+
+You don't need to download an image or create the virtual machine yourself.
+The Home Assistant Installer connects to your Proxmox server, uploads the Home Assistant Operating System image, and creates and starts the virtual machine for you.
+The installer runs on your computer, not on the Proxmox server.
+
+#### Preparing your Proxmox VE server
+
+Prerequisites:
+
+- Proxmox VE 8.4.1 or later.
+  Older versions can't import a disk image through the Proxmox API, so the installer stops with a message to upgrade.
+- A computer that can open the Proxmox web interface.
+  The installer connects to the same address, for example `https://192.168.1.100:8006`.
+- The username and password of a Proxmox account that can create virtual machines and change storage settings.
+  For example, the default administrator account `root@pam`.
+  To use another account, refer to [Using a Proxmox account other than root](/installation/proxmox/#using-a-proxmox-account-other-than-root).
+  - If the account uses two-factor authentication, you also need a code from your authenticator app. The installer only supports authenticator app (TOTP) codes. The installer doesn't support security keys, WebAuthn, Yubico OTP, or recovery codes.
+- A Proxmox node that is online and has at least 2 CPU cores.
+  By default, the installer gives the virtual machine 4 CPU cores and 4 GB of memory. You can lower this to 2 CPU cores and 2 GB of memory. You can't assign more cores than the node has.
+- Storage on the node for the disk of the virtual machine, with at least 32 GB of free space.
+  This storage needs the disk image content type. On a new Proxmox server, this is `local-lvm` or `local-zfs`.
+- Storage on the node for the upload of the Home Assistant image.
+  The installer uploads the image to a directory storage with the import content type. On a new Proxmox server, this is `local`.
+- A network bridge on the node that connects the virtual machine to your home network. A new Proxmox server has one, called `vmbr0`.
+
+To prepare your Proxmox VE server:
+
+1. In your browser, sign in to the Proxmox web interface.
+2. Check the version of Proxmox VE.
+   - The version shows at the top of the web interface, next to **Virtual Environment**.
+   - If the version is older than 8.4.1, upgrade Proxmox VE first.
+3. Go to **Datacenter** > **Storage** and check the **Content** column.
+   - One storage needs **Disk image**. On a new Proxmox server, `local-lvm` or `local-zfs` has it.
+4. Enable the import content type on a directory storage.
+   - You can skip this step. If no storage has the import content type, the installer offers to enable it for you during the installation.
+   - On a new Proxmox server, the import content type is usually not enabled yet.
+   - Select the storage, for example `local`, then select **Edit**.
+   - Under **Content**, select **Import**. Keep the other content types selected.
+   - Select **OK**.
+   - Result: Your Proxmox VE server is ready. Next, [use the Home Assistant Installer](#step-2-download-and-start-the-home-assistant-installer).
+
+{% note %}
+The import content type applies to your entire Proxmox cluster and stays enabled after the installation, also when the installer enabled it for you.
+If nothing else on your Proxmox server needs it, you can deselect **Import** on the storage after the installation.
+{% endnote %}
+
+## Step 2: Download and start the Home Assistant Installer
 
 The Home Assistant Installer runs on your computer, not on the device that will run Home Assistant.
 It's available for Windows, macOS, and Linux.
 On each operating system, you download the installer, start it, and follow the steps in its window.
 Those steps are the same on every operating system.
-Only how you download, start, update, and remove the installer differs, and how it gets permission to write to the drive.
+Only how you download, start, and update the installer differs, and how it gets permission to write to the drive.
 
 ### Linux
 
@@ -55,18 +122,6 @@ To download the Home Assistant Installer on Linux:
 
    - Result: You can now double-click the file to start the installer. You don't need to install anything else.
 
-#### Starting the Home Assistant Installer on Linux
-
-Start the Home Assistant Installer when the system that will run Home Assistant is ready. For what to prepare, refer to [Step 1: Prepare the machine that will run Home Assistant](#step-1-prepare-the-machine-that-will-run-home-assistant).
-
-To start the Home Assistant Installer on Linux:
-
-1. Double-click the `.AppImage` file that you downloaded.
-   - Or open a terminal and enter `~/Downloads/Home.Assistant.Installer_*_amd64.AppImage`.
-   - Result: The installer opens on its welcome screen.
-2. Select **Let's go** and follow the steps in the installer.
-   - Below **Let's go**, the installer lists the Home Assistant systems it finds on your network. You don't need to select one of them. Selecting one only opens it in your browser.
-
 #### Updating the Home Assistant Installer on Linux
 
 When a new version of the Home Assistant Installer is available, the installer shows a message at the top of its welcome screen: "A new version of the installer is available".
@@ -79,16 +134,17 @@ To update the Home Assistant Installer on Linux:
    - Result: The installer downloads the new version, checks its signature, replaces the `.AppImage` file, and restarts.
    - Troubleshooting: If the update can't be installed, download the new version as described in [Downloading the Home Assistant Installer on Linux](#downloading-the-home-assistant-installer-on-linux).
 
-#### Removing the Home Assistant Installer from your Linux computer
+#### Starting the Home Assistant Installer on Linux
 
-After you've set up Home Assistant, you can remove the Home Assistant Installer. Your Home Assistant keeps working.
+Start the Home Assistant Installer when the system that will run Home Assistant is ready. For what to prepare, refer to [Step 1: Prepare the machine that will run Home Assistant](#step-1-prepare-the-machine-that-will-run-home-assistant).
 
-To remove the Home Assistant Installer from your Linux computer:
+To start the Home Assistant Installer on Linux:
 
-1. In the **Files** app, go to the folder where you saved the `.AppImage` file.
-   - Unless you moved it, it's in your **Downloads** folder.
-2. Right-click the file and select **Move to Trash**.
-   - Result: The installer is removed. The Home Assistant images that it downloaded are already gone, because the installer deletes them when it closes.
+1. Double-click the `.AppImage` file that you downloaded.
+   - Or open a terminal and enter `~/Downloads/Home.Assistant.Installer_*_amd64.AppImage`.
+   - Result: The installer opens on its welcome screen.
+2. Select **Let's go** and follow the steps in the installer.
+   - Below **Let's go**, the installer lists the Home Assistant systems it finds on your network. You don't need to select one of them. Selecting one only opens it in your browser.
 
 ### macOS
 
@@ -114,6 +170,20 @@ To add the Home Assistant Installer to your Mac:
 5. In the **Finder** sidebar, select the eject button next to **Home Assistant Installer**.
    - Result: The disk image is closed. You can delete the `.dmg` file.
 
+#### Updating the Home Assistant Installer on macOS
+
+When a new version of the Home Assistant Installer is available, the installer shows a message at the top of its welcome screen: "A new version of the installer is available".
+
+To update the Home Assistant Installer on macOS:
+
+1. [Start the Home Assistant Installer](#starting-the-home-assistant-installer-on-macos).
+2. In the message at the top of the welcome screen, select **Update and restart**.
+   - To see what changed first, select **What's new**.
+   - If the message says to move the installer to your **Applications** folder first, quit the installer. Then drag it to the **Applications** folder and start it from there.
+   - Enter the password of an administrator if your Mac asks for it.
+   - Result: The installer downloads the new version, checks its signature, replaces the app, and restarts.
+   - Troubleshooting: If the update can't be installed, download the new version as described in [Adding the Home Assistant Installer to your Mac](#adding-the-home-assistant-installer-to-your-mac).
+
 #### Starting the Home Assistant Installer on macOS
 
 Start the Home Assistant Installer when the system that will run Home Assistant is ready. For what to prepare, refer to [Step 1: Prepare the machine that will run Home Assistant](#step-1-prepare-the-machine-that-will-run-home-assistant).
@@ -129,31 +199,6 @@ To start the Home Assistant Installer on macOS:
    - When the installer writes to a drive, your Mac asks for the password of an administrator. Enter it.
    - The first time the installer writes to an SD card or USB drive, macOS also asks whether it may access removable volumes. Select **Allow**. If you selected **Don't Allow**, refer to [macOS blocked access to the drive](/installation/troubleshooting/#symptom-macos-blocked-access-to-the-drive).
    - After the installer has written the drive, macOS might show a message that it can't read the disk. Select **Eject**, not **Initialize**.
-
-#### Updating the Home Assistant Installer on macOS
-
-When a new version of the Home Assistant Installer is available, the installer shows a message at the top of its welcome screen: "A new version of the installer is available".
-
-To update the Home Assistant Installer on macOS:
-
-1. [Start the Home Assistant Installer](#starting-the-home-assistant-installer-on-macos).
-2. In the message at the top of the welcome screen, select **Update and restart**.
-   - To see what changed first, select **What's new**.
-   - If the message says to move the installer to your **Applications** folder first, quit the installer. Then drag it to the **Applications** folder and start it from there.
-   - Enter the password of an administrator if your Mac asks for it.
-   - Result: The installer downloads the new version, checks its signature, replaces the app, and restarts.
-   - Troubleshooting: If the update can't be installed, download the new version as described in [Adding the Home Assistant Installer to your Mac](#adding-the-home-assistant-installer-to-your-mac).
-
-#### Removing the Home Assistant Installer from your Mac
-
-After you've set up Home Assistant, you can remove the Home Assistant Installer. Your Home Assistant keeps working.
-
-To remove the Home Assistant Installer from your Mac:
-
-1. In the **Finder**, open the **Applications** folder.
-2. Drag the `Home Assistant Installer.app` file to the **Trash**.
-   - Don't remove `Home Assistant.app`. That's the {% term "Home Assistant Companion app" %}, which you use to control your home.
-   - Result: The installer is removed. The Home Assistant images that it downloaded are already gone, because the installer deletes them when it closes.
 
 ### Windows
 
@@ -184,6 +229,18 @@ To add the Home Assistant Installer to your Windows computer:
    - To add a shortcut to your desktop, select **Create desktop shortcut** first.
    - Result: The Home Assistant Installer is in your **Start** menu.
 
+#### Updating the Home Assistant Installer on Windows
+
+When a new version of the Home Assistant Installer is available, the installer shows a message at the top of its welcome screen: "A new version of the installer is available".
+
+To update the Home Assistant Installer on Windows:
+
+1. [Start the Home Assistant Installer](#starting-the-home-assistant-installer-on-windows).
+2. In the message at the top of the welcome screen, select **Update and restart**.
+   - To see what changed first, select **What's new**.
+   - Result: The installer downloads the new version, checks its signature, and closes. A setup window shows the progress of the update, then the installer starts again. You don't need to select anything.
+   - Troubleshooting: If the update can't be installed, download the new version as described in [Adding the Home Assistant Installer to your Windows computer](#adding-the-home-assistant-installer-to-your-windows-computer).
+
 #### Starting the Home Assistant Installer on Windows
 
 Start the Home Assistant Installer when the system that will run Home Assistant is ready. For what to prepare, refer to [Step 1: Prepare the machine that will run Home Assistant](#step-1-prepare-the-machine-that-will-run-home-assistant).
@@ -198,21 +255,49 @@ To start the Home Assistant Installer on Windows:
      - The installer asks to restart as administrator. Select **Restart as administrator**, then select **Yes** when Windows asks whether the app may make changes to your device. The installer opens again on the same step, with your choices kept.
      - After the installer has written the drive, Windows might offer to format it. Select **Cancel**.
 
-#### Updating the Home Assistant Installer on Windows
+## Step 3: Install Home Assistant on your machine
 
-When a new version of the Home Assistant Installer is available, the installer shows a message at the top of its welcome screen: "A new version of the installer is available".
+To install Home Assistant on your hardware or virtual machine, you need to run the Home Assistant Installer. For the steps, select the section below that matches your machine.
 
-To update the Home Assistant Installer on Windows:
+### Raspberry Pi
 
-1. [Start the Home Assistant Installer](#starting-the-home-assistant-installer-on-windows).
-2. In the message at the top of the welcome screen, select **Update and restart**.
-   - To see what changed first, select **What's new**.
-   - Result: The installer downloads the new version, checks its signature, and closes. A setup window shows the progress of the update, then the installer starts again. You don't need to select anything.
-   - Troubleshooting: If the update can't be installed, download the new version as described in [Adding the Home Assistant Installer to your Windows computer](#adding-the-home-assistant-installer-to-your-windows-computer).
+Follow the steps in [Writing Home Assistant to your SD card](/installation/raspberrypi/#writing-home-assistant-to-your-sd-card).
 
-#### Removing the Home Assistant Installer from your Windows computer
+### ODROID-N2+
+
+Follow the steps in [Writing Home Assistant to your boot medium](/installation/odroid/#writing-home-assistant-to-your-boot-medium).
+
+### ODROID-M1S
+
+Follow the steps in [Writing Home Assistant to your boot medium](/installation/odroid/#writing-home-assistant-to-your-boot-medium).
+
+### Proxmox VE server
+
+For the steps, refer to [Setting up Home Assistant on Proxmox](/installation/proxmox/#setting-up-home-assistant-on-proxmox).
+
+## Step 4: Remove the Home Assistant Installer from your computer
 
 After you've set up Home Assistant, you can remove the Home Assistant Installer. Your Home Assistant keeps working.
+
+### Removing the Home Assistant Installer on Linux
+
+To remove the Home Assistant Installer from your Linux computer:
+
+1. In the **Files** app, go to the folder where you saved the `.AppImage` file.
+   - Unless you moved it, it's in your **Downloads** folder.
+2. Right-click the file and select **Move to Trash**.
+   - Result: The installer is removed. The Home Assistant images that it downloaded are already gone, because the installer deletes them when it closes.
+
+### Removing the Home Assistant Installer from your Mac
+
+To remove the Home Assistant Installer from your Mac:
+
+1. In the **Finder**, open the **Applications** folder.
+2. Drag the `Home Assistant Installer.app` file to the **Trash**.
+   - Don't remove `Home Assistant.app`. That's the {% term "Home Assistant Companion app" %}, which you use to control your home.
+   - Result: The installer is removed. The Home Assistant images that it downloaded are already gone, because the installer deletes them when it closes.
+
+### Removing the Home Assistant Installer on Windows
 
 To remove the Home Assistant Installer from your Windows computer:
 
