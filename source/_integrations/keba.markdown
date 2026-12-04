@@ -7,7 +7,7 @@ related:
     title: Configuration file
 ---
 
-The **Keba Charging Station** {% term integration %} integrates your Keba P30/P20 charging station/BMW Wallbox into your Home Assistant instance using the UDP Smart Home Interface ([manual](https://www.ifix-solar.shop/wp-content/uploads/shop/Dokumente/KEBA/KeContact_P20_P30_UDP_ProgrGuide_en.pdf)). Keba P40 charging stations are not yet supported as they use a different protocol. The fetching interval to the charging station is set to 5 seconds, same as in the official mobile app. To use the integration, enable the UDP Smart Home Interface by adjusting the DIP switches within the charging station according to the [installation manual](https://www.keba.com/file/downloads/e-mobility/KeContact_KCP20_30_ih_en.pdf).
+The **Keba Charging Station** {% term integration %} integrates your Keba P30/P20 charging station/BMW Wallbox into your Home Assistant instance using the UDP Smart Home Interface ([manual](https://www.ifix-solar.shop/wp-content/uploads/shop/Dokumente/KEBA/KeContact_P20_P30_UDP_ProgrGuide_en.pdf)). Keba P40 charging stations are not yet supported as they use a different protocol. To use the integration, enable the UDP Smart Home Interface by adjusting the DIP switches within the charging station according to the [installation manual](https://www.keba.com/file/downloads/e-mobility/KeContact_KCP20_30_ih_en.pdf).
 
 This {% term integration %} provides the following platforms:
 
@@ -17,58 +17,26 @@ This {% term integration %} provides the following platforms:
 - Actions: authorize, deauthorize, set energy target, set the maximum allowed current and manually update the states. More details can be found in the [actions](#list-of-actions) section.
 - Notify: Show a text on chargers with a built-in LED display.
 
-## Configuration
+{% include integrations/config_flow.md %}
 
-To enable this integration in your installation, add at least the following to your {% term "`configuration.yaml`" %} file.
-{% include integrations/restart_ha_after_config_inclusion.md %}
+The setup dialog asks for the following information:
 
-```yaml
-# Example configuration.yaml entry
-keba:
-  host: KEBA_HOST
-```
+{% configuration_basic %}
+Host:
+  description: The hostname or IP address of the charging station. Give the charging station a static IP address or a DHCP reservation in your router.
+{% endconfiguration_basic %}
 
-{% configuration %}
-keba:
-  description: configuration
-  required: true
-  type: map
-  keys:
-    host:
-      description: Keba host.
-      required: true
-      type: string
-    rfid:
-      description: RFID tag used for authorization.
-      required: false
-      type: string
-      default: "00845500"
-    failsafe:
-      description: Enable failsafe mode at Home Assistant startup.
-      required: false
-      type: boolean
-      default: false
-    failsafe_timeout:
-      description: Timeout of the failsafe mode in seconds. Allowed values are between 10 seconds and 600 seconds (this parameter is only used if failsafe mode is enabled). Make sure to call the `keba.set_curr` action regularly within this timeout period!
-      required: false
-      type: integer
-      default: 30
-    failsafe_fallback:
-      description: Fallback current of the failsafe mode in A. Allowed values are between 6 Ampere and 63 Ampere. 0 Ampere disables the running charging process completely (this parameter is only used if failsafe mode is enabled).
-      required: false
-      type: integer
-      default: 6
-    failsafe_persist:
-      description: Saving the failsafe configuration to internal EEPROM of the Keba charging station. 1 means save it, 0 means do only keep this configuration until the next restart of the charging station (this parameter is only used if failsafe mode is enabled).
-      required: false
-      type: integer
-      default: 0
-    refresh_interval:
-      description: Refresh interval to fetch new data from the charging station. 5 seconds (same as in the official app) is recommended.
-      required: false
-      type: integer
-      default: 5
-{% endconfiguration %}
+Home Assistant talks to the charging station from UDP port 7090, so one charging station can be set up, and no other program on the same machine can use that port.
+
+## Migrating from YAML configuration
+
+If you previously set up this integration with a `keba:` entry in {% term "`configuration.yaml`" %}, that entry is imported automatically the first time Home Assistant starts after the update, with all its settings. The entities keep their entity IDs, history and statistics. A repair issue is created to remind you that the `keba:` YAML configuration is deprecated.
+
+After the import, remove the `keba:` entry from {% term "`configuration.yaml`" %} and restart Home Assistant.
+
+Only the `keba:` entry is deprecated. A notifier for the display is still set up in {% term "`configuration.yaml`" %}, under `notify:`, as described in [Notifications](#notifications). Keep that entry.
+
+If the charging station could not be reached during that start, nothing is imported and a repair issue tells you so. The import is tried again each time Home Assistant restarts.
 
 {% include integrations/actions.md %}
 
@@ -97,6 +65,8 @@ name:
   type: string
 {% endconfiguration %}
 
+Give the notifier a name, and use the `notify.NOTIFIER_NAME` action to show text on the charging station. A notifier without a name can only be reached through `notify.notify`, which is a shorthand for the first notify action Home Assistant can find. If you have another notifier, for example the mobile app, the text might be sent there and not to the charging station.
+
 ### Usage
 
 The use of the notify action is [described here](/integrations/notify/).
@@ -111,6 +81,19 @@ data:
   min_time: 4
   max_time: 10
 ```
+
+## Removing the integration
+
+This integration follows standard integration removal.
+
+{% include integrations/remove_device_service.md %}
+
+If your {% term "`configuration.yaml`" %} still has a `keba:` entry, the charging station is imported again at the next restart. Remove that entry as well.
+
+## Known limitations
+
+- While the charging station is switched off or cannot be reached, Home Assistant keeps trying to set it up, and each attempt writes the error `Connection lost.` from `keba_kecontact` to the log. Reloading the integration writes that line once as well. It can be ignored.
+- One charging station can be set up.
 
 ## Disclaimer
 
