@@ -38,16 +38,16 @@ You need a local user created in your UniFi OS Console. Ubiquiti SSO cloud users
 
 1. Sign in to your UniFi OS device.
 2. Go to **People** from the left-hand side menu.
-3. Select **Create New**.
+3. Select **Add New Person** (or **Create New** on older UniFi OS versions).
 4. Fill in the user details:
-    - Add **Name**.
-    - Check **Admin**.
+    - Add a **Name**.
+    - Select **Admin**.
     - Set a username and password.
-    - Check **Restrict to local access only**.
-    - Uncheck **Use a pre-defined role**.
-    - Set the first privilege level (**Network**) to **Full Management**.
-    - Set the second privilege level (**OS Settings**) to **None**.
-5. In the bottom right, select **Create**.
+    - Select **Local Account Only** (or **Restrict to local access only** on older UniFi OS versions).
+    - Select **Admin Custom** (or clear **Use a pre-defined role**).
+    - Set the **Network** privilege level to **Full Admin** (or **Full Management**).
+    - Set the **Control Plane** (or **OS Settings**) privilege level to **None**.
+5. In the bottom right, select **Save** (or **Create**).
 
 There is currently support for the following device types within Home Assistant:
 
