@@ -13,7 +13,7 @@ related:
   - docs: /dashboards/cards/
     title: Dashboard cards
   - docs: /dashboards/naming/
-    title: Card naming
+    title: Entity and card naming
 ---
 
 The button card allows you to add buttons to perform tasks.
@@ -69,7 +69,7 @@ entity:
   type: string
 name:
   required: false
-  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [naming documentation](/dashboards/naming/). If not configured, the default name of the entity is displayed only if the card interacts with an entity. Otherwise, no name is displayed.
+  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [Entity and card naming](/dashboards/naming/). If not configured, the default name of the entity is displayed only if the card interacts with an entity. Otherwise, no name is displayed.
   type: [string, map, list]
   default: Entity name
 icon:
