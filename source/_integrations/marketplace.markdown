@@ -78,7 +78,7 @@ The Marketplace opens to the catalog. To find a project:
 
 - Use **Search** to look for a name, a description, or the name of a repository.
 - Use **Filters** to show specific content types or only installed projects.
-- Use the category filter to find integrations by what they do. Selecting a parent category also includes its subcategories. This filter is available when the listed repositories provide category information; projects without that information do not match a selected category.
+- Under **Filters**, use **Category** to find integrations by what they do. Selecting a parent category also includes its subcategories. This filter is available when the listed repositories provide category information; projects without that information do not match a selected category.
 - Use **Sort by** to order the list, for example by the number of GitHub stars or by recent activity.
 
 Select a repository to open its page. It shows the project description, available version, author, and links to the source code and issue tracker. Use this information to decide whether you trust the project.
