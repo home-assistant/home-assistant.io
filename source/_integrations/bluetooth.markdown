@@ -107,8 +107,9 @@ The **Adapters** page lists your local Bluetooth adapters and your [Bluetooth pr
 2. Select **Adapters**.
 3. Next to the adapter or proxy, select the {% icon "mdi:cog-outline" %} cogwheel icon, then select your options.
    - For a local adapter, this opens the Bluetooth options. Under **Scanning mode**, pick **Auto**, **Active**, or **Passive**. For what each mode does, refer to [Scanning modes](/connectivity/bluetooth/#scanning-modes).
-   - For a Bluetooth proxy, this opens the options of the integration that provides the proxy, such as [ESPHome](/integrations/esphome/#bluetooth-proxy-scanning-mode) or [Shelly](/integrations/shelly/). When you hover over the icon, it shows the name of that integration, for example, **Configure ESPHome options**. These are the same options that you get when you select **Configure** on the integration entry of the device. For example, for an ESPHome proxy, you can change the **Bluetooth scanning mode** here.
-   - If there is no cogwheel icon next to a proxy, the integration that provides it has no options.
+   - For a Bluetooth proxy, this opens the options of the integration that provides the proxy, such as [ESPHome](/integrations/esphome/#bluetooth-proxy-scanning-mode) or [Shelly](/integrations/shelly/#bluetooth-support). The tooltip of the icon names that integration, for example, **Configure ESPHome options**. These are the same options you get when you select **Configure** on the device's integration entry.
+     - For an ESPHome proxy, you can change the **Bluetooth scanning mode** here. For a Shelly proxy, you can change the **Bluetooth scanner mode**.
+   - If there is no cogwheel icon next to a proxy, the integration that provides it has no options, or its integration entry is disabled.
 
 ## Troubleshooting
 

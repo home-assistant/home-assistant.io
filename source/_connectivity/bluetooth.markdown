@@ -233,7 +233,7 @@ Integrations that have followed the [Best practices for library authors](https:/
 
 ## Scanning modes
 
-Each Bluetooth adapter can be configured to use one of three scanning modes. **Auto** is recommended for most setups. To change it, follow the steps in [Configuration options](/integrations/bluetooth/#configuration-options). This also works for ESPHome Bluetooth proxies, which have the same scanning modes.
+Each Bluetooth adapter can be configured to use one of three scanning modes. **Auto** is recommended for most setups. To change it, follow the steps in [Configuration options](/integrations/bluetooth/#configuration-options). This also works for ESPHome and Shelly Bluetooth proxies, which have the same scanning modes. Shelly proxies also have a **Disabled** mode, which turns the Bluetooth scanner off.
 
 - **Auto**: Listens passively most of the time and only briefly switches to active scanning when a device or integration needs more details. Compared to running continuously active, this saves around 95 to 96 percent of the scan-related battery drain on your Bluetooth devices while still discovering devices and updates quickly.
 - **Active**: Continuously asks devices for full information. Updates are the fastest, but it uses more battery on the devices around you.
