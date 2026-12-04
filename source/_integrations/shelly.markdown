@@ -391,9 +391,13 @@ Not all devices support all input events. You can check on [Shelly API Reference
 
 Shelly device relays are added to Home Assistant by default as `switch` entities. A relay can be added as a `light` entity if **Settings** >> **APPLIANCE TYPE** value in the WebUI of the device is set to `light`.
 
+If the value starts with `socket` or `outlet` (for example, `Socket` or `Outlets`), the `switch` entity gets the outlet device class, so voice assistants don't treat it as a light. The value is not case-sensitive. After changing it, reload the integration.
+
 ## Consumption type (generation 2+)
 
 Shelly device relays are added to Home Assistant by default as `switch` entities. A relay can be added as a `light` entity if **EXTERNAL CONSUMPTION TYPE** value in the WebUI of the device is set to `light`.
+
+If the value starts with `socket` or `outlet` (for example, `Socket` or `Outlets`), the `switch` entity gets the outlet device class, so voice assistants don't treat it as a light. The value is not case-sensitive. After changing it, reload the integration.
 
 ## Light transition
 
