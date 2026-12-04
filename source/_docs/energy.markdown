@@ -12,6 +12,21 @@ The Energy dashboard works with electricity, gas, and water. For each one, your 
 
 Home Assistant is open and works with hardware from many different brands, so you are not locked into one ecosystem. Any energy monitor, smart plug, solar inverter, or utility meter that integrates with Home Assistant can feed data into the Energy dashboard.
 
+## Managing suggested meters
+
+The energy settings suggest compatible meters that are not yet included in your Energy dashboard.
+Open {% my config_energy title="energy settings" %} and select the tab for the type of meter you want to manage.
+
+- Select a meter's name to open its more-info dialog and inspect it before adding it.
+- Choose where the meter belongs under **Add as**, then select **Add** to configure it.
+- Select **Dismiss** to hide one suggestion, or **Dismiss all** to dismiss all suggestions on the current tab, including those behind **Show more**. Dismissing a suggestion does not delete the sensor.
+
+To bring back a dismissed suggestion:
+
+1. Open the three dots {% icon "mdi:dots-vertical" %} menu on the energy settings page and select **Show dismissed meters**. The menu item includes the number of dismissed meters on the current tab and appears only when there are dismissed meters.
+2. Under **Dismissed meters**, select **Restore** to suggest a meter again. You can also choose **Add as** and **Add** to configure it directly.
+3. To hide the dismissed list again, select **Hide dismissed meters** from the same menu.
+
 ## Setting up the Energy dashboard
 
 To add energy data to the dashboard, start with the type of source or device you want to track:
