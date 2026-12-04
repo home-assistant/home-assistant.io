@@ -28,7 +28,7 @@ To show or hide cards on the built-in Energy dashboard, see [customizing the Ene
 </p>
 
 This card allows you to pick what data to show. Changing it in this card will influence the data in all other cards.
-Specific dates and ranges can be selected by opening the date range picker. The current period can be compared to the previous one using the compare data option within the menu.
+Specific dates and ranges can be selected by opening the date range picker, and when viewing a single day, the displayed date includes the day of the week. The current period can be compared to the previous one using the compare data option within the menu.
 With `show_combine_sources`, the menu also has a **Combine sources** option for the energy cards linked to this date picker. The Energy dashboard turns it on for its **Electricity**, **Gas**, and **Water** tabs when they have two or more sources of the same type. For more information, see [combining sources of the same type](/docs/energy/#combining-sources-of-the-same-type).
 
 ### YAML configuration
@@ -614,6 +614,7 @@ link_dashboard: true
 
 The energy sources table card shows all your energy sources, and the corresponding amount of energy.
 If setup, it will also show the costs and compensation per source and the total.
+When period comparison is enabled in a linked [energy date picker](#energy-date-picker), the table keeps its **Source**, **Energy**, and **Cost** columns and shows the previous period's energy and cost directly below each current value in the same cell.
 
 ### YAML configuration
 
