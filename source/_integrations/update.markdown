@@ -43,6 +43,15 @@ information on the update state:
 - `release_summary`: A summary of the release notes for the update available.
 - `release_url`: A link to the full release announcement for the update available.
 
+## Installing an update
+
+To see the details of an update and install it, select the update {% term entity %}, for example on its device page or under {% my updates title="**Settings** > **System** > **Updates**" %}. The dialog shows the installed version, the latest version, and the release notes, if the {% term integration %} provides them.
+
+1. Read the release notes and any message shown above them.
+   - Some integrations show a message above the release notes, as an information note, a warning, or an error. The message tells you what to keep in mind for this update. For example, that a battery-powered device can take hours to update or might need to be woken up, or that you should not interrupt the device while it updates.
+2. To install the update, select **Install**.
+   - If you don't want to install this version, select **Skip**. The entity then shows **Up-to-date** until a newer version is available. To undo this, select **Clear skipped**.
+
 ## Device class
 
 The device class tells Home Assistant whether an update is for the firmware of a device. Home Assistant uses the device class to choose the default name, **Firmware**.
