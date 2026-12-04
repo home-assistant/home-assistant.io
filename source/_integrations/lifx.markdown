@@ -91,8 +91,6 @@ By default, the LIFX Ceiling and LIFX Mirror each show as a single light. Each a
 
 The main light entity always controls the whole light. Disabling one component's light entity also disables the other, and enabling one enables the other. Home Assistant needs to know the state of each component when it controls the other, for example to decide whether turning one off should power off the whole light. Disabling the main light entity also disables its components, and enabling a component also enables the main light entity.
 
-If you added your Ceiling or Mirror before the components were hidden by default, its component entities are disabled instead. To use them, [enable](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) one component's entity. The other component is enabled with it.
-
 - Turning off one component leaves the other as is. If one component is off and the other is turned off, the main light entity will be powered off instead.
 - Home Assistant tries to turn a component back on with the color and brightness it had when it was turned off, even after a restart. This is not always possible. If the color was changed in the LIFX app in the meantime, the component turns on with the new color. If Home Assistant does not know the brightness, it uses the brightness of the other component. If that is not possible, it sets the component to 80% brightness.
 - We recommend turning components on and off using Home Assistant because it saves the component's color and brightness when it turns the component off. This makes it more likely that the component turns back on the way it was.
