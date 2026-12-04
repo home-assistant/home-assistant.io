@@ -525,7 +525,8 @@ Features:
 
 #### Keypad Touch
 
-The broadcast does not identify the keypad model, so the device is added as "Keypad". No encryption key is needed.
+Home Assistant can't identify the keypad model, so it labels the Keypad Touch as **Keypad**, followed by the last characters of its Bluetooth address. For example, **Keypad EEFF**.
+You don't need an encryption key for this device.
 
 Features:
 
