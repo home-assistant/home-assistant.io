@@ -555,6 +555,25 @@ This is more tables compared to 1.x queries, where you have one table per `unit_
 
 ## Querying your data in Influx
 
+Each data point is tagged with the `domain` and the `entity_id` of its entity.
+The `entity_id` tag holds the part of the entity ID after the dot, such as `multi_sensor_battery_level`.
+To find the data of an entity in InfluxDB or in tools like Grafana, filter on the `entity_id` tag instead of the `friendly_name` attribute.
+The `friendly_name` changes when you rename the entity or its device, while the entity ID only changes if you change it yourself.
+
+If you want a readable name of your own that stays the same, add a custom attribute to the entity with [`customize`](/integrations/homeassistant/#editing-entity-settings-in-yaml), and add that attribute to `tags_attributes`.
+For example:
+
+```yaml
+homeassistant:
+  customize:
+    sensor.multi_sensor_temperature:
+      influx_name: "Outdoor temperature"
+
+influxdb:
+  tags_attributes:
+    - influx_name
+```
+
 ### Sensors
 
 For sensors with a unit of measurement defined, the unit of measurement is used as the measurement name and entries are tagged with the second part of the `entity_id`. Therefore you need to add a WHERE clause to the query to filter out values. 
