@@ -38,28 +38,4 @@ Along with the event the following payload parameters are available:
         title: "Download Failed"
  ```
 
-## Sending downloaded images to Android TV or Fire TV
-
-To include an image from a remote server in a [Notifications for Android TV / Fire TV](/integrations/nfandroidtv/) notification, download it to a local [media source](/integrations/media_source/) first.
-
-Prerequisites:
-
-- An administrator account to use the **Download file** action.
-- The Notifications for Android TV / Fire TV integration set up for your TV.
-- Downloader configured to save files in a local media directory that exists and is writable by Home Assistant. On Home Assistant OS, you can use `/media`.
-
-1. Use the [**Download file**](/actions/downloader.download_file/) action to download the image. Enter the remote image URL in **URL**, set **Filename** to a fixed name such as `tv_notification.jpg`, and turn on **Overwrite** to replace the image on each download. The following steps use `https://example.com/image.jpg` as an example URL; replace it with your image's URL in both the download action and the event filter.
-2. After the first successful download, open **Media**, select **Web browser** in the player list, and check that the image appears under **My media**.
-3. Create an automation with an [event trigger](/docs/automation/trigger/#event-trigger). Set **Event type** to `downloader_download_completed`. In **Event data**, enter:
-
-   ```yaml
-   url: "https://example.com/image.jpg"
-   filename: "tv_notification.jpg"
-   ```
-
-   Use exactly the same URL and filename as in step 1, including any query parameters in the URL. The filename is the value of **Filename**, not the full file path. Matching both values prevents other downloads from sending a TV notification.
-4. Add the [**Notifications for Android TV / Fire TV: Send a notification message**](/actions/nfandroidtv.send_message/) action. Select your TV's notify entity, enter a message, and select the downloaded image from **My media** in the **Image** picker.
-5. Save the automation and run the download action again. When the download completes, the notification appears on the TV with the updated image.
-
-Use the completed event to send the notification only after a successful download.
-A failed download emits `downloader_download_failed` instead, so it does not trigger this automation or send a previous image.
+To show a downloaded image in a notification on your TV, refer to [Automation: show an image from a remote server](/integrations/nfandroidtv/#automation-show-an-image-from-a-remote-server) on the Notifications for Android TV / Fire TV page.
