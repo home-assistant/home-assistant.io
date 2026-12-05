@@ -49,7 +49,7 @@ A conversation agent understands your request and decides what to do. The [built
 
 [AI integrations](/integrations/category/ai_voice/ai_models/) add conversation agents that use AI. For example, [OpenAI](/integrations/openai_conversation/) and [Ollama](/integrations/ollama/) add them. These conversation agents understand more freely worded requests, and they can use {% term "AI tools" %}. For example, with AI tools, a conversation agent can tell you the temperature in the living room. For the AI tools that Home Assistant provides, refer to the [LLM integration](/integrations/llm/).
 
-If you turn on **Prefer handling commands locally** in the assistant, the built-in conversation agent tries each command first. Only commands that it doesn't understand go to the AI conversation agent.
+If you turn on **Prefer handling commands locally** in the assistant, the built-in conversation agent tries each command first. Only commands that it doesn't understand go to the AI conversation agent. A question about the state of your home also goes to the AI conversation agent if the built-in conversation agent finds no entities for it. For example, "Are any lights on in the kitchen?" when no lights in the kitchen are exposed to Assist.
 
 ### Voice satellites
 

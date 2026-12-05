@@ -4,9 +4,9 @@ ha_release: '0.102'
 ha_domain: stt
 related:
   - url: https://support.nabucasa.com/hc/articles/29718084245149
-    title: Nabu Casa Cloud speech-to-text service
+    title: Home Assistant Link speech-to-text service
   - docs: /voice_control/voice_remote_cloud_assistant/
-    title: Setting up a Nabu Casa Cloud voice assistant
+    title: Setting up a voice assistant with Home Assistant Link
   - docs: /voice_control/voice_remote_local_assistant/
     title: Setting up a local voice assistant
   - docs: /voice_control/builtin_sentences/

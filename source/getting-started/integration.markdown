@@ -69,10 +69,10 @@ You've added your first integration. You're now ready to use **Workday** in an a
 - Use the Workday sensor in the [automation tutorial](/getting-started/automation/).
 - Add Workday again for another country. For example, to know when your colleagues in another country have a holiday. On the Workday integration page, select **Add service** and follow the same steps as in [Step 1](#step-1-add-the-workday-integration).
 - Add the devices that Home Assistant discovered. For example, smart TVs, printers, or speakers. On the **Integrations** page, under **Discovered**, select **Add** on the device, then follow the steps on screen.
-- Find other integrations in the **Add device or integration** dialog. You can also open it from a dashboard: select **Add to Home Assistant** {% icon "mdi:plus" %} > **Add device or integration**. In the dialog, you can do the following:
+- Find other integrations in the **Add device or integration** dialog. You can also open it from a dashboard: select **Add to Home Assistant** {% icon "mdi:plus" %} > **Add device or integration**. On a narrow screen, such as a phone, select the three dots {% icon "mdi:dots-vertical" %} menu > **Add to Home Assistant** > **Add device or integration**. In the dialog, you can do the following:
   - Under **Add a device**, select **Discovered** to see the devices that Home Assistant found. If you use Zigbee, Z-Wave, or Matter, you also find buttons to add a device of that type.
   - Under **Browse**, you find all integrations by category. To find them by brand instead, select **Browse by: Category** and select **Brand**.
-  - To only show integrations that work without a cloud service, select **Connection: All** and select **Local**.
+  - To only show integrations that work without a cloud service, select **Connection: All** and select **Local**. To only show integrations that use a cloud service, select **Cloud**.
 - Browse the [list of integrations](/integrations/).
 
 {% include getting-started/next_step.html step="Automate Home Assistant" link="/getting-started/automation/" %}

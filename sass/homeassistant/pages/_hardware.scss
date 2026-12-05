@@ -19,6 +19,36 @@
     margin-bottom: 64px;
   }
 
+  // Hubs and services share a row on wide screens: two hub tiles, then
+  // one service tile on the right. The sections share the row's grid lines, so the
+  // tiles start at the same height however long each description is.
+  .hardware-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: auto auto;
+    column-gap: 24px;
+    margin-bottom: 64px;
+
+    .hardware-category {
+      display: grid;
+      grid-row: span 2;
+      grid-template-rows: subgrid;
+      margin-bottom: 0;
+    }
+
+    // Below this width the hub tiles would drop to one column, so the
+    // sections stack instead.
+    @media (max-width: 900px) {
+      display: block;
+      margin-bottom: 0;
+
+      .hardware-category {
+        display: block;
+        margin-bottom: 64px;
+      }
+    }
+  }
+
   .hardware-category-header {
     margin-bottom: 24px;
 
