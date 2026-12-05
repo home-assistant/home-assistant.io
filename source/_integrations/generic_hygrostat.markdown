@@ -17,7 +17,7 @@ Name:
 Humidity sensor:
   description: The sensor entity that measures the current humidity.
 Switch:
-  description: The switch entity that turns the humidifier or dehumidifier on or off.
+  description: The switch or fan entity that turns the humidifier or dehumidifier on or off.
 Device class:
   description: "Whether the controlled switch is a **Humidifier** (`humidifier`) or a **Dehumidifier** (`dehumidifier`)."
 Minimum cycle duration:
@@ -31,7 +31,7 @@ Wet tolerance:
 {% note %}
 The generic hygrostat entity itself must be turned on (`on`) to control the underlying switch. When the hygrostat entity is turned off (`off`), it does not turn the switch on when humidity changes.
 
-Tolerances and cycle settings are stored in the integration configuration (editable under **Settings** > **Devices & services** > **Generic hygrostat** > **Configure** when set up in the UI) and do not appear in the entity's state attributes.
+The tolerances and the minimum cycle duration are not shown in the entity's state attributes. For a hygrostat set up in the UI, you can see and change them in the options of the helper.
 
 Configuration using our user interface provides a subset of options, making this integration more accessible while covering most use cases.
 
