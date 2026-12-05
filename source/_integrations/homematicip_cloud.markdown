@@ -195,7 +195,7 @@ To arm the alarm system anyway, use the [`homematicip_cloud.arm_anyway`](/action
 
 To control the `HmIP-DLD` door lock drive or the door openers of the `HmIP-FLC` and `HmIP-FDC`, allow Home Assistant to do so under **Access Control** in the Homematic IP app.
 
-The door opener is a button entity. If the access authorization has a PIN, use the `homematicip_cloud.pull_latch` action with its `pin` field instead, because the button cannot pass a PIN.
+The door opener is a button entity. If the access authorization has a PIN, use the [`homematicip_cloud.pull_latch`](/actions/homematicip_cloud.pull_latch/) action with its `pin` field instead, because the button cannot pass a PIN.
 
 ### Button events
 
