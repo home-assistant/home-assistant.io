@@ -389,7 +389,10 @@ entities:
   - entity: alarm_control_panel.alarm
     name: Alarm Panel
   - device_tracker.demo_paulus
-  - switch.decorative_lights
+  # Shows only the entity name, without the device name
+  - entity: switch.decorative_lights
+    name:
+      type: entity
   - light.home_lights
   - lock.home_locks
 ```
