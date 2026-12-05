@@ -99,6 +99,8 @@ Heat pumps that report the heat they produce have the following sensors:
 
 Heat pumps that report their current power consumption have a **Power consumption** sensor that shows the electrical power the heat pump draws right now. Viessmann updates the daily consumption values only about once a day, so this sensor is the one to use for live consumption.
 
+The Vitocharge VX3 has a **PV string _name_ power** sensor for each of its PV strings, named after the string as configured on the device, for example **PV string A power**. Comparing the strings shows a failed or shaded string. A **PV string _name_ voltage** sensor for each string is disabled by default.
+
 Gas boilers that report their target temperature have a **Boiler target temperature** sensor that shows the temperature the boiler currently heats its water to.
 
 Gas boilers that report why their burner stopped have a diagnostic sensor for each stop reason, such as **Normal burner stops**, **Burner stops by flame loss**, and **Burner stops without ignition at start**. Each sensor counts how often the burner has stopped for that reason in total. These sensors are disabled by default, so enable the ones you want to follow.
