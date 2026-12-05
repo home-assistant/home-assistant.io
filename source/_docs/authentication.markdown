@@ -15,12 +15,14 @@ related:
 
 The authentication system secures access to Home Assistant.
 
-## Accounts and passwords overview
+## Home Assistant account and Nabu Casa account
 
-Home Assistant uses separate accounts for signing in to your Home Assistant system and for optional cloud services. Knowing which account a sign-in prompt asks for helps avoid failed logins and password manager mix-ups.
+Home Assistant uses two separate accounts, each with its own password:
 
-- **Home Assistant user account**: Created during [onboarding](/getting-started/onboarding/) or under [People and user configuration](/docs/configuration/user-configuration/). It uses a **username** and a password stored on your Home Assistant system. Use this account on the Home Assistant login screen whether you connect locally, over a remote URL (including a Home Assistant Link remote URL), or through the Home Assistant Companion app.
-- **Home Assistant Link (Nabu Casa) account**: Create this separate account when you start a free trial or subscribe to [Home Assistant Link](/link/). It uses an **email address** and its own password. Use this account only to connect your system under {% my link title="**Settings** > **Home Assistant Link**" %} or to sign in to the Nabu Casa account portal, not on your Home Assistant login screen.
+- Your Home Assistant user account signs you in to Home Assistant itself. You get it during [onboarding](/getting-started/onboarding/), or an administrator adds you under [People](/docs/configuration/user-configuration/). It has a username, not an email address. You use it on the Home Assistant login screen, whether you connect at home, through a remote URL (including your Home Assistant Link URL), or in the [Home Assistant Companion app](https://companion.home-assistant.io/docs/getting_started/).
+- Your Nabu Casa account is optional. You only need it for [Home Assistant Link](/link/), and you create it when you start a free trial. It uses an email address. You use it to sign in under {% my link title="**Settings** > **Home Assistant Link**" %}, to restore a Home Assistant Link backup during onboarding, and on the Nabu Casa account page. You never use it on the Home Assistant login screen.
+
+If you use a password manager, save the two accounts as separate entries.
 
 {% tip %}
 If you use a password manager, save your Home Assistant user account (username and password) separately from your Home Assistant Link account (email and password). When connecting remotely through a Home Assistant Link URL or the Companion app, Home Assistant still asks for your Home Assistant username and password, not your Nabu Casa email.
