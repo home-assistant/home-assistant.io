@@ -483,7 +483,7 @@ You need an administrator account to run this action. Home Assistant must have s
 
 If the YAML is invalid or the Alexa configuration fails validation, the action reports an error and Home Assistant keeps the previous configuration. Correct the YAML and run the action again.
 
-Changing, adding, or removing `client_id` or `client_secret` requires a Home Assistant restart. If you disable Smart Home by removing the `smart_home` section and reloading, restore the original credential settings to re-enable it without a restart.
+The `client_id` and `client_secret` options are only needed for [proactive events](#proactive-events). Adding, changing, or removing either option requires a Home Assistant restart. If you disable Smart Home by removing the `smart_home` section and reloading, restore the original credential settings to re-enable it without a restart.
 
 ## Supported platforms
 
