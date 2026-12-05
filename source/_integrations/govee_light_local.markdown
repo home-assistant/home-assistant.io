@@ -285,6 +285,8 @@ H8811,
 H8840,
 H8841
 
+If your model isn't in this list, Home Assistant still adds it, but you can only turn it on and off. Brightness, color, and scenes are not available, and the log shows a warning that the device is not supported. This also applies to new versions of a listed model, such as the H805D. To get full support for your model, ask for it to be added in the [underlying library](https://github.com/Galorhallen/govee-local-api/issues).
+
 {% note %}
 Some scenes may not be supported from all devices. If you find a scene that's not working with a specific model, please open an issue at the [underlying library](https://github.com/Galorhallen/govee-local-api/issues)
 {% endnote %}
