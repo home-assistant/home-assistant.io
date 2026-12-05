@@ -1,5 +1,5 @@
 ---
-description: Use current fuel prices from Danish fuel stations in Home Assistant using the Fuelprices.dk API.
+description: Track fuel and electric vehicle charging prices in Denmark using the Fuelprices.dk API.
 ha_release: 2026.8
 ha_domain: fuelprices_dk
 related:
@@ -7,13 +7,12 @@ related:
     title: Fuelprices.dk
 ---
 
-The **Fuelprices.dk** {% term integration %} uses the [Fuelprices.dk API](https://fuelprices.dk) as a source for fuel price data from Danish fuel companies.
-
-All station data and prices are provided by [Fuelprices.dk](https://fuelprices.dk) and the fuel companies.
+The **Fuelprices.dk** {% term integration %} uses the [Fuelprices.dk API](https://fuelprices.dk) to track fuel and electric vehicle charging prices in Denmark.
 
 ## Companies currently supported
 
-To view a list of currently supported companies, refer to [Fuelprices.dk Companies](https://fuelprices.dk/selskaber).
+- [Fuel companies](https://fuelprices.dk/selskaber)
+- [Charging providers](https://chargeprices.dk/lade-selskaber)
 
 ## Prerequisites
 
@@ -28,45 +27,52 @@ To set up the integration, you need a valid [Fuelprices.dk](https://fuelprices.d
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
+Price type:
+  description: Choose **Fuel prices** for petrol or diesel stations or **Charging prices** for electric vehicle charging stations. **Fuel prices** is selected by default.
 API key:
   description: Your personal API key from the Fuelprices.dk registration email.
 Select company:
-  description: Choose a fuel company to show only its stations in the station list.
+  description: Choose a fuel company or charging provider to show its stations in the station list.
 Select station:
   description: Choose the first station you want Home Assistant to create price sensors for.
 {% endconfiguration_basic %}
 
 ### Add another station
 
+You can add both fuel and charging stations to the same Fuelprices.dk entry using its existing API key.
+
 1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
 2. Select **Fuelprices.dk**.
-3. On the integration page, select **Add station**. If prompted, select the entry you want to add the station to.
-4. In **Select company**, choose the fuel company and select **Submit**.
+3. On the integration page, select **Add fuel station** or **Add charging station**. If prompted, select the entry you want to add the station to.
+4. In **Select company**, choose the fuel company or charging provider and select **Submit**.
 5. In **Select station**, choose the station you want to add and select **Submit**.
+
+On the integration page, stations are labeled **Fuel station** or **Charging station**.
 
 ## Supported functionality
 
 ### Sensors
 
-For each station you add, Home Assistant automatically creates one price sensor for every fuel product Fuelprices.dk reports for that station.
+For each station you add, Home Assistant creates one sensor for each fuel or charging price reported by the API.
+
+- Fuel prices are shown in Danish kroner per liter (DKK/L).
+- Charging prices use the unit reported by the API for each price, such as Danish kroner per kilowatt-hour (DKK/kWh).
 
 ## Data updates
 
-The integration {% term polling polls %} [Fuelprices.dk](https://fuelprices.dk) every hour.
-
-The integration does not modify values. Home Assistant shows the values exactly as returned by [Fuelprices.dk](https://fuelprices.dk).
+The integration {% term polling polls %} [Fuelprices.dk](https://fuelprices.dk) every hour for the stations you configured.
 
 ## Known limitations
 
-- Data availability and freshness depend on [Fuelprices.dk](https://fuelprices.dk) and the fuel companies.
-- Some stations may not provide all products.
+- Data availability and freshness depend on [Fuelprices.dk](https://fuelprices.dk), fuel companies, and charging providers.
+- The available fuel products and charging prices vary by station.
 
 ## Troubleshooting
 
 - **Invalid API key**: Verify that your API key is correct and still active.
 - **Cannot connect**: Check your internet connection and try again later.
 - **Rate limit exceeded**: Wait and try again later.
-- **Missing prices for a product**: Verify that the selected station provides that product on [Fuelprices.dk](https://fuelprices.dk).
+- **Missing prices**: Check the selected station on [Fuelprices.dk](https://fuelprices.dk) for fuel prices or [Chargeprices.dk](https://chargeprices.dk) for charging prices.
 
 ## Removing the integration
 
