@@ -71,10 +71,69 @@ The integration {% term polling polls %} [Fuelprices.dk](https://fuelprices.dk) 
 
 ## Troubleshooting
 
-- **Invalid API key**: Verify that your API key is correct and still active.
-- **Cannot connect**: Check your internet connection and try again later.
-- **Rate limit exceeded**: Wait and try again later.
-- **Missing prices**: Check the selected station on [Fuelprices.dk](https://fuelprices.dk) for fuel prices or [Chargeprices.dk](https://chargeprices.dk) for charging prices.
+{% details "Invalid API key provided" %}
+
+### Symptom
+
+The setup or reauthentication form shows "Invalid API key provided".
+
+#### Description
+
+Fuelprices.dk rejected the API key. The key may have been entered incorrectly or may have expired.
+
+#### Resolution
+
+Copy your active API key from Fuelprices.dk and enter it again in Home Assistant.
+
+{% enddetails %}
+
+{% details "Failed to connect" %}
+
+### Symptom
+
+The setup form shows "Failed to connect" when you try to load companies or stations.
+
+#### Description
+
+Home Assistant could not load the list from Fuelprices.dk. A network problem or a temporary service outage can cause this.
+
+#### Resolution
+
+Check your Home Assistant instance's internet connection and try again.
+
+{% enddetails %}
+
+{% details "Too many requests to the API" %}
+
+### Symptom
+
+The setup form shows "Too many requests to the API. Please try again later."
+
+#### Description
+
+Fuelprices.dk has temporarily limited requests.
+
+#### Resolution
+
+Wait before retrying setup.
+
+{% enddetails %}
+
+{% details "Missing prices" %}
+
+### Symptom
+
+A price sensor is missing or shows an unknown or unavailable value.
+
+#### Description
+
+Fuelprices.dk may have no current price for that product or station.
+
+#### Resolution
+
+Check the selected station on [Fuelprices.dk](https://fuelprices.dk) for fuel prices or [Chargeprices.dk](https://chargeprices.dk) for charging prices. If the price is listed there, check the sensor again after Home Assistant's next hourly update.
+
+{% enddetails %}
 
 ## Removing the integration
 
