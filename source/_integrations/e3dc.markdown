@@ -125,7 +125,7 @@ Power meters appear as soon as the power station reports them, including ones yo
 
 ## Data updates
 
-The integration polls the power station every 5 seconds. Every 10 minutes, it also looks for additional inverters that were connected since it started.
+The integration polls the power station every 5 seconds. Every 10 minutes, it also looks for additional inverters that you connected after the integration started.
 
 ## Troubleshooting
 
