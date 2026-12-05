@@ -12,6 +12,7 @@ ha_codeowners:
 ha_domain: bambu_lab
 ha_integration_type: device
 ha_platforms:
+  - button
   - camera
   - diagnostics
   - light
@@ -60,6 +61,8 @@ To set up the integration, you need three things from your printer. You can find
 
 The printer does not have to be in LAN only mode.
 
+To pause, resume, or stop a print from Home Assistant, a printer with recent firmware has to be in developer mode. Developer mode needs LAN only mode, which disconnects the printer from the Bambu Lab cloud. You turn on both in the network settings on the screen of the printer. Without developer mode, you can still follow the printer and control its light, but Home Assistant does not add the buttons for such a printer.
+
 Some printers serve the video of their camera as a stream, which is turned off by default. To see the camera of such a printer in Home Assistant, turn on the video stream for your local network in the settings of the printer.
 
 {% include integrations/config_flow.md %}
@@ -78,6 +81,23 @@ Before Home Assistant sends the access code, it checks that the device at the ad
 ## Supported functionality
 
 The **Bambu Lab** integration adds your printer as a device, with the following entities.
+
+### Buttons
+
+- **Pause print**
+  - **Description**: Pauses the print.
+  - **Available for printers**: Printers that accept commands from Home Assistant.
+  - **Remarks**: Only available while the printer is printing.
+- **Resume print**
+  - **Description**: Resumes a paused print.
+  - **Available for printers**: Printers that accept commands from Home Assistant.
+  - **Remarks**: Only available while the print is paused.
+- **Stop print**
+  - **Description**: Stops the print. A stopped print cannot be resumed.
+  - **Available for printers**: Printers that accept commands from Home Assistant.
+  - **Remarks**: Only available while the printer is printing, or while the print is paused.
+
+Home Assistant only adds the buttons when the printer accepts commands. A printer with recent firmware only does that in developer mode, as described in the [prerequisites](#prerequisites). If you turn on developer mode after you set up the printer, reload the integration to get the buttons.
 
 ### Cameras
 
@@ -200,7 +220,8 @@ When the connection to the printer is lost, for example because the printer is t
 
 ## Known limitations
 
-- Apart from the chamber light, the integration cannot control the printer yet. For example, you cannot pause a print.
+- You cannot start a print, and you cannot change the print speed, the fans, or the temperatures.
+- A printer with recent firmware only lets Home Assistant pause, resume, or stop a print while it is in developer mode.
 - The live video of a printer with a video stream might not play when you set up the printer with a hostname, like `printer.local`. Set up the printer with its IP address instead.
 - Home Assistant does not find printers on your network by itself yet. You enter the IP address and serial number yourself.
 - If the access code of the printer changes, the integration can no longer connect. Remove the printer from Home Assistant, and add it again with the new access code.
@@ -292,6 +313,42 @@ A printer with a video stream only serves it on your network when it is turned o
 1. If your printer has a video stream, turn it on in the settings of the printer, as described in the [prerequisites](#prerequisites).
    - Result: The camera becomes available right away.
 2. Make sure Home Assistant can reach the printer on TCP port 322 for a video stream, or on TCP port 6000 for images. If the printer is in a different network than Home Assistant, allow this port in your firewall.
+
+{% enddetails %}
+
+{% details "The buttons are missing" %}
+
+### Symptom: The printer has no buttons to pause, resume, or stop a print
+
+The sensors of the printer show values, but the printer has no **Pause print**, **Resume print**, and **Stop print** buttons.
+
+#### Description
+
+Home Assistant only adds the buttons when the printer accepts commands. A printer with recent firmware only accepts commands in developer mode.
+
+#### Resolution
+
+1. Turn on developer mode on your printer, as described in the [prerequisites](#prerequisites).
+2. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select the **Bambu Lab** integration.
+3. On your printer, select the three dots {% icon "mdi:dots-vertical" %} menu, then select **Reload**.
+   - Result: The buttons are added to the printer.
+
+{% enddetails %}
+
+{% details "The buttons are unavailable" %}
+
+### Symptom: The buttons are unavailable, while the sensors work
+
+The sensors of the printer show values, but **Pause print**, **Resume print**, or **Stop print** is unavailable.
+
+#### Description
+
+A button is only available when the printer can do what it asks. For example, you cannot pause a print while the printer is not printing. The buttons also become unavailable when you turn off developer mode on a printer that needs it.
+
+#### Resolution
+
+1. Check the **Print status** sensor. **Pause print** needs it to be **Printing**, and **Resume print** needs it to be **Paused**.
+2. If the buttons stay unavailable during a print, check that developer mode is still on, as described in the [prerequisites](#prerequisites).
 
 {% enddetails %}
 
