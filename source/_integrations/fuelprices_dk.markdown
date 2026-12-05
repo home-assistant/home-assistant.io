@@ -34,7 +34,7 @@ API key:
 Select company:
   description: Choose a fuel company or charging provider to show its stations in the station list.
 Select station:
-  description: Choose the first station you want Home Assistant to create price sensors for.
+  description: Choose the first station you want Home Assistant to create price sensors for. The station list shows the address when available and the station ID otherwise.
 {% endconfiguration_basic %}
 
 ### Add another station
@@ -57,6 +57,8 @@ For each station you add, Home Assistant creates one sensor for each fuel or cha
 
 - Fuel prices are shown in Danish kroner per liter (DKK/L).
 - Charging prices use the unit reported by the API for each price, such as Danish kroner per kilowatt-hour (DKK/kWh).
+
+Long-term price statistics are available for fuel prices.
 
 ## Data updates
 
