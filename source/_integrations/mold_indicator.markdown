@@ -88,3 +88,5 @@ With the three measured temperatures (in Celsius or Fahrenheit), the calibration
 ```text
 calibration_factor = (temp_indoor - temp_outdoor) / (temp_criticalpoint - temp_outdoor)
 ```
+
+The calibration factor is the inverse of the temperature factor (f<sub>Rsi</sub>) that building physics standards such as ISO 13788 use for the same surface. If you already know the temperature factor of the critical point, for example from an energy audit, the calibration factor is 1 divided by that temperature factor. For example, a temperature factor of 0.8 gives a calibration factor of 1.25.
