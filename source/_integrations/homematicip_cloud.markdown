@@ -362,30 +362,71 @@ The cloud limits how many requests an IP address may send. If it throttles your 
 - Presses of buttons that are directly paired to an actuator do not reach Home Assistant.
 - There is no double-press event. A double press arrives as two `short_release` events.
 
-## Report a new device or a missing value
+## Troubleshooting
 
-If a device shows up in the Homematic IP app but not in Home Assistant, or a value is missing, the [homematicip Python library](https://github.com/hahn-th/homematicip-rest-api) that the integration uses most likely does not support it yet.
+{% details "Setup doesn't continue after you press the button" %}
+
+### Symptom: Setup keeps waiting for the access point
+
+You pressed the button on the access point, but setup doesn't continue.
+
+#### Description
+
+If your installation has more than one access point, for example, an HmIP-HAP and an HmIPW-DRAP, only the primary access point can register with Home Assistant. The primary access point's LED is blue, and the other access points' LEDs are turquoise. The primary access point isn't always the HmIP-HAP.
+
+#### Resolution
+
+1. During setup, enter the primary access point's SGTIN under **Access point ID (SGTIN)**, then press the button on that access point.
+2. If the colors are hard to tell apart, try setting up the other access point.
+
+{% enddetails %}
+
+{% details "Can't control a lock or door opener" %}
+
+### Symptom: A lock or door opener does not react
+
+The device shows its state in Home Assistant, but nothing happens when you lock, unlock, or open it.
+
+#### Resolution
+
+1. Allow Home Assistant to control the device under **Access Control** in the Homematic IP app, see [door locks and door openers](#door-locks-and-door-openers).
+2. For the `HmIP-DLD`, also make sure that no PIN is set.
+
+{% enddetails %}
+
+{% details "All entities are unavailable" %}
+
+### Symptom: All HomematicIP Cloud entities are unavailable
+
+The entities of all your Homematic IP devices are unavailable at the same time.
+
+#### Description
+
+Home Assistant has lost the connection to the Homematic IP cloud.
+
+#### Resolution
+
+1. Check whether the Homematic IP app still reaches your devices.
+2. If the setup shows that the cloud is throttling your IP address, wait until the time in the message has passed. Home Assistant then reconnects by itself.
+
+{% enddetails %}
+
+{% details "A device or a value is missing" %}
+
+### Symptom: A device or value from the Homematic IP app is missing
+
+A device shows up in the Homematic IP app but not in Home Assistant, or a value is missing.
+
+#### Description
+
+The [homematicip Python library](https://github.com/hahn-th/homematicip-rest-api) that the integration uses most likely does not support it yet. Support for a device lands in the library first and reaches Home Assistant with a later release.
+
+#### Resolution
 
 1. Go to {% my integrations title="**Settings** > **Devices & services**" %}, open the **HomematicIP Cloud** integration, and select **Download diagnostics**. Device IDs, labels, locations, and tokens are replaced with placeholders, so you can share the file publicly.
 2. Open a [new issue](https://github.com/hahn-th/homematicip-rest-api/issues/new) on the library repository, name the device model and what you use it for, and attach the diagnostics file.
 
-Support for a device lands in the library first and reaches Home Assistant with a later release.
-
-## Troubleshooting
-
-### Setup doesn't continue after you press the button on the access point
-
-If your installation has more than one access point, for example, an HmIP-HAP and an HmIPW-DRAP, only the primary access point can register with Home Assistant. During setup, enter the primary access point's SGTIN under **Access point ID (SGTIN)**, then press the button on that access point.
-
-The primary access point's LED is blue, and the other access points' LEDs are turquoise. The primary access point isn't always the HmIP-HAP. If the colors are hard to tell apart, try setting up the other access point.
-
-### Home Assistant cannot control a lock or door opener
-
-Allow Home Assistant to control the device under **Access Control** in the Homematic IP app. For the `HmIP-DLD`, also make sure that no PIN is set.
-
-### All entities are unavailable
-
-Home Assistant has lost the connection to the Homematic IP cloud. Check whether the Homematic IP app still reaches your devices. If the setup shows that the cloud is throttling your IP address, wait until the time in the message has passed, Home Assistant then reconnects by itself.
+{% enddetails %}
 
 ## Removing the integration
 
