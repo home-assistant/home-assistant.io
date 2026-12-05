@@ -28,6 +28,17 @@ Target the media player you want to control, then provide the following data:
 
 For example, to play the album Harvest by Neil Young, set `media_content_id` to `Library/Artists/Neil Young/Harvest`. To play BBC Radio 4, set `media_content_id` to `My Live Radio/BBC Radio 4`.
 
+If a name in the path contains a slash (`/`), put that part of the path in double quotes, so that the slash is not taken as a separator. For example, to play the album Rock the Rebel/Metal the Devil by Volbeat:
+
+```yaml
+action: media_player.play_media
+target:
+  entity_id: media_player.living_room
+data:
+  media_content_type: music
+  media_content_id: 'Library/Artists/Volbeat/"Rock the Rebel/Metal the Devil"'
+```
+
 {% include integrations/actions.md %}
 
 ## Roon endpoint volume control via Home Assistant
