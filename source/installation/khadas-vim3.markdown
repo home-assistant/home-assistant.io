@@ -51,7 +51,7 @@ To write Home Assistant to your SD card with the Home Assistant Installer:
 
 1. With the Khadas VIM3 powered off, insert the SD card you just created.
 2. Connect an Ethernet cable that has internet access and connect power to the board.
-   - If the internal eMMC already contains another operating system, hold the **Function** button while pressing the **Power** button (or clear the conflicting bootloader from eMMC) so the board boots from the SD card.
+   - If the internal eMMC already contains another operating system, hold the **Function** button while pressing the **Power** button so the board boots from the SD card.
 3. In the Home Assistant Installer, select **Next**.
    - Result: The installer looks for your Khadas VIM3 on the network. Keep the Khadas VIM3 powered on.
 
