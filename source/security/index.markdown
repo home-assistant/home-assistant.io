@@ -62,7 +62,6 @@ As an open source project, Home Assistant cannot offer bounties for security vul
 
 You can stay informed about new Home Assistant security advisories and disclosures using any of the following options:
 
-- **GitHub security alerts**: Go to the [Home Assistant Core repository](https://github.com/home-assistant/core) on GitHub, select **Watch**, select **Custom**, and enable **Security alerts**. Notifications are delivered based on your [GitHub notification settings](https://github.com/settings/notifications).
 - **GitHub Security Advisories**: Review published advisories on the [Home Assistant Core Security Advisories](https://github.com/home-assistant/core/security/advisories) page.
 - **Home Assistant blog feed**: Subscribe to the [Home Assistant blog Atom feed](/atom.xml) in your feed reader to follow release announcements and security disclosure posts.
 
