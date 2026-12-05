@@ -165,7 +165,7 @@ Provides per-port PoE control. Entities are disabled by default. This feature re
 
 ### Port control
 
-Provides individual control to enable or disable switch ports. Entities are disabled by default. This feature requires admin privileges.
+Provides individual control to enable or disable switch ports. Entities are disabled by default. This feature requires admin privileges. Each port's controls and measurements belong to its own [child device](/docs/configuration/customizing-entities/#parent-and-child-devices) under the parent UniFi Network device, so you can give each port its own name and {% term area %}.
 
 ### Control DPI Traffic Restrictions
 
@@ -215,7 +215,7 @@ Get entities reporting uptime per network client or UniFi Network device.
 
 ### Power Outlet sensor
 
-Get entities reporting the power utilization for outlets that support metrics (such as the AC outlets on the USP-PDU-Pro).
+Get entities reporting the power utilization for outlets that support metrics (such as the AC outlets on the USP-PDU-Pro). Each outlet has its own [child device](/docs/configuration/customizing-entities/#parent-and-child-devices) under the parent UniFi Network device, grouping that outlet's switch and measurement entities together.
 
 ### UPS sensors
 
