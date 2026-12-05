@@ -16,14 +16,26 @@ When Home Assistant discovers a new SMA device, or when you manually add one, th
 - **Host**: the hostname or IP address (if discovered via DHCP, this field will not be displayed as it's known via discovery)
 - Use SSL certificate
 - Verify SSL certificate
-- **Group**: choose either **user** or **installer** (default: **user**). Ask your installer if you’re unsure which to use
+- **Group**: choose either **User** or **Installer** (default: **User**). This is the user group you sign in with on the web interface of the device, not a username. Ask your installer if you’re unsure which to use
 - **Password**: use your password or ask your installer the default password that has been set up
 
-## Supported Devices
+## Reconfiguration
+
+To check or change the host, SSL settings, group, or password, reconfigure the integration. You don't need to remove and re-add it.
+
+1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select **SMA Solar**.
+2. Next to the entry, select the three dots {% icon "mdi:dots-vertical" %} menu. Then, select **Reconfigure**.
+3. Change the settings and select **Submit**.
+
+If Home Assistant can no longer sign in to the device, for example because the password changed, it asks you to re-authenticate and enter the new password.
+
+## Supported devices
 
 Not all inverters, energy meters and batteries from SMA are supported.
 
 The integration uses the device's web interface (called webconnect). Before you start, make sure you can connect to the solar inverter from your favorite web browser. Devices with the ennexos operating system (like the Tripower X series) and all Energy Meters (SMA Energy Meter and SMA Sunny Home Manager) are not supported.
+
+Home Assistant discovers SMA devices on your network by their hostname and network address, so it can also discover a device that the integration doesn't support. If setup of a discovered device fails, check that it has a webconnect interface.
 
 ## Sensors
 
