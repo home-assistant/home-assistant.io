@@ -21,7 +21,7 @@ The integration works with Sony TVs that use the standard Sony infrared command 
 
 The integration uses codes shared by many Sony Blu-ray players manufactured from 2009 onward, including the UBP-X700. IRDB and Flipper-IRDB databases confirm support for many different models.
 
-{% details "Example compatible Blu-ray remotes" %}
+{% details "Example of a compatible Blu-ray remote" %}
 
 ![Sony RMT-VB201D Blu-ray remote control](/images/integrations/sony_infrared/sony-rmt-vb201d.jpg)
 
@@ -58,11 +58,12 @@ Infrared emitter:
 
 - **Sony Blu-ray**
   - **Description**: Represents the Blu-ray player and controls it over infrared.
-  - **Supported features**: Play, pause, stop, previous scene/track, and next scene/track.
+  - **Supported features**: Play, pause, stop, previous track, and next track. Depending on the disc, these go to the previous or next chapter or scene.
 
-#### Button
+#### Buttons
 
 For all other commands, the following button entities are provided:
+
  - **Power**: Toggles the Blu-ray player power state.
  - **Eject**: Ejects the disc.
  - **Red, Green, Yellow, Blue**: Color buttons for special functions.
