@@ -71,7 +71,7 @@ You've added your first integration. You're now ready to use **Workday** in an a
 - Add the devices that Home Assistant discovered. For example, smart TVs, printers, or speakers. On the **Integrations** page, under **Discovered**, select **Add** on the device, then follow the steps on screen.
 - Find other integrations in the **Add device or integration** dialog. You can also open it from a dashboard: select **Add to Home Assistant** {% icon "mdi:plus" %} > **Add device or integration**. On a narrow screen, such as a phone, select the three dots {% icon "mdi:dots-vertical" %} menu > **Add to Home Assistant** > **Add device or integration**. In the dialog, you can do the following:
   - Under **Add a device**, select **Discovered** to see the devices that Home Assistant found. If you use Zigbee, Z-Wave, or Matter, you also find buttons to add a device of that type.
-  - Under **Browse**, you find all integrations by category. To find them by brand instead, select **Browse by: Category** and select **Brand**.
+  - Under **Browse**, you find all integrations by brand. To find them by category instead, select **Browse by: Brand** and select **Category**. The dialog remembers your choice in this browser.
   - To only show integrations that work without a cloud service, select **Connection: All** and select **Local**. To only show integrations that use a cloud service, select **Cloud**.
 - Browse the [list of integrations](/integrations/).
 
