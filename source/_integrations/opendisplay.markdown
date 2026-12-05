@@ -128,10 +128,41 @@ automation: |
 
 {% enddetails %}
 
+### Automation: Show an image in 4-level grayscale
+
+Some panels offer extra drive modes, such as 4-level grayscale, next to their default black and white refresh. Keep the display's color scheme on its default and name the mode in the action.
+
+- **Trigger**: Time: 07:00:00
+- **Action**: OpenDisplay: Upload image
+  - **Device**: Your OpenDisplay device
+  - **Image**: The image to show
+  - **Drive mode**: `gray4`
+
+{% details "Show example YAML" %}
+
+{% example %}
+automation: |
+  alias: "Show a grayscale image every morning"
+  triggers:
+    - trigger: time
+      at: "07:00:00"
+  actions:
+    - action: opendisplay.upload_image
+      data:
+        device_id: "a1b2c3d4e5f6"
+        image:
+          media_content_id: "media-source://media_source/local/daily.png"
+          media_content_type: "image/png"
+        drive_mode: gray4
+{% endexample %}
+
+{% enddetails %}
+
 ## Known limitations
 
 - Bluetooth Low Energy range is limited. Displays far from a Bluetooth adapter can have unreliable transfers.
 - Starting a new image upload cancels an upload that is already in progress for the same integration entry.
+- Tone compression cannot be combined with a drive mode in the **Upload image** action.
 
 ## Troubleshooting
 
