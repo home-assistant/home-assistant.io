@@ -72,6 +72,11 @@ For this to work, you'll need to configure [My Home Assistant](https://my.home-a
 
 {% include integrations/config_flow.md %}
 
+You'll be redirected to Volvo's sign-in page. Make sure to:
+
+- Select the **Remember me** checkbox to extend your authentication token's lifetime to three months.
+- Sign in with the same account you use with your vehicle.
+
 {% configuration_basic %}
 API key:
     description: "Enter the API key obtained in the prerequisites steps."
@@ -273,7 +278,13 @@ Every poll operation accounts for about a dozen calls (depends on model).
 
 ## Known limitations
 
+### Volvo app comparison
+
 The official Volvo app has access to a more feature-rich API. As a result, this integration cannot provide live updates, display tire pressure values, start air purifying, schedule climatization, show climatization status, and so on.
+
+### Token lifetime
+
+Volvo tokens can be refreshed for up to three months. After that, you need to reauthenticate. The integration notifies you when reauthentication is required.
 
 ## Troubleshooting
 
