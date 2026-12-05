@@ -258,6 +258,9 @@ Or else, the BIOS might provide you with a tool to add boot options, there you c
 1. Insert the boot medium ({{ site.installation.types[page.installation_type].installation_media }}) you just created.
 2. Plug in an Ethernet cable that is connected to the network and to the internet and power the system on.
    - Note: Internet is required because the newly installed Home Assistant OS does not contain all Home Assistant components yet. It downloads the latest version of Home Assistant Core on first start.
+   {% if page.installation_type == 'khadas-vim3' %}
+   - If the eMMC of your Khadas VIM3 already has an operating system, the board might start from the eMMC instead of the SD card. In that case, you might need to erase the eMMC. For details, refer to the Khadas documentation on [creating a bootable TF card](https://docs.khadas.com/products/sbc/vim3/development/create-bootable-tf-card).
+   {% endif %}
 
 {% endif %}
 
