@@ -481,6 +481,8 @@ You need an administrator account to run this action. Home Assistant must have s
 2. In Home Assistant, go to {% my tools_actions title="**Settings** > **Tools** > **Actions**" %}, select **Reload** for **Amazon Alexa** (`alexa.reload`), and perform the action.
 3. If you changed which devices are exposed or how they appear, ask Alexa to discover devices. Alexa picks up the new settings on its next discovery request.
 
+You can also reload the Alexa Smart Home configuration from {% my server_controls title="**Settings** > **Tools** > **YAML**" %} by selecting **Amazon Alexa** under **YAML configuration reloading**.
+
 If the YAML is invalid or the Alexa configuration fails validation, the action reports an error and Home Assistant keeps the previous configuration. Correct the YAML and run the action again.
 
 The `client_id` and `client_secret` options are only needed for [proactive events](#proactive-events). Adding, changing, or removing either option requires a Home Assistant restart. If you disable Smart Home by removing the `smart_home` section and reloading, restore the original credential settings to re-enable it without a restart.

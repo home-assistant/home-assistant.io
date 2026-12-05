@@ -15,6 +15,8 @@ You need administrator rights to run this action. If you are adding `alexa.smart
 2. Go to {% my tools_actions title="**Settings** > **Tools** > **Actions**" %}.
 3. Select **Reload** for **Amazon Alexa** and then select **Perform action**.
 
+You can also reload the Alexa Smart Home configuration from {% my server_controls title="**Settings** > **Tools** > **YAML**" %} by selecting **Amazon Alexa** under **YAML configuration reloading**.
+
 The action has no targets or options.
 
 {% include actions/yaml_header.md %}
