@@ -483,6 +483,8 @@ You need an administrator account to run this action. Home Assistant must have s
 
 If the YAML is invalid or the Alexa configuration fails validation, the action reports an error and Home Assistant keeps the previous configuration. Correct the YAML and run the action again.
 
+Changing, adding, or removing `client_id` or `client_secret` requires a Home Assistant restart. If you disable Smart Home by removing the `smart_home` section and reloading, restore the original credential settings to re-enable it without a restart.
+
 ## Supported platforms
 
 Home Assistant supports the following integrations through Alexa using a Smart Home Skill. For Home Assistant Link Users, documentation can be found [here](https://www.nabucasa.com/config/amazon_alexa/).
