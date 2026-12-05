@@ -35,7 +35,7 @@ Not all inverters, energy meters and batteries from SMA are supported.
 
 The integration uses the device's web interface (called webconnect). Before you start, make sure you can connect to the solar inverter from your favorite web browser. Devices with the ennexos operating system (like the Tripower X series) and all Energy Meters (SMA Energy Meter and SMA Sunny Home Manager) are not supported.
 
-Home Assistant discovers SMA devices on your network by their hostname and network address, so it can also discover a device that the integration doesn't support. If setup of a discovered device fails, check that it has a webconnect interface.
+Home Assistant discovers SMA devices on your network by their hostname and MAC address, so it can also discover a device that the integration doesn't support. If setup of a discovered device fails, check that it has a webconnect interface.
 
 ## Sensors
 
