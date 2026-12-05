@@ -120,6 +120,15 @@ In short, when any group member entity is `unlocked`, the group will also be `un
 
 ### Media player groups
 
+A media player group has two modes:
+
+- **All members** (`all`, the default): commands are sent to all members.
+- **First available** (`first_available`): the group uses only the first member, in the listed order, whose state is not `unavailable` or `unknown`. A member that is `off` counts as available. The group shows the state and the supported features of that member, and all commands, including media and announcements, are sent to that member only. If that member becomes `unavailable` or `unknown`, the group switches to the next one. The attribute `first_available_entity_id` shows which member is used. This is useful for one announcement target per room with a fallback speaker.
+
+In mode **First available**, the group state is `unavailable` if all group members are `unavailable` or missing, `unknown` if no member has a known state, and otherwise the state of the selected member.
+
+In mode **All members**, the group state is calculated as follows:
+
 - The group state is `unavailable` if all group members are `unavailable`.
 - Otherwise, the group state is `unknown` if all group members are `unknown` or `unavailable`.
 - Otherwise, the group state is `buffering` if all group members are `buffering`.
@@ -165,6 +174,7 @@ These are the attributes available for a group.
 | Attribute                            | Data                                                                                                                            |
 | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
 | `entity_id`                          | List of all the `entity_id`'s in the group.                                                                                     |
+| `first_available_entity_id`          | Only for media player groups in mode `first_available`. The member that is currently used.                                      |
 
 ## YAML configuration
 
@@ -285,6 +295,19 @@ media_player:
       - media_player.living_room_tv
 ```
 
+Example YAML configuration of a media_player group that plays on the first available speaker:
+
+```yaml
+# Example configuration.yaml entry
+media_player:
+  - platform: group
+    name: "Kitchen announcements"
+    mode: first_available
+    entities:
+      - media_player.kitchen_sonos
+      - media_player.kitchen_voice
+```
+
 Example YAML configuration of a sensor group:
 
 ```yaml
@@ -338,6 +361,11 @@ all:
   required: false
   type: boolean
   default: false
+mode:
+  description: "Only available for `media_player` group. `all` sends commands to all members. `first_available` uses only the [first available member](#media-player-groups)."
+  type: string
+  required: false
+  default: all
 type:
   description: "Only available for `sensor` group. The type of sensor: `min`, `max`, `last`, `first_available`, `mean`, `median`, `range`, `product`, `stdev`, or `sum`."
   type: string
