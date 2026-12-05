@@ -282,6 +282,14 @@ This section provides a bit more information on some of the categories:
 
 **IP addresses**: Typically more than one IPv6 address is shown: link local, unique local, and global unicast. In some cases a device also supports IPv4. In that case there will also be listed an IPv4 address here.
 
+## Child devices
+
+Some Matter devices with several outlets, such as a power strip, are added with a [child device](/docs/configuration/customizing-entities/#parent-and-child-devices) for each outlet.
+This happens when the device provides a different name for each outlet.
+Home Assistant shows the entities of a child device with the name of the parent device in front.
+To tell the outlets apart, you can [rename a child device](/docs/configuration/customizing-entities/#renaming-a-device), for example to `Lamp`, or [assign it its own area](/docs/organizing/areas/#to-assign-a-device-to-an-area).
+When a child device has its own area, Home Assistant leaves out the name of the parent device.
+
 ## Talking through a Matter camera
 
 Prerequisites:
