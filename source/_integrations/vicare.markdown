@@ -312,16 +312,11 @@ Use your API client only for one Home Assistant installation. Two installations 
 - The water heater entity sets the target temperature only. Switching hot water on or off goes through the operating mode selects.
 - The Viessmann API does not provide the names of the rooms of a ViCare room control.
 
-## Reporting a new device or a missing value
-
-The integration only creates entities for the data points that the Viessmann API reports for your device. If your device has only a few entities, or a value you see in the ViCare app is missing in Home Assistant, it most likely needs support in [PyViCare](https://github.com/openviess/PyViCare), the library that reads the data for Home Assistant:
-
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %}, open the **Viessmann ViCare** integration, and select **Download diagnostics**. The file contains the data points of all your devices, with gateway IDs and credentials replaced by placeholders.
-2. Open a [new issue](https://github.com/openviess/PyViCare/issues/new) in the PyViCare repository, name your device model, describe the value you are missing, and attach the diagnostics file.
-
 ## Troubleshooting
 
-### Invalid redirection URI
+{% details "Invalid redirection URI" %}
+
+### Symptom: The browser shows "Invalid redirection URI"
 
 When adding or re-authenticating the integration, you get this error in the browser:
 
@@ -329,11 +324,21 @@ When adding or re-authenticating the integration, you get this error in the brow
 {"error":"invalid_request", "error_description":"Invalid redirection URI."}
 ```
 
-Set the **Redirect URIs** on your API client in the [Viessmann developer portal](https://app.developer.viessmann-climatesolutions.com) to exactly `https://my.home-assistant.io/redirect/oauth`, save (it may take up to an hour to become active), and try again.
+#### Description
 
-This error can also happen if you use a **Client ID** from older guides, like the one used by the ViCare app. That client only allows the redirect URI `vicare://oauth-callback/everest`, which Home Assistant cannot use. Instead of trying to change the redirect URI, create your own API client (see [prerequisites](#prerequisites)) and use its **Client ID**.
+Viessmann does not accept the redirect URI that Home Assistant sends for your **Client ID**. Either the redirect URI of your API client is not set, or the **Client ID** belongs to a client that does not allow it. The ViCare app's client, which older guides use, only allows `vicare://oauth-callback/everest`, which Home Assistant cannot use.
 
-### Client not registered
+#### Resolution
+
+1. In the [Viessmann developer portal](https://app.developer.viessmann-climatesolutions.com), set the **Redirect URIs** of your API client to exactly `https://my.home-assistant.io/redirect/oauth` and save. It may take up to an hour to become active.
+2. If you used a **Client ID** from an older guide, create your own API client instead (see [prerequisites](#prerequisites)) and use its **Client ID**.
+3. Add or re-authenticate the integration again.
+
+{% enddetails %}
+
+{% details "Client not registered" %}
+
+### Symptom: The browser shows "Client not registered"
 
 When adding the integration, you get this error in the browser:
 
@@ -341,16 +346,52 @@ When adding the integration, you get this error in the browser:
 {"error":"invalid_request", "error_description":"Client not registered."}
 ```
 
-The Client ID sent to Viessmann does not match a client in the developer portal. This usually happens after you have set up ViCare before: Home Assistant keeps your old Client ID as an application credential and reuses it automatically, even after you remove the integration. To enter a new Client ID, delete the stored one first:
+#### Description
+
+The **Client ID** sent to Viessmann does not match a client in the developer portal. This usually happens after you have set up ViCare before: Home Assistant keeps your old **Client ID** as an application credential and reuses it automatically, even after you remove the integration.
+
+#### Resolution
 
 1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
 2. In the top right corner, select the three dots {% icon "mdi:dots-vertical" %} menu and select **Application credentials**.
 3. Select the **Viessmann ViCare** credential, select the three dots {% icon "mdi:dots-vertical" %} menu and select **Delete**.
 4. Add the integration again. Setup now prompts for the application credentials again; enter the **Client ID** from your current client in the [Viessmann developer portal](https://app.developer.viessmann-climatesolutions.com).
 
-### Devices are unavailable for a while
+{% enddetails %}
 
-The Viessmann cloud loses contact with the gateway from time to time, and the Home Assistant log shows `GATEWAY_OFFLINE`. This usually resolves itself after a while. If it persists, power cycle the gateway.
+{% details "Devices are unavailable for a while" %}
+
+### Symptom: The entities of a device are unavailable for a while
+
+The entities of a device become unavailable and come back later. The Home Assistant log shows `GATEWAY_OFFLINE`.
+
+#### Description
+
+The Viessmann cloud loses contact with the gateway from time to time.
+
+#### Resolution
+
+1. Wait. The connection usually comes back on its own.
+2. If it does not, power cycle the gateway.
+
+{% enddetails %}
+
+{% details "A device or a value is missing" %}
+
+### Symptom: A device has only a few entities, or a value is missing
+
+Your device has only a few entities, or a value you see in the ViCare app is missing in Home Assistant.
+
+#### Description
+
+The integration only creates entities for the data points that the Viessmann API reports for your device. A missing value most likely needs support in [PyViCare](https://github.com/openviess/PyViCare), the library that reads the data for Home Assistant.
+
+#### Resolution
+
+1. Go to {% my integrations title="**Settings** > **Devices & services**" %}, open the **Viessmann ViCare** integration, and select **Download diagnostics**. The file contains the data points of all your devices, with gateway IDs and credentials replaced by placeholders.
+2. Open a [new issue](https://github.com/openviess/PyViCare/issues/new) in the PyViCare repository, name your device model, describe the value you are missing, and attach the diagnostics file.
+
+{% enddetails %}
 
 ## Removing the integration
 
