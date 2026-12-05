@@ -88,3 +88,5 @@ With the three measured temperatures (in Celsius or Fahrenheit), the calibration
 ```text
 calibration_factor = (temp_indoor - temp_outdoor) / (temp_criticalpoint - temp_outdoor)
 ```
+
+ISO 13788 uses the temperature factor at the internal surface instead: `(temp_criticalpoint - temp_outdoor) / (temp_indoor - temp_outdoor)`. The calibration factor is the reciprocal of this value. If you know the temperature factor, enter 1 divided by it. For example, a temperature factor of 0.75 corresponds to a calibration factor of about 1.33.
