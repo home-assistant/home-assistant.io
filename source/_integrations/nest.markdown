@@ -761,6 +761,7 @@ Create a **Pull** subscription on the new topic in Google Cloud Console first, t
   4. Select the new Pub/Sub topic, then select the **Pull** subscription you just created when prompted to choose a subscription.
 
 {% enddetails %}
+
 ### Nest integration data issues
 
 #### Symptom: Not receiving camera motion and person events
