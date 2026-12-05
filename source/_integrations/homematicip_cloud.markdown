@@ -373,9 +373,11 @@ Support for a device lands in the library first and reaches Home Assistant with 
 
 ## Troubleshooting
 
-### Setup does not finish with several access points
+### Setup doesn't continue after you press the button on the access point
 
-With more than one access point, for example an HmIP-HAP and an HmIPW-DRAP, use the SGTIN and the button of the primary access point during setup. Its LED is blue, the others are turquoise.
+If your installation has more than one access point, for example, an HmIP-HAP and an HmIPW-DRAP, only the primary access point can register with Home Assistant. During setup, enter the primary access point's SGTIN under **Access point ID (SGTIN)**, then press the button on that access point.
+
+The primary access point's LED is blue, and the other access points' LEDs are turquoise. The primary access point isn't always the HmIP-HAP. If the colors are hard to tell apart, try setting up the other access point.
 
 ### Home Assistant cannot control a lock or door opener
 
