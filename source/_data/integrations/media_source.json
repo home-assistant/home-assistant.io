@@ -3,6 +3,7 @@
   "name": "Media source",
   "integration_type": "system",
   "codeowners": [
+    "@home-assistant/core",
     "@hunterjm"
   ],
   "quality_scale": "internal"

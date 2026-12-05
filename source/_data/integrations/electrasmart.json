@@ -15,6 +15,7 @@
     "cloud"
   ],
   "platforms": [
+    "binary_sensor",
     "climate",
     "sensor"
   ],

@@ -235,6 +235,11 @@ Home Assistant can't reach the player on its IP address and port. This happens w
 2. If you added the player manually, check that its IP address has not changed. If it has, [reconfigure](#reconfiguration) the player with its new address. Give the player a fixed IP address in your router, so that its address stays the same.
 3. Make sure port `11000` on the player is reachable from Home Assistant.
 
+If none of the topics above solve your problem, [report the issue](/help/reporting_issues/) and attach the [diagnostics](/integrations/diagnostics/) of the affected player.
+The file contains the IP address and port of the player, its model and grouping, what it is playing, and its presets and inputs.
+The MAC address of the player and the URLs of its stream, presets, and inputs are redacted.
+Review the file before you share it.
+
 ## Removing the integration
 
 This integration follows standard integration removal. No extra steps are required.

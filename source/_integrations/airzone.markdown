@@ -101,6 +101,8 @@ For each Airzone zone (thermostat), the following *sensors* are created:
 | battery             | Current zone thermostat battery.         |
 | eco_adapt           | Eco-Adapt mode: off, manual, A, A+, or A++. Diagnostic sensor. |
 | humidity            | Current zone relative humidity.          |
+| outdoor_temperature | Current outdoor temperature.             |
+| return_temperature  | Current return temperature. Diagnostic sensor. |
 | temperature         | Current zone temperature.                |
 | signal_strength     | Current zone thermostat signal strength. |
 

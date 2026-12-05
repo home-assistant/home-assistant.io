@@ -96,7 +96,7 @@ Prerequisites:
 
 - An administrator account in Home Assistant.
 - An AI app that supports <abbr title="Model Context Protocol">MCP</abbr> servers.
-- If the AI app runs in the cloud, for example when you use it through a website, your Home Assistant instance must be accessible from the internet. Use [Home Assistant Link](/integrations/link/) or another method of [remote access](/docs/configuration/remote/).
+- If the AI app runs in the cloud, for example when you use it through a website, your Home Assistant instance must be accessible from the internet. Use [Home Assistant Link](/integrations/cloud/) or another method of [remote access](/docs/configuration/remote/).
 
 To ask an AI app:
 

@@ -65,7 +65,7 @@ Prerequisites:
    - The folder numbers aren't dates. To find the latest recording, sort by **Date modified**.
 5. Listen to the recordings.
    - `01_stt-*.wav`: the audio that was sent to speech-to-text.
-   - `00_wake-*.wav`: the audio Home Assistant listened to for the wake word. Only saved if Home Assistant detects the wake word, not the device itself.
+   - `00_wake-*.wav`: the wake word audio. Saved when Home Assistant detects the wake word, or when the device detects it and sends the wake word audio to Home Assistant.
    - Result: You hear what wake word detection and speech-to-text received.
 
 When you're done, [turn off debug recording](#turning-off-debug-recording).
