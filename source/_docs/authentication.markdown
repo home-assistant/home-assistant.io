@@ -24,9 +24,6 @@ Home Assistant uses two separate accounts, each with its own password:
 
 If you use a password manager, save the two accounts as separate entries.
 
-{% tip %}
-If you use a password manager, save your Home Assistant user account (username and password) separately from your Home Assistant Link account (email and password). When connecting remotely through a Home Assistant Link URL or the Companion app, Home Assistant still asks for your Home Assistant username and password, not your Nabu Casa email.
-{% endtip %}
 
 ## Login screen
 
