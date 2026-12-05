@@ -509,6 +509,35 @@ The following features can be accessed from the device panel of any Z-Wave devic
 - **Update:** Updates a device's firmware using a manually uploaded firmware file. Only some devices support this feature (adapters and devices with the Firmware Update Metadata Command Class).
 - **Download diagnostics:** Exports a JSON file describing the entities of this specific device.
 
+## Z-Wave tool for AI conversation agents
+
+The Z-Wave integration adds the **Get Z-Wave network status** tool (`zwave_js__get_network_status`) to the **Home Assistant** set of [AI tools](/integrations/llm/). A conversation agent, and through the [Model Context Protocol](/integrations/mcp_server/) also an external <abbr title="Model Context Protocol">MCP</abbr> client, can use it to find out why a Z-Wave device is unavailable or doesn't respond.
+
+With this tool, an agent can answer questions such as "Are any of my Z-Wave devices dead?", "Why doesn't the kitchen motion sensor respond?", or "Is the Z-Wave server connected?".
+
+### Enabling the Z-Wave tool
+
+{% important %}
+Only administrators can use the **Home Assistant** set of AI tools, which includes this tool. Requests from other users, and requests that are not associated with a user, such as requests from voice satellites, can't use it.
+
+The **Home Assistant** set also contains tools that control every entity and change Home Assistant itself. Before you select it, read [Risk of unintended device actions](/integrations/llm/#sets-of-ai-tools).
+{% endimportant %}
+
+To give a conversation agent the tool, select **Home Assistant** under **AI tools** in the settings of the conversation agent. For the steps, refer to [Adding the Home Assistant AI tools to your conversation agent](/integrations/llm/#adding-the-home-assistant-ai-tools-to-your-conversation-agent).
+
+To use the tool from an external MCP client instead, use the [Model Context Protocol](/integrations/mcp_server/) integration, with **Home Assistant** selected in **AI tools**. You can also point the client at `/api/mcp/homeassistant`, which requires an administrator account.
+
+### Get Z-Wave network status
+
+The tool only uses what Home Assistant already knows about your Z-Wave network. It doesn't send anything to the Z-Wave server or to your devices, and it doesn't change anything.
+
+- Without a device, it returns the status of each Z-Wave network. This includes whether Home Assistant is connected to the Z-Wave server, the versions of the server and the driver, and the status of the adapter. It also includes how many devices are dead or asleep, and which devices are dead or haven't completed their interview.
+- For one device, it returns whether the device is alive, dead, asleep, or awake, whether its interview is complete, and when it was last seen. It also returns whether the device runs on battery or on mains power, its battery level, and the [statistics](https://zwave-js.github.io/node-zwave-js/#/api/node?id=quotstatistics-updatedquot) of the device, such as its signal strength and its routes. To find the device, the agent first uses the **Search Home Assistant** tool.
+- A device that hasn't completed its interview needs a new interview, unless the interview is still running. To start one, use **Re-interview** on the device page. For details, refer to [Network devices](#network-devices).
+- If Home Assistant isn't connected to the Z-Wave server, the tool says so, instead of returning the status of the network or the device.
+
+To check the same information yourself, use the [integration configuration panel](#integration-configuration-panel) for the network, and **Statistics** on the device page for one device.
+
 ## Events
 
 There are two types of events that are fired, notification events and value notification events. You can test what events come in using the event {% my tools_events title="tools in Home Assistant" %} and subscribing to the `zwave_js_notification` or `zwave_js_value_notification` events respectively. Once you know what the event data looks like, you can use this to create automations.
