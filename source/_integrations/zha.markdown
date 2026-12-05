@@ -39,6 +39,8 @@ The ZHA integration is a hardware-independent Zigbee gateway implementation that
 
 If you do not have a coordinator yet, the [Home Assistant Connect ZBT-2](/connect/zbt-2/) is the recommended choice. For all the options, refer to [Zigbee adapters](/connectivity/zigbee/#zigbee-adapters).
 
+For supported Zigbee devices with several identical outputs (such as multi-gang switches, relays, power strips, dual dimmers, cover modules, dual plugs, and dual valves), each output is created as its own [child device](/docs/configuration/customizing-entities/#parent-and-child-devices) under the main device. Only specific devices defined in the ZHA library and its quirks are split this way; the entities for each output belong to its child device, while device-wide entities stay on the main device, so you can assign a separate name and {% term area %} to each output.
+
 ## Configuration requirements
 
 {% important %}

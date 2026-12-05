@@ -282,6 +282,12 @@ This section provides a bit more information on some of the categories:
 
 **IP addresses**: Typically more than one IPv6 address is shown: link local, unique local, and global unicast. In some cases a device also supports IPv4. In that case there will also be listed an IPv4 address here.
 
+### Child devices for outlets and relays
+
+Matter devices that expose multiple outlets or relays of the same kind (such as multi-socket power strips or dual plugs) create a separate [child device](/docs/configuration/customizing-entities/#parent-and-child-devices) for each outlet when the device provides semantic tags or labels (for example, `Top`, `Bottom`, or `Channel 1`). When the device also reports per-outlet power and energy through a measurement endpoint linked by Power Topology, those sensors are placed on that outlet's child device too, allowing you to name each outlet and assign it to an {% term area %} individually.
+
+Multi-button remotes, bridged devices, and composed appliances remain on their parent or bridged device, apart from the parts of a split outlet that belong to its child device.
+
 ## Talking through a Matter camera
 
 Prerequisites:
