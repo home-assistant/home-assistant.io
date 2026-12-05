@@ -325,35 +325,41 @@ The close button will close the blinds to the closest closed position (either 0%
 
 Some integrations may expose your SwitchBot Blind Tilt to other actions which expect that 100% is open and 0% is fully closed. Using a [Cover Template](/integrations/template/#cover), a proxy entity can be created which will be open at 100% and closed at 0%. This template entity is limited to closing in one direction.
 
+In this example, replace `cover.example_blinds` with the entity ID of your Blind Tilt.
+
 ```yaml
 # Example configuration.yaml entry
-cover:
-  - platform: template
-    covers:
-      example_blinds_simple:
+template:
+  - cover:
+      - name: "Example blinds (simple down)"
         device_class: blind
-        friendly_name: Example Blinds (Simple Down)
+        availability: "{{ has_value('cover.example_blinds') }}"
         open_cover:
-          action: cover.set_cover_tilt_position
-          data:
-            tilt_position: 50
-          target:
-            entity_id: cover.example_blinds
+          - action: cover.set_cover_tilt_position
+            target:
+              entity_id: cover.example_blinds
+            data:
+              tilt_position: 50
         close_cover:
-          action: cover.set_cover_tilt_position
-          data:
-            tilt_position: 0
-          target:
-            entity_id: cover.example_blinds
-        position_template: >
-          {{ int(states.cover.example_blinds.attributes.current_tilt_position)*2 }}
+          - action: cover.set_cover_tilt_position
+            target:
+              entity_id: cover.example_blinds
+            data:
+              tilt_position: 0
+        # 0% and 100% tilt are both closed, 50% tilt is fully open
+        position: >
+          {% set tilt = state_attr('cover.example_blinds',
+                                   'current_tilt_position') | int(0) %}
+          {{ 100 - (tilt - 50) | abs * 2 }}
         set_cover_position:
-          action: cover.set_cover_tilt_position
-          data:
-            tilt_position: "{{position/2}}"
-          target:
-            entity_id: cover.example_blinds
+          - action: cover.set_cover_tilt_position
+            target:
+              entity_id: cover.example_blinds
+            data:
+              tilt_position: "{{ position / 2 }}"
 ```
+
+The `position` template shows both closed tilt positions as closed, so the template cover stays between 0% and 100%. The `position` variable in `set_cover_position` only exists while Home Assistant sets the position of the template cover. If you test this template in the template editor, it shows an error that `position` is undefined. This is expected.
 
 #### Roller Shade
 The Roller Shade is exposed as a cover entity with control of the position only:

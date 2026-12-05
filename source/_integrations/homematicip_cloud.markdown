@@ -195,7 +195,7 @@ To arm the alarm system anyway, use the [`homematicip_cloud.arm_anyway`](/action
 
 To control the `HmIP-DLD` door lock drive or the door openers of the `HmIP-FLC` and `HmIP-FDC`, allow Home Assistant to do so under **Access Control** in the Homematic IP app.
 
-The door opener is a button entity. If the access authorization has a PIN, use the `homematicip_cloud.pull_latch` action with its `pin` field instead, because the button cannot pass a PIN.
+The door opener is a button entity. If the access authorization has a PIN, use the [`homematicip_cloud.pull_latch`](/actions/homematicip_cloud.pull_latch/) action with its `pin` field instead, because the button cannot pass a PIN.
 
 ### Button events
 
@@ -372,6 +372,12 @@ If a device shows up in the Homematic IP app but not in Home Assistant, or a val
 Support for a device lands in the library first and reaches Home Assistant with a later release.
 
 ## Troubleshooting
+
+### Setup doesn't continue after you press the button on the access point
+
+If your installation has more than one access point, for example, an HmIP-HAP and an HmIPW-DRAP, only the primary access point can register with Home Assistant. During setup, enter the primary access point's SGTIN under **Access point ID (SGTIN)**, then press the button on that access point.
+
+The primary access point's LED is blue, and the other access points' LEDs are turquoise. The primary access point isn't always the HmIP-HAP. If the colors are hard to tell apart, try setting up the other access point.
 
 ### Home Assistant cannot control a lock or door opener
 

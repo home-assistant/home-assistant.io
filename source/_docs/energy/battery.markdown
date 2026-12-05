@@ -64,7 +64,7 @@ You can add a power sensor to any of the directions. In the live power views, a 
 
 Each power sensor measures one direction only, so its value must never be negative. If a power sensor reports a negative value, Home Assistant shows a warning.
 
-From these power sensors, Home Assistant creates a battery power sensor. It shows the net power of your battery: positive while the battery discharges and negative while it charges. Views that show the battery as a single value, such as the power sources graph, use this sensor. If you change which power sensors you use, Home Assistant creates a new battery power sensor.
+From these power sensors, Home Assistant creates a battery power sensor. It shows the net power of your battery: positive while the battery discharges and negative while it charges. Views that show the battery as a single value, such as the [Power profile graph](/dashboards/energy/#power-profile-graph), use this sensor. If you change which power sensors you use, Home Assistant creates a new battery power sensor.
 
 ### Battery capacity
 

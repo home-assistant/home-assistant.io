@@ -294,8 +294,6 @@ We welcome the following new integrations in this release:
 
 This release also has new virtual integrations. Virtual integrations are stubs that are handled by other (existing) integrations to help with findability. These ones are new:
 
-<!-- TODO: The Palazzetti brands, AEG, and +Home have no virtual integration pages in the documentation yet. -->
-
 - **[AEG]**, provided by [Electrolux], added by [@ferenc-fustos-electrolux]
 - **[AquaRite]**, provided by [NeoPool], added by [@svasek]
 - **[Bayrol]**, provided by [NeoPool], added by [@svasek]
@@ -312,6 +310,7 @@ This release also has new virtual integrations. Virtual integrations are stubs t
 - **[Kripsol]**, provided by [NeoPool], added by [@svasek]
 - **[O General Infrared]**, provided by [Fujitsu Infrared], added by [@Dr-Blank]
 - **[Poolstar]**, provided by [NeoPool], added by [@svasek]
+- **[Poolwatch]**, provided by [NeoPool], added by [@svasek]
 - **[Royal 1915]**, provided by [Palazzetti], added by [@dotvav]
 - **[Sugar Valley]**, provided by [NeoPool], added by [@svasek]
 - **[TurboFonte]**, provided by [Palazzetti], added by [@dotvav]
@@ -365,6 +364,7 @@ The [Marketplace](/integrations/marketplace/) is growing even faster: 1,578 new 
 [NeoPool]: /integrations/neopool
 [Palazzetti]: /integrations/palazzetti
 [Poolstar]: /integrations/poolstar_neopool
+[Poolwatch]: /integrations/poolwatch_neopool
 [Powersensor]: /integrations/powersensor_au
 [Royal 1915]: /integrations/royal1915
 [Sony Infrared]: /integrations/sony_infrared

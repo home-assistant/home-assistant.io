@@ -26,18 +26,23 @@ There are several things you can do to free up some space:
 Follow these steps to check the available free disk space.
 
 1. Go to {% my storage title="**Settings** > **System** > **Storage**" %}.
-2. Under disk metrics, hover over the status bar to view the details.
+2. Under **Disk metrics**, hover over the status bar to view the details.
    - {% icon "mdi:information-outline" %} [Network storage](/common-tasks/os/#network-storage) and [local disks](/common-tasks/os/#local-disk-storage) that you have added are listed under **Additional storage**.
 
    ![Screenshot of the "Move datadisk" feature](/images/screenshots/storage_view_free-diskspace.png)
+
+The **Disk metrics** and **Additional storage** cards are only shown on installations with the Supervisor, such as {% term "Home Assistant Operating System" %}. On other installation types, such as {% term "Home Assistant Container" %}, the **Storage** page shows only the **Database** card. To check the free disk space there, use the tools of your operating system.
 
 ## Cleaning the database
 
 The Home Assistant database can become very large. Follow these steps to reduce the size of the database.
 
-1. To see what uses the most space in the database, go to **{% my storage title="Settings > System > Storage" %}**.
-   - On the **Database** card, select **Analyze**. This can take a while on a large database.
+1. To see what uses the most space in the database, go to {% my storage title="**Settings** > **System** > **Storage**" %}.
+   - The **Database** card is available on all installation types.
+   - On the **Database** card, select **Calculate**. This can take a while on a large database.
    - The card shows the size of the database, its tables, and which entities and statistics use the most space. Sizes are estimates, especially on MariaDB and MySQL.
+   - To find a specific entity, use **Search entities**. To change the settings of an entity, select it in the list.
+   - The card shows when the numbers were calculated. To update them, select **Recalculate**.
 2. [Purge the contents of the database](/integrations/recorder/#service-purge).
 3. To slow down the growth of the database, [filter](/integrations/recorder/#configure-filter) what you send to
 the database.

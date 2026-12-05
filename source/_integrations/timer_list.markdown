@@ -11,13 +11,15 @@ ha_codeowners:
 related:
   - docs: /integrations/timer/
     title: Timer helper
+  - docs: /dashboards/timer-list/
+    title: Timer list card
 ---
 
 The **Timer list** {% term integration %} lets other integrations provide multiple countdown timers within one {% term entity %}. Each timer has its own ID, optional name, duration, and status. You can manage individual timers with actions and react to changes with automation triggers.
 
 {% include integrations/building_block_integration.md %}
 
-Timer list does not create a list on its own. A providing integration supplies the list and manages when its timers finish. The existing [Timer helper](/integrations/timer/) remains separate. Assist timers are not converted to timer list entities by this integration.
+Timer list does not create a list on its own. A providing integration supplies the list and manages when its timers finish. The existing [Timer helper](/integrations/timer/) remains separate. Supported voice satellites, such as [ESPHome](/integrations/esphome/) voice satellites (including [Home Assistant Voice Preview Edition](/voice-pe/)), expose their voice timers through a timer list entity.
 
 ## Timer list states
 
@@ -61,6 +63,10 @@ The returned fields are:
 - `remaining`: The remaining time in seconds when the response or trigger was generated. This value does not update continuously. It is `0` for finished and canceled timers.
 
 Timestamps use ISO 8601 format in UTC.
+
+## Showing timers on a dashboard
+
+To see and control the timers of a list on a dashboard, add a [timer list card](/dashboards/timer-list/). The card shows a live countdown for each timer and lets you start, pause, extend, and cancel timers. When you select a timer list entity, its dialog shows the same list.
 
 {% include integrations/triggers.md %}
 
