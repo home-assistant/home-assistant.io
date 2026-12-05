@@ -695,6 +695,12 @@ send_on_init:
 
 ## Entity platforms
 
+For lights, switches, and covers, **Activity** shows the KNX individual address of the device whose telegram changed the entity's state. If you have imported an ETS project, the device name is also shown.
+
+Status feedback can retain the user, automation, or KNX command that caused the change. When feedback cannot be associated with a recent action, **Activity** identifies the actuator instead. For covers, this association can last through the estimated travel time. Position feedback received within that time can adjust the expected end, and a confirmed end position shortens the remaining time to at most one second.
+
+**Activity** shows state changes, such as a light turning on or a cover stopping. Updates that only change brightness, color, cover position, or tilt do not create additional entries. See the [Activity limitations](#activity-limitations) when using this information in automations.
+
 ### Common entity configuration options
 
 All KNX entity platforms support the following common configuration options.
@@ -2607,6 +2613,16 @@ The following table lists the supported numeric Data Point Types (DPT). You can 
 - The KNX tools work on raw KNX data: group addresses, individual addresses, and <abbr title="data point types">DPTs</abbr>. They do not know about the Home Assistant {% term entities %} you created from those group addresses. To let an agent control those entities as well, keep **Device control** selected alongside **KNX**.
 
 - USB bus interfaces are not directly supported by the underlying [`xknx` library](https://github.com/XKNX/xknx). However, you could try to run a software KNX router such as `Calimero` or `knxd` alongside Home Assistant to serve as a USB to IP bridge. For best reliability, using a certified KNX IP interface or router is recommended.
+
+### Activity limitations
+
+The following limitations affect which source appears in **Activity**.
+
+- A repeated command with the same value may not produce a device update, so it may leave the previous source unchanged.
+- A group address configured for both commands and status is treated as a command address. Feedback on that address can therefore replace a previous user or automation source.
+- Without a known cover position, Home Assistant cannot retain the source for an estimated full travel. Feedback after the association expires identifies the actuator.
+- For commands sent to a central group address, add that address as a passive address on each affected entity. Home Assistant does not infer the source from another entity.
+- Commands sent while Home Assistant is disconnected from KNX cannot be observed. A source retained across reconnection is still based on the last observed command.
 
 ## Troubleshooting / Common issues
 
