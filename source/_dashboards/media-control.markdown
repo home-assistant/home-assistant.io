@@ -9,7 +9,7 @@ related:
   - docs: /dashboards/cards/
     title: Dashboard cards
   - docs: /dashboards/naming/
-    title: Card naming
+    title: Entity and card naming
 ---
 
 The media control card is used to display [media player](/integrations/#media-player) entities on an interface with easy to use controls.
@@ -36,7 +36,7 @@ entity:
   type: string
 name:
   required: false
-  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [naming documentation](/dashboards/naming/).
+  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [Entity and card naming](/dashboards/naming/).
   type: [string, map, list]
   default: Name of entity
 theme:

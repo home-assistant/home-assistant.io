@@ -101,6 +101,18 @@ voice:
   type: string
 {% endconfiguration %}
 
+### Streaming with Chirp 3: HD voices
+
+When you use a [Chirp 3: HD voice](https://cloud.google.com/text-to-speech/docs/chirp3-hd), Home Assistant streams the response. It sends the text to Google Cloud one sentence at a time and starts playing the audio before the whole response is ready. With a voice assistant, for example, you hear the answer sooner, especially when it is long.
+
+To use streaming, set **Default voice name (overrides language and gender)** to a Chirp 3: HD voice, for example, `en-US-Chirp3-HD-Charon`. You can change the speaking rate, but streaming only works with these settings:
+
+- **Default pitch of the voice** and **Default volume gain (in dB) of the voice** are `0`.
+- **Default audio profiles** is empty.
+- **Default text type** is `text`.
+
+This also applies to options you set in the **Speak** action. If you use another voice or change one of these settings, Home Assistant creates the full audio before it plays it.
+
 ### Using Google Cloud text-to-speech in automations
 
 To play a message from an automation or script, use the [**Speak**](/actions/tts.speak/) action and select your Google Cloud text-to-speech entity as the target.

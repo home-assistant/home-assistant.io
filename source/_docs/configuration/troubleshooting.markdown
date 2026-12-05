@@ -272,6 +272,33 @@ When an integration doesn't work as expected, check its health first. The health
    - The repairs, the log messages, and the startup time are for the entire integration, not for one entry. If you set up the integration more than once, they can come from another entry.
 4. If the health check doesn't show the cause, [turn on debug logging](#enabling-debug-logging), or [download diagnostics](#downloading-diagnostics).
 
+## Problems during startup
+
+{% details "Home Assistant takes a long time to start" %}
+
+### Symptom: Home Assistant takes a long time to start
+
+After a restart, Home Assistant shows the **Home Assistant is starting** message at the bottom of the screen for a long time. Until startup is finished, some features are not available yet.
+
+#### Description
+
+Home Assistant sets up all integrations during startup. Startup is finished when all integrations are set up, or have failed to set up. An integration that waits for a device or service that doesn't respond can make startup take longer.
+
+#### Resolution
+
+These steps require administrator rights. The **Startup details** button is not shown to other users.
+
+1. While Home Assistant starts, select {% icon "mdi:information-outline" %} **Startup details** in the **Home Assistant is starting** message.
+   - The dialog shows which integrations are being set up at this moment, and for how long.
+   - After startup, it shows the slowest integrations and the integrations that failed to set up.
+   - For details, refer to [Following the startup of Home Assistant](/more-info/system-information/#following-the-startup-of-home-assistant).
+2. If startup is already finished, check the [integration startup times](/more-info/system-information/#viewing-integration-startup-times).
+3. For an integration that is slow or failed to set up, [check its health](#checking-the-health-of-an-integration).
+   - It often waits for a device or service that doesn't respond. Check that the device is on and connected to your network.
+4. If the cause is still unclear, [turn on debug logging](#enabling-debug-logging) for the integration, and restart Home Assistant. Debug logging stays on during the next startup.
+
+{% enddetails %}
+
 ## Debug logs and diagnostics
 
 When an integration doesn't work as expected, debug logs and diagnostics help find the cause. Debug logs show in detail what the integration does. Diagnostics describe how the integration is set up. Before you collect them, [check the health of the integration](#checking-the-health-of-an-integration).
@@ -285,20 +312,26 @@ Debug logging writes many messages, which uses disk space. Turn it off as soon a
 Debug logging stays on if you restart Home Assistant once, so the log also shows what happens during startup. After the next restart, it's off again.
 
 1. Go to {% my integrations title="**Settings** > **Devices & services**" %}, and select the integration.
+   - If the problem happens while you set up the integration, it isn't listed yet. To turn on debug logging before you add it, open its page directly: add `/config/integrations/integration/<domain>` to the address of your Home Assistant. Replace `<domain>` with the last part of the address of the integration's documentation page. For example, for `https://www.home-assistant.io/integrations/hue/`, use `hue`.
 2. Select **Menu** {% icon "mdi:dots-vertical" %} > **Enable debug logging**.
    - Result: The integration page shows **Debug logging enabled**.
 3. Make the problem happen again. If you want to follow the messages as they come in while you reproduce the problem, see [Viewing the live log of an integration](#viewing-the-live-log-of-an-integration).
-   - For example, run the automation that fails, or use the device that doesn't respond.
+   - For example, run the automation that fails, use the device that doesn't respond, or [add the integration](/getting-started/integration/#adding-integrations) again.
 4. To get the log, continue with [Disabling debug logging and downloading the log](#disabling-debug-logging-and-downloading-the-log).
 
 ### Disabling debug logging and downloading the log
 
-When you turn off debug logging, Home Assistant downloads the log right away. The log contains all messages of Home Assistant, including the debug messages of the integration.
+When you turn off debug logging, the integration page offers the log for download. The log contains all messages of Home Assistant, including the debug messages of the integration.
 
 1. Go to {% my integrations title="**Settings** > **Devices & services**" %}, and select the integration.
+   - If the integration isn't set up, open its page directly, as described in [Enabling debug logging](#enabling-debug-logging).
 2. Select **Menu** {% icon "mdi:dots-vertical" %} > **Disable debug logging**.
    - You can also select **Disable** next to **Debug logging enabled**.
+   - Result: The integration page shows **Debug log ready**. The message stays until you close it, turn on debug logging again, or leave the page.
+3. Select **Download**.
    - Result: Your browser saves the log as a file, for example, `home-assistant_<integration>_<date and time>.log`.
+
+If Home Assistant doesn't write a log file, for example, because the `HA_DISABLE_LOG_FILE` environment variable is set, a dialog tells you that no log can be downloaded.
 
 ### Viewing the live log of an integration
 

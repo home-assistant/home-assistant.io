@@ -168,7 +168,7 @@ Each entity is added once the device first reports it, so devices without power 
 
 ## Media player
 
-The integration provides a media player for the media currently playing on your device. It shows the title, artist, album, position and other details System Bridge reports, and you can play, pause, stop and skip tracks.
+The integration provides a media player for the media currently playing on your device. It shows the title, artist, album, position and other details System Bridge reports, and you can play, pause, stop and skip tracks. If System Bridge reports cover art for the media, such as an album cover, the media player shows it too. This works for a web address of the image, and for an image in GIF, JPEG, PNG, or WebP format.
 
 What else you can control depends on the operating system:
 
