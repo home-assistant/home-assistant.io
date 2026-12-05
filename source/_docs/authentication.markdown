@@ -26,9 +26,13 @@ If you use a password manager, save the two accounts as separate entries.
 
 ## Login screen
 
-When you open Home Assistant, you are greeted with a login screen asking for your Home Assistant **username** and **password**. If you forgot your username or password, refer to [Help, I'm locked out!](/docs/locked_out/).
+## Login screen
 
-<img src='/images/docs/authentication/login-outside-local-network.png' alt='Screenshot of the login screen, when logging in from within the local network' style='border: 0;box-shadow: none;'>
+When you open Home Assistant, the login screen usually asks for your **Username** and **Password**.
+This is your Home Assistant user account, not your Nabu Casa account.
+If you forgot your username or password, select **Forgot password?** on the login screen, or refer to [I'm locked out!](/docs/locked_out/#forgot-username).
+
+<img src='/images/docs/authentication/login-outside-local-network.png' alt='Screenshot of the login screen, when logging in from outside the local network' style='border: 0;box-shadow: none;'>
 
 For information about user accounts, such as adding people, managing users, and changing display names or usernames, refer to [user configuration](/docs/configuration/user-configuration/).
 
