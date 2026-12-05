@@ -200,7 +200,7 @@ automation: |
   actions:
     - action: notify.send_message
       target:
-        entity_id: notify.my_phone
+        entity_id: notify.my_device
       data:
         message: "The heating has been offline in Home Assistant for an hour."
 {% endexample %}
