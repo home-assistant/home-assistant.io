@@ -24,7 +24,6 @@ Home Assistant uses two separate accounts, each with its own password:
 
 If you use a password manager, save the two accounts as separate entries.
 
-
 ## Login screen
 
 When you open Home Assistant, you are greeted with a login screen asking for your Home Assistant **username** and **password**. If you forgot your username or password, refer to [Help, I'm locked out!](/docs/locked_out/).
