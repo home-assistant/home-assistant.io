@@ -473,12 +473,12 @@ See [Alexa Display Categories][alexa-display-categories] for a complete list
 
 ### Reload configuration
 
-Use the `alexa.reload` action to apply changes to your Alexa Smart Home YAML configuration without restarting Home Assistant. The action rereads `configuration.yaml` and any files it includes, such as an `alexa.yaml` file loaded with `!include`.
+Use the [`alexa.reload` action](/actions/alexa.reload/) to apply changes to your Alexa Smart Home YAML configuration without restarting Home Assistant. The action rereads `configuration.yaml` and any files it includes, such as an `alexa.yaml` file loaded with `!include`.
 
 You need an administrator account to run this action. Home Assistant must have started with a `smart_home` section under `alexa`. If you are adding the section for the first time, restart Home Assistant to make the action available.
 
 1. Save your YAML changes.
-2. In Home Assistant, go to **Developer tools** > **Actions**, select **Reload** for **Amazon Alexa** (`alexa.reload`), and perform the action.
+2. In Home Assistant, go to {% my tools_actions title="**Settings** > **Tools** > **Actions**" %}, select **Reload** for **Amazon Alexa** (`alexa.reload`), and perform the action.
 3. If you changed which devices are exposed or how they appear, ask Alexa to discover devices. Alexa picks up the new settings on its next discovery request.
 
 If the YAML is invalid or the Alexa configuration fails validation, the action reports an error and Home Assistant keeps the previous configuration. Correct the YAML and run the action again.
