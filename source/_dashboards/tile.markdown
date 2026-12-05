@@ -20,6 +20,21 @@ The tile card gives you a quick overview of an {% term entity %}. The card allow
 
 {% include dashboard/edit_dashboard.md %}
 
+## Showing values from other entities
+
+1. Edit the tile card and expand **Content**.
+   If **Hide state** is enabled, turn it off.
+2. Under **State content**, select **Add**, then **Add entity**.
+3. Select the entity whose value you want to show.
+   Leave **Attribute** empty to show its state, including its unit.
+   To show an attribute instead, select it in **Attribute**.
+4. Select **Add**, then **Save**.
+
+The tile displays the selected values in order and updates when they change.
+Its actions and features continue to use the tile's main entity.
+
+## Configuration options
+
 {% configuration %}
 type:
   required: true
@@ -60,8 +75,8 @@ hide_state:
 state_content:
   required: false
   description: >
-    Content to display for the state. Can be `state`, `last_changed`, `last_updated`, or any attribute of the entity. Can be either a string with a single item, or a list of string items. Default depends on the entity domain.
-  type: [string, list]
+    Content to display for the state. A string selects `state`, `last_changed`, `last_updated`, or an attribute of the tile's main entity. A map selects another entity with the required `entity` ID and optional `attribute` name. Omit `attribute` to show that entity's state with its unit. Accepts a single item or a list mixing strings and maps. Default depends on the entity domain.
+  type: [string, map, list]
 time_format:
   required: false
   description: >
