@@ -303,3 +303,10 @@ installation:
       variants:
         - name: "Generic x86-64"
           key: "generic-x86-64"
+
+    khadas-vim3:
+      board: Khadas VIM3
+      installation_media: "SD card"
+      variants:
+        - name: "Khadas VIM3"
+          key: "khadas-vim3"

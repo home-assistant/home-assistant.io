@@ -36,7 +36,7 @@ Refer to [Using the Home Assistant Installer](/installation/using-installer/) fo
 
 The Home Assistant Installer guides you through setting up the {% term "Home Assistant Operating System" %} on the following hardware or virtual machines:
 
-- **Raspberry Pi & other boards**: Single board computers, like a [Raspberry Pi](/installation/raspberrypi/) or an [ODROID](/installation/odroid/).
+- **Raspberry Pi & other boards**: Single board computers, like a [Raspberry Pi](/installation/raspberrypi/), an [ODROID](/installation/odroid/), or a [Khadas VIM3](/installation/khadas-vim3/).
 - **Mini PC or other computer**: A small computer, like an Intel NUC, or a PC that you no longer use.
 - **Home Assistant hardware**: Reinstall Home Assistant on Home Assistant Green, Yellow, or Blue.
 - **Proxmox server**: A virtual machine on your [Proxmox](/installation/proxmox/) virtualization server.
