@@ -8,7 +8,7 @@ The **HomematicIP Cloud** {% term integration %} connects Home Assistant to the 
 
 ## Supported devices
 
-The integration works with Homematic IP devices that are paired with a Homematic IP access point or a Home Control Unit (`HmIP-HCU1`). The lists below group the devices by the type of entity they create. A single physical device often creates entities of several types: a wall thermostat appears under *Climate*, *Sensors*, and *Binary sensors*. If your device isn't listed, see [Report a new device or a missing value](#report-a-new-device-or-a-missing-value).
+The integration works with Homematic IP devices that are paired with a Homematic IP access point or a Home Control Unit (`HmIP-HCU1`). The lists below group the devices by the type of entity they create. A single physical device often creates entities of several types: a wall thermostat appears under *Climate*, *Sensors*, and *Binary sensors*. If your device isn't listed, see [troubleshooting](#troubleshooting).
 
 Groups you set up in the Homematic IP app appear as well: heating groups as climate entities, switching groups as switches, shutter groups as covers, and security groups as binary sensors.
 
