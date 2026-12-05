@@ -37,20 +37,22 @@ For detailed information on configuring unsupported or custom devices, consult t
 
 ### Required manual input
 
-To configure an ESPHome device, enter the following information:
+When you manually add an ESPHome device, the first form asks for its host and port.
+Home Assistant then connects to the device and requests an encryption key in a separate step, if needed.
 
 {% configuration_basic %}
 
-host:
+Host:
   description: "IP address or hostname of the ESPHome device. <br> This will be pre-filled if the device was auto-discovered."
-port:
+Port:
   description: "Port used by the ESPHome native API (default: 6053). <br> This will be pre-filled if the device was auto-discovered."
-noise_psk:
-  description: "The pre-shared key used for encryption. <br> This is a 32‑byte base64‑encoded string. Leave blank if native encryption is not enabled."
-password:
-  description: "Device password (deprecated). <br> Use a Noise PSK (encryption key) instead – password support will be removed in a future release."
 
 {% endconfiguration_basic %}
+
+If the device requires encryption and Home Assistant cannot obtain a working key automatically, a separate form asks for the **Encryption key**.
+Enter the key from the device's ESPHome configuration under `api` > `encryption` > `key`.
+
+If setup stops with "Unable to connect to the ESPHome device" before asking for an encryption key, follow the [connection troubleshooting steps](#troubleshooting).
 
 For more information, see the [ESPHome Native API Component documentation](https://esphome.io/components/api/).
 
@@ -186,6 +188,27 @@ sensor:
 The entity will be named `Hálószoba klíma Árvíztűrő tükörfúrógép` and will default to having an entity ID of `sensor.haloszoba_klima_arvizturo_tukorfurogep`. Note how the Unicode characters are transliterated rather than replaced with underscores.
 
 ## Troubleshooting
+
+{% details "Unable to connect to the ESPHome device during setup" %}
+
+### Symptom
+
+After you enter **Host** and **Port**, setup reports "Unable to connect to the ESPHome device" and does not ask for an encryption key.
+
+#### Description
+
+Home Assistant must reach the device's native API before setup can continue.
+This error can occur when the address or port is incorrect, the device is unreachable, or its installed firmware does not enable the native API.
+
+#### Resolution
+
+1. Check that the device is powered on and connected to your network. Confirm its current IP address in your router or the ESPHome device logs, and use that address in **Host**.
+2. Check **Port**. The native API uses port `6053` by default. If you changed `api` > `port` in the device configuration, enter that port instead.
+3. If you manage the device's firmware, check that its ESPHome configuration includes the [native API component](https://esphome.io/components/api/). After adding or changing the `api` section, install the updated firmware on the device; saving the YAML file alone does not update the running firmware.
+4. If Home Assistant and the device are on separate networks, check that your network rules allow Home Assistant to connect to the device's API port over TCP.
+5. Retry setup. Once Home Assistant reaches the API, it can request the encryption key if it still needs it.
+
+{% enddetails %}
 
 ### Viewing live logs
 
