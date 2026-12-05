@@ -49,7 +49,7 @@ If a meter you expect is missing, see [The sensor doesn't appear in the selectio
 
 If you don't want to add a meter, select **Dismiss**.
 The meter is no longer suggested to you, but you can still add it manually. Dismissing a meter does not delete its sensor.
-When more than three meters are suggested on the tab, you can select **Dismiss all** to dismiss all suggestions on that tab, including the ones behind **Show more**.
+When more than three meters are suggested on the tab, you can select **Dismiss all** to dismiss all suggestions on that tab.
 
 To have a dismissed meter suggested again:
 
