@@ -1,29 +1,7 @@
 ---
-title: Whirlpool Appliances
 description: Instructions on how to integrate Whirlpool appliances with Home Assistant.
-ha_category:
-  - Climate
-  - Hub
-  - Light
-  - Number
-  - Select
 ha_release: '2022.10'
-ha_iot_class: Cloud Push
-ha_config_flow: true
-ha_codeowners:
-  - '@abmantis'
-  - '@mkmer'
 ha_domain: whirlpool
-ha_platforms:
-  - binary_sensor
-  - climate
-  - diagnostics
-  - light
-  - number
-  - select
-  - sensor
-ha_integration_type: hub
-ha_quality_scale: silver
 ---
 
 The **Whirlpool Appliances** {% term integration %} allows you to connect Whirlpool, Maytag, KitchenAid, and Consul appliances to Home Assistant.
@@ -70,7 +48,8 @@ Brand:
 
 This {% term integration %} maps appliances to entities in Home Assistant. A single appliance may be represented by one or more entities.
 
-- [Binary Sensor](#binary_sensor)
+- [Binary Sensor](#binary-sensor)
+- [Button](#button)
 - [Climate](#climate)
 - [Light](#light)
 - [Number](#number)
@@ -82,6 +61,12 @@ This {% term integration %} maps appliances to entities in Home Assistant. A sin
 The binary sensor platform provides the following functionality:
 
 - state of the washer/dryer machine door (open/closed)
+
+### Button
+
+The button platform provides the following functionality:
+
+- stop the current cooking program for an oven cavity
 
 ### Climate
 

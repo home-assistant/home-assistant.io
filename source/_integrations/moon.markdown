@@ -1,26 +1,12 @@
 ---
-title: Moon
 description: Instructions on how to integrate the moon sensor into Home Assistant.
-ha_category:
-  - Environment
-ha_iot_class: Calculated
 ha_release: 0.38
-ha_quality_scale: internal
-ha_codeowners:
-  - '@fabaff'
-  - '@frenck'
 ha_domain: moon
-ha_platforms:
-  - sensor
-ha_config_flow: true
-ha_integration_type: service
 ---
 
 The **Moon** {% term integration %} adds a sensor to Home Assistant that tells you the current phase of the moon, from new moon to full moon and back again.
 
 It works out the phase on your own system from the current date, so it needs no account, no API key, and no internet connection. Show the moon phase on a dashboard, or use it as a condition in your automations, for example to only run a garden light scene on the night of a full moon.
-
-## Configuration
 
 {% include integrations/config_flow.md %}
 

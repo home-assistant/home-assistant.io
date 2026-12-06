@@ -282,7 +282,7 @@ a:hover,
 }
 
 strong {
-  font-weight: bold;
+  font-weight: 600;
 }
 
 h1 {
@@ -358,7 +358,7 @@ h2,
 h3,
 h4 {
   margin-bottom: 10px;
-  font-weight: bold;
+  font-weight: 600;
 }
 
 h1 {
@@ -577,6 +577,10 @@ button,
   background-color: #f2f4f9;
   position: relative;
   top: 0;
+}
+
+.section:target {
+  display: block;
 }
 
 .section.overflow {
@@ -1086,6 +1090,13 @@ h4.heading-small {
   font-weight: 400;
 }
 
+.disclaimer-copy {
+  font-size: 1.3rem;
+  display: block;
+  margin-top: 1.5rem;
+  text-align: right;
+}
+
 .overflow-wrapper {
   margin-top: 16px;
   position: relative;
@@ -1424,7 +1435,7 @@ h4.heading-small {
 }
 
 .hero-header-wrapper .logos {
-  max-width: 390px;
+  max-width: 460px;
   margin-top: 2rem;
   justify-self: flex-start;
   overflow: hidden;
@@ -1732,7 +1743,7 @@ section#collaboration .card .partner {
   font-weight: 300;
   align-items: center;
   display: flex;
-  gap: 16px;
+  gap: 24px;
   font-size: 16px;
   margin-bottom: 12px;
 }
@@ -1745,14 +1756,8 @@ section#collaboration .card .partner {
 }
 
 section#collaboration .card .partner img {
-  height: 25px;
+  height: 20px;
   border-radius: 0;
-}
-
-@media (min-width: 768px) {
-  section#collaboration .card .partner img {
-    height: 30px;
-  }
 }
 
 section#collaboration .card .card-inner {
@@ -1777,6 +1782,12 @@ section#collaboration .card .card-inner {
 
 section#collaboration .card .card-inner p {
   font-size: 16px;
+}
+
+section#collaboration .card .card-inner p a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
 
 .spin-section {
@@ -1840,6 +1851,13 @@ section#collaboration .card .card-inner p {
   display: flex;
   position: relative;
   overflow: hidden;
+}
+
+.currency-symbol {
+  bottom: 0;
+  align-self: flex-end;
+  line-height: 1;
+  font-size: 70%;
 }
 
 .heading-wrapper-min {
@@ -2350,7 +2368,7 @@ article.page .card-flex h2 {
     padding-right: 10px;
   }
 
-  .menu-button {
+  .menu-button.w-nav-button {
     z-index: 5;
     min-height: 45px;
     flex-direction: column;
@@ -2912,7 +2930,7 @@ article.page .card-flex h2 {
     padding-right: 15px;
   }
 
-  .menu-button {
+  .menu-button.w-nav-button {
     padding-left: 0;
     padding-right: 0;
   }
@@ -3892,4 +3910,23 @@ article.page .card-flex h2 {
   .section-spacer--last {
     padding-bottom: 0;
   }
+}
+
+#press.press-cards--green {
+  max-width: 1380px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 24px;
+  padding-right: 24px;
+  display: block;
+  box-sizing: border-box;
+}
+
+#press.press-cards--green .sub-title,
+#press.press-cards--green .sub-title+p {
+  margin: 0 !important;
+}
+
+#press.press-cards--green .masonry {
+  margin-top: 2rem !important;
 }

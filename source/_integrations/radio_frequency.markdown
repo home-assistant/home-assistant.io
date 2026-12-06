@@ -1,35 +1,68 @@
 ---
-title: Radio frequency
 description: Instructions on how to use radio frequency entities in Home Assistant.
-ha_category:
-  - Radio Frequency
 ha_release: 2026.5
-ha_quality_scale: internal
 ha_domain: radio_frequency
-ha_codeowners:
-  - '@home-assistant/core'
-ha_integration_type: entity
+related:
+  - docs: /connectivity/radio-frequency/
+    title: About radio frequency control
+  - docs: /connectivity/radio-frequency/#radio-frequency-remote-adapters
+    title: Radio frequency remote adapters
+  - docs: /integrations/#radio-frequency-controlled
+    title: Integrations for radio frequency-controlled devices
+  - url: https://esphome.io/projects/?type=irrf
+    title: ESPHome radio frequency proxy projects
+  - url: https://esphome.io/components/ir_rf_proxy/
+    title: ESPHome radio frequency proxy component
 ---
 
-A radio frequency (RF) {% term entity %} represents a radio frequency transmitter device, allowing other integrations to send RF commands to control devices such as remote outlets, garage doors, string lights, and other RF-controlled appliances.
+The **Radio Frequency** {% term integration %} allows you to use Home Assistant to send commands to radio frequency-controlled devices, or to receive signals from radio frequency remotes. The integration acts as an abstraction layer between the following components:
 
-The **Radio Frequency** {% term integration %} acts as an abstraction layer between RF transmitter hardware (such as ESPHome) and device-specific integrations that provide control for RF-controlled devices.
+- A radio frequency remote adapter (proxy) hardware
+- An integration that provides radio frequency entities by integrating a radio frequency remote adapter (such as [ESPHome](/integrations/esphome/) or [Broadlink](/integrations/broadlink/))
+- Device-specific integrations (such as [Honeywell String Lights](/integrations/honeywell_string_lights/) or [Novy Cooker Hood](/integrations/novy_cooker_hood/))
+
+This page documents the **Radio Frequency** integration. To learn more about radio frequency control, refer to [Radio frequency](/connectivity/radio-frequency/).
+
+You can control radio frequency-controlled devices from Home Assistant without touching the handheld remote control. Home Assistant can also receive signals from a handheld RF remote. The chart illustrates how this is possible via the integrations.
+
+<p class='img'><img class='invertDark' src='/images/integrations/radio_frequency/radio-frequency-overview.png' alt="Diagram showing how the Radio Frequency integration connects device integrations to a radio frequency remote adapter through a remote adapter integration.">
+How the Radio Frequency integration connects device integrations to a radio frequency remote adapter through a remote adapter integration.
+</p>
+
+A radio frequency {% term entity %} represents either a [radio frequency transmitter](/connectivity/radio-frequency/#radio-frequency-transmitter) or a [radio frequency receiver](/connectivity/radio-frequency/#radio-frequency-receiver).
 
 {% include integrations/building_block_integration.md %}
 
-## The state of a radio frequency entity
+## Radio frequency states
 
-The radio frequency entity is stateless in the traditional sense, as in, it cannot have a state like `on` or `off`. Instead, the state of a radio frequency entity is a timestamp showing the date and time when an RF command was last sent through the transmitter.
+A radio frequency entity has no `on` or `off` state. Its {% term state %} is a timestamp showing when the {% term entity %} was last active:
 
-In addition, the entity can have the following states:
+- For a transmitter, the state is the date and time the last RF command was sent.
+- For a receiver, the state is the date and time the last RF signal was received.
 
-- **Unavailable**: The entity is currently unavailable.
-- **Unknown**: The state is not yet known.
+Home Assistant stores the timestamp in UTC, for example, `2026-01-01T12:00:00.123+00:00`. The Home Assistant interface shows it in your local date and time format.
 
-Because the {% term state %} of a radio frequency entity in Home Assistant is a timestamp, it changes every time an RF command is sent. This means we can use it to track when the transmitter was last used. The logbook can also show context about which integration or action triggered the transmission.
+In addition, the entity can have the following states. Each item shows the interface label, followed by the stored state:
 
-## Setting up devices that use radio frequency
+- **Unavailable** (`unavailable`): The entity is currently unavailable.
+- **Unknown** (`unknown`): The state is not yet known.
 
-When setting up an integration for an RF-controlled device (such as the Honeywell String Lights), you will typically be asked to select which RF transmitter to use during the configuration process. This allows you to choose the specific radio frequency entity that is physically positioned to control your device.
+Because the {% term state %} of a radio frequency entity is a timestamp, it changes every time the entity is used. This means you can use it to track when the transmitter last sent a command, or when the receiver last picked up a signal. For a transmitter, **Activity** can also show which {% term integration %} or {% term action %} triggered the transmission.
 
-The selected radio frequency entity must be provided by a hardware integration (such as ESPHome) that has already been set up with an RF transmitter compatible with the frequency and modulation that your device uses.
+## Device class
+
+The device class tells Home Assistant whether a radio frequency entity is a transmitter or a receiver. Home Assistant uses the device class to choose the icon and the default name.
+
+Home Assistant sets the device class automatically, based on whether the entity sends or receives RF signals. You can't change the device class.
+
+### Device classes in automations and templates
+
+- Automations: The device class doesn't change how a radio frequency entity works in automations.
+- Templates: The device class is the `device_class` attribute of the entity. Use the stored value, such as `transmitter`. For example, you can [find entities by device class](/docs/templating/patterns/#finding-entities-by-device-class).
+
+### List of available device classes
+
+Each item shows the name you see in the Home Assistant interface, followed by the device class as Home Assistant stores it.
+
+- **Radio frequency transmitter** (`transmitter`): Sends RF signals to a radio frequency-controlled device.
+- **Radio frequency receiver** (`receiver`): Receives RF signals, for example from a handheld remote.

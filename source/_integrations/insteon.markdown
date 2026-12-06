@@ -1,31 +1,7 @@
 ---
-title: Insteon
 description: Instructions on how to set up an Insteon Modem (PLM or Hub) locally within Home Assistant.
-ha_category:
-  - Binary sensor
-  - Cover
-  - Fan
-  - Hub
-  - Light
-  - Sensor
-  - Switch
-ha_iot_class: Local Push
 ha_release: 0.39
 ha_domain: insteon
-ha_codeowners:
-  - '@teharris1'
-  - '@ssyrell'
-ha_config_flow: true
-ha_platforms:
-  - binary_sensor
-  - climate
-  - cover
-  - fan
-  - light
-  - lock
-  - switch
-ha_integration_type: hub
-ha_dhcp: true
 ---
 
 {% important %}
@@ -35,6 +11,13 @@ The Insteon apps (Director or Insteon for Hub) are a paid service using the Inst
 This {% term integration %} adds support for integrating your Insteon network with Home Assistant. It has been tested with all USB and serial PowerLinc Modems (PLM) including [2413U], [2448A7], [2413S] and [2412S] models. It has also been tested to work with the [2242] and [2245] Hubs.
 
 _If you have factory reset your device, please see the instructions [Recovering After Factory Resetting The Hub](#recovering-after-factory-resetting-the-hub) for how to proceed._
+
+## Prerequisites
+
+- **PLM (2413U, 2412U, or serial 2413S/2412S)**: the modem must be plugged into the Home Assistant host. Note the serial port path (for example `/dev/ttyUSB0` on Linux; check {% my hardware title="Settings > System > Hardware" %} > **System hardware**).
+- **Hub version 1 (2242, pre-2014) or Hub version 2 (2245)**: the Hub must be reachable on your network. Reserve a fixed IP address for it on your router. Hub version 1 uses port 9761; Hub version 2 uses port 25105.
+- **Hub version 2 credentials**: the username and password are printed on the label on the bottom of the Hub.
+- Insteon devices must be linked to the modem before they show up in Home Assistant, either from a previous controller setup or by linking them after setup with the **Add device** function in the Insteon panel.
 
 {% include integrations/config_flow.md %}
 
@@ -81,11 +64,94 @@ In order for any two Insteon devices to talk with one another, they must be link
 
 ### Managing Insteon scenes
 
-Insteon scenes can be created, changed, or deleted using the **Scenes** tab of the [Insteon configuration panel](#insteon-configuration-panel). To control an Insteon scene, see [Controlling Insteon scenes](#controlling-insteon-scenes) below.
+An Insteon scene controls several Insteon devices together, with settings you choose for each device. For example, a scene can dim some lights and turn others off.
+
+Use the **Insteon Scenes** tab of the [Insteon configuration panel](#insteon-configuration-panel) to create and manage scenes. You can choose between two scene types:
+
+- **Home Assistant Only**: Control the scene from Home Assistant.
+- **Device + Home Assistant**: Also control the scene directly from Insteon switches, keypad buttons, or remotes. These physical controls continue to work when Home Assistant is not running.
+
+<p class='img'>
+<img src='/images/integrations/insteon/scene-controllers.png' alt='Scene editor with the Evening scene assigned to the Living room area and controlled by keypad button A.'>
+Choose an area and add physical controllers for a scene.
+</p>
+
+#### Creating or editing a scene
+
+1. Open the **Insteon Scenes** tab and select **Add scene**, or select an existing scene to edit it.
+2. Enter a **Scene name**. Optionally, select an **Area** to place the scene's automatically created switch in that area. Use this switch to [control the scene from Home Assistant](#controlling-insteon-scenes).
+3. Under **Scene controllers**, choose a **Scene type**. For **Device + Home Assistant**, select a **Controller device** and **Controller button**, then select **Add controller**. Repeat to add more physical controls for the same scene.
+4. Under **Devices**, select **Add device**. The device picker lets you search for devices and shows them grouped by area.
+5. Set what each device should do when the scene turns on, directly on its card:
+   - For dimmable lights, set **On level** (brightness) and **Ramp rate** (how quickly the light reaches that brightness).
+   - For on/off devices, choose **On** or **Off**.
+   - For fans, choose a speed.
+   - For locks, choose **Locked** or **Unlocked**.
+   - For devices with several outputs, such as keypads, select the outputs or buttons to include.
+6. Select **Save scene**. Writing the settings to the modem and devices can take a minute or two.
+
+<p class='img'>
+<img src='/images/integrations/insteon/scene-devices.png' alt='Scene device cards showing a reading lamp at 40 percent brightness, a table lamp set to off, and a ceiling fan set to low.'>
+Set each device's brightness, ramp rate, on/off state, or fan speed directly in the editor.
+</p>
+
+To remove a device or controller from the scene, select the trash {% icon "mdi:delete" %} icon next to it, then save. To delete the whole scene, open its three dots {% icon "mdi:dots-vertical" %} menu and select **Delete scene**. Deleting a scene also removes its scene links from the modem and devices.
+
+{% note %}
+Before saving or deleting a scene with battery-powered controllers, wake those devices and read their complete [All-Link Databases](#device-all-link-database). If the editor reports that a scene was not fully written, some devices may already have changed. Follow the message in the editor, then save again or retry deletion.
+{% endnote %}
+
+#### Physical controller behavior
+
+Controller buttons also respond when Home Assistant or another controller turns the scene on or off. For example, a keypad button's light follows the scene.
+
+When you press a controller button, the light wired to that controller uses the controller's local brightness and ramp rate settings. The scene editor does not change those local settings. When Home Assistant or another controller activates the scene, that light uses its scene settings if you included it under **Devices**; otherwise, it uses its local settings.
+
+#### Importing existing device scenes
+
+If you already linked devices using their physical buttons or by editing their All-Link Databases, you can import those scenes into the editor.
+
+1. Read the participating devices' complete [All-Link Databases](#device-all-link-database).
+2. In the [Insteon configuration panel](#insteon-configuration-panel), select **Utilities** > **Import device scenes**.
+3. Select **Import** next to a scene marked **Ready to import**.
+4. Enter a **Scene name** and select **Import**.
+
+Existing device links are kept, and Home Assistant control is added. The imported scene opens in the editor, where you can adjust its settings and assign an area.
+
+### Controlling Insteon scenes
+
+For manual control from Home Assistant, use the scene's switch. Home Assistant automatically creates a switch for each Insteon scene. Assign an **Area** in the scene editor to organize that switch with the room's other controls. You can also add the switch to a dashboard. Turning it on applies the scene's saved device settings; turning it off turns the scene off.
+
+#### Scene switch state
+
+The switch shows the scene's last on/off activity, not whether every device currently matches the scene's settings:
+
+- When you turn the scene on or off from Home Assistant, the switch updates accordingly.
+- For device-controlled scenes, pressing any controller button also updates the switch. Controllers that report their current state, such as keypad buttons, keep the switch in sync with that state.
+- For scenes without a controller that reports its state, including scenes controlled only by battery-powered remotes, the switch remembers the last scene command or button press. Home Assistant restores its last known state after a restart. Until a state is known, it can show as unknown.
+
+Changing an individual light does not necessarily change the scene switch. For example, the switch can stay on after you adjust a light's brightness separately.
+
+#### Automating scene control
+
+For automated control in automations and scripts, use the [**Scene on**](/actions/insteon.scene_on/) action to turn a scene on and the [**Scene off**](/actions/insteon.scene_off/) action to turn it off. Both take the Insteon scene number, shown in the **Scene** column of the **Insteon Scenes** tab. These actions remain available for existing automations; you do not need to replace them with switch actions.
+
+### Device overview
+
+Selecting a device from the list of devices in the [Insteon configuration panel](#insteon-configuration-panel) opens the **Overview** tab for that device.
+
+The tab shows the device's buttons arranged as they are on the device itself. Select a button to see the links stored on the device for that button, listed under **Controls** and **Controlled by**. Records that are not tied to a button are grouped under **Other links**. The **All-Link Database** tab lists every record.
+
+Two warnings can appear for the selected button. Each offers an **Add default links** action, which writes the missing links to the device and to the modem:
+
+- **Home Assistant has no control link to this device**: the device does not store a responder record pointing at the modem, so Home Assistant cannot control it.
+- **Home Assistant is not notified when this button is used**: the device does not store a controller record for this button pointing at the modem, so the modem is not told when the button is used.
+
+For the modem itself, the tab lists the Insteon scenes it holds and the number of devices Home Assistant can control.
 
 ### Device properties
 
-Insteon device properties, such as the LED brightness, can be managed using the Insteon configuration panel. To see the available properties of a device, select the device from the list of devices in the Insteon configuration panel. This will display the list of available properties for the specific device on the **Properties** tab. Each device type will have a different set of properties and not all devices have properties.
+Insteon device properties, such as the LED brightness, can be managed using the Insteon configuration panel. To see the available properties of a device, select the device from the list of devices in the Insteon configuration panel, then select the **Properties** tab. Each device type will have a different set of properties and not all devices have properties.
 
 - **Read device properties**:  Reads the properties from the device.
 - **Change device properties**: Allows you to select a specific property from a list of properties and edit the property values. This does not write the change to the device.
@@ -120,25 +186,8 @@ Editing a device's All-Link Database can cause the device to become unresponsive
 - **Change the modem connection**: Reconfigure the modem connection information such as USB port or Hub IP address.
 - **Configure device overrides**: Add or remove device overrides. See [Device overrides](#device-overrides) below.
 - **Delete device**: Delete an Insteon device from the network using the device's Insteon address.
-
-## Controlling Insteon scenes
-
-Controlling an Insteon scene on or off is done via automations. Two actions are provided to support this feature:
-
-- **insteon.scene_on**
-  - **group**: (required) The Insteon scene number to trigger.
-- **insteon.scene_off**
-  - **group**: (required) The Insteon scene to turn off
-
-```yaml
-automation:
-  # Control an Insteon scene 25
-  - alias: "Turn on scene 25"
-    actions:
-      - action: insteon.scene_on
-        data:
-          group: 25
-```
+- **Missing modem links**: Read every device's link database and list the devices Home Assistant cannot control, and the buttons whose use is not reported to Home Assistant.
+- **Import device scenes**: Find scenes created outside Home Assistant and [import them into the scene editor](#importing-existing-device-scenes).
 
 ## Events and Mini-Remotes
 
@@ -160,9 +209,9 @@ automation:
     triggers:
       - trigger: event
         event_type: insteon.button_on
-    event_data:
-      address: 1a2b3c
-      button: c
+        event_data:
+          address: 1a2b3c
+          button: c
     conditions:
       - condition: state
         entity_id: light.some_light
@@ -176,29 +225,20 @@ automation:
   - alias: "Turn a light off"
     triggers:
       - trigger: event
-        event_type: insteon.button_on
-    event_data:
-      address: 1a2b3c
+        event_type: insteon.button_off
+        event_data:
+          address: 1a2b3c
     conditions:
       - condition: state
         entity_id: light.some_light
-        state: "off"
+        state: "on"
     actions:
-      - action: light.turn_on
+      - action: light.turn_off
         target:
           entity_id: light.some_light
 ```
 
-## Actions
-
-The following actions are available:
-
-- **insteon.add_all_link**: Puts the Insteon Modem (IM) into All-Linking mode. The IM can be set as a controller or a responder. If the IM is a controller, put the IM into linking mode then press the SET button on the device. If the IM is a responder, press the SET button on the device then put the IM into linking mode.
-- **insteon.delete_all_link**: Tells the Insteon Modem (IM) to remove an All-Link record from the All-Link Database of the IM and a device. Once the IM is set to delete the link, press the SET button on the corresponding device to complete the process.
-- **insteon.load_all_link_database**: Load the All-Link Database for a device. WARNING - Loading a device All-Link database may take a LONG time and may need to be repeated to obtain all records.
-- **insteon.print_all_link_database**: Print the All-Link Database for a device. Requires that the All-Link Database is loaded first.
-- **insteon.print_im_all_link_database**: Print the All-Link Database for the Insteon Modem (IM).
-- **insteon.add_default_links**: Add a set of default links between the modem and the device to facilitate proper communication between them.
+{% include integrations/actions.md %}
 
 ## Device overrides
 
@@ -228,3 +268,11 @@ Many users tried to factory reset their Insteon Hub when the Insteon app stopped
 3. Add devices to the Hub using the instructions for adding devices to the Insteon integration using the [Insteon configuration panel](#insteon-configuration-panel)
 
 Once your devices are linked to the Hub again they will appear in Home Assistant automatically.
+
+## Removing the integration
+
+This integration follows standard integration removal.
+
+{% include integrations/remove_device_service.md %}
+
+Removing the integration does not change the Insteon network itself. Devices stay linked to the modem and keep working with their existing links. If you are retiring the modem, use the **Delete device** function in the Insteon panel for each device first. This removes the links to the modem stored in each device and needs the modem still connected. Factory resetting the modem is not enough: it only clears the modem's own link database, and the records stored in your devices keep pointing at it.

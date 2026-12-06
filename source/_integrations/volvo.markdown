@@ -1,26 +1,7 @@
 ---
-title: Volvo
 description: Instructions on setting up Volvo within Home Assistant.
 ha_release: 2025.8
-ha_iot_class: Cloud Polling
-ha_codeowners:
-  - '@thomasddn'
 ha_domain: volvo
-ha_integration_type: device
-ha_config_flow: true
-ha_category:
-  - Binary sensor
-  - Button
-  - Lock
-  - Sensor
-ha_platforms:
-  - binary_sensor
-  - button
-  - device_tracker
-  - diagnostics
-  - lock
-  - sensor
-ha_quality_scale: platinum
 related:
   - url: https://developer.volvocars.com/
     title: Volvo developer portal
@@ -65,7 +46,7 @@ To avoid hitting request limits, **create one API application per vehicle** you 
 {% note %}
 Home Assistant will use account linking provided by Nabu Casa for authenticating with Volvo. This service is **provided for free**, does not require a Nabu Casa subscription, and is the preferred way of using this integration.
 
-Read the "**Using custom application credentials**"-section if you have the [cloud integration](/integrations/cloud) disabled.
+Read the "Using custom application credentials" section if you have the [Home Assistant Link integration](/integrations/cloud/) disabled.
 {% endnote %}
 
 {% details "Using custom application credentials" icon="mdi:account-key" %}
@@ -232,13 +213,12 @@ Go to Volvo's developer portal to view [the list of supported models](https://de
 
 ## Examples
 
-### Notify if doors are left open
+### Automation: Notify if doors are left open
 
-Send a notification to your mobile phone if at least one door is open for 5 minutes.
+This example sends a notification when one of the selected doors or the tailgate remains open for five minutes.
 
 ```yaml
-alias: Notify me if doors are left open for 5 minutes
-description: ""
+alias: "Notify if Volvo doors are left open"
 triggers:
   - trigger: state
     entity_id:
@@ -249,18 +229,13 @@ triggers:
       - binary_sensor.volvo_YOUR_MODEL_tailgate
     to: "on"
     for:
-      hours: 0
       minutes: 5
-      seconds: 0
-conditions: []
 actions:
-  - data:
-      data:
-        url: /lovelace/volvo
-      title: 🚘 Volvo
-      message: You've left some doors open. Don't give thiefs a chance!
-    action: notify.mobile_app_phone_john_doe
-mode: single
+  - action: notify.send_message
+    target:
+      entity_id: notify.my_device
+    data:
+      message: "A Volvo door or the tailgate has been left open for five minutes."
 ```
 
 ### Estimated charging finish time
@@ -270,7 +245,8 @@ The Volvo API only provides an estimated charging time (in minutes). To calculat
 {% raw %}
 
 ```jinja2
-{% set charging_time = states('sensor.volvo_YOUR_MODEL_estimated_charging_time') | int(0) %}
+{% set charging_time =
+  states('sensor.volvo_YOUR_MODEL_estimated_charging_time') | int(0) %}
 {% if charging_time > 0 -%}
   {% set new_time = now() + timedelta(minutes=charging_time) %}
   {{ new_time }}

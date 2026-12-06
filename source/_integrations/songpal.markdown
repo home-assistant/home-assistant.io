@@ -1,19 +1,7 @@
 ---
-title: Sony Songpal
 description: Instructions on how to integrate Sony Songpal devices into Home Assistant.
-ha_category:
-  - Media player
-ha_iot_class: Local Push
 ha_release: 0.65
-ha_config_flow: true
-ha_codeowners:
-  - '@rytilahti'
-  - '@shenxn'
 ha_domain: songpal
-ha_ssdp: true
-ha_platforms:
-  - media_player
-ha_integration_type: device
 ---
 
 The **Sony Songpal** {% term integration %} allows you to control Sony's Songpal ("[Audio Control API](https://developer.sony.com/develop/audio-control-api/)") compatible devices such as soundbars, AV receivers and wireless speakers from Home Assistant.
@@ -33,16 +21,6 @@ A few notes:
 
 See [python-songpal's documentation](https://github.com/rytilahti/python-songpal#locating-the-endpoint) how to get your API endpoint.
 
-## Actions
+{% include integrations/actions.md %}
 
-In addition to the general [media player actions](/integrations/media_player/#actions), the following actions are provided:
-
-### Action: Set sound setting
-
-The `songpal.set_sound_setting` action sets a sound setting. For a list of available settings and their values use the [`songpal sound`](https://github.com/rytilahti/python-songpal#sound-settings) command.
-
-| Data attribute | Optional | Description                                      |
-|------------------------|----------|--------------------------------------------------|
-| `entity_id`            |      yes | Target entity. To target all songpal devices, use `all` |
-| `name`                 |       no | Configuration variable, e.g., `nightmode`         |
-| `value`                |       no | New configuration value, e.g., `on`               |
+In addition to these, Sony Songpal devices support the general [media player actions](/integrations/media_player/#list-of-actions).

@@ -1,51 +1,31 @@
 ---
-title: NINA
 description: Instructions on how to set up NINA warnings in Home Assistant.
-ha_category:
-  - Binary sensor
-  - Sensor
 ha_release: 2022.2
-ha_iot_class: Cloud Polling
-ha_config_flow: true
-ha_codeowners:
-  - '@DeerMaximum'
 ha_domain: nina
-ha_platforms:
-  - binary_sensor
-  - diagnostics
-  - sensor
-ha_integration_type: service
-ha_quality_scale: silver
 ---
 
 The [NINA](https://www.bbk.bund.de/DE/Warnung-Vorsorge/Warn-App-NINA/warn-app-nina_node.html) {% term integration %} displays warnings from the [Bundesamt für Bevölkerungsschutz und Katastrophenhilfe](https://www.bbk.bund.de/) in Germany.
 
 For each county/city it creates warning slots that change to Unsafe when warnings are present. The details of the warning are provided in separate entities.
 
+Use case: Make your home react to official warnings. For example, you can turn off your ventilation system to help prevent smoke from entering your home when a fire is reported, or close the skylights when a storm is expected.
+
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 City/county:
   description: "City/county to receive warnings for. Grouped for better searchability."
-Maximum warnings:
-  description: "Maximum warnings fetched per city/county"
-Affected area filter:
-  description: "Whitelist regex to filter warnings based on affected areas. For details see below."
-Headline blocklist:
-  description: "Blacklist regex to filter warning based on headlines. For details see below."
 {% endconfiguration_basic %}
 
 {% include integrations/option_flow.md %}
 
 {% configuration_basic %}
-City/county:
-  description: "City/county to receive warnings for. Grouped for better searchability."
 Maximum warnings:
-  description: "Maximum warnings fetched per city/county"
+  description: "Maximum warnings fetched per city/county."
 Affected area filter:
   description: "Whitelist regex to filter warnings based on affected areas. For details see below."
 Headline blocklist:
-  description: "Blacklist regex to filter warning based on headlines. For details see below."
+  description: "Blacklist regex to filter warnings based on headlines. For details see below."
 {% endconfiguration_basic %}
 
 ## Filter
@@ -90,7 +70,7 @@ This integration provides the following entities for each warning slot.
 
 - **Affected areas**:
   - **Description**: Areas affected by the warning.
-  - **Remarks**: Shortened to 250 chars. To get all areas please use the `nina.get_affected_areas` action.
+  - **Remarks**: Shortened to 250 characters. To get all areas, use the [Get warning details](#action-get-warning-details) action (`nina.get_details`).
 - **Expires**:
   - **Description**: Expiration timestamp of the warning.
 - **Headline**:
@@ -184,10 +164,6 @@ actions:
 ## Data updates
 
 The integration checks for warnings every 5 minutes.
-
-## Known limitations
-
-This integration may only work with an Internet connection that supports IPv4.
 
 ## Removing the integration
 

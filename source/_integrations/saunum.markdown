@@ -1,28 +1,12 @@
 ---
-title: Saunum
 description: Instructions on how to integrate Saunum sauna control units into Home Assistant.
-ha_iot_class: Local Polling
 ha_release: 2025.12
-ha_codeowners:
-  - '@mettolen'
 ha_domain: saunum
-ha_integration_type: device
-ha_config_flow: true
-ha_quality_scale: platinum
 related:
   - url: https://www.saunum.com/
     title: Saunum
   - url: https://saunum.com/en/product/control-devices/
     title: Saunum Leil product page
-ha_category:
-  - Climate
-ha_platforms:
-  - binary_sensor
-  - climate
-  - diagnostics
-  - light
-  - number
-  - sensor
 ---
 
 The **Saunum** {% term integration %} integrates your [Saunum Leil](https://saunum.com/en/product/control-devices/) sauna control unit with Home Assistant. [Saunum](https://saunum.com/) is an Estonian company that creates advanced sauna heaters and control systems with smart features.
@@ -165,7 +149,7 @@ The **Saunum** integration provides the following entities.
 - **Fan duration**
   - **Description**: Configure how long the sauna air circulation fan runs before automatically turning off.
   - **Unit**: Minutes
-  - **Range**: 1-30 minutes
+  - **Range**: 1-15 minutes
   - **Default**: 15 minutes when not set
   - **Remarks**: Cannot be changed during an active sauna session.
 
@@ -182,7 +166,7 @@ The **Saunum** integration provides the following entities.
 - **On time**
   - **Description**: Total accumulated operating time of the Leil touch screen control panel since last restart.
   - **Unit**: Seconds
-  - **Remarks**: This sensor is disabled by default. Enable it in the entity settings if you want to track usage statistics.
+  - **Remarks**: This sensor is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity). Enable it in the entity settings if you want to track usage statistics.
 
 ### Binary sensors
 
@@ -233,7 +217,7 @@ Monitor the alarm binary sensors regularly. Any active alarm sensor indicates a 
 
 {% include integrations/actions.md %}
 
-## Automations
+## Examples
 
 Examples of automations you can create using the Saunum integration.
 
@@ -256,21 +240,19 @@ description: >-
 mode: restart
 
 variables:
-  sauna_climate: climate.saunum_leil
   notification_title: "Sauna is Ready!"
   notification_message: "Your sauna has reached {target_temperature}°C. Enjoy!"
 
 triggers:
   - trigger: state
     entity_id: climate.saunum_leil
-    to: "heat"
+    to: heat
     from: "off"
-    id: session_start
 
 actions:
   - wait_template: >-
-      {% set current = state_attr(sauna_climate, 'current_temperature') | float(0) %}
-      {% set target = state_attr(sauna_climate, 'temperature') | float(0) %}
+      {% set current = state_attr('climate.saunum_leil', 'current_temperature') | float(0) %}
+      {% set target = state_attr('climate.saunum_leil', 'temperature') | float(0) %}
       {{ current >= target }}
     continue_on_timeout: false
   - action: light.turn_on
@@ -282,7 +264,7 @@ actions:
     data:
       title: "{{ notification_title }}"
       message: >-
-        {% set target_temperature = state_attr(sauna_climate, 'temperature') | int %}
+        {% set target_temperature = state_attr('climate.saunum_leil', 'temperature') | int %}
         {{ notification_message.replace('{target_temperature}', target_temperature | string) }}
 
 ```
