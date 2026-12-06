@@ -68,7 +68,7 @@ A script is a saved list of steps that runs when you start it, for example, from
 
 ## Scenes
 
-Scenes allow you to create predefined settings for your {% term devices %}. Similar to a driving mode on phones, or driver profiles in cars, it can change an environment to suit you. For example, your *watching films* {% term scene %} may dim the lighting, switch on the TV and increase its volume. This can be saved as a {% term scene %} and used without having to set individual {% term devices %} every time.
+Scenes allow you to create predefined settings for your {% term devices %}. Similar to a driving mode on phones, or driver profiles in cars, it can change an environment to suit you. For example, your *Movie night* {% term scene %} may dim the floor lamp, switch on the TV, and close the blinds. This can be saved as a {% term scene %} and used without having to set individual {% term devices %} every time.
 
 To learn how to use {% term scenes %}, refer to the [scene](/integrations/scene/) documentation.
 
