@@ -155,32 +155,55 @@ Before you use it, enable the four cut-off sensors, such as **On-grid discharge 
 {% example %}
 script: |
   alias: "Sofar battery cut-offs"
-  mode: single
   fields:
     on_grid:
-      name: On-grid discharge cut-off
+      name: "On-grid discharge cut-off"
       selector:
-        number: {min: 10, max: 100, unit_of_measurement: "%"}
+        number:
+          min: 10
+          max: 100
+          unit_of_measurement: "%"
     off_grid:
-      name: Off-grid discharge cut-off
+      name: "Off-grid discharge cut-off"
       selector:
-        number: {min: 10, max: 30, unit_of_measurement: "%"}
+        number:
+          min: 10
+          max: 30
+          unit_of_measurement: "%"
     recovery:
-      name: Off-grid discharge recovery
+      name: "Off-grid discharge recovery"
       selector:
-        number: {min: 15, max: 100, unit_of_measurement: "%"}
+        number:
+          min: 15
+          max: 100
+          unit_of_measurement: "%"
     charge:
-      name: Charge cut-off
+      name: "Charge cut-off"
       selector:
-        number: {min: 60, max: 100, unit_of_measurement: "%"}
+        number:
+          min: 60
+          max: 100
+          unit_of_measurement: "%"
   sequence:
     - action: sofar.set_battery_cutoffs
       data:
         config_entry_id: a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4
-        on_grid_discharge_cutoff_soc: "{{ on_grid | default(states('sensor.sofar_on_grid_discharge_cut_off_state_of_charge')) | int }}"
-        off_grid_discharge_cutoff_soc: "{{ off_grid | default(states('sensor.sofar_off_grid_discharge_cut_off_state_of_charge')) | int }}"
-        off_grid_recovery_soc: "{{ recovery | default(states('sensor.sofar_off_grid_discharge_recovery_state_of_charge')) | int }}"
-        charge_cutoff_soc: "{{ charge | default(states('sensor.sofar_charge_cut_off_state_of_charge')) | int }}"
+        on_grid_discharge_cutoff_soc: >
+          {% set current = states(
+            'sensor.sofar_on_grid_discharge_cut_off_state_of_charge') %}
+          {{ on_grid | default(current) | int }}
+        off_grid_discharge_cutoff_soc: >
+          {% set current = states(
+            'sensor.sofar_off_grid_discharge_cut_off_state_of_charge') %}
+          {{ off_grid | default(current) | int }}
+        off_grid_recovery_soc: >
+          {% set current = states(
+            'sensor.sofar_off_grid_discharge_recovery_state_of_charge') %}
+          {{ recovery | default(current) | int }}
+        charge_cutoff_soc: >
+          {% set current = states(
+            'sensor.sofar_charge_cut_off_state_of_charge') %}
+          {{ charge | default(current) | int }}
 {% endexample %}
 
 {% enddetails %}
