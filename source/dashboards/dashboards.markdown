@@ -39,7 +39,7 @@ Predefined dashboards that are available in the sidebar by default:
 - [Activity dashboard](#activity-dashboard). Category: built-in.
 - Energy dashboard. Category: built-in.
 - [History dashboard](#history-dashboard). Category: built-in.
-- [Map dashboard](#map-dashboard). Category: User created. The Map dashboard is an exception: it is available out of the box, but you can edit it freely. This is why it is categorized as a **User created** dashboard.
+- [Map dashboard](#map-dashboard). Category: User created. The Map dashboard is an exception: it is available out of the box, but you can rename or delete it like your own dashboards. This is why it is categorized as a **User created** dashboard. To change its cards, [take control](#taking-control-of-a-generated-dashboard) of it.
 - [To-do lists dashboard](#to-do-lists-dashboard). Category: built-in.
 
 <p class='img'>
@@ -247,7 +247,7 @@ You don't need to take control of a dashboard that you created from scratch.
    - For some templates, such as **Map**, the **Take control of your dashboard** dialog opens directly. In that case, continue with step 3.
 2. In the dialog, select the three dots {% icon "mdi:dots-vertical" %} menu, and then select **Take control**.
 3. Read the text in the dialog. To continue, select **Take control**.
-   - Result: You can now [edit the dashboard](#editing-a-new-dashboard) like a dashboard that you created from scratch.
+   - Result: You can now change the cards of the dashboard. For the steps, refer to [Dashboard cards](/dashboards/cards/).
 
 ## Setting a background for a dashboard
 
