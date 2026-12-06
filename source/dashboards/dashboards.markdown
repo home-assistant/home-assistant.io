@@ -35,7 +35,7 @@ Screenshot of the Dashboard list.
 
 Predefined dashboards that are available in the sidebar by default:
 
-- [Home dashboard](#home-dashboard). Category: built-in. It is shown in the sidebar only while it is set as your default dashboard. If you set another dashboard as default, that dashboard appears in the sidebar instead.
+- [Overview dashboard](#overview-dashboard). Category: built-in. It is shown in the sidebar only while it is set as your default dashboard. If you set another dashboard as default, that dashboard appears in the sidebar instead.
 - [Activity dashboard](#activity-dashboard). Category: built-in.
 - Energy dashboard. Category: built-in.
 - [History dashboard](#history-dashboard). Category: built-in.
@@ -59,28 +59,46 @@ Some of the built-in dashboards are not shown in the sidebar by default, but are
 
 Not all of the predefined dashboards are listed under {% my lovelace_dashboards title="**Settings** > **Dashboards**" %}. The **Activity** and **History** dashboards for example are powered by their respective integrations.
 
-### Home dashboard
+### Overview dashboard
 
-The **Home** dashboard is an entry point to open other built-in dashboards based on areas or topics such as lights, climate, or media players.
+The **Overview** dashboard is the first page you see after onboarding.
+Home Assistant generates it from your devices and your {% term areas %}, and keeps it up to date.
+When you add a device or create an area, it shows up on the **Overview** dashboard without any work from you.
+From the **Overview** dashboard, you open the dashboards for each area and for topics like lights, climate, or media players.
 
-The **Home** dashboard is prepopulated by default and shows your {% term entities %} [grouped](/docs/organizing/) by [areas](/docs/organizing/areas/).
+At the top, you find your favorites and your areas.
+Summaries for topics like lights and climate tell you what is going on at home.
 
-- It uses the [sections view](/dashboards/sections/) type and [tile cards](/dashboards/tile/).
-- The first view shows all your areas and the {% term entities %} that are [assigned to those areas](/docs/organizing/areas/).
-- In addition, the dashboard provides a separate view for each area.
-- {% term entities Entities%}, such as lights, covers, and cameras are automatically grouped by {% term domain %}.
+![Screenshot of the Overview dashboard with a welcome message, a Favorites section, a Devices tile, and summaries for lights, climate, security, media players, maintenance, and energy](/images/dashboards/overview-dashboard.png)
 
-<p class='img'>
-<img src='/images/dashboards/home-dashboard-overview.png' alt='Screenshot of the built-in Home dashboard'>
-Screenshot of the built-in Home dashboard.
-</p>
+#### Editing the Overview dashboard
 
-#### Editing the Home dashboard
+You decide what is shown at the top of the **Overview** dashboard and which summaries appear.
+The rest of the dashboard follows your devices and areas.
 
-1. Make sure all the {% term entities %} are [assigned to an area](/docs/organizing/areas/#assigning-an-area-to-multiple-items).
-2. In the top-right corner, select the {% icon "mdi:pencil" %} icon.
-3. You can add entities to customize which items appear on your dashboard.
-4. If you don't like how the cards are arranged, [you can reorder floors and areas](/docs/organizing/areas/#reordering-areas-on-built-in-dashboards) under {% my areas title="**Settings** > **Areas, labels & zones**" %}.
+1. In the sidebar, select **Overview**.
+2. In the top right, select **Edit overview** {% icon "mdi:pencil" %}.
+   - On a phone or in a narrow window, select the menu {% icon "mdi:dots-vertical" %} first.
+   - Result: The **Edit Overview page** dialog opens.
+
+     ![Screenshot of the Edit Overview page dialog with the Personalize and Summaries sections](/images/dashboards/overview-edit-dialog.png)
+3. To hide the greeting, turn off **Welcome message**.
+4. To pin an entity to the top of the dashboard, under **Favorite entities**, select **Add favorite** and choose the entity.
+   - Repeat this step for each entity you want to pin.
+5. To show only the entities you picked yourself, turn off **Suggested entities**.
+   - Suggestions only use the space that your favorites leave free. If your favorites fill the section, no suggestions are shown, and you can't change this setting.
+6. Under **Summaries**, turn off the summaries you don't need.
+   - A summary only appears on the dashboard if there is something to show. For example, **Lights** needs at least one light.
+   - To change their order, drag a summary by its handle {% icon "mdi:drag-horizontal-variant" %}.
+7. To add a link to another page of Home Assistant, select **Add shortcut**.
+   - Enter the **Navigation path** and a **Label**, and choose an **Icon** and a **Color**.
+   - Result: The shortcut is added as a tile to the summaries.
+8. Select **Save**.
+   - Result: The **Overview** dashboard shows your changes.
+
+The **Overview** dashboard organizes your devices by area.
+To get the most out of it, [create your areas](/docs/organizing/areas/#creating-an-area) and [assign your devices to them](/docs/organizing/areas/#assigning-an-area-to-multiple-items).
+To change the order of your floors and areas, follow the steps in [Reordering areas on built-in dashboards](/docs/organizing/areas/#reordering-areas-on-built-in-dashboards).
 
 Home Assistant creates the cards inside each area for you, so you can't drag them to another place or delete them one by one. Instead:
 
@@ -90,7 +108,7 @@ Home Assistant creates the cards inside each area for you, so you can't drag the
 
 #### Troubleshooting: entity is not showing
 
-1. Not all devices or entity types are automatically added to the **Home** dashboard.
+1. Not all devices or entity types are automatically added to the **Overview** dashboard.
 2. Make sure the entity is [assigned to an area](/docs/organizing/areas/#assigning-an-area-to-multiple-items) and check the dashboard again.
 
 ### History dashboard
