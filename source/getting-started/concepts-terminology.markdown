@@ -64,15 +64,15 @@ To learn the basics about {% term automations %}, refer to the [automation basic
 
 A script is a saved list of steps that runs when you start it, for example, from a button on a dashboard, with Assist, or from an {% term automation %}. A step can be an {% term action %}, such as turning on a light, or a building block, such as waiting a few seconds. Unlike an automation, a script has no triggers, so it doesn't start by itself. Scripts are useful when you want to start the same steps from several places, or pass different values to the script each time, such as a message or a brightness level. To learn how to create and use scripts, refer to [Scripts](/docs/script/).
 
-![Scripts](/images/getting-started/script_01.png)
+![Screenshot of the script editor with a Go to sleep script. Its steps turn off the lights, lock the doors, close the blinds, set the thermostat, wait 30 seconds, and turn off the bedside lamp.](/images/getting-started/script_01.png)
 
 ## Scenes
 
-Scenes allow you to create predefined settings for your {% term devices %}. Similar to a driving mode on phones, or driver profiles in cars, it can change an environment to suit you. For example, your *watching films* {% term scene %} may dim the lighting, switch on the TV and increase its volume. This can be saved as a {% term scene %} and used without having to set individual {% term devices %} every time.
+Scenes allow you to create predefined settings for your {% term devices %}. Similar to a driving mode on phones, or driver profiles in cars, it can change an environment to suit you. For example, your _Movie night_ {% term scene %} may dim the floor lamp, switch on the TV, and close the blinds. This can be saved as a {% term scene %} and used without having to set individual {% term devices %} every time.
 
 To learn how to use {% term scenes %}, refer to the [scene](/integrations/scene/) documentation.
 
-![Scenes](/images/getting-started/scene_02.png)
+![Screenshot of the scene editor with a Movie night scene. It contains a TV plug, a floor lamp, and blinds in the living room.](/images/getting-started/scene_02.png)
 
 ## Apps
 
