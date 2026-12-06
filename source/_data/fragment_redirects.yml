@@ -339,5 +339,8 @@
   home-assistant-cloud-now-easier-to-explore: /blog/2026/08/05/release-20268/#home-assistant-link-now-easier-to-explore
 "/blog/2026/09/02/release-20269/":
   home-assistant-cloud: /blog/2026/09/02/release-20269/#home-assistant-link
+"/dashboards/dashboards/":
+  reorganizing-items-in-the-sidebar: /dashboards/customizing-the-sidebar/#reorganizing-items-in-the-sidebar
+  restoring-the-sidebar-to-its-defaults: /dashboards/customizing-the-sidebar/#restoring-the-sidebar-to-its-defaults
 "/integrations/llm/":
   what-the-home-assistant-ai-tools-can-reach: /integrations/llm/#what-the-home-assistant-ai-tools-can-do
