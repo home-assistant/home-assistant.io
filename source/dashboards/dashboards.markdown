@@ -101,7 +101,10 @@ The predefined **Map** dashboard is populated by the [Map card](/dashboards/map/
 
 You can edit this dashboard like any other dashboard. For example, you can edit the [view](/dashboards/views/) to use the **Sidebar** instead of the default **Panel** view type if you like. The **People**, **Devices**, and **Zones** tabs are only available in the **Panel** view type, so they are no longer shown when you switch. To change the look of the map, such as its **Map style**, edit the map card and expand **Appearance**.
 
-The base map comes from the [Map tiles](/integrations/map_tiles/) integration, which needs no setup. If you want another map, for example with other entities or settings, you can [create a new dashboard](#creating-a-new-dashboard) from the **Map** template.
+The base map comes from the [Map tiles](/integrations/map_tiles/) integration, which needs no setup.
+If you want another map, for example with other entities or settings, you can [create a new dashboard](#creating-a-new-dashboard) from the **Map** template.
+To choose which entities it shows, [take control](#taking-control-of-a-generated-dashboard) of the new dashboard, and then edit its map card.
+For the settings, refer to [Map card](/dashboards/map/#card-settings).
 
 #### Maps and presence detection
 
@@ -184,35 +187,66 @@ The default dashboard is the dashboard that is shown when you open Home Assistan
 
 ## Creating a new dashboard
 
-The built-in dashboards update themselves when you add new devices. If you want a customized dashboard, it is recommended not to change the **Overview** dashboard, but to create a new dashboard instead.
-
-This will leave the default dashboard intact.
+The built-in dashboards are generated for you, so you can't place your own cards on them.
+When you want to decide yourself what goes where, create your own dashboard.
+The built-in dashboards stay as they are, but you can still adjust some of them.
+For example, you can [edit the Overview dashboard](#editing-the-home-dashboard) and [add favorites to the Security dashboard](#adding-favorites-to-the-security-dashboard).
 
 1. Go to {% my lovelace_dashboards title="**Settings** > **Dashboards**" %}.
 2. Select **Add dashboard**.
-3. In the dialog, choose one of the options:
-   - If you want to start with a pre-populated dashboard, choose **Overview (Legacy)** or one of the suggested ones, such as the **Map** dashboard.
-   - If you want to start with a completely empty dashboard, choose **New dashboard from scratch**.
-
-4. In the **Add new dashboard** dialog, enter a name and select an icon.
+3. Choose how to start.
+   - To start with an empty dashboard, select **New dashboard from scratch**.
+   - To start from a template, select it under **Dashboards**. Examples are **Overview (Legacy)** and **Map**. A dashboard made from a template is generated for you. To change its cards, [take control](#taking-control-of-a-generated-dashboard) of it.
+   - To show a webpage, refer to [Webpage dashboard](#webpage-dashboard).
+4. In the **Add new dashboard** dialog, enter a **Title** and select an **Icon**.
+   - Home Assistant fills in the **URL** from the title. If you change the title later, the URL stays the same.
    - To show the dashboard only to administrators, turn on **Admin-only**. For more information, refer to [Making a dashboard admin-only](#making-a-dashboard-admin-only).
-   - Define if you want the dashboard to be listed in the sidebar.
-   - Select **Create**.
-   - Result: The dashboard is added.
+   - To open the dashboard from the sidebar, leave **Add to sidebar** turned on.
+5. Select **Create**.
+   - Result: The dashboard is added to the list of dashboards.
 
 ## Editing a new dashboard
 
-1. Open your new dashboard and in the top right of the screen, select the {% icon "mdi:pencil" %} button.
-   - Result: The **Edit dashboard** dialog appears.
-2. Select the areas you want to show on this new dashboard and select **Save**.
-3. If you want to have more detailed control over the dashboard, you need to take control:
-     - This means that this dashboard is no longer automatically updated when new dashboard elements become available.
-     - Once you've taken control, you can't get this specific dashboard back to update automatically. However, you can create a new default dashboard.
-     - To continue, in the dialog, select the three dots {% icon "mdi:dots-vertical" %} menu, then select **Take control**.
-4. You can now [add a badge](/dashboards/badges/#adding-a-badge-to-your-dashboard), [add a card](/dashboards/cards/#adding-cards-to-your-dashboard), or [add a view](/dashboards/views/#adding-a-view-to-a-dashboard).
-5. To **undo** or **redo** a change, select the buttons on top of the dashboard.
+How you edit a dashboard depends on how you created it:
+
+- If you created it from a template, such as **Overview (Legacy)** or **Map**, it is generated for you. To change it, first [take control](#taking-control-of-a-generated-dashboard) of it. Then you can edit the cards that the template created.
+- If you created it from scratch, it is ready to edit. Follow these steps.
+
+1. To open your new dashboard, go to {% my lovelace_dashboards title="**Settings** > **Dashboards**" %} and select it in the list.
+   - If you left **Add to sidebar** turned on, you can also select its name in the sidebar.
+   - Result: The dashboard has one view. The view uses the [sections view](/dashboards/sections/) layout and has one section, called **New section**.
+2. In the top right, select **Edit dashboard** {% icon "mdi:pencil" %}.
+   - On a narrow screen, such as a phone, this option might be under **Menu** {% icon "mdi:dots-vertical" %}.
+3. In the section, select **Add card** {% icon "mdi:plus" %}.
+   - To start from your devices, on the **By entity** tab, select one or more entities. Then select the card you want from the preview.
+   - To pick a card type first, use the **By card** tab.
+4. Adjust the card if you like, and select **Save**.
+   - Result: The card is shown in the section.
+5. To rearrange your cards, drag them to a new position.
+6. To undo or redo a change, select **Undo** or **Redo** on top of the dashboard.
 
    ![Screenshot of the undo and redo buttons on top of the dashboard](/images/dashboards/dashboard-undo-redo.png)
+
+7. When you are done, in the top right, select **Done**.
+
+From here, you can [add a badge](/dashboards/badges/#adding-a-badge-to-your-dashboard), [add more cards](/dashboards/cards/#adding-cards-to-your-dashboard), or [add a view](/dashboards/views/#adding-a-view-to-a-dashboard).
+
+## Taking control of a generated dashboard
+
+A dashboard that you created from a template, such as **Overview (Legacy)**, is generated for you.
+Home Assistant keeps it up to date when you add new devices.
+To change its cards one by one, take control of it.
+After that, the dashboard no longer updates on its own, and you can't undo this step.
+To get a generated dashboard again, [create a new dashboard](#creating-a-new-dashboard) from the template.
+
+You never need to take control of the [Overview dashboard](#home-dashboard) or of a dashboard that you created from scratch.
+
+1. Open the dashboard, and in the top right, select **Edit dashboard** {% icon "mdi:pencil" %}.
+   - Result: The **Edit dashboard** dialog opens. For **Overview (Legacy)**, you can choose the **Areas to display** here without taking control.
+   - For some templates, such as **Map**, the **Take control of your dashboard** dialog opens directly. In that case, continue with step 3.
+2. In the dialog, select the three dots {% icon "mdi:dots-vertical" %} menu, and then select **Take control**.
+3. Read the text in the dialog. To continue, select **Take control**.
+   - Result: You can now [edit the dashboard](#editing-a-new-dashboard) like a dashboard that you created from scratch.
 
 ## Setting a background for a dashboard
 
@@ -227,7 +261,7 @@ You can set a background image for a whole dashboard. The background is shown be
    - The settings are the same as for a view. For a description of each setting, refer to [view-specific background settings](/dashboards/views/#view-specific-background-settings).
 5. Select **Update**.
 
-The **Background** tab is not available for [YAML dashboards](#adding-yaml-dashboards) and for dashboards that are still generated automatically. To set a background for a generated dashboard, [take control](#editing-a-new-dashboard) of it first.
+The **Background** tab is not available for [YAML dashboards](#adding-yaml-dashboards) and for dashboards that are still generated automatically. To set a background for a generated dashboard, [take control](#taking-control-of-a-generated-dashboard) of it first.
 
 ## Duplicating a dashboard
 
