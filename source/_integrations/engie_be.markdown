@@ -132,7 +132,7 @@ This example sends a notification to your phone as soon as the **EPEX tomorrow p
 
 - **Trigger**: State, with the **EPEX tomorrow prices available** binary sensor of a dynamic household set to `on`
 - **Action**: Send a notification message
-  - **Target**: My phone
+  - **Target**: My phone (`notify.my_phone`)
 
 {% details "YAML example for an EPEX tomorrow prices notification" %}
 
@@ -143,7 +143,7 @@ automation:
   - alias: "Notify when tomorrow's EPEX prices are available"
     triggers:
       - trigger: state
-        entity_id: binary_sensor.main_street_1_1000_brussels_epex_tomorrow_prices_available
+        entity_id: binary_sensor.example_street_1_epex_tomorrow_prices_available
         to: "on"
     actions:
       - action: notify.send_message
