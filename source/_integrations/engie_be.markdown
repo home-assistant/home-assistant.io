@@ -122,7 +122,7 @@ ENGIE publishes peaks after the fact, so these sensors tell you that a peak has 
 
 Addresses on a dynamic tariff get the **EPEX tomorrow prices available** binary sensor. It turns on once the hourly and the quarter-hourly prices for tomorrow are both published.
 
-## Examples
+## ENGIE Belgium automation examples
 
 {% include docs/paste_yaml_tip.md %}
 
@@ -131,11 +131,12 @@ Addresses on a dynamic tariff get the **EPEX tomorrow prices available** binary 
 This example sends a notification to your phone as soon as the **EPEX tomorrow prices available** binary sensor of a dynamic address turns on.
 
 - **Trigger**: State, with the **EPEX tomorrow prices available** binary sensor of a dynamic address set to `on`
-- **Action**: Notify: Send a notification to your phone
+- **Action**: Send a notification message
+  - **Target**: My phone
 
 {% details "YAML example for an EPEX tomorrow prices notification" %}
 
-Replace the entity ID and the notify action with your own.
+Replace the entity ID and the notify target with your own.
 
 {% example %}
 automation:
@@ -145,7 +146,9 @@ automation:
         entity_id: binary_sensor.main_street_1_1000_brussels_epex_tomorrow_prices_available
         to: "on"
     actions:
-      - action: notify.mobile_app_my_phone
+      - action: notify.send_message
+        target:
+          entity_id: notify.my_phone
         data:
           title: "Tomorrow's EPEX prices are in"
           message: "Tomorrow's day-ahead electricity prices are now available."
