@@ -6,7 +6,7 @@ Now that you are in Home Assistant, let's look at the most important concepts. H
 
 ## Integrations
 
-Integrations are pieces of software that allow Home Assistant to connect to other software and platforms. For example, a product by Philips called Hue would use the Philips Hue {% term integration %} and allow Home Assistant to talk to the hardware controller Hue Bridge. Any Home Assistant compatible {% term devices %} connected to the Hue Bridge would appear in Home Assistant as [devices](#devices).
+Integrations are pieces of software that allow Home Assistant to connect to other software and platforms. For example, a product by Philips called Hue would use the Philips Hue {% term integration %} and allow Home Assistant to talk to the hardware controller Hue Bridge. Any Home Assistant compatible {% term devices %} connected to the Hue Bridge would appear in Home Assistant as [devices](#devices-and-services).
 
 ![Screenshot of the Integrations page with cards for integrations like Bluetooth, ESPHome, and Met.no. Each card shows how many devices, services, or entities the integration has.](/images/getting-started/integrations.png)
 
@@ -18,11 +18,16 @@ Some integration cards show an icon:
 
 For a full list of compatible {% term integrations %}, refer to the [integrations](/integrations) documentation.
 
-Once an {% term integration %} has been added, the hardware and/or data are represented in Home Assistant as [devices and entities](#devices).
+Once an {% term integration %} has been added, the hardware and/or data are represented in Home Assistant as [devices and entities](#devices-and-services).
 
-## Devices
+## Devices and services
 
 Devices are a logical grouping for one or more {% term entities %}. A {% term device %} may represent a physical {% term device %}, which can have one or more sensors. The sensors appear as entities associated with the {% term device %}. For example, a motion sensor is represented as a {% term device %}. It may provide motion detection, temperature, and light levels as {% term entities %}. Entities have states such as *detected* when motion is detected and *clear* when there is no motion.
+
+Some of these groups are called services instead of devices.
+A service holds the entities of something that is not a piece of hardware, such as an online provider or a program.
+For example, the Met.no weather service provides entities with the weather forecast for your home.
+Under {% my integrations title="**Settings** > **Devices & services**" %}, each integration shows how many devices and services it has.
 
 ![Home Assistant device](/images/getting-started/home-assistant-device_01.png)
 
