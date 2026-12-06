@@ -31,7 +31,7 @@ To create an account for your new installation:
 2. Enter a **Name**, **Username**, and **Password**, and repeat the password under **Confirm password** to create the owner account of Home Assistant.
    - Make sure the username is lowercase and contains no spaces.
    - The **Name** is shown in the interface. You use the **Username** to log in.
-   - Store the name, username, and password somewhere safe. There is no way to recover the owner credentials.
+   - Store the name, username, and password somewhere safe. You can't recover the owner password from within Home Assistant. If you lose it, refer to [I'm locked out!](/docs/locked_out/#forgot-password).
 
    ![Screenshot of the Create user form.](/images/getting-started/onboarding_username.png)
 
