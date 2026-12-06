@@ -127,6 +127,7 @@ If you previously [resized](#resizing-a-card) a card in the [sections view](/das
 ## Moving a card
 
 You can move the cards on a dashboard that you created yourself.
+If you created the dashboard from a template, such as **Overview (Legacy)** or **Map**, take control of it first. For the steps, refer to [Editing a new dashboard](/dashboards/dashboards/#editing-a-new-dashboard).
 To change the order of the cards on the **Overview** dashboard, follow the steps in [Moving a card on the Overview dashboard](/dashboards/dashboards/#moving-a-card-on-the-overview-dashboard).
 
 1. Open the dashboard. If it has multiple [views](/dashboards/views/), open the view with the card.
@@ -139,6 +140,7 @@ To change the order of the cards on the **Overview** dashboard, follow the steps
 ## Deleting a card
 
 You can delete the cards on a dashboard that you created yourself.
+If you created the dashboard from a template, such as **Overview (Legacy)** or **Map**, take control of it first. For the steps, refer to [Editing a new dashboard](/dashboards/dashboards/#editing-a-new-dashboard).
 To remove a card from the **Overview** dashboard, follow the steps in [Deleting a card from the Overview dashboard](/dashboards/dashboards/#deleting-a-card-from-the-overview-dashboard).
 
 1. Open the dashboard. If it has multiple [views](/dashboards/views/), open the view with the card.
