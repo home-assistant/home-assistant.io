@@ -19,7 +19,17 @@ or need to recover your data.
 
 You are the **owner** of the Home Assistant server and you cannot login because you forgot your username.
 
-#### Resolution
+#### Resolution if you are still logged in somewhere
+
+If you are still logged in on another device, for example in the Home Assistant Companion app, you can look up your username there:
+
+1. Go to {% my people title="**Settings** > **People**" %} and select your name.
+2. Your username is shown under **Username**.
+   - To change it, select the pencil {% icon "mdi:pencil" %} icon next to it.
+
+Your username is not your name and not your email address. Uppercase and lowercase letters don't matter in the username, but they do in the password.
+
+#### Resolution if you are logged out everywhere
 
 1. Check if the following conditions are met:
    - you are using the {% term "Home Assistant Operating System" %}
