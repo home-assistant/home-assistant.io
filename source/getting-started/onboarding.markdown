@@ -68,8 +68,25 @@ In this last step, you define the location of your home, choose the data that yo
    - **Usage** and **Statistical data** require **Basic analytics**. Turning on one of them also turns on **Basic analytics**. Turning off **Basic analytics** also turns them off.
    - The data is anonymized and aggregated. To see the charts made from this data, take a look at the [analytics page](https://analytics.home-assistant.io/).
 4. Review the final setup screen.
-   - If Home Assistant has found compatible devices, you see **We found compatible devices!** and a list of the discovered {% term integrations %}. Some are already added, while others might need additional configuration.
+   - If Home Assistant has found compatible devices, you see **We found compatible devices!** and a list of {% term integrations %}. The list shows the integrations that Home Assistant has already added, and the ones that it found on your network. The ones it found might need extra steps. You can do them later under {% my integrations title="**Settings** > **Devices & services**" %}.
+   - The list doesn't show the integrations that Home Assistant adds to every installation. For example, the four integrations listed in [What onboarding sets up](#what-onboarding-sets-up).
+   - If the list is long, the last item shows how many more integrations there are. For example, **+3 more**.
    - If no compatible devices are found, you see **All set!** instead.
-5. Select **Finish** to complete onboarding and open the default [dashboard](/dashboards/).
+5. Select **Finish** to complete onboarding.
+   - Result: The **Overview** [dashboard](/dashboards/) opens.
+
+## What onboarding sets up
+
+When you create a new installation, onboarding sets up the following for you:
+
+- The owner account, and a [person](/integrations/person/) with the same name
+- Three {% term areas %}: **Living Room**, **Kitchen**, and **Bedroom**
+- The [home zone](/integrations/zone/#about-the-home-zone), at the location of your home
+- A **Map** dashboard in the sidebar
+- Four integrations:
+  - [Google Translate text-to-speech](/integrations/google_translate/)
+  - [Meteorologisk institutt (Met.no)](/integrations/met/), for the weather forecast at your home
+  - [Radio Browser](/integrations/radio_browser/)
+  - [Shopping list](/integrations/shopping_list/)
 
 {% include getting-started/next_step.html step="Concepts & Terminology" link="/getting-started/concepts-terminology/" %}
