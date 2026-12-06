@@ -91,29 +91,31 @@ All configuration options are offered from the front end. Go to {% my integratio
 
 {% configuration_basic %}
 Track network clients:
-  description: "Create device tracker entities for network clients for presence detection."
+  description: "Select which network clients get a device tracker for presence detection: **None**, **All clients that pass the filters**, or **Only selected clients**. Defaults to all clients. The next step shows the filters or the client list for the selected choice."
 Include wired network clients:
-  description: "Also track wired clients, not just wireless clients."
+  description: "Shown when tracking all clients. Also track wired clients, not just wireless clients."
+Ignore Wi-Fi clients with private (randomized) MAC addresses:
+  description: "Shown when tracking all clients. Skip Wi-Fi clients that connect with a locally administered MAC address (like private or randomized Wi-Fi addresses), so no device trackers are created for them. Wired clients are not affected. Disabled by default."
+Always track these clients:
+  description: "Shown when tracking all clients. Track these clients even when the wired or private MAC address filter leaves them out."
+Clients to track:
+  description: "Shown when tracking only selected clients. Only these clients are tracked, wired clients and clients with a private MAC address included. If none are selected, no clients are tracked."
 Track network devices:
   description: "Create device tracker entities for Ubiquiti network devices such as access points and switches."
+Network access controlled clients:
+  description: "Select clients whose network access you want to control. Only these clients get a switch to block network access. Selecting a client here doesn't create a device tracker."
 Select SSIDs to track wireless clients on:
-  description: "Only track wireless clients connected to the selected SSIDs. Leave empty to track clients on all SSIDs."
+  description: "Only track wireless clients connected to the selected SSIDs, and only create bandwidth and uptime sensors for those. This also applies to clients you selected. Leave empty to include all SSIDs. Network access switches are not affected."
 Time in seconds from last seen until considered away:
   description: "Number of seconds since last seen before a client is considered away. Defaults to `300` seconds."
 Disable UniFi Network wired bug logic:
   description: "Disable the workaround for a UniFi Network bug that sometimes reports wired clients as wireless."
-Ignore Wi-Fi clients with private (randomized) MAC addresses:
-  description: "Skip Wi-Fi clients that connect with a locally administered MAC address (like private or randomized Wi-Fi addresses), so no entities are created for them. Wired clients are not affected, and clients you select under **Create entities from network clients** are still included. Disabled by default."
-Network access controlled clients:
-  description: "Select clients whose network access you want to control via switches by adding their MAC addresses."
 Allow control of DPI restriction groups:
   description: "Enable switches to control DPI (Deep Packet Inspection) restriction groups."
 Bandwidth usage sensors for network clients:
-  description: "Create bandwidth usage sensors for network clients. Disabled by default."
+  description: "Create bandwidth usage sensors for the tracked clients and the clients selected under **Network access controlled clients**. Disabled by default."
 Uptime sensors for network clients:
-  description: "Create uptime sensors for network clients. Disabled by default."
-Create entities from network clients:
-  description: "Select which network clients to create entities from."
+  description: "Create uptime sensors for the tracked clients and the clients selected under **Network access controlled clients**. Disabled by default."
 {% endconfiguration_basic %}
 
 ## Button
@@ -139,6 +141,19 @@ Provides QR Code images that can be scanned to easily join a specific WLAN. Enti
 
 This platform allows you to detect presence by looking at devices connected to a [Ubiquiti](https://ui.com/) [UniFi Network](https://ui.com/cloud-gateways) application. By default devices are marked as away 300 seconds after they were last seen.
 
+Use **Track network clients** in the [configuration options](#configuration-options) to choose which clients are tracked:
+
+- **None**: No client gets a device tracker.
+- **All clients that pass the filters**: Every client is tracked, except wired clients when **Include wired network clients** is off, and Wi-Fi clients with a private MAC address when **Ignore Wi-Fi clients with private (randomized) MAC addresses** is on. Clients under **Always track these clients** are tracked anyway.
+- **Only selected clients**: Only the clients under **Clients to track** are tracked.
+
+**Select SSIDs to track wireless clients on** applies to every tracking choice.
+A wireless client connected to an excluded SSID is marked away once the detection time has passed.
+No new device trackers, bandwidth sensors, or uptime sensors are created for it while it stays there.
+Existing entities remain registered, and network access switches are unaffected.
+When you remove a client from tracking, its device tracker is removed, and its device too when nothing else uses it.
+When you select it again, it gets back its entity ID and your customizations.
+
 ### Troubleshooting and Time Synchronization
 
 If tracked devices continue to show "Home" when not connected/present and show connected in the UniFi Controller, disable 802.11r Fast Roaming. When enabled, various UniFi Controller versions have been observed to fail to declare clients disconnected.
@@ -157,7 +172,7 @@ If Home Assistant and the UniFi Network application are running on separate mach
 
 ### Block network access for clients
 
-Allow control of network access to clients configured in the {% term integration %} options by adding MAC addresses. Items in this list will have a Home Assistant switch created, using the UniFi Device name, allowing for blocking and unblocking.
+Allow control of network access to clients configured in the {% term integration %} options by adding MAC addresses. Items in this list will have a Home Assistant switch created, using the UniFi Device name, allowing for blocking and unblocking. Only the clients selected under **Network access controlled clients** get this switch. Tracking a client doesn't add one.
 
 ### PoE port control
 
@@ -201,6 +216,12 @@ Entities appear for each Zone-Based Firewall Policy. The switches can be identif
 
 Get entities reporting receiving and transmitting bandwidth per network client. These sensors are disabled by default. To enable them, refer to the steps in the [configuration options](#configuration-options), expand **More options**, and enable **Bandwidth usage sensors for network clients**.
 
+The sensors are created for the clients tracked by **Track network clients** and the clients selected under **Network access controlled clients**.
+With **All clients that pass the filters**, that is every client that passes the filters.
+To only add a few clients to Home Assistant, select **Only selected clients** and select them.
+No new bandwidth sensors are created for clients on an SSID excluded by **Select SSIDs to track wireless clients on**.
+Existing sensors remain registered and can continue to update while the client is on an excluded SSID.
+
 ### Wired client link speed sensor
 
 Get entities reporting the link speed for wired network clients. This sensor shows the connection speed in megabits per second (Mbit/s) between the wired client and the network switch or gateway. These sensors are disabled by default and are only available for wired clients with an active connection.
@@ -211,7 +232,7 @@ Entities reporting connected clients to a WLAN.
 
 ### Uptime sensor
 
-Get entities reporting uptime per network client or UniFi Network device.
+Get entities reporting uptime per network client or UniFi Network device. Client uptime sensors are created for the same clients as the [bandwidth sensors](#bandwidth-sensor), when **Uptime sensors for network clients** is enabled.
 
 ### Power Outlet sensor
 
