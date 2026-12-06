@@ -144,6 +144,47 @@ automation: |
 
 {% enddetails %}
 
+### Script: change one cut-off from a dashboard
+
+The action sets all the discharge cut-offs together. This script lets you change only one of them, for example the charge cut-off, and keeps the others as they are: each field you leave empty falls back to the current value of the matching battery configuration sensor. When you open the script from a dashboard, it shows its fields as a form with a **Run** button.
+
+Before you use it, enable the four cut-off sensors, such as **On-grid discharge cut-off state of charge**, and replace the entity IDs and `config_entry_id` with your own. If your inverter doesn't support the charge cut-off, remove the `charge` field and the `charge_cutoff_soc` line. If a sensor is unavailable, its value becomes `0` and the action fails with an error, so nothing wrong is written. Like the action, the script only runs for users with administrator rights.
+
+{% details "YAML example for changing one cut-off" %}
+
+{% example %}
+script: |
+  alias: "Sofar battery cut-offs"
+  mode: single
+  fields:
+    on_grid:
+      name: On-grid discharge cut-off
+      selector:
+        number: {min: 10, max: 100, unit_of_measurement: "%"}
+    off_grid:
+      name: Off-grid discharge cut-off
+      selector:
+        number: {min: 10, max: 30, unit_of_measurement: "%"}
+    recovery:
+      name: Off-grid discharge recovery
+      selector:
+        number: {min: 15, max: 100, unit_of_measurement: "%"}
+    charge:
+      name: Charge cut-off
+      selector:
+        number: {min: 60, max: 100, unit_of_measurement: "%"}
+  sequence:
+    - action: sofar.set_battery_cutoffs
+      data:
+        config_entry_id: a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4
+        on_grid_discharge_cutoff_soc: "{{ on_grid | default(states('sensor.sofar_on_grid_discharge_cut_off_state_of_charge')) | int }}"
+        off_grid_discharge_cutoff_soc: "{{ off_grid | default(states('sensor.sofar_off_grid_discharge_cut_off_state_of_charge')) | int }}"
+        off_grid_recovery_soc: "{{ recovery | default(states('sensor.sofar_off_grid_discharge_recovery_state_of_charge')) | int }}"
+        charge_cutoff_soc: "{{ charge | default(states('sensor.sofar_charge_cut_off_state_of_charge')) | int }}"
+{% endexample %}
+
+{% enddetails %}
+
 {% include actions/stuck.md %}
 
 {% include actions/related.md %}
