@@ -181,56 +181,43 @@ Your password is only used to sign in, and it is never stored. The integration k
 
 {% details "Sensors stopped updating" %}
 
-### Symptom: The integration's sensors become unavailable and stop updating
+**Symptom:** The integration's sensors become unavailable and stop updating.
 
-#### Description
+**Description:** The integration's session was revoked because the same ENGIE account was used to sign in somewhere else, for example on engie.be or in the ENGIE Smart App.
 
-The integration's session was revoked because the same ENGIE account was used to sign in somewhere else, for example on engie.be or in the ENGIE Smart App.
-
-#### Resolution
-
-Set up a dedicated ENGIE user (see the warning in [Prerequisites](#prerequisites)) to avoid this, then sign in again when prompted.
+**Resolution:** Set up a dedicated ENGIE user (see the warning in [Prerequisites](#prerequisites)) to avoid this, then sign in again when prompted.
 
 {% enddetails %}
 
 {% details "The EPEX price sensors are unavailable" %}
 
-### Symptom: The EPEX price sensors are unavailable
+**Symptom:** The EPEX price sensors are unavailable.
 
-#### Description
+**Description:** The integration could not fetch the EPEX day-ahead prices, for example because the ENGIE API was unreachable during startup.
 
-The integration could not fetch the EPEX day-ahead prices, for example because the ENGIE API was unreachable during startup.
-
-#### Resolution
-
+**Resolution:**
 The integration retries automatically, so the sensors come back once a fetch succeeds. To try again right away, call the [Update entity](/actions/homeassistant.update_entity/) action on one of the EPEX sensors.
 
 {% enddetails %}
 
 {% details "The EPEX price sensors did not appear" %}
 
-### Symptom: A dynamic household does not have its EPEX price sensors
+**Symptom:** A dynamic household does not have its EPEX price sensors.
 
-#### Description
+**Description:** The integration could not look up your tariff while it was starting, for example because the ENGIE API was unreachable.
 
-The integration could not look up your tariff while it was starting, for example because the ENGIE API was unreachable.
-
-#### Resolution
-
+**Resolution:**
 The integration retries the lookup in the background, so the sensors of a dynamic household appear once it succeeds.
 
 {% enddetails %}
 
 {% details "The capacity tariff peak sensors show an old peak" %}
 
-### Symptom: The capacity tariff monthly peak sensors show the peak of the previous month
+**Symptom:** The capacity tariff monthly peak sensors show the peak of the previous month.
 
-#### Description
+**Description:** Early in the month, ENGIE has not yet published a peak for the current month, so the monthly sensors show the previous month's peak until the new one is published.
 
-Early in the month, ENGIE has not yet published a peak for the current month, so the monthly sensors show the previous month's peak until the new one is published.
-
-#### Resolution
-
+**Resolution:**
 Nothing needs fixing: the sensors switch to the new peak on their own once ENGIE publishes it. To check which peak you are seeing, look at the **Capacity tariff monthly peak start** sensor, which shows when that peak started.
 
 {% enddetails %}
