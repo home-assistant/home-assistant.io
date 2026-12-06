@@ -239,7 +239,8 @@ To change its cards one by one, take control of it.
 After that, the dashboard no longer updates on its own, and you can't undo this step.
 To get a generated dashboard again, [create a new dashboard](#creating-a-new-dashboard) from the template.
 
-You never need to take control of the [Overview dashboard](#home-dashboard) or of a dashboard that you created from scratch.
+You can't take control of the [Overview dashboard](#home-dashboard).
+You don't need to take control of a dashboard that you created from scratch.
 
 1. Open the dashboard, and in the top right, select **Edit dashboard** {% icon "mdi:pencil" %}.
    - Result: The **Edit dashboard** dialog opens. For **Overview (Legacy)**, you can choose the **Areas to display** here without taking control.
