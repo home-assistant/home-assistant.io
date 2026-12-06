@@ -635,7 +635,7 @@
   definition: >-
     An item that holds the entities of something that is not a piece of hardware.
     A service can stand for an online provider, a program, or values that Home Assistant calculates itself.
-    Integration pages also use "service" for integrations that provide one service per setup.
+    Integration pages also use the term for integrations that provide one service per setup.
     Before Home Assistant 2024.8, actions were called services.
   excerpt: >-
     An item that holds the entities of something that is not a piece of hardware.
