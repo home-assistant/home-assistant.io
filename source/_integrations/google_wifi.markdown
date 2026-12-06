@@ -73,3 +73,9 @@ The integration polls the router every 30 seconds.
 ## Known limitations
 
 The integration provides status sensors only. It does not provide controls for changing router settings.
+
+## Removing the integration
+
+This integration follows standard integration removal. No extra steps are required.
+
+{% include integrations/remove_device_service.md %}
