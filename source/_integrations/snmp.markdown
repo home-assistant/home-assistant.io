@@ -13,8 +13,8 @@ The following sections describe how to configure and use the integration:
   - [SNMP v3 configuration](#snmp-v3-configuration)
   - [Base OID](#base-oid)
   - [Finding the Base OID](#finding-the-base-oid)
-  - [Tracking a second table](#tracking-a-second-table)
-  - [Enabling tracked devices](#enabling-tracked-devices)
+  - [Changing the tracked table](#changing-the-tracked-table)
+  - [Tracked devices and entities](#tracked-devices-and-entities)
   - [Polling](#polling)
 - [YAML configuration](#yaml-configuration)
   - [Device tracker (deprecated)](#device-tracker-deprecated)
@@ -30,12 +30,12 @@ This device tracker needs SNMP to be enabled on the target network device. It co
 {% endimportant %}
 
 {% important %}
-Due to SNMP limitations, it is impossible to reliably fetch a stable MAC address from the server. Because of this, the integration cannot follow Home Assistant best practices when it comes to using the MAC address or some other unique reliable string as a `unique_id`. For this reason, you should make sure to set up a static IP address or a DHCP reservation.
+The integration identifies the SNMP device itself by the host, port and, for SNMP v3, the context name you configure, not by a MAC address, so give the device a static IP address or a DHCP reservation. The tracked devices are identified by the MAC address the table reports.
 {% endimportant %}
 
 ## Adding the integration
 
-The `device_tracker` platform is configured through the user interface as part of adding the SNMP integration.
+The device tracker is configured through the user interface as part of adding the SNMP integration.
 
 {% include integrations/config_flow.md %}
 
@@ -59,6 +59,8 @@ If you choose version 3, you will also need to provide:
 - **Authentication key** and **protocol** (such as MD5 or SHA)
 - **Privacy key** and **protocol** (such as DES or AES)
 - **Context name** (optional)
+
+A privacy key requires an authentication key, and a key requires its protocol. Those combinations are checked before the credentials are tried. Two SNMPv3 devices on the same host and port can only be told apart by their context name, so the context is part of the device's identity.
 
 ### Base OID
 
@@ -94,20 +96,17 @@ The following OIDs refer to the current MAC Address table from various common ro
 | TP-Link  | Archer VR600                     | `1.3.6.1.2.1.3.1.1.2`                           |
 | Ubiquiti | Edgerouter Lite v1.9.0           | `1.3.6.1.2.1.4.22.1.2`                          |
 
-### Tracking a second table
+### Changing the tracked table
 
-One SNMP device can track several tables. To add another device tracker:
+An SNMP device entry has one device tracker, and that tracker watches one table column. To watch a different table of the same device, open the SNMP integration entry, select the three dots {% icon "mdi:dots-vertical" %} next to the device tracker, select **Reconfigure**, and enter the other Base OID.
 
-1. Open the SNMP integration entry.
-2. Select **Add device tracker**.
-3. Enter the Base OID of the other table.
+The trackers of the previous table are kept. An ARP style table only lists the devices which are present right now, so a MAC it no longer reports becomes `not_home`. A tracker whose device has left for good can be deleted from its device page.
 
-Each device tracker polls its own table independently. To change the Base OID of an existing device tracker, select the three dots {% icon "mdi:dots-vertical" %} next to it and select **Reconfigure**. Changing the Base OID stops tracking the previous table, so the devices that only appeared in it are removed.
+### Tracked devices and entities
 
-### Enabling tracked devices
+Every MAC address the table reports becomes a device of its own, connected through that MAC address and grouped under the SNMP device. Its tracker entity is named after the MAC address, for example `device_tracker.00_11_22_33_44_55`. For tables indexed by IP address, the entity also carries the `ip` attribute.
 
-Tracked devices are created as entities that are disabled by default. If a device with the same MAC address is already known to another integration, its entity is enabled automatically.
-
+Tracked devices are created as entities which are disabled by default.
 To enable a tracked device:
 
 1. Go to {% my entities title="**Settings** > **Devices & services** > **Entities**" %}.
@@ -117,6 +116,8 @@ To enable a tracked device:
 ### Polling
 
 The integration polls each device tracker every 30 seconds. This is fixed and cannot be changed.
+
+A failed poll does not change the state of the tracked devices: the previous result is kept, and the entities become unavailable only after three failed polls in a row, about 90 seconds after the device stopped answering.
 
 ## YAML configuration
 
@@ -139,14 +140,15 @@ device_tracker:
 
 To migrate from YAML to the user interface:
 
-1. Stop Home Assistant.
-2. Remove the SNMP `device_tracker` platform from your `configuration.yaml` file.
-3. Delete the devices tracked by SNMP, matched by MAC address, from `known_devices.yaml`.
-4. Start Home Assistant.
-5. Add the SNMP integration through the user interface and enter the Base OID.
-6. Enable the device tracker entities you want to use, and optionally rename them to the entity IDs you used before.
+1. Remove the SNMP `device_tracker` platform from your `configuration.yaml` file.
+2. Delete the entries of the devices SNMP tracked from `known_devices.yaml`. They have `track: true`; match them on their `mac` field. Leave the file in place if another device tracker still uses it.
+3. Restart Home Assistant.
+4. Add the SNMP integration through the user interface and enter the Base OID.
+5. Enable the device tracker entities you want to use, and optionally rename them to the entity IDs you used before.
 
-Delete the entries from `known_devices.yaml` before starting Home Assistant. A restored legacy entry keeps its entity ID, so if it is still present when the new tracker is created, the new entity gets a `_2` suffix instead of the previous entity ID.
+If a restored legacy entry is still present when the new tracker is created, the new entity gets a `_2` suffix instead of the previous entity ID.
+
+While the YAML platform and the user interface entry track the same MAC address, the legacy platform logs `The see service is not supported for this entity device_tracker.<entity>` once per scan and does not create a second entity. The message stops once the YAML platform is removed.
 
 The legacy `consider_home` and `new_device_defaults` options are not carried over. A device is marked as away as soon as it leaves the tracked table.
 
@@ -494,6 +496,8 @@ switch:
 
 To stop tracking a table, open the SNMP integration entry, select the three dots {% icon "mdi:dots-vertical" %} next to the device tracker, and select **Delete**.
 
-The `sensor` and `switch` platforms are configured in YAML. To remove the SNMP device and all of its device trackers, remove those platforms from your `configuration.yaml` file and restart Home Assistant, then delete the integration entry:
+To stop tracking a single device, open the device and select **Delete**.
+
+The `sensor` and `switch` platforms are configured in YAML and are not part of the config entry. To stop using SNMP altogether, remove those platforms from your `configuration.yaml` file and restart Home Assistant, then delete the integration entry:
 
 {% include integrations/remove_device_service.md %}
