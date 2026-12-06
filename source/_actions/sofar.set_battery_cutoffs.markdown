@@ -146,16 +146,20 @@ automation: |
 
 ### Script: change one cut-off from a dashboard
 
-The action sets all the discharge cut-offs together. This script lets you change only one of them, for example the charge cut-off, and keeps the others as they are: each field you leave empty falls back to the current value of the matching battery configuration sensor. When you open the script from a dashboard, it shows its fields as a form with a **Run** button.
+The action needs all the discharge cut-offs in every call. This script lets you change only the values you want, for example only the charge cut-off, and keeps the others as they are: each field you leave empty falls back to the current value of the matching battery configuration sensor. When you open the script from a dashboard, it shows its fields as a form with a **Run** button.
 
-Before you use it, enable the four cut-off sensors, such as **On-grid discharge cut-off state of charge**. To add the script:
+Before you use it, enable the battery configuration sensors the script reads, which are disabled by default: **On-grid discharge cut-off state of charge**, **Off-grid discharge cut-off state of charge**, **Off-grid discharge recovery state of charge**, and, if your inverter supports the charge cut-off, **Charge cut-off state of charge**. To add the script:
 
 1. Go to {% my scripts title="**Settings** > **Automations & scenes** > **Scripts**" %}.
 2. Select **Create script**, then select **Create new script**.
 3. Select the three dots menu {% icon "mdi:dots-vertical" %}, then select **Edit in YAML**.
 4. Paste the YAML example below, replace the entity IDs and `config_entry_id` with your own, and select **Save**.
 
-If your inverter doesn't support the charge cut-off, remove the `charge` field and the `charge_cutoff_soc` entry, including the three template lines below it. If you leave a field empty while its sensor is unavailable, the script stops with a template error saying that `int` got invalid input, and the action isn't called, so nothing is written. Like the action, the script only runs for users with administrator rights.
+If your inverter doesn't support the charge cut-off, remove the `charge` field and the `charge_cutoff_soc` entry, including the three template lines below it. If you leave a field empty while its sensor is unavailable, the script stops with a template error saying that `int` got invalid input, and the action isn't called, so nothing is written.
+
+The values you keep still count toward the action's rules: the on-grid discharge cut-off can't be below the off-grid one, and the off-grid recovery must be at least 5% above the off-grid cut-off. If a single change breaks one of these, for example raising the off-grid cut-off to 30% while the recovery stays at 20%, the action fails with an error and nothing is written. Fill in both fields in that case.
+
+Like the action, the script only runs for users with administrator rights.
 
 {% details "YAML example for changing one cut-off" %}
 
