@@ -26,7 +26,12 @@ Parameters:
     </a>
     {%- endfor %}
   </svg>
-  {%- if include.caption %}
-  <figcaption>{{ include.caption }}</figcaption>
-  {%- endif %}
+  {%- comment -%}
+  The site's lightbox only enlarges <img> elements, so it can't zoom this SVG.
+  The link opens the screenshot itself, which you can zoom in the browser.
+  {%- endcomment %}
+  <figcaption>
+    {%- if include.caption %}{{ include.caption }} {% endif -%}
+    <a class="image-callouts-full-size" href="{{ include.image }}">View full size</a>
+  </figcaption>
 </figure>
