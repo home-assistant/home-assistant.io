@@ -98,13 +98,33 @@ The rest of the dashboard follows your devices and areas.
 
 The **Overview** dashboard organizes your devices by area.
 To get the most out of it, [create your areas](/docs/organizing/areas/#creating-an-area) and [assign your devices to them](/docs/organizing/areas/#assigning-an-area-to-multiple-items).
-To change the order of your floors and areas, follow the steps in [Reordering areas on built-in dashboards](/docs/organizing/areas/#reordering-areas-on-built-in-dashboards).
 
-Home Assistant creates the cards inside each area for you, so you can't drag them to another place or delete them one by one. Instead:
+#### Moving a card on the Overview dashboard
 
-- To remove an entity from the dashboard, [hide the entity](/docs/configuration/customizing-entities/#hiding-an-entity). Hidden entities are not shown on dashboards that Home Assistant creates for you, but they keep working.
-- To show an entity at the top of the dashboard, select the {% icon "mdi:pencil" %} icon, add it under **Favorite entities**, drag the favorites to change their order, and select **Save**.
-- To move and delete any card yourself, take control of the dashboard. Select the {% icon "mdi:pencil" %} icon, select the three dots {% icon "mdi:dots-vertical" %} menu, and then select **Take control**. After that, Home Assistant no longer updates the dashboard when you add new devices or entities.
+Home Assistant arranges the cards on the **Overview** dashboard for you, so you can't move the cards one by one.
+You can change the order of the cards in the following ways:
+
+- To show an entity at the top of the dashboard, [add it to your favorites](#editing-the-overview-dashboard).
+- To change the order of your floors and areas, follow the steps in [Reordering areas on built-in dashboards](/docs/organizing/areas/#reordering-areas-on-built-in-dashboards).
+
+To arrange every card yourself, use a dashboard that you created yourself.
+For the steps, refer to [Creating a new dashboard](#creating-a-new-dashboard).
+
+#### Deleting a card from the Overview dashboard
+
+Home Assistant creates the cards on the **Overview** dashboard for you, so you can't delete the cards one by one.
+To remove a card, hide its entity.
+A hidden entity keeps working, but dashboards that Home Assistant creates for you no longer show it.
+
+1. On the **Overview** dashboard, open the area or the summary that shows the card.
+2. Select the name on the card.
+   - Result: The {% term "more info dialog" %} of the entity opens.
+3. In the top right of the dialog, select **Settings** {% icon "mdi:cog-outline" %}.
+4. Turn off **Visible**.
+5. Select **Update**.
+   - Result: The card is no longer shown on the **Overview** dashboard.
+
+To show the card again, follow the steps in [Hiding an entity](/docs/configuration/customizing-entities/#hiding-an-entity), and turn on **Visible**.
 
 #### Troubleshooting: entity is not showing
 
