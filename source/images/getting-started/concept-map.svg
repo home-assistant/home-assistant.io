@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 560" width="1020" height="560" font-family="'Instrument Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif">
-  <title>How integrations, devices, entities, areas, automations, and dashboards relate</title>
-  <desc>An integration provides devices or services, and entities. A device or service is placed in an area and contains one or more entities. An entity can override the area of its device or service. Automations use entities, devices, and areas. Dashboards show entities, often grouped by area.</desc>
+  <title>How integrations, devices, entities, areas, automations, scripts, scenes, and dashboards relate</title>
+  <desc>An integration provides devices or services, and entities. A device or service is placed in an area and contains one or more entities. An entity can override the area of its device or service. Automations, scripts, and scenes use entities, devices, and areas. Dashboards show entities, often grouped by area.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="#5e5e5e"/>
@@ -53,21 +53,29 @@
   <text class="desc" x="485" y="478">like motion or temperature</text>
 
   <!-- Automation -->
-  <rect class="use" x="790" y="80" width="210" height="160" rx="12"/>
-  <text class="title" x="895" y="114">Automation</text>
-  <text class="desc" x="895" y="140">Triggers on, checks, and</text>
-  <text class="desc" x="895" y="158">controls entities, devices,</text>
-  <text class="desc" x="895" y="176">and areas</text>
-  <text class="ex" x="895" y="200">For example, turn on lights</text>
-  <text class="ex" x="895" y="216">when motion is detected</text>
+  <rect class="use" x="790" y="40" width="210" height="150" rx="12"/>
+  <text class="title" x="895" y="74">Automation</text>
+  <text class="desc" x="895" y="100">Triggers on, checks, and</text>
+  <text class="desc" x="895" y="118">controls entities, devices,</text>
+  <text class="desc" x="895" y="136">and areas</text>
+  <text class="ex" x="895" y="160">For example, turn on lights</text>
+  <text class="ex" x="895" y="176">when motion is detected</text>
+
+  <!-- Script or scene -->
+  <rect class="use" x="790" y="220" width="210" height="130" rx="12"/>
+  <text class="title" x="895" y="254">Script or scene</text>
+  <text class="desc" x="895" y="280">Runs a saved list of actions,</text>
+  <text class="desc" x="895" y="298">or sets entities to</text>
+  <text class="desc" x="895" y="316">saved states</text>
+  <text class="ex" x="895" y="338">For example, a movie scene</text>
 
   <!-- Dashboard -->
-  <rect class="use" x="790" y="310" width="210" height="130" rx="12"/>
-  <text class="title" x="895" y="344">Dashboard</text>
-  <text class="desc" x="895" y="370">Cards that show and</text>
-  <text class="desc" x="895" y="388">control entities, often</text>
-  <text class="desc" x="895" y="406">grouped by area</text>
-  <text class="ex" x="895" y="428">For example, the Area card</text>
+  <rect class="use" x="790" y="380" width="210" height="130" rx="12"/>
+  <text class="title" x="895" y="414">Dashboard</text>
+  <text class="desc" x="895" y="440">Cards that show and</text>
+  <text class="desc" x="895" y="458">control entities, often</text>
+  <text class="desc" x="895" y="476">grouped by area</text>
+  <text class="ex" x="895" y="498">For example, the Area card</text>
 
   <!-- Integration → Device / Entity -->
   <path class="line" d="M240,250 L362,268" marker-end="url(#arrow)"/>
@@ -87,13 +95,15 @@
   <path class="line" stroke-dasharray="6 5" d="M605,445 H640 Q650,445 650,435 V115 Q650,105 640,105 H608" marker-end="url(#arrow)"/>
   <text class="rel" x="636" y="275" text-anchor="middle" transform="rotate(-90 636 275)">can override the inherited area</text>
 
-  <!-- Automation / Dashboard → home -->
-  <path class="line" d="M790,155 L683,155" marker-end="url(#arrow)"/>
-  <text class="rel out" x="736" y="146" text-anchor="middle">uses</text>
-  <path class="line" d="M790,375 L683,375" marker-end="url(#arrow)"/>
-  <text class="rel out" x="736" y="366" text-anchor="middle">shows</text>
+  <!-- Automation / Script or scene / Dashboard → home -->
+  <path class="line" d="M790,115 L683,115" marker-end="url(#arrow)"/>
+  <text class="rel out" x="736" y="106" text-anchor="middle">uses</text>
+  <path class="line" d="M790,285 L683,285" marker-end="url(#arrow)"/>
+  <text class="rel out" x="736" y="276" text-anchor="middle">uses</text>
+  <path class="line" d="M790,445 L683,445" marker-end="url(#arrow)"/>
+  <text class="rel out" x="736" y="436" text-anchor="middle">shows</text>
 
   <!-- Legend -->
-  <path class="line" stroke-dasharray="6 5" d="M790,500 H830"/>
-  <text x="840" y="504" font-size="12" fill="#5e5e5e">optional link</text>
+  <path class="line" stroke-dasharray="6 5" d="M30,524 H70"/>
+  <text x="80" y="528" font-size="12" fill="#5e5e5e">optional link</text>
 </svg>
