@@ -1,9 +1,11 @@
 {%- comment -%}
 Shows a screenshot with numbered, clickable callouts drawn on top of it.
 Each callout links to the matching item of the legend below the image.
+Start each legend item with an empty <span class="callout-target" id="<id>-N"></span>.
+CommonMark can't set IDs on list items, so the span is the link target, and its class styles the item.
 
 Parameters:
-- id: prefix for the legend item IDs. Callout 3 links to #<id>-3.
+- id: prefix for the legend item IDs. Callout 3 links to #<id>-3. Any prefix works.
 - image: path of the screenshot without callouts.
 - width, height: size of the screenshot in pixels. Callout coordinates use the same pixels.
 - alt: describes the screenshot. Don't list the callouts here; the legend does that.
@@ -16,7 +18,7 @@ Parameters:
     <title id="{{ include.id }}-title">{{ include.alt }}</title>
     <image href="{{ include.image }}" width="{{ include.width }}" height="{{ include.height }}"></image>
     {%- for callout in include.callouts %}
-    <a href="#{{ include.id }}-{{ callout.number }}" class="callout" aria-label="{{ callout.number }}: {{ callout.label }}">
+    <a href="#{{ include.id }}-{{ callout.number }}" class="callout">
       <title>{{ callout.number }}: {{ callout.label }}</title>
       <rect class="callout-area" x="{{ callout.x }}" y="{{ callout.y }}" width="{{ callout.width }}" height="{{ callout.height }}" rx="8"></rect>
       <circle class="callout-marker" cx="{{ callout.marker_x }}" cy="{{ callout.marker_y }}" r="12"></circle>

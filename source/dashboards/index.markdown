@@ -32,7 +32,7 @@ interface_callouts:
     width: 251
     height: 179
     marker_x: 240
-    marker_y: 72
+    marker_y: 150
   - number: 3
     label: Settings, Notifications, and user profile
     x: 2
@@ -45,7 +45,7 @@ interface_callouts:
     label: Toolbar
     x: 258
     y: 2
-    width: 859
+    width: 702
     height: 51
     marker_x: 399
     marker_y: 27
@@ -103,17 +103,17 @@ caption="The parts of the interface, shown in the Home Assistant demo. Select a 
 
 The numbers in the screenshot mark the following parts:
 
-1. <span id="interface-callout-1"></span>Sidebar header: The top of the sidebar. It shows the title **Home Assistant** and the **Sidebar toggle** {% icon "mdi:menu-open" %} button, which collapses or expands the sidebar. On a narrow screen, such as a phone, the sidebar is hidden. To open it, select **Sidebar toggle** {% icon "mdi:menu" %} in the top left.
-2. <span id="interface-callout-2"></span>Dashboards: The pages you can open from the sidebar. Your default dashboard is listed first.
-3. <span id="interface-callout-3"></span>**Settings**, **Notifications**, and your user profile: Three items that always stay at the bottom of the sidebar. **Settings** isn't a dashboard. It's where you add devices, create automations, manage people, and maintain your system.
-4. <span id="interface-callout-4"></span>Toolbar: The bar at the top of the page that is open. It shows the title of the page. If a dashboard has more than one view, the toolbar shows a tab for each view.
-5. <span id="interface-callout-5"></span>Toolbar buttons: The actions for the page that is open. On a dashboard, these are **Add to Home Assistant** {% icon "mdi:plus" %}, **Search Home Assistant** {% icon "mdi:magnify" %}, and **Edit dashboard** {% icon "mdi:pencil" %}. On a narrow screen, these buttons move into the menu {% icon "mdi:dots-vertical" %} in the top right.
-6. <span id="interface-callout-6"></span>Badges: Small elements at the top of a view that show the state of an entity at a glance. For more information, refer to [Badges](/dashboards/badges/).
-7. <span id="interface-callout-7"></span>Section: A group of cards with a heading. For example, all the cards for the living room.
-8. <span id="interface-callout-8"></span>Card: One element of a dashboard. A card shows information about a {% term device %} or an {% term entity %}, and often lets you control it. For more information, refer to [Cards](/dashboards/cards/).
+1. <span class="callout-target" id="interface-callout-1"></span>Sidebar header: The top of the sidebar. It shows the title **Home Assistant** and the **Sidebar toggle** {% icon "mdi:menu-open" %} button, which collapses or expands the sidebar. On a narrow screen, such as a phone, the sidebar is hidden. To open it, select **Sidebar toggle** {% icon "mdi:menu" %} in the top left.
+2. <span class="callout-target" id="interface-callout-2"></span>Dashboards: The dashboards and other pages that you can open from the sidebar.
+3. <span class="callout-target" id="interface-callout-3"></span>**Settings**, **Notifications**, and your user profile: Three items that always stay at the bottom of the sidebar. **Settings** isn't a dashboard. It's where you add devices, create automations, manage people, and maintain your system.
+4. <span class="callout-target" id="interface-callout-4"></span>Toolbar: The bar at the top of the current page. It shows the title of the page. If a dashboard has more than one view, the toolbar shows a tab for each view.
+5. <span class="callout-target" id="interface-callout-5"></span>Toolbar buttons: The actions for the current page. On a dashboard, these are **Add to Home Assistant** {% icon "mdi:plus" %}, **Search Home Assistant** {% icon "mdi:magnify" %}, and **Edit dashboard** {% icon "mdi:pencil" %}. On a narrow screen, these buttons move into the menu {% icon "mdi:dots-vertical" %} in the top right.
+6. <span class="callout-target" id="interface-callout-6"></span>Badges: Small elements at the top of a view that show the state of an entity at a glance. For more information, refer to [Badges](/dashboards/badges/).
+7. <span class="callout-target" id="interface-callout-7"></span>Section: A group of cards with a heading. For example, all the cards for the living room. For more information, refer to [Sections view](/dashboards/sections/).
+8. <span class="callout-target" id="interface-callout-8"></span>Card: One element of a dashboard. A card shows information about a {% term device %} or an {% term entity %}, and often lets you control it. For more information, refer to [Cards](/dashboards/cards/).
 
-Everything below the toolbar is the page itself.
-On a dashboard, this is a view, which holds the badges, sections, and cards.
+Everything below the toolbar and to the right of the sidebar is the page itself.
+On a dashboard, this is a [view](/dashboards/views/), which holds the badges, sections, and cards.
 
 ## What different users see
 
