@@ -1,0 +1,30 @@
+{%- comment -%}
+Shows a screenshot with numbered, clickable callouts drawn on top of it.
+Each callout links to the matching item of the legend below the image.
+
+Parameters:
+- id: prefix for the legend item IDs. Callout 3 links to #<id>-3.
+- image: path of the screenshot without callouts.
+- width, height: size of the screenshot in pixels. Callout coordinates use the same pixels.
+- alt: describes the screenshot. Don't list the callouts here; the legend does that.
+- callouts: a list from the page front matter. Each item has number, label, x, y, width, height, and the
+  center of its number marker, marker_x and marker_y.
+- caption: optional text below the image.
+{%- endcomment -%}
+<figure class="image-callouts">
+  <svg viewBox="0 0 {{ include.width }} {{ include.height }}" role="group" aria-labelledby="{{ include.id }}-title">
+    <title id="{{ include.id }}-title">{{ include.alt }}</title>
+    <image href="{{ include.image }}" width="{{ include.width }}" height="{{ include.height }}"></image>
+    {%- for callout in include.callouts %}
+    <a href="#{{ include.id }}-{{ callout.number }}" class="callout" aria-label="{{ callout.number }}: {{ callout.label }}">
+      <title>{{ callout.number }}: {{ callout.label }}</title>
+      <rect class="callout-area" x="{{ callout.x }}" y="{{ callout.y }}" width="{{ callout.width }}" height="{{ callout.height }}" rx="8"></rect>
+      <circle class="callout-marker" cx="{{ callout.marker_x }}" cy="{{ callout.marker_y }}" r="12"></circle>
+      <text class="callout-number" x="{{ callout.marker_x }}" y="{{ callout.marker_y }}" dy="0.35em">{{ callout.number }}</text>
+    </a>
+    {%- endfor %}
+  </svg>
+  {%- if include.caption %}
+  <figcaption>{{ include.caption }}</figcaption>
+  {%- endif %}
+</figure>

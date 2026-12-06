@@ -1,0 +1,79 @@
+// Screenshots with numbered, clickable callouts.
+// Used by source/_includes/docs/image_callouts.html.
+
+@use '../variables' as *;
+
+// Home Assistant blue for the outlines, and the darker blue behind the white
+// numbers, so that they stay readable.
+$callout-color: $primary-color;
+$callout-marker-color: $blueDark;
+
+figure.image-callouts {
+  margin: 1.5em 0;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid rgba(0, 0, 0, .12);
+    border-radius: 8px;
+  }
+
+  .callout-area {
+    fill: transparent;
+    stroke: $callout-color;
+    stroke-width: 3;
+  }
+
+  .callout-marker {
+    fill: $callout-marker-color;
+    stroke: #fff;
+    stroke-width: 2;
+  }
+
+  .callout-number {
+    fill: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    text-anchor: middle;
+    pointer-events: none;
+  }
+
+  a.callout {
+    cursor: pointer;
+
+    &:hover .callout-area,
+    &:focus .callout-area {
+      fill: rgba($callout-color, .15);
+      stroke-width: 5;
+    }
+
+    &:focus {
+      outline: none;
+    }
+
+    &:focus-visible .callout-marker {
+      stroke: #000;
+      stroke-width: 3;
+    }
+  }
+
+  figcaption {
+    margin-top: .5em;
+    font-style: italic;
+    text-align: center;
+  }
+}
+
+// The legend item that a callout links to.
+// Each legend item starts with an empty <span id="…-callout-N">, because CommonMark can't set IDs on list items.
+li:has(> span[id*="-callout-"]:target) {
+  background-color: rgba($callout-color, .15);
+  border-radius: 4px;
+  outline: 2px solid $callout-color;
+  outline-offset: 2px;
+}
+
+span[id*="-callout-"] {
+  scroll-margin-top: 120px;
+}
