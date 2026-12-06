@@ -105,7 +105,7 @@ To get the most out of it, [create your areas](/docs/organizing/areas/#creating-
 Home Assistant arranges the cards on the **Overview** dashboard for you, so you can't move the cards one by one.
 You can change the order of the cards in the following ways:
 
-- To show an entity at the top of the dashboard, [add it to your favorites](#editing-the-overview-dashboard).
+- To show an entity at the top of the dashboard, [add it to your favorites](#adding-and-removing-favorites-on-the-overview-dashboard).
 - To change the order of your floors and areas, follow the steps in [Reordering areas on built-in dashboards](/docs/organizing/areas/#reordering-areas-on-built-in-dashboards).
 
 To arrange every card yourself, use a dashboard that you created yourself.
