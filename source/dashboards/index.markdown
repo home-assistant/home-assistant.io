@@ -93,7 +93,7 @@ When you open Home Assistant, you see a dashboard with the sidebar on the left a
 
 {% include docs/image_callouts.html
 id="interface-callout"
-image="/images/frontend/interface-parts.png"
+image="/images/dashboards/interface-parts.png"
 width=1120
 height=700
 alt="Screenshot of a Home Assistant dashboard in the Home Assistant demo, with the sidebar open and numbered callouts on its parts."
@@ -105,7 +105,7 @@ The numbers in the screenshot mark the following parts:
 
 1. <span class="callout-target" id="interface-callout-1"></span>Sidebar header: The top of the sidebar. It shows the title **Home Assistant** and the **Sidebar toggle** {% icon "mdi:menu-open" %} button, which collapses or expands the sidebar. On a narrow screen, such as a phone, the sidebar is hidden. To open it, select **Sidebar toggle** {% icon "mdi:menu" %} in the top left.
 2. <span class="callout-target" id="interface-callout-2"></span>Dashboards: The dashboards and other pages that you can open from the sidebar.
-3. <span class="callout-target" id="interface-callout-3"></span>**Settings**, **Notifications**, and your user profile: Three items that always stay at the bottom of the sidebar. **Settings** isn't a dashboard. It's where you add devices, create automations, manage people, and maintain your system.
+3. <span class="callout-target" id="interface-callout-3"></span>**Settings**, **Notifications**, and your user profile: These items stay at the bottom of the sidebar. **Settings** is only shown to administrators. It isn't a dashboard. It's where you add devices, create automations, manage people, and maintain your system.
 4. <span class="callout-target" id="interface-callout-4"></span>Toolbar: The bar at the top of the current page. It shows the title of the page. If a dashboard has more than one view, the toolbar shows a tab for each view.
 5. <span class="callout-target" id="interface-callout-5"></span>Toolbar buttons: The actions for the current page. On a dashboard, these are **Add to Home Assistant** {% icon "mdi:plus" %}, **Search Home Assistant** {% icon "mdi:magnify" %}, and **Edit dashboard** {% icon "mdi:pencil" %}. On a narrow screen, these buttons move into the menu {% icon "mdi:dots-vertical" %} in the top right.
 6. <span class="callout-target" id="interface-callout-6"></span>Badges: Small elements at the top of a view that show the state of an entity at a glance. For more information, refer to [Badges](/dashboards/badges/).
