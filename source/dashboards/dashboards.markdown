@@ -195,7 +195,7 @@ This will leave the default dashboard intact.
    - If you want to start with a completely empty dashboard, choose **New dashboard from scratch**.
 
 4. In the **Add new dashboard** dialog, enter a name and select an icon.
-   - Define if this dashboard should be visible only to the admin user.
+   - To show the dashboard only to administrators, turn on **Admin-only**. For more information, refer to [Making a dashboard admin-only](#making-a-dashboard-admin-only).
    - Define if you want the dashboard to be listed in the sidebar.
    - Select **Create**.
    - Result: The dashboard is added.
@@ -271,6 +271,19 @@ To add or remove a dashboard from the sidebar:
 1. Go to {% my lovelace_dashboards title="**Settings** > **Dashboards**" %}.
 2. On the right of the listed dashboard you want to add or remove, select the **Overflow menu** {% icon "mdi:dots-vertical" %} and then **Edit**.
 3. In the dashboard editing dialog, next to **Add to sidebar**, turn the setting on or off.
+4. Select **Update**.
+
+## Making a dashboard admin-only
+
+An admin-only dashboard is only shown to [administrators](/docs/configuration/user-configuration/#about-user-accounts). Other users don't see it in their sidebar and can't open it. For example, use it for a dashboard with system information, such as updates and backups, or for a dashboard you are still building. Admin-only hides the dashboard, but not the entities on it. Other users can still see and control them in other places. To change this setting, you need to be an administrator.
+
+To make a dashboard admin-only:
+
+1. Go to {% my lovelace_dashboards title="**Settings** > **Dashboards**" %}.
+2. On the right of the dashboard, select the **Overflow menu** {% icon "mdi:dots-vertical" %} and then **Edit**.
+3. Turn on **Admin-only**.
+   - You can't turn this on for the default dashboard. To make it admin-only, first [set another dashboard as default](#setting-a-default-dashboard).
+   - To show the dashboard to all users again, turn this setting off.
 4. Select **Update**.
 
 ## Adding YAML dashboards

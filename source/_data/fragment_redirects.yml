@@ -344,3 +344,5 @@
   restoring-the-sidebar-to-its-defaults: /dashboards/customizing-the-sidebar/#restoring-the-sidebar-to-its-defaults
 "/integrations/llm/":
   what-the-home-assistant-ai-tools-can-reach: /integrations/llm/#what-the-home-assistant-ai-tools-can-do
+"/getting-started/concepts-terminology/":
+  devices: /getting-started/concepts-terminology/#devices-and-services
