@@ -122,6 +122,37 @@ ENGIE publishes peaks after the fact, so these sensors tell you that a peak has 
 
 Addresses on a dynamic tariff get the **EPEX tomorrow prices available** binary sensor. It turns on once the hourly and the quarter-hourly prices for tomorrow are both published.
 
+## Examples
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Notify when tomorrow's EPEX prices are available
+
+This example sends a notification to your phone as soon as the **EPEX tomorrow prices available** binary sensor of a dynamic address turns on.
+
+- **Trigger**: State, with the **EPEX tomorrow prices available** binary sensor of a dynamic address set to `on`
+- **Action**: Notify: Send a notification to your phone
+
+{% details "YAML example for an EPEX tomorrow prices notification" %}
+
+Replace the entity ID and the notify action with your own.
+
+{% example %}
+automation:
+  - alias: "Notify when tomorrow's EPEX prices are available"
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.main_street_1_1000_brussels_epex_tomorrow_prices_available
+        to: "on"
+    actions:
+      - action: notify.mobile_app_my_phone
+        data:
+          title: "Tomorrow's EPEX prices are in"
+          message: "Tomorrow's day-ahead electricity prices are now available."
+{% endexample %}
+
+{% enddetails %}
+
 ## Multiple households
 
 A single ENGIE login can cover more than one address or meter. The integration adds every active business agreement on the account as its own device, named after the address, and groups that address's price sensors under it. An address that has an agreement but no priced meters still shows up as a device, so you can tell it was found.
@@ -145,21 +176,61 @@ Your password is only used to sign in, and it is never stored. The integration k
 
 ## Troubleshooting
 
-### Sensors stopped updating
+{% details "Sensors stopped updating" %}
 
-This almost always means the ENGIE account is shared between the integration and engie.be or the ENGIE Smart App. Every sign-in somewhere else revokes the integration's session, so its sensors become unavailable. Set up a dedicated ENGIE user (see [Prerequisites](#prerequisites)) to avoid this, then sign in again when prompted.
+### Symptom: The integration's sensors become unavailable and stop updating
 
-### The EPEX price sensors are unavailable
+#### Description
 
-The integration could not fetch the EPEX day-ahead prices, for example because the ENGIE API was unreachable during startup. It retries on its own, so the sensors come back once a fetch succeeds. To try again right away, call the [Update entity](/actions/homeassistant.update_entity/) action on one of the EPEX sensors.
+The integration's session was revoked because the same ENGIE account was used to sign in somewhere else, for example on engie.be or in the ENGIE Smart App.
 
-### The EPEX price sensors did not appear
+#### Resolution
 
-The integration could not look up your tariff while it was starting, for example because the ENGIE API was unreachable. It retries the lookup in the background, so the sensors of a dynamic address appear once it succeeds.
+Set up a dedicated ENGIE user (see the warning in [Prerequisites](#prerequisites)) to avoid this, then sign in again when prompted.
 
-### The capacity tariff peak sensors show an old peak
+{% enddetails %}
 
-Early in the month, ENGIE has not yet published a peak for the current month, so the monthly sensors show the previous month's peak until the new one is published. To check which peak you are seeing, look at the **Capacity tariff monthly peak start** sensor, which shows when that peak started.
+{% details "The EPEX price sensors are unavailable" %}
+
+### Symptom: The EPEX price sensors are unavailable
+
+#### Description
+
+The integration could not fetch the EPEX day-ahead prices, for example because the ENGIE API was unreachable during startup.
+
+#### Resolution
+
+It retries on its own, so the sensors come back once a fetch succeeds. To try again right away, call the [Update entity](/actions/homeassistant.update_entity/) action on one of the EPEX sensors.
+
+{% enddetails %}
+
+{% details "The EPEX price sensors did not appear" %}
+
+### Symptom: A dynamic address does not have its EPEX price sensors
+
+#### Description
+
+The integration could not look up your tariff while it was starting, for example because the ENGIE API was unreachable.
+
+#### Resolution
+
+It retries the lookup in the background, so the sensors of a dynamic address appear once it succeeds.
+
+{% enddetails %}
+
+{% details "The capacity tariff peak sensors show an old peak" %}
+
+### Symptom: The capacity tariff monthly peak sensors show the peak of the previous month
+
+#### Description
+
+Early in the month, ENGIE has not yet published a peak for the current month, so the monthly sensors show the previous month's peak until the new one is published.
+
+#### Resolution
+
+Nothing needs fixing: the sensors switch to the new peak on their own once ENGIE publishes it. To check which peak you are seeing, look at the **Capacity tariff monthly peak start** sensor, which shows when that peak started.
+
+{% enddetails %}
 
 ## Removing the integration
 
