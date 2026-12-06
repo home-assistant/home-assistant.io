@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 560" width="1020" height="560" font-family="'Instrument Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif">
   <title>How integrations, devices, entities, areas, automations, scripts, scenes, and dashboards relate</title>
-  <desc>An integration provides devices or services, and entities. A device or service is placed in an area and contains one or more entities. An entity can override the area of its device or service. Automations, scripts, and scenes use entities, devices, and areas. Dashboards show entities, often grouped by area.</desc>
+  <desc>An integration provides devices or services, and entities. A device or service can be placed in an area and contains one or more entities. An entity can have its own area, which overrides the area of its device or service. Automations, scripts, and scenes use entities, devices, and areas. Dashboards show entities, often grouped by area.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="#5e5e5e"/>
@@ -83,17 +83,17 @@
   <path class="line" d="M240,300 L362,438" marker-end="url(#arrow)"/>
   <text class="rel" x="296" y="346">provides</text>
 
-  <!-- Device → Area -->
-  <path class="line" d="M485,225 L485,153" marker-end="url(#arrow)"/>
-  <text class="rel" x="496" y="194">is placed in</text>
+  <!-- Device → Area (optional) -->
+  <path class="line" stroke-dasharray="6 5" d="M485,225 L485,153" marker-end="url(#arrow)"/>
+  <text class="rel" x="496" y="194">can be placed in</text>
 
   <!-- Device → Entity -->
   <path class="line" d="M485,333 L485,397" marker-end="url(#arrow)"/>
   <text class="rel" x="496" y="361">contains<tspan x="496" dy="16">one or more</tspan></text>
 
-  <!-- Entity → Area (optional override) -->
+  <!-- Entity → Area (optional, overrides the device area) -->
   <path class="line" stroke-dasharray="6 5" d="M605,445 H640 Q650,445 650,435 V115 Q650,105 640,105 H608" marker-end="url(#arrow)"/>
-  <text class="rel" x="636" y="275" text-anchor="middle" transform="rotate(-90 636 275)">can override the inherited area</text>
+  <text class="rel" x="636" y="275" text-anchor="middle" transform="rotate(-90 636 275)">can have its own area</text>
 
   <!-- Automation / Script or scene / Dashboard → home -->
   <path class="line" d="M790,115 L683,115" marker-end="url(#arrow)"/>
