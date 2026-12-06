@@ -3,7 +3,7 @@ title: "Using Piper TTS in automations"
 toc: false
 ---
 
-This procedure shows you how to create a text-to-speech {% term action %}. For this, we use our local text-to-speech engine, Piper, and the media player {% term action %}. Home Assistant can then speak to you over your media player as part of an {% term automation %}.
+This procedure shows you how to create a text-to-speech {% term action %}. For this, we use our local text-to-speech engine, Piper, and the media player {% term entity %}. Home Assistant can then speak to you over your media player as part of an {% term automation %}.
 
 1. Go to **{% my automations title="Settings > Automations & Scenes" %}**, and select **Create automation**.
 2. Select **Create new automation**, then **Add action**.
