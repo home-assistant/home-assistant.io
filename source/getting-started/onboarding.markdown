@@ -70,7 +70,7 @@ In this last step, you define the location of your home, choose the data that yo
 4. Review the final setup screen.
    - If Home Assistant has found compatible devices, you see **We found compatible devices!** and a list of {% term integrations %}. The list shows the integrations that Home Assistant has already added, and the ones it discovered. Examples are integrations for devices on your network and for USB adapters plugged into your system. If your system has Bluetooth, the list can also show integrations for nearby Bluetooth devices. You might need to finish setting up the discovered ones. You can do that later under {% my integrations title="**Settings** > **Devices & services**" %}.
    - The list doesn't show the integrations that Home Assistant adds to every installation. The four integrations listed in [What onboarding sets up](#what-onboarding-sets-up) are examples.
-   - If the list is long, the last item shows how many more integrations there are. For example, **+3 more**.
+   - If the list is long, the last item shows how many more integrations there are. For example, it shows **+3 more**.
    - If no compatible devices are found, you see **All set!** instead.
 5. Select **Finish** to complete onboarding.
    - Result: The **Overview** [dashboard](/dashboards/) opens.
