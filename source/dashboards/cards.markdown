@@ -124,6 +124,31 @@ If you previously [resized](#resizing-a-card) a card in the [sections view](/das
 1. On the **Layout** tab, turn on **Use recommended size**.
 2. Select **Save**.
 
+## Moving a card
+
+You can move the cards on a dashboard that you created yourself.
+To change the order of the cards on the **Overview** dashboard, follow the steps in [Moving a card on the Overview dashboard](/dashboards/dashboards/#moving-a-card-on-the-overview-dashboard).
+
+1. Open the dashboard. If it has multiple [views](/dashboards/views/), open the view with the card.
+2. In the top right of the screen, select the edit {% icon "mdi:edit" %} button.
+3. Move the card to its new place.
+   - In a [sections view](/dashboards/sections/), drag the card. For details, refer to [Rearranging sections and cards](/dashboards/sections/#rearranging-sections-and-cards).
+   - In other views, below the card, select **Decrease card position** {% icon "mdi:minus" %} or **Increase card position** {% icon "mdi:plus" %}. To enter the position directly, select the number between the two buttons.
+4. In the top right of the screen, select **Done**.
+
+## Deleting a card
+
+You can delete the cards on a dashboard that you created yourself.
+To remove a card from the **Overview** dashboard, follow the steps in [Deleting a card from the Overview dashboard](/dashboards/dashboards/#deleting-a-card-from-the-overview-dashboard).
+
+1. Open the dashboard. If it has multiple [views](/dashboards/views/), open the view with the card.
+2. In the top right of the screen, select the edit {% icon "mdi:edit" %} button.
+3. On the card, open the {% icon "mdi:dots-vertical" %} menu, and then select **Delete** {% icon "mdi:delete" %}.
+   - In a [sections view](/dashboards/sections/), the menu is called **Menu**. It is in the top right corner of the card.
+   - In other views, the menu is called **More options**. It is below the card, on the right.
+   - Result: The card is deleted right away. To get it back, select **Undo** in the message at the bottom of the screen.
+4. In the top right of the screen, select **Done**.
+
 ## Card actions, features, header and footer widgets
 
 Some cards have support for [tap actions](/dashboards/actions/). These actions define what will happen when you tap or hold on an object within a card.
