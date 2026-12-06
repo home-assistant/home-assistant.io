@@ -85,7 +85,7 @@ When you create a new installation, onboarding sets up the following for you:
 - A **Map** dashboard in the sidebar
 - Four integrations:
   - [Google Translate text-to-speech](/integrations/google_translate/)
-  - [Meteorologisk institutt (Met.no)](/integrations/met/), for the weather forecast at your home
+  - [Meteorologisk institutt (Met.no)](/integrations/met/), a weather {% term service %} that provides the forecast for your home
   - [Radio Browser](/integrations/radio_browser/)
   - [Shopping list](/integrations/shopping_list/)
 
