@@ -12,7 +12,7 @@ In your browser, open the address shown in your installation guide.
 - For {% term "Home Assistant Operating System" %}, this is usually `http://homeassistant.local/`.
   - If Home Assistant does not open at that address, try `http://homeassistant.local:8123/`.
   - If neither address opens, check your router's web interface for the IP address of your Home Assistant device. Then try `http://x.x.x.x/`, and if needed `http://x.x.x.x:8123/`, replacing `x.x.x.x` with that IP address.
-  - Result: You now see the **Preparing Home Assistant** page, while Home Assistant downloads its latest version. This might take 20 minutes or more, depending on your hardware and internet connection. Once preparation is finished, the welcome screen is shown.
+  - Result: You now see the **Preparing Home Assistant** page, while Home Assistant downloads its latest version. This might take a few minutes, depending on your hardware and internet connection. Once preparation is finished, the welcome screen is shown.
 - For {% term "Home Assistant Container" %}, this is usually `http://YOUR_HOST:8123`, where `YOUR_HOST` is the host name or IP address of the computer running Home Assistant Container.
   - Result: The welcome screen is shown.
 - If you run into issues with this step, refer to the [installation troubleshooting](/installation/troubleshooting/).
@@ -50,7 +50,7 @@ To restore a backup of a previous installation:
 
 ## Step 3: Finish the setup
 
-In this last step, you define the location of your home, choose the data that you want to share, and finish your setup. The location of your home is used to create the [home zone](/integrations/zone/#about-the-home-zone). To change it later, refer to [editing zones](/integrations/zone/#adding-a-new-zone-or-editing-zones).
+In this last step, you define the location of your home, choose the data that you want to share, and finish your setup. The location of your home is used to create the [home zone](/integrations/zone/#about-the-home-zone). To change it later, refer to [editing zones](/integrations/zone/#adding-a-new-zone-or-editing-zones). To change the country, time zone, or units later, refer to [Home information](/docs/configuration/basic/).
 
 1. Enter the location of your home. Do one of the following:
    - Search for your address under **Search address**.
