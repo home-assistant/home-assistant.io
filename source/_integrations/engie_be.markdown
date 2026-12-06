@@ -139,19 +139,19 @@ This example sends a notification to your phone as soon as the **EPEX tomorrow p
 Replace the entity ID and the notify target with your own.
 
 {% example %}
-automation:
-  - alias: "Notify when tomorrow's EPEX prices are available"
-    triggers:
-      - trigger: state
-        entity_id: binary_sensor.example_street_1_epex_tomorrow_prices_available
-        to: "on"
-    actions:
-      - action: notify.send_message
-        target:
-          entity_id: notify.my_phone
-        data:
-          title: "Tomorrow's EPEX prices are in"
-          message: "Tomorrow's day-ahead electricity prices are now available."
+automation: |
+  alias: "Notify when tomorrow's EPEX prices are available"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.example_street_1_epex_tomorrow_prices_available
+      to: "on"
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_phone
+      data:
+        title: "Tomorrow's EPEX prices are in"
+        message: "Tomorrow's day-ahead electricity prices are now available."
 {% endexample %}
 
 {% enddetails %}
