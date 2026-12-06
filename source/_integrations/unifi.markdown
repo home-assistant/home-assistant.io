@@ -217,7 +217,7 @@ Entities appear for each Zone-Based Firewall Policy. The switches can be identif
 Get entities reporting receiving and transmitting bandwidth per network client. These sensors are disabled by default. To enable them, refer to the steps in the [configuration options](#configuration-options), expand **More options**, and enable **Bandwidth usage sensors for network clients**.
 
 The sensors are created for the clients tracked by **Track network clients** and the clients selected under **Network access controlled clients**.
-With **All clients that pass the filters**, that is every client that passes the filters.
+With **All clients that pass the filters**, this includes clients that pass the wired and private MAC address filters, plus clients under **Always track these clients** or **Network access controlled clients**, even if those filters exclude them.
 To only add a few clients to Home Assistant, select **Only selected clients** and select them.
 No new bandwidth sensors are created for clients on an SSID excluded by **Select SSIDs to track wireless clients on**.
 Existing sensors remain registered and can continue to update while the client is on an excluded SSID.
