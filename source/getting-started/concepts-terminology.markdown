@@ -64,7 +64,7 @@ To learn the basics about {% term automations %}, refer to the [automation basic
 
 A script is a saved list of steps that runs when you start it, for example, from a button on a dashboard, with Assist, or from an {% term automation %}. A step can be an {% term action %}, such as turning on a light, or a building block, such as waiting a few seconds. Unlike an automation, a script has no triggers, so it doesn't start by itself. Scripts are useful when you want to start the same steps from several places, or pass different values to the script each time, such as a message or a brightness level. To learn how to create and use scripts, refer to [Scripts](/docs/script/).
 
-![Scripts](/images/getting-started/script_01.png)
+![Screenshot of the script editor with a Go to sleep script. Its steps turn off the lights, lock the doors, close the blinds, set the thermostat, wait 30 seconds, and turn off the bedside lamp.](/images/getting-started/script_01.png)
 
 ## Scenes
 
@@ -72,7 +72,7 @@ Scenes allow you to create predefined settings for your {% term devices %}. Simi
 
 To learn how to use {% term scenes %}, refer to the [scene](/integrations/scene/) documentation.
 
-![Scenes](/images/getting-started/scene_02.png)
+![Screenshot of the scene editor with a Movie night scene. It contains a TV plug, a floor lamp, and blinds in the living room.](/images/getting-started/scene_02.png)
 
 ## Apps
 
