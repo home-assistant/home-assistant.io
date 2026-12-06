@@ -85,7 +85,7 @@ Screenshot of the built-in Home dashboard.
 Home Assistant creates the cards inside each area for you, so you can't drag them to another place or delete them one by one. Instead:
 
 - To remove an entity from the dashboard, [hide the entity](/docs/configuration/customizing-entities/#hiding-an-entity). Hidden entities are not shown on dashboards that Home Assistant creates for you, but they keep working.
-- To show an entity at the top of the dashboard, select the {% icon "mdi:pencil" %} icon and add it under **Favorite entities**. Drag the favorites to change their order.
+- To show an entity at the top of the dashboard, select the {% icon "mdi:pencil" %} icon, add it under **Favorite entities**, drag the favorites to change their order, and select **Save**.
 - To move and delete any card yourself, take control of the dashboard. Select the {% icon "mdi:pencil" %} icon, select the three dots {% icon "mdi:dots-vertical" %} menu, and then select **Take control**. After that, Home Assistant no longer updates the dashboard when you add new devices or entities.
 
 #### Troubleshooting: entity is not showing
