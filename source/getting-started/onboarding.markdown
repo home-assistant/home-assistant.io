@@ -5,6 +5,8 @@ description: "Set up Home Assistant for the first time. Create your account, res
 
 After you have [installed](/installation/) Home Assistant on your device, there are three steps to complete the setup. The entire onboarding takes only a few minutes and is done in your browser. You don't need to use the command line or write any code.
 
+If you close the browser before you finish, open the same address again. Onboarding continues at the step where you left off. If you already created your account, log in with it first.
+
 ## Step 1: Open the welcome screen
 
 In your browser, open the address shown in your installation guide.
@@ -15,11 +17,14 @@ In your browser, open the address shown in your installation guide.
   - Result: You now see the **Preparing Home Assistant** page, while Home Assistant downloads its latest version. This might take 20 minutes or more, depending on your hardware and internet connection. Once preparation is finished, the welcome screen is shown.
 - For {% term "Home Assistant Container" %}, this is usually `http://YOUR_HOST:8123`, where `YOUR_HOST` is the host name or IP address of the computer running Home Assistant Container.
   - Result: The welcome screen is shown.
+- You can also complete the onboarding in the [Home Assistant Companion app](https://companion.home-assistant.io/) on your phone. The app shows the same onboarding screens. To get the app, select **Download our app** on the welcome screen.
 - If you run into issues with this step, refer to the [installation troubleshooting](/installation/troubleshooting/).
 
 ## Step 2: Create a new installation or restore a backup
 
 On the welcome screen, choose whether to create an account for a new installation or restore a backup.
+
+To show the onboarding screens in another language, select the language at the bottom of the screen. Home Assistant also uses this language for the names of the areas that it creates for you.
 
 ![Screenshot of the Home Assistant welcome screen.](/images/getting-started/onboarding_preparing_01_.png)
 
