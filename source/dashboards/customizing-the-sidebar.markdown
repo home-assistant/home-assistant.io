@@ -39,13 +39,13 @@ For example, use a separate user for a wall tablet.
    - Press and hold the sidebar header, where it says **Home Assistant**.
    - Go to {% my profile_preferences title="**User profile** > **Appearance**" %}. Next to **Change the order and hide items from the sidebar**, select **Edit**.
 
-   ![Screenshot of the Edit sidebar dialog. Visible items have a hide button and a drag handle. The default dashboard has no hide button. Hidden items are grayed out at the end of the list.](/images/dashboards/sidebar-edit-dialog.png)
+   ![Screenshot of the Edit sidebar dialog. Each item has a drag handle. Each item except the default dashboard also has a hide button.](/images/dashboards/sidebar-edit-dialog.png)
 2. To move an item, drag it by its handle {% icon "mdi:drag-horizontal-variant" %} to the new position.
 3. To hide an item, select the hide {% icon "mdi:eye" %} button next to it.
    - Result: The item is grayed out and moves to the end of the list.
    - You can't hide your default dashboard. It is marked with **(default)**.
 4. To show a hidden item, select the show {% icon "mdi:eye-off" %} button next to it.
-   - Some built-in dashboards are hidden until you show them. Examples are **Lights**, **Climate**, **Security**, and **Maintenance**.
+   - Some built-in dashboards aren't in the list until an administrator adds them to the sidebar. Examples are **Lights**, **Climate**, **Security**, and **Maintenance**. To add one, refer to [Adding a dashboard to the sidebar](#adding-a-dashboard-to-the-sidebar).
 5. Select **Save**.
    - Result: The sidebar shows your items in the new order, on all devices where you are signed in.
 
