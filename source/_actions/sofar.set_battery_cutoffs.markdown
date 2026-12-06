@@ -155,7 +155,7 @@ Before you use it, enable the four cut-off sensors, such as **On-grid discharge 
 3. Select the three dots menu {% icon "mdi:dots-vertical" %}, then select **Edit in YAML**.
 4. Paste the YAML example below, replace the entity IDs and `config_entry_id` with your own, and select **Save**.
 
-If your inverter doesn't support the charge cut-off, remove the `charge` field and the `charge_cutoff_soc` line. If you leave a field empty while its sensor is unavailable, the script stops with a template error saying that `int` got invalid input, and the action isn't called, so nothing is written. Like the action, the script only runs for users with administrator rights.
+If your inverter doesn't support the charge cut-off, remove the `charge` field and the `charge_cutoff_soc` entry, including the three template lines below it. If you leave a field empty while its sensor is unavailable, the script stops with a template error saying that `int` got invalid input, and the action isn't called, so nothing is written. Like the action, the script only runs for users with administrator rights.
 
 {% details "YAML example for changing one cut-off" %}
 
