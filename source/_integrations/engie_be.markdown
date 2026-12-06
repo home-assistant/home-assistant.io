@@ -128,9 +128,9 @@ Addresses on a dynamic tariff get the **EPEX tomorrow prices available** binary 
 
 ### Automation: Notify when tomorrow's EPEX prices are available
 
-This example sends a notification to your phone as soon as the **EPEX tomorrow prices available** binary sensor of a dynamic address turns on.
+This example sends a notification to your phone as soon as the **EPEX tomorrow prices available** binary sensor of a dynamic household turns on.
 
-- **Trigger**: State, with the **EPEX tomorrow prices available** binary sensor of a dynamic address set to `on`
+- **Trigger**: State, with the **EPEX tomorrow prices available** binary sensor of a dynamic household set to `on`
 - **Action**: Send a notification message
   - **Target**: My phone
 
@@ -203,13 +203,13 @@ The integration could not fetch the EPEX day-ahead prices, for example because t
 
 #### Resolution
 
-It retries on its own, so the sensors come back once a fetch succeeds. To try again right away, call the [Update entity](/actions/homeassistant.update_entity/) action on one of the EPEX sensors.
+The integration retries automatically, so the sensors come back once a fetch succeeds. To try again right away, call the [Update entity](/actions/homeassistant.update_entity/) action on one of the EPEX sensors.
 
 {% enddetails %}
 
 {% details "The EPEX price sensors did not appear" %}
 
-### Symptom: A dynamic address does not have its EPEX price sensors
+### Symptom: A dynamic household does not have its EPEX price sensors
 
 #### Description
 
@@ -217,7 +217,7 @@ The integration could not look up your tariff while it was starting, for example
 
 #### Resolution
 
-It retries the lookup in the background, so the sensors of a dynamic address appear once it succeeds.
+The integration retries the lookup in the background, so the sensors of a dynamic household appear once it succeeds.
 
 {% enddetails %}
 
