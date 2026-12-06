@@ -640,6 +640,7 @@
   excerpt: >-
     An item that holds the entities of something that is not a piece of hardware.
     A service can stand for an online provider, a program, or values that Home Assistant calculates itself.
+  link: /getting-started/concepts-terminology/#devices-and-services
   aliases:
     - services
 
