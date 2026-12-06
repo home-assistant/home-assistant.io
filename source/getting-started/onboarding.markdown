@@ -68,7 +68,7 @@ In this last step, you define the location of your home, choose the data that yo
    - **Usage** and **Statistical data** require **Basic analytics**. Turning on one of them also turns on **Basic analytics**. Turning off **Basic analytics** also turns them off.
    - The data is anonymized and aggregated. To see the charts made from this data, take a look at the [analytics page](https://analytics.home-assistant.io/).
 4. Review the final setup screen.
-   - If Home Assistant has found compatible devices, you see **We found compatible devices!** and a list of {% term integrations %}. The list shows the integrations that Home Assistant has already added, and the ones that it found on your network. The ones it found might need extra steps. You can do them later under {% my integrations title="**Settings** > **Devices & services**" %}.
+   - If Home Assistant has found compatible devices, you see **We found compatible devices!** and a list of {% term integrations %}. The list shows the integrations that Home Assistant has already added, and the ones for devices it discovered. For example, devices on your network and USB adapters plugged into your system. If your system has Bluetooth, the list can also show nearby Bluetooth devices. The ones it discovered might need extra steps. You can do them later under {% my integrations title="**Settings** > **Devices & services**" %}.
    - The list doesn't show the integrations that Home Assistant adds to every installation. For example, the four integrations listed in [What onboarding sets up](#what-onboarding-sets-up).
    - If the list is long, the last item shows how many more integrations there are. For example, **+3 more**.
    - If no compatible devices are found, you see **All set!** instead.
