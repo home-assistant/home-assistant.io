@@ -389,7 +389,7 @@ entities:
   - entity: alarm_control_panel.alarm
     name: Alarm Panel
   - device_tracker.demo_paulus
-  # Shows only the entity name, without the device name
+  # Shows only the entity name, or the device name if the entity has none
   - entity: switch.decorative_lights
     name:
       type: entity
