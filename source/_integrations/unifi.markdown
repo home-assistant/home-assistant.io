@@ -250,6 +250,15 @@ Get entities reporting receiving and transmitting bandwidth per port. These sens
 
 Get entities reporting the link negotiation speed for network device ports. These sensors show the connection speed in megabits per second (Mbit/s) at which each port negotiated its link. Entities are disabled by default.
 
+### Wireless uplink sensors
+
+Get entities reporting the Wi-Fi uplink of devices that connect to the network wirelessly, such as mesh access points and Device Bridges. These sensors are only created for devices that report this data.
+
+- **Uplink RX rate** and **Uplink TX rate**: The link rate of the wireless uplink in megabits per second (Mbit/s). Entities are disabled by default.
+- **Uplink MLO links**: The number of active Wi-Fi 7 Multi-Link Operation (MLO) links, for example 2 for a 5 GHz and a 6 GHz link. This sensor is only created for devices that report MLO links.
+
+If the number of MLO links goes down, for example from 2 to 1, the device lost one of its bands and its uplink is slower. You can use this sensor in an automation to send a notification, or to press the **Restart** button of the device.
+
 ### Firewall policy schedule status sensor
 
 Get entities reporting whether a Zone-Based Firewall Policy is in effect right now. A sensor appears for each policy you created; predefined policies are skipped. The sensor has one of these states:
