@@ -261,7 +261,8 @@ You set a `friendly_name` for an entity with `customize` in your {% term "`confi
 #### Description
 
 If an entity has a unique ID, Home Assistant shows the name from the entity settings instead of the `friendly_name` from `customize`.
-The `friendly_name` is only shown for entities without a unique ID, which you can't rename in the UI.
+The UI only shows the `friendly_name` for entities without a unique ID, which you can't rename in the UI.
+Templates that read the `friendly_name` attribute still get the value from `customize`.
 
 #### Resolution
 
