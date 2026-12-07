@@ -95,9 +95,9 @@ figure.image-callouts {
   }
 }
 
-// The legend item that a callout links to. Each legend item starts with an
-// empty <span class="callout-target">, because CommonMark can't set IDs on list
-// items.
+// The legend item that a callout links to. The label of each legend item is
+// wrapped in <span class="callout-target">, because CommonMark can't set IDs on
+// list items.
 li:has(> .callout-target:target) {
   background-color: rgba($callout-color, .15);
   border-radius: 4px;

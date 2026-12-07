@@ -1,8 +1,9 @@
 {%- comment -%}
 Shows a screenshot with numbered, clickable callouts drawn on top of it.
 Each callout links to the matching item of the legend below the image.
-Start each legend item with an empty <span class="callout-target" id="<id>-N"></span>.
+Wrap the label of each legend item in <span class="callout-target" id="<id>-N">label</span>.
 CommonMark can't set IDs on list items, so the span is the link target, and its class styles the item.
+The label in the span gives screen readers something to read when a callout link moves focus there.
 
 Parameters:
 - id: prefix for the legend item IDs. Callout 3 links to #<id>-3. Any prefix works.
@@ -16,13 +17,13 @@ Parameters:
 <figure class="image-callouts">
   <svg viewBox="0 0 {{ include.width }} {{ include.height }}" role="group" aria-labelledby="{{ include.id }}-title">
     <title id="{{ include.id }}-title">{{ include.alt }}</title>
-    <image href="{{ include.image }}" width="{{ include.width }}" height="{{ include.height }}"></image>
+    <image aria-hidden="true" href="{{ include.image }}" width="{{ include.width }}" height="{{ include.height }}"></image>
     {%- for callout in include.callouts %}
     <a href="#{{ include.id }}-{{ callout.number }}" class="callout">
-      <title>{{ callout.number }}: {{ callout.label }}</title>
+      <title>{{ callout.number }}. {{ callout.label }}</title>
       <rect class="callout-area" x="{{ callout.x }}" y="{{ callout.y }}" width="{{ callout.width }}" height="{{ callout.height }}" rx="8"></rect>
       <circle class="callout-marker" cx="{{ callout.marker_x }}" cy="{{ callout.marker_y }}" r="12"></circle>
-      <text class="callout-number" x="{{ callout.marker_x }}" y="{{ callout.marker_y }}" dy="0.35em">{{ callout.number }}</text>
+      <text aria-hidden="true" class="callout-number" x="{{ callout.marker_x }}" y="{{ callout.marker_y }}" dy="0.35em">{{ callout.number }}</text>
     </a>
     {%- endfor %}
   </svg>
