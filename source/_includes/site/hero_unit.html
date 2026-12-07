@@ -44,11 +44,9 @@
               loaded = true;
               const iframe = document.querySelector('#HAdemo[data-src]');
               if (iframe) {
-                // Show the "Not a screenshot" sticker once the demo has
-                // loaded, and hide it once the visitor starts using the demo.
-                iframe.addEventListener('load', () => {
-                  iframe.closest('.hero-demo').classList.add('is-live');
-                }, { once: true });
+                // Show the "Not a screenshot" sticker as the demo starts
+                // loading, and hide it once the visitor starts using the demo.
+                iframe.closest('.hero-demo').classList.add('is-live');
                 window.addEventListener('blur', () => {
                   if (document.activeElement === iframe) {
                     iframe.closest('.hero-demo').classList.add('is-used');

@@ -20,7 +20,7 @@
 //     a `double` border, whose transparent gap only reads as two rings
 //     over the hero's gradient and merges into one on other backgrounds.
 //   - A "Not a screenshot" sticker pops in on the corner of the phone
-//     once the demo has loaded, telling visitors they can use it, and
+//     when the demo starts loading, telling visitors they can use it, and
 //     fades out once they start using it. Same as the sticker in the
 //     Jekyll hero.
 //   - The commented-out mouse-tilt script and the unused `floaty-demo`
@@ -83,11 +83,7 @@ import screenshotUrl from "../assets/demo-phone-screenshot.png?url";
     for (const frame of pending) {
       if (!frame.checkVisibility()) continue;
       const phone = frame.closest(".demo-phone");
-      frame.addEventListener(
-        "load",
-        () => phone?.classList.add("is-live"),
-        { once: true },
-      );
+      phone?.classList.add("is-live");
       addEventListener("blur", () => {
         if (document.activeElement === frame) phone?.classList.add("is-used");
       });
@@ -127,8 +123,8 @@ import screenshotUrl from "../assets/demo-phone-screenshot.png?url";
     }
 
     /* The phone and the "Not a screenshot" sticker on its corner. The
-       sticker pops in shortly after the demo has loaded, and fades out
-       once the visitor starts using it. */
+       sticker pops in on the first interaction, when the demo starts
+       loading, and fades out once the visitor starts using it. */
     .device {
       display: block;
       margin: 0 auto;
@@ -173,12 +169,10 @@ import screenshotUrl from "../assets/demo-phone-screenshot.png?url";
     .demo-phone:global(.is-live) .sticker {
       opacity: 1;
       transform: rotate(8deg);
-      transition-delay: 1.5s;
     }
 
     .demo-phone:global(.is-used) .sticker {
       opacity: 0;
-      transition-delay: 0s;
     }
 
     @media (prefers-reduced-motion: reduce) {

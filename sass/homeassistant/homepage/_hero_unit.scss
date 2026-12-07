@@ -196,8 +196,8 @@
     }
   }
   // The phone and the "Not a screenshot" sticker on its corner. The
-  // sticker pops in shortly after the demo has loaded, and fades out
-  // once the visitor starts using the demo.
+  // sticker pops in on the first interaction, when the demo starts
+  // loading, and fades out once the visitor starts using the demo.
   .demo-device {
     margin: 0 auto;
     max-width: 400px;
@@ -240,12 +240,10 @@
   .hero-demo.is-live .demo-sticker {
     opacity: 1;
     transform: rotate(8deg);
-    transition-delay: 1.5s;
   }
 
   .hero-demo.is-used .demo-sticker {
     opacity: 0;
-    transition-delay: 0s;
   }
 }
 
