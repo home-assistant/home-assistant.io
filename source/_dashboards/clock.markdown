@@ -111,52 +111,47 @@ time_zone:
   description: "Sets the time zone of the clock, for example `Europe/London`. If not set, the card uses the time zone setting of your user profile."
   type: string
   required: false
-analog_options:
-  description: Sets the appearance of the analog clock.
-  type: map
+border:
+  description: Shows a border around the clock. Only applies to the analog clock.
+  type: boolean
   required: false
+  default: false
+ticks:
+  description: Sets the marks on the outside of the clock. Only applies to the analog clock.
+  type: list
+  required: false
+  default: hour
   keys:
-    border:
-      description: Shows a border around the clock.
-      type: boolean
-      required: false
-      default: false
-    ticks:
-      description: Sets the marks on the outside of the clock.
-      type: list
-      required: false
-      default: hour
-      keys:
-        none:
-          description: Shows no marks, only the hands.
-        quarter:
-          description: Shows a mark every 15 minutes.
-        hour:
-          description: Shows a mark every hour.
-        minute:
-          description: Shows a mark every minute.
-    seconds_motion:
-      description: Sets how the seconds hand moves, when `show_seconds` is `true`.
-      type: list
-      required: false
-      default: continuous
-      keys:
-        continuous:
-          description: The seconds hand moves smoothly.
-        tick:
-          description: The seconds hand moves in steps of one second.
-    face_style:
-      description: Sets the marks on the clock face, when `ticks` isn't `none`.
-      type: list
-      required: false
-      default: markers
-      keys:
-        markers:
-          description: Shows simple marks.
-        numbers_upright:
-          description: Shows the numbers 1 to 12.
-        roman:
-          description: Shows Roman numerals, I to XII.
+    none:
+      description: Shows no marks, only the hands.
+    quarter:
+      description: Shows a mark every 15 minutes.
+    hour:
+      description: Shows a mark every hour.
+    minute:
+      description: Shows a mark every minute.
+seconds_motion:
+  description: Sets how the seconds hand moves, when `show_seconds` is `true`. Only applies to the analog clock.
+  type: list
+  required: false
+  default: continuous
+  keys:
+    continuous:
+      description: The seconds hand moves smoothly.
+    tick:
+      description: The seconds hand moves in steps of one second.
+face_style:
+  description: Sets the marks on the clock face, when `ticks` isn't `none`. Only applies to the analog clock.
+  type: list
+  required: false
+  default: markers
+  keys:
+    markers:
+      description: Shows simple marks.
+    numbers_upright:
+      description: Shows the numbers 1 to 12.
+    roman:
+      description: Shows Roman numerals, I to XII.
 {% endconfiguration %}
 
 ### Examples
@@ -200,11 +195,12 @@ show_seconds: false
 A medium-sized digital clock
 </p>
 
-This example shows a medium clock with seconds, in the London time zone, with a title:
+This example shows a medium clock in 24-hour format with seconds, in the London time zone, with a title:
 
 ```yaml
 type: clock
 clock_size: medium
+time_format: "24"
 show_seconds: true
 time_zone: Europe/London
 title: London 💂
@@ -245,9 +241,8 @@ This example shows a medium analog clock with a mark for every hour and no borde
 type: clock
 clock_style: analog
 clock_size: medium
-analog_options:
-  border: false
-  ticks: hour
+border: false
+ticks: hour
 ```
 
 <p class='img'>
@@ -262,9 +257,8 @@ type: clock
 clock_style: analog
 clock_size: medium
 show_seconds: true
-analog_options:
-  border: true
-  ticks: minute
+border: true
+ticks: minute
 ```
 
 <p class='img'>
@@ -279,9 +273,8 @@ type: clock
 clock_style: analog
 clock_size: medium
 show_seconds: true
-analog_options:
-  border: true
-  ticks: none
+border: true
+ticks: none
 title: Mountain Time
 ```
 
