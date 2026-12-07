@@ -1009,7 +1009,7 @@ Temperature sensors can be queried by voice:
 - _"Alexa, what's the upstairs temperature?"_
 
 {% note %}
-Humidity sensors cannot be queried by voice. Amazon documents that the [`Alexa.HumiditySensor`](https://developer.amazon.com/docs/device-apis/alexa-humiditysensor.html) interface has no user utterances. The value is shown in the Alexa app, and the sensor can be used as a condition in Alexa Routines.
+Humidity sensors cannot be queried by voice. Amazon documents that the [`Alexa.HumiditySensor`](https://developer.amazon.com/docs/device-apis/alexa-humiditysensor.html) interface has no user utterances. The value is shown in the Alexa app.
 {% endnote %}
 
 ### Switch, Input Boolean
