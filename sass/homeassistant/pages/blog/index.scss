@@ -20,6 +20,15 @@ $desk: 1200px;
   --blog-inverse: #{$white};
   --blog-inverse-muted: #aaabae;
   --blog-pill: 1000px;
+  // Space between cards: 24px on phones, growing to 36px from about
+  // 1000px wide. Rows sit further apart than columns from tablets up, so
+  // each row reads as a group.
+  --blog-gap: clamp(24px, 1rem + 2vw, 36px);
+  --blog-row-gap: var(--blog-gap);
+
+  @media (min-width: $tab) {
+    --blog-row-gap: calc(var(--blog-gap) * 1.5);
+  }
 }
 
 .blog-listing {
@@ -208,15 +217,16 @@ a.blog-chip.active {
 // three. Rows of three stay three columns down to tablets, so page 1's
 // nine compact cards never leave one alone in a row.
 .blog-listing-featured {
-  margin-bottom: 24px;
+  margin-bottom: var(--blog-row-gap);
 }
 
 // Two classes, so the margin wins over the list reset in .blog-listing.
 .blog-listing .blog-listing-secondary {
   display: grid;
-  gap: 24px;
+  // The image cards are larger, so they get the wider gap both ways.
+  gap: var(--blog-row-gap);
   grid-template-columns: minmax(0, 1fr);
-  margin-bottom: 24px;
+  margin-bottom: var(--blog-row-gap);
 
   @media (min-width: $tab) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -225,7 +235,7 @@ a.blog-chip.active {
 
 .blog-listing-grid {
   display: grid;
-  gap: 24px;
+  gap: var(--blog-row-gap) var(--blog-gap);
   grid-template-columns: minmax(0, 1fr);
 
   @media (min-width: $tab) {
