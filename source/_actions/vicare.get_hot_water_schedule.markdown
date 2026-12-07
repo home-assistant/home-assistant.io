@@ -83,6 +83,66 @@ Not all devices have a hot water schedule. If yours doesn't, the action fails wi
 
 {% include actions/try_it.md %}
 
+{% include actions/more_examples.md %}
+
+### Automation: Switch off hot water heating while you're away
+
+This automation saves the hot water schedule when you turn on a vacation toggle, stops heating the hot water, and restores the saved schedule when you turn the toggle off again. Unlike the holiday program of your device, it leaves the space heating as it is. Create the toggle {% term helper %} separately, for example named **Vacation**. If Home Assistant restarts while you're away, the automation stops waiting, so restore the schedule yourself in that case.
+
+- **Trigger**: State
+  - **Entity**: Vacation
+  - **To**: On
+- **Action**: Viessmann ViCare: Get hot water schedule
+  - **Target**: Main water heater
+  - **Response variable**: `saved`
+- **Action**: Viessmann ViCare: Set hot water schedule
+  - **Target**: Main water heater
+  - **Monday** to **Sunday**: selected, with no slots
+- **Action**: Wait for a trigger
+  - **Trigger**: State
+    - **Entity**: Vacation
+    - **To**: Off
+- **Action**: Viessmann ViCare: Set hot water schedule
+  - **Target**: Main water heater
+  - **Data** (in YAML mode): the saved schedule of the water heater, as shown in the example YAML
+
+{% details "Show example YAML" %}
+
+{% example %}
+automation: |
+  alias: "Switch off hot water heating while away"
+  triggers:
+    - trigger: state
+      entity_id: input_boolean.vacation
+      to: "on"
+  actions:
+    - action: vicare.get_hot_water_schedule
+      target:
+        entity_id: water_heater.main_water_heater
+      response_variable: saved
+    - action: vicare.set_hot_water_schedule
+      target:
+        entity_id: water_heater.main_water_heater
+      data:
+        monday: []
+        tuesday: []
+        wednesday: []
+        thursday: []
+        friday: []
+        saturday: []
+        sunday: []
+    - wait_for_trigger:
+        - trigger: state
+          entity_id: input_boolean.vacation
+          to: "off"
+    - action: vicare.set_hot_water_schedule
+      target:
+        entity_id: water_heater.main_water_heater
+      data: "{{ saved['water_heater.main_water_heater'] }}"
+{% endexample %}
+
+{% enddetails %}
+
 {% include actions/stuck.md %}
 
 {% include actions/related.md %}

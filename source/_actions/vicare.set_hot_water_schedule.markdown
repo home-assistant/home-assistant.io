@@ -7,7 +7,7 @@ related_actions:
   - vicare.get_hot_water_schedule
 ---
 
-Use this action to configure the weekly schedule that controls when your Viessmann device heats the domestic hot water (<abbr title="domestic hot water">DHW</abbr>). Outside of the slots, the device only heats the hot water when you start a one-time charge with the **Activate one-time charge** button.
+Use this action to configure the weekly schedule that controls when your Viessmann device heats the domestic hot water (<abbr title="domestic hot water">DHW</abbr>). Outside of the slots, the schedule does not heat the hot water. A one-time charge, started with the **Activate one-time charge** button, heats it once outside of the schedule.
 
 {% include actions/ui_header.md %}
 
@@ -152,6 +152,67 @@ The hot water schedule belongs to the whole device. If your device has more than
 Not all devices have a hot water schedule. If yours doesn't, the action fails with an error saying the device does not support a domestic hot water schedule.
 
 {% include actions/try_it.md %}
+
+{% include actions/more_examples.md %}
+
+### Automation: Heat the hot water at midday in summer
+
+This automation moves hot water heating to the middle of the day once it stays warm outside, so that a solar system can cover it. It uses the same trigger as the summer mode example on the [integration page](/integrations/vicare/). Set your winter schedule again with a second automation, for example when it gets cold outside.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: The **Outside temperature** sensor of your device
+  - **Above**: `18`
+  - **For**: 24 hours
+- **Action**: Viessmann ViCare: Set hot water schedule
+  - **Target**: Main water heater
+  - **Monday** to **Sunday**: one slot from 11:00 AM to 3:00 PM in mode `on`
+
+{% details "Show example YAML" %}
+
+{% example %}
+automation: |
+  alias: "Heat the hot water at midday in summer"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.vitocal_outside_temperature
+      above: 18
+      for: "24:00:00"
+  actions:
+    - action: vicare.set_hot_water_schedule
+      target:
+        entity_id: water_heater.main_water_heater
+      data:
+        monday:
+          - from: "11:00"
+            to: "15:00"
+            mode: "on"
+        tuesday:
+          - from: "11:00"
+            to: "15:00"
+            mode: "on"
+        wednesday:
+          - from: "11:00"
+            to: "15:00"
+            mode: "on"
+        thursday:
+          - from: "11:00"
+            to: "15:00"
+            mode: "on"
+        friday:
+          - from: "11:00"
+            to: "15:00"
+            mode: "on"
+        saturday:
+          - from: "11:00"
+            to: "15:00"
+            mode: "on"
+        sunday:
+          - from: "11:00"
+            to: "15:00"
+            mode: "on"
+{% endexample %}
+
+{% enddetails %}
 
 {% include actions/stuck.md %}
 
