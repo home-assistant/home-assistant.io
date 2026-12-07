@@ -69,7 +69,7 @@ From the **Overview** dashboard, you open the dashboards for each area and for t
 At the top, you find your favorites and your areas.
 Summaries for topics like lights and climate tell you what is going on at home.
 
-![Screenshot of the Overview dashboard with a welcome message, a Favorites section, a Devices tile, and summaries for lights, climate, security, media players, maintenance, and energy](/images/dashboards/overview-dashboard.png)
+![Screenshot of the Overview dashboard with a welcome message, a Favorites section, area tiles grouped by floor, and summaries for lights, climate, security, media players, maintenance, and energy](/images/dashboards/overview-dashboard.png)
 
 #### Editing the Overview dashboard
 
