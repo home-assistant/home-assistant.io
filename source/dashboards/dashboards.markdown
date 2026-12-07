@@ -218,9 +218,9 @@ How you edit a dashboard depends on how you created it:
 2. In the top right, select **Edit dashboard** {% icon "mdi:pencil" %}.
    - On a narrow screen, such as a phone, this option might be under **Menu** {% icon "mdi:dots-vertical" %}.
 3. In the section, select **Add card** {% icon "mdi:plus" %}.
-   - To start from your devices, on the **By entity** tab, select one or more entities. Then select the card you want from the preview.
-   - To pick a card type first, use the **By card** tab.
-4. Adjust the card if you like, and select **Save**.
+4. Choose how to add the card.
+   - To start from your devices, on the **By entity** tab, select one or more entities. Then select one of the suggested cards. The card is added right away.
+   - To pick a card type first, on the **By card** tab, select the card. Adjust the card if you like, and select **Save**.
    - Result: The card is shown in the section.
 5. To rearrange your cards, drag them to a new position.
 6. To undo or redo a change, select **Undo** or **Redo** on top of the dashboard.
