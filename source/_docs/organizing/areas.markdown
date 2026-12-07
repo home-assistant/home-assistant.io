@@ -11,8 +11,8 @@ related:
     title: Categories
   - docs: /template-functions/#area
     title: Using areas in templates
-  - docs: /dashboards/dashboards/#home-dashboard
-    title: Home dashboard
+  - docs: /dashboards/dashboards/#overview-dashboard
+    title: Overview dashboard
 ---
 
 An area in Home Assistant is a logical grouping of {% term devices %} and {% term entities %} that are meant to match areas (or rooms) in the physical world of your home. Areas allow you to target an entire group of devices with an action.
