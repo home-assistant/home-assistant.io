@@ -70,7 +70,7 @@ The list can contain hundreds of {% term entities %}. To find the entity you are
 2. In the list, select the entity.
    - Result: A dialog shows the entity ID, state, device, area, when the state last changed, and all attributes of the entity.
 3. Optional: To copy a value, select {% icon "mdi:content-copy" %} next to it.
-4. Optional: To see the details as YAML, select **YAML**. To copy all of them, select **Copy YAML**.
+4. Optional: To see the details as YAML, select **YAML**. To copy all of them, select {% icon "mdi:content-copy" %} above the YAML.
 
 ### Setting the state of an entity
 
