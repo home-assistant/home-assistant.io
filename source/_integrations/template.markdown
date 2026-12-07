@@ -1027,6 +1027,10 @@ cover:
       description: Defines an action to stop the cover.
       required: false
       type: action
+    stop_cover_tilt:
+      description: Defines an action to stop the tilt of the cover. Without it, the cover does not support stopping the tilt.
+      required: false
+      type: action
     supported_speeds:
       description: List of speeds the cover supports, for example `normal` and `fast`. If specified, the `open_cover`, `close_cover`, and `set_cover_position` actions receive the requested speed in the variable `speed`. The variable is `none` if no speed or a speed not in `supported_speeds` was requested.
       required: false
