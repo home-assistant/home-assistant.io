@@ -71,6 +71,8 @@ volumes:
 docker run --cap-add=NET_ADMIN --cap-add=NET_RAW -v /run/dbus:/run/dbus:ro ...
 ```
 
+The container must run as root on the host. In a rootless container, these capabilities don't take effect, and Bluetooth runs in degraded mode. The documentation does not support rootless containers.
+
 **D-Bus socket:**
 
 For most systems, the D-Bus socket is in `/run/dbus`. You need to make the socket available in the container for Home Assistant to connect to D-Bus and access the Bluetooth adapter. If the D-Bus socket is in `/var/run/dbus` on your host system, use `-v /var/run/dbus:/run/dbus:ro` instead.
@@ -126,7 +128,7 @@ Home Assistant can use your Bluetooth adapter, but only with limited functions. 
 #### Resolution
 
 1. Go to {% my info title="**Settings** > **About**" %} and check the **Installation method**.
-2. If it says **Home Assistant Container** or **Unsupported Third Party Container**, add the required permissions to your container. Follow the steps in [Additional details for Container](#additional-details-for-container), then recreate the container with the new settings. For example, with Docker Compose, run `docker compose up -d`. Restarting the container isn't enough, because Docker only applies the new permissions when it creates the container.
+2. If it says **Home Assistant Container** or **Unsupported Third Party Container**, add the required permissions to your container. Follow the steps in [Additional details for Container](#additional-details-for-container), then recreate the container with the new settings. For example, with Docker Compose, run `docker compose up -d`. Restarting the container isn't enough because Docker applies the new permissions only when it creates the container. The permissions only take effect if the container runs as root.
 3. If it says **Home Assistant OS** or **Home Assistant Supervised**, you don't need to change any permissions yourself, because they're set up automatically. If you still see the repair, [report the issue](/help/reporting_issues/) and include your [system information](/more-info/system-information/).
 
 {% enddetails %}
