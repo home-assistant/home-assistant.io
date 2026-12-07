@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 560" width="1020" height="560" font-family="'Instrument Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif">
-  <title>How integrations, devices, entities, areas, automations, and dashboards relate</title>
+  <title>How integrations, devices, entities, areas, automations, scripts, scenes, and dashboards relate</title>
   <desc>An integration provides devices or services, and entities. A device or service is placed in an area and contains one or more entities. An entity can override the area of its device or service. Automations, scripts, and scenes use entities, devices, and areas. Dashboards show entities, often grouped by area.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
