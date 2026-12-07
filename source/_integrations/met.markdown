@@ -18,39 +18,22 @@ This forecast follows your home location.
 When you change your home location, the forecast changes with it.
 To change your home location, follow the steps in [Editing the home information](/docs/configuration/basic/#editing-the-home-information).
 
-To get the forecast for another place, add a service for that place:
+To get forecasts for more places, add a service for each place.
+The **Location** map starts at your home location.
+A forecast that you add yourself stays at its place, even when you change your home location later.
 
-1. Go to {% my integration domain="met" title="**Settings** > **Devices & services** > **Meteorologisk institutt (Met.no)**" %}, and select **Add service**.
-2. On the **Location** map, select the place.
-   - The map starts at your home location.
-3. Select **Submit**.
-   - Result: A weather {% term entity %} for that place is created.
-   - The forecast stays at that place, even when you change your home location later.
-4. Under **Device name**, enter a name for the place.
-   - For example, enter `Holiday home`.
-   - The weather entity gets the same name.
-     Without a name, it shows the coordinates of the place, for example `Met.no (59.91, 10.75)`.
-5. If you want, select an **Area**.
-   - An {% term area %} groups the devices of a room or another part of your home.
-     For a forecast of another place, you usually don't need one.
-     An area helps when the place is part of your home, for example a holiday home that you set up as an area.
-     The forecast then shows up with the other devices of that area.
-   - To learn more about areas, refer to [Areas](/docs/organizing/areas/).
-6. Select **Finish**.
-
-To change the location of a forecast, follow these steps:
-
-1. Go to {% my integration domain="met" title="**Settings** > **Devices & services** > **Meteorologisk institutt (Met.no)**" %}.
-2. Next to the forecast, select **Configure** {% icon "mdi:cog-outline" %}.
-3. On the **Location** map, select the new place, and then select **Submit**.
-   - Result: The forecast is for the new place.
-   - If you change the location of the forecast that onboarding set up, it no longer follows your home location.
+When the service is created, you can enter a **Device name** and select an **Area**.
+The weather {% term entity %} gets the device name.
+Without a name, it shows the coordinates of the place, for example `Met.no (59.91, 10.75)`.
+For a forecast of another place, you usually don't need an {% term area %}.
+An area helps when the place is part of your home, for example a holiday home that you set up as an area.
+To learn more, refer to [Areas](/docs/organizing/areas/).
 
 ## Configuration options
 
 {% configuration_basic %}
 Location:
-  description: "The location for which to retrieve weather data."
+  description: "The place to get the weather forecast for. If you change the location of the forecast that onboarding set up, it no longer follows your home location."
 Elevation:
   description: "The elevation (in meters) of the location. This affects the accuracy of the temperature forecast, especially in mountainous areas."
 {% endconfiguration_basic %}
