@@ -34,16 +34,18 @@ Use Home Assistant on your phone or tablet with the Home Assistant app.
 No Google Play on your Android device? See the [other ways to get the Android app](https://companion.home-assistant.io/download/).
 
 <script>
-  // Send phones and tablets on to their app store. The address is in a QR
-  // code that the Home Assistant installer shows, so the visitor does not
-  // have to pick a store first. When the app is installed, the app link
-  // opens the app and this page does not load at all.
+  // Send phones and tablets that scanned the QR code in the Home Assistant
+  // installer on to their app store, so they don't have to pick a store
+  // first. The QR code adds ?redirect to the address. Visitors who arrive
+  // any other way, for example from a search engine, stay on the page.
+  // When the app is installed, the app link opens the app and this page
+  // does not load at all.
   //
-  // The page stays put when opened with ?stay, and when the visitor comes
-  // back to it in the same tab, for example with Back from a Google Play
-  // page on an Android device without Google Play.
+  // The page also stays put when the visitor comes back to it in the same
+  // tab, for example with Back from a Google Play page on an Android device
+  // without Google Play.
   (function () {
-    if (new URLSearchParams(location.search).has("stay")) return;
+    if (!new URLSearchParams(location.search).has("redirect")) return;
 
     var ua = navigator.userAgent;
     var store = null;
