@@ -39,7 +39,7 @@ For example, use a separate user for a wall tablet.
    - Press and hold the sidebar header, where it says **Home Assistant**.
    - Go to {% my profile_preferences title="**User profile** > **Appearance**" %}. Next to **Change the order and hide items from the sidebar**, select **Edit**.
 
-   ![Screenshot of the Edit sidebar dialog. Each item has a drag handle. Each item except the default dashboard also has a hide button.](/images/dashboards/sidebar-edit-dialog.png)
+   ![The Edit sidebar dialog. Each item has a drag handle. Each item except the default dashboard also has a hide button.](/images/dashboards/sidebar-edit-dialog.png)
 2. To move an item, drag it by its handle {% icon "mdi:drag-horizontal-variant" %} to the new position.
 3. To hide an item, select the hide {% icon "mdi:eye" %} button next to it.
    - Result: The item is grayed out and moves to the end of the list.
