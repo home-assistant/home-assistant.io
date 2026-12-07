@@ -84,15 +84,20 @@ import screenshotUrl from "../assets/demo-phone-screenshot.png?url";
       if (!frame.checkVisibility()) continue;
       const phone = frame.closest(".demo-phone");
       phone?.classList.add("is-live");
-      // Check focus on the next task: during `blur`, some browsers (such
-      // as Firefox) have not moved focus into the demo yet.
-      addEventListener("blur", () => {
+      // On the first interaction with the demo, hide the sticker and
+      // count it once in Plausible. Check focus on the next task: during
+      // `blur`, some browsers (such as Firefox) have not moved focus into
+      // the demo yet.
+      const onBlur = () => {
         setTimeout(() => {
-          if (document.activeElement === frame) {
-            phone?.classList.add("is-used");
-          }
+          if (document.activeElement !== frame) return;
+          removeEventListener("blur", onBlur);
+          phone?.classList.add("is-used");
+          const plausible = (window as { plausible?: Function }).plausible;
+          if (typeof plausible === "function") plausible("Demo interaction");
         });
-      });
+      };
+      addEventListener("blur", onBlur);
       frame.src = frame.dataset.demoSrc ?? "";
       delete frame.dataset.demoSrc;
     }
