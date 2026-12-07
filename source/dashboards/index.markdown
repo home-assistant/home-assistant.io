@@ -96,7 +96,7 @@ id="interface-callout"
 image="/images/dashboards/interface-parts.png"
 width=1120
 height=700
-alt="Screenshot of a Home Assistant dashboard in the Home Assistant demo, with the sidebar open and numbered callouts on its parts."
+alt="A Home Assistant dashboard in the Home Assistant demo, with the sidebar open and numbered callouts on its parts."
 callouts=page.interface_callouts
 caption="The parts of the interface, shown in the Home Assistant demo. Select a number to jump to its description."
 %}
@@ -141,7 +141,7 @@ Try it yourself with [the interactive demo](https://demo.home-assistant.io).
 To create your own dashboard, follow the steps on [creating a new dashboard](/dashboards/dashboards/#creating-a-new-dashboard).
 
 <p class='img'>
-  <img src="/images/dashboards/section_view_rearrange_cards.gif" alt="Screencast showing how to edit a dashboard in section view and how to rearrange cards"/>
+  <img src="/images/dashboards/section_view_rearrange_cards.gif" alt="Editing a dashboard in section view and rearranging cards"/>
   Screencast showing how to edit a dashboard in section view and how to rearrange cards
 </p>
 
