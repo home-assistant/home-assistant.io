@@ -13,7 +13,32 @@ The **Meteorologisk institutt (Met.no)** {% term integration %} uses the [Met.no
 
 {% include integrations/config_flow.md %}
 
-By default, the integration uses your Home Assistant [home location](/docs/configuration/basic/). To retrieve weather data for additional locations, add the integration multiple times and specify different coordinates for each instance.
+During onboarding, Home Assistant sets up this integration for your home location, if you set one.
+This forecast follows your home location.
+When you change your home location, the forecast changes with it.
+To change your home location, follow the steps in [Editing the home information](/docs/configuration/basic/#editing-the-home-information).
+
+To get the forecast for another place, add a service for that place:
+
+1. Go to {% my integration domain="met" title="**Settings** > **Devices & services** > **Meteorologisk institutt (Met.no)**" %}, and select **Add service**.
+2. On the **Location** map, select the place.
+   - The map starts at your home location.
+3. Select **Submit**.
+   - Result: A weather {% term entity %} for that place is created.
+   - The forecast stays at that place, even when you change your home location later.
+4. Under **Device name**, enter a name for the place.
+   - For example, enter `Holiday home`.
+   - The weather entity gets the same name.
+     Without a name, it shows the coordinates of the place, for example `Met.no (59.91, 10.75)`.
+5. If you want, select an **Area**.
+   - An {% term area %} groups the devices of a room or another part of your home.
+     For a forecast of another place, you usually don't need one.
+     An area helps when the place is part of your home, for example a holiday home that you set up as an area.
+     The forecast then shows up with the other devices of that area.
+   - To learn more about areas, refer to [Areas](/docs/organizing/areas/).
+6. Select **Finish**.
+
+If you change the **Location** of the forecast that onboarding set up, it no longer follows your home location.
 
 ## Configuration options
 
