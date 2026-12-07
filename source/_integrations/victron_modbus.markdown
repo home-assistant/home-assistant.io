@@ -3,7 +3,7 @@ title: Victron Modbus
 description: Instructions on how to integrate a Victron energy meter or Victron P1Link with Home Assistant over Modbus.
 ha_categories:
   - energy.meters_monitoring
-ha_release: '2026.12'
+ha_release: '2027.1'
 ha_iot_class: Local Polling
 ha_codeowners:
   - '@ldoes'
