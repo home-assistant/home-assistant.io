@@ -38,7 +38,13 @@ To get the forecast for another place, add a service for that place:
    - To learn more about areas, refer to [Areas](/docs/organizing/areas/).
 6. Select **Finish**.
 
-If you change the **Location** of the forecast that onboarding set up, it no longer follows your home location.
+To change the location of a forecast, follow these steps:
+
+1. Go to {% my integration domain="met" title="**Settings** > **Devices & services** > **Meteorologisk institutt (Met.no)**" %}.
+2. Next to the forecast, select **Configure** {% icon "mdi:cog-outline" %}.
+3. On the **Location** map, select the new place, and then select **Submit**.
+   - Result: The forecast is for the new place.
+   - If you change the location of the forecast that onboarding set up, it no longer follows your home location.
 
 ## Configuration options
 
@@ -57,7 +63,6 @@ The entity exposes the following current-weather attributes:
 
 - Temperature and dew point
 - Humidity and pressure
-- Visibility
 - Wind speed, wind gust, and wind bearing
 - Cloud coverage
 - UV index
