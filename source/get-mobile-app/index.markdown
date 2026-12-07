@@ -25,6 +25,8 @@ sidebar: false
 </style>
 
 Use Home Assistant on your phone or tablet with the Home Assistant app.
+The app connects to your Home Assistant, which runs on its own system in your home.
+Don't have Home Assistant yet? Learn [how Home Assistant runs](/installation/how-home-assistant-runs/).
 
 <p class="get-mobile-app-badges">
   <a href="https://apps.apple.com/app/home-assistant/id1099568401"><img src="/images/get-mobile-app/app-store-badge.svg" width="144" height="48" alt="Download on the App Store"></a>
