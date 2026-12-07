@@ -10,22 +10,54 @@ You don't need to download an image or create the virtual machine yourself.
 The [Home Assistant Installer](/installation/installer/) connects to your Proxmox server and creates the virtual machine for you.
 The Home Assistant Installer runs on your computer, not on the Proxmox server.
 
-## Setting up Home Assistant on Proxmox
+## Preparing your Proxmox VE server
 
 Prerequisites:
 
 - Proxmox VE 8.4.1 or later.
+  Older versions can't import a disk image through the Proxmox API, so the installer stops with a message to upgrade.
+- A computer that can open the Proxmox web interface.
+  The installer connects to the same address, for example `https://192.168.1.100:8006`.
+- The username and password of a Proxmox account that can create virtual machines and change storage settings.
+  For example, the default administrator account `root@pam`.
+  To use another account, refer to [Using a Proxmox account other than root](/installation/proxmox/#using-a-proxmox-account-other-than-root).
+  - If the account uses two-factor authentication, you also need a code from your authenticator app. The installer only supports authenticator app (TOTP) codes. The installer doesn't support security keys, WebAuthn, Yubico OTP, or recovery codes.
+- A Proxmox node that is online and has at least 2 CPU cores.
+  By default, the installer gives the virtual machine 4 CPU cores and 4 GB of memory. You can lower this to 2 CPU cores and 2 GB of memory. You can't assign more cores than the node has.
+- Storage on the node for the disk of the virtual machine, with at least 32 GB of free space.
+  This storage needs the disk image content type. On a new Proxmox server, this is `local-lvm` or `local-zfs`.
+- Storage on the node for the upload of the Home Assistant image.
+  The installer uploads the image to a directory storage with the import content type. On a new Proxmox server, this is `local`.
+- A network bridge on the node that connects the virtual machine to your home network. A new Proxmox server has one, called `vmbr0`.
+
+To prepare your Proxmox VE server:
+
+1. In your browser, sign in to the Proxmox web interface.
+2. Check the version of Proxmox VE.
+   - The version shows at the top of the web interface, next to **Virtual Environment**.
+   - If the version is older than 8.4.1, upgrade Proxmox VE first.
+3. Go to **Datacenter** > **Storage** and check the **Content** column.
+   - One storage needs **Disk image**. On a new Proxmox server, `local-lvm` or `local-zfs` has it.
+4. Enable the import content type on a directory storage.
+   - You can skip this step. If no storage has the import content type, the installer offers to enable it for you during the installation.
+   - On a new Proxmox server, the import content type is usually not enabled yet.
+   - Select the storage, for example `local`, then select **Edit**.
+   - Under **Content**, select **Import**. Keep the other content types selected.
+   - Select **OK**.
+   - Result: Your Proxmox VE server is ready. Next, [set up the Home Assistant Installer](/#setting-up-the-home-assistant-installer).
+
+{% note %}
+The import content type applies to your entire Proxmox cluster and stays enabled after the installation, also when the installer enabled it for you.
+If nothing else on your Proxmox server needs it, you can deselect **Import** on the storage after the installation.
+{% endnote %}
+
+## Setting up Home Assistant on Proxmox
+
+Prerequisites:
+
+- Your Proxmox VE server, prepared as described in [Preparing your Proxmox VE server](#preparing-your-proxmox-ve-server).
 - The [Home Assistant Installer](/installation/using-installer/#step-2-use-and-remove-the-home-assistant-installer) on your computer.
-  - Your computer must be able to open the Proxmox web interface.
   - Your computer needs an internet connection. The installer downloads the Home Assistant Operating System image to your computer, then uploads the image to your Proxmox server.
-- The address of your Proxmox server, the same one you use to open the Proxmox web interface. For example, `https://192.168.1.100:8006`.
-- The username and password of a Proxmox account that can create virtual machines and change storage settings. For example, the default administrator account `root@pam`.
-  - If the account uses two-factor authentication, you also need a code from your authenticator app. The installer only supports authenticator app (TOTP) codes. The installer doesn't support security keys, Yubico OTP, or recovery codes.
-- Storage on the Proxmox node for the virtual machine disk and for the upload of the Home Assistant image.
-  - A new Proxmox server has both: `local-lvm` or `local-zfs` for the disk, and `local` for the upload.
-  - The installer uploads the image to a directory storage with the import content type. For example, the `local` storage. On a new Proxmox server, this content type is usually not enabled yet. In that case, the installer enables it for you during the installation.
-  - To enable the import content type yourself instead, in the Proxmox web interface, go to **Datacenter** > **Storage**. Select the storage, then select **Edit**. Under **Content**, select **Import**, then select **OK**.
-- A network bridge on the Proxmox node. A new Proxmox server has one, called `vmbr0`.
 
 To set up Home Assistant on Proxmox, follow these steps:
 
