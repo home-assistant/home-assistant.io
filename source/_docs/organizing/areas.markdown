@@ -66,6 +66,15 @@ When you assign a device to an area, its entities are in that area too, unless y
 3. Turn off **Use device area**, select the area, and then select **Update**.
    - An entity without a name of its own always uses the area of its device.
 
+An entity with its own area belongs to that area, for example, when you target the area in an automation.
+Assigning an entity its own area also has these effects:
+
+- The entity keeps its own area when you move its device to another area later.
+  To make the entity follow the area of its device again, turn on **Use device area** in the entity settings.
+- By default, the entity is shown with its own name, without the name of its device.
+  For example, the `Outdoor temperature` sensor of a device called `Heating controller` is shown as `Outdoor temperature` instead of `Heating controller Outdoor temperature`.
+  For more information, refer to [Default name](/dashboards/naming/#default-name).
+
 ## Assigning an area to multiple items
 
 You can assign an area to multiple items at once in the {% term automation %}, {% term scene %}, {% term script %}, and {% term device %} pages.
