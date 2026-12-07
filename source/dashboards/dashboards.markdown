@@ -234,7 +234,7 @@ The default dashboard is the dashboard that is shown when you open Home Assistan
 The built-in dashboards are generated for you, so you can't place your own cards on them.
 When you want to decide yourself what goes where, create your own dashboard.
 The built-in dashboards stay as they are, but you can still adjust some of them.
-For example, you can [edit the Overview dashboard](#editing-the-home-dashboard) and [add favorites to the Security dashboard](#adding-favorites-to-the-security-dashboard).
+For example, you can [personalize the Overview dashboard](#personalizing-the-overview-dashboard) and [add favorites to the Security dashboard](#adding-favorites-to-the-security-dashboard).
 
 1. Go to {% my lovelace_dashboards title="**Settings** > **Dashboards**" %}.
 2. Select **Add dashboard**.
@@ -283,7 +283,7 @@ To change its cards one by one, take control of it.
 After that, the dashboard no longer updates on its own, and you can't undo this step.
 To get a generated dashboard again, [create a new dashboard](#creating-a-new-dashboard) from the template.
 
-You can't take control of the [Overview dashboard](#home-dashboard).
+You can't take control of the [Overview dashboard](#overview-dashboard).
 You don't need to take control of a dashboard that you created from scratch.
 
 1. Open the dashboard, and in the top right, select **Edit dashboard** {% icon "mdi:pencil" %}.
