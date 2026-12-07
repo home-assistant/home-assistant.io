@@ -175,7 +175,8 @@ For more information about parent devices, refer to [Parent and child devices](#
 Parts without a value are left out.
 The entity ID format only applies to entity IDs.
 It doesn't change the names shown in the UI.
-For example, the area is part of the default entity ID format, but it's not part of the name that Home Assistant shows on dashboards.
+For example, the area is part of the default entity ID format, but it's not part of the default name that Home Assistant shows on dashboards.
+To show the area on a dashboard card, [change the displayed name](/dashboards/naming/).
 To get the most out of the default entity ID format, check the [recommendations on entity naming and related elements](#recommendations-on-entity-naming-and-related-elements).
 
 However, you can change the default format of entity IDs by defining which parts will be used and its order. The new format that you set will only be used when Home Assistant generates a new entity ID, so existing entities keep their current entity IDs. You can still rename the entity IDs afterwards in the entity settings.
