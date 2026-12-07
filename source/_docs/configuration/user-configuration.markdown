@@ -156,6 +156,31 @@ The username is the name that is used to log in. It can differ from the display 
 4. In the **Change username** dialog, enter the **New username** and select **Change**.
    - The username must be lowercase and can't start or end with a space. For details, refer to [Username format](#username-format).
 
+## Viewing Home Assistant as another user
+
+Administrators can open Home Assistant the way another person sees it, with that person's dashboards, sidebar, theme, and permissions.
+This helps when you set up an account for someone or want to find out why they can't see a dashboard or a device, without asking for their password.
+
+Prerequisites:
+
+- You need administrator rights.
+- You use Home Assistant in a browser. The Home Assistant Companion apps don't offer this.
+- The person has a user account that is active. You can't view Home Assistant as the owner, as a system user, or as yourself.
+
+1. Go to {% my people title="**Settings** > **People**" %}.
+2. Next to the person, select {% icon "mdi:eye-outline" %} **View as this user**.
+   - Result: Home Assistant opens in a new window, signed in as that person. A colored frame and a **Viewing as** banner show that you are not using your own account.
+3. Use Home Assistant the way that person would.
+4. When you are done, select **Exit** in the banner.
+   - Result: The window closes. Your own window stays signed in with your account.
+
+While you view Home Assistant as another person:
+
+- The session ends after one hour. To restart the hour, select **Renew** in the banner.
+- Changes you make in that window, like choosing a theme or reordering the sidebar, are saved for that person and not for your own account.
+- The person can see the session in their user profile. On the **Security** page, it is listed under **Refresh tokens** as **Viewed by**, followed by your name.
+- Home Assistant records when you start and end a session in **Activity**.
+
 ## Changing authentication settings
 
 To learn how to edit authentication settings such as password or multi-factor authentication, refer to the following topics:
