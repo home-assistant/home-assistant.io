@@ -136,6 +136,14 @@ The power station reports power, but no energy totals. The **Energy** dashboard 
 4. Under **Electricity grid**, select **Add grid connection**. Set **Type of power measurement** to **Two sensors**, select the grid import and export sensors, and select **Save**. Then select **Create** to create the energy sensors.
 5. Under **Home battery storage**, select **Add battery system**. Under **What does your battery measure?**, select **Only total in and out**. Set **Type of power measurement** to **Two sensors**, select the battery discharging and charging sensors, and select **Save**. Then select **Create** to create the energy sensors.
 
+## Known limitations
+
+- The integration only reads from the power station. It can't change its settings or control the battery.
+- The power station reports no energy counters. To track energy, for example in the Energy dashboard, create an [Integral](/integrations/integration/) helper from a power sensor.
+- **Wallbox power** and **Wallbox solar power** are the totals of all wallboxes. The power station reports no power per wallbox.
+- The power station only reports E3/DC's own wallboxes. A wallbox from another manufacturer doesn't show up.
+- Some firmware, such as H20_2026_44 on the E3/DC One, reports a battery capacity of 0. The integration then creates no **Stored energy**, **Battery capacity**, **Maximum charge power**, or **Maximum discharge power** sensors.
+
 ## Troubleshooting
 
 {% details "Setup reports that the device is not an E3/DC power station" %}

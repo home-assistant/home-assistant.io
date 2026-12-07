@@ -539,6 +539,18 @@
     Matter is an open-source standard that defines how to control smart home
     devices on a Wi-Fi or Thread network.
   link: /integrations/matter
+- term: More info dialog
+  definition: >-
+    A dialog that shows information about a single entity. It opens when you
+    select an entity in a list of entities or on a dashboard. It shows the
+    state of the entity. Depending on the entity, it also shows controls, a
+    history graph, or both. The header shows the name of the entity, and its
+    area and device, if it has them.
+  excerpt: >-
+    A dialog that shows information about a single entity.
+  aliases:
+    - more info dialogs
+    - more-info dialog
 - term: Notification
   definition: >-
     You can use notifications to send messages, pictures, and more, to devices.
@@ -620,12 +632,15 @@
   aliases:
     - selectors
 - term: Service
-  definition: |-
-    The term "service" in Home Assistant is used in the sense of an **information
-    service**. For example, the municipal waste management service that provides
-    entities for organic, paper, and packaging waste. In terms of functionality,
-    the information service is like a device. It is called *service* to avoid
-    confusion, as it does not come with a piece of hardware.
+  definition: >-
+    An item that holds the entities of something that is not a piece of hardware.
+    A service can stand for an online provider, a program, or values that Home Assistant calculates itself.
+    Integration pages also use the term for integrations that provide one service per setup.
+    Before Home Assistant 2024.8, actions were called services.
+  excerpt: >-
+    An item that holds the entities of something that is not a piece of hardware.
+    A service can stand for an online provider, a program, or values that Home Assistant calculates itself.
+  link: /getting-started/concepts-terminology/#devices-and-services
   aliases:
     - services
 

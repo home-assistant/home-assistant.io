@@ -294,8 +294,6 @@ We welcome the following new integrations in this release:
 
 This release also has new virtual integrations. Virtual integrations are stubs that are handled by other (existing) integrations to help with findability. These ones are new:
 
-<!-- TODO: The Palazzetti brands, AEG, and +Home have no virtual integration pages in the documentation yet. -->
-
 - **[AEG]**, provided by [Electrolux], added by [@ferenc-fustos-electrolux]
 - **[AquaRite]**, provided by [NeoPool], added by [@svasek]
 - **[Bayrol]**, provided by [NeoPool], added by [@svasek]

@@ -341,3 +341,5 @@
   home-assistant-cloud: /blog/2026/09/02/release-20269/#home-assistant-link
 "/integrations/llm/":
   what-the-home-assistant-ai-tools-can-reach: /integrations/llm/#what-the-home-assistant-ai-tools-can-do
+"/getting-started/concepts-terminology/":
+  devices: /getting-started/concepts-terminology/#devices-and-services

@@ -6,23 +6,28 @@ Now that you are in Home Assistant, let's look at the most important concepts. H
 
 ## Integrations
 
-Integrations are pieces of software that allow Home Assistant to connect to other software and platforms. For example, a product by Philips called Hue would use the Philips Hue {% term integration %} and allow Home Assistant to talk to the hardware controller Hue Bridge. Any Home Assistant compatible {% term devices %} connected to the Hue Bridge would appear in Home Assistant as [devices](#devices).
+Integrations are pieces of software that allow Home Assistant to connect to other software and platforms. For example, a product by Philips called Hue would use the Philips Hue {% term integration %} and allow Home Assistant to talk to the hardware controller Hue Bridge. Any Home Assistant compatible {% term devices %} connected to the Hue Bridge would appear in Home Assistant as [devices](#devices-and-services).
 
-![Integrations](/images/getting-started/integrations.png)
+![Screenshot of the Integrations page with cards for integrations like Bluetooth, ESPHome, and Met.no. Each card shows how many devices, services, or entities the integration has.](/images/getting-started/integrations.png)
 
 Some integration cards show an icon:
 
-- The globe icon <img height="28px" src="/images/getting-started/globe-icon.png" alt="Globe icon"/> indicates that this integration requires the internet.
-- The file icon <img height="28px" src="/images/getting-started/config-file_icon.png" alt="Configuration file icon"/> indicates that this integration was not set up via the UI. You have either set it up in your {% term "`configuration.yaml`" %} file, or it is a dependency set up by another integration. If you want to configure it, you will need to do so in your {% term "`configuration.yaml`" %} file.
-- The custom icon <img height="28px" src="/images/getting-started/custom-icon.png" alt="Custom icon"/> indicates that this is not an official Home Assistant integration but that it was custom made. It could be installed from another source, for example from the [Marketplace](/integrations/marketplace/) (formerly known as HACS).
+- The globe icon {% icon "mdi:web" %} indicates that this integration requires the internet.
+- The file icon {% icon "mdi:file-code-outline" %} indicates that this integration was not set up via the UI. You have either set it up in your {% term "`configuration.yaml`" %} file, or it is a dependency set up by another integration. If you want to configure it, you will need to do so in your {% term "`configuration.yaml`" %} file.
+- The custom icon {% icon "mdi:package-variant" %} indicates that this is not an official Home Assistant integration but that it was custom made. It could be installed from another source, for example from the [Marketplace](/integrations/marketplace/) (formerly known as HACS).
 
 For a full list of compatible {% term integrations %}, refer to the [integrations](/integrations) documentation.
 
-Once an {% term integration %} has been added, the hardware and/or data are represented in Home Assistant as [devices and entities](#devices).
+Once an {% term integration %} has been added, the hardware and/or data are represented in Home Assistant as [devices and entities](#devices-and-services).
 
-## Devices
+## Devices and services
 
 Devices are a logical grouping for one or more {% term entities %}. A {% term device %} may represent a physical {% term device %}, which can have one or more sensors. The sensors appear as entities associated with the {% term device %}. For example, a motion sensor is represented as a {% term device %}. It may provide motion detection, temperature, and light levels as {% term entities %}. Entities have states such as *detected* when motion is detected and *clear* when there is no motion.
+
+Some of these groups are called services instead of devices.
+A service holds the entities of something that is not a piece of hardware, such as an online provider or a program.
+For example, the Met.no weather service provides entities with the weather forecast for your home.
+Under {% my integrations title="**Settings** > **Devices & services**" %}, each integration shows how many devices and services it has.
 
 ![Home Assistant device](/images/getting-started/home-assistant-device_01.png)
 
@@ -64,15 +69,15 @@ To learn the basics about {% term automations %}, refer to the [automation basic
 
 A script is a saved list of steps that runs when you start it, for example, from a button on a dashboard, with Assist, or from an {% term automation %}. A step can be an {% term action %}, such as turning on a light, or a building block, such as waiting a few seconds. Unlike an automation, a script has no triggers, so it doesn't start by itself. Scripts are useful when you want to start the same steps from several places, or pass different values to the script each time, such as a message or a brightness level. To learn how to create and use scripts, refer to [Scripts](/docs/script/).
 
-![Scripts](/images/getting-started/script_01.png)
+![Screenshot of the script editor with a Go to sleep script. Its steps turn off the lights, lock the doors, close the blinds, set the thermostat, wait 30 seconds, and turn off the bedside lamp.](/images/getting-started/script_01.png)
 
 ## Scenes
 
-Scenes allow you to create predefined settings for your {% term devices %}. Similar to a driving mode on phones, or driver profiles in cars, it can change an environment to suit you. For example, your *watching films* {% term scene %} may dim the lighting, switch on the TV and increase its volume. This can be saved as a {% term scene %} and used without having to set individual {% term devices %} every time.
+Scenes allow you to create predefined settings for your {% term devices %}. Similar to a driving mode on phones, or driver profiles in cars, it can change an environment to suit you. For example, your _Movie night_ {% term scene %} may dim the floor lamp, switch on the TV, and close the blinds. This can be saved as a {% term scene %} and used without having to set individual {% term devices %} every time.
 
 To learn how to use {% term scenes %}, refer to the [scene](/integrations/scene/) documentation.
 
-![Scenes](/images/getting-started/scene_02.png)
+![Screenshot of the scene editor with a Movie night scene. It contains a TV plug, a floor lamp, and blinds in the living room.](/images/getting-started/scene_02.png)
 
 ## Apps
 

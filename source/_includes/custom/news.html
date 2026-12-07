@@ -309,6 +309,7 @@
     const timers = new WeakMap();
     const polls = new WeakMap();
     const players = new WeakMap();
+    const watchers = new WeakMap();
     const thumbs = new WeakMap();
     const inflight = new WeakSet();
 
@@ -317,6 +318,10 @@
 
     const YOUTUBE_HOSTS = ['youtube.com', 'www.youtube.com', 'm.youtube.com', 'youtu.be'];
     const YOUTUBE_ID = /^[A-Za-z0-9_-]{11}$/;
+    const EMBED_ORIGIN = 'https://www.youtube-nocookie.com';
+    const PLAYER_PLAYING = 1;
+    const PLAYER_HANDSHAKE_MS = 250;
+    const PLAYER_GIVE_UP_MS = 20 * 1000;
 
     const STATUS_LABEL = {
       live: 'Live now',
@@ -387,8 +392,12 @@
         iv_load_policy: '3',
         disablekb: '1',
         fs: '0',
+        // Lets the player report its state, so the card only shows the
+        // video once it plays (see watchPlayback).
+        enablejsapi: '1',
+        origin: window.location.origin,
       });
-      return 'https://www.youtube-nocookie.com/embed/' + id + '?' + params.toString();
+      return EMBED_ORIGIN + '/embed/' + id + '?' + params.toString();
     }
 
     function setThumbnail(card, id) {
@@ -439,6 +448,65 @@
       return Boolean(reducedMotion || saveData);
     }
 
+    function stopWatching(card) {
+      const stop = watchers.get(card);
+      if (stop) stop();
+    }
+
+    // Show the embed only once YouTube reports that it is playing. When
+    // YouTube shows a sign-in or bot check, an error, or anything else
+    // instead of the video, the card keeps its thumbnail.
+    function watchPlayback(card, embed, iframe) {
+      stopWatching(card);
+      let handshake;
+      const onMessage = (event) => {
+        if (event.origin !== EMBED_ORIGIN || event.source !== iframe.contentWindow) return;
+        let data;
+        try {
+          data = typeof event.data === 'string' ? JSON.parse(event.data) : event.data;
+        } catch (err) {
+          return;
+        }
+        if (!data || typeof data !== 'object') return;
+        // The player answered, so it is listening.
+        clearInterval(handshake);
+        const state = data.event === 'onStateChange' ? data.info : data.info && data.info.playerState;
+        if (state === PLAYER_PLAYING) {
+          stop();
+          embed.classList.add('livestream-card-embed--visible');
+        }
+      };
+      // Ask the player to send its state updates. Keep asking until it
+      // answers, as it may not be ready when the frame loads.
+      const listen = () => {
+        clearInterval(handshake);
+        const send = () => {
+          if (!iframe.contentWindow) return;
+          iframe.contentWindow.postMessage(
+            JSON.stringify({ event: 'listening', id: 'livestream', channel: 'widget' }),
+            EMBED_ORIGIN
+          );
+        };
+        send();
+        handshake = setInterval(send, PLAYER_HANDSHAKE_MS);
+      };
+      // Never started playing: unload the hidden player.
+      const giveUp = setTimeout(() => {
+        stop();
+        iframe.removeAttribute('src');
+      }, PLAYER_GIVE_UP_MS);
+      const stop = () => {
+        clearInterval(handshake);
+        clearTimeout(giveUp);
+        window.removeEventListener('message', onMessage);
+        iframe.removeEventListener('load', listen);
+        watchers.delete(card);
+      };
+      window.addEventListener('message', onMessage);
+      iframe.addEventListener('load', listen);
+      watchers.set(card, stop);
+    }
+
     function armPlayer(card, id) {
       const embed = card.querySelector('.livestream-card-embed');
       const iframe = embed && embed.querySelector('iframe');
@@ -450,8 +518,8 @@
       const cancel = () => events.forEach((event) => document.removeEventListener(event, start));
       const start = () => {
         cancel();
+        watchPlayback(card, embed, iframe);
         iframe.src = embedUrl(id);
-        setTimeout(() => embed.classList.add('livestream-card-embed--visible'), 500);
       };
       players.set(card, { id: id, cancel: cancel });
       events.forEach((event) => document.addEventListener(event, start, { once: true, passive: true }));
@@ -463,6 +531,7 @@
       const current = players.get(card);
       if (current) current.cancel();
       players.delete(card);
+      stopWatching(card);
       if (iframe) iframe.removeAttribute('src');
       if (embed) embed.classList.remove('livestream-card-embed--visible');
     }

@@ -135,6 +135,12 @@ For ESPHome devices running the [Bluetooth proxy](https://esphome.io/components/
 
 The first time Home Assistant connects to a proxy, the device's YAML mode is honored if it was set to passive; otherwise the proxy starts in **Auto**. After that, the choice saved in Home Assistant takes ownership of the running mode and changing `bluetooth_proxy:` `mode:` in the device YAML no longer affects the running mode.
 
+### Voice timers
+
+ESPHome voice satellites that support Assist timers, such as [Home Assistant Voice Preview Edition](/voice-pe/), expose a [Timer list](/integrations/timer_list/) entity for their voice timers. You can view active timers and start, pause, add time to, or cancel them from a [timer list card](/dashboards/timer-list/) or in automations and scripts.
+
+Voice timers are kept in memory only. Reloading the ESPHome integration clears active and paused timers on the satellite, and timers are also lost when Home Assistant restarts.
+
 ## Entity naming and IDs
 
 - Entity name is a combination of the friendly name (or name if unset) and component name
