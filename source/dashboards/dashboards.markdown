@@ -308,7 +308,7 @@ You can only delete dashboards you created in the UI. Built-in dashboards and da
 
 ## Adding or removing a dashboard from the sidebar
 
-Except for the built-in **Overview**, any dashboard that is listed in {% my lovelace_dashboards title="**Settings** > **Dashboards**" %} can be added to or removed from the vertical bar on the left side of Home Assistant UI at any time. This is different from [reordering or hiding items that are already in the sidebar](#reorganizing-items-in-the-sidebar).
+Except for the built-in **Overview**, any dashboard that is listed in {% my lovelace_dashboards title="**Settings** > **Dashboards**" %} can be added to or removed from the vertical bar on the left side of Home Assistant UI at any time. This is different from [reordering or hiding items that are already in the sidebar](/dashboards/customizing-the-sidebar/#reorganizing-items-in-the-sidebar).
 
 To add or remove a dashboard from the sidebar:
 
@@ -329,23 +329,6 @@ To make a dashboard admin-only:
    - You can't turn this on for the default dashboard. To make it admin-only, first [set another dashboard as default](#setting-a-default-dashboard).
    - To show the dashboard to all users again, turn this setting off.
 4. Select **Update**.
-
-## Reorganizing items in the sidebar
-
-You can define which elements are shown in the sidebar and the order in which they appear.
-
-1. Go to {% my profile_preferences title="**User profile** > **Appearance**" %}.
-2. Next to **Change the order and hide items from the sidebar**, select **Edit**.
-3. Drag and drop items to reorder them, and toggle items to show or hide them.
-4. Select **Save**.
-
-## Restoring the sidebar to its defaults
-
-If you have customized your sidebar by hiding items or changing their order, you can restore the sidebar to its default settings.
-
-1. Go to {% my profile_preferences title="**User profile** > **Appearance**" %}.
-2. Next to **Change the order and hide items from the sidebar**, select **Edit**.
-3. Select the three dots {% icon "mdi:dots-vertical" %} menu, then select **Reset to defaults**.
 
 ## Adding YAML dashboards
 
