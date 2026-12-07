@@ -122,6 +122,7 @@ The **Tile BLE** integration listens to the Bluetooth advertisements a Tile send
 - Home Assistant can only see a Tile within Bluetooth range of one of your Bluetooth adapters or proxies. **Away** means the Tile is out of range, not that it is in a specific place. To see where a Tile is when you are out, use the [Tile](/integrations/tile/) integration.
 - Setting up and ringing a Tile need an active Bluetooth connection, which not every Bluetooth adapter or proxy can make. See the [Bluetooth](/integrations/bluetooth/) integration for which adapters can make active connections.
 - You can only set up Tiles that are in your own Tile account.
+- Setup needs the email address and the password of your Tile account. If your account has no password, for example because you only sign in with a code that is sent to you, you can't set up the integration.
 - Each Tile is set up as its own integration entry.
 
 ## Troubleshooting
