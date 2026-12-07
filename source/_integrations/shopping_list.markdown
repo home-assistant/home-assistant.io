@@ -29,18 +29,19 @@ When you select the notification in the [Home Assistant Companion app](https://c
 
 The event has the following data:
 
-- `action`: What happened to the item. The possible values are listed below.
-- `item`: The details of the item that changed:
+- `action`: What changed. It has one of the following values:
+  - `add`: A new item is added.
+  - `update`: An item is updated (unless using the `shopping_list.complete_item` action, or one of the whole list actions).
+  - `complete`: An item is completed (using the `shopping_list.complete_item` action only).
+  - `remove`: An item is removed.
+  - `clear`: The completed items are removed from the list.
+  - `sorted`: The items are sorted by name.
+  - `reorder`: An item is moved to another place in the list.
+  - `update_list`: All items are updated, for example with the `shopping_list.complete_all` or `shopping_list.incomplete_all` actions.
+- `item`: The item that changed. For the `clear`, `sorted`, `reorder`, and `update_list` actions, the event has no item. The item has the following data:
   - `item.id`: The unique ID of the item.
   - `item.name`: The text of the item, for example `Milk`.
   - `item.complete`: `true` if the item is marked as complete, otherwise `false`.
-
-The possible values for `action` here are as follows.
-
-- `add`: A new item being added.
-- `update`: An item being updated (unless using the `shopping_list.complete_item` action, or one of the whole list actions).
-- `complete`: An item being completed (via the `shopping_list.complete_item` action only).
-- `remove`: An item being removed.
 
 ```yaml
 alias: "Notify on new shopping list item"
@@ -57,12 +58,3 @@ actions:
         clickAction: "/todo?entity_id=todo.shopping_list"
         url: "/todo?entity_id=todo.shopping_list"
 ```
-
-An automation can also react to a `shopping_list_updated` event with one of the following actions:
-
-- `clear`: A completed item was cleared from the list.
-- `sorted`: The items in the list were sorted by name.
-- `reorder`: An item has been reordered in the list.
-- `update_list`: All items have been updated, such as via the `shopping_list.complete_all` or `shopping_list.incomplete_all` actions.
-
-In these cases, the event does not return a list item.
