@@ -5,10 +5,16 @@
         {% include custom/welcome.html %}
       </div>
       <div class="hero-demo grid__item flex__item two-fifths lap-one-whole palm-one-whole" style="text-align: center;">
-        <div class="demo-frame-wrapper">
-          <img src="/images/app-loading.webp">
-          <iframe id="HAdemo" title="Home Assistant Demo" data-src="https://demo.home-assistant.io/?frontpage">
-          </iframe>
+        <div class="demo-device">
+          <div class="demo-frame-wrapper">
+            <img src="/images/app-loading.webp">
+            <iframe id="HAdemo" title="Home Assistant Demo" data-src="https://demo.home-assistant.io/?frontpage">
+            </iframe>
+          </div>
+          <p class="demo-sticker" aria-hidden="true">
+            <strong>Not a screenshot.</strong>
+            <span>Go ahead, tap something.</span>
+          </p>
         </div>
 
         <a id="HAdemoScreenshot" href='https://demo.home-assistant.io/' target='_blank'>
@@ -38,6 +44,18 @@
               loaded = true;
               const iframe = document.querySelector('#HAdemo[data-src]');
               if (iframe) {
+                // Show the "Not a screenshot" sticker as the demo starts
+                // loading, and hide it once the visitor starts using the demo.
+                iframe.closest('.hero-demo').classList.add('is-live');
+                // Check focus on the next task: during `blur`, some browsers
+                // (such as Firefox) have not moved focus into the demo yet.
+                window.addEventListener('blur', () => {
+                  setTimeout(() => {
+                    if (document.activeElement === iframe) {
+                      iframe.closest('.hero-demo').classList.add('is-used');
+                    }
+                  });
+                });
                 iframe.src = iframe.getAttribute('data-src');
                 iframe.removeAttribute('data-src');
               }
