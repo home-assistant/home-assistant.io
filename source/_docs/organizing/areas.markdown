@@ -71,7 +71,7 @@ Assigning an entity its own area also has these effects:
 
 - The entity keeps its own area when you move its device to another area later.
   To make the entity follow the area of its device again, turn on **Use device area** in the entity settings.
-- The entity is shown with its own name, without the name of its device.
+- By default, the entity is shown with its own name, without the name of its device.
   For example, the `Outdoor temperature` sensor of a device called `Heating controller` is shown as `Outdoor temperature` instead of `Heating controller Outdoor temperature`.
   For more information, refer to [Default name](/dashboards/naming/#default-name).
 
