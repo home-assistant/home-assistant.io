@@ -12,7 +12,7 @@ related:
     title: Update integration
 ---
 
-Home Assistant shows the available updates for your integrations and devices in one place. On {% term "Home Assistant Operating System" %}, this includes updates for Home Assistant itself and your apps. You decide when to install them. You can install one update at a time, or all updates of an integration or of your apps at once.
+Home Assistant shows the available updates for your integrations and devices in one place. On {% term "Home Assistant Operating System" %}, this includes updates for Home Assistant itself and your apps. On {% term "Home Assistant Container" %}, it also shows Core update notifications, but you install those updates outside Home Assistant. You decide when to install updates. You can install one update at a time, or all updates of an integration or of your apps at once.
 
 You need an administrator account to install or skip updates.
 
@@ -22,7 +22,7 @@ Home Assistant checks for updates regularly, and shows them on the **Settings** 
 
 1. Go to {% my updates title="**Settings** > **System** > **Updates**" %}.
    - The updates are grouped on cards:
-     - **Home Assistant**: Updates of Home Assistant itself. Only on {% term "Home Assistant Operating System" %}.
+     - **Home Assistant**: Updates of Home Assistant itself. On {% term "Home Assistant Container" %}, Core updates are notifications only and must be installed manually.
      - One card for each integration that has updates, for example, **ESPHome** for the firmware of your ESPHome devices.
      - **Apps**: Updates of your apps. Only on {% term "Home Assistant Operating System" %}.
 2. To check for updates now, in the top-right corner, select **Check for updates** {% icon "mdi:refresh" %}.
@@ -32,7 +32,7 @@ Home Assistant checks for updates regularly, and shows them on the **Settings** 
 Before you update Home Assistant itself, prepare a backup and check the release notes for changes that affect your setup. The steps depend on your installation type:
 
 - {% term "Home Assistant Operating System" %}: Refer to [Updating Home Assistant Core](/common-tasks/os/#updating-home-assistant-core) and [Updating the Home Assistant Operating System](/common-tasks/os/#updating-the-home-assistant-operating-system).
-- {% term "Home Assistant Container" %}: You update the container. Home Assistant itself doesn't show on the **Updates** page. Refer to [Updating Home Assistant Container](/common-tasks/container/#update).
+- {% term "Home Assistant Container" %}: Core updates appear on the **Updates** page, but you must update the container image yourself. Refer to [Updating Home Assistant Container](/common-tasks/container/#update).
 
 ## Updating an app, integration, or device
 
