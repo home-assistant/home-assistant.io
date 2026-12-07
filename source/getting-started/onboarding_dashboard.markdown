@@ -94,7 +94,9 @@ In that case, set your home location first, and then add the [Met.no](/integrati
    - Result: The settings of the clock card open.
 2. To show a clock with hands, under **Clock style**, select **Analog**.
 3. Under **Clock size**, select **Large**.
-4. To let the clock fill the width of the section, on the **Layout** tab, turn on **Full width**.
+4. To change the size of the card, on the **Layout** tab, turn off **Use recommended size**.
+   - To try different sizes, drag the sliders. The horizontal slider sets the width, and the vertical slider sets the height.
+   - To let the clock fill the width of the section, turn on **Full width**.
 5. Select **Save**.
    - Result: The clock is added below the shopping list.
 
