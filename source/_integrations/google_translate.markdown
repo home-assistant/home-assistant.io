@@ -108,7 +108,7 @@ You can also use supported BCP 47 tags or the 2-2 digit format for your supporte
 
 ## Using Google Translate text-to-speech in automations
 
-To play a message with Google Translate text-to-speech from an automation or a script, use the [**Speak**](/actions/tts.speak/) action and select your Google Translate text-to-speech entity as the target. The entity is named for the language and top-level domain you created it with, for example `tts.google_translate_en_com`.
+To play a message with Google Translate text-to-speech from an automation or a script, use the [**Speak**](/actions/tts.speak/) action and select your Google Translate text-to-speech entity as the target. The entity is named for the language and top-level domain you created it with, for example `tts.google_translate_en_com`. If you set up Google Translate text-to-speech before Home Assistant 2024.9, the entity ID is `tts.google_en_com`.
 
 To use this action from an automation or a script:
 
