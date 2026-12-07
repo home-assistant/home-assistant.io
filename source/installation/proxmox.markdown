@@ -55,18 +55,9 @@ If nothing else on your Proxmox server needs it, you can deselect **Import** on 
 
 Prerequisites:
 
-- Proxmox VE 8.4.1 or later.
+- Your Proxmox VE server, prepared as described in [Preparing your Proxmox VE server](#preparing-your-proxmox-ve-server).
 - The [Home Assistant Installer](/installation/using-installer/#step-2-use-and-remove-the-home-assistant-installer) on your computer.
-  - Your computer must be able to open the Proxmox web interface.
   - Your computer needs an internet connection. The installer downloads the Home Assistant Operating System image to your computer, then uploads the image to your Proxmox server.
-- The address of your Proxmox server, the same one you use to open the Proxmox web interface. For example, `https://192.168.1.100:8006`.
-- The username and password of a Proxmox account that can create virtual machines and change storage settings. For example, the default administrator account `root@pam`.
-  - If the account uses two-factor authentication, you also need a code from your authenticator app. The installer only supports authenticator app (TOTP) codes. The installer doesn't support security keys, Yubico OTP, or recovery codes.
-- Storage on the Proxmox node for the virtual machine disk and for the upload of the Home Assistant image.
-  - A new Proxmox server has both: `local-lvm` or `local-zfs` for the disk, and `local` for the upload.
-  - The installer uploads the image to a directory storage with the import content type. For example, the `local` storage. On a new Proxmox server, this content type is usually not enabled yet. In that case, the installer enables it for you during the installation.
-  - To enable the import content type yourself instead, in the Proxmox web interface, go to **Datacenter** > **Storage**. Select the storage, then select **Edit**. Under **Content**, select **Import**, then select **OK**.
-- A network bridge on the Proxmox node. A new Proxmox server has one, called `vmbr0`.
 
 To set up Home Assistant on Proxmox, follow these steps:
 
