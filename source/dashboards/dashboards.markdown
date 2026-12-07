@@ -69,7 +69,7 @@ From the **Overview** dashboard, you open the dashboards for each area and for t
 At the top, you find your favorites and your areas.
 Summaries for topics like lights and climate tell you what is going on at home.
 
-![Screenshot of the Overview dashboard with a welcome message, a Favorites section, area tiles grouped by floor, and summaries for lights, climate, security, media players, maintenance, and energy](/images/dashboards/overview-dashboard.png)
+![Overview dashboard with a welcome message, a Favorites section, area tiles grouped by floor, and summaries for lights, climate, security, media players, maintenance, and energy](/images/dashboards/overview-dashboard.png)
 
 #### Personalizing the Overview dashboard
 
@@ -81,7 +81,7 @@ The rest of the dashboard follows your devices and areas.
    - On a phone or in a narrow window, select the menu {% icon "mdi:dots-vertical" %} first.
    - Result: The **Edit Overview page** dialog opens.
 
-     ![Screenshot of the Edit Overview page dialog with the Personalize and Summaries sections](/images/dashboards/overview-edit-dialog.png)
+     ![The Edit Overview page dialog with the Personalize and Summaries sections](/images/dashboards/overview-edit-dialog.png)
 3. To hide the greeting, turn off **Welcome message**.
 4. To pin an entity to the top of the dashboard, under **Favorite entities**, select **Add favorite** and choose the entity.
    - Repeat this step for each entity you want to pin.
