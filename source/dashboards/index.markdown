@@ -142,7 +142,7 @@ To create your own dashboard, follow the steps on [creating a new dashboard](/da
 
 <p class='img'>
   <img src="/images/dashboards/section_view_rearrange_cards.gif" alt="Editing a dashboard in section view and rearranging cards"/>
-  Screencast showing how to edit a dashboard in section view and how to rearrange cards
+  Editing a dashboard in section view and rearranging cards.
 </p>
 
 ## Discuss dashboard
