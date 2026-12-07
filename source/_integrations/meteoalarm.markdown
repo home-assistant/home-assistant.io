@@ -89,13 +89,13 @@ For a location, Home Assistant checks for newer area outlines at most once a mon
 
 ## MeteoAlarm automation examples
 
-The binary sensor turns on when your region gets a warning, so you can use it to be told about new weather warnings. Here is an idea to get you started.
+The binary sensor turns on when your location or region gets a warning, so you can use it to be told about new weather warnings. Here is an idea to get you started.
 
 {% include docs/paste_yaml_tip.md %}
 
 ### Automation: Get notified about a new warning
 
-Get a notification on your phone when your region gets a weather warning, with its headline, description and timing.
+Get a notification on your phone when your location or region gets a weather warning, with its headline, description and timing.
 
 - **Trigger**: State changed
   - **Entity**: Your MeteoAlarm binary sensor
@@ -105,7 +105,7 @@ Get a notification on your phone when your region gets a weather warning, with i
   - **Target**: Your phone
   - **Title** and **Message**: Templates that read the sensor's `headline`, `description`, `onset` and `expires` attributes, as in the YAML example below.
 
-Using **From**: Off means you're notified when your region goes from no warnings to at least one. You aren't notified again for more warnings while the sensor is already on, or when the sensor comes back from unavailable while a warning is still current.
+Using **From**: Off means you're notified when your location or region goes from no warnings to at least one. You aren't notified again for more warnings while the sensor is already on, or when the sensor comes back from unavailable while a warning is still current.
 
 {% details "YAML example for a new warning notification" %}
 
