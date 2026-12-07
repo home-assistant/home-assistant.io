@@ -4,7 +4,9 @@ ha_domain: energyid
 ha_release: 2025.12
 ---
 
-The **EnergyID** {% term integration %} connects your Home Assistant to [EnergyID](https://www.energyid.eu/), a cloud platform for energy monitoring and optimization. This integration uploads your Home Assistant sensor data and provides advanced analytics and performance tracking for solar, battery, energy consumption, and more. It can also receive EnergyID **directives** and exposes each one as a sensor you can use in dashboards and automations.
+The **EnergyID** {% term integration %} connects your Home Assistant to [EnergyID](https://www.energyid.eu/), a cloud platform for energy monitoring and optimization.
+This integration uploads your Home Assistant sensor data and provides advanced analytics and performance tracking for solar, battery, energy consumption, and more.
+It can also receive EnergyID directives and exposes each one as a sensor you can use in dashboards and automations.
 
 ## Prerequisites
 
@@ -29,11 +31,11 @@ Provisioning Secret:
 
 ### Initial setup steps
 
-1. After adding the integration, you will first be asked to enter your **Provisioning Key** and **Secret**.
+1. After adding the integration, enter your **Provisioning Key** and **Secret**.
     <p class='img'><img src='/images/integrations/energyid/image-2.png' alt="Screenshot of the EnergyID connection screen in Home Assistant, asking for Provisioning Key and Secret."/></p>
-2. If this is the first time you are connecting this Home Assistant instance, you will be directed to the EnergyID website to **claim** your device. This step links your Home Assistant instance to a specific record (such as your house) in your EnergyID account.
-3. Once claimed, the setup continues automatically.
-4. As the last step, you are asked whether to **receive EnergyID directives**. This is optional and can be changed later through the integration's options.
+2. If this is the first time you are connecting this Home Assistant instance, you are directed to the EnergyID website. Claim your device. This step links your Home Assistant instance to a specific record (such as your house) in your EnergyID account.
+3. After your device is claimed, the setup continues automatically.
+4. Optional: Select whether to receive EnergyID directives. This can be changed later through the integration's options. For more, see [receiving directives](#receiving-directives).
 
 ## Managing sensor mappings
 
@@ -53,15 +55,28 @@ Home Assistant sensor:
 
 When you select a sensor, its `object_id` (the part of the entity ID after the dot) will be used as the **EnergyID Metric Key**. For example, mapping `sensor.total_active_power` will send data to EnergyID with the key `total_active_power`.
 
-{% include integrations/option_flow.md %}
-
 ## Receiving directives
 
-EnergyID records can be granted access to **directives** that tell you when it is a good or bad moment to consume electricity.
+EnergyID records can be granted access to directives that tell you when it is a good or bad moment to consume electricity.
 
-When **Receive EnergyID directives** is enabled in the options, every directive authorized for your record is discovered automatically, including directives granted later, and exposed as a sensor. The sensor state is one of five moments: _Very bad moment_, _Bad moment_, _Neutral_, _Good moment_, or _Very good moment_. The `next_change` and `next_state` attributes tell you when the signal will change next and to what, which makes them convenient automation triggers. The sensor changes state at the scheduled time without waiting for the next update from EnergyID. When the last slot of the schedule is active, `next_change` is the moment that slot ends and `next_state` is empty.
+What a directive means for your installation is decided by its provider.
+Check the directive's description in EnergyID before you base an automation on it.
 
-What a directive means for your installation is decided by its provider. Check the directive's description in EnergyID before you base an automation on it.
+When **Receive EnergyID directives** is enabled in the options, every directive authorized for your record is discovered automatically, including directives granted later, and exposed as a sensor.
+
+The sensor state is one of five moments:
+
+- Very bad moment
+- Bad moment
+- Neutral
+- Good moment
+- Very good moment
+
+The `next_change` and `next_state` attributes tell you when the signal will change next and to what, which makes them convenient automation triggers.
+The sensor changes state at the scheduled time without waiting for the next update from EnergyID.
+When the last slot of the schedule is active, `next_change` is the moment that slot ends and `next_state` is empty.
+
+{% include integrations/option_flow.md %}
 
 {% configuration_basic %}
 Receive EnergyID directives:
@@ -79,7 +94,7 @@ A directive sensor changes state a few times a day. You can use those changes to
 Start the dishwasher when the planner turns to a very good moment.
 
 - **Trigger**: State
-  - **Entity**: Home energy planner
+  - **Entity**: My home Energy planner
   - **To**: Very good moment
 - **Action**: Turn on switch
   - **Target**: Dishwasher
