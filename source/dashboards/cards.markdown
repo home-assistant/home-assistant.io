@@ -81,6 +81,27 @@ This method is useful, for example, if you are on the page of a device and want 
    - In a [sections view](/dashboards/sections/), a **Device** section for this device is added. It stays up to date when the device gets new entities.
    - In other views, an **Entities** card is added.
 
+## Editing a card
+
+You can change the settings of the cards on a dashboard that you created yourself.
+For example, you can change the name of a card, the entity it shows, or what happens when you select it.
+If you created the dashboard from a template, such as **Overview (Legacy)** or **Map**, take control of it first. For the steps, refer to [Editing a new dashboard](/dashboards/dashboards/#editing-a-new-dashboard).
+To change what the **Overview** dashboard shows, follow the steps in [Personalizing the Overview dashboard](/dashboards/dashboards/#personalizing-the-overview-dashboard).
+
+1. Open the dashboard. If it has multiple [views](/dashboards/views/), open the view with the card.
+2. In the top right of the screen, select the edit {% icon "mdi:edit" %} button.
+3. Open the card editor.
+   - In a [sections view](/dashboards/sections/), select the card.
+   - In other views, below the card, select **Edit**.
+   - Result: The card configuration dialog opens.
+4. On the **Config** tab, change the settings of the card.
+   - The preview shows what the card will look like.
+   - The settings depend on the type of card. For details, refer to the page of the card type. For example, refer to the [tile card](/dashboards/tile/) page.
+   - To show the card only in some situations, use the **Visibility** tab. For the steps, refer to [Showing or hiding a card or badge conditionally](#showing-or-hiding-a-card-or-badge-conditionally).
+   - To change the size of the card in a sections view, use the **Layout** tab. For the steps, refer to [Resizing a card](#resizing-a-card).
+5. Select **Save**.
+6. In the top right of the screen, select **Done**.
+
 ## Showing or hiding a card or badge conditionally
 
 You can choose to show or hide certain cards or [badges](/dashboards/badges/) based on different conditions. You can use conditions about the person viewing the dashboard and their device, such as **User**, **Screen**, **Location**, and **Time**. You can also use the same conditions as in automations, such as **Entity state**, **Template**, **Sun**, **Zone**, and **Device**. The [available conditions](/dashboards/conditional/#conditions-options) are the same as the ones for the conditional card.
