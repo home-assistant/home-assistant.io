@@ -376,6 +376,14 @@ If the camera supports recording to an SD card or NVR/Hub ([see specifications o
 In the sidebar, select "Media" > "Reolink" and select the **camera** of which you want to see recordings. Optionally, select if you want a high or low **resolution** stream and select the recording **date**. Here, all available video files of that day will be shown.
 Recordings up to 1 month old can be viewed in Home Assistant.
 
+### Child devices
+
+Some dual-lens cameras with separate detection for each lens are added with a [child device](/docs/configuration/customizing-entities/#parent-and-child-devices) for each lens.
+The entities of a lens, such as its motion and AI detection sensors, belong to that child device.
+Home Assistant shows the entities of a child device with the name of the parent device in front.
+To tell the lenses apart, you can [rename a child device](/docs/configuration/customizing-entities/#renaming-a-device) or [assign it its own area](/docs/organizing/areas/#to-assign-a-device-to-an-area).
+When a child device has its own area, Home Assistant leaves out the name of the parent device.
+
 {% include integrations/actions.md %}
 
 ## Works with Home Assistant certified devices
