@@ -195,6 +195,67 @@
       z-index: 1;
     }
   }
+  // Badge on the bottom of the phone screen that tells visitors the demo is live and
+  // they can use it. Shown once the demo has loaded, hidden once they
+  // start using it.
+  .demo-live-badge {
+    align-items: center;
+    background: $white;
+    border-radius: 999px;
+    box-shadow: 0 8px 24px hsla(220, 100%, 25%, .25);
+    color: #222;
+    display: flex;
+    font-size: .875rem;
+    font-weight: 600;
+    gap: 8px;
+    line-height: 1.25rem;
+    margin: -64px auto 0;
+    width: fit-content;
+    opacity: 0;
+    padding: 8px 16px;
+    pointer-events: none;
+    position: relative;
+    transform: translateY(8px);
+    transition: opacity .4s ease, transform .4s ease;
+    z-index: 2;
+  }
+
+  .demo-live-badge__dot {
+    background: #2fb344;
+    border-radius: 50%;
+    flex: none;
+    height: 8px;
+    width: 8px;
+    animation: demo-live-pulse 2s ease-out infinite;
+  }
+
+  .hero-demo.is-live .demo-live-badge {
+    opacity: 1;
+    transform: none;
+  }
+
+  .hero-demo.is-used .demo-live-badge {
+    opacity: 0;
+  }
+}
+
+@keyframes demo-live-pulse {
+  from {
+    box-shadow: 0 0 0 0 hsla(130, 58%, 44%, .6);
+  }
+  to {
+    box-shadow: 0 0 0 8px hsla(130, 58%, 44%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero .demo-live-badge {
+    transition: none;
+  }
+
+  .hero .demo-live-badge__dot {
+    animation: none;
+  }
 }
 
 @keyframes floaty-demo {
@@ -270,7 +331,8 @@
       flex-direction: column;
     }
 
-    .demo-frame-wrapper {
+    .demo-frame-wrapper,
+    .demo-live-badge {
       display: none;
     }
 

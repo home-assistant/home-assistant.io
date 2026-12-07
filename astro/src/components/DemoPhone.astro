@@ -19,6 +19,9 @@
 //   - The bezel is two white rings around a brand-blue gap instead of
 //     a `double` border, whose transparent gap only reads as two rings
 //     over the hero's gradient and merges into one on other backgrounds.
+//   - A "live demo" badge sits on the bottom of the phone once the demo
+//     has loaded, telling visitors they can use it, and fades out once
+//     they start using it. Same as the badge in the Jekyll hero.
 //   - The commented-out mouse-tilt script and the unused `floaty-demo`
 //     and `box-shadow-color` keyframes are not carried over.
 import "../styles/tokens.scss";
@@ -35,6 +38,10 @@ import screenshotUrl from "../assets/demo-phone-screenshot.png?url";
         data-demo-src="https://demo.home-assistant.io/?frontpage"></iframe>
     </div>
   </div>
+  <p class="live-badge" aria-hidden="true">
+    <span class="dot"></span>
+    Live demo, not a screenshot. Try it!
+  </p>
   <a
     class="screenshot"
     href="https://demo.home-assistant.io/"
@@ -72,6 +79,15 @@ import screenshotUrl from "../assets/demo-phone-screenshot.png?url";
     );
     for (const frame of pending) {
       if (!frame.checkVisibility()) continue;
+      const phone = frame.closest(".demo-phone");
+      frame.addEventListener(
+        "load",
+        () => phone?.classList.add("is-live"),
+        { once: true },
+      );
+      addEventListener("blur", () => {
+        if (document.activeElement === frame) phone?.classList.add("is-used");
+      });
       frame.src = frame.dataset.demoSrc ?? "";
       delete frame.dataset.demoSrc;
     }
@@ -86,7 +102,8 @@ import screenshotUrl from "../assets/demo-phone-screenshot.png?url";
 <style lang="scss">
   @use "../styles/breakpoints";
 
-  .frame {
+  .frame,
+  .live-badge {
     display: none;
   }
 
@@ -105,6 +122,60 @@ import screenshotUrl from "../assets/demo-phone-screenshot.png?url";
   @media only screen and (min-width: breakpoints.$desk) {
     .screenshot {
       display: none;
+    }
+
+    /* Tells visitors the phone is the real, working demo. Floats on the
+       bottom of the screen like a toast; shown once the demo has
+       loaded and hidden once they start using it. */
+    .live-badge {
+      align-items: center;
+      background: var(--color-text-inverse);
+      border-radius: 999px;
+      box-shadow: 0 0.5rem 1.5rem hsl(220 100% 25% / 25%);
+      color: var(--color-text);
+      display: flex;
+      font-size: 0.875rem;
+      font-weight: 600;
+      gap: 0.5rem;
+      line-height: 1.25rem;
+      margin: -4rem auto 0;
+      width: fit-content;
+      opacity: 0;
+      padding: 0.5rem 1rem;
+      pointer-events: none;
+      position: relative;
+      transform: translateY(0.5rem);
+      transition:
+        opacity 0.4s ease,
+        transform 0.4s ease;
+    }
+
+    .dot {
+      animation: live-pulse 2s ease-out infinite;
+      background: #2fb344;
+      border-radius: 50%;
+      flex: none;
+      height: 0.5rem;
+      width: 0.5rem;
+    }
+
+    .demo-phone:global(.is-live) .live-badge {
+      opacity: 1;
+      transform: none;
+    }
+
+    .demo-phone:global(.is-used) .live-badge {
+      opacity: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .live-badge {
+        transition: none;
+      }
+
+      .dot {
+        animation: none;
+      }
     }
 
     /* The phone is artwork: its bezel, corner radii and drop shadow
@@ -150,6 +221,16 @@ import screenshotUrl from "../assets/demo-phone-screenshot.png?url";
         border: 0;
         position: relative;
       }
+    }
+  }
+
+  @keyframes live-pulse {
+    from {
+      box-shadow: 0 0 0 0 hsl(130 58% 44% / 60%);
+    }
+
+    to {
+      box-shadow: 0 0 0 0.5rem hsl(130 58% 44% / 0%);
     }
   }
 </style>

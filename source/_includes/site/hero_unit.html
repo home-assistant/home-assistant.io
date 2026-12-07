@@ -10,6 +10,10 @@
           <iframe id="HAdemo" title="Home Assistant Demo" data-src="https://demo.home-assistant.io/?frontpage">
           </iframe>
         </div>
+        <p class="demo-live-badge" aria-hidden="true">
+          <span class="demo-live-badge__dot"></span>
+          Live demo, not a screenshot. Try it!
+        </p>
 
         <a id="HAdemoScreenshot" href='https://demo.home-assistant.io/' target='_blank'>
           <img src="/images/frontpage/hero_screenshot.png" alt="Home Assistant screenshot" fetchpriority="high">
@@ -38,6 +42,16 @@
               loaded = true;
               const iframe = document.querySelector('#HAdemo[data-src]');
               if (iframe) {
+                // Show the "live demo" badge once the demo has loaded,
+                // and fade it out once the visitor starts using the demo.
+                iframe.addEventListener('load', () => {
+                  iframe.closest('.hero-demo').classList.add('is-live');
+                }, { once: true });
+                window.addEventListener('blur', () => {
+                  if (document.activeElement === iframe) {
+                    iframe.closest('.hero-demo').classList.add('is-used');
+                  }
+                });
                 iframe.src = iframe.getAttribute('data-src');
                 iframe.removeAttribute('data-src');
               }
