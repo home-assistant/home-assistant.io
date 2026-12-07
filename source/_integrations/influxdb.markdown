@@ -557,8 +557,8 @@ This is more tables compared to 1.x queries, where you have one table per `unit_
 
 Each data point is tagged with the `domain` and the `entity_id` of its entity.
 The `entity_id` tag holds the part of the entity ID after the dot, such as `multi_sensor_battery_level`.
-To find the data of an entity in InfluxDB or in tools like Grafana, filter on the `entity_id` tag instead of the `friendly_name` attribute.
-The `friendly_name` changes when you rename the entity or its device, while the entity ID only changes if you change it yourself.
+To find the data of an entity in InfluxDB or in tools like Grafana, filter on both the `domain` and `entity_id` tags instead of the `friendly_name` attribute.
+The `friendly_name` changes when you rename the entity or its device, while the entity ID stays the same.
 
 If you want a readable name of your own that stays the same, add a custom attribute to the entity with [`customize`](/integrations/homeassistant/#editing-entity-settings-in-yaml), and add that attribute to `tags_attributes`.
 For example:

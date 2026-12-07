@@ -219,7 +219,7 @@ The metrics of an entity include these labels:
 
 The `friendly_name` label changes when you rename the entity or its device, and Prometheus then stores the data as a new series.
 To identify an entity in queries and in tools like Grafana, use the `entity` label instead.
-The entity ID only changes if you change it yourself.
+Renaming the entity or its device doesn't change the entity ID.
 
 ## Info metrics
 
