@@ -118,7 +118,7 @@ The integration uses a cloud connection; therefore, full local control is not po
 
 ### Symptom: "Invalid authentication"
 
-When you add the integration, the setup form shows the message **Invalid authentication**.
+When you add the integration, the setup form shows the message "Invalid authentication".
 
 #### Description
 
@@ -134,7 +134,7 @@ The **Client ID** or **Client Secret** does not match the credentials shown in t
 
 ### Symptom: "Failed to connect"
 
-When you add the integration, the setup form shows the message **Failed to connect**.
+When you add the integration, the setup form shows the message "Failed to connect".
 
 #### Description
 
