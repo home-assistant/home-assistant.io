@@ -71,7 +71,7 @@ Summaries for topics like lights and climate tell you what is going on at home.
 
 ![Screenshot of the Overview dashboard with a welcome message, a Favorites section, a Devices tile, and summaries for lights, climate, security, media players, maintenance, and energy](/images/dashboards/overview-dashboard.png)
 
-#### Editing the Overview dashboard
+#### Personalizing the Overview dashboard
 
 You decide what is shown at the top of the **Overview** dashboard and which summaries appear.
 The rest of the dashboard follows your devices and areas.
