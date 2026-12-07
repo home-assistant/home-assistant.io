@@ -47,6 +47,8 @@ figure.image-callouts {
 
   a.callout {
     cursor: pointer;
+    // Article links are underlined, and SVG text inherits it.
+    text-decoration: none;
 
     &:hover .callout-area,
     &:focus .callout-area {
