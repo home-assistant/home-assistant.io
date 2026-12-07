@@ -272,25 +272,26 @@ There is no available default integration for HMIP Doorlock (HMIP-DLD) in the cu
 A workaround is to define a template lock in your configuration:
 
 ```yaml
-lock:
-  - platform: template
-    name: Basedoor
-    unique_id: basedoor
-    value_template: "{{ is_state('sensor.lock_status', 'locked') }}"
-    lock:
-      action: homematic.set_device_value
-      data:
-        address: "002A1BE9A792D2"
-        channel: 1
-        param: LOCK_TARGET_LEVEL
-        value: 0
-    unlock:
-      action: homematic.set_device_value
-      data:
-        address: "002A1BE9A792D2"
-        channel: 1
-        param: LOCK_TARGET_LEVEL
-        value: 1
+# Example configuration.yaml entry
+template:
+  - lock:
+      - name: "Basedoor"
+        unique_id: basedoor
+        state: "{{ is_state('sensor.lock_status', 'locked') }}"
+        lock:
+          - action: homematic.set_device_value
+            data:
+              address: "002A1BE9A792D2"
+              channel: 1
+              param: LOCK_TARGET_LEVEL
+              value: 0
+        unlock:
+          - action: homematic.set_device_value
+            data:
+              address: "002A1BE9A792D2"
+              channel: 1
+              param: LOCK_TARGET_LEVEL
+              value: 1
 ```
 
 ## Detecting lost connections

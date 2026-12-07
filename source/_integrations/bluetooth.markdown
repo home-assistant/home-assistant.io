@@ -71,6 +71,8 @@ volumes:
 docker run --cap-add=NET_ADMIN --cap-add=NET_RAW -v /run/dbus:/run/dbus:ro ...
 ```
 
+The container must run as root on the host. In a rootless container, these capabilities don't take effect, and Bluetooth runs in degraded mode. The documentation does not support rootless containers.
+
 **D-Bus socket:**
 
 For most systems, the D-Bus socket is in `/run/dbus`. You need to make the socket available in the container for Home Assistant to connect to D-Bus and access the Bluetooth adapter. If the D-Bus socket is in `/var/run/dbus` on your host system, use `-v /var/run/dbus:/run/dbus:ro` instead.
@@ -101,11 +103,15 @@ On Debian based host systems, the `sudo apt-get -y install bluez` command will i
 
 ## Configuration options
 
+The **Adapters** page lists your local Bluetooth adapters and your [Bluetooth proxies](/connectivity/bluetooth/#bluetooth-proxies). If an adapter or proxy has options, a {% icon "mdi:cog-outline" %} cogwheel icon is shown next to it.
+
 1. In Home Assistant, go to {% my config_bluetooth title="**Settings** > **Connectivity** > **Bluetooth**" %}.
 2. Select **Adapters**.
-3. On the adapter of interest, select the {% icon "mdi:cog-outline" %} cogwheel icon, then select your options.
-   - Not all adapters have configuration options. If you don't see a cogwheel icon, your adapter does not support configuration options.
-   - Under **Scanning mode**, pick **Auto**, **Active**, or **Passive**. For what each mode does, refer to [Scanning modes](/connectivity/bluetooth/#scanning-modes).
+3. Next to the adapter or proxy, select the {% icon "mdi:cog-outline" %} cogwheel icon, then select your options.
+   - For a local adapter, this opens the Bluetooth options. Under **Scanning mode**, pick **Auto**, **Active**, or **Passive**. For what each mode does, refer to [Scanning modes](/connectivity/bluetooth/#scanning-modes).
+   - For a Bluetooth proxy, this opens the options of the integration that provides the proxy, such as [ESPHome](/integrations/esphome/#bluetooth-proxy-scanning-mode) or [Shelly](/integrations/shelly/#bluetooth-support). The tooltip of the icon names that integration, for example, **Configure ESPHome options**. These are the same options you get when you select **Configure** on the device's integration entry.
+     - For an ESPHome proxy, you can change the **Bluetooth scanning mode** here. For a Shelly proxy, you can change the **Bluetooth scanner mode**.
+   - If there is no cogwheel icon next to a proxy, the integration that provides it has no options, or its integration entry is disabled.
 
 ## Troubleshooting
 
@@ -122,7 +128,7 @@ Home Assistant can use your Bluetooth adapter, but only with limited functions. 
 #### Resolution
 
 1. Go to {% my info title="**Settings** > **About**" %} and check the **Installation method**.
-2. If it says **Home Assistant Container** or **Unsupported Third Party Container**, add the required permissions to your container. Follow the steps in [Additional details for Container](#additional-details-for-container), then recreate the container with the new settings. For example, with Docker Compose, run `docker compose up -d`. Restarting the container isn't enough, because Docker only applies the new permissions when it creates the container.
+2. If it says **Home Assistant Container** or **Unsupported Third Party Container**, add the required permissions to your container. Follow the steps in [Additional details for Container](#additional-details-for-container), then recreate the container with the new settings. For example, with Docker Compose, run `docker compose up -d`. Restarting the container isn't enough because Docker applies the new permissions only when it creates the container. The permissions only take effect if the container runs as root.
 3. If it says **Home Assistant OS** or **Home Assistant Supervised**, you don't need to change any permissions yourself, because they're set up automatically. If you still see the repair, [report the issue](/help/reporting_issues/) and include your [system information](/more-info/system-information/).
 
 {% enddetails %}

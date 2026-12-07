@@ -4,6 +4,8 @@ title: "Disclosure: security vulnerabilities in custom integrations HACS, Dwains
 description: "Update your Home Assistant instance as soon as possible."
 date: 2021-01-22 00:00:00
 date_formatted: "January 22, 2021"
+updated: 2026-11-24 00:00:00
+updated_formatted: "November 24, 2026"
 author: Paulus Schoutsen
 author_twitter: balloob
 comments: true
@@ -12,6 +14,10 @@ og_image: /images/blog/2021-01-security-disclosure/social.png
 ---
 
 ![Attention please read](/images/blog/2021-01-security-disclosure/social.png)
+
+{% note title="Update" %}
+From Home Assistant 2026.11, HACS is built into Home Assistant as the [Marketplace](/integrations/marketplace/). This post describes HACS as it was at time of writing.
+{% endnote %}
 
 <em>This is a disclosure about security vulnerabilities found in <b>3rd party custom integrations</b>. Custom integrations are not created and/or maintained by Home Assistant. Users install them at their own risk. We want to inform you about these because the found vulnerabilities impact the security of your Home Assistant instance.</em>
 
@@ -53,8 +59,8 @@ Besides working with the custom integration authors, the following actions have 
 - Home Assistant published a [security bulletin](https://www.home-assistant.io/blog/2021/01/14/security-bulletin/) strongly urging people to upgrade their Home Assistant instance. This bulletin has been shared widely and linked from banners on the Home Assistant website and forums.
 - The Home Assistant Supervisor will notify the user when a possible insecure installation is found that uses custom integrations.
 - The Home Assistant Companion apps for Android and iOS have been updated to notify the user if their Home Assistant instance is potentially insecure.
-- Nabu Casa emailed the security bulletin to all Home Assistant Cloud subscribers and users on trial.
-- Nabu Casa activated their feature to [limit remote access](https://www.nabucasa.com/config/remote/#insecure-versions) via Home Assistant Cloud and block instances that run an insecure version of Home Assistant.
+- Nabu Casa emailed the security bulletin to all Home Assistant Link (formerly known as Home Assistant Cloud) subscribers and users on trial.
+- Nabu Casa activated their feature to [limit remote access](https://www.nabucasa.com/config/remote/#insecure-versions) via Home Assistant Link and block instances that run an insecure version of Home Assistant.
 
 Look. It sucks that this happened. The custom integrations we have listed are all open source, maintained by volunteers in their spare time. They often work alone on this and that's why it's more likely for a bug to go undetected. But more eyes doesn't guarantee bug-free software either. From time to time, such things will happen to every piece of software.
 

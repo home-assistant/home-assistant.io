@@ -4,6 +4,8 @@ title: "Security Disclosure 2: vulnerabilities in custom integrations HACS, Font
 description: "Update your Home Assistant instance as soon as possible."
 date: 2021-01-23 00:00:00
 date_formatted: "January 23, 2021"
+updated: 2026-11-24 00:00:00
+updated_formatted: "November 24, 2026"
 author: Paulus Schoutsen
 author_twitter: balloob
 comments: true
@@ -12,6 +14,10 @@ og_image: /images/blog/2021-01-security-disclosure2/social.png
 ---
 
 ![Attention please read](/images/blog/2021-01-security-disclosure2/social.png)
+
+{% note title="Update" %}
+From Home Assistant 2026.11, HACS is built into Home Assistant as the [Marketplace](/integrations/marketplace/). This post describes HACS as it was at time of writing.
+{% endnote %}
 
 This blog looks pretty much the same [as the security disclosure of yesterday](/blog/2021/01/22/security-disclosure/). However, **it is a new disclosure**, affecting a similar issue. We want to make sure the information is complete.
 
@@ -47,7 +53,7 @@ Besides working with the custom integration authors, the following actions have 
 - This security disclosure is shared widely and linked from banners on the Home Assistant website and forums.
 - The Home Assistant Supervisor will notify the user when a possible insecure installation is found that uses custom integrations.
 - The Android & iOS Apps are updated to notify the user if their Home Assistant instance is potentially insecure.
-- Nabu Casa updated their feature to limit remote access via Home Assistant Cloud and block instances that run an insecure Home Assistant Core version.
+- Nabu Casa updated their feature to limit remote access via Home Assistant Link (formerly known as Home Assistant Cloud) and block instances that run an insecure Home Assistant Core version.
 - An alert has been placed at [alerts.home-assistant.io](https://alerts.home-assistant.io).
 
 Alright, so here we are, a day after our first major security disclosure, disclosing a second one. Surely it is not fun, but we are thankful it got reported responsibly to us. This time we were able to move quickly and got everything updated pretty fast. Therefore, we decided to disclose all information immediately.

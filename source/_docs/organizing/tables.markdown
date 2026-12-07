@@ -44,9 +44,36 @@ Filters narrow the table down, so you only see the items that match.
 
 2. In the filters panel, choose what you want to see.
    - Which filters are available depends on the table. For example, you can filter by [floors](/docs/organizing/floors/), [areas](/docs/organizing/areas/), [labels](/docs/organizing/labels/), and [categories](/docs/organizing/categories/) once you have created them.
+   - To find items that don't have an area yet, select **No area** in the area filter.
    - To remove a filter, select **Clear filter**.
 
    ![Screenshots showing the filter panel that tables can have, allowing you to easily find what you are looking for](/images/organizing/filter-panel.png)
+
+### Filtering by floor and area
+
+In the **Areas** filter, areas are listed under their [floor](/docs/organizing/floors/):
+
+- Selecting a floor selects all of its areas. On the automations and scripts pages, this also shows the items that target the floor itself.
+- If you clear one area of a selected floor, its other areas stay selected, and the floor shows as partly selected.
+- If you select all areas of a floor, the floor is selected again.
+
+### Filtering entities by status
+
+On the entities page, the **Status** filter groups opposite statuses in pairs:
+
+- **Availability**: **Available** and **Unavailable**
+- **Activation**: **Enabled** and **Disabled**
+- **Visibility**: **Visible** and **Hidden**
+
+Selecting the name of a pair selects both of its statuses. A disabled entity counts as **Unavailable**, as it has no state while it is disabled.
+
+### Filtering entities by device class
+
+On the entities page, the **Device class** filter shows only entities of the [device classes](/integrations/homeassistant/#device-class) you select, such as **Temperature** or **Motion**. You can select more than one device class.
+
+The device class comes from the state of the entity. A disabled entity has no state, so it doesn't match any device class.
+
+You can also type the name of a device class in the search field above the table to find entities of that device class.
 
 ## Grouping and sorting items in a table
 
@@ -74,5 +101,12 @@ You can choose which columns a table shows, and in which order.
 4. To go back to the original layout, select **Restore defaults**.
 
    ![Screencast showing how to show, hide, and rearrange columns](/images/organizing/customize_columns.webp)
+
+Some columns are hidden by default. For example:
+
+- In the entities table, the **Device class** column shows the device class of each entity.
+- In the devices table, the **Serial number** column shows the serial number of each device, if the integration provides one.
+
+Like other columns, you can sort the table by these columns, and the search field also finds text in them.
 
 Home Assistant remembers how you set up each table, including sorting, grouping, and columns. These settings are stored in your browser, so on another device or browser you start with the default layout.

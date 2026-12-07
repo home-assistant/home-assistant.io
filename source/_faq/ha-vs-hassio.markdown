@@ -8,7 +8,7 @@ Home Assistant offers two installation methods: {% term "Home Assistant Operatin
 
 [Home Assistant Operating System](/installation/#about-installation-types) is the recommended installation method for almost everyone. It is an all-in-one solution that includes the operating system, Home Assistant itself, and a management user interface. It supports {% term apps %}, takes care of upgrading everything for you, and powers official hardware like [Home Assistant Green](/green/).
 
-[Home Assistant Container](/installation/alternative/) runs Home Assistant as a Docker container on a Linux system you provide and maintain yourself. It is intended for people who already run Docker and want to integrate Home Assistant with their existing setup. Home Assistant Container does not support apps, and you are responsible for updates and the host operating system.
+[Home Assistant Container](/installation/linux/#install-home-assistant-container) runs Home Assistant as a Docker container on a Linux system you provide and maintain yourself. It is intended for people who already run Docker and want to integrate Home Assistant with their existing setup. Home Assistant Container does not support apps, and you are responsible for updates and the host operating system.
 
 You may still see references to "Home Assistant Core" or "Home Assistant Supervised" in older articles. These were earlier installation methods that are no longer offered or supported. Today's recommended path is Home Assistant Operating System.
 
