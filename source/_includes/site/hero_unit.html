@@ -47,15 +47,21 @@
                 // Show the "Not a screenshot" sticker as the demo starts
                 // loading, and hide it once the visitor starts using the demo.
                 iframe.closest('.hero-demo').classList.add('is-live');
-                // Check focus on the next task: during `blur`, some browsers
-                // (such as Firefox) have not moved focus into the demo yet.
-                window.addEventListener('blur', () => {
+                // On the first interaction with the demo, hide the sticker
+                // and count it once in Plausible. Check focus on the next
+                // task: during `blur`, some browsers (such as Firefox) have
+                // not moved focus into the demo yet.
+                const onBlur = () => {
                   setTimeout(() => {
-                    if (document.activeElement === iframe) {
-                      iframe.closest('.hero-demo').classList.add('is-used');
+                    if (document.activeElement !== iframe) return;
+                    window.removeEventListener('blur', onBlur);
+                    iframe.closest('.hero-demo').classList.add('is-used');
+                    if (typeof window.plausible === 'function') {
+                      window.plausible('Demo interaction');
                     }
                   });
-                });
+                };
+                window.addEventListener('blur', onBlur);
                 iframe.src = iframe.getAttribute('data-src');
                 iframe.removeAttribute('data-src');
               }
