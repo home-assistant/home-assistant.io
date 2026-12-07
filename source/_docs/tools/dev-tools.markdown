@@ -56,8 +56,8 @@ You can also set the state of an entity here. This only changes what Home Assist
 The list can contain hundreds of {% term entities %}. To find the entity you are looking for, or to check which entities have a certain {% term state %} or attribute, filter the list. For example, you can show all {% term lights %} that are on, or all entities in one {% term area %}.
 
 1. Go to {% my tools_states title="**Settings** > **Tools** > **States**" %}.
-2. To find an entity, enter part of its name, entity ID, state, or one of its attributes in the search field above the list.
-3. To narrow the list down, open **Filters** {% icon "mdi:filter-variant" %} and select what to show, such as areas, devices, domains, integrations, labels, or states.
+2. To find an entity, enter part of its name, entity ID, state, device, area, or one of its attributes in the search field above the list.
+3. To narrow the list down, open **Filters** {% icon "mdi:filter-variant" %} and select what to show, such as areas, devices, entities, device classes, domains, integrations, labels, or states.
    - Under **Attribute**, enter the name of an attribute. To filter for a specific value, enter the name and value separated by a colon. For example, `location:3` shows the entities with an attribute whose name contains `location` and whose value contains `3`.
    - The **Attribute** filter is not case-sensitive and matches any part of the text. To use a wildcard, enter `*`, for example, `color*:hs`.
    - Result: The list only shows the entities that match the search and all filters.
