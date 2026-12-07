@@ -45,6 +45,10 @@ If your battery has sensors for each direction, select **Separately for grid, so
 
 Select the sensor for **Energy charged into the battery** and the sensor for **Energy discharged from the battery**.
 
+If you add a power sensor, use the **Type of power measurement** setting to tell Home Assistant which sign your sensor uses for charging and discharging. For details, see [power measurement sign conventions](/docs/energy/faq/#power-measurement-sign-conventions).
+
+If your battery only has one energy sensor that goes up when charging and down when discharging, split it into two sensors first. You can do this with [template sensors](/integrations/template/) that separate the increases and decreases into two cumulative sensors.
+
 ### Sensors for each direction
 
 With **Separately for grid, solar and home**, your battery has four directions:

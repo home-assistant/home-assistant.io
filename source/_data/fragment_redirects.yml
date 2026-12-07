@@ -18,6 +18,8 @@
   changing-app-update-backup-settings: /common-tasks/general/backups/#changing-app-update-backup-settings
   deleting-obsolete-backups: /common-tasks/general/backups/#deleting-obsolete-backups
   restoring-a-backup: /common-tasks/general/backups/#restoring-a-backup
+  removing-an-integration-instance: /common-tasks/general/integrations/#removing-an-integration-instance
+  to-remove-an-integration-instance-from-home-assistant: /common-tasks/general/integrations/#removing-an-integration-instance
   estimated-duration: /common-tasks/general/backups/#estimated-duration
   restoring-a-backup-during-onboarding: /common-tasks/general/backups/#restoring-a-backup-during-onboarding
   to-restore-a-backup-during-onboarding: /common-tasks/general/backups/#to-restore-a-backup-during-onboarding
