@@ -285,6 +285,8 @@ This section provides a bit more information on some of the categories:
 ### Child devices for outlets and relays
 
 Matter devices that expose multiple outlets or relays of the same kind (such as multi-socket power strips or dual plugs) create a separate [child device](/docs/configuration/customizing-entities/#parent-and-child-devices) for each outlet when the device provides semantic tags or labels (for example, `Top`, `Bottom`, or `Channel 1`). When the device also reports per-outlet power and energy through a measurement endpoint linked by Power Topology, those sensors are placed on that outlet's child device too, allowing you to name each outlet and assign it to an {% term area %} individually.
+Home Assistant shows the entities of a child device with the name of the parent device in front.
+When a child device has its own area, Home Assistant leaves out the name of the parent device.
 
 Multi-button remotes, bridged devices, and composed appliances remain on their parent or bridged device, apart from the parts of a split outlet that belong to its child device.
 

@@ -176,6 +176,8 @@ The integration will enable push updates. Devices that connect through Wi-Fi or 
 ### Child devices for multi-output accessories
 
 HomeKit accessories with more than one outlet or light of the same kind (such as power strips or multi-gang switches) expose a separate [child device](/docs/configuration/customizing-entities/#parent-and-child-devices) for each outlet or light. Each outlet or light's entities are grouped under its own child device so you can name it and assign it to an {% term area %} independently.
+Home Assistant shows the entities of a child device with the name of the parent device in front.
+When a child device has its own area, Home Assistant leaves out the name of the parent device.
 
 ## 'Stateless' switches and sensors
 
