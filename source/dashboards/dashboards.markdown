@@ -225,7 +225,7 @@ How you edit a dashboard depends on how you created it:
 5. To rearrange your cards, drag them to a new position.
 6. To undo or redo a change, select **Undo** or **Redo** on top of the dashboard.
 
-   ![Screenshot of the undo and redo buttons on top of the dashboard](/images/dashboards/dashboard-undo-redo.png)
+   ![Undo and redo buttons on top of the dashboard](/images/dashboards/dashboard-undo-redo.png)
 
 7. When you are done, in the top right, select **Done**.
 
