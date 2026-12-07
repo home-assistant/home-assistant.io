@@ -9,6 +9,7 @@ related_actions:
   - adguard.remove_url
   - adguard.refresh
   - adguard.pause_protection
+  - adguard.clear_cache
 ---
 
 The **AdGuard Home: Enable URL** action switches on a filter subscription that was previously turned off. AdGuard Home starts blocking the domains on that list again, without you having to add the list from scratch.
