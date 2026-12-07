@@ -121,7 +121,7 @@ The state object has the following properties:
 - `state`: The state, as text.
 - `state_with_unit`: The state followed by its unit, such as `22.5 °C`. For sensors, the value is rounded the way Home Assistant shows it. Only available in templates.
 - `attributes`: The attributes, such as `attributes.brightness`.
-- `name`: The full name of the entity, including the device name if the entity belongs to a device. To get only the entity name, use [`entity_name`](/template-functions/entity_name/).
+- `name`: The full name of the entity. By default, it includes the device name if the entity belongs to a device. To get only the entity name, use [`entity_name`](/template-functions/entity_name/). For an entity without a [unique ID](/faq/unique_id/), `entity_name` returns the same value as `name`.
 - `entity_id`, `domain`, and `object_id`: The entity ID, and its two parts. For `sensor.outdoor_temperature`, the domain is `sensor` and the object ID is `outdoor_temperature`.
 - `last_changed`, `last_updated`, and `last_reported`: When the state last changed, when the state or attributes last changed, and when the entity last reported its state. All three are in UTC.
 - `context`: The [context](/docs/configuration/state_object/#context) of the state, which tells you what caused the change.

@@ -36,7 +36,7 @@ Some attributes describe the entity itself rather than its current state, such a
 
 These common attributes may be present, depending on the entity domain:
 
-- `friendly_name`: Full name of the entity. If the entity belongs to a device, the name starts with the device name. Example: `Thermostat Temperature`. To get the entity name, device name, or area name separately in a template, use [`entity_name`](/template-functions/entity_name/), [`device_name`](/template-functions/device_name/), or [`area_name`](/template-functions/area_name/).
+- `friendly_name`: Full name of the entity. By default, if the entity belongs to a device, the name starts with the device name. Example: `Thermostat Temperature`. To get the entity name, device name, or area name separately in a template, use [`entity_name`](/template-functions/entity_name/), [`device_name`](/template-functions/device_name/), or [`area_name`](/template-functions/area_name/). For an entity without a [unique ID](/faq/unique_id/), `entity_name` returns the `friendly_name`.
 - `icon`: Icon to use for the entity in the frontend. Example: `mdi:home`.
 - `entity_picture`: URL to a picture that is shown instead of the domain icon. Example: `http://example.com/picture.jpg`.
 - `assumed_state`: `true` if the current state is an assumption. Only present when this is the case. For more information, refer to [classifying the Internet of Things](/blog/2016/02/12/classifying-the-internet-of-things/#classifiers).
@@ -65,7 +65,7 @@ In this list, `state` stands for the state object of an entity. In templates, yo
 - `state.entity_id`: Entity ID. Format: `<domain>.<object_id>`. Example: `light.kitchen`.
 - `state.domain`: Domain of the entity. Example: `light`.
 - `state.object_id`: Object ID of the entity. Example: `kitchen`.
-- `state.name`: Full name of the entity, including the device name if the entity belongs to a device. This is the `friendly_name` attribute. Example: `Thermostat Temperature`. If the entity has no `friendly_name`, it is the object ID with underscores replaced by spaces. For example, `light.kitchen_ceiling` becomes `kitchen ceiling`.
+- `state.name`: Full name of the entity. By default, it includes the device name if the entity belongs to a device. This is the `friendly_name` attribute. Example: `Thermostat Temperature`. If the entity has no `friendly_name`, it is the object ID with underscores replaced by spaces. For example, `light.kitchen_ceiling` becomes `kitchen ceiling`.
 - `state.last_changed`: When the state last changed, in UTC. Not updated when only the attributes change. Example: `2013-09-17 07:32:51.715874+00:00`.
 - `state.last_updated`: When the state or the attributes last changed, in UTC. Not updated when neither the state nor the attributes changed. Example: `2013-09-17 07:32:51.715874+00:00`.
 - `state.last_reported`: When the entity last reported its state, in UTC. Updated even when neither the state nor the attributes changed. Example: `2013-09-17 07:32:51.715874+00:00`.
