@@ -22,10 +22,10 @@ For more lists, add the [Local to-do](/integrations/local_todo/) integration, on
 
 ## Using in automations
 
-Home Assistant fires a `shopping_list_updated` event when an item on the list changes.
+Home Assistant fires a `shopping_list_updated` event when the list or an item on it changes.
 An automation can react to this event.
 For example, it can send a notification when someone adds an item to the list.
-When you select the notification, it opens the list.
+When you select the notification in the [Home Assistant Companion app](https://companion.home-assistant.io/), it opens the list.
 
 The event has the following data:
 
