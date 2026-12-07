@@ -12,7 +12,7 @@ related_actions:
   - adguard.pause_protection
 ---
 
-The **AdGuard Home: Clear DNS cache** action clears cached DNS lookups in AdGuard Home. This can help when DNS records have changed but devices or AdGuard Home continue using older cached results.
+The **AdGuard Home: Clear DNS cache** action clears cached DNS lookups in AdGuard Home. This can help when DNS records have changed but AdGuard Home continues using older cached results.
 
 {% include actions/ui_header.md %}
 
