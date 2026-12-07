@@ -87,7 +87,7 @@ Once your energy data is available in Home Assistant, add it to the Energy dashb
 2. Under **Electricity grid**, select **Add grid connection**.
 3. Select the statistic that represents the energy consumed from the grid.
 4. If applicable, also select the statistic for energy returned to the grid.
-5. Optional: enter a **Display name** for the grid connection. If you leave it empty, the names of the selected statistics are used.
+5. Optional: enter a **Display name** for the grid connection. If you leave it empty, each selected statistic is shown with its own name.
 6. Optional: to show real-time power on the dashboard, set **Type of power measurement** and select your power sensor or sensors. If you select **Two sensors**, select one sensor for **Power imported from grid** and one for **Power exported to grid**.
 7. Save the grid connection.
 
