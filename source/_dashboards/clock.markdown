@@ -17,7 +17,7 @@ You can choose the size, show the date, and use another time zone, for example t
 
 <p class='img'>
 <img src='/images/dashboards/clock_card_analog_minute_ticks_border.png' alt='Analog clock with a border, a mark for every minute, and a red seconds hand'>
-An analog clock card
+For example, an analog clock card. The default style is digital.
 </p>
 
 {% include dashboard/edit_dashboard.md %}
@@ -49,7 +49,7 @@ Ticks:
 Seconds motion:
   description: "This setting is only shown for the analog clock, when **Display seconds** is on. **Continuous** moves the seconds hand smoothly, **Tick** moves it in steps of one second. The default is **Continuous**."
 Clock face style:
-  description: "This setting is only shown for the analog clock, when **Ticks** isn't **None**. **Markers** shows simple marks, **Numbers** shows the numbers 1 to 12, and **Roman numerals** shows I to XII. The default is **Markers**."
+  description: "This setting is only shown for the analog clock, when **Ticks** isn't **None**. **Markers** shows simple marks, **Numbers** shows numbers at the marks, and **Roman numerals** shows Roman numerals at the marks. For example, with **Quarter** ticks, you see 12, 3, 6, and 9. The default is **Markers**."
 Time zone:
   description: Sets the time zone of the clock. By default, the clock uses the time zone setting of your user profile.
 {% endconfiguration_basic %}
@@ -149,9 +149,9 @@ face_style:
     markers:
       description: Shows simple marks.
     numbers_upright:
-      description: Shows the numbers 1 to 12.
+      description: Shows numbers at the marks.
     roman:
-      description: Shows Roman numerals, I to XII.
+      description: Shows Roman numerals at the marks.
 {% endconfiguration %}
 
 ### Examples
@@ -266,7 +266,7 @@ ticks: minute
 An analog clock with minute marks and a seconds hand
 </p>
 
-This example shows a medium analog clock with a title, a border, a seconds hand, and no marks:
+This example shows a medium analog clock in the Mountain time zone, with a title, a border, a seconds hand, and no marks:
 
 ```yaml
 type: clock
@@ -275,6 +275,7 @@ clock_size: medium
 show_seconds: true
 border: true
 ticks: none
+time_zone: America/Denver
 title: Mountain Time
 ```
 
