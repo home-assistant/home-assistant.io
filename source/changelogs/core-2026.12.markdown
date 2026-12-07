@@ -46,6 +46,7 @@ For a summary in a more readable format
 - Set A Better Routeplanner quality scale to silver ([@mtandersson] - [#193921])
 - Add more sensors to A Better Routeplanner ([@mtandersson] - [#192273])
 - Remove stale A Better Routeplanner devices ([@mtandersson] - [#192009])
+- Fix A Better Routeplanner garage test with disabled voltage sensor ([@joostlek] - [#194563])
 
 ##### Abode
 
@@ -153,6 +154,7 @@ For a summary in a more readable format
 ##### Airthings
 
 - Add diagnostics to Airthings ([@joostlek] - [#193441])
+- Update Airthings API client link to the Consumer API dashboard ([@LaStrada] - [#195097])
 
 ##### AirTouch 4
 
@@ -188,6 +190,7 @@ For a summary in a more readable format
 - Add action enums to alarmdecoder ([@epenet] - [#189964])
 - Remove unused flow handler from AlarmDecoder config flow test ([@joostlek] - [#191887])
 - Don't hang AlarmDecoder setup or leave connections behind ([@pleasantone] - [#190499])
+- Retry AlarmDecoder connects that fail on the first write ([@pleasantone] - [#195709])
 
 ##### Alert
 
@@ -205,6 +208,7 @@ For a summary in a more readable format
 - Process notification updates as push requests in Alexa Devices ([@jamesonuk] - [#183048])
 - Use TargetKey in the data of todo action calls in tests ([@epenet] - [#194219])
 - Raise ServiceValidationError for invalid Alexa Devices input ([@Herbertmt978] - [#192685])
+- Bump aioamazondevices to 18.0.04 ([@jamesonuk] - [#195604])
 
 ##### Alpha Bidet Infrared
 
@@ -263,6 +267,7 @@ For a summary in a more readable format
 ##### AnyList
 
 - Add reauthentication flow to AnyList ([@gjohansson-ST] - [#193850])
+- Bump aioanylist to 1.0.3 ([@BookCatKid] - [#194659])
 
 ##### Apple iCloud
 
@@ -286,6 +291,7 @@ For a summary in a more readable format
 ##### Application credentials
 
 - Add OAuth2.0 Device Flow ([@erwindouna] - [#161715])
+- Block deleting application credentials in use under their auth domain ([@julieganzer] - [#193151])
 
 ##### AprilAire
 
@@ -304,6 +310,10 @@ For a summary in a more readable format
 
 - Add AquaRite virtual integration ([@svasek] - [#192552])
 
+##### Aranet
+
+- Use atmospheric pressure device class for Aranet pressure sensor ([@thecode] - [#194908])
+
 ##### Arcam FMJ Receivers
 
 - Use UpdateFailedUnreachable in arcam_fmj ([@elupus] - [#192667])
@@ -321,6 +331,7 @@ For a summary in a more readable format
 - Add Voice support integration ([@arturpragacz] - [#191156])
 - Use Voice support for Assist audio processing ([@balloob] - [#192364])
 - Pass wake word audio from ESPHome satellites to Assist pipelines ([@synesthesiam] - [#189485])
+- Record interrupted wake word verification in Assist run traces ([@balloob] - [#195373])
 
 ##### Assist Satellite
 
@@ -333,6 +344,7 @@ For a summary in a more readable format
 - Add timer list entity to Assist satellites ([@synesthesiam] - [#193492])
 - Add timer lists to ESPHome voice satellites ([@synesthesiam] - [#193495])
 - Bump hassil to 3.13.0 ([@synesthesiam] - [#194078])
+- Bump hassil to 3.13.1 ([@synesthesiam] - [#195679])
 
 ##### ASUSWRT
 
@@ -364,6 +376,7 @@ For a summary in a more readable format
 - Add LLM tools to list automations and get their configuration ([@balloob] - [#194326])
 - Extract the error collection of the automation and script config views ([@emontnemery] - [#194172])
 - Log all validation errors of invalid automations and scripts ([@emontnemery] - [#194174])
+- Fix automation setup failing on a null key in a YAML automation ([@arturpragacz] - [#194740])
 
 ##### Autoskope
 
@@ -405,6 +418,7 @@ For a summary in a more readable format
 - Update cronsim to 2.8 (@renovatebot - [#192389])
 - Remove redundant error check in Backup manager ([@epenet] - [#193045])
 - Fix local add-on handling in backup encryption and decryption ([@sannapaulsson] - [#193806])
+- Only apply backup retention to backup locations that are switched on ([@matthiasdebaat] - [#192788])
 
 ##### Baidu
 
@@ -413,6 +427,11 @@ For a summary in a more readable format
 ##### Balboa Spa Client
 
 - Use string literals for placeholder dict keys (2) ([@epenet] - [#190230])
+
+##### bambu_lab
+
+- Add Bambu Lab integration ([@joostlek] - [#192828])
+- Revert "Add Bambu Lab integration (#192828)" ([@joostlek] - [#194580])
 
 ##### Bang & Olufsen
 
@@ -455,6 +474,7 @@ For a summary in a more readable format
 - Scope blebox repair issues to their config entry ([@emontnemery] - [#190708])
 - Bump blebox-uniapi to v2.5.10 ([@bkobus-bbx] - [#191757])
 - Set the tilt positions of BleBox 180 degree shutters ([@piitaya] - [#194416])
+- Close BleBox 180 degree slats to the nearest closed end ([@bkobus-bbx] - [#194689])
 
 ##### Blink
 
@@ -489,6 +509,11 @@ For a summary in a more readable format
 - Remove redundant manager check in Bluetooth config flow ([@epenet] - [#193043])
 - Pass the Bluetooth sensor device model as a string ([@gjohansson-ST] - [#194045])
 - Translate Bluetooth adapter not found setup error ([@jimjaeger] - [#192606])
+- Bump habluetooth to 7.2.0 and dbus-fast to 5.2.0 ([@thecode] - [#194828])
+- Bump habluetooth to 7.2.1 ([@thecode] - [#195107])
+- Add Bluetooth API to register event-driven devices ([@thecode] - [#194859])
+- Take new BTHome packets of sleepy devices from any Bluetooth proxy ([@thecode] - [#194829])
+- Respect a disabled Bluetooth entry of an ESPHome scanner ([@balloobbot] - [#195424])
 
 ##### BLUETTI Modbus
 
@@ -510,6 +535,7 @@ For a summary in a more readable format
 ##### Bosch Alarm
 
 - Add action enums to bosch_alarm ([@epenet] - [#190052])
+- Fix bosch_alarm ready to arm binary sensor observer ([@TiSocks] - [#195245])
 
 ##### Bosch SHC
 
@@ -574,6 +600,7 @@ For a summary in a more readable format
 - Bump broadlink-async to 1.4.1 ([@DAB-LABS] - [#194039])
 - Send Broadlink RM4 Pro RF commands on the requested frequency ([@DAB-LABS] - [#193181])
 - Declare the measured RF frequency ranges for the Broadlink RM4 Pro ([@DAB-LABS] - [#194238])
+- Add Broadlink RM4 sensors when the HTS2 cable reports after setup ([@mayerwin] - [#195284])
 
 ##### Brother Printer
 
@@ -601,6 +628,10 @@ For a summary in a more readable format
 - Show the active setpoint as the BSB-LAN climate target ([@piitaya] - [#187891])
 - Use data_or_none for the startup guards in BSB-LAN ([@epenet] - [#193922])
 
+##### BTHome
+
+- Take new BTHome packets of sleepy devices from any Bluetooth proxy ([@thecode] - [#194829])
+
 ##### Buienradar
 
 - Add Buienradar weather snapshot tests ([@epenet] - [#193554])
@@ -618,6 +649,7 @@ For a summary in a more readable format
 ##### BUSY Bar
 
 - Add BUSY Bar integration ([@truetug] - [#187992])
+- Make BUSY Bar Wi-Fi signal sensor diagnostic and disabled by default ([@abmantis] - [#195119])
 
 ##### Button
 
@@ -628,6 +660,7 @@ For a summary in a more readable format
 - Add button.is_being_held condition ([@abmantis] - [#191663])
 - Add multi press support to button.pressed trigger ([@abmantis] - [#191943])
 - Use TargetKey and the attribute enums in button ([@epenet] - [#193979])
+- Add capabilities to entity selector filter and use it for button triggers ([@arturpragacz] - [#194794])
 
 #### C
 
@@ -758,6 +791,10 @@ For a summary in a more readable format
 - Bump hassil to 3.13.0 ([@synesthesiam] - [#194078])
 - Use the conversation enums in the conversation tests ([@epenet] - [#194392])
 - Prioritise same area in conversation default agent ([@arturpragacz] - [#194033])
+- Bump intents ([@synesthesiam] - [#194619])
+- Only log intent handling error tracebacks when debugging ([@rccoleman] - [#194866])
+- Bump hassil to 3.13.1 ([@synesthesiam] - [#195679])
+- Bump intents to 2026.12.1 ([@synesthesiam] - [#195845])
 
 ##### Cookidoo
 
@@ -858,6 +895,10 @@ For a summary in a more readable format
 - Remove redundant group check in deCONZ light ([@epenet] - [#192899])
 - Use entity_registry_enabled_by_default fixture in deCONZ snapshot tests ([@joostlek] - [#192980])
 
+##### Deluge
+
+- Use the Deluge daemon version as device software version ([@frenck] - [#190500])
+
 ##### Demo
 
 - Migrate demo geo_location platform to config entry ([@epenet] - [#190175])
@@ -890,10 +931,12 @@ For a summary in a more readable format
 
 - Add diagnostics to DWD Weather Warnings ([@gjohansson-ST] - [#193940])
 - Bump dwdwfsapi to 1.2.0 ([@stephan192] - [#194259])
+- Fix dwd stays unavailable ([@stephan192] - [#193697])
 
 ##### Devialet
 
 - Bump devialet to 1.5.9 ([@fwestenberg] - [#194489])
+- Bump devialet to 1.6.0 ([@fwestenberg] - [#194713])
 
 ##### Device automation
 
@@ -1006,6 +1049,7 @@ For a summary in a more readable format
 - Use typed config entry in ecovacs ([@joostlek] - [#190611])
 - Disconnect Ecovacs legacy devices in a single executor job ([@joostlek] - [#192917])
 - Remove redundant error capability check in Ecovacs sensor ([@epenet] - [#193073])
+- Fix XMPP server address for Ecovacs accounts in China ([@kiracus] - [#195401])
 
 ##### Ecowitt
 
@@ -1031,10 +1075,17 @@ For a summary in a more readable format
 - Poll the Electra Smart telemetry from a coordinator ([@noamokman] - [#188912])
 - Move the shared Electra Smart entity state into a base entity ([@noamokman] - [#188913])
 - Add the Electra Smart diagnostic sensors ([@noamokman] - [#188914])
+- Only publish the Electra Smart state that a fetch confirmed ([@noamokman] - [#194566])
+- Bump pyElectra to 1.2.15 in electrasmart ([@noamokman] - [#195140])
 
 ##### Electric Kiwi
 
 - Avoid config entry unique_id collisions in electric_kiwi tests ([@emontnemery] - [#190659])
+
+##### Electricity Maps
+
+- Fix Electricity Maps reauth validating the API key against the home location ([@VIKTORVAV99] - [#194856])
+- Retry Electricity Maps auth errors four times before starting reauth ([@VIKTORVAV99] - [#194858])
 
 ##### Electrolux
 
@@ -1061,6 +1112,7 @@ For a summary in a more readable format
 ##### Elgato Light
 
 - Add an action enum to elgato ([@epenet] - [#190196])
+- Refresh Elgato state right after each command ([@enguar80] - [#192129])
 
 ##### Elk-M1 Control
 
@@ -1176,6 +1228,8 @@ For a summary in a more readable format
 
 - Add action enums to environment_canada ([@epenet] - [#190219])
 - Bump env-canada to 0.20.7 ([@michaeldavie] - [#193018])
+- Bump env-canada to 0.20.8 ([@michaeldavie] - [#195132])
+- Only offer radar options that apply to the chosen Environment Canada layer ([@michaeldavie] - [#195131])
 
 ##### Envisalink
 
@@ -1214,6 +1268,9 @@ For a summary in a more readable format
 - Fix ESPHome climate rejecting some set_temperature calls with both a target and a range ([@alexblanck] - [#190811])
 - Fix ESPHome climate test + PAJ GPS placeholder key breaking CI ([@TheJulianJES] - [#193894])
 - Add timer lists to ESPHome voice satellites ([@synesthesiam] - [#193495])
+- Respect a disabled Bluetooth entry of an ESPHome scanner ([@balloobbot] - [#195424])
+- Record interrupted wake word verification in Assist run traces ([@balloob] - [#195373])
+- Send removed attributes and entities to ESPHome as None ([@balloobbot] - [#195189])
 
 ##### Eurotronic Comet Blue
 
@@ -1270,6 +1327,7 @@ For a summary in a more readable format
 - Add child device infos in Fibaro integration ([@rappenze] - [#193600])
 - Fix flaky fibaro child device test ([@epenet] - [#193989])
 - Add HC3 thermostat fan mode to Fibaro ([@durach] - [#193284])
+- Fix push threading issues in Fibaro ([@rappenze] - [#195249])
 
 ##### File
 
@@ -1385,6 +1443,7 @@ For a summary in a more readable format
 - Fix cleanup of staled devices in FRITZ!Box Tools ([@mib1185] - [#193846])
 - Keep registered FRITZ!Box sensors while the device boots ([@chemelli74] - [#193873])
 - Implement a workaround for failing guest wifi info in FRITZ!Box Tools ([@mib1185] - [#194296])
+- Skip hosts update in FRITZ!Box tools when mesh topology is not accessible ([@mib1185] - [#192601])
 
 ##### Fronius
 
@@ -1425,6 +1484,7 @@ For a summary in a more readable format
 - Add action enums to fully_kiosk ([@epenet] - [#190304])
 - Use the button action enums in integration tests ([@darkrain-nl] - [#192266])
 - Raise translated errors when a camera image is unavailable ([@joostlek] - [#186333])
+- Fix Fully Kiosk IP update from DHCP when another tablet is ignored ([@jaeminbird] - [#195252])
 
 ##### Fumis
 
@@ -1441,14 +1501,17 @@ For a summary in a more readable format
 
 - Remove the stale generic reload action description ([@epenet] - [#190325])
 - Fix Generic camera preview flow type ([@epenet] - [#191500])
+- Bump av to 19.0.2 ([@eshattow] - [#195090])
 
 ##### Generic hygrostat
 
 - Fix generic_hygrostat state restoration after unavailable state ([@supajason] - [#193584])
+- Initialize generic hygrostat action from existing output state ([@Wheemer] - [#195134])
 
 ##### Generic Thermostat
 
 - Wait for the heater state before controlling in Generic Thermostat ([@jlssmt] - [#192838])
+- Fix generic thermostat restart after max cycle cooldown ([@Kevin-Tamayose] - [#187264])
 
 ##### Genius Hub
 
@@ -1491,6 +1554,7 @@ For a summary in a more readable format
 ##### Glances
 
 - Add reconfigure flow to Glances ([@joostlek] - [#189103])
+- Bump glances-api to 0.11.0 ([@olliemaller] - [#194927])
 
 ##### Global Disaster Alert and Coordination System (GDACS)
 
@@ -1533,6 +1597,7 @@ For a summary in a more readable format
 - Share Google Calendar sync coordinator and store per calendar ([@allenporter] - [#193882])
 - Bump gcal-sync to 9.2.2 ([@allenporter] - [#194207])
 - Run Google Calendar timeline iteration in executor ([@allenporter] - [#194318])
+- Load every page of the Google calendar list ([@cpruijsen] - [#194791])
 
 ##### Google Cast
 
@@ -1567,6 +1632,7 @@ For a summary in a more readable format
 - Use the temperature_unit attribute in google_assistant ([@gjohansson-ST] - [#191317])
 - Add device classes to demo covers ([@piitaya] - [#192282])
 - Use TargetKey in google_assistant ([@epenet] - [#194002])
+- Remove the Google Assistant entry when its YAML configuration is gone ([@olliemaller] - [#195241])
 
 ##### Google Mail
 
@@ -1668,6 +1734,7 @@ For a summary in a more readable format
 - Use TargetKey in group ([@epenet] - [#194001])
 - Add speed support to cover group ([@Bascht74] - [#185618])
 - Add device class option to YAML cover groups ([@Petro31] - [#190243])
+- Log failed members of legacy notify groups ([@felipecrs] - [#195040])
 
 ##### Growatt
 
@@ -1724,6 +1791,12 @@ For a summary in a more readable format
 
 - Fix truthy-bool mypy hit in Helty Flow Cloud diagnostics ([@ebaschiera] - [#192596])
 
+##### HERE Travel Time
+
+- Fix first here_travel_time reading after startup ([@eifinger] - [#195457])
+- Fix stale restored here_travel_time readings ([@eifinger] - [#195671])
+- Refactor here_travel_time test_sensor setup ([@eifinger] - [#194996])
+
 ##### Hi-Link HLK-SW16
 
 - Move entry creation out of the try block in HLK-SW16 config flow ([@joostlek] - [#189708])
@@ -1735,6 +1808,7 @@ For a summary in a more readable format
 - Add substream cameras to Hikvision ([@ptarjan] - [#192900])
 - Bump pyHik to 0.5.0 ([@baylanger] - [#193189])
 - Add SSL certificate verification option to Hikvision ([@baylanger] - [#193190])
+- Keep Hikvision http entries unverified when the SSL option is missing ([@frenck] - [#194825])
 
 ##### History
 
@@ -1796,6 +1870,10 @@ For a summary in a more readable format
 
 - Add action enums to frontend ([@epenet] - [#189280])
 - Update frontend to 20261125.0 ([@bramkragten] - [#194533])
+- Update frontend to 20261125.1 ([@bramkragten] - [#194827])
+- Update frontend to 20261125.2 ([@bramkragten] - [#195624])
+- Bump frontend to 20261125.3 ([@bramkragten] - [#195996])
+- Bump frontend to 20261125.4 ([@bramkragten] - [#196029])
 
 ##### Home Assistant Hardware
 
@@ -1824,6 +1902,7 @@ For a summary in a more readable format
 - Allow requiring client certificates in Link remote connection ([@javitonino] - [#194034])
 - Validate area and label IDs in the entity and device registries ([@balloob] - [#194231])
 - Include 'remote_client_certificate_required' in support package ([@javitonino] - [#194208])
+- Bump hass-nabucasa to 2.9.1 ([@javitonino] - [#195485])
 
 ##### Home Assistant Onboarding
 
@@ -1865,6 +1944,8 @@ For a summary in a more readable format
 - Make validate_config WS return all errors ([@emontnemery] - [#192529])
 - Make the automation and script config views return all errors ([@emontnemery] - [#193936])
 - Add the target to the error log of a failed action call ([@gjohansson-ST] - [#194287])
+- Add capabilities to entity selector filter and use it for button triggers ([@arturpragacz] - [#194794])
+- Limit the websocket close to 0.25 s while Home Assistant stops ([@luukvisser] - [#195585])
 
 ##### Home Connect
 
@@ -1878,6 +1959,11 @@ For a summary in a more readable format
 - Use china Home Connect endpoints when Home Assistant uses china as country ([@Diegorro98] - [#191033])
 - Fix the truthy-bool mypy hits in Home Connect ([@Diegorro98] - [#192650])
 - Avoid login error when appliance is disconnected on fetch in Home Connect ([@Diegorro98] - [#188938])
+- Fix Home Connect unload after an appliance is depaired ([@frenck] - [#194831])
+
+##### Homee
+
+- Fix homee light always reporting HS color mode ([@surajvelip] - [#189297])
 
 ##### HomeKit Bridge
 
@@ -1891,6 +1977,8 @@ For a summary in a more readable format
 - Remove redundant integration check in HomeKit config flow ([@epenet] - [#192907])
 - Notify HomeKit clients when falling back from an unsupported thermostat mode ([@jieinfo] - [#193048])
 - Use TargetKey in homekit ([@epenet] - [#194528])
+- Update HomeKit security system valid values in place ([@mattias-arrelid] - [#189591])
+- Fix HomeKit camera audio packet size for remote streaming ([@virgafox] - [#195591])
 
 ##### HomeKit Device
 
@@ -1928,6 +2016,7 @@ For a summary in a more readable format
 - Add color temperature to the HomematicIP Cloud light strip controller ([@lackas] - [#193616])
 - Add support for Homematicip valve state sensor ([@lboue] - [#193706])
 - Store the HomematicIP Cloud client ID and show the role of the client ([@lackas] - [#187932])
+- Skip the HomematicIP Cloud identify buttons for restricted clients ([@lackas] - [#194987])
 
 ##### Homevolt
 
@@ -1942,6 +2031,8 @@ For a summary in a more readable format
 - Handle unreachable device when requesting HomeWizard token ([@lexpostma] - [#193400])
 - Identify the HomeWizard device while the v2 API migration repair is open ([@nvanofwegen] - [#193415])
 - Wait for the HomeWizard button press in the background in the v2 migration repair ([@nvanofwegen] - [#193457])
+- Bump python-homewizard-energy to 10.4.0 ([@lexpostma] - [#194728])
+- Keep a stable IP address on HomeWizard zeroconf discovery ([@lexpostma] - [#195761])
 
 ##### Honeywell Lyric
 
@@ -1972,6 +2063,7 @@ For a summary in a more readable format
 - Translate every evohome request that the client rejects, in one place ([@zxdavb] - [#193615])
 - Let evohome's client validate system modes and work out when they end ([@zxdavb] - [#193959])
 - Use icon translations for the evohome controller and reset buttons ([@zxdavb] - [#194069])
+- Log the cause of a translated evohome setup error, not its key ([@zxdavb] - [#194730])
 
 ##### Honeywell Total Connect Comfort (US)
 
@@ -2003,6 +2095,7 @@ For a summary in a more readable format
 - Update IQS to platinum for HP Printer ([@chemelli74] - [#192334])
 - Log offline HP printer at info level with UpdateFailedUnreachable ([@chemelli74] - [#192435])
 - Log connection errors in HP Printer config flow ([@chemelli74] - [#193872])
+- Bump aiohpprinter to 3.7.1 ([@chemelli74] - [#195588])
 
 ##### HTML5 Push Notifications
 
@@ -2061,6 +2154,7 @@ For a summary in a more readable format
 
 - Remove placeholder constants that are no longer used ([@epenet] - [#190226])
 - Remove redundant client assert in Hyperion setup ([@epenet] - [#193039])
+- Update Hyperion entity availability on connection changes ([@candrews] - [#194913])
 
 #### I
 
@@ -2119,11 +2213,14 @@ For a summary in a more readable format
 - Remove Dahua OUI DHCP matchers from imou discovery ([@zhengqiuyang] - [#189876])
 - Use Home Assistant's shared session for Imou and mark it platinum ([@Imou-OpenPlatform] - [#193892])
 - Drop idle Imou camera streams for fresh RTSP URLs ([@Imou-OpenPlatform] - [#189434])
+- Bump pyimouapi to 1.4.5 ([@Imou-OpenPlatform] - [#194666])
+- Only drop idle Imou RTSP streams ([@Imou-OpenPlatform] - [#195414])
 
 ##### Indevolt
 
 - Add action enums to Indevolt integration ([@indevolt-y] - [#191868])
 - Bump indevolt-api to 1.9.0 ([@Xirt] - [#193301])
+- Fix heating states values for Indevolt devices ([@Xirt] - [#194975])
 
 ##### INDI Allsky
 
@@ -2155,6 +2252,7 @@ For a summary in a more readable format
 - Add diagnostics to InfluxDB ([@gjohansson-ST] - [#193865])
 - Fix flaky InfluxDB tests that wait for the writer thread ([@gjohansson-ST] - [#193868])
 - Fix InfluxDB v2 write retries by writing synchronously ([@jakubsindelar] - [#193862])
+- Stop the InfluxDB writer thread when Home Assistant stops ([@frenck] - [#194843])
 
 ##### Infrared
 
@@ -2201,6 +2299,7 @@ For a summary in a more readable format
 - Add timer lists to ESPHome voice satellites ([@synesthesiam] - [#193495])
 - Prioritise same area in conversation default agent ([@arturpragacz] - [#194033])
 - Use TargetKey in intent ([@epenet] - [#194525])
+- Treat an empty domain list as no domain filter in intents ([@Apertur3] - [#195383])
 
 ##### Intent Script
 
@@ -2211,6 +2310,7 @@ For a summary in a more readable format
 - Add reconfigure flow to IPP ([@joostlek] - [#189104])
 - Bump aioipp to 0.21.1 ([@brianegge] - [#192139])
 - Log unreachable IPP printer as info instead of error ([@ludgerbeckmann] - [#193202])
+- Bump aioipp to 0.21.2 ([@brianegge] - [#195031])
 
 ##### Intesis Modbus
 
@@ -2221,6 +2321,7 @@ For a summary in a more readable format
 - Bump intesis-gw-modbus to 0.3.1 ([@TimoPtr] - [#194507])
 - Add reconfigure to Intesis Modbus ([@TimoPtr] - [#192981])
 - Add sensor platform to Intesis Modbus ([@TimoPtr] - [#192972])
+- Read back the Intesis modbus gateway right after a write ([@TimoPtr] - [#194755])
 
 ##### Invicta
 
@@ -2252,10 +2353,12 @@ For a summary in a more readable format
 - Add get_forecasts_radar action to irm_kmi ([@YP30] - [#193715])
 - Add diagnostics to irm_kmi ([@YP30] - [#194279])
 - Add rain radar image to kmi ([@silamon] - [#193293])
+- Bump irm-kmi-api to 1.2.0 ([@YP30] - [#195209])
 
 ##### iRobot Roomba and Braava
 
 - Add reconfigure flow to Roomba ([@joostlek] - [#189058])
+- Fall back to the battery's own cycle count for Roomba battery cycles ([@natekspencer] - [#194605])
 
 ##### IronOS
 
@@ -2291,6 +2394,7 @@ For a summary in a more readable format
 - Use the iZone Smart Hub name and claim the Gold docs rules ([@Swamp-Ig] - [#192625])
 - Bind legacy iZone entries from the registry instead of a network scan ([@Swamp-Ig] - [#192456])
 - Redact iZone Tag1 and Tag2 in diagnostics ([@Swamp-Ig] - [#194490])
+- Bump python-izone to 2.1.2 ([@Swamp-Ig] - [#194999])
 
 #### J
 
@@ -2345,6 +2449,9 @@ For a summary in a more readable format
 - Add setup and polling tests to Keba ([@skolima] - [#186631])
 - Add binary sensor tests to Keba ([@skolima] - [#194225])
 - Add sensor tests to Keba ([@skolima] - [#194504])
+- Log a rejected failsafe at Keba setup ([@skolima] - [#194796])
+- Send the Keba failsafe persist flag as 0 or 1 ([@skolima] - [#194890])
+- Log an unreachable Keba station instead of a traceback ([@skolima] - [#195108])
 
 ##### Keenetic NDMS2 Router
 
@@ -2409,6 +2516,10 @@ For a summary in a more readable format
 - Add tools to create entities to the KNX LLM API ([@farmio] - [#194430])
 - Bump knx-frontend to 2026.11.25.154408 ([@farmio] - [#194543])
 - Add tools to manage entities to the KNX LLM API ([@farmio] - [#194428])
+- Check keyring imported on KNX reconfigure against the configured gateway ([@farmio] - [#194201])
+- Don't suggest KNX channels that already have an entity of the platform ([@farmio] - [#194720])
+- Bump xknxproject to 3.12.0 ([@farmio] - [#194899])
+- Bump knx-frontend to 2026.11.29.210756 ([@farmio] - [#195390])
 
 ##### Kodi
 
@@ -2422,6 +2533,7 @@ For a summary in a more readable format
 - Add quality scale file to Kodi integration ([@olympia] - [#192339])
 - Bump pykodi to 0.4.0 ([@olympia] - [#193333])
 - Fix Kodi refresh going on after a stop or quit notification ([@olympia] - [#192353])
+- Support episode and track browse thumbnails and skip empty folder headers in Kodi ([@d01] - [#195116])
 
 ##### Konnected.io (Legacy)
 
@@ -2465,6 +2577,7 @@ For a summary in a more readable format
 ##### LED BLE
 
 - Add TrickLight Support ([@SirShrimp] - [#193967])
+- Power on LED BLE lights before setting colour or brightness ([@8none1] - [#194147])
 
 ##### LED Infrared
 
@@ -2496,6 +2609,12 @@ For a summary in a more readable format
 - Add action enums to LG webOS TV ([@thecode] - [#191951])
 - Add UpdateFailedUnreachable to log expected unavailability at info level ([@thecode] - [#188683])
 - Hide webOS TV volume controls when the sound output has none ([@thecode] - [#193711])
+- Close the temporary webOS TV connection in the config flow ([@thecode] - [#194823])
+- Fix the webOS TV options flow without a TV connection or selected sources ([@thecode] - [#194848])
+- Bump aiowebostv to 2.0.0 ([@thecode] - [#194891])
+- Bump aiowebostv to 2.0.1 ([@thecode] - [#195629])
+- Set assumed state on webOS TV screen switch ([@thecode] - [#195630])
+- Track webOS TV host changes from SSDP announcements ([@thecode] - [#195896])
 
 ##### Libre Hardware Monitor
 
@@ -2504,6 +2623,10 @@ For a summary in a more readable format
 - Exempt Libre Hardware Monitor from entity-translations quality scale criterion ([@Sab44] - [#193223])
 - Update quality scale rules in Libre Hardware Monitor ([@Sab44] - [#194377])
 - Inject websession in Libre Hardware Monitor config flow ([@Sab44] - [#194376])
+
+##### LibreNMS
+
+- Bump aiolibrenms to 0.0.5 ([@mib1185] - [#194861])
 
 ##### LibreSync
 
@@ -2539,11 +2662,13 @@ For a summary in a more readable format
 
 - Add action enums to linkplay ([@epenet] - [#190560])
 - Add reconfigure flow to LinkPlay ([@joostlek] - [#189062])
+- Handle unexpected data from a LinkPlay device during discovery and setup ([@olliemaller] - [#194346])
 
 ##### Linn / OpenHome
 
 - Add action enums to openhome ([@epenet] - [#191775])
 - Openhome transportstate waiting ([@jchassin] - [#192696])
+- Bump openhomedevice to 2.8 ([@bazwilliams] - [#194847])
 
 ##### Linux Battery
 
@@ -2562,6 +2687,7 @@ For a summary in a more readable format
 ##### llama.cpp
 
 - Remove the always-true tool call check in llama.cpp ([@cpruijsen] - [#192831])
+- Move llama.cpp chat initialization off the event loop ([@ltechdnb] - [#195244])
 
 ##### LLM
 
@@ -2612,6 +2738,7 @@ For a summary in a more readable format
 - Await lock state update in LOQED coordinator ([@vanshikayadav6153-ai] - [#193027])
 - Bump loqedAPI to 2.1.18 ([@mikewoudenberg] - [#194460])
 - Set PARALLEL_UPDATES on the LOQED platforms ([@mikewoudenberg] - [#194516])
+- Mark LOQED entities unavailable when the lock is offline ([@mikewoudenberg] - [#190256])
 
 ##### Lunatone
 
@@ -2653,6 +2780,11 @@ For a summary in a more readable format
 - Bump infrared-protocols to 10.8.0 ([@balloob] - [#194234])
 - Add Marantz PM8006 power amp direct buttons ([@vsg005] - [#191693])
 
+##### Marantz RS-232
+
+- Bump marantz-rs232 to 2.2.0 ([@balloob] - [#194650])
+- Allow configured Marantz receivers to connect in standby ([@balloob] - [#194657])
+
 ##### Marketplace
 
 - Keep Marketplace catalog defaults across restarts ([@erwindouna] - [#190237])
@@ -2663,6 +2795,7 @@ For a summary in a more readable format
 - Use relay wording for the Marketplace China download source ([@Desmond-Dong] - [#191640])
 - Read a null HACS version in hacs.json as not set ([@olliemaller] - [#193751])
 - Install Marketplace dashboard cards shipped as a ZIP release ([@wendevlin] - [#191766])
+- Keep the catalog name of Marketplace repositories after a restart ([@cpruijsen] - [#194526])
 
 ##### MaryTTS
 
@@ -2703,6 +2836,9 @@ For a summary in a more readable format
 - Add Matter CommodityPrice sensor support ([@lboue] - [#192771])
 - Scope Matter IPv6 repair issue to config entry ([@emontnemery] - [#190717])
 - Add Matter Closure device support to cover platform ([@lboue] - [#183177])
+- Add missing icon for Matter commodity price sensor ([@lboue] - [#194604])
+- Bump matter-python-client to 1.6.1 ([@TheJulianJES] - [#194734])
+- Fix Matter thermostat treating 0 °C as unknown ([@adamjernst] - [#194800])
 
 ##### Mealie
 
@@ -2727,6 +2863,7 @@ For a summary in a more readable format
 - Increase the media player image proxy timeout for slow artwork hosts ([@bharat] - [#193025])
 - Compare media player attributes by equality in the significant change check ([@olliemaller] - [#194355])
 - Use the media_player enums in the media_player tests ([@epenet] - [#194387])
+- Fix Assist volume up and down for step-only media players ([@balloob] - [#195924])
 
 ##### Media source
 
@@ -2743,10 +2880,12 @@ For a summary in a more readable format
 - Keep MELCloud Home temperature range while off ([@erwindouna] - [#193992])
 - Add MELCloud Home to strict typing ([@erwindouna] - [#194114])
 - Mark MELCloud Home quality rules done ([@erwindouna] - [#193986])
+- Bump aiomelcloudhome to 0.3.3 ([@erwindouna] - [#195839])
 
 ##### Melnor Bluetooth
 
 - Use UTC when moving time forward in more tests ([@zweckj] - [#189820])
+- Fix Melnor RSSI sensor with Bleak 1.0 ([@KainanP] - [#194607])
 
 ##### Meraki
 
@@ -2788,6 +2927,9 @@ For a summary in a more readable format
 - Add anion switch support for Midea A1 dehumidifiers ([@Matsuo3rd] - [#188172])
 - Fix the Midea A1 switch snapshot ([@darkrain-nl] - [#191796])
 - Fix literal translations in Midea washer, dryer and fridge strings ([@v1k70rk4] - [#189347])
+- Bump midea-local to 15.3.0 ([@rokam] - [#194771])
+- Add password length note to Midea cloud login ([@chemelli74] - [#195012])
+- Bump midea-local to 15.4.0 ([@chemelli74] - [#195804])
 
 ##### Miele
 
@@ -2795,6 +2937,8 @@ For a summary in a more readable format
 - Don't block Miele setup when filling levels can't be fetched ([@BastianZim] - [#193845])
 - Use data_or_none for the auxiliary coordinator in Miele ([@epenet] - [#194381])
 - Enable truthy-bool mypy error code ([@epenet] - [#194380])
+- Add missing code to Miele oven ([@astrandb] - [#195194])
+- Add missing Miele dryer codes ([@astrandb] - [#196002])
 
 ##### Mijn Farmad Apotheek
 
@@ -2813,6 +2957,7 @@ For a summary in a more readable format
 - Use a plain string for the model key in mikrotik test data ([@epenet] - [#190161])
 - Add test for rejecting child device removal in Mikrotik ([@chemelli74] - [#192114])
 - Scope Mikrotik interface identifiers to the router ([@miguelangel-nubla] - [#189203])
+- Drop the API connection after a connection error in Mikrotik ([@chemelli74] - [#194990])
 
 ##### Mill
 
@@ -2829,6 +2974,7 @@ For a summary in a more readable format
 
 - Bump mitsubishi-comfort to 0.6.1 ([@nikolairahimi] - [#190268])
 - Bump mitsubishi-comfort to 0.6.2 ([@nikolairahimi] - [#191299])
+- Skip disabled Mitsubishi Comfort devices in setup and address repair ([@nikolairahimi] - [#195853])
 
 ##### MJPEG IP Camera
 
@@ -2849,6 +2995,7 @@ For a summary in a more readable format
 - Make the hub field of the Modbus stop action optional ([@hereiszepedro] - [#193698])
 - Raise a translated error for an unknown Modbus hub ([@hereiszepedro] - [#194288])
 - Use the light action field enums in modbus ([@hereiszepedro] - [#194539])
+- Fix Modbus cover restoring unknown state as opening or open ([@DanShinde] - [#193918])
 
 ##### Model Context Protocol
 
@@ -2865,6 +3012,7 @@ For a summary in a more readable format
 - Fix MCP client read timeout ([@ViviBeri] - [#192414])
 - Add OAuth2.0 Device Flow ([@erwindouna] - [#161715])
 - Prefix MCP client tools with the server name ([@balloobbot] - [#194542])
+- Add PKCE and resource indicator support to MCP OAuth2 ([@allenporter] - [#195129])
 
 ##### Modern Forms
 
@@ -2926,6 +3074,14 @@ For a summary in a more readable format
 - Mark the topic option for the MQTT dump action as required to allign with the schema ([@jbouwh] - [#193334])
 - Use the datetime enums in tests ([@epenet] - [#193508])
 - Fix removing MQTT from a device with a trigger discovered after its automation ([@jbouwh] - [#193901])
+- Allow loading MQTT certificates from files and add client certificate expiry repairs ([@jbouwh] - [#190476])
+- Validate the hvac modes in the MQTT climate config ([@jbouwh] - [#194551])
+- Use one MQTT client certificate repair issue per problem ([@jbouwh] - [#194585])
+- Add tilt angles and positions to MQTT cover ([@jbouwh] - [#194600])
+- Cache received MQTT messages per topic and encoding ([@frenck] - [#194841])
+- Refresh MQTT YAML issues by a list of issue prefixes ([@jbouwh] - [#195801])
+- Refresh the deprecated tilt values issue of MQTT cover on reload ([@jbouwh] - [#195809])
+- Unsubscribe MQTT topics removed by a discovery update ([@jbouwh] - [#195766])
 
 ##### MQTT JSON
 
@@ -2959,6 +3115,7 @@ For a summary in a more readable format
 - Add late Music Assistant player option entities ([@arturpragacz] - [#193026])
 - Add queue items to get_queue action in Music Assistant ([@fmunkes] - [#191243])
 - Use TargetKey for more target keys in the data of action calls in tests ([@epenet] - [#193938])
+- Revert "Add Music Assistant sleep timer time entity" ([@fmunkes] - [#194896])
 
 ##### MusicCast
 
@@ -2984,6 +3141,7 @@ For a summary in a more readable format
 - Show myUplink entities as unknown when a data point is missing ([@olliemaller] - [#192846])
 - Add get_datapoints action to myuplink ([@astrandb] - [#192095])
 - Add average outdoor temp and degree minutes sensors for myUplink SMO 20 ([@giuliodali] - [#192365])
+- Bump myuplink to 0.8.0 ([@astrandb] - [#194946])
 
 ##### Météo-France
 
@@ -2998,6 +3156,7 @@ For a summary in a more readable format
 - Remove redundant rain coordinator check in Météo-France ([@epenet] - [#193032])
 - Always set the unique ID of Météo-France position sensors ([@piitaya] - [#194032])
 - Add quality scale file to Météo-France ([@piitaya] - [#191641])
+- Set quality scale to gold in Météo-France ([@piitaya] - [#194410])
 
 #### N
 
@@ -3129,6 +3288,8 @@ For a summary in a more readable format
 
 - Migrate Nintendo Parental Controls to use ServiceArgument enums ([@pantherale0] - [#192082])
 - Add last synced sensor to Nintendo Parental Controls ([@theSiegs] - [#192893])
+- Bump pynintendoparental to 2.7.1 ([@theSiegs] - [#194805])
+- Handle a refused grant in Nintendo add_bonus_time action ([@theSiegs] - [#195914])
 
 ##### Nissan Leaf
 
@@ -3139,6 +3300,7 @@ For a summary in a more readable format
 - Bump aiooui to 0.1.11 ([@rafaelborja] - [#183129])
 - Move the Nmap Tracker test fixtures to conftest ([@gjohansson-ST] - [#193943])
 - Add diagnostics to Nmap Tracker ([@gjohansson-ST] - [#193944])
+- Fix clearing Nmap Tracker exclusions ([@cnotin] - [#195684])
 
 ##### Nobø Ecohub
 
@@ -3188,6 +3350,7 @@ For a summary in a more readable format
 - Add action enums to ntfy ([@epenet] - [#190881])
 - Scope ntfy repair issues to their config entry ([@emontnemery] - [#190719])
 - Use the common read error helper in `ntfy` ([@tr4nt0r] - [#191965])
+- Fix coordinators not updating in `ntfy` integration ([@tr4nt0r] - [#195309])
 
 ##### Nuki Bridge
 
@@ -3365,6 +3528,7 @@ For a summary in a more readable format
 
 - Keep OpenWrt (ubus) client device names when leases are missing ([@emontnemery] - [#190037])
 - Add SSL support to the OpenWrt (ubus) integration ([@Rudd-O] - [#192825])
+- Fix OpenWrt (ubus) presence detection for roaming clients ([@Rudd-O] - [#192626])
 
 ##### OPNsense
 
@@ -3378,6 +3542,7 @@ For a summary in a more readable format
 - Make opower repair issues unique per config entry ([@emontnemery] - [#190371])
 - Remove redundant last_updated check in Opower diagnostics ([@tronikos] - [#192643])
 - Look up Opower statistics in a single executor job ([@joostlek] - [#192922])
+- Bump opower to 0.24.0 ([@tronikos] - [#194642])
 
 ##### OSO Energy
 
@@ -3402,6 +3567,11 @@ For a summary in a more readable format
 - Add Overkiz towel dryers driven by heating levels ([@Aarklendoia] - [#193946])
 - Add an end time sensor to Overkiz ovens ([@Mincka] - [#189241])
 - Add an Overkiz oven start/stop switch ([@Mincka] - [#189467])
+- Abort Overkiz Zeroconf discovery without a gateway PIN ([@KainanP] - [#194723])
+- Don't reload Overkiz when a rebooted gateway re-announces its devices ([@ppuetsch] - [#193278])
+- Add missing temperature unit to Overkiz DHW target temperature numbers ([@cvsb-prog] - [#195396])
+- Make the Overkiz tilt-only venetian blind a tilt cover ([@bramkragten] - [#194732])
+- Assume the state of Overkiz covers without state feedback ([@bramkragten] - [#194737])
 
 ##### OVHcloud AI Endpoints
 
@@ -3449,6 +3619,10 @@ For a summary in a more readable format
 - Add action enums to peblar ([@epenet] - [#192291])
 - Add action enums to peblar ([@epenet] - [#192291])
 
+##### PECO Outage Counter
+
+- Keep PECO outage sensors available when the map alert can't be fetched ([@neilbrookins] - [#195913])
+
 ##### Pentair ScreenLogic
 
 - Use typed config entry in screenlogic ([@joostlek] - [#190839])
@@ -3478,6 +3652,7 @@ For a summary in a more readable format
 - Add segment lights for Hue gradient lights ([@marcelveldt] - [#190905])
 - Bump aiohue to 4.9.2 ([@joostlek] - [#192932])
 - Remove redundant device check in Hue v1 device trigger ([@epenet] - [#193031])
+- Mark the hue_activate_scene names as required ([@Rustam751] - [#193158])
 
 ##### Philips Hue BLE
 
@@ -3502,6 +3677,7 @@ For a summary in a more readable format
 - Add type parameter to Picnic coordinator ([@joostlek] - [#189674])
 - Add action enums to picnic ([@epenet] - [#191864])
 - Add action enums to picnic ([@epenet] - [#191864])
+- Bump python-picnic-api2 to 2.0.2 ([@codesalatdev] - [#195847])
 
 ##### Pico TTS
 
@@ -3595,6 +3771,10 @@ For a summary in a more readable format
 - Use typed config entry in powersensor_au ([@joostlek] - [#190835])
 - powersensor_au integration: stop discovery if forwarding platforms fails ([@jasaw] - [#190794])
 
+##### Prana
+
+- Clamp Prana fan percentage to 100 ([@prana-dev-official] - [#195546])
+
 ##### Profiler
 
 - Bump guppy3 to 3.2.0 ([@eshattow] - [#191164])
@@ -3650,6 +3830,7 @@ For a summary in a more readable format
 ##### Pushbullet
 
 - Translate read errors in pushbullet ([@cpruijsen] - [#191541])
+- Retry Pushbullet setup on network errors ([@mabhub] - [#194764])
 
 ##### Pushover
 
@@ -3670,12 +3851,15 @@ For a summary in a more readable format
 - Add diagnostics to qBittorrent ([@joostlek] - [#193442])
 - Add Visit link to qBittorrent integration ([@inventor7777] - [#193307])
 - Add completed torrents sensor to qBittorrent ([@yuxincs] - [#192123])
+- Update qBittorrent diagnostics snapshot ([@joostlek] - [#194564])
 
 ##### Qbus
 
 - Bump qbusmqttapi to v1.6.1 ([@thomasddn] - [#193804])
 - Set the tilt positions of Qbus covers ([@piitaya] - [#194019])
 - Describe the Qbus slats with their angles ([@piitaya] - [#194540])
+- Remove transition feature for lights in qbus integration ([@thomasddn] - [#195273])
+- Close tilt to nearest in Qbus integration ([@thomasddn] - [#195343])
 
 ##### Qingping
 
@@ -3771,6 +3955,7 @@ For a summary in a more readable format
 - Add recorder purge tests for idle entities and state links ([@vlw] - [#191034])
 - Update SQLAlchemy to 2.1.9 (@renovatebot - [#194322])
 - Serialize history stream output per entity ([@erwindouna] - [#188852])
+- Don't fail the recorder commit for a deleted state's last reported time ([@olliemaller] - [#193753])
 
 ##### Rejseplanen
 
@@ -3881,6 +4066,8 @@ For a summary in a more readable format
 ##### Rollease Acmeda Automate
 
 - Use typed config entry in acmeda ([@joostlek] - [#190603])
+- Write the Acmeda roller state on the event loop ([@cpruijsen] - [#195161])
+- Fix setting the tilt position of acmeda covers ([@epenet] - [#195520])
 
 ##### RoonLabs music player
 
@@ -3894,6 +4081,10 @@ For a summary in a more readable format
 - Clean up set_hvac_mode in Touchline ([@mnordseth] - [#194054])
 - Bump pytouchline_extended to 1.3.1 ([@mnordseth] - [#194050])
 - Use a DataUpdateCoordinator with TouchlineController in Touchline ([@mnordseth] - [#194213])
+
+##### Roth Touchline SL
+
+- Bump pytouchlinesl to 0.6.2 ([@jnsgruk] - [#195491])
 
 ##### ROVA
 
@@ -3933,6 +4124,7 @@ For a summary in a more readable format
 - Update IQS to platinum for Samsung TV ([@chemelli74] - [#191059])
 - Add test for keeping an active UPnP subscription in Samsung TV ([@chemelli74] - [#192115])
 - Fix full power off of Frame TVs for SamsungTV ([@chemelli74] - [#190890])
+- Fix Samsung TV setup for encrypted models without the REST API ([@chemelli74] - [#195198])
 
 ##### Samsung SyncThru Printer
 
@@ -3988,6 +4180,7 @@ For a summary in a more readable format
 - Use a value_fn for the Schlage battery sensor ([@dknowles2] - [#194476])
 - Translate Schlage authentication exceptions ([@dknowles2] - [#194336])
 - Only offer auto-lock times a Schlage lock supports ([@dknowles2] - [#194455])
+- Require admin for Schlage PIN code actions ([@dknowles2] - [#195204])
 
 ##### Schluter
 
@@ -4008,6 +4201,7 @@ For a summary in a more readable format
 - Add LLM tools to list scripts and get their configuration ([@balloob] - [#194327])
 - Extract the error collection of the automation and script config views ([@emontnemery] - [#194172])
 - Log all validation errors of invalid automations and scripts ([@emontnemery] - [#194174])
+- Handle errors of script runs started without waiting ([@mib1185] - [#195382])
 
 ##### Seafile
 
@@ -4033,6 +4227,7 @@ For a summary in a more readable format
 - Add a flag to find disabled entities and devices with the LLM search tool ([@balloob] - [#194229])
 - Add LLM tools to manage device settings ([@balloob] - [#193830])
 - Search each script only once when following script references ([@olliemaller] - [#194356])
+- Fix related search for automation and script entity registry IDs ([@godara-alt] - [#194204])
 
 ##### Seerr
 
@@ -4139,6 +4334,17 @@ For a summary in a more readable format
 - Call typed methods in Shelly RPC selects ([@thecode] - [#194466])
 - Call typed methods in Shelly buttons ([@thecode] - [#194472])
 - Add LED strip effect background light to Shelly ([@chemelli74] - [#194265])
+- Fix the list of effects for the Shelly ledstrip component ([@bieniu] - [#194610])
+- Add missing effect name for the Shelly ledstrip component ([@bieniu] - [#194620])
+- Bump aioshelly to 14.6.1 ([@thecode] - [#194835])
+- Use the address that reaches the Shelly device as its CoIoT peer ([@cpruijsen] - [#194894])
+- Refresh Shelly thermostat config in place on setpoint and mode changes ([@thecode] - [#195180])
+- Respect a disabled Bluetooth entry of a Shelly scanner ([@balloobbot] - [#195430])
+- Bump aioshelly to 14.7.0 ([@bieniu] - [#195893])
+- Add uid to the unique_id of Shelly IR code button ([@bieniu] - [#195894])
+- Ignore Shelly RPC call errors stopping the BLE scanner on unload ([@thecode] - [#195952])
+- Fix Shelly diagnostics when the device is not initialized ([@thecode] - [#195967])
+- Handle Shelly RPC call errors when running connected events ([@thecode] - [#195972])
 
 ##### Shopping list
 
@@ -4160,6 +4366,7 @@ For a summary in a more readable format
 
 - Remove placeholder constants that are no longer used ([@epenet] - [#190226])
 - Add action enums to simplisafe ([@epenet] - [#192178])
+- Bump `simplisafe-python` to fix stale sessions ([@rlippmann] - [#185750])
 
 ##### Sky Hub
 
@@ -4189,6 +4396,10 @@ For a summary in a more readable format
 - Add Responsive Air switches to SleepIQ ([@veteranbv] - [#190613])
 - Add sleep breakdown sensors to SleepIQ ([@veteranbv] - [#189780])
 
+##### Slide Local
+
+- Write Slide Local cover state after commands ([@FrankTub] - [#194442])
+
 ##### SMA Solar
 
 - Use UpdateFailedUnreachable in sma ([@erwindouna] - [#192672])
@@ -4212,6 +4423,8 @@ For a summary in a more readable format
 - Use PAT based app provisioning in SmartThings ([@julieganzer] - [#191668])
 - Turn SmartThings air conditioners on before setting their mode ([@Mawox] - [#187512])
 - Fix an undefined name in the SmartThings climate tests ([@epenet] - [#194531])
+- Fix restoring the color mode of SmartThings lights ([@epenet] - [#194960])
+- Restore the color mode of SmartThings lights that were off ([@epenet] - [#194988])
 
 ##### SmartTub
 
@@ -4248,6 +4461,7 @@ For a summary in a more readable format
 - Add action enums to smlight ([@epenet] - [#192298])
 - Remove redundant coordinator data checks in SMLIGHT update ([@epenet] - [#191624])
 - Use data_or_none in SMLIGHT coordinator ([@epenet] - [#192953])
+- Report failed and timed-out SMLIGHT firmware updates ([@CutSnake01] - [#193741])
 
 ##### SMTP
 
@@ -4270,6 +4484,7 @@ For a summary in a more readable format
 - Add Bluetooth discovery for Snooz Breez devices ([@AustinBrunkhorst] - [#190245])
 - Store Snooz model and firmware version in the config entry ([@AustinBrunkhorst] - [#190509])
 - Add action enums to snooz ([@epenet] - [#192192])
+- Bump pysnooz to 0.11.1 ([@AustinBrunkhorst] - [#194597])
 
 ##### Sofar
 
@@ -4317,6 +4532,9 @@ For a summary in a more readable format
 ##### SolarEdge Modbus
 
 - Retry SolarEdge Modbus poll when the first sub-system times out ([@tronikos] - [#191357])
+- Disconnect SolarEdge Modbus link when a poll fails ([@tronikos] - [#191566])
+- Skip SolarEdge Modbus attachment checks when polling is disabled ([@tronikos] - [#191774])
+- Settle SolarEdge Modbus battery probes when storage control is silent ([@tronikos] - [#191778])
 
 ##### Solarman
 
@@ -4439,6 +4657,7 @@ For a summary in a more readable format
 
 - Add action enums to Squeezebox ([@thecode] - [#192044])
 - Use TargetKey for more target keys in the data of action calls in tests ([@epenet] - [#193938])
+- Fix unload callback leak in Squeezebox player discovery ([@peteS-UK] - [#195036])
 
 ##### StarLine
 
@@ -4480,6 +4699,7 @@ For a summary in a more readable format
 - Use per-worker lifecycle control in stream ([@allenporter] - [#193752])
 - Add stream tests for stop() during retry backoff ([@luukvisser] - [#194249])
 - Make stream source handoff atomic with worker restart ([@allenporter] - [#194217])
+- Bump av to 19.0.2 ([@eshattow] - [#195090])
 
 ##### StreamLabs
 
@@ -4537,6 +4757,7 @@ For a summary in a more readable format
 - Bump PySwitchbot to 3.8.4 ([@derekcentrico] - [#193115])
 - Add OAuth authentication to SwitchBot ([@zerzhang] - [#182395])
 - Set the tilt positions of SwitchBot Blind Tilt ([@piitaya] - [#194417])
+- Only reload switchbot config entries when options change ([@joostlek] - [#195701])
 
 ##### SwitchBot Cloud
 
@@ -4575,6 +4796,7 @@ For a summary in a more readable format
 - Add Synology DSM package update entities ([@epenet] - [#191749])
 - Add action enums to synology_dsm ([@epenet] - [#192222])
 - Fix Synology DSM reauth failing on the backup location step ([@janvt] - [#190249])
+- Bump py-synologydsm-api to 2.12.2 ([@mib1185] - [#194855])
 
 ##### Syslog
 
@@ -4627,15 +4849,21 @@ For a summary in a more readable format
 - Add manufacturer and model to System Bridge devices ([@timmo001] - [#192693])
 - Add and remove System Bridge display, GPU and disk entities live ([@timmo001] - [#192697])
 - Add System Bridge dismiss_message entity action ([@timmo001] - [#191284])
+- Fix System Bridge pairing and media URL follow-ups ([@timmo001] - [#194991])
 
 ##### System Health
 
 - Connect to Supervisor over its Unix socket ([@mdegat01] - [#189360])
+- Release the response in system health URL reachability check ([@xenjke] - [#193763])
 
 ##### System Log
 
 - Add action enums to system_log ([@epenet] - [#191563])
 - Stream the Home Assistant log backlog with aiohasupervisor ([@agners] - [#190916])
+
+##### System monitor
+
+- Skip System Monitor battery entities on hosts without a battery ([@cpruijsen] - [#195840])
 
 ##### System Nexa 2
 
@@ -4664,6 +4892,7 @@ For a summary in a more readable format
 - Make tado repair issues unique per config entry ([@emontnemery] - [#190376])
 - Clamp tado air conditioning target temperature to the mode limits ([@navjul] - [#192819])
 - Abort with a clear error when a Tado X (LINE_X) home is used ([@rubo77] - [#193893])
+- Keep tado target temperature in sync with the zone state ([@navjul] - [#192820])
 
 ##### Tank Utility
 
@@ -4705,6 +4934,7 @@ For a summary in a more readable format
 - Mark the required Telegram bot edit fields as required ([@Rustam751] - [#193162])
 - Mark the Telegram bot chat_action field as required ([@Rustam751] - [#193320])
 - Show the URL origin in telegram_bot load errors ([@jimjaeger] - [#186054])
+- Deprecate unverified SSL downloads by default in Telegram bot ([@MartinHjelmare] - [#195700])
 
 ##### Telldus Live
 
@@ -4729,6 +4959,9 @@ For a summary in a more readable format
 - Deprecate setting options through attributes in template binary sensor, event, sensor and vacuum ([@Petro31] - [#192968])
 - Deprecate template light and cover options configured without their action ([@Petro31] - [#193277])
 - Deprecate incomplete fan preset mode and vacuum fan speed options in template entities ([@Petro31] - [#192594])
+- Use Undefined instead of the deprecated alias in template light ([@gjohansson-ST] - [#194581])
+- Use the action field enums in template ([@epenet] - [#194683])
+- Add tilt position options to template cover ([@Petro31] - [#194770])
 
 ##### Tesla Fleet
 
@@ -4773,6 +5006,8 @@ For a summary in a more readable format
 - Bump tesla-fleet-api to 1.24.0 ([@Bre77] - [#194378])
 - Mark silent Teslemetry energy sites unavailable ([@Bre77] - [#194388])
 - Raise a Teslemetry repair when the streaming allowance refuses a vehicle config ([@Bre77] - [#193051])
+- Use directional Teslemetry rear trunk commands on command protocol vehicles ([@Bre77] - [#194664])
+- Use the legacy gateway login for Teslemetry Gateway 1 sites ([@Bre77] - [#194397])
 
 ##### Tessie
 
@@ -4885,6 +5120,8 @@ For a summary in a more readable format
 
 - Add action enums to tplink ([@epenet] - [#192300])
 - Add current humidity to TP-Link thermostats ([@joshje] - [#189814])
+- Poll battery-powered TP-Link cameras less often ([@alberttwong] - [#192736])
+- Bump python-kasa to 0.13.0 ([@rytilahti] - [#195125])
 
 ##### Trace
 
@@ -4946,11 +5183,13 @@ For a summary in a more readable format
 - Bump tuya-device-handlers to 2026.12.1 ([@epenet] - [#194126])
 - Reallocate Tuya camera stream URL after idle or failure ([@motaboy-bb] - [#193789])
 - Raise ConfigEntryNotReady on Tuya cloud timeouts during setup ([@mib1185] - [#194399])
+- Bump tuya-device-handlers to 2026.12.2 ([@Mephisto090] - [#195045])
 
 ##### Twinkly
 
 - Use a plain string for the twinkly diagnostics key ([@epenet] - [#190573])
 - Add reconfigure flow to Twinkly ([@joostlek] - [#189064])
+- Fix Twinkly brightness below 1% turning the light off ([@helmerzNL] - [#192824])
 
 ##### Twitch
 
@@ -4996,6 +5235,9 @@ For a summary in a more readable format
 - Bump aiounifi to v102 ([@Kane610] - [#193993])
 - Add child devices for UniFi Network ports and outlets ([@Kane610] - [#193596])
 - Add a schedule mode select for UniFi firewall policies ([@bhamiltoncx] - [#190949])
+- Group UniFi firewall policy entities under a child device per policy ([@bhamiltoncx] - [#194557])
+- Improve UniFi fallback polling ([@Kane610] - [#195342])
+- Reduce UniFi polling and tolerate transient 503s ([@Kane610] - [#195328])
 
 ##### UniFi Protect
 
@@ -5020,10 +5262,12 @@ For a summary in a more readable format
 - Update standard button event types ([@abmantis] - [#188103])
 - Add action enums to isy994 ([@epenet] - [#190528])
 - Use entity_registry_enabled_by_default fixture in ISY994 snapshot tests ([@joostlek] - [#192979])
+- Mark the ISY/IoX get_zwave_parameter parameter field as required ([@Michael-Civitillo] - [#194644])
 
 ##### Universal media player
 
 - Remove deprecated STANDBY state from media_player ([@gjohansson-ST] - [#189938])
+- Fix universal media player state after reload ([@felipecrs] - [#195717])
 
 ##### Universal Powerline Bus (UPB)
 
@@ -5115,6 +5359,11 @@ For a summary in a more readable format
 - Velbus: Migrate from via_device to child_device ([@cereal2nd] - [#191660])
 - Velbus: add support for connecting to the velbus manager ([@cereal2nd] - [#193421])
 - Velbus: mark entity-device-class as done ([@cereal2nd] - [#193975])
+- Velbus redact possible password in diagnostics ([@cereal2nd] - [#195272])
+
+##### Velux
+
+- Set the tilt positions of Velux blinds ([@piitaya] - [#194419])
 
 ##### Venstar
 
@@ -5184,6 +5433,7 @@ For a summary in a more readable format
 - Bump victron-mqtt to 2026.11.1 ([@tomer-w] - [#191123])
 - Bump victron-mqtt to 2026.11.5 ([@tomer-w] - [#193377])
 - Bump victron-mqtt to 2026.11.6 ([@tomer-w] - [#193934])
+- Fix Victron GX discovery during disconnect ([@tomer-w] - [#194809])
 
 ##### Viessmann ViCare
 
@@ -5249,6 +5499,7 @@ For a summary in a more readable format
 - Start the managed Voice Support app during integration setup ([@balloob] - [#192637])
 - Point voice_support at the renamed Voice Support app ([@synesthesiam] - [#192713])
 - Clarify requirements in the next-generation voice Labs texts ([@balloob] - [#193201])
+- Record interrupted wake word verification in Assist run traces ([@balloob] - [#195373])
 
 ##### Volkszaehler
 
@@ -5330,6 +5581,7 @@ For a summary in a more readable format
 - Bump whirlpool-sixth-sense to 2.2.0 ([@abmantis] - [#192322])
 - Add unsupported appliances to whirlpool diagnostics ([@abmantis] - [#192336])
 - Add microwaves in whirlpool diagnostics ([@abmantis] - [#192344])
+- Refuse Whirlpool oven cook mode changes while cooking ([@armandkd] - [#195882])
 
 ##### Whisker
 
@@ -5337,6 +5589,7 @@ For a summary in a more readable format
 - Add action enums to litterrobot ([@epenet] - [#192283])
 - Add pet profile image entity to Litter-Robot ([@natekspencer] - [#191987])
 - Use the pet's breed property in place of breeds ([@natekspencer] - [#194368])
+- Skip Litter-Robot robots that are no longer onboarded ([@natekspencer] - [#195079])
 
 ##### Wiffi
 
@@ -5382,6 +5635,9 @@ For a summary in a more readable format
 
 - Avoid config entry unique_id collisions in wled tests ([@emontnemery] - [#190672])
 - Fix WLED zeroconf discovery raising KeyError for an ignored entry ([@zhengqiuyang] - [#191601])
+- Don't reconnect the WLED WebSocket while Home Assistant stops ([@joe-meyer] - [#193015])
+- Fix WLED entities staying available after the WebSocket closes ([@isaacrushworth2002] - [#188756])
+- Fix timing in WLED websocket shutdown test ([@balloob] - [#194652])
 
 ##### WMS WebControl pro
 
@@ -5416,6 +5672,8 @@ For a summary in a more readable format
 - Add Voice support integration ([@arturpragacz] - [#191156])
 - Add reconfigure flow to Wyoming ([@joostlek] - [#189082])
 - Keep audio read alongside a Wyoming wake word detection ([@ANDROIDHASSAN] - [#188966])
+- Restart Wyoming satellite pipeline after errors following a wake word ([@synesthesiam] - [#192999])
+- Pass Wyoming satellite audio settings to the pipeline ([@synesthesiam] - [#195887])
 
 #### X
 
@@ -5426,6 +5684,7 @@ For a summary in a more readable format
 - Scope xbox repair issues to their config entry ([@emontnemery] - [#190714])
 - Remove spaces from file paths ([@abmantis] - [#190929])
 - Use data_or_none in Xbox coordinator ([@epenet] - [#192956])
+- Reload Xbox only on subentry change ([@scardus] - [#181228])
 
 ##### Xiaomi BLE
 
@@ -5535,6 +5794,7 @@ For a summary in a more readable format
 - Use new discovery schemas for Z-Wave humidity, illuminance and UV index sensors ([@MartinHjelmare] - [#194131])
 - Set the tilt positions of Z-Wave window covering slats ([@piitaya] - [#194420])
 - Describe the Z-Wave window covering slats with their angles ([@piitaya] - [#194538])
+- Report an unknown Z-Wave list sensor value as unknown ([@olliemaller] - [#195242])
 
 ##### Zabbix
 
@@ -5561,6 +5821,8 @@ For a summary in a more readable format
 - Only list ZCL entities in ZHA's groupable devices ([@TheJulianJES] - [#193527])
 - Validate area and label IDs in the entity and device registries ([@balloob] - [#194231])
 - Bump ZHA to 2.5.0, zha-quirks to 2.5.0 ([@TheJulianJES] - [#194481])
+- Bump ZHA to 2.5.1 ([@TheJulianJES] - [#194853])
+- Bump ZHA to 2.5.2 and zha-quirks to 2.5.1 ([@TheJulianJES] - [#195925])
 
 ##### Zone
 
@@ -5580,6 +5842,7 @@ For a summary in a more readable format
 - Add electricity price action to Zonneplan ([@bartvanraaij] - [#191267])
 - Use attribute enums in Zonneplan tests ([@erwindouna] - [#193988])
 - Bump pyzonneplan to 0.3.2 ([@erwindouna] - [#193987])
+- Fix Zonneplan gas price overnight ([@erwindouna] - [#194943])
 
 #### Other changes
 
@@ -5848,7 +6111,17 @@ For a summary in a more readable format
 - Share cached English translation strings across languages ([@mrueg] - [#189368])
 - Skip missing upstream API findings for waiting-for-upstream PRs ([@thecode] - [#194414])
 - Remove a flow from progress when its first step fails ([@balloobbot] - [#194353])
-- Add Bambu Lab integration ([@joostlek] - [#192828])
+- Fix script condition cache growth after template renders ([@jgaalen] - [#182183])
+- Return default for out of range timestamps in template filters ([@LemonCondor] - [#187312])
+- Set non-numeric manual trigger sensor values to unknown instead of raising ([@zivgin] - [#191363])
+- Evaluate the translated state template filters at render time ([@ivenos] - [#190336])
+- Read device and entity references from trigger and condition options ([@DaanVervacke] - [#191252])
+- Subtract every wait from integration setup times ([@jharris4] - [#184898])
+- Fix isinstance checks with deprecated UndefinedType alias ([@arturpragacz] - [#195803])
+- Warn about deprecated constants only once per caller ([@arturpragacz] - [#195805])
+- Update pydantic to 2.14.4 (@renovatebot - [#194911])
+- Fix validation error paths for trigger and condition options ([@emontnemery] - [#196035])
+- 2026.12.0 ([@frenck] - [#194568])
 
 ### Frontend
 
@@ -6265,6 +6538,44 @@ For a summary in a more readable format
 - Add address search to location selector ([@Suryeah] - [frontend#54351])
 - Update pnpm to v12.23.0 (@renovatebot - [frontend#56138])
 - Show integration categories in the Marketplace ([@frenck] - [frontend#55130])
+- Show when backup retention is paused for a location ([@matthiasdebaat] - [frontend#56088])
+- Show the connection error when logged out and the server is offline ([@piitaya] - [frontend#56139])
+- Fix integration names and toast overlap in startup details ([@piitaya] - [frontend#56147])
+- Give the tile icon's action its whole 48px area again ([@martin-s-a] - [frontend#56150])
+- 2026.12 beta - Fix add integration search focus ([@darkrain-nl] - [frontend#56151])
+- Show Home Assistant Link label on WebRTC in camera stream info ([@balloobbot] - [frontend#56153])
+- Restore dismissed energy meter suggestions ([@erwindouna] - [frontend#56156])
+- Fix the Bluetooth adapter count on the dashboard ([@wendevlin] - [frontend#56165])
+- Draw the slats of tilt-only covers from their state ([@bramkragten] - [frontend#56173])
+- Fix rows value bubble cut off in the card size editor ([@piitaya] - [frontend#56181])
+- Swipe to open or close the tilt of tilt-only covers ([@piitaya] - [frontend#56182])
+- Remove two marketplace tests that only cover helpers ([@wendevlin] - [frontend#56184])
+- Only offer the tab's categories in the Marketplace filter ([@wendevlin] - [frontend#56183])
+- Load Marketplace category icons only when they are shown ([@wendevlin] - [frontend#56185])
+- Show wake word names in the voice setup wizard ([@synesthesiam] - [frontend#56035])
+- Only add the entity name to energy devices when it tells them apart ([@lazerg] - [frontend#56192])
+- Add a Dismiss all button to energy meter suggestions ([@MindFreeze] - [frontend#56198])
+- Fill the mobile more info with the camera picture ([@piitaya] - [frontend#56199])
+- Show the device tooltip when hovering a name in the energy devices chart ([@MindFreeze] - [frontend#56200])
+- Show Home Assistant Link as the title of the signed out Link page ([@lazerg] - [frontend#56205])
+- Keep the startup details dialog at a fixed height ([@darkrain-nl] - [frontend#56209])
+- Keep the startup progress in view while the list scrolls ([@darkrain-nl] - [frontend#56213])
+- Open more-info from energy meter suggestion names ([@MindFreeze] - [frontend#56226])
+- Use Marketplace icons for app install and uninstall ([@balloobbot] - [frontend#56231])
+- Fix pause button size in narrow media control card ([@jay-to-the-dee] - [frontend#56256])
+- Replace brand titles in All brands with the brand name on each card ([@marcinbauer-ohf] - [frontend#56262])
+- Simplify the camera stream badge and handle unavailable cameras ([@wendevlin] - [frontend#56270])
+- Show a placeholder instead of a broken image for cameras ([@wendevlin] - [frontend#56271])
+- Keep MJPEG picture in picture updating in Firefox ([@wendevlin] - [frontend#56282])
+- Keep the camera stream details in sync with the player ([@piitaya] - [frontend#56286])
+- Mark "Add user" dialog fields for password managers ([@dk1] - [frontend#56180])
+- Fix the remote access card title and the webhooks help link ([@bramkragten] - [frontend#56290])
+- Always hide the camera player controls after a few seconds ([@wendevlin] - [frontend#56291])
+- Keep the camera stream and zoom when going full screen ([@wendevlin] - [frontend#56293])
+- Add capabilities to the entity selector filter ([@piitaya] - [frontend#56305])
+- Group discovered devices by integration in the add dialog ([@wendevlin] - [frontend#56315])
+- Keep visibility when an or matches despite an error in another branch ([@lazerg] - [frontend#56336])
+- Fix plural forms being ignored in many languages ([@wendevlin] - [frontend#56347])
 
 [#147928]: https://github.com/home-assistant/core/pull/147928
 [#153832]: https://github.com/home-assistant/core/pull/153832
@@ -6292,12 +6603,14 @@ For a summary in a more readable format
 [#180677]: https://github.com/home-assistant/core/pull/180677
 [#180891]: https://github.com/home-assistant/core/pull/180891
 [#181077]: https://github.com/home-assistant/core/pull/181077
+[#181228]: https://github.com/home-assistant/core/pull/181228
 [#181339]: https://github.com/home-assistant/core/pull/181339
 [#181391]: https://github.com/home-assistant/core/pull/181391
 [#181401]: https://github.com/home-assistant/core/pull/181401
 [#181699]: https://github.com/home-assistant/core/pull/181699
 [#181795]: https://github.com/home-assistant/core/pull/181795
 [#182079]: https://github.com/home-assistant/core/pull/182079
+[#182183]: https://github.com/home-assistant/core/pull/182183
 [#182221]: https://github.com/home-assistant/core/pull/182221
 [#182390]: https://github.com/home-assistant/core/pull/182390
 [#182395]: https://github.com/home-assistant/core/pull/182395
@@ -6323,10 +6636,12 @@ For a summary in a more readable format
 [#184180]: https://github.com/home-assistant/core/pull/184180
 [#184691]: https://github.com/home-assistant/core/pull/184691
 [#184781]: https://github.com/home-assistant/core/pull/184781
+[#184898]: https://github.com/home-assistant/core/pull/184898
 [#185154]: https://github.com/home-assistant/core/pull/185154
 [#185542]: https://github.com/home-assistant/core/pull/185542
 [#185557]: https://github.com/home-assistant/core/pull/185557
 [#185618]: https://github.com/home-assistant/core/pull/185618
+[#185750]: https://github.com/home-assistant/core/pull/185750
 [#185819]: https://github.com/home-assistant/core/pull/185819
 [#185994]: https://github.com/home-assistant/core/pull/185994
 [#186033]: https://github.com/home-assistant/core/pull/186033
@@ -6350,6 +6665,8 @@ For a summary in a more readable format
 [#187114]: https://github.com/home-assistant/core/pull/187114
 [#187155]: https://github.com/home-assistant/core/pull/187155
 [#187250]: https://github.com/home-assistant/core/pull/187250
+[#187264]: https://github.com/home-assistant/core/pull/187264
+[#187312]: https://github.com/home-assistant/core/pull/187312
 [#187512]: https://github.com/home-assistant/core/pull/187512
 [#187526]: https://github.com/home-assistant/core/pull/187526
 [#187651]: https://github.com/home-assistant/core/pull/187651
@@ -6397,6 +6714,7 @@ For a summary in a more readable format
 [#188702]: https://github.com/home-assistant/core/pull/188702
 [#188713]: https://github.com/home-assistant/core/pull/188713
 [#188725]: https://github.com/home-assistant/core/pull/188725
+[#188756]: https://github.com/home-assistant/core/pull/188756
 [#188768]: https://github.com/home-assistant/core/pull/188768
 [#188769]: https://github.com/home-assistant/core/pull/188769
 [#188771]: https://github.com/home-assistant/core/pull/188771
@@ -6500,6 +6818,7 @@ For a summary in a more readable format
 [#189292]: https://github.com/home-assistant/core/pull/189292
 [#189293]: https://github.com/home-assistant/core/pull/189293
 [#189296]: https://github.com/home-assistant/core/pull/189296
+[#189297]: https://github.com/home-assistant/core/pull/189297
 [#189300]: https://github.com/home-assistant/core/pull/189300
 [#189301]: https://github.com/home-assistant/core/pull/189301
 [#189304]: https://github.com/home-assistant/core/pull/189304
@@ -6622,6 +6941,7 @@ For a summary in a more readable format
 [#189588]: https://github.com/home-assistant/core/pull/189588
 [#189589]: https://github.com/home-assistant/core/pull/189589
 [#189590]: https://github.com/home-assistant/core/pull/189590
+[#189591]: https://github.com/home-assistant/core/pull/189591
 [#189595]: https://github.com/home-assistant/core/pull/189595
 [#189600]: https://github.com/home-assistant/core/pull/189600
 [#189602]: https://github.com/home-assistant/core/pull/189602
@@ -7050,6 +7370,7 @@ For a summary in a more readable format
 [#190252]: https://github.com/home-assistant/core/pull/190252
 [#190253]: https://github.com/home-assistant/core/pull/190253
 [#190255]: https://github.com/home-assistant/core/pull/190255
+[#190256]: https://github.com/home-assistant/core/pull/190256
 [#190258]: https://github.com/home-assistant/core/pull/190258
 [#190259]: https://github.com/home-assistant/core/pull/190259
 [#190263]: https://github.com/home-assistant/core/pull/190263
@@ -7099,6 +7420,7 @@ For a summary in a more readable format
 [#190333]: https://github.com/home-assistant/core/pull/190333
 [#190334]: https://github.com/home-assistant/core/pull/190334
 [#190335]: https://github.com/home-assistant/core/pull/190335
+[#190336]: https://github.com/home-assistant/core/pull/190336
 [#190339]: https://github.com/home-assistant/core/pull/190339
 [#190340]: https://github.com/home-assistant/core/pull/190340
 [#190341]: https://github.com/home-assistant/core/pull/190341
@@ -7181,12 +7503,14 @@ For a summary in a more readable format
 [#190466]: https://github.com/home-assistant/core/pull/190466
 [#190467]: https://github.com/home-assistant/core/pull/190467
 [#190469]: https://github.com/home-assistant/core/pull/190469
+[#190476]: https://github.com/home-assistant/core/pull/190476
 [#190485]: https://github.com/home-assistant/core/pull/190485
 [#190491]: https://github.com/home-assistant/core/pull/190491
 [#190492]: https://github.com/home-assistant/core/pull/190492
 [#190495]: https://github.com/home-assistant/core/pull/190495
 [#190497]: https://github.com/home-assistant/core/pull/190497
 [#190499]: https://github.com/home-assistant/core/pull/190499
+[#190500]: https://github.com/home-assistant/core/pull/190500
 [#190504]: https://github.com/home-assistant/core/pull/190504
 [#190506]: https://github.com/home-assistant/core/pull/190506
 [#190507]: https://github.com/home-assistant/core/pull/190507
@@ -7599,6 +7923,7 @@ For a summary in a more readable format
 [#191246]: https://github.com/home-assistant/core/pull/191246
 [#191247]: https://github.com/home-assistant/core/pull/191247
 [#191250]: https://github.com/home-assistant/core/pull/191250
+[#191252]: https://github.com/home-assistant/core/pull/191252
 [#191253]: https://github.com/home-assistant/core/pull/191253
 [#191254]: https://github.com/home-assistant/core/pull/191254
 [#191256]: https://github.com/home-assistant/core/pull/191256
@@ -7655,6 +7980,7 @@ For a summary in a more readable format
 [#191359]: https://github.com/home-assistant/core/pull/191359
 [#191360]: https://github.com/home-assistant/core/pull/191360
 [#191361]: https://github.com/home-assistant/core/pull/191361
+[#191363]: https://github.com/home-assistant/core/pull/191363
 [#191364]: https://github.com/home-assistant/core/pull/191364
 [#191365]: https://github.com/home-assistant/core/pull/191365
 [#191366]: https://github.com/home-assistant/core/pull/191366
@@ -7706,6 +8032,7 @@ For a summary in a more readable format
 [#191562]: https://github.com/home-assistant/core/pull/191562
 [#191563]: https://github.com/home-assistant/core/pull/191563
 [#191564]: https://github.com/home-assistant/core/pull/191564
+[#191566]: https://github.com/home-assistant/core/pull/191566
 [#191568]: https://github.com/home-assistant/core/pull/191568
 [#191569]: https://github.com/home-assistant/core/pull/191569
 [#191570]: https://github.com/home-assistant/core/pull/191570
@@ -7835,7 +8162,9 @@ For a summary in a more readable format
 [#191770]: https://github.com/home-assistant/core/pull/191770
 [#191771]: https://github.com/home-assistant/core/pull/191771
 [#191773]: https://github.com/home-assistant/core/pull/191773
+[#191774]: https://github.com/home-assistant/core/pull/191774
 [#191775]: https://github.com/home-assistant/core/pull/191775
+[#191778]: https://github.com/home-assistant/core/pull/191778
 [#191782]: https://github.com/home-assistant/core/pull/191782
 [#191784]: https://github.com/home-assistant/core/pull/191784
 [#191785]: https://github.com/home-assistant/core/pull/191785
@@ -8038,6 +8367,7 @@ For a summary in a more readable format
 [#192123]: https://github.com/home-assistant/core/pull/192123
 [#192124]: https://github.com/home-assistant/core/pull/192124
 [#192126]: https://github.com/home-assistant/core/pull/192126
+[#192129]: https://github.com/home-assistant/core/pull/192129
 [#192130]: https://github.com/home-assistant/core/pull/192130
 [#192132]: https://github.com/home-assistant/core/pull/192132
 [#192133]: https://github.com/home-assistant/core/pull/192133
@@ -8285,6 +8615,7 @@ For a summary in a more readable format
 [#192595]: https://github.com/home-assistant/core/pull/192595
 [#192596]: https://github.com/home-assistant/core/pull/192596
 [#192598]: https://github.com/home-assistant/core/pull/192598
+[#192601]: https://github.com/home-assistant/core/pull/192601
 [#192602]: https://github.com/home-assistant/core/pull/192602
 [#192606]: https://github.com/home-assistant/core/pull/192606
 [#192609]: https://github.com/home-assistant/core/pull/192609
@@ -8295,6 +8626,7 @@ For a summary in a more readable format
 [#192619]: https://github.com/home-assistant/core/pull/192619
 [#192624]: https://github.com/home-assistant/core/pull/192624
 [#192625]: https://github.com/home-assistant/core/pull/192625
+[#192626]: https://github.com/home-assistant/core/pull/192626
 [#192628]: https://github.com/home-assistant/core/pull/192628
 [#192629]: https://github.com/home-assistant/core/pull/192629
 [#192630]: https://github.com/home-assistant/core/pull/192630
@@ -8367,6 +8699,7 @@ For a summary in a more readable format
 [#192731]: https://github.com/home-assistant/core/pull/192731
 [#192733]: https://github.com/home-assistant/core/pull/192733
 [#192734]: https://github.com/home-assistant/core/pull/192734
+[#192736]: https://github.com/home-assistant/core/pull/192736
 [#192741]: https://github.com/home-assistant/core/pull/192741
 [#192742]: https://github.com/home-assistant/core/pull/192742
 [#192755]: https://github.com/home-assistant/core/pull/192755
@@ -8385,6 +8718,7 @@ For a summary in a more readable format
 [#192784]: https://github.com/home-assistant/core/pull/192784
 [#192785]: https://github.com/home-assistant/core/pull/192785
 [#192786]: https://github.com/home-assistant/core/pull/192786
+[#192788]: https://github.com/home-assistant/core/pull/192788
 [#192789]: https://github.com/home-assistant/core/pull/192789
 [#192790]: https://github.com/home-assistant/core/pull/192790
 [#192791]: https://github.com/home-assistant/core/pull/192791
@@ -8401,6 +8735,8 @@ For a summary in a more readable format
 [#192814]: https://github.com/home-assistant/core/pull/192814
 [#192816]: https://github.com/home-assistant/core/pull/192816
 [#192819]: https://github.com/home-assistant/core/pull/192819
+[#192820]: https://github.com/home-assistant/core/pull/192820
+[#192824]: https://github.com/home-assistant/core/pull/192824
 [#192825]: https://github.com/home-assistant/core/pull/192825
 [#192826]: https://github.com/home-assistant/core/pull/192826
 [#192827]: https://github.com/home-assistant/core/pull/192827
@@ -8515,12 +8851,14 @@ For a summary in a more readable format
 [#192993]: https://github.com/home-assistant/core/pull/192993
 [#192994]: https://github.com/home-assistant/core/pull/192994
 [#192998]: https://github.com/home-assistant/core/pull/192998
+[#192999]: https://github.com/home-assistant/core/pull/192999
 [#193000]: https://github.com/home-assistant/core/pull/193000
 [#193001]: https://github.com/home-assistant/core/pull/193001
 [#193005]: https://github.com/home-assistant/core/pull/193005
 [#193006]: https://github.com/home-assistant/core/pull/193006
 [#193009]: https://github.com/home-assistant/core/pull/193009
 [#193014]: https://github.com/home-assistant/core/pull/193014
+[#193015]: https://github.com/home-assistant/core/pull/193015
 [#193018]: https://github.com/home-assistant/core/pull/193018
 [#193019]: https://github.com/home-assistant/core/pull/193019
 [#193020]: https://github.com/home-assistant/core/pull/193020
@@ -8612,11 +8950,13 @@ For a summary in a more readable format
 [#193145]: https://github.com/home-assistant/core/pull/193145
 [#193146]: https://github.com/home-assistant/core/pull/193146
 [#193148]: https://github.com/home-assistant/core/pull/193148
+[#193151]: https://github.com/home-assistant/core/pull/193151
 [#193152]: https://github.com/home-assistant/core/pull/193152
 [#193153]: https://github.com/home-assistant/core/pull/193153
 [#193154]: https://github.com/home-assistant/core/pull/193154
 [#193155]: https://github.com/home-assistant/core/pull/193155
 [#193157]: https://github.com/home-assistant/core/pull/193157
+[#193158]: https://github.com/home-assistant/core/pull/193158
 [#193159]: https://github.com/home-assistant/core/pull/193159
 [#193160]: https://github.com/home-assistant/core/pull/193160
 [#193162]: https://github.com/home-assistant/core/pull/193162
@@ -8668,6 +9008,7 @@ For a summary in a more readable format
 [#193273]: https://github.com/home-assistant/core/pull/193273
 [#193274]: https://github.com/home-assistant/core/pull/193274
 [#193277]: https://github.com/home-assistant/core/pull/193277
+[#193278]: https://github.com/home-assistant/core/pull/193278
 [#193281]: https://github.com/home-assistant/core/pull/193281
 [#193284]: https://github.com/home-assistant/core/pull/193284
 [#193286]: https://github.com/home-assistant/core/pull/193286
@@ -8881,6 +9222,7 @@ For a summary in a more readable format
 [#193693]: https://github.com/home-assistant/core/pull/193693
 [#193695]: https://github.com/home-assistant/core/pull/193695
 [#193696]: https://github.com/home-assistant/core/pull/193696
+[#193697]: https://github.com/home-assistant/core/pull/193697
 [#193698]: https://github.com/home-assistant/core/pull/193698
 [#193701]: https://github.com/home-assistant/core/pull/193701
 [#193702]: https://github.com/home-assistant/core/pull/193702
@@ -8899,14 +9241,17 @@ For a summary in a more readable format
 [#193738]: https://github.com/home-assistant/core/pull/193738
 [#193739]: https://github.com/home-assistant/core/pull/193739
 [#193740]: https://github.com/home-assistant/core/pull/193740
+[#193741]: https://github.com/home-assistant/core/pull/193741
 [#193745]: https://github.com/home-assistant/core/pull/193745
 [#193747]: https://github.com/home-assistant/core/pull/193747
 [#193749]: https://github.com/home-assistant/core/pull/193749
 [#193750]: https://github.com/home-assistant/core/pull/193750
 [#193751]: https://github.com/home-assistant/core/pull/193751
 [#193752]: https://github.com/home-assistant/core/pull/193752
+[#193753]: https://github.com/home-assistant/core/pull/193753
 [#193755]: https://github.com/home-assistant/core/pull/193755
 [#193757]: https://github.com/home-assistant/core/pull/193757
+[#193763]: https://github.com/home-assistant/core/pull/193763
 [#193765]: https://github.com/home-assistant/core/pull/193765
 [#193767]: https://github.com/home-assistant/core/pull/193767
 [#193768]: https://github.com/home-assistant/core/pull/193768
@@ -8998,6 +9343,7 @@ For a summary in a more readable format
 [#193915]: https://github.com/home-assistant/core/pull/193915
 [#193916]: https://github.com/home-assistant/core/pull/193916
 [#193917]: https://github.com/home-assistant/core/pull/193917
+[#193918]: https://github.com/home-assistant/core/pull/193918
 [#193919]: https://github.com/home-assistant/core/pull/193919
 [#193921]: https://github.com/home-assistant/core/pull/193921
 [#193922]: https://github.com/home-assistant/core/pull/193922
@@ -9146,6 +9492,7 @@ For a summary in a more readable format
 [#194142]: https://github.com/home-assistant/core/pull/194142
 [#194144]: https://github.com/home-assistant/core/pull/194144
 [#194146]: https://github.com/home-assistant/core/pull/194146
+[#194147]: https://github.com/home-assistant/core/pull/194147
 [#194148]: https://github.com/home-assistant/core/pull/194148
 [#194149]: https://github.com/home-assistant/core/pull/194149
 [#194150]: https://github.com/home-assistant/core/pull/194150
@@ -9182,8 +9529,10 @@ For a summary in a more readable format
 [#194194]: https://github.com/home-assistant/core/pull/194194
 [#194196]: https://github.com/home-assistant/core/pull/194196
 [#194198]: https://github.com/home-assistant/core/pull/194198
+[#194201]: https://github.com/home-assistant/core/pull/194201
 [#194202]: https://github.com/home-assistant/core/pull/194202
 [#194203]: https://github.com/home-assistant/core/pull/194203
+[#194204]: https://github.com/home-assistant/core/pull/194204
 [#194205]: https://github.com/home-assistant/core/pull/194205
 [#194206]: https://github.com/home-assistant/core/pull/194206
 [#194207]: https://github.com/home-assistant/core/pull/194207
@@ -9268,6 +9617,7 @@ For a summary in a more readable format
 [#194340]: https://github.com/home-assistant/core/pull/194340
 [#194344]: https://github.com/home-assistant/core/pull/194344
 [#194345]: https://github.com/home-assistant/core/pull/194345
+[#194346]: https://github.com/home-assistant/core/pull/194346
 [#194347]: https://github.com/home-assistant/core/pull/194347
 [#194348]: https://github.com/home-assistant/core/pull/194348
 [#194349]: https://github.com/home-assistant/core/pull/194349
@@ -9309,6 +9659,7 @@ For a summary in a more readable format
 [#194394]: https://github.com/home-assistant/core/pull/194394
 [#194395]: https://github.com/home-assistant/core/pull/194395
 [#194396]: https://github.com/home-assistant/core/pull/194396
+[#194397]: https://github.com/home-assistant/core/pull/194397
 [#194398]: https://github.com/home-assistant/core/pull/194398
 [#194399]: https://github.com/home-assistant/core/pull/194399
 [#194400]: https://github.com/home-assistant/core/pull/194400
@@ -9318,12 +9669,14 @@ For a summary in a more readable format
 [#194407]: https://github.com/home-assistant/core/pull/194407
 [#194408]: https://github.com/home-assistant/core/pull/194408
 [#194409]: https://github.com/home-assistant/core/pull/194409
+[#194410]: https://github.com/home-assistant/core/pull/194410
 [#194412]: https://github.com/home-assistant/core/pull/194412
 [#194413]: https://github.com/home-assistant/core/pull/194413
 [#194414]: https://github.com/home-assistant/core/pull/194414
 [#194416]: https://github.com/home-assistant/core/pull/194416
 [#194417]: https://github.com/home-assistant/core/pull/194417
 [#194418]: https://github.com/home-assistant/core/pull/194418
+[#194419]: https://github.com/home-assistant/core/pull/194419
 [#194420]: https://github.com/home-assistant/core/pull/194420
 [#194424]: https://github.com/home-assistant/core/pull/194424
 [#194425]: https://github.com/home-assistant/core/pull/194425
@@ -9333,6 +9686,7 @@ For a summary in a more readable format
 [#194429]: https://github.com/home-assistant/core/pull/194429
 [#194430]: https://github.com/home-assistant/core/pull/194430
 [#194435]: https://github.com/home-assistant/core/pull/194435
+[#194442]: https://github.com/home-assistant/core/pull/194442
 [#194443]: https://github.com/home-assistant/core/pull/194443
 [#194447]: https://github.com/home-assistant/core/pull/194447
 [#194452]: https://github.com/home-assistant/core/pull/194452
@@ -9374,6 +9728,7 @@ For a summary in a more readable format
 [#194523]: https://github.com/home-assistant/core/pull/194523
 [#194524]: https://github.com/home-assistant/core/pull/194524
 [#194525]: https://github.com/home-assistant/core/pull/194525
+[#194526]: https://github.com/home-assistant/core/pull/194526
 [#194528]: https://github.com/home-assistant/core/pull/194528
 [#194529]: https://github.com/home-assistant/core/pull/194529
 [#194531]: https://github.com/home-assistant/core/pull/194531
@@ -9385,12 +9740,191 @@ For a summary in a more readable format
 [#194542]: https://github.com/home-assistant/core/pull/194542
 [#194543]: https://github.com/home-assistant/core/pull/194543
 [#194549]: https://github.com/home-assistant/core/pull/194549
+[#194551]: https://github.com/home-assistant/core/pull/194551
 [#194553]: https://github.com/home-assistant/core/pull/194553
+[#194557]: https://github.com/home-assistant/core/pull/194557
+[#194563]: https://github.com/home-assistant/core/pull/194563
+[#194564]: https://github.com/home-assistant/core/pull/194564
+[#194566]: https://github.com/home-assistant/core/pull/194566
+[#194568]: https://github.com/home-assistant/core/pull/194568
+[#194580]: https://github.com/home-assistant/core/pull/194580
+[#194581]: https://github.com/home-assistant/core/pull/194581
+[#194585]: https://github.com/home-assistant/core/pull/194585
+[#194597]: https://github.com/home-assistant/core/pull/194597
+[#194600]: https://github.com/home-assistant/core/pull/194600
+[#194604]: https://github.com/home-assistant/core/pull/194604
+[#194605]: https://github.com/home-assistant/core/pull/194605
+[#194607]: https://github.com/home-assistant/core/pull/194607
+[#194610]: https://github.com/home-assistant/core/pull/194610
+[#194619]: https://github.com/home-assistant/core/pull/194619
+[#194620]: https://github.com/home-assistant/core/pull/194620
+[#194642]: https://github.com/home-assistant/core/pull/194642
+[#194644]: https://github.com/home-assistant/core/pull/194644
+[#194650]: https://github.com/home-assistant/core/pull/194650
+[#194652]: https://github.com/home-assistant/core/pull/194652
+[#194657]: https://github.com/home-assistant/core/pull/194657
+[#194659]: https://github.com/home-assistant/core/pull/194659
+[#194664]: https://github.com/home-assistant/core/pull/194664
+[#194666]: https://github.com/home-assistant/core/pull/194666
+[#194683]: https://github.com/home-assistant/core/pull/194683
+[#194689]: https://github.com/home-assistant/core/pull/194689
+[#194713]: https://github.com/home-assistant/core/pull/194713
+[#194720]: https://github.com/home-assistant/core/pull/194720
+[#194723]: https://github.com/home-assistant/core/pull/194723
+[#194728]: https://github.com/home-assistant/core/pull/194728
+[#194730]: https://github.com/home-assistant/core/pull/194730
+[#194732]: https://github.com/home-assistant/core/pull/194732
+[#194734]: https://github.com/home-assistant/core/pull/194734
+[#194737]: https://github.com/home-assistant/core/pull/194737
+[#194740]: https://github.com/home-assistant/core/pull/194740
+[#194755]: https://github.com/home-assistant/core/pull/194755
+[#194764]: https://github.com/home-assistant/core/pull/194764
+[#194770]: https://github.com/home-assistant/core/pull/194770
+[#194771]: https://github.com/home-assistant/core/pull/194771
+[#194791]: https://github.com/home-assistant/core/pull/194791
+[#194794]: https://github.com/home-assistant/core/pull/194794
+[#194796]: https://github.com/home-assistant/core/pull/194796
+[#194800]: https://github.com/home-assistant/core/pull/194800
+[#194805]: https://github.com/home-assistant/core/pull/194805
+[#194809]: https://github.com/home-assistant/core/pull/194809
+[#194823]: https://github.com/home-assistant/core/pull/194823
+[#194825]: https://github.com/home-assistant/core/pull/194825
+[#194827]: https://github.com/home-assistant/core/pull/194827
+[#194828]: https://github.com/home-assistant/core/pull/194828
+[#194829]: https://github.com/home-assistant/core/pull/194829
+[#194831]: https://github.com/home-assistant/core/pull/194831
+[#194835]: https://github.com/home-assistant/core/pull/194835
+[#194841]: https://github.com/home-assistant/core/pull/194841
+[#194843]: https://github.com/home-assistant/core/pull/194843
+[#194847]: https://github.com/home-assistant/core/pull/194847
+[#194848]: https://github.com/home-assistant/core/pull/194848
+[#194853]: https://github.com/home-assistant/core/pull/194853
+[#194855]: https://github.com/home-assistant/core/pull/194855
+[#194856]: https://github.com/home-assistant/core/pull/194856
+[#194858]: https://github.com/home-assistant/core/pull/194858
+[#194859]: https://github.com/home-assistant/core/pull/194859
+[#194861]: https://github.com/home-assistant/core/pull/194861
+[#194866]: https://github.com/home-assistant/core/pull/194866
+[#194890]: https://github.com/home-assistant/core/pull/194890
+[#194891]: https://github.com/home-assistant/core/pull/194891
+[#194894]: https://github.com/home-assistant/core/pull/194894
+[#194896]: https://github.com/home-assistant/core/pull/194896
+[#194899]: https://github.com/home-assistant/core/pull/194899
+[#194908]: https://github.com/home-assistant/core/pull/194908
+[#194911]: https://github.com/home-assistant/core/pull/194911
+[#194913]: https://github.com/home-assistant/core/pull/194913
+[#194927]: https://github.com/home-assistant/core/pull/194927
+[#194943]: https://github.com/home-assistant/core/pull/194943
+[#194946]: https://github.com/home-assistant/core/pull/194946
+[#194960]: https://github.com/home-assistant/core/pull/194960
+[#194975]: https://github.com/home-assistant/core/pull/194975
+[#194987]: https://github.com/home-assistant/core/pull/194987
+[#194988]: https://github.com/home-assistant/core/pull/194988
+[#194990]: https://github.com/home-assistant/core/pull/194990
+[#194991]: https://github.com/home-assistant/core/pull/194991
+[#194996]: https://github.com/home-assistant/core/pull/194996
+[#194999]: https://github.com/home-assistant/core/pull/194999
+[#195012]: https://github.com/home-assistant/core/pull/195012
+[#195031]: https://github.com/home-assistant/core/pull/195031
+[#195036]: https://github.com/home-assistant/core/pull/195036
+[#195040]: https://github.com/home-assistant/core/pull/195040
+[#195045]: https://github.com/home-assistant/core/pull/195045
+[#195079]: https://github.com/home-assistant/core/pull/195079
+[#195090]: https://github.com/home-assistant/core/pull/195090
+[#195097]: https://github.com/home-assistant/core/pull/195097
+[#195107]: https://github.com/home-assistant/core/pull/195107
+[#195108]: https://github.com/home-assistant/core/pull/195108
+[#195116]: https://github.com/home-assistant/core/pull/195116
+[#195119]: https://github.com/home-assistant/core/pull/195119
+[#195125]: https://github.com/home-assistant/core/pull/195125
+[#195129]: https://github.com/home-assistant/core/pull/195129
+[#195131]: https://github.com/home-assistant/core/pull/195131
+[#195132]: https://github.com/home-assistant/core/pull/195132
+[#195134]: https://github.com/home-assistant/core/pull/195134
+[#195140]: https://github.com/home-assistant/core/pull/195140
+[#195161]: https://github.com/home-assistant/core/pull/195161
+[#195180]: https://github.com/home-assistant/core/pull/195180
+[#195189]: https://github.com/home-assistant/core/pull/195189
+[#195194]: https://github.com/home-assistant/core/pull/195194
+[#195198]: https://github.com/home-assistant/core/pull/195198
+[#195204]: https://github.com/home-assistant/core/pull/195204
+[#195209]: https://github.com/home-assistant/core/pull/195209
+[#195241]: https://github.com/home-assistant/core/pull/195241
+[#195242]: https://github.com/home-assistant/core/pull/195242
+[#195244]: https://github.com/home-assistant/core/pull/195244
+[#195245]: https://github.com/home-assistant/core/pull/195245
+[#195249]: https://github.com/home-assistant/core/pull/195249
+[#195252]: https://github.com/home-assistant/core/pull/195252
+[#195272]: https://github.com/home-assistant/core/pull/195272
+[#195273]: https://github.com/home-assistant/core/pull/195273
+[#195284]: https://github.com/home-assistant/core/pull/195284
+[#195309]: https://github.com/home-assistant/core/pull/195309
+[#195328]: https://github.com/home-assistant/core/pull/195328
+[#195342]: https://github.com/home-assistant/core/pull/195342
+[#195343]: https://github.com/home-assistant/core/pull/195343
+[#195373]: https://github.com/home-assistant/core/pull/195373
+[#195382]: https://github.com/home-assistant/core/pull/195382
+[#195383]: https://github.com/home-assistant/core/pull/195383
+[#195390]: https://github.com/home-assistant/core/pull/195390
+[#195396]: https://github.com/home-assistant/core/pull/195396
+[#195401]: https://github.com/home-assistant/core/pull/195401
+[#195414]: https://github.com/home-assistant/core/pull/195414
+[#195424]: https://github.com/home-assistant/core/pull/195424
+[#195430]: https://github.com/home-assistant/core/pull/195430
+[#195457]: https://github.com/home-assistant/core/pull/195457
+[#195485]: https://github.com/home-assistant/core/pull/195485
+[#195491]: https://github.com/home-assistant/core/pull/195491
+[#195520]: https://github.com/home-assistant/core/pull/195520
+[#195546]: https://github.com/home-assistant/core/pull/195546
+[#195585]: https://github.com/home-assistant/core/pull/195585
+[#195588]: https://github.com/home-assistant/core/pull/195588
+[#195591]: https://github.com/home-assistant/core/pull/195591
+[#195604]: https://github.com/home-assistant/core/pull/195604
+[#195624]: https://github.com/home-assistant/core/pull/195624
+[#195629]: https://github.com/home-assistant/core/pull/195629
+[#195630]: https://github.com/home-assistant/core/pull/195630
+[#195671]: https://github.com/home-assistant/core/pull/195671
+[#195679]: https://github.com/home-assistant/core/pull/195679
+[#195684]: https://github.com/home-assistant/core/pull/195684
+[#195700]: https://github.com/home-assistant/core/pull/195700
+[#195701]: https://github.com/home-assistant/core/pull/195701
+[#195709]: https://github.com/home-assistant/core/pull/195709
+[#195717]: https://github.com/home-assistant/core/pull/195717
+[#195761]: https://github.com/home-assistant/core/pull/195761
+[#195766]: https://github.com/home-assistant/core/pull/195766
+[#195801]: https://github.com/home-assistant/core/pull/195801
+[#195803]: https://github.com/home-assistant/core/pull/195803
+[#195804]: https://github.com/home-assistant/core/pull/195804
+[#195805]: https://github.com/home-assistant/core/pull/195805
+[#195809]: https://github.com/home-assistant/core/pull/195809
+[#195839]: https://github.com/home-assistant/core/pull/195839
+[#195840]: https://github.com/home-assistant/core/pull/195840
+[#195845]: https://github.com/home-assistant/core/pull/195845
+[#195847]: https://github.com/home-assistant/core/pull/195847
+[#195853]: https://github.com/home-assistant/core/pull/195853
+[#195882]: https://github.com/home-assistant/core/pull/195882
+[#195887]: https://github.com/home-assistant/core/pull/195887
+[#195893]: https://github.com/home-assistant/core/pull/195893
+[#195894]: https://github.com/home-assistant/core/pull/195894
+[#195896]: https://github.com/home-assistant/core/pull/195896
+[#195913]: https://github.com/home-assistant/core/pull/195913
+[#195914]: https://github.com/home-assistant/core/pull/195914
+[#195924]: https://github.com/home-assistant/core/pull/195924
+[#195925]: https://github.com/home-assistant/core/pull/195925
+[#195952]: https://github.com/home-assistant/core/pull/195952
+[#195967]: https://github.com/home-assistant/core/pull/195967
+[#195972]: https://github.com/home-assistant/core/pull/195972
+[#195996]: https://github.com/home-assistant/core/pull/195996
+[#196002]: https://github.com/home-assistant/core/pull/196002
+[#196029]: https://github.com/home-assistant/core/pull/196029
+[#196035]: https://github.com/home-assistant/core/pull/196035
 [@2xPower]: https://github.com/2xPower
+[@8none1]: https://github.com/8none1
 [@ANDROIDHASSAN]: https://github.com/ANDROIDHASSAN
 [@Aarklendoia]: https://github.com/Aarklendoia
 [@AlCalzone]: https://github.com/AlCalzone
 [@AntoineLav]: https://github.com/AntoineLav
+[@Apertur3]: https://github.com/Apertur3
 [@AustinBrunkhorst]: https://github.com/AustinBrunkhorst
 [@Azlan-A1]: https://github.com/Azlan-A1
 [@Bascht74]: https://github.com/Bascht74
@@ -9403,9 +9937,11 @@ For a summary in a more readable format
 [@Cptmeme]: https://github.com/Cptmeme
 [@Crocmagnon]: https://github.com/Crocmagnon
 [@CubeZ2mDeveloper]: https://github.com/CubeZ2mDeveloper
+[@CutSnake01]: https://github.com/CutSnake01
 [@DAB-LABS]: https://github.com/DAB-LABS
 [@DJjohn07]: https://github.com/DJjohn07
 [@DaanVervacke]: https://github.com/DaanVervacke
+[@DanShinde]: https://github.com/DanShinde
 [@Danielhiversen]: https://github.com/Danielhiversen
 [@DavidMagyarics]: https://github.com/DavidMagyarics
 [@DerGuru]: https://github.com/DerGuru
@@ -9420,6 +9956,7 @@ For a summary in a more readable format
 [@Eldemarkki]: https://github.com/Eldemarkki
 [@FTMManager]: https://github.com/FTMManager
 [@FlemmingKrarup]: https://github.com/FlemmingKrarup
+[@FrankTub]: https://github.com/FrankTub
 [@FredM67]: https://github.com/FredM67
 [@Freekers]: https://github.com/Freekers
 [@Galorhallen]: https://github.com/Galorhallen
@@ -9442,10 +9979,13 @@ For a summary in a more readable format
 [@JulianHock]: https://github.com/JulianHock
 [@Jump-333]: https://github.com/Jump-333
 [@KJonline]: https://github.com/KJonline
+[@KainanP]: https://github.com/KainanP
 [@Kane610]: https://github.com/Kane610
 [@KapJI]: https://github.com/KapJI
 [@Kevin-Tamayose]: https://github.com/Kevin-Tamayose
 [@KindOfNerdy]: https://github.com/KindOfNerdy
+[@LaStrada]: https://github.com/LaStrada
+[@LemonCondor]: https://github.com/LemonCondor
 [@LennP]: https://github.com/LennP
 [@Linkplay2020]: https://github.com/Linkplay2020
 [@LouisChrist]: https://github.com/LouisChrist
@@ -9461,6 +10001,7 @@ For a summary in a more readable format
 [@Mattheinrichs]: https://github.com/Mattheinrichs
 [@MattieGit]: https://github.com/MattieGit
 [@Mawox]: https://github.com/Mawox
+[@Mephisto090]: https://github.com/Mephisto090
 [@Michael-Civitillo]: https://github.com/Michael-Civitillo
 [@MichaelMKKelly]: https://github.com/MichaelMKKelly
 [@Miggets7]: https://github.com/Miggets7
@@ -9508,12 +10049,15 @@ For a summary in a more readable format
 [@TeroPihlaja]: https://github.com/TeroPihlaja
 [@TheFes]: https://github.com/TheFes
 [@TheJulianJES]: https://github.com/TheJulianJES
+[@TiSocks]: https://github.com/TiSocks
 [@TimoPtr]: https://github.com/TimoPtr
 [@Tommatheussen]: https://github.com/Tommatheussen
 [@Torwein1964]: https://github.com/Torwein1964
 [@Uli112Winsen]: https://github.com/Uli112Winsen
+[@VIKTORVAV99]: https://github.com/VIKTORVAV99
 [@ViviBeri]: https://github.com/ViviBeri
 [@Vortitron]: https://github.com/Vortitron
+[@Wheemer]: https://github.com/Wheemer
 [@WilliamCoenen]: https://github.com/WilliamCoenen
 [@Xavinooo]: https://github.com/Xavinooo
 [@XiaoLing-git]: https://github.com/XiaoLing-git
@@ -9528,6 +10072,7 @@ For a summary in a more readable format
 [@ab-tools]: https://github.com/ab-tools
 [@abmantis]: https://github.com/abmantis
 [@adam-the-hero]: https://github.com/adam-the-hero
+[@adamjernst]: https://github.com/adamjernst
 [@adamsc]: https://github.com/adamsc
 [@adorobis]: https://github.com/adorobis
 [@agners]: https://github.com/agners
@@ -9548,6 +10093,7 @@ For a summary in a more readable format
 [@andrew-codechimp]: https://github.com/andrew-codechimp
 [@angelnu]: https://github.com/angelnu
 [@anorakophobia]: https://github.com/anorakophobia
+[@armandkd]: https://github.com/armandkd
 [@arturpragacz]: https://github.com/arturpragacz
 [@astrandb]: https://github.com/astrandb
 [@azuttre]: https://github.com/azuttre
@@ -9556,6 +10102,7 @@ For a summary in a more readable format
 [@barneyonline]: https://github.com/barneyonline
 [@bartvanraaij]: https://github.com/bartvanraaij
 [@baylanger]: https://github.com/baylanger
+[@bazwilliams]: https://github.com/bazwilliams
 [@beja19]: https://github.com/beja19
 [@benv666]: https://github.com/benv666
 [@bestycame]: https://github.com/bestycame
@@ -9591,13 +10138,16 @@ For a summary in a more readable format
 [@cmatte]: https://github.com/cmatte
 [@cmroche]: https://github.com/cmroche
 [@cnotin]: https://github.com/cnotin
+[@codesalatdev]: https://github.com/codesalatdev
 [@coen1111]: https://github.com/coen1111
 [@colinsurprenant]: https://github.com/colinsurprenant
 [@costajohnt]: https://github.com/costajohnt
 [@covrigm12]: https://github.com/covrigm12
 [@cpruijsen]: https://github.com/cpruijsen
+[@cvsb-prog]: https://github.com/cvsb-prog
 [@cwiedel]: https://github.com/cwiedel
 [@cyberjunky]: https://github.com/cyberjunky
+[@d01]: https://github.com/d01
 [@dan-r]: https://github.com/dan-r
 [@danieldotnl]: https://github.com/danieldotnl
 [@danrspencer]: https://github.com/danrspencer
@@ -9607,6 +10157,7 @@ For a summary in a more readable format
 [@dbuezas]: https://github.com/dbuezas
 [@derekcentrico]: https://github.com/derekcentrico
 [@dermotduffy]: https://github.com/dermotduffy
+[@dk1]: https://github.com/dk1
 [@dknowles2]: https://github.com/dknowles2
 [@dontinelli]: https://github.com/dontinelli
 [@dotvav]: https://github.com/dotvav
@@ -9615,12 +10166,14 @@ For a summary in a more readable format
 [@dvx76]: https://github.com/dvx76
 [@ebaschiera]: https://github.com/ebaschiera
 [@eduardoj]: https://github.com/eduardoj
+[@eifinger]: https://github.com/eifinger
 [@eikw]: https://github.com/eikw
 [@eliaslecomte]: https://github.com/eliaslecomte
 [@elmurato]: https://github.com/elmurato
 [@eltakoal]: https://github.com/eltakoal
 [@elupus]: https://github.com/elupus
 [@emontnemery]: https://github.com/emontnemery
+[@enguar80]: https://github.com/enguar80
 [@epenet]: https://github.com/epenet
 [@ernetas]: https://github.com/ernetas
 [@erotpar]: https://github.com/erotpar
@@ -9657,6 +10210,7 @@ For a summary in a more readable format
 [@giuliodali]: https://github.com/giuliodali
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [@glenndehaan]: https://github.com/glenndehaan
+[@godara-alt]: https://github.com/godara-alt
 [@goetzc]: https://github.com/goetzc
 [@googanhiem]: https://github.com/googanhiem
 [@grahamwetzler]: https://github.com/grahamwetzler
@@ -9665,6 +10219,7 @@ For a summary in a more readable format
 [@hCoureau]: https://github.com/hCoureau
 [@ha-newbie]: https://github.com/ha-newbie
 [@hastarin]: https://github.com/hastarin
+[@helmerzNL]: https://github.com/helmerzNL
 [@henfri]: https://github.com/henfri
 [@hereiszepedro]: https://github.com/hereiszepedro
 [@hoffmang9]: https://github.com/hoffmang9
@@ -9676,6 +10231,7 @@ For a summary in a more readable format
 [@imhotep]: https://github.com/imhotep
 [@indevolt-y]: https://github.com/indevolt-y
 [@inventor7777]: https://github.com/inventor7777
+[@isaacrushworth2002]: https://github.com/isaacrushworth2002
 [@ispysoftware]: https://github.com/ispysoftware
 [@iulianmac]: https://github.com/iulianmac
 [@ivenos]: https://github.com/ivenos
@@ -9686,12 +10242,14 @@ For a summary in a more readable format
 [@janvt]: https://github.com/janvt
 [@jasaw]: https://github.com/jasaw
 [@javitonino]: https://github.com/javitonino
+[@jay-to-the-dee]: https://github.com/jay-to-the-dee
 [@jbouwh]: https://github.com/jbouwh
 [@jbuck2005]: https://github.com/jbuck2005
 [@jchassin]: https://github.com/jchassin
 [@jebentancour]: https://github.com/jebentancour
 [@jerome-pouiller]: https://github.com/jerome-pouiller
 [@jfietz]: https://github.com/jfietz
+[@jgaalen]: https://github.com/jgaalen
 [@jharris4]: https://github.com/jharris4
 [@jieinfo]: https://github.com/jieinfo
 [@jimjaeger]: https://github.com/jimjaeger
@@ -9699,6 +10257,7 @@ For a summary in a more readable format
 [@jjprz]: https://github.com/jjprz
 [@jlssmt]: https://github.com/jlssmt
 [@jmrosNL]: https://github.com/jmrosNL
+[@jnsgruk]: https://github.com/jnsgruk
 [@joe-meyer]: https://github.com/joe-meyer
 [@johanzander]: https://github.com/johanzander
 [@jonathancurrie]: https://github.com/jonathancurrie
@@ -9718,6 +10277,7 @@ For a summary in a more readable format
 [@kayloehmann]: https://github.com/kayloehmann
 [@kbx81]: https://github.com/kbx81
 [@kdvlr]: https://github.com/kdvlr
+[@kiracus]: https://github.com/kiracus
 [@kjboyleii]: https://github.com/kjboyleii
 [@kloppenburga]: https://github.com/kloppenburga
 [@krismolendyke]: https://github.com/krismolendyke
@@ -9733,6 +10293,7 @@ For a summary in a more readable format
 [@ljmerza]: https://github.com/ljmerza
 [@loebi-ch]: https://github.com/loebi-ch
 [@lollo0296]: https://github.com/lollo0296
+[@ltechdnb]: https://github.com/ltechdnb
 [@lucemans]: https://github.com/lucemans
 [@luck-y13]: https://github.com/luck-y13
 [@ludgerbeckmann]: https://github.com/ludgerbeckmann
@@ -9740,6 +10301,7 @@ For a summary in a more readable format
 [@luukvisser]: https://github.com/luukvisser
 [@lxq890115]: https://github.com/lxq890115
 [@maartenla]: https://github.com/maartenla
+[@mabhub]: https://github.com/mabhub
 [@madsvonqualen]: https://github.com/madsvonqualen
 [@marcelveldt]: https://github.com/marcelveldt
 [@marcinbauer-ohf]: https://github.com/marcinbauer-ohf
@@ -9777,6 +10339,7 @@ For a summary in a more readable format
 [@mtandersson]: https://github.com/mtandersson
 [@natekspencer]: https://github.com/natekspencer
 [@navjul]: https://github.com/navjul
+[@neilbrookins]: https://github.com/neilbrookins
 [@neoyarus]: https://github.com/neoyarus
 [@nexblue-maintainer]: https://github.com/nexblue-maintainer
 [@neyzm]: https://github.com/neyzm
@@ -9794,11 +10357,14 @@ For a summary in a more readable format
 [@pantherale0]: https://github.com/pantherale0
 [@pballhausen]: https://github.com/pballhausen
 [@pcan08]: https://github.com/pcan08
+[@peteS-UK]: https://github.com/peteS-UK
 [@phedoreanu]: https://github.com/phedoreanu
 [@philmale]: https://github.com/philmale
 [@piitaya]: https://github.com/piitaya
 [@pkolbus]: https://github.com/pkolbus
 [@pleasantone]: https://github.com/pleasantone
+[@ppuetsch]: https://github.com/ppuetsch
+[@prana-dev-official]: https://github.com/prana-dev-official
 [@pszypowicz]: https://github.com/pszypowicz
 [@ptarjan]: https://github.com/ptarjan
 [@ptweezy]: https://github.com/ptweezy
@@ -9810,20 +10376,25 @@ For a summary in a more readable format
 [@rasadregmi]: https://github.com/rasadregmi
 [@rasmusbe]: https://github.com/rasmusbe
 [@rbressers]: https://github.com/rbressers
+[@rccoleman]: https://github.com/rccoleman
+[@rlippmann]: https://github.com/rlippmann
 [@roberty99]: https://github.com/roberty99
 [@robotsnh]: https://github.com/robotsnh
 [@rohit0407org]: https://github.com/rohit0407org
+[@rokam]: https://github.com/rokam
 [@ronaldvdmeer]: https://github.com/ronaldvdmeer
 [@rrooggiieerr]: https://github.com/rrooggiieerr
 [@rubempoli]: https://github.com/rubempoli
 [@rubo77]: https://github.com/rubo77
 [@ryan-ronnander]: https://github.com/ryan-ronnander
+[@rytilahti]: https://github.com/rytilahti
 [@sadilek]: https://github.com/sadilek
 [@saihtaM]: https://github.com/saihtaM
 [@sairon]: https://github.com/sairon
 [@samhologram]: https://github.com/samhologram
 [@sannapaulsson]: https://github.com/sannapaulsson
 [@sarahseidman]: https://github.com/sarahseidman
+[@scardus]: https://github.com/scardus
 [@scop]: https://github.com/scop
 [@silamon]: https://github.com/silamon
 [@sinner4saints]: https://github.com/sinner4saints
@@ -9870,6 +10441,7 @@ For a summary in a more readable format
 [@vanshikayadav6153-ai]: https://github.com/vanshikayadav6153-ai
 [@vddgil]: https://github.com/vddgil
 [@veteranbv]: https://github.com/veteranbv
+[@virgafox]: https://github.com/virgafox
 [@vlw]: https://github.com/vlw
 [@vmartinv]: https://github.com/vmartinv
 [@vsg005]: https://github.com/vsg005
@@ -9879,6 +10451,7 @@ For a summary in a more readable format
 [@wimpie70]: https://github.com/wimpie70
 [@wit3]: https://github.com/wit3
 [@xblitz]: https://github.com/xblitz
+[@xenjke]: https://github.com/xenjke
 [@xuing]: https://github.com/xuing
 [@yosilevy]: https://github.com/yosilevy
 [@yuxincs]: https://github.com/yuxincs
@@ -10246,6 +10819,7 @@ For a summary in a more readable format
 [frontend#56032]: https://github.com/home-assistant/frontend/pull/56032
 [frontend#56033]: https://github.com/home-assistant/frontend/pull/56033
 [frontend#56034]: https://github.com/home-assistant/frontend/pull/56034
+[frontend#56035]: https://github.com/home-assistant/frontend/pull/56035
 [frontend#56036]: https://github.com/home-assistant/frontend/pull/56036
 [frontend#56038]: https://github.com/home-assistant/frontend/pull/56038
 [frontend#56039]: https://github.com/home-assistant/frontend/pull/56039
@@ -10279,6 +10853,7 @@ For a summary in a more readable format
 [frontend#56084]: https://github.com/home-assistant/frontend/pull/56084
 [frontend#56086]: https://github.com/home-assistant/frontend/pull/56086
 [frontend#56087]: https://github.com/home-assistant/frontend/pull/56087
+[frontend#56088]: https://github.com/home-assistant/frontend/pull/56088
 [frontend#56089]: https://github.com/home-assistant/frontend/pull/56089
 [frontend#56090]: https://github.com/home-assistant/frontend/pull/56090
 [frontend#56093]: https://github.com/home-assistant/frontend/pull/56093
@@ -10303,4 +10878,40 @@ For a summary in a more readable format
 [frontend#56134]: https://github.com/home-assistant/frontend/pull/56134
 [frontend#56137]: https://github.com/home-assistant/frontend/pull/56137
 [frontend#56138]: https://github.com/home-assistant/frontend/pull/56138
+[frontend#56139]: https://github.com/home-assistant/frontend/pull/56139
 [frontend#56140]: https://github.com/home-assistant/frontend/pull/56140
+[frontend#56147]: https://github.com/home-assistant/frontend/pull/56147
+[frontend#56150]: https://github.com/home-assistant/frontend/pull/56150
+[frontend#56151]: https://github.com/home-assistant/frontend/pull/56151
+[frontend#56153]: https://github.com/home-assistant/frontend/pull/56153
+[frontend#56156]: https://github.com/home-assistant/frontend/pull/56156
+[frontend#56165]: https://github.com/home-assistant/frontend/pull/56165
+[frontend#56173]: https://github.com/home-assistant/frontend/pull/56173
+[frontend#56180]: https://github.com/home-assistant/frontend/pull/56180
+[frontend#56181]: https://github.com/home-assistant/frontend/pull/56181
+[frontend#56182]: https://github.com/home-assistant/frontend/pull/56182
+[frontend#56183]: https://github.com/home-assistant/frontend/pull/56183
+[frontend#56184]: https://github.com/home-assistant/frontend/pull/56184
+[frontend#56185]: https://github.com/home-assistant/frontend/pull/56185
+[frontend#56192]: https://github.com/home-assistant/frontend/pull/56192
+[frontend#56198]: https://github.com/home-assistant/frontend/pull/56198
+[frontend#56199]: https://github.com/home-assistant/frontend/pull/56199
+[frontend#56200]: https://github.com/home-assistant/frontend/pull/56200
+[frontend#56205]: https://github.com/home-assistant/frontend/pull/56205
+[frontend#56209]: https://github.com/home-assistant/frontend/pull/56209
+[frontend#56213]: https://github.com/home-assistant/frontend/pull/56213
+[frontend#56226]: https://github.com/home-assistant/frontend/pull/56226
+[frontend#56231]: https://github.com/home-assistant/frontend/pull/56231
+[frontend#56256]: https://github.com/home-assistant/frontend/pull/56256
+[frontend#56262]: https://github.com/home-assistant/frontend/pull/56262
+[frontend#56270]: https://github.com/home-assistant/frontend/pull/56270
+[frontend#56271]: https://github.com/home-assistant/frontend/pull/56271
+[frontend#56282]: https://github.com/home-assistant/frontend/pull/56282
+[frontend#56286]: https://github.com/home-assistant/frontend/pull/56286
+[frontend#56290]: https://github.com/home-assistant/frontend/pull/56290
+[frontend#56291]: https://github.com/home-assistant/frontend/pull/56291
+[frontend#56293]: https://github.com/home-assistant/frontend/pull/56293
+[frontend#56305]: https://github.com/home-assistant/frontend/pull/56305
+[frontend#56315]: https://github.com/home-assistant/frontend/pull/56315
+[frontend#56336]: https://github.com/home-assistant/frontend/pull/56336
+[frontend#56347]: https://github.com/home-assistant/frontend/pull/56347
