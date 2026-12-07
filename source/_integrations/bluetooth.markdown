@@ -71,11 +71,7 @@ volumes:
 docker run --cap-add=NET_ADMIN --cap-add=NET_RAW -v /run/dbus:/run/dbus:ro ...
 ```
 
-{% note %}
-`NET_ADMIN` and `NET_RAW` capabilities must be effective in the host's initial user namespace for Bluetooth management sockets (`AF_BLUETOOTH`) to work. In a **rootless container** (such as rootless Podman, rootless Docker, or Kubernetes with user namespaces), those capabilities apply only within the container's user namespace, so Bluetooth management remains unavailable even if `CapEff` inside the container shows both capabilities enabled.
-
-To get full local Bluetooth support, run Home Assistant in a rootful container or on [Home Assistant Operating System](/installation/), or use a [Bluetooth proxy](/connectivity/bluetooth/#bluetooth-proxies) instead of a local adapter.
-{% endnote %}
+The container must run as root on the host. In a rootless container, these capabilities don't take effect, and Bluetooth runs in degraded mode. The documentation does not support rootless containers.
 
 **D-Bus socket:**
 
@@ -132,9 +128,7 @@ Home Assistant can use your Bluetooth adapter, but only with limited functions. 
 #### Resolution
 
 1. Go to {% my info title="**Settings** > **About**" %} and check the **Installation method**.
-2. If it says **Home Assistant Container** or **Unsupported Third Party Container**:
-   - If you run a **rootless container** (for example, rootless Podman or rootless Docker), adding `NET_ADMIN` and `NET_RAW` cannot enable Bluetooth management because Linux evaluates `AF_BLUETOOTH` management capabilities against the initial user namespace. Run a rootful container, switch to [Home Assistant Operating System](/installation/), or use a [Bluetooth proxy](/connectivity/bluetooth/#bluetooth-proxies).
-   - Otherwise, add the required permissions to your container. Follow the steps in [Additional details for Container](#additional-details-for-container), then recreate the container with the new settings. For example, with Docker Compose, run `docker compose up -d`. Restarting the container isn't enough, because Docker only applies the new permissions when it creates the container.
+2. If it says **Home Assistant Container** or **Unsupported Third Party Container**, add the required permissions to your container. Follow the steps in [Additional details for Container](#additional-details-for-container), then recreate the container with the new settings. For example, with Docker Compose, run `docker compose up -d`. Restarting the container isn't enough because Docker applies the new permissions only when it creates the container. The permissions only take effect if the container runs as root.
 3. If it says **Home Assistant OS** or **Home Assistant Supervised**, you don't need to change any permissions yourself, because they're set up automatically. If you still see the repair, [report the issue](/help/reporting_issues/) and include your [system information](/more-info/system-information/).
 
 {% enddetails %}
