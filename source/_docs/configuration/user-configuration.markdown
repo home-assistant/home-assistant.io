@@ -165,10 +165,11 @@ Prerequisites:
 
 - You need administrator rights.
 - You use Home Assistant in a browser. The Home Assistant Companion apps don't offer this.
-- The person has a user account that is active. You can't view Home Assistant as the owner, as a system user, or as yourself.
+- The user account is active. You can't view Home Assistant as a person without a user account, as the owner, as a system user, or as yourself.
 
 1. Go to {% my people title="**Settings** > **People**" %}.
-2. Next to the person, select {% icon "mdi:eye-outline" %} **View as this user**.
+   - To view Home Assistant as a user account that is not linked to a person, select the **Users** tab.
+2. Next to the person or user, select {% icon "mdi:eye-outline" %} **View as this user**.
    - Result: Home Assistant opens in a new window, signed in as that person. A colored frame and a **Viewing as** banner show that you are not using your own account.
 3. Use Home Assistant the way that person would.
 4. When you are done, select **Exit** in the banner.
