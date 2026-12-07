@@ -19,9 +19,10 @@
 //   - The bezel is two white rings around a brand-blue gap instead of
 //     a `double` border, whose transparent gap only reads as two rings
 //     over the hero's gradient and merges into one on other backgrounds.
-//   - A "Try me" tab slides out from the side of the phone once the
-//     demo has loaded, telling visitors they can use it, and tucks back
-//     in once they start using it. Same as the tab in the Jekyll hero.
+//   - A "Not a screenshot" sticker pops in on the corner of the phone
+//     once the demo has loaded, telling visitors they can use it, and
+//     fades out once they start using it. Same as the sticker in the
+//     Jekyll hero.
 //   - The commented-out mouse-tilt script and the unused `floaty-demo`
 //     and `box-shadow-color` keyframes are not carried over.
 import "../styles/tokens.scss";
@@ -39,12 +40,10 @@ import screenshotUrl from "../assets/demo-phone-screenshot.png?url";
           data-demo-src="https://demo.home-assistant.io/?frontpage"></iframe>
       </div>
     </div>
-    <div class="live-tab-clip" aria-hidden="true">
-      <div class="live-tab">
-        <svg viewBox="0 0 24 24"><path d="M10,9A1,1 0 0,1 11,8A1,1 0 0,1 12,9V13.47L13.21,13.6L18.15,15.79C18.68,16.03 19,16.56 19,17.14V21.5C18.97,22.32 18.32,22.97 17.5,23H11C10.62,23 10.26,22.85 10,22.57L5.1,18.37L5.84,17.6C6.03,17.39 6.3,17.28 6.58,17.28H6.8L10,19V9M11,5A4,4 0 0,1 15,9C15,10.5 14.2,11.77 13,12.46V11.24C13.61,10.69 14,9.89 14,9A3,3 0 0,0 11,6A3,3 0 0,0 8,9C8,9.89 8.39,10.69 9,11.24V12.46C7.8,11.77 7,10.5 7,9A4,4 0 0,1 11,5Z"></path></svg>
-        Try me <span>&middot; I'm live</span>
-      </div>
-    </div>
+    <p class="sticker" aria-hidden="true">
+      <strong>Not a screenshot.</strong>
+      <span>Go ahead, tap something.</span>
+    </p>
   </div>
   <a
     class="screenshot"
@@ -127,11 +126,9 @@ import screenshotUrl from "../assets/demo-phone-screenshot.png?url";
       display: none;
     }
 
-    /* The phone and the "Try me" tab on its side. The tab slides out
-       from the edge of the phone shortly after the demo has loaded, and
-       tucks back in once the visitor starts using it. The clip hides
-       the tab while it is tucked in; its padding leaves room for the
-       tab's shadow. */
+    /* The phone and the "Not a screenshot" sticker on its corner. The
+       sticker pops in shortly after the demo has loaded, and fades out
+       once the visitor starts using it. */
     .device {
       display: block;
       margin: 0 auto;
@@ -139,57 +136,55 @@ import screenshotUrl from "../assets/demo-phone-screenshot.png?url";
       width: fit-content;
     }
 
-    .live-tab-clip {
-      left: 100%;
-      overflow: hidden;
-      padding: 0 1.25rem 1.5rem 0;
+    .sticker {
+      background: var(--color-text-inverse);
+      border-radius: 0.75rem;
+      box-shadow: 0 0.625rem 1.5rem hsl(220 100% 20% / 30%);
+      color: var(--color-text);
+      line-height: 1.15;
+      margin: 0;
+      opacity: 0;
+      padding: 0.625rem 1rem 0.5625rem;
       pointer-events: none;
       position: absolute;
-      top: 7.5rem;
-    }
+      right: -2.5rem;
+      top: 4rem;
+      transform: rotate(8deg) scale(0.6);
+      transition:
+        opacity 0.3s ease,
+        transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+      z-index: 1;
 
-    .live-tab {
-      align-items: center;
-      background: var(--color-text-inverse);
-      border-radius: 0 0.875rem 0.875rem 0;
-      box-shadow: 0.375rem 0.5rem 1rem hsl(220 100% 20% / 20%);
-      color: var(--color-text);
-      display: flex;
-      font-size: 0.875rem;
-      font-weight: 700;
-      gap: 0.625rem;
-      letter-spacing: 0.02em;
-      line-height: 1;
-      padding: 1.25rem 0;
-      transform: translateX(-100%);
-      transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
-      width: 2.625rem;
-      writing-mode: vertical-rl;
-
-      svg {
-        fill: var(--color-highlight);
-        height: 1rem;
-        width: 1rem;
+      strong {
+        display: block;
+        font-size: 1.125rem;
+        font-weight: 700;
+        letter-spacing: -0.01em;
       }
 
       span {
         color: var(--color-text-muted);
-        font-weight: 500;
+        display: block;
+        font-size: 0.875rem;
+        margin-top: 0.125rem;
       }
     }
 
-    .demo-phone:global(.is-live) .live-tab {
-      transform: none;
+    .demo-phone:global(.is-live) .sticker {
+      opacity: 1;
+      transform: rotate(8deg);
       transition-delay: 1.5s;
     }
 
-    .demo-phone:global(.is-used) .live-tab {
-      transform: translateX(-100%);
+    .demo-phone:global(.is-used) .sticker {
+      opacity: 0;
+      transition-delay: 0s;
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .live-tab {
-        transition: none;
+      .sticker {
+        transform: rotate(8deg);
+        transition: opacity 0.3s ease;
       }
     }
 

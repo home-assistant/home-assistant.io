@@ -195,68 +195,64 @@
       z-index: 1;
     }
   }
-  // The phone and the "Try me" tab on its side. The tab slides out from
-  // the edge of the phone shortly after the demo has loaded, and tucks
-  // back in once the visitor starts using the demo. The clip hides the
-  // tab while it is tucked in; its padding leaves room for the shadow.
+  // The phone and the "Not a screenshot" sticker on its corner. The
+  // sticker pops in shortly after the demo has loaded, and fades out
+  // once the visitor starts using the demo.
   .demo-device {
     margin: 0 auto;
     max-width: 400px;
     position: relative;
   }
 
-  .demo-live-tab-clip {
-    left: 100%;
-    overflow: hidden;
-    padding: 0 20px 24px 0;
+  .demo-sticker {
+    background: $white;
+    border-radius: 12px;
+    box-shadow: 0 10px 24px hsla(220, 100%, 20%, .3);
+    color: #0d1c2b;
+    line-height: 1.15;
+    margin: 0;
+    opacity: 0;
+    padding: 10px 16px 9px;
     pointer-events: none;
     position: absolute;
-    top: 120px;
-  }
+    right: -40px;
+    text-align: left;
+    top: 64px;
+    transform: rotate(8deg) scale(.6);
+    transition: opacity .3s ease, transform .5s cubic-bezier(.3, 1.6, .5, 1);
+    z-index: 2;
 
-  .demo-live-tab {
-    align-items: center;
-    background: $white;
-    border-radius: 0 14px 14px 0;
-    box-shadow: 6px 8px 16px hsla(220, 100%, 20%, .2);
-    color: #0d1c2b;
-    display: flex;
-    font-size: .875rem;
-    font-weight: 700;
-    gap: 10px;
-    letter-spacing: .3px;
-    line-height: 1;
-    padding: 20px 0;
-    transform: translateX(-100%);
-    transition: transform .5s cubic-bezier(.2, .8, .2, 1);
-    width: 42px;
-    writing-mode: vertical-rl;
-
-    svg {
-      fill: #18bcf2;
-      height: 16px;
-      width: 16px;
+    strong {
+      display: block;
+      font-size: 1.125rem;
+      font-weight: 700;
+      letter-spacing: -.2px;
     }
 
     span {
       color: #4a5866;
-      font-weight: 500;
+      display: block;
+      font-size: .875rem;
+      margin-top: 2px;
     }
   }
 
-  .hero-demo.is-live .demo-live-tab {
-    transform: none;
+  .hero-demo.is-live .demo-sticker {
+    opacity: 1;
+    transform: rotate(8deg);
     transition-delay: 1.5s;
   }
 
-  .hero-demo.is-used .demo-live-tab {
-    transform: translateX(-100%);
+  .hero-demo.is-used .demo-sticker {
+    opacity: 0;
+    transition-delay: 0s;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero .demo-live-tab {
-    transition: none;
+  .hero .demo-sticker {
+    transform: rotate(8deg);
+    transition: opacity .3s ease;
   }
 }
 
