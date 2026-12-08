@@ -2,7 +2,9 @@
 title: "Concepts and terminology"
 description: "The core concepts behind Home Assistant: integrations, devices, entities, areas, and automations."
 ---
-Now that you are in Home Assistant, let's look at the most important concepts. Home Assistant is built around a small set of building blocks: integrations, devices, entities, areas, and automations. Once you understand how they fit together, the rest of the platform falls into place.
+Home Assistant is built around a small set of building blocks: integrations, devices, entities, areas, automations, scripts, and scenes.
+
+![How the building blocks relate. An integration provides devices or services, and entities. A device or service is placed in an area and contains one or more entities. An entity can override the area of its device or service. Automations, scripts, and scenes use entities, devices, and areas. Dashboards show entities, often grouped by area.](/images/getting-started/concept-map.svg)
 
 ## Integrations
 
@@ -43,7 +45,7 @@ Devices and entities are used throughout Home Assistant. To name a few examples:
 
 Entities are the basic building blocks to hold data in Home Assistant. An {% term entity %} represents a {% term sensor %}, {% term actor %}, or function in Home Assistant. Entities are used to monitor physical properties or to control other {% term entities %}. An {% term entity %} is usually part of a {% term device %} or a {% term service %}. Entities have {% term states %}.
 
-<p class='img'><img src='/images/getting-started/entities.png' style='border: 0;box-shadow: none;' alt="Screenshot showing the Entities table">Screenshot of the Entities table. Each line represents an entity.</p>
+<p class='img'><img src='/images/getting-started/entities.png' style='border: 0;box-shadow: none;' alt="Entities table">The Entities table. Each line represents an entity.</p>
 
 ## Areas
 
