@@ -324,17 +324,23 @@
   removing-the-home-assistant-installer-from-your-linux-computer: /installation/installer/#supported-hardware-and-virtual-machines
   troubleshooting: /installation/troubleshooting/
 "/installation/raspberrypi/":
-  write-the-image-to-your-sd-card: /installation/raspberrypi/#writing-home-assistant-to-your-sd-card
-  install-home-assistant-operating-system: /installation/raspberrypi/#writing-home-assistant-to-your-sd-card
-  installing-home-assistant-operating-system: /installation/raspberrypi/#writing-home-assistant-to-your-sd-card
+  writing-home-assistant-to-your-sd-card: /installation/raspberrypi/#writing-home-assistant-os-to-your-sd-card
+  other-ways-to-install-home-assistant: /installation/raspberrypi/#other-ways-to-install-the-home-assistant-operating-system
+  writing-home-assistant-with-raspberry-pi-imager: /installation/raspberrypi/#writing-home-assistant-os-with-raspberry-pi-imager
+  write-the-image-to-your-sd-card: /installation/raspberrypi/#writing-home-assistant-os-to-your-sd-card
+  install-home-assistant-operating-system: /installation/raspberrypi/#writing-home-assistant-os-to-your-sd-card
+  installing-home-assistant-operating-system: /installation/raspberrypi/#writing-home-assistant-os-to-your-sd-card
   install-home-assistant-container: /installation/raspberrypi/#installing-home-assistant-container
   start-up-your-raspberry-pi: /installation/raspberrypi/#starting-up-your-raspberry-pi
   access-home-assistant: /installation/raspberrypi/#accessing-home-assistant
-  downloading-the-home-assistant-image: /installation/raspberrypi/#writing-home-assistant-with-raspberry-pi-imager
+  downloading-the-home-assistant-image: /installation/raspberrypi/#writing-home-assistant-os-with-raspberry-pi-imager
 "/installation/odroid/":
-  write-the-image-to-your-boot-medium: /installation/odroid/#writing-home-assistant-to-your-boot-medium
-  install-home-assistant-operating-system: /installation/odroid/#writing-home-assistant-to-your-boot-medium
-  installing-home-assistant-operating-system: /installation/odroid/#writing-home-assistant-to-your-boot-medium
+  writing-home-assistant-to-your-boot-medium: /installation/odroid/#writing-home-assistant-os-to-your-boot-medium
+  other-ways-to-install-home-assistant: /installation/odroid/#other-ways-to-install-the-home-assistant-operating-system
+  writing-home-assistant-with-balenaetcher: /installation/odroid/#writing-home-assistant-os-with-balenaetcher
+  write-the-image-to-your-boot-medium: /installation/odroid/#writing-home-assistant-os-to-your-boot-medium
+  install-home-assistant-operating-system: /installation/odroid/#writing-home-assistant-os-to-your-boot-medium
+  installing-home-assistant-operating-system: /installation/odroid/#writing-home-assistant-os-to-your-boot-medium
   flashing-an-odroid-n2: /installation/odroid/#connecting-an-odroid-n2-without-an-adapter
   flashing-an-odroid-m1s: /installation/odroid/#booting-an-odroid-m1s-into-mass-storage-mode
   booting-into-mass-storage-mode: /installation/odroid/#booting-an-odroid-m1s-into-mass-storage-mode
@@ -343,10 +349,14 @@
   boot-into-mass-storage-mode: /installation/odroid/#booting-an-odroid-m1s-into-mass-storage-mode
   what-you-will-need: /installation/odroid/#connecting-an-odroid-n2-without-an-adapter
   what-you-will-need-1: /installation/odroid/#booting-an-odroid-m1s-into-mass-storage-mode
-  flashing-home-assistant: /installation/odroid/#writing-home-assistant-to-your-boot-medium
-  flashing-home-assistant-m1s: /installation/odroid/#writing-home-assistant-to-your-boot-medium
+  flashing-home-assistant: /installation/odroid/#writing-home-assistant-os-to-your-boot-medium
+  flashing-home-assistant-m1s: /installation/odroid/#writing-home-assistant-os-to-your-boot-medium
   hk-recovery: /installation/odroid/#restoring-the-hardkernel-bootloader-on-an-odroid-m1s
 "/installation/generic-x86-64/":
+  installing-home-assistant-from-the-usb-installer: /installation/generic-x86-64/#installing-home-assistant-os-from-the-usb-installer
+  writing-home-assistant-to-the-drive: /installation/generic-x86-64/#writing-home-assistant-os-to-the-drive
+  installing-home-assistant-from-the-iso-file: /installation/generic-x86-64/#installing-home-assistant-os-from-the-iso-file
+  other-ways-to-install-home-assistant: /installation/generic-x86-64/#other-ways-to-install-the-home-assistant-operating-system
   installing-home-assistant: /installation/generic-x86-64/#installing-the-home-assistant-operating-system-with-the-home-assistant-installer
   method-1-installing-with-a-usb-installer: /installation/generic-x86-64/#method-1-installing-home-assistant-os-from-a-usb-installer
   method-2-writing-the-drive-of-your-mini-pc: /installation/generic-x86-64/#method-2-writing-home-assistant-os-to-the-drive-of-your-mini-pc
@@ -400,3 +410,5 @@
   home-assistant-cloud: /blog/2026/09/02/release-20269/#home-assistant-link
 "/integrations/llm/":
   what-the-home-assistant-ai-tools-can-reach: /integrations/llm/#what-the-home-assistant-ai-tools-can-do
+"/installation/proxmox/":
+  setting-up-home-assistant-on-proxmox: /installation/proxmox/#setting-up-home-assistant-os-on-proxmox

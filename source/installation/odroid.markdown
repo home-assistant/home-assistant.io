@@ -1,15 +1,17 @@
 ---
 title: "ODROID"
-description: "Install Home Assistant on a ODROID"
+description: "Install the Home Assistant Operating System on an ODROID with the Home Assistant Installer"
 installation_type: odroid
 ---
 
 {% assign release_url = "https://github.com/home-assistant/operating-system/releases/download" %}
 
 To install Home Assistant on your ODROID, you connect its boot medium to your computer and write the {% term "Home Assistant Operating System" %} to it with the [Home Assistant Installer](/installation/installer/). Then you start your ODROID from that boot medium.
-This is the recommended way to install Home Assistant.
+This is the recommended way to install the Home Assistant Operating System.
 
-If the installer doesn't work for you, or if you want to run Home Assistant next to other software, refer to [Other ways to install Home Assistant](#other-ways-to-install-home-assistant).
+If the installer doesn't work for you, refer to [Other ways to install the Home Assistant Operating System](#other-ways-to-install-the-home-assistant-operating-system).
+To run Home Assistant next to other software instead, use [Home Assistant Container](#install-home-assistant-container).
+Home Assistant Container doesn't support apps.
 
 ## Suggested hardware
 
@@ -52,7 +54,7 @@ Follow only the section for your board:
 - ODROID-M1 with an eMMC module: [update Petitboot first](#updating-petitboot-on-an-odroid-m1), then use a USB adapter.
 - Home Assistant Blue: in the Home Assistant Installer, select **Home Assistant hardware** > **Home Assistant Blue** > **Reinstall**. The installer shows how to connect the eMMC of your Blue.
 
-Writing Home Assistant erases everything on the boot medium. If the boot medium has files that you want to keep, copy them first.
+Writing Home Assistant OS erases everything on the boot medium. If the boot medium has files that you want to keep, copy them first.
 
 ### Connecting an eMMC module or SD card with an adapter or card reader
 
@@ -62,11 +64,11 @@ Prerequisites:
 - For an SD card: an SD card reader, if your computer doesn't have one.
 
 1. Connect the boot medium (eMMC module or SD card) to your computer with the USB eMMC adapter or the SD card reader.
-2. Continue with [Writing Home Assistant to your boot medium](#writing-home-assistant-to-your-boot-medium), or with [Writing Home Assistant with balenaEtcher](#writing-home-assistant-with-balenaetcher) if you use balenaEtcher.
+2. Continue with [Writing Home Assistant OS to your boot medium](#writing-home-assistant-os-to-your-boot-medium), or with [Writing Home Assistant OS with balenaEtcher](#writing-home-assistant-os-with-balenaetcher) if you use balenaEtcher.
 
 ### Connecting an ODROID-N2+ without an adapter
 
-If you don't have a USB eMMC adapter, you can write Home Assistant to the eMMC of an ODROID-N2+ without taking the eMMC module out.
+If you don't have a USB eMMC adapter, you can write Home Assistant OS to the eMMC of an ODROID-N2+ without taking the eMMC module out.
 You connect the board to your computer with the USB-OTG port on the front of the board.
 The Petitboot bootloader of the board then makes the eMMC show up as a USB drive.
 This takes more steps than the adapter.
@@ -124,7 +126,7 @@ This configures the ODROID-N2+ and OTG to act as a memory card reader:
    ums /dev/mmcblk0
    ```
 
-Result: The ODROID-N2+ shows up as a drive on your computer. Continue with [Writing Home Assistant to your boot medium](#writing-home-assistant-to-your-boot-medium), and select the ODROID-N2+ as the drive. If you use balenaEtcher, continue with [Writing Home Assistant with balenaEtcher](#writing-home-assistant-with-balenaetcher) instead.
+Result: The ODROID-N2+ shows up as a drive on your computer. Continue with [Writing Home Assistant OS to your boot medium](#writing-home-assistant-os-to-your-boot-medium), and select the ODROID-N2+ as the drive. If you use balenaEtcher, continue with [Writing Home Assistant OS with balenaEtcher](#writing-home-assistant-os-with-balenaetcher) instead.
 
 ### Booting an ODROID-M1S into mass-storage mode
 
@@ -149,8 +151,8 @@ Prerequisites:
 4. Connect the ODROID-M1S to your computer with the USB 2.0 to micro-USB cable.
 5. Connect the power to start the ODROID-M1S.
    - Result: The ODROID-M1S starts from the SD card, and its eMMC shows up as a USB drive on your computer.
-6. Continue with [Writing Home Assistant to your boot medium](#writing-home-assistant-to-your-boot-medium), and select the ODROID-M1S as the drive.
-   - If you use balenaEtcher, continue with [Writing Home Assistant with balenaEtcher](#writing-home-assistant-with-balenaetcher) instead.
+6. Continue with [Writing Home Assistant OS to your boot medium](#writing-home-assistant-os-to-your-boot-medium), and select the ODROID-M1S as the drive.
+   - If you use balenaEtcher, continue with [Writing Home Assistant OS with balenaEtcher](#writing-home-assistant-os-with-balenaetcher) instead.
 
 ### Updating Petitboot on an ODROID-M1
 
@@ -160,7 +162,7 @@ Then connect the eMMC module with a USB adapter, as described in [Connecting an 
 
 The ODROID-M1 can't start from an NVMe drive. You can add one as a data disk after the installation.
 
-## Writing Home Assistant to your boot medium
+## Writing Home Assistant OS to your boot medium
 
 Prerequisites:
 
@@ -168,7 +170,7 @@ Prerequisites:
 - The Home Assistant Installer, started on your computer. For the steps, refer to [Getting the Home Assistant Installer on your computer](#getting-the-home-assistant-installer-on-your-computer).
 - The password of an administrator account on your computer. The installer needs it to write the drive.
 
-To write Home Assistant to your boot medium with the Home Assistant Installer:
+To write Home Assistant OS to your boot medium with the Home Assistant Installer:
 
 1. In the Home Assistant Installer, select **Let's go**.
 2. Select **Raspberry Pi & other boards** and select your ODROID.
@@ -179,7 +181,7 @@ To write Home Assistant to your boot medium with the Home Assistant Installer:
 4. Check your selections and select **Install**.
 5. In the **Erase drive and install?** dialog, select **Erase and install**.
    - Your computer asks for permission to write the drive. For what to select, refer to [Allowing the Home Assistant Installer to write to the drive](#allowing-the-home-assistant-installer-to-write-to-the-drive).
-   - Result: The installer downloads Home Assistant, writes it to the boot medium, and verifies what it wrote. Then it ejects the boot medium.
+   - Result: The installer downloads Home Assistant OS, writes it to the boot medium, and verifies what it wrote. Then it ejects the boot medium.
    - If the installer says that your computer couldn't eject the drive, eject the boot medium before you take it out.
 6. If you connected the board itself, disconnect it from your computer:
    - ODROID-N2+: remove the power, USB, and HDMI cables, toggle the [boot mode switch](#enabling-spi-boot-mode) back to MMC, and put the board back in its case.
@@ -210,17 +212,14 @@ To write Home Assistant to your boot medium with the Home Assistant Installer:
 
 {% include getting-started/next_step.html step="Onboarding" link="/getting-started/onboarding/" %}
 
-## Other ways to install Home Assistant
+## Other ways to install the Home Assistant Operating System
 
 The [Home Assistant Installer](/installation/installer/) is the recommended way to install the {% term "Home Assistant Operating System" %}.
-You might need another way in the following situations:
+If the installer doesn't run on your computer, or it can't write to your drive, write the Home Assistant Operating System with [balenaEtcher](#writing-home-assistant-os-with-balenaetcher) instead.
 
-- The installer doesn't run on your computer, or it can't write to your drive. In that case, write the Home Assistant Operating System with [balenaEtcher](#writing-home-assistant-with-balenaetcher).
-- You want to run Home Assistant next to other software, on an operating system that you manage yourself. In that case, use [Home Assistant Container](#install-home-assistant-container). Home Assistant Container doesn't support apps.
+### Writing Home Assistant OS with balenaEtcher
 
-### Writing Home Assistant with balenaEtcher
-
-If the Home Assistant Installer doesn't work for you, you can write Home Assistant to your boot medium with balenaEtcher instead.
+If the Home Assistant Installer doesn't work for you, you can write Home Assistant OS to your boot medium with balenaEtcher instead.
 On an ODROID-N2+ or ODROID-M1S, you can also use balenaEtcher after you connected the board itself. Use **Flash from file**. **Flash from URL** does not work on all systems.
 
 1. **Notice**: This procedure writes the {% term "Home Assistant Operating System" %} onto your device.
@@ -276,7 +275,9 @@ Then continue with [Starting up your ODROID](#starting-up-your-odroid).
 Internet is required because Home Assistant OS from this image does not contain all Home Assistant components yet. It downloads the latest version of Home Assistant Core on first start.
 You can reach your new Home Assistant within a few minutes. In the browser of your desktop system, go to <a href="http://homeassistant.local" target="_blank">homeassistant.local</a>.
 
-### Restoring the Hardkernel bootloader on an ODROID-M1S
+{% include installation/container.md %}
+
+## Restoring the Hardkernel bootloader on an ODROID-M1S
 
 If you want to restore your M1S back into Hardkernel's initial state, you have to restore the HK's bootloader.
 A reliable way of reflashing the eMMC with an operating system of your choice is to use Home Assistant OS to flash the EMMC2UMS image which turns the ODROID-M1S into USB Mass Storage device. Once you have flashed the EMMC2UMS image, you can flash any OS again. You need a micro USB cable to connect ODROID-M1S to PC.
@@ -291,20 +292,18 @@ curl -L -A "Mozilla/5.0" https://dn.odroid.com/RK3566/ODROID-M1S/Installer/ODROI
 
 This way, the device starts in the UMS mode on the next boot with the SD card removed. Follow the [Install over USB from PC](https://wiki.odroid.com/odroid-m1s/getting_started/os_installation_guide#install_over_usb_from_pc) to install a different operating system.
 
-{% include installation/container.md %}
-
 ## Troubleshooting
 
 {% details "The Home Assistant Installer doesn't work on my computer" %}
 
 ### Symptom: The Home Assistant Installer doesn't work on my computer
 
-The Home Assistant Installer doesn't run on your computer, or it can't write Home Assistant to your boot medium.
+The Home Assistant Installer doesn't run on your computer, or it can't write Home Assistant OS to your boot medium.
 
 #### Resolution
 
 1. Check [Troubleshooting installation problems](/installation/troubleshooting/) for the problem that you see.
-2. If the installer still doesn't work, write Home Assistant to your boot medium with balenaEtcher instead. For the steps, refer to [Writing Home Assistant with balenaEtcher](#writing-home-assistant-with-balenaetcher).
+2. If the installer still doesn't work, write Home Assistant OS to your boot medium with balenaEtcher instead. For the steps, refer to [Writing Home Assistant OS with balenaEtcher](#writing-home-assistant-os-with-balenaetcher).
 
 {% enddetails %}
 
