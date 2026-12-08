@@ -11,7 +11,9 @@ Included section for this page is located under source/_includes/installation
 {% assign installation_media = "SD card" %}
 
 To install Home Assistant on your Raspberry Pi, you write the {% term "Home Assistant Operating System" %} to an SD card with the [Home Assistant Installer](/installation/installer/). Then you start your Raspberry Pi from that SD card.
-If the installer doesn't work for you, use Raspberry Pi Imager instead. For the steps, refer to [Other ways to install Home Assistant](#other-ways-to-install-home-assistant).
+This is the recommended way to install Home Assistant.
+
+If the installer doesn't work for you, or if you want to run Home Assistant next to other software, refer to [Other ways to install Home Assistant](#other-ways-to-install-home-assistant).
 
 ## Suggested hardware
 

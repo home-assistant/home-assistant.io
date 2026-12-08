@@ -12,6 +12,10 @@ The Container section comes from source/_includes/installation/container.md.
 On an x86-64 computer, the {% term "Home Assistant Operating System" %} runs directly on the hardware, without another operating system.
 For example, an Intel NUC, a Beelink or Minisforum mini PC, or a desktop PC that you no longer use.
 The Home Assistant Operating System replaces everything on the drive of that computer.
+The [Home Assistant Installer](/installation/installer/) installs it for you.
+This is the recommended way to install Home Assistant.
+
+If the installer doesn't work for you, or if you want to run Home Assistant next to other software, refer to [Other ways to install Home Assistant](#other-ways-to-install-home-assistant).
 
 In this guide, *mini PC* means the x86-64 computer that will run Home Assistant.
 *Your computer* means the computer where you run the Home Assistant Installer.
