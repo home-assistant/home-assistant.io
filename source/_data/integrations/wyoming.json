@@ -23,6 +23,7 @@
     "select",
     "stt",
     "switch",
+    "timer_list",
     "tts",
     "wake_word"
   ],
