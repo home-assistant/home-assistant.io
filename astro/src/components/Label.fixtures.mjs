@@ -3,6 +3,7 @@
 // there is no `liquid` source.
 export default {
   title: "Label",
+  width: "16rem",
   description: "Pill with a dot that introduces a section.",
   variants: [
     { name: "default", slot: "Ease" },

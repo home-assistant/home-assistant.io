@@ -6,6 +6,7 @@
 // on black here. A step smaller below 480px, larger from 992px.
 export default {
   title: "Collaboration badge",
+  width: "24rem",
   description:
     "\"Designed and built by\" with the Nabu Casa and Open Home " +
     "Foundation logos, for product page heroes. Smaller below 480px, " +

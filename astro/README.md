@@ -245,10 +245,14 @@ registry to update. Each tile links to a full-screen stage
 (`/astro-preview/component-preview/<name>/` on the deployed site)
 where the variants render at true viewport width, which is how
 full-width components such as the header and footer are best
-reviewed. Every tile takes a full row of the browser, so a demo
-comes close to the width of the window its media queries are written
-for; mark a full-width component's fixture `wide: true` to render it
-edge to edge, without the demo padding. A variant meant for dark
+reviewed. The browser opens with an index of every component, grouped by
+folder. Every tile takes a full row of the browser, so a demo comes
+close to the width of the window its media queries are written for;
+mark a full-width component's fixture `wide: true` to render it edge
+to edge, without the demo padding. A component used inside a section,
+such as a card, a label or a button, sets `width` instead (for
+example, `width: "24rem"`): its demos keep that width and sit side by
+side, in the browser and on the full-screen stage. A variant meant for dark
 backgrounds can set `dark: true` to render on black. Fixtures are
 pure data on purpose (no `.astro` imports): the optional `liquid`
 field holds the equivalent Jekyll source, so the same variants can
