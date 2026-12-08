@@ -14,7 +14,12 @@ The integration has been tested with [NuHeat Signature](https://www.nuheat.com/p
 
 - A NuHeat account with your thermostats already connected and working in the NuHeat app.
 - An internet connection for Home Assistant and your thermostats.
-- Home Assistant's [cloud integration](/integrations/cloud/), included in `default_config`, for official account linking.
+- An OAuth provider for NuHeat. Choose either managed account linking or your own Application Credentials.
+
+### OAuth options
+
+- **Managed account linking** uses [Home Assistant Link](/integrations/cloud/) and requires the `cloud` integration, an active Link subscription, and NuHeat availability in the managed provider.
+- **Local Application Credentials** use an OAuth application registered with Chemelex. Follow the [NuHeat OpenAPI documentation](https://api.nam.mynuheat.com/) to obtain the client credentials. Add them in **Settings** > **Devices & services** > **Application credentials**, then select them when adding or reconnecting NuHeat. The local option works without the `cloud` component or a Link subscription. Both options still use the NuHeat cloud API.
 
 {% include integrations/config_flow.md %}
 
@@ -29,7 +34,7 @@ If you previously used the username and password integration, reconnect it throu
 3. Follow the reconnection prompt. In **Reconnect NuHeat**, confirm that you want to continue.
 4. Sign in to the NuHeat account that contains your existing thermostat and authorize access.
 
-Home Assistant validates the account and thermostat before removing the stored legacy credentials. Matching legacy thermostat entries are consolidated into an account entry while preserving their entity and device identities and registry customizations.
+Home Assistant removes the stored username and password during the upgrade. When you reconnect, it checks that the account contains the existing thermostat. Matching legacy thermostat entries are consolidated into an account entry while preserving their entity and device identities and registry customizations.
 
 ## Supported functionality
 
@@ -60,6 +65,8 @@ The result depends on the thermostat's current state:
 - During a permanent hold, changing the target keeps the indefinite hold.
 - During Manual operation, changing the target keeps Manual operation.
 
+When calling the temperature action with **Auto** and an explicit temperature, Home Assistant sets a Temporary Hold or preserves a confirmed Permanent Hold. This is different from selecting **Auto** on its own, which resumes the schedule. Existing timed holds keep their end time.
+
 ### Heating activity
 
 The entity reports **Heating** when the thermostat reports active heating, **Idle** when it is not heating, and **Off** in Standby.
@@ -84,12 +91,12 @@ Use the preset values `Run Schedule`, `Temporary Hold`, and `Permanent Hold` whe
 
 ## Data updates
 
-The integration polls the NuHeat cloud every five minutes and schedules a delayed read after a command. Home Assistant displays the latest cloud-reported settings, so you may briefly see the previous value while the cloud updates. If you follow a successful setpoint change immediately with a hold command, the hold can use the submitted setpoint while the cloud catches up. Home Assistant does not automatically repeat a heating command.
+The integration polls the NuHeat cloud every five minutes and schedules a delayed read after a command. Home Assistant displays the latest cloud-reported settings, so you may briefly see the previous value while the cloud updates. If a subsequent command needs a target temperature or operating mode that NuHeat has yet to confirm, wait for the state to update and try again. You can also resume the schedule, enter Standby, or set a temperature with Heat selected explicitly. Home Assistant does not automatically repeat a heating command.
 
 ## Known limitations
 
 - The integration requires the NuHeat cloud; it does not provide local thermostat control.
-- The cloud API does not expose the thermostat's native minimum and maximum temperatures. Home Assistant uses fallback control limits of 7–35 °C, approximately 45–95 °F. These are not reported hardware limits. The separate Standby command uses 5 °C (41 °F).
+- The previous integration displayed minimum and maximum temperatures reported by each thermostat. The replacement client does not expose those values. Home Assistant uses fallback control limits of 7–35 °C, approximately 45–95 °F, which may differ from the original range for your thermostat. The separate Standby command uses 5 °C (41 °F).
 - The integration follows schedules stored by NuHeat. It does not edit the thermostat's schedule.
 - If schedule details are missing or conflicting, an implicit temperature change can be rejected rather than silently changing a hold to Manual. Select a preset or operating mode explicitly, then retry after the state updates.
 
@@ -105,7 +112,11 @@ Check that the thermostat is online in the NuHeat app and that Home Assistant ca
 
 ### Reconnection reports a different account
 
-Sign in to the NuHeat account that contains the original thermostat. Account validation failures leave the legacy configuration unchanged. If Home Assistant reports incomplete migration cleanup, follow the repair instructions. If it reports that rollback could not restore the configuration, stop retrying and restore the backup created before reconnection.
+Sign in to the NuHeat account that contains the original thermostat. If validation fails, the thermostat entry stays available for another reconnection attempt.
+
+### Reconnection reports conflicting device records
+
+Reconnection stops before moving any entries when two device records share the same identity. Your devices and entities keep their existing IDs and associations.
 
 ## Removing the integration
 
