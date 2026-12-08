@@ -162,6 +162,8 @@ This example selects preset 2, created for films, when the hub switches to the H
 
 {% details "YAML example for selecting the EQ preset by source" %}
 
+<!-- textlint-disable terminology -->
+
 {% example %}
 automation: |
   alias: "EQ preset by source"
@@ -183,6 +185,8 @@ automation: |
       data:
         option: "{{ '2' if trigger.id == 'film' else '1' }}"
 {% endexample %}
+
+<!-- textlint-enable terminology -->
 
 {% enddetails %}
 
