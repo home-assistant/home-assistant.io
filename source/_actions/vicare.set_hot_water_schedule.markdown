@@ -92,11 +92,16 @@ monday:
       type: time
     mode:
       description: >
-        The hot water mode for this slot. Most devices only offer `on`,
-        which heats the hot water to its target temperature. Some heat pumps
-        offer `normal`, `top`, and `temp_2` instead, where `temp_2` heats to
-        the **DHW secondary temperature**. In the UI, these are shown as
-        **On**, **Normal**, **Top**, and **Secondary temperature**.
+        The hot water mode for this slot. Most devices only offer `on`, which
+        heats the hot water to its target temperature. Some heat pumps, for
+        example those with the Vitotronic 200 type WO1C control unit, offer
+        `top`, `normal`, and `temp_2` instead. `top` heats only the top
+        section of the DHW cylinder to the DHW target temperature. `normal`
+        heats the whole cylinder to that temperature, or only its top section
+        if the cylinder has a single temperature sensor. `temp_2` works like
+        `normal`, but heats to the second, higher DHW temperature set on the
+        device. In the UI, these are shown as **On**, **Top section**,
+        **Normal**, and **Temp. 2**.
       required: true
       type: string
 tuesday:
