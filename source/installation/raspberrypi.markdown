@@ -40,6 +40,7 @@ Prerequisites:
 
 - The hardware listed under [Suggested hardware](#suggested-hardware).
 - The Home Assistant Installer, started on your computer. For the steps, refer to [Getting the Home Assistant Installer on your computer](#getting-the-home-assistant-installer-on-your-computer).
+- The password of an administrator account on your computer. The installer needs it to write the drive.
 
 To write Home Assistant to your SD card with the Home Assistant Installer:
 
@@ -58,10 +59,14 @@ To write Home Assistant to your SD card with the Home Assistant Installer:
    - Select **Next**.
 7. On the **Ready to install** screen, check your selections, then select **Install**.
 8. In the **Erase drive and install?** dialog, select **Erase and install**.
-   - Enter your password when your computer asks for it.
+   - Your computer asks for permission to write the drive. For what to select, refer to [Allowing the Home Assistant Installer to write to the drive](#allowing-the-home-assistant-installer-to-write-to-the-drive).
    - Result: The installer downloads Home Assistant, writes it to the SD card, and verifies what it wrote. Then it ejects the SD card.
    - If the installer says that your computer couldn't eject the drive, eject the SD card before you take it out.
 9. Keep the installer open and continue with [Starting up your Raspberry Pi](#starting-up-your-raspberry-pi).
+
+### Allowing the Home Assistant Installer to write to the drive
+
+{% include installation/drive_write_prompts.md %}
 
 ## Starting up your Raspberry Pi
 

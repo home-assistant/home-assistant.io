@@ -163,6 +163,7 @@ Prerequisites:
 
 - The boot medium, connected to your computer as described in [Connecting the boot medium to your computer](#connecting-the-boot-medium-to-your-computer).
 - The Home Assistant Installer, started on your computer. For the steps, refer to [Getting the Home Assistant Installer on your computer](#getting-the-home-assistant-installer-on-your-computer).
+- The password of an administrator account on your computer. The installer needs it to write the drive.
 
 To write Home Assistant to your boot medium with the Home Assistant Installer:
 
@@ -174,13 +175,17 @@ To write Home Assistant to your boot medium with the Home Assistant Installer:
    - Select **Next**.
 4. Check your selections and select **Install**.
 5. In the **Erase drive and install?** dialog, select **Erase and install**.
-   - Enter your password when your computer asks for it.
+   - Your computer asks for permission to write the drive. For what to select, refer to [Allowing the Home Assistant Installer to write to the drive](#allowing-the-home-assistant-installer-to-write-to-the-drive).
    - Result: The installer downloads Home Assistant, writes it to the boot medium, and verifies what it wrote. Then it ejects the boot medium.
    - If the installer says that your computer couldn't eject the drive, eject the boot medium before you take it out.
 6. If you connected the board itself, disconnect it from your computer:
    - ODROID-N2+: remove the power, USB, and HDMI cables, toggle the [boot mode switch](#enabling-spi-boot-mode) back to MMC, and put the board back in its case.
    - ODROID-M1S: disconnect the power and USB cables, and remove the SD card with the EMMC2UMS image.
 7. Keep the installer open and continue with [Starting up your ODROID](#starting-up-your-odroid).
+
+### Allowing the Home Assistant Installer to write to the drive
+
+{% include installation/drive_write_prompts.md %}
 
 ## Starting up your ODROID
 

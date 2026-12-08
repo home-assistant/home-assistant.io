@@ -101,6 +101,7 @@ On your computer, the Home Assistant Installer writes the USB installer to a USB
 Prerequisites:
 
 - A USB stick with at least 4&nbsp;GB. The installer erases everything on the USB stick.
+- The password of an administrator account on your computer. The installer needs it to write the drive.
 
 To create a USB installer, follow these steps:
 
@@ -113,7 +114,7 @@ To create a USB installer, follow these steps:
    - If your USB stick isn't listed, select **Refresh**.
 6. On the **Ready to create** screen, check your selections, then select **Create**.
 7. In the **Erase drive and create?** dialog, select **Erase and create**.
-   - Enter your password when your computer asks for it.
+   - Your computer asks for permission to write the drive. For what to select, refer to [Allowing the Home Assistant Installer to write to the drive](#allowing-the-home-assistant-installer-to-write-to-the-drive).
    - Result: The installer downloads Home Assistant OS, writes the USB stick, and checks it.
    - Result: The installer shows **Your USB stick is ready**.
 8. Keep the installer open and continue with [Installing Home Assistant from the USB installer](#installing-home-assistant-from-the-usb-installer).
@@ -163,6 +164,7 @@ Prerequisites:
 
 - You prepared your mini PC. For the steps, refer to [Preparing your mini PC](#preparing-your-mini-pc).
 - A USB adapter for the drive of the mini PC. For example, a USB-to-NVMe adapter or a USB-to-SATA adapter.
+- The password of an administrator account on your computer. The installer needs it to write the drive.
 
 To write Home Assistant to the drive of your mini PC, follow these steps:
 
@@ -177,7 +179,7 @@ To write Home Assistant to the drive of your mini PC, follow these steps:
    - If the drive isn't listed, select **Refresh**.
 7. On the **Ready to install** screen, check your selections, then select **Install**.
 8. In the **Erase drive and install?** dialog, select **Erase and install**.
-   - Enter your password when your computer asks for it.
+   - Your computer asks for permission to write the drive. For what to select, refer to [Allowing the Home Assistant Installer to write to the drive](#allowing-the-home-assistant-installer-to-write-to-the-drive).
    - Result: The installer downloads Home Assistant, writes it to the drive, and verifies what it wrote. Then the installer ejects the drive.
    - If the installer says that your computer couldn't eject the drive, eject the drive before you disconnect it.
 9. Keep the installer open and continue with [Starting up your mini PC](#starting-up-your-mini-pc).
@@ -235,6 +237,10 @@ To install Home Assistant from the ISO file, follow these steps:
 5. On your computer, select **Next** in the Home Assistant Installer.
    - Result: The installer looks for Home Assistant on your network.
 6. Continue with [Accessing Home Assistant](#accessing-home-assistant).
+
+### Allowing the Home Assistant Installer to write to the drive
+
+{% include installation/drive_write_prompts.md %}
 
 ### Changing the boot order of your mini PC
 
