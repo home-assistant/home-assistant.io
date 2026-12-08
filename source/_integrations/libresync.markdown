@@ -137,10 +137,7 @@ automation: |
         - condition: trigger
           id: call
       then:
-        - wait_for_trigger:
-            - trigger: state
-              entity_id: sensor.phone_phone_state
-              to: "idle"
+        - wait_template: "{{ is_state('sensor.phone_phone_state', 'idle') }}"
           timeout: "01:00:00"
       else:
         - delay: "00:01:00"
@@ -235,23 +232,66 @@ The hub pushes changes to volume, source, playback state, track information, and
 ## Known limitations
 
 - **No on/off control.** The hub's power button does not turn the hub off. It stops playback, and the hub turns itself back on as soon as something starts playing. The media player therefore has no on/off control.
-- **Mute is simulated.** The hub has no mute command that works over the network, so muting from Home Assistant sets the volume to zero and unmuting restores the previous volume. If the volume changes while the hub is muted, unmuting keeps the new volume. If Home Assistant restarts while the hub is muted, the previous volume is lost: the hub stays at zero, and you need to set the volume again. If the hub is muted with its remote or the vendor's app, Home Assistant shows it as muted but cannot unmute it.
+- **Mute is simulated.** The hub has no mute command that works over the network, so muting from Home Assistant sets the volume to zero and unmuting restores the previous volume. If the volume changes while the hub is muted, unmuting keeps the new volume. If the hub is muted with its remote or the vendor's app, Home Assistant shows it as muted but cannot unmute it.
 - Seeking, media browsing, speaker grouping, and multiroom are not supported.
 - You can only select EQ presets in Home Assistant. Create and edit them in the vendor's app.
 
 ## Troubleshooting
 
-### The hub cannot be added
+{% details "The hub cannot be added" %}
 
-If setup reports that the hub does not identify itself, check that nothing blocks TCP port 38400 between Home Assistant and the hub. If the port is open, unplug the hub, plug it back in, wait a minute, and try again. The hub identifies itself through its UPnP service on that port, which can stop responding while the rest of the hub keeps working; restarting the hub brings it back.
+### Symptom: "The hub answers, but its UPnP service on port 38400 does not"
 
-### The hub is unavailable
+When you add the hub, the form says that the hub answers but cannot identify itself.
 
-Check that the hub is powered and connected to the network, and that nothing blocks TCP ports 50006 and 7777 between Home Assistant and the hub. The integration reconnects automatically when the hub comes back online.
+#### Description
 
-### The hub has a new IP address
+The hub identifies itself through its UPnP service on TCP port 38400. That service can stop responding while the rest of the hub keeps working, or something on the network can block the port.
 
-When the hub is discovered on the network, Home Assistant updates its address automatically. Otherwise, go to {% my integrations title="**Settings** > **Devices & services**" %}, select **LibreSync**, select the three dots {% icon "mdi:dots-vertical" %} menu next to the hub, and select **Reconfigure**. Enter the new address in **Host**, and select **Submit**.
+#### Resolution
+
+1. Check that nothing blocks TCP port 38400 between Home Assistant and the hub.
+2. Unplug the hub, plug it back in, and wait a minute.
+3. Add the hub again.
+
+{% enddetails %}
+
+{% details "The hub is unavailable" %}
+
+### Symptom: The hub's entities show as unavailable
+
+The media player and the other LibreSync entities of the hub show as unavailable.
+
+#### Description
+
+Home Assistant cannot reach the hub on TCP ports 50006 and 7777, which it uses to control the hub.
+
+#### Resolution
+
+1. Check that the hub is powered and connected to the network.
+2. Check that nothing blocks TCP ports 50006 and 7777 between Home Assistant and the hub.
+
+The integration reconnects automatically when the hub comes back online.
+
+{% enddetails %}
+
+{% details "The hub has a new IP address" %}
+
+### Symptom: The hub is unavailable after it got a new IP address
+
+The hub's entities show as unavailable, and the hub has a new address in your router's list of connected devices.
+
+#### Description
+
+When Home Assistant discovers the hub on the network, it updates the address automatically. When discovery does not reach the hub, for example across separate networks, you change the address yourself.
+
+#### Resolution
+
+1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select **LibreSync**.
+2. Select the three dots {% icon "mdi:dots-vertical" %} menu next to the hub, and select **Reconfigure**.
+3. Enter the new address in **Host**, and select **Submit**.
+
+{% enddetails %}
 
 ## Removing the integration
 
