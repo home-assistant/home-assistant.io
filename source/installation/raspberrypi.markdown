@@ -84,6 +84,12 @@ You do not need to install or configure another operating system on your Raspber
 
 ## Other ways to install Home Assistant
 
+The [Home Assistant Installer](/installation/installer/) is the recommended way to install Home Assistant.
+You might need another way in the following situations:
+
+- The installer doesn't run on your computer, or it can't write to your drive. In that case, write the {% term "Home Assistant Operating System" %} with [Raspberry Pi Imager](#writing-home-assistant-with-raspberry-pi-imager).
+- You want to run Home Assistant next to other software, on an operating system that you manage yourself. In that case, use [Home Assistant Container](#installing-home-assistant-container). Home Assistant Container doesn't support apps.
+
 ### Writing Home Assistant with Raspberry Pi Imager
 
 If the Home Assistant Installer doesn't work for you, you can write Home Assistant to your SD card with Raspberry Pi Imager instead.
