@@ -282,13 +282,19 @@ This section provides a bit more information on some of the categories:
 
 **IP addresses**: Typically more than one IPv6 address is shown: link local, unique local, and global unicast. In some cases a device also supports IPv4. In that case there will also be listed an IPv4 address here.
 
-### Child devices for outlets and relays
+## Devices with several outlets
 
-Matter devices that expose multiple outlets or relays of the same kind (such as multi-socket power strips or dual plugs) create a separate [child device](/docs/configuration/customizing-entities/#parent-and-child-devices) for each outlet when the device provides semantic tags or labels (for example, `Top`, `Bottom`, or `Channel 1`). When the device also reports per-outlet power and energy through a measurement endpoint linked by Power Topology, those sensors are placed on that outlet's child device too, allowing you to name each outlet and assign it to an {% term area %} individually.
-Home Assistant shows the entities of a child device with the name of the parent device in front.
-When a child device has its own area, Home Assistant leaves out the name of the parent device.
+Some Matter devices, such as power strips and dual plugs, have several outlets.
+Home Assistant shows each outlet as a separate [child device](/docs/configuration/customizing-entities/#parent-and-child-devices) when one set of labels reported by the device gives every outlet a different name, such as Top and Bottom.
+When the device cannot supply distinct names for all outlets from a single set of labels, Home Assistant groups the outlets on the main device.
+This feature applies to plug-in outlets on devices connected directly to Home Assistant through Matter.
 
-Multi-button remotes, bridged devices, and composed appliances remain on their parent or bridged device, apart from the parts of a split outlet that belong to its child device.
+When Home Assistant can link a power or energy sensor to a single outlet, the sensor appears on that outlet's child device.
+Sensors that measure the whole device or several outlets together stay on the main device.
+
+You can rename each child device and assign it to its own {% term area %}.
+By default, the full entity name starts with the parent device's name.
+If you assign the child device directly to an area, Home Assistant leaves out the parent device's name.
 
 ## Talking through a Matter camera
 

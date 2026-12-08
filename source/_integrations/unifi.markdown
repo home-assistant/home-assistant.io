@@ -116,6 +116,18 @@ Create entities from network clients:
   description: "Select which network clients to create entities from."
 {% endconfiguration_basic %}
 
+## Child devices for switch ports and power outlets
+
+Each switch port with entities in Home Assistant has its own [child device](/docs/configuration/customizing-entities/#parent-and-child-devices) under the UniFi switch it belongs to.
+Depending on the port, its child device can include port and PoE controls, a PoE power cycle button, and sensors for bandwidth, link speed, and PoE power.
+
+Each outlet with entities in Home Assistant has its own child device under the UniFi device it belongs to, such as a power distribution unit or smart plug.
+The child device groups the outlet's switch and power sensor when those features are available.
+
+You can give each child device its own name and {% term area %}.
+By default, the full entity name starts with the parent device's name.
+If you assign the child device directly to an area, Home Assistant leaves out the parent device's name.
+
 ## Button
 
 The Button entities will only be available and usable if the integration has a UniFi Network account with administrator privileges.
@@ -165,9 +177,10 @@ Provides per-port PoE control. Entities are disabled by default. This feature re
 
 ### Port control
 
-Provides individual control to enable or disable switch ports. Entities are disabled by default. This feature requires admin privileges. Each port's controls and measurements belong to its own [child device](/docs/configuration/customizing-entities/#parent-and-child-devices) under the parent UniFi Network device, so you can give each port its own name and {% term area %}.
-Home Assistant shows the entities of a child device with the name of the parent device in front.
-When a child device has its own area, Home Assistant leaves out the name of the parent device.
+Provides individual control to enable or disable switch ports.
+Entities are disabled by default.
+This feature requires admin privileges.
+These controls appear on the [port's child device](#child-devices-for-switch-ports-and-power-outlets).
 
 ### Control DPI Traffic Restrictions
 
@@ -217,9 +230,8 @@ Get entities reporting uptime per network client or UniFi Network device.
 
 ### Power Outlet sensor
 
-Get entities reporting the power utilization for outlets that support metrics (such as the AC outlets on the USP-PDU-Pro). Each outlet has its own [child device](/docs/configuration/customizing-entities/#parent-and-child-devices) under the parent UniFi Network device, grouping that outlet's switch and measurement entities together.
-Home Assistant shows the entities of a child device with the name of the parent device in front.
-When a child device has its own area, Home Assistant leaves out the name of the parent device.
+Get entities reporting the power utilization for outlets that support metrics (such as the AC outlets on the USP-PDU-Pro).
+The sensor appears on the [outlet's child device](#child-devices-for-switch-ports-and-power-outlets).
 
 ### UPS sensors
 

@@ -173,11 +173,14 @@ If your device is not on this list then you may still be able to pair it, and it
 
 The integration will enable push updates. Devices that connect through Wi-Fi or Ethernet may fall back to only polling if the connection is unstable.
 
-### Child devices for multi-output accessories
+### Accessories with several outlets or lights
 
-HomeKit accessories with more than one outlet or light of the same kind (such as power strips or multi-gang switches) expose a separate [child device](/docs/configuration/customizing-entities/#parent-and-child-devices) for each outlet or light. Each outlet or light's entities are grouped under its own child device so you can name it and assign it to an {% term area %} independently.
-Home Assistant shows the entities of a child device with the name of the parent device in front.
-When a child device has its own area, Home Assistant leaves out the name of the parent device.
+Home Assistant adds a separate [child device](/docs/configuration/customizing-entities/#parent-and-child-devices) for each outlet on a HomeKit accessory with two or more independently controlled outlets, such as a power strip.
+The same applies to an accessory with two or more independently controlled lights, such as a light fixture with several lights.
+You can give each child device its own name and {% term area %}.
+
+By default, the full entity name starts with the parent device's name.
+If you assign the child device directly to an area, Home Assistant leaves out the parent device's name.
 
 ## 'Stateless' switches and sensors
 

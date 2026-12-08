@@ -39,10 +39,6 @@ The ZHA integration is a hardware-independent Zigbee gateway implementation that
 
 If you do not have a coordinator yet, the [Home Assistant Connect ZBT-2](/connect/zbt-2/) is the recommended choice. For all the options, refer to [Zigbee adapters](/connectivity/zigbee/#zigbee-adapters).
 
-For supported Zigbee devices with several identical outputs (such as multi-gang switches, relays, power strips, dual dimmers, cover modules, dual plugs, and dual valves), each output is created as its own [child device](/docs/configuration/customizing-entities/#parent-and-child-devices) under the main device. Only specific devices defined in the ZHA library and its quirks are split this way; the entities for each output belong to its child device, while device-wide entities stay on the main device, so you can assign a separate name and {% term area %} to each output.
-Home Assistant shows the entities of a child device with the name of the parent device in front.
-When a child device has its own area, Home Assistant leaves out the name of the parent device.
-
 ## Configuration requirements
 
 {% important %}
@@ -244,6 +240,16 @@ These sections both provide helpful advice on improving your Zigbee network perf
 2. To open your Zigbee network for new devices to join, on the bottom right corner of the screen, select **Add device**.
 3. Reset your Zigbee devices to factory default settings according to the device instructions provided by the manufacturer (for example, turn lights on and off up to 10 times; switches usually have a reset button or pin). It might take a few seconds for the devices to appear. You can select **Show logs** for more verbose output.
 4. Once the device joins, it will appear on that page and will be automatically added to your devices. You can optionally change its name and add it to an area (you can change this later). If the network has closed, select **Try again** to add another device, or go back to the list of added devices.
+
+### Devices with several outputs
+
+Some Zigbee devices have several identical outputs, such as multi-gang switches and relays, power strips, dual dimmers, dual cover modules, dual plugs, and dual valves.
+For models that ZHA supports splitting, Home Assistant shows each output as a separate [child device](/docs/configuration/customizing-entities/#parent-and-child-devices).
+The entities for each output belong to its child device, so you can give each output its own name and {% term area %}.
+Device triggers, such as button presses, and entities that apply to the whole device, such as firmware updates or total power use, stay on the main device.
+
+By default, the full entity name starts with the parent device's name.
+If you assign the child device directly to an area, Home Assistant leaves out the parent device's name.
 
 ### Adding Green Power devices
 
