@@ -194,7 +194,7 @@ The integration updates each Yoto player's data in three ways:
 
 - Yoto players cannot be powered on or off from Home Assistant.
 - Alarms must be created or deleted in the Yoto app. Alarm repeat days, sound, and volume cannot be changed from Home Assistant, and Home Assistant does not display each alarm's repeat days or sound.
-- Because the Yoto API does not assign permanent IDs to alarms, Home Assistant maps them to **Alarm 1**, **Alarm 2**, and so on, preserving each alarm's slot across wake-up time edits. If you have multiple alarms, deleting an alarm or changing its repeat days, sound, or volume in the Yoto app can change which alarm corresponds to each slot, and alarms with identical repeat days, sound, and volume may be renumbered after a Home Assistant restart.
+- Because the Yoto API does not assign permanent IDs to alarms, Home Assistant maps them to **Alarm 1**, **Alarm 2**, and so on ordered by repeat days, sound, and volume. Changing an alarm's wake-up time does not swap slots unless two alarms share identical repeat days, sound, and volume, while adding or deleting an alarm or changing its repeat days, sound, or volume in the Yoto app can renumber slots.
 - Alarm additions or deletions made in the Yoto app sync on the 5-minute poll, or immediately when you interact with an alarm in Home Assistant.
 
 ## Troubleshooting
