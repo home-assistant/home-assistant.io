@@ -1,6 +1,6 @@
 ---
 title: "Generic x86-64"
-description: "Install Home Assistant on Generic x86-64 systems such as the Intel NUC"
+description: "Install the Home Assistant Operating System on Generic x86-64 systems such as the Intel NUC with the Home Assistant Installer"
 installation_type: generic-x86-64
 ---
 {% comment %}
@@ -13,9 +13,11 @@ On an x86-64 computer, the {% term "Home Assistant Operating System" %} runs dir
 For example, an Intel NUC, a Beelink or Minisforum mini PC, or a desktop PC that you no longer use.
 The Home Assistant Operating System replaces everything on the drive of that computer.
 The [Home Assistant Installer](/installation/installer/) installs it for you.
-This is the recommended way to install Home Assistant.
+This is the recommended way to install the Home Assistant Operating System.
 
-If the installer doesn't work for you, or if you want to run Home Assistant next to other software, refer to [Other ways to install Home Assistant](#other-ways-to-install-home-assistant).
+If the installer doesn't work for you, refer to [Other ways to install the Home Assistant Operating System](#other-ways-to-install-the-home-assistant-operating-system).
+To run Home Assistant next to other software instead, use [Home Assistant Container](#install-home-assistant-container).
+Home Assistant Container doesn't support apps.
 
 In this guide, *mini PC* means the x86-64 computer that will run Home Assistant.
 *Your computer* means the computer where you run the Home Assistant Installer.
@@ -30,7 +32,7 @@ In this guide, *mini PC* means the x86-64 computer that will run Home Assistant.
 
 ## Preparing your mini PC
 
-Before you install Home Assistant, connect the mini PC and change a few settings in its BIOS.
+Before you install the Home Assistant Operating System, connect the mini PC and change a few settings in its BIOS.
 The BIOS is the settings menu of the mini PC. It opens before any operating system starts.
 To start Home Assistant OS, the mini PC needs UEFI boot mode enabled and Secure Boot disabled.
 To start the mini PC from a USB stick, booting from USB must be allowed.
@@ -104,10 +106,10 @@ Choose one of the following methods, and follow only the steps of that method.
 All three methods install the same Home Assistant Operating System.
 
 - [Method 1: Installing Home Assistant OS from a USB installer](#method-1-installing-home-assistant-os-from-a-usb-installer): The installer writes a USB stick on your computer. You start the mini PC from the USB stick, and the USB stick installs Home Assistant on the drive of the mini PC. This is the recommended method.
-- [Method 2: Writing Home Assistant OS to the drive of your mini PC](#method-2-writing-home-assistant-os-to-the-drive-of-your-mini-pc): You take the drive out of the mini PC and connect the drive to your computer with a USB adapter. The installer writes Home Assistant to the drive.
+- [Method 2: Writing Home Assistant OS to the drive of your mini PC](#method-2-writing-home-assistant-os-to-the-drive-of-your-mini-pc): You take the drive out of the mini PC and connect the drive to your computer with a USB adapter. The installer writes Home Assistant OS to the drive.
 - [Method 3: Installing Home Assistant OS from an ISO file](#method-3-installing-home-assistant-os-from-an-iso-file): The installer saves an ISO file. You write the file to a USB stick with another tool, burn it to a disc, or attach it to a virtual machine.
 
-If the installer doesn't work for you, refer to [Other ways to install Home Assistant](#other-ways-to-install-home-assistant).
+If the installer doesn't work for you, refer to [Other ways to install the Home Assistant Operating System](#other-ways-to-install-the-home-assistant-operating-system).
 
 ### Method 1: Installing Home Assistant OS from a USB installer
 
@@ -117,7 +119,7 @@ This is the recommended method.
 This method has two parts:
 
 1. [Create a USB installer](#creating-a-usb-installer) on your computer.
-2. [Install Home Assistant from the USB installer](#installing-home-assistant-from-the-usb-installer) on your mini PC.
+2. [Install Home Assistant OS from the USB installer](#installing-home-assistant-os-from-the-usb-installer) on your mini PC.
 
 #### Creating a USB installer
 
@@ -142,18 +144,18 @@ To create a USB installer, follow these steps:
    - Your computer asks for permission to write the drive. For what to select, refer to [Allowing the Home Assistant Installer to write to the drive](#allowing-the-home-assistant-installer-to-write-to-the-drive).
    - Result: The installer downloads Home Assistant OS, writes the USB stick, and checks it.
    - Result: The installer shows **Your USB stick is ready**.
-8. Keep the installer open and continue with [Installing Home Assistant from the USB installer](#installing-home-assistant-from-the-usb-installer).
+8. Keep the installer open and continue with [Installing Home Assistant OS from the USB installer](#installing-home-assistant-os-from-the-usb-installer).
 
-#### Installing Home Assistant from the USB installer
+#### Installing Home Assistant OS from the USB installer
 
-With the USB installer, you install Home Assistant on the drive of your mini PC.
+With the USB installer, you install Home Assistant OS on the drive of your mini PC.
 
 Prerequisites:
 
 - You prepared your mini PC. For the steps, refer to [Preparing your mini PC](#preparing-your-mini-pc).
 - You created a USB installer. For the steps, refer to [Creating a USB installer](#creating-a-usb-installer).
 
-To install Home Assistant from the USB installer, follow these steps:
+To install Home Assistant OS from the USB installer, follow these steps:
 
 1. Insert the USB stick into the mini PC.
 2. Power on the mini PC and start it from the USB stick.
@@ -175,15 +177,15 @@ To install Home Assistant from the USB installer, follow these steps:
 
 ### Method 2: Writing Home Assistant OS to the drive of your mini PC
 
-With this method, you connect the drive of the mini PC to your computer, and the Home Assistant Installer writes Home Assistant to the drive.
+With this method, you connect the drive of the mini PC to your computer, and the Home Assistant Installer writes Home Assistant OS to the drive.
 Then you put the drive back into the mini PC and start it.
 
 This method has two parts:
 
-1. [Write Home Assistant to the drive](#writing-home-assistant-to-the-drive) on your computer.
+1. [Write Home Assistant OS to the drive](#writing-home-assistant-os-to-the-drive) on your computer.
 2. [Start up your mini PC](#starting-up-your-mini-pc).
 
-#### Writing Home Assistant to the drive
+#### Writing Home Assistant OS to the drive
 
 Prerequisites:
 
@@ -191,7 +193,7 @@ Prerequisites:
 - A USB adapter for the drive of the mini PC. For example, a USB-to-NVMe adapter or a USB-to-SATA adapter.
 - The password of an administrator account on your computer. The installer needs it to write the drive.
 
-To write Home Assistant to the drive of your mini PC, follow these steps:
+To write Home Assistant OS to the drive of your mini PC, follow these steps:
 
 1. Take the drive out of the mini PC and connect the drive to your computer with the USB adapter.
 2. In the Home Assistant Installer, select **Let's go**.
@@ -205,19 +207,19 @@ To write Home Assistant to the drive of your mini PC, follow these steps:
 7. On the **Ready to install** screen, check your selections, then select **Install**.
 8. In the **Erase drive and install?** dialog, select **Erase and install**.
    - Your computer asks for permission to write the drive. For what to select, refer to [Allowing the Home Assistant Installer to write to the drive](#allowing-the-home-assistant-installer-to-write-to-the-drive).
-   - Result: The installer downloads Home Assistant, writes it to the drive, and verifies what it wrote. Then the installer ejects the drive.
+   - Result: The installer downloads Home Assistant OS, writes it to the drive, and verifies what it wrote. Then the installer ejects the drive.
    - If the installer says that your computer couldn't eject the drive, eject the drive before you disconnect it.
 9. Keep the installer open and continue with [Starting up your mini PC](#starting-up-your-mini-pc).
 
 ### Method 3: Installing Home Assistant OS from an ISO file
 
-With this method, the Home Assistant Installer saves an ISO file on your computer. Then you write the ISO file to a USB stick with another tool, or burn it to a disc, and install Home Assistant from there.
-Use this method if you want to use your own tool to write the USB stick, or if you want to install Home Assistant in a virtual machine.
+With this method, the Home Assistant Installer saves an ISO file on your computer. Then you write the ISO file to a USB stick with another tool, or burn it to a disc, and install Home Assistant OS from there.
+Use this method if you want to use your own tool to write the USB stick, or if you want to install Home Assistant OS in a virtual machine.
 
 This method has two parts:
 
 1. [Save the ISO file](#saving-the-iso-file) on your computer.
-2. [Install Home Assistant from the ISO file](#installing-home-assistant-from-the-iso-file) on your mini PC or virtual machine.
+2. [Install Home Assistant OS from the ISO file](#installing-home-assistant-os-from-the-iso-file) on your mini PC or virtual machine.
 
 #### Saving the ISO file
 
@@ -232,11 +234,11 @@ To save the ISO file, follow these steps:
 5. On the **Ready to create** screen, check your selections, then select **Create**.
    - Result: The installer downloads Home Assistant OS and builds the ISO file.
    - Result: The installer shows **Your ISO file is saved**.
-6. Keep the installer open and continue with [Installing Home Assistant from the ISO file](#installing-home-assistant-from-the-iso-file).
+6. Keep the installer open and continue with [Installing Home Assistant OS from the ISO file](#installing-home-assistant-os-from-the-iso-file).
 
-#### Installing Home Assistant from the ISO file
+#### Installing Home Assistant OS from the ISO file
 
-With the ISO file, you install Home Assistant on the drive of your mini PC or virtual machine.
+With the ISO file, you install Home Assistant OS on the drive of your mini PC or virtual machine.
 
 Prerequisites:
 
@@ -244,7 +246,7 @@ Prerequisites:
 - For a mini PC: You prepared your mini PC. For the steps, refer to [Preparing your mini PC](#preparing-your-mini-pc).
 - For a virtual machine: The virtual machine uses UEFI boot with Secure Boot disabled, and has a network connection with internet access.
 
-To install Home Assistant from the ISO file, follow these steps:
+To install Home Assistant OS from the ISO file, follow these steps:
 
 1. Prepare the ISO file:
    - For a mini PC, write the ISO file to a USB stick with a tool like Rufus or [balenaEtcher](https://www.balena.io/etcher), or burn the ISO file to a disc.
@@ -292,13 +294,10 @@ If you installed with a USB installer or an ISO file, your mini PC has already s
 
 {% include getting-started/next_step.html step="Onboarding" link="/getting-started/onboarding/" %}
 
-## Other ways to install Home Assistant
+## Other ways to install the Home Assistant Operating System
 
 The [Home Assistant Installer](/installation/installer/) is the recommended way to install the {% term "Home Assistant Operating System" %}.
-You might need another way in the following situations:
-
-- The installer doesn't run on your computer, or it can't write to your drive. In that case, write the Home Assistant Operating System with [Ubuntu on a USB flash drive](#method-1-installing-home-assistant-os-from-ubuntu-on-a-usb-flash-drive) or [balenaEtcher](#method-2-writing-home-assistant-os-with-balenaetcher).
-- You want to run Home Assistant next to other software, on an operating system that you manage yourself. In that case, use [Home Assistant Container](#install-home-assistant-container). Home Assistant Container doesn't support apps.
+If the installer doesn't run on your computer, or it can't write to your drive, write the Home Assistant Operating System with [Ubuntu on a USB flash drive](#method-1-installing-home-assistant-os-from-ubuntu-on-a-usb-flash-drive) or [balenaEtcher](#method-2-writing-home-assistant-os-with-balenaetcher) instead.
 
 To install the Home Assistant Operating System without the Home Assistant Installer, choose one of the following methods, and follow only the steps of that method.
 If you only need the image, [download the image][generic-x86-64].
@@ -404,7 +403,7 @@ The Home Assistant Installer doesn't run on your computer, or it can't install H
 #### Resolution
 
 1. Check [Troubleshooting installation problems](/installation/troubleshooting/) for the problem that you see. For example, a blocked network, the request limit of GitHub, or a drive that is in use.
-2. If the installer still doesn't work, write the {% term "Home Assistant Operating System" %} image yourself. For the steps, refer to [Other ways to install Home Assistant](#other-ways-to-install-home-assistant).
+2. If the installer still doesn't work, write the {% term "Home Assistant Operating System" %} image yourself. For the steps, refer to [Other ways to install the Home Assistant Operating System](#other-ways-to-install-the-home-assistant-operating-system).
 
 {% enddetails %}
 

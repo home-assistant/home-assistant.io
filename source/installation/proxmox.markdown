@@ -58,7 +58,7 @@ If nothing else on your Proxmox server needs it, you can deselect **Import** on 
 
 {% include installation/getting_installer.md device="Proxmox server" %}
 
-## Setting up Home Assistant on Proxmox
+## Setting up Home Assistant OS on Proxmox
 
 Prerequisites:
 
@@ -66,7 +66,7 @@ Prerequisites:
 - The Home Assistant Installer, started on your computer. For the steps, refer to [Getting the Home Assistant Installer on your computer](#getting-the-home-assistant-installer-on-your-computer).
   - The installer downloads the Home Assistant Operating System image to your computer, then uploads the image to your Proxmox server.
 
-To set up Home Assistant on Proxmox, follow these steps:
+To set up Home Assistant OS on Proxmox, follow these steps:
 
 1. In the Home Assistant Installer, select **Let's go**.
 2. On the **What would you like to install on?** screen, select **Proxmox server**.
