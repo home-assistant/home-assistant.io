@@ -85,7 +85,7 @@ This method is useful, for example, if you are on the page of a device and want 
 
 You can change the settings of the cards on a dashboard that you created yourself.
 For example, you can change the name of a card, the entity it shows, or what happens when you select it.
-If you created the dashboard from a template, such as **Overview (Legacy)** or **Map**, take control of it first. For the steps, refer to [Editing a new dashboard](/dashboards/dashboards/#editing-a-new-dashboard).
+If you created the dashboard from a template, such as **Overview (Legacy)** or **Map**, take control of it first. For the steps, refer to [Taking control of a generated dashboard](/dashboards/dashboards/#taking-control-of-a-generated-dashboard).
 To change what the **Overview** dashboard shows, follow the steps in [Personalizing the Overview dashboard](/dashboards/dashboards/#personalizing-the-overview-dashboard).
 
 1. Open the dashboard. If it has multiple [views](/dashboards/views/), open the view with the card.
