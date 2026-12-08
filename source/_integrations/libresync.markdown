@@ -14,7 +14,6 @@ ha_platforms:
   - diagnostics
   - media_player
   - select
-  - switch
 ha_iot_class: Local Push
 ha_quality_scale: gold
 ---
@@ -67,11 +66,6 @@ The hub is represented by a media player entity, which provides:
 ### Selects
 
 - **EQ preset**: Selects one of the hub's three EQ presets, `1`, `2`, or `3`. Create and edit the presets in the vendor's app. While the app's EQ editor is open, the state is `unknown` until you select one of the three presets again.
-
-### Switches
-
-- **Room correction**: Turns the hub's room correction on or off.
-- **Manual EQ**: Turns the hub's manual EQ on or off. It is independent of room correction, and both can be on at once.
 
 ## LibreSync automation examples
 
@@ -232,7 +226,7 @@ automation: |
 
 ## Data updates
 
-The hub pushes changes to volume, source, playback state, track information, the EQ preset, and manual EQ as they happen, so Home Assistant usually reflects them within a second. The integration also contacts the hub every 30 seconds, which is how it notices a hub that has lost power. The hub does not announce room correction changes, so the integration reads room correction on the same 30-second cycle, and a change made with the remote or the vendor's app can take up to 30 seconds to appear.
+The hub pushes changes to volume, source, playback state, track information, and the EQ preset as they happen, so Home Assistant usually reflects them within a second. The integration also contacts the hub every 30 seconds, which is how it notices a hub that has lost power.
 
 ## Known limitations
 
