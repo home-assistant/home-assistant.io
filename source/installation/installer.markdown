@@ -25,19 +25,53 @@ The installation with the Home Assistant Installer has the following stages:
 
 1. Prepare the system that will run Home Assistant.
    - For example, put the SD card of your Raspberry Pi in your computer, or make sure your Proxmox server is running.
-   - For what you need, refer to the installation guide of your system. For example, [Raspberry Pi](/installation/raspberrypi/).
 2. Get the Home Assistant Installer on your computer, start it, and follow its steps.
-   - For the steps, refer to the section for your computer: [Windows](/installation/using-installer/#windows), [macOS](/installation/using-installer/#macos), or [Linux](/installation/using-installer/#linux).
    - Result: The installer sets up the {% term "Home Assistant Operating System" %} on your system. When Home Assistant is ready, the installer finds it on your network, and you can open it.
+3. Optionally, remove the installer from your computer.
 
-Refer to [Using the Home Assistant Installer](/installation/using-installer/) for the steps on how to install Home Assistant on your hardware or virtual machine.
+The installation guide of your system has the steps for each stage. Select your system under [Supported hardware and virtual machines](#supported-hardware-and-virtual-machines).
 
 ## Supported hardware and virtual machines
 
 The Home Assistant Installer guides you through setting up the {% term "Home Assistant Operating System" %} on the following hardware or virtual machines:
 
 - **Raspberry Pi & other boards**: Single board computers, like a [Raspberry Pi](/installation/raspberrypi/) or an [ODROID](/installation/odroid/).
-- **Mini PC or other computer**: A small computer, like an Intel NUC, or a PC that you no longer use.
+- **Mini PC or other computer**: A small computer, like an [Intel NUC](/installation/generic-x86-64/), or a PC that you no longer use.
 - **Home Assistant hardware**: Reinstall Home Assistant on Home Assistant Green, Yellow, or Blue.
 - **Proxmox server**: A virtual machine on your [Proxmox](/installation/proxmox/) virtualization server.
 - **Virtual machine**: A virtual machine in the free UTM app, on a Mac with Apple silicon.
+
+## Updating the Home Assistant Installer
+
+When a new version of the Home Assistant Installer is available, the installer shows a message at the top of its welcome screen: "A new version of the installer is available".
+
+To update the Home Assistant Installer:
+
+1. Start the Home Assistant Installer.
+2. In the message at the top of the welcome screen, select **Update and restart**.
+   - To see what changed first, select **What's new**.
+   - Result: The installer downloads the new version, checks its signature, and restarts.
+
+What happens during the update depends on your computer:
+
+{% tabbed_block %}
+
+- title: Windows
+  content: |
+
+    A setup window shows the progress of the update, then the installer starts again. You don't need to select anything.
+
+- title: macOS
+  content: |
+
+    - If the message says to move the installer to your **Applications** folder first, quit the installer. Then drag it to the **Applications** folder and start it from there.
+    - Enter the password of an administrator if your Mac asks for it.
+
+- title: Linux
+  content: |
+
+    The installer replaces the `.AppImage` file and restarts. You don't need to select anything.
+
+{% endtabbed_block %}
+
+If the update can't be installed, download the new version from the [releases of the Home Assistant Installer](https://github.com/home-assistant/installer/releases), the same way as the first time.

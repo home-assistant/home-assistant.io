@@ -10,9 +10,7 @@ You don't need to download an image or create the virtual machine yourself.
 The [Home Assistant Installer](/installation/installer/) connects to your Proxmox server and creates the virtual machine for you.
 The Home Assistant Installer runs on your computer, not on the Proxmox server.
 
-## Preparing your Proxmox VE server
-
-Prerequisites:
+## Prerequisites
 
 - Proxmox VE 8.4.1 or later.
   Older versions can't import a disk image through the Proxmox API, so the installer stops with a message to upgrade.
@@ -22,6 +20,11 @@ Prerequisites:
   For example, the default administrator account `root@pam`.
   To use another account, refer to [Using a Proxmox account other than root](#using-a-proxmox-account-other-than-root).
   - If the account uses two-factor authentication, you also need a code from your authenticator app. The installer only supports authenticator app (TOTP) codes. The installer doesn't support security keys, WebAuthn, Yubico OTP, or recovery codes.
+
+## Preparing your Proxmox VE server
+
+Your Proxmox VE server needs the following:
+
 - A Proxmox node that is online and has at least 2 CPU cores.
   By default, the installer gives the virtual machine 4 CPU cores and 4 GB of memory. You can lower this to 2 CPU cores and 2 GB of memory. You can't assign more cores than the node has.
 - Storage on the node for the disk of the virtual machine, with at least 32 GB of free space.
@@ -44,24 +47,28 @@ To prepare your Proxmox VE server:
    - Select the storage, for example `local`, then select **Edit**.
    - Under **Content**, select **Import**. Keep the other content types selected.
    - Select **OK**.
-   - Result: Your Proxmox VE server is ready. Next, [set up the Home Assistant Installer](/#setting-up-the-home-assistant-installer).
+   - Result: Your Proxmox VE server is ready. Next, [get the Home Assistant Installer on your computer](#getting-the-home-assistant-installer-on-your-computer).
 
 {% note %}
 The import content type applies to your entire Proxmox cluster and stays enabled after the installation, also when the installer enabled it for you.
 If nothing else on your Proxmox server needs it, you can deselect **Import** on the storage after the installation.
 {% endnote %}
 
+## Getting the Home Assistant Installer on your computer
+
+{% include installation/getting_installer.md device="Proxmox server" %}
+
 ## Setting up Home Assistant on Proxmox
 
 Prerequisites:
 
 - Your Proxmox VE server, prepared as described in [Preparing your Proxmox VE server](#preparing-your-proxmox-ve-server).
-- The [Home Assistant Installer](/installation/using-installer/#step-2-use-and-remove-the-home-assistant-installer) on your computer.
-  - Your computer needs an internet connection. The installer downloads the Home Assistant Operating System image to your computer, then uploads the image to your Proxmox server.
+- The Home Assistant Installer, started on your computer. For the steps, refer to [Getting the Home Assistant Installer on your computer](#getting-the-home-assistant-installer-on-your-computer).
+  - The installer downloads the Home Assistant Operating System image to your computer, then uploads the image to your Proxmox server.
 
 To set up Home Assistant on Proxmox, follow these steps:
 
-1. Start the Home Assistant Installer.
+1. In the Home Assistant Installer, select **Let's go**.
 2. On the **What would you like to install on?** screen, select **Proxmox server**.
 3. On the **Connect to Proxmox VE** screen, enter the **Server URL**, **Username**, and **Password**.
    - If your account uses two-factor authentication, also enter the **Authenticator app code**.
@@ -90,10 +97,19 @@ To set up Home Assistant on Proxmox, follow these steps:
    - If the installer enabled the import content type on a storage, the screen also lists those storages.
 
    ![The You're all set! screen of the Home Assistant Installer. The next steps are to wait a few minutes, to open 192.168.1.150 in your browser, and to create your user account. A warning says that the installer enabled the import content type on the local storage.](/images/installation/proxmox/05-success.png)
-8. To go to Home Assistant, select the address that the installer shows.
+
+## Accessing Home Assistant
+
+When the installer shows **You're all set!**, open Home Assistant from there:
+
+1. Select the address that the installer shows.
    - Result: Home Assistant opens in your browser.
 
-With the Home Assistant Operating System installed and accessible, you can continue with onboarding.
+With the Home Assistant Operating System installed and accessible, you can continue with [onboarding](/getting-started/onboarding/).
+
+## Removing the Home Assistant Installer
+
+{% include installation/removing_installer.md %}
 
 {% include getting-started/next_step.html step="Onboarding" link="/getting-started/onboarding/" %}
 

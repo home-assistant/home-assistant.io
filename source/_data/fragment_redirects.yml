@@ -311,38 +311,49 @@
   prerequisites: /voice_control/assist_create_open_ai_personality/#creating-an-assistant-with-an-ai-personality
 "/installation/installer/":
   what-the-home-assistant-installer-can-set-up: /installation/installer/#supported-hardware-and-virtual-machines
-  windows: /installation/using-installer/#windows
-  adding-the-home-assistant-installer-to-your-windows-computer: /installation/using-installer/#adding-the-home-assistant-installer-to-your-windows-computer
-  starting-the-home-assistant-installer-on-windows: /installation/using-installer/#starting-the-home-assistant-installer-on-windows
-  updating-the-home-assistant-installer-on-windows: /installation/using-installer/#updating-the-home-assistant-installer-on-windows
-  removing-the-home-assistant-installer-from-your-windows-computer: /installation/using-installer/#removing-the-home-assistant-installer-from-your-windows-computer
-  macos: /installation/using-installer/#macos
-  linux: /installation/using-installer/#linux
-  downloading-the-home-assistant-installer-on-linux: /installation/using-installer/#downloading-the-home-assistant-installer-on-linux
-  starting-the-home-assistant-installer-on-linux: /installation/using-installer/#starting-the-home-assistant-installer-on-linux
-  updating-the-home-assistant-installer-on-linux: /installation/using-installer/#updating-the-home-assistant-installer-on-linux
-  removing-the-home-assistant-installer-from-your-linux-computer: /installation/using-installer/#removing-the-home-assistant-installer-from-your-linux-computer
+  windows: /installation/installer/#supported-hardware-and-virtual-machines
+  adding-the-home-assistant-installer-to-your-windows-computer: /installation/installer/#supported-hardware-and-virtual-machines
+  starting-the-home-assistant-installer-on-windows: /installation/installer/#supported-hardware-and-virtual-machines
+  updating-the-home-assistant-installer-on-windows: /installation/installer/#updating-the-home-assistant-installer
+  removing-the-home-assistant-installer-from-your-windows-computer: /installation/installer/#supported-hardware-and-virtual-machines
+  macos: /installation/installer/#supported-hardware-and-virtual-machines
+  linux: /installation/installer/#supported-hardware-and-virtual-machines
+  downloading-the-home-assistant-installer-on-linux: /installation/installer/#supported-hardware-and-virtual-machines
+  starting-the-home-assistant-installer-on-linux: /installation/installer/#supported-hardware-and-virtual-machines
+  updating-the-home-assistant-installer-on-linux: /installation/installer/#updating-the-home-assistant-installer
+  removing-the-home-assistant-installer-from-your-linux-computer: /installation/installer/#supported-hardware-and-virtual-machines
   troubleshooting: /installation/troubleshooting/
 "/installation/raspberrypi/":
   write-the-image-to-your-sd-card: /installation/raspberrypi/#writing-home-assistant-to-your-sd-card
-  install-home-assistant-operating-system: /installation/raspberrypi/#installing-home-assistant-operating-system
+  install-home-assistant-operating-system: /installation/raspberrypi/#writing-home-assistant-to-your-sd-card
+  installing-home-assistant-operating-system: /installation/raspberrypi/#writing-home-assistant-to-your-sd-card
+  install-home-assistant-container: /installation/raspberrypi/#installing-home-assistant-container
   start-up-your-raspberry-pi: /installation/raspberrypi/#starting-up-your-raspberry-pi
   access-home-assistant: /installation/raspberrypi/#accessing-home-assistant
-  downloading-the-home-assistant-image: /installation/raspberrypi/#troubleshooting
+  downloading-the-home-assistant-image: /installation/raspberrypi/#writing-home-assistant-with-raspberry-pi-imager
 "/installation/odroid/":
   write-the-image-to-your-boot-medium: /installation/odroid/#writing-home-assistant-to-your-boot-medium
-  install-home-assistant-operating-system: /installation/odroid/#installing-home-assistant-operating-system
+  install-home-assistant-operating-system: /installation/odroid/#writing-home-assistant-to-your-boot-medium
+  installing-home-assistant-operating-system: /installation/odroid/#writing-home-assistant-to-your-boot-medium
+  flashing-an-odroid-n2: /installation/odroid/#connecting-an-odroid-n2-without-an-adapter
+  flashing-an-odroid-m1s: /installation/odroid/#booting-an-odroid-m1s-into-mass-storage-mode
+  booting-into-mass-storage-mode: /installation/odroid/#booting-an-odroid-m1s-into-mass-storage-mode
+  restoring-the-hardkernel-bootloader: /installation/odroid/#restoring-the-hardkernel-bootloader-on-an-odroid-m1s
   start-up-your-odroid: /installation/odroid/#starting-up-your-odroid
-  boot-into-mass-storage-mode: /installation/odroid/#booting-into-mass-storage-mode
-  what-you-will-need: /installation/odroid/#flashing-an-odroid-n2
-  what-you-will-need-1: /installation/odroid/#flashing-an-odroid-m1s
-  flashing-home-assistant: /installation/odroid/#writing-home-assistant-to-the-emmc
-  flashing-home-assistant-m1s: /installation/odroid/#writing-home-assistant-to-the-emmc-of-the-odroid-m1s
-  hk-recovery: /installation/odroid/#restoring-the-hardkernel-bootloader
+  boot-into-mass-storage-mode: /installation/odroid/#booting-an-odroid-m1s-into-mass-storage-mode
+  what-you-will-need: /installation/odroid/#connecting-an-odroid-n2-without-an-adapter
+  what-you-will-need-1: /installation/odroid/#booting-an-odroid-m1s-into-mass-storage-mode
+  flashing-home-assistant: /installation/odroid/#writing-home-assistant-to-your-boot-medium
+  flashing-home-assistant-m1s: /installation/odroid/#writing-home-assistant-to-your-boot-medium
+  hk-recovery: /installation/odroid/#restoring-the-hardkernel-bootloader-on-an-odroid-m1s
 "/installation/generic-x86-64/":
-  install-home-assistant-operating-system: /installation/generic-x86-64/#installing-home-assistant-operating-system
+  install-home-assistant-operating-system: /installation/generic-x86-64/#installing-home-assistant
+  installing-home-assistant-operating-system: /installation/generic-x86-64/#installing-home-assistant
+  method-1-installing-with-a-usb-installer: /installation/generic-x86-64/#installing-with-a-usb-installer
+  method-2-writing-the-drive-of-your-mini-pc: /installation/generic-x86-64/#writing-the-drive-of-your-mini-pc
+  method-3-installing-with-an-iso-file: /installation/generic-x86-64/#installing-with-an-iso-file
   configure-the-bios-on-your-x86-64-hardware: /installation/generic-x86-64/#preparing-your-mini-pc
-  write-haos-onto-your-x86-64-hardware: /installation/generic-x86-64/#installing-home-assistant-operating-system
+  write-haos-onto-your-x86-64-hardware: /installation/generic-x86-64/#installing-home-assistant
   method-1-installing-haos-via-ubuntu-booting-from-a-usb-flash-drive: /installation/generic-x86-64/#installing-from-ubuntu-on-a-usb-flash-drive
   required-material: /installation/generic-x86-64/#installing-from-ubuntu-on-a-usb-flash-drive
   to-install-haos-via-ubuntu-from-a-usb-flash-drive: /installation/generic-x86-64/#installing-from-ubuntu-on-a-usb-flash-drive
