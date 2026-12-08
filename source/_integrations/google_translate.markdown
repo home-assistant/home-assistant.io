@@ -9,7 +9,7 @@ The **Google Translate text-to-speech** {% term integration %} uses the unoffici
 {% include integrations/config_flow.md %}
 
 During onboarding, Home Assistant sets up this integration for you, with English (`en`) and the `com` top-level domain.
-For another language or dialect, [add another service](/common-tasks/general/integrations/#adding-another-instance-of-an-integration).
+To add another language or dialect, [add another service](/common-tasks/general/integrations/#adding-another-instance-of-an-integration).
 You can add one service for each combination of language and top-level domain.
 
 {% details "Supported languages" %}
