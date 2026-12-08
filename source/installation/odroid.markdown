@@ -37,11 +37,15 @@ Related components:
 
 *These are affiliated links. We get commissions for purchases made through links in this post.*
 
-## Getting the Home Assistant Installer on your computer
+## Installing the Home Assistant Operating System with the Home Assistant Installer
+
+Follow these sections in order. At the end, Home Assistant runs on your ODROID, and you can open it in your browser.
+
+### Getting the Home Assistant Installer on your computer
 
 {% include installation/getting_installer.md device="ODROID" %}
 
-## Connecting the boot medium to your computer
+### Connecting the boot medium to your computer
 
 Home Assistant is written to the boot medium of your ODROID: an eMMC module or an SD card.
 Connect it to your computer first, both for the Home Assistant Installer and for balenaEtcher.
@@ -56,7 +60,7 @@ Follow only the section for your board:
 
 Writing Home Assistant OS erases everything on the boot medium. If the boot medium has files that you want to keep, copy them first.
 
-### Connecting an eMMC module or SD card with an adapter or card reader
+#### Connecting an eMMC module or SD card with an adapter or card reader
 
 Prerequisites:
 
@@ -66,7 +70,7 @@ Prerequisites:
 1. Connect the boot medium (eMMC module or SD card) to your computer with the USB eMMC adapter or the SD card reader.
 2. Continue with [Writing Home Assistant OS to your boot medium](#writing-home-assistant-os-to-your-boot-medium), or with [Writing Home Assistant OS with balenaEtcher](#writing-home-assistant-os-with-balenaetcher) if you use balenaEtcher.
 
-### Connecting an ODROID-N2+ without an adapter
+#### Connecting an ODROID-N2+ without an adapter
 
 If you don't have a USB eMMC adapter, you can write Home Assistant OS to the eMMC of an ODROID-N2+ without taking the eMMC module out.
 You connect the board to your computer with the USB-OTG port on the front of the board.
@@ -82,53 +86,43 @@ Prerequisites:
 - A USB 2.0 to micro-USB cable.
 - If your board came in a Home Assistant Blue: a No. 2 hex key to open the case.
 
-#### Enabling SPI boot mode
-
-To enable the SPI boot mode:
+To connect the ODROID-N2+ to your computer, follow these steps:
 
 1. Power off the ODROID-N2+ by unplugging the power cable.
 2. Remove the case.
 
    ![Photo of the removed case](/images/hassio/screenshots/case-removed.jpg)
 
-3. Locate the toggle for boot mode and switch it from MMC to SPI.
+3. Locate the boot mode switch and switch it from MMC to SPI.
 
    ![Photo of the SPI toggle switch](/images/hassio/screenshots/toggle_spi.jpg)
-   
+
 4. Connect the ODROID-N2+ directly to your computer via the USB-OTG port located on the front of the board.
 5. Connect a USB keyboard and a monitor (using HDMI) to your ODROID-N2+.
 6. Plug in the power cable to power on the ODROID-N2+.
-
-#### Enabling USB drive mode
-
-After the ODROID-N2+ is set to SPI boot mode and powered on, it boots into a terminal. To enable the USB drive mode:
-
-1. Select `Exit to shell` from the menu.
+   - Result: The ODROID-N2+ starts in SPI boot mode and shows a menu.
+7. Select `Exit to shell` from the menu.
+   - If the shell shows `can't access tty; job control turned off.`, you can ignore this message.
 
    ![Exit to shell](/images/hassio/screenshots/exit-shell.png)
 
-{% note %}
-When using the command line, it may return the following message:
-`can't access tty; job control turned off.`
-You can safely ignore this message and proceed with the installation
-{% endnote %}
-
-1. Use the following command at the console to confirm the storage device node:
+8. To confirm the storage device node, enter the following command:
 
    ```bash
    ls /dev/mmc*
    ```
 
-2. Set the storage device on the ODROID-N2+ as a mass storage device using the `ums` command (USB Mass storage mode).
-This configures the ODROID-N2+ and OTG to act as a memory card reader:
+9. To make the eMMC show up as a USB drive on your computer, enter the following command:
 
    ```bash
    ums /dev/mmcblk0
    ```
 
+   - Result: The ODROID-N2+ and its USB-OTG port act as a memory card reader.
+
 Result: The ODROID-N2+ shows up as a drive on your computer. Continue with [Writing Home Assistant OS to your boot medium](#writing-home-assistant-os-to-your-boot-medium), and select the ODROID-N2+ as the drive. If you use balenaEtcher, continue with [Writing Home Assistant OS with balenaEtcher](#writing-home-assistant-os-with-balenaetcher) instead.
 
-### Booting an ODROID-M1S into mass-storage mode
+#### Booting an ODROID-M1S into mass-storage mode
 
 Home Assistant can be flashed to an ODROID-M1S by connecting the device directly to your computer via the USB-OTG connection on the front of the board. 
 Unlike other ODROID boards, the M1S does not have a socket for an optional  <abbr title="embedded MultiMediaCard">eMMC</abbr> module. It also does not have a separate flash chip that holds a dedicated bootloader.
@@ -154,7 +148,7 @@ Prerequisites:
 6. Continue with [Writing Home Assistant OS to your boot medium](#writing-home-assistant-os-to-your-boot-medium), and select the ODROID-M1S as the drive.
    - If you use balenaEtcher, continue with [Writing Home Assistant OS with balenaEtcher](#writing-home-assistant-os-with-balenaetcher) instead.
 
-### Updating Petitboot on an ODROID-M1
+#### Updating Petitboot on an ODROID-M1
 
 The ODROID-M1 can start from an SD card or an eMMC module.
 To use an eMMC module, first update the Petitboot firmware of your ODROID-M1 to version 20230328 or later. For the steps, refer to [ODROID-M1](https://contributors.home-assistant.io/os/operating-system/odroid/#odroid-m1) in the developer documentation.
@@ -162,7 +156,7 @@ Then connect the eMMC module with a USB adapter, as described in [Connecting an 
 
 The ODROID-M1 can't start from an NVMe drive. You can add one as a data disk after the installation.
 
-## Writing Home Assistant OS to your boot medium
+### Writing Home Assistant OS to your boot medium
 
 Prerequisites:
 
@@ -184,29 +178,29 @@ To write Home Assistant OS to your boot medium with the Home Assistant Installer
    - Result: The installer downloads Home Assistant OS, writes it to the boot medium, and verifies what it wrote. Then it ejects the boot medium.
    - If the installer says that your computer couldn't eject the drive, eject the boot medium before you take it out.
 6. If you connected the board itself, disconnect it from your computer:
-   - ODROID-N2+: remove the power, USB, and HDMI cables, toggle the [boot mode switch](#enabling-spi-boot-mode) back to MMC, and put the board back in its case.
+   - ODROID-N2+: remove the power, USB, and HDMI cables, toggle the [boot mode switch](#connecting-an-odroid-n2-without-an-adapter) back to MMC, and put the board back in its case.
    - ODROID-M1S: disconnect the power and USB cables, and remove the SD card with the EMMC2UMS image.
 7. Keep the installer open and continue with [Starting up your ODROID](#starting-up-your-odroid).
 
-### Allowing the Home Assistant Installer to write to the drive
+#### Allowing the Home Assistant Installer to write to the drive
 
 {% include installation/drive_write_prompts.md %}
 
-## Starting up your ODROID
+### Starting up your ODROID
 
 1. Insert the boot medium (eMMC module or SD card) you just created.
-   - If you connected your ODROID-N2+ to your computer without an adapter, disconnect the USB and power cables, and toggle the [boot mode switch](#enabling-spi-boot-mode) back to MMC.
+   - If you connected your ODROID-N2+ to your computer without an adapter, disconnect the USB and power cables, and toggle the [boot mode switch](#connecting-an-odroid-n2-without-an-adapter) back to MMC.
    - If you booted your ODROID-M1S into UMS mode, remove the SD card with the EMMC2UMS image.
 2. If the Ethernet cable isn't connected, connect one end to your ODROID and the other end to your router or a network switch. Use the same network as your computer, and make sure that your network has internet access.
 3. Connect the power cable to power on the ODROID.
 4. If you used the Home Assistant Installer, select **Next** in it.
    - Result: The installer looks for your ODROID on the network. Keep the ODROID powered.
 
-## Accessing Home Assistant
+### Accessing Home Assistant
 
 {% include installation/accessing_home_assistant.md device="ODROID" %}
 
-## Removing the Home Assistant Installer
+### Removing the Home Assistant Installer
 
 {% include installation/removing_installer.md %}
 
