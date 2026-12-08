@@ -12,7 +12,6 @@ Select the tab for your computer, then get the installer and start it.
     Prerequisites:
 
     - A computer with Windows 10 or 11 and a 64-bit Intel or AMD processor.
-    - The password of an administrator account on the computer. The installer needs administrator access when it writes to a drive.
 
     To add the Home Assistant Installer to your Windows computer and start it:
 
@@ -33,8 +32,6 @@ Select the tab for your computer, then get the installer and start it.
        - Result: The installer opens on its welcome screen.
     9. Select **Let's go**.
        - Below **Let's go**, the installer lists the Home Assistant systems it finds on your network. You don't need to select one of them. Selecting one only opens it in your browser.
-       - When the installer writes to a drive, it asks to restart as administrator. Select **Restart as administrator**, then select **Yes** when Windows asks whether the app may make changes to your device. The installer opens again on the same step, with your choices kept.
-       - After the installer has written a drive, Windows might offer to format it. Select **Cancel**.
 
 - title: macOS
   content: |
@@ -42,7 +39,6 @@ Select the tab for your computer, then get the installer and start it.
     Prerequisites:
 
     - A Mac with macOS 14.5 or newer. The same installer works on Macs with Apple silicon and on Macs with an Intel processor.
-    - The password of an administrator account on the Mac. The installer asks for it when it writes to a drive.
 
     To add the Home Assistant Installer to your Mac and start it:
 
@@ -60,9 +56,6 @@ Select the tab for your computer, then get the installer and start it.
        - Result: The installer opens on its welcome screen.
     7. Select **Let's go**.
        - Below **Let's go**, the installer lists the Home Assistant systems it finds on your network. You don't need to select one of them. Selecting one only opens it in your browser.
-       - When the installer writes to a drive, your Mac asks for the password of an administrator. Enter it.
-       - The first time the installer writes to an SD card or USB drive, macOS also asks whether it may access removable volumes. Select **Allow**. If you selected **Don't Allow**, refer to [macOS blocked access to the drive](/installation/troubleshooting/#symptom-macos-blocked-access-to-the-drive).
-       - After the installer has written a drive, macOS might show a message that it can't read the disk. Select **Eject**, not **Initialize**.
 
 - title: Linux
   content: |
@@ -73,7 +66,6 @@ Select the tab for your computer, then get the installer and start it.
       - Ubuntu 22.04 or newer
       - Debian 12 or newer
       - A maintained Fedora release
-    - You're signed in to a desktop that can show password prompts, like the standard desktop of Ubuntu, Debian, or Fedora. The installer asks for your password when it writes to a drive.
 
     On Linux, the installer comes as an AppImage: a single file that you can start without installing it. The releases page also has `.deb` and `.rpm` packages, but these steps use the AppImage.
 
