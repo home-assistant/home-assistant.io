@@ -2,6 +2,8 @@
 description: Instructions on how to configure the data recorder for Home Assistant.
 ha_release: pre 0.7
 ha_domain: recorder
+ha_categories:
+  - computers_network.monitoring
 related:
   - docs: /integrations/sql/
     title: SQL integration
