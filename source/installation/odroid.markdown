@@ -41,16 +41,18 @@ Related components:
 
 ## Connecting the boot medium to your computer
 
-The installer writes Home Assistant to the boot medium of your ODROID: an eMMC module or an SD card.
-How you connect it to your computer depends on your board:
+Home Assistant is written to the boot medium of your ODROID: an eMMC module or an SD card.
+Connect it to your computer first, both for the Home Assistant Installer and for balenaEtcher.
+How you connect it depends on your board.
+Follow only the section for your board:
 
 - ODROID-N2+ or ODROID-C4, or an ODROID-M1 with an SD card: [use a USB adapter or a card reader](#connecting-an-emmc-module-or-sd-card-with-an-adapter-or-card-reader).
 - ODROID-N2+ without a USB eMMC adapter: [connect the board itself](#connecting-an-odroid-n2-without-an-adapter).
 - ODROID-M1S: its eMMC is built into the board. [Boot it into mass-storage mode](#booting-an-odroid-m1s-into-mass-storage-mode).
 - ODROID-M1 with an eMMC module: [update Petitboot first](#updating-petitboot-on-an-odroid-m1), then use a USB adapter.
-- Home Assistant Blue: in the installer, select **Home Assistant hardware** > **Home Assistant Blue** > **Reinstall**. The installer shows how to connect the eMMC of your Blue.
+- Home Assistant Blue: in the Home Assistant Installer, select **Home Assistant hardware** > **Home Assistant Blue** > **Reinstall**. The installer shows how to connect the eMMC of your Blue.
 
-The installer erases everything on the boot medium when it writes Home Assistant. If the boot medium has files that you want to keep, copy them first.
+Writing Home Assistant erases everything on the boot medium. If the boot medium has files that you want to keep, copy them first.
 
 ### Connecting an eMMC module or SD card with an adapter or card reader
 
@@ -60,7 +62,7 @@ Prerequisites:
 - For an SD card: an SD card reader, if your computer doesn't have one.
 
 1. Connect the boot medium (eMMC module or SD card) to your computer with the USB eMMC adapter or the SD card reader.
-2. Continue with [Writing Home Assistant to your boot medium](#writing-home-assistant-to-your-boot-medium).
+2. Continue with [Writing Home Assistant to your boot medium](#writing-home-assistant-to-your-boot-medium), or with [Writing Home Assistant with balenaEtcher](#writing-home-assistant-with-balenaetcher) if you use balenaEtcher.
 
 ### Connecting an ODROID-N2+ without an adapter
 
@@ -122,7 +124,7 @@ This configures the ODROID-N2+ and OTG to act as a memory card reader:
    ums /dev/mmcblk0
    ```
 
-Result: The ODROID-N2+ shows up as a drive on your computer. Continue with [Writing Home Assistant to your boot medium](#writing-home-assistant-to-your-boot-medium), and select the ODROID-N2+ as the drive.
+Result: The ODROID-N2+ shows up as a drive on your computer. Continue with [Writing Home Assistant to your boot medium](#writing-home-assistant-to-your-boot-medium), and select the ODROID-N2+ as the drive. If you use balenaEtcher, continue with [Writing Home Assistant with balenaEtcher](#writing-home-assistant-with-balenaetcher) instead.
 
 ### Booting an ODROID-M1S into mass-storage mode
 
@@ -148,6 +150,7 @@ Prerequisites:
 5. Connect the power to start the ODROID-M1S.
    - Result: The ODROID-M1S starts from the SD card, and its eMMC shows up as a USB drive on your computer.
 6. Continue with [Writing Home Assistant to your boot medium](#writing-home-assistant-to-your-boot-medium), and select the ODROID-M1S as the drive.
+   - If you use balenaEtcher, continue with [Writing Home Assistant with balenaEtcher](#writing-home-assistant-with-balenaetcher) instead.
 
 ### Updating Petitboot on an ODROID-M1
 
