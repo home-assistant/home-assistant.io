@@ -7,7 +7,9 @@ installation_type: odroid
 {% assign release_url = "https://github.com/home-assistant/operating-system/releases/download" %}
 
 To install Home Assistant on your ODROID, you connect its boot medium to your computer and write the {% term "Home Assistant Operating System" %} to it with the [Home Assistant Installer](/installation/installer/). Then you start your ODROID from that boot medium.
-If the installer doesn't work for you, use balenaEtcher instead. For the steps, refer to [Other ways to install Home Assistant](#other-ways-to-install-home-assistant).
+This is the recommended way to install Home Assistant.
+
+If the installer doesn't work for you, or if you want to run Home Assistant next to other software, refer to [Other ways to install Home Assistant](#other-ways-to-install-home-assistant).
 
 ## Suggested hardware
 
