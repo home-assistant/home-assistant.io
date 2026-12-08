@@ -433,7 +433,7 @@ The {% term state %} of the entity is the time Home Assistant received the event
 - **Gamerscore** (`gamerscore`): The Gamerscore the achievement is worth.
 - **Game** (`game`): The name of the game. For some Xbox 360 games, the name isn't available and this is empty.
 - **Title ID** (`title_id`): The Xbox Network ID of the game.
-- **Rarity** (`rarity`): Either **Rare** (`rare`) or **Common** (`common`). **Unset** (`unset`) means Xbox Network has no rarity for the achievement.
+- **Rarity** (`rarity`): **Rare** (`rare`), **Common** (`common`), or **Unset** (`unset`) if Xbox Network has no rarity for the achievement.
 - **Rarity percentage** (`rarity_percentage`): The percentage of players who have unlocked the achievement.
 - **Time unlocked** (`time_unlocked`): The time the achievement was unlocked.
 - **Image** (`image`): The icon of the achievement.
@@ -495,7 +495,7 @@ Internal examples: `http://192.168.0.2:8123/auth/external/callback`, `http://hom
 
 This integration synchronizes your consoles with the Xbox Network every 10 minutes. Console status, including power state and currently playing media, is refreshed every 10 seconds. Presence information is updated every 30 seconds.
 
-Unlocked achievements are checked every 30 seconds for accounts that are online, and once more when an account goes offline. All accounts are also checked every 15 minutes, because accounts that appear offline look offline to Home Assistant too. For those accounts, an event can arrive up to 15 minutes after the achievement was unlocked.
+Unlocked achievements are checked every 30 seconds for accounts that are online, and once more when an account goes offline. If an account uses **Appear offline**, Home Assistant also sees it as offline. To catch those achievements, all accounts are also checked every 15 minutes, so an event can arrive up to 15 minutes after the achievement was unlocked.
 
 ## Known limitations
 
