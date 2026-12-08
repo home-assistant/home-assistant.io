@@ -596,6 +596,20 @@ type: water-flow-sankey
 layout: horizontal
 ```
 
+## Heat power Sankey graph
+
+<p class="img">
+  <img src="/images/dashboards/energy/heat-now.jpg" alt="Heat power badge and Sankey graph on the Energy dashboard Now tab" />
+</p>
+
+The heat power Sankey graph shows the current flow of heat from your heat sources to individual heating devices. It appears on the **Now** tab when at least one individual heat device has a power sensor configured. Devices can be grouped by floor and area, as with the other Sankey cards.
+
+Readings in watts (W) and kilowatts (kW) are converted to a common unit before they are combined. The date picker does not affect this card. If no heat source has an available power reading, the graph uses the total of the top-level devices with available power readings.
+
+### YAML configuration
+
+For optional YAML configuration, use the `heat-power-sankey` card type. It supports the same layout, grouping, and display options as the [water flow Sankey graph](#water-flow-sankey-graph), including `collection_key`, `title`, `layout`, `group_by_area`, `group_by_floor`, `max_devices`, and `show_values`.
+
 ## Energy distribution
 
 <p class='img'>
@@ -1098,6 +1112,31 @@ collection_key:
 ```yaml
 type: power-total
 ```
+
+## Heat power badge
+
+The heat power badge shows the current total thermal power supplied by your configured heat sources. It appears automatically on the Energy dashboard's **Now** tab when at least one heat source has a **Heat power** sensor configured. The badge adds readings in W and kW without adding the consumption of individual heat devices a second time.
+
+Heat power is separate from electrical power consumption. A heat consumption sensor in kWh or GJ alone cannot provide a current power reading.
+
+### YAML configuration
+
+The following options are available for optional YAML configuration:
+
+{% configuration %}
+type:
+  required: true
+  description: "`heat-total`"
+  type: string
+title:
+  required: false
+  description: The title of the badge.
+  type: string
+collection_key:
+  required: false
+  description: The energy dashboard collection to use. If omitted, the badge uses the current dashboard page URL.
+  type: string
+{% endconfiguration %}
 
 ## Gas flow rate badge
 
