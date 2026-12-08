@@ -10,6 +10,9 @@ Included section for this page is located under source/_includes/installation
 {% assign board = "Raspberry Pi" %}
 {% assign installation_media = "SD card" %}
 
+To install Home Assistant on your Raspberry Pi, you write the {% term "Home Assistant Operating System" %} to an SD card with the [Home Assistant Installer](/installation/installer/). Then you start your Raspberry Pi from that SD card.
+If the installer doesn't work for you, use Raspberry Pi Imager instead. For the steps, refer to [Other ways to install Home Assistant](#other-ways-to-install-home-assistant).
+
 ## Suggested hardware
 
 We will need a few things to get started with installing Home Assistant.
@@ -25,32 +28,22 @@ We will need a few things to get started with installing Home Assistant.
 Remember to ensure you're using an [appropriate power supply](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#power-supply) with your Raspberry Pi. Mobile chargers may not be suitable, since some are designed to only provide the full power with that manufacturer's handsets. USB ports on your computer also will not supply enough power and must not be used.
 {% endnote %}
 
-## Installing Home Assistant Operating System
+## Getting the Home Assistant Installer on your computer
 
-This guide shows how to install the {% term "Home Assistant Operating System" %} onto your Raspberry Pi.
-The recommended way is the [Home Assistant Installer](/installation/installer/).
-If the installer doesn't work for you, use Raspberry Pi Imager instead. For the steps, refer to [Troubleshooting](#troubleshooting).
+{% include installation/getting_installer.md device="Raspberry Pi" %}
 
-The installation has the following parts:
-
-1. [Write Home Assistant to your SD card](#writing-home-assistant-to-your-sd-card).
-2. [Start up your Raspberry Pi](#starting-up-your-raspberry-pi) with that SD card.
-
-Once the installation is complete, you can [access Home Assistant](#accessing-home-assistant).
-
-### Writing Home Assistant to your SD card
+## Writing Home Assistant to your SD card
 
 Prerequisites:
 
 - The hardware listed under [Suggested hardware](#suggested-hardware).
-- The Home Assistant Installer on your computer. For the steps, refer to the section for your computer: [Windows](/installation/using-installer/#windows), [macOS](/installation/using-installer/#macos), or [Linux](/installation/using-installer/#linux).
+- The Home Assistant Installer, started on your computer. For the steps, refer to [Getting the Home Assistant Installer on your computer](#getting-the-home-assistant-installer-on-your-computer).
 
 To write Home Assistant to your SD card with the Home Assistant Installer:
 
 1. Insert the SD card into your computer.
-   - The installer erases everything on the SD card when it writes Home Assistant in step 8. If the card has files that you want to keep, copy them first.
-2. Start the Home Assistant Installer and select **Let's go**.
-   - For the steps, refer to the section for your computer: [Windows](/installation/using-installer/#windows), [macOS](/installation/using-installer/#macos), or [Linux](/installation/using-installer/#linux).
+   - The installer erases everything on the SD card when it writes Home Assistant. If the card has files that you want to keep, copy them first.
+2. In the Home Assistant Installer, select **Let's go**.
 3. On the **What would you like to install on?** screen, select **Raspberry Pi & other boards**.
 4. On the **Select your device** screen, select your Raspberry Pi.
 5. Under **Select your drive**, select your SD card.
@@ -68,7 +61,7 @@ To write Home Assistant to your SD card with the Home Assistant Installer:
    - If the installer says that your computer couldn't eject the drive, eject the SD card before you take it out.
 9. Keep the installer open and continue with [Starting up your Raspberry Pi](#starting-up-your-raspberry-pi).
 
-### Starting up your Raspberry Pi
+## Starting up your Raspberry Pi
 
 You do not need to install or configure another operating system on your Raspberry Pi first.
 
@@ -83,29 +76,20 @@ You do not need to install or configure another operating system on your Raspber
 
 {% include installation/accessing_home_assistant.md device="Raspberry Pi" %}
 
-<div style="margin-top:50px">
-<p>
-    <i>We get commissions for purchases made through links in this post.</i></p>
-</div>
+## Removing the Home Assistant Installer
 
-## Install Home Assistant Container
+{% include installation/removing_installer.md %}
 
-While we recommend using the {% term "Home Assistant Operating System" %}, you can also use the {% term "Home Assistant Container" %} method to install Home Assistant. To check the limitations and installation instructions, refer to [Home Assistant Container on Raspberry Pi](/installation/raspberrypi-other/).
+{% include getting-started/next_step.html step="Onboarding" link="/getting-started/onboarding/" %}
 
-## Troubleshooting
+## Other ways to install Home Assistant
 
-{% details "The Home Assistant Installer doesn't work on my computer" %}
+### Writing Home Assistant with Raspberry Pi Imager
 
-### Symptom: The Home Assistant Installer doesn't work on my computer
-
-The Home Assistant Installer doesn't run on your computer, or it can't write Home Assistant to your SD card.
-
-#### Resolution
-
-Write Home Assistant to your SD card with Raspberry Pi Imager instead:
+If the Home Assistant Installer doesn't work for you, you can write Home Assistant to your SD card with Raspberry Pi Imager instead.
 
 1. Download and install the Raspberry Pi Imager on your computer as described under [https://www.raspberrypi.com/software/](https://www.raspberrypi.com/software/).
-   - If Raspberry Pi Imager is not supported by your platform, refer to **Raspberry Pi Imager doesn't work on my computer** below.
+   - If Raspberry Pi Imager is not supported by your platform, refer to [Raspberry Pi Imager doesn't work on my computer](#symptom-raspberry-pi-imager-doesnt-work-on-my-computer).
 2. Open the Raspberry Pi Imager and select **OS**.
     ![Open Raspberry Pi Imager](/images/installation/rpi_imager_start.png)
 3. Choose the operating system type:
@@ -132,6 +116,37 @@ Home Assistant is reachable within a few minutes after connecting the Raspberry 
     - Try to flash the SD card again, possibly even try a different SD card.
   - If this did not help, view the console output on the Raspberry Pi.
     - To do this, connect a monitor via HDMI.
+
+Then continue with [Starting up your Raspberry Pi](#starting-up-your-raspberry-pi).
+Home Assistant is reachable within a few minutes after you connect the Raspberry Pi. In the browser of your computer, enter <a href="http://homeassistant.local" target="_blank">homeassistant.local</a>.
+
+- The time it takes for this page to become available depends on your hardware. On a Raspberry Pi 4 or 5, this page should be available within a minute.
+  - If it does not show up after 5 minutes on a Pi 4 or 5, maybe the image was not written properly.
+    - Try to flash the SD card again, possibly even try a different SD card.
+  - If this did not help, view the console output on the Raspberry Pi.
+    - To do this, connect a monitor via HDMI.
+
+### Installing Home Assistant Container
+
+While we recommend using the {% term "Home Assistant Operating System" %}, you can also use the {% term "Home Assistant Container" %} method to install Home Assistant. To check the limitations and installation instructions, refer to [Home Assistant Container on Raspberry Pi](/installation/raspberrypi-other/).
+
+<div style="margin-top:50px">
+<p>
+    <i>We get commissions for purchases made through links in this post.</i></p>
+</div>
+
+## Troubleshooting
+
+{% details "The Home Assistant Installer doesn't work on my computer" %}
+
+### Symptom: The Home Assistant Installer doesn't work on my computer
+
+The Home Assistant Installer doesn't run on your computer, or it can't write Home Assistant to your SD card.
+
+#### Resolution
+
+1. Check [Troubleshooting installation problems](/installation/troubleshooting/) for the problem that you see.
+2. If the installer still doesn't work, write Home Assistant to your SD card with Raspberry Pi Imager instead. For the steps, refer to [Writing Home Assistant with Raspberry Pi Imager](#writing-home-assistant-with-raspberry-pi-imager).
 
 {% enddetails %}
 
