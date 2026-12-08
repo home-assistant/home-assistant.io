@@ -29,9 +29,7 @@ Select the tab for your computer, then get the installer and start it.
        - To add a shortcut to your desktop, select **Create desktop shortcut** first.
        - Result: The Home Assistant Installer is in your **Start** menu.
     8. Open the **Start** menu and select **Home Assistant Installer**.
-       - Result: The installer opens on its welcome screen.
-    9. Select **Let's go**.
-       - Below **Let's go**, the installer lists the Home Assistant systems it finds on your network. You don't need to select one of them. Selecting one only opens it in your browser.
+       - Result: The installer opens on its welcome screen. Below **Let's go**, it lists the Home Assistant systems it finds on your network. You don't need to select one of them.
 
 - title: macOS
   content: |
@@ -53,9 +51,7 @@ Select the tab for your computer, then get the installer and start it.
     6. In the **Finder**, open the **Applications** folder and double-click the `Home Assistant Installer.app` file.
        - On macOS 15 or later, the first time you start the installer, macOS asks whether it may find devices on your local network. Select **Allow**. The installer needs this to find your new Home Assistant.
        - If you selected **Don't Allow**, go to **System Settings** > **Privacy & Security** > **Local Network** and turn on **Home Assistant Installer**.
-       - Result: The installer opens on its welcome screen.
-    7. Select **Let's go**.
-       - Below **Let's go**, the installer lists the Home Assistant systems it finds on your network. You don't need to select one of them. Selecting one only opens it in your browser.
+       - Result: The installer opens on its welcome screen. Below **Let's go**, it lists the Home Assistant systems it finds on your network. You don't need to select one of them.
 
 - title: Linux
   content: |
@@ -78,10 +74,8 @@ Select the tab for your computer, then get the installer and start it.
        - Or open a terminal and enter `chmod +x ~/Downloads/Home.Assistant.Installer_*_amd64.AppImage`.
     4. Double-click the `.AppImage` file.
        - Or open a terminal and enter `~/Downloads/Home.Assistant.Installer_*_amd64.AppImage`.
-       - Result: The installer opens on its welcome screen.
-    5. Select **Let's go**.
-       - Below **Let's go**, the installer lists the Home Assistant systems it finds on your network. You don't need to select one of them. Selecting one only opens it in your browser.
+       - Result: The installer opens on its welcome screen. Below **Let's go**, it lists the Home Assistant systems it finds on your network. You don't need to select one of them.
 
 {% endtabbed_block %}
 
-If you already have the installer, start it the same way, and select **Let's go**.
+If you already have the installer, start it the same way.

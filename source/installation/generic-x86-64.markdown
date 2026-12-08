@@ -154,6 +154,7 @@ To install Home Assistant OS from a USB installer, follow these steps:
     - Result: The mini PC shows **Home Assistant OS is installed**.
 11. Remove the USB stick from the mini PC, then select **Restart**.
     - Result: Home Assistant starts on the mini PC and downloads its latest version.
+    - Allow about 20 minutes for Home Assistant to finish installing, depending on your internet connection. Keep the mini PC powered.
     - If the mini PC starts another operating system instead of Home Assistant, move the drive with Home Assistant to the top of the boot order. For the steps, refer to [Changing the boot order of your mini PC](#changing-the-boot-order-of-your-mini-pc).
 12. On your computer, select **Next** in the Home Assistant Installer.
     - Result: The installer looks for the mini PC on your network.
@@ -219,6 +220,7 @@ To install Home Assistant OS from an ISO file, follow these steps:
    - Result: The screen shows **Home Assistant OS is installed**.
 9. Remove the USB stick or disc, or detach the ISO file, then select **Restart**.
    - Result: Home Assistant starts and downloads its latest version.
+   - Allow about 20 minutes for Home Assistant to finish installing, depending on your internet connection. Keep the mini PC powered.
    - If the mini PC starts another operating system instead of Home Assistant, move the drive with Home Assistant to the top of the boot order. For the steps, refer to [Changing the boot order of your mini PC](#changing-the-boot-order-of-your-mini-pc).
 10. On your computer, select **Next** in the Home Assistant Installer.
     - Result: The installer looks for Home Assistant on your network.
@@ -240,6 +242,7 @@ If you installed with a USB installer or an ISO file, your mini PC has already s
    - If the mini PC starts another operating system instead of Home Assistant, move the drive with Home Assistant to the top of the boot order. For the steps, refer to [Changing the boot order of your mini PC](#changing-the-boot-order-of-your-mini-pc).
 4. If you used the Home Assistant Installer, select **Next** in it.
    - Result: The installer looks for your mini PC on the network. Keep the mini PC powered.
+   - Allow about 20 minutes for Home Assistant to finish installing, depending on your internet connection.
 5. If you wrote the drive without the Home Assistant Installer, in the browser of your computer, go to <a href="http://homeassistant.local" target="_blank">homeassistant.local</a>.
    - If Home Assistant doesn't open, try the other addresses in [Accessing Home Assistant](#accessing-home-assistant).
 
