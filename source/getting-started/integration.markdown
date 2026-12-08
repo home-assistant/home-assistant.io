@@ -67,7 +67,7 @@ You've added your first integration. You're now ready to use **Workday** in an a
 ## Next steps
 
 - Use the Workday sensor in the [automation tutorial](/getting-started/automation/).
-- Add Workday again for another country. For example, add it to know when your colleagues in another country have a holiday. On the Workday integration page, select **Add service** and follow the same steps as in [Step 1](#step-1-add-the-workday-integration).
+- Add Workday again for another country. For example, add it to know when your colleagues in another country have a holiday. On the Workday integration page, select **Add service** and follow the same steps as in [Step 1](#step-1-add-the-workday-integration). For more about adding an integration more than once, refer to [Adding another instance of an integration](/common-tasks/general/integrations/#adding-another-instance-of-an-integration).
 - Add the devices that Home Assistant discovered. Examples are smart TVs, printers, or speakers. On the **Integrations** page, under **Discovered**, select **Add** on the device, then follow the steps on screen.
 - Find other integrations in the **Add device or integration** dialog. To open it from a dashboard, select **Add to Home Assistant** {% icon "mdi:plus" %} > **Add device or integration**. On a narrow screen, such as a phone, select the three dots {% icon "mdi:dots-vertical" %} menu > **Add to Home Assistant** > **Add device or integration**. In the dialog, you can do the following:
   - Under **Add a device**, select **Discovered** to see the devices that Home Assistant found. If you use Zigbee, Z-Wave, or Matter, you also find buttons to add a device of that type.
