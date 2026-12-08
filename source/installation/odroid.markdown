@@ -284,11 +284,25 @@ A reliable way of reflashing the eMMC with an operating system of your choice is
 
 Note: These commands render your current Home Assistant OS installation unbootable!
 
-Use the local terminal (HDMI/keyboard) to access the system console. On the Home Assistant CLI (command line), enter `login` to enter the root shell and use `curl` to download an image and `dd` it to the eMMC block device:
+To write the EMMC2UMS image to the eMMC, follow these steps:
 
-```sh
-curl -L -A "Mozilla/5.0" https://dn.odroid.com/RK3566/ODROID-M1S/Installer/ODROID-M1S_EMMC2UMS.img | sudo dd of=/dev/mmcblk0 bs=4M status=progress conv=fsync
-```
+1. On another computer, download [ODROID-M1S_EMMC2UMS.img](https://dn.odroid.com/RK3566/ODROID-M1S/Installer/ODROID-M1S_EMMC2UMS.img).
+   - Don't download the image on the ODROID-M1S itself. Hardkernel's download site blocks scripted downloads, and an incomplete download written to the eMMC can leave the device unable to start.
+2. Copy the image to the `/tmp` folder of the ODROID-M1S, for example with `scp`:
+
+   ```sh
+   scp -P 22222 ODROID-M1S_EMMC2UMS.img root@homeassistant.local:/tmp/
+   ```
+
+   - This needs SSH access to the host on port 22222. For the steps, refer to [SSH on port 22222](https://contributors.home-assistant.io/os/operating-system/debugging/#ssh-on-port-22222) in the developer documentation.
+3. Open the root shell of the Home Assistant OS host.
+   - Use the local terminal (HDMI and keyboard): on the Home Assistant CLI, enter `login`. Or use SSH on port 22222.
+   - You are logged in as root, so you don't need `sudo`.
+4. Write the image to the eMMC:
+
+   ```sh
+   dd if=/tmp/ODROID-M1S_EMMC2UMS.img of=/dev/mmcblk0
+   ```
 
 This way, the device starts in the UMS mode on the next boot with the SD card removed. Follow the [Install over USB from PC](https://wiki.odroid.com/odroid-m1s/getting_started/os_installation_guide#install_over_usb_from_pc) to install a different operating system.
 
