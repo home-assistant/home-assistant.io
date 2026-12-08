@@ -54,11 +54,15 @@ The import content type applies to your entire Proxmox cluster and stays enabled
 If nothing else on your Proxmox server needs it, you can deselect **Import** on the storage after the installation.
 {% endnote %}
 
-## Getting the Home Assistant Installer on your computer
+## Installing the Home Assistant Operating System with the Home Assistant Installer
+
+Follow these sections in order. At the end, Home Assistant runs in a virtual machine on your Proxmox VE server, and you can open it in your browser.
+
+### Getting the Home Assistant Installer on your computer
 
 {% include installation/getting_installer.md device="Proxmox server" %}
 
-## Setting up Home Assistant OS on Proxmox
+### Setting up Home Assistant OS on Proxmox
 
 Prerequisites:
 
@@ -92,7 +96,7 @@ To set up Home Assistant OS on Proxmox, follow these steps:
    - Result: The installer shows **You're all set!**, with the address of Home Assistant.
    - If the installer enabled the import content type on a storage, the screen also lists those storages.
 
-## Accessing Home Assistant
+### Accessing Home Assistant
 
 When the installer shows **You're all set!**, open Home Assistant from there:
 
@@ -101,7 +105,7 @@ When the installer shows **You're all set!**, open Home Assistant from there:
 
 With the Home Assistant Operating System installed and accessible, you can continue with [onboarding](/getting-started/onboarding/).
 
-## Removing the Home Assistant Installer
+### Removing the Home Assistant Installer
 
 {% include installation/removing_installer.md %}
 

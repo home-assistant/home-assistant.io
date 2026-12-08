@@ -59,8 +59,8 @@
   enable-duplicate-log-file: /common-tasks/os/logs/#writing-the-home-assistant-log-to-a-file
   installing-and-using-the-samba-app: /common-tasks/os/#installing-and-using-the-samba-share-app
   installing-and-using-the-visual-studio-code-vsc-app: /common-tasks/os/#installing-and-using-the-studio-code-server-app
-  flashing-an-odroid-m1s: /installation/odroid/#flashing-an-odroid-m1s
-  flashing-an-odroid-n2: /installation/odroid/#flashing-an-odroid-n2
+  flashing-an-odroid-m1s: /installation/odroid/#booting-an-odroid-m1s-into-mass-storage-mode
+  flashing-an-odroid-n2: /installation/odroid/#connecting-an-odroid-n2-without-an-adapter
   snapshots: /common-tasks/general/backups/
   backups: /common-tasks/general/backups/
   installing-a-third-party-app-repository: /common-tasks/os/apps/#adding-an-app-repository
@@ -335,6 +335,8 @@
   access-home-assistant: /installation/raspberrypi/#accessing-home-assistant
   downloading-the-home-assistant-image: /installation/raspberrypi/#writing-home-assistant-os-with-raspberry-pi-imager
 "/installation/odroid/":
+  enabling-spi-boot-mode: /installation/odroid/#connecting-an-odroid-n2-without-an-adapter
+  enabling-usb-drive-mode: /installation/odroid/#connecting-an-odroid-n2-without-an-adapter
   writing-home-assistant-to-your-boot-medium: /installation/odroid/#writing-home-assistant-os-to-your-boot-medium
   other-ways-to-install-home-assistant: /installation/odroid/#other-ways-to-install-the-home-assistant-operating-system
   writing-home-assistant-with-balenaetcher: /installation/odroid/#writing-home-assistant-os-with-balenaetcher
@@ -353,9 +355,14 @@
   flashing-home-assistant-m1s: /installation/odroid/#writing-home-assistant-os-to-your-boot-medium
   hk-recovery: /installation/odroid/#restoring-the-hardkernel-bootloader-on-an-odroid-m1s
 "/installation/generic-x86-64/":
-  installing-home-assistant-from-the-usb-installer: /installation/generic-x86-64/#installing-home-assistant-os-from-the-usb-installer
-  writing-home-assistant-to-the-drive: /installation/generic-x86-64/#writing-home-assistant-os-to-the-drive
-  installing-home-assistant-from-the-iso-file: /installation/generic-x86-64/#installing-home-assistant-os-from-the-iso-file
+  creating-a-usb-installer: /installation/generic-x86-64/#method-1-installing-home-assistant-os-from-a-usb-installer
+  installing-home-assistant-os-from-the-usb-installer: /installation/generic-x86-64/#method-1-installing-home-assistant-os-from-a-usb-installer
+  writing-home-assistant-os-to-the-drive: /installation/generic-x86-64/#method-2-writing-home-assistant-os-to-the-drive-of-your-mini-pc
+  saving-the-iso-file: /installation/generic-x86-64/#method-3-installing-home-assistant-os-from-an-iso-file
+  installing-home-assistant-os-from-the-iso-file: /installation/generic-x86-64/#method-3-installing-home-assistant-os-from-an-iso-file
+  installing-home-assistant-from-the-usb-installer: /installation/generic-x86-64/#method-1-installing-home-assistant-os-from-a-usb-installer
+  writing-home-assistant-to-the-drive: /installation/generic-x86-64/#method-2-writing-home-assistant-os-to-the-drive-of-your-mini-pc
+  installing-home-assistant-from-the-iso-file: /installation/generic-x86-64/#method-3-installing-home-assistant-os-from-an-iso-file
   other-ways-to-install-home-assistant: /installation/generic-x86-64/#other-ways-to-install-the-home-assistant-operating-system
   installing-home-assistant: /installation/generic-x86-64/#installing-the-home-assistant-operating-system-with-the-home-assistant-installer
   method-1-installing-with-a-usb-installer: /installation/generic-x86-64/#method-1-installing-home-assistant-os-from-a-usb-installer

@@ -32,11 +32,15 @@ We will need a few things to get started with installing Home Assistant.
 Remember to ensure you're using an [appropriate power supply](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#power-supply) with your Raspberry Pi. Mobile chargers may not be suitable, since some are designed to only provide the full power with that manufacturer's handsets. USB ports on your computer also will not supply enough power and must not be used.
 {% endnote %}
 
-## Getting the Home Assistant Installer on your computer
+## Installing the Home Assistant Operating System with the Home Assistant Installer
+
+Follow these sections in order. At the end, Home Assistant runs on your Raspberry Pi, and you can open it in your browser.
+
+### Getting the Home Assistant Installer on your computer
 
 {% include installation/getting_installer.md device="Raspberry Pi" %}
 
-## Writing Home Assistant OS to your SD card
+### Writing Home Assistant OS to your SD card
 
 Prerequisites:
 
@@ -66,11 +70,11 @@ To write Home Assistant OS to your SD card with the Home Assistant Installer:
    - If the installer says that your computer couldn't eject the drive, eject the SD card before you take it out.
 9. Keep the installer open and continue with [Starting up your Raspberry Pi](#starting-up-your-raspberry-pi).
 
-### Allowing the Home Assistant Installer to write to the drive
+#### Allowing the Home Assistant Installer to write to the drive
 
 {% include installation/drive_write_prompts.md %}
 
-## Starting up your Raspberry Pi
+### Starting up your Raspberry Pi
 
 You do not need to install or configure another operating system on your Raspberry Pi first.
 
@@ -81,11 +85,11 @@ You do not need to install or configure another operating system on your Raspber
 4. If you used the Home Assistant Installer, select **Next** in it.
    - Result: The installer looks for your Raspberry Pi on the network. Keep the Raspberry Pi powered.
 
-## Accessing Home Assistant
+### Accessing Home Assistant
 
 {% include installation/accessing_home_assistant.md device="Raspberry Pi" %}
 
-## Removing the Home Assistant Installer
+### Removing the Home Assistant Installer
 
 {% include installation/removing_installer.md %}
 
