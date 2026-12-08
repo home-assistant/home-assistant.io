@@ -48,7 +48,7 @@ After adding new devices to your Tuya account through the Smart Life or Tuya Sma
 
 ## Child devices
 
-Tuya devices with several channels, such as multi-gang switches, power strips, water valve controllers, and energy meters, are added with a [child device](/docs/configuration/customizing-entities/#parent-and-child-devices) for each channel, named `Channel 1`, `Channel 2`, and so on.
+Tuya devices with more than one channel, such as multi-gang switches, power strips, water valve controllers, and energy meters, are added with a [child device](/docs/configuration/customizing-entities/#parent-and-child-devices) for each channel, named `Channel 1`, `Channel 2`, and so on.
 Home Assistant shows the entities of a child device with the name of the parent device in front.
 To tell the channels apart, you can [rename a child device](/docs/configuration/customizing-entities/#renaming-a-device), for example to `Lamp`, or [assign it its own area](/docs/organizing/areas/#to-assign-a-device-to-an-area).
 When a child device has its own area, Home Assistant leaves out the name of the parent device.
