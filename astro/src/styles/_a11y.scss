@@ -1,0 +1,15 @@
+// Accessibility helpers for component styles.
+
+// Hides an element visually while keeping it available to screen
+// readers, and to the keyboard when it is focusable (such as the
+// checkbox behind the FAQ accordion). Include it in a component's own
+// class: `@include a11y.visually-hidden;`.
+@mixin visually-hidden {
+	clip-path: inset(50%);
+	height: 1px;
+	margin: 0;
+	overflow: hidden;
+	position: absolute;
+	white-space: nowrap;
+	width: 1px;
+}

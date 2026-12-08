@@ -83,17 +83,20 @@ const tagAttributes = href
 <style lang="scss">
   @use "../styles/breakpoints";
 
-  /* Colors come from the Figma file's variables. Each scheme sets its
-     own palette; the states below only pick from it. */
+  /* Colors come from the Figma file's variables: the brand colors are
+     tokens (tokens.scss); the hover, active and focus shades below are
+     the design system's call-to-action states, used by Button only.
+     Each scheme sets its own palette; the states below only pick from
+     it. */
 
   .button {
-    --button-ink: #002e3e;
+    --button-ink: var(--color-ink);
     --button-disabled: #d3e5f5;
-    --button-disabled-text: #fff;
-    --button-disabled-arrow: #fff;
+    --button-disabled-text: var(--color-text-inverse);
+    --button-disabled-arrow: var(--color-text-inverse);
     --button-outline-text: var(--button-ink);
     /* The arrow circle on Fill buttons. */
-    --button-icon-surface: #fff;
+    --button-icon-surface: var(--color-surface);
     --button-icon-arrow: var(--button-ink);
 
     /* What the current state shows; changed by style and state. */
@@ -264,29 +267,29 @@ const tagAttributes = href
   /* Schemes. --scheme-arrow is the arrow on the outline icon circle. */
 
   .primary {
-    --scheme: #18bcf2;
-    --scheme-hover: #b9e6fc;
-    --scheme-active: #006895;
+    --scheme: var(--color-ha-blue);
+    --scheme-hover: var(--color-ha-blue-light);
+    --scheme-active: var(--color-ha-blue-dark);
     --scheme-focus: #37c8fd;
     --scheme-text: var(--button-ink);
     --scheme-text-hover: var(--button-ink);
-    --scheme-text-active: #fff;
+    --scheme-text-active: var(--color-text-inverse);
     --scheme-arrow: var(--button-ink);
   }
 
   .secondary {
-    --scheme: #002e3e;
+    --scheme: var(--color-ink);
     --scheme-hover: #009ac7;
-    --scheme-active: #18bcf2;
+    --scheme-active: var(--color-ha-blue);
     --scheme-focus: #7bd4fb;
-    --scheme-text: #fff;
-    --scheme-text-hover: #fff;
-    --scheme-text-active: #fff;
-    --scheme-arrow: #fff;
+    --scheme-text: var(--color-text-inverse);
+    --scheme-text-hover: var(--color-text-inverse);
+    --scheme-text-active: var(--color-text-inverse);
+    --scheme-arrow: var(--color-text-inverse);
   }
 
   .tertiary {
-    --scheme: #b9e6fc;
+    --scheme: var(--color-ha-blue-light);
     --scheme-hover: #00aef8;
     --scheme-active: #37c8fd;
     --scheme-focus: #009ac7;
@@ -297,7 +300,7 @@ const tagAttributes = href
   }
 
   .green {
-    --scheme: #16f3be;
+    --scheme: var(--color-green);
     --scheme-hover: #a2fae5;
     --scheme-active: #12c298;
     --scheme-focus: #73f8d8;
@@ -308,14 +311,14 @@ const tagAttributes = href
   }
 
   .connect-line {
-    --scheme: #005fbe;
+    --scheme: var(--color-connect-line);
     --scheme-hover: #00aef8;
-    --scheme-active: #003972;
-    --scheme-focus: #18bcf2;
-    --scheme-text: #fff;
+    --scheme-active: var(--color-connect-line-shade);
+    --scheme-focus: var(--color-ha-blue);
+    --scheme-text: var(--color-text-inverse);
     --scheme-text-hover: var(--button-ink);
-    --scheme-text-active: #fff;
-    --scheme-arrow: #fff;
+    --scheme-text-active: var(--color-text-inverse);
+    --scheme-arrow: var(--color-text-inverse);
   }
 
   /* On dark backgrounds: the Figma file's dark frames. */
@@ -324,19 +327,19 @@ const tagAttributes = href
     --button-disabled: #384956;
     --button-disabled-text: #b7c9d9;
     --button-disabled-arrow: #d3e5f5;
-    --button-outline-text: #fff;
+    --button-outline-text: var(--color-text-inverse);
     --button-icon-surface: var(--button-ink);
-    --button-icon-arrow: #fff;
+    --button-icon-arrow: var(--color-text-inverse);
 
     &.primary {
-      --scheme-focus: #18bcf2;
+      --scheme-focus: var(--color-ha-blue);
     }
 
     &.secondary {
       --scheme: #006787;
       --scheme-hover: #004156;
       --scheme-active: #009ac7;
-      --scheme-focus: #b9e6fc;
+      --scheme-focus: var(--color-ha-blue-light);
     }
 
     &.tertiary {

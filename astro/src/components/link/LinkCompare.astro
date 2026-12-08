@@ -79,159 +79,242 @@ const frown = "M44,96.88c0-8.84,7.16-16,16-16s16,7.16,16,16";
   }
 </div>
 
-<style>
+<style lang="scss">
+  @use "../../styles/breakpoints";
+
+  h3,
+  p {
+    margin: 0;
+  }
+
   .compare-grid {
     display: grid;
     gap: 0;
   }
+
   .row {
     display: grid;
+    gap: var(--space-small);
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 40px;
+
+    @media only screen and (min-width: breakpoints.$tab) {
+      gap: var(--space-xxlarge);
+    }
   }
+
   .col {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    padding: 20px 24px 28px;
+    gap: var(--space-small);
+    padding: var(--space-medium) var(--space-small) var(--space-large);
+
+    @media only screen and (min-width: breakpoints.$tab) {
+      padding: var(--space-xlarge);
+    }
   }
+
   .col--link {
-    background: #18bcf214;
+    background: rgb(24 188 242 / 8%);
   }
+
   /* Only the cell contents fade up on scroll (data-reveal). The cells
      themselves stay put, so Link's blue strip never splits apart. */
   .cell {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: var(--space-small);
   }
+
   /* Hovering a row lights up both of its cells, so the two points read
      as a pair. The highlight is a layer between each cell's background
      and its content, so Link's blue strip stays unbroken. */
   .row:not(.row--head) .col {
-    position: relative;
     isolation: isolate;
+    position: relative;
+
+    &::before {
+      border-radius: var(--radius-medium);
+      content: "";
+      inset: var(--space-xsmall) var(--space-xsmall) var(--space-small);
+      opacity: 0;
+      pointer-events: none;
+      position: absolute;
+      transition: opacity 0.2s ease-in-out;
+      z-index: -1;
+
+      @media only screen and (min-width: breakpoints.$tab) {
+        inset: var(--space-xsmall) var(--space-small) var(--space-medium);
+      }
+    }
   }
-  .row:not(.row--head) .col::before {
-    content: "";
-    position: absolute;
-    inset: 4px 10px 12px;
-    z-index: -1;
-    border-radius: var(--r-m);
-    opacity: 0;
-    transition: opacity 0.2s ease-in-out;
-    pointer-events: none;
-  }
+
   .row:not(.row--head) .col--link::before {
-    background: #18bcf21f;
-    box-shadow: inset 0 0 0 1px #18bcf266;
+    background: rgb(24 188 242 / 12%);
+    box-shadow: inset 0 0 0 1px rgb(24 188 242 / 40%);
   }
+
   .row:not(.row--head) .col--cloud::before {
-    background: #ffffff0d;
-    box-shadow: inset 0 0 0 1px #ffffff29;
+    background: rgb(255 255 255 / 5%);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 16%);
   }
+
   .row:not(.row--head):hover .col::before {
     opacity: 1;
   }
+
   .row--head .col {
-    padding-top: 24px;
-    padding-bottom: 8px;
-    border-radius: var(--r-m) var(--r-m) 0 0;
+    border-radius: var(--radius-medium) var(--radius-medium) 0 0;
+    padding-bottom: var(--space-small);
+    padding-top: var(--space-medium);
+
+    @media only screen and (min-width: breakpoints.$tab) {
+      padding-top: var(--space-xlarge);
+    }
   }
+
   .row:last-child .col--link {
-    border-radius: 0 0 var(--r-m) var(--r-m);
+    border-radius: 0 0 var(--radius-medium) var(--radius-medium);
   }
+
   .row--head .col--cloud,
   .row:not(.row--head) .col--cloud {
     background: transparent;
   }
+
+  /* The column heads, sized like Label. */
   .head {
-    display: inline-flex;
     align-items: center;
-    padding: 6px 16px;
-    border-radius: var(--r-full);
-    font-family: var(--fonts-secondary);
-    font-stretch: 99%;
-    font-weight: 700;
-    font-size: var(--label);
-    line-height: 1;
-    text-transform: uppercase;
     align-self: flex-start;
+    border-radius: var(--radius-pill);
+    display: inline-flex;
+    font-family: var(--font-sans);
+    font-size: var(--font-size-xsmall);
+    font-weight: 700;
+    line-height: 1;
+    padding: 0.375rem var(--space-small);
+    text-transform: uppercase;
+
+    @media only screen and (min-width: breakpoints.$tab) {
+      font-size: var(--font-size-small);
+      padding: 0.375rem var(--space-large);
+    }
   }
+
   .head--link {
-    background: var(--cta-default);
-    color: var(--text-display);
+    background: var(--color-ha-blue);
+    color: var(--color-ink);
   }
+
   .head--cloud {
-    box-shadow: inset 0 0 0 1px var(--text-on-dark-body);
-    color: var(--text-on-dark-body);
+    box-shadow: inset 0 0 0 1px var(--color-text-inverse-muted);
+    color: var(--color-text-inverse-muted);
   }
+
   .specs-item__head {
+    align-items: flex-start;
     display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 8px 0 0;
+    flex-direction: column;
+    gap: var(--space-small);
+    padding: var(--space-small) 0 0;
+
+    @media only screen and (min-width: breakpoints.$tab) {
+      align-items: center;
+      flex-direction: row;
+      gap: var(--space-medium);
+    }
   }
+
   h3 {
-    padding: 4px 0;
-    font-size: var(--h3);
-    letter-spacing: var(--h34-ls);
-    color: var(--text-on-dark-heading);
+    color: var(--color-text-inverse);
+    font-family: var(--font-heading);
+    font-size: var(--font-size-large);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    padding-block: var(--space-xsmall);
+
+    @media only screen and (min-width: breakpoints.$tab) {
+      font-size: var(--font-size-heading);
+    }
   }
+
   .col--cloud h3 {
-    color: var(--text-on-dark-body);
+    color: var(--color-text-inverse-muted);
   }
+
   .specs-item__body {
-    padding: 4px 0;
-    font-size: var(--body-m);
+    color: var(--color-text-inverse);
+    font-size: var(--font-size-medium);
     line-height: 1.3;
-    color: #fff;
+    padding-block: var(--space-xsmall);
+
+    @media only screen and (min-width: breakpoints.$tab) {
+      font-size: var(--font-size-large);
+    }
   }
+
   .col--cloud .specs-item__body {
-    color: var(--text-on-dark-body);
+    color: var(--color-text-inverse-muted);
   }
+
   .mark {
     display: block;
     flex: none;
   }
+
   .casita {
+    height: 1.5625rem;
     overflow: visible;
-    width: 32px;
-    height: 31px;
+    width: 1.625rem;
+
+    @media only screen and (min-width: breakpoints.$tab) {
+      height: 1.9375rem;
+      width: 2rem;
+    }
   }
+
   .casita__body,
   .casita__eyes,
   .casita__mouth {
     transform-box: fill-box;
   }
+
   .casita__body {
     transform-origin: 50% 100%;
   }
+
   .casita__eyes,
   .casita__mouth {
     transform-origin: 50% 50%;
   }
+
   /* Link's house hops, grins and blinks once on hover. */
   .row:hover .col--link .casita__body {
     animation: casita-hop 0.9s cubic-bezier(0.3, 0, 0.3, 1) 1;
   }
+
   .row:hover .col--link .casita__mouth {
     animation: casita-grin 0.9s ease-in-out 1;
   }
+
   .row:hover .col--link .casita__eyes {
     animation: casita-blink 0.9s ease-in-out 1;
   }
+
   /* The other house droops while hovered. */
   .mark--cloud .casita__body,
   .mark--cloud .casita__eyes {
     transition: transform 0.5s ease-in-out;
   }
+
   .row:hover .col--cloud .casita__body {
     transform: rotate(-6deg) translateY(3%);
   }
+
   .row:hover .col--cloud .casita__eyes {
     transform: translateY(12%) scaleY(0.75);
   }
+
   @media (prefers-reduced-motion: reduce) {
     .casita .casita__body,
     .casita .casita__eyes,
@@ -239,42 +322,10 @@ const frown = "M44,96.88c0-8.84,7.16-16,16-16s16,7.16,16,16";
       animation: none !important;
       transition: none !important;
     }
+
     .row:hover .col--cloud .casita__body,
     .row:hover .col--cloud .casita__eyes {
       transform: none;
-    }
-  }
-  @media (max-width: 767px) {
-    .row {
-      gap: 8px;
-    }
-    .col {
-      padding: 14px 10px 18px;
-    }
-    .row--head .col {
-      padding-top: 14px;
-    }
-    .row:not(.row--head) .col::before {
-      inset: 2px 4px 6px;
-    }
-    .head {
-      padding: 6px 10px;
-      font-size: 10px;
-    }
-    .specs-item__head {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 6px;
-    }
-    .casita {
-      width: 26px;
-      height: 25px;
-    }
-    h3 {
-      font-size: 16px;
-    }
-    .specs-item__body {
-      font-size: 14px;
     }
   }
 
