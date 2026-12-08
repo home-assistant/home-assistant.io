@@ -18,7 +18,7 @@ This forecast follows your home location.
 When you change your home location, the forecast changes with it.
 To change your home location, follow the steps in [Editing the home information](/docs/configuration/basic/#editing-the-home-information).
 
-To get forecasts for more places, add a service for each place.
+To get forecasts for more places, [add a service](/common-tasks/general/integrations/#adding-another-instance-of-an-integration) for each place.
 The **Location** map starts at your home location.
 A forecast that you add yourself stays at its place, even when you change your home location later.
 
