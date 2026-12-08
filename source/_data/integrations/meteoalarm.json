@@ -17,6 +17,7 @@
     "cloud"
   ],
   "platforms": [
-    "binary_sensor"
+    "binary_sensor",
+    "diagnostics"
   ]
 }
