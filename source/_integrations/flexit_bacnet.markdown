@@ -56,10 +56,27 @@ The integration adds entities for sensors with different readings from the devic
  - Air filter operating time
  - Heat exchanger efficiency
  - Heat exchanger speed
+ - Plant state
+ - Plant operating mode (diagnostic)
+ - Dehumidification fan control
+ - Humidity setpoint
+ - Humidity rise (diagnostic, disabled by default)
+
+The _Plant state_ sensor shows what the unit is currently doing, for example normal operation, deicing, air quality control, dehumidification (humidity above the setpoint or a rapid humidity rise, such as during a shower), free cooling, startup or shutdown. The _Plant operating mode_ sensor shows the operating mode of the controller, for example economy, comfort or free cooling.
+
+The _Dehumidification fan control_ sensor shows the fan speed increase requested by the humidity control, and _Humidity setpoint_ shows the humidity setpoint currently in use. _Humidity rise_ is the rate of change of the extract air humidity, which the unit uses to detect a rapid humidity rise.
+
+These sensors are only added when the unit reports a value for them.
 
 ### Binary sensor
 
-The integration adds an entity for a binary sensor called _Air filter polluted_ which tells if it's time to change the filters in the unit.
+The integration adds the following binary sensors:
+
+- _Air filter polluted_ tells if it's time to change the filters in the unit.
+- _Free cooling active_ tells if the unit is cooling the house with cool outside air.
+- _Dehumidification by humidity rise_ (diagnostic) tells if the unit is ventilating more because of a rapid humidity rise.
+
+The free cooling and humidity rise binary sensors are only added when the unit reports a value for them.
 
 ### Number
 
