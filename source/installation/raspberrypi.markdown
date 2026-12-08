@@ -61,7 +61,7 @@ To write Home Assistant OS to your SD card with the Home Assistant Installer:
    - Select **Next**.
 6. Under **Set up Wi-Fi**, leave **Connect to Wi-Fi** turned off to use Ethernet.
    - Ethernet is recommended. For more information, refer to [How Home Assistant runs](/installation/how-home-assistant-runs/).
-   - To use Wi-Fi instead, turn on **Connect to Wi-Fi** and enter the **Network name** and **Password**. Only WPA2 and WPA2/WPA3 networks with a password work.
+   - To use Wi-Fi instead, turn on **Connect to Wi-Fi** and enter the **Network name** and **Password**. Only WPA2 and WPA2/WPA3 networks with a password work. Open networks, WPA3-only networks, and hidden networks aren't supported.
    - Select **Next**.
 7. On the **Ready to install** screen, check your selections, then select **Install**.
 8. In the **Erase drive and install?** dialog, select **Erase and install**.
@@ -84,6 +84,9 @@ You do not need to install or configure another operating system on your Raspber
 3. Connect the power supply to start up the device.
 4. If you used the Home Assistant Installer, select **Next** in it.
    - Result: The installer looks for your Raspberry Pi on the network. Keep the Raspberry Pi powered.
+5. Wait until Home Assistant has finished installing.
+   - Allow about 20 minutes, depending on your internet connection. On its first start, Home Assistant OS downloads the latest version of Home Assistant.
+   - If Home Assistant can't be reached after a few minutes, refer to [Home Assistant doesn't open after the Raspberry Pi starts](#symptom-home-assistant-doesnt-open-after-the-raspberry-pi-starts).
 
 ### Accessing Home Assistant
 
@@ -125,23 +128,6 @@ If the Home Assistant Installer doesn't work for you, you can write Home Assista
 
 Then continue with [Starting up your Raspberry Pi](#starting-up-your-raspberry-pi).
 
-Home Assistant is reachable within a few minutes after connecting the Raspberry Pi. In the browser of your desktop system, enter <a href="http://homeassistant.local" target="_blank">homeassistant.local</a>.
-
-- The time it takes for this page to become available depends on your hardware. On a Raspberry Pi 4 or 5, this page should be available within a minute.
-  - If it does not show up after 5 minutes on a Pi 4 or 5, maybe the image was not written properly.
-    - Try to flash the SD card again, possibly even try a different SD card.
-  - If this did not help, view the console output on the Raspberry Pi.
-    - To do this, connect a monitor via HDMI.
-
-Then continue with [Starting up your Raspberry Pi](#starting-up-your-raspberry-pi).
-Home Assistant is reachable within a few minutes after you connect the Raspberry Pi. In the browser of your computer, enter <a href="http://homeassistant.local" target="_blank">homeassistant.local</a>.
-
-- The time it takes for this page to become available depends on your hardware. On a Raspberry Pi 4 or 5, this page should be available within a minute.
-  - If it does not show up after 5 minutes on a Pi 4 or 5, maybe the image was not written properly.
-    - Try to flash the SD card again, possibly even try a different SD card.
-  - If this did not help, view the console output on the Raspberry Pi.
-    - To do this, connect a monitor via HDMI.
-
 ## Installing Home Assistant Container
 
 While we recommend using the {% term "Home Assistant Operating System" %}, you can also use the {% term "Home Assistant Container" %} method to install Home Assistant. To check the limitations and installation instructions, refer to [Home Assistant Container on Raspberry Pi](/installation/raspberrypi-other/).
@@ -163,6 +149,44 @@ The Home Assistant Installer doesn't run on your computer, or it can't write Hom
 
 1. Check [Troubleshooting installation problems](/installation/troubleshooting/) for the problem that you see.
 2. If the installer still doesn't work, write Home Assistant OS to your SD card with Raspberry Pi Imager instead. For the steps, refer to [Writing Home Assistant OS with Raspberry Pi Imager](#writing-home-assistant-os-with-raspberry-pi-imager).
+
+{% enddetails %}
+
+{% details "The Raspberry Pi doesn't show up after you set up Wi-Fi" %}
+
+### Symptom: The Raspberry Pi doesn't show up after you set up Wi-Fi
+
+You set up Wi-Fi in the Home Assistant Installer. After you start the Raspberry Pi, the installer doesn't find it, and Home Assistant can't be reached after a few minutes.
+
+#### Description
+
+The Raspberry Pi can't join your Wi-Fi network. Often, the Wi-Fi password has a typo.
+The network can also be of a type that isn't supported: an open network, a WPA3-only network, or a hidden network.
+
+#### Resolution
+
+1. Unplug the power of the Raspberry Pi.
+2. Connect the Raspberry Pi to your router or a network switch with an Ethernet cable.
+3. Plug the power back in.
+   - Result: The Raspberry Pi starts and joins your network over Ethernet. The installer finds it.
+4. If you want to use Wi-Fi, set it up later in Home Assistant, under {% my network title="**Settings** > **System** > **Network**" %}.
+
+If you can't use Ethernet, write Home Assistant OS to your SD card again, and check the network name and password carefully. For the steps, refer to [Writing Home Assistant OS to your SD card](#writing-home-assistant-os-to-your-sd-card).
+
+{% enddetails %}
+
+{% details "Home Assistant doesn't open after the Raspberry Pi starts" %}
+
+### Symptom: Home Assistant doesn't open after the Raspberry Pi starts
+
+A few minutes after you started the Raspberry Pi, <a href="http://homeassistant.local" target="_blank">homeassistant.local</a> doesn't open in the browser of your computer.
+
+#### Resolution
+
+1. Check how long the Raspberry Pi has been running.
+   - On a Raspberry Pi 4 or 5, the first page of Home Assistant usually opens within a minute. Finishing the installation can take about 20 minutes.
+2. If nothing opens after 5 minutes, Home Assistant OS might not have been written correctly. Write it to your SD card again, or try another SD card.
+3. If that doesn't help, connect a monitor with HDMI to the Raspberry Pi, and check its console output.
 
 {% enddetails %}
 

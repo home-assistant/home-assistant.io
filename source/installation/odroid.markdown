@@ -128,7 +128,15 @@ Home Assistant can be flashed to an ODROID-M1S by connecting the device directly
 Unlike other ODROID boards, the M1S does not have a socket for an optional  <abbr title="embedded MultiMediaCard">eMMC</abbr> module. It also does not have a separate flash chip that holds a dedicated bootloader.
 Instead, the M1S has a built-in 64GB <abbr title="embedded MultiMediaCard">eMMC</abbr> soldered directly on the board that holds a bootloader by default. This guide shows you how to install the {% term "Home Assistant Operating System" %} to the built-in <abbr title="embedded MultiMediaCard">eMMC</abbr>.
 
-<ins>**Warning:</ins> Installing Home Assistant OS replaces the firmware and <abbr title="secondary program loader">SPL</abbr> on the <abbr title="embedded MultiMediaCard">eMMC</abbr> with the mainline version provided by the Home Assistant OS. As a result, it is not possible to use the SD card with the EMMC2UMS image anymore, because the mainline <abbr title="secondary program loader">SPL</abbr> is not compatible with U-Boot in the EMMC2UMS image at this time (February 2024). This does not pose any problem for standard use, just makes it more complicated in case you want to return to the Hardkernel-provided OS (see [Restoring the Hardkernel bootloader](#restoring-the-hardkernel-bootloader-on-an-odroid-m1s)).**
+{% caution %}
+**Risk of not being able to use the EMMC2UMS SD card again**
+
+Installing Home Assistant OS replaces the firmware and <abbr title="secondary program loader">SPL</abbr> on the <abbr title="embedded MultiMediaCard">eMMC</abbr> with the mainline version provided by Home Assistant OS.
+After that, the SD card with the EMMC2UMS image no longer works, because the mainline <abbr title="secondary program loader">SPL</abbr> isn't compatible with U-Boot in the EMMC2UMS image (February 2024).
+This doesn't affect normal use. It only makes it more complicated to return to the Hardkernel-provided operating system.
+
+To return to it later, follow the steps in [Restoring the Hardkernel bootloader on an ODROID-M1S](#restoring-the-hardkernel-bootloader-on-an-odroid-m1s).
+{% endcaution %}
 
 Prerequisites:
 
@@ -177,10 +185,7 @@ To write Home Assistant OS to your boot medium with the Home Assistant Installer
    - Your computer asks for permission to write the drive. For what to select, refer to [Allowing the Home Assistant Installer to write to the drive](#allowing-the-home-assistant-installer-to-write-to-the-drive).
    - Result: The installer downloads Home Assistant OS, writes it to the boot medium, and verifies what it wrote. Then it ejects the boot medium.
    - If the installer says that your computer couldn't eject the drive, eject the boot medium before you take it out.
-6. If you connected the board itself, disconnect it from your computer:
-   - ODROID-N2+: remove the power, USB, and HDMI cables, toggle the [boot mode switch](#connecting-an-odroid-n2-without-an-adapter) back to MMC, and put the board back in its case.
-   - ODROID-M1S: disconnect the power and USB cables, and remove the SD card with the EMMC2UMS image.
-7. Keep the installer open and continue with [Starting up your ODROID](#starting-up-your-odroid).
+6. Keep the installer open and continue with [Starting up your ODROID](#starting-up-your-odroid).
 
 #### Allowing the Home Assistant Installer to write to the drive
 
@@ -189,12 +194,14 @@ To write Home Assistant OS to your boot medium with the Home Assistant Installer
 ### Starting up your ODROID
 
 1. Insert the boot medium (eMMC module or SD card) you just created.
-   - If you connected your ODROID-N2+ to your computer without an adapter, disconnect the USB and power cables, and toggle the [boot mode switch](#connecting-an-odroid-n2-without-an-adapter) back to MMC.
-   - If you booted your ODROID-M1S into UMS mode, remove the SD card with the EMMC2UMS image.
+   - If you connected your ODROID-N2+ to your computer without an adapter, remove the power, USB, and HDMI cables, toggle the [boot mode switch](#connecting-an-odroid-n2-without-an-adapter) back to MMC, and put the board back in its case.
+   - If you booted your ODROID-M1S into UMS mode, disconnect the power and USB cables, and remove the SD card with the EMMC2UMS image.
 2. If the Ethernet cable isn't connected, connect one end to your ODROID and the other end to your router or a network switch. Use the same network as your computer, and make sure that your network has internet access.
 3. Connect the power cable to power on the ODROID.
 4. If you used the Home Assistant Installer, select **Next** in it.
    - Result: The installer looks for your ODROID on the network. Keep the ODROID powered.
+5. Wait until Home Assistant has finished installing.
+   - Allow about 20 minutes, depending on your internet connection. On its first start, Home Assistant OS downloads the latest version of Home Assistant, so your network needs internet access.
 
 ### Accessing Home Assistant
 
@@ -260,14 +267,6 @@ On an ODROID-N2+ or ODROID-M1S, you can also use balenaEtcher after you connecte
     ![Screenshot of balenaEtcher showing that the installation has completed.](/images/installation/etcher6.png)
 
 Then continue with [Starting up your ODROID](#starting-up-your-odroid).
-
-Internet is required because Home Assistant OS from this image does not contain all Home Assistant components yet. It downloads the latest version of Home Assistant Core on first start.
-You can reach your new Home Assistant within a few minutes. In the browser of your desktop system, go to <a href="http://homeassistant.local" target="_blank">homeassistant.local</a>.
-
-Then continue with [Starting up your ODROID](#starting-up-your-odroid).
-
-Internet is required because Home Assistant OS from this image does not contain all Home Assistant components yet. It downloads the latest version of Home Assistant Core on first start.
-You can reach your new Home Assistant within a few minutes. In the browser of your desktop system, go to <a href="http://homeassistant.local" target="_blank">homeassistant.local</a>.
 
 {% include installation/container.md %}
 
