@@ -72,6 +72,15 @@ DALI motion sensor devices create two binary sensor entities:
 
 Each DALI lighting device has an **Identify** button. Pressing this button triggers the physical device to blink briefly, helping you locate a specific fixture in an installation with many lights. This is useful during initial setup or troubleshooting.
 
+### Events
+
+DALI-2 push-button panels (2-, 4-, 6-, and 8-key models) connected to the gateway create one event entity per physical button. Each button entity reports the following events for use in automations:
+
+- **Single press**: A single short press of the button.
+- **Double press**: A double press of the button (reported as a multi-press event with a press count of 2).
+- **Long press start**: Pressing and holding the button.
+- **Long press end**: Releasing the button after a long press.
+
 ## Data updates
 
 The integration receives real-time push updates from the gateway, ensuring changes made outside Home Assistant are reflected immediately.

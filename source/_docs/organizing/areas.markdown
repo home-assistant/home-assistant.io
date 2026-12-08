@@ -73,11 +73,12 @@ You can assign an area to multiple items at once in the {% term automation %}, {
 1. Depending on what you want to assign, go to one of the following pages:
    - For automations, scripts, or scenes {% my automations title="**Settings** > **Automations & scenes**" %} and open the respective tab.
    - For devices, go to {% my devices title="**Settings** > **Devices & services** > **Devices**" %}.
-2. In the list, [select all the items](/docs/organizing/tables#selecting-multiple-items-in-a-table) you want to assign to an area.
+2. Optional: To list only the items that don't have an area yet, [filter the table](/docs/organizing/tables#filtering-items-in-a-table) by **No area**.
+3. In the list, [select all the items](/docs/organizing/tables#selecting-multiple-items-in-a-table) you want to assign to an area.
 
     ![Screenshot showing how to assign multiple devices to an area](/images/organizing/area_assign_devices.png)
 
-3. In the top right corner, select **Move to area** and select the target area from the list.
+4. In the top right corner, select **Move to area** and select the target area from the list.
 
 ## Assigning an area to a device from the devices dashboard
 
@@ -103,7 +104,8 @@ Follow these steps to edit an area.
    - Select **Add picture** to add an image representing that area.
    - Under **Aliases**, add alternative names.
      - Aliases are alternative names used in [voice assistants](/voice_control/aliases/) to refer to an area, entity, or floor.
-   - Under **Related sensors**, select a **Temperature sensor** and a **Humidity sensor** that represent the area.
+   - Under **Related sensors**, select a **Temperature sensor**, a **Humidity sensor**, and an **Occupancy sensor** that represent the area.
+     - The **Occupancy sensor** shows whether the area is in use. Only motion and occupancy sensors that are in this area, directly or through their device, are listed.
 
 ## Editing an area from the area dashboard
 

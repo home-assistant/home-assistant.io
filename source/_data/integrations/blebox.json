@@ -1,6 +1,6 @@
 {
   "domain": "blebox",
-  "name": "BleBox devices",
+  "name": "BleBox",
   "integration_type": "device",
   "codeowners": [
     "@bbx-a",
