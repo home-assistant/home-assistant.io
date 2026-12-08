@@ -178,14 +178,14 @@ To write Home Assistant to your boot medium with the Home Assistant Installer:
    - Result: The installer downloads Home Assistant, writes it to the boot medium, and verifies what it wrote. Then it ejects the boot medium.
    - If the installer says that your computer couldn't eject the drive, eject the boot medium before you take it out.
 6. If you connected the board itself, disconnect it from your computer:
-   - ODROID-N2+: remove the power, USB, and HDMI cables, toggle the boot mode switch back to MMC, and put the board back in its case.
+   - ODROID-N2+: remove the power, USB, and HDMI cables, toggle the [boot mode switch](#enabling-spi-boot-mode) back to MMC, and put the board back in its case.
    - ODROID-M1S: disconnect the power and USB cables, and remove the SD card with the EMMC2UMS image.
 7. Keep the installer open and continue with [Starting up your ODROID](#starting-up-your-odroid).
 
 ## Starting up your ODROID
 
 1. Insert the boot medium (eMMC module or SD card) you just created.
-   - If you connected your ODROID-N2+ to your computer without an adapter, disconnect the USB and power cables, and toggle the boot mode switch back to MMC.
+   - If you connected your ODROID-N2+ to your computer without an adapter, disconnect the USB and power cables, and toggle the [boot mode switch](#enabling-spi-boot-mode) back to MMC.
    - If you booted your ODROID-M1S into UMS mode, remove the SD card with the EMMC2UMS image.
 2. If the Ethernet cable isn't connected, connect one end to your ODROID and the other end to your router or a network switch. Use the same network as your computer, and make sure that your network has internet access.
 3. Connect the power cable to power on the ODROID.
