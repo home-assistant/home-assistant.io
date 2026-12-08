@@ -51,7 +51,7 @@ Select the tab for your computer, then get the installer and start it.
     5. In the **Finder** sidebar, select the eject button next to **Home Assistant Installer**.
        - Result: The disk image is closed. You can delete the `.dmg` file.
     6. In the **Finder**, open the **Applications** folder and double-click the `Home Assistant Installer.app` file.
-       - The first time you start the installer, macOS asks whether it may find devices on your local network. Select **Allow**. The installer needs this to find your new Home Assistant.
+       - On macOS 15 or later, the first time you start the installer, macOS asks whether it may find devices on your local network. Select **Allow**. The installer needs this to find your new Home Assistant.
        - If you selected **Don't Allow**, go to **System Settings** > **Privacy & Security** > **Local Network** and turn on **Home Assistant Installer**.
        - Result: The installer opens on its welcome screen.
     7. Select **Let's go**.
