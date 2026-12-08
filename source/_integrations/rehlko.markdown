@@ -85,6 +85,7 @@ Provides an indication of power source for the home.
 | `Generator` | Generator is providing power to the home. |
 | `Utility` | Utility power is providing power to the home. |
 
+{% include integrations/actions.md %}
 
 ## Tested generators
 
