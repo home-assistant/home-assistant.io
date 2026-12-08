@@ -202,10 +202,10 @@ To write Home Assistant to your boot medium with the Home Assistant Installer:
 
 ## Other ways to install Home Assistant
 
-The [Home Assistant Installer](/installation/installer/) is the recommended way to install Home Assistant.
+The [Home Assistant Installer](/installation/installer/) is the recommended way to install the {% term "Home Assistant Operating System" %}.
 You might need another way in the following situations:
 
-- The installer doesn't run on your computer, or it can't write to your drive. In that case, write the {% term "Home Assistant Operating System" %} with [balenaEtcher](#writing-home-assistant-with-balenaetcher).
+- The installer doesn't run on your computer, or it can't write to your drive. In that case, write the Home Assistant Operating System with [balenaEtcher](#writing-home-assistant-with-balenaetcher).
 - You want to run Home Assistant next to other software, on an operating system that you manage yourself. In that case, use [Home Assistant Container](#install-home-assistant-container). Home Assistant Container doesn't support apps.
 
 ### Writing Home Assistant with balenaEtcher

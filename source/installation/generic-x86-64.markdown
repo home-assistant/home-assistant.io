@@ -281,10 +281,10 @@ If you installed with a USB installer or an ISO file, your mini PC has already s
 
 ## Other ways to install Home Assistant
 
-The [Home Assistant Installer](/installation/installer/) is the recommended way to install Home Assistant.
+The [Home Assistant Installer](/installation/installer/) is the recommended way to install the {% term "Home Assistant Operating System" %}.
 You might need another way in the following situations:
 
-- The installer doesn't run on your computer, or it can't write to your drive. In that case, write the {% term "Home Assistant Operating System" %} with [Ubuntu on a USB flash drive](#installing-from-ubuntu-on-a-usb-flash-drive) or [balenaEtcher](#writing-the-image-with-balenaetcher).
+- The installer doesn't run on your computer, or it can't write to your drive. In that case, write the Home Assistant Operating System with [Ubuntu on a USB flash drive](#installing-from-ubuntu-on-a-usb-flash-drive) or [balenaEtcher](#writing-the-image-with-balenaetcher).
 - You want to run Home Assistant next to other software, on an operating system that you manage yourself. In that case, use [Home Assistant Container](#install-home-assistant-container). Home Assistant Container doesn't support apps.
 
 If you only need the image, [download the image][generic-x86-64].
