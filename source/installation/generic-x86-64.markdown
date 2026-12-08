@@ -29,6 +29,7 @@ In this guide, *mini PC* means the x86-64 computer that will run Home Assistant.
 - A drive in the mini PC for Home Assistant, with at least 32&nbsp;GB. For example, an SSD or NVMe drive.
   - The drive must support 512-byte logical sectors (512n or 512e). Most drives support this. Some NVMe SSDs and hard drives only use native 4K sectors (4Kn). Home Assistant OS can't start from these drives.
 - An Ethernet cable that connects the mini PC to your network. The network needs internet access, because Home Assistant downloads its latest version on the first start.
+  - With [Method 2](#method-2-writing-home-assistant-os-to-the-drive-of-your-mini-pc), you can use Wi-Fi instead, if your mini PC has Wi-Fi.
 
 ## Preparing your mini PC
 
@@ -182,12 +183,16 @@ To write Home Assistant OS to the drive of your mini PC, follow these steps:
 6. Under **Select your drive**, select the drive of the mini PC, then select **Next**.
    - Check the size and model of the drive, so that you don't erase another drive.
    - If the drive isn't listed, select **Refresh**.
-7. On the **Ready to install** screen, check your selections, then select **Install**.
-8. In the **Erase drive and install?** dialog, select **Erase and install**.
+7. Under **Set up Wi-Fi**, leave **Connect to Wi-Fi** turned off to use Ethernet.
+   - Ethernet is recommended. For more information, refer to [How Home Assistant runs](/installation/how-home-assistant-runs/).
+   - To use Wi-Fi instead, turn on **Connect to Wi-Fi** and enter the **Network name** and **Password**. Only WPA2 and WPA2/WPA3 networks with a password work. Open networks, WPA3-only networks, and hidden networks aren't supported.
+   - Select **Next**.
+8. On the **Ready to install** screen, check your selections, then select **Install**.
+9. In the **Erase drive and install?** dialog, select **Erase and install**.
    - Your computer asks for permission to write the drive. For what to select, refer to [Allowing the Home Assistant Installer to write to the drive](#allowing-the-home-assistant-installer-to-write-to-the-drive).
    - Result: The installer downloads Home Assistant OS, writes it to the drive, and verifies what it wrote. Then the installer ejects the drive.
    - If the installer says that your computer couldn't eject the drive, eject the drive before you disconnect it.
-9. Keep the installer open and continue with [Starting up your mini PC](#starting-up-your-mini-pc).
+10. Keep the installer open and continue with [Starting up your mini PC](#starting-up-your-mini-pc).
 
 #### Method 3: Installing Home Assistant OS from an ISO file
 
@@ -237,6 +242,7 @@ If you installed with a USB installer or an ISO file, your mini PC has already s
 
 1. Install the drive in your mini PC.
 2. If the Ethernet cable isn't connected, connect one end to your mini PC and the other end to your router or a network switch. Use the same network as your computer, and make sure that your network has internet access.
+   - If you set up Wi-Fi in the installer, you can skip this step.
 3. Power on the mini PC.
    - If you have a screen connected to the mini PC, after a minute or so the Home Assistant welcome banner appears.
    - If the mini PC starts another operating system instead of Home Assistant, move the drive with Home Assistant to the top of the boot order. For the steps, refer to [Changing the boot order of your mini PC](#changing-the-boot-order-of-your-mini-pc).
