@@ -129,16 +129,16 @@ The integration will test the connection and confirm access to your S3 bucket.
 
 If Home Assistant runs on AWS infrastructure, such as an EC2 instance or an ECS task, you can avoid storing an access key altogether. Enable **Use default AWS credentials** and leave both key fields empty. Boto3 then resolves the credentials itself, using its [default credential chain](https://boto3.amazonaws.com/v1/documentation/api/latest/guide/credentials.html), which looks at:
 
-- The `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` environment variables
+- The `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` and, when the credentials are temporary, `AWS_SESSION_TOKEN` environment variables
 - A shared credentials or config file, such as `~/.aws/credentials`
 - The IAM role attached to an EC2 instance, through the instance metadata service
-- The role attached to an ECS task or an EKS pod
+- The role attached to an ECS task, or to an EKS pod through EKS Pod Identity or IAM roles for service accounts (IRSA)
 
-Grant the bucket access to that role using the same policy as above, instead of attaching it to an IAM user. Nothing credential-related is stored in Home Assistant: temporary credentials are fetched when needed, and access is revoked as soon as you detach the policy from the role.
+Grant the bucket access to that role using the same policy as above, instead of attaching it to an IAM user. Nothing credential-related is stored in Home Assistant: temporary credentials are fetched when needed and kept in memory. Revoking access means changing the policy of the role instead of rotating a key; as with any IAM change, it takes a moment to propagate, and credentials handed out before then stay valid until they expire, which for temporary credentials is a matter of hours at most.
 
 The role is assigned on the AWS side, not in Home Assistant:
 
-- **EC2**: create a role trusted by `ec2.amazonaws.com`, attach the policy to it, then assign the role to the instance (AWS console: **Actions** > **Security** > **Modify IAM role**). A running instance picks it up right away; if the integration was added before the role existed, reload it.
+- **EC2**: create a role trusted by `ec2.amazonaws.com`, attach the policy to it, then assign the role to the instance (AWS console: **Actions** > **Security** > **Modify IAM role**). A running instance picks the role up without a reboot, though it can take a minute to show up; if the integration was added before the role existed, reload it.
 - **ECS**: attach the policy to the task role in the task definition, not to the task execution role.
 - **EKS**: attach the policy to the role used by pod identity or IRSA, and make sure the service account is associated with it.
 
