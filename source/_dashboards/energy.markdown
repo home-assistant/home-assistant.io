@@ -235,6 +235,11 @@ type: energy-gas-graph
 
 ## Gas devices detail graph
 
+<p class='img'>
+  <img src='/images/dashboards/energy/gas-devices-detail-graph.png' alt='Screenshot of the gas devices detail graph card'>
+  Screenshot of the gas devices detail graph card.
+</p>
+
 The **Gas devices detail graph** card shows the gas usage of your individual devices on a time scale, in the unit of your gas sources. Untracked consumption is what your gas sources used that none of the devices account for.
 
 This card displays historical gas data based on the selected date range from the energy date picker.
@@ -271,6 +276,60 @@ expand_legend:
 
 ```yaml
 type: gas-devices-detail-graph
+```
+
+## Gas devices graph
+
+<p class='img'>
+  <img src='/images/dashboards/energy/gas-devices-graph.png' alt='Screenshot of the gas devices graph card'>
+  Screenshot of the gas devices graph card.
+</p>
+
+The **Gas devices graph** card shows the gas usage per device, in the unit of your gas sources. It is sorted by usage. Untracked consumption is what your gas sources used that none of the devices account for.
+
+This card displays historical gas data based on the selected date range from the energy date picker.
+
+### YAML configuration
+
+The following YAML options are available:
+
+{% configuration %}
+type:
+  required: true
+  description: "`gas-devices-graph`"
+  type: string
+collection_key:
+  required: false
+  description: "Collection key to use for the card. This links the card to a specific energy dashboard collection. If not provided, defaults to the current dashboard page URL."
+  type: string
+title:
+  required: false
+  description: The title of the card.
+  type: string
+max_devices:
+  required: false
+  description: By default, this card will show all your gas devices. Optionally, the number of devices can be limited by adding the `max_devices` option and specifying the maximum number of devices to show. If there are more devices available than shown, the devices with the highest gas usage are shown.
+  type: integer
+modes:
+  required: false
+  description: "List of chart types the card can show, `bar` and/or `pie`. If more than one is listed, a button in the card header switches between them. If not set, both are available."
+  type: list
+hide_compound_stats:
+  required: false
+  description: Hide upstream gas devices. These are devices that are set as `included_in_stat` of another device.
+  type: boolean
+  default: false
+expand_legend:
+  required: false
+  description: Show all legend items when the card loads. This applies to the pie chart, where a long legend is collapsed and you select **More** to see the remaining items.
+  type: boolean
+  default: false
+{% endconfiguration %}
+
+### Example
+
+```yaml
+type: gas-devices-graph
 ```
 
 ## Gas Sankey graph
@@ -448,6 +507,95 @@ combine_sources:
 
 ```yaml
 type: energy-water-graph
+```
+
+## Water devices detail graph
+
+The **Water devices detail graph** card shows the water usage of your individual devices on a time scale, in the unit of your water sources. Untracked consumption is what your water sources used that none of the devices account for.
+
+This card displays historical water data based on the selected date range from the energy date picker.
+
+### YAML configuration
+
+The following YAML options are available:
+
+{% configuration %}
+type:
+  required: true
+  description: "`water-devices-detail-graph`"
+  type: string
+collection_key:
+  required: false
+  description: "Collection key to use for the card. This links the card to a specific energy dashboard collection. If not provided, defaults to the current dashboard page URL."
+  type: string
+title:
+  required: false
+  description: The title of the card.
+  type: string
+max_devices:
+  required: false
+  description: By default, this card will show all your water devices. Optionally, the number of devices can be limited by adding the `max_devices` option and specifying the maximum number of devices to show. If there are more devices available than shown, the devices with the highest water usage are shown.
+  type: integer
+expand_legend:
+  required: false
+  description: Show all legend items when the card loads. By default, a long legend is collapsed and you select **More** to see the remaining items, which can hide entries such as untracked consumption.
+  type: boolean
+  default: false
+{% endconfiguration %}
+
+### Example
+
+```yaml
+type: water-devices-detail-graph
+```
+
+## Water devices graph
+
+The **Water devices graph** card shows the water usage per device, in the unit of your water sources. It is sorted by usage. Untracked consumption is what your water sources used that none of the devices account for.
+
+This card displays historical water data based on the selected date range from the energy date picker.
+
+### YAML configuration
+
+The following YAML options are available:
+
+{% configuration %}
+type:
+  required: true
+  description: "`water-devices-graph`"
+  type: string
+collection_key:
+  required: false
+  description: "Collection key to use for the card. This links the card to a specific energy dashboard collection. If not provided, defaults to the current dashboard page URL."
+  type: string
+title:
+  required: false
+  description: The title of the card.
+  type: string
+max_devices:
+  required: false
+  description: By default, this card will show all your water devices. Optionally, the number of devices can be limited by adding the `max_devices` option and specifying the maximum number of devices to show. If there are more devices available than shown, the devices with the highest water usage are shown.
+  type: integer
+modes:
+  required: false
+  description: "List of chart types the card can show, `bar` and/or `pie`. If more than one is listed, a button in the card header switches between them. If not set, both are available."
+  type: list
+hide_compound_stats:
+  required: false
+  description: Hide upstream water devices. These are devices that are set as `included_in_stat` of another device.
+  type: boolean
+  default: false
+expand_legend:
+  required: false
+  description: Show all legend items when the card loads. This applies to the pie chart, where a long legend is collapsed and you select **More** to see the remaining items.
+  type: boolean
+  default: false
+{% endconfiguration %}
+
+### Example
+
+```yaml
+type: water-devices-graph
 ```
 
 ## Water Sankey graph
