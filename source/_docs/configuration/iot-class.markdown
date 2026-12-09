@@ -50,6 +50,8 @@ Most {% term integrations %} have one of the following IoT classes.
 Some integrations have no IoT class.
 For example, integrations that only provide a type of {% term entity %}, such as [Light](/integrations/light/), have none.
 
+![How the four IoT classes differ. In all four classes, Home Assistant sends commands. With Local Push, Home Assistant sends commands directly to the device or service, and the device or service sends changes right away. With Local Polling, Home Assistant sends commands directly and asks for the state at regular intervals, and the device or service answers with the state. With Cloud Push, Home Assistant sends commands to the cloud. The cloud sends changes right away. With Cloud Polling, Home Assistant sends commands to the cloud and asks the cloud for the state at regular intervals, and the cloud answers with the state. In both cloud classes, data and commands travel between the cloud and the device in your home.](/images/docs/configuration/iot-classes.svg)
+
 ### Local Push
 
 Home Assistant connects directly to the {% term device %} or {% term service %}, so the data and the commands you send stay in your home.
