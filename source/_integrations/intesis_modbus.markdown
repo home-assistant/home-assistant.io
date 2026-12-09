@@ -76,6 +76,8 @@ Unit has a swing vane:
     description: "Whether the indoor unit has a motorized vane. The gateway can't report this, so the option is prefilled based on the vane position the gateway last reported. Turn it off for a unit without a vane, and the climate entity won't offer swing modes."
 {% endconfiguration_basic %}
 
+To change these settings later, for example to switch from a serial adapter to a Modbus TCP bridge, go to the integration entry and select **Reconfigure**.
+
 ## Supported functionality
 
 The **Intesis Modbus** integration provides the following entities.
@@ -155,17 +157,19 @@ Home Assistant didn't receive an answer from the gateway on the selected serial 
 4. Make sure the termination resistor is on if the gateway is at the end of the RS-485 line.
 5. If you use a Modbus TCP bridge, make sure Home Assistant can reach its host and port, and that its RS-485 side uses the baud rate of the gateway with 8 data bits, no parity, and 2 stop bits.
 
-### Symptom: "The serial port is already in use with other settings"
+### Symptom: "This connection is already in use with other link settings"
 
 When trying to set up the integration, the form shows this message.
 
 #### Description
 
-Another integration already uses the same serial port with incompatible connection settings. All devices on one RS-485 line must use compatible Modbus framing and serial settings.
+Another integration already uses the same serial port or Modbus TCP bridge with different connection settings. All devices on one line must use the same Modbus framing and link settings.
 
 #### Resolution
 
-Match the **Baud rate** to the other devices on the line and set the gateway's DIP switches accordingly. Configure the other integration to use Modbus RTU with 8 data bits, no parity, and 2 stop bits. If the devices can't share these settings, use a separate RS-485 adapter for the gateway.
+For a serial port, match the **Baud rate** to the other devices on the line and set the gateway's DIP switches accordingly. Configure the other integration to use Modbus RTU with 8 data bits, no parity, and 2 stop bits. If the devices can't share these settings, use a separate RS-485 adapter for the gateway.
+
+For a Modbus TCP bridge, make sure every integration that uses the same bridge connects to it with Modbus TCP.
 
 ### Symptom: "The gateway is still starting up"
 
