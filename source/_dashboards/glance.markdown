@@ -100,9 +100,9 @@ time_format:
   description: >
     Controls how timestamp and date states are formatted.
     For timestamps, valid values are `relative`, `total`, `date`, `time`, and `datetime`.
-    For sensors with device class `date`, date entities, and input datetime helpers that only have a date, valid values are `relative` and `date`. Other values are ignored.
-    When omitted, these dates use the date format from your profile.
-    Relative dates compare calendar days in the time zone selected in your profile.
+    For sensors with device class `date`, date entities, and **Date and/or time** helpers that only have a date, valid values are `relative` and `date`. Other values show the date.
+    If not set, these entities show the date in the date format from your profile.
+    A relative date, such as "tomorrow", counts calendar days in the time zone from your profile.
     Can also be defined as a map with a `type` key and an optional `style` key (`long` or `short`).
   type: [string, map]  
 show_state:
