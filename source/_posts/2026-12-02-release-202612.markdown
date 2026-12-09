@@ -61,6 +61,8 @@ Enjoy the release!
   - [Find what you have, then add it](#find-what-you-have-then-add-it)
   - [What is Home Assistant doing?](#what-is-home-assistant-doing)
   - [Your AI assistant can do more](#your-ai-assistant-can-do-more)
+- [Patch releases](#patch-releases)
+  - [2026.12.1 - December 7](#2026121---december-7)
 - [Need help? Join the community](#need-help-join-the-community)
 - [Backward-incompatible changes](#backward-incompatible-changes)
 - [All changes](#all-changes)
@@ -77,7 +79,7 @@ Why the change? Big Tech has given "the cloud" a bad name. Ever-rising subscript
 
 The new name describes what the service actually does: it links your local Home Assistant to a few optional online extras. Remote access when you are away from home. Alexa and Google Assistant without a weekend of setup. Off-site {% term backups %}, encrypted with a key that only you have. {% term STT "Speech-to-text" %} and {% term TTS "text-to-speech" %} for your voice assistants. And if you ever stop using it, your home keeps working, lights and all.
 
-It is also how Home Assistant stays independent. Home Assistant is owned by the [Open Home Foundation](https://www.openhomefoundation.org/), a nonprofit, not by a company. Nabu Casa is a commercial partner of the foundation: it runs Home Assistant Link and makes the official Home Assistant hardware. Nabu Casa contributes the majority of the profits from subscriptions to the Open Home Foundation, which funds the development of Home Assistant. No investors, no advertising, and no selling your data. If you are curious about the full story, [the announcement by Carl Albertsson](/blog/2026/10/02/big-tech-ruined-the-cloud-so-were-renaming-ours/) is a great read.
+It is also how Home Assistant stays independent. Home Assistant is owned by the [Open Home Foundation](https://www.openhomefoundation.org/), a nonprofit, not by a company. Nabu Casa is a commercial partner of the foundation: it runs Home Assistant Link and makes the official Home Assistant hardware. Nabu Casa contributes the majority of the profits from subscriptions to the Open Home Foundation, which funds the development of Home Assistant. That money comes from the people who use Home Assistant, not from investors, advertisers, or selling your data. If you are curious about the full story, [the announcement by Carl Albertsson](/blog/2026/10/02/big-tech-ruined-the-cloud-so-were-renaming-ours/) is a great read.
 
 In Home Assistant, you see the new name and a new icon in **Settings**, in the voice assistant setup, and everywhere else the service shows up. Some wording changed along with it: cloud backups are now called off-site backups.
 
@@ -793,6 +795,171 @@ Thanks, [@balloob] and [@allenporter]!
 [@Mr-Hell]: https://github.com/Mr-Hell
 [@tr4nt0r]: https://github.com/tr4nt0r
 [@zubir2k]: https://github.com/zubir2k
+
+## Patch releases
+
+We will also release patch releases for Home Assistant 2026.12 in December.
+These patch releases only contain bug fixes. Our goal is to release a patch
+release once a week, aiming for Friday.
+
+### 2026.12.1 - December 7
+
+- Bump bosch-shc-camera-client to 0.8.3 ([@mosandlt] - [#193834])
+- Update ghcr.io/alexxit/go2rtc Docker tag to v1.10.0 (@renovatebot - [#195428])
+- Log the reason when the Bosch Smart Camera list request fails ([@mosandlt] - [#195784])
+- Fix missing SwitchBot Cloud remotes ([@XiaoLing-git] - [#196289])
+- Show the Shelly logo on media browser folders ([@balloob] - [#196251])
+- Remove empty street names from Waze Travel Time filters ([@cpruijsen] - [#196334])
+- Recover iCloud sessions rejected during setup ([@timlaing] - [#194535])
+- Restore template cover tilt options ([@Petro31] - [#196133])
+- Bump aioproxmox for ProxmoxVE to 0.2.0 ([@CoMPaTech] - [#195276])
+- Bump aioproxmox to 0.2.1 ([@CoMPaTech] - [#196350])
+- Handle every tool call delta in a llama.cpp stream chunk ([@cpruijsen] - [#195880])
+- Create Teslemetry grid services power sensor from site info ([@Bre77] - [#195950])
+- Only prefix KNX suggestion names shared between devices ([@farmio] - [#196301])
+- Fix eufy light and switch power state type for protobuf v7 ([@jlclarkrx] - [#196231])
+- Bump aiohue to 4.9.3 ([@marcelveldt] - [#196233])
+- Fix RuntimeError on Motionblinds close ([@starkillerOG] - [#196364])
+- Fix minimum brightness step value in light action selector ([@chvogel] - [#196227])
+- Fetch older Withings readings for sensors without a value ([@somansch] - [#196207])
+- Add invalid_auth exception translation to Nintendo Parental Controls ([@joostlek] - [#196375])
+- Allow setting up the Telldus Live local API again ([@gjohansson-ST] - [#196491])
+- Play media on the selected Music Assistant player when it is in a group ([@marcelveldt] - [#192013])
+- Bump python-hotspring to 5.0.2 ([@Moustachauve] - [#196529])
+- Report MIME types when browsing iCloud media ([@balloobbot] - [#196495])
+- Accept apps_local archive name for the local add-ons folder in backups ([@DigoArj] - [#196511])
+- Fix stale Ambient Weather Station values when a sensor key is missing ([@gmann14] - [#196378])
+- Don't let numeric state trigger overwrite the trace of other runs ([@Mieoin] - [#195948])
+- Mark Freebox entities unavailable while the router cannot be updated ([@ghidosoft] - [#196603])
+- Make find_paths_unserializable_data terminate on circular data ([@emontnemery] - [#196432])
+- Make Matter contact sensor the device's primary entity ([@lboue] - [#196268])
+- Bump knx-frontend to 2026.12.3.95500 ([@farmio] - [#196345])
+- Bump frontend to 20261125.5 ([@bramkragten] - [#196663])
+- Suggest a KNX channel once for multiple platforms ([@farmio] - [#196317])
+- Use display_name for Roborock water_box_mode select options ([@allenporter] - [#191300])
+- Bump python-homewizard-energy to 10.4.1 ([@lexpostma] - [#195759])
+- Bump aioipp to 0.22.0 ([@brianegge] - [#195833])
+- Explain TLS failures in the IPP config flow ([@brianegge] - [#195834])
+- Fix UniFi device temperature scaling ([@Kane610] - [#196762])
+- Fix Alexa Devices to-do items added by voice showing last ([@ApocalypseMike] - [#196769])
+- Bump DoorBirdPy to 3.0.14 ([@pierrenicolasr] - [#196805])
+- Bump python-duco-connectivity to 0.19.0 ([@ronaldvdmeer] - [#196803])
+- Fix Xbox storage sensors when a console is removed ([@scardus] - [#196870])
+- Bump pyEmby to 1.11 ([@mezz64] - [#196861])
+- Bump python-picnic-api2 to 2.0.4 and store a device ID per config entry ([@codesalatdev] - [#196856])
+- Bump solarlog_cli to 0.7.4 ([@dontinelli] - [#196834])
+- Add new LG TV codes to LG Infrared ([@abmantis] - [#195536])
+- Fall back to older TLS cipher suites for IPPS printers that need them ([@brianegge] - [#195628])
+- Fix MQTT losing all subscriptions after a wildcard unsubscribe race ([@pcc0x] - [#196903])
+- Bump aioswitcher to 6.8.0 ([@thecode] - [#197015])
+- Bump aioshelly to 14.8.0 ([@thecode] - [#197013])
+- Update Shelly RPC cover position support when calibration changes ([@thecode] - [#196788])
+- Avoid Telldus per-device info requests during discovery ([@ToBPower] - [#190901])
+- Fix IoTaWatt power factor sensor crashing without a value ([@jyavenard] - [#197010])
+- Bump aioimmich to 0.19.0 ([@mib1185] - [#196940])
+- Bump reolink_aio to 0.23.3 ([@starkillerOG] - [#197086])
+- Update infrared-protocols to 10.9.0 (@renovatebot - [#196621])
+- Fix CI failure caused by obsolete Kodi dependency exception ([@BookCatKid] - [#196775])
+
+[#190901]: https://github.com/home-assistant/core/pull/190901
+[#191300]: https://github.com/home-assistant/core/pull/191300
+[#192013]: https://github.com/home-assistant/core/pull/192013
+[#193834]: https://github.com/home-assistant/core/pull/193834
+[#194535]: https://github.com/home-assistant/core/pull/194535
+[#195276]: https://github.com/home-assistant/core/pull/195276
+[#195428]: https://github.com/home-assistant/core/pull/195428
+[#195536]: https://github.com/home-assistant/core/pull/195536
+[#195628]: https://github.com/home-assistant/core/pull/195628
+[#195759]: https://github.com/home-assistant/core/pull/195759
+[#195784]: https://github.com/home-assistant/core/pull/195784
+[#195833]: https://github.com/home-assistant/core/pull/195833
+[#195834]: https://github.com/home-assistant/core/pull/195834
+[#195880]: https://github.com/home-assistant/core/pull/195880
+[#195948]: https://github.com/home-assistant/core/pull/195948
+[#195950]: https://github.com/home-assistant/core/pull/195950
+[#196133]: https://github.com/home-assistant/core/pull/196133
+[#196207]: https://github.com/home-assistant/core/pull/196207
+[#196227]: https://github.com/home-assistant/core/pull/196227
+[#196231]: https://github.com/home-assistant/core/pull/196231
+[#196233]: https://github.com/home-assistant/core/pull/196233
+[#196251]: https://github.com/home-assistant/core/pull/196251
+[#196268]: https://github.com/home-assistant/core/pull/196268
+[#196289]: https://github.com/home-assistant/core/pull/196289
+[#196301]: https://github.com/home-assistant/core/pull/196301
+[#196317]: https://github.com/home-assistant/core/pull/196317
+[#196334]: https://github.com/home-assistant/core/pull/196334
+[#196345]: https://github.com/home-assistant/core/pull/196345
+[#196350]: https://github.com/home-assistant/core/pull/196350
+[#196364]: https://github.com/home-assistant/core/pull/196364
+[#196375]: https://github.com/home-assistant/core/pull/196375
+[#196378]: https://github.com/home-assistant/core/pull/196378
+[#196432]: https://github.com/home-assistant/core/pull/196432
+[#196491]: https://github.com/home-assistant/core/pull/196491
+[#196495]: https://github.com/home-assistant/core/pull/196495
+[#196511]: https://github.com/home-assistant/core/pull/196511
+[#196529]: https://github.com/home-assistant/core/pull/196529
+[#196603]: https://github.com/home-assistant/core/pull/196603
+[#196621]: https://github.com/home-assistant/core/pull/196621
+[#196663]: https://github.com/home-assistant/core/pull/196663
+[#196762]: https://github.com/home-assistant/core/pull/196762
+[#196769]: https://github.com/home-assistant/core/pull/196769
+[#196775]: https://github.com/home-assistant/core/pull/196775
+[#196788]: https://github.com/home-assistant/core/pull/196788
+[#196803]: https://github.com/home-assistant/core/pull/196803
+[#196805]: https://github.com/home-assistant/core/pull/196805
+[#196834]: https://github.com/home-assistant/core/pull/196834
+[#196856]: https://github.com/home-assistant/core/pull/196856
+[#196861]: https://github.com/home-assistant/core/pull/196861
+[#196870]: https://github.com/home-assistant/core/pull/196870
+[#196903]: https://github.com/home-assistant/core/pull/196903
+[#196940]: https://github.com/home-assistant/core/pull/196940
+[#197010]: https://github.com/home-assistant/core/pull/197010
+[#197013]: https://github.com/home-assistant/core/pull/197013
+[#197015]: https://github.com/home-assistant/core/pull/197015
+[#197086]: https://github.com/home-assistant/core/pull/197086
+[@ApocalypseMike]: https://github.com/ApocalypseMike
+[@BookCatKid]: https://github.com/BookCatKid
+[@Bre77]: https://github.com/Bre77
+[@CoMPaTech]: https://github.com/CoMPaTech
+[@DigoArj]: https://github.com/DigoArj
+[@Kane610]: https://github.com/Kane610
+[@Mieoin]: https://github.com/Mieoin
+[@Moustachauve]: https://github.com/Moustachauve
+[@Petro31]: https://github.com/Petro31
+[@ToBPower]: https://github.com/ToBPower
+[@XiaoLing-git]: https://github.com/XiaoLing-git
+[@abmantis]: https://github.com/abmantis
+[@allenporter]: https://github.com/allenporter
+[@balloob]: https://github.com/balloob
+[@balloobbot]: https://github.com/balloobbot
+[@bramkragten]: https://github.com/bramkragten
+[@brianegge]: https://github.com/brianegge
+[@chvogel]: https://github.com/chvogel
+[@codesalatdev]: https://github.com/codesalatdev
+[@cpruijsen]: https://github.com/cpruijsen
+[@dontinelli]: https://github.com/dontinelli
+[@emontnemery]: https://github.com/emontnemery
+[@farmio]: https://github.com/farmio
+[@ghidosoft]: https://github.com/ghidosoft
+[@gjohansson-ST]: https://github.com/gjohansson-ST
+[@gmann14]: https://github.com/gmann14
+[@jlclarkrx]: https://github.com/jlclarkrx
+[@joostlek]: https://github.com/joostlek
+[@jyavenard]: https://github.com/jyavenard
+[@lboue]: https://github.com/lboue
+[@lexpostma]: https://github.com/lexpostma
+[@marcelveldt]: https://github.com/marcelveldt
+[@mezz64]: https://github.com/mezz64
+[@mib1185]: https://github.com/mib1185
+[@mosandlt]: https://github.com/mosandlt
+[@pcc0x]: https://github.com/pcc0x
+[@pierrenicolasr]: https://github.com/pierrenicolasr
+[@ronaldvdmeer]: https://github.com/ronaldvdmeer
+[@scardus]: https://github.com/scardus
+[@somansch]: https://github.com/somansch
+[@starkillerOG]: https://github.com/starkillerOG
+[@thecode]: https://github.com/thecode
+[@timlaing]: https://github.com/timlaing
 
 ## Need help? Join the community
 

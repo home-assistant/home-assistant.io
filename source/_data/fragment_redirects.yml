@@ -339,11 +339,23 @@
   streaming-text-to-speech-for-home-assistant-cloud: /blog/2025/08/06/release-20258/#streaming-text-to-speech-for-home-assistant-link
 "/blog/2026/08/05/release-20268/":
   home-assistant-cloud-now-easier-to-explore: /blog/2026/08/05/release-20268/#home-assistant-link-now-easier-to-explore
+"/getting-started/onboarding_dashboard/":
+  types-of-dashboards: /getting-started/onboarding_dashboard/#dashboards-views-and-cards
+  elements-of-a-dashboard: /getting-started/onboarding_dashboard/#dashboards-views-and-cards
+  first-contact-with-the-overview-dashboard: /getting-started/onboarding_dashboard/#the-overview-dashboard
+  creating-a-new-dashboard: /getting-started/onboarding_dashboard/#tutorial-create-a-kitchen-dashboard
+  editing-cards-in-a-new-dashboard: /getting-started/onboarding_dashboard/#tutorial-create-a-kitchen-dashboard
+  learning-more-about-dashboards: /getting-started/onboarding_dashboard/#related-topics
 "/blog/2026/09/02/release-20269/":
   home-assistant-cloud: /blog/2026/09/02/release-20269/#home-assistant-link
 "/dashboards/dashboards/":
   home-dashboard: /dashboards/dashboards/#overview-dashboard
   editing-the-home-dashboard: /dashboards/dashboards/#personalizing-the-overview-dashboard
+  reorganizing-items-in-the-sidebar: /dashboards/customizing-the-sidebar/#reordering-and-hiding-sidebar-items
+  restoring-the-sidebar-to-its-defaults: /dashboards/customizing-the-sidebar/#resetting-the-sidebar-to-its-defaults
+"/dashboards/customizing-the-sidebar/":
+  reorganizing-items-in-the-sidebar: /dashboards/customizing-the-sidebar/#reordering-and-hiding-sidebar-items
+  restoring-the-sidebar-to-its-defaults: /dashboards/customizing-the-sidebar/#resetting-the-sidebar-to-its-defaults
 "/integrations/llm/":
   what-the-home-assistant-ai-tools-can-reach: /integrations/llm/#what-the-home-assistant-ai-tools-can-do
 "/getting-started/concepts-terminology/":
