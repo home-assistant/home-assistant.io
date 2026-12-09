@@ -13,7 +13,7 @@ On an x86-64 computer, the {% term "Home Assistant Operating System" %} runs dir
 For example, an Intel NUC, a Beelink or Minisforum mini PC, or a desktop PC that you no longer use.
 The Home Assistant Operating System replaces everything on the drive of that computer.
 
-The [Home Assistant Installer](/installation/installer/) installs Home Assistant Operating System for you. For the steps, refer to [Installing the Home Assistant Operating System with the Home Assistant Installer](#installing-the-home-assistant-operating-system-with-the-home-assistant-installer).
+The [Home Assistant Installer](/installation/installer/) installs the Home Assistant Operating System for you. For the steps, refer to [Installing the Home Assistant Operating System with the Home Assistant Installer](#installing-the-home-assistant-operating-system-with-the-home-assistant-installer).
 This is the recommended way to install the Home Assistant Operating System.
 
 If the installer doesn't work for you, refer to [Other ways to install the Home Assistant Operating System](#other-ways-to-install-the-home-assistant-operating-system).
