@@ -5,7 +5,7 @@ related:
   - docs: /dashboards/
     title: Dashboards
   - docs: /dashboards/dashboards/
-    title: Multiple dashboards
+    title: Managing dashboards
   - docs: /docs/configuration/user-configuration/
     title: People and user configuration
   - docs: /docs/tools/quick-search/

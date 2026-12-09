@@ -1,6 +1,6 @@
 ---
-title: "Multiple dashboards"
-description: "Create more than one dashboard in Home Assistant: a private overview for yourself, a simpler one for the rest of the household, and a tablet view in the kitchen."
+title: "Managing dashboards"
+description: "Manage dashboards in Home Assistant, including built-in dashboards, creating and editing dashboards, and adding them to the sidebar."
 related:
   - docs: /integrations/logbook/
     title: Activity integration
