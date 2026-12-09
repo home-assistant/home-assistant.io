@@ -1,11 +1,13 @@
 {
   "domain": "zoneminder",
   "name": "ZoneMinder",
+  "integration_type": "hub",
   "codeowners": [
     "@SteveGilvarry",
     "@nabbi",
     "@rohankapoorcom"
   ],
+  "config_flow": true,
   "iot_class": "local_polling",
   "quality_scale": "legacy",
   "categories": [
