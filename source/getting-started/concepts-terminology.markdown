@@ -1,8 +1,8 @@
 ---
 title: "Concepts and terminology"
-description: "The core concepts behind Home Assistant: integrations, devices, entities, areas, and automations."
+description: "The core concepts behind Home Assistant: integrations, devices, entities, areas, automations, and people."
 ---
-Home Assistant is built around a small set of building blocks: integrations, devices, entities, areas, automations, scripts, and scenes.
+Home Assistant is built around a small set of building blocks: integrations, devices, entities, areas, automations, scripts, scenes, and people.
 
 ![How the building blocks relate. An integration provides devices or services, and entities. A device or service is placed in an area and contains one or more entities. An entity can override the area of its device or service. Automations, scripts, and scenes use entities, devices, and areas. Dashboards show entities, often grouped by area.](/images/getting-started/concept-map.svg)
 
@@ -86,5 +86,25 @@ To learn how to use {% term scenes %}, refer to the [scene](/integrations/scene/
 Apps are applications that run alongside Home Assistant on the same system, such as a file editor. Apps are only available on {% term "Home Assistant Operating System" %}. For details, refer to [Apps and integrations](/docs/apps-and-integrations/#apps).
 
 Among the most used apps are the ones that provide [file access and edit files](/docs/configuration/#to-set-up-access-to-the-files-and-prepare-an-editor) in Home Assistant.
+
+## People and users
+
+A person and a user are two different things in Home Assistant:
+
+- A person represents someone in your household. Home Assistant can track their presence, usually through the {% term "Companion app" %} on their phone. The {% term state %} of a person is the {% term zone %} they are in, for example **Home**, or **Away** when they're in no zone. People can be shown on the map and used in {% term automations %}.
+- A user is a login account. It is what someone uses to sign in to Home Assistant.
+
+Someone in your household can have both, or only one.
+For example, a child can be a person without a user. Home Assistant then tracks the child's phone, but the child can't sign in.
+A wall-mounted tablet can have a user without a person.
+
+Each user has one of the following levels of access:
+
+- The owner is the account created during onboarding. It has full access, can't be deleted, and is always an administrator.
+- Administrators can change settings, add {% term integrations %}, and manage other users.
+- Other users can use dashboards, but can't open **Settings**.
+
+You manage people and users under {% my people title="**Settings** > **People**" %}.
+To learn how to add and manage them, refer to [People and user configuration](/docs/configuration/user-configuration/).
 
 {% include getting-started/next_step.html step="Edit the dashboard" link="/getting-started/onboarding_dashboard/" %}
