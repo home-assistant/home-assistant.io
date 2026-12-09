@@ -31,7 +31,7 @@ A service holds the entities of something that is not a piece of hardware, such 
 For example, the Met.no weather service provides entities with the weather forecast for your home.
 Under {% my integrations title="**Settings** > **Devices & services**" %}, each integration shows how many devices and services it has.
 
-![Home Assistant device](/images/getting-started/home-assistant-device_01.png)
+![Device page of a Zigbee motion sensor in the bathroom. It shows the device info, sensor entities for motion, illuminance, and occupancy, a configuration entity, diagnostic entities like the battery level, and the recent activity.](/images/getting-started/home-assistant-device_01.png)
 
 Devices and entities are used throughout Home Assistant. To name a few examples:
 
@@ -39,7 +39,7 @@ Devices and entities are used throughout Home Assistant. To name a few examples:
 - An [automation](#automations) can be triggered from a state change on an {% term entity %}. For example, a motion sensor entity detects motion and triggers a light to turn on.
 - A predefined color and brightness setting for a light can be saved as a [scene](#scenes).
 
-![Home Assistant device](/images/getting-started/home-assistant-device_02.png)
+<p class='img' style='padding: 16px'><img src='/images/getting-started/home-assistant-device_02.png' alt="Outdoor area on a dashboard with tiles for a door light, a flood light, a motion sensor, an illuminance sensor, and a temperature graph."></p>
 
 ## Entities
 
