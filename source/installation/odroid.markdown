@@ -52,7 +52,7 @@ Connect it to your computer first, both for the Home Assistant Installer and for
 How you connect it depends on your board.
 Follow only the section for your board:
 
-- ODROID-N2+, ODROID-C2, or ODROID-C4, or an ODROID-M1 with an SD card: [use a USB adapter or a card reader](#connect-an-emmc-module-or-sd-card-with-an-adapter-or-card-reader).
+- ODROID-N2+, ODROID-C2, or ODROID-C4, or an ODROID-M1 with an SD card: [use a USB adapter or a card reader](#connecting-an-emmc-module-or-sd-card-with-an-adapter-or-card-reader).
 - ODROID-N2+ without a USB eMMC adapter: [connect the board itself](#connecting-an-odroid-n2-without-an-adapter).
 - ODROID-M1S: its eMMC is built into the board. [Boot it into mass-storage mode](#booting-an-odroid-m1s-into-mass-storage-mode).
 - ODROID-M1 with an eMMC module: [update Petitboot first](#updating-petitboot-on-an-odroid-m1), then use a USB adapter.
