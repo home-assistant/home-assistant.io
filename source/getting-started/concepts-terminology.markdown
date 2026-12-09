@@ -22,6 +22,14 @@ For a full list of compatible {% term integrations %}, refer to the [integration
 
 Once an {% term integration %} has been added, the hardware and/or data are represented in Home Assistant as [devices and entities](#devices-and-services).
 
+## Discovery
+
+Discovery is how Home Assistant finds compatible devices and services by itself.
+It looks for them on your network, on USB adapters plugged into your system, and over Bluetooth.
+You see the results under {% my integrations title="**Settings** > **Devices & services**" %}, in the **Discovered** section.
+Items shown in the **Discovered** section aren't added until you select **Add** and follow the steps on screen.
+To learn how to add an integration, refer to [Adding an integration](/common-tasks/general/integrations/#adding-an-integration).
+
 ## Devices and services
 
 Devices are a logical grouping for one or more {% term entities %}. A {% term device %} may represent a physical {% term device %}, which can have one or more sensors. The sensors appear as entities associated with the {% term device %}. For example, a motion sensor is represented as a {% term device %}. It may provide motion detection, temperature, and light levels as {% term entities %}. Entities have states such as *detected* when motion is detected and *clear* when there is no motion.
