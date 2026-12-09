@@ -61,7 +61,7 @@ Two binary sensors are added for each area to indicate whether it can be armed a
 
 ### Button
 
-A **Panic alarm** button is added to the panel device. Pressing it raises a user-initiated panic alarm on the panel, recorded against the user the integration is logged in as.
+A **Panic alarm** button is added to the panel device. Pressing it raises a panic alarm on the panel, recorded against the integration's configured user.
 
 The button is only available on panels that support raising a panic alarm remotely, and only when the integration is configured with a _User_ code (Solution) or an _Installer_ code (AMAX), as the panel needs a logged-in user to raise the alarm.
 
