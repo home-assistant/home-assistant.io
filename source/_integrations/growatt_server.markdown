@@ -85,7 +85,7 @@ When using username and password authentication the Growatt integration uses the
 
 #### API token
 
-Authentication using API token is currently supported for MIN, SPH, and MAX inverters, including MOD inverters that the Growatt V1 API reports as MAX (type 4) devices. Supported models include the following inverters. For the integration to support additional models, they must first be supported by the [Growatt Python library](https://github.com/indykoning/PyPi_GrowattServer).
+Authentication using API token is currently supported for the following inverters, including MOD inverters that the Growatt V1 API reports as MAX (type 4) devices. For the integration to support additional models, they must first be supported by the [Growatt Python library](https://github.com/indykoning/PyPi_GrowattServer).
 
 **MIC 600-3300TL-X Series**: 600TL-X, 750TL-X, 800TL-X, 1000TL-X, 1500TL-X, 2000TL-X, 3000TL-X, 3300TL-X
 
