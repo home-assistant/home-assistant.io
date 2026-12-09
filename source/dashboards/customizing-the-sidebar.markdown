@@ -108,16 +108,16 @@ Each user can still hide it in their own sidebar.
 ## Opening a sidebar item from the keyboard
 
 There is no keyboard shortcut that opens, collapses, or edits the sidebar.
-To open one of its items without a mouse, use the command palette of the [Quick search](/docs/tools/quick-search/).
+To open one of its items without a mouse, use the [Quick search](/docs/tools/quick-search/).
 
 Prerequisites:
 
-- You are signed in as an administrator.
 - **Keyboard shortcuts** is turned on under {% my profile_browser title="**User profile** > **This browser**" %}.
 
 To open a sidebar item from the keyboard:
 
-1. Press `c`.
-   - Result: The Quick search opens with the command palette.
+1. Press `Ctrl`+`K`, or `Cmd`+`K` on a Mac.
+   - Result: The Quick search opens. It lists the sidebar items under **Navigate**.
+   - If you are an administrator, you can also press `c` to open the command palette directly.
 2. Type the name of the item. For example, type `Energy`.
 3. When the item is at the top of the list, press `Enter`.
