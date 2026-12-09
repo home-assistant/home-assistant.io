@@ -345,7 +345,7 @@ Back up your data before you continue.
 To write the image to the drive with balenaEtcher, follow these steps:
 
 1. Attach the Home Assistant boot medium (storage device) to your computer.
-2. Download and start <a href="https://www.balena.io/etcher" target="_blank">balenaEtcher</a>. You may need to run it with administrator privileges on Windows.
+2. Download and start <a href="https://www.balena.io/etcher" target="_blank">balenaEtcher</a>. You might need to run it with administrator privileges on Windows.
 3. Download the image to your computer.
    - Copy the URL for the image.
 
