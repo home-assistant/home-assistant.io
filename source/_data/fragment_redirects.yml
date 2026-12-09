@@ -360,3 +360,10 @@
   what-the-home-assistant-ai-tools-can-reach: /integrations/llm/#what-the-home-assistant-ai-tools-can-do
 "/getting-started/concepts-terminology/":
   devices: /getting-started/concepts-terminology/#devices-and-services
+"/getting-started/automation/":
+  turning-on-the-lights-before-sunset: /getting-started/automation/#adding-milk-to-the-shopping-list-on-tuesdays
+  to-automatically-turn-on-the-lights-before-sunset: /getting-started/automation/#adding-milk-to-the-shopping-list-on-tuesdays
+  dimming-the-lights-the-night-before-a-workday: /getting-started/automation/#getting-a-frost-warning-the-evening-before-a-workday
+  to-dim-the-light-the-night-before-a-workday: /getting-started/automation/#getting-a-frost-warning-the-evening-before-a-workday
+"/getting-started/integration/":
+  step-3-rename-the-workday-entry: /getting-started/integration/#step-3-rename-the-workday-service
