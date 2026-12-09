@@ -348,12 +348,14 @@ To start a new dashboard from one that you already have, duplicate it. The copy 
 
 ## Deleting dashboards
 
-If you do not use one of the predefined dashboards, or created a dashboard you no longer need, you can delete that dashboard. It will then no longer show in the sidebar.
+If you created a dashboard that you no longer need, you can delete the dashboard.
+You can also delete the [Map dashboard](#map-dashboard).
+After you delete a dashboard, the dashboard is no longer shown in the sidebar.
 
 1. Go to {% my lovelace_dashboards title="**Settings** > **Dashboards**" %}.
-2. From the list of dashboards, select the dashboard you want to delete.
-3. In the dialog, select **Delete**.
-   ![Deleting a dashboard](/images/dashboards/delete_dashboard.png)
+2. On the right of the dashboard you want to delete, select the **Overflow menu** {% icon "mdi:dots-vertical" %} and then **Delete**.
+3. In the confirmation dialog, select **Delete**.
+   - Result: The dashboard is permanently deleted.
 
 To delete several dashboards at once:
 
