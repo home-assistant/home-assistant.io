@@ -29,18 +29,27 @@ Screenshot of the Dashboard list.
 
 ## Home Assistant built-in dashboards
 
-**Built-in** dashboards are available out of the box, cannot be deleted, and there are limited options on how much you can edit them.
+Home Assistant provides built-in dashboards out of the box.
+You can't delete built-in dashboards, and you can edit built-in dashboards only to a limited degree.
+In the dashboard list, the **Type** column shows **Built-in** for these dashboards.
 
 ### Dashboards shown in the sidebar by default
 
-Predefined dashboards that are available in the sidebar by default:
+The following built-in dashboards are shown in the sidebar by default:
 
-- [Overview dashboard](#overview-dashboard). Category: built-in. It is shown in the sidebar only while it is set as your default dashboard. If you set another dashboard as default, that dashboard appears in the sidebar instead.
-- [Activity dashboard](#activity-dashboard). Category: built-in.
-- Energy dashboard. Category: built-in.
-- [History dashboard](#history-dashboard). Category: built-in.
-- [Map dashboard](#map-dashboard). Category: User created. The Map dashboard is an exception: it is available out of the box, but you can rename or delete it like your own dashboards. This is why it is categorized as a **User created** dashboard. To change its cards, [take control](#taking-control-of-a-generated-dashboard) of it.
-- [To-do lists dashboard](#to-do-lists-dashboard). Category: built-in.
+- [Overview dashboard](#overview-dashboard)
+- [Activity dashboard](#activity-dashboard)
+- Energy dashboard
+- [History dashboard](#history-dashboard)
+- [Map dashboard](#map-dashboard)
+- [To-do lists dashboard](#to-do-lists-dashboard)
+
+The **Overview** dashboard is shown in the sidebar only while it is set as your default dashboard.
+If you set another dashboard as default, that dashboard appears in the sidebar instead.
+
+The **Map** dashboard is an exception.
+Home Assistant provides the **Map** dashboard out of the box, but you can rename or delete the dashboard like your own dashboards, so the **Type** column shows **User created**.
+To change the cards, [take control](#taking-control-of-a-generated-dashboard) of the **Map** dashboard.
 
 <p class='img'>
 <img src='/images/dashboards/dashboards-out-of-the-box.png' alt='Screenshot of the dashboard list on a new installation'>
@@ -49,13 +58,14 @@ Screenshot of the Dashboard list on a new installation.
 
 ### Dashboards only shown in the dashboard list by default
 
-Some of the built-in dashboards are not shown in the sidebar by default, but are listed under {% my lovelace_dashboards title="**Settings** > **Dashboards**" %}.
+Some built-in dashboards are not shown in the sidebar by default, but are listed under {% my lovelace_dashboards title="**Settings** > **Dashboards**" %}:
 
-- **Lights** dashboards: Overview of your lights, [grouped](/docs/organizing/) by [floors](/docs/organizing/floors/) and [areas](/docs/organizing/areas/).
-- **Security** dashboards: Overview of your security-related devices, [grouped](/docs/organizing/) by [floors](/docs/organizing/floors/) and [areas](/docs/organizing/areas/). The security-related devices include devices such as alarm, lock, camera, doors/covers, motion sensors, and binary sensor.
-- **Climate** dashboards: Overview of your climate devices, [grouped](/docs/organizing/) by [floors](/docs/organizing/floors/) and [areas](/docs/organizing/areas/). The climate dashboard includes devices such as heating and cooling devices, windows, and fans.
-- **Energy** dashboards: Allows you to visualize your energy consumption and production, if you have such entities available. This includes electricity from grid and from solar panels, gas and water consumption, and the status of your battery storage.
-- **Maintenance** dashboard: Overview of your battery entities, [grouped](/docs/organizing/) by [floors](/docs/organizing/floors/) and [areas](/docs/organizing/areas/). Low batteries are highlighted so you can spot the ones that need attention at a glance.
+- The **Lights** dashboard shows your {% term lights %}, grouped by {% term floors %} and {% term areas %}.
+- The **Security** dashboard shows your security-related {% term devices %}, grouped by floors and areas.
+  For more information, refer to [Security dashboard](#security-dashboard).
+- The **Climate** dashboard shows your climate devices, grouped by floors and areas.
+- The **Maintenance** dashboard shows your battery {% term entities %}, grouped by floors and areas.
+  Low batteries are highlighted, so you can spot the batteries that need attention at a glance.
 
 Not all of the predefined dashboards are listed under {% my lovelace_dashboards title="**Settings** > **Dashboards**" %}. The **Activity** and **History** dashboards for example are powered by their respective integrations.
 
