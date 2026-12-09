@@ -167,7 +167,7 @@ The LLM might then generate a response like this:
 
 {% details "Home Assistant asks you to re-authenticate Fish Audio" %}
 
-#### Symptom
+### Symptom: A notification asks you to re-authenticate Fish Audio
 
 Home Assistant shows a notification asking you to re-authenticate the Fish Audio integration, and speech fails.
 
@@ -186,7 +186,7 @@ Your voices are kept.
 
 {% details "Speech fails with \"Fish Audio account has insufficient credits\"" %}
 
-#### Symptom
+### Symptom: "Fish Audio account has insufficient credits"
 
 Speech fails, and the error says "Fish Audio account has insufficient credits".
 
@@ -202,7 +202,7 @@ Add credit on the [Fish Audio billing page](https://fish.audio/app/billing/), or
 
 {% details "Speech fails with \"Rate limited by Fish Audio\"" %}
 
-#### Symptom
+### Symptom: "Rate limited by Fish Audio"
 
 Speech fails, and the error says "Rate limited by Fish Audio".
 
@@ -219,7 +219,7 @@ Wait a moment and try again.
 
 {% details "No private voices appear" %}
 
-#### Symptom
+### Symptom: "No private voices available"
 
 When trying to add a voice with the **Show only my private voices** option enabled, your cloned voices do not appear in the voice selection list.
 
@@ -241,7 +241,7 @@ You can also add a private voice directly with **Enter a voice ID**.
 
 {% details "TTS entity shows up as double named" %}
 
-#### Symptom
+### Symptom: The entity name is shown twice
 
 If a TTS entity is named "Adam", it might show up as "Adam Adam" in the interface.
 
