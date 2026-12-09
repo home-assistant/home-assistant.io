@@ -85,6 +85,7 @@ The rest of the dashboard follows your devices and areas.
 3. To hide the greeting, turn off **Welcome message**.
 4. To pin an entity to the top of the dashboard, under **Favorite entities**, select **Add favorite** and choose the entity.
    - Repeat this step for each entity you want to pin.
+   - To remove or reorder favorites, refer to [Adding, removing, and reordering favorites on the **Overview** dashboard](#adding-removing-and-reordering-favorites-on-the-overview-dashboard).
 5. To show only the entities you picked yourself, turn off **Suggested entities**.
    - Suggestions only use the space that your favorites leave free. If your favorites fill the section, no suggestions are shown, and you can't change this setting.
 6. Under **Summaries**, turn off the summaries you don't need.
@@ -104,7 +105,7 @@ To get the most out of it, [create your areas](/docs/organizing/areas/#creating-
 Home Assistant arranges the cards on the **Overview** dashboard for you, so you can't move the cards one by one.
 You can change the order of the cards in the following ways:
 
-- To show an entity at the top of the dashboard, [add it to your favorites](#personalizing-the-overview-dashboard).
+- To show an entity at the top of the dashboard, [add it to your favorites](#adding-removing-and-reordering-favorites-on-the-overview-dashboard).
 - To change the order of your floors and areas, follow the steps in [Reordering areas on built-in dashboards](/docs/organizing/areas/#reordering-areas-on-built-in-dashboards).
 
 To arrange every card yourself, use a dashboard that you created yourself.
@@ -125,6 +126,19 @@ A hidden entity keeps working, but dashboards that Home Assistant creates for yo
    - Result: The card is no longer shown on the **Overview** dashboard.
 
 To show the card again, follow the steps in [Hiding an entity](/docs/configuration/customizing-entities/#hiding-an-entity), and turn on **Visible**.
+
+#### Adding, removing, and reordering favorites on the Overview dashboard
+
+Favorites are shown at the top of the **Overview** dashboard, so you can reach them quickly.
+
+1. On the **Overview** dashboard, select **Edit overview** {% icon "mdi:pencil" %}.
+   - On a phone or in a narrow window, select the menu {% icon "mdi:dots-vertical" %} first.
+2. To add a favorite, under **Favorite entities**, select **Add favorite**, and then select the entity.
+   - To add more favorites, repeat this step.
+3. To remove a favorite, select **Delete** {% icon "mdi:delete" %} next to it.
+4. To change the order of your favorites, drag a favorite by its handle {% icon "mdi:drag-horizontal-variant" %}.
+5. Select **Save**.
+   - Result: The **Favorites** section shows your favorites in the new order.
 
 #### Troubleshooting: entity is not showing
 
