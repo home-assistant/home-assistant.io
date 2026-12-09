@@ -84,7 +84,7 @@ secondary_info_attribute:
   required: false
   description: Which attribute to display under the temperature.
   type: string
-  default: Defaults to `extrema` if available, if not available then `precipitation` and if precipitation isn't available then `humidity`. When the card shows a daily forecast that starts with today, nothing is shown by default, because the first day already shows today's high and low.
+  default: Defaults to `extrema` if available, if not available then `precipitation` and if precipitation isn't available then `humidity`. If the card shows a daily forecast that starts with today, this line stays empty by default, because the first forecast day already shows today's high and low.
 round_temperature:
   required: false
   description: Round temperature values to the closest integer.
