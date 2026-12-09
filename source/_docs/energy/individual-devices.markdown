@@ -60,9 +60,9 @@ To set up a hierarchy, you must first add all related entities as individual dev
 ## Names of individual devices
 
 On the Energy dashboard, an individual device is shown with the name of the device its sensor belongs to.
-For a [child device](/docs/configuration/customizing-entities/#parent-and-child-devices), such as an outlet of a power strip, the name of the parent device comes first.
+For a [child device](/docs/configuration/customizing-entities/#parent-and-child-devices), such as an outlet on a power strip, the name of the parent device comes first, unless the child device has its own area.
 If two individual devices would get the same name, for example, because you added two sensors of the same device, the entity name is added to tell them apart.
-A sensor that doesn't belong to a device is shown with its entity name.
+A sensor that doesn't belong to a device is shown with its entity name. A statistic provided directly by an integration is shown with the statistic's name.
 
 To show a different name on the Energy dashboard, set a display name:
 
