@@ -223,13 +223,23 @@ If the installer doesn't run on your computer, or it can't write to your drive, 
 If the Home Assistant Installer doesn't work for you, you can write Home Assistant OS to your boot medium with balenaEtcher instead.
 On an ODROID-N2+ or ODROID-M1S, you can also use balenaEtcher after you connected the board itself. Use **Flash from file**. **Flash from URL** does not work on all systems.
 
-1. **Notice**: This procedure writes the {% term "Home Assistant Operating System" %} onto your device.
-   - This means you lose all the data as well as the previously installed operating system.
-   - Back up your data before continuing with the next step.
-2. Attach the Home Assistant boot medium (eMMC module or SD card) to your computer.
+Prerequisites:
+
+- You backed up the data on your boot medium.
+  If Home Assistant is already installed on it, [create a backup](/common-tasks/general/backups/#creating-a-manual-backup) and [download it](/common-tasks/general/backups/#downloading-your-local-backups) to another device.
+
+{% caution %}
+**Risk of data loss**
+
+This procedure writes the {% term "Home Assistant Operating System" %} onto your boot medium.
+It erases all data on it, including any operating system that is installed.
+Back up your data before you continue.
+{% endcaution %}
+
+1. Attach the Home Assistant boot medium (eMMC module or SD card) to your computer.
    - For your board, refer to [Connecting the boot medium to your computer](#connecting-the-boot-medium-to-your-computer).
-3. Download and start <a href="https://www.balena.io/etcher" target="_blank">balenaEtcher</a>. You may need to run it with administrator privileges on Windows.
-4. Download the image to your computer.
+2. Download and start <a href="https://www.balena.io/etcher" target="_blank">balenaEtcher</a>. You may need to run it with administrator privileges on Windows.
+3. Download the image to your computer.
    - Copy the URL for the image. Make sure to select the correct link for your version of ODROID.
     {% tabbed_block %}
     {% for variant in site.installation.types[page.installation_type].variants %}
@@ -252,15 +262,15 @@ On an ODROID-N2+ or ODROID-M1S, you can also use balenaEtcher after you connecte
 
     *Select and copy the URL or use the "copy" button that appears when you hover it.*
    - Paste the URL into your browser to start the download.
-5. Extract the file you just downloaded.
-6. Select **Flash from file** and select the image you just extracted.
+4. Extract the file you just downloaded.
+5. Select **Flash from file** and select the image you just extracted.
    - Do not use **Flash from URL**. It does not work on some systems.
     ![balenaEtcher showing Flash from file selected.](/images/installation/etcher1_file.png)
-7. **Select target**.
+6. **Select target**.
     ![balenaEtcher showing the select target button highlighted.](/images/installation/etcher3.png)
-8. Select the boot medium (eMMC module or SD card) you want to use for your installation.
+7. Select the boot medium (eMMC module or SD card) you want to use for your installation.
     ![balenaEtcher showing the targets available.](/images/installation/etcher4.png)
-9. Select **Flash!** to start writing the image.
+8. Select **Flash!** to start writing the image.
     - If the operation fails, decompress the .xz file and try again.
     ![balenaEtcher showing the Flash button highlighted.](/images/installation/etcher5.png)
     - When balenaEtcher has finished writing the image, you see a confirmation.

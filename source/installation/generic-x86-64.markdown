@@ -277,24 +277,31 @@ Prerequisites:
 - You prepared your mini PC. For the steps, refer to [Preparing your mini PC](#preparing-your-mini-pc).
 - A USB flash drive with at least 8&nbsp;GB.
 - An internet connection.
+- You backed up the data on the internal drive of your mini PC.
+  If Home Assistant is already installed on it, [create a backup](/common-tasks/general/backups/#creating-a-manual-backup) and [download it](/common-tasks/general/backups/#downloading-your-local-backups) to another device.
+
+{% caution %}
+**Risk of data loss**
+
+This procedure writes the {% term "Home Assistant Operating System" %} onto the internal drive of your mini PC.
+It erases all data on it, including any operating system that is installed.
+Back up your data before you continue.
+{% endcaution %}
 
 To install Home Assistant OS from Ubuntu on a USB flash drive, follow these steps:
 
-1. **Notice**: This procedure will write the {% term "Home Assistant Operating System" %} onto your device.
-   - This means you will lose all the data as well as the previously installed operating system.
-   - Back up your data before carrying out this procedure.
-2. Create a *live operating system* on a USB flash drive:
+1. Create a *live operating system* on a USB flash drive:
    - Follow the [Ubuntu Desktop instructions](https://documentation.ubuntu.com/desktop/en/latest/tutorial/try-ubuntu-desktop/) on writing an Ubuntu Desktop iso file onto a USB device.
-3. Insert the USB flash drive into the system on which you want to run Home Assistant.
+2. Insert the USB flash drive into the system on which you want to run Home Assistant.
    - Boot the live operating system.
    - You might need to adjust boot order or use F10 (might be a different F-key depending on the BIOS) to select the USB flash drive as boot device. For the steps to change the boot order, refer to [Changing the boot order of your mini PC](#changing-the-boot-order-of-your-mini-pc).
-4. When prompted, make sure to select **Try Ubuntu**. This runs Ubuntu on the USB flash device.
+3. When prompted, make sure to select **Try Ubuntu**. This runs Ubuntu on the USB flash device.
    - The system then starts Ubuntu.
    - Connect your system to your network and make sure it has internet access.
-5. In Ubuntu, open a browser and open the current documentation page, so you can follow the steps.
+4. In Ubuntu, open a browser and open the current documentation page, so you can follow the steps.
    - From there, [download the image][generic-x86-64].
-6. In Ubuntu, in the bottom left corner, select **Show Applications**.
-7. In the applications, search and open **Disks** and start restoring the Home Assistant OS image:
+5. In Ubuntu, in the bottom left corner, select **Show Applications**.
+6. In the applications, search and open **Disks** and start restoring the Home Assistant OS image:
    1. In **Disks**, on the left side, select the internal disk device you want to install Home Assistant OS onto.
    2. On top of the screen, select the three dots {% icon "mdi:dots-vertical" %} menu and select **Restore Disk Image...**.
       ![Restore disk image: select three dots menu](/images/installation/ubuntu_restore_disk_image.png)
@@ -310,11 +317,11 @@ To install Home Assistant OS from Ubuntu on a USB flash drive, follow these step
    6. In the partitions overview, you should now see the restore operation in progress.
       - The Home Assistant Operating System is now being installed on your system.
         ![Restore disk image: Restoring...](/images/installation/haos_restoring.png)
-8. Once the Home Assistant Operating System is installed, shut down the system.
+7. Once the Home Assistant Operating System is installed, shut down the system.
    - Once Ubuntu has been shut down, remove the USB flash drive (Ubuntu will inform you when this is the case).
-9. Power on the mini PC.
+8. Power on the mini PC.
    - If the mini PC starts another operating system instead of Home Assistant, move the drive with Home Assistant to the top of the boot order. For the steps, refer to [Changing the boot order of your mini PC](#changing-the-boot-order-of-your-mini-pc).
-10. In the browser of your computer, go to <a href="http://homeassistant.local" target="_blank">homeassistant.local</a>.
+9. In the browser of your computer, go to <a href="http://homeassistant.local" target="_blank">homeassistant.local</a>.
     - If Home Assistant doesn't open, try the other addresses in [Accessing Home Assistant](#accessing-home-assistant).
 
 ### Method 2: Writing Home Assistant OS with balenaEtcher
@@ -324,15 +331,22 @@ Prerequisites:
 - You prepared your mini PC. For the steps, refer to [Preparing your mini PC](#preparing-your-mini-pc).
 - A USB adapter for the drive of the mini PC.
 - An internet connection.
+- You backed up the data on the drive of your mini PC.
+  If Home Assistant is already installed on it, [create a backup](/common-tasks/general/backups/#creating-a-manual-backup) and [download it](/common-tasks/general/backups/#downloading-your-local-backups) to another device.
+
+{% caution %}
+**Risk of data loss**
+
+This procedure writes the {% term "Home Assistant Operating System" %} onto the drive of your mini PC.
+It erases all data on it, including any operating system that is installed.
+Back up your data before you continue.
+{% endcaution %}
 
 To write the image to the drive with balenaEtcher, follow these steps:
 
-1. **Notice**: This procedure will write the {% term "Home Assistant Operating System" %} onto your device.
-   - This means you will lose all the data as well as the previously installed operating system.
-   - Back up your data before continuing with the next step.
-2. Attach the Home Assistant boot medium (storage device) to your computer.
-3. Download and start <a href="https://www.balena.io/etcher" target="_blank">balenaEtcher</a>. You may need to run it with administrator privileges on Windows.
-4. Download the image to your computer.
+1. Attach the Home Assistant boot medium (storage device) to your computer.
+2. Download and start <a href="https://www.balena.io/etcher" target="_blank">balenaEtcher</a>. You may need to run it with administrator privileges on Windows.
+3. Download the image to your computer.
    - Copy the URL for the image.
 
     {% raw %}```{% endraw %}text
@@ -340,21 +354,21 @@ To write the image to the drive with balenaEtcher, follow these steps:
     {% raw %}```{% endraw %}
 
     *Select and copy the URL or use the "copy" button that appears when you hover it.*
-5. Paste the URL into your browser to start the download.
-6. Extract the file you just downloaded.
-7. Select **Flash from file** and select the image you just extracted.
+4. Paste the URL into your browser to start the download.
+5. Extract the file you just downloaded.
+6. Select **Flash from file** and select the image you just extracted.
    - Do not use **Flash from URL**. It does not work on some systems.
     ![balenaEtcher showing Flash from file selected.](/images/installation/etcher1_file.png)
-8. **Select target**.
+7. **Select target**.
     ![balenaEtcher showing the select target button highlighted.](/images/installation/etcher3.png)
-9. Select the boot medium (storage device) you want to use for your installation.
+8. Select the boot medium (storage device) you want to use for your installation.
     ![balenaEtcher showing the targets available.](/images/installation/etcher4.png)
-10. Select **Flash!** to start writing the image.
+9. Select **Flash!** to start writing the image.
     - If the operation fails, decompress the .xz file and try again.
     ![balenaEtcher showing the Flash button highlighted.](/images/installation/etcher5.png)
     - When balenaEtcher has finished writing the image, you will see a confirmation.
     ![balenaEtcher showing that the installation has completed.](/images/installation/etcher6.png)
-11. Continue with [Starting up your mini PC](#starting-up-your-mini-pc).
+10. Continue with [Starting up your mini PC](#starting-up-your-mini-pc).
 
 {% include installation/container.md %}
 
