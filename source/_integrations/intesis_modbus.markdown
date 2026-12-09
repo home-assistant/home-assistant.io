@@ -103,7 +103,7 @@ The **Intesis Modbus** integration provides the following entities.
 - **Remote controller lock**
   - **Description**: Disables the remote controller of the air conditioner, so the unit can only be controlled from Home Assistant.
 - **Window contact**
-  - **Description**: Tells the gateway that a window is open. Turn it on from an automation that follows a window sensor. After the open window timeout, the gateway turns the air conditioner off.
+  - **Description**: Tells the gateway that a window is open. Turn it on from an automation that follows a window sensor. After the time set in **Open window timeout**, the gateway turns the air conditioner off.
 - **Gateway disabled**
   - **Description**: Disables the gateway, so it stops passing commands to the air conditioner.
   - **Remarks**: This switch is disabled by default.
