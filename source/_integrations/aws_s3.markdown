@@ -144,7 +144,7 @@ The role is assigned on the AWS side, not in Home Assistant:
 
 {% note %}
 
-This option only works if the environment actually provides credentials. If nothing in the chain returns any, the integration reports that the bucket cannot be accessed.
+This option only works if the environment actually provides credentials. If nothing in the chain returns any, the integration reports that the bucket cannot be accessed. When the credential source is temporarily unreachable, Home Assistant keeps retrying setup instead of leaving the integration failed.
 
 {% endnote %}
 
