@@ -62,7 +62,7 @@ The list can contain hundreds of {% term entities %}. To find the entity you are
    - The **Attribute** filter is not case-sensitive and matches any part of the text. To use a wildcard, enter `*`, for example, `color*:hs`.
    - Result: The list only shows the entities that match the search and all filters.
 4. Optional: To show, hide, or reorder columns, select **Customize table** {% icon "mdi:table-cog" %}.
-5. Optional: To change how names and states are shown, select the display menu {% icon "mdi:eye-outline" %}, and choose **Translated and raw**, **Translated**, or **Raw**. **Raw** shows them as Home Assistant stores them, like `on` instead of **On**.
+5. Optional: To change how names and states are shown, select **View** {% icon "mdi:eye-outline" %}, and choose **Translated and raw**, **Translated**, or **Raw**. **Raw** shows them as Home Assistant stores them, like `on` instead of **On**.
 
 ### Viewing the details of an entity
 
@@ -71,6 +71,7 @@ The list can contain hundreds of {% term entities %}. To find the entity you are
    - Result: A dialog shows the entity ID, state, device, area, when the state last changed, and all attributes of the entity.
 3. Optional: To copy a value, select {% icon "mdi:content-copy" %} next to it.
 4. Optional: To see the details as YAML, select **YAML**. To copy all of them, select {% icon "mdi:content-copy" %} above the YAML.
+5. Optional: From the dialog, you can also select **Set state** {% icon "mdi:pencil" %}, **History** {% icon "mdi:history" %}, or **More info** {% icon "mdi:information-outline" %}.
 
 ### Setting the state of an entity
 
