@@ -136,6 +136,12 @@ If Home Assistant runs on AWS infrastructure, such as an EC2 instance or an ECS 
 
 Grant the bucket access to that role using the same policy as above, instead of attaching it to an IAM user. Nothing credential-related is stored in Home Assistant: temporary credentials are fetched when needed, and access is revoked as soon as you detach the policy from the role.
 
+The role is assigned on the AWS side, not in Home Assistant:
+
+- **EC2**: create a role trusted by `ec2.amazonaws.com`, attach the policy to it, then assign the role to the instance (AWS console: **Actions** > **Security** > **Modify IAM role**). A running instance picks it up right away; if the integration was added before the role existed, reload it.
+- **ECS**: attach the policy to the task role in the task definition, not to the task execution role.
+- **EKS**: attach the policy to the role used by pod identity or IRSA, and make sure the service account is associated with it.
+
 {% note %}
 
 This option only works if the environment actually provides credentials. If nothing in the chain returns any, the integration reports that the bucket cannot be accessed.
