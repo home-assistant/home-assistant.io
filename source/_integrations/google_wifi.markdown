@@ -30,6 +30,12 @@ Host:
     Defaults to `192.168.86.1`."
 {% endconfiguration_basic %}
 
+### Moving from YAML
+
+If you set up Google Wifi in your {% term "`configuration.yaml`" %} file, Home Assistant imports it automatically when it starts. After the import, remove the `google_wifi` sensor platform from your {% term "`configuration.yaml`" %} file. YAML support ends in Home Assistant 2027.6. If the import fails, a repair explains why.
+
+The import doesn't keep `monitored_conditions`, so all sensors are created. To hide the sensors you don't need, disable them.
+
 ## Supported functionality
 
 ### Sensors
