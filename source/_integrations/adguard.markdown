@@ -47,7 +47,7 @@ This integration provides sensors that give you insight into what AdGuard Home i
 - **Parental control blocked**: The number of requests blocked by parental control.
 - **Rules count**: The total number of active filter rules currently loaded.
 - **Average processing speed**: The average response time of the AdGuard Home DNS server, in milliseconds.
-- **Protection resumes**: When paused protection turns back on. Unknown while protection is on or turned off without a duration.
+- **Protection resumes**: The date and time at which paused protection turns back on. Unknown while protection is on or turned off without a duration.
 
 ### Switches
 
