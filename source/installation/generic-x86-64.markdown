@@ -294,8 +294,8 @@ To install Home Assistant OS from Ubuntu on a USB flash drive, follow these step
 5. In Ubuntu, open a browser and open the current documentation page, so you can follow the steps.
    - From there, [download the image][generic-x86-64].
 6. In Ubuntu, in the bottom left corner, select **Show Applications**.
-7. In the applications, search and open **Disks** and start restoring the HAOS image:
-   1. In **Disks**, on the left side, select the internal disk device you want to install HAOS onto.
+7. In the applications, search and open **Disks** and start restoring the Home Assistant OS image:
+   1. In **Disks**, on the left side, select the internal disk device you want to install Home Assistant OS onto.
    2. On top of the screen, select the three dots {% icon "mdi:dots-vertical" %} menu and select **Restore Disk Image...**.
       ![Restore disk image: select three dots menu](/images/installation/ubuntu_restore_disk_image.png)
    3. Select the image you just downloaded.
@@ -304,11 +304,9 @@ To install Home Assistant OS from Ubuntu on a USB flash drive, follow these step
       ![Restore disk image: start restoring](/images/installation/start_restoring.png)
    5. Confirm by selecting **Restore**.
       ![Restore disk image: select Restore](/images/installation/restore.png)
-      - If you are getting an **Error unmounting filesystem** error message, stating that the **target is busy**:
-      - Most likely, you are running Ubuntu on your internal disk. Instead, you need to run it on your stick.
-        - Go back to step 3 and during start up, make sure you select **Try Ubuntu** (and NOT **Install Ubuntu**).
-      - Another issue may be that live Ubuntu is using the Swap partition of an existing Linux installation.
-        - If you see "Swap" listed as a partition on the drive you're going to install HAOS, just select the Swap partition, then press the stop button to unmount it and try the restore operation again.
+      - If you get an **Error unmounting filesystem** message that says **target is busy**, one of the following is the likely cause:
+        - Ubuntu is running from your internal disk instead of the USB flash drive. Restart the mini PC from the USB flash drive. When prompted, select **Try Ubuntu**, not **Install Ubuntu**.
+        - Live Ubuntu is using the swap partition of an existing Linux installation. If the drive you're installing Home Assistant OS onto has a **Swap** partition, select it and select the stop button to unmount it. Then try restoring again.
    6. In the partitions overview, you should now see the restore operation in progress.
       - The Home Assistant Operating System is now being installed on your system.
         ![Restore disk image: Restoring...](/images/installation/haos_restoring.png)
@@ -346,16 +344,16 @@ To write the image to the drive with balenaEtcher, follow these steps:
 6. Extract the file you just downloaded.
 7. Select **Flash from file** and select the image you just extracted.
    - Do not use **Flash from URL**. It does not work on some systems.
-    ![Screenshot of balenaEtcher showing Flash from file selected.](/images/installation/etcher1_file.png)
+    ![balenaEtcher showing Flash from file selected.](/images/installation/etcher1_file.png)
 8. **Select target**.
-    ![Screenshot of balenaEtcher showing the select target button highlighted.](/images/installation/etcher3.png)
+    ![balenaEtcher showing the select target button highlighted.](/images/installation/etcher3.png)
 9. Select the boot medium (storage device) you want to use for your installation.
-    ![Screenshot of balenaEtcher showing the targets available.](/images/installation/etcher4.png)
+    ![balenaEtcher showing the targets available.](/images/installation/etcher4.png)
 10. Select **Flash!** to start writing the image.
     - If the operation fails, decompress the .xz file and try again.
-    ![Screenshot of balenaEtcher showing the Flash button highlighted.](/images/installation/etcher5.png)
+    ![balenaEtcher showing the Flash button highlighted.](/images/installation/etcher5.png)
     - When balenaEtcher has finished writing the image, you will see a confirmation.
-    ![Screenshot of balenaEtcher showing that the installation has completed.](/images/installation/etcher6.png)
+    ![balenaEtcher showing that the installation has completed.](/images/installation/etcher6.png)
 11. Continue with [Starting up your mini PC](#starting-up-your-mini-pc).
 
 {% include installation/container.md %}

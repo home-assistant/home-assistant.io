@@ -255,16 +255,16 @@ On an ODROID-N2+ or ODROID-M1S, you can also use balenaEtcher after you connecte
 5. Extract the file you just downloaded.
 6. Select **Flash from file** and select the image you just extracted.
    - Do not use **Flash from URL**. It does not work on some systems.
-    ![Screenshot of balenaEtcher showing Flash from file selected.](/images/installation/etcher1_file.png)
+    ![balenaEtcher showing Flash from file selected.](/images/installation/etcher1_file.png)
 7. **Select target**.
-    ![Screenshot of balenaEtcher showing the select target button highlighted.](/images/installation/etcher3.png)
+    ![balenaEtcher showing the select target button highlighted.](/images/installation/etcher3.png)
 8. Select the boot medium (eMMC module or SD card) you want to use for your installation.
-    ![Screenshot of balenaEtcher showing the targets available.](/images/installation/etcher4.png)
+    ![balenaEtcher showing the targets available.](/images/installation/etcher4.png)
 9. Select **Flash!** to start writing the image.
     - If the operation fails, decompress the .xz file and try again.
-    ![Screenshot of balenaEtcher showing the Flash button highlighted.](/images/installation/etcher5.png)
+    ![balenaEtcher showing the Flash button highlighted.](/images/installation/etcher5.png)
     - When balenaEtcher has finished writing the image, you see a confirmation.
-    ![Screenshot of balenaEtcher showing that the installation has completed.](/images/installation/etcher6.png)
+    ![balenaEtcher showing that the installation has completed.](/images/installation/etcher6.png)
 
 Then continue with [Starting up your ODROID](#starting-up-your-odroid).
 
@@ -275,7 +275,11 @@ Then continue with [Starting up your ODROID](#starting-up-your-odroid).
 If you want to restore your M1S back into Hardkernel's initial state, you have to restore the HK's bootloader.
 A reliable way of reflashing the eMMC with an operating system of your choice is to use Home Assistant OS to flash the EMMC2UMS image which turns the ODROID-M1S into USB Mass Storage device. Once you have flashed the EMMC2UMS image, you can flash any OS again. You need a micro USB cable to connect ODROID-M1S to PC.
 
-Note: These commands render your current Home Assistant OS installation unbootable!
+{% caution %}
+**Risk of Home Assistant OS no longer starting**
+
+After you run these commands, your current Home Assistant OS installation no longer starts.
+{% endcaution %}
 
 To write the EMMC2UMS image to the eMMC, follow these steps:
 

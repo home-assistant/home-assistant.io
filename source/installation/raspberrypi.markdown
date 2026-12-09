@@ -19,13 +19,13 @@ Home Assistant Container doesn't support apps.
 
 ## Suggested hardware
 
-We will need a few things to get started with installing Home Assistant.
+To install Home Assistant on a Raspberry Pi, you need the following hardware:
 
 - [Raspberry Pi 5](https://www.amazon.com/dp/B0CRSPKPNG) or [Raspberry Pi 4](https://www.amazon.com/dp/B07TC2BK1X) with [power supply](https://www.amazon.com/dp/B07TYQRXTK) (make sure to choose a model with at least 2&nbsp;GB of RAM).
 - [Micro SD Card](https://www.amazon.com/dp/B07G3GMRYF).
   - Ideally get one that is [Application Class 2](https://www.sdcard.org/developers/overview/application/index.html). Check for the label **A2** on the card. Application Class 2 cards perform better especially on small read and write operations and are better suited to host applications.
   - Make sure to use a card that provides at least 32&nbsp;GB.
-- SD Card reader. This is already part of most laptops, but you can purchase a [standalone USB adapter](https://www.amazon.com/dp/B0B9QZ4W4Y) if you don't have one. The brand doesn't matter, just pick the cheapest.
+- SD Card reader. This is already part of most laptops, but you can purchase a [standalone USB adapter](https://www.amazon.com/dp/B0B9QZ4W4Y) if you don't have one. Any brand works.
 - [Ethernet cable](https://www.amazon.com/dp/B00N2VISLW). An Ethernet connection is more reliable and highly recommended. Home Assistant can also work with Wi-Fi, which you can set up in the Home Assistant Installer.
 
 {% note %}
@@ -116,7 +116,8 @@ If the Home Assistant Installer doesn't work for you, you can write Home Assista
 4. Choose the Home Assistant OS that matches your hardware (RPi&nbsp;4 or RPi&nbsp;5).
     ![Choose the Home Assistant OS](/images/installation/rpi-ha-2.webp)
 5. Choose the storage:
-   1. Insert the SD card into the computer. Note: the contents of the card will be overwritten.
+   1. Insert the SD card into the computer.
+      - Raspberry Pi Imager erases everything on the SD card.
    2. Select your SD card.
     ![Select the storage](/images/installation/rpi-select-sd-card.png)
 6. Write the installer onto the SD card:
@@ -129,7 +130,9 @@ Then continue with [Starting up your Raspberry Pi](#starting-up-your-raspberry-p
 
 ## Installing Home Assistant Container
 
-While we recommend using the {% term "Home Assistant Operating System" %}, you can also use the {% term "Home Assistant Container" %} method to install Home Assistant. To check the limitations and installation instructions, refer to [Home Assistant Container on Raspberry Pi](/installation/raspberrypi-other/).
+The {% term "Home Assistant Operating System" %} is the recommended way to install Home Assistant.
+You can also install Home Assistant with the {% term "Home Assistant Container" %} method.
+To check the limitations and installation instructions, refer to [Home Assistant Container on Raspberry Pi](/installation/raspberrypi-other/).
 
 <div style="margin-top:50px">
 <p>
@@ -199,7 +202,7 @@ Raspberry Pi Imager is not supported by your platform.
 
 Download the Home Assistant image and write it with another imaging tool, such as balenaEtcher:
 
-1. Copy the correct URL for the Raspberry Pi 4 or 5 (Note: there are two different links below!):
+1. Select the tab for your Raspberry Pi model and copy the URL:
 
    {% tabbed_block %}
    {% for variant in site.installation.types[page.installation_type].variants %}
