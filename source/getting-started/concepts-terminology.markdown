@@ -27,8 +27,7 @@ Once an {% term integration %} has been added, the hardware and/or data are repr
 Discovery is how Home Assistant finds compatible devices and services by itself.
 It looks for them on your network, on USB adapters plugged into your system, and over Bluetooth.
 You see the results under {% my integrations title="**Settings** > **Devices & services**" %}, in the **Discovered** section.
-A discovered device is not added automatically.
-To add it, select **Add** and follow the steps on screen.
+Items shown in the **Discovered** section aren't added until you select **Add** and follow the steps on screen.
 To learn how to add an integration, refer to [Adding an integration](/common-tasks/general/integrations/#adding-an-integration).
 
 ## Devices and services
