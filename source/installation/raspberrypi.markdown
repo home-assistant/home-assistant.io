@@ -36,11 +36,11 @@ Remember to ensure you're using an [appropriate power supply](https://www.raspbe
 
 Follow these sections in order. At the end, Home Assistant runs on your Raspberry Pi, and you can open it in your browser.
 
-### Step 1: Getting the Home Assistant Installer on your computer
+### Getting the Home Assistant Installer on your computer
 
 {% include installation/getting_installer.md device="Raspberry Pi" %}
 
-### Step 2: Writing Home Assistant OS to your SD card
+### Writing Home Assistant OS to your SD card
 
 Prerequisites:
 
@@ -75,7 +75,7 @@ To write Home Assistant OS to your SD card with the Home Assistant Installer:
 
 {% include installation/drive_write_prompts.md %}
 
-### Step 3: Starting up your Raspberry Pi
+### Starting up your Raspberry Pi
 
 You do not need to install or configure another operating system on your Raspberry Pi first.
 
@@ -89,11 +89,11 @@ You do not need to install or configure another operating system on your Raspber
    - Allow about 20 minutes, depending on your internet connection. On its first start, Home Assistant OS downloads the latest version of Home Assistant.
    - If Home Assistant can't be reached after a few minutes, refer to [Home Assistant doesn't open after the Raspberry Pi starts](#symptom-home-assistant-doesnt-open-after-the-raspberry-pi-starts).
 
-### Step 4: Accessing Home Assistant
+### Accessing Home Assistant
 
 {% include installation/accessing_home_assistant.md device="Raspberry Pi" %}
 
-### Step 5: Removing the Home Assistant Installer
+### Removing the Home Assistant Installer
 
 {% include installation/removing_installer.md %}
 
