@@ -15,6 +15,7 @@
     "infrared"
   ],
   "platforms": [
+    "button",
     "media_player"
   ]
 }

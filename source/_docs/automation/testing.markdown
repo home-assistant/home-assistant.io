@@ -99,7 +99,7 @@ To avoid this:
 
 1. Do one of the following:
    - To simulate a state change, go to {% my tools_states title="**Settings** > **Tools** > **States**" %}.
-     - Under **Entity**, select the entity. Then use **Set state** to reproduce the change that your trigger reacts to:
+     - Find the entity and select **Set state** {% icon "mdi:pencil" %} in its row. Then reproduce the change that your trigger reacts to:
        - For a **State changed** trigger, set the **State** from its **From** value to its **To** value. If the entity already has the **To** state, set it to a different state first. Setting the same state again is not a state change, so the trigger does not react.
        - For a **Numeric state crossed threshold** trigger, set a value in **State** that crosses its **Above** or **Below** threshold. If the value is already past the threshold, first set a value on the other side.
        - For a trigger on an attribute, change that attribute under **State attributes (YAML, optional)**.
