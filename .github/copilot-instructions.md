@@ -18,6 +18,7 @@ This repository is mainly for Home Assistant documentation. Before editing docum
 - Use `home-assistant-markdown-liquid-style` when editing Markdown, Liquid, links, images, videos, glossary terms, My links, text boxes, or other website syntax.
 - Use `home-assistant-yaml-style` when editing YAML examples, automation examples, script examples, service action calls, or templates.
 - Use `document-integration-docs` when creating or substantially updating integration documentation, especially pages in `source/_integrations`, `source/_triggers`, `source/_conditions`, or `source/_actions`.
+- Use `document-dashboard-docs` when documenting dashboard cards, badges, card features, views, or dashboard options, or updating the dashboard docs after a frontend change, especially pages in `source/_dashboards` and `source/dashboards`, and live demos.
 - Use `create-blog-post` when converting a Google Docs Markdown draft into a Home Assistant blog post.
 
 If several skills apply, load all relevant skills.

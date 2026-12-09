@@ -117,6 +117,7 @@ Device settings (**Configuration** category):
 - **Alarm-linked siren**: Link the device siren to alarm events on supported models.
 - **Alarm-linked white light**: Link the white light to alarm events on supported models.
 - **Flip image**: Flip the camera image vertically on supported models.
+- **PIR detection**: Toggle PIR detection on supported cameras (same control as in the Imou app).
 - **Pet detection**: Toggle pet detection on supported cameras.
 - **Prompt sound**: Toggle prompt sounds on supported models.
 - **Smart tracking**: Toggle smart tracking on supported cameras.

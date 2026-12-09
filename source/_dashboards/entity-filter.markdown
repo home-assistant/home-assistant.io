@@ -7,10 +7,7 @@ description: "The entity filter card allows you to define a list of entities tha
 
 The entity filter card allows you to define a list of entities that you want to track only when in a certain state. Very useful for showing lights that you forgot to turn off or show a list of people only when they're at home.
 
-<p class='img'>
-<img src='/images/dashboards/entity_filter.png' alt='Screenshot of the entity filter card'>
-Screenshot of the entity filter card.
-</p>
+{% include dashboard/demo.html demo="entity_filter_lights" caption="The entity filter card, showing only the lights that are on." %}
 
 This type of card can also be used together with other cards that allow multiple entities, allowing you to use [glance](/dashboards/glance/) or [picture-glance](/dashboards/picture-glance/). By default, it uses the [entities](/dashboards/entities/) card model.
 
@@ -311,6 +308,8 @@ conditions:
 
 Show only active switches or lights in the house.
 
+{% include dashboard/demo.html demo="entity_filter_lights" caption="The entity filter card, showing only the lights that are on." %}
+
 ```yaml
 type: entity-filter
 entities:
@@ -324,6 +323,8 @@ state_filter:
 
 Show only people that are at home using [glance](/dashboards/glance/):
 
+{% include dashboard/demo.html demo="entity_filter_people" caption="Entity filter combined with glance card." %}
+
 ```yaml
 type: entity-filter
 entities:
@@ -336,11 +337,6 @@ card:
   type: glance
   title: People at home
 ```
-
-<p class='img'>
-  <img src='/images/dashboards/entity_filter_glance.png' alt='Entity filter combined with glance card'>
-  Entity filter combined with glance card.
-</p>
 
 You can also specify multiple `state_filter` conditions, in which case the entity will be displayed if it matches any condition.
 

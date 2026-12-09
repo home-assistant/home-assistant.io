@@ -15,7 +15,7 @@ Amazon Alexa provides a Smart Home API for richer home automation control withou
 - _"Alexa, set the thermostat to cool."_
 - _"Alexa, is the garage door open?"_
 
-It takes considerable effort to configure. Your Home Assistant instance must be accessible from the Internet, and you need to create an Amazon Developer account and an Amazon Web Services (AWS) account. An easier solution is to use [Home Assistant Link](/integrations/link/).
+It takes considerable effort to configure. Your Home Assistant instance must be accessible from the Internet, and you need to create an Amazon Developer account and an Amazon Web Services (AWS) account. An easier solution is to use [Home Assistant Link](/integrations/cloud/).
 
 The [Emulated Hue integration][emulated-hue-integration] provides a simpler alternative to use utterances such as _"Alexa, turn on the kitchen light"_. However, it has some limitations since everything looks like a light bulb.
 
@@ -1007,10 +1007,21 @@ Run script with script name, or _"turn on"_ utterance. Deactivate a running scri
 
 Requires [Proactive Events](#proactive-events) enabled.
 
-Only temperature sensors are configured.
+Sensors with a [`device_class`](/integrations/sensor/#device-class) of `temperature` or `humidity` are supported. Other sensor types have no matching Alexa interface and are not exposed.
+
+| `device_class` | Unit | Alexa interface |
+| -------------- | ---- | --------------- |
+| `temperature`  | `°C` or `°F` | `Alexa.TemperatureSensor` |
+| `humidity`     | `%`  | `Alexa.HumiditySensor` |
+
+Temperature sensors can be queried by voice:
 
 - _"Alexa, what's the temperature in the kitchen?"_
 - _"Alexa, what's the upstairs temperature?"_
+
+{% note %}
+Humidity sensors cannot be queried by voice. Amazon documents that the [`Alexa.HumiditySensor`](https://developer.amazon.com/docs/device-apis/alexa-humiditysensor.html) interface has no user utterances. The value is shown in the Alexa app.
+{% endnote %}
 
 ### Switch, Input Boolean
 

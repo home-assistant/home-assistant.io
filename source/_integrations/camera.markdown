@@ -108,7 +108,7 @@ Browsers only allow access to the microphone over a secure connection. You opene
 
 #### Resolution
 
-- Open Home Assistant using an HTTPS address, for example through [Home Assistant Cloud](/cloud/).
+- Open Home Assistant using an HTTPS address, for example through [Home Assistant Link](/link/).
 - If you use an iPhone or iPad, update the Home Assistant app to version 2026.10.3 or later. This version supports two-way audio over HTTP.
 - If you use an Android device, update the Home Assistant app to version 2026.12.1 or later. This version supports two-way audio over HTTP.
 

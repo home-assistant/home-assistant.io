@@ -183,8 +183,9 @@ In addition to the certified devices, the following devices are also supported:
 
 - [Art Frame](https://www.switch-bot.com/products/switchbot-ai-art-frame)
 
-### Keypad Visions
+### Keypads
 
+- [Keypad Touch](https://www.switch-bot.com/products/switchbot-keypad) (currently only supports battery level monitoring)
 - [Keypad Vision](https://www.switch-bot.com/products/switchbot-keypad-vision)
 - [Keypad Vision Pro](https://www.switch-bot.com/products/switchbot-keypad-vision-pro)
 
@@ -521,6 +522,15 @@ Features:
 - light detection state
 - on button press event
 - off button press event
+
+#### Keypad Touch
+
+Home Assistant can't identify the keypad model, so it labels the Keypad Touch as **Keypad**, followed by the last characters of its Bluetooth address. For example, **Keypad EEFF**.
+You don't need an encryption key for this device.
+
+Features:
+
+- get battery level
 
 #### Keypad Vision (Pro)
 

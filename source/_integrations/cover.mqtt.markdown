@@ -75,7 +75,7 @@ closed_tilt_positions:
   description: "The tilt positions where the slats are closed: `0`, `100`, or both. Overrides the closed tilt positions derived from `tilt_start_angle` and `tilt_end_angle`. See [tilt positions](#tilt-positions)."
   required: false
   type: list
-  default: "The ends where the slats lie the flattest if the angles are set, else `0`."
+  default: "The ends where the slats lie the flattest if the angles are set. Else `100` if `open_tilt_position` is `0`, and `0` otherwise."
 command_topic:
   description: The MQTT topic to publish commands to control the cover.
   required: false

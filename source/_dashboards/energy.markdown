@@ -29,7 +29,7 @@ To show or hide cards on the built-in Energy dashboard, see [customizing the Ene
 
 This card allows you to pick what data to show. Changing it in this card will influence the data in all other cards.
 Specific dates and ranges can be selected by opening the date range picker. The current period can be compared to the previous one using the compare data option within the menu.
-With `show_combine_sources`, the menu also has a **Combine sources** option for the energy cards linked to this date picker. The Energy dashboard turns it on for its **Electricity**, **Gas**, and **Water** tabs when they have two or more sources of the same type. For more information, see [combining sources of the same type](/docs/energy/#combining-sources-of-the-same-type).
+With `show_combine_sources`, the menu also has a **Combine sources** option for the energy cards linked to this date picker. The Energy dashboard turns it on for its **Electricity**, **Gas**, **Water**, and **Heat** tabs when they have two or more sources of the same type. For more information, see [combining sources of the same type](/docs/energy/#combining-sources-of-the-same-type).
 
 ### YAML configuration
 
@@ -233,6 +233,105 @@ combine_sources:
 type: energy-gas-graph
 ```
 
+## Gas devices detail graph
+
+<p class='img'>
+  <img src='/images/dashboards/energy/gas-devices-detail-graph.png' alt='Screenshot of the gas devices detail graph card'>
+  Screenshot of the gas devices detail graph card.
+</p>
+
+The **Gas devices detail graph** card shows the gas usage of your individual devices on a time scale, in the unit of your gas sources. Untracked consumption is what your gas sources used that none of the devices account for.
+
+This card displays historical gas data based on the selected date range from the energy date picker.
+
+### YAML configuration
+
+The following YAML options are available:
+
+{% configuration %}
+type:
+  required: true
+  description: "`gas-devices-detail-graph`"
+  type: string
+collection_key:
+  required: false
+  description: "Collection key to use for the card. This links the card to a specific energy dashboard collection. If not provided, defaults to the current dashboard page URL."
+  type: string
+title:
+  required: false
+  description: The title of the card.
+  type: string
+max_devices:
+  required: false
+  description: By default, this card will show all your gas devices. Optionally, the number of devices can be limited by adding the `max_devices` option and specifying the maximum number of devices to show. If there are more devices available than shown, the devices with the highest gas usage are shown.
+  type: integer
+expand_legend:
+  required: false
+  description: Show all legend items when the card loads. By default, a long legend is collapsed and you select **More** to see the remaining items, which can hide entries such as untracked consumption.
+  type: boolean
+  default: false
+{% endconfiguration %}
+
+### Example
+
+```yaml
+type: gas-devices-detail-graph
+```
+
+## Gas devices graph
+
+<p class='img'>
+  <img src='/images/dashboards/energy/gas-devices-graph.png' alt='Screenshot of the gas devices graph card'>
+  Screenshot of the gas devices graph card.
+</p>
+
+The **Gas devices graph** card shows the gas usage per device, in the unit of your gas sources. It is sorted by usage. Untracked consumption is what your gas sources used that none of the devices account for.
+
+This card displays historical gas data based on the selected date range from the energy date picker.
+
+### YAML configuration
+
+The following YAML options are available:
+
+{% configuration %}
+type:
+  required: true
+  description: "`gas-devices-graph`"
+  type: string
+collection_key:
+  required: false
+  description: "Collection key to use for the card. This links the card to a specific energy dashboard collection. If not provided, defaults to the current dashboard page URL."
+  type: string
+title:
+  required: false
+  description: The title of the card.
+  type: string
+max_devices:
+  required: false
+  description: By default, this card will show all your gas devices. Optionally, the number of devices can be limited by adding the `max_devices` option and specifying the maximum number of devices to show. If there are more devices available than shown, the devices with the highest gas usage are shown.
+  type: integer
+modes:
+  required: false
+  description: "List of chart types the card can show, `bar` and/or `pie`. If more than one is listed, a button in the card header switches between them. If not set, both are available."
+  type: list
+hide_compound_stats:
+  required: false
+  description: Hide upstream gas devices. These are devices that are set as `included_in_stat` of another device.
+  type: boolean
+  default: false
+expand_legend:
+  required: false
+  description: Show all legend items when the card loads. This applies to the pie chart, where a long legend is collapsed and you select **More** to see the remaining items.
+  type: boolean
+  default: false
+{% endconfiguration %}
+
+### Example
+
+```yaml
+type: gas-devices-graph
+```
+
 ## Gas Sankey graph
 
 <p class='img'>
@@ -286,6 +385,11 @@ show_values:
   description: Whether to show the numeric values on each node.
   type: boolean
   default: false
+show_untracked:
+  required: false
+  description: Whether to show untracked consumption nodes for your home and upstream devices.
+  type: boolean
+  default: true
 {% endconfiguration %}
 
 ### Examples
@@ -356,6 +460,11 @@ show_values:
   description: Whether to show the numeric values on each node.
   type: boolean
   default: false
+show_untracked:
+  required: false
+  description: Whether to show untracked consumption nodes for your home and upstream devices.
+  type: boolean
+  default: true
 {% endconfiguration %}
 
 ### Examples
@@ -408,6 +517,95 @@ combine_sources:
 
 ```yaml
 type: energy-water-graph
+```
+
+## Water devices detail graph
+
+The **Water devices detail graph** card shows the water usage of your individual devices on a time scale, in the unit of your water sources. Untracked consumption is what your water sources used that none of the devices account for.
+
+This card displays historical water data based on the selected date range from the energy date picker.
+
+### YAML configuration
+
+The following YAML options are available:
+
+{% configuration %}
+type:
+  required: true
+  description: "`water-devices-detail-graph`"
+  type: string
+collection_key:
+  required: false
+  description: "Collection key to use for the card. This links the card to a specific energy dashboard collection. If not provided, defaults to the current dashboard page URL."
+  type: string
+title:
+  required: false
+  description: The title of the card.
+  type: string
+max_devices:
+  required: false
+  description: By default, this card will show all your water devices. Optionally, the number of devices can be limited by adding the `max_devices` option and specifying the maximum number of devices to show. If there are more devices available than shown, the devices with the highest water usage are shown.
+  type: integer
+expand_legend:
+  required: false
+  description: Show all legend items when the card loads. By default, a long legend is collapsed and you select **More** to see the remaining items, which can hide entries such as untracked consumption.
+  type: boolean
+  default: false
+{% endconfiguration %}
+
+### Example
+
+```yaml
+type: water-devices-detail-graph
+```
+
+## Water devices graph
+
+The **Water devices graph** card shows the water usage per device, in the unit of your water sources. It is sorted by usage. Untracked consumption is what your water sources used that none of the devices account for.
+
+This card displays historical water data based on the selected date range from the energy date picker.
+
+### YAML configuration
+
+The following YAML options are available:
+
+{% configuration %}
+type:
+  required: true
+  description: "`water-devices-graph`"
+  type: string
+collection_key:
+  required: false
+  description: "Collection key to use for the card. This links the card to a specific energy dashboard collection. If not provided, defaults to the current dashboard page URL."
+  type: string
+title:
+  required: false
+  description: The title of the card.
+  type: string
+max_devices:
+  required: false
+  description: By default, this card will show all your water devices. Optionally, the number of devices can be limited by adding the `max_devices` option and specifying the maximum number of devices to show. If there are more devices available than shown, the devices with the highest water usage are shown.
+  type: integer
+modes:
+  required: false
+  description: "List of chart types the card can show, `bar` and/or `pie`. If more than one is listed, a button in the card header switches between them. If not set, both are available."
+  type: list
+hide_compound_stats:
+  required: false
+  description: Hide upstream water devices. These are devices that are set as `included_in_stat` of another device.
+  type: boolean
+  default: false
+expand_legend:
+  required: false
+  description: Show all legend items when the card loads. This applies to the pie chart, where a long legend is collapsed and you select **More** to see the remaining items.
+  type: boolean
+  default: false
+{% endconfiguration %}
+
+### Example
+
+```yaml
+type: water-devices-graph
 ```
 
 ## Water Sankey graph
@@ -463,6 +661,11 @@ show_values:
   description: Whether to show the numeric values on each node.
   type: boolean
   default: false
+show_untracked:
+  required: false
+  description: Whether to show untracked consumption nodes for your home and upstream devices.
+  type: boolean
+  default: true
 combine_sources:
   required: false
   description: "When true, shows all water sources as one **Water** node. If not set, the card follows the **Combine sources** option of a linked [energy date picker](#energy-date-picker) once that option is shown. A source type with only one source is not changed."
@@ -536,6 +739,11 @@ show_values:
   description: Whether to show the numeric values on each node.
   type: boolean
   default: false
+show_untracked:
+  required: false
+  description: Whether to show untracked consumption nodes for your home and upstream devices.
+  type: boolean
+  default: true
 combine_sources:
   required: false
   description: "When true, shows all water sources as one **Water** node. If not set, the card follows the **Combine sources** option of a linked [energy date picker](#energy-date-picker) once that option is shown. A source type with only one source is not changed."
@@ -554,6 +762,40 @@ The following example orients the flow from left to right:
 ```yaml
 type: water-flow-sankey
 layout: horizontal
+```
+
+## Heat consumption graph
+
+The heat consumption graph card shows the amount of heat consumed per source.
+
+### YAML configuration
+
+The following YAML options are available:
+
+{% configuration %}
+type:
+  required: true
+  description: "`energy-heat-graph`"
+  type: string
+collection_key:
+  required: false
+  description: "Collection key to use for the card. This links the card to a specific energy dashboard collection. If not provided, defaults to the current dashboard page URL."
+  type: string
+title:
+  required: false
+  description: When defined, shows a card header with the title string and total heat consumed chip.
+  type: string
+combine_sources:
+  required: false
+  description: "When true, shows all heat sources as one series. If not set, the card follows the **Combine sources** option of a linked [energy date picker](#energy-date-picker) once that option is shown. A source type with only one source is not changed."
+  type: boolean
+  default: false
+{% endconfiguration %}
+
+### Example
+
+```yaml
+type: energy-heat-graph
 ```
 
 ## Energy distribution
@@ -626,7 +868,7 @@ type:
   type: string
 types:
   required: false
-  description: "If defined, table displays listed types of consumption only. Valid values are: `grid`, `solar`, `battery`, `gas`, and `water`."
+  description: "If defined, table displays listed types of consumption only. Valid values are: `grid`, `solar`, `battery`, `gas`, `water`, and `heat`."
   type: list
 show_only_totals:
   required: false
@@ -879,6 +1121,11 @@ show_values:
   description: Whether to show the numeric values on each node.
   type: boolean
   default: false
+show_untracked:
+  required: false
+  description: Whether to show untracked consumption nodes for your home and upstream devices.
+  type: boolean
+  default: true
 combine_sources:
   required: false
   description: "When true, shows one node per source type, like one **Solar** node for all your solar panels. When false, each source gets its own node. If not set, the card follows the **Combine sources** option of a linked [energy date picker](#energy-date-picker) once that option is shown. A source type with only one source is not changed."
@@ -959,6 +1206,11 @@ show_values:
   description: Whether to show the numeric values on each node.
   type: boolean
   default: false
+show_untracked:
+  required: false
+  description: Whether to show untracked consumption nodes for your home and upstream devices.
+  type: boolean
+  default: true
 combine_sources:
   required: false
   description: "When true, shows one node per source type, like one **Solar** node for all your solar panels. When false, each source gets its own node. If not set, the card follows the **Combine sources** option of a linked [energy date picker](#energy-date-picker) once that option is shown. A source type with only one source is not changed."

@@ -86,7 +86,10 @@ The following disabled by default entities {% term polling poll %} data from the
 
 - Device temperature sensor
 - RSSI sensor
+- Wi-Fi BSSID sensor
 - Uptime sensor
+
+The Wi-Fi BSSID sensor shows the MAC address of the access point the device is connected to, which tells you which access point a device uses in a network with more than one. It needs firmware 1.7.0 or later, and it is not created when no Wi-Fi network is enabled on the device. While the device is disconnected from Wi-Fi, its state is unknown.
 
 ## Bluetooth Support
 
@@ -391,9 +394,13 @@ Not all devices support all input events. You can check on [Shelly API Reference
 
 Shelly device relays are added to Home Assistant by default as `switch` entities. A relay can be added as a `light` entity if **Settings** >> **APPLIANCE TYPE** value in the WebUI of the device is set to `light`.
 
+If the value starts with `socket` or `outlet` (for example, `Socket` or `Outlets`), the `switch` entity gets the outlet device class, so voice assistants don't treat it as a light. The value is not case-sensitive. After changing it, reload the integration.
+
 ## Consumption type (generation 2+)
 
 Shelly device relays are added to Home Assistant by default as `switch` entities. A relay can be added as a `light` entity if **EXTERNAL CONSUMPTION TYPE** value in the WebUI of the device is set to `light`.
+
+If the value starts with `socket` or `outlet` (for example, `Socket` or `Outlets`), the `switch` entity gets the outlet device class, so voice assistants don't treat it as a light. The value is not case-sensitive. After changing it, reload the integration.
 
 ## Light transition
 

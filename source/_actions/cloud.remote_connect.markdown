@@ -1,10 +1,10 @@
 ---
 title: "Enable Home Assistant Link remote access"
-action: link.remote_connect
-domain: link
+action: cloud.remote_connect
+domain: cloud
 description: "Turns on remote access to your Home Assistant through Home Assistant Link."
 related_actions:
-  - link.remote_disconnect
+  - cloud.remote_disconnect
 ---
 
 Use this action to turn on remote access through Home Assistant Link. With remote access on, you can reach your Home Assistant from outside your home network, using your Nabu Casa URL.
@@ -30,11 +30,11 @@ This action has no additional options in the UI.
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `link.remote_connect`. A basic example looks like this:
+In YAML, refer to this action as `cloud.remote_connect`. A basic example looks like this:
 
 {% example %}
 action: |
-  action: link.remote_connect
+  action: cloud.remote_connect
 {% endexample %}
 
 ### Options in YAML
@@ -43,9 +43,9 @@ This action has no additional options in YAML.
 
 ## Good to know
 
-- You need to be signed in to [Home Assistant Link](/integrations/link/) for remote access to work.
+- You need to be signed in to [Home Assistant Link](/integrations/cloud/) for remote access to work.
 - Only administrators can run this action.
-- To turn remote access off again, use [Disable Home Assistant Link remote access](/actions/link.remote_disconnect/).
+- To turn remote access off again, use [Disable Home Assistant Link remote access](/actions/cloud.remote_disconnect/).
 
 {% include actions/try_it.md %}
 
@@ -72,7 +72,7 @@ automation: |
       options:
         zone: zone.home
   actions:
-    - action: link.remote_connect
+    - action: cloud.remote_connect
 {% endexample %}
 
 {% enddetails %}
@@ -94,7 +94,7 @@ automation: |
     - trigger: time
       at: "07:00:00"
   actions:
-    - action: link.remote_connect
+    - action: cloud.remote_connect
 {% endexample %}
 
 {% enddetails %}
