@@ -37,7 +37,7 @@ Then configure the voice:
 Voice:
   description: "The voice to use. You can also type a voice ID here; it is checked with Fish Audio in the same way."
 AI voice model:
-  description: "The model that generates the audio. See [Models](#models)."
+  description: "The model that generates the audio. The default for new voices is `s3-pro`. See [Models](#models)."
 Latency mode:
   description: "Choose between `normal` (better quality) and `balanced` (lower latency)."
 Speech speed:
@@ -243,11 +243,16 @@ You can also add a private voice directly with **Enter a voice ID**.
 
 ### Symptom: The entity name is shown twice
 
-If a TTS entity is named "Adam", it might show up as "Adam Adam" in the interface.
+If a TTS entity is named "Adam", it might show up as "Adam Adam" in the interface, for example in the text-to-speech selector of a voice assistant.
 
 #### Description
 
 This is currently a known issue.
+It only affects how the name is displayed; the voice works normally.
+
+#### Resolution
+
+There is currently no workaround.
 
 {% enddetails %}
 
