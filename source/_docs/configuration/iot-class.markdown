@@ -20,7 +20,7 @@ The IoT class might also explain why an {% term entity %} can update with a dela
 
 A local {% term integration %} talks directly to the {% term device %} or {% term service %}.
 The connection stays in your home and runs over your network, using a radio such as Zigbee or Bluetooth, or a cable.
-A local integration keeps working when your internet connection is down.
+A local integration can keep working when your internet connection is down.
 
 A cloud integration talks to a cloud server, which is usually run by the manufacturer.
 A cloud integration needs a working internet connection.
