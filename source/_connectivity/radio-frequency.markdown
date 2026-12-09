@@ -89,9 +89,9 @@ The component of your remote adapter that sends out RF signals. This is the same
 
 #### Radio frequency receiver
 
-The component of your remote adapter that receives RF signals from a device like a handheld remote. Home Assistant updates the entity's {% term state %} each time the receiver picks up a signal, and integrations for radio frequency-controlled devices can use those signals. In Home Assistant, each receiver appears as a radio frequency {% term entity %}.
+The component of your remote adapter that receives RF signals from a device like a handheld remote. Integrations for radio frequency-controlled devices can use those signals. The receiver's {% term state %} only updates for signals that an {% term integration %} recognizes. In Home Assistant, each receiver appears as a radio frequency {% term entity %}.
 
-The receiver entity's state shows only when it last received a signal. It doesn't show which signal it was, such as which remote button was pressed. To act on specific buttons, you need an integration that uses the receiver.
+The receiver entity's state shows only when it last received a recognized signal. It doesn't show which signal it was, such as which remote button was pressed. To act on specific buttons, you need an integration that uses the receiver.
 
 ### Radio frequency-controlled device
 

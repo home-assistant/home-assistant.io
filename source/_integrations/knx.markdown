@@ -1248,6 +1248,14 @@ Cover entities restore their last known position and tilt angle after Home Assis
 
 A restored position is reported as an assumed state until the cover receives a position from the KNX bus or is moved.
 
+On some covers, like many venetian blinds, the slats are open somewhere between the two ends.
+For these covers, set **Open tilt position** in the **Tilt** section to the tilt position at which the slats are horizontal, for example 50%.
+Opening the tilt then moves the slats to this position, and Home Assistant treats them as closed at both 0% and 100%.
+Closing the tilt moves the slats to the end that doesn't take them through the open position.
+The value is a tilt position in Home Assistant: unless **Invert angle** is enabled, 100% in Home Assistant is 0% in KNX.
+This setting applies to covers with a tilt angle group address.
+See [tilt positions](/integrations/cover/#tilt-positions) for details.
+
 Cover entities can be created from the frontend in the KNX panel or via YAML.
 
 {% details "Configuration of KNX cover entities via YAML" %}
@@ -1274,6 +1282,7 @@ knx:
       angle_state_address: "3/1/6"
       travelling_time_down: 40
       travelling_time_up: 40
+      open_tilt_position: 50
 ```
 
 See also the [common entity configuration options](#common-entity-configuration-options).
@@ -1332,6 +1341,11 @@ invert_angle:
   required: false
   default: false
   type: boolean
+open_tilt_position:
+  description: The tilt position where the slats are open, from 0 to 100. This is the tilt position in Home Assistant. When `invert_angle` is `false` (the default), a tilt position of 100 is sent as 0% to the KNX bus. The slats are closed at 0 if they are open at 100, closed at 100 if they are open at 0, and closed at both 0 and 100 for any value in between. See [tilt positions](/integrations/cover/#tilt-positions).
+  required: false
+  default: 100
+  type: integer
 device_class:
   description: Sets the [class of the device](/integrations/cover/#device-class), changing the device state and icon that is displayed on the frontend.
   required: false
