@@ -114,7 +114,7 @@ The integration uses a cloud connection; therefore, full local control is not po
 
 ## Troubleshooting
 
-{% details "Can’t set up the device" %}
+{% details "Invalid authentication" %}
 
 ### Symptom: "Invalid authentication"
 
@@ -131,6 +131,10 @@ The **Client ID** or **Client Secret** does not match the credentials shown in t
 3. Make sure **Cloud control** is selected, as this integration needs an internet connection to work.
 4. Copy the cloud credentials again one-by-one. Make sure you've copied the full text.
 5. Retry the setup in Home Assistant.
+
+{% enddetails %}
+
+{% details "Failed to connect" %}
 
 ### Symptom: "Failed to connect"
 
