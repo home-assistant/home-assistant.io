@@ -30,7 +30,7 @@ excited about it! Like have you seen the [R5-based voice assistant droid](https:
 
 Second, we had a security audit performed on Home Assistant by one of the top
 security auditors in the world! You can read all about it in the [blog post](/blog/2023/10/19/security-audits-of-home-assistant/).
-A big shout out to everybody subscribed to [Home Assistant Cloud](https://www.nabucasa.com),
+A big shout out to everybody subscribed to [Home Assistant Link](https://www.nabucasa.com) (formerly known as Home Assistant Cloud),
 as you enable us to do these things! 🥰
 
 Alright, about this release! It is huge! I love the tile card, and the ability

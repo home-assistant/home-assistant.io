@@ -4,9 +4,10 @@ ha_release: 0.66
 ha_domain: vesync
 ---
 
-The **VeSync** {% term integration %} enables you to control a wide variety of Levoit devices connected to the VeSync App. Currently this integration supports most bulbs, fans, air purifiers, switches, outlets, humidifers and select air fryers.
+The **VeSync** {% term integration %} lets you control Etekcity, Levoit, and Cosori devices that you have added to the VeSync app.
+This includes smart bulbs, wall switches, outlets, air purifiers, fans, humidifiers, and air fryers.
 
-The devices must be added to the VeSync App before this {% term integration %} can discover them.
+The devices must be added to the VeSync app before this {% term integration %} can discover them.
 
 The following platforms are supported:
 
@@ -16,176 +17,364 @@ The following platforms are supported:
 - **humidifier**
 - **light**
 - **number**
+- **select**
 - **sensor**
 - **switch**
 - **update**
 
 ## Supported devices
 
-This {% term integration %} supports devices controllable by the VeSync App. The following devices are supported by this {% term integration %}. This list may not be exhaustive as devices have multiple model numbers within this.
+The following devices are known to be supported by the integration.
+Many products are sold under several regional model numbers.
+The model numbers in parentheses identify specific regional variants of each product.
 
 ### Bulbs
-- Etekcity WiFi Dimmable LED Bulb (ESL100)
-- Etekcity WiFi Dimmable and Tunable White LED Bulb (ESL100CW)
+
+- Etekcity Soft White Dimmable Bulb (ESL100)
+- Etekcity Cool-to-Warm White Bulb (ESL100CW)
+- Etekcity Multicolor Bulb (ESL100MC)
+- Valceno WiFi Bulb (XYD0001)
 
 ### Wall switches
 
-- Etekcity In Wall Smart Switch (EWSL01-USA)
-- Etekcity Wifi Dimmer Switch (ESD16)
-- Etekcity Wifi Dimmer Switch (ESWD16)
+- Etekcity Light Switch (ESWL01)
+- Etekcity 3-Way Light Switch (ESWL03)
+- Etekcity Dimmer Switch (ESWD16)
 
-### Outlet plugs
+### Outlets
 
-- Etekcity 7 Amp US outlet - ESW01-USA (Round)
-- Etekcity 10 Amp US outlet - ESW10-USA (Round)
-- Etekcity 10 Amp EU outlet - ESW10-EU (Round)
-- Etekcity 15 Amp US outlet - ESW15-USA (Rectangular)
-- Etekcity 2 Plug Outdoor Outlet - ESO15-TB
+- Etekcity 7A WiFi Outlet (ESW01-USA, round)
+- Etekcity 10A WiFi Outlet (ESW01-EU, ESW03-USA, ESW03-EU, ESW10-USA, ESW10-EU)
+- Etekcity 15A WiFi Outlet (ESW15-USA, rectangular)
+- Etekcity Outdoor Plug (ESO15-TB)
+- Other smart plugs that use the VeSync app (BSDOG01, BSDOG02, FY-PLUG, HWPLUG16, HWPLUG16A, JXUK13APLUG, WHOGPLUG, WM-PLUG, WYLDR16A1081, WYSMTOD16A, WYZYOGMINIPLUG)
+
+### Air purifiers
+
+- Levoit Core 200S (LAP-C201S, LAP-C202S)
+- Levoit Core 300S (LAP-C301S, LAP-C302S)
+- Levoit Core 400S (LAP-C401S)
+- Levoit Core 600S (LAP-C601S)
+- Levoit Vital 100S (LAP-V102S)
+- Levoit Vital 200S (LAP-V201S)
+- Levoit EverestAir (LAP-EL551S)
+- Levoit Sprout Air (LAP-B851S)
+- Levoit LV-PUR131S
+- Levoit LV-RH131S
 
 ### Fans
 
-- Core 200S: Smart True HEPA Air Purifier
-- Core 300S: Smart True HEPA Air Purifier
-- Core 400S: Smart True HEPA Air Purifier
-- Core 600S: Smart True HEPA Air Purifier
-- EverestAir: Smart Air Purifier
-- Vital 100S Smart True HEPA Air Purifier (LAP-V102S-WUS) 
-- Vital 200S Smart True HEPA Air Purifier (LAP-V201S-WUS)
-- LEVOIT Smart Wifi Air Purifier (LV-PUR131S)
-- LEVOIT Smart Tower Fan (LTF-F422S-WUS)
+- Levoit Classic 42-Inch Tower Fan (LTF-F422S)
+- Levoit Pedestal Fan (LPF-R432S)
 
 ### Humidifiers
 
-- Classic200S: Classic 200S Smart Ultrasonic Cool Mist Humidifier
-- Classic300S: Classic 300S Ultrasonic Smart Humidifier
-- OasisMist 1000S Smart Ultrasonic Cool Mist Tower Humidifier (LUH-M101S-WUS)
-- Superior6000S: Superior 6000S Smart Evaporative Humidifier
+- Levoit Classic 200S
+- Levoit Classic 300S (LUH-A601S)
+- Levoit Dual 200S (LUH-D301S)
+- Levoit LV600S (LUH-A602S, LUH-A603S)
+- Levoit OasisMist 4.5L (LUH-O451S, LUH-O601S)
+- Levoit OasisMist 1000S (LUH-M101S)
+- Levoit Superior 6000S (LEH-S601S, LEH-S602S)
+- Levoit Sprout Humidifier (LEH-B381S)
 
-### Air Fryers
+### Air fryers
 
-- Cosori 3.7 and 5.8 Quart Air Fryer
+- Cosori Smart 3.7 and 5.8 Qt. Air Fryer (CS137-AF, CS158-AF)
+- Cosori TurboBlaze 6 Qt. Air Fryer (CAF-DC601S)
+- Cosori Dual Blaze 6.8 Qt. Air Fryer (CAF-P583S)
+- Cosori Twinfry Dual Air Fryer (CAF-TF101S, CAF-TF102S)
+- Cosori Turbo Tower Pro Smart Air Fryer (CAF-DC111S)
 
-## Prerequisite
+## Unsupported devices
 
-Before you can use this {% term integration %}, all devices must be registered with the
-VeSync App. Once registration is complete, continue with the steps described in
-the configuration section below.
+The following devices are not supported by the integration:
+
+- Levoit Aura Thermostat (LTM-A401S)
+- VeSync devices that are not listed under [Supported devices](#supported-devices), such as scales and other health products
+
+## Prerequisites
+
+Before you can use this {% term integration %}, all devices must be registered with the VeSync app.
+Once registration is complete, continue with the steps described in the configuration section below.
 
 {% include integrations/config_flow.md %}
+
+{% configuration_basic %}
+Email:
+  description: "The email address of your VeSync account."
+Password:
+  description: "The password of your VeSync account."
+{% endconfiguration_basic %}
+
+## Supported functionality
+
+The **VeSync** integration provides the following entities.
+Which entities you get depends on the device type and on the features your model reports to the VeSync cloud.
+The main entity of each device, such as the fan, humidifier, light, or outlet switch, uses the name of the device.
+
+### Air fryers
+
+Each air fryer is added as a device with the following entities.
+On air fryers with two baskets, the button and sensor entities are created once per basket, and their names start with **Basket 1** or **Basket 2**.
+
+#### Binary sensors
+
+- **Sync baskets**
+  - **Description**: Shows whether both baskets use the same settings.
+  - **Available for**: Air fryers with two baskets.
+
+#### Buttons
+
+- **Stop cooking**
+  - **Description**: Stops cooking or preheating.
+  - **Available for**: All air fryers.
+- **Pause cooking** and **Resume cooking**
+  - **Description**: Pauses cooking, or resumes paused cooking with the remaining time.
+  - **Available for**: Smart 3.7 and 5.8 Qt. Air Fryer and Turbo Tower Pro Smart Air Fryer.
+
+#### Sensors
+
+- **Cooking status**
+  - **Description**: The current state of the air fryer.
+  - **Values**: Appointing, Cooking, Cooking finished, Cooking stopped, Drawer pulled out, Hold, Preheating, Preheating finished, Preheating stopped, Ready, Standby
+- **Current temperature**
+  - **Description**: The current temperature inside the air fryer. The value is unknown when the air fryer is off.
+  - **Remarks**: The Dual Blaze TwinFry 10-liter air fryer does not report its current temperature. Its **Current temperature** sensors remain unknown, even while cooking. Use **Cooking set temperature** to see the target temperature.
+- **Cooking set temperature**
+  - **Description**: The target cooking temperature.
+- **Cooking set time**
+  - **Description**: The cooking time that is set for the current program.
+- **Cooking end**
+  - **Description**: The time when the current program finishes, preheating included. The value is unknown while cooking is paused or stopped.
+- **Preheating set time**
+  - **Description**: The preheating time that is set for the current program.
+  - **Available for**: Smart 3.7 and 5.8 Qt. Air Fryer and TurboBlaze 6 Qt. Air Fryer.
+
+### Air purifiers
+
+Each air purifier is added as a device with the following entities.
+
+#### Fan
+
+- **Fan**
+  - **Description**: Turns the air purifier on or off, and sets the fan speed and preset mode. When you set a speed, the air purifier switches to manual mode.
+  - **Preset modes**: Depending on the model, Auto, Pet, Sleep, and Turbo.
+  - **Remarks**: The fan entity also has the following attributes, if the device reports them: `mode`, `active_time`, `display_status`, `child_lock`, and `night_light`.
+
+#### Buttons
+
+- **Reset filter**
+  - **Description**: Resets the filter lifetime to 100%. Press it after you replace the filter.
+  - **Available for**: Core 200S.
+
+#### Selects
+
+- **Auto mode preference**
+  - **Description**: Sets how the air purifier behaves in auto mode.
+  - **Options**: Default, Efficient, Quiet
+  - **Available for**: Core series, Vital series, EverestAir, and Sprout Air.
+- **Night light level**
+  - **Description**: Sets the brightness of the night light.
+  - **Options**: Off, Dim, On
+  - **Available for**: Core 200S and Sprout Air.
+
+#### Sensors
+
+- **Filter lifetime**
+  - **Description**: The remaining filter lifetime, as a percentage.
+  - **Available for**: Air purifiers that report this value.
+- **Air quality**
+  - **Description**: The current air quality level.
+  - **Values**: Excellent, Good, Moderate, Poor
+  - **Available for**: Air purifiers with an air quality sensor.
+- **PM1**, **PM2.5**, and **PM10**
+  - **Description**: The current particulate matter concentration in µg/m³.
+  - **Available for**: Air purifiers that measure these values. PM1 and PM10 are available on models such as the EverestAir and Sprout Air.
+- **Carbon dioxide**
+  - **Description**: The current carbon dioxide level in ppm.
+  - **Available for**: Sprout Air.
+- **Volatile organic compounds**
+  - **Description**: The current volatile organic compounds level.
+  - **Available for**: Sprout Air.
+
+#### Switches
+
+- **Display**
+  - **Description**: Turns the display on or off.
+  - **Available for**: Air purifiers that report their display status.
+- **Child lock**
+  - **Description**: Locks or unlocks the buttons on the device.
+  - **Available for**: Air purifiers that report their child lock status.
+- **Light detection**
+  - **Description**: When turned on, the air purifier responds to the light level in the room.
+  - **Available for**: Vital 200S and EverestAir.
+
+### Fans
+
+Each fan is added as a device with the following entities.
+
+#### Fan
+
+- **Fan**
+  - **Description**: Turns the fan on or off, and sets the fan speed, preset mode, and oscillation. When you set a speed, the fan switches to normal mode.
+  - **Preset modes**: Depending on the model, Auto, Eco, Normal, Sleep, and Turbo.
+  - **Remarks**: On the Pedestal Fan, turning oscillation on or off controls both horizontal and vertical oscillation.
+
+#### Sensors
+
+- **Temperature**
+  - **Description**: The current room temperature.
+  - **Available for**: Pedestal Fan.
+
+#### Switches
+
+- **Display**
+  - **Description**: Turns the display on or off.
+  - **Available for**: Fans that report their display status.
+- **Child lock**
+  - **Description**: Locks or unlocks the buttons on the device.
+  - **Available for**: Fans that report their child lock status.
+- **Mute**
+  - **Description**: Mutes the sounds the device makes.
+  - **Available for**: Classic 42-Inch Tower Fan.
+
+### Humidifiers
+
+Each humidifier is added as a device with the following entities.
+
+#### Humidifier
+
+- **Humidifier**
+  - **Description**: Turns the humidifier on or off, and sets the target humidity and mode. When you select the sleep mode, the display also turns off.
+  - **Modes**: Depending on the model, Auto, Humidity, Normal, and Sleep.
+
+#### Binary sensors
+
+- **Low water**
+  - **Description**: Shows whether the water tank needs to be refilled.
+- **Water tank lifted**
+  - **Description**: Shows whether the water tank is removed from the base.
+  - **Available for**: Humidifiers that report this value.
+
+#### Lights
+
+- **Night light**
+  - **Description**: Turns the color night light on or off, and sets its brightness and color. You can control the night light while mist output is off.
+  - **Available for**: OasisMist 4.5L (LUH-O451S-WEU).
+
+#### Numbers
+
+- **Mist level**
+  - **Description**: Sets the mist level. The range depends on the model.
+  - **Remarks**: The device only uses this value in manual mode.
+- **Warm mist level**
+  - **Description**: Sets the warm mist level. Set it to 0 to turn warm mist off.
+  - **Available for**: LV600S and OasisMist 4.5L.
+
+#### Selects
+
+- **Night light level**
+  - **Description**: Sets the brightness of the night light.
+  - **Options**: Off, Dim, Bright
+  - **Available for**: Classic 300S, OasisMist 1000S (LUH-M101S-WEUR), and Sprout Humidifier.
+
+#### Sensors
+
+- **Humidity**
+  - **Description**: The current humidity, as a percentage.
+- **Temperature**
+  - **Description**: The current room temperature.
+  - **Available for**: Humidifiers that measure this value, such as the Superior 6000S.
+- **Filter lifetime**
+  - **Description**: The remaining filter lifetime, as a percentage.
+  - **Available for**: Humidifiers that report this value.
+- **HEPA filter lifetime**
+  - **Description**: The remaining HEPA filter lifetime, as a percentage.
+  - **Available for**: Humidifiers with a HEPA filter that report this value.
+
+#### Switches
+
+- **Display**
+  - **Description**: Turns the display on or off.
+  - **Available for**: Humidifiers that report their display status.
+- **Child lock**
+  - **Description**: Locks or unlocks the buttons on the device.
+  - **Available for**: Humidifiers that report their child lock status.
+- **Auto Off**
+  - **Description**: When turned on, the humidifier stops when it reaches the target humidity and starts again when the humidity drops below the target.
+  - **Available for**: Humidifiers that report this setting.
+- **Enable drying mode while power is off**
+  - **Description**: When turned on, the humidifier runs its drying mode after you turn it off, to dry the inside of the device.
+  - **Available for**: Superior 6000S and Sprout Humidifier.
+
+### Lights and wall switches
+
+- **Light**
+  - **Description**: Turns the light on or off and sets the brightness. On the Cool-to-Warm White Bulb and the Valceno WiFi Bulb, you can also set the color temperature.
+  - **Available for**: All bulbs and the Dimmer Switch.
+- **Switch**
+  - **Description**: Turns the connected light on or off.
+  - **Available for**: Light Switch and 3-Way Light Switch.
+
+### Outlets
+
+Each outlet is added as a device with the following entities.
+
+#### Selects
+
+- **Night light level**
+  - **Description**: Sets the night light mode.
+  - **Options**: Off, On, Auto
+  - **Available for**: 15A WiFi Outlet.
+
+#### Sensors
+
+The power and energy sensors are created for all outlets.
+They only show values on outlets with energy monitoring.
+You can use the energy sensors in the [energy dashboard](/docs/energy/).
+
+- **Current power**
+  - **Description**: The current power use in W.
+- **Current voltage**
+  - **Description**: The current voltage in V.
+- **Energy use today**
+  - **Description**: The energy used today in kWh.
+- **Energy use weekly**
+  - **Description**: The energy used this week in kWh, starting on Monday.
+- **Energy use monthly**
+  - **Description**: The energy used this month in kWh, starting on the first day of the month.
+- **Energy use yearly**
+  - **Description**: The energy used this year in kWh, starting on January 1.
+
+#### Switches
+
+- **Switch**
+  - **Description**: Turns the outlet on or off.
+
+### Firmware updates
+
+- **Firmware**
+  - **Description**: Shows the installed firmware version and whether a newer version is available. To install an update, use the VeSync app.
+  - **Available for**: All devices.
+
+{% include integrations/actions.md %}
+
+## Data updates
+
+The integration {% term polling polls %} the VeSync cloud every 60 seconds.
+Weekly, monthly, and yearly outlet energy use is fetched every 6 hours, and firmware information is checked every 24 hours.
+
+## Known limitations
+
+- Two-factor authentication isn't supported. Turn it off for your VeSync account before you set up the integration.
+- The Multicolor Bulb (ESL100MC) only supports brightness, and the Valceno WiFi Bulb (XYD0001) only supports brightness and color temperature. Color control isn't available for either.
+- The 10A WiFi Outlet (ESW10) has no energy monitoring.
+- The WYLDR Smart Plug (WYLDR16A1081) has no energy history, so its weekly, monthly, and yearly energy sensors don't show values.
+- The night light of the OasisMist 4.5L can't be dimmed below 40% brightness.
 
 ## Removing the integration
 
 This integration follows standard integration removal. No extra steps are required.
 
 {% include integrations/remove_device_service.md %}
-
-{% include integrations/actions.md %}
-
-## Power & energy sensors
-
-Many VeSync outlets support power & energy monitoring. This data is exposed as sensor entities alongside the outlet
-itself. Note that prior versions of the {% term integration %} exposed these as state attributes on the outlet switch {% term entity %}.
-
-| Sensor                                    | Description                                                             | Example |
-| ------------------------------------------|-------------------------------------------------------------------------|---------|
-| `sensor.<outlet name>_current_power`      | The present power consumption of the switch in watts                    | 7.89    |
-| `sensor.<outlet name>_energy_use_today`   | The kilowatt hours used by the switch during the previous 24 hours      | 0.12    |
-| `sensor.<outlet name>_voltage`            | The present voltage of the switch in Volts as a diagnostic sensor       | 120.32  |
-| `sensor.<outlet name>_energy_use_weekly`  | Total energy usage for week starting from Monday 12:01AM in kWh         | 14.74   |
-| `sensor.<outlet name>_energy_use_monthly` | Total energy usage for month starting from 12:01AM on the first in kWh  | 52.30   |
-| `sensor.<outlet name>_energy_use_yearly`  | Total energy usage for year start from 12:01AM on Jan 1 in kWh          | 105.25  |
-
-## Fan & air quality sensors
-All VeSync air purifiers expose the remaining filter lifetime, and some also expose air quality measurements.
-
-| Sensor                  | Description                                                                            | Example   |
-| ----------------------- | -------------------------------------------------------------------------------------- | --------- |
-| `filter_life`           | Remaining percentage of the filter. (LV-PUR131S, Core200S/300s/400s/600s/EverestAir)   | 142       |
-| `air_quality`           | The current air quality reading. (LV-PUR131S, Core300s/400s/600s)                      | excellent |
-| `pm2_5`                 | The current air quality reading. (Core300s/400s/600s/EverestAir)                       | 8         |
-
-| Switch                  | Description                                                                        | Example   |
-| ----------------------- | ---------------------------------------------------------------------------------- | --------- |
-| `display`               | Display On or Off                                                                  | On        |
-
-| Button                  | Description                                                                        |
-| ----------------------- | ---------------------------------------------------------------------------------- |
-| `reset_filter`          | Resets the filter life to 100%. Press it after replacing the filter. (Core 200S)   |
-
-## Fan exposed attributes
-
-VeSync air purifiers will expose the following details depending on the features supported by the model:
-
-| Attribute               | Description                                                                       | Example         |
-| ----------------------- | --------------------------------------------------------------------------------- | --------------- |
-| `mode`                  | The current mode the device is in. (LV-PUR131S, Core200S/300s/400s)               | manual          |
-| `speed`                 | The current speed setting of the device. (LV-PUR131S, Core200S/300s/400s)         | high            |
-| `speed_list`            | The available list of speeds supported by the device. (LV-PUR131S)                | high            |
-| `oscillating`           | If the fan is currently oscillating                                               | True            |
-| `active_time`           | The number of seconds since the device has been in a non-off mode. (LV-PUR131S)   | 1598            |
-| `screen_status`         | The current status of the screen. (LV-PUR131S)                                    | on              |
-| `night_light`           | The current status of the night light (Core200S/Core400s)                         | off             |
-| `child_lock`            | The current status of the child lock (Core200S/300s/400s)                         | off             |
-
-| Select                  | Description                                                                        | Example   |
-| ----------------------- | ---------------------------------------------------------------------------------- | --------- |
-| `night_light_level`     | Night light brightness level (Values: off, dim, on).                               | off       |
-
-## Humidifier
-
-Sensors and settings exposed by VeSync humidifiers.
-
-| Sensor                  | Description                                                                        | Example   |
-| ----------------------- | ---------------------------------------------------------------------------------- | --------- |
-| `humidity`              | Current humidity (in %)                                                            | 35        |
-
-| Number                  | Description                                                                        | Example   |
-| ----------------------- | ---------------------------------------------------------------------------------- | --------- |
-| `mist_level`            | Mist level intensity (Range: 1-9, Step: 1). Only available in manual mode.         | 1         |
-
-| Select                  | Description                                                                        | Example   |
-| ----------------------- | ---------------------------------------------------------------------------------- | --------- |
-| `night_light_level`     | Night light brightness level (Values: off, dim, bright).                           | off       |
-
-| Switch                  | Description                                                                        | Example   |
-| ----------------------- | ---------------------------------------------------------------------------------- | --------- |
-| `display`               | Display On or Off                                                                  | On        |
-| 'auto_off_config'       | Auto turn off when humidity target exceeded,  resume when below target             | On        |
-
-
-## Binary Sensors
-
-| Binary Sensor           | Description                                                                        | Example   |
-| ----------------------- | ---------------------------------------------------------------------------------- | --------- |
-| `water_lacks`           | Indicates whether the device needs a water refill                                  | false     |
-| `water_tank_lifted`     | Water tank is lifted                                                               | false     |
-
-## Air Fryers
-
-Sensors and settings exposed by VeSync Air Fryers.
-
-| Sensor                  | Description                                                                            | Example   |
-| ----------------------- | -------------------------------------------------------------------------------------- | --------- |
-| `cook_status`           | Current status of the fryer                                                            | cooking   |
-| `current_temp`          | Current internal temperature of the fryer,  Unknown when off.                          | 150C      |
-| `cook_set_temp`         | The target cooking temperature                                                         | 165C      |
-| `cook_set_time`         | The number of minutes for cooking                                                      | 15        |
-| `remaining_time`        | The numbers of minutes left in cooking or preheating                                   | 8         |
-| `preheat_set_time`      | The number of minutes for pre heating                                                  | 10        |
-
-
-## Extracting attribute data
-
-To get the attributes readings from supported devices, such as voltage from outlets or fan attributes, you'll have to create a [template sensor](/integrations/template#state-based-template-sensors/).
-
-In the example below, change all of the `vesync_switch`'s to match your device's entity ID.
-
-Adapted from the [TP-Link integration](/integrations/tplink/#plugs).
-
-```yaml
-template:
-  - sensor:
-    - name: "Vesync voltage"
-      state: "{{ state_attr('switch.vesync_switch', 'voltage') | float(default=0) }}"
-      unit_of_measurement: "V"
-```

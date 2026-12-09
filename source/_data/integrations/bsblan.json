@@ -19,6 +19,7 @@
     "button",
     "climate",
     "diagnostics",
+    "number",
     "sensor",
     "water_heater"
   ],

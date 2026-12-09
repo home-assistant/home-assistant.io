@@ -1,0 +1,236 @@
+---
+// Price of Home Assistant Link: "Try it free for 31 days!", a Monthly /
+// Yearly toggle, the price in display type (US dollars and euros), the
+// free trial button and the price terms. Ported as is from the Link
+// concept artifact ("Price section" in the marketing design system).
+// Without the script the monthly price shows.
+import LinkCta from "./LinkCta.astro";
+
+interface Plan {
+  usd: string;
+  eur: string;
+}
+
+interface Props {
+  title: string;
+  month: Plan;
+  year: Plan;
+  ctaHref: string;
+  ctaLabel: string;
+  note: string;
+}
+
+const { title, month, year, ctaHref, ctaLabel, note } = Astro.props;
+const plans = [
+  { id: "month", per: "a month", ...month },
+  { id: "year", per: "a year", ...year },
+];
+---
+
+<div class="price-section" data-plan="month" id="price-section">
+  <p class="price-section__title">{title}</p>
+  <div class="price-toggle" role="group" aria-label="Billing period">
+    <LinkCta id="plan-month" aria-pressed="true" aria-controls="price-section">Monthly</LinkCta>
+    <LinkCta id="plan-year" aria-pressed="false" aria-controls="price-section">Yearly</LinkCta>
+  </div>
+  <div class="price-display" aria-live="polite">
+    {
+      plans.map(({ id, per, usd, eur }) => (
+        <div class:list={["price-plan", `price-plan--${id}`]}>
+          <p class="price-amount">
+            <span class="sr-only">
+              {usd} or {eur} {per}
+            </span>
+            <span aria-hidden="true">
+              {usd}
+              <span class="slash">/</span>
+              {eur}
+              <span class="star">*</span>
+            </span>
+          </p>
+          <p class="price-per" aria-hidden="true">
+            {per}
+          </p>
+        </div>
+      ))
+    }
+  </div>
+  <span class="cta-single">
+    <LinkCta href={ctaHref}>{ctaLabel}</LinkCta>
+  </span>
+  <div class="note-wrap">
+    <p class="note">*{note}</p>
+  </div>
+</div>
+
+<script>
+  // Monthly and Yearly switch the price shown (data-plan).
+  const section = document.getElementById("price-section");
+  section?.querySelectorAll(".price-toggle button").forEach((button) =>
+    button.addEventListener("click", () => {
+      section.setAttribute("data-plan", button.id.replace("plan-", ""));
+      section
+        .querySelectorAll(".price-toggle button")
+        .forEach((other) =>
+          other.setAttribute("aria-pressed", String(other === button)),
+        );
+    }),
+  );
+</script>
+
+<style>
+  .price-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    isolation: isolate;
+    position: relative;
+  }
+  /* A blue glow behind the price, as on the Connect pages (AUX-2's
+     ConnectPrice). An ellipse that fits the section's height, so it
+     fades out before the edges and never spills onto the section
+     above. It grows slightly as the block scrolls into view. */
+  .price-section::before {
+    background: radial-gradient(
+      ellipse closest-side,
+      rgb(24 188 242 / 30%),
+      rgb(24 188 242 / 10%) 55%,
+      transparent
+    );
+    content: "";
+    inset: 0 auto;
+    left: 50%;
+    pointer-events: none;
+    position: absolute;
+    transform: translateX(-50%);
+    transition: transform 1.5s ease-out;
+    width: min(100%, 44rem);
+    z-index: -1;
+  }
+  :global(.js-reveal [data-reveal]:not(.is-in)) .price-section::before {
+    transform: translateX(-50%) scale(0.85);
+  }
+  .price-section__title {
+    padding: 12px 0;
+    font-family: var(--fonts-primary);
+    font-weight: 500;
+    font-size: var(--subtitle-m);
+    line-height: 1.2;
+    color: var(--text-subtitle);
+  }
+  .price-toggle {
+    display: inline-flex;
+    gap: 8px;
+    padding: 4px;
+    margin: 12px 0 0;
+    border-radius: var(--r-full);
+    box-shadow: inset 0 0 0 1px var(--banner-stroke);
+  }
+  .price-toggle :global(button.cta[aria-pressed="true"]) {
+    background: var(--cta-secondary);
+    color: #fff;
+    border-color: var(--cta-secondary);
+  }
+  .price-toggle :global(button.cta[aria-pressed="false"]) {
+    color: var(--text-display);
+    border-color: transparent;
+  }
+  .price-toggle :global(button.cta[aria-pressed="false"]:hover) {
+    border-color: var(--cta-secondary-hover);
+  }
+  .price-display {
+    display: grid;
+    padding-bottom: 24px;
+  }
+  .price-plan {
+    grid-area: 1 / 1;
+    transition:
+      opacity 0.3s ease,
+      transform 0.3s ease;
+  }
+  [data-plan="month"] .price-plan--year,
+  [data-plan="year"] .price-plan--month {
+    opacity: 0;
+    transform: translateY(8px);
+    visibility: hidden;
+  }
+  .price-amount {
+    padding: 20px 0 0;
+    font-family: var(--fonts-primary);
+    font-weight: 700;
+    font-size: 128px;
+    letter-spacing: -4px;
+    line-height: 1;
+    color: var(--text-display);
+    white-space: nowrap;
+    font-feature-settings:
+      "lnum" 1,
+      "pnum" 1;
+  }
+  .slash {
+    opacity: 0.2;
+    padding: 0 6px;
+  }
+  .star {
+    font-size: 36px;
+    vertical-align: top;
+    letter-spacing: 0;
+    margin-left: 4px;
+  }
+  .price-per {
+    font-family: var(--fonts-primary);
+    font-weight: 500;
+    font-size: var(--subtitle-s);
+    color: var(--text-body);
+    padding-top: 4px;
+  }
+  .cta-single {
+    padding: 4px;
+    display: inline-flex;
+  }
+  .note-wrap {
+    padding-top: 40px;
+  }
+  .note {
+    max-width: 440px;
+    padding: 16px;
+    border-radius: var(--r-xs);
+    background: #c5c6c933;
+    backdrop-filter: blur(2px);
+    font-size: var(--body-s);
+    line-height: 1.2;
+    color: var(--text-body);
+  }
+  @media (max-width: 1100px) {
+    .price-amount {
+      font-size: 96px;
+    }
+  }
+  @media (max-width: 767px) {
+    .price-section__title {
+      padding: 8px 0;
+    }
+    .price-display {
+      padding-bottom: 12px;
+    }
+    .price-amount {
+      font-size: 52px;
+      letter-spacing: -2px;
+    }
+    .slash {
+      padding: 0 2px;
+    }
+    .star {
+      font-size: 24px;
+    }
+    .cta-single {
+      padding: 6px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .price-plan {
+      transition: none;
+    }
+  }
+</style>

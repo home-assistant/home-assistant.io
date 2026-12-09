@@ -14,6 +14,7 @@ To see stations near you under **Local stations**, set your home location in Hom
 
 {% include integrations/config_flow.md %}
 
+During onboarding, Home Assistant sets up this integration for you.
 There is nothing to configure. The Radio Browser integration has no options, and you can add it only once.
 
 ## Supported functionality

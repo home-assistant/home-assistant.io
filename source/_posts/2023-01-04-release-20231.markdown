@@ -108,9 +108,9 @@ or when using a voice assistant in multiple languages at the same time.
 
 The new aliases feature can be found on each entity's more information dialog
 in the settings tab in the advanced section. If you use
-[Home Assistant Cloud](https://www.nabucasa.com/), you can also manage your
+[Home Assistant Link](https://www.nabucasa.com/) (formerly known as Home Assistant Cloud), you can also manage your
 entity aliases (and the devices to expose to Google Assistant) in your
-[Home Assistant Cloud settings](https://my.home-assistant.io/redirect/cloud/).
+[Home Assistant Link settings](https://my.home-assistant.io/redirect/cloud/).
 
 Multi-language can be an important factor when using Google Assistant, as those
 can be configured to support two languages at the same time. For example,
@@ -118,7 +118,7 @@ English and Dutch simultaneously. Aliases allow you to provide names
 for translations as an alias. For instance, I have added
 "Woonkamer stofzuiger" (Dutch) as an alias to my living room vacuum.
 
-<img class="no-shadow" src='/images/blog/2023-01/aliases-cloud-multi-language.png' alt='Screenshot showing adding multiple languages as aliases via the Home Assistant Cloud manage entities screen'>
+<img class="no-shadow" src='/images/blog/2023-01/aliases-cloud-multi-language.png' alt='Screenshot showing adding multiple languages as aliases via the Home Assistant Link manage entities screen'>
 
 It was previously possible to configure Google Assistant-specific aliases via
 YAML as well, and this remains working. You can use either YAML or easily manage

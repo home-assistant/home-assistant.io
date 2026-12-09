@@ -35,11 +35,11 @@ Screenshot of the Dashboard list.
 
 Predefined dashboards that are available in the sidebar by default:
 
-- [Home dashboard](#home-dashboard). Category: built-in. It is shown in the sidebar only while it is set as your default dashboard. If you set another dashboard as default, that dashboard appears in the sidebar instead.
+- [Overview dashboard](#overview-dashboard). Category: built-in. It is shown in the sidebar only while it is set as your default dashboard. If you set another dashboard as default, that dashboard appears in the sidebar instead.
 - [Activity dashboard](#activity-dashboard). Category: built-in.
 - Energy dashboard. Category: built-in.
 - [History dashboard](#history-dashboard). Category: built-in.
-- [Map dashboard](#map-dashboard). Category: User created. The Map dashboard is an exception: it is available out of the box, but you can edit it freely. This is why it is categorized as a **User created** dashboard.
+- [Map dashboard](#map-dashboard). Category: User created. The Map dashboard is an exception: it is available out of the box, but you can rename or delete it like your own dashboards. This is why it is categorized as a **User created** dashboard. To change its cards, [take control](#taking-control-of-a-generated-dashboard) of it.
 - [To-do lists dashboard](#to-do-lists-dashboard). Category: built-in.
 
 <p class='img'>
@@ -59,32 +59,76 @@ Some of the built-in dashboards are not shown in the sidebar by default, but are
 
 Not all of the predefined dashboards are listed under {% my lovelace_dashboards title="**Settings** > **Dashboards**" %}. The **Activity** and **History** dashboards for example are powered by their respective integrations.
 
-### Home dashboard
+### Overview dashboard
 
-The **Home** dashboard is an entry point to open other built-in dashboards based on areas or topics such as lights, climate, or media players.
+The **Overview** dashboard is the first page you see after onboarding.
+Home Assistant generates it from your devices and your {% term areas %}, and keeps it up to date.
+When you add a device or create an area, it shows up on the **Overview** dashboard without any work from you.
+From the **Overview** dashboard, you open the dashboards for each area and for topics like lights, climate, or media players.
 
-The **Home** dashboard is prepopulated by default and shows your {% term entities %} [grouped](/docs/organizing/) by [areas](/docs/organizing/areas/).
+At the top, you find your favorites and your areas.
+Summaries for topics like lights and climate tell you what is going on at home.
 
-- It uses the [sections view](/dashboards/sections/) type and [tile cards](/dashboards/tile/).
-- The first view shows all your areas and the {% term entities %} that are [assigned to those areas](/docs/organizing/areas/).
-- In addition, the dashboard provides a separate view for each area.
-- {% term entities Entities%}, such as lights, covers, and cameras are automatically grouped by {% term domain %}.
+![Overview dashboard with a welcome message, a Favorites section, area tiles grouped by floor, and summaries for lights, climate, security, media players, maintenance, and energy](/images/dashboards/overview-dashboard.png)
 
-<p class='img'>
-<img src='/images/dashboards/home-dashboard-overview.png' alt='Screenshot of the built-in Home dashboard'>
-Screenshot of the built-in Home dashboard.
-</p>
+#### Personalizing the Overview dashboard
 
-#### Editing the Home dashboard
+You decide what is shown at the top of the **Overview** dashboard and which summaries appear.
+The rest of the dashboard follows your devices and areas.
 
-1. Make sure all the {% term entities %} are [assigned to an area](/docs/organizing/areas/#assigning-an-area-to-multiple-items).
-2. In the top-right corner, select the {% icon "mdi:pencil" %} icon.
-3. You can add entities to customize which items appear on your dashboard.
-4. If you don't like how the cards are arranged, [you can reorder floors and areas](/docs/organizing/areas/#reordering-areas-on-built-in-dashboards) under {% my areas title="**Settings** > **Areas, labels & zones**" %}.
+1. In the sidebar, select **Overview**.
+2. In the top right, select **Edit overview** {% icon "mdi:pencil" %}.
+   - On a phone or in a narrow window, select the menu {% icon "mdi:dots-vertical" %} first.
+   - Result: The **Edit Overview page** dialog opens.
+
+     ![The Edit Overview page dialog with the Personalize and Summaries sections](/images/dashboards/overview-edit-dialog.png)
+3. To hide the greeting, turn off **Welcome message**.
+4. To pin an entity to the top of the dashboard, under **Favorite entities**, select **Add favorite** and choose the entity.
+   - Repeat this step for each entity you want to pin.
+5. To show only the entities you picked yourself, turn off **Suggested entities**.
+   - Suggestions only use the space that your favorites leave free. If your favorites fill the section, no suggestions are shown, and you can't change this setting.
+6. Under **Summaries**, turn off the summaries you don't need.
+   - A summary only appears on the dashboard if there is something to show. For example, **Lights** needs at least one light.
+   - To change their order, drag a summary by its handle {% icon "mdi:drag-horizontal-variant" %}.
+7. To add a link to another page of Home Assistant, select **Add shortcut**.
+   - Enter the **Navigation path** and a **Label**, and choose an **Icon** and a **Color**.
+   - Result: The shortcut is added as a tile to the summaries.
+8. Select **Save**.
+   - Result: The **Overview** dashboard shows your changes.
+
+The **Overview** dashboard organizes your devices by area.
+To get the most out of it, [create your areas](/docs/organizing/areas/#creating-an-area) and [assign your devices to them](/docs/organizing/areas/#assigning-an-area-to-multiple-items).
+
+#### Moving a card on the Overview dashboard
+
+Home Assistant arranges the cards on the **Overview** dashboard for you, so you can't move the cards one by one.
+You can change the order of the cards in the following ways:
+
+- To show an entity at the top of the dashboard, [add it to your favorites](#personalizing-the-overview-dashboard).
+- To change the order of your floors and areas, follow the steps in [Reordering areas on built-in dashboards](/docs/organizing/areas/#reordering-areas-on-built-in-dashboards).
+
+To arrange every card yourself, use a dashboard that you created yourself.
+For the steps, refer to [Creating a new dashboard](#creating-a-new-dashboard).
+
+#### Deleting a card from the Overview dashboard
+
+Home Assistant creates the cards on the **Overview** dashboard for you, so you can't delete the cards one by one.
+To remove a card, hide its entity.
+A hidden entity keeps working, but dashboards that Home Assistant creates for you no longer show it.
+
+1. On the **Overview** dashboard, open the area or the summary that shows the card.
+2. Select the name on the card.
+   - Result: The {% term "more info dialog" %} of the entity opens.
+3. In the top right of the dialog, select **Settings** {% icon "mdi:cog-outline" %}.
+4. Turn off **Visible**.
+5. Select **Update**.
+   - Result: The card is no longer shown on the **Overview** dashboard.
+
+To show the card again, follow the steps in [Hiding an entity](/docs/configuration/customizing-entities/#hiding-an-entity), and turn on **Visible**.
 
 #### Troubleshooting: entity is not showing
 
-1. Not all devices or entity types are automatically added to the **Home** dashboard.
+1. Not all devices or entity types are automatically added to the **Overview** dashboard.
 2. Make sure the entity is [assigned to an area](/docs/organizing/areas/#assigning-an-area-to-multiple-items) and check the dashboard again.
 
 ### History dashboard
@@ -101,7 +145,10 @@ The predefined **Map** dashboard is populated by the [Map card](/dashboards/map/
 
 You can edit this dashboard like any other dashboard. For example, you can edit the [view](/dashboards/views/) to use the **Sidebar** instead of the default **Panel** view type if you like. The **People**, **Devices**, and **Zones** tabs are only available in the **Panel** view type, so they are no longer shown when you switch. To change the look of the map, such as its **Map style**, edit the map card and expand **Appearance**.
 
-The base map comes from the [Map tiles](/integrations/map_tiles/) integration, which needs no setup. If you want another map, for example with other entities or settings, you can [create a new dashboard](#creating-a-new-dashboard) from the **Map** template.
+The base map comes from the [Map tiles](/integrations/map_tiles/) integration, which needs no setup.
+If you want another map, for example with other entities or settings, you can [create a new dashboard](#creating-a-new-dashboard) from the **Map** template.
+To choose which entities it shows, [take control](#taking-control-of-a-generated-dashboard) of the new dashboard, and then edit its map card.
+For the settings, refer to [Map card](/dashboards/map/#card-settings).
 
 #### Maps and presence detection
 
@@ -184,35 +231,67 @@ The default dashboard is the dashboard that is shown when you open Home Assistan
 
 ## Creating a new dashboard
 
-The built-in dashboards update themselves when you add new devices. If you want a customized dashboard, it is recommended not to change the **Overview** dashboard, but to create a new dashboard instead.
-
-This will leave the default dashboard intact.
+The built-in dashboards are generated for you, so you can't place your own cards on them.
+When you want to decide yourself what goes where, create your own dashboard.
+The built-in dashboards stay as they are, but you can still adjust some of them.
+For example, you can [personalize the Overview dashboard](#personalizing-the-overview-dashboard) and [add favorites to the Security dashboard](#adding-favorites-to-the-security-dashboard).
 
 1. Go to {% my lovelace_dashboards title="**Settings** > **Dashboards**" %}.
 2. Select **Add dashboard**.
-3. In the dialog, choose one of the options:
-   - If you want to start with a pre-populated dashboard, choose **Overview (Legacy)** or one of the suggested ones, such as the **Map** dashboard.
-   - If you want to start with a completely empty dashboard, choose **New dashboard from scratch**.
-
-4. In the **Add new dashboard** dialog, enter a name and select an icon.
-   - Define if this dashboard should be visible only to the admin user.
-   - Define if you want the dashboard to be listed in the sidebar.
-   - Select **Create**.
-   - Result: The dashboard is added.
+3. Choose how to start.
+   - To start with an empty dashboard, select **New dashboard from scratch**.
+   - To start from a template, select it under **Dashboards**. Examples are **Overview (Legacy)** and **Map**. A dashboard made from a template is generated for you. To change its cards, [take control](#taking-control-of-a-generated-dashboard) of it.
+   - To show a webpage, refer to [Webpage dashboard](#webpage-dashboard).
+4. In the **Add new dashboard** dialog, enter a **Title** and select an **Icon**.
+   - Home Assistant fills in the **URL** from the title. If you change the title later, the URL stays the same.
+   - To show the dashboard only to administrators, turn on **Admin-only**. For more information, refer to [Making a dashboard admin-only](#making-a-dashboard-admin-only).
+   - To open the dashboard from the sidebar, leave **Add to sidebar** turned on.
+5. Select **Create**.
+   - Result: The dashboard is added to the list of dashboards.
 
 ## Editing a new dashboard
 
-1. Open your new dashboard and in the top right of the screen, select the {% icon "mdi:pencil" %} button.
-   - Result: The **Edit dashboard** dialog appears.
-2. Select the areas you want to show on this new dashboard and select **Save**.
-3. If you want to have more detailed control over the dashboard, you need to take control:
-     - This means that this dashboard is no longer automatically updated when new dashboard elements become available.
-     - Once you've taken control, you can't get this specific dashboard back to update automatically. However, you can create a new default dashboard.
-     - To continue, in the dialog, select the three dots {% icon "mdi:dots-vertical" %} menu, then select **Take control**.
-4. You can now [add a badge](/dashboards/badges/#adding-a-badge-to-your-dashboard), [add a card](/dashboards/cards/#adding-cards-to-your-dashboard), or [add a view](/dashboards/views/#adding-a-view-to-a-dashboard).
-5. To **undo** or **redo** a change, select the buttons on top of the dashboard.
+How you edit a dashboard depends on how you created it:
 
-   ![Screenshot of the undo and redo buttons on top of the dashboard](/images/dashboards/dashboard-undo-redo.png)
+- If you created it from a template, such as **Overview (Legacy)** or **Map**, it is generated for you. To change it, first [take control](#taking-control-of-a-generated-dashboard) of it. Then you can edit the cards that the template created.
+- If you created it from scratch, it is ready to edit. Follow these steps.
+
+1. To open your new dashboard, go to {% my lovelace_dashboards title="**Settings** > **Dashboards**" %} and select it in the list.
+   - If you left **Add to sidebar** turned on, you can also select its name in the sidebar.
+   - Result: The dashboard has one view. The view uses the [sections view](/dashboards/sections/) layout and has one section, called **New section**.
+2. In the top right, select **Edit dashboard** {% icon "mdi:pencil" %}.
+   - On a narrow screen, such as a phone, this option might be under **Menu** {% icon "mdi:dots-vertical" %}.
+3. In the section, select **Add card** {% icon "mdi:plus" %}.
+4. Choose how to add the card.
+   - To start from your devices, on the **By entity** tab, select one or more entities. Then select one of the suggested cards. The card is added right away.
+   - To pick a card type first, on the **By card** tab, select the card. Adjust the card if you like, and select **Save**.
+   - Result: The card is shown in the section.
+5. To rearrange your cards, drag them to a new position.
+6. To undo or redo a change, select **Undo** or **Redo** on top of the dashboard.
+
+   ![Undo and redo buttons on top of the dashboard](/images/dashboards/dashboard-undo-redo.png)
+
+7. When you are done, in the top right, select **Done**.
+
+From here, you can [add a badge](/dashboards/badges/#adding-a-badge-to-your-dashboard), [add more cards](/dashboards/cards/#adding-cards-to-your-dashboard), or [add a view](/dashboards/views/#adding-a-view-to-a-dashboard).
+
+## Taking control of a generated dashboard
+
+A dashboard that you created from a template, such as **Overview (Legacy)**, is generated for you.
+Home Assistant keeps it up to date when you add new devices.
+To change its cards one by one, take control of it.
+After that, the dashboard no longer updates on its own, and you can't undo this step.
+To get a generated dashboard again, [create a new dashboard](#creating-a-new-dashboard) from the template.
+
+You can't take control of the [Overview dashboard](#overview-dashboard).
+You don't need to take control of a dashboard that you created from scratch.
+
+1. Open the dashboard, and in the top right, select **Edit dashboard** {% icon "mdi:pencil" %}.
+   - Result: The **Edit dashboard** dialog opens. For **Overview (Legacy)**, you can choose the **Areas to display** here without taking control.
+   - For some templates, such as **Map**, the **Take control of your dashboard** dialog opens directly. In that case, continue with step 3.
+2. In the dialog, select the three dots {% icon "mdi:dots-vertical" %} menu, and then select **Take control**.
+3. Read the text in the dialog. To continue, select **Take control**.
+   - Result: You can now change the cards of the dashboard. For the steps, refer to [Dashboard cards](/dashboards/cards/).
 
 ## Setting a background for a dashboard
 
@@ -227,9 +306,23 @@ You can set a background image for a whole dashboard. The background is shown be
    - The settings are the same as for a view. For a description of each setting, refer to [view-specific background settings](/dashboards/views/#view-specific-background-settings).
 5. Select **Update**.
 
-The **Background** tab is not available for [YAML dashboards](#adding-yaml-dashboards) and for dashboards that are still generated automatically. To set a background for a generated dashboard, [take control](#editing-a-new-dashboard) of it first.
+The **Background** tab is not available for [YAML dashboards](#adding-yaml-dashboards) and for dashboards that are still generated automatically. To set a background for a generated dashboard, [take control](#taking-control-of-a-generated-dashboard) of it first.
 
-## Deleting a dashboard
+## Duplicating a dashboard
+
+To start a new dashboard from one that you already have, duplicate it. The copy has all the views and cards of the original. You can duplicate the dashboards that you created in the UI, and the [Map dashboard](#map-dashboard). You can't duplicate the built-in dashboards or [YAML dashboards](#adding-yaml-dashboards).
+
+1. Go to {% my lovelace_dashboards title="**Settings** > **Dashboards**" %}.
+2. On the right of the dashboard you want to duplicate, select the **Overflow menu** {% icon "mdi:dots-vertical" %} and then **Duplicate**.
+   - Result: The **Add new dashboard** dialog opens. The title is the title of the original, followed by **(copy)**.
+3. If you like, change the title and the icon.
+4. Choose if the dashboard is **Admin-only**, and if you want to **Add to sidebar**.
+   - These settings aren't copied from the original.
+5. Select **Create**.
+   - Result: The copy is added to the list of dashboards.
+   - In the copy, most links to the original dashboard now open the copy instead. For example, a card that opens a view of the original now opens that view in the copy. Links that you typed into the text of a card, such as a Markdown card, still open the original.
+
+## Deleting dashboards
 
 If you do not use one of the predefined dashboards, or created a dashboard you no longer need, you can delete that dashboard. It will then no longer show in the sidebar.
 
@@ -238,9 +331,19 @@ If you do not use one of the predefined dashboards, or created a dashboard you n
 3. In the dialog, select **Delete**.
    ![Deleting a dashboard](/images/dashboards/delete_dashboard.png)
 
+To delete several dashboards at once:
+
+1. Go to {% my lovelace_dashboards title="**Settings** > **Dashboards**" %}.
+2. Select the {% icon "mdi:format-list-checks" %} **Enter selection mode** button.
+3. Select the dashboards you want to delete.
+4. In the bar at the top of the list, select **Delete**, then confirm.
+   - Result: The selected dashboards are permanently deleted.
+
+You can only delete dashboards you created in the UI. Built-in dashboards and dashboards configured in YAML are skipped. In that case, the dialog tells you how many of the selected dashboards can be deleted.
+
 ## Adding or removing a dashboard from the sidebar
 
-Except for the built-in **Overview**, any dashboard that is listed in {% my lovelace_dashboards title="**Settings** > **Dashboards**" %} can be added to or removed from the vertical bar on the left side of Home Assistant UI at any time. This is different from [reordering or hiding items that are already in the sidebar](#reorganizing-items-in-the-sidebar).
+Except for the built-in **Overview**, any dashboard that is listed in {% my lovelace_dashboards title="**Settings** > **Dashboards**" %} can be added to or removed from the vertical bar on the left side of Home Assistant UI at any time. This is different from [reordering or hiding items that are already in the sidebar](/dashboards/customizing-the-sidebar/#reorganizing-items-in-the-sidebar).
 
 To add or remove a dashboard from the sidebar:
 
@@ -249,22 +352,18 @@ To add or remove a dashboard from the sidebar:
 3. In the dashboard editing dialog, next to **Add to sidebar**, turn the setting on or off.
 4. Select **Update**.
 
-## Reorganizing items in the sidebar
+## Making a dashboard admin-only
 
-You can define which elements are shown in the sidebar and the order in which they appear.
+An admin-only dashboard is only shown to [administrators](/docs/configuration/user-configuration/#about-user-accounts). Other users don't see it in their sidebar and can't open it. For example, use it for a dashboard with system information, such as updates and backups, or for a dashboard you are still building. Admin-only hides the dashboard, but not the entities on it. Other users can still see and control them in other places. To change this setting, you need to be an administrator.
 
-1. Go to {% my profile_preferences title="**User profile** > **Appearance**" %}.
-2. Next to **Change the order and hide items from the sidebar**, select **Edit**.
-3. Drag and drop items to reorder them, and toggle items to show or hide them.
-4. Select **Save**.
+To make a dashboard admin-only:
 
-## Restoring the sidebar to its defaults
-
-If you have customized your sidebar by hiding items or changing their order, you can restore the sidebar to its default settings.
-
-1. Go to {% my profile_preferences title="**User profile** > **Appearance**" %}.
-2. Next to **Change the order and hide items from the sidebar**, select **Edit**.
-3. Select the three dots {% icon "mdi:dots-vertical" %} menu, then select **Reset to defaults**.
+1. Go to {% my lovelace_dashboards title="**Settings** > **Dashboards**" %}.
+2. On the right of the dashboard, select the **Overflow menu** {% icon "mdi:dots-vertical" %} and then **Edit**.
+3. Turn on **Admin-only**.
+   - You can't turn this on for the default dashboard. To make it admin-only, first [set another dashboard as default](#setting-a-default-dashboard).
+   - To show the dashboard to all users again, turn this setting off.
+4. Select **Update**.
 
 ## Adding YAML dashboards
 
@@ -362,7 +461,6 @@ You can also add YAML dashboards when your main dashboard is configured in the U
 
 ```yaml
 lovelace:
-  mode: storage
   # Add YAML dashboards
   dashboards:
     yaml-dashboard: # Needs to contain a hyphen (-)

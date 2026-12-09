@@ -45,7 +45,7 @@ What devices have been certified?
 
 These Matter devices that work over Wi-Fi are all about giving you freedom to control your current hardware – switch lights on and off and dim them automatically – without replacing it all. The shading actuator is particularly useful in continental Europe, where shutters are more common. It has a good energy-saving use case to reduce the need for air conditioning, since automatic shutters help keep your home cool in summer and warm in winter, potentially reducing utility bills. This also reflects ELTAKO’s wider focus on sustainability – from low-power devices to recyclable packaging and shipping materials.
 
-In case you didn’t know, when using Matter devices with Home Assistant you have local control with no need for external internet for day-to-day operation. If you do want to access your dashboard while you’re away from home, using [Home Assistant Cloud](/cloud/) is a simple, secure, way to do this (and help fund Home Assistant’s development in the process!).
+In case you didn’t know, when using Matter devices with Home Assistant you have local control with no need for external internet for day-to-day operation. If you do want to access your dashboard while you’re away from home, using [Home Assistant Link](/cloud/) (formerly known as Home Assistant Cloud) is a simple, secure, way to do this (and help fund Home Assistant’s development in the process!).
 
 ## Professional quality, support for all
 

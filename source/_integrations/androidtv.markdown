@@ -36,8 +36,8 @@ Retrieve the running apps as the list of sources:
   description: "Whether or not to retrieve the running apps as the list of sources. If this option is checked, the running apps will be retrieved and used as the sources. If not, there will be only one source: the current app."
 Exclude apps with unknown name:
   description: "Exclude app with unknown name from the source list. If this option is checked, then only apps configured in `Configured Application List` option will be listed among the sources."
-Use screen capture for album art:
-  description: "Determines if album art should be pulled from what is shown on screen."
+Interval in minutes between screen capture for album art:
+  description: "How often, in minutes, to take a screen capture of the device and show it as album art. A new screen capture is also taken when the app in the foreground changes. Screen captures can slow down some devices. Set to 0 to turn them off. Defaults to 5, and the maximum is 15."
 ADB shell turn off command:
   description: "ADB shell command to override default turn off command. Leave empty to use default."
 ADB shell turn on command:
@@ -83,6 +83,35 @@ If the setup for your Android or Fire TV device fails, then there is probably an
 6. If your device drops off WiFi, breaking the ADB connection and causing the {% term entity %} to become unavailable in Home Assistant, you could install a wake lock utility (such as [Wakelock](https://github.com/d4rken/wakelock-revamp)) to prevent this from happening. Some users have reported this problem with Xiaomi Mi Box devices.
 
 7. If you are using the [Python ADB implementation](#1-python-adb-implementation) approach, as mentioned above, there may be some issues with newer devices. In this case, you should use the [ADB server](#2-adb-server) approach instead.
+
+{% details "The device only offers wireless debugging" %}
+
+Some devices with newer Android versions only offer **Wireless debugging** instead of ADB on port 5555. The connection port shown on that screen is not 5555, and it can change. To switch such a device to port 5555, use a computer with [Android SDK Platform Tools](https://developer.android.com/tools/releases/platform-tools) installed:
+
+1. On the device, turn on **Wireless debugging**.
+2. Select **Pair device with pairing code**. Run the following command with the address shown there, and enter the pairing code when prompted:
+
+   ```bash
+   adb pair <ip>:<pairing_port>
+   ```
+
+3. Go back to the main **Wireless debugging** screen. It shows an address with a different port. Connect to that address:
+
+   ```bash
+   adb connect <ip>:<port>
+   ```
+
+4. Switch ADB to port 5555. Unlike **Wireless debugging**, the connection on port 5555 isn't encrypted, so only use it on a network you trust:
+
+   ```bash
+   adb -s <ip>:<port> tcpip 5555
+   ```
+
+5. In Home Assistant, set up the integration with the device's IP address and port 5555.
+
+Behavior varies between devices and software versions, and you may need to repeat these steps after the device restarts. For more information, see the [Android Debug Bridge documentation](https://developer.android.com/tools/adb).
+
+{% enddetails %}
 
 ## Device Unavailable
 

@@ -313,6 +313,11 @@ layout: null
 /ios/beta https://companion.home-assistant.io/app/ios/beta
 /ios/beta-auth /docs/ecosystem/ios
 /ios/dev-auth /docs/ecosystem/ios
+/cloud /link/ 301
+/cloud/ /link/ 301
+/cloud/alexa /link/alexa
+/cloud/google_assistant /link/google_assistant
+/cloud/troubleshooting /link/troubleshooting
 /docs/ecosystem/ios/ https://companion.home-assistant.io/
 /docs/ecosystem/ios/devices_file https://companion.home-assistant.io/
 /docs/ecosystem/ios/integration https://companion.home-assistant.io/docs/integrations/integrations
@@ -345,7 +350,6 @@ layout: null
 /docs/z-wave /integrations/zwave_js
 /docs/z-wave/adding /integrations/zwave_js#how-can-i-add-include-a-new-device-to-my-z-wave-network
 /docs/z-wave/control-panel /integrations/zwave_js#using-z-wave-js
-/docs/z-wave/controllers/#aeotec-stick /docs/z-wave/controllers/#aeotec-z-stick
 /docs/z-wave/device-specific /integrations/zwave_js
 /docs/z-wave/devices /integrations/zwave_js#supported-devices-and-command-classes
 /docs/z-wave/entities /integrations/zwave_js#using-z-wave-js
@@ -369,7 +373,7 @@ layout: null
 /integrations/blueprint /docs/automation/using_blueprints
 /integrations/trace /docs/automation/testing/#traces
 /integrations/hassio /hassio
-/integrations/cloud.alexa /cloud/alexa
+/integrations/cloud.alexa /link/alexa
 /integrations/imap_email_content /integrations/imap/#using-events
 /integrations/webhook /triggers/webhook/
 /getting-started/automation-create-first /getting-started/automation
@@ -440,6 +444,7 @@ layout: null
 # Moved marketing pages / rebranding
 /skyconnect /connectzbt1
 /no-device-left-behind /connect/aux-2/ 301
+/hardware /products/ 301
 
 # Month of "What the Heck?!"
 /wth /what-the-heck/ 301
@@ -541,6 +546,7 @@ layout: null
 /state-of-the-union /blog/2019/11/22/state-of-the-union
 /blog/2022/03/30/release-20224 /blog/2022/04/06/release-20224/
 /blog/2024/01/11/voice-assistant-contest /blog/2024/01/17/voice-assistant-contest
+/blog/categories/cloud/ /blog/categories/home-assistant-link/ 301
 
 # Removed integrations
 /integrations/acer_projector /more-info/removed-integration 301
@@ -577,6 +583,7 @@ layout: null
 /integrations/coinmarketcap /more-info/removed-integration 301
 /integrations/coronavirus /more-info/removed-integration 301
 /integrations/crimereports /more-info/removed-integration 301
+/integrations/crownstone /more-info/removed-integration 301
 /integrations/cups /more-info/removed-integration 301
 /integrations/darksky /more-info/removed-integration 301
 /integrations/de_dietrich /more-info/removed-integration 301
@@ -607,6 +614,7 @@ layout: null
 /integrations/etherscan /more-info/removed-integration 301
 /integrations/facebox /more-info/removed-integration 301
 /integrations/fedex /more-info/removed-integration 301
+/integrations/fitbit /more-info/removed-integration 301
 /integrations/flick_electric /more-info/removed-integration 301
 /integrations/flunearyou /more-info/removed-integration 301
 /integrations/fortigate /more-info/removed-integration 301
@@ -879,6 +887,10 @@ layout: null
 /actions/hassio.addon_start /actions/hassio.app_start/ 301
 /actions/hassio.addon_stdin /actions/hassio.app_stdin/ 301
 /actions/hassio.addon_stop /actions/hassio.app_stop/ 301
+
+# Deprecated iZone airflow actions, replaced by the zone damper number entities
+/actions/izone.airflow_max /integrations/izone/#zone-dampers 301
+/actions/izone.airflow_min /integrations/izone/#zone-dampers 301
 
 # Template function category pages merged into index
 /template-functions/category/area/ /template-functions/#area

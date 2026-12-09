@@ -64,7 +64,7 @@ We really appreciate Resillion for taking on this challenge. Not only were we th
     <em style="text-align: right; display: block;">- Jan Claes, Head of testing services - C&I Global, Resillion</em>
 </div>
 
-This is another example of something that's only possible because of the support we get from users subscribing to [Home Assistant Cloud](/cloud/). Certification would be very difficult for any other open-source project, but we have the funding first to build a great server and also to pay for the required testing. Now this open source implementation exists and can be used by any project looking to add Matter.
+This is another example of something that's only possible because of the support we get from users subscribing to [Home Assistant Link](/cloud/) (formerly known as Home Assistant Cloud). Certification would be very difficult for any other open-source project, but we have the funding first to build a great server and also to pay for the required testing. Now this open source implementation exists and can be used by any project looking to add Matter.
 
 ## The future Matters
 

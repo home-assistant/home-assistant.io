@@ -268,6 +268,19 @@ actions:
         format: "html"
 ```
 
+### Room mentions
+
+Adding `@room` to a message does not guarantee an audible notification for everyone in the room.
+Matrix has legacy notification rules that can recognize this text, but notification behavior also depends on room permissions and each recipient's notification settings.
+
+The integration does not send the structured `m.mentions` metadata described in the [Matrix mention specification](https://spec.matrix.org/v1.16/client-server-api/#user-and-room-mentions).
+This applies to both `matrix.send_message` and the Matrix notification platform.
+The supported message options are `format`, `images`, and `thread_id`; adding `m.mentions` to `data` does not forward it to Matrix.
+Using HTML formatting does not enable structured mentions either.
+
+If messages arrive without an alert, check the bot's permission to notify the room and the receiving client's room notification and sound settings.
+Home Assistant cannot force a recipient's client to play a sound.
+
 ### Images in notification
 
 It is possible to send images with notifications. To do so, add a list of paths in the notification `data`.

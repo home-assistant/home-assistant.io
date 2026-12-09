@@ -39,6 +39,7 @@ There is currently support for the following Home Assistant Platforms:
 - [Media player](#media-player-entities)
 - [Dashboard displays](#dashboards)
 - [Button](#favorite-current-song-button)
+- [Switch](#queue-settings)
 
 Depending on the player provider, additional platforms are supported: [Number, Select, Sensor, Switch, Text](#player-options).
 
@@ -96,6 +97,17 @@ This feature requires Music Assistant server version 2.10 or later.
 ### Favorite current song button
 
 The Music Assistant integration creates a button entity for each player to favorite the current song. Pressing this button (manually or by automation) adds the current song to your Music Assistant favorites. This works for songs stored locally as well as for tracks from streaming providers. It also works with remote content such as Spotify Connect, AirPlay, or a radio station, as long as the external source provides an artist and title combination (and optionally the album). 
+
+### Queue settings
+
+The Music Assistant integration creates two switch entities for the queue of each player:
+
+- **Crossfade**: Fades the end of each track into the start of the next one.
+- **Autoplay**: Keeps playing similar music when the queue runs out. Autoplay can't be turned on while repeat is on.
+
+The switches belong to the player's own queue. While a player plays along with another player, change them on that other player.
+
+These entities require Music Assistant server version 2.11 or later.
 
 ### Player options
 

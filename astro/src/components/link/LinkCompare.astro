@@ -1,0 +1,320 @@
+---
+// "Link does things differently": Home Assistant Link beside Big Tech
+// clouds, row by row, on the page's navy. Ported as is from the Link
+// concept artifact: Link's column is tinted HA Blue with a happy blue
+// house on each point (it hops, grins and blinks when its row is hovered), the other
+// column has a sad orange house (it droops). The rows are an ARIA table, so each pair reads as
+// one row to screen readers.
+export interface ComparePoint {
+  title: string;
+  text: string;
+}
+
+interface Props {
+  // Each row: Link's point, then the other cloud's.
+  rows: [ComparePoint, ComparePoint][];
+  ours: string;
+  theirs: string;
+}
+
+const { rows, ours, theirs } = Astro.props;
+
+// The little house: body, two eyes, and a smile or a frown.
+const body =
+  "M120,109.38c0,4.12-3.38,7.5-7.5,7.5H7.5c-4.12,0-7.5-3.38-7.5-7.5v-45c0-4.12,2.39-9.89,5.3-12.8L54.7,2.19c2.92-2.92,7.69-2.92,10.61,0l49.39,49.39c2.92,2.92,5.3,8.68,5.3,12.8v45Z";
+const smile = "M80,80.88c0,11.05-8.95,20-20,20s-20-8.95-20-20h40Z";
+const frown = "M44,96.88c0-8.84,7.16-16,16-16s16,7.16,16,16";
+---
+
+<div class="compare-grid" role="table" aria-label={`${ours} compared with ${theirs}`}>
+  <div class="row row--head" role="row">
+    <div class="col col--link" role="columnheader">
+      <span class="head head--link">{ours}</span>
+    </div>
+    <div class="col col--cloud" role="columnheader">
+      <span class="head head--cloud">{theirs}</span>
+    </div>
+  </div>
+  {
+    rows.map(([link, cloud]) => (
+      <div class="row" role="row">
+        <div class="col col--link" role="cell">
+          <div class="cell" data-reveal>
+            <div class="specs-item__head">
+              <svg class="mark mark--link casita" viewBox="0 0 120 116.88" aria-hidden="true">
+                <g class="casita__body">
+                  <path d={body} fill="#18bcf2" />
+                  <g class="casita__eyes">
+                    <circle cx="33" cy="65.88" r="8" fill="#f2f4f9" />
+                    <circle cx="87" cy="65.88" r="8" fill="#f2f4f9" />
+                  </g>
+                  <path class="casita__mouth" d={smile} fill="#f2f4f9" />
+                </g>
+              </svg>
+              <h3>{link.title}</h3>
+            </div>
+            <p class="specs-item__body">{link.text}</p>
+          </div>
+        </div>
+        <div class="col col--cloud" role="cell">
+          <div class="cell" data-reveal>
+            <div class="specs-item__head">
+              <svg class="mark mark--cloud casita" viewBox="0 0 120 116.88" aria-hidden="true">
+                <g class="casita__body">
+                  <path d={body} fill="#f7931e" />
+                  <g class="casita__eyes">
+                    <circle cx="33" cy="65.88" r="8" fill="#f2f4f9" />
+                    <circle cx="87" cy="65.88" r="8" fill="#f2f4f9" />
+                  </g>
+                  <path class="casita__mouth" d={frown} fill="none" stroke="#f2f4f9" stroke-width="6" />
+                </g>
+              </svg>
+              <h3>{cloud.title}</h3>
+            </div>
+            <p class="specs-item__body">{cloud.text}</p>
+          </div>
+        </div>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .compare-grid {
+    display: grid;
+    gap: 0;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px;
+  }
+  .col {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px 24px 28px;
+  }
+  .col--link {
+    background: #18bcf214;
+  }
+  /* Only the cell contents fade up on scroll (data-reveal). The cells
+     themselves stay put, so Link's blue strip never splits apart. */
+  .cell {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  /* Hovering a row lights up both of its cells, so the two points read
+     as a pair. The highlight is a layer between each cell's background
+     and its content, so Link's blue strip stays unbroken. */
+  .row:not(.row--head) .col {
+    position: relative;
+    isolation: isolate;
+  }
+  .row:not(.row--head) .col::before {
+    content: "";
+    position: absolute;
+    inset: 4px 10px 12px;
+    z-index: -1;
+    border-radius: var(--r-m);
+    opacity: 0;
+    transition: opacity 0.2s ease-in-out;
+    pointer-events: none;
+  }
+  .row:not(.row--head) .col--link::before {
+    background: #18bcf21f;
+    box-shadow: inset 0 0 0 1px #18bcf266;
+  }
+  .row:not(.row--head) .col--cloud::before {
+    background: #ffffff0d;
+    box-shadow: inset 0 0 0 1px #ffffff29;
+  }
+  .row:not(.row--head):hover .col::before {
+    opacity: 1;
+  }
+  .row--head .col {
+    padding-top: 24px;
+    padding-bottom: 8px;
+    border-radius: var(--r-m) var(--r-m) 0 0;
+  }
+  .row:last-child .col--link {
+    border-radius: 0 0 var(--r-m) var(--r-m);
+  }
+  .row--head .col--cloud,
+  .row:not(.row--head) .col--cloud {
+    background: transparent;
+  }
+  .head {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 16px;
+    border-radius: var(--r-full);
+    font-family: var(--fonts-secondary);
+    font-stretch: 99%;
+    font-weight: 700;
+    font-size: var(--label);
+    line-height: 1;
+    text-transform: uppercase;
+    align-self: flex-start;
+  }
+  .head--link {
+    background: var(--cta-default);
+    color: var(--text-display);
+  }
+  .head--cloud {
+    box-shadow: inset 0 0 0 1px var(--text-on-dark-body);
+    color: var(--text-on-dark-body);
+  }
+  .specs-item__head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0 0;
+  }
+  h3 {
+    padding: 4px 0;
+    font-size: var(--h3);
+    letter-spacing: var(--h34-ls);
+    color: var(--text-on-dark-heading);
+  }
+  .col--cloud h3 {
+    color: var(--text-on-dark-body);
+  }
+  .specs-item__body {
+    padding: 4px 0;
+    font-size: var(--body-m);
+    line-height: 1.3;
+    color: #fff;
+  }
+  .col--cloud .specs-item__body {
+    color: var(--text-on-dark-body);
+  }
+  .mark {
+    display: block;
+    flex: none;
+  }
+  .casita {
+    overflow: visible;
+    width: 32px;
+    height: 31px;
+  }
+  .casita__body,
+  .casita__eyes,
+  .casita__mouth {
+    transform-box: fill-box;
+  }
+  .casita__body {
+    transform-origin: 50% 100%;
+  }
+  .casita__eyes,
+  .casita__mouth {
+    transform-origin: 50% 50%;
+  }
+  /* Link's house hops, grins and blinks once on hover. */
+  .row:hover .col--link .casita__body {
+    animation: casita-hop 0.9s cubic-bezier(0.3, 0, 0.3, 1) 1;
+  }
+  .row:hover .col--link .casita__mouth {
+    animation: casita-grin 0.9s ease-in-out 1;
+  }
+  .row:hover .col--link .casita__eyes {
+    animation: casita-blink 0.9s ease-in-out 1;
+  }
+  /* The other house droops while hovered. */
+  .mark--cloud .casita__body,
+  .mark--cloud .casita__eyes {
+    transition: transform 0.5s ease-in-out;
+  }
+  .row:hover .col--cloud .casita__body {
+    transform: rotate(-6deg) translateY(3%);
+  }
+  .row:hover .col--cloud .casita__eyes {
+    transform: translateY(12%) scaleY(0.75);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .casita .casita__body,
+    .casita .casita__eyes,
+    .casita .casita__mouth {
+      animation: none !important;
+      transition: none !important;
+    }
+    .row:hover .col--cloud .casita__body,
+    .row:hover .col--cloud .casita__eyes {
+      transform: none;
+    }
+  }
+  @media (max-width: 767px) {
+    .row {
+      gap: 8px;
+    }
+    .col {
+      padding: 14px 10px 18px;
+    }
+    .row--head .col {
+      padding-top: 14px;
+    }
+    .row:not(.row--head) .col::before {
+      inset: 2px 4px 6px;
+    }
+    .head {
+      padding: 6px 10px;
+      font-size: 10px;
+    }
+    .specs-item__head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+    .casita {
+      width: 26px;
+      height: 25px;
+    }
+    h3 {
+      font-size: 16px;
+    }
+    .specs-item__body {
+      font-size: 14px;
+    }
+  }
+
+  @keyframes casita-hop {
+    0%,
+    to {
+      transform: translateY(0) scale(1, 1);
+    }
+    15% {
+      transform: translateY(0) scale(1.1, 0.88);
+    }
+    40% {
+      transform: translateY(-18%) scale(0.95, 1.06);
+    }
+    65% {
+      transform: translateY(0) scale(1.07, 0.93);
+    }
+    82% {
+      transform: translateY(0) scale(1, 1);
+    }
+  }
+  @keyframes casita-grin {
+    0%,
+    15%,
+    70%,
+    to {
+      transform: scale(1);
+    }
+    40% {
+      transform: scale(1.15, 1.2);
+    }
+  }
+  @keyframes casita-blink {
+    0%,
+    80%,
+    to {
+      transform: scaleY(1);
+    }
+    88% {
+      transform: scaleY(0.1);
+    }
+  }
+</style>

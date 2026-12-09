@@ -39,6 +39,22 @@ If you are using a third-party device (for example, not reading directly from yo
 
 To accomplish this, you can use the [utility_meter integration](/integrations/utility_meter/). With this integration you define as many tariffs as required by your utility provider.
 
+## Power measurement sign conventions
+
+When you add a power sensor to a **Grid** or **Home battery storage** source, Home Assistant needs to know how your sensor represents the direction of flow. You set this with the **Type of power measurement** option in the source's configuration dialog.
+
+Three options are available:
+
+- **Standard**: a single sensor that uses positive and negative values for the two directions of flow. Home Assistant expects these signs:
+  - For a **grid** source, positive values mean energy imported from the grid, and negative values mean energy exported to the grid.
+  - For a **home battery** source, positive values mean the battery is discharging, and negative values mean the battery is charging.
+- **Inverted**: the same as **Standard**, but with the signs reversed. Select this when your device reports the opposite sign, for example a battery that reports charging as a positive value. Using this option avoids having to create a template sensor to invert the value.
+- **Two sensors**: two separate sensors that both report positive values, one for each direction of flow. For a battery, you select a separate charge power and discharge power sensor. For a grid source, you select separate import and export power sensors.
+
+If you set up a battery with **Separately for grid, solar and home**, you don't use this setting. Each direction has its own power sensor that reports positive values. For details, see [power sensors for each direction](/docs/energy/battery/#power-sensors-for-each-direction).
+
+This setting applies only to the real-time power sensor. For grid and battery energy (in kWh), you add separate non-negative sensors for each direction of flow: import and export, or charge and discharge.
+
 ## Setting up a dedicated solar export connection in the Energy dashboard
 
 If you have a solar installation with a dedicated grid connection that is used only for exporting production—separate from the main household consumption grid connection—you can configure the energy dashboard as follows:
@@ -49,7 +65,7 @@ If you have a solar installation with a dedicated grid connection that is used o
     - Configure **Energy exported to grid** and leave **Energy imported from grid** empty, as this connection never imports.
     - Set the **Power measurement** sensor for this connection to a sensor that reads the export power.
     - Set the **Type of power measurement** setting to **Inverted** so that the value is negative when exporting to the grid. Most inverters report export power as a positive value.
-    - On the **Export compensation** setting, select one of the desired cost tracking options. Leave the **Cost tracking** setting empty.
+    - On the **Export compensation** setting, select one of the desired cost tracking options. Leave **Cost tracking** set to **Do not track costs**.
 
 With this setup, the dashboard correctly attributes solar production exported via the dedicated connection as **Solar → Grid**.
 
@@ -60,6 +76,16 @@ If you add up several sensors that reset on a schedule, for example with a templ
 To avoid this, add each cumulative sensor to the Energy dashboard as its own separate source, instead of combining them into one summed sensor first.
 
 If inflated data has already been recorded, you can review and adjust it from {% my tools_statistics title="**Settings** > **Tools** > **Statistics**" %}.
+
+## Why does grid charging of my battery look like solar charging?
+
+If your battery only measures the total energy going in and out, the Energy dashboard doesn't know where that energy came from. It estimates the battery flows from the totals of your grid, solar panels, and battery.
+
+The dashboard makes this estimate for each period of time. When you view a day, each period is an hour. When you view a week or a month, each period is a day. When you view a year, each period is a month. When your solar panels produce energy in the same period that your battery charges, the dashboard counts as much of the charging as it can as solar charging.
+
+For example, your battery charges from the grid at night, when electricity is cheap. During the day, your solar panels power your home. In a week view, each period is a whole day, so the night and the day fall into the same period. The dashboard can then show some or all of the grid charging as solar charging.
+
+To see the real flows, use sensors that measure each direction separately, if your battery provides them. The dashboard then shows the measured flows instead of estimates. To set this up, see [sensors for each direction](/docs/energy/battery/#sensors-for-each-direction).
 
 ## The Energy dashboard is not visible
 

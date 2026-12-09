@@ -101,7 +101,7 @@ If you later rename the helper, only its name changes. Its entity ID, `sensor.ho
 
 ## Step 4: Check it
 
-Your new helper now appears on the {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %} page. Find `Home average temperature` in the list and select it to open the details dialog. The current value shows there.
+Your new helper now appears on the {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %} page. Find `Home average temperature` in the list and select it to open its {% term "more info dialog" %}. The current value shows there.
 
 If the value looks wrong, use the three-dot menu in the dialog to open the helper's settings and adjust the template. Changes save immediately.
 

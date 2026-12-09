@@ -1,0 +1,54 @@
+---
+// Small uppercase pill with a dot that introduces a block of the Home
+// Assistant Link page ("Ease", "Voice assistants"). Ported as is from
+// the Link concept artifact ("Labels" in the marketing design system):
+// HA Blue (`default`), navy (`secondary`) or light blue (`tertiary`).
+interface Props {
+  variant?: "default" | "secondary" | "tertiary";
+}
+
+const { variant = "default" } = Astro.props;
+---
+
+<span class:list={["label", `label--${variant}`]}>
+  <span class="label__dot" aria-hidden="true"></span>
+  <span><slot /></span>
+</span>
+
+<style>
+  .label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    border-radius: var(--r-full);
+    font-family: var(--fonts-secondary);
+    font-stretch: 99%;
+    font-weight: 700;
+    font-size: var(--label);
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--text-display);
+  }
+  .label--default {
+    background: var(--label-default);
+  }
+  .label--secondary {
+    background: var(--label-secondary);
+    color: #fff;
+  }
+  .label--tertiary {
+    background: var(--label-tertiary);
+  }
+  .label__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+    flex: none;
+    margin-left: -8px;
+  }
+  .label:has(> .label__dot) {
+    padding-right: 8px;
+  }
+</style>
