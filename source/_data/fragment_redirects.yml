@@ -344,8 +344,11 @@
 "/dashboards/dashboards/":
   home-dashboard: /dashboards/dashboards/#overview-dashboard
   editing-the-home-dashboard: /dashboards/dashboards/#personalizing-the-overview-dashboard
-  reorganizing-items-in-the-sidebar: /dashboards/customizing-the-sidebar/#reorganizing-items-in-the-sidebar
-  restoring-the-sidebar-to-its-defaults: /dashboards/customizing-the-sidebar/#restoring-the-sidebar-to-its-defaults
+  reorganizing-items-in-the-sidebar: /dashboards/customizing-the-sidebar/#reordering-and-hiding-sidebar-items
+  restoring-the-sidebar-to-its-defaults: /dashboards/customizing-the-sidebar/#resetting-the-sidebar-to-its-defaults
+"/dashboards/customizing-the-sidebar/":
+  reorganizing-items-in-the-sidebar: /dashboards/customizing-the-sidebar/#reordering-and-hiding-sidebar-items
+  restoring-the-sidebar-to-its-defaults: /dashboards/customizing-the-sidebar/#resetting-the-sidebar-to-its-defaults
 "/integrations/llm/":
   what-the-home-assistant-ai-tools-can-reach: /integrations/llm/#what-the-home-assistant-ai-tools-can-do
 "/getting-started/concepts-terminology/":
