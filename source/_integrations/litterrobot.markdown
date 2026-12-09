@@ -34,7 +34,7 @@ Password:
 | Night light mode              | `switch`        | When turned on, automatically turns on the night light in darker settings, only for Litter-Robot 3.         |
 | Panel lockout                 | `switch`        | When turned on, disables the buttons on the unit to prevent changes to settings.                            |
 | Sleep mode (per day)          | `switch`        | Enable or disable each day of the week's sleep schedule, only for Litter-Robot 5.                           |
-| Hopper last dispensed         | `sensor`        | Displays when the LitterHopper last dispensed litter into the globe, only for Litter-Robot 5.               |
+| Hopper last dispensed         | `sensor`        | Displays when the LitterHopper last dispensed litter, only for Litter-Robot 5 with a LitterHopper.          |
 | Last seen                     | `sensor`        | Displays the time the unit was last seen / reported an update.                                              |
 | Litter level                  | `sensor`        | Displays the litter level, only for Litter-Robot 4 and 5.                                                   |
 | Next filter replacement       | `sensor`        | Displays the next filter replacement date, only for Litter-Robot 5.                                         |
