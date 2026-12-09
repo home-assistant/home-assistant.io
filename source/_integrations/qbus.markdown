@@ -37,7 +37,7 @@ There is currently support for the following **Qbus** products within Home Assis
   - All support on/off and brightness adjustment.
   - Multi-color lights also support changing the color.
   - Warm-white/cold-white lights support adjusting the color temperature.
-  - Multi-color and warm-white/cold-white lights support effects when they are configured on the Qbus output.
+  - Multi-color and warm-white/cold-white lights support effects if effects are configured on the Qbus output.
 - **Scene**: activate predefined scenes.
 - **Select**: select stepper values.
 - **Sensor**: display sensor values from devices like gauges, humidity sensors, thermostats, ventilation, and weather stations.
@@ -126,7 +126,7 @@ The integration does not provide a way to update the firmware on the devices. Th
 
 Qbus controls warm-white/cold-white lights by mixing the warm and cold white channels. The Qbus controller does not know the color temperature range of the connected LED strip, so Home Assistant assumes a typical range of 2700 K (warm white) to 6500 K (cold white). If your LED strip has a different range, the color temperature shown in Home Assistant may differ slightly from the actual light color.
 
-The warmest setting in Home Assistant drives the first channel only, and the coldest setting the second channel only. If the warm and cold white channels are wired the other way around, warm and cold are reversed in Home Assistant.
+At the warmest setting, Home Assistant turns on only the first channel. At the coldest setting, it turns on only the second channel. If your LED strip has the warm and cold white channels wired the other way around, warm and cold are reversed in Home Assistant.
 
 ## Troubleshooting
 
