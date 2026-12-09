@@ -1,5 +1,5 @@
-When the Home Assistant Installer writes to a drive, your computer asks for permission.
-You need the password of an administrator account on your computer.
+To write to a drive, the Home Assistant Installer needs administrator access on your computer.
+On Windows, the installer asks for it before it lists the drives. On macOS and Linux, your computer asks for your password when the installer starts writing.
 What you see depends on your computer:
 
 {% tabbed_block %}
