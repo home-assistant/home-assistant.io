@@ -101,7 +101,7 @@ To connect the ODROID-N2+ to your computer, follow these steps:
 5. Connect a USB keyboard and a monitor (using HDMI) to your ODROID-N2+.
 6. Plug in the power cable to power on the ODROID-N2+.
    - Result: The ODROID-N2+ starts in SPI boot mode and shows a menu.
-7. Select `Exit to shell` from the menu.
+7. Select **Exit to shell** from the menu.
    - If the shell shows `can't access tty; job control turned off.`, you can ignore this message.
 
    ![Exit to shell](/images/hassio/screenshots/exit-shell.png)
