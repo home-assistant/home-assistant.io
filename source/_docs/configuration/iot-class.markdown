@@ -4,6 +4,8 @@ description: "The IoT class of an integration tells you where the data of the in
 related:
   - docs: /integrations/
     title: List of integrations
+  - docs: /common-tasks/general/integrations/#finding-integrations-by-connection-or-iot-class
+    title: Finding integrations by connection or IoT class
   - docs: /common-tasks/general/#defining-a-custom-polling-interval
     title: Defining a custom polling interval
   - docs: /docs/configuration/state_object/
@@ -15,6 +17,7 @@ The <abbr title="Internet of Things">IoT</abbr> class of an {% term integration 
 You can find the IoT class on the documentation page of each integration, in a line such as **Its IoT class is Local Push**.
 The IoT class can help you choose a {% term device %}.
 The IoT class might also explain why an {% term entity %} can update with a delay, or stop working when your internet connection is down.
+To find integrations by connection or IoT class, refer to [Finding integrations by connection or IoT class](/common-tasks/general/integrations/#finding-integrations-by-connection-or-iot-class).
 
 ## Local and cloud integrations
 
@@ -124,16 +127,3 @@ The IoT class is a general indication and has the following limits:
   The **Connectivity** box on the documentation page of an integration lists every type of connection that the integration uses.
 - The class describes the connection between Home Assistant and the device, not what the device does by itself.
   A device that Home Assistant controls locally can still send data to the manufacturer of the device.
-
-## Finding integrations by connection or IoT class
-
-When you choose a new {% term device %}, you can check which {% term integrations %} connect to the device locally before you buy.
-
-1. Go to the [integrations page](/integrations/).
-2. Under **Filters**, select an option:
-   - To see all local or all cloud integrations, under **Connection**, select **Local** or **Cloud**.
-   - To see the integrations of one class, under **IoT Class**, select the class.
-3. Combine the filter with a category, or enter a brand name in the search field.
-   - Result: The page lists the integrations that match.
-
-You can also open the list of [local integrations](/integrations/?connection=local) or [cloud integrations](/integrations/?connection=cloud) directly.
