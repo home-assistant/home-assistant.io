@@ -385,6 +385,11 @@ show_values:
   description: Whether to show the numeric values on each node.
   type: boolean
   default: false
+show_untracked:
+  required: false
+  description: Whether to show untracked consumption nodes for your home and upstream devices.
+  type: boolean
+  default: true
 {% endconfiguration %}
 
 ### Examples
@@ -455,6 +460,11 @@ show_values:
   description: Whether to show the numeric values on each node.
   type: boolean
   default: false
+show_untracked:
+  required: false
+  description: Whether to show untracked consumption nodes for your home and upstream devices.
+  type: boolean
+  default: true
 {% endconfiguration %}
 
 ### Examples
@@ -651,6 +661,11 @@ show_values:
   description: Whether to show the numeric values on each node.
   type: boolean
   default: false
+show_untracked:
+  required: false
+  description: Whether to show untracked consumption nodes for your home and upstream devices.
+  type: boolean
+  default: true
 combine_sources:
   required: false
   description: "When true, shows all water sources as one **Water** node. If not set, the card follows the **Combine sources** option of a linked [energy date picker](#energy-date-picker) once that option is shown. A source type with only one source is not changed."
@@ -724,6 +739,11 @@ show_values:
   description: Whether to show the numeric values on each node.
   type: boolean
   default: false
+show_untracked:
+  required: false
+  description: Whether to show untracked consumption nodes for your home and upstream devices.
+  type: boolean
+  default: true
 combine_sources:
   required: false
   description: "When true, shows all water sources as one **Water** node. If not set, the card follows the **Combine sources** option of a linked [energy date picker](#energy-date-picker) once that option is shown. A source type with only one source is not changed."
@@ -1101,6 +1121,11 @@ show_values:
   description: Whether to show the numeric values on each node.
   type: boolean
   default: false
+show_untracked:
+  required: false
+  description: Whether to show untracked consumption nodes for your home and upstream devices.
+  type: boolean
+  default: true
 combine_sources:
   required: false
   description: "When true, shows one node per source type, like one **Solar** node for all your solar panels. When false, each source gets its own node. If not set, the card follows the **Combine sources** option of a linked [energy date picker](#energy-date-picker) once that option is shown. A source type with only one source is not changed."
@@ -1181,6 +1206,11 @@ show_values:
   description: Whether to show the numeric values on each node.
   type: boolean
   default: false
+show_untracked:
+  required: false
+  description: Whether to show untracked consumption nodes for your home and upstream devices.
+  type: boolean
+  default: true
 combine_sources:
   required: false
   description: "When true, shows one node per source type, like one **Solar** node for all your solar panels. When false, each source gets its own node. If not set, the card follows the **Combine sources** option of a linked [energy date picker](#energy-date-picker) once that option is shown. A source type with only one source is not changed."
