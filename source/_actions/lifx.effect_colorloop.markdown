@@ -10,7 +10,7 @@ related_actions:
   - lifx.effect_stop
 ---
 
-The **LIFX: Color loop effect** action runs an effect with looping colors, moving each light steadily around the color wheel. It's a nice fit for parties, holidays, or any time you want gentle, shifting color in a room.
+The **Color loop effect** action runs an effect with looping colors, moving each light steadily around the color wheel. It's a nice fit for parties, holidays, or any time you want gentle, shifting color in a room.
 
 This is a software effect, which means Home Assistant drives each color change over your network. It needs color-capable LIFX lights, so white-only models can't run it. It also runs on lights connected over Thread. When you target more than one light, they coordinate so their colors stay related but not identical. The effect keeps running until you stop it.
 
@@ -22,7 +22,7 @@ To run the color loop effect from an automation or a script:
 2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
 3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
 4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **LIFX: Color loop effect**.
+5. From the search box, search for and select **Color loop effect**.
 6. Select what you want to control. Under **By target** (see [Targets](#targets)), pick the area your LIFX lights are in (like your living room or bedroom). You can also select a floor, a device, a specific entity, or a label.
 7. Set **Period** to control how long one full trip around the color wheel takes.
 8. _Optional_: set **Spread** to control how different the colors of your lights are from each other, and **Minimum saturation** and **Maximum saturation** to control how vivid they get.
@@ -144,7 +144,7 @@ power_on:
 - Each time the effect starts, it picks a direction around the color wheel at random, so two runs of the same automation can move in opposite directions.
 - Each light starts from the color it is showing when the effect starts, so the colors you see also depend on what the lights were doing beforehand.
 - Because this is a software effect, Home Assistant sends each color change over your network. Each light gets one update per step and fades between steps on its own, so long periods and large changes use less network traffic than short ones.
-- Starting a color loop replaces a software effect that's already running on the same light, such as [Pulse effect](/actions/lifx.effect_pulse/). It doesn't clear a firmware effect such as Move, Flame, Morph, or Sky, so run [Stop effect](/actions/lifx.effect_stop/) first if one of those is running.
+- Starting a color loop replaces a software effect that's already running on the same light, such as [Pulse effect](/actions/lifx.effect_pulse/). It doesn't clear a firmware effect (Move, Flame, Morph, Clouds, Sunrise, or Sunset), so run [Stop effect](/actions/lifx.effect_stop/) first if one of those is running.
 - On multizone and matrix lights, the firmware effects [Move effect](/actions/lifx.effect_move/) and [Morph effect](/actions/lifx.effect_morph/) run on the light itself and stay smooth even if Home Assistant restarts.
 - You can also start this effect with its default options from the regular [`light.turn_on`](/actions/light.turn_on/) action by setting its effect to `effect_colorloop`. Use this dedicated action when you want to control the speed, colors, or brightness.
 
@@ -197,9 +197,9 @@ When you arrive home, run a fast color loop in the hallway for 30 seconds, then 
 - **Trigger**: State changed
   - **Entity**: Paulus person
   - **To**: Home
-- **Action**: LIFX: Color loop effect
+- **Action**: Color loop effect
   - **Target**: Hallway light (`light.hallway`)
-- **Action**: LIFX: Stop effect
+- **Action**: Stop effect
   - **Target**: Hallway light (`light.hallway`)
 
 {% example %}
