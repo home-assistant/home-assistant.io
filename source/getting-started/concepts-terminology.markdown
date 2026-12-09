@@ -91,7 +91,7 @@ Among the most used apps are the ones that provide [file access and edit files](
 
 A person and a user are two different things in Home Assistant:
 
-- A person represents someone in your household. Home Assistant can track their presence, usually through the {% term "Companion app" %} on their phone. The {% term state %} of a person is the {% term zone %} they are in, for example **Home**, or **Away** when they're in no zone. People can be shown on the map and used in {% term automations %}.
+- A person represents someone in your household. Home Assistant can track their presence, usually through the {% term "Companion app" %} on their phone. Home Assistant shows the {% term state %} of a person as the {% term zone %} they are in, for example **Home**, or **Away** when they're in no zone. People can be shown on the map and used in {% term automations %}.
 - A user is a login account. It is what someone uses to sign in to Home Assistant.
 
 Someone in your household can have both, or only one.
@@ -100,8 +100,7 @@ A wall-mounted tablet can have a user without a person.
 
 Each user has one of the following levels of access:
 
-- The owner is the account created during onboarding. It has full access, can't be deleted, and is always an administrator.
-- Administrators can change settings, add {% term integrations %}, and manage other users.
+- Administrators can change settings, add {% term integrations %}, and manage other users. The owner is the administrator account created during onboarding. It can't be deleted.
 - Other users can use dashboards, but can't open **Settings**.
 
 You manage people and users under {% my people title="**Settings** > **People**" %}.
