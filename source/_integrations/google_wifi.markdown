@@ -40,7 +40,14 @@ The sensor names start with the value of `name` (default `google_wifi`), followe
 - **google_wifi_new_version**: The latest firmware version available. Reports **Latest** when the router is up to date.
 - **google_wifi_last_restart**: The date and time when the router last restarted.
 - **google_wifi_local_ip**: The IP address of the router's WAN connection.
-- **google_wifi_status**: Whether the router is **Online** or **Offline**.
+The sensor names start with the name of the integration entry, **Google Wifi** by default, followed by the sensor:
+
+- **Current Version**: The firmware version installed on the router.
+- **New Version**: The latest firmware version available. Reports **Latest** when the router is up to date.
+- **Last Restart**: The date and time when the router last restarted.
+- **Local Ip**: The IP address of the router's WAN connection.
+- **Status**: Whether the router is **Online** or **Offline**.
+- **Uptime**: The time since the last restart, in days. This sensor is deprecated and will be removed in Home Assistant 2027.4. Use **Last Restart** instead.
 
 ## Data updates
 
