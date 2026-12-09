@@ -38,7 +38,7 @@ To get the most out of the **Overview** dashboard, [create your areas](/docs/org
 To change the **Overview** dashboard, use one of the following tasks:
 
 - [Personalizing the Overview dashboard](/dashboards/dashboards/#personalizing-the-overview-dashboard)
-- [Adding and removing favorites on the Overview dashboard](/dashboards/dashboards/#adding-and-removing-favorites-on-the-overview-dashboard)
+- [Adding, removing, and reordering favorites on the Overview dashboard](/dashboards/dashboards/#adding-removing-and-reordering-favorites-on-the-overview-dashboard)
 - [Moving a card on the Overview dashboard](/dashboards/dashboards/#moving-a-card-on-the-overview-dashboard)
 - [Deleting a card from the Overview dashboard](/dashboards/dashboards/#deleting-a-card-from-the-overview-dashboard)
 
