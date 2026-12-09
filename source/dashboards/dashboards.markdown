@@ -238,8 +238,10 @@ Prerequisites:
 
 1. Go to {% my lovelace_dashboards title="**Settings** > **Dashboards**" %}.
 2. On the right of the dashboard you want to set as the default, select the **Overflow menu** {% icon "mdi:dots-vertical" %} and then **Set as default**.
-   - Result: Home Assistant shows the dashboard to all users who have not chosen a personal default dashboard.
    - For the dashboard that is already the default, **Set as default** is not available.
+   - A dashboard that is **Admin-only** can't be the default dashboard. To set it as the default anyway, turn off **Admin-only** for the dashboard first.
+3. In the **Set as default dashboard?** dialog, select **OK**.
+   - Result: Home Assistant shows the dashboard to all users who have not chosen a personal default dashboard.
 
 ### Changing your own default dashboard
 
