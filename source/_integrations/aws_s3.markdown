@@ -127,24 +127,19 @@ The integration will test the connection and confirm access to your S3 bucket.
 
 ## Using default AWS credentials
 
-If Home Assistant runs on AWS infrastructure, such as an EC2 instance or an ECS task, you can avoid storing an access key altogether. Enable **Use default AWS credentials** and leave both key fields empty. Boto3 then resolves the credentials itself, using its [default credential chain](https://boto3.amazonaws.com/v1/documentation/api/latest/guide/credentials.html), which looks at:
+If Home Assistant runs in AWS, no access key has to be stored. Enable **Use default AWS credentials** and leave both key fields empty: the integration then creates the S3 client without a key, and Boto3 resolves the credentials itself. Which sources it consults, and in which order, is AWS territory and changes over time, so it is not repeated here: see the [Boto3 credentials guide](https://boto3.amazonaws.com/v1/documentation/api/latest/guide/credentials.html). On AWS the result is normally the IAM role attached to the instance, task or pod.
 
-- The `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` and, when the credentials are temporary, `AWS_SESSION_TOKEN` environment variables
-- A shared credentials or config file, such as `~/.aws/credentials`
-- The IAM role attached to an EC2 instance, through the instance metadata service
-- The role attached to an ECS task, or to an EKS pod through EKS Pod Identity or IAM roles for service accounts (IRSA)
+Grant that role access to the bucket with the same policy as above, instead of attaching the policy to an IAM user. AWS documents how the role is attached for each service:
 
-Grant the bucket access to that role using the same policy as above, instead of attaching it to an IAM user. Nothing credential-related is stored in Home Assistant: temporary credentials are fetched when needed and kept in memory. Revoking access means changing the policy of the role instead of rotating a key; as with any IAM change, it takes a moment to propagate, and credentials handed out before then stay valid until they expire, which for temporary credentials is a matter of hours at most.
+- [Using an IAM role to grant permissions to applications running on Amazon EC2 instances](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2.html)
+- [Amazon ECS task IAM role](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.html)
+- [Amazon EKS Pod Identity](https://docs.aws.amazon.com/eks/latest/userguide/pod-identities.html) and [IAM roles for service accounts](https://docs.aws.amazon.com/eks/latest/userguide/iam-roles-for-service-accounts.html)
 
-The role is assigned on the AWS side, not in Home Assistant:
-
-- **EC2**: create a role trusted by `ec2.amazonaws.com`, attach the policy to it, then assign the role to the instance (AWS console: **Actions** > **Security** > **Modify IAM role**). A running instance picks the role up without a reboot, though it can take a minute to show up; if the integration was added before the role existed, reload it.
-- **ECS**: attach the policy to the task role in the task definition, not to the task execution role.
-- **EKS**: attach the policy to the role used by pod identity or IRSA, and make sure the service account is associated with it.
+Nothing credential-related is stored in Home Assistant: temporary credentials are fetched when needed and kept in memory. Revoking access means changing the policy of the role instead of rotating a key; as with any IAM change, it takes a moment to propagate, and credentials handed out before then stay valid until they expire.
 
 {% note %}
 
-This option only works if the environment actually provides credentials. If nothing in the chain returns any, the integration reports that the bucket cannot be accessed. When the credential source is temporarily unreachable, Home Assistant keeps retrying setup instead of leaving the integration failed.
+This option only works if the environment actually provides credentials. If no source yields any, the integration reports that the bucket cannot be accessed. When the credential source is temporarily unreachable, Home Assistant keeps retrying setup instead of leaving the integration failed.
 
 {% endnote %}
 
