@@ -91,7 +91,7 @@ While a dashboard is shown, the entity's state is `playing`, with the dashboard'
 
 Showing an unknown or unsupported dashboard, or using `now_playing` without a player, returns a clear error message.
 
-The Music Assistant actions, such as **Play media**, **Play announcement**, **Transfer queue**, and **Get queue**, only work with speaker entities. To show a dashboard, use the standard `media_player.play_media` action described above.
+The Music Assistant actions, such as **Play media**, **Play announcement**, **Move queue**, and **Get queue**, only work with speaker entities. To show a dashboard, use the standard `media_player.play_media` action described above.
 
 This feature requires Music Assistant server version 2.10 or later.
 
