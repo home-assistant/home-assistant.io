@@ -7,7 +7,7 @@ What you see depends on your computer:
 - title: Windows
   content: |
 
-    1. When the installer asks to restart as administrator, select **Restart as administrator**.
+    1. On the **Select your drive** screen, before any drives are listed, select **Restart as administrator**.
     2. When Windows asks whether the app may make changes to your device, select **Yes**.
        - Result: The installer opens again on the same step, with your choices kept.
     3. After the installer has written the drive, Windows might offer to format it. Select **Cancel**.

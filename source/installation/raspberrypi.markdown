@@ -56,6 +56,7 @@ To write Home Assistant OS to your SD card with the Home Assistant Installer:
 3. On the **What would you like to install on?** screen, select **Raspberry Pi & other boards**.
 4. On the **Select your device** screen, select your Raspberry Pi.
 5. Under **Select your drive**, select your SD card.
+   - On Windows, the installer first says that writing to a drive needs administrator access. Select **Restart as administrator**, then select **Yes** in the Windows prompt. The installer opens again on this step, with your choices kept.
    - Check the size and model of the drive, so that you don't erase another drive.
    - If your SD card isn't listed, select **Refresh**.
    - Select **Next**.
@@ -65,7 +66,7 @@ To write Home Assistant OS to your SD card with the Home Assistant Installer:
    - Select **Next**.
 7. On the **Ready to install** screen, check your selections, then select **Install**.
 8. In the **Erase drive and install?** dialog, select **Erase and install**.
-   - Your computer asks for permission to write the drive. For what to select, refer to [Allowing the Home Assistant Installer to write to the drive](#allowing-the-home-assistant-installer-to-write-to-the-drive).
+   - On macOS and Linux, your computer asks for permission to write the drive. For what to select, refer to [Allowing the Home Assistant Installer to write to the drive](#allowing-the-home-assistant-installer-to-write-to-the-drive).
    - Result: The installer downloads Home Assistant OS, writes it to the SD card, and verifies what it wrote. Then it ejects the SD card.
    - If the installer says that your computer couldn't eject the drive, eject the SD card before you take it out.
 9. Keep the installer open and continue with [Starting up your Raspberry Pi](#starting-up-your-raspberry-pi).
@@ -82,7 +83,7 @@ You do not need to install or configure another operating system on your Raspber
 2. Connect one end of an Ethernet cable to your Raspberry Pi and the other end to your router or a network switch. Use the same network as your computer, and make sure that network has internet access.
    - If you set up Wi-Fi in the installer, you can skip this step.
 3. Connect the power supply to start up the device.
-4. If you used the Home Assistant Installer, select **Next** in it.
+4. If you wrote the SD card with the Home Assistant Installer, select **Next** in it.
    - Result: The installer looks for your Raspberry Pi on the network. Keep the Raspberry Pi powered.
 5. Wait until Home Assistant has finished installing.
    - Allow about 20 minutes, depending on your internet connection. On its first start, Home Assistant OS downloads the latest version of Home Assistant.
@@ -95,8 +96,6 @@ You do not need to install or configure another operating system on your Raspber
 ### Removing the Home Assistant Installer
 
 {% include installation/removing_installer.md %}
-
-{% include getting-started/next_step.html step="Onboarding" link="/getting-started/onboarding/" %}
 
 ## Other ways to install the Home Assistant Operating System
 
