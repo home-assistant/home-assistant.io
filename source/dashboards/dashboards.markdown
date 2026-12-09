@@ -235,23 +235,36 @@ embedding them into a Home Assistant dashboard.
 
 ## Setting a default dashboard
 
-The default dashboard is the dashboard that is shown when you open Home Assistant. It is listed on top of the sidebar.
+The default dashboard is the dashboard that is shown when you open Home Assistant.
+It is listed at the top of the sidebar.
+You can set a default dashboard for all users, and each user can choose a personal default dashboard.
+A personal default dashboard takes priority over the default dashboard for all users.
 
-- If you have administrator rights, you can set an initial default dashboard for all users.
-   1. Go to {% my lovelace_dashboards title="**Settings** > **Dashboards**" %}.
-   2. In the list of dashboards, find the dashboard of interest and select the {% icon "mdi:dots-vertical" %} menu.
-   3. Select **Set as default**.
+### Setting the default dashboard for all users
 
-      ![Setting a default dashboard for all users](/images/dashboards/dashboards-set-default.png)
+Prerequisites:
 
-   4. **Result**: This dashboard is shown to all users when they open Home Assistant.
-- To change your personal default dashboard, you don't need administrator rights.
-   1. Go to {% my profile_preferences title="**User profile** > **Appearance**" %}.
-   2. Next to **Dashboard**, select your default dashboard.
+- You need administrator rights.
 
-      ![Changing your own default dashboard](/images/dashboards/dashboard-change-your-default.png)
-   3. If you want your wall tablet to use a different dashboard than your other devices, use a separate user profile for your wall tablet.
-      - If you set your phone to one dashboard and your wall tablet to another, using the same user, they’ll both revert to the default dashboard.
+1. Go to {% my lovelace_dashboards title="**Settings** > **Dashboards**" %}.
+2. On the right of the dashboard you want to set as the default, select the **Overflow menu** {% icon "mdi:dots-vertical" %} and then **Set as default**.
+   - For the dashboard that is already the default, **Set as default** is not available.
+   - A dashboard that is **Admin-only** can't be the default dashboard. To set it as the default anyway, turn off **Admin-only** for the dashboard first.
+3. In the **Set as default dashboard?** dialog, select **OK**.
+   - Result: Home Assistant shows the dashboard to all users who have not chosen a personal default dashboard.
+
+### Changing your own default dashboard
+
+You do not need administrator rights to change your own default dashboard.
+Your choice applies to your account on every device where you sign in.
+
+1. Go to {% my profile_preferences title="**User profile** > **Appearance**" %}.
+2. Next to **Dashboard**, select your default dashboard.
+
+   ![Changing your own default dashboard](/images/dashboards/dashboard-change-your-default.png)
+   - To use the default dashboard for all users again, select **Auto (use system settings)**.
+
+To use a different default dashboard on a wall tablet, sign in on the wall tablet with a separate user.
 
 ## Creating a new dashboard
 
