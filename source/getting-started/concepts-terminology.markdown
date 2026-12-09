@@ -18,7 +18,7 @@ Some integration cards show an icon:
 - The file icon {% icon "mdi:file-code-outline" %} indicates that this integration was not set up via the UI. You have either set it up in your {% term "`configuration.yaml`" %} file, or it is a dependency set up by another integration. If you want to configure it, you will need to do so in your {% term "`configuration.yaml`" %} file.
 - The custom icon {% icon "mdi:package-variant" %} indicates that this is not an official Home Assistant integration but that it was custom made. It could be installed from another source, for example from the [Marketplace](/integrations/marketplace/) (formerly known as HACS).
 
-For a full list of compatible {% term integrations %}, refer to the [integrations](/integrations) documentation.
+For a full list of compatible {% term integrations %}, refer to the [integrations](/integrations/) documentation.
 
 Once an {% term integration %} has been added, the hardware and/or data are represented in Home Assistant as [devices and entities](#devices-and-services).
 
@@ -50,7 +50,7 @@ Entities are the basic building blocks to hold data in Home Assistant. An {% ter
 ## Areas
 
 An area in Home Assistant is a logical grouping of {% term devices %} and {% term entities %} that are meant to match areas (or rooms) in the physical world: your home. For example, the `living room` area groups devices and entities in your living room. Areas allow you to target actions at an entire group of devices. For example, turning off all the lights in the living room.
-These are locations within your home, such as the living room or the dance floor. Areas can be assigned to {% term floors %}.
+Areas can be assigned to {% term floors %}.
 Areas can also be used for automatically generated cards, such as the [Area card](/dashboards/area/).
 
 ## Automations
@@ -65,7 +65,7 @@ An automation runs a set of steps by itself when something changes in your home.
   - The actions are what the automation does, for example, turn on a light, send a notification, or activate a scene.
   - You can also add a condition between the actions. The actions after it then only run if the condition is true.
 
-To learn the basics about {% term automations %}, refer to the [automation basics](/docs/automation/basics/) page or try [creating an automation](/getting-started/automation) yourself.
+To learn the basics about {% term automations %}, refer to the [automation basics](/docs/automation/basics/) page or try [creating an automation](/getting-started/automation/) yourself.
 
 ## Scripts
 
@@ -85,6 +85,6 @@ To learn how to use {% term scenes %}, refer to the [scene](/integrations/scene/
 
 Apps are applications that run alongside Home Assistant on the same system, such as a file editor. Apps are only available on {% term "Home Assistant Operating System" %}. For details, refer to [Apps and integrations](/docs/apps-and-integrations/#apps).
 
-Among the most used apps are the ones that provide [file access and edit files](/docs/configuration/#to-set-up-access-to-the-files-and-prepare-an-editor) in Home Assistant.
+Among the most used apps are the ones that provide [file access and edit files](/docs/configuration/#to-set-up-file-access-and-prepare-an-editor) in Home Assistant.
 
 {% include getting-started/next_step.html step="Edit the dashboard" link="/getting-started/onboarding_dashboard/" %}
