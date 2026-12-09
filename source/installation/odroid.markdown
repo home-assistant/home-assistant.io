@@ -238,7 +238,7 @@ Back up your data before you continue.
 
 1. Attach the Home Assistant boot medium (eMMC module or SD card) to your computer.
    - For your board, refer to [Connecting the boot medium to your computer](#connecting-the-boot-medium-to-your-computer).
-2. Download and start <a href="https://www.balena.io/etcher" target="_blank">balenaEtcher</a>. You may need to run it with administrator privileges on Windows.
+2. Download and start <a href="https://www.balena.io/etcher" target="_blank">balenaEtcher</a>. You might need to run it with administrator privileges on Windows.
 3. Download the image to your computer.
    - Copy the URL for the image. Make sure to select the correct link for your version of ODROID.
     {% tabbed_block %}
