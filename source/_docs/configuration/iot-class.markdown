@@ -101,6 +101,16 @@ The {% term integration %} does not connect to a {% term device %} or {% term se
 Instead, the integration calculates the result from data that Home Assistant already has.
 For example, the [Sun](/integrations/sun/) integration calculates the position of the sun from the location of your home.
 
+### Configurable
+
+With the IoT class Configurable, how the data arrives depends on the settings you choose.
+For example, an MQTT {% term light %} with a state topic sends the new {% term state %} to Home Assistant as soon as something changes.
+That behaves like [Local Push](#local-push).
+Without a state topic, Home Assistant assumes the state based on the last command.
+That behaves like [Assumed State](#assumed-state).
+The IoT class Configurable is currently only used by MQTT pages such as [MQTT Light](/integrations/light.mqtt/).
+The [MQTT](/integrations/mqtt/) {% term integration %} itself has the class Local Push.
+
 ## What the IoT class does not tell you
 
 The IoT class is a general indication and has the following limits:
