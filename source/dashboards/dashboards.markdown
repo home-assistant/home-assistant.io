@@ -35,7 +35,7 @@ In the dashboard list, the **Type** column shows **Built-in** for these dashboar
 
 ### Dashboards shown in the sidebar by default
 
-The following built-in dashboards are shown in the sidebar by default:
+The following dashboards are shown in the sidebar by default:
 
 - [Overview dashboard](#overview-dashboard)
 - [Activity dashboard](#activity-dashboard)
