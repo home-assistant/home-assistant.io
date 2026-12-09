@@ -53,6 +53,20 @@ An area in Home Assistant is a logical grouping of {% term devices %} and {% ter
 Areas can be assigned to {% term floors %}.
 Areas can also be used for automatically generated cards, such as the [Area card](/dashboards/area/).
 
+## Zones
+
+A zone is a circle on the map around a place, such as your home, your office, or a school.
+Home Assistant uses zones for [presence detection](/getting-started/presence-detection/), to know where people are.
+For example, an automation can start when someone leaves home.
+
+Zones are different from [areas](#areas).
+An area is a part of your home, such as the kitchen or the garden, and groups the devices in it.
+A zone is a location on the map.
+
+During onboarding, Home Assistant creates the [home zone](/integrations/zone/#about-the-home-zone) at the location of your home.
+You can add your own zones under {% my zones title="**Settings** > **Areas, labels & zones**" %}.
+To learn how to add and edit zones, refer to [Zone](/integrations/zone/).
+
 ## Automations
 
 An automation runs a set of steps by itself when something changes in your home. For example, it turns on the lights in the living room when the sun sets. In the visual automation editor, an automation has three sections:
