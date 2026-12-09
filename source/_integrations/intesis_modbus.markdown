@@ -284,6 +284,38 @@ A device answered at this unit ID, but it isn't a supported gateway. This happen
 
 {% enddetails %}
 
+{% details "A repair asks to reconfigure the gateway" %}
+
+### Symptom: "... found another device at its address"
+
+A gateway that worked before fails to set up, and Home Assistant shows a repair with this title.
+
+#### Description
+
+The device that answers at the connection and **Modbus unit ID** of the entry isn't the gateway model the entry was set up for. This happens when the unit ID now belongs to another device on the line, or when the serial port or bridge now reaches another line.
+
+#### Resolution
+
+1. Go to {% my repairs title="**Settings** > **System** > **Repairs**" %} and select the repair.
+2. Select **Submit**. The form to reconfigure the gateway opens.
+3. Enter the connection and the **Modbus unit ID** of the gateway, then submit the form. The repair disappears once the gateway is set up again.
+
+### Symptom: "... uses a connection with other link settings"
+
+A gateway that worked before fails to set up, and Home Assistant shows a repair with this title.
+
+#### Description
+
+Another integration now uses the same serial port or Modbus TCP bridge with different connection settings. All devices on one line must use the same Modbus framing and link settings. The repair shows the settings the connection already uses.
+
+#### Resolution
+
+1. Go to {% my repairs title="**Settings** > **System** > **Repairs**" %} and select the repair.
+2. Select **Submit**. The form to reconfigure the gateway opens.
+3. Enter the settings the connection already uses, and set the gateway's DIP switches accordingly. If the devices can't share these settings, change the other integration instead, or use a separate RS-485 adapter for the gateway.
+
+{% enddetails %}
+
 {% details "The air conditioner shows as unavailable" %}
 
 ### Symptom: The air conditioner is unavailable after the gateway powers up
