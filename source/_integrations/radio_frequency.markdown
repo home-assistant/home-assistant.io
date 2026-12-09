@@ -38,16 +38,16 @@ A radio frequency {% term entity %} represents either a [radio frequency transmi
 A radio frequency entity has no `on` or `off` state. Its {% term state %} is a timestamp showing when the {% term entity %} was last active:
 
 - For a transmitter, the state is the date and time the last RF command was sent.
-- For a receiver, the state is the date and time the last RF signal was received.
+- For a receiver, the state is the date and time of the last received RF signal that an {% term integration %} recognized.
 
 Home Assistant stores the timestamp in UTC, for example, `2026-01-01T12:00:00.123+00:00`. The Home Assistant interface shows it in your local date and time format.
 
 In addition, the entity can have the following states. Each item shows the interface label, followed by the stored state:
 
 - **Unavailable** (`unavailable`): The entity is currently unavailable.
-- **Unknown** (`unknown`): The state is not yet known.
+- **Unknown** (`unknown`): The state is not yet known. A receiver stays **Unknown** until an {% term integration %} recognizes a received signal.
 
-Because the {% term state %} of a radio frequency entity is a timestamp, it changes every time the entity is used. This means you can use it to track when the transmitter last sent a command, or when the receiver last picked up a signal. For a transmitter, **Activity** can also show which {% term integration %} or {% term action %} triggered the transmission.
+Because the {% term state %} of a radio frequency entity is a timestamp, you can use it to track when the transmitter last sent a command, or when the receiver last picked up a signal that an integration recognized. Signals that no integration recognizes, such as RF noise, signals from other RF devices nearby, or a remote for a device that is not set up in Home Assistant, do not change the receiver's state. For a transmitter, **Activity** can also show which {% term integration %} or {% term action %} triggered the transmission.
 
 ## Device class
 
