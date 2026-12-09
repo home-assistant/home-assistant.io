@@ -117,7 +117,7 @@ To continue with this tutorial, select the button below to learn about {% term i
 ## Related topics
 
 - [Dashboards](/dashboards/)
-- [Multiple dashboards](/dashboards/dashboards/)
+- [Managing dashboards](/dashboards/dashboards/)
 - [Dashboard cards](/dashboards/cards/)
 - [Areas](/docs/organizing/areas/)
 - [Meteorologisk institutt (Met.no)](/integrations/met/)
