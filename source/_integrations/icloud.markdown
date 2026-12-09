@@ -48,8 +48,8 @@ Include completed reminders:
   description: Fetch completed reminders as well as unfinished ones. Defaults to `false`.
 {% endconfiguration_basic %}
 {% configuration_basic %}
-With Family:
-  description: Also fetch the status of devices that belong to members of our "family" in iCloud. Defaults to `false` which means to only fetch your own devices.
+With family:
+  description: Also fetch the status of devices that belong to members of your family in iCloud. Defaults to `false`, which means that only your own devices are fetched.
 {% endconfiguration_basic %}
 
 ## Platforms
