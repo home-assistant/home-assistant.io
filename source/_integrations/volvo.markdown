@@ -72,10 +72,10 @@ For this to work, you'll need to configure [My Home Assistant](https://my.home-a
 
 {% include integrations/config_flow.md %}
 
-You'll be redirected to Volvo's sign-in page. Make sure to:
+You're redirected to Volvo's sign-in page.
 
-- Select the **Remember me** checkbox to extend your authentication token's lifetime to three months.
-- Sign in with the same account you use with your vehicle.
+- If the sign-in page shows **Remember me**, select it. This keeps you signed in for up to three months.
+- Sign in with the same Volvo account you use with your vehicle.
 
 {% configuration_basic %}
 API key:
