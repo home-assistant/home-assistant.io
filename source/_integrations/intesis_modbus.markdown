@@ -312,7 +312,7 @@ Another integration now uses the same serial port or Modbus TCP bridge with diff
 
 1. Go to {% my repairs title="**Settings** > **System** > **Repairs**" %} and select the repair.
 2. Compare the settings the repair shows. The gateway always uses 8 data bits, no parity, and 2 stop bits.
-3. If only the baud rate differs, select **Submit**, enter the baud rate the connection already uses in the form that opens, and set the gateway's DIP switches accordingly.
+3. If only the baud rate differs, select **Submit**, enter the baud rate the connection already uses in the form that opens, and set the gateway's DIP switches accordingly. Then power-cycle the gateway so it reads the new setting.
 4. Otherwise, configure the other integration to use the same settings as the gateway. If the devices can't share these settings, use a separate RS-485 adapter for the gateway: select **Submit** and enter the new connection.
 
 {% enddetails %}
