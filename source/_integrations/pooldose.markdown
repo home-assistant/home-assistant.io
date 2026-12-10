@@ -52,6 +52,7 @@ The following devices are known to be supported by the integration:
 - SEKO PoolDose Double Spa
 - SEKO PoolDose pH+ORP CF Group Wi-Fi
 - SEKO PoolDose pH
+- SEKO PoolDose ORP
 - BWT MEDO CONNECT Wi-Fi
 - BWT Manager Connect Duo
 - VÁGNER POOL VA DOS BASIC
@@ -61,7 +62,7 @@ The following devices are known to be supported by the integration:
 
 ## Supported functionality
 
-This integration provides the following entities.
+This integration provides the following entities. Available entities depend on the device model.
 
 ### Binary sensors
 

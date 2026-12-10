@@ -14,7 +14,9 @@ ha_categories:
   - vehicles_transport.cars_evs
 ha_platforms:
   - binary_sensor
+  - climate
   - device_tracker
+  - number
   - sensor
   - switch
 ha_quality_scale: bronze
@@ -33,15 +35,15 @@ Keep an eye on the mileage, fuel or battery level, and estimated driving range. 
 
 ### Monitor and control charging
 
-Track the battery's state of charge, electric range, charging power, charging state, and estimated time until fully charged. Get notified when charging starts, finishes, or is unexpectedly interrupted.
+Track the battery's state of charge, electric range, charging power, charging state, and estimated time until fully charged. Get notified when charging starts, finishes, is unexpectedly interrupted, or fails with an error.
 
-Start or stop charging from Home Assistant, for example to charge only when electricity is cheap. The integration cannot schedule charging or change the charging limit.
+Start or stop charging from Home Assistant, for example to charge only when electricity is cheap. You can also change the charge limit, for example to charge to 100 % only before a long trip. The integration cannot schedule charging.
 
-### Monitor climate control and auxiliary heating
+### Control climate and monitor auxiliary heating
 
 See the target cabin temperature and, while climate control is active, the estimated time when the target temperature will be reached. For supported vehicles, you can also monitor the auxiliary heating mode and its estimated completion time.
 
-The integration cannot start or stop climate control or auxiliary heating. For supported vehicles, you can start or stop active ventilation. The target temperature is not available for some combustion vehicles.
+Start or stop the air conditioning and change the target temperature, for example to heat or cool the car before you leave. For supported vehicles, you can also start or stop active ventilation. The integration cannot start or stop auxiliary heating. The target temperature is not available for some combustion vehicles.
 
 ## Supported vehicles
 
@@ -85,10 +87,28 @@ The **Škoda** integration provides the following entities. The available entiti
 - **Trunk**: Whether the trunk is open.
 - **Hood**: Whether the hood is open.
 - **Lights**: Whether the lights are on.
+- **Charging cable**: Whether the charging cable is plugged in, for vehicles that support charging.
+- **Air conditioning**: Whether the air conditioning is running.
+- **Auxiliary heating**: Whether the auxiliary heating is running, for equipped vehicles.
+- **Moving**: Whether the vehicle is moving, for vehicles that report their parking position.
+
+### Climate
+
+- **Air conditioning**: Starts or stops the air conditioning and sets the target cabin temperature, from 16 to 30 °C in steps of 0.5 °C, for vehicles that support remote climate control. Shows whether the vehicle is heating, cooling, or ventilating.
+
+The air conditioning is allowed to run on the vehicle's battery when the vehicle is not plugged in. If you change the target temperature while the air conditioning is off, the new temperature is used the next time you start it. If no target temperature is known, the vehicle uses its own setting.
 
 ### Device tracker
 
-- **Parking position**: Where the vehicle is parked. The device tracker is named after the vehicle. While the vehicle is driving, the location is unknown.
+- **Parking position**: Where the vehicle is parked. The device tracker is named after the vehicle and uses the render image of the vehicle as its picture. While the vehicle is driving, the location is unknown. To see whether the vehicle is moving, use the **Moving** binary sensor.
+
+### Numbers
+
+Numbers are only created for settings the vehicle supports changing remotely.
+
+- **Charge limit**: The battery level at which charging stops, from 50 to 100 % in steps of 10 %, for vehicles that support charging.
+
+The vehicle applies a new value with a short delay. After you change it, the number shows the requested value until the next data update reports the actual value.
 
 ### Sensors
 
@@ -99,10 +119,10 @@ The **Škoda** integration provides the following entities. The available entiti
 - **Electric range**: Estimated electric-only range, for vehicles with a battery (BEV or PHEV).
 - **Air conditioning remaining time**: Estimated time when the target cabin temperature will be reached, while climate control is active.
 - **Charging power**: Current charging power, while the vehicle is actively charging.
-- **Charging state**: `charging`, `connect_cable`, `ready_for_charging`, `conserving`, `discharging`, or `charging_interrupted`.
-- **Time to full charge**: Estimated time when the battery will reach the defined target level, while charging.
+- **Charging state**: `charging`, `connect_cable`, `ready_for_charging`, `conserving`, `discharging`, `charging_interrupted`, or `charging_error`. `charging_error` means the vehicle reports a charging error while the cable is still connected, for example when a phase of the charging station is switched off.
+- **Time to full charge**: Estimated time when the battery will reach the charge limit, while charging.
 - **Charge type**: `ac`, `dc`, `off`, or `not_charging`.
-- **Auxiliary heating mode**: Current mode (heating/ventilation) of the auxiliary heating, for equipped vehicles.
+- **Auxiliary heating mode**: The mode the auxiliary heating starts in (heating or ventilation), for equipped vehicles. It doesn't show whether the auxiliary heating is running.
 - **Auxiliary heating remaining duration**: Estimated time when auxiliary heating will finish, while active.
 - **Target cabin temperature**: The cabin temperature configured on the vehicle/MyŠkoda app for Climate Control/Auxiliary Air Conditioning (where supported).
 
@@ -119,9 +139,19 @@ Switches are only created for commands the vehicle supports remotely.
 
 The vehicle applies a command with a short delay. After you switch it, the switch shows the requested state until the next data update reports the actual state.
 
+{% include integrations/actions.md %}
+
 ## Examples
 
-### Notify when charging is interrupted
+### Showing the vehicle render on a dashboard
+
+The device tracker uses the render image of the vehicle as its picture, for example on the map. To show the full render image on a dashboard:
+
+1. Add a [picture entity card](/dashboards/picture-entity/) to your dashboard.
+2. For **Entity**, select the device tracker of your vehicle.
+3. Turn on **Show entity picture**.
+
+### Getting notified when charging is interrupted
 
 Send a notification if charging unexpectedly stops before the vehicle is fully charged.
 
@@ -146,7 +176,7 @@ The Škoda public API enforces a rate limit per Vehicle Identification Number (V
 
 ## Known limitations
 
-- The integration can start and stop charging and active ventilation. It cannot control climate or auxiliary heating, change the charging limit, or lock or unlock the vehicle.
+- The integration can start and stop charging, active ventilation, and the air conditioning, and change the charge limit and the target cabin temperature. It cannot control auxiliary heating, schedule charging, or lock or unlock the vehicle.
 - Available sensors depend on the vehicle's model, powertrain, equipment, and the validity of Škoda Connect licenses.
 
 ## Troubleshooting
@@ -157,9 +187,13 @@ The Škoda public API enforces a rate limit per Vehicle Identification Number (V
 
 ### Re-authentication
 
-If the API key expires or is revoked, the integration can no longer retrieve data from the vehicle. Generate a new API key in the MyŠkoda app under **Profile** > **Smart Home**, or through the [Škoda API key portal](https://go.skoda.eu/api-keys).
+If the API key expires or is revoked, the integration can no longer retrieve data from the vehicle, and Home Assistant asks you to reauthenticate:
 
-Remove the existing integration entry and add the vehicle again using the new API key.
+1. Generate a new API key in the MyŠkoda app under **Profile** > **Smart Home**, or through the [Škoda API key portal](https://go.skoda.eu/api-keys).
+2. Go to {% my integrations title="**Settings** > **Devices & services**" %} and open the Škoda entry that asks you to reauthenticate.
+3. Enter the new API key.
+
+Home Assistant checks the new key against the vehicle and reloads the integration. You do not need to remove and re-add the vehicle.
 
 ## Removing the integration
 

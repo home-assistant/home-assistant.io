@@ -10,7 +10,7 @@ The **Teslemetry** {% term integration %} exposes various commands and sensors f
 
 You must have a [Teslemetry](https://teslemetry.com) account with active subscription.
 
-The [virtual key](https://teslemetry.com/docs/topics/virtualkey) is Teslemetry's public key, installed in your vehicle through the Tesla app. It is required for fleet telemetry (live streaming) and signed vehicle commands. Since nearly all vehicles support both, nearly all customers need it: if your vehicle supports the virtual key, install it as a standard setup step. Vehicles without virtual-key support are the exception. They still work with Teslemetry at reduced capability—data by polling instead of streaming, and commands unsigned where Tesla permits.
+The [virtual key](https://teslemetry.com/docs/topics/virtualkey) is Teslemetry's public key, installed in your vehicle through the Tesla app. It is required for fleet telemetry (live streaming) and signed vehicle commands. Since nearly all vehicles support both, nearly all customers need it: if your vehicle supports the virtual key, install it as a standard setup step. Until the key is installed on such a vehicle, Home Assistant shows a repair issue, the vehicle's data does not update, and its commands fail. Once the key is installed, streaming starts without reloading the integration. Vehicles without virtual-key support are the exception. They still work with Teslemetry at reduced capability—data by polling instead of streaming, and commands unsigned where Tesla permits.
 
 {% include integrations/config_flow.md %}
 
@@ -20,7 +20,7 @@ By default, Teslemetry sends every vehicle command through the cloud. If Home As
 
 ### Requirements
 
-- A Bluetooth adapter available to Home Assistant, such as a built-in adapter or a [Bluetooth proxy](/integrations/bluetooth/#remote-adapters-bluetooth-proxies).
+- A Bluetooth adapter available to Home Assistant, such as a built-in adapter or a [Bluetooth proxy](/connectivity/bluetooth/#remote-adapters-bluetooth-proxies).
 - The vehicle must be within Bluetooth range of that adapter while you set up pairing.
 - The vehicle must support Tesla's vehicle command protocol. Vehicles that don't, such as certain pre-2021 Model S and Model X vehicles, are not listed when you add a local vehicle.
 
@@ -37,6 +37,17 @@ Bluetooth control is opt-in and set up per vehicle. You add each vehicle you wan
 You only need to do this once per vehicle. If Home Assistant's key is later removed from the vehicle's key list, the next time you add the vehicle, Home Assistant asks you to tap a key card again.
 
 When the vehicle is within Bluetooth range, its commands use the local connection first, with an automatic fallback to the cloud when needed. This can make commands like locking, unlocking, or flashing the lights feel noticeably faster. When the vehicle is away, its commands use the cloud, and it switches back to Bluetooth on its own when it returns.
+
+### Re-approving the Bluetooth key
+
+If the vehicle stops accepting Home Assistant's key, for example because the key was removed from the vehicle's **Locks** screen, its commands keep working through the cloud and Home Assistant raises a repair for that vehicle. To fix it:
+
+1. Go to {% my repairs title="**Settings** > **System** > **Repairs**" %} and select the **Re-approve the Bluetooth key** repair for the vehicle.
+2. Make sure the vehicle is within Bluetooth range, then select **Submit**. Home Assistant checks the key over Bluetooth, which works even while the vehicle is asleep. If the vehicle accepts the key again, the repair is resolved.
+3. If the vehicle still rejects the key, Home Assistant continues into the vehicle's Bluetooth reconfiguration. Select **Submit** to look for the vehicle over Bluetooth.
+4. When prompted, select **Submit**, then approve Home Assistant's virtual key by placing your key card against the center console card reader of the vehicle.
+
+You can also start the reconfiguration yourself: go to {% my integrations title="**Settings** > **Devices & services**" %}, select the **Teslemetry** integration, and on the vehicle's Bluetooth entry, select the cogwheel {% icon "mdi:cog-outline" %} (**Reconfigure local vehicle**).
 
 ### Bluetooth connectivity sensors
 
@@ -57,6 +68,8 @@ To fully revoke Home Assistant's access:
 
 If you use other apps that also connect to the vehicle over a virtual key, they'll appear in the same list, so make sure you remove the correct one.
 
+If you remove the key from the vehicle but keep the vehicle's Bluetooth pairing in Home Assistant, Home Assistant raises a repair the next time a command is rejected over Bluetooth. Remove the vehicle's pairing from the Teslemetry integration as well to stop using Bluetooth for it.
+
 ## Local Powerwall control
 
 By default, Teslemetry sends energy site commands through the cloud. If your energy site includes a Powerwall 2 or Powerwall 3, you can pair Home Assistant with your Powerwall so it can send commands directly over your local network. Local commands are faster. Home Assistant automatically falls back to the cloud whenever the local connection isn't available, so your existing cloud-based energy entities keep working.
@@ -76,12 +89,13 @@ To pair your Powerwall or Backup Gateway:
 3. Under **Energy site**, choose the site whose Powerwall you want to control over your local network, then continue.
 4. On the **Approve the local access key** step, flick the On/Off switch on your primary Powerwall off and back on to approve Home Assistant's access, then continue. You only need to do this once.
 5. On the **Connect to your Powerwall system** step, confirm the local network address that Home Assistant discovered, or edit it if needed, and enter your Powerwall's Wi-Fi password in the **Password** field. Only the last 5 characters are needed - find them on the QR label behind the front cover of your Powerwall 3, or behind the Backup Gateway door on Powerwall 2.
+   If your site has a Backup Gateway 1, Home Assistant asks for its full gateway password instead.
 
 Once paired, Home Assistant stores your Powerwall's address and password and sends energy commands to it directly, falling back to the cloud automatically whenever your Powerwall can't be reached.
 
 A paired energy site also gets extra entities that are only available from your Powerwall over your local network, such as **Grid OK** and **Contactor closed**. They are marked **Local** in the [energy site entity table](#energy-sites). Each one is only created when your Powerwall reports its value, and it becomes unavailable while your Powerwall can't be reached. If your Powerwall can't be reached when Home Assistant starts, these entities are still created and stay unavailable, then update on their own once your Powerwall responds, with no reload needed.
 
-A paired energy site can also be charged or discharged at a set power for a set time with the [Dispatch battery power](/actions/teslemetry.dispatch_battery_power/) action, and returned to its normal operation early with the [Resume battery operation](/actions/teslemetry.resume_battery_operation/) action. These actions are sent directly to your Powerwall, so they only work while it can be reached on your local network.
+The [Dispatch battery power](/actions/teslemetry.dispatch_battery_power/) action, which charges or discharges the Powerwall at a set power for a set time, and the [Resume battery operation](/actions/teslemetry.resume_battery_operation/) action, which returns it to its normal operation early, work for any energy site with a Powerwall. On a paired energy site, they are sent directly to your Powerwall first, and through Teslemetry whenever your Powerwall can't be reached.
 
 A paired energy site also gets the voltage and current of each solar string connected to your primary Powerwall 3, such as **PV string A voltage** and **PV string A current**. Like the other **Local** entities, each one is only created when your Powerwall reports its value.
 
@@ -329,6 +343,7 @@ Only vehicle controls send commands over Bluetooth. While a paired vehicle that 
 |Select|Allow export|Yes|Polling|
 |Select|Operation mode|Yes|Polling|
 |Sensor|Battery power|Yes|Polling|
+|Sensor|Conductor power|No|Local|
 |Sensor|Consumer imported from battery|No|Polling|
 |Sensor|Consumer imported from generator|No|Polling|
 |Sensor|Consumer imported from grid|No|Polling|
@@ -363,6 +378,7 @@ Only vehicle controls send commands over Bluetooth. While a paired vehicle that 
 |Sensor|Solar exported|No|Polling|
 |Sensor|Solar generated|Yes|Polling|
 |Sensor|Solar power|Yes|Polling|
+|Sensor|Solar RGM power|No|Local|
 |Sensor|Version|Yes|Polling|
 |Sensor|VPP backup reserve|Yes|Polling|
 |Switch|Allow charging from grid|Yes|Polling|
@@ -451,6 +467,14 @@ If your Teslemetry authentication token becomes invalid or expires, Home Assista
 ### Timeouts
 
 Timeouts can occur due to connection issues between Home Assistant, Teslemetry, Tesla, or the vehicle itself (e.g., the vehicle is in an area with poor cellular reception). These are often temporary. If timeouts persist, please contact `support@teslemetry.com`.
+
+### Streaming allowance exceeded
+
+Each Teslemetry plan includes a streaming allowance for each vehicle. If the streaming configuration Home Assistant requests for a vehicle is over that allowance, Teslemetry refuses it, and Home Assistant raises a repair issue that names the vehicle. The streaming values in the refused configuration do not update. To fix it, do at least one of the following, then reload the integration:
+
+- Disable the entities of that vehicle you do not need, so that Home Assistant stops requesting their fields.
+- On the **Fields** page for the vehicle in the [Teslemetry Console](https://teslemetry.com/console), remove fields or raise their **Minimum Interval Seconds**. Home Assistant requests a removed field again while its entity is enabled.
+- Move the vehicle to a higher Teslemetry plan.
 
 ## Examples
 

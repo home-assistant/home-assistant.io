@@ -16,11 +16,7 @@ related:
 
 The tile card gives you a quick overview of an {% term entity %}. The card allows you to add tap actions, and features to control the entity. You can also select the {% term entity %} to open the **More info** dialog. A badge is shown for some {% term entities %} like the [climate](/integrations/climate) or [person](/integrations/person) {% term entities %}.
 
-<p class='img'>
-  <img src='/images/dashboards/tile_card_tap_action.webp' alt='Screenshot of tile cards'>
-  The circular background behind an icon indicates that there is a tap action.
-  The "Downstairs" and "Upstairs" climate entities have a badge and a feature that is bottom-aligned.
-</p>
+{% include dashboard/demo.html demo="tile_sections" caption='The circular background behind an icon indicates that there is a tap action. The "Downstairs" and "Upstairs" climate entities have a badge and a feature that is bottom-aligned.' %}
 
 {% include dashboard/edit_dashboard.md %}
 
@@ -35,7 +31,7 @@ entity:
   type: string
 name:
   required: false
-  description: Overwrites friendly name. Can be a string, or a name configuration object. See [naming documentation](/dashboards/naming/).
+  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [naming documentation](/dashboards/naming/).
   type: [string, map, list]
 icon:
   required: false
@@ -111,10 +107,14 @@ features_position:
 
 Alternatively, the card can be configured using YAML:
 
+{% include dashboard/demo.html demo="tile_cover" caption="The tile card." %}
+
 ```yaml
 type: tile
 entity: cover.kitchen_window
 ```
+
+{% include dashboard/demo.html demo="tile_icon_color" caption="The tile card with its own icon and color." %}
 
 ```yaml
 type: tile
@@ -129,12 +129,16 @@ entity: person.anne_therese
 show_entity_picture: true
 ```
 
+{% include dashboard/demo.html demo="tile_vertical" caption="A vertical tile card without the state." %}
+
 ```yaml
 type: tile
 entity: person.anne_therese
 vertical: true
 hide_state: true
 ```
+
+{% include dashboard/demo.html demo="tile_state_content" caption="The tile card showing the state, brightness, and when it last changed." %}
 
 ```yaml
 type: tile
@@ -144,6 +148,8 @@ state_content:
   - brightness
   - last-changed
 ```
+
+{% include dashboard/demo.html demo="tile_vacuum_commands" caption="The tile card with the vacuum commands feature." %}
 
 ```yaml
 type: tile

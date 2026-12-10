@@ -12,14 +12,20 @@
     "computers_network.routers_network",
     "presence_location.network_presence"
   ],
+  "connectivity": [
+    "network"
+  ],
   "platforms": [
     "button",
+    "date",
     "device_tracker",
     "diagnostics",
     "image",
     "light",
+    "select",
     "sensor",
     "switch",
+    "time",
     "update"
   ]
 }
