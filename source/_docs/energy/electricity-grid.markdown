@@ -108,7 +108,7 @@ Once your energy data is available in Home Assistant, add it to the Energy dashb
 5. Optional: enter a **Display name** for the grid connection. If you leave it empty, each selected statistic is shown with its own name.
 6. Optional: to show real-time power on the dashboard, set **Type of power measurement** and select your power sensor or sensors. If you select **Two sensors**, select one sensor for **Power imported from grid** and one for **Power exported to grid**.
    For details, see [power measurement sign conventions](/docs/energy/faq/#power-measurement-sign-conventions).
-8. Save the grid connection.
+7. Save the grid connection.
 
 Only compatible statistics are available for selection. These can come from sensor entities or be provided directly by an integration. Statistics provided directly by an integration do not appear as sensor entities on its integration page, but you can select them in the Energy dashboard configuration.
 
