@@ -40,8 +40,8 @@ This {% term automation %} adds milk to your shopping list every Tuesday morning
    - Result: The automation starts every Tuesday at the time you chose.
 3. Define what the automation does. This is the {% term action %}.
    1. In the **Then do** section, select **Add action**.
-   2. From the search box, search for and select **To-do list: Add to-do list item**.
-   3. Under **Targets**, select **Add target**, and then select the shopping list.
+   2. Under **By target**, select the shopping list.
+   3. From the actions shown for the shopping list, select **Add to-do list item**.
    4. In **Item name**, enter `Milk`.
 4. To save the automation, select **Save**. Enter a name, and optionally a description, and then select **Save** again.
    - Choose a specific name, so that you can find the automation even when you have many.
@@ -90,7 +90,7 @@ Prerequisites:
 
 ## Next steps
 
-- To get a notification like the frost warning on your phone, install the [Home Assistant Companion app](https://companion.home-assistant.io/). A persistent notification is only shown in Home Assistant.
+- To get a notification like the frost warning on your phone, install the [Home Assistant Companion app](https://companion.home-assistant.io/). Then replace the action with **Send a notification message**, and select your phone as the target. A persistent notification is only shown in Home Assistant.
 - Read more about [triggers](/docs/automation/trigger/), [conditions](/docs/automation/condition/), and [actions](/docs/automation/action/).
 
 {% include getting-started/next_step.html step="Presence detection" link="/getting-started/presence-detection/" %}
