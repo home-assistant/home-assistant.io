@@ -10,12 +10,13 @@ ha_codeowners:
   - '@shinecodes-lala'
 ha_domain: zendure
 ha_platforms:
+  - binary_sensor
   - sensor
 ha_integration_type: device
 ha_quality_scale: bronze
 ---
 
-The **Zendure** {% term integration %} lets you monitor [Zendure](https://zendure.com/) home energy storage systems, such as the SolarFlow 2400 AC+, directly over your local network.
+The **Zendure** {% term integration %} lets you monitor [Zendure](https://zendure.com/) home energy storage systems, such as the SolarFlow 5 Max, directly over your local network.
 It reads the battery level and the solar, grid, battery, and home power flows of the device.
 You can use it to track your battery in the [energy dashboard](/home-energy-management/), or to start automations based on the battery level.
 
@@ -25,8 +26,7 @@ All communication stays on your local network. The integration does not use the 
 
 The following devices are known to be supported by the integration:
 
-- SolarFlow 2400 AC+
-- SolarFlow 5000 Max Pro
+- SolarFlow 5 Max
 
 Other Zendure models are not supported yet. Adding an unsupported model fails with an "unsupported device" error.
 
@@ -59,6 +59,13 @@ The integration provides the following sensors for the device. A sensor is only 
 - **Battery charge power** and **Battery discharge power**.
 - **Battery state**: **Charging**, **Discharging**, or **Standby**.
 - **Remaining discharge time**.
+
+The integration also provides the following binary sensors. A binary sensor is only added when the device reports the value.
+
+- **Battery heating**: whether the device is heating the battery to keep it within its working temperature range.
+- **Bypass**: whether the device is in bypass mode and passes input power straight through instead of routing it through the battery.
+- **Reverse flow**: whether the device detects power flowing in the reverse direction.
+- **Battery calibration**: whether the device is calibrating the battery level (state of charge).
 
 The following diagnostic sensors are also available:
 
