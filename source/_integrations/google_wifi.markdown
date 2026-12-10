@@ -40,7 +40,6 @@ The import doesn't keep `monitored_conditions`, so all sensors are created. To h
 
 ### Sensors
 
-The sensor names start with the name of the integration entry, **Google Wifi** by default, followed by the sensor:
 
 - **Current Version**: The firmware version installed on the router.
 - **New Version**: The latest firmware version available. Reports **Latest** when the router is up to date.
