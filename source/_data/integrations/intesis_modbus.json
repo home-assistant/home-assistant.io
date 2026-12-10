@@ -20,6 +20,7 @@
     "climate",
     "diagnostics",
     "number",
-    "sensor"
+    "sensor",
+    "switch"
   ]
 }

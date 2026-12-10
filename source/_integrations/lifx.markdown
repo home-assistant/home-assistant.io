@@ -10,7 +10,7 @@ The **LIFX** {% term integration %} controls [LIFX](https://www.lifx.com) lights
 
 - Keep your lights responding when your internet connection is down, because Home Assistant talks to them directly over your local network instead of through the LIFX cloud.
 - Use a light as a notification. Pulse the living room lights when the doorbell rings or the washing machine finishes, which reaches people that a spoken announcement does not.
-- Wake up to a sunrise, or wind down to a sunset, by scheduling the Sky effect on any LIFX light that runs it.
+- Wake up to a sunrise, or wind down to a sunset, by scheduling the Sunrise or Sunset effect on any LIFX light that runs it.
 - Light a room softly at night with only the uplight of a LIFX Ceiling or the backlight of a LIFX Mirror. Switch on the other component when you need more light.
 - Paint a theme onto a group of lights, so each light shows one of its colors. On a light with many zones, such as a Beam or a Tile, the theme spreads across the zones.
 - Run an HEV cycle on a LIFX Clean light overnight, for example from 2 AM to 4 AM, while nobody is using the room.
@@ -35,7 +35,7 @@ Multizone and matrix lights support extra effects, and spread a painted theme ac
 - **Multizone**: Beam, Indoor/Outdoor Neon Flex, Lightstrip, Permanent Outdoor, String, and Z.
 - **Matrix**: Candle Color, Ceiling, Luna, Mirror, Path, Spot, Tile, and Tube.
 
-Matrix lights running firmware 4 or later also run the Sky effect. This includes the LIFX Ceiling, Luna, Mirror, E26 Candle, and E26 Tube, but not matrix lights still on firmware 3, such as the E12 Candle. For details on what each group can do, refer to [Light effects](#light-effects) and [Themes](#themes).
+Matrix lights running firmware 4 or later also run the Clouds, Sunrise, and Sunset effects. This includes the LIFX Ceiling, Luna, Mirror, E26 Candle, and E26 Tube, but not matrix lights still on firmware 3, such as the E12 Candle. For details on what each group can do, refer to [Light effects](#light-effects) and [Themes](#themes).
 
 ## Unsupported devices
 
@@ -150,10 +150,10 @@ Which effects a light offers depends on its type:
 - White lights: Pulse and Stop.
 - Color lights: Color loop, Pulse, and Stop.
 - Multizone lights, such as the LIFX Z, Beam, and Neon Flex: Color loop, Move, Pulse, and Stop.
-- Matrix lights, such as the LIFX Ceiling, Tile, Candle, Path, and Tube: Color loop, Flame, Morph, Pulse, and Stop, plus Sky on lights running firmware 4 or later.
+- Matrix lights, such as the LIFX Ceiling, Tile, Candle, Path, and Tube: Color loop, Flame, Morph, Pulse, and Stop, plus [Clouds](/actions/lifx.effect_clouds/), [Sunrise](/actions/lifx.effect_sunrise/), and [Sunset](/actions/lifx.effect_sunset/) on lights running firmware 4 or later.
 - LIFX Mirror: everything a matrix light offers, plus [Color sweep](/actions/lifx.effect_colorsweep/). The LIFX app offers this effect as **Makeup Check**, the default action of the Mirror's **FX** button.
 
-The LIFX smartphone app splits the Sky effect into three separate effects, **Clouds**, **Sunrise**, and **Sunset**. In Home Assistant, they are one action with a **Sky type** option.
+The Clouds, Sunrise, and Sunset effects match the effects of the same names in the LIFX smartphone app, including their default settings.
 
 To start an effect with its default settings, use the **Effect** option of the [**Turn on light**](/actions/light.turn_on/) action:
 
@@ -235,7 +235,7 @@ Pulse the living room lights a few times so you notice the doorbell even if the 
 - **Trigger**: State changed
   - **Entity**: Doorbell sensor
   - **To**: On
-- **Action**: LIFX: Pulse effect
+- **Action**: Pulse effect
   - **Target**: Living room (`light.living_room`)
   - **Mode**: Breathe
   - **Color name**: `white`
@@ -245,17 +245,16 @@ Use the blueprint to pick the sensor, the lights, and the flash color without wr
 
 {% blueprint_example blueprint="lifx/pulse_on_state_change.yaml" %}
 
-### Automation: Show a sky scene on the ceiling light in the evening
+### Automation: Play a sunset on the ceiling light in the evening
 
-Start the Sky effect on a LIFX Ceiling light at sunset, using the slow sunset scene. To return the light to normal control later, use the [**Stop effect**](/actions/lifx.effect_stop/) action.
+Play the Sunset effect on a LIFX Ceiling light when the sun sets. The sunset plays once across 30 minutes, then turns the light off. To end it early, use the [**Stop effect**](/actions/lifx.effect_stop/) action.
 
 - **Trigger**: Sunset
-- **Action**: LIFX: Sky effect
+- **Action**: Sunset effect
   - **Target**: Bedroom ceiling (`light.bedroom_ceiling`)
-  - **Sky type**: Sunset
-  - **Speed**: `120` seconds
+  - **Duration**: `1800` seconds
 
-Use the blueprint to choose the lights, the sky type, the speed, and how long after sunset the effect starts.
+Use the blueprint to choose the lights, how long the sunset takes, whether the lights turn off at the end, and how long after sunset the effect starts.
 
 {% blueprint_example blueprint="lifx/sky_effect_at_sunset.yaml" %}
 
@@ -265,7 +264,7 @@ Start a two-hour HEV cycle on a LIFX Clean light at 2 AM every night. The exampl
 
 - **Trigger**: Time
   - **At**: `02:00`
-- **Action**: LIFX: Set HEV cycle state
+- **Action**: Set HEV cycle state
   - **Target**: Bathroom (`light.bathroom`)
   - **Enable**: On
   - **Duration**: `7200` seconds
@@ -288,9 +287,9 @@ Home Assistant also searches for LIFX lights every 15 minutes, which finds new l
 
 Older versions of the integration could add every LIFX light under one shared **LIFX** entry. That entry is removed when you upgrade, because it does not hold the address of any light. Each light is then discovered again and offered as its own entry, so add them from {% my integrations title="**Settings** > **Devices & services**" %}.
 
-### Sky effect
+### Clouds, Sunrise, and Sunset effects
 
-The Sky effect needs a matrix light running firmware 4 or later. It is not offered on matrix lights still on firmware 3, such as the E12 Candle.
+The Clouds, Sunrise, and Sunset effects need a matrix light running firmware 4 or later. They are not offered on matrix lights still on firmware 3, such as the E12 Candle.
 
 ### Effects on Ceiling and Mirror components
 

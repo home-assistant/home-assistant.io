@@ -165,7 +165,6 @@ source/_integrations/bring.markdown @miaucl @tr4nt0r
 source/_integrations/broadlink.markdown @danielhiversen @felipediel @L-I-Am @DAB-LABS
 source/_integrations/brother.markdown @bieniu
 source/_integrations/brottsplatskartan.markdown @gjohansson-ST
-source/_integrations/brunt.markdown @eavanvalkenburg
 source/_integrations/bryant_evolution.markdown @danielsmyers
 source/_integrations/bsblan.markdown @liudger
 source/_integrations/bswitch.markdown @jafar-atili
@@ -1109,6 +1108,7 @@ source/_integrations/smlight.markdown @tl-sl
 source/_integrations/smtp.markdown @tr4nt0r
 source/_integrations/smud.markdown @tronikos
 source/_integrations/snapcast.markdown @luar123
+source/_integrations/snmp.markdown @IsaccoBenedetti
 source/_integrations/snoo.markdown @Lash-L
 source/_integrations/snooz.markdown @AustinBrunkhorst
 source/_integrations/sofar.markdown @darkrain-nl
@@ -1832,14 +1832,16 @@ source/_actions/lcn.send_keys.markdown @alengwenus
 source/_actions/lcn.var_abs.markdown @alengwenus
 source/_actions/lcn.var_rel.markdown @alengwenus
 source/_actions/lcn.var_reset.markdown @alengwenus
+source/_actions/lifx.effect_clouds.markdown @Djelibeybi
 source/_actions/lifx.effect_colorloop.markdown @Djelibeybi
 source/_actions/lifx.effect_colorsweep.markdown @Djelibeybi
 source/_actions/lifx.effect_flame.markdown @Djelibeybi
 source/_actions/lifx.effect_morph.markdown @Djelibeybi
 source/_actions/lifx.effect_move.markdown @Djelibeybi
 source/_actions/lifx.effect_pulse.markdown @Djelibeybi
-source/_actions/lifx.effect_sky.markdown @Djelibeybi
 source/_actions/lifx.effect_stop.markdown @Djelibeybi
+source/_actions/lifx.effect_sunrise.markdown @Djelibeybi
+source/_actions/lifx.effect_sunset.markdown @Djelibeybi
 source/_actions/lifx.paint_theme.markdown @Djelibeybi
 source/_actions/lifx.set_hev_cycle_state.markdown @Djelibeybi
 source/_actions/lifx.set_mood.markdown @Djelibeybi
