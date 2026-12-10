@@ -124,6 +124,8 @@ Households on a dynamic tariff get the **EPEX tomorrow prices available** binary
 
 ## ENGIE Belgium automation examples
 
+Here are a few ideas to get you started.
+
 {% include docs/paste_yaml_tip.md %}
 
 ### Automation: Notify when tomorrow's EPEX prices are available
