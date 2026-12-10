@@ -12,6 +12,7 @@ For a summary in a more readable format
 - [Backend](#backend)
 - [Frontend](#frontend)
 - [2026.12.1 - December 7](#2026121---december-7)
+- [2026.12.2 - December 10](#2026122---december-10)
 
 ### Backend
 
@@ -11229,3 +11230,160 @@ For a summary in a more readable format
 [frontend#56435]: https://github.com/home-assistant/frontend/pull/56435
 [frontend#56438]: https://github.com/home-assistant/frontend/pull/56438
 [frontend#56452]: https://github.com/home-assistant/frontend/pull/56452
+
+## 2026.12.2 - December 10
+
+### Backend
+
+#### Airzone
+
+- Update aioairzone to v1.1.2 ([@Noltari] - [#195359])
+- Bump aioairzone to 1.1.3 ([@Noltari] - [#196124])
+- Update aioairzone to v1.2.0 ([@Noltari] - [#196835])
+- Update aioairzone to v1.2.1 ([@Noltari] - [#197325])
+
+#### Alexa Devices
+
+- Bump aioamazondevices to 18.1.0 ([@chemelli74] - [#197549])
+- Bump aioamazondevices to 18.1.2 ([@chemelli74] - [#197764])
+
+#### AnyList
+
+- Bump aioanylist to 1.0.4 ([@BookCatKid] - [#196987])
+
+#### ASUSWRT
+
+- Bump asusrouter to 1.21.4 ([@Vaskivskyi] - [#197333])
+
+#### Comelit SimpleHome
+
+- Bump aiocomelit to 3.0.2 ([@chemelli74] - [#197693])
+
+#### Emulated Kasa
+
+- Bump sense-energy to 0.15.1 ([@kbickar] - [#197034])
+
+#### ESPHome
+
+- Default zero ESPHome voice volume_multiplier to 1.0 ([@TrueWLAN] - [#194857])
+
+#### Fujitsu Infrared
+
+- Fix deprecated climate attribute use in Fujitsu Infrared ([@epenet] - [#197385])
+
+#### Google Home
+
+- Fix deprecated water heater attribute use in Google Assistant ([@epenet] - [#197384])
+- Don't cancel pending Google sync when sending a notification ([@javitonino] - [#197514])
+
+#### Home Assistant Link
+
+- Try to resync devices on 404 when reporting state ([@javitonino] - [#197513])
+
+#### HP Printer
+
+- Bump aiohpprinter to 3.8.0 ([@chemelli74] - [#197200])
+- Bump aiohpprinter to 3.9.0 ([@chemelli74] - [#197695])
+
+#### laundrify
+
+- Fix laundrify reauth flow not storing the new access token ([@xLarry] - [#197405])
+
+#### MELCloud Home
+
+- Use own client session in MELCloud Home ([@erwindouna] - [#197682])
+
+#### Midea
+
+- Bump midea-local to 15.5.0 ([@chemelli74] - [#197694])
+
+#### Minut Point
+
+- Fix Minut Point device version fields ([@BookCatKid] - [#196774])
+
+#### MQTT
+
+- Stop tracking a deleted disabled MQTT entity ([@jbouwh] - [#197678])
+- Update MQTT entity discovery data only after an accepted update ([@jbouwh] - [#197679])
+- Fix MQTT device discovery skipping components after a queued update ([@jbouwh] - [#197663])
+- Keep the MQTT device while it has disabled entities ([@jbouwh] - [#197676])
+
+#### OneDrive
+
+- Bump onedrive-personal-sdk to 0.2.1 ([@zweckj] - [#197546])
+
+#### OneDrive for Business
+
+- Bump onedrive-personal-sdk to 0.2.1 ([@zweckj] - [#197546])
+
+#### ONVIF
+
+- Bump onvif_parsers to 3.3.1 ([@jterrace] - [#195187])
+
+#### Sense
+
+- Bump sense-energy to 0.15.1 ([@kbickar] - [#197034])
+
+#### SMLIGHT SLZB
+
+- Bump pysmlight to v0.6.3 ([@tl-sl] - [#196942])
+
+#### Vitesy
+
+- Bump aiovitesy to 1.4.9 ([@chemelli74] - [#197692])
+
+#### WebDAV
+
+- Bump aiowebdav2 to 1.0.4 ([@jpbede] - [#197570])
+
+#### Other changes
+
+- Use meteorjson as a drop-in replacement for orjson ([@frenck] - [#197772])
+
+[#194857]: https://github.com/home-assistant/core/pull/194857
+[#195187]: https://github.com/home-assistant/core/pull/195187
+[#195359]: https://github.com/home-assistant/core/pull/195359
+[#196124]: https://github.com/home-assistant/core/pull/196124
+[#196774]: https://github.com/home-assistant/core/pull/196774
+[#196835]: https://github.com/home-assistant/core/pull/196835
+[#196942]: https://github.com/home-assistant/core/pull/196942
+[#196987]: https://github.com/home-assistant/core/pull/196987
+[#197034]: https://github.com/home-assistant/core/pull/197034
+[#197200]: https://github.com/home-assistant/core/pull/197200
+[#197325]: https://github.com/home-assistant/core/pull/197325
+[#197333]: https://github.com/home-assistant/core/pull/197333
+[#197384]: https://github.com/home-assistant/core/pull/197384
+[#197385]: https://github.com/home-assistant/core/pull/197385
+[#197405]: https://github.com/home-assistant/core/pull/197405
+[#197513]: https://github.com/home-assistant/core/pull/197513
+[#197514]: https://github.com/home-assistant/core/pull/197514
+[#197546]: https://github.com/home-assistant/core/pull/197546
+[#197549]: https://github.com/home-assistant/core/pull/197549
+[#197570]: https://github.com/home-assistant/core/pull/197570
+[#197663]: https://github.com/home-assistant/core/pull/197663
+[#197676]: https://github.com/home-assistant/core/pull/197676
+[#197678]: https://github.com/home-assistant/core/pull/197678
+[#197679]: https://github.com/home-assistant/core/pull/197679
+[#197682]: https://github.com/home-assistant/core/pull/197682
+[#197692]: https://github.com/home-assistant/core/pull/197692
+[#197693]: https://github.com/home-assistant/core/pull/197693
+[#197694]: https://github.com/home-assistant/core/pull/197694
+[#197695]: https://github.com/home-assistant/core/pull/197695
+[#197764]: https://github.com/home-assistant/core/pull/197764
+[#197772]: https://github.com/home-assistant/core/pull/197772
+[@BookCatKid]: https://github.com/BookCatKid
+[@Noltari]: https://github.com/Noltari
+[@TrueWLAN]: https://github.com/TrueWLAN
+[@Vaskivskyi]: https://github.com/Vaskivskyi
+[@chemelli74]: https://github.com/chemelli74
+[@epenet]: https://github.com/epenet
+[@erwindouna]: https://github.com/erwindouna
+[@frenck]: https://github.com/frenck
+[@javitonino]: https://github.com/javitonino
+[@jbouwh]: https://github.com/jbouwh
+[@jpbede]: https://github.com/jpbede
+[@jterrace]: https://github.com/jterrace
+[@kbickar]: https://github.com/kbickar
+[@tl-sl]: https://github.com/tl-sl
+[@xLarry]: https://github.com/xLarry
+[@zweckj]: https://github.com/zweckj
