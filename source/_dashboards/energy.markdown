@@ -28,7 +28,7 @@ To show or hide cards on the built-in Energy dashboard, see [customizing the Ene
 </p>
 
 This card allows you to pick what data to show. Changing it in this card will influence the data in all other cards.
-Specific dates and ranges can be selected by opening the date range picker. The current period can be compared to the previous one using the compare data option within the menu.
+Specific dates and ranges can be selected by opening the date range picker, and when viewing a single day, the displayed date includes the day of the week. The current period can be compared to the previous one using the compare data option within the menu.
 With `show_combine_sources`, the menu also has a **Combine sources** option for the energy cards linked to this date picker. The Energy dashboard turns it on for its **Electricity**, **Gas**, and **Water** tabs when they have two or more sources of the same type. For more information, see [combining sources of the same type](/docs/energy/#combining-sources-of-the-same-type).
 
 ### YAML configuration
@@ -114,6 +114,7 @@ type: energy-compare-card
 The energy usage graph card shows the amount of energy your house has consumed, and from what source this energy came.
 It will also show the amount of energy you have returned to the grid.
 The legend lets you show or hide individual components in the graph, like solar and battery, so you can focus on grid usage.
+When the card has a title and your grid sources include cost or export compensation data, the card header also shows the net grid cost for the selected period (grid import cost minus export compensation) alongside the total energy consumed.
 
 ### YAML configuration
 
@@ -130,7 +131,7 @@ collection_key:
   type: string
 title:
   required: false
-  description: When defined, shows a card header with the title string and total energy consumed chip.
+  description: When defined, shows a card header with the title string, a total energy consumed chip, and, when grid cost data is configured, a net grid cost chip.
   type: string
 show_legend:
   required: false
@@ -614,6 +615,7 @@ link_dashboard: true
 
 The energy sources table card shows all your energy sources, and the corresponding amount of energy.
 If setup, it will also show the costs and compensation per source and the total.
+When period comparison is enabled in a linked [energy date picker](#energy-date-picker), the table keeps its **Source**, **Energy**, and **Cost** columns and shows the previous period's energy and cost directly below each current value in the same cell.
 
 ### YAML configuration
 

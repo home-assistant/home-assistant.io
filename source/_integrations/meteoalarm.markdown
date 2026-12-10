@@ -10,10 +10,18 @@ The integration fetches each country's public MeteoAlarm feed every 5 minutes. N
 
 ## Prerequisites
 
-You need the name of your region as MeteoAlarm uses it, or its EMMA_ID code:
+You need your region's EMMA_ID code, or its name as MeteoAlarm uses it.
+An EMMA_ID identifies a MeteoAlarm warning region, not an address.
+It has five characters: the two-letter country code and three digits, such as `DK008` or `ES098`.
 
-- Open [MeteoAlarm](https://meteoalarm.org) and find your region on the map. Its name is shown when you select it.
-- Alternatively, look up the region's EMMA_ID code, such as `ES098` for Sierra Sur de Sevilla, with the [MeteoAlarm EMMA_ID region explorer](https://saratoga-weather.org/meteoalarm-map/).
+To find the EMMA_ID code:
+
+1. Open the [MeteoAlarm EMMA_ID region explorer](https://saratoga-weather.org/meteoalarm-map/). Search for your address, or zoom in on your location.
+2. Hover over your area.
+   - The tooltip shows the code, for example **EMMA_ID: DK008**, and the region name next to **Name**.
+   - The coordinates next to **Center** are the center of the region. **LAT** and **LON** below the map show the position of your cursor. Neither is the code.
+3. Write down the code, or the region name.
+   - You enter it in the **Region** field when you add the integration.
 
 A code is the safest choice: some names appear in more than one region, and the name is matched as a regular expression. In Spain, for example, land and coastal regions often have similar names, such as "Ceuta" and "Costa - Ceuta", so the name "Ceuta" also matches the coastal region.
 
@@ -167,8 +175,8 @@ MeteoAlarm's feeds only list regions that currently have a warning, so Home Assi
 
 #### Resolution
 
-1. Look up your region's EMMA_ID code, as described under [Prerequisites](#prerequisites).
-2. Remove the region and add it again with its EMMA_ID code.
+1. Find your region's EMMA_ID code with the steps under [Prerequisites](#prerequisites).
+2. Remove the region and add it again with its EMMA_ID code in the **Region** field.
 
 {% enddetails %}
 

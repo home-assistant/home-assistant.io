@@ -29,3 +29,16 @@ Type:
 Where compatible, **Change device type of a switch** will appear on entity properties. A list of entities can be found in **{% my entities title="Settings > Devices & services > Entities" %}**.
 
 ![Entity properties example](/images/integrations/switch_as_x/Entities_Properties.png)
+
+## Name of the new entity
+
+The new entity belongs to the same {% term device %} as the switch, and it gets the same name as the switch. If you renamed the switch, the new entity gets your name too.
+
+Like other entities of a device, the new entity is shown with the device name in front of its own name. If the entity name repeats the device name, you see it twice. For example, if the device is called _Plug lamp XYZ_ and you name the new entity _Lamp XYZ_, it's shown as _Plug lamp XYZ Lamp XYZ_.
+
+To avoid this, choose one of these options:
+
+- Rename the device to what the switch controls, for example _Lamp XYZ_, and give the entity a name that only adds what's missing, or no name.
+- Keep the device name and give the entity a short name for what's connected, for example _Lamp_. It's then shown as _Plug lamp XYZ Lamp_.
+
+For more about how names are built, see [Entity and card naming](/dashboards/naming/#default-name).

@@ -111,6 +111,40 @@ The power station device has these binary sensors:
 
 The integration polls the power station every 5 seconds.
 
+## Examples
+
+### Energy dashboard
+
+The power station reports power, but no energy totals. The **Energy** dashboard can create the energy sensors from the power sensors. Those sensors start counting when you create them.
+
+**PV power** is never negative, so the dashboard can use it directly:
+
+1. Go to {% my config_energy title="**Settings** > **Dashboards** > **Energy**" %}.
+2. Under **Solar panels**, select **Add solar production**.
+3. Select **PV power** as the power sensor, and select **Save**.
+4. Select **Create** to create the energy sensor.
+
+**Grid power** and **Battery power** change sign with the direction of the flow. The dashboard needs one power sensor per direction, so split each of them in two first:
+
+1. Go to {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %} and select **Create helper** > **Template** > **Sensor**.
+2. Create one sensor for each template below. Set the unit to **W**, the device class to **Power** and the state class to **Measurement**. Replace the entity IDs with those of your power station.
+   - Grid import: {% raw %}`{{ max(states('sensor.e3_dc_s10_x_grid_power') | float(0), 0) }}`{% endraw %}
+   - Grid export: {% raw %}`{{ max(-(states('sensor.e3_dc_s10_x_grid_power') | float(0)), 0) }}`{% endraw %}
+   - Battery charging: {% raw %}`{{ max(-(states('sensor.e3_dc_s10_x_battery_power') | float(0)), 0) }}`{% endraw %}
+   - Battery discharging: {% raw %}`{{ max(states('sensor.e3_dc_s10_x_battery_power') | float(0), 0) }}`{% endraw %}
+3. In each form, under **Additional options**, set **Availability** to {% raw %}`{{ has_value('sensor.e3_dc_s10_x_grid_power') }}`{% endraw %} for the grid sensors, or to {% raw %}`{{ has_value('sensor.e3_dc_s10_x_battery_power') }}`{% endraw %} for the battery sensors. The sensors are then unavailable while the power station is unreachable. Without this, the energy sensors count that time as 0 W.
+4. Go to {% my config_energy title="**Settings** > **Dashboards** > **Energy**" %}.
+5. Under **Electricity grid**, select **Add grid connection**. Set **Type of power measurement** to **Two sensors**, select the grid import and export sensors, and select **Save**. Then select **Create** to create the energy sensors.
+6. Under **Home battery storage**, select **Add battery system**. Under **What does your battery measure?**, select **Only total in and out**. Set **Type of power measurement** to **Two sensors**, select the battery discharging and charging sensors, and select **Save**. Then select **Create** to create the energy sensors.
+
+## Known limitations
+
+- The integration only reads from the power station. It can't change its settings or control the battery.
+- The power station reports no energy counters. To track energy, for example in the Energy dashboard, create an [Integral](/integrations/integration/) helper from a power sensor.
+- **Wallbox power** and **Wallbox solar power** are the totals of all wallboxes. The power station reports no power per wallbox.
+- The power station only reports E3/DC's own wallboxes. A wallbox from another manufacturer doesn't show up.
+- Some firmware, such as H20_2026_44 on the E3/DC One, reports a battery capacity of 0. The integration then creates no **Stored energy**, **Battery capacity**, **Maximum charge power**, or **Maximum discharge power** sensors.
+
 ## Troubleshooting
 
 {% details "Setup reports that the device is not an E3/DC power station" %}

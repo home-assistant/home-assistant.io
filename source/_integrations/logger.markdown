@@ -135,7 +135,9 @@ To learn more about Regular Expression, see the [Python documentation](https://d
 
 ## Viewing logs
 
-The primary way to view logs is through the Home Assistant UI. Go to {% my logs title="**Settings** > **System** > **Logs**" %} and select **Home Assistant Core**. To see the full unformatted log output, enable **Show raw logs** at the top of the page. You can also download the log file from this page.
+The primary way to view logs is through the Home Assistant UI. Go to {% my logs title="**Settings** > **System** > **Logs**" %} and select **Home Assistant Core**. To see the full unformatted log output, select **Menu** {% icon "mdi:dots-vertical" %} > **Show raw logs**. You can also download the log file from this page.
+
+To find messages, use **Search logs**. To see only the messages of some integrations or levels, select **Filters**. These filters only change what the page shows, not what Home Assistant writes to the log. To change that, use the [logging configuration](#yaml-configuration). For the steps, and for how the page remembers your search and filters, refer to [Viewing the logs](/common-tasks/general/logs/#viewing-the-logs).
 
 ### Viewing logs on Home Assistant OS
 

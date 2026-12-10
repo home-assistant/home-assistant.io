@@ -40,6 +40,7 @@ You install updates of apps, integrations, and devices from the **Updates** page
 
 1. Go to {% my updates title="**Settings** > **System** > **Updates**" %} and select the update.
    - The dialog shows the installed version, the new version, and the release notes, if the update has them.
+   - Some updates show a message above the release notes, as information, a warning, or an error. Read it before you update. For example, a battery-powered device can take hours to update or might need to be woken up, or you shouldn't interrupt the device while it updates.
 2. For an app, choose whether to keep a backup of the current version. Turn **Keep backup of the last version** on or off.
    - For details, refer to [App update backups](/common-tasks/general/backups/#app-update-backups).
 3. Select **Update**.

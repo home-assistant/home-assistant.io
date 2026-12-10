@@ -76,12 +76,13 @@ As a general rule:
 
 ```yaml
 # Top-level key: no indent
-sensor:
-  # Nested key: 2 spaces
-  - platform: template
-    sensors:
-      living_room_temp:
-        friendly_name: "Living room temperature"
+template:
+  # List item: 2 spaces
+  - sensor:
+      # Nested list item: 2 spaces more than its parent key
+      - name: "Living room temperature"
+        # Keys of a list item line up after the "- "
+        state: "{{ states('sensor.living_room_temperature') }}"
 ```
 
 Incorrect indentation is one of the most common reasons a configuration file fails to load.

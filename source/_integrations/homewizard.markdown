@@ -205,8 +205,8 @@ It may happen that you can't find your devices or they won't show up in the inte
     - **Plug-In Battery**: Press the black touch button on the front of the device. You will hear a beep.
     - **kWh Meter**: Press and hold the button with the Wi‑Fi icon for two seconds. Release the button before the display shows "AP".
     - **Energy Socket** and **Watermeter**: they do not require this step.
-2. After pressing the button, you must select **Continue** within 30 seconds to complete the setup. 
-    - If the setup times out, you may need to press the button again.
+2. Setup continues automatically after you press the button. You have five minutes to press it.
+    - If you don't press the button in time, select **Submit** to try again.
     
 ## I can't find entities like voltage, current, or battery group charging strategy
 
