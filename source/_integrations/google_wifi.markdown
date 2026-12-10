@@ -7,8 +7,7 @@ related:
     title: Configuration file
 ---
 
-The **Google Wifi** {% term integration %} lets you monitor the status of a [Google Wifi or OnHub router](https://support.google.com/googlenest/). It creates sensors for the router's connection status, IP address, firmware versions, and restart information.
-
+It creates a binary sensor for the router's connection status and sensors for its IP address, firmware versions, and restart information.
 ## Supported devices
 
 - Google Wifi routers.
@@ -64,12 +63,14 @@ The sensor names start with the value of `name` (default `google_wifi`), followe
 - **google_wifi_new_version**: The latest firmware version available. Reports **Latest** when the router is up to date.
 - **google_wifi_last_restart**: The date and time when the router last restarted.
 - **google_wifi_local_ip**: The IP address of the router's WAN connection.
-- **google_wifi_status**: Whether the router is **Online** or **Offline**.
 
+### Binary sensors
+
+- **google_wifi_status**: Indicates whether the router is connected to the internet. The binary sensor is `on` when the router is online and `off` when it is offline.
 ## Data updates
 
 The integration polls the router every 30 seconds.
 
 ## Known limitations
 
-The integration provides status sensors only. It does not provide controls for changing router settings.
+The integration only provides monitoring. It does not provide controls for changing router settings.
