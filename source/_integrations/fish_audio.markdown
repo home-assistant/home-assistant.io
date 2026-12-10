@@ -161,7 +161,7 @@ The LLM might then generate a response like this:
 
 - To stay within Fish Audio's limit on concurrent requests per account, the integration makes at most three requests at a time per account.
   Further messages wait until one finishes.
-- If a streamed response stops arriving for 5 minutes after speech has started, for example because the conversation agent failed, the speech ends.
+- If a streamed response stops arriving for 5 minutes after speech has started, the speech ends.
 
 ## Troubleshooting
 
