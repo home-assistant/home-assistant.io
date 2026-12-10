@@ -2,9 +2,6 @@
 description: Instructions on how to integrate a Honeywell Evohome/TCC system with Home Assistant.
 ha_release: '0.80'
 ha_domain: evohome
-related:
-  - docs: /docs/configuration/
-    title: Configuration file
 ---
 
 The **Evohome** {% term integration %} links Home Assistant with all _non-US_ [Honeywell Total Connect Comfort (TCC)](https://international.mytotalconnectcomfort.com/Account/Login) CH/DHW systems, such as:
@@ -16,42 +13,33 @@ It does not support the home security functionality of TCC.
 
 It uses the [evohome-async](https://github.com/zxdavb/evohome-async) client library.
 
-For your system to be compatible with this integration, then you must be able to access it via [https://international.mytotalconnectcomfort.com/](https://international.mytotalconnectcomfort.com/) (note the 'international').
+## Prerequisites
 
-## Configuration
+1. Make sure you can sign in to your system at [international.mytotalconnectcomfort.com](https://international.mytotalconnectcomfort.com/).
+   - Note the _international_ in the address. Accounts that use the US Total Connect Comfort website are not supported.
+2. Make sure your account has at least one location with a heating system.
 
-To set up this integration, add the following to your {% term "`configuration.yaml`" %} file.
-{% include integrations/restart_ha_after_config_inclusion.md %}
+{% include integrations/config_flow.md %}
 
-```yaml
-# Example configuration.yaml entry
-evohome:
-  username: "YOUR_USERNAME"
-  password: "YOUR_PASSWORD"
-```
+{% configuration_basic %}
+Email:
+  description: "The email address that you use to sign in to the Total Connect Comfort website or app."
+Password:
+  description: "The password of your Total Connect Comfort account."
+{% endconfiguration_basic %}
 
-{% configuration %}
-username:
-  description: The username (email address) that has access to the [TCC](https://international.mytotalconnectcomfort.com/Account/Login) website.
-  required: true
-  type: string
-password:
-  description: The password corresponding to the above username.
-  required: true
-  type: string
-location_idx:
-  description: Used to select which location to use, if your login has access to more than one location. Multiple locations at one time are not officially supported.
-  required: false
-  type: integer
-  default: 0
-scan_interval:
-  description: How often updates are retrieved from the vendor's web servers. The minimum interval is 60 seconds.
-  required: false
-  type: integer
-  default: 300
-{% endconfiguration %}
+Home Assistant adds every location of your account that has a heating system.
+You can only add one Total Connect Comfort account.
 
-This is an IoT cloud-polling integration and the recommended minimum `scan_interval` is 180 seconds. Testing has indicated that this is a safe interval that - by itself - shouldn't cause you to be rate-limited by the vendor. There is little value in shorter intervals, as this integration will automatically force a refresh shortly after any configuration changes.
+### Changing the account credentials
+
+If the email address or password of your Total Connect Comfort account changes, you can update them without removing the integration:
+
+1. Go to {% my integrations title="**Settings** > **Devices & services**" %}, and select **Honeywell Total Connect Comfort (Europe)**.
+2. On the integration entry, select the three dots {% icon "mdi:dots-vertical" %} menu, and then select **Reconfigure**.
+3. Enter the new email address and password, and then select **Submit**.
+
+The new credentials must be for the same account. To use a different account, remove the integration, and then add it again.
 
 ## Locations and zones
 
@@ -59,6 +47,8 @@ TCC systems are implemented as a _location_, which consists of 1-12 _zones_ and,
 
 - The system location (for example, a house) is used for operating modes such as **Auto**, **AutoWithEco**, and **Away**.
 - Heating zones (for example, rooms) are used for the target temperature.
+
+Each location that has a heating system gets its own controller entity, zones, and buttons.
 
 ### Evohome
 
@@ -166,3 +156,44 @@ All Evohome entities may have faults, and these can be turned into sensors, or:
 ```
 
 {% endraw %}
+
+## Data updates
+
+The integration {% term polling polls %} the vendor's cloud service for updates every 5 minutes.
+After you make a change, such as setting a zone override or a system mode, the integration requests an update. Some changes only show at the next poll, after the vendor has applied them.
+
+{% include common-tasks/define_custom_polling.md %}
+
+Polling much more often than every 3 minutes can cause the vendor to rate-limit your account.
+
+## Troubleshooting
+
+### Home Assistant asks you to reauthenticate
+
+#### Description
+
+Total Connect Comfort refused the password of your account. This usually happens after you change the password in the Total Connect Comfort website or app.
+
+#### Resolution
+
+1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
+2. Find the request to reauthenticate **Honeywell Total Connect Comfort (Europe)**, and open it.
+3. Enter the current password of your account, and then select **Submit**.
+
+### The account has no location with a heating system
+
+#### Description
+
+The account signed in, but none of its locations has a heating system that the integration can control.
+
+#### Resolution
+
+1. Sign in to the [Total Connect Comfort website](https://international.mytotalconnectcomfort.com/).
+2. Check that your heating system is listed under a location of that account.
+   - If the system was shared with you, ask the account owner to check that it is still shared.
+
+## Removing the integration
+
+This integration follows standard integration removal. No extra steps are required.
+
+{% include integrations/remove_device_service.md %}
