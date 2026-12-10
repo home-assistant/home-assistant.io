@@ -63,7 +63,7 @@ After setting up the connection details, you can configure partitions, zones, an
 A list of all partition, zone, and output IDs can be acquired by running the DLOADX program and connecting to your alarm.
 To create the respective entities, select the **Add partition**, **Add zone**, **Add output**, or **Add switchable output** buttons. Follow the instructions in the UI to set up the individual entities.
 
-Result: Each partition will have its own alarm panel. Each zone will have a main binary sensor for its violation state, plus **Tamper**, **Bypass**, **Alarm**, and **Alarm memory** binary sensors that are disabled by default. Each output will have a binary sensor, and a switch will be created for each switchable output. Sensors will be created for each zone that has temperature sensor support enabled.
+Result: Each partition will have its own alarm panel. Each zone will have a main binary sensor for its violation state, plus **Tamper**, **Bypass**, **Alarm**, **Alarm memory**, **Tamper alarm**, and **Tamper alarm memory** binary sensors that are disabled by default. Each output will have a binary sensor, and a switch will be created for each switchable output. Sensors will be created for each zone that has temperature sensor support enabled.
 
 Having configured the zones and the outputs, you can use them for automation, such as to react on the movement in your bedroom.
 For example:
@@ -94,9 +94,11 @@ Each zone also has the following additional binary sensors:
 - **Bypass**: Whether the panel reports that the zone is bypassed. This sensor only reports the bypass status; it cannot bypass or unbypass the zone.
 - **Alarm**: Whether the zone is currently causing an alarm. Use it to tell which zone triggered the alarm.
 - **Alarm memory**: Whether the panel remembers an alarm from the zone. It stays on after the alarm ends, until the panel clears its alarm memory.
+- **Tamper alarm**: Whether the zone is currently causing a tamper alarm. Use it to tell which zone triggered a tamper alarm.
+- **Tamper alarm memory**: Whether the panel remembers a tamper alarm from the zone. It stays on after the tamper alarm ends, until the panel clears its alarm memory.
 
 {% tip %}
-The **Tamper**, **Bypass**, **Alarm**, and **Alarm memory** sensors are disabled by default. See [Enabling and disabling entities](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) to enable them.
+The **Tamper**, **Bypass**, **Alarm**, **Alarm memory**, **Tamper alarm**, and **Tamper alarm memory** sensors are disabled by default. See [Enabling and disabling entities](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) to enable them.
 {% endtip %}
 
 #### System status sensors
