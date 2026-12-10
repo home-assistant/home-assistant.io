@@ -215,23 +215,33 @@ The integration retries automatically, so the sensors come back once a fetch suc
 
 {% details "The EPEX price sensors did not appear" %}
 
-**Symptom:** A dynamic household does not have its EPEX price sensors.
+### Symptom: A dynamic household does not have its EPEX price sensors
 
-**Description:** The integration could not look up your tariff while it was starting, for example because the ENGIE API was unreachable.
+The EPEX price sensors of a household on a dynamic tariff are missing.
 
-**Resolution:**
+#### Description
+
+The integration could not look up your tariff while it was starting, for example because the ENGIE API was unreachable.
+
+#### Resolution
+
 The integration retries the lookup in the background, so the sensors of a dynamic household appear once it succeeds.
 
 {% enddetails %}
 
 {% details "The capacity tariff peak sensors show an old peak" %}
 
-**Symptom:** The capacity tariff monthly peak sensors show the peak of the previous month.
+### Symptom: The capacity tariff peak sensors show the peak of the previous month
 
-**Description:** Early in the month, ENGIE has not yet published a peak for the current month, so the monthly sensors show the previous month's peak until the new one is published.
+The capacity tariff monthly peak sensors show the peak of the previous month.
 
-**Resolution:**
-Nothing needs fixing: the sensors switch to the new peak on their own once ENGIE publishes it. To check which peak you are seeing, look at the **Capacity tariff monthly peak start** sensor, which shows when that peak started.
+#### Description
+
+Early in the month, ENGIE has not yet published a peak for the current month, so the monthly sensors show the previous month's peak until the new one is published.
+
+#### Resolution
+
+Nothing needs fixing. The sensors switch to the new peak on their own once ENGIE publishes it. To check which peak you are seeing, look at the **Capacity tariff monthly peak start** sensor, which shows when that peak started.
 
 {% enddetails %}
 
