@@ -1,6 +1,6 @@
 ---
 title: "Entity and system integrations"
-description: "Entity and system integrations are the parts of Home Assistant that work in the background, such as the entity types, the web interface, and the database. Learn how they differ from other integrations."
+description: "Entity and system integrations provide the building blocks and core features of Home Assistant, such as entity types and the web interface. Learn how they differ from other integrations."
 related:
   - docs: /docs/configuration/all-entity-and-system-integrations/
     title: All entity and system integrations
@@ -10,7 +10,7 @@ related:
     title: Entities and domains
 ---
 
-Entity integrations and system integrations are the parts of Home Assistant that work in the background. Other integrations rely on them. They don't connect to a device or a service. For that reason, most of them are not part of the [list of integrations](/integrations/).
+Entity integrations provide the building blocks that other integrations use. System integrations provide core features of Home Assistant itself. They usually don't connect to a specific device or service, so most of them aren't part of the [list of integrations](/integrations/).
 
 ## Entity integrations
 

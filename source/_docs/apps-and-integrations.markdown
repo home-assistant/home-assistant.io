@@ -9,7 +9,10 @@ Integrations and apps both add features to Home Assistant, but they work differe
 
 An {% term integration %} runs inside Home Assistant. It connects Home Assistant to a device or a service, for example, to your lights, your vacuum cleaner, or a weather service. An integration can add devices and entities that you can use in your dashboards and automations.
 
-You add integrations under {% my integrations title="**Settings** > **Devices & services**" %}. Integrations are available on all installation types. For documentation on the integrations that come with Home Assistant, refer to the [list of integrations](/integrations/). The integrations that work in the background are described under [Entity and system integrations](/docs/configuration/entity-and-system-integrations/).
+You add integrations under {% my integrations title="**Settings** > **Devices & services**" %}.
+Integrations are available on all installation types.
+For documentation on the integrations that come with Home Assistant, refer to the [list of integrations](/integrations/).
+For documentation on the entity and system integrations, which provide building blocks and core features, refer to [Entity and system integrations](/docs/configuration/entity-and-system-integrations/).
 
 ## Custom integrations
 
