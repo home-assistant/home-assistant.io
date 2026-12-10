@@ -65,7 +65,7 @@ The result depends on the thermostat's current state:
 - During a permanent hold, changing the target keeps the indefinite hold.
 - During Manual operation, changing the target keeps Manual operation.
 
-When calling the temperature action with **Auto** and an explicit temperature, Home Assistant sets a Temporary Hold or preserves a confirmed Permanent Hold. This is different from selecting **Auto** on its own, which resumes the schedule. Existing timed holds keep their end time.
+Calling the temperature action with **Auto** and an explicit temperature sets a Temporary Hold until the next scheduled event. Selecting **Auto** on its own resumes the schedule.
 
 ### Heating activity
 
@@ -91,12 +91,12 @@ Use the preset values `Run Schedule`, `Temporary Hold`, and `Permanent Hold` whe
 
 ## Data updates
 
-The integration polls the NuHeat cloud every five minutes and schedules a delayed read after a command. Home Assistant displays the latest cloud-reported settings, so you may briefly see the previous value while the cloud updates. If a subsequent command needs a target temperature or operating mode that NuHeat has yet to confirm, wait for the state to update and try again. You can also resume the schedule, enter Standby, or set a temperature with Heat selected explicitly. Home Assistant does not automatically repeat a heating command.
+The integration polls the NuHeat cloud every five minutes and reads back thermostat settings after a command. Home Assistant displays the confirmed setting as soon as NuHeat reports it. If NuHeat accepts a command but the new setting cannot be confirmed, Home Assistant reports an error and continues polling. Home Assistant does not automatically repeat the command.
 
 ## Known limitations
 
 - The integration requires the NuHeat cloud; it does not provide local thermostat control.
-- The previous integration displayed minimum and maximum temperatures reported by each thermostat. The replacement client does not expose those values. Home Assistant uses fallback control limits of 7–35 °C, approximately 45–95 °F, which may differ from the original range for your thermostat. The separate Standby command uses 5 °C (41 °F).
+- The previous integration displayed minimum and maximum temperatures reported by each thermostat. The replacement client does not expose those values. Home Assistant uses the documented NuHeat Signature range of 5–40 °C (41–104 °F). The separate Standby command uses 5 °C (41 °F).
 - The integration follows schedules stored by NuHeat. It does not edit the thermostat's schedule.
 - If schedule details are missing or conflicting, an implicit temperature change can be rejected rather than silently changing a hold to Manual. Select a preset or operating mode explicitly, then retry after the state updates.
 
