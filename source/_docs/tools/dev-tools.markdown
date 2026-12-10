@@ -58,7 +58,7 @@ The list can contain hundreds of {% term entities %}. To find the entity you are
 1. Go to {% my tools_states title="**Settings** > **Tools** > **States**" %}.
 2. To find an entity, enter part of its name, entity ID, state, device, area, or one of its attributes in the search field above the list.
 3. To narrow the list down, open **Filters** {% icon "mdi:filter-variant" %} and select what to show, such as areas, devices, entities, device classes, domains, integrations, labels, or states.
-   - To match any text instead of picking from the list, enter it in the filter's search field and select **Match**. To use a wildcard, enter `*`, for example, `kitchen*`.
+   - To match any text instead of picking from the list, enter it in the filter's search field and select the option labeled **Match** followed by the text you entered. To use a wildcard, enter `*`, for example, `kitchen*`.
    - Under **Attribute**, enter the name of an attribute. To filter for a specific value, enter the name and value separated by a colon. For example, `location:3` shows the entities with an attribute whose name contains `location` and whose value contains `3`.
    - The **Attribute** filter is not case-sensitive and matches any part of the text. To use a wildcard, enter `*`, for example, `color*:hs`.
    - Result: The list only shows the entities that match the search and all filters.
