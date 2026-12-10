@@ -192,7 +192,8 @@ h1.title.indent {
       }
 
       // Keep the single "All actions/triggers/..." sub-lists tight to their parent.
-      ul ul ul {
+      ul ul ul,
+      ul.sidebar-all-list {
         margin-top: 4px;
         margin-bottom: 4px;
 

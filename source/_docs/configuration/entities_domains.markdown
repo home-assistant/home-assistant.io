@@ -23,18 +23,4 @@ There are different types of domains: integration domains and entity domains:
 - Integration domains provide functionality primarily for itself: examples are Hue, Matter, or Zigbee.
 - Entity domains don't use their own functionality as such. But they provide it for other integrations to use.
 
-The integrations listed below are used as entity domains. They are also referred to as *building block integrations* or *entity integrations*:
-
-<ul>
-{%- for integration in site.integrations %}
-
-    {%- if integration.ha_integration_type == "entity" %}
-        {%- assign name = integration.title -%}
-        {%- assign target = integration.ha_domain | prepend: "/integrations/" -%}
-
-        <li><a href="{{target}}">{{name}}</a></li>
-
-    {%- endif -%}
-{%- endfor %}
-
-</ul>
+The integrations that are used as entity domains are also referred to as *building block integrations* or *entity integrations*. For the list, refer to [All entity and system integrations](/docs/configuration/all-entity-and-system-integrations/#entity-integrations).
