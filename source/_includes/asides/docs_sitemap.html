@@ -298,8 +298,12 @@
   {% if concept_urls contains page.url or include.docs_index %}
   <ul>
     <li>{% active_link /docs/apps-and-integrations/ Apps and integrations %}</li>
-    <li>{% active_link /docs/configuration/entity-and-system-integrations/ Entity and system integrations %}</li>
-    <li>{% active_link /docs/configuration/all-entity-and-system-integrations/ All entity and system integrations %}</li>
+    <li>
+      {% active_link /docs/configuration/entity-and-system-integrations/ Entity and system integrations %}
+      <ul>
+        <li>{% active_link /docs/configuration/all-entity-and-system-integrations/ All entity and system integrations %}</li>
+      </ul>
+    </li>
     <li>{% active_link /docs/configuration/entities_domains/ Entities and domains %}</li>
     <li>{% active_link /docs/configuration/events/ Events %}</li>
     <li>{% active_link /docs/configuration/long-term-statistics/ Long-term statistics %}</li>
