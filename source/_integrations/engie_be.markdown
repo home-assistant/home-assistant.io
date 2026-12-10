@@ -7,7 +7,7 @@ ha_domain: engie_be
 
 The **ENGIE Belgium** {% term integration %} integrates the [ENGIE Belgium](https://www.engie.be) API with Home Assistant.
 
-The integration makes it possible to retrieve the electricity and gas prices from your ENGIE Belgium contracts, to gain insight into your rate and to adjust your consumption accordingly. It creates one set of price sensors per address (business agreement) on your account, plus sensors for the capacity tariff peaks of each address. A household on a dynamic tariff gets sensors for the Belgian EPEX day-ahead wholesale prices.
+The integration makes it possible to retrieve the electricity and gas prices from your ENGIE Belgium contracts, to gain insight into your rate and to adjust your consumption accordingly. It creates one set of price sensors per address (business agreement) on your account, plus sensors for the capacity tariff peaks of each address. An address on a dynamic tariff gets sensors for the Belgian EPEX day-ahead wholesale prices.
 
 Use case: Follow the current electricity and gas prices for each meter on a dashboard and see them change whenever your tariff is revised. Use the price sensors in automations that estimate the cost of running appliances. On a dynamic tariff, run flexible appliances, such as a dishwasher or a tumble dryer, during the cheap hours of the EPEX day-ahead prices. Compare the offtake and injection prices to decide when it pays to use your solar production yourself instead of sending it back to the grid.
 
@@ -79,7 +79,7 @@ Injection sensors only appear when your contract includes injection, for example
 
 #### Dynamic tariff (EPEX) prices
 
-A dynamic tariff has no fixed or variable electricity prices: the EPEX day-ahead auction sets the price of every hour and quarter hour of the coming day. A dynamic household gets the sensors below instead of the prices above. Meters on a fixed or variable rate, like gas, keep their price sensors.
+A dynamic tariff has no fixed or variable electricity prices: the EPEX day-ahead auction sets the price of every hour and quarter hour of the coming day. A dynamic address gets the sensors below instead of the prices above. Meters on a fixed or variable rate, like gas, keep their price sensors.
 
 The integration always creates both the hourly and the quarter-hourly sensors, regardless of the interval your contract bills you in. They sit on the same address device and follow the same entity ID pattern.
 
@@ -120,7 +120,7 @@ ENGIE publishes peaks after the fact, so these sensors tell you that a peak has 
 
 ### Binary sensors
 
-Households on a dynamic tariff get the **EPEX tomorrow prices available** binary sensor. It turns on once the hourly and the quarter-hourly prices for tomorrow are both published.
+Addresses on a dynamic tariff get the **EPEX tomorrow prices available** binary sensor. It turns on once the hourly and the quarter-hourly prices for tomorrow are both published.
 
 ## ENGIE Belgium automation examples
 
@@ -130,9 +130,9 @@ Here are a few ideas to get you started.
 
 ### Automation: Notify when tomorrow's EPEX prices are available
 
-This example sends a notification to your phone as soon as the **EPEX tomorrow prices available** binary sensor of a dynamic household turns on.
+This example sends a notification to your phone as soon as the **EPEX tomorrow prices available** binary sensor of a dynamic address turns on.
 
-- **Trigger**: State, with the **EPEX tomorrow prices available** binary sensor of a dynamic household set to `on`
+- **Trigger**: State, with the **EPEX tomorrow prices available** binary sensor of a dynamic address set to `on`
 - **Action**: Send a notification message
   - **Target**: My phone (`notify.my_phone`)
 
@@ -166,7 +166,7 @@ A single ENGIE login can cover more than one address or meter. The integration a
 
 The integration polls the ENGIE API once an hour. Contracted prices only change when your tariff is revised, so there is nothing to gain from polling more often. The sign-in tokens it uses are refreshed on their own, so it keeps working without you signing in again. The gas conversion factor is updated once a day.
 
-For a household on a dynamic tariff, the integration also fetches the EPEX day-ahead prices once an hour. The EPEX sensors refresh on every quarter-hour boundary, so the current and next prices switch on time. If the prices cannot be fetched during startup, the sensors stay unavailable and come back once a retry succeeds.
+For an address on a dynamic tariff, the integration also fetches the EPEX day-ahead prices once an hour. The EPEX sensors refresh on every quarter-hour boundary, so the current and next prices switch on time. If the prices cannot be fetched during startup, the sensors stay unavailable and come back once a retry succeeds.
 
 The capacity tariff peak sensors are polled once an hour as well, so they pick up a newly published peak on the next poll.
 
@@ -215,9 +215,9 @@ The integration retries automatically, so the sensors come back once a fetch suc
 
 {% details "The EPEX price sensors did not appear" %}
 
-### Symptom: A dynamic household does not have its EPEX price sensors
+### Symptom: A dynamic address does not have its EPEX price sensors
 
-The EPEX price sensors of a household on a dynamic tariff are missing.
+The EPEX price sensors of an address on a dynamic tariff are missing.
 
 #### Description
 
@@ -225,7 +225,7 @@ The integration could not look up your tariff while it was starting, for example
 
 #### Resolution
 
-The integration retries the lookup in the background, so the sensors of a dynamic household appear once it succeeds.
+The integration retries the lookup in the background, so the sensors of a dynamic address appear once it succeeds.
 
 {% enddetails %}
 
