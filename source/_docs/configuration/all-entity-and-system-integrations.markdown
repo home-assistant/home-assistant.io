@@ -20,6 +20,7 @@ Search the following list to find the documentation of an entity integration, a 
 <div class="component-search">
   <form onsubmit="event.preventDefault(); return false">
     <input type="text" name="search" id="search" class="search text-input"
+      aria-label="Search entity integrations, system integrations, and additional integration pages"
       placeholder="Search entity integrations, system integrations, and additional pages..." />
   </form>
 </div>
