@@ -12,7 +12,7 @@ ha_config_flow: true
 ha_integration_type: device
 ha_platforms:
   - climate
-ha_quality_scale: bronze
+ha_quality_scale: platinum
 related:
   - url: https://www.intesis.com
     title: Intesis
@@ -281,6 +281,39 @@ A device answered at this unit ID, but it isn't a supported gateway. This happen
 
 1. Make sure the **Modbus unit ID** is the address of the gateway, then submit the form again.
 2. Check that your gateway is in the list of [supported devices](#supported-devices).
+
+{% enddetails %}
+
+{% details "A repair asks to reconfigure the gateway" %}
+
+### Symptom: "... found another device at its address"
+
+A gateway that worked before fails to set up, and Home Assistant shows a repair with this title.
+
+#### Description
+
+The device that answers at the connection and **Modbus unit ID** of the entry isn't the gateway model the entry was set up for. This happens when the unit ID now belongs to another device on the line, or when the serial port or bridge now reaches another line.
+
+#### Resolution
+
+1. Go to {% my repairs title="**Settings** > **System** > **Repairs**" %} and select the repair.
+2. Select **Submit**. The form to reconfigure the gateway opens.
+3. Enter the connection and the **Modbus unit ID** of the gateway, then submit the form. The repair disappears once the gateway is set up again.
+
+### Symptom: "... uses a connection with other link settings"
+
+A gateway that worked before fails to set up, and Home Assistant shows a repair with this title.
+
+#### Description
+
+Another integration now uses the same serial port or Modbus TCP bridge with different connection settings. All devices on one line must use the same Modbus framing and link settings. The repair shows the settings the connection already uses.
+
+#### Resolution
+
+1. Go to {% my repairs title="**Settings** > **System** > **Repairs**" %} and select the repair.
+2. Compare the settings the repair shows. The gateway always uses 8 data bits, no parity, and 2 stop bits.
+3. If only the baud rate differs, select **Submit**, enter the baud rate the connection already uses in the form that opens, and set the gateway's DIP switches accordingly. Then power-cycle the gateway so it reads the new setting.
+4. Otherwise, configure the other integration to use the same settings as the gateway. If the devices can't share these settings, use a separate RS-485 adapter for the gateway: select **Submit** and enter the new connection.
 
 {% enddetails %}
 
