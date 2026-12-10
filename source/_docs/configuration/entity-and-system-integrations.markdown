@@ -18,7 +18,10 @@ An entity integration provides an {% term entity %} type that other integrations
 
 ## System integrations
 
-A system integration provides a feature of Home Assistant itself. Examples are the web interface, the database, and the web server. Many system integrations are set up automatically.
+A system integration provides a feature of Home Assistant itself. Many system integrations are set up automatically. The following system integrations are two examples:
+
+- [Recorder](/integrations/recorder/) stores the history of your home in a database. The [History](/integrations/history/) and [Activity](/integrations/logbook/) panels depend on it. Without Recorder, Home Assistant still shows the current state of your home, but it does not keep the history.
+- [HTTP](/integrations/http/) is the web server of Home Assistant. It serves the web interface and the APIs of Home Assistant.
 
 ## Additional integration pages
 
