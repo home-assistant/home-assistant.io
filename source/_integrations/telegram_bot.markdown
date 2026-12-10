@@ -179,7 +179,7 @@ Message thread ID:
 ## Notifiers
 
 This integration will add a notify {% term entity %} for each configured chat ID.
-If the chat ID includes a message thread ID, messages sent through that notify entity are sent to that Telegram forum topic.
+When you set a message thread ID in an allowed chat ID subentry, messages sent through its notify entity are sent to that Telegram forum topic.
 You can use the `notify.send_message` action to publish notifications.
 
 {% details "Example YAML configuration" %}
