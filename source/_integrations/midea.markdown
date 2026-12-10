@@ -107,7 +107,7 @@ The **Midea** {% term integration %} provides the following entities:
 - Light
 - Number
 - Select
-- Sensor: Various diagnostic sensors, including the raw error code reported by air conditioners and dehumidifiers (disabled by default).
+- Sensor: Various diagnostic sensors, including an error code sensor for air conditioners and dehumidifiers that shows the raw code the device reports. The error code sensor is disabled by default.
 - Switch
 - Time
 - Water heater
