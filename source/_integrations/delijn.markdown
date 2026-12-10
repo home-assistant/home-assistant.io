@@ -29,6 +29,10 @@ After the import, the YAML configuration can be removed from your
 `configuration.yaml`. A stop that no longer exists at De Lijn is not
 imported; a repair tells you which stop number it is.
 
+If your YAML has several `delijn` blocks with the same API key, the stops of
+only one block are imported. A repair is raised for every stop that was not
+imported, so you can add it yourself with the **Add stop** button.
+
 ## Adding stops
 
 Each stop is added under the De Lijn entry with the **Add stop** button:
