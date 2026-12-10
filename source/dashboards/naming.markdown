@@ -2,8 +2,8 @@
 title: "Card naming"
 description: "Customize how entity names are displayed on dashboard cards."
 related:
-  - docs: /dashboards/tile/
-    title: Tile card
+  - docs: /dashboards/content/
+    title: Card content
   - docs: /dashboards/button/
     title: Button card
   - docs: /dashboards/entities/
@@ -13,6 +13,8 @@ related:
 All dashboard cards and badges that use an entity support flexible name configuration. This allows you to display custom text, show contextual information like area or device names, or show only the entity name.
 
 The name configuration helps you avoid redundant information (like repeating device names on every card) and create more contextual, easier-to-understand dashboards.
+
+The [tile card](/dashboards/tile/) works differently: each of its two lines can combine names with the state and attributes of the entity. See [card content](/dashboards/content/).
 
 ## Default name
 
@@ -231,7 +233,7 @@ name:
 ### Simple string name
 
 ```yaml
-type: tile
+type: button
 entity: light.living_room_ceiling_light
 name: "Ceiling light"
 ```
@@ -241,7 +243,7 @@ This is the simplest way to set a custom name, overriding the entity's display n
 ### Using entity name to avoid repetition
 
 ```yaml
-type: tile
+type: entity
 entity: sensor.living_room_sensor_temperature
 name:
   type: entity
@@ -252,7 +254,7 @@ This displays the entity name "Temperature" instead of the default name "Living 
 ### Combining device and area
 
 ```yaml
-type: tile
+type: button
 entity: media_player.living_room_tv
 name:
   - type: area

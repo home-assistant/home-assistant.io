@@ -6,8 +6,8 @@ description: "The tile card gives you a quick overview of an entity. The card al
 related:
   - docs: /dashboards/actions/
     title: Card actions
-  - docs: /dashboards/naming/
-    title: Card naming
+  - docs: /dashboards/content/
+    title: Card content
   - docs:  /dashboards/features/
     title: Card features
   - docs: /dashboards/cards/
@@ -29,10 +29,14 @@ entity:
   required: true
   description: Entity ID.
   type: string
-name:
+primary:
   required: false
-  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [naming documentation](/dashboards/naming/).
-  type: [string, map, list]
+  description: Content of the first line. Can be a string, or a list of content parts. By default, it shows the name of the entity. See [content documentation](/dashboards/content/).
+  type: [string, list]
+secondary:
+  required: false
+  description: Content of the second line. Can be a string, or a list of content parts. The default depends on the entity domain. Set it to `false` to hide the line. See [content documentation](/dashboards/content/).
+  type: [string, list, boolean]
 icon:
   required: false
   description: Overwrites the entity icon.
@@ -52,20 +56,10 @@ vertical:
   description: Displays the icon above the name and state.
   type: boolean
   default: false
-hide_state:
-  required: false
-  description: Hide the entity state.
-  type: boolean
-  default: false
-state_content:
-  required: false
-  description: >
-    Content to display for the state. Can be `state`, `last_changed`, `last_updated`, or any attribute of the entity. Can be either a string with a single item, or a list of string items. Default depends on the entity domain.
-  type: [string, list]
 time_format:
   required: false
   description: >
-    Controls how timestamp and date values in `state_content` are formatted.
+    Controls how timestamp and date values in `primary` and `secondary` are formatted.
     For timestamps, valid values are `relative`, `total`, `date`, `time`, and `datetime`.
     For sensors with device class `date`, date entities, and **Date and/or time** helpers that only have a date, valid values are `relative` and `date`. Other values show the date.
     If not set, these entities show the date in the date format from your profile.
@@ -140,7 +134,7 @@ show_entity_picture: true
 type: tile
 entity: person.anne_therese
 vertical: true
-hide_state: true
+secondary: false
 ```
 
 {% include dashboard/demo.html demo="tile_state_content" caption="The tile card showing the state, brightness, and when it last changed." %}
@@ -148,10 +142,12 @@ hide_state: true
 ```yaml
 type: tile
 entity: light.living_room
-state_content:
-  - state
-  - brightness
-  - last-changed
+secondary:
+  - type: state
+  - type: attribute
+    attribute: brightness
+  - type: state
+    state: last_changed
 ```
 
 {% include dashboard/demo.html demo="tile_vacuum_commands" caption="The tile card with the vacuum commands feature." %}
