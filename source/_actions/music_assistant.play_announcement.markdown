@@ -69,7 +69,7 @@ action: |
     tts_entity_id: tts.piper
 {% endexample %}
 
-To speak the message in another language than the default of the text-to-speech entity, set the language as well:
+To speak the message in a language other than the default of the text-to-speech entity, set the language as well:
 
 {% example %}
 action: |
