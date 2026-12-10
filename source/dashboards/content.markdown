@@ -8,15 +8,14 @@ related:
     title: Card naming
 ---
 
-The [tile card](/dashboards/tile/) shows two lines of text about an {% term entity %}.
-By default, the first line shows its name and the second line shows its state.
-You can choose what each line shows, and combine several pieces of information on one line.
+Some dashboard cards let you choose the text they show about an {% term entity %}.
+You can combine several pieces of information in one text, like the names of the entity, its state, and its attributes.
 
-For example, a tile card for a light can show `Living room Bar lamp` on the first line and `On · 68% · 5 minutes ago` on the second line.
+For example, a card for a light can show `Living room Bar lamp`, or `On · 68% · 5 minutes ago`.
 
-## Parts of a line
+## Parts of the content
 
-A line is built from parts, shown in the order you choose:
+The content is built from parts, shown in the order you choose:
 
 - **Names**: The name of the entity, its device, its parent device, its area, or its floor.
 - **State**: The state of the entity, or when it last changed or was last updated. A timer can also show its remaining time, and an update entity its install status.
@@ -27,34 +26,37 @@ Home Assistant separates the parts for you: names with a space, the state and at
 For example, **Area name** and **Entity name** show `Living room Bar lamp`, and **State** and **Brightness** show `On · 68%`.
 
 A part without a value is left out. For example, the area name is not shown when the entity has no area.
-If none of the attributes on a line has a value and the line doesn't show the state, the state is shown instead.
+If none of the attributes has a value and the content doesn't show the state, the state is shown instead.
 
 ## Default content
 
-If you don't change a line, the card shows its default content:
+If you don't change the content, the card shows its default content.
+Depending on the option, the default is the name or the state of the entity:
 
-- The first line shows the default name of the entity. See [default name](/dashboards/naming/#default-name).
-- The second line shows the state of the entity. For some entities, it shows more useful information instead. For example, a light shows its brightness, and a climate entity shows its state and its current temperature.
+- **Name**: The default name of the entity. See [default name](/dashboards/naming/#default-name).
+- **State**: The state of the entity. For some entities, it shows more useful information instead. For example, a light shows its brightness, and a climate entity shows its state and its current temperature.
+
+The documentation of each card tells you which default its options use.
 
 ## Changing the content in the dashboard editor
 
 1. In the top-right corner of your dashboard, select **Edit dashboard** ({% icon "mdi:pencil" %}), then select {% icon "mdi:pencil" %} on the card you want to change.
-2. Go to the **Primary information** field for the first line, or the **Secondary information** field for the second line.
-3. Build the line from its parts:
+2. Go to the field you want to change, for example **Primary information**.
+3. Build the content from its parts:
    - To add a part, select **Add**, then select a name, the state, or an attribute.
      Next to most options, you see the current value for the entity.
    - To add your own text, select **Add**, then select **Text**. Enter your text and select {% icon "mdi:check" %}.
    - To change a part, select it.
-   - To change the order, drag the parts. You can also drag a part from one field to the other.
+   - To change the order, drag the parts. If the card has several of these fields, you can also drag a part from one field to another.
    - To remove a part, select its {% icon "mdi:close" %} button.
-4. To hide the second line, remove all the parts from **Secondary information**.
+4. To show nothing, remove all the parts.
 5. To go back to the default content, select **Restore default** ({% icon "mdi:restore" %}).
 6. Select **Save**.
 
 ## Content in YAML
 
-You can also set the content of a line in YAML.
-The examples use the `secondary` option of the tile card. The `primary` option works the same way.
+You can also set the content in YAML.
+The name of the option depends on the card. The following snippets use an option called `secondary`.
 
 To show a fixed text, use a string:
 
@@ -73,7 +75,7 @@ secondary:
     state: last_changed
 ```
 
-To hide the line, set it to `false`:
+To show nothing, set it to `false`:
 
 ```yaml
 secondary: false
@@ -106,6 +108,8 @@ text:
 
 ## Examples
 
+The examples use the [tile card](/dashboards/tile/), with its `primary` and `secondary` options.
+
 ### Area and entity name
 
 ```yaml
@@ -118,7 +122,7 @@ primary:
     name: entity
 ```
 
-This shows something like "Living room Bar lamp" on the first line.
+This shows something like "Living room Bar lamp".
 
 ### State with a label
 
@@ -131,7 +135,7 @@ secondary:
   - type: state
 ```
 
-This shows something like "Now: 21.5 °C" on the second line.
+This shows something like "Now: 21.5 °C".
 
 ### State and when it last changed
 
@@ -144,4 +148,4 @@ secondary:
     state: last_changed
 ```
 
-This shows something like "Closed · 5 minutes ago" on the second line.
+This shows something like "Closed · 5 minutes ago".
