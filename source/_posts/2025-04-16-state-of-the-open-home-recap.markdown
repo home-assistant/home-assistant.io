@@ -61,7 +61,7 @@ Nabu Casa existed before the Open Home Foundation, and during State of the Open 
 
 <div class="alert">Our approach at Nabu Casa has always been about sustainable growth. By avoiding the startup model, we can ensure we are under no pressure to compromise on our mission and values. It has driven our ability to hire and expand the company without taking on outside interests that would have goals that don't align with ours.</div>
 
-Nabu Casa builds and maintains the products that make Home Assistant easier to use, like [Home Assistant Cloud](/cloud/) and [hardware](https://www.nabucasa.com/). A big chunk of its profit continues to go to projects like Home Assistant, but now it does so via the Open Home Foundation. The Open Home Foundation builds on Nabu Casa's original intent of removing outside pressures from the projects it funds, allowing them never to be bought or ruined by commercial meddling.
+Nabu Casa builds and maintains the products that make Home Assistant easier to use, like [Home Assistant Link](/cloud/) (formerly known as Home Assistant Cloud) and [hardware](https://www.nabucasa.com/). A big chunk of its profit continues to go to projects like Home Assistant, but now it does so via the Open Home Foundation. The Open Home Foundation builds on Nabu Casa's original intent of removing outside pressures from the projects it funds, allowing them never to be bought or ruined by commercial meddling.
 
 ## Foundation upgrades
 
@@ -80,7 +80,7 @@ This year, we received several high-profile donations, and at the State of the O
 
 Late last year, we received [$25,000 from DuckDuckGo](https://newsletter.openhomefoundation.org/the-era-of-open-voice/#:~:text=DuckDuckGo%20donates%20to%20the%20Open%20Home%20Foundation) for being part of a better Internet ecosystem. These two sizeable donations make a meaningful impact on our work, and we are incredibly grateful for the support of these two organizations that believe in our mission. We also always try to support the projects that we believe are vital to our work and the broader Open Home ecosystem. That is why this year we started recurring donations to [Buildroot](https://buildroot.org/sponsors.html), [Alpine](https://opencollective.com/alpinelinux), and [aiohttp](https://opencollective.com/aio-libs).
 
-As we said previously, we want sustainable funding, and small intermittent donations don't allow us to effectively financially plan. [Home Assistant Cloud subscriptions](https://www.nabucasa.com/) remain the best way for individuals to support us financially.
+As we said previously, we want sustainable funding, and small intermittent donations don't allow us to effectively financially plan. [Home Assistant Link subscriptions](https://www.nabucasa.com/) remain the best way for individuals to support us financially.
 
 ## New Open Home Foundation projects
 <p style="margin-top: -1.2em;"><a href="https://www.youtube.com/live/o4Vctz1_KYE?si=6LVwbMVNkipqRcma&t=1903">(00:31:34)</a></p>
@@ -157,4 +157,4 @@ The live Q&A session at the end was, as always, a highlight, [tackling great que
 
 It was an energizing day, reaffirming my belief in our mission and the incredible power of this community. We're building something unique and important together. Thank you to everyone who watched, participated, and continuously supports the Open Home. Your belief in this project makes it all possible.
 
-And, of course, a huge thank you to all our [Home Assistant Cloud subscribers](/cloud/). Your financial support is the bedrock that allows the Open Home Foundation to thrive and continue driving innovation in the private, open smart home.
+And, of course, a huge thank you to all our [Home Assistant Link subscribers](/cloud/). Your financial support is the bedrock that allows the Open Home Foundation to thrive and continue driving innovation in the private, open smart home.

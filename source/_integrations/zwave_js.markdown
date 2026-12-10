@@ -449,6 +449,17 @@ The Z-Wave integration provides several special entities, some of which are avai
 
 1. Button to **manually idle notifications**: Any Notification Command Class (CC) values on a device that have an idle state will get a corresponding button entity. This button entity can be used to manually idle a notification when it doesn't automatically clear on its own. A device can have multiple Notification CC values. For example one for detecting smoke and one for detecting carbon monoxide.
 
+## Child devices
+
+Some Z-Wave devices with several channels, such as a double wall switch or a power strip, are added with [child devices](/docs/configuration/customizing-entities/#parent-and-child-devices) for their channels.
+This happens when the device configuration in Z-Wave JS describes the channels of the device.
+Depending on that description, each channel gets its own child device, or channels that belong together share one child device, such as the channels of one clamp of an energy meter.
+Not every device with several channels gets child devices. If yours doesn't, all its channels' entities stay on the main device.
+
+Home Assistant shows the entities of a child device with the name of the parent device in front.
+To tell the channels apart, you can [rename a child device](/docs/configuration/customizing-entities/#renaming-a-device), for example to `Lamp`, or [assign it its own area](/docs/organizing/areas/#to-assign-a-device-to-an-area).
+When a child device has its own area, Home Assistant leaves out the name of the parent device.
+
 ## Features only available from the UI
 
 While the integration aims to provide as much functionality as possible through existing Home Assistant constructs (such as entities, states, automations, and actions), there are some features that are only available through the UI.
@@ -810,6 +821,8 @@ If your Z-Wave adapter doesn't show up in the **Discovered** section automatical
 ### I have an Aeotec Gen5 adapter, and it isn't detected on my Raspberry Pi&nbsp;4?
 
 The first-generation Gen5 adapter has a known bug when plugged into a Pi&nbsp;4 and possibly other systems. Aeotec released the Gen5+ stick to correct this bug. Gen5 users can plug their adapters into a USB&nbsp;2.0 hub to overcome the issue.
+
+More detailed information can be found in this [community post](https://community.home-assistant.io/t/sticky-aeotec-z-stick-gen5-raspberry-pi4/218405), which also explains a hardware modification that eliminates the need for a hub.
 
 ### I do not see any entities created for my device in Home Assistant
 

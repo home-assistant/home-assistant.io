@@ -9,7 +9,7 @@ related:
   - docs: /dashboards/cards/
     title: Dashboard cards
   - docs: /dashboards/naming/
-    title: Card naming
+    title: Entity and card naming
 ---
 
 The history graph card allows you to display a graph for each of up to eight entities.
@@ -96,7 +96,7 @@ entity:
   type: string
 name:
   required: false
-  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [naming documentation](/dashboards/naming/).
+  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [Entity and card naming](/dashboards/naming/).
   type: [string, map, list]
 color:
   required: false
@@ -133,4 +133,18 @@ entities:
     name: "Lounge"
   - entity: sensor.attic_temperature
     name: "Attic"
+```
+
+Instead of typing a name for each entity, you can use a [name object](/dashboards/naming/#name-object) to build the name from the area, device, or entity. This example shows the area of each sensor in the legend, instead of the default name that starts with the device name. If you later rename an area, the legend updates automatically.
+
+```yaml
+type: history-graph
+title: "Humidity per room"
+entities:
+  - entity: sensor.living_room_sensor_humidity
+    name:
+      type: area
+  - entity: sensor.bedroom_sensor_humidity
+    name:
+      type: area
 ```

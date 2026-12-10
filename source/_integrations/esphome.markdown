@@ -77,7 +77,7 @@ An ESPHome device can provide capabilities to the following integrations:
 
 - **Bluetooth** integration: extends the range of Home Assistant, so that it can see and connect to Bluetooth devices all over your home. For more details, refer to the [Bluetooth](/connectivity/bluetooth/#remote-adapters-bluetooth-proxies) integration.
 - **Infrared** integration: sends commands to infrared-controlled devices, such as TVs and air conditioners, and receives signals from handheld remotes. For more details, refer to the [Infrared](/integrations/infrared/) integration.
-- **Radio frequency** integration: sends commands to devices that use sub-GHz radio frequencies, such as remote outlets and string lights. For more details, refer to the [Radio frequency](/integrations/radio_frequency/) integration.
+- **Radio frequency** integration: sends commands to devices that use sub-GHz radio frequencies, such as remote outlets and string lights, and receives signals from devices such as handheld remotes and sensors. For more details, refer to the [Radio frequency](/integrations/radio_frequency/) integration.
 - **Serial** integration: shares one of the serial ports of the ESPHome device over your network, so that integrations can reach a serial-connected device such as an AV receiver or an energy meter. For more details, refer to [serial proxy](/connectivity/serial/#serial-proxy).
 
 Once you add the ESPHome device to Home Assistant, its proxy capabilities become available to the related integrations. You still need to configure the integration that uses the capability, such as selecting the shared serial port.
@@ -135,49 +135,81 @@ For ESPHome devices running the [Bluetooth proxy](https://esphome.io/components/
 
 The first time Home Assistant connects to a proxy, the device's YAML mode is honored if it was set to passive; otherwise the proxy starts in **Auto**. After that, the choice saved in Home Assistant takes ownership of the running mode and changing `bluetooth_proxy:` `mode:` in the device YAML no longer affects the running mode.
 
+### Voice timers
+
+ESPHome voice satellites that support Assist timers, such as [Home Assistant Voice Preview Edition](/voice-pe/), expose a [Timer list](/integrations/timer_list/) entity for their voice timers. You can view active timers and start, pause, add time to, or cancel them from a [timer list card](/dashboards/timer-list/) or in automations and scripts.
+
+Voice timers are kept in memory only. Reloading the ESPHome integration clears active and paused timers on the satellite, and timers are also lost when Home Assistant restarts.
+
 ## Entity naming and IDs
 
-- Entity name is a combination of the friendly name (or name if unset) and component name
-- Entity ID is derived from the entity name
-- Unicode characters in names are transliterated to their closest ASCII equivalents for compatibility
+By default, Home Assistant shows each entity of an ESPHome device with the device name, followed by the entity name:
 
-Example with `friendly_name` set:
+- The device name is the `friendly_name` from the `esphome:` block of the device configuration. If `friendly_name` isn't set, Home Assistant uses `name`.
+- The entity name is the `name` of the component, such as a sensor.
+- An entity without a name of its own, such as a component with `name: None`, is the main entity of the device. Home Assistant shows it with the device name only.
+
+To keep names short, follow the [recommendations on entity naming](/docs/configuration/customizing-entities/#recommendations-on-entity-naming-and-related-elements).
+Give the device a name for what it is, and set its location with the [`area`](https://esphome.io/components/esphome/#area-configuration) option instead of adding the room to the device name.
+When Home Assistant first adds the device, it assigns the device to that area, and creates the area if it doesn't exist yet.
+After that, you can change the area of the device in Home Assistant.
+
+Home Assistant generates the entity ID of a new entity from the [entity ID format](/docs/configuration/customizing-entities/#changing-the-entity-id-format-for-new-entities).
+By default, the entity ID of an entity on the ESPHome device combines the area, the device name, and the entity name.
+Unicode characters are transliterated to their closest ASCII equivalents.
+
+Example with `friendly_name` and `area` set:
 
 ```yaml
 esphome:
-   name: "livingroomdesk"
-   friendly_name: "Living room desk"
+  name: "desk"
+  friendly_name: "Desk"
+  area: "Living room"
 
 sensor:
-   name: "Temperature"
+  name: "Temperature"
 ```
 
-The entity will be named `Living room desk Temperature` and will default to having an entity ID of `sensor.living_room_desk_temperature`.
+The device is assigned to the `Living room` area.
+The entity is shown as `Desk Temperature`, and with the default entity ID format, its entity ID is `sensor.living_room_desk_temperature`.
 
 Example without `friendly_name` set:
 
 ```yaml
 esphome:
-   name: "livingroomdesk"
+  name: "desk"
+  area: "Living room"
 
 sensor:
-   name: "Temperature"
+  name: "Temperature"
 ```
 
-The entity will be named `livingroomdesk Temperature` and will default to having an entity ID of `sensor.livingroomdesk_temperature`.
+The entity is shown as `desk Temperature`, and with the default entity ID format, its entity ID is `sensor.living_room_desk_temperature`.
 
 Example with Unicode characters:
 
 ```yaml
 esphome:
-   name: "haloszoba-klima"
-   friendly_name: "Hálószoba klíma"
+  name: "klima"
+  friendly_name: "Klíma"
+  area: "Hálószoba"
 
 sensor:
-   name: "Árvíztűrő tükörfúrógép"
+  name: "Árvíztűrő tükörfúrógép"
 ```
 
-The entity will be named `Hálószoba klíma Árvíztűrő tükörfúrógép` and will default to having an entity ID of `sensor.haloszoba_klima_arvizturo_tukorfurogep`. Note how the Unicode characters are transliterated rather than replaced with underscores.
+The entity is shown as `Klíma Árvíztűrő tükörfúrógép`, and with the default entity ID format, its entity ID is `sensor.haloszoba_klima_arvizturo_tukorfurogep`.
+The Unicode characters are transliterated rather than replaced with underscores.
+
+### Sub-devices
+
+An ESPHome device can group its entities into [sub-devices](https://esphome.io/components/esphome/#sub-devices) with the `devices` option.
+Home Assistant adds each sub-device as a device of its own, depending on its `relation`:
+
+- `child`: The sub-device is a part of the ESPHome device, such as one zone of a controller. Home Assistant adds it as a [child device](/docs/configuration/customizing-entities/#parent-and-child-devices) of the ESPHome device. Its entities are shown with the name of the ESPHome device in front, unless the sub-device has its own area. The same applies to the default entity IDs of these entities.
+- `via`: The sub-device is a separate device that Home Assistant reaches through the ESPHome device, such as a sensor connected over radio frequency. Home Assistant adds it as a separate device connected through the ESPHome device.
+
+If you set `area_id` for a sub-device, Home Assistant assigns the sub-device to that area when it first adds it.
 
 ## Troubleshooting
 

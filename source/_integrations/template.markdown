@@ -429,7 +429,7 @@ binary_sensor:
   type: list
   keys:
     attributes:
-      description: Defines templates for attributes of the entity.
+      description: Defines templates for attributes of the entity. The `device_class` attribute is not allowed inside the attributes map. Use the `device_class` option instead.
       required: false
       type: [map, template]
       keys:
@@ -984,6 +984,11 @@ cover:
       description: Defines an action to close the cover.
       required: inclusive
       type: action
+    closed_tilt_positions:
+      description: Defines a template for the tilt positions where the slats are closed. The template must return a list with `0`, `100`, or both, for example `"{{ [0, 100] }}"`. If `closed_tilt_positions` is specified, `set_cover_tilt_position` must also be specified. For details, refer to [Cover tilt positions](#cover-tilt-positions).
+      required: false
+      type: template
+      default: "[0]"
     device_class:
       description: Sets the [class of the device](/integrations/cover/#device-class), changing the device state and icon that is displayed in the UI.
       required: false
@@ -992,6 +997,11 @@ cover:
       description: Defines an action to open the cover. If `open_cover` is specified, `close_cover` must also be specified. At least one of `open_cover` and `set_cover_position` must be specified.
       required: inclusive
       type: action
+    open_tilt_position:
+      description: Defines a template for the tilt position where the slats are open. Legal values are numbers between `0` and `100`. If `open_tilt_position` is specified, `set_cover_tilt_position` must also be specified. For details, refer to [Cover tilt positions](#cover-tilt-positions).
+      required: false
+      type: template
+      default: 100
     optimistic:
       description: Force cover position to use [optimistic mode](#cover-optimistic-mode).
       required: false
@@ -1022,7 +1032,11 @@ cover:
       required: false
       type: [string, list]
     tilt:
-      description: Defines a template to get the tilt state of the cover. Legal values are numbers between `0` (closed) and `100` (open). If the template produces a `None` value, the current tilt state is set to `unknown`.
+      description: Defines a template to get the tilt state of the cover. Legal values are numbers between `0` and `100`. By default, `0` is closed and `100` is open. To change this, use `open_tilt_position` and `closed_tilt_positions`. If the template produces a `None` value, the current tilt state is set to `unknown`. If `tilt` is specified, `set_cover_tilt_position` must also be specified.
+      required: false
+      type: template
+    tilt_end_angle:
+      description: Defines a template for the angle of the slats at tilt position `100`. Legal values are numbers between `-90` and `90` degrees. If `tilt_end_angle` is specified, `tilt_start_angle` and `set_cover_tilt_position` must also be specified.
       required: false
       type: template
     tilt_optimistic:
@@ -1030,6 +1044,10 @@ cover:
       required: false
       type: boolean
       default: false
+    tilt_start_angle:
+      description: Defines a template for the angle of the slats at tilt position `0`. Legal values are numbers between `-90` and `90` degrees. At `0` degrees, the slats let the most light through. At `-90` and `90` degrees, they lie flat. If `tilt_start_angle` is specified, `tilt_end_angle` and `set_cover_tilt_position` must also be specified.
+      required: false
+      type: template
 
 {% endconfiguration %}
 
@@ -1095,6 +1113,47 @@ template:
 ### Cover Optimistic Mode
 
 In optimistic mode, the cover position state is maintained internally. This mode is automatically enabled if neither `state` or `position` are specified. Note that this is unlikely to be very reliable without some feedback mechanism, since there is otherwise no way to know if the cover is moving properly. The cover can be forced into optimistic mode by using the `optimistic` attribute. There is an equivalent mode for `tilt_position` that is enabled when `tilt` is not specified or when the `tilt_optimistic` attribute is used.
+
+### Cover tilt positions
+
+By default, the slats of a template cover are closed at tilt position `0` and open at `100`. Some covers work differently. For example, the slats of many venetian blinds are open in the middle and closed at both ends. To describe this, use the `open_tilt_position` and `closed_tilt_positions` options. If you know the angles of the slats, use `tilt_start_angle` and `tilt_end_angle` instead. For more background, refer to [Tilt positions](/integrations/cover/#tilt-positions).
+
+These options change how the cover handles tilt actions:
+
+- [Open cover tilt](/actions/cover.open_cover_tilt/) moves the slats to the open tilt position.
+- [Close cover tilt](/actions/cover.close_cover_tilt/) moves the slats to the closed tilt position. If the slats are closed at both ends, the cover closes them at the end on the same side of the open position as the current tilt. This way, the slats don't turn through the open position. If the current tilt is unknown, the slats close at `0`.
+- [Toggle cover tilt](/actions/cover.toggle_cover_tilt/) and scenes also use these positions.
+
+If the values don't fit together, for example when the open position is also listed as a closed position, Home Assistant logs an error and uses the default tilt positions.
+
+Because the options are templates, a template cover that wraps another cover can pass on the tilt positions of that cover:
+
+```yaml
+template:
+  - cover:
+      - name: "Living room blind"
+        state: "{{ states('cover.blind_motor') }}"
+        tilt: >
+          {{ state_attr('cover.blind_motor', 'current_tilt_position') }}
+        open_tilt_position: >
+          {{ state_attr('cover.blind_motor', 'open_tilt_position') }}
+        closed_tilt_positions: >
+          {{ state_attr('cover.blind_motor', 'closed_tilt_positions') }}
+        open_cover:
+          - action: cover.open_cover
+            target:
+              entity_id: cover.blind_motor
+        close_cover:
+          - action: cover.close_cover
+            target:
+              entity_id: cover.blind_motor
+        set_cover_tilt_position:
+          - action: cover.set_cover_tilt_position
+            target:
+              entity_id: cover.blind_motor
+            data:
+              tilt_position: "{{ tilt }}"
+```
 
 ### Combining `state` and `position` templates
 
@@ -1300,7 +1359,7 @@ event:
   type: list
   keys:
     attributes:
-      description: Defines templates for attributes of the entity. The `event_type` and `event_types` attributes are not allowed inside the attributes map.
+      description: Defines templates for attributes of the entity. The `device_class`, `event_type`, and `event_types` attributes are not allowed inside the attributes map. Use the options with the same names instead.
       required: false
       type: [map, template]
       keys:
@@ -1414,11 +1473,11 @@ fan:
       required: false
       type: template
     preset_mode:
-      description: Defines a template to get the preset mode of the fan.
+      description: Defines a template to get the preset mode of the fan. Must render a value in `preset_modes`. If `preset_mode` is specified, `preset_modes` and `set_preset_mode` must also be specified.
       required: false
       type: template
     preset_modes:
-      description: List of preset modes the fan is capable of. This is an arbitrary list of strings.
+      description: List of preset modes the fan is capable of. This is an arbitrary list of strings. If `preset_modes` is specified, `set_preset_mode` must also be specified.
       required: false
       type: [string, list]
     set_percentage:
@@ -1426,7 +1485,7 @@ fan:
       required: false
       type: action
     set_preset_mode:
-      description: Defines an action to run when the fan is given a preset command.
+      description: Defines an action to run when the fan is given a preset command. Receives the variable `preset_mode`. If `set_preset_mode` is specified, `preset_modes` must also be specified.
       required: false
       type: action
     set_oscillating:
@@ -1739,15 +1798,15 @@ Actions on turn on:
 Actions on turn off:
   description: The action or actions run when the light is turned off.
 Brightness level:
-  description: A template for the light's brightness.
+  description: A template for the light's brightness. Requires **Actions on set level**.
 Actions on set level:
   description: The action or actions run when a brightness change is requested.
 HS color:
-  description: A template that gets the light's color (hue and saturation).
+  description: A template that gets the light's color (hue and saturation). Requires **Actions on set HS color**.
 Actions on set HS color:
   description: The action or actions run when a light's color change is requested.
 Color temperature:
-  description: A template that gets the light's color temperature in mireds.
+  description: A template that gets the light's color temperature in kelvin. Requires **Actions on set color temperature**.
 Actions on set color temperature:
   description: The action or actions run when a color temperature change is requested.
 Device:
@@ -1785,42 +1844,42 @@ light:
       type: template
       default: optimistic
     hs:
-      description: Defines a template to get the HS color of the light. Must render a tuple (hue, saturation).
+      description: Defines a template to get the HS color of the light. Must render a tuple (hue, saturation). If `hs` is specified, `set_hs` must also be specified.
       required: false
       type: template
       default: optimistic
     level:
-      description: Defines a template to get the brightness of the light.
+      description: Defines a template to get the brightness of the light. If `level` is specified, `set_level` must also be specified.
       required: false
       type: template
       default: optimistic
-    min_mireds:
-      description: Defines a template to get the minimum mired value of the light.
+    min_kelvin:
+      description: Defines a template to get the lowest (warmest) color temperature the light supports, in kelvin. Must render a number of at least `1`. If the template doesn't render a valid number, the light uses the default range of 2000 K to 6535 K. If `min_kelvin` is higher than `max_kelvin`, the light also uses the default range.
       required: false
       type: template
-      default: optimistic
-    max_mireds:
-      description: Defines a template to get the maximum mired value of the light.
+      default: 2000
+    max_kelvin:
+      description: Defines a template to get the highest (coolest) color temperature the light supports, in kelvin. Must render a number of at least `1`. If the template doesn't render a valid number, the light uses the default range of 2000 K to 6535 K.
       required: false
       type: template
-      default: optimistic
+      default: 6535
     optimistic:
       description: Flag that defines if the light works in optimistic mode. When enabled, the light's state updates immediately when it's changed through the UI or actions, without waiting for the template defined in `state` to update. When disabled, the light updates only when the `state` template returns a new value. If you don't set `optimistic` and don't define a `state` template, the light works in optimistic mode.
       required: false
       type: boolean
       default: "`true` without a `state` template, otherwise `false`"
     rgb:
-      description: Defines a template to get the RGB color of the light. Must render a tuple or a list (red, green, blue).
+      description: Defines a template to get the RGB color of the light. Must render a tuple or a list (red, green, blue). If `rgb` is specified, `set_rgb` must also be specified.
       required: false
       type: template
       default: optimistic
     rgbw:
-      description: Defines a template to get the RGBW color of the light. Must render a tuple or a list (red, green, blue, white).
+      description: Defines a template to get the RGBW color of the light. Must render a tuple or a list (red, green, blue, white). If `rgbw` is specified, `set_rgbw` must also be specified.
       required: false
       type: template
       default: optimistic
     rgbww:
-      description: Defines a template to get the RGBWW color of the light. Must render a tuple or a list (red, green, blue, cold white, warm white).
+      description: Defines a template to get the RGBWW color of the light. Must render a tuple or a list (red, green, blue, cold white, warm white). If `rgbww` is specified, `set_rgbww` must also be specified.
       required: false
       type: template
       default: optimistic
@@ -1866,8 +1925,8 @@ light:
       required: false
       type: template
       default: false
-    temperature:
-      description: Defines a template to get the color temperature of the light. The template must return the color temperature in mireds. If you are using a `color_temp_kelvin` attribute from another source, convert the value to mireds by dividing 1000000 by the `color_temp_kelvin` result.
+    temperature_kelvin:
+      description: Defines a template to get the color temperature of the light, in kelvin. Must render a number between `min_kelvin` and `max_kelvin`. The value is rounded to a whole number. If `temperature_kelvin` is specified, `set_temperature` must also be specified.
       required: false
       type: template
       default: optimistic
@@ -1880,7 +1939,7 @@ light:
       required: true
       type: action
     xy:
-      description: Defines a template to get the XY color of the light. Must render a tuple or a list (X, Y).
+      description: Defines a template to get the XY color of the light. Must render a tuple or a list (X, Y). If `xy` is specified, `set_xy` must also be specified.
       required: false
       type: template
       default: optimistic
@@ -1896,7 +1955,7 @@ template:
       - name: "Theater Lights"
         level: "{{ state_attr('sensor.theater_brightness', 'lux') | int }}"
         state: "{{ state_attr('sensor.theater_brightness', 'lux') | int > 0 }}"
-        temperature: "{{states('input_number.temperature_input') | int}}"
+        temperature_kelvin: "{{ states('input_number.temperature_input') | int }}"
         hs: "({{states('input_number.h_input') | int}}, {{states('input_number.s_input') | int}})"
         effect_list: "{{ state_attr('light.led_strip', 'effect_list') }}"
         effect: "{{ state_attr('light.led_strip', 'effect') }}"
@@ -1910,9 +1969,10 @@ template:
             brightness: "{{ brightness }}"
         set_temperature:
           action: input_number.set_value
-          data:
-            value: "{{ color_temp }}"
+          target:
             entity_id: input_number.temperature_input
+          data:
+            value: "{{ color_temp_kelvin }}"
         set_hs:
           - action: input_number.set_value
             data:
@@ -1954,7 +2014,7 @@ template:
       - name: "Theater Lights"
         level: "{{ state_attr('sensor.theater_brightness', 'lux') | int }}"
         state: "{{ state_attr('sensor.theater_brightness', 'lux') | int > 0 }}"
-        temperature: "{{states('input_number.temperature_input') | int}}"
+        temperature_kelvin: "{{ states('input_number.temperature_input') | int }}"
         hs: "({{states('input_number.h_input') | int}}, {{states('input_number.s_input') | int}})"
         effect_list: "{{ state_attr('light.led_strip', 'effect_list') }}"
         effect: "{{ state_attr('light.led_strip', 'effect') }}"
@@ -1968,9 +2028,10 @@ template:
             brightness: "{{ brightness }}"
         set_temperature:
           action: input_number.set_value
-          data:
-            value: "{{ color_temp }}"
+          target:
             entity_id: input_number.temperature_input
+          data:
+            value: "{{ color_temp_kelvin }}"
         set_hs:
           - action: input_number.set_value
             data:
@@ -2984,7 +3045,7 @@ sensor:
   type: list
   keys:
     attributes:
-      description: Defines templates for attributes of the entity.
+      description: Defines templates for attributes of the entity. The `device_class`, `state_class`, and `last_reset` attributes are not allowed inside the attributes map. Use the options with the same names instead.
       required: false
       type: [map, template]
       keys:
@@ -3503,11 +3564,11 @@ State:
 Actions on start:
   description: The action or actions run when the vacuum is started.
 Fan speed:
-  description: A template that gets the vacuum's current fan speed.
+  description: A template that gets the vacuum's current fan speed. Requires **Fan speeds** and **Actions on set fan speed**.
 Fan speeds:
-  description: The list of fan speeds the vacuum supports.
+  description: The list of fan speeds the vacuum supports. Requires **Actions on set fan speed**.
 Actions on set fan speed:
-  description: The action or actions run when the fan speed is changed.
+  description: The action or actions run when the fan speed is changed. Requires **Fan speeds**.
 Actions on stop:
   description: The action or actions run when the vacuum is stopped.
 Actions on pause:
@@ -3533,7 +3594,7 @@ vacuum:
   type: list
   keys:
     attributes:
-      description: Defines templates for attributes of the entity. The `fan_speed` and `fan_speed_list` attributes are not allowed inside the attributes map.
+      description: Defines templates for attributes of the entity. The `fan_speed` and `fan_speed_list` attributes are not allowed inside the attributes map. Use the `fan_speed` and `fan_speeds` options instead.
       required: false
       type: [map, template]
       keys:
@@ -3550,11 +3611,12 @@ vacuum:
       required: false
       type: action
     fan_speed:
-      description: Defines a template to get the fan speed of the vacuum.
+      description: Defines a template to get the fan speed of the vacuum. Must render a value in `fan_speeds`. If `fan_speed` is specified, `fan_speeds` and `set_fan_speed` must also be specified.
       required: false
       type: template
+      default: optimistic
     fan_speeds:
-      description: List of fan speeds supported by the vacuum.
+      description: List of fan speeds supported by the vacuum. If `fan_speeds` is specified, `set_fan_speed` must also be specified.
       required: false
       type: [string, list]
     locate:
@@ -3579,7 +3641,7 @@ vacuum:
       required: inclusive
       type: template
     set_fan_speed:
-      description: Defines an action to run when the vacuum is given a command to set the fan speed.
+      description: Defines an action to run when the vacuum is given a command to set the fan speed. Receives the variable `fan_speed`. If `set_fan_speed` is specified, `fan_speeds` must also be specified.
       required: false
       type: action
     start:

@@ -143,24 +143,24 @@ Depending on device support, some entities might not be available as the device 
 A simple switch which has `heat` or `off` as mode.
 
 ```yaml
-switch:
-  - platform: template
-    switches:
-      ac:
-        friendly_name: "AC"
-        value_template: "{{ is_state('climate.ac', 'heat') }}"
+# Example configuration.yaml entry
+template:
+  - switch:
+      - name: "AC"
+        unique_id: ac_heat_switch
+        state: "{{ is_state('climate.ac', 'heat') }}"
         turn_on:
-          action: climate.set_hvac_mode
-          target:
-            entity_id: climate.ac
-          data:
-            hvac_mode: "heat"
+          - action: climate.set_hvac_mode
+            target:
+              entity_id: climate.ac
+            data:
+              hvac_mode: "heat"
         turn_off:
-          action: climate.set_hvac_mode
-          target:
-            entity_id: climate.ac
-          data:
-            hvac_mode: "off"
+          - action: climate.set_hvac_mode
+            target:
+              entity_id: climate.ac
+            data:
+              hvac_mode: "off"
 ```
 
 ### Start the timer for 30 minutes when I get home

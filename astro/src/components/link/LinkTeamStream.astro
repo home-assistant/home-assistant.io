@@ -1,0 +1,279 @@
+---
+// Columns of round headshots of the Nabu Casa team, the people behind
+// Home Assistant Link, scrolling up endlessly at different speeds.
+// Hovering a face pauses the columns and shows a navy tooltip with the
+// person's name and role. Ported as is from the Link concept artifact,
+// where it fills the media side of "Brought to you by Nabu Casa".
+//
+// Each column's faces are rendered four times, one set above the
+// other, and the track moves up by one set before looping. Three sets
+// are always taller than the box, even on the smallest phones where
+// one set is only half its height, so it never shows a gap. With reduced motion the columns stand still, each held where its
+// delay starts it so they stay staggered, and the faces don't grow on
+// hover. A pause button in the corner stops and restarts the columns
+// for everyone else, so keyboard and touch users can stop them too
+// (hovering only works with a mouse). It is hidden with reduced motion,
+// where there is nothing to pause. The faces are
+// lazy-loaded images, so they only load once the section is near.
+//
+// The moving columns are hidden from screen readers. A visually hidden
+// list gives each person's name and role once, so the names don't
+// depend on the mouse-only tooltip.
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+import Icon from "../Icon.astro";
+
+interface Person {
+  photo: string;
+  name: string;
+  title: string;
+}
+
+interface Props {
+  columns: { duration: number; delay: number; people: Person[] }[];
+}
+
+const { columns } = Astro.props;
+
+const photos = import.meta.glob<{ default: ImageMetadata }>(
+  "../../assets/link/team/*.webp",
+  { eager: true },
+);
+const photo = (name: string) => {
+  const image = photos[`../../assets/link/team/${name}.webp`];
+  if (!image) throw new Error(`No team photo src/assets/link/team/${name}.webp`);
+  return image.default;
+};
+---
+
+<div class="ts-wrap">
+  <ul class="sr-only" aria-label="The Nabu Casa team, the people behind Link">
+    {
+      columns.flatMap(({ people }) =>
+        people.map(({ name, title }) => <li>{title ? `${name}, ${title}` : name}</li>),
+      )
+    }
+  </ul>
+  <div class="team-stream" aria-hidden="true">
+    {
+      columns.map(({ duration, delay, people }) => (
+        <div class="ts-col">
+          <div class="ts-track" style={`--dur:${duration}s;--delay:${delay}s`}>
+            {[0, 1, 2, 3].map(() => (
+              <div class="ts-set">
+                {people.map(({ photo: file, name, title }) => (
+                  <Image
+                    class="ts-face"
+                    src={photo(file)}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    data-name={name}
+                    data-title={title}
+                  />
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      ))
+    }
+  </div>
+  <button type="button" class="ts-pause" aria-pressed="false" aria-label="Pause the team photos">
+    <Icon name="pause" class="ts-pause__pause" />
+    <Icon name="play" class="ts-pause__play" />
+  </button>
+</div>
+
+<script>
+  // The pause button: aria-pressed is true while the columns are stopped.
+  const wrap = document.querySelector<HTMLElement>(".ts-wrap");
+  const pause = wrap?.querySelector<HTMLButtonElement>(".ts-pause");
+  pause?.addEventListener("click", () => {
+    const paused = pause.getAttribute("aria-pressed") !== "true";
+    pause.setAttribute("aria-pressed", String(paused));
+    wrap!.classList.toggle("is-paused", paused);
+  });
+
+  // A tooltip with the name and role of the face under the pointer.
+  const stream = document.querySelector<HTMLElement>(".team-stream");
+  if (stream) {
+    const tip = document.createElement("div");
+    tip.className = "ts-tip";
+    tip.setAttribute("aria-hidden", "true");
+    tip.innerHTML = "<strong></strong><span></span>";
+    document.body.appendChild(tip);
+    let current: HTMLElement | null = null;
+    const place = () => {
+      if (!current) return;
+      const rect = current.getBoundingClientRect();
+      tip.style.left = `${rect.left + rect.width / 2}px`;
+      tip.style.top = `${rect.top}px`;
+    };
+    stream.addEventListener("mouseover", (event) => {
+      const face = (event.target as Element).closest<HTMLElement>(".ts-face");
+      if (!face) return;
+      current = face;
+      tip.querySelector("strong")!.textContent = face.dataset.name ?? "";
+      tip.querySelector("span")!.textContent = face.dataset.title ?? "";
+      place();
+      tip.classList.add("is-on");
+    });
+    stream.addEventListener("mouseleave", () => {
+      current = null;
+      tip.classList.remove("is-on");
+    });
+    addEventListener("scroll", place, { passive: true });
+  }
+</script>
+
+<style>
+  .ts-wrap,
+  .team-stream {
+    position: absolute;
+    inset: 0;
+  }
+  .team-stream {
+    inset: 0;
+    overflow: hidden;
+    display: flex;
+    gap: 10px;
+    padding: 0 4px;
+  }
+  .ts-col {
+    flex: 1 1 0;
+    min-width: 0;
+    position: relative;
+  }
+  .ts-track {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    animation: ts-up var(--dur) linear infinite;
+    animation-delay: var(--delay);
+    will-change: transform;
+  }
+  .ts-set {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .ts-face {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    height: auto;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 0 3px #fff;
+    cursor: default;
+    transition: transform 0.2s ease;
+  }
+  .ts-face:hover {
+    transform: scale(1.06);
+  }
+  .team-stream:hover .ts-track,
+  .ts-wrap.is-paused .ts-track {
+    animation-play-state: paused;
+  }
+  .ts-pause {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #fff;
+    color: #002e3e;
+    box-shadow: 0 4px 12px -4px #002e3e66;
+    font-size: 20px;
+    cursor: pointer;
+  }
+  .ts-pause:hover {
+    background: var(--light-blue);
+  }
+  .ts-pause[aria-pressed="true"] :global(.ts-pause__pause),
+  .ts-pause[aria-pressed="false"] :global(.ts-pause__play) {
+    display: none;
+  }
+  @keyframes ts-up {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      /* One set and one gap: the track is four sets and three gaps,
+         so that is a quarter of the track plus a quarter of a gap. */
+      transform: translateY(calc((-100% - 10px) / 4));
+    }
+  }
+  /* Pausing, not removing, the animation keeps each column at the
+     offset its negative delay gives it, so the faces stay staggered. */
+  @media (prefers-reduced-motion: reduce) {
+    .ts-track {
+      animation-play-state: paused;
+      will-change: auto;
+    }
+    .ts-face {
+      transition: none;
+    }
+    .ts-face:hover {
+      transform: none;
+    }
+    .ts-pause {
+      display: none;
+    }
+  }
+
+  /* The tooltip is added to the end of the page by the script. */
+  :global(.ts-tip) {
+    position: fixed;
+    z-index: 60;
+    pointer-events: none;
+    transform: translate(-50%, calc(-100% - 10px));
+    background: #002e3e;
+    color: #fff;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-family: var(--font-heading);
+    text-align: center;
+    max-width: 240px;
+    box-shadow: 0 8px 20px -10px #002e3e99;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+  }
+  :global(.ts-tip.is-on) {
+    opacity: 1;
+  }
+  :global(.ts-tip strong) {
+    display: block;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 1.2;
+  }
+  :global(.ts-tip span) {
+    display: block;
+    font-size: 12px;
+    line-height: 1.3;
+    color: #ccf2ff;
+    margin-top: 2px;
+  }
+  :global(.ts-tip span:empty) {
+    display: none;
+  }
+  :global(.ts-tip)::after {
+    content: "";
+    position: absolute;
+    left: calc(50% - 5px);
+    bottom: -5px;
+    width: 10px;
+    height: 10px;
+    background: inherit;
+    transform: rotate(45deg);
+  }
+</style>

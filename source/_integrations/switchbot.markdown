@@ -44,18 +44,23 @@ Before adding SwitchBot devices over Bluetooth, confirm whether your Bluetooth a
   - Devices cannot be discovered via local Bluetooth scanning and must be synchronized through your SwitchBot account.
   - To sync devices from your account, go to {% my integrations title="**Settings** > **Devices & services**" %}, open **Integrations**, select **SwitchBot**, select  the integration to open the login window, and sign in. If the local Bluetooth scan detects devices that are linked to your SwitchBot account and within range, you can add them after signing in.
 
+When signing in, select **Sign in with SwitchBot OAuth (recommended)**. Home Assistant opens the SwitchBot authorization page. After you authorize access, Home Assistant downloads device information to help discover supported Bluetooth devices. The OAuth token is used only during setup and is not saved.
+
 If you still cannot add a device, make sure it is powered on, within Bluetooth range, and not connected to another app. If necessary, follow the manufacturer's reset instructions or consult SwitchBot support.
 
 ### Adding encrypted SwitchBot devices
 
 Some types of the SwitchBot devices are encrypted for improved security. More types and models will be added as encrypted devices in the future.
 
-An encrypted SwitchBot device can be set up in Home Assistant in two different ways.
-You can enter the key ID and encryption key yourself, or Home Assistant can import them from your SwitchBot account.
+An encrypted SwitchBot device can be set up in Home Assistant in three different ways. You can authorize Home Assistant with SwitchBot OAuth, enter your SwitchBot username and password, or enter the key ID and encryption key manually.
 
-#### SwitchBot account (recommended)
+#### SwitchBot OAuth (recommended)
 
-Using this option you can provide your SwitchBot account login credentials and Home Assistant will import the appropriate encryption key from your account.
+Select **Sign in with SwitchBot OAuth (recommended)** to open the SwitchBot authorization page. After you authorize access, Home Assistant imports the encryption key for the device. The OAuth token is used only during setup and is not saved.
+
+#### SwitchBot username and password
+
+Using this option, you can provide your SwitchBot account login credentials, and Home Assistant imports the appropriate encryption key from your account. Your username and password are used only during setup and are not saved.
 
 {% configuration_basic %}
 Username:
@@ -65,7 +70,7 @@ Password:
 {% endconfiguration_basic %}
 
 {% important %}
-This integration doesn't support SSO accounts (such as Login with Google) only username and password accounts.
+Signing in with a username and password does not support single sign-on accounts, such as **Sign in with Google**. Use SwitchBot OAuth for these accounts.
 {% endimportant %}
 
 #### Enter the lock encryption key manually
@@ -101,6 +106,7 @@ In addition to the certified devices, the following devices are also supported:
 - [Relay Switch 1](https://www.switch-bot.com/products/switchbot-relay-switch-1)
 - [Relay Switch 1PM](https://www.switch-bot.com/products/switchbot-relay-switch-1pm)
 - [Plug Mini EU](https://www.switch-bot.com/products/switchbot-plug-mini-eu)
+- Plug Mini IT (W1197)
 - [Relay Switch 2PM](https://www.switch-bot.com/products/switchbot-relay-switch-2pm)
 
 ### Cover
@@ -151,6 +157,8 @@ In addition to the certified devices, the following devices are also supported:
 - [Hub 2 (WoHub2)](https://switch-bot.com/pages/switchbot-hub-2) (currently only supports retrieving sensor data, does not yet support device control)
 - [Hub Mini Matter Enabled](https://www.switch-bot.com/products/switchbot-hub-mini-matter-enabled)(currently only supports retrieving sensor data, does not yet support device control)
 - [Hub 3 (WoHub3)](https://www.switch-bot.com/products/switchbot-hub-3)(currently only supports retrieving sensor data, does not yet support device control)
+- Hub 4 (W1213), sensor data only
+
 
 ### Fans
 
@@ -214,7 +222,7 @@ Features:
 - turn on or off
 - get power consumption readings
 
-#### Plug Mini EU
+#### Plug Mini EU and IT
 
 This is an encrypted device.
 
@@ -317,35 +325,41 @@ The close button will close the blinds to the closest closed position (either 0%
 
 Some integrations may expose your SwitchBot Blind Tilt to other actions which expect that 100% is open and 0% is fully closed. Using a [Cover Template](/integrations/template/#cover), a proxy entity can be created which will be open at 100% and closed at 0%. This template entity is limited to closing in one direction.
 
+In this example, replace `cover.example_blinds` with the entity ID of your Blind Tilt.
+
 ```yaml
 # Example configuration.yaml entry
-cover:
-  - platform: template
-    covers:
-      example_blinds_simple:
+template:
+  - cover:
+      - name: "Example blinds (simple down)"
         device_class: blind
-        friendly_name: Example Blinds (Simple Down)
+        availability: "{{ has_value('cover.example_blinds') }}"
         open_cover:
-          action: cover.set_cover_tilt_position
-          data:
-            tilt_position: 50
-          target:
-            entity_id: cover.example_blinds
+          - action: cover.set_cover_tilt_position
+            target:
+              entity_id: cover.example_blinds
+            data:
+              tilt_position: 50
         close_cover:
-          action: cover.set_cover_tilt_position
-          data:
-            tilt_position: 0
-          target:
-            entity_id: cover.example_blinds
-        position_template: >
-          {{ int(states.cover.example_blinds.attributes.current_tilt_position)*2 }}
+          - action: cover.set_cover_tilt_position
+            target:
+              entity_id: cover.example_blinds
+            data:
+              tilt_position: 0
+        # 0% and 100% tilt are both closed, 50% tilt is fully open
+        position: >
+          {% set tilt = state_attr('cover.example_blinds',
+                                   'current_tilt_position') | int(0) %}
+          {{ 100 - (tilt - 50) | abs * 2 }}
         set_cover_position:
-          action: cover.set_cover_tilt_position
-          data:
-            tilt_position: "{{position/2}}"
-          target:
-            entity_id: cover.example_blinds
+          - action: cover.set_cover_tilt_position
+            target:
+              entity_id: cover.example_blinds
+            data:
+              tilt_position: "{{ position / 2 }}"
 ```
+
+The `position` template shows both closed tilt positions as closed, so the template cover stays between 0% and 100%. The `position` variable in `set_cover_position` only exists while Home Assistant sets the position of the template cover. If you test this template in the template editor, it shows an error that `position` is undefined. This is expected.
 
 #### Roller Shade
 The Roller Shade is exposed as a cover entity with control of the position only:
@@ -780,6 +794,15 @@ Features:
 - get temperature
 - get humidity
 - get light level
+- motion detection state
+
+#### Hub4
+
+Features:
+
+- get temperature
+- get humidity
+- get light level (a level from 1 to 20, not a value in lux)
 - motion detection state
 
 ### Fans

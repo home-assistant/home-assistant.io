@@ -98,7 +98,8 @@
       <iconify-icon icon="mdi:about-circle"></iconify-icon> Dashboard basics
       <ul>
         <li>{% active_link /dashboards/ Introduction %}</li>
-        <li>{% active_link /dashboards/dashboards/ Dashboard types %}</li>
+        <li>{% active_link /dashboards/dashboards/ Managing dashboards %}</li>
+        <li>{% active_link /dashboards/customizing-the-sidebar/ Customizing the sidebar %}</li>
         <li>{% active_link /dashboards/views/ Views %}</li>
         <li>{% active_link /dashboards/cards/ Cards %}</li>
         <li>{% active_link /dashboards/badges/ Badges %}</li>
@@ -152,7 +153,7 @@
     <li>{% icon "mdi:comment-processing-outline" %} {% active_link /voice_control/ Assist up and running %}
       <ul>
         <li>{% active_link /voice_control/voice_remote_local_assistant/ Getting started - Local %}</li>
-        <li>{% active_link /voice_control/voice_remote_cloud_assistant/ Getting started - Home Assistant Cloud %}</li>
+        <li>{% active_link /voice_control/voice_remote_cloud_assistant/ Getting started - Home Assistant Link %}</li>
       </ul>
     </li>
     <li>{% icon "mdi:comment-processing-outline" %} {% active_link /voice_control/best_practices Best practices %}
@@ -192,6 +193,17 @@
         <li>{% active_link /voice_control/using_tts_in_automation/ Using Piper TTS in automations %}</li>
       </ul>
     </li>
+  </ul>
+  {% endif %}
+</li>
+
+<li>
+  {% icon "mdi:star-four-points" %} {% active_link /docs/ai/ AI in Home Assistant %}
+  {% if doc == 'ai' or include.docs_index %}
+  <ul>
+    <li>{% active_link /docs/ai/ Overview %}</li>
+    <li>{% active_link /common-tasks/general/configuring-with-ai/ Configuring Home Assistant with AI %}</li>
+    <li>{% active_link /docs/configuration/troubleshooting/#troubleshooting-with-ai Troubleshooting with AI %}</li>
   </ul>
   {% endif %}
 </li>
@@ -260,6 +272,8 @@
       {% active_link /common-tasks/general/ Installation independent %}
       <ul>
         <li>{% active_link /common-tasks/general/backups/ Backups %}</li>
+        <li>{% active_link /common-tasks/general/configuring-with-ai/ Configuring Home Assistant with AI %}</li>
+        <li>{% active_link /common-tasks/general/integrations/ Integrations %}</li>
         <li>{% active_link /common-tasks/general/logs/ Logs %}</li>
         <li>{% active_link /common-tasks/general/restarting/ Reload, restart, reboot, shut down %}</li>
         <li>{% active_link /common-tasks/general/updating/ Updates %}</li>
@@ -278,12 +292,18 @@
   {% endif %}
 </li>
 
-{%- assign concept_urls = "/docs/apps-and-integrations/,/docs/configuration/entities_domains/,/docs/configuration/state_object/,/docs/configuration/events/,/docs/configuration/long-term-statistics/" | split: "," -%}
+{%- assign concept_urls = "/docs/apps-and-integrations/,/docs/configuration/entity-and-system-integrations/,/docs/configuration/all-entity-and-system-integrations/,/docs/configuration/entities_domains/,/docs/configuration/state_object/,/docs/configuration/events/,/docs/configuration/long-term-statistics/" | split: "," -%}
 <li>
   {% icon "mdi:lightbulb-on-outline" %} {% active_link /docs/configuration/entities_domains/ Home Assistant concepts %}
   {% if concept_urls contains page.url or include.docs_index %}
   <ul>
     <li>{% active_link /docs/apps-and-integrations/ Apps and integrations %}</li>
+    <li>
+      {% active_link /docs/configuration/entity-and-system-integrations/ Entity and system integrations %}
+      <ul class="sidebar-all-list">
+        <li>{% active_link /docs/configuration/all-entity-and-system-integrations/ All entity and system integrations %}</li>
+      </ul>
+    </li>
     <li>{% active_link /docs/configuration/entities_domains/ Entities and domains %}</li>
     <li>{% active_link /docs/configuration/events/ Events %}</li>
     <li>{% active_link /docs/configuration/long-term-statistics/ Long-term statistics %}</li>
@@ -352,7 +372,7 @@
 </li>
 
 <li>
-  {% icon "bitcoin-icons:node-hardware-filled" %} {% active_link /hardware/ Official hardware %}
+  {% icon "bitcoin-icons:node-hardware-filled" %} {% active_link /products/ Official products %}
   <ul>
     <li><a href="https://support.nabucasa.com/hc/categories/24638797677853">Home Assistant Green</a></li>
     <li><a href="https://support.nabucasa.com/hc/categories/24734620813469">Home Assistant Connect ZBT-1</a></li>

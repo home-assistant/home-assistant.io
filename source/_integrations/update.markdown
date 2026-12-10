@@ -3,6 +3,8 @@ description: Instructions on how to use update entities with Home Assistant.
 ha_release: 2022.4
 ha_domain: update
 related:
+  - docs: /common-tasks/general/updating/
+    title: Updating Home Assistant, apps, and devices
   - docs: /docs/configuration/customizing-entities/
     title: Customizing devices
   - docs: /dashboards/
@@ -42,6 +44,10 @@ information on the update state:
   and contains the actual version that was skipped.
 - `release_summary`: A summary of the release notes for the update available.
 - `release_url`: A link to the full release announcement for the update available.
+
+## Installing an update
+
+To install, skip, or check updates, refer to [Updating Home Assistant, apps, and devices](/common-tasks/general/updating/).
 
 ## Device class
 

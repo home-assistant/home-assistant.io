@@ -20,7 +20,7 @@ Founded back in 2005, Heiman specialize in smart home security devices, and are 
 
 If you're new to the Works with Home Assistant program, it's designed to help you identify devices that work brilliantly with Home Assistant, *and* support the <a href="https://www.openhomefoundation.org/" target="_blank" rel="noopener">Open Home Foundation's principles</a> of privacy, choice, and sustainability.
 
-These values all pivot around local control, something that's essential when it comes to home safety. Your smoke and CO alarms need to work when you need them most, regardless of your internet connection or cloud service status (though if you want to check in on your devices while away from home, [Home Assistant Cloud](/cloud/) provides secure remote access, and your subscription helps fund this very program, among other things!).
+These values all pivot around local control, something that's essential when it comes to home safety. Your smoke and CO alarms need to work when you need them most, regardless of your internet connection or cloud service status (though if you want to check in on your devices while away from home, [Home Assistant Link](/cloud/) (formerly known as Home Assistant Cloud) provides secure remote access, and your subscription helps fund this very program, among other things!).
 
 Our in-house team has thoroughly tested Heiman's devices to ensure they meet this key requirement, and we're happy to report they did! But Heiman has gone further still by using the [Matter open connectivity standard](/integrations/matter/)...
 

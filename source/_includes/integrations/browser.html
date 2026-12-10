@@ -308,6 +308,7 @@ join: ',' | split: ',' -%}
       </button>
       <span class="results-count" aria-live="polite"></span>
     </div>
+    <p class="search-elsewhere" hidden>Not finding it? Entity integrations like Cover, system integrations, and additional integration pages like MQTT Light aren't listed here. Search them in <a href="/docs/configuration/all-entity-and-system-integrations/">All entity and system integrations</a>.</p>
     <header class="category-header"{% unless current_category %} hidden{% endunless %}>
       <p class="category-description">
         <iconify-icon icon="{{ current_category.icon }}"></iconify-icon>
@@ -361,6 +362,7 @@ join: ',' | split: ',' -%}
     const searchClearEl = document.querySelector('.search-clear');
     const componentContainerEl = document.querySelector('#componentContainer');
     const resultsCountEl = document.querySelector('.results-count');
+    const searchElsewhereEl = document.querySelector('.search-elsewhere');
     let integrations = [];
     let noResultsEl;
     let shownPlace = null;
@@ -522,6 +524,8 @@ join: ',' | split: ',' -%}
       updateBrowseLinks(state);
       const filterCount = FILTERS.filter(key => state[key]).length;
       document.querySelector('.filters-count').textContent = filterCount ? `(${filterCount})` : '';
+
+      searchElsewhereEl.hidden = !state.search;
 
       // The list, once the integrations are in.
       if (!noResultsEl) return;

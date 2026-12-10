@@ -1,6 +1,6 @@
 ---
 title: "Authentication"
-description: "Documentation on authentication in Home Assistant."
+description: "Overview of Home Assistant user accounts, Nabu Casa accounts, login screens, and password management."
 
 related:
   - docs: /docs/configuration/user-configuration/
@@ -15,11 +15,22 @@ related:
 
 The authentication system secures access to Home Assistant.
 
+## Home Assistant account and Nabu Casa account
+
+Home Assistant uses two separate accounts, each with its own password:
+
+- Your Home Assistant user account signs you in to Home Assistant itself. You get it during [onboarding](/getting-started/onboarding/), or an administrator adds you under [People](/docs/configuration/user-configuration/). It has a username, not an email address. You use it on the Home Assistant login screen, whether you connect at home, through a remote URL (including your Home Assistant Link URL), or in the [Home Assistant Companion app](https://companion.home-assistant.io/docs/getting_started/).
+- Your Nabu Casa account is optional. You only need it for [Home Assistant Link](/link/), and you create it when you start a free trial. It uses an email address. You use it to sign in under {% my link title="**Settings** > **Home Assistant Link**" %}, to restore a Home Assistant Link backup during onboarding, and on the Nabu Casa account page. You never use it on the Home Assistant login screen.
+
+If you use a password manager, save the two accounts as separate entries.
+
 ## Login screen
 
-You are greeted with a log in screen, asking you for username and password.
+When you open Home Assistant, the login screen usually asks for your **Username** and **Password**.
+This is your Home Assistant user account, not your Nabu Casa account.
+If you forgot your username or password, select **Forgot password?** on the login screen, or refer to [I'm locked out!](/docs/locked_out/#forgot-username).
 
-<img src='/images/docs/authentication/login-outside-local-network.png' alt='Screenshot of the login screen, when logging in from within the local network' style='border: 0;box-shadow: none;'>
+<img src='/images/docs/authentication/login-outside-local-network.png' alt='Screenshot of the login screen, when logging in from outside the local network' style='border: 0;box-shadow: none;'>
 
 For information about user accounts, such as adding people, managing users, and changing display names or usernames, refer to [user configuration](/docs/configuration/user-configuration/).
 
@@ -38,6 +49,8 @@ On the **Security** page, you can:
 - Manage your **Refresh tokens**. A refresh token is created each time you sign in from a device. Delete one to force that device to sign out.
   - Unused refresh tokens are automatically removed. A refresh token is considered unused if it has not been used to sign in within 90 days. If you need a permanent token, we recommend using a [long-lived access token](https://contributors.home-assistant.io/core/internals/auth-api/#long-lived-access-tokens) instead.
 - Create [long-lived access tokens](https://contributors.home-assistant.io/core/internals/auth-api/#long-lived-access-tokens) so scripts and apps can securely interact with Home Assistant.
+  Each token shows when it was created and, if available, when and from which IP address it was last used.
+  This helps you find tokens you no longer need, so you can delete them.
 
 In addition to the settings above, Administrators can enable IP banning to prevent brute force attacks by going to {% my network title="**Settings** > **System** > **Network** > **HTTP server** > **IP banning**" %}.
 

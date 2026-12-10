@@ -31,7 +31,7 @@ The sensor shows a matching moon icon for each phase, so you can recognize the c
 
 <p class='img'>
 <img src='/images/screenshots/more-info-dialog-moon.png' alt="The more info dialog showing the current moon phase.">
-The more info dialog showing the current moon phase.
+The {% term "more info dialog" %} showing the current moon phase.
 </p>
 
 {% include integrations/triggers.md %}

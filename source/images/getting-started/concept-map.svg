@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 560" width="1020" height="560" font-family="'Instrument Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <title>How integrations, devices, entities, areas, automations, scripts, scenes, and dashboards relate</title>
+  <desc>An integration provides devices or services, and entities. A device or service is placed in an area and contains one or more entities. An entity can override the area of its device or service. Automations, scripts, and scenes use entities, devices, and areas. Dashboards show entities, often grouped by area.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5e5e5e"/>
+    </marker>
+    <style>
+      .title { font-family: Figtree, 'Helvetica Neue', Arial, sans-serif; font-size: 18px; font-weight: 700; fill: #202020; text-anchor: middle; }
+      .desc { font-size: 13px; fill: #363636; text-anchor: middle; }
+      .ex { font-size: 12px; font-style: italic; fill: #5e5e5e; text-anchor: middle; }
+      .rel { font-size: 13px; fill: #363636; paint-order: stroke; stroke: #f3f3f3; stroke-width: 5px; stroke-linejoin: round; }
+      .rel.out { stroke: #ffffff; }
+      .line { stroke: #5e5e5e; stroke-width: 2; fill: none; }
+      .connect { fill: #fff0e4; stroke: #f36d00; stroke-width: 2; }
+      .model { fill: #eff9fe; stroke: #18bcf2; stroke-width: 2; }
+      .use { fill: #e3f9e3; stroke: #00883c; stroke-width: 2; }
+    </style>
+  </defs>
+
+  <rect width="1020" height="560" fill="#ffffff"/>
+
+  <!-- Your home group -->
+  <rect x="290" y="20" width="390" height="520" rx="16" fill="#f3f3f3" stroke="#b1b1b1" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="308" y="46" font-family="Figtree, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="0.5" fill="#7a7a7a">YOUR HOME</text>
+
+  <!-- Integration -->
+  <rect class="connect" x="30" y="190" width="210" height="150" rx="12"/>
+  <text class="title" x="135" y="224">Integration</text>
+  <text class="desc" x="135" y="250">Connects Home Assistant</text>
+  <text class="desc" x="135" y="268">with devices, services,</text>
+  <text class="desc" x="135" y="286">and more</text>
+  <text class="ex" x="135" y="310">For example, Philips Hue,</text>
+  <text class="ex" x="135" y="326">Zigbee, or Met.no</text>
+
+  <!-- Area -->
+  <rect class="model" x="365" y="60" width="240" height="90" rx="12"/>
+  <text class="title" x="485" y="95">Area</text>
+  <text class="desc" x="485" y="120">A room or space in your home,</text>
+  <text class="desc" x="485" y="138">like the kitchen or garage</text>
+
+  <!-- Device -->
+  <rect class="model" x="365" y="225" width="240" height="108" rx="12"/>
+  <text class="title" x="485" y="258">Device or service</text>
+  <text class="desc" x="485" y="283">A physical or logical unit,</text>
+  <text class="desc" x="485" y="301">like a motion sensor, or a</text>
+  <text class="desc" x="485" y="319">service, like Met.no weather</text>
+
+  <!-- Entity -->
+  <rect class="model" x="365" y="400" width="240" height="90" rx="12"/>
+  <text class="title" x="485" y="435">Entity</text>
+  <text class="desc" x="485" y="460">A sensor, actor, or function,</text>
+  <text class="desc" x="485" y="478">like motion or temperature</text>
+
+  <!-- Automation -->
+  <rect class="use" x="790" y="40" width="210" height="150" rx="12"/>
+  <text class="title" x="895" y="74">Automation</text>
+  <text class="desc" x="895" y="100">Triggers on, checks, and</text>
+  <text class="desc" x="895" y="118">controls entities, devices,</text>
+  <text class="desc" x="895" y="136">and areas</text>
+  <text class="ex" x="895" y="160">For example, turn on lights</text>
+  <text class="ex" x="895" y="176">when motion is detected</text>
+
+  <!-- Script or scene -->
+  <rect class="use" x="790" y="220" width="210" height="130" rx="12"/>
+  <text class="title" x="895" y="254">Script or scene</text>
+  <text class="desc" x="895" y="280">Runs a saved list of actions,</text>
+  <text class="desc" x="895" y="298">or sets entities to</text>
+  <text class="desc" x="895" y="316">saved states</text>
+  <text class="ex" x="895" y="338">For example, a movie scene</text>
+
+  <!-- Dashboard -->
+  <rect class="use" x="790" y="380" width="210" height="130" rx="12"/>
+  <text class="title" x="895" y="414">Dashboard</text>
+  <text class="desc" x="895" y="440">Has cards that show and</text>
+  <text class="desc" x="895" y="458">control entities, often</text>
+  <text class="desc" x="895" y="476">grouped by area</text>
+  <text class="ex" x="895" y="498">For example, the Area card</text>
+
+  <!-- Integration → Device / Entity -->
+  <path class="line" d="M240,250 L362,268" marker-end="url(#arrow)"/>
+  <text class="rel" x="300" y="250">provides</text>
+  <path class="line" d="M240,300 L362,438" marker-end="url(#arrow)"/>
+  <text class="rel" x="296" y="346">provides</text>
+
+  <!-- Device → Area -->
+  <path class="line" d="M485,225 L485,153" marker-end="url(#arrow)"/>
+  <text class="rel" x="496" y="194">is placed in</text>
+
+  <!-- Device → Entity -->
+  <path class="line" d="M485,333 L485,397" marker-end="url(#arrow)"/>
+  <text class="rel" x="496" y="361">contains<tspan x="496" dy="16">one or more</tspan></text>
+
+  <!-- Entity → Area (optional override) -->
+  <path class="line" stroke-dasharray="6 5" d="M605,445 H640 Q650,445 650,435 V115 Q650,105 640,105 H608" marker-end="url(#arrow)"/>
+  <text class="rel" x="636" y="275" text-anchor="middle" transform="rotate(-90 636 275)">can override the inherited area</text>
+
+  <!-- Automation / Script or scene / Dashboard → home -->
+  <path class="line" d="M790,115 L683,115" marker-end="url(#arrow)"/>
+  <text class="rel out" x="736" y="106" text-anchor="middle">uses</text>
+  <path class="line" d="M790,285 L683,285" marker-end="url(#arrow)"/>
+  <text class="rel out" x="736" y="276" text-anchor="middle">uses</text>
+  <path class="line" d="M790,445 L683,445" marker-end="url(#arrow)"/>
+  <text class="rel out" x="736" y="436" text-anchor="middle">shows</text>
+
+  <!-- Legend -->
+  <path class="line" stroke-dasharray="6 5" d="M30,524 H70"/>
+  <text x="80" y="528" font-size="12" fill="#5e5e5e">optional link</text>
+</svg>

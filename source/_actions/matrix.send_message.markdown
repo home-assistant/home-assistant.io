@@ -78,4 +78,6 @@ data:
 
 {% include actions/stuck.md %}
 
+If `@room` appears in the message but does not produce an alert, see [Room mentions](/integrations/matrix/#room-mentions) for the integration's limitations and notification settings to check.
+
 {% include actions/related.md %}

@@ -14,6 +14,8 @@ There is currently support for the following entities within the Apple TV device
 
 {% include integrations/config_flow.md %}
 
+If Home Assistant asks for a pairing PIN but none appears on your TV, see the [PIN troubleshooting steps](#when-adding-a-new-device-a-pin-code-is-requested-but-none-is-shown-on-the-screen).
+
 ## Media player
 
 The Apple TV media player platform will create a Media Player entity for each
@@ -227,9 +229,12 @@ No
 
 ### When adding a new device, a PIN code is requested, but none is shown on the screen
 
-This can happen when pairing the AirPlay protocol if the access settings are too restrictive. On your Apple TV, go to **Settings** > **AirPlay and HomeKit** and make sure the access setting is set to **Everyone on the Same Network**, then try again.
+This can happen when pairing the AirPlay protocol if the Apple TV is asleep, AirPlay is turned off, or the AirPlay access settings are too restrictive. Do the following:
 
-If that does not resolve the issue, open the **Home** app on your iPhone or iPad, go to **Home Settings** > **Speakers & TV**, and set the access to **Everyone**. In some network configurations, the **Everyone on the Same Network** setting is not sufficient for the Apple TV to display the PIN prompt or for pairing to complete.
+1. Wake the Apple TV and make sure your TV is turned on and switched to the Apple TV input so the on-screen PIN prompt can appear.
+2. On your Apple TV, go to **Settings** > **AirPlay and HomeKit**, make sure **AirPlay** is turned on, and set **Allow Access** to **Anyone on the Same Network** (or **Everyone on the Same Network** on older tvOS versions), then try again.
+3. If that does not resolve the issue, open the **Home** app on your iPhone or iPad, go to **Home Settings** > **Speakers & TV**, and set access to **Everyone**. In some network configurations, restricting access to the same network prevents the Apple TV from displaying the PIN prompt or completing pairing.
+4. Make sure Home Assistant and your Apple TV are on the same local network. Check that your router does not isolate guest devices or block <abbr title="multicast Domain Name System">mDNS</abbr> traffic.
 
 ### The buttons (play, pause, etc.) do not work
 

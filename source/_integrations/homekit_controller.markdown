@@ -173,6 +173,15 @@ If your device is not on this list then you may still be able to pair it, and it
 
 The integration will enable push updates. Devices that connect through Wi-Fi or Ethernet may fall back to only polling if the connection is unstable.
 
+### Accessories with several outlets or lights
+
+Home Assistant adds a separate [child device](/docs/configuration/customizing-entities/#parent-and-child-devices) for each outlet on a HomeKit accessory with two or more independently controlled outlets, such as a power strip.
+The same applies to an accessory with two or more independently controlled lights, such as a light fixture with several lights.
+You can give each child device its own name and {% term area %}.
+
+By default, the full entity name starts with the parent device's name.
+If you assign the child device directly to an area, Home Assistant leaves out the parent device's name.
+
 ## 'Stateless' switches and sensors
 
 Some HomeKit devices (like buttons, remotes and doorbells) don't have sensors that can be read like a normal HomeKit device - they only inform Home Assistant when something happens. This means Home Assistant can't show an entity for them, as they have no state. But they are available for use as [device automations](/integrations/device_automation/).

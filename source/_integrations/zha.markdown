@@ -125,6 +125,26 @@ The following information is shown:
 - **Serial port**: The path to the serial device the coordinator is connected to, for example, `/dev/ttyUSB0` or a `socket://` URL for network-connected adapters.
 - **Baudrate**: The communication speed of the serial connection in bits per second (for example, `115200`). This field is only shown for direct serial connections and is hidden for network/socket-based (Ethernet) adapters.
 
+### Checking the health of your Zigbee network
+
+The network health page shows how well your Zigbee devices are connected and which devices need your attention. The coordinator itself isn't included. To check the ZHA integration itself, for example, whether it is set up and whether it has errors in the log, refer to [Checking the health of an integration](/docs/configuration/troubleshooting/#checking-the-health-of-an-integration).
+
+1. Go to {% my config_zha title="**Settings** > **Connectivity** > **Zigbee**" %}.
+   - If devices need your attention, the **Network health** entry shows how many, for example, **2 devices need attention**.
+2. Select **Network health**.
+   - The page updates every minute.
+3. Under **Your Zigbee network**, check how many devices have a **strong**, **fair**, or **weak** signal, and how many are **offline**.
+   - The signal is based on the link quality (LQI) of the device: below 30 is weak, 30 to 59 is fair, and 60 or more is strong. For an end device, such as most devices that run on battery, this is the link to the router that it connects through.
+   - Signal strength changes often, so a single weak value isn't a problem. For what LQI means, refer to [How to interpret RSSI and LQI values](#how-to-interpret-rssi-and-lqi-values).
+4. If devices need your attention, they are listed in a card with the number of devices, for example, **2 devices need attention**. Select a device to open its page.
+   - **Offline**: Home Assistant hasn't heard from the device for a while. The list shows when it was last seen. Check that the device has power, or replace its battery.
+   - **Setup not finished**: The device joined the network, but it has no entities. Remove the device, and [add it](#adding-devices) again.
+   - Devices that you disabled aren't listed.
+5. Under **Worth a look**, select **Weak signal** or **Low battery** to see the devices.
+   - **Weak signal**: Devices with a weak signal. The list shows the LQI of each device and, for an end device, the router it connects through. This is usually harmless. If the device has problems, add a mains-powered Zigbee device between the device and its router. To see the connections, select **Show map**.
+   - **Low battery**: Devices with a battery level of 20% or less. Replace the battery before the device goes offline.
+   - Offline devices are only listed in the card of devices that need attention.
+
 ### Defining the Zigbee channel to use
 
 {% important %}
@@ -220,6 +240,16 @@ These sections both provide helpful advice on improving your Zigbee network perf
 2. To open your Zigbee network for new devices to join, on the bottom right corner of the screen, select **Add device**.
 3. Reset your Zigbee devices to factory default settings according to the device instructions provided by the manufacturer (for example, turn lights on and off up to 10 times; switches usually have a reset button or pin). It might take a few seconds for the devices to appear. You can select **Show logs** for more verbose output.
 4. Once the device joins, it will appear on that page and will be automatically added to your devices. You can optionally change its name and add it to an area (you can change this later). If the network has closed, select **Try again** to add another device, or go back to the list of added devices.
+
+### Devices with several outputs
+
+Some Zigbee devices have several identical outputs, such as multi-gang switches and relays, power strips, dual dimmers, dual cover modules, dual plugs, and dual valves.
+For models that ZHA supports splitting, Home Assistant shows each output as a separate [child device](/docs/configuration/customizing-entities/#parent-and-child-devices).
+The entities for each output belong to its child device, so you can give each output its own name and {% term area %}.
+Device triggers, such as button presses, and entities that apply to the whole device, such as firmware updates or total power use, stay on the main device.
+
+By default, the full entity name starts with the parent device's name.
+If you assign the child device directly to an area, Home Assistant leaves out the parent device's name.
 
 ### Adding Green Power devices
 
@@ -621,6 +651,8 @@ Be aware that OTAU (Over-The-Air Upgrade) of Zigbee devices typically takes arou
 ### Visualization of the Zigbee network topology and device links
 
 To visualize device links in your Zigbee network topology, go to {% my config_zha title="**Settings** > **Connectivity** > **Zigbee**" %} and select **Show map**.
+
+To find devices that are offline, have a weak signal, or have a low battery, use the [network health page](#checking-the-health-of-your-zigbee-network).
 
 The network visualization can help to identify devices with poor connection (that is, low values on the link). You will need to look at the ZHA logs to find more detailed information required for troubleshooting.
 

@@ -223,7 +223,7 @@ These are also recorded in each component's header comment.
   left, "Click to rotate" at the bottom left and the cards on the right.
   "Click to rotate" fades to the other photo (0.5s), closing the card,
   then opens one of the new side's cards at random.
-  "Stream audio" is open at first, as in Figma (`open`); a "+" or a
+  "Audio out" is open at first, as in Figma (`open`); a "+" or a
   title opens its card, and selecting it again or Escape closes it.
   The open point is white in a halo (tinted Connect blue, where
   Figma's white halo disappears on the product's white). With motion,

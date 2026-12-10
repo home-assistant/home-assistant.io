@@ -35,7 +35,7 @@ Zooz has really embraced the Home Assistant community. Agnes, their VP of Brand 
 
 ## Devices
 
-In case you didn’t know, Works with Home Assistant differs from other certification programs as products are rigorously tested in-house to ensure they work seamlessly out of the box. Any company joining also commits to providing long-term support and firmware updates while being a positive force in the Home Assistant community. Works with Home Assistant is operated by the [Open Home Foundation](https://www.openhomefoundation.org/), and the support of [Home Assistant Cloud](/cloud/) subscribers funds this work.
+In case you didn’t know, Works with Home Assistant differs from other certification programs as products are rigorously tested in-house to ensure they work seamlessly out of the box. Any company joining also commits to providing long-term support and firmware updates while being a positive force in the Home Assistant community. Works with Home Assistant is operated by the [Open Home Foundation](https://www.openhomefoundation.org/), and the support of [Home Assistant Link](/cloud/) (formerly known as Home Assistant Cloud) subscribers funds this work.
 
 Zooz has had a large group of devices certified, one of the largest number of devices we’ve ever certified for a launch into the program. Kudos to the foundation team, and Zooz for making such a great variety of new devices available to our community.
 
@@ -53,7 +53,7 @@ It’s great to read stories on social media or our forums where smart home devi
 
 <lite-youtube videoid="7k8Vm-CVhmg" videotitle="Video of the valve actuator"></lite-youtube>
 
-Z-Wave, like other open standards we support, works locally, and all of the devices listed above will work locally, without the need for any extra cloud connection or apps. Remember, if you’re also looking for remote access to make sure you don’t miss any critical notifications while you’re away from home, an easy way to get this set up is to subscribe to [Home Assistant Cloud](/cloud/). Not only will this help you monitor your smart home remotely, but you’ll also be supporting the development of Home Assistant.
+Z-Wave, like other open standards we support, works locally, and all of the devices listed above will work locally, without the need for any extra cloud connection or apps. Remember, if you’re also looking for remote access to make sure you don’t miss any critical notifications while you’re away from home, an easy way to get this set up is to subscribe to [Home Assistant Link](/cloud/). Not only will this help you monitor your smart home remotely, but you’ll also be supporting the development of Home Assistant.
 
 ## FAQs
 

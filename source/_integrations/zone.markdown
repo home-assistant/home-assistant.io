@@ -47,13 +47,20 @@ If you have configured the zone or some of the general settings in YAML, as desc
    - On a wide screen, your zones are also shown on a map next to the list. Select a zone in the list to zoom the map to it. Point at a zone on the map to see its name.
 2. To edit an existing zone, select the edit {% icon "mdi:edit" %} button. To add a new zone, select **Create zone**.
    - On a wide screen, the new zone starts at the center of the map. Move the map to the right place before you select **Create zone**.
-   - To add a zone where a person is right now, open the more-info dialog of the [person](/integrations/person/) and select **Create zone from current location**.
+   - To add a zone where a person is right now, open the {% term "more info dialog" %} of the [person](/integrations/person/) and select **Create zone from current location**.
 3. Give your zone a name, for example `Nina's office`, or `school`.
    - The home zone always has the name of your Home Assistant installation. To change the name of the home, go to {% my general title="**Settings** > **System** > **General**" %}.
 4. Pick any icon from [Material Design Icons](https://pictogrammers.com/library/mdi/) and prefix the name with `mdi:`.
    - For example, `mdi:school`, `mdi:briefcase`, `mdi:home`, `mdi:cart`, or `mdi:castle`.
    - For the home zone, the icon cannot be changed.
-5. To change the location, enter the GPS coordinates in **Latitude** and **Longitude** or drag the icon on the map. To change the zone radius, drag the handle on the edge of the zone circle or edit the **Radius** in meters.
+5. To change the location, do one of the following:
+   - Search for an address or a place: Enter it in **Search address**, then press <kbd>Enter</kbd> or select **Search** {% icon "mdi:map-search-outline" %}. From the search results, select the place. The marker on the map moves to the place, and **Latitude** and **Longitude** are updated. The radius doesn't change.
+   - Enter the GPS coordinates in **Latitude** and **Longitude**.
+   - Drag the icon on the map.
+
+   Searches are sent directly to [OpenStreetMap](https://www.openstreetmap.org/), which might receive your IP address. For details, refer to the [OpenStreetMap privacy policy](https://osmfoundation.org/wiki/Privacy_Policy). Home Assistant doesn't store the address, only the coordinates.
+
+   To change the zone radius, drag the handle on the edge of the zone circle or edit the **Radius** in meters.
 
     ![Screenshot of the UI for adding or editing a zone](/images/integrations/zone/zone_edit_ui.png)
 
@@ -121,6 +128,32 @@ To find the latitude and longitude of a place:
 
 - In Bing Maps, right-click and copy the coordinates.
 - In Google Maps, right-click and select **What is here?**.
+
+## How Home Assistant decides if someone is in a zone
+
+Home Assistant uses the location that a [person](/integrations/person/) or [device tracker](/integrations/device_tracker/) reports, and its GPS accuracy. The GPS accuracy forms a circle around the location: the device is somewhere in that circle.
+
+By default, a device counts as inside a zone as soon as its GPS accuracy circle touches the zone. A device near a zone that reports poor GPS accuracy can therefore count as inside the zone, even if it isn't.
+
+### Improved zone presence detection
+
+{% labs %}
+Requires the **Improved zone presence detection** Labs preview feature. Enable it at {% my labs title="**Settings** > **System** > **Labs**" %}.
+{% endlabs %}
+
+With **Improved zone presence detection**, Home Assistant uses a stricter method:
+
+- A device only counts as inside a zone when its whole GPS accuracy circle fits inside the zone.
+- A device only counts as outside a zone when its GPS accuracy circle no longer touches the zone.
+- While the GPS accuracy circle only partly overlaps the zone, the device keeps its previous zone state.
+
+This reduces false arrivals from devices near a zone that report poor GPS accuracy. A device that reports poor GPS accuracy might never count as inside a small zone, so make sure your zones are large enough.
+
+Keep in mind:
+
+- When you enable or disable the feature, zone states are updated right away. This can run automations that are triggered by entering or leaving a zone.
+- Some devices report which zones they are in. For example, the [Home Assistant Companion app](https://companion.home-assistant.io/) can do this. For these devices, Home Assistant uses the zones that the device reports, and this feature doesn't apply.
+- Home Assistant keeps the previous zone state only while it runs. After a restart, a device whose first location only partly overlaps a zone counts as outside that zone.
 
 ## State
 
