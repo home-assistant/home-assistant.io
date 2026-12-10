@@ -2,6 +2,7 @@
 description: Instructions on how to integrate the configurator into your integrations.
 ha_release: 0.7
 ha_domain: configurator
+ha_unlisted: true
 ---
 
 {% caution %}

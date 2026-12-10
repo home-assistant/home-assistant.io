@@ -2,6 +2,7 @@
 description: Home Assistant Hardware provides functionality shared between Home Assistant Yellow and Home Assistant Connect ZBT-1.
 ha_release: 2022.12
 ha_domain: homeassistant_hardware
+ha_unlisted: true
 ---
 
 The **Home Assistant Hardware** {% term integration %} provides functionality

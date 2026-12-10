@@ -2,6 +2,7 @@
 description: Instructions on how to set up the Hardware integration
 ha_release: 2022.6
 ha_domain: hardware
+ha_unlisted: true
 ---
 
 The **Hardware** {% term integration %} provides an API which offers information about certain board types, USB dongles, and resource usage.

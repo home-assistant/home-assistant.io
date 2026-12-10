@@ -2,6 +2,7 @@
 description: Internal search module for Home Assistant.
 ha_release: 0.105
 ha_domain: search
+ha_unlisted: true
 ---
 
 The **Search** {% term integration %} is an internally used integration by the
