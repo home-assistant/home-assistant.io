@@ -90,7 +90,7 @@ hosts_attributes:
 ## Good to know
 
 - By default, only administrators can use this action. To allow other users, enable [Allow non-admin users to get mesh info](/integrations/fritz/#allow-non-admin-users-to-get-mesh-info) in the integration options.
-- Select the FRITZ!Box that acts as mesh master. A mesh repeater cannot provide the mesh topology.
+- The FRITZ!Box must support mesh networking. Select the FRITZ!Box that acts as mesh master. A mesh satellite can't provide the mesh topology.
 - The FRITZ!Box must support mesh networking.
 
 {% include actions/stuck.md %}

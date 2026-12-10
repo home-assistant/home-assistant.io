@@ -61,7 +61,7 @@ Enable old discovery method:
 Enable network device tracking:
     description: Whether to enable or disable the network device tracking feature. When disabled, all network device related entities (_Parental control switches, Device tracker and WoL buttons_) will also be removed or not created.
 Allow non-admin users to get mesh info:
-    description: Whether non-admin users can use the [get mesh info](/actions/fritz.get_mesh_info/) action. Administrators can always use it.
+    description: Whether non-admin users can use the [get mesh info](/actions/fritz.get_mesh_info/) action. Administrators can always use it. The mesh info lists all devices on your network, including their IP and MAC addresses, so only turn this on if you trust all users of your Home Assistant.
 {% endconfiguration_basic %}
 
 ## Supported functionality
