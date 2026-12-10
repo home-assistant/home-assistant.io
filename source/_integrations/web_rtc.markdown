@@ -2,7 +2,6 @@
 description: Instructions on how to configure the WebRTC integration for Home Assistant.
 ha_release: '2026.1'
 ha_domain: web_rtc
-ha_unlisted: true
 ---
 
 The **WebRTC** {% term integration %} is an internal integration that provides WebRTC functionality for camera streaming in Home Assistant. It is automatically set up when needed and does not require any manual configuration.

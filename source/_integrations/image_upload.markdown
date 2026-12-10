@@ -2,7 +2,6 @@
 description: The image upload integration handle image assets in Home Assistant.
 ha_release: 0.115
 ha_domain: image_upload
-ha_unlisted: true
 ---
 
 The **Image upload** {% term integration %} allows Home Assistant to handle image assets in

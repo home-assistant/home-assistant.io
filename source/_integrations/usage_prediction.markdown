@@ -2,7 +2,6 @@
 description: Instructions on how to configure the usage prediction integration for Home Assistant.
 ha_release: '2025.10'
 ha_domain: usage_prediction
-ha_unlisted: true
 ---
 
 The **Usage Prediction** {% term integration %} is an internal integration that provides predictions of what entities the user is most likely to interact with. This is used in the frontend to surface the most relevant entities to the user.

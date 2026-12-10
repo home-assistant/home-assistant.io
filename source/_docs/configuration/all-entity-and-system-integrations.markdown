@@ -15,7 +15,7 @@ Search the following list to find the documentation of an entity integration, a 
 
 {%- assign entity_integrations = site.integrations | where: "ha_integration_type", "entity" | sort: "title" -%}
 {%- assign additional_pages = site.integrations | where_exp: "item", "item.slug contains '.'" | sort: "title" -%}
-{%- assign system_integrations = site.integrations | where: "ha_integration_type", "system" | where_exp: "item", "item.ha_unlisted != true" | sort: "title" -%}
+{%- assign system_integrations = site.integrations | where: "ha_integration_type", "system" | sort: "title" -%}
 
 <div class="component-search">
   <form onsubmit="event.preventDefault(); return false">
@@ -29,6 +29,8 @@ Search the following list to find the documentation of an entity integration, a 
     <h2 id="entity-integrations">Entity integrations</h2>
     <ul class="tf-list">
       {%- for integration in entity_integrations %}
+      {%- assign page_text = integration.content | strip -%}
+      {%- if page_text == "" %}{% continue %}{% endif %}
       <li class="tf-item" data-title="{{ integration.title | downcase }} {{ integration.ha_domain }}" data-desc="{{ integration.description | downcase }}">
         <a href="{{ integration.url }}"><span class="tf-title">{{ integration.title }}</span></a>
         <span class="tf-desc">{{ integration.description }}</span>
@@ -40,6 +42,8 @@ Search the following list to find the documentation of an entity integration, a 
     <h2 id="system-integrations">System integrations</h2>
     <ul class="tf-list">
       {%- for integration in system_integrations %}
+      {%- assign page_text = integration.content | strip -%}
+      {%- if page_text == "" %}{% continue %}{% endif %}
       <li class="tf-item" data-title="{{ integration.title | downcase }} {{ integration.ha_domain }}" data-desc="{{ integration.description | downcase }}">
         <a href="{{ integration.url }}"><span class="tf-title">{{ integration.title }}</span></a>
         <span class="tf-desc">{{ integration.description }}</span>
@@ -51,6 +55,8 @@ Search the following list to find the documentation of an entity integration, a 
     <h2 id="additional-integration-pages">Additional integration pages</h2>
     <ul class="tf-list">
       {%- for integration in additional_pages %}
+      {%- assign page_text = integration.content | strip -%}
+      {%- if page_text == "" %}{% continue %}{% endif %}
       <li class="tf-item" data-title="{{ integration.title | downcase }} {{ integration.ha_domain }}" data-desc="{{ integration.description | downcase }}">
         <a href="{{ integration.url }}"><span class="tf-title">{{ integration.title }}</span></a>
         <span class="tf-desc">{{ integration.description }}</span>
