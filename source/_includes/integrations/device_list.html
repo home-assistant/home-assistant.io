@@ -18,15 +18,6 @@ For the full list of {{ company.devices | size }} certified {{ include.name | de
 {%- endif -%}
 {%- endfor -%}
 {%- endif -%}
-{%- if include.exclude and device.modelNumber != empty -%}
-{%- assign excluded_models = include.exclude | split: "," -%}
-{%- for excluded_model in excluded_models -%}
-{%- assign excluded_model_trimmed = excluded_model | strip -%}
-{%- if device.modelNumber == excluded_model_trimmed -%}
-{%- assign show_device = false -%}
-{%- endif -%}
-{%- endfor -%}
-{%- endif -%}
 {%- if show_device %}
 {%- assign details = "" | split: "" -%}
 {%- if device.modelNumber != empty -%}{%- assign details = details | push: device.modelNumber -%}{%- endif -%}

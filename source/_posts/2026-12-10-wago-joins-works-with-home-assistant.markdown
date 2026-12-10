@@ -53,7 +53,7 @@ The Home Relay 16 A is designed to take heavier loads, including bigger applianc
 
 Here’s the full list of WAGO devices joining the program:
 
-{% include integrations/device_list.html brand="wago" exclude="2757-1107, 2757-1108" %}
+{% include integrations/device_list.html brand="wago" %}
 
 Like every certified device in the program, WAGO’s relays and blind controls were rigorously tested in-house to ensure they meet our standards for local control, privacy, and sustainability. The company has also committed to providing long-term support for our community, along with ongoing firmware updates. And WAGO’s already walking the talk: the company acted quickly to add support for buttons, switches, and roller shutters in response to test feedback – the kind of active collaboration we’re always looking for in partners!
 
