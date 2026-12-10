@@ -198,6 +198,8 @@ To find a device or an entity, the conversation agent first uses **Search Home A
   - To do this yourself: Refer to [Changing the attributes of an entity](/docs/configuration/customizing-entities/#changing-the-attributes-of-an-entity).
 - **Remove entity** (`config__remove_entity`): Removes an entity that its integration no longer provides. For example, the entity of a device that you removed. It can't remove an entity that the integration still provides. Changes things.
   - To do this yourself: Under {% my entities title="**Settings** > **Devices & services** > **Entities**" %}, select the entity, and then select **Settings** {% icon "mdi:cog-outline" %} > **Delete**.
+- **Get entity details** (`config__get_entity_details`): Returns the device and the integration that an entity belongs to. This helps to find out why an entity is unavailable or doesn't work. It returns the state of the entity, its area, and whether it's disabled or hidden. For the device, it returns the name, the manufacturer and the model, and whether the device is disabled. It also returns how many of the other entities of the device are available, unavailable, or disabled. For the integration, it returns the status, such as loaded or failed to set up, and the reason for an error. It also lists the repair issues of the integration, and it explains things such as an entity without a device. Only reads.
+  - To do this yourself: Under {% my entities title="**Settings** > **Devices & services** > **Entities**" %}, select the entity. Then select **Menu** {% icon "mdi:dots-vertical" %} > **Related**.
 
 #### Automation, script, scene, blueprint, and trace AI tools
 
