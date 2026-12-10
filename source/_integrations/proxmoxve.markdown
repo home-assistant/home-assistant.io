@@ -33,7 +33,7 @@ Port:
 Username:
   description: "Configured user to authenticate. Example: `hass`."
 Verify SSL certificate:
-  description: "Enable SSL certificate verification for secure connections."
+  description: "Checks that the TLS certificate of your Proxmox VE server is valid. Proxmox VE uses a self-signed certificate by default. If you have not installed a trusted certificate on your server, turn this option off."
 API token:
   description: "Enable to use an API token or leave disabled to authenticate with a password."
 Password:

@@ -38,16 +38,16 @@ You need a local user created in your UniFi OS Console. Ubiquiti SSO cloud users
 
 1. Sign in to your UniFi OS device.
 2. Go to **People** from the left-hand side menu.
-3. Select **Create New**.
+3. Select **Add New Person** (or **Create New** on older UniFi OS versions).
 4. Fill in the user details:
-    - Add **Name**.
-    - Check **Admin**.
+    - Add a **Name**.
+    - Select **Admin**.
     - Set a username and password.
-    - Check **Restrict to local access only**.
-    - Uncheck **Use a pre-defined role**.
-    - Set the first privilege level (**Network**) to **Full Management**.
-    - Set the second privilege level (**OS Settings**) to **None**.
-5. In the bottom right, select **Create**.
+    - Select **Local Account Only** (or **Restrict to local access only** on older UniFi OS versions).
+    - Select **Admin Custom** (or clear **Use a pre-defined role**).
+    - Set the **Network** privilege level to **Full Admin** (or **Full Management**).
+    - Set the **Control Plane** (or **OS Settings**) privilege level to **None**.
+5. In the bottom right, select **Save** (or **Create**).
 
 There is currently support for the following device types within Home Assistant:
 
@@ -116,6 +116,18 @@ Create entities from network clients:
   description: "Select which network clients to create entities from."
 {% endconfiguration_basic %}
 
+## Child devices for switch ports and power outlets
+
+Each switch port with entities in Home Assistant has its own [child device](/docs/configuration/customizing-entities/#parent-and-child-devices) under the UniFi switch it belongs to.
+Depending on the port, its child device can include port and PoE controls, a PoE power cycle button, and sensors for bandwidth, link speed, and PoE power.
+
+Each outlet with entities in Home Assistant has its own child device under the UniFi device it belongs to, such as a power distribution unit or smart plug.
+The child device groups the outlet's switch and power sensor when those features are available.
+
+You can give each child device its own name and {% term area %}.
+By default, the full entity name starts with the parent device's name.
+If you assign the child device directly to an area, Home Assistant leaves out the parent device's name.
+
 ## Button
 
 The Button entities will only be available and usable if the integration has a UniFi Network account with administrator privileges.
@@ -165,7 +177,10 @@ Provides per-port PoE control. Entities are disabled by default. This feature re
 
 ### Port control
 
-Provides individual control to enable or disable switch ports. Entities are disabled by default. This feature requires admin privileges.
+Provides individual control to enable or disable switch ports.
+Entities are disabled by default.
+This feature requires admin privileges.
+These controls appear on the [port's child device](#child-devices-for-switch-ports-and-power-outlets).
 
 ### Control DPI Traffic Restrictions
 
@@ -216,6 +231,7 @@ Get entities reporting uptime per network client or UniFi Network device.
 ### Power Outlet sensor
 
 Get entities reporting the power utilization for outlets that support metrics (such as the AC outlets on the USP-PDU-Pro).
+The sensor appears on the [outlet's child device](#child-devices-for-switch-ports-and-power-outlets).
 
 ### UPS sensors
 

@@ -18,10 +18,9 @@ You can use this integration free of charge with a [Foreca Weather API Freemium]
 
 You need a Foreca Weather API key, from either subscription.
 
-1. Go to [developer.foreca.com](https://developer.foreca.com) and create an account.
-2. Choose the subscription that suits you. **Freemium** covers everything this integration does.
-3. Verify your email address.
-4. Go to **My API** and copy your API key.
+1. On the [Foreca Weather API pricing page](https://business.foreca.com/weather-api/pricing#freemium), select **Subscribe** under the subscription that suits you. **Freemium** covers everything this integration does.
+2. Create your account and verify your email address.
+3. On [developer.foreca.com](https://developer.foreca.com), go to **My API** and copy your API key.
 
 {% include integrations/config_flow.md %}
 

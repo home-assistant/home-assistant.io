@@ -18,6 +18,8 @@
   changing-app-update-backup-settings: /common-tasks/general/backups/#changing-app-update-backup-settings
   deleting-obsolete-backups: /common-tasks/general/backups/#deleting-obsolete-backups
   restoring-a-backup: /common-tasks/general/backups/#restoring-a-backup
+  removing-an-integration-instance: /common-tasks/general/integrations/#removing-an-integration-instance
+  to-remove-an-integration-instance-from-home-assistant: /common-tasks/general/integrations/#removing-an-integration-instance
   estimated-duration: /common-tasks/general/backups/#estimated-duration
   restoring-a-backup-during-onboarding: /common-tasks/general/backups/#restoring-a-backup-during-onboarding
   to-restore-a-backup-during-onboarding: /common-tasks/general/backups/#to-restore-a-backup-during-onboarding
@@ -337,7 +339,31 @@
   streaming-text-to-speech-for-home-assistant-cloud: /blog/2025/08/06/release-20258/#streaming-text-to-speech-for-home-assistant-link
 "/blog/2026/08/05/release-20268/":
   home-assistant-cloud-now-easier-to-explore: /blog/2026/08/05/release-20268/#home-assistant-link-now-easier-to-explore
+"/getting-started/onboarding_dashboard/":
+  types-of-dashboards: /getting-started/onboarding_dashboard/#dashboards-views-and-cards
+  elements-of-a-dashboard: /getting-started/onboarding_dashboard/#dashboards-views-and-cards
+  first-contact-with-the-overview-dashboard: /getting-started/onboarding_dashboard/#the-overview-dashboard
+  creating-a-new-dashboard: /getting-started/onboarding_dashboard/#tutorial-create-a-kitchen-dashboard
+  editing-cards-in-a-new-dashboard: /getting-started/onboarding_dashboard/#tutorial-create-a-kitchen-dashboard
+  learning-more-about-dashboards: /getting-started/onboarding_dashboard/#related-topics
 "/blog/2026/09/02/release-20269/":
   home-assistant-cloud: /blog/2026/09/02/release-20269/#home-assistant-link
+"/dashboards/dashboards/":
+  home-dashboard: /dashboards/dashboards/#overview-dashboard
+  editing-the-home-dashboard: /dashboards/dashboards/#personalizing-the-overview-dashboard
+  reorganizing-items-in-the-sidebar: /dashboards/customizing-the-sidebar/#reordering-and-hiding-sidebar-items
+  restoring-the-sidebar-to-its-defaults: /dashboards/customizing-the-sidebar/#resetting-the-sidebar-to-its-defaults
+"/dashboards/customizing-the-sidebar/":
+  reorganizing-items-in-the-sidebar: /dashboards/customizing-the-sidebar/#reordering-and-hiding-sidebar-items
+  restoring-the-sidebar-to-its-defaults: /dashboards/customizing-the-sidebar/#resetting-the-sidebar-to-its-defaults
 "/integrations/llm/":
   what-the-home-assistant-ai-tools-can-reach: /integrations/llm/#what-the-home-assistant-ai-tools-can-do
+"/getting-started/concepts-terminology/":
+  devices: /getting-started/concepts-terminology/#devices-and-services
+"/getting-started/automation/":
+  turning-on-the-lights-before-sunset: /getting-started/automation/#adding-milk-to-the-shopping-list-on-tuesdays
+  to-automatically-turn-on-the-lights-before-sunset: /getting-started/automation/#adding-milk-to-the-shopping-list-on-tuesdays
+  dimming-the-lights-the-night-before-a-workday: /getting-started/automation/#getting-a-frost-warning-the-evening-before-a-workday
+  to-dim-the-light-the-night-before-a-workday: /getting-started/automation/#getting-a-frost-warning-the-evening-before-a-workday
+"/getting-started/integration/":
+  step-3-rename-the-workday-entry: /getting-started/integration/#step-3-rename-the-workday-service

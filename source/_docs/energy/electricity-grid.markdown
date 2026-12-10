@@ -79,6 +79,24 @@ Historical usage data can arrive with a delay of a few days, depending on your p
 
 If you manually integrate your sensors, for example, using the [MQTT](/integrations/mqtt) or [Template](/integrations/template) integrations: Make sure you set and provide the `device_class`, `state_class`, and `unit_of_measurement` for those sensors.
 
+### Creating an energy sensor from a power sensor
+
+A grid connection needs energy sensors, measured in kWh.
+If your meter or CT clamp only reports power, measured in W or kW, you can calculate energy from it with the [Integration (Riemann sum integral)](/integrations/integration/#energy) integration.
+
+1. Go to {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %} and select **Create helper**.
+2. Select **Integral sensor**.
+3. For **Input sensor**, select your power sensor.
+4. Set **Metric prefix** to **k** and **Time unit** to **Hours**, so the result is in kWh.
+5. Select **Submit**, then add the new sensor to your grid connection.
+
+The new sensor starts counting when you create it, so earlier values are not included.
+
+Each energy sensor needs a power sensor that only reports positive values.
+If your power sensor is positive when importing and negative when exporting, first split it into two positive power sensors, for example with [template sensors](/integrations/template/).
+Then create one energy sensor for energy consumed from the grid and one for energy returned to the grid.
+For details on the sign, see [power measurement sign conventions](/docs/energy/faq/#power-measurement-sign-conventions).
+
 ## Add the data to the Energy dashboard
 
 Once your energy data is available in Home Assistant, add it to the Energy dashboard:
@@ -89,7 +107,8 @@ Once your energy data is available in Home Assistant, add it to the Energy dashb
 4. If applicable, also select the statistic for energy returned to the grid.
 5. Optional: enter a **Display name** for the grid connection. If you leave it empty, each selected statistic is shown with its own name.
 6. Optional: to show real-time power on the dashboard, set **Type of power measurement** and select your power sensor or sensors. If you select **Two sensors**, select one sensor for **Power imported from grid** and one for **Power exported to grid**.
-7. Save the grid connection.
+   For details, see [power measurement sign conventions](/docs/energy/faq/#power-measurement-sign-conventions).
+8. Save the grid connection.
 
 Only compatible statistics are available for selection. These can come from sensor entities or be provided directly by an integration. Statistics provided directly by an integration do not appear as sensor entities on its integration page, but you can select them in the Energy dashboard configuration.
 

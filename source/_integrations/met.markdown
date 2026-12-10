@@ -13,13 +13,27 @@ The **Meteorologisk institutt (Met.no)** {% term integration %} uses the [Met.no
 
 {% include integrations/config_flow.md %}
 
-By default, the integration uses your Home Assistant [home location](/docs/configuration/basic/). To retrieve weather data for additional locations, add the integration multiple times and specify different coordinates for each instance.
+During onboarding, Home Assistant sets up this integration for your home location, if you set one.
+This forecast follows your home location.
+When you change your home location, the forecast changes with it.
+To change your home location, follow the steps in [Editing the home information](/docs/configuration/basic/#editing-the-home-information).
+
+To get forecasts for more places, [add a service](/common-tasks/general/integrations/#adding-another-instance-of-an-integration) for each place.
+The **Location** map starts at your home location.
+A forecast that you add yourself stays at its place, even when you change your home location later.
+
+When the service is created, you can enter a **Device name** and select an **Area**.
+The weather {% term entity %} gets the device name.
+Without a name, it shows the coordinates of the place, for example `Met.no (59.91, 10.75)`.
+For a forecast of another place, you usually don't need an {% term area %}.
+An area helps when the place is part of your home, for example a holiday home that you set up as an area.
+To learn more, refer to [Areas](/docs/organizing/areas/).
 
 ## Configuration options
 
 {% configuration_basic %}
 Location:
-  description: "The location for which to retrieve weather data."
+  description: "The place to get the weather forecast for. If you change the location of the forecast that onboarding set up, it no longer follows your home location."
 Elevation:
   description: "The elevation (in meters) of the location. This affects the accuracy of the temperature forecast, especially in mountainous areas."
 {% endconfiguration_basic %}
@@ -32,7 +46,6 @@ The entity exposes the following current-weather attributes:
 
 - Temperature and dew point
 - Humidity and pressure
-- Visibility
 - Wind speed, wind gust, and wind bearing
 - Cloud coverage
 - UV index

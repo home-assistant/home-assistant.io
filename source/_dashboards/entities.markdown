@@ -11,7 +11,7 @@ related:
   - docs: /dashboards/cards/
     title: Dashboard cards
   - docs: /dashboards/naming/
-    title: Card naming
+    title: Entity and card naming
 ---
 
 The entities card is the most common type of card. It groups items together into lists. It can be used to display an entity's state or attribute, but also contain buttons, web links, and more.
@@ -78,7 +78,7 @@ type:
   type: string
 name:
   required: false
-  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [naming documentation](/dashboards/naming/).
+  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [Entity and card naming](/dashboards/naming/).
   type: [string, map, list]
 icon:
   required: false
@@ -153,7 +153,7 @@ suffix:
   type: string
 name:
   required: false
-  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [naming documentation](/dashboards/naming/).
+  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [Entity and card naming](/dashboards/naming/).
   type: [string, map, list]
 icon:
   required: false
@@ -234,9 +234,9 @@ entities:
       type: string
     name:
       required: false
-      description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [naming documentation](/dashboards/naming/).
+      description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [Entity and card naming](/dashboards/naming/).
       type: [string, map, list]
-      default: Entity name
+      default: "[Default name of the entity](/dashboards/naming/#default-name)"
     show_name:
       required: false
       description: If false, the button name is not shown.
@@ -389,7 +389,10 @@ entities:
   - entity: alarm_control_panel.alarm
     name: Alarm Panel
   - device_tracker.demo_paulus
-  - switch.decorative_lights
+  # Shows only the entity name, or the device name if the entity has none
+  - entity: switch.decorative_lights
+    name:
+      type: entity
   - light.home_lights
   - lock.home_locks
 ```
