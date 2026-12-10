@@ -191,11 +191,16 @@ Your password is only used to sign in, and it is never stored. The integration k
 
 {% details "The EPEX price sensors are unavailable" %}
 
-**Symptom:** The EPEX price sensors are unavailable.
+### Symptom: The EPEX price sensors are unavailable
 
-**Description:** The integration could not fetch the EPEX day-ahead prices, for example because the ENGIE API was unreachable during startup.
+The EPEX price sensors show as unavailable.
 
-**Resolution:**
+#### Description
+
+The integration could not fetch the EPEX day-ahead prices, for example because the ENGIE API was unreachable during startup.
+
+#### Resolution
+
 The integration retries automatically, so the sensors come back once a fetch succeeds. To try again right away, call the [Update entity](/actions/homeassistant.update_entity/) action on one of the EPEX sensors.
 
 {% enddetails %}
