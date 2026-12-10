@@ -12,7 +12,7 @@ The [tile card](/dashboards/tile/) shows two lines of text about an {% term enti
 By default, the first line shows its name and the second line shows its state.
 You can choose what each line shows, and combine several pieces of information on one line.
 
-For example, a tile card for a light can show `Living room Bar lamp` on the first line and `On · 68 % · 5 minutes ago` on the second line.
+For example, a tile card for a light can show `Living room Bar lamp` on the first line and `On · 68% · 5 minutes ago` on the second line.
 
 ## Parts of a line
 
@@ -21,7 +21,10 @@ A line is built from parts, shown in the order you choose:
 - **Names**: The name of the entity, its device, its parent device, its area, or its floor.
 - **State**: The state of the entity, or when it last changed or was last updated. A timer can also show its remaining time, and an update entity its install status.
 - **Attributes**: Any attribute of the entity, like the brightness of a light or the current temperature of a thermostat.
-- **Text**: Your own text, like a label or a separator.
+- **Text**: Your own text, like a label.
+
+Home Assistant separates the parts for you: names with a space, the state and attributes with a dot (`·`).
+For example, **Area name** and **Entity name** show `Living room Bar lamp`, and **State** and **Brightness** show `On · 68%`.
 
 A part without a value is left out. For example, the area name is not shown when the entity has no area.
 If none of the attributes on a line has a value and the line doesn't show the state, the state is shown instead.
@@ -47,24 +50,6 @@ If you don't change a line, the card shows its default content:
 4. To hide the second line, remove all the parts from **Secondary information**.
 5. To go back to the default content, select **Restore default** ({% icon "mdi:restore" %}).
 6. Select **Save**.
-
-## Separators between parts
-
-Home Assistant adds a separator between the parts of a line:
-
-- Names and your own text are separated by a space.
-- All other parts are separated by a dot (`·`).
-- If your text starts or ends with a space or a punctuation mark, a space is used on that side instead of the dot.
-  Inside brackets and before a closing punctuation mark, like a comma, nothing is added.
-  This lets you write your own separators, like `-`, `:`, or brackets.
-
-For example, for a light called `Bar lamp` in the living room:
-
-- **Area name**, **Entity name**: `Living room Bar lamp`
-- **State**, **Brightness**: `On · 68 %`
-- **State**, the text `-`, **Brightness**: `On - 68 %`
-- **State**, the text `(`, **Brightness**, the text `)`: `On (68 %)`
-- The text `Light:`, **State**: `Light: On`
 
 ## Content in YAML
 
@@ -155,10 +140,8 @@ type: tile
 entity: binary_sensor.front_door
 secondary:
   - type: state
-  - type: text
-    text: " since "
   - type: state
     state: last_changed
 ```
 
-This shows something like "Closed since 5 minutes ago" on the second line.
+This shows something like "Closed · 5 minutes ago" on the second line.
