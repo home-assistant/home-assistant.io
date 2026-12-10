@@ -150,7 +150,7 @@ automation: |
       target:
         entity_id: notify.my_phone
       data:
-        title: "Tomorrow's EPEX prices are in"
+        title: "Tomorrow's EPEX prices are available"
         message: "Tomorrow's day-ahead electricity prices are now available."
 {% endexample %}
 
