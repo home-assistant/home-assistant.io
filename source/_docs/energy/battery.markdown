@@ -27,8 +27,9 @@ Once your battery data is available in Home Assistant, add your battery to the E
 2. Under **Home battery storage**, select **Add battery system**.
 3. Under **What does your battery measure?**, select the option that matches your battery's sensors. To find out which option fits, see [choose what your battery measures](#choose-what-your-battery-measures).
 4. Select the energy sensors for your battery.
-5. Optionally, select power sensors and a state of charge sensor, and set the [battery capacity](#battery-capacity). Power sensors are used by the live power views, such as the **Now** tab.
-6. Select **Save**.
+5. Optionally, enter a **Display name** for your battery. If you leave it empty, the name is taken from the selected statistics or the device they belong to.
+6. Optionally, select power sensors and a state of charge sensor, and set the [battery capacity](#battery-capacity). Power sensors are used by the live power views, such as the **Now** tab.
+7. Select **Save**.
 
 Only compatible statistics are available for selection. If you have more than one battery, add each one separately. Each battery can use a different option.
 
