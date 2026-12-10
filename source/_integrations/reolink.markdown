@@ -379,8 +379,8 @@ Recordings up to 1 month old can be viewed in Home Assistant.
 ### Child devices
 
 Some dual-lens cameras with separate detection for each lens are added with a [child device](/docs/configuration/customizing-entities/#parent-and-child-devices) for each lens.
-Entities that apply to a single lens belong to the child device of that lens, such as its motion and AI detection sensors and its privacy mask switch.
-Other entities, including the camera streams, stay on the main device.
+Entities that apply to a single lens belong to the child device of that lens, such as its camera streams, motion and AI detection sensors, and privacy mask switch.
+Other entities, such as the settings that apply to the whole camera, stay on the main device.
 Home Assistant shows the entities of a child device with the name of the parent device in front.
 To tell the lenses apart, you can [rename a child device](/docs/configuration/customizing-entities/#renaming-a-device).
 
