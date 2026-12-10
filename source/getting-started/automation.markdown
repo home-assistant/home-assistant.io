@@ -33,14 +33,15 @@ This {% term automation %} adds milk to your shopping list every Tuesday morning
 1. Go to {% my automations title="**Settings** > **Automations & scenes**" %} and select **Create automation** > **Create new automation**.
    - Result: An empty automation opens.
 2. Define what starts the automation. This is the {% term trigger %}.
-   1. In the **When** section, select **Add trigger** > **Time** > **Time**.
-   2. Choose a fixed time, and enter the time.
+   1. In the **When** section, select **Add trigger**.
+   2. Search for and select the **Time** trigger.
+   3. Choose a fixed time, and enter the time.
       - For example, `08:00`.
-   3. Under **Days of the week**, select **Tuesday**.
+   4. Under **Days of the week**, select **Tuesday**.
    - Result: The automation starts every Tuesday at the time you chose.
 3. Define what the automation does. This is the {% term action %}.
    1. In the **Then do** section, select **Add action**.
-   2. Under **By target**, select the shopping list.
+   2. Under **By target**, expand **Entities** > **To-do list** and select **Shopping list**.
    3. From the actions shown for the shopping list, select **Add to-do list item**.
    4. In **Item name**, enter `Milk`.
 4. To save the automation, select **Save**. Enter a name, and optionally a description, and then select **Save** again.
@@ -61,8 +62,9 @@ Prerequisites:
 1. Go to {% my automations title="**Settings** > **Automations & scenes**" %} and select **Create automation** > **Create new automation**.
    - Result: An empty automation opens.
 2. Set the time when the automation starts. This is the {% term trigger %}.
-   1. In the **When** section, select **Add trigger** > **Time** > **Time**.
-   2. Choose a fixed time, and enter the time.
+   1. In the **When** section, select **Add trigger**.
+   2. Search for and select the **Time** trigger.
+   3. Choose a fixed time, and enter the time.
       - For example, `21:45`.
 3. Add a {% term condition %}, so that the automation only continues if tomorrow is a workday.
    1. In the **And if** section, select **Add condition**.
