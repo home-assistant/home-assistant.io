@@ -183,11 +183,17 @@ Your password is only used to sign in, and it is never stored. The integration k
 
 {% details "Sensors stopped updating" %}
 
-**Symptom:** The integration's sensors become unavailable and stop updating.
+### Symptom: The sensors become unavailable and stop updating
 
-**Description:** The integration's session was revoked because the same ENGIE account was used to sign in somewhere else, for example on engie.be or in the ENGIE Smart App.
+The sensors of the integration become unavailable and stop updating.
 
-**Resolution:** Set up a dedicated ENGIE user (see the warning in [Prerequisites](#prerequisites)) to avoid this, then sign in again when prompted.
+#### Description
+
+The session of the integration was revoked because the same ENGIE account was used to sign in somewhere else, for example on engie.be or in the ENGIE Smart App.
+
+#### Resolution
+
+Set up a dedicated ENGIE user (see the warning in [Prerequisites](#prerequisites)) to avoid this, then sign in again when prompted.
 
 {% enddetails %}
 
