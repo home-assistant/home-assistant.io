@@ -45,7 +45,7 @@ The sensor names start with the name of the integration entry, **Google Wifi** b
 - **Current Version**: The firmware version installed on the router.
 - **New Version**: The latest firmware version available. Reports **Latest** when the router is up to date.
 - **Last Restart**: The date and time when the router last restarted.
-- **Local Ip**: The IP address of the router's WAN connection.
+- **Local IP**: The IP address of the router's WAN connection.
 - **Status**: Whether the router is **Online** or **Offline**.
 
 ## Data updates
