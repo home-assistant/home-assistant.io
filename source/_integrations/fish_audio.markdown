@@ -122,7 +122,7 @@ To configure this:
 Your assistant will now use the voice and settings you configured for its spoken responses.
 
 When a conversation agent streams its response, Fish Audio starts speaking while the response is still being written.
-The text is sent in groups of whole words, and each finished sentence is spoken right away.
+A finished sentence is spoken as soon as the response pauses after it.
 
 ### Using with Large Language Models (LLMs)
 
