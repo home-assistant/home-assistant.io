@@ -53,7 +53,7 @@ Integration encryption key:
 
 {% configuration_basic %}
 Code:
-  description: The 4- to 16-digit user code configured on the alarm panel. The integration uses this code to toggle switchable outputs. Leave the field empty if you do not need to control switchable outputs.
+  description: The 4- to 16-digit user code configured on the alarm panel. The integration uses this code to toggle switchable outputs and to set the panel clock. Leave the field empty if you do not need either.
 {% endconfiguration_basic %}
 
 ## Configuring partitions, zones, and outputs
@@ -132,6 +132,8 @@ The individual trouble sensors are disabled by default. See [Enabling and disabl
 - **Monitoring station {number} trouble**: Whether there is a trouble communicating with the specified monitoring station (stations 1–2).
 
 {% enddetails %}
+
+{% include integrations/actions.md %}
 
 ## Removing the integration
 
