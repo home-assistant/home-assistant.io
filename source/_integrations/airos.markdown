@@ -130,7 +130,7 @@ The following sensors are [disabled by default](/docs/configuration/customizing-
 - **60 GHz connected time** and **5 GHz connected time**: The total time each radio was connected, as counted by the device across reboots.
 - **5 GHz frequency**: The frequency of the 5 GHz backup radio.
 - **5 GHz download capacity** and **5 GHz upload capacity**: The estimated link capacity of the 5 GHz backup radio.
-- **Time since NTP sync**: How long ago the device clock was last synchronized with its <abbr title="Network Time Protocol">NTP</abbr> server, according to the device's own clock. A large or negative value indicates the device clock is incorrect, which also affects the availability values reported by the device.
+- **Time since NTP sync**: How long ago the device clock was last synchronized with its <abbr title="Network Time Protocol">NTP</abbr> server, according to the device's own clock. A steadily growing value means the device has not synchronized recently, for example because its NTP server cannot be reached. A negative value means the device clock moved backward after the last synchronization, so the clock is incorrect. An incorrect clock also affects the availability values reported by the device.
 
 ## Update
 
@@ -147,7 +147,7 @@ Device data is polled every 60 seconds. Firmware availability is checked once pe
 
 ## Examples
 
-### Detect link degradation
+### Automation: Detect link degradation
 
 As both stations need to maintain <abbr title="Line-of-Sight">LoS</abbr> between each other, the greater their distance, the more likely something will occasionally obstruct the path. A construction site crane might be in the way, or your local window cleaners might have slightly tapped your Access Point, causing its antenna to become misaligned. While the link might still be operational, it will definitely not be providing the capacity it had before. This automation example will notify you of an unexpected change in your link's capacity bandwidth.
 
@@ -178,7 +178,7 @@ automation:
 
 The above currently caters for a 25% degradation of 450 Mbit/s. If you want to consider your actual capacity in a dynamic approach, we suggest looking into the [Statistics](/integrations/statistics/) integration.
 
-### Detect a GigaBeam running without backup
+### Automation: Detect a GigaBeam running without backup
 
 When the 5 GHz backup link of a GigaBeam is down, an interruption of the 60 GHz link will take your connection down entirely. This automation notifies you when the 5 GHz link has been down for 10 minutes.
 
