@@ -112,6 +112,18 @@ Devices that report the modulation of their internal pump have the following sen
 
 Not every device reports both. Some gas boilers only report the target.
 
+### Device errors
+
+Devices that report error messages have a **Problem** binary sensor that is on while an error is active, such as F.380, "Flame loss immediately after flame formation", on a gas boiler. Some devices do not report their current errors directly. For these, the integration reads the errors from the Viessmann event history, which also keeps the errors that have already cleared.
+
+Devices that report error messages also have an **Error** event entity. It fires a **Raised** event when an error occurs and a **Cleared** event when it goes away, with these attributes:
+
+- **Error code**: the code of the error, such as `F.380`
+- **Error description**: what the error means, in English
+- **Error time**: when the device raised or cleared the error
+
+An error that occurs and clears between two reads of the event history still fires both events. The errors that were already in the event history when you added the integration do not fire. Errors that occur while Home Assistant is stopped fire after it starts again.
+
 {% include integrations/actions.md %}
 
 ## Viessmann ViCare automation examples
@@ -215,6 +227,43 @@ automation: |
 
 {% enddetails %}
 
+### Automation: Notify when the device reports an error
+
+Get a notification with the error code and its description whenever your device reports an error.
+
+- **Trigger**: Event received
+  - **Target**: The **Error** event entity of your device
+  - **Event type**: Raised
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Message**: {% raw %}`The heating reports error {{ state_attr('event.vitodens_error', 'error_code') }}: {{ state_attr('event.vitodens_error', 'error_description') }}`{% endraw %}
+
+{% details "YAML example for a notification when the device reports an error" %}
+
+{% example %}
+automation: |
+  alias: "Heating error"
+  triggers:
+    - trigger: event.received
+      target:
+        entity_id: event.vitodens_error
+      options:
+        event_type:
+          - raised
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        title: "Heating error"
+        message: >-
+          The heating reports error
+          {{ state_attr('event.vitodens_error', 'error_code') }}:
+          {{ state_attr('event.vitodens_error', 'error_description') }}
+{% endexample %}
+
+{% enddetails %}
+
 ### Automation: Pause circulation while nobody is home
 
 This automation saves the circulation schedule when everyone leaves, turns the pump off, and restores the saved schedule once someone comes back.
@@ -306,7 +355,7 @@ automation: |
 
 ## Data updates
 
-The integration {% term polling polls %} the Viessmann cloud every 60 seconds. Devices behind the same gateway share one request. With more than one gateway, the interval grows with the number of gateways, so that the total stays within the API limit: every 120 seconds with two gateways, every 180 seconds with three.
+The integration {% term polling polls %} the Viessmann cloud every 66 seconds. Devices behind the same gateway share one request. Every tenth poll also reads the errors of the gateway's devices from the event history, so new errors show up within about 11 minutes. With more than one gateway, the intervals grow with the number of gateways, so that the total stays within the API limit: every 132 seconds with two gateways, every 198 seconds with three.
 
 Viessmann allows 1,450 API calls in 24 hours for each API client. Polling uses most of them, and every command you send from Home Assistant counts as well. When the limit is reached, Viessmann blocks further requests until the 24-hour window ends, and the entities become unavailable in the meantime. The ViCare app uses its own client and does not count toward the limit of Home Assistant.
 
@@ -317,6 +366,7 @@ Use your API client only for one Home Assistant installation. Two installations 
 ## Known limitations
 
 - Values are as fresh as the last poll. A change made in the ViCare app or at the device shows up in Home Assistant with the next poll.
+- Errors read from the event history show up with the next read of the history, about 11 minutes later with one gateway.
 - The water heater entity sets the target temperature only. Switching hot water on or off goes through the operating mode selects.
 - The Viessmann API does not provide the names of the rooms of a ViCare room control.
 
