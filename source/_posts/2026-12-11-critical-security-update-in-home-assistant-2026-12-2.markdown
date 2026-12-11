@@ -17,11 +17,11 @@ Please update your Home Assistant to 2026.12.2 now to fix critical security vuln
 
 There is no evidence the vulnerabilities were exploited in any Home Assistant instance. As with all threats of this severity, we took action immediately, and will continuously monitor and analyze the situation as it moves forward.
 
-On December 10, 2026, security researchers Trail of Bits publicly disclosed critical vulnerabilities in orjson, a Python library Home Assistant uses to handle JSON. We immediately released version 2026.12.2 to address this.
+On December 10, 2026, security researchers Trail of Bits publicly disclosed critical vulnerabilities in orjson, a Python library Home Assistant uses to handle JSON. We have immediately released version 2026.12.2 to address this.
 
 **Home Assistant OS:** If you don’t see the update yet, go to **Settings** > **⋮** (top right) > **Check for updates**. Home Assistant Core 2026.12.2 will then become available to install. This check also automatically installs Supervisor 2026.12.2.
 
-**Home Assistant Container:** Pull the 2026.12.2 image and recreate your container.
+**Home Assistant Container:** Update your container to version 2026.12.2.
 
 As a precaution, <a href="https://www.nabucasa.com/news/2026-12-10-remote-access-security-update/" target="_blank" rel="noopener">Nabu Casa has disabled remote access</a> through Home Assistant Link (formerly Home Assistant Cloud) for Home Assistant 2026.12.1 and older, and began notifying all Link users by email. Once you are on 2026.12.2, Link works as normal again. We know this is disruptive, especially if you are away from home.
 
