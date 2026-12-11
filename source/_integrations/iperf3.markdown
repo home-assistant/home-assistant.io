@@ -17,17 +17,19 @@ This integration requires a running **iperf3 server** to perform speed tests aga
 1. **Use a public server:** You can find lists of publicly available servers at [iperf3serverlist.net](https://iperf3serverlist.net) and [iperf.fr](https://iperf.fr/iperf-servers.php).
 2. **Set up your own server:** To run a private iperf3 server, refer to the [iperf3 documentation](https://software.es.net/iperf/invoking.html).
 
+{% include integrations/config_flow.md %}
+
 {% configuration_basic %}
 Host:
     description: "Hostname or IP address of the iperf3 server to test against."
 Port:
     description: "Port number of the iperf3 server (default: 5201)."
 Duration:
-    description: "Test duration in seconds (default: 10)."
+    description: "Test duration in seconds (default: 10, range: 5-10)."
 Parallel streams:
-    description: "Number of parallel streams to use during the test."
+    description: "Number of parallel streams to use during the test (default: 1, range: 1-20)."
 Protocol:
-    description: "Network protocol to use for the test."
+    description: "Network protocol to use for the test: TCP or UDP (default: TCP)."
 {% endconfiguration_basic %}
 
 <br>
