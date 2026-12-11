@@ -8,7 +8,7 @@
 # - link: A URL to link to for more information (optional)
 # - aliases: A list of aliases for the term (optional)
 #
-- term: Action
+- term: action
   definition: >-
     An action makes Home Assistant do something, for example, turn on a light,
     send a notification, or activate a scene. Automations and scripts run a
@@ -26,7 +26,7 @@
     send a notification, or activate a scene. Automations and scripts run a
     list of actions.
 
-- term: Actor
+- term: actor
   definition: |-
     An entity that receives a control signal and performs an action in a system.
   aliases:
@@ -47,7 +47,7 @@
   aliases:
     - AI tools
   link: /integrations/llm/
-- term: App
+- term: app
   definition: >-
     Apps, formerly known as add-ons, are additional standalone third-party software packages that can be
     installed on Home Assistant OS. Most of these applications
@@ -59,7 +59,7 @@
   aliases:
     - apps
   link: /getting-started/concepts-terminology/#apps
-- term: Area
+- term: area
   definition: >-
     An area in Home Assistant is a [logical grouping](/docs/organizing/) of
     devices and entities that represents a room or space in your home, such as
@@ -82,14 +82,14 @@
     
     You can use Assist by talking or typing in the Home Assistant web interface and in the Home Assistant Companion app. You can also use it by talking through a voice satellite. You can set up several assistants, each with its own language and conversation agent.
   link: /voice_control/
-- term: Assistant
+- term: assistant
   definition: >-
     A configuration of Assist with its own name, language, and conversation agent.
 
     An assistant can also use speech-to-text to understand spoken commands and text-to-speech to reply out loud.
   aliases:
     - assistants
-- term: Automation
+- term: automation
   definition: >-
     Automations connect one or more triggers to one or more actions in a 'when
     trigger then do action' fashion with additional optional conditions. For
@@ -103,7 +103,7 @@
   link: /docs/automation/
   aliases:
     - automations
-- term: Backup
+- term: backup
   definition: >-
     Home Assistant has built-in functionality to create files containing a copy
     of your configuration. This can be used to restore your Home Assistant as
@@ -112,14 +112,14 @@
   link: /common-tasks/general/backups/
   aliases:
     - backups
-- term: Binary sensor
+- term: binary sensor
   definition: >-
     A binary sensor is an entity that reports one of two mutually exclusive states, on or off. The device class determines how those states are labeled in the UI. For example, open/closed for a door or detected/clear for motion.
   link: /integrations/binary_sensor
   aliases:
     - binary_sensor
     - binary_sensors
-- term: Blueprint
+- term: blueprint
   definition: >-
     A blueprint is a [script](/getting-started/concepts-terminology/#scripts), [automation](/getting-started/concepts-terminology/#automation), or [template](/integrations/template/) entity configuration with certain parts
     marked as configurable. This allows you to create multiple scripts,
@@ -131,13 +131,13 @@
   link: /docs/blueprint/
   aliases:
     - blueprints
-- term: Button
+- term: button
   definition: >-
     A button entity works like a physical push button: you press it to make something happen, such as restarting a device or triggering an automation. A button has no `on` or `off` state, but it remembers when it was last pressed. This lets you see when it was last used and set time-based conditions, such as only running an automation if the button wasn't pressed in the last minute.
   link: /integrations/button
   aliases:
     - buttons
-- term: Calendar entity
+- term: calendar entity
   definition: >-
     A calendar entity represents a schedule of events coming from a local or external calendar source.
     It can be used to trigger automations based on the start or end of an event, react to offsets (like 15 minutes before), or retrieve event details through services.
@@ -145,7 +145,7 @@
   aliases:
     - calendar
     - calendars
-- term: Category
+- term: category
   definition: >-
     A category is an organization tool that allows [grouping](/docs/organizing/) items in a table.
     Like labels, categories allow grouping irrespective of the items' physical
@@ -156,14 +156,14 @@
   aliases:
     - categories
   link: /docs/organizing/categories/
-- term: Climate
+- term: climate
   definition: >-
     The Climate entity allows you to control and monitor HVAC (heating,
     ventilating, and air conditioning) devices and thermostats.
   link: /integrations/climate
   aliases:
     - climates
-- term: Cloud-independent
+- term: cloud-independent
   definition: >-
     Home Assistant is cloud-independent, meaning it does not need an internet
     connection or a vendor cloud account to keep your smart home running.
@@ -177,7 +177,7 @@
     connection or a vendor cloud account to keep your smart home running.
   aliases:
     - cloud independent
-- term: Commissioning
+- term: commissioning
   definition: >-
     In the context of Matter devices, *commissioning* is the process of adding a
     device to a Matter controller. It is the equivalent of pairing a device in
@@ -196,10 +196,10 @@
     In the context of Matter devices, *commissioning* is the process of adding a
     device to a Matter controller. It is the equivalent of pairing a device in
     Zigbee or Z-Wave.
-- term: Component
+- term: component
   definition: >-
     Better known as: Integrations. Integrations used to be known as components.
-- term: Condition
+- term: condition
   definition: >-
     Conditions check whether something is true at that moment, for example,
     whether a door is closed. You can use them in automations and scripts. If a
@@ -209,37 +209,37 @@
   link: /docs/automation/condition/
   aliases:
     - conditions
-- term: Configuration file
+- term: configuration file
   aliases:
     - configuration.yaml
     - "`configuration.yaml`"
   definition: >-
     The configuration.yaml file is the main configuration file for Home Assistant. It lists the integrations to be loaded and their specific configurations. In some cases, the configuration needs to be edited manually directly in the configuration.yaml file. Most integrations can be configured in the UI.
   link: /docs/configuration/
-- term: Conversation agent
+- term: conversation agent
   definition: >-
     Software that Home Assistant uses to understand a request and decide what to do. Home Assistant has a built-in conversation agent. Integrations can add others, including ones that use AI. Conversation agents that use AI can also use AI tools. Each assistant uses a conversation agent.
   aliases:
     - conversation agents
   link: /integrations/conversation/
-- term: Cover
+- term: cover
   definition: >-
     Covers are devices such as blinds, garage doors, etc that can be opened and
     closed and optionally set to a specific position.
   link: /integrations/cover
   aliases:
     - covers
-- term: Custom integration
+- term: custom integration
   definition: >-
     A custom integration is an integration that has been created by someone from the Home Assistant community and has been published for others to use at their own risk. You can install custom integrations from the Marketplace. Custom integrations are not supported by the Home Assistant project. They are not reviewed or tested by the Home Assistant development team and thus may negatively impact the stability of your Home Assistant instance. An example of a custom integration is the [Spook](https://spook.boo/) integration.
   aliases:
     - custom integrations
   link: /integrations/marketplace/
-- term: Customize
+- term: customize
   definition: >-
     Customization allows you to overwrite the default parameters of your devices
     in the configuration.
-- term: Device
+- term: device
   definition: |-
     A device is a model representing a physical or logical unit that contains
     entities. **Example for a device as a physical unit** A smart plug named
@@ -257,20 +257,20 @@
     entities.
   aliases:
     - devices
-- term: Device tracker
+- term: device tracker
   definition: >-
     Device trackers are used to track the presence, or location, of a device.
   link: /integrations/device_tracker
-- term: Diagnostics
+- term: diagnostics
   definition: >-
     The diagnostics integration provides a way to download diagnostic data from a device or integration for sharing in issue reports. Sharing diagnostics data when reporting an issue allows developers to diagnose and
     fix your reported problem quicker.
   link: /integrations/diagnostics
-- term: Discovery
+- term: discovery
   definition: >
     Discovery is the automatic setup of zeroconf/mDNS and uPnP devices after
     they are discovered.
-- term: Domain
+- term: domain
   definition: >-
     Each integration in Home Assistant has a unique identifier: a domain. All of
     the entities and actions available in Home Assistant are provided by
@@ -285,7 +285,7 @@
     is often shown as the first part (before the dot) of entity IDs.
   aliases:
     - domains
-- term: Entity
+- term: entity
   definition: |-
     An entity represents a sensor, actor, or function in Home Assistant.
     Entities are used to monitor physical properties or to control other
@@ -311,13 +311,13 @@
     entities. An entity is usually part of a device or a service.
   aliases:
     - entities
-- term: Event
+- term: event
   definition: >-
     Every time something happens in Home Assistant, an event is fired. Different types of events are fired when, for example, an entity's state changes, an action such as `light.turn_on` is performed, or Home Assistant starts. All entities produce state change events. Every time the state or the attributes of an entity change, a state change event is produced. Events can be used to trigger automations. For example, you can trigger an automation to turn on a speaker in a room when a light in that room turns on.
   link: /docs/configuration/events/
   aliases:
     - events
-- term: Event entity
+- term: event entity
   definition: >-
     An event entity represents a momentary occurrence without a lasting state,
     for example, when you press a doorbell or a button on a remote control.
@@ -325,7 +325,7 @@
     the last event was detected and its event type, such as a single press or a
     long press.
   link: /integrations/event/
-- term: Floor
+- term: floor
   definition: >-
     A floor in Home Assistant is a [logical grouping](/docs/organizing/) of areas that are meant to
     match the physical floors in your home. Devices & entities are not assigned
@@ -344,18 +344,18 @@
   aliases:
     - floors
   link: /docs/organizing/floors/
-- term: Frontend
+- term: frontend
   definition: >-
     The frontend is a necessary component for the UI, it is also where you can
     define your themes.
   link: /integrations/frontend/
-- term: Group
+- term: group
   definition: >-
     Groups are a way to organize your entities into a single unit.
   link: /integrations/group/
   aliases:
     - groups
-- term: Helper
+- term: helper
   definition: >-
     A helper is a virtual entity you create inside Home Assistant. It is not backed by a physical device. Helpers store values, track state, or do calculations that your automations and dashboards need. Some helpers include toggles, number sliders, dropdown lists, text fields, date/time pickers, counters, timers, and schedules. Other helpers derive their value from other entities. For example, computing a minimum or maximum, tracking a trend, measuring utility consumption, or applying a filter. Depending on the type, you can create a helper in **Settings** > **Devices & services** > **Helpers** or with a YAML configuration. Helpers appear as regular entities and can be used in automations, conditions, dashboards, and templates.
   excerpt: >-
@@ -428,7 +428,7 @@
     apps. Home Assistant Supervisor keeps it up to date, removing the need
     for you to manage an operating system. Home Assistant Operating System is
     the recommended installation type for most users.
-- term: Host
+- term: host
   definition: >-
     A device that can communicate with other devices on a network. During setup
     and configuration, an input requesting a **Host** typically refers to a
@@ -446,13 +446,13 @@
   link: https://en.wikipedia.org/wiki/Host_(network)
   aliases:
     - hosts
-- term: Image
+- term: image
   definition: >-
     The Image integration allows other integrations to display a static image.
   link: /integrations/image
   aliases:
     - images
-- term: Integration
+- term: integration
   definition: >-
     Integrations connect and integrate Home Assistant with devices, services,
     and more. They contain all the logic to handle vendor- and device-specific
@@ -468,7 +468,7 @@
   link: /getting-started/concepts-terminology/#integrations
   aliases:
     - integrations
-- term: Intent
+- term: intent
   definition: >-
     Intent is a term used with voice assistants. The intent is what Home
     Assistant thinks you want it to do when it extracts a command from your
@@ -483,7 +483,7 @@
   link: https://contributors.home-assistant.io/core/internals/built-in-intents/
   aliases:
     - Intents
-- term: Label
+- term: label
   definition: >-
     Labels in Home Assistant allow [grouping](/docs/organizing/) elements irrespective of their
     physical location or type. Labels can be assigned to areas, devices,
@@ -505,14 +505,14 @@
   definition: >-
     Lovelace is the original code name of the UI that is now known as [Home
     Assistant dashboards](/dashboards).
-- term: Light
+- term: light
   definition: >-
     A light has a brightness you can control, and optionally color temperature
     or RGB color control.
   link: /integrations/light
   aliases:
     - lights
-- term: Local control
+- term: local control
   definition: >-
     Local control means Home Assistant talks to your devices directly over your
     own network, without sending the commands through a vendor cloud first.
@@ -539,7 +539,7 @@
     Matter is an open-source standard that defines how to control smart home
     devices on a Wi-Fi or Thread network.
   link: /integrations/matter
-- term: More info dialog
+- term: more info dialog
   definition: >-
     A dialog that shows information about a single entity. It opens when you
     select an entity in a list of entities or on a dashboard. It shows the
@@ -551,19 +551,19 @@
   aliases:
     - more info dialogs
     - more-info dialog
-- term: Notification
+- term: notification
   definition: >-
     You can use notifications to send messages, pictures, and more, to devices.
   link: /integrations/#notifications
   aliases:
     - notifications
-- term: Package
+- term: package
   definition: >
     Packages allow you to bundle different component configurations together.
   link: /docs/configuration/packages/
   aliases:
     - packages
-- term: Platform
+- term: platform
   definition: >-
     Platforms are building blocks provided by some integrations to be used by
     other integrations. For example, the [Light](/integrations/light)
@@ -576,13 +576,13 @@
   link: /docs/configuration/platform_options/
   aliases:
     - platforms
-- term: Polling
+- term: polling
   definition: >-
     Data polling is the process of querying a device or service at regular intervals to check for updates or retrieve data. By defining a custom polling interval, you can control how frequently your system checks for new data, which can help optimize performance and reduce unnecessary network traffic.
   link: /common-tasks/general/#defining-a-custom-polling-interval
   aliases:
     - data polling
-- term: Reload
+- term: reload
   definition: >-
     Applies the changes made to the Home Assistant configuration files. Changes
     are normally automatically updated. However, changes made outside of the
@@ -595,7 +595,7 @@
     Applies the changes made to Home Assistant configuration files. Changes are
     normally automatically updated. However, changes made outside of the front
     end will not be reflected in Home Assistant and require a reload.
-- term: Scene
+- term: scene
   definition: >-
     Scenes capture the states you want certain entities to be. For example, a
     scene can specify that light A should be turned on and light B should be
@@ -604,7 +604,7 @@
   aliases:
     - scenes
 
-- term: Script
+- term: script
   definition: >-
     A script is a saved list of steps that runs when you start it, for
     example, from a dashboard, with Assist, or from an automation. Unlike an
@@ -612,14 +612,14 @@
   link: /docs/script/
   aliases:
     - scripts
-- term: Sensor
+- term: sensor
   definition: >-
     Sensors return information about a thing, for instance the level of water in
     a tank.
   link: /integrations/sensor/
   aliases:
     - sensors
-- term: Selector
+- term: selector
   definition: >-
     Selectors are components for the user interface. Some selectors can, for
     example, show a toggle button to turn something on or off, while another
@@ -631,7 +631,7 @@
   link: /docs/blueprint/selectors/
   aliases:
     - selectors
-- term: Service
+- term: service
   definition: >-
     An item that holds the entities of something that is not a piece of hardware.
     A service can stand for an online provider, a program, or values that Home Assistant calculates itself.
@@ -644,14 +644,14 @@
   aliases:
     - services
 
-- term: Speech-to-text
+- term: speech-to-text
   definition: >-
     Technology that turns spoken words into text. Assist uses speech-to-text when you talk to it. Integrations provide speech-to-text. Some run locally, and others run in the cloud.
   aliases:
     - STT
   link: /integrations/stt/
 
-- term: State
+- term: state
   definition: |-
     The state holds the information of interest of an entity. For example, if a
     light is on or off, the current temperature, or the amount of energy used. The state
@@ -669,7 +669,7 @@
     light is on or off. Each entity has exactly one state and the state only
     holds one value at a time. However, entities can store attributes related to
     that state such as brightness, color, or a unit of measurement.
-- term: State object
+- term: state object
   definition: >-
     The state object is a record of the state and other data of an entity at a specific
     moment. It holds the state, the attributes, the entity ID, three timestamps,
@@ -679,14 +679,14 @@
   link: /docs/configuration/state_object/
   aliases:
     - state objects
-- term: Switch
+- term: switch
   definition: >-
     Switches are things that have two states you can select between, such as
     turning on or off a socket.
   link: /integrations/switch/
   aliases:
     - switches
-- term: Template
+- term: template
   definition: >-
     A template is an automation definition that can include variables for the
     action or data from the trigger values. This allows automations to generate
@@ -695,7 +695,7 @@
   aliases:
     - templates
 
-- term: Text-to-speech
+- term: text-to-speech
   definition: >-
     Technology that turns text into spoken words. Assist uses text-to-speech to reply out loud. Home Assistant can also use it to make announcements on media players and voice satellites. Integrations provide text-to-speech. Some run locally, and others run in the cloud.
   aliases:
@@ -731,7 +731,7 @@
   link: /connectivity/thread/#about-thread-border-routers
   aliases:
     - Thread border routers
-- term: Trigger
+- term: trigger
   definition: >-
     A trigger is the part of an automation that makes the automation start when
     something specific happens, for example, when the sun sets, a door opens,
@@ -740,7 +740,7 @@
   aliases:
     - triggers
 
-- term: Update
+- term: update
   definition: >-
     An update entity is an entity that indicates if an update is available for a
     device or service. This can be any update, be it a firmware update
@@ -752,19 +752,19 @@
   aliases:
     - updates
 
-- term: Valve
+- term: valve
   definition: >-
     Valves are devices to control the flow of liquids and gases. All valves in
     Home Assistant can be opened and closed. Some valves can also be set to a
     specific position.
   link: /integrations/valve
 
-- term: Variables
+- term: variables
   definition: >-
     Variables are used to store values in memory that can be processed for
     example, in a script.
   link: /building-blocks/variables/
-- term: Voice satellite
+- term: voice satellite
   definition: >-
     A standalone device with a microphone that you use to talk to Assist.
 
@@ -775,13 +775,13 @@
   definition: >-
     YAML is a human-readable data serialization language. It is used to store and transmit data in a structured format. In Home Assistant, YAML is used for configuration, for example in the `configuration.yaml` or `automations.yaml` files.
   link: /docs/configuration/yaml/
-- term: Zone
+- term: zone
   definition: >-
     Zones allow you to specify certain regions on a map. They enable zone presence-detection and can be used in automations. For example, to start the vacuum after you left home or start the heating at home when you leave the office.
   link: /integrations/zone/
   aliases:
     - zones
-- term: Long-term statistics
+- term: long-term statistics
   definition: >-
     Home Assistant keeps statistics for sensors that have a state class, such
     as measurement, total, or total increasing. Every 5 minutes, it saves
