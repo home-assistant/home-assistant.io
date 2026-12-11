@@ -1,8 +1,10 @@
 ---
-description: Instructions on how to integrate Google Gemini as a conversation agent
+description: Instructions on how to integrate Google Gemini as a conversation agent, AI task, AI task evaluation, speech-to-text, and text-to-speech service
 ha_release: 2023.6
 ha_domain: google_generative_ai_conversation
 related:
+  - docs: /integrations/ai_task/
+    title: AI Task
   - docs: /voice_control/voice_remote_expose_devices/
     title: Exposing entities to voice assistants
   - docs: /voice_control/assist_create_open_ai_personality/
@@ -13,7 +15,8 @@ related:
     title: Google AI
 ---
 
-The **Google Gemini** {% term integration %} adds a conversation agent, speech-to-text, and text-to-speech entities powered by [Google Gemini](https://ai.google.dev/) to Home Assistant. The conversation agent can optionally be allowed to control Home Assistant.
+The **Google Gemini** {% term integration %} adds a conversation agent, [AI task](/integrations/ai_task/), AI task evaluation, speech-to-text, and text-to-speech entities powered by [Google Gemini](https://ai.google.dev/) to Home Assistant.
+The conversation agent can optionally be allowed to control Home Assistant.
 
 Controlling Home Assistant is done by providing the AI access to the **Device control** set of tools. You can control what devices and entities it can access from the {% my voice_assistants title="exposed entities page" %}. The AI can provide you information about your devices and control them.
 
@@ -69,6 +72,45 @@ Enable Google Search tool:
 Temperature, top-p, and top-k apply to Gemini models with numeric versions before 3.6, except Gemini 3.5 Flash-Lite and Gemini 3.5 Transcribe. They also apply to Gemini Robotics-ER 1.6 and non-Gemini models. For other Gemini models, including the latest text aliases, the integration omits these settings from requests and uses the model defaults. Your saved values remain available when you switch back to a model that supports custom sampling. An unrecognized older Gemini model may use its defaults instead of your saved values.
 
 For text-to-speech, the same model-specific behavior applies to temperature. Thinking settings apply to supported text models. Switching models keeps your saved settings, while selecting the recommended settings resets the configurable options.
+
+### AI task evaluation options
+
+During setup, Home Assistant creates a default **Google AI Evaluation** entity (`ai_task.google_ai_evaluation`).
+**AI task evaluation** entries only have the following options and do not use **Recommended model settings**, **Instructions**, **AI tools**, sampling, token, thinking, or safety settings:
+
+{% configuration_basic %}
+Name:
+  description: The name of the evaluation entity. Only shown when adding a new **AI task evaluation** entry. The default is `Google AI Evaluation`.
+Model:
+  description: The decision model used to evaluate questions. Home Assistant lists available models from the Google Gemini API that support `createDecision`. The default is `gemini-decision-2` (`models/gemini-decision-2`), and you can also enter a custom model name with or without the `models/` prefix.
+{% endconfiguration_basic %}
+
+## AI task evaluation
+
+**Google Gemini** provides **AI task evaluation** entities powered by the Google Gemini Decisions API for the [Evaluate](/actions/ai_task.evaluate/) (`ai_task.evaluate`) action.
+They support `noul`, `choice`, and `score` questions.
+Evaluation entities cannot generate data or images; use an **AI task** entity for those actions.
+
+To add another evaluation entity, go to {% my integrations title="**Settings** > **Devices & services**" %}, select **Google Gemini**, and select **Add AI task evaluation**.
+To change the model of an existing evaluation entity, select **Reconfigure AI task evaluation** on that entry.
+
+### Choosing a preferred evaluation entity
+
+To use a Google Gemini evaluation entity when an action does not specify one:
+
+1. Go to {% my config_ai title="**Settings** > **System** > **AI**" %}.
+2. Under **Decisions**, select your **Google AI Evaluation** entity (or another **AI task evaluation** entity you added).
+3. Select **Save**.
+
+### Supported attachments
+
+You can attach files alongside or instead of text or structured data in **State**.
+MIME type parameters are stripped automatically, `image/jpg` is normalized to `image/jpeg`, and unsupported file types are rejected:
+
+- **Images**: `image/png`, `image/jpeg`, `image/webp`, `image/heic`, `image/heif`, `image/gif`, `image/bmp`, and `image/tiff`
+- **Audio**: `audio/wav`, `audio/mp3`, `audio/aiff`, `audio/aac`, `audio/ogg`, `audio/flac`, `audio/mpeg`, `audio/m4a`, `audio/l16`, `audio/opus`, `audio/alaw`, `audio/mulaw`, and `audio/webm`
+- **Video**: `video/mp4`, `video/mpeg`, `video/mpg`, `video/mov`, `video/avi`, `video/x-flv`, `video/webm`, `video/wmv`, and `video/3gpp`
+- **Documents**: PDF (`application/pdf`), CSV (`text/csv`), Microsoft Word (`application/msword`, `application/vnd.openxmlformats-officedocument.wordprocessingml.document`, `application/vnd.openxmlformats-officedocument.wordprocessingml.template`), Microsoft Excel (`application/vnd.ms-excel`, `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`), Microsoft PowerPoint (`application/vnd.ms-powerpoint`, `application/vnd.openxmlformats-officedocument.presentationml.presentation`), and OpenDocument (`application/vnd.oasis.opendocument.text`, `application/vnd.oasis.opendocument.spreadsheet`, `application/vnd.oasis.opendocument.presentation`)
 
 ## Google Search
 
