@@ -9,7 +9,7 @@ related:
 
 The **Iperf3** {% term integration %} allows you to measure network bandwidth performance against a private or public [Iperf3](https://software.es.net/iperf/index.html) server.
 
-Enabling this {% term integration %} will automatically create the Iperf3 sensors for the monitored conditions (below). By default, it will run every hour. The user can change the update frequency in the configuration by defining the `scan_interval` for a Iperf3 test to run.
+Enabling this {% term integration %} will automatically create the Iperf3 sensors for the monitored conditions (below). By default, it will run every hour.
 
 ## Setup
 
@@ -43,11 +43,6 @@ iperf3:
     description: A list of Iperf3 servers to perform the test against.
     required: true
     type: list
-  scan_interval:
-    description: "Minimum time interval between updates. Supported formats: `scan_interval: 'HH:MM:SS'`, `scan_interval: 'HH:MM'` and Time period dictionary (see example below)."
-    required: false
-    default: 60 minutes
-    type: time
   manual:
     description: "`true` or `false` to turn manual mode on or off. Manual mode will disable scheduled tests."
     required: false
@@ -83,21 +78,7 @@ Configuration variables (host):
     type: string
 {% endconfiguration %}
 
-### Time period dictionary example
-
-```yaml
-scan_interval:
-  # At least one of these must be specified:
-  days: 0
-  hours: 0
-  minutes: 3
-  seconds: 30
-  milliseconds: 0
-```
-
 You can find a list of public Iperf3 servers [here](https://iperf.fr/iperf-servers.php). You can also start your own Iperf3 server using the [mlabbe/iperf3's](https://hub.docker.com/r/mlabbe/iperf3/) Docker image or just refer to your `iperf3` command's man page.
-
-The frequency when the test will be automatically triggered can be adjusted by setting the value `scan_interval` in seconds.
 
 Parallel streams can help in some situations. As TCP attempts to be fair and conservative, you may consider increasing the `parallel` attribute. Use this value with careful and refer to Iperf3 man page for more information.
 
