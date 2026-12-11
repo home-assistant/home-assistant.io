@@ -172,9 +172,9 @@ When someone presses the doorbell, play a knock sound and show a message with a 
   - **Target**: My LaMetric Message (`notify.my_lametric_message`)
   - **Message**: Ding dong!
   - **Icon ID**: a13710
-  - **Sound**: **Knock knock**
-  - **Icon type**: **Alert**
-  - **Priority**: **Critical**
+  - **Sound**: Knock knock
+  - **Icon type**: Alert
+  - **Priority**: Critical
 
 {% details "Show example YAML" %}
 
