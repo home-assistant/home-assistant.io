@@ -251,7 +251,7 @@ h1.title.indent {
     max-height: 80%;
     display: block;
     position: fixed;
-    top: 68px;
+    top: calc(68px + var(--alert-banner-offset, 0px));
     left: 0;
     z-index: 10;
     padding: 0;
@@ -2075,6 +2075,39 @@ h6 {
   position: fixed;
   width: 100%;
   z-index: 999;
+}
+
+.alert-banner {
+  align-items: center;
+  background: #ff9800;
+  color: #212121;
+  display: flex;
+  flex-wrap: wrap;
+  font-weight: 500;
+  gap: 8px 16px;
+  justify-content: center;
+  padding: 10px 16px;
+  text-align: center;
+
+  a {
+    align-items: center;
+    background: #fff;
+    border-radius: 4px;
+    color: #212121;
+    display: inline-flex;
+    font-size: 0.8em;
+    letter-spacing: 0.05em;
+    padding: 6px 10px;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+}
+
+// The alert banner scrolls away with the page. The fixed header and the
+// table of contents bar stay below the part of it that is still on
+// screen, which the script in site/alert_banner.html measures.
+.site-header {
+  top: var(--alert-banner-offset, 0px);
 }
 
 .community-cards {
