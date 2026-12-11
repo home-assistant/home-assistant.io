@@ -119,7 +119,7 @@ To change the Modbus connection:
 2. Next to the entry, select the three dots menu ({% icon "mdi:dots-vertical" %}), then select **Reconfigure**.
 3. Enter the new **Modbus URL** and, if needed, the **Modbus unit identifier**, then select **Submit**.
 
-Home Assistant checks the connection before it saves the change. The model of the heat pump can't be changed this way.
+Home Assistant checks the connection before it saves the change. It doesn't check that the new address reaches the same heat pump, so make sure it does. The model of the heat pump can't be changed this way.
 
 A connection through NibeGW can't be reconfigured. To change it, remove the integration and add it again.
 
