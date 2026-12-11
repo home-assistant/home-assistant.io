@@ -74,6 +74,8 @@ The device card shows a human-friendly vehicle name when ABRP has a catalog matc
 
 - **SoC**: Battery charge percentage. For details, refer to [State of charge and state of energy](#state-of-charge-and-state-of-energy).
 - **SoE**: Estimated battery energy, shown in kilowatt-hours (kWh) by default. For details, refer to [State of charge and state of energy](#state-of-charge-and-state-of-energy).
+- **AC charge limit**: Battery charge percentage at which the vehicle stops charging from an AC charger.
+- **DC charge limit**: Battery charge percentage at which the vehicle stops charging from a DC fast charger.
 - **Range**: Estimated remaining driving range.
 - **Power**: Current charging or discharging power.
 - **HVAC power**: Power used by heating and air conditioning.
