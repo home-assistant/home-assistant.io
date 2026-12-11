@@ -135,9 +135,9 @@ When the washing machine finishes, show a message with a sound that stays on scr
 - **Action**: Send a message
   - **Target**: My LaMetric Message (`notify.my_lametric_message`)
   - **Message**: The laundry is done.
-  - **Sound**: positive1
+  - **Sound**: Positive 1
   - **Cycles**: 0
-  - **Priority**: critical
+  - **Priority**: Critical
 
 {% details "Show example YAML" %}
 
@@ -165,7 +165,7 @@ automation: |
 
 When someone presses the doorbell, play a knock sound and show a message with a doorbell icon. The `alert` icon type marks it as an alert, and the `critical` priority makes sure it also shows when the device is in screensaver or kiosk mode.
 
-- **Trigger**: State
+- **Trigger**: State changed
   - **Entity**: Doorbell (`binary_sensor.doorbell`)
   - **To**: On
 - **Action**: Send a message
