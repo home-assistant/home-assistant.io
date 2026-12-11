@@ -89,7 +89,7 @@ Sensors report information such as:
 
 Binary sensors report states such as:
 
-- Heat-pump high-pressure and low-pressure inputs, CO2 measurement activity, and the service door.
+- Heat-pump high-pressure and low-pressure inputs, CO₂ measurement active, and the service door. These four diagnostic entities are enabled by default.
 - Heat-pump high-pressure and low-pressure faults.
 - Temperature sensor, fan, electric heater, and hot-water system faults.
 - Filter replacement signals and aggregate controller faults.
