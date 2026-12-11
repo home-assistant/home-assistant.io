@@ -23,6 +23,12 @@ You might have guessed my favorite from the title: [the new cover dialog](#a-cov
 
 You know by now I'm an automation person, so my second favorite won't surprise you: [buttons that do more](#buttons-that-do-more). Double press, triple press, press and hold, all with the same triggers, whatever brand your remote is. It's the groundwork, and not every integration supports it yet, but I can't wait to see where this goes. 🔘
 
+{% warning title="Critical security update: 2026.12.2" %}
+
+Home Assistant 2026.12.2 fixes critical security vulnerabilities. Update to 2026.12.2 or later as soon as possible. Read the [2026.12.2 patch release notes](#2026122---december-10) for details.
+
+{% endwarning %}
+
 Has your TV ever turned on the lights by saying something that sounded a bit like "Okay Nabu"? Then head over to Labs and [try the next generation of voice](#try-the-next-generation-of-voice). 🗣️
 
 There's more: [a camera player that works the same everywhere](#a-camera-player-that-works-the-same-everywhere), [home batteries that are measured instead of guessed](#batteries-measured-instead-of-guessed), [an AI assistant that helps you set up your home](#your-ai-assistant-can-do-more), and 15 new integrations! 🚀
@@ -963,6 +969,14 @@ release once a week, aiming for Friday.
 [@timlaing]: https://github.com/timlaing
 
 ### 2026.12.2 - December 10
+
+{% warning title="Critical security update" %}
+
+This release fixes critical security vulnerabilities. Update as soon as possible.
+
+Home Assistant used orjson to read and write JSON. Trail of Bits disclosed critical vulnerabilities in orjson. This release replaces orjson with meteorjson, a fork by Trail of Bits that contains the fixes ([#197772]). Read the [Trail of Bits security advisory](https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/) for details.
+
+{% endwarning %}
 
 - Fix deprecated climate attribute use in Fujitsu Infrared ([@epenet] - [#197385])
 - Bump onvif_parsers to 3.3.1 ([@jterrace] - [#195187])
