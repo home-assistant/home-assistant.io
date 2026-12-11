@@ -89,3 +89,11 @@ On {% term "Home Assistant Operating System" %}, apps can update automatically. 
 ## Updates you can't install from Home Assistant
 
 Some integrations let you know about an update, but you can't install it from Home Assistant. These updates show on a separate card on the **Updates** page. To install such an update, use the app or the website of the device's manufacturer.
+
+## Troubleshooting
+
+{% details "I don't see any updates" %}
+
+If an update that you expect doesn't show on the **Settings** page or on the **Updates** page, refer to [I don't see any updates](/docs/troubleshooting_general/#i-dont-see-any-updates) in the general troubleshooting documentation.
+
+{% enddetails %}

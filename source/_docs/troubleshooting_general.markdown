@@ -63,11 +63,30 @@ You can restart in safe mode in several ways:
 
 ## I don't see any updates
 
-Typically, updates are shown at the top of the **Settings** page. If you don't see them there, the **Visibility** option might be disabled.
+### Symptom
+
+An update that you expect, like a new Home Assistant version, doesn't show on the **Settings** page or on the **Updates** page.
+
+### Description
+
+Home Assistant shows updates at the top of the **Settings** page and on the **Updates** page. An update is missing for one of the following reasons:
+
+- The **Visible** option of the update is turned off.
+- You skipped the update.
+- Home Assistant doesn't know about the update yet. On {% term "Home Assistant Operating System" %}, the Supervisor checks for new versions about once a day.
+- The system is unsupported. On an unsupported system, the Supervisor stops checking for updates, so you receive no updates at all. Examples are a 32-bit system and an outdated Home Assistant Operating System.
+- The Supervisor can't reach the server that provides the versions, for example, because of a network or DNS problem.
 
 ### Resolution
 
 1. On the **Settings** page, in the top-right corner, select the three dots {% icon "mdi:dots-vertical" %} menu and select **Check for updates**.
+   - If Home Assistant has no update entities, or their integrations aren't loaded, an alert dialog says so.
 2. Go to {% my updates title="**Settings** > **System** > **Updates**" %}.
-    - Select the update notification.
-    - Select the cogwheel {% icon "mdi:cog-outline" %}, then set **Visible** to active.
+   - Select the update notification.
+   - Select the cogwheel {% icon "mdi:cog-outline" %}, then set **Visible** to active.
+3. Check whether you skipped the update. For the steps, refer to [To see skipped updates](/common-tasks/general/updating/#to-see-skipped-updates).
+4. Go to {% my repairs title="**Settings** > **System** > **Repairs**" %} and check whether an **Unsupported system - …** repair is listed.
+   - If it is, update or replace the system as described on the page for the reason. For example, refer to [Home Assistant Operating System version](/more-info/unsupported/os_version/) or [System architecture](/more-info/unsupported/system_architecture/).
+5. Check the Supervisor log for a message that starts with `Can't fetch versions`.
+   - To open the Supervisor log, refer to [Viewing the logs of other parts of the system](/common-tasks/os/logs/#viewing-the-logs-of-other-parts-of-the-system).
+   - If the message is there, the Supervisor can't reach the server that provides the versions. Check the network connection and the DNS settings of the system.
