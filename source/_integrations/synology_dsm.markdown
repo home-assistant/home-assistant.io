@@ -27,13 +27,13 @@ Verify SSL certificate:
 
 {% configuration_basic %}
 Path:
-    description: Define the path in the selected shared folder. It will be created automatically if it does not exist.
+    description: "Define the path in the selected shared folder. It will be created automatically if it does not exist."
 Shared folder:
-    description: Select the shared folder where Home Assistant backups should be stored.
+    description: "Select the shared folder where Home Assistant backups should be stored."
 Monitor external USB drives:
-    description: Create sensors for external USB drives connected to the NAS. Turn this off to let external USB drives hibernate, as querying them wakes them up.
+    description: "Create sensors for external USB drives connected to the NAS. Turn this off to let external USB drives hibernate, as querying them wakes them up."
 Quality level of camera snapshots:
-    description: The quality of the snapshots taken from Surveillance Station cameras (0: high, 1: medium, 2: low).
+    description: "The quality of the snapshots taken from Surveillance Station cameras (0: high, 1: medium, 2: low)."
 {% endconfiguration_basic %}
 
 {% warning %}
