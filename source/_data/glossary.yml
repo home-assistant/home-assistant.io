@@ -688,10 +688,14 @@
     - switches
 - term: template
   definition: >-
-    A template is an automation definition that can include variables for the
-    action or data from the trigger values. This allows automations to generate
-    dynamic actions.
-  link: /docs/automation/trigger-data/
+    A piece of code that you write in a field instead of a fixed value, so that Home Assistant calculates the value each time it needs it.
+    A template can mix plain text with code and can use the current states of your entities.
+    Templates are written in the Jinja2 template language.
+    Many fields in automations, scripts, notifications, and some integrations accept templates, and template entities are built from them.
+  excerpt: >-
+    A piece of code that you write in a field instead of a fixed value, so that Home Assistant calculates the value each time it needs it.
+    A template can mix plain text with code and can use the current states of your entities.
+  link: /docs/templating/introduction/
   aliases:
     - templates
 
