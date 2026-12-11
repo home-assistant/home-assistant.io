@@ -47,7 +47,7 @@ For configuration changes to become effective, the configuration must be reloade
 
 ## States tab
 
-The **States** tab lists all your {% term entities %}, with their current {% term state %} and attributes. This is what Home Assistant sees at that moment.
+The **States** tab lists all your {% term entities %}, with their current {% term state %}. Select an entity to see all its details, including its attributes. This is what Home Assistant sees at that moment.
 
 You can also set the state of an entity here. This only changes what Home Assistant shows. It does not control the {% term device %}. For example, setting `light.bedroom` from `off` to `on` does not turn on the light. {% term Automations %} with a {% term trigger %} on that state change still start, though, which makes this useful for testing. The change is temporary: the next time the device reports its state, Home Assistant shows the real state again. To control a device, perform an {% term action %} in the [Actions tab](#actions-tab) instead.
 
@@ -56,12 +56,22 @@ You can also set the state of an entity here. This only changes what Home Assist
 The list can contain hundreds of {% term entities %}. To find the entity you are looking for, or to check which entities have a certain {% term state %} or attribute, filter the list. For example, you can show all {% term lights %} that are on, or all entities in one {% term area %}.
 
 1. Go to {% my tools_states title="**Settings** > **Tools** > **States**" %}.
-2. Optional: To show more columns, select **Device**, **Area**, or **Attributes** above the list. These options are not shown on narrow screens.
-3. In the filter field above a column, enter the text you are looking for.
-   - The filters are not case-sensitive and match any part of the text. To use a wildcard, enter `*`, for example, `office*light`.
-   - **Filter entities** matches the entity ID and the name of the entity.
-   - **Filter attributes** matches the names and the values of attributes. To filter for a specific attribute, enter its name and value separated by a colon. For example, `location:3` shows the entities with an attribute whose name contains `location` and whose value contains `3`.
-   - Result: The list only shows the entities that match all filters.
+2. To find an entity, enter part of its name, entity ID, state, device, area, or one of its attributes in the search field above the list.
+3. To narrow the list down, open **Filters** {% icon "mdi:filter-variant" %} and select what to show, such as areas, devices, entities, device classes, domains, integrations, labels, or states.
+   - Under **Attribute**, enter the name of an attribute. To filter for a specific value, enter the name and value separated by a colon. For example, `location:3` shows the entities with an attribute whose name contains `location` and whose value contains `3`.
+   - The **Attribute** filter is not case-sensitive and matches any part of the text. To use a wildcard, enter `*`, for example, `color*:hs`.
+   - Result: The list only shows the entities that match the search and all filters.
+4. Optional: To show, hide, or reorder columns, select **Customize table** {% icon "mdi:table-cog" %}.
+5. Optional: To change how names and states are shown, select **View** {% icon "mdi:eye-outline" %}, and choose **Translated and raw**, **Translated**, or **Raw**. **Raw** shows them as Home Assistant stores them, like `on` instead of **On**.
+
+### Viewing the details of an entity
+
+1. Go to {% my tools_states title="**Settings** > **Tools** > **States**" %}.
+2. In the list, select the entity.
+   - Result: A dialog shows the entity ID, state, device, area, when the state last changed, and all attributes of the entity.
+3. Optional: To copy a value, select {% icon "mdi:content-copy" %} next to it.
+4. Optional: To see the details as YAML, select **YAML**. To copy all of them, select {% icon "mdi:content-copy" %} above the YAML.
+5. Optional: From the dialog, you can also select **Set state** {% icon "mdi:pencil" %}, **History** {% icon "mdi:history" %}, or **More info** {% icon "mdi:information-outline" %}.
 
 ### Setting the state of an entity
 
@@ -79,8 +89,8 @@ To avoid this:
 {% endnote %}
 
 1. Go to {% my tools_states title="**Settings** > **Tools** > **States**" %}.
-2. In the list, select the entity ID. Or, in the **Set state** section at the top, select **Select an entity** and choose the entity.
-   - Result: The **Set state** section shows the current state and attributes of the entity.
+2. In the list, find the entity and select **Set state** {% icon "mdi:pencil" %} in its row. Or, select **Set state** above the list and choose the entity.
+   - Result: The **Set state** dialog shows the current state and attributes of the entity.
 3. Under **State**, enter the new state. To test a trigger, reproduce the change it reacts to, as set in its **From** and **To** options. If the entity already has the new state, set it to a different state first. Setting the same state again is not a state change, so the trigger does not react.
 4. Optional: Under **State attributes (YAML, optional)**, change the attributes.
 5. Select **Set state**.

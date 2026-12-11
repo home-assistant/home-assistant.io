@@ -7,6 +7,6 @@ related:
     title: Configuration file
 ---
 
-The **NMBS** {% term integration %} will create sensors for monitoring travel time and information between 2 stations.
+The **NMBS/SNCB** {% term integration %} will create sensors for monitoring travel time and information between 2 stations.
 
 {% include integrations/config_flow.md %}
