@@ -19,33 +19,30 @@ There is currently support for the following device types within Home Assistant:
 - [Select](#select)
 - [Valve](#valve)
 
-<!-- omit in toc -->
-## Configuration
+{% include integrations/config_flow.md %}
 
-To enable ADS, add the following lines to your {% term "`configuration.yaml`" %} file.
-{% include integrations/restart_ha_after_config_inclusion.md %}
+{% configuration_basic %}
+AMS NetID:
+  description: The AMS NetID that identifies the ADS device, for example, `192.168.1.10.1.1`.
+Port:
+  description: The AMS port of the PLC runtime, for example, `851` for the first TwinCAT 3 runtime.
+IP address:
+  description: The IP address of the ADS device. If left empty, it is derived from the AMS NetID.
+{% endconfiguration_basic %}
 
-```yaml
-# Example configuration.yaml entry
-ads:
-  device: "127.0.0.1.1.1"
-  port: 801
-```
+Make sure a route to Home Assistant is configured on the ADS device before setting up the connection, otherwise it cannot be validated.
 
-{% configuration %}
-device:
-  description: The AMS NetId that identifies the device.
-  required: true
-  type: string
-port:
-  description: The port that runs the AMS server on the device, typically this would be 801 or 851.
-  required: true
-  type: integer
-ip_address:
-  description: The IP address of the ADS device, if not set the first 4 bytes of the device id will be used.
-  required: false
-  type: string
-{% endconfiguration %}
+{% note %}
+Configuring the ADS connection in {% term "`configuration.yaml`" %} is deprecated. An existing `ads:` configuration is imported automatically, and a repair issue guides you to remove the `ads:` key from your {% term "`configuration.yaml`" %} file. Entities configured with `platform: ads` are not affected by this change and keep working as described below.
+{% endnote %}
+
+## Reconfiguration
+
+You can change the connection settings at any time without removing and re-adding the {% term integration %}:
+
+1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
+2. On the **ADS** {% term integration %}, select the three dots {% icon "mdi:dots-vertical" %} menu and select **Reconfigure**.
+3. Update the AMS NetID, port, or IP address, then follow the steps on screen.
 
 {% include integrations/actions.md %}
 
@@ -167,6 +164,27 @@ The *factor* can be used to implement fixed decimals. For example, set *factor* 
 ## Switch
 
 The `ads` switch platform accesses a boolean variable on the connected ADS device. The variable is identified by its name.
+
+### Adding a switch in the UI
+
+1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select the **ADS** {% term integration %}.
+2. Select **Add device**.
+3. Enter the settings described below and select **Submit**.
+
+{% configuration_basic %}
+Name:
+  description: "Name of the device. Its switch gets the same name."
+State and command:
+  description: "The full name of the `BOOL` variable Home Assistant reads and writes, for example, `GVL.bPump`. `TRUE` is on and `FALSE` is off."
+{% endconfiguration_basic %}
+
+Home Assistant checks the variable on the PLC. A variable of another type, such as `INT`, is refused. Each device added this way appears under the device of the PLC runtime. To change the name or the variable later, select the **Reconfigure device** button in the row of the device on the integration page.
+
+If the variable cannot be checked, for example, because the PLC is not reachable or does not have the variable yet, you can save the device anyway. Its switch stays unavailable until the PLC has the variable and the ADS {% term integration %} is reloaded or Home Assistant is restarted.
+
+Each device added in the UI is listed on the integration page. For many variables, use the YAML configuration below instead.
+
+### Configuring a switch in YAML
 
 To use your ADS device, you first have to set up your [ADS hub](#configuration) and then add the following to your {% term "`configuration.yaml`" %}
 file:
