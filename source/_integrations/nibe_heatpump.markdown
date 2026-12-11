@@ -109,6 +109,20 @@ If your system is equipped with a MODBUS40 accessory, this can be used to contro
 Support for RCU-based communication is currently untested.
 {% endnote %}
 
+## Reconfiguring the integration
+
+If your heat pump gets a new IP address or hostname, you can change the Modbus connection without removing and re-adding the integration. Your entities and their history stay the same.
+
+To change the Modbus connection:
+
+1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select **Nibe Heat Pump**.
+2. Next to the entry, select the three dots menu ({% icon "mdi:dots-vertical" %}), then select **Reconfigure**.
+3. Enter the new **Modbus URL** and, if needed, the **Modbus unit identifier**, then select **Submit**.
+
+Home Assistant checks the connection before it saves the change. The model of the heat pump can't be changed this way.
+
+A connection through NibeGW can't be reconfigured. To change it, remove the integration and add it again.
+
 ## Supported functionality
 
 Besides the entities for the registers of your pump, the **Nibe Heat Pump** integration provides the following entities.
