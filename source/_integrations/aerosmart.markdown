@@ -15,6 +15,7 @@ ha_platforms:
   - number
   - select
   - sensor
+  - switch
 ha_integration_type: device
 ha_quality_scale: bronze
 ---
@@ -68,6 +69,9 @@ You can control the following settings from the aerosmart device page, dashboard
 - Room temperature setpoint from 14 to 26 °C.
 - Domestic hot water temperature setpoint from 20 to 55 °C.
 - Ventilation mode: manual level 0, 1, 2, or 3; automatic; or party.
+- Heating boost (**HEIZUNG+**) on or off, with a duration from 30 to 240 minutes and a temperature increase from 0.3 to 2 K.
+- Bathroom boost (**BAD+**) on or off.
+- Party duration from 60 to 240 minutes.
 
 Home Assistant reads the value back from the controller after each change. If the controller does not confirm the requested value, Home Assistant reports an error and does not show the change as accepted.
 
@@ -76,7 +80,7 @@ Home Assistant reads the value back from the controller after each change. If th
 Sensors report information such as:
 
 - Supply, extract, outdoor, room, heat-pump, and hot-water temperatures.
-- Supply and extract fan speeds and airflow values.
+- Active fan level, supply and extract fan speeds, and airflow values.
 - Heat-pump status, pressure inputs, and remaining time in the current state.
 - Filter operating hours, service life, and volume values.
 - Operating-hour counters and controller information.
@@ -85,6 +89,7 @@ Sensors report information such as:
 
 Binary sensors report states such as:
 
+- Heat-pump high-pressure and low-pressure inputs, CO2 measurement activity, and the service door.
 - Heat-pump high-pressure and low-pressure faults.
 - Temperature sensor, fan, electric heater, and hot-water system faults.
 - Filter replacement signals and aggregate controller faults.
