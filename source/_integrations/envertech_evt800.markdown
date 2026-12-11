@@ -125,7 +125,7 @@ Prerequisites:
 2. Select **Combine the state of several sensors**.
 3. Enter `Total power` as the **Name**.
 4. In **Input entities**, select **DC Power MPPT 1** and **DC Power MPPT 2**.
-5. In **Statistic characteristic**, select **Sum**.
+5. In **Type**, select **Sum**.
 6. Set **Precision** to `0` to show whole watts.
 7. Select **Submit**.
 
