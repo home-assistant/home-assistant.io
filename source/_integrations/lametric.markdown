@@ -121,7 +121,7 @@ The integration provides an update entity that shows whether a firmware update i
 
 ## Notifications
 
-Each LaMetric device provides a notify entity. The entity is named after your device. For example, a device called "My LaMetric" provides the entity `notify.my_lametric_message`.
+Each LaMetric device provides a notify entity named **Message**. For example, a device called "My LaMetric" provides the entity `notify.my_lametric_message`.
 
 Use the notify entity with one of these actions:
 
@@ -144,9 +144,9 @@ data:
 
 The integration polls the LaMetric device every 30 seconds over the local network for the latest state.
 
-## Examples
+## LaMetric automation examples
 
-### Notify on arrival
+### Automation: Notify on arrival
 
 Send a notification to the LaMetric device when someone arrives at school, with a custom sound, icon, and priority:
 
@@ -170,7 +170,7 @@ actions:
       icon_type: "info"
 ```
 
-### Doorbell notification with sound
+### Automation: Doorbell notification with sound
 
 Play a sound and show a message on the LaMetric device when the doorbell is pressed:
 

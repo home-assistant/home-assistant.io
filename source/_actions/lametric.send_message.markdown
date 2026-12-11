@@ -41,16 +41,16 @@ Custom sound:
   description: "An MP3 file to play instead of a built-in sound: pick one from your media, or enter its URL. When a sound is selected as well, it plays when the file cannot be fetched."
   required: false
 Cycles:
-  description: "How many times to display the message. Set to 0 to keep it on screen until it is dismissed."
+  description: "How many times to display the message. Set to 0 to keep it on screen until it is dismissed. Defaults to 1."
   required: false
 Icon type:
-  description: "The type of icon to display, indicating the nature of the notification. One of none, info, or alert."
+  description: "The type of icon to display, indicating the nature of the notification. One of none, info, or alert. Defaults to none."
   required: false
 Priority:
-  description: "The priority of the notification. When the device is running in screensaver or kiosk mode, only critical notifications are accepted. One of info, warning, or critical."
+  description: "The priority of the notification. When the device is running in screensaver or kiosk mode, only critical notifications are accepted. One of info, warning, or critical. Defaults to info."
   required: false
 Repeat:
-  description: "How many times to play the sound with the message. Set to 0 to keep playing it until the notification is dismissed. Does not apply to sounds fetched from a URL."
+  description: "How many times to play the sound with the message. Set to 0 to keep playing it until the notification is dismissed. Does not apply to sounds fetched from a URL. Defaults to 1."
   required: false
 {% endoptions_ui %}
 
@@ -156,6 +156,44 @@ automation: |
         message: "The laundry is done."
         sound: positive1
         cycles: 0
+        priority: critical
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: show an alert when the doorbell rings
+
+When someone presses the doorbell, play a knock sound and show a message with a doorbell icon. The `alert` icon type marks it as an alert, and the `critical` priority makes sure it also shows when the device is in screensaver or kiosk mode.
+
+- **Trigger**: State
+  - **Entity**: Doorbell (`binary_sensor.doorbell`)
+  - **To**: On
+- **Action**: Send a message
+  - **Target**: My LaMetric Message (`notify.my_lametric_message`)
+  - **Message**: Ding dong!
+  - **Icon ID**: a13710
+  - **Sound**: knock-knock
+  - **Icon type**: alert
+  - **Priority**: critical
+
+{% details "Show example YAML" %}
+
+{% example %}
+automation: |
+  alias: "LaMetric: doorbell alert"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.doorbell
+      to: "on"
+  actions:
+    - action: lametric.send_message
+      target:
+        entity_id: notify.my_lametric_message
+      data:
+        message: "Ding dong!"
+        icon: "a13710"
+        sound: knock-knock
+        icon_type: alert
         priority: critical
 {% endexample %}
 
