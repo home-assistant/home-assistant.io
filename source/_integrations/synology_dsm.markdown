@@ -8,8 +8,36 @@ The **Synology DSM** {% term integration %} provides access to various statistic
 
 {% include integrations/config_flow.md %}
 
+{% configuration_basic %}
+Host:
+  description: "The hostname or IP address of your Synology NAS. For example: `192.168.1.100` or `diskstation`."
+Port:
+  description: "The port of the DSM web interface. Leave empty to use the default port (`5000`, or `5001` when using SSL)."
+Username:
+  description: "The DSM user Home Assistant uses to connect. The user must be a member of the administrators group."
+Password:
+  description: "The password of the DSM user."
+Uses an SSL certificate:
+  description: Connect to DSM over HTTPS.
+Verify SSL certificate:
+  description: "Verify the SSL certificate of the NAS. Disable this when the NAS uses a self-signed certificate."
+{% endconfiguration_basic %}
+
+{% include integrations/option_flow.md %}
+
+{% configuration_basic %}
+Path:
+    description: "Define the path in the selected shared folder. It will be created automatically if it does not exist."
+Shared folder:
+    description: "Select the shared folder where Home Assistant backups should be stored."
+Monitor external USB drives:
+    description: "Create sensors for external USB drives connected to the NAS. Turn this off to let external USB drives hibernate, as querying them wakes them up."
+Quality level of camera snapshots:
+    description: "The quality of the snapshots taken from Surveillance Station cameras (0: high, 1: medium, 2: low)."
+{% endconfiguration_basic %}
+
 {% warning %}
-This sensor will wake up your Synology NAS if it's in hibernation mode.
+This integration will wake up your Synology NAS if it's in hibernation mode.
 
 The default polling interval is 15 minutes. You can also [define a custom polling interval](/common-tasks/general/#defining-a-custom-polling-interval) if needed.
 
