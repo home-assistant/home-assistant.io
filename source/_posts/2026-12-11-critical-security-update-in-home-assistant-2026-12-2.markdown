@@ -17,7 +17,7 @@ Please update your Home Assistant to 2026.12.2 now to fix critical security vuln
 
 There is no evidence the vulnerabilities were exploited in any Home Assistant instance. As with all threats of this severity, we took action immediately, and will continuously monitor and analyze the situation as it moves forward.
 
-On December 10, 2026, security researchers Trail of Bits publicly disclosed critical vulnerabilities in orjson, a Python library Home Assistant uses to handle JSON. We have immediately released version 2026.12.2 to address this.
+On December 10, 2026, security researchers Trail of Bits publicly disclosed critical vulnerabilities in orjson, a Python library Home Assistant uses to handle JSON. We immediately released version 2026.12.2 to address this.
 
 **Home Assistant OS:** If you don’t see the update yet, go to **Settings** > **⋮** (top right) > **Check for updates**. Home Assistant Core 2026.12.2 will then become available to install. This check also automatically installs Supervisor 2026.12.2.
 
