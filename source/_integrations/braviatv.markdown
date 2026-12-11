@@ -122,6 +122,11 @@ Some commonly used commands are:
 - **Terminate apps**
   - **Description**: Closes all applications that are running on the TV.
 
+### Select
+
+- **Power saving mode**
+  - **Description**: Sets the power saving mode of the TV to **Off**, **Low**, **High**, or **Picture off**. **Picture off** turns off the screen while the TV stays on, so the sound keeps playing. The entity is unavailable while the TV is in standby.
+
 ## Using with Google Cast
 
 The **Sony Bravia TV** {% term integration %} provides information about the power status of the device, current source, and volume. It gives you the ability to control playback, run applications, and send remote control commands. Due to limitations of the Bravia REST API, it does not provide information about the currently playing content in applications (app name, media title, duration, play/pause state, and more). In turn, the [Google Cast](/integrations/cast/) integration does not provide reliable information about the power status of the device (for example, on Home Screen) and does not allow you to control playback in Android apps without [MediaSession](https://developer.android.com/reference/android/media/session/MediaSession) support. However, it can display full information about the content being played in supported apps.
