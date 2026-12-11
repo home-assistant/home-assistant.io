@@ -19,7 +19,7 @@ To set the panel date and time from an automation or a script:
 2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
 3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
 4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Satel Integra: Set date & time**.
+5. From the search box, search for and select **Set date & time**.
 6. Select the **Config entry** of the panel to update. Optionally, set the **Date & time** you want.
 7. Select **Save**.
 
@@ -83,7 +83,7 @@ The clock of an alarm panel can drift over time. This automation sets the panel 
 
 - **Trigger**: Time
   - **At time**: `04:00`
-- **Action**: Satel Integra: Set date & time
+- **Action**: Set date & time
 
 {% details "YAML example for syncing the panel clock every night" %}
 
@@ -93,6 +93,34 @@ automation: |
   triggers:
     - trigger: time
       at: "04:00:00"
+  actions:
+    - action: satel_integra.set_time
+      data:
+        config_entry_id: a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: correct the panel clock when mains power returns
+
+After a long power outage, the panel can run on its backup battery and its clock can be off. This automation sets the panel clock to your Home Assistant time when the panel reports that its mains power is back. It uses the **Panel AC trouble** sensor, which is disabled by default; enable it first.
+
+- **Trigger**: Entity state
+  - **Entity**: Panel AC trouble
+  - **From**: On
+  - **To**: Off
+- **Action**: Set date & time
+
+{% details "YAML example for correcting the panel clock when mains power returns" %}
+
+{% example %}
+automation: |
+  alias: "Correct Satel alarm panel clock after a power outage"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.alarm_panel_panel_ac_trouble
+      from: "on"
+      to: "off"
   actions:
     - action: satel_integra.set_time
       data:

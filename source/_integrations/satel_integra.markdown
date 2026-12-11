@@ -135,6 +135,36 @@ The individual trouble sensors are disabled by default. See [Enabling and disabl
 
 {% include integrations/actions.md %}
 
+## Satel Integra automation examples
+
+The panel clock is used for the times in the panel event log. Here is an idea to keep it correct.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: keep the panel clock in sync
+
+The clock of an alarm panel can drift over time. This automation sets the panel clock to your Home Assistant time every night.
+
+- **Trigger**: Time
+  - **At time**: `04:00`
+- **Action**: Set date & time
+
+{% details "YAML example for syncing the panel clock every night" %}
+
+{% example %}
+automation: |
+  alias: "Sync Satel alarm panel clock"
+  triggers:
+    - trigger: time
+      at: "04:00:00"
+  actions:
+    - action: satel_integra.set_time
+      data:
+        config_entry_id: a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4
+{% endexample %}
+
+{% enddetails %}
+
 ## Removing the integration
 
 This integration follows standard integration removal. Once the integration is removed, consider disabling the communication ability to the ETHM-1 Plus module using DLOADX to reduce security risks.
