@@ -974,7 +974,7 @@ release once a week, aiming for Friday.
 
 This release fixes critical security vulnerabilities. Update as soon as possible.
 
-Home Assistant used orjson to read and write JSON. Trail of Bits disclosed critical vulnerabilities in orjson, and orjson has no fixed release. This release replaces orjson with meteorjson, a fork by Trail of Bits that contains the fixes ([#197772]). Read the [Trail of Bits security advisory](https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/) for details.
+Home Assistant used orjson to read and write JSON. Trail of Bits disclosed critical vulnerabilities in orjson. This release replaces orjson with meteorjson, a fork by Trail of Bits that contains the fixes ([#197772]). Read the [Trail of Bits security advisory](https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/) for details.
 
 {% endwarning %}
 
