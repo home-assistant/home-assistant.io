@@ -114,10 +114,8 @@ This integration exposes the following sensor readings from the Envertech EVT800
 
 ## Creating a total power sensor
 
-The integration provides the power of each MPPT channel separately.
-It does not provide a combined total power sensor.
-To show the overall power in watts, create a separate [Combine the state of several sensors](/integrations/min_max/) {% term helper %} that sums the two power sensors.
-The {% term helper %} is not created by this integration, so you create it yourself.
+The integration provides the power of each MPPT channel separately, but not as a combined total.
+To see the overall power in watts, create a [Combine the state of several sensors](/integrations/min_max/) {% term helper %} that sums the two power sensors.
 
 Prerequisites:
 
