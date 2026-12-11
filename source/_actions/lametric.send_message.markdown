@@ -129,7 +129,7 @@ repeat:
 
 When the washing machine finishes, show a message with a sound that stays on screen until you dismiss it. The `critical` priority makes sure it also shows when the device is in screensaver or kiosk mode.
 
-- **Trigger**: State
+- **Trigger**: State changed
   - **Entity**: Washing machine (`binary_sensor.washing_machine_running`)
   - **To**: Off
 - **Action**: Send a message
@@ -172,9 +172,9 @@ When someone presses the doorbell, play a knock sound and show a message with a 
   - **Target**: My LaMetric Message (`notify.my_lametric_message`)
   - **Message**: Ding dong!
   - **Icon ID**: a13710
-  - **Sound**: knock-knock
-  - **Icon type**: alert
-  - **Priority**: critical
+  - **Sound**: **Knock knock**
+  - **Icon type**: **Alert**
+  - **Priority**: **Critical**
 
 {% details "Show example YAML" %}
 
