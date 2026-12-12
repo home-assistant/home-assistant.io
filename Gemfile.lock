@@ -5,6 +5,7 @@ GEM
       public_suffix (>= 2.0.2, < 8.0)
     ast (2.4.3)
     base64 (0.3.0)
+    bigdecimal (4.1.3)
     colorator (1.1.0)
     commonmarker (0.23.12)
     concurrent-ruby (1.3.8)
@@ -164,6 +165,7 @@ PLATFORMS
   x86_64-linux
 
 DEPENDENCIES
+  bigdecimal (= 4.1.3)
   jekyll (= 4.4.1)
   jekyll-commonmark (= 1.4.0)
   jekyll-paginate (= 1.1.0)
