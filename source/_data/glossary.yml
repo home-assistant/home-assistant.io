@@ -311,6 +311,17 @@
     entities. An entity is usually part of a device or a service.
   aliases:
     - entities
+- term: entity type
+  definition: >-
+    A category of entities that have the same kind of states and attributes.
+    An entity integration provides the entity type for other integrations to use for their entities.
+    Entities of one type offer the same standard actions, if the type has any.
+    The first part of an entity ID is the domain of the integration that provides its type.
+  link: /docs/configuration/entities_domains/#entity-types
+  aliases:
+    - entity types
+    - entity domain
+    - entity domains
 - term: event
   definition: >-
     Every time something happens in Home Assistant, an event is fired. Different types of events are fired when, for example, an entity's state changes, an action such as `light.turn_on` is performed, or Home Assistant starts. All entities produce state change events. Every time the state or the attributes of an entity change, a state change event is produced. Events can be used to trigger automations. For example, you can trigger an automation to turn on a speaker in a room when a light in that room turns on.
