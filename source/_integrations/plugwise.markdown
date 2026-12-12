@@ -293,13 +293,13 @@ automation:
       event: start
       # Calendar when your home is vacant
       entity_id: calendar.vacancy
-  actions:
-    # Change Adam operational mode
-    - action: select.select_option
-      data:
-        option: "vacation"
-      target:
-        entity_id: select.adam_gateway_mode
+    actions:
+      # Change Adam operational mode
+      - action: select.select_option
+        data:
+          option: "vacation"
+        target:
+          entity_id: select.adam_gateway_mode
   - triggers:
     - trigger: calendar
       event: end
@@ -307,13 +307,13 @@ automation:
       entity_id: calendar.vacancy
       # Offset by some time to allow pre-conditioning
       offset: -04:00:00
-  actions:
-    # Change Adam operational mode
-    - action: select.select_option
-      data:
-        option: "full"
-      target:
-        entity_id: select.adam_gateway_mode
+    actions:
+      # Change Adam operational mode
+      - action: select.select_option
+        data:
+          option: "full"
+        target:
+          entity_id: select.adam_gateway_mode
 ```
 
 ### Supported devices

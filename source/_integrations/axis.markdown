@@ -21,7 +21,7 @@ logger:
   default: info
   logs:
     axis: debug
-    homeassistant.components.axis: debug
+    homeassistant.components.axis: debug
 ```
 
 ### Troubleshooting

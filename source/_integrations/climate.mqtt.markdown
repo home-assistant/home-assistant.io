@@ -471,7 +471,7 @@ mqtt:
       power_command_topic: "study/ac/power/set"
       preset_mode_command_topic: "study/ac/preset_mode/set"
       mode_command_topic: "study/ac/mode/set"
-      mode_command_template: "{{ value if value=="off" else "on" }}"
+      mode_command_template: "{{ value if value == 'off' else 'on' }}"
       temperature_command_topic: "study/ac/temperature/set"
       fan_mode_command_topic: "study/ac/fan/set"
       swing_horizontal_mode_command_topic: "study/ac/swingH/set"
