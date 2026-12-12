@@ -695,6 +695,13 @@
   aliases:
     - templates
 
+- term: template entity
+  definition: >-
+    An entity whose state and other properties are calculated from templates.
+    You create template entities with the Template integration.
+  link: /integrations/template/
+  aliases:
+    - template entities
 - term: text-to-speech
   definition: >-
     Technology that turns text into spoken words. Assist uses text-to-speech to reply out loud. Home Assistant can also use it to make announcements on media players and voice satellites. Integrations provide text-to-speech. Some run locally, and others run in the cloud.
