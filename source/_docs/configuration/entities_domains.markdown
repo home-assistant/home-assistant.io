@@ -63,7 +63,7 @@ An entity ID has two parts, separated by a dot: the domain and the object ID.
 The domain is the domain of the integration that provides the entity type of the entity.
 For example, in `light.bed_light`, `light` is the domain and `bed_light` is the object ID.
 
-When Home Assistant creates an entity, it builds the default object ID from the names of the entity and its device.
+When Home Assistant creates an entity, it suggests a default object ID based on the name of the entity and where the entity belongs, like its device or area.
 Renaming the entity later doesn't change its entity ID.
 A name can contain a brand name, but that doesn't change the domain.
 For example, a light named "Hue kitchen" gets the entity ID `light.hue_kitchen` by default.
