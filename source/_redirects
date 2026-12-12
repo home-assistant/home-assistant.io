@@ -423,7 +423,7 @@ layout: null
 /docs/installation/virtualenv /installation
 /hassio /getting-started
 /hassio/commandline /common-tasks/os#home-assistant-via-the-command-line
-/hassio/flashing_n2_otg /installation/odroid/#flashing-an-odroid-n2
+/hassio/flashing_n2_otg /installation/odroid/#connecting-an-odroid-n2-without-an-adapter
 /hassio/haos_common_tasks /common-tasks/os
 /hassio/hassos_faq /faq
 /hassio/index /installation
