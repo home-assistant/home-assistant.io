@@ -49,9 +49,9 @@ The Home Manager 2.0 creates the following sensors. Positive grid power means el
 - **Grid energy import** (kWh): total energy drawn from the grid.
 - **Grid energy export** (kWh): total energy fed into the grid.
 - **Grid frequency** (Hz): grid frequency.
-- **l1 grid power**, **l2 grid power**, and **l3 grid power** (W): net power for each phase.
-- **l1 voltage**, **l2 voltage**, and **l3 voltage** (V): voltage for each phase.
-- **l1 current**, **l2 current**, and **l3 current** (A): current for each phase.
+- **L1 grid power**, **L2 grid power**, and **L3 grid power** (W): net power for each phase.
+- **L1 voltage**, **L2 voltage**, and **L3 voltage** (V): voltage for each phase.
+- **L1 current**, **L2 current**, and **L3 current** (A): current for each phase.
 
 The sensors become unavailable if no message arrives for 60 seconds.
 
