@@ -175,7 +175,7 @@ Until you add one, the dashboard shows a setup wizard.
 The dashboard has a tab for each utility you track, such as **Electricity**, **Gas**, or **Water**.
 The **Summary** tab brings them together, and the **Now** tab shows the power your home uses and produces right now.
 
-![Energy usage graph on the Energy dashboard, with hourly bars for electricity from the grid, electricity from solar panels, and electricity returned to the grid](/images/blog/2021-08-energy/energy-usage.png)
+<img class="no-shadow" src='/images/blog/2026-12/energy-batteries.png' alt='Electricity tab of the Energy dashboard, with tabs for Summary, Electricity, Gas, Water, and Now, an electricity usage graph, an energy distribution card, and gauges'>
 
 To learn how to set up and customize the **Energy** dashboard, refer to [Home energy management](/docs/energy/).
 
