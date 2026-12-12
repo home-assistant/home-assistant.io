@@ -72,6 +72,8 @@ Devices with legionella protection have a **DHW legionella protection** binary s
 
 The **Activate one-time charge** button heats the hot water once, also outside of the schedule. Depending on the device, it heats to the normal temperature or to the **DHW secondary temperature**. The **Deactivate one-time charge** button stops it.
 
+You can read the weekly hot water schedule with the [Get hot water schedule](/actions/vicare.get_hot_water_schedule/) action and change it with the [Set hot water schedule](/actions/vicare.set_hot_water_schedule/) action.
+
 If your device has a domestic hot water circulation pump, you can read its weekly schedule with the [Get circulation schedule](/actions/vicare.get_circulation_schedule/) action and change it with the [Set circulation schedule](/actions/vicare.set_circulation_schedule/) action.
 
 ### Ventilation
