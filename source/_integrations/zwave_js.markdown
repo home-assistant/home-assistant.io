@@ -509,6 +509,40 @@ The following features can be accessed from the device panel of any Z-Wave devic
 - **Update:** Updates a device's firmware using a manually uploaded firmware file. Only some devices support this feature (adapters and devices with the Firmware Update Metadata Command Class).
 - **Download diagnostics:** Exports a JSON file describing the entities of this specific device.
 
+## Z-Wave tools for AI conversation agents
+
+The Z-Wave integration registers an <abbr title="Large Language Model">LLM</abbr> <abbr title="application programming interface">API</abbr> named **Z-Wave**. It gives a conversation agent, and through the [Model Context Protocol](/integrations/mcp_server/) also an external <abbr title="Model Context Protocol">MCP</abbr> client, the **Get Z-Wave network status** tool (`get_network_status`) to find out why a Z-Wave device is unavailable or doesn't respond.
+
+With this tool, an agent can answer questions such as "Are any of my Z-Wave devices dead?", "Why doesn't the kitchen motion sensor respond?", or "Is the Z-Wave server connected?".
+
+### Enabling the Z-Wave tools
+
+{% important %}
+Only administrators can use the Z-Wave tools.
+Requests from other users can't use them.
+The same applies to requests that are not associated with a user, such as requests from voice satellites.
+{% endimportant %}
+
+The Z-Wave API is not used by default. Select it on the {% term integration %} that provides your conversation agent, such as [Anthropic](/integrations/anthropic/), [Google Generative AI](/integrations/google_generative_ai_conversation/), [OpenAI](/integrations/openai_conversation/), or [Ollama](/integrations/ollama/):
+
+1. Go to {% my integrations icon title="**Settings** > **Devices & services**" %}.
+2. Select the conversation agent integration, then select **Configure**.
+3. Add **Z-Wave** to **AI tools**.
+
+To use the tools from an external MCP client instead, use the [Model Context Protocol](/integrations/mcp_server/) integration. Its main URL exposes **Z-Wave** when **Expose all AI tools** is on or when **Z-Wave** is selected in **AI tools**. You can also point the client at `/api/mcp/zwave_js`, which requires an administrator account.
+
+### Get Z-Wave network status
+
+The tool only uses what Home Assistant already knows about your Z-Wave network. It doesn't send anything to the Z-Wave server or to your devices, and it doesn't change anything.
+
+- Without a device, it returns the status of each Z-Wave network. This includes whether Home Assistant is connected to the Z-Wave server, the versions of the server and the driver, and the status of the adapter. It also includes how many devices are dead or asleep, and which devices are dead or haven't completed their interview.
+- For one device, it returns whether the device is alive, dead, asleep, or awake, whether its interview is complete, and when it was last seen. It also returns the [statistics](https://zwave-js.github.io/node-zwave-js/#/api/node?id=quotstatistics-updatedquot) of the device, such as its signal strength and its routes. When the interview of the device is complete, it also returns whether the device runs on battery or on mains power, and its battery level if the device reports one.
+- To find a device by its name, the agent uses the **Search Home Assistant** tool. That tool is part of the **Home Assistant** set of [AI tools](/integrations/llm/), so select **Home Assistant** as well under **AI tools** to ask about a device by name. That set also contains tools that control every entity and change Home Assistant itself, so read [Risk of unintended device actions](/integrations/llm/#sets-of-ai-tools) before you select it. Without it, the agent can still get the status of the devices that the network status lists.
+- A device that hasn't completed its interview needs a new interview, unless the interview is still running. To start one, use **Re-interview** on the device page. For details, refer to [Network devices](#network-devices).
+- If Home Assistant isn't connected to the Z-Wave server, the tool says so, instead of returning the status of the network or the device.
+
+To check the same information yourself, use the [integration configuration panel](#integration-configuration-panel) for the network. For one device, use its [device panel](#network-devices), and **Statistics** on the device page for its communication statistics.
+
 ## Events
 
 There are two types of events that are fired, notification events and value notification events. You can test what events come in using the event {% my tools_events title="tools in Home Assistant" %} and subscribing to the `zwave_js_notification` or `zwave_js_value_notification` events respectively. Once you know what the event data looks like, you can use this to create automations.
