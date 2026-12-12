@@ -11,8 +11,29 @@ The **Generic hygrostat** {% term integration %} is a virtual hygrostat implemen
 
 {% include integrations/config_flow.md %}
 
+{% configuration_basic %}
+Name:
+  description: The name of the generic hygrostat entity.
+Humidity sensor:
+  description: The sensor entity that measures the current humidity.
+Switch:
+  description: The switch or fan entity that turns the humidifier or dehumidifier on or off.
+Device class:
+  description: "Whether the controlled switch is a **Humidifier** (`humidifier`) or a **Dehumidifier** (`dehumidifier`)."
+Minimum cycle duration:
+  description: The minimum amount of time the switch must stay in its current state before it can be toggled on or off.
+Dry tolerance:
+  description: "Minimum difference below the target humidity before switching. In **Humidifier** mode, turns the switch on when humidity drops to or below `target - dry tolerance`. In **Dehumidifier** mode, turns the switch off when humidity drops to or below `target - dry tolerance`."
+Wet tolerance:
+  description: "Minimum difference above the target humidity before switching. In **Humidifier** mode, turns the switch off when humidity rises to or above `target + wet tolerance`. In **Dehumidifier** mode, turns the switch on when humidity rises to or above `target + wet tolerance`."
+{% endconfiguration_basic %}
+
 {% note %}
-Configuration using our user interface provides a more limited subset of options, making this integration more accessible while covering most use cases.
+The generic hygrostat entity itself must be turned on (`on`) to control the underlying switch. When the hygrostat entity is turned off (`off`), it does not turn the switch on when humidity changes.
+
+The tolerances and the minimum cycle duration are not shown in the entity's state attributes. For a hygrostat set up in the UI, you can see and change them in the options of the helper.
+
+Configuration using our user interface provides a subset of options, making this integration more accessible while covering most use cases.
 
 If you need more specific features for your use case, the manual [YAML-configuration section](#yaml-configuration) of this integration might provide them.
 {% endnote %}
@@ -73,12 +94,12 @@ min_cycle_duration:
   required: false
   type: [time, integer]
 dry_tolerance:
-  description: Set a minimum amount of difference between the humidity read by the sensor specified in the *target_sensor* option and the target humidity that must change before being switched on. For example, if the target humidity is 45 and the tolerance is 3 the humidifier will start when the sensor equals or goes below 42. It is advised to set this parameter equal or above your sensor precision. This parameter is only used on *target_sensor* changes and is ignored on initialization, on manual operation or `humidifier.turn_on` action.
+  description: "Set a minimum amount of difference below the target humidity before switching. In `humidifier` mode, turns the switch on when the sensor equals or goes below `target - dry_tolerance` (for example, target 45 and tolerance 3 turns on at 42). In `dehumidifier` mode, turns the switch off when the sensor equals or goes below `target - dry_tolerance`. It is advised to set this parameter equal to or above your sensor precision. This parameter is only used on *target_sensor* changes and is ignored on initialization, on manual operation, or on the `humidifier.turn_on` action."
   required: false
   default: 3
   type: float
 wet_tolerance:
-  description: Set a minimum amount of difference between the humidity read by the sensor specified in the *target_sensor* option and the target humidity that must change before being switched off. For example, if the target humidity is 45 and the tolerance is 3 the humidifier will stop when the sensor equals or goes above 48. It is advised to set this parameter equal or above your sensor precision. This parameter is only used on *target_sensor* changes and is ignored on initialization, on manual operation or `humidifier.turn_on` action.
+  description: "Set a minimum amount of difference above the target humidity before switching. In `humidifier` mode, turns the switch off when the sensor equals or goes above `target + wet_tolerance` (for example, target 45 and tolerance 3 turns off at 48). In `dehumidifier` mode, turns the switch on when the sensor equals or goes above `target + wet_tolerance`. It is advised to set this parameter equal to or above your sensor precision. This parameter is only used on *target_sensor* changes and is ignored on initialization, on manual operation, or on the `humidifier.turn_on` action."
   required: false
   default: 3
   type: float
