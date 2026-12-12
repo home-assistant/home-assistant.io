@@ -8,6 +8,8 @@ related:
     title: History integration
   - docs: /integrations/todo/
     title: To-do list integration
+  - docs: /docs/energy/
+    title: Home energy management
   - docs: /dashboards/views/
     title: Views
   - docs: /dashboards/iframe/
@@ -39,7 +41,7 @@ The following dashboards are shown in the sidebar by default:
 
 - [Overview dashboard](#overview-dashboard)
 - [Activity dashboard](#activity-dashboard)
-- Energy dashboard
+- [Energy dashboard](#energy-dashboard)
 - [History dashboard](#history-dashboard)
 - [Map dashboard](#map-dashboard)
 - [To-do lists dashboard](#to-do-lists-dashboard)
@@ -162,6 +164,19 @@ The predefined **History** dashboard is powered by the [History integration](/in
 ### Activity dashboard
 
 The predefined **Activity** dashboard is powered by the [Activity integration](/integrations/logbook/). To control which events to show or filter out, refer to the documentation of the Activity integration.
+
+### Energy dashboard
+
+The predefined **Energy** dashboard shows how much energy your home consumes, stores, and produces, where it is used, and what it costs.
+Home Assistant generates the dashboard from the energy sources and devices you add under {% my config_energy title="**Settings** > **Energy**" %}.
+A setup wizard is provided to get started and additional devices can be added over time.
+
+The dashboard has a tab for each utility you track, such as **Electricity**, **Gas**, or **Water**.
+The **Summary** tab brings them together, and the **Now** tab shows the power your home uses and produces right now.
+
+<img class="no-shadow" src='/images/dashboards/energy-dashboard.png' alt='Electricity tab of the Energy dashboard, with tabs for Summary, Electricity, Gas, Water, and Now, an electricity usage graph, an energy distribution card, and gauges'>
+
+For more details, refer to [Home energy management](/docs/energy/).
 
 ### Map dashboard
 
