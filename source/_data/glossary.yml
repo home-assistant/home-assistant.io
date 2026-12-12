@@ -287,13 +287,13 @@
     - domains
 - term: entity
   definition: >-
-    A single piece of information or function that Home Assistant tracks or controls, with a state that shows its current value.
+    A single item that Home Assistant tracks or controls, with a state that shows its current value.
     An entity usually belongs to a device or a service.
     Helpers, automations, scripts, and scenes are entities too.
-    Each entity has an entity type, which tells Home Assistant what kind of entity it is.
+    Each entity has exactly one entity type.
     An entity can also have attributes with more details about its state.
   excerpt: >-
-    A single piece of information or function that Home Assistant tracks or controls, with a state that shows its current value.
+    A single item that Home Assistant tracks or controls, with a state that shows its current value.
     An entity usually belongs to a device or a service.
   link: /docs/configuration/entities_domains/
   aliases:
