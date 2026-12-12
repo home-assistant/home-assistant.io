@@ -53,7 +53,7 @@ Integration encryption key:
 
 {% configuration_basic %}
 Code:
-  description: The 4- to 16-digit user code configured on the alarm panel. The integration uses this code to toggle switchable outputs. Leave the field empty if you do not need to control switchable outputs.
+  description: The 4- to 16-digit user code configured on the alarm panel. The integration uses this code to toggle switchable outputs and to set the panel clock. Leave the field empty if you do not need either.
 {% endconfiguration_basic %}
 
 ## Configuring partitions, zones, and outputs
@@ -130,6 +130,38 @@ The individual trouble sensors are disabled by default. See [Enabling and disabl
 - **Telephone line no signal trouble**: Whether there is no signal detected on the telephone line.
 - **Telephone line voltage or auxiliary processor trouble**: Whether there is a telephone line voltage fault or an auxiliary processor fault, depending on the panel model.
 - **Monitoring station {number} trouble**: Whether there is a trouble communicating with the specified monitoring station (stations 1–2).
+
+{% enddetails %}
+
+{% include integrations/actions.md %}
+
+## Satel Integra automation examples
+
+The panel clock is used for the times in the panel event log. Here is an idea to keep it correct.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: keep the panel clock in sync
+
+The clock of an alarm panel can drift over time. This automation sets the panel clock to your Home Assistant time every night.
+
+- **Trigger**: Time
+  - **At time**: `04:00`
+- **Action**: Set date & time
+
+{% details "YAML example for syncing the panel clock every night" %}
+
+{% example %}
+automation: |
+  alias: "Sync Satel alarm panel clock"
+  triggers:
+    - trigger: time
+      at: "04:00:00"
+  actions:
+    - action: satel_integra.set_time
+      data:
+        config_entry_id: a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4
+{% endexample %}
 
 {% enddetails %}
 
