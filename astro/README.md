@@ -86,35 +86,70 @@ Pages without a Jekyll version are not in the Jekyll dev server
 A designed page is not Markdown in a reading column, so it gets a
 page of its own in `src/pages` instead — `src/pages/what-the-heck/index.astro`
 for `/what-the-heck/`, built from components in `src/components/`. The route
-still goes in `served-routes.json`, which is what publishes it;
-`[...page].astro` skips a route that has its own page.
-Those pages share the Jekyll stylesheet for the page
-(`sass/homeassistant/pages/…`, reachable from SCSS because
-`astro.config.mjs` puts `sass/` on the load path), so one change of
-design reaches both stacks while they both build the page.
+still goes in `served-routes.json`, which is what publishes it.
+`[...page].astro` does not filter such routes out: it builds every
+entry of the `pages` collection, and a route with its own page is left
+out only because it has no `source/<route>/index.markdown`. So do not
+give a route both a Markdown file and its own page.
+The designed pages carry their own styles. Where a page was ported
+from Jekyll, its styles are carried over from the Jekyll stylesheet
+for the page (`sass/homeassistant/pages/…`), and each component's
+comments name the file it came from. `astro.config.mjs` puts `sass/`
+on the SCSS load path, so a page could `@use` the Jekyll stylesheet
+directly, but none does.
 
 Site settings the layout needs (title, release version, search key)
 come from the repository's `_config.yml`, read by `src/lib/site.mjs`,
 so both stacks always show the same values.
+
+## What Astro serves now
+
+The routes in `served-routes.json`:
+
+- `tos/`: a Markdown page from the `pages` collection.
+- `bio/`: the link-in-bio page (`src/pages/bio/index.astro`), built
+  from `source/_data/bio.yml` through the `bio` collection and checked
+  by `src/lib/bio.mjs`.
+- `what-the-heck/`: the Month of "What the Heck?!" page.
+- `connect/aux-2/`: the Connect AUX-2 product page. Notes:
+  [docs/connect-aux-2.md](docs/connect-aux-2.md).
+- `link/`: the Home Assistant Link landing page. Notes:
+  [docs/link.md](docs/link.md).
+
+`bio/`, `connect/aux-2/` and `link/` have no Jekyll version.
+
+Astro also builds the help pages (`src/pages/help/[...slug].astro`,
+from the `help` collection over `source/help/`), but they are not
+served routes, so they only appear under `/astro-preview/help/`.
+
+The collections in `src/content.config.mjs` are `pages`, `help`,
+`products` (`source/_data/products.yml`, the distributors behind
+`BuyDialog`) and `bio`.
+
+Working notes for individual pages are in [docs/](docs/).
 
 ## Commands
 
 The Astro workspace uses [pnpm](https://pnpm.io), pinned in the
 repository root's `devDependencies` (Node.js no longer bundles
 Corepack) — run `npm install` in the repository root once to get it.
-Run these from the `astro/` directory:
+The build needs Node.js 22.12 or later. Run these from the `astro/`
+directory:
 
-| Command                | Action                                   |
-| ---------------------- | ---------------------------------------- |
-| `npx pnpm install`     | Install dependencies                     |
-| `npx pnpm run dev`     | Start the dev server at `localhost:4321` |
-| `npx pnpm run build`   | Build the site to `astro/dist/`          |
-| `npx pnpm run preview` | Serve the built site locally             |
+| Command                | Action                                                         |
+| ---------------------- | -------------------------------------------------------------- |
+| `npx pnpm install`     | Install dependencies                                           |
+| `npx pnpm run dev`     | Start the dev server at `localhost:4321` (also on the network) |
+| `npx pnpm run build`   | Build the site to `astro/dist/`                                |
+| `npx pnpm run preview` | Serve the built site locally                                   |
+| `npx pnpm run test`    | Run the unit tests in `src/lib/*.test.mjs`                     |
+
+CI runs `install` and `build`, not the unit tests.
 
 ## Brand assets
 
 Logos come from the [Open Home Foundation brand assets
-API](https://ohf-brands.netlify.app/api/), the stable, CI-validated
+API](https://brands.openhomefoundation.org/api/), the stable, CI-validated
 source for every Open Home Foundation mark. Pages never link the API
 directly: `integrations/brand-assets.mjs` downloads the marks listed
 in `astro.config.mjs` into `src/assets/brands/` (gitignored) when the
@@ -124,13 +159,27 @@ to that list and import the file. If the API cannot be reached, the
 build keeps the copy from the previous build and warns; with no copy
 to fall back on, it fails rather than ship broken images.
 
-## Where components live
+## Shared foundations
 
-Only common components, the ones used throughout the whole site, belong
-at the root of `src/components/`. A component that is specific to a
-single page, or a one-off, goes in a folder named for that page. For
-example, the components of the Month of "What the Heck?!" page live in
-`src/components/what-the-heck/`.
+Build on these rather than adding values of your own:
+
+- `src/styles/tokens.scss`: colors (including the marketing design
+  system's brand colors, named after its Figma variables), fonts, type
+  sizes, spacing, radii and layout widths. Pick the nearest step: sizes
+  snap to the scale rather than copying a design's one-off values.
+- `src/styles/_breakpoints.scss` and `src/lib/breakpoints.ts`: the
+  breakpoints, for mobile-first media queries
+  (`@media only screen and (min-width: breakpoints.$tab)`).
+- `src/styles/_layout.scss`: `layout.container`, the content column. A
+  page with a narrower content width sets `--layout-max-width`.
+- `src/styles/_a11y.scss`: `a11y.visually-hidden`.
+- `src/lib/motion.ts`: `reducedMotion`, `reveal()` for one element and
+  `revealAll()` for `[data-reveal]` blocks (styles in
+  `src/styles/_reveal.scss`).
+- `src/lib/analytics.ts`: `track()` for custom Plausible events.
+
+Write component styles as `<style lang="scss">`, so they can use the
+breakpoints and mixins.
 
 ## Where files go
 
@@ -138,10 +187,15 @@ Components are filed by which pages use them, so a component's path
 says how widely it is shared:
 
 - `src/components/<Name>.astro`: site-wide building blocks any page
-  can use, such as the header, footer, `Button` and `BuyDialog`.
+  can use, such as the header, footer, `Button`, `BuyDialog`, `Label`
+  and `Faq`. Only
+  components used throughout the site belong here.
+- `src/components/<page>/<Name>.astro`: used by one page that is not a
+  product page, such as `src/components/what-the-heck/` and
+  `src/components/link/`. Its assets go in `src/assets/<page>/`.
 - `src/components/<line>/<Name>.astro`: used by the pages of more than
   one product in a product line, such as the Connect line
-  (`src/components/connect/`).
+  (`src/components/connect/`, which has no line-wide components yet).
 - `src/components/<line>/<product>/<Name>.astro`: used by one
   product's page only, such as `src/components/connect/aux-2/ConnectNav.astro`.
 
@@ -161,7 +215,8 @@ Components live in `src/components/` (see "Where files go" above). To make a com
 the tiled component browser at
 [`/astro-preview/component-preview/`](https://www.home-assistant.io/astro-preview/component-preview/),
 add a `<Name>.fixtures.mjs` file next to it that describes the
-component's representative states as data:
+component's representative states as data. For example, for a
+`Note.astro` component (not built yet):
 
 ```js
 // src/components/Note.fixtures.mjs
@@ -190,22 +245,31 @@ registry to update. Each tile links to a full-screen stage
 (`/astro-preview/component-preview/<name>/` on the deployed site)
 where the variants render at true viewport width, which is how
 full-width components such as the header and footer are best
-reviewed. Every tile takes a full row of the browser, so a demo
-comes close to the width of the window its media queries are written
-for; mark a full-width component's fixture `wide: true` to render it
-edge to edge, without the demo padding. A variant meant for dark
+reviewed. The browser opens with an index of every component, grouped by
+folder. Every tile takes a full row of the browser, so a demo comes
+close to the width of the window its media queries are written for;
+mark a full-width component's fixture `wide: true` to render it edge
+to edge, without the demo padding. A component used inside a section,
+such as a card, a label or a button, sets `width` instead (for
+example, `width: "24rem"`): its demos keep that width and sit side by
+side, in the browser and on the full-screen stage. A variant meant for dark
 backgrounds can set `dark: true` to render on black. Fixtures are
 pure data on purpose (no `.astro` imports): the optional `liquid`
-field holds the equivalent Jekyll source, so the same variants can drive the Jekyll/Astro
-golden-output parity tests. The browser pages are a development aid
-and are excluded from the Jekyll/Astro route parity checks.
+field holds the equivalent Jekyll source, so the same variants can
+drive Jekyll/Astro golden-output parity tests later. Those tests are
+not built yet, and nothing reads `liquid` so far. The browser pages
+are a development aid. To compare a component with Jekyll's version
+today, use the screenshot scripts of the `create-astro-component`
+skill (`.claude/skills/create-astro-component/scripts/`).
 
 ## Ground rules
 
 - Keep dependencies to a minimum. Feeds, the sitemap, and the
   Liquid-compatible tag handling are written against what Astro
   ships with, not added as packages.
-- Rendered output must match Jekyll's output for a page before that
-  page can be served from Astro. Where Jekyll does something odd,
+- A page ported from Jekyll must render the same as Jekyll's version
+  before it can be served from Astro (pages with no Jekyll version,
+  such as `bio/`, `connect/aux-2/` and `link/`, have nothing to
+  match). No automated check enforces this yet: compare by hand. Where Jekyll does something odd,
   raise the question of replicating versus changing it — do not
   quietly do either.

@@ -1,29 +1,34 @@
 ---
-// Frequently asked questions of a Connect product page: a heading and
-// an accordion of questions, on the site's light gray. Its id is
-// `faq`, the target of the product bar's FAQ link. All questions start
-// closed (the Figma file shows the first one open).
+// Frequently asked questions: a heading and an accordion of questions,
+// on white. Its id is `faq` by default, the target of the product
+// bar's FAQ link. All questions start closed. Used by the Connect
+// AUX-2 and Home Assistant Link pages.
 //
-// Built from "FAQ" in the Figma file "Connect AUX-2" (node 2002:36189).
-// It replaces the per-page `#faq` section of the Jekyll Connect pages
-// (`source/connect/*/components/_faq.html`) and keeps its checkbox
-// accordion, so answers slide open and closed in CSS alone (sass
-// `pages/connect/*/components/_faq.scss`): the answer's row grows from
-// 0fr to 1fr while the answer slides down from above it, then fades
-// fully in. Unlike there, the checkbox is only visually hidden, so the
-// keyboard opens questions too, and a closed answer is hidden from
-// keyboard and screen readers. The toggles are round "+" points
+// Built from "FAQ" in the Figma file "Connect AUX-2" (node 2002:36189),
+// the marketing design system's FAQ (the Figma file shows the first
+// question open). It replaces the per-page `#faq` section of the Jekyll
+// Connect pages (`source/connect/*/components/_faq.html`) and keeps its
+// checkbox accordion, so answers slide open and closed in CSS alone
+// (sass `pages/connect/*/components/_faq.scss`): the answer's row grows
+// from 0fr to 1fr while the answer slides down from above it, then
+// fades fully in. Unlike there, the checkbox is only visually hidden,
+// so the keyboard opens questions too, and a closed answer is hidden
+// from keyboard and screen readers. The toggles are round "+" points
 // in the Figma file's FAQ colors: a blue dot with a white plus, open a
 // white dot with a minus in a white halo.
 //
 // Answers are HTML, as the Jekyll pages' FAQ data is. An item can take
 // an optional `cta`, a quiet text link with an arrow under its answer.
 //
+// The section sits on the site's content container (layout.container).
+// A page with a different content width sets --layout-max-width and the
+// gutters on it through `class`.
+//
 // The questions are also published as schema.org FAQPage structured
 // data, built from the same items so it always matches the page. Each
 // answer keeps its HTML (links included), and its CTA follows as a
 // link.
-import Icon from "../../Icon.astro";
+import Icon from "./Icon.astro";
 
 export interface FaqItem {
   question: string;
@@ -33,9 +38,14 @@ export interface FaqItem {
 
 interface Props {
   items: FaqItem[];
+  // The section's heading and id; the id also prefixes the questions'
+  // ids, so change it when a page shows more than one FAQ.
+  title?: string;
+  id?: string;
+  class?: string;
 }
 
-const { items } = Astro.props;
+const { items, title = "Any questions?", id = "faq", class: className } = Astro.props;
 
 // The answer as schema.org reads it: the answer's HTML, then the CTA
 // as a link.
@@ -57,18 +67,18 @@ const schemaJson = JSON.stringify(schema).replace(/</g, "\\u003c");
 
 <script type="application/ld+json" set:html={schemaJson} />
 
-<section class="connect-faq" id="faq">
+<section class:list={["faq", className]} id={id}>
   <div class="inner">
-    <h2>Any questions?</h2>
+    <h2>{title}</h2>
     {
       items.map(({ question, answer, cta }: FaqItem, i: number) => (
         <div class="item">
           <input
             class="state"
             type="checkbox"
-            id={`faq-${i + 1}`}
+            id={`${id}-${i + 1}`}
           />
-          <label class="question" for={`faq-${i + 1}`}>
+          <label class="question" for={`${id}-${i + 1}`}>
             {question}
             <span class="toggle" aria-hidden="true" />
           </label>
@@ -92,10 +102,11 @@ const schemaJson = JSON.stringify(schema).replace(/</g, "\\u003c");
 </section>
 
 <style lang="scss">
-  @use "../../../styles/breakpoints";
-  @use "../../../styles/layout";
+  @use "../styles/breakpoints";
+  @use "../styles/layout";
+  @use "../styles/a11y";
 
-  .connect-faq {
+  .faq {
     background: var(--color-surface);
     color: var(--color-ink);
     font-family: var(--font-heading);
@@ -124,13 +135,7 @@ const schemaJson = JSON.stringify(schema).replace(/</g, "\\u003c");
 
   /* The open state, visually hidden but reachable by keyboard. */
   .state {
-    clip-path: inset(50%);
-    height: 1px;
-    margin: 0;
-    overflow: hidden;
-    position: absolute;
-    white-space: nowrap;
-    width: 1px;
+    @include a11y.visually-hidden;
   }
 
   .question {
@@ -160,7 +165,7 @@ const schemaJson = JSON.stringify(schema).replace(/</g, "\\u003c");
   /* A blue dot with a white plus in a thin white ring; open, a white
      dot with a navy minus in a wide white halo. */
   .toggle {
-    background: #006895;
+    background: var(--color-icon-active);
     border-radius: 50%;
     box-shadow: 0 0 0 0.25rem var(--color-surface);
     flex: none;

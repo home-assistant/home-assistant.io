@@ -10,13 +10,14 @@ everything is, what was decided, and what is still open.
 - All sections of the Figma desktop frame are built, top to bottom.
 - The page is served at `/connect/aux-2/`: it is in
   `served-routes.json`, and `rake generate` publishes it there (it has
-  no Jekyll version). The hardware page
-  (`/hardware/`) and the header's "Our hardware" menu link to it, and
-  the launch teaser's old address, `/no-device-left-behind/`, redirects
+  no Jekyll version). The Products page (`/products/`, formerly
+  `/hardware/`) and the header's "Products" menu link to it, and the
+  launch teaser's old address, `/no-device-left-behind/`, redirects
   to it.
 - Copy follows "Connect AUX-2 - Website copy.docx" (October 2026);
   Figma was the source before it.
-- Photos are placeholders exported from Figma (updated October 2026).
+- Some photos are still placeholders exported from Figma: best-spot,
+  board and board-logos (see "Not done yet").
 
 ## Sources
 
@@ -50,26 +51,32 @@ Layouts:
 
 Components in `src/components/connect/aux-2/` (only this page uses them
 so far; see "Where files go" in the README), each with a
-`.fixtures.mjs` unless noted. `ConnectDrawing` is there too, with its
-engine in `src/lib/connect/aux-2/drawing/`:
+`.fixtures.mjs` unless noted:
 
 | Component | Section(s) |
 | --- | --- |
 | `BuyDialog` (in `src/components/`) | Where to buy: distributors by shipping region, from `source/_data/products.yml`; opened by any `data-buy-dialog` element or a `#buy` address. Shared with future Green, Yellow and Voice pages. |
-| `ConnectNav` | Product bar, sticky over the hero and frosted white once the page scrolls, as on the ZBT-2 page; folds into a menu below 1140px. |
+| `ConnectNav` | Product bar, sticky over the hero and frosted white once the page scrolls, as on the ZBT-2 page; folds into a menu below 992px. |
 | `ConnectHero` | Hero photo, tagline, product name (the page's `h1`), lead, collaboration badge. |
 | `ConnectSectionHeader` | Centered `h2` and lead ("Audio and so much more", "Incredible audio", "Deep control with serial"). |
-| `ConnectFeatureCard` | Dark card with an icon; background and border fade out, with a border shimmer on hover. Variants: `large` ("Incredible audio"), `animated` (inline icon that plays on hover), `media` slot. |
-| `ConnectLabel` | Blue pill label ("The smart home multi-tool", "Connect anywhere"). |
+| `ConnectFeatureCard` | Dark card with an icon; background and border fade out, with a border shimmer on hover. Variants: `large` ("Incredible audio"), `beside` (icon beside the text at every width, the "Incredible audio" cards), `animated` (inline icon that plays on hover), `media` slot. With `href` the whole card is a link (the "Audio and so much more" cards link to their sections). |
 | `ConnectHotspots` | "Connect everything": a photo of the AUX-2 on a pale blue panel, a "+" point under each port, a list of glass cards (one per port, with an icon) that a point or title opens, a line from the open point to its card, and a button that fades to a photo of the back. Port data (`ports`) is in the page. |
 | `ConnectPrice` | Price section, `id="buy"`. |
-| `ConnectCollaboration` | "Every purchase supports the Open Home" banner, with "Brought to you by" Nabu Casa and "A commercial partner of the" Open Home Foundation. |
-| `ConnectSpecs` | Specifications, `id="specs"`. |
-| `ConnectFaq` | FAQ accordion, `id="faq"`. |
+| `ConnectCollaboration` | "Every purchase supports the Open Home" banner: the Nabu Casa and Open Home Foundation logos (no captions), the heading and text as a slot, and the board-logos photo. |
+| `ConnectSpecs` | Specifications, `id="specs"`, beside the exploded drawing (see "Specs drawing" below). Also takes `mode` (`view` or `scroll`, how a drawing with a video opens) and `flip`. |
+| `ConnectDrawing` (no fixtures) | "Powerful options" drawing: a poster (`drawing-start.jpg`) and its videos (`drawing*.mp4`), with a "See it in 3D" button that loads a three.js model you can turn. It also holds an Easter egg ("Stack them"), a stacking game with Rapier physics. The engine is in `src/lib/connect/aux-2/drawing/`; its UI copy is base64-encoded in `config.js`, and it sends a Plausible "Easter Egg" event (`start`, `game over`). The page sets `--drawing-layer: 20` so the open drawing covers the product bar. |
 
-Shared component: `src/components/CollaborationBadge.astro` ("Designed
-and built by"), a port of `source/_includes/collaboration/ohf-x-nabu-casa.html`
-for every product page.
+Shared components in `src/components/`:
+
+- `CollaborationBadge` ("Designed and built by"), a port of
+  `source/_includes/collaboration/ohf-x-nabu-casa.html` for every
+  product page.
+- `Label` (formerly `ConnectLabel`): the pill label ("The smart home
+  multi-tool", "Connect anywhere"), with `variant="connect"` for the
+  Connect blue. Every variant has this page's shape; the Link page uses
+  the other colors.
+- `Faq` (formerly `ConnectFaq`): the FAQ accordion, `id="faq"`, with
+  "Any questions?" as its default `title`. The Link page uses it too.
 
 "Connect everything" (`ConnectHotspots`):
 
@@ -78,7 +85,7 @@ for every product page.
   from design's `1.png` and `2.png` (3926 × 2892), both cropped to the
   same 2375 × 1600 frame from 1060, 501 so the product sits left of
   centre. They are shown as the Voice PE page's features are: each
-  fills the panel (from the desk width; on phones and tablets, zoomed
+  fills the panel (from 992px; on phones and tablets, zoomed
   1.5× on the product and faded into the panel above and below),
   "Click to rotate" fades to the other, and each point sits at its
   port's `spot` on the photo (fractions of the photo's width and
@@ -88,20 +95,31 @@ for every product page.
   page's other sections (`icon` on a port), which plays once as its
   card opens (the SMIL ones are paused and played from the script). On
   phones and tablets only the open card shows, under the photo.
-- From the desk width a Connect-blue line joins the open point to its
+- From 992px a Connect-blue line joins the open point to its
   card, with a dot at the card that sits over it.
 - October 2026: eight options were shown to the team (a realistic 3D
   model, line art in several styles, and these photos); the photos were
-  chosen. The 3D models, their renderer (`src/lib/line-model.ts`,
-  `ConnectModel`) and the `three` dependency were then removed; they
-  are in the history before that change.
+  chosen. The 3D models and their renderer (`src/lib/line-model.ts`,
+  `ConnectModel`) were then removed; they are in the history before
+  that change. `three` came back later as a dependency of
+  `ConnectDrawing`, with its own models (`a2*.glb`).
 
 Assets:
 
-- `src/assets/connect/aux-2/`: photos (WebP), serial diagram
-  parts, coverage map, the specs drawing's three layers
-  (`exploded-*`). See "Photos" below.
-- `src/assets/connect/icons/`: card icons exported from Figma.
+- `src/assets/connect/aux-2/`:
+  - Photos (WebP), including the Music Assistant devices
+    (`music-assistant-desktop.webp`, `music-assistant-phone.webp`).
+    See "Photos" below.
+  - The "Audio and so much more" video (`at-home.mp4`, `at-home-poster.webp`).
+  - Serial diagram parts (`serial/`) and the coverage map (`coverage.svg`).
+  - The specs drawing (`exploded-lines.png`, shown), plus the unused
+    three layers (`exploded-base.svg`, `exploded-board.webp`,
+    `exploded-lid.svg`) and Blender render (`exploded-render.png`,
+    `exploded-open.mp4`, `exploded-scrub.mp4`, `exploded-poster.webp`).
+  - `ConnectDrawing`'s poster, videos and 3D models (`drawing*`, `a2*.glb`).
+  - `back.webp` is no longer used.
+- `src/assets/connect/icons/`: card icons exported from Figma, plus
+  `sendspin.svg` and `rotate.svg`.
 - `src/assets/collaboration/`: Nabu Casa logos (copied from
   `source/images/collaboration/`; the brand API has no Nabu Casa mark).
 - The Open Home Foundation logo comes from the brand assets API
@@ -119,10 +137,8 @@ Photos:
   look upscaled at 100%). Re-exporting from Figma will not
   fix them; they need the original photos from design.
 - Where the mobile frame frames a photo differently, there is a second
-  file with a `-mobile` suffix, used below the desk breakpoint through
-  `ArtDirectedImage` (`hero`, `best-spot`, `board`). `back.webp` is cropped to
-  cover both the desktop and the phone crop, with `object-position`
-  choosing between them.
+  file with a `-mobile` suffix, used below 992px through
+  `ArtDirectedImage` (`hero`, `best-spot`, `board`).
 - The hero files are 2x crops of the Figma hero frames supplied by
   design (`hero.webp` 2880 × 1640, `hero-mobile.webp` 786 × 1238), so
   they match the frames exactly.
@@ -130,7 +146,8 @@ Photos:
 Shared styles, scripts and components:
 
 - `src/components/ArtDirectedImage.astro`: a photo with an optional
-  phone crop in one `<picture>` (desktop crop from 1140px), encoded at
+  phone crop in one `<picture>` (desktop crop from 992px by default,
+  `connectDesk`), encoded at
   quality 85. Used by the hero and the best-spot and Bluetooth photos.
   Style its `<img>` from the parent with `:global(img)`.
 - `src/lib/motion.ts`: `reducedMotion` (the visitor's setting) and
@@ -138,19 +155,24 @@ Shared styles, scripts and components:
   `.is-armed` at once and `.is-revealed` when the element scrolls into
   view, and does nothing with reduced motion, so an element's own
   styles are its final state. Used by the price glow and the specs
-  drawing; the serial loop and the shimmer use
-  `reducedMotion`.
-- `src/lib/breakpoints.ts`: the tablet and desk breakpoints as media
-  queries for `media` and `sizes` attributes. Keep it in step with
-  `src/styles/_breakpoints.scss`.
+  drawing's lid (not shown on this page now); the serial loop and the
+  shimmer use `reducedMotion`.
+- `src/lib/breakpoints.ts`: the `tab`, `connectDesk` and `desk`
+  breakpoints as media queries for `media` and `sizes` attributes.
+  Keep it in step with `src/styles/_breakpoints.scss`, which also has
+  `$lap` (480px) and `$desk-wide` (1280px).
 - Three layouts: phones, tablets from 768px (`breakpoints.$tab`) and
-  desktop from 1140px (`breakpoints.$desk`). Tablets keep the stacked
+  desktop from 992px (`breakpoints.$connect-desk`). The Connect pages
+  switch to desktop earlier than the site's `$desk` (1140px), which
+  was their desktop width before; the Rock-solid Bluetooth banner
+  still waits for `$desk`, and from `$desk-wide` the "Music Assistant
+  ready" card stretches instead of sticking. Tablets keep the stacked
   sections of phones, with the feature and serial cards two to a row,
   the four short "Incredible audio" cards two by two above the Music
   Assistant card, the serial diagram at most 640px wide, the house
   map across the column, "Powerful options" and the collaboration
   banner side by side, and the video at its own shape. The photos
-  switch to their desktop crops at 1140px, as before.
+  switch to their desktop crops at 992px.
 - `src/styles/_ring.scss`: `ring($width)`, the masked ring along an
   element's edge that the fading border and the shimmer draw on.
 - `src/styles/_fade-border.scss`: the ZBT-2 cards' fading Connect-blue
@@ -194,9 +216,9 @@ Other changes:
 - The website copy doc is the source of truth for copy (it replaced
   Figma's copy in October 2026).
 - Collaboration badge: copy the live badge's structure and clean the
-  styling; larger size from the desk breakpoint (1140px) instead of
-  768px; width fits content; Open Home Foundation logo from the brand
-  API.
+  styling; larger size from the desktop breakpoint instead of 768px
+  (1140px at first, now 992px with the other Connect layouts); width
+  fits content; Open Home Foundation logo from the brand API.
 
 ## Deliberate differences from Figma
 
@@ -210,14 +232,14 @@ These are also recorded in each component's header comment.
 - The hero credits are the shared collaboration badge, not Figma's
   variant (colon, smaller logos). On phones the badge uses 16px logos
   and 12px gaps so it fits on one line. On this page it reads
-  "Brought to you by" with the Nabu Casa logo only, without
+  "Designed and manufactured by" with the Nabu Casa logo only, without
   the Open Home Foundation logo (the hero's `badge` prop); Figma still
   shows "Designed and built by:" with both logos.
 - "Hardware with a mission" and its decorative cables are gone (October
   2026): its text is now the lead under "Audio and so much more",
   replacing Figma's "Plug in, or wirelessly connect…" subtext, and
   "Connect everything" has extra space above it instead (80px on
-  phones, 104px from the desk width).
+  phones, 104px on desktop).
 - "Connect everything" (`ConnectHotspots`) follows Figma's "Group 162"
   (node 2935:8711): the photo fills the panel, the intro at the top
   left, "Click to rotate" at the bottom left and the cards on the right.
@@ -235,50 +257,59 @@ These are also recorded in each component's header comment.
   has no point on the reset button). There is no Wi-Fi and Bluetooth
   point. The cards' padding is tighter than Figma's 20px.
 - Diagram, house map, device mockup and glow are rebuilt from exported
-  parts and CSS rather than flattened screenshots, except where noted
-  under "Low-resolution exports".
-- Animation so far: the hover effects on the dark feature cards
-  (border shimmer, icon bounce), the serial
-  diagram's loop (below), the price glow fading in on scroll (as on
-  the ZBT-2 page, 1.5s ease-out, with a slight grow), and the specs
-  drawing opening.
-- Specs drawing: three layers at their Figma positions (node
-  2142:53785): the lid and base shell as SVG (cleaned exports, about
-  4 KB and 12 KB with Brotli; 2x WebPs would be 18 KB and 30 KB), and
-  the circuit board as a 2x WebP (47 KB; its 5,700 shapes are 1.09 MB
-  as SVG). The lid starts lowered by 60% of its height, its black fill
-  hiding the board, and lifts to the exploded position when the
-  drawing is a quarter in view (1.4s). The halves do not fit exactly when
-  closed; at that size and speed it reads as a closed case. Without the
-  script, or with reduced motion, the drawing is exploded.
+  parts and CSS rather than flattened screenshots.
+- Animation so far: the border shimmer on the dark feature cards, the
+  serial diagram's loop (below), the price glow fading in on scroll (as
+  on the ZBT-2 page, 1.5s ease-out, with a slight grow), and
+  `ConnectDrawing` in "Powerful options".
+- Specs drawing: the page shows the exploded line drawing
+  (`linesDrawing` in `_content.ts`): lid, board, shell and screws in
+  one image (`exploded-lines.png`, 500 × 1052, white lines on black),
+  the ports facing the specs, with no opening animation.
+  `ConnectSpecs` still supports two other drawings, kept in
+  `_content.ts` so the page can switch back:
+  - Three layers at their Figma positions (node 2142:53785): the lid
+    and base shell as SVG (cleaned exports, about 4 KB and 12 KB with
+    Brotli; 2x WebPs would be 18 KB and 30 KB), and the circuit board
+    as a 2x WebP (47 KB; its 5,700 shapes are 1.09 MB as SVG). The lid
+    starts lowered by 60% of its height, its black fill hiding the
+    board, and lifts to the exploded position when the drawing is a
+    quarter in view (1.4s). Without the script, or with reduced motion,
+    the drawing is exploded.
+  - `renderDrawing`: a Blender render of the exploded device with a
+    2-second opening video (`exploded-open.mp4`, or `exploded-scrub.mp4`
+    for scroll scrubbing with `mode="scroll"`).
 - "Deep control with serial" plays FRAME A and FRAME B (node 2556:4664)
   on a loop while on screen: the lines grow out of the AUX-2, the glows
   pulse for 3 seconds, the lines retract, the devices cross-fade (TV
   and receiver, then solar panel and battery), and again. Figma has no
   animation data for it; the timing is in the page's script. With
   reduced motion, or without the script, FRAME A is a still. The loop
-  pauses while the tab is hidden. Only the three line SVGs are inlined
-  (referenced IDs prefixed per file, `.wire`, `.glow` and `.dot`
-  classes added); the devices are lazy-loaded images. Figma's 90°
+  pauses while the tab is hidden. Only the line SVGs (top right, bottom
+  right, the shorter bottom right of FRAME B) and the link to the Green
+  are inlined (referenced IDs prefixed per file, `.wire`, `.glow`,
+  `.dot` and `.data` classes added); the devices are lazy-loaded images. Figma's 90°
   rotation is baked into `solar.svg`.
   Figma also animates the card icons, cards and others.
 - Feature cards: the background and border fade out as on the ZBT-2
   page's cards, but the border is a masked ring on top of the card,
   not a pseudo-element behind it (the shimmer isolates the card). The
   border fades out 60% of the way across, sooner than ZBT-2's, so the
-  far edge does not show. On hover the shimmer plays, the ring around
-  the icon turns white and the icon bounces once (left out when the
-  visitor prefers reduced motion). Pointer hover only: the cards are not
-  interactive, so they are not made focusable.
+  far edge does not show. On hover the shimmer plays and the ring
+  around the icon turns white; the icon itself does not move (the
+  bounce was removed in dev feedback round 1). A card with `href` is a
+  link and can be focused; the other cards are not interactive, so
+  they are not made focusable.
 - Collaboration banner: the near-flat pale blue from Figma
   (`#a0c4d8`), replacing the lighter gradient.
 - "Powerful options" follows the desktop frame's newer layout (node
   2198:82299, October 2026): the heading over two `ConnectFeatureCard`s
-  with Figma's "Device" icon (`icons/device.svg`), the back photo
-  beside them, 20px apart. The card bodies start with a capital and
-  end with a period, like the other cards (Figma: "via Ethernet,
-  USB-C, or Wi-Fi"). The mobile frame still shows the older single
-  card with a list; phones stack the heading, cards and photo.
+  ("Power and connect your way" with `icons/arrow-split.svg`, "Yours
+  to shape" with `icons/extension.svg`), with `ConnectDrawing` beside
+  them where Figma has the back photo. The card bodies start with a
+  capital and end with a period, like the other cards (Figma: "via
+  Ethernet, USB-C, or Wi-Fi"). The mobile frame still shows the older
+  single card with a list; phones stack the heading, cards and drawing.
 - Rock-solid Bluetooth on phones: Figma leaves out the footnote
   ("*not for Bluetooth audio"). The page keeps it because the lead's
   asterisk needs it. The text starts 42% of the card's width down, so
@@ -304,17 +335,24 @@ their far ends; no icon bounce on the feature cards; Clelia's animated
 icons for "Audio and so much more" (recolored white for the dark
 cards, with a reduced-motion rule in each file); an ease-out shimmer;
 a `powerfulShimmer` switch in the page (removed when "Powerful options" became feature cards, which always shimmer); TODO comments at the Zigbee
-copy. Open: a Sendspin logo for the Sendspin card (it uses the whole
-home audio icon), and the other cards' animated icons (blocked on
-design and assets). The copy doc drops the "hardware with a mission"
-box-out. "Connect everything" is rebuilt as `ConnectHotspots`.
+copy (since resolved and removed); a Sendspin logo for the Sendspin
+card (`icons/sendspin.svg`, which keeps its red when the
+`whiteAudioIcons` switch in the page turns the other icons white).
+Open: the other cards' animated icons (blocked on design and assets;
+TODO in `ConnectFeatureCard.astro`). The copy doc drops the "hardware
+with a mission" box-out. "Connect everything" is rebuilt as
+`ConnectHotspots`.
 
 ## Not done yet (TODO)
 
 Assets:
 
-- Replace the placeholder photos with the final ones: best-spot, board, back and board-logos (and their `-mobile` crops). The October update in Figma removed the
-  third-party speaker logo from the hero.
+- Replace the placeholder photos with the final ones: best-spot, board
+  and board-logos (and their `-mobile` crops). The October update in
+  Figma removed the third-party speaker logo from the hero.
+- Unused assets are kept for switching back (`back.webp`, the specs
+  drawing's layers and Blender render). Remove them once the page
+  settles on its drawings.
 - "Audio and so much more" is a video (`at-home.mp4`, `AutoplayVideo`):
   the source file from design (1920 × 1420, 7.1 MB) re-encoded with
   ffmpeg at 1280px wide, H.264 without sound, CRF 32 with
@@ -337,14 +375,13 @@ Content (check with the product and docs teams):
 
 - Price is not final. The page shows "$69 / €59" (Figma); the copy doc
   says "$69/€69", waiting for confirmation from Gordon.
-- FAQ answers have no calls to action yet. Each item takes an
-  optional `cta` (`{ label, href }`) in `_content.ts`, rendered as a
-  button under the answer; v2 adds them there.
 - The "Best spot" footnote should link to an FAQ entry about which
   adapters work (ZBT-1, ZBT-2, ZWA-2). It links to `#faq` for now.
-- Copy issues:
-  - British spelling ("Analogue") on an American English site.
-  - "3,5mm" uses a decimal comma.
+- Copy issues (also in `ConnectHotspots.fixtures.mjs`):
+  - British spelling ("Analogue") on an American English site: the
+    "Audio out" card and the "Analogue audio capabilities" spec.
+  - "3,5mm" uses a decimal comma ("Audio out" card).
+  - The specs write "3.5mm" and the FAQ "3.5 mm".
 - Mobile copy in Figma differs in places. The page uses the desktop
   copy. Mobile-only differences (checked October 2026): the Music
   Assistant card's body ("But also works out-of-the-box with Home
@@ -352,8 +389,13 @@ Content (check with the product and docs teams):
   item ("All at once - Audio, serial, mesh, and Bluetooth,
   simultaneously."), "59€", and a collaboration text without "Music
   Assistant".
-- The hero lead says "Power over Ethernet" (Figma, October 2026); the
-  specs still say "Power-over-Ethernet (802.3af)", as in Figma.
+- "Power over Ethernet" has three wordings: "Power over Ethernet" in
+  the hero lead (Figma, October 2026), "Power-over-Ethernet (802.3af)"
+  in the specs (as in Figma), and "Power over Ethernet (802.3af or
+  better)" in the FAQ.
+- Every FAQ answer has a call to action (`cta`, `{ label, href }` in
+  `_content.ts`), shown as a quiet text link with an arrow under the
+  answer.
 
 Behavior and integration:
 
@@ -396,8 +438,10 @@ npx pnpm run build
 npx pnpm run preview   # http://localhost:4321/connect/aux-2/
 ```
 
-Component previews are at `/component-preview/` (Connect components
-start with "Connect").
+Component previews are at `/component-preview/` locally and
+`/astro-preview/component-preview/` on a deploy (Connect components
+start with "Connect"; `ConnectDrawing` has no fixtures, so it is not
+there).
 
 Screenshots use the scripts in
 `.claude/skills/create-astro-component/scripts/` (Playwright installed
@@ -423,7 +467,7 @@ in the scratchpad, see the skill). Two tips from this build:
   the page background.
 - A grid with a fixed height needs `grid-template-rows: minmax(0, 1fr)`,
   or a tall image sets the row height and pushes content out of view
-  (see `.powerful`).
+  (see `ConnectCollaboration`).
 - Figma exports of big vector groups (house map, exploded drawing,
   serial diagram) are too large to pass through the tools. Use the
   per-layer asset URLs from `get_design_context` (as for the cables and

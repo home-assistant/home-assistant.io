@@ -10,6 +10,16 @@ const componentModules = import.meta.glob("../components/**/*.astro", {
   eager: true,
 });
 
+// Names for the folders under components/, in the order the browser
+// lists them. A folder that is not listed shows its path.
+const groups = {
+  "": "Shared",
+  "connect/aux-2": "Connect AUX-2",
+  link: "Link",
+  "what-the-heck": "What the Heck?!",
+};
+const groupOrder = Object.values(groups);
+
 export function getComponentPreviews() {
   const entries = Object.entries(fixtureModules)
     .map(([path, mod]) => {
@@ -27,19 +37,40 @@ export function getComponentPreviews() {
           part.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase(),
         )
         .join("-");
+      const folder = path
+        .replace(/^.*?\/components\//, "")
+        .split("/")
+        .slice(0, -1)
+        .join("/");
       return {
         slug,
+        group: groups[folder] ?? folder,
         name: data.title ?? fileName,
         description: data.description,
         // Full-width components (header, footer) render edge to edge,
         // without the demo padding.
         wide: Boolean(data.wide),
+        // Components that sit inside a page section (a card, a label,
+        // a button) set the width they are used at, so their demos
+        // do not stretch across the window. Variants then sit side by
+        // side when the window has room.
+        width: data.width,
         variants: data.variants ?? [],
         Component: componentModules[componentPath]?.default,
         path: componentPath.replace("../", "src/"),
       };
     })
-    .sort((a, b) => a.name.localeCompare(b.name));
+    .sort((a, b) => {
+      const rank = (g) => {
+        const i = groupOrder.indexOf(g);
+        return i === -1 ? groupOrder.length : i;
+      };
+      return (
+        rank(a.group) - rank(b.group) ||
+        a.group.localeCompare(b.group) ||
+        a.name.localeCompare(b.name)
+      );
+    });
 
   const seen = new Map();
   for (const entry of entries) {

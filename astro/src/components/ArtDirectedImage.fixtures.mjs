@@ -8,6 +8,7 @@ import bestSpotMobile from "../assets/connect/aux-2/best-spot-mobile.webp";
 
 export default {
   title: "Art-directed image",
+  width: "20rem",
   description:
     "A photo with a separate phone crop below 1140px. Resize the window " +
     "to see the crop change.",

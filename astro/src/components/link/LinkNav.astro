@@ -6,13 +6,13 @@
 //     of the window and overlaps the hero (a negative margin as tall as
 //     the bar, `--nav-h`, measured by the script), transparent until
 //     the page scrolls, then frosted white with a hairline (is-stuck).
-//   - Below 961px the links fold into a menu behind a round HA Blue
-//     button; the "Get Link" button stays (below 341px it moves into
-//     the menu). The menu comes after the button in the page, so the
-//     keyboard reaches its links straight after opening it.
+//   - Below $connect-desk the links fold into a menu behind a round HA
+//     Blue button; the "Get Link" button stays. The menu comes after
+//     the button in the page, so the keyboard reaches its links
+//     straight after opening it.
 // The page's site header should scroll away (Site's `stickyHeader`
 // off), so only this bar stays on top.
-import LinkCta from "./LinkCta.astro";
+import Button from "../Button.astro";
 
 interface Link {
   label: string;
@@ -29,12 +29,12 @@ const { links, ctaHref, ctaLabel } = Astro.props;
 ---
 
 <div class="nav-bar" data-link-nav>
-  <div class="wrap nav-bar__inner">
+  <div class="nav-bar__inner">
     <a class="nav-bar__logo" href="#top" aria-label="Home Assistant Link, back to top">
       <span class="ha">Home Assistant</span>{" "}<span class="product">Link</span>
     </a>
     <div class="nav-bar__mobile">
-      <LinkCta href={ctaHref}>{ctaLabel}</LinkCta>
+      <Button href={ctaHref}>{ctaLabel}</Button>
       <button
         class="menu-btn"
         type="button"
@@ -61,7 +61,7 @@ const { links, ctaHref, ctaLabel } = Astro.props;
           ))
         }
         <li class="nav-links__cta">
-          <LinkCta href={ctaHref}>{ctaLabel}</LinkCta>
+          <Button href={ctaHref}>{ctaLabel}</Button>
         </li>
       </ul>
     </nav>
@@ -116,160 +116,184 @@ const { links, ctaHref, ctaLabel } = Astro.props;
   }
 </script>
 
-<style>
+<style lang="scss">
+  @use "../../styles/breakpoints";
+  @use "../../styles/layout";
+
   .nav-bar {
-    position: sticky;
-    top: 0;
-    z-index: 50;
     background: transparent;
     backdrop-filter: none;
     border-bottom: 1px solid transparent;
-    margin-bottom: calc(var(--nav-h, 87px) * -1);
+    margin-bottom: calc(var(--nav-h, 5.4375rem) * -1);
+    position: sticky;
+    top: 0;
     transition:
       background 0.25s,
       border-color 0.25s,
       backdrop-filter 0.25s;
+    z-index: 50;
   }
+
   .nav-bar.is-stuck {
-    background: #ffffffeb;
     backdrop-filter: blur(8px);
-    border-bottom-color: var(--banner-stroke);
+    background: rgb(255 255 255 / 92%);
+    border-bottom-color: var(--color-banner-stroke);
   }
+
   .nav-bar__inner {
-    display: flex;
+    @include layout.container;
     align-items: center;
+    display: flex;
+    gap: var(--space-medium);
     justify-content: space-between;
-    gap: 20px;
-    min-height: 80px;
-    padding-top: 20px;
-    padding-bottom: 20px;
+    min-height: 4rem;
+    padding-block: var(--space-medium);
+
+    @media only screen and (min-width: breakpoints.$lap) {
+      gap: var(--space-xlarge);
+    }
+
+    @media only screen and (min-width: breakpoints.$connect-desk) {
+      min-height: 5rem;
+      padding-block: var(--space-large);
+    }
   }
+
   .nav-bar__logo {
+    color: var(--color-ink);
+    font-family: var(--font-heading);
+    font-size: var(--font-size-xlarge);
+    line-height: 1.1;
+    min-width: 0;
     text-decoration: none;
-    font-family: var(--fonts-primary);
-    font-size: 28px;
-    color: var(--text-display);
-    white-space: nowrap;
+
+    /* On the narrowest phones (under 360px) the name breaks onto two
+       lines rather than pushing the buttons off the screen. */
+
+    .ha {
+      font-weight: 600;
+    }
+
+    .product {
+      font-weight: 300;
+    }
+
+    @media only screen and (min-width: breakpoints.$connect-desk) {
+      font-size: var(--font-size-heading);
+    }
   }
-  .nav-bar__logo .ha {
-    font-weight: 600;
+
+  .nav-bar__mobile {
+    align-items: center;
+    display: flex;
+    gap: var(--space-small);
+
+    @media only screen and (min-width: breakpoints.$connect-desk) {
+      display: none;
+    }
   }
-  .nav-bar__logo .product {
-    font-weight: 300;
+
+  .menu-btn {
+    align-items: center;
+    background: var(--color-ha-blue);
+    border: 0;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    display: inline-flex;
+    height: 2rem;
+    justify-content: center;
+    padding: var(--space-xsmall);
+    width: 2rem;
+
+    span {
+      align-items: center;
+      display: flex;
+      height: 1.5rem;
+      justify-content: center;
+      padding: 0.1875rem;
+      width: 1.5rem;
+    }
+
+    svg {
+      display: block;
+      height: 1.125rem;
+      width: 1.125rem;
+    }
   }
+
+  /* Folded: the links drop down under the bar from the menu button. */
+  nav {
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 100%;
+
+    @media only screen and (min-width: breakpoints.$connect-desk) {
+      position: static;
+    }
+  }
+
   .nav-links {
+    align-items: stretch;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-banner-stroke);
+    display: none;
+    flex-direction: column;
+    gap: 0;
     list-style: none;
     margin: 0;
-    padding: 0;
-    display: flex;
-    align-items: center;
-    gap: 24px;
-  }
-  .link {
-    font-family: var(--fonts-primary);
-    font-weight: 500;
-    font-size: var(--menu);
-    color: var(--text-display);
-    text-decoration: none;
-    line-height: 1;
-  }
-  .link:hover {
-    color: var(--cta-secondary-hover);
-  }
-  .nav-links__cta {
-    padding: 4px;
-  }
-  .nav-bar__mobile {
-    display: none;
-    align-items: center;
-    gap: 8px;
-  }
-  .menu-btn {
-    width: 32px;
-    height: 32px;
-    padding: 4px;
-    border: 0;
-    border-radius: var(--r-full);
-    background: var(--cta-default);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-  }
-  .menu-btn span {
-    width: 24px;
-    height: 24px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 3px;
-  }
-  .menu-btn svg {
-    display: block;
-    width: 18px;
-    height: 18px;
-  }
-  @media (max-width: 960px) {
-    .nav-bar__inner {
-      min-height: 64px;
-      padding-top: 12px;
-      padding-bottom: 12px;
-    }
-    .nav-bar__logo {
-      font-size: 22px;
-    }
-    .nav-bar__mobile {
+    padding: var(--space-small) var(--layout-gutter) var(--space-large);
+
+    &.is-open {
       display: flex;
     }
-    nav {
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 100%;
+
+    li {
+      border-bottom: 1px solid var(--color-banner-stroke);
     }
-    .nav-links {
-      display: none;
-      flex-direction: column;
-      align-items: stretch;
-      gap: 0;
-      background: #fff;
-      border-bottom: 1px solid var(--banner-stroke);
-      padding: 8px var(--margin) 16px;
-    }
-    .nav-links.is-open {
-      display: flex;
-    }
-    .nav-links li {
-      border-bottom: 1px solid var(--banner-stroke);
-    }
-    .link {
-      display: block;
-      padding: 16px 0;
-      font-size: 16px;
-    }
-    .nav-links__cta {
-      display: none;
-    }
-  }
-  /* Small phones: a smaller name, so the bar fits without pushing the
-     menu button off the screen. */
-  @media (max-width: 400px) {
-    .nav-bar__inner {
-      gap: 12px;
-    }
-    .nav-bar__logo {
-      font-size: 18px;
-    }
-  }
-  /* The narrowest screens: "Get Link" moves from the bar into the menu. */
-  @media (max-width: 340px) {
-    .nav-bar__mobile > :global(.cta) {
-      display: none;
-    }
-    .nav-links .nav-links__cta {
-      display: block;
+
+    @media only screen and (min-width: breakpoints.$connect-desk) {
+      align-items: center;
+      background: none;
       border-bottom: 0;
-      padding: 16px 0 0;
+      display: flex;
+      flex-direction: row;
+      gap: var(--space-xlarge);
+      padding: 0;
+
+      li {
+        border-bottom: 0;
+      }
+    }
+  }
+
+  .link {
+    color: var(--color-ink);
+    display: block;
+    font-family: var(--font-heading);
+    font-size: var(--font-size-large);
+    font-weight: 500;
+    line-height: 1;
+    padding-block: var(--space-large);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--color-ha-blue-dark);
+    }
+
+    @media only screen and (min-width: breakpoints.$connect-desk) {
+      display: inline;
+      font-size: var(--font-size-medium);
+      padding-block: 0;
+    }
+  }
+
+  .nav-links__cta {
+    display: none;
+    padding: var(--space-xsmall);
+
+    @media only screen and (min-width: breakpoints.$connect-desk) {
+      display: list-item;
     }
   }
 </style>

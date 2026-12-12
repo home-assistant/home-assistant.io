@@ -1,0 +1,32 @@
+// Styles for revealAll() in src/lib/motion.ts: blocks marked
+// [data-reveal] fade up as they scroll into view. They are only hidden
+// under html.js-reveal, which the script adds, so without the script
+// (or with reduced motion) they simply show. data-delay="1" and "2"
+// stagger a block after its neighbors.
+//
+// Include it once in a page's styles, at the top level:
+//   @use "../../styles/reveal";
+//   @include reveal.blocks;
+// It writes global rules, so it works inside a scoped <style>.
+@mixin blocks {
+	:global(html.js-reveal [data-reveal]) {
+		opacity: 0;
+		transform: translateY(1rem);
+		transition:
+			opacity 0.6s ease,
+			transform 0.6s ease;
+	}
+
+	:global(html.js-reveal [data-reveal].is-in) {
+		opacity: 1;
+		transform: none;
+	}
+
+	:global(html.js-reveal [data-reveal][data-delay="1"]) {
+		transition-delay: 0.1s;
+	}
+
+	:global(html.js-reveal [data-reveal][data-delay="2"]) {
+		transition-delay: 0.25s;
+	}
+}
