@@ -78,7 +78,10 @@ Each device adds a set of sensors to Home Assistant.
     - Power fed to the grid (if positive) or consumed from the grid (if negative)
     - Power load as a generator (if positive) or consumer (if negative)
     - Battery charging power (if positive) or discharging power (if negative)
+    - Separate sensors for each direction of the grid, load, and battery power, such as grid import and grid export
+    - The meter mode of the system
     - Whether the battery is in standby, on Gen24 devices with a battery
+    - The battery mode of each inverter that reports one, for example to tell a battery calibration from unexpected grid charging. [Disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
     - Whether the system is currently supplying backup power during a grid outage, on Gen24, Tauro, and Verto devices with backup power configured
     - Photovoltaic production
     - Current relative self-consumption of produced energy
@@ -86,17 +89,18 @@ Each device adds a set of sensors to Home Assistant.
 
 - Inverter
 
-  The energy produced on the current day, year (not for Gen24 devices), and total produced energy, power, current, voltage, frequency, and status for an individual inverter.
+  The energy produced on the current day, year (not for Gen24 devices), and total produced energy, power, current, voltage, frequency, status, and error message for an individual inverter.
+  The numeric status and error codes and the state and color of the status LED are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
   Updated every minute.
 
 - Meter
 
-  Detailed information about power, current, and voltage, if supported, split among the phases.
+  Detailed information about energy, power, current, voltage, frequency, and power factor, and the location the meter is installed in. Power, current, voltage, and power factor are also split among the phases, if supported.
   Updated every minute.
 
 - Ohmpilot
 
-  Detailed information about energy, power, and temperature of your Ohmpilots.
+  Detailed information about energy, power, temperature, and state of your Ohmpilots.
   Updated every minute.
 
 - Storage
@@ -141,6 +145,8 @@ Modbus is the only interface that lets Home Assistant change settings on the inv
 - `Battery minimum reserve`: the state of charge the battery is not discharged below.
 
 The `AC power limit`, `Battery charge power limit`, and `Battery discharge power limit` setpoints each have a `switch` that turns the limit on and off: `AC power limiting`, `Battery charge power limiting`, and `Battery discharge power limiting`. `Battery grid charging` is a separate switch that allows or prevents charging the battery from the grid.
+
+The `AC power limit reference` and `Battery power limit reference` sensors show the power in watts that `100 %` stands for: the inverter's nominal power output for the `AC power limit`, and the battery's maximum charge rate for both battery limits.
 
 {% warning %}
 **Dynamic power reduction** is what implements an export cap agreed with your grid operator, because it measures at the grid connection point. The `AC power limit` cannot do that, as it only knows the inverter's own output. If Modbus outranks **Dynamic power reduction**, holding the `AC power limit` on at `100 %` overrides that cap, which may put the installation outside what the grid operator allows.
