@@ -277,6 +277,9 @@
     An entity ID starts with the domain of the integration that provides the entity type of the entity.
     This can differ from the domain of the integration that set up the entity.
     For example, every light has an entity ID that starts with `light`, whichever integration set it up.
+  excerpt: >
+    Each integration in Home Assistant has a unique identifier: The domain. It
+    is often shown as the first part (before the dot) of entity IDs.
   link: /docs/configuration/entities_domains/#domains
   aliases:
     - domains
