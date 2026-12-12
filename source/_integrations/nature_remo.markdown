@@ -118,9 +118,13 @@ Hubs running older firmware do not report an online/offline flag; an unplugged h
 
 ## Troubleshooting
 
-{% details "The entry fails with an invalid or revoked access token" %}
+{% details "Home Assistant asks you to reauthenticate" %}
 
-Home Assistant could not authenticate against the Nature cloud, because the access token was revoked or belongs to an account that no longer exists. Generate a new token at [home.nature.global](https://home.nature.global/), delete the Nature Remo entry, and set the integration up again with the new token.
+The Nature cloud rejected the access token, because it was revoked or regenerated at [home.nature.global](https://home.nature.global/), or because it belongs to an account that no longer exists. The log shows "Access token is invalid or was revoked", and Home Assistant starts a reauthentication flow.
+
+To resolve this issue, generate a new access token, select **Reconfigure** on the integration's notification, and enter the new token. The integration reconnects without losing your existing entities or automations.
+
+The new token must belong to the same Nature account that the entry was set up with, so a token for a different account is rejected with **The access token belongs to a different Nature account.** To add a second Nature account, set the integration up again with that account's token.
 
 {% enddetails %}
 
