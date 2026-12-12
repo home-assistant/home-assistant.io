@@ -112,6 +112,8 @@ Devices that report the modulation of their internal pump have the following sen
 
 Not every device reports both. Some gas boilers only report the target.
 
+Heating circuits that report it have a **Target supply temperature** sensor: the supply temperature the heating curve currently asks for.
+
 {% include integrations/actions.md %}
 
 ## Viessmann ViCare automation examples
