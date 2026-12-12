@@ -314,7 +314,7 @@
 - term: entity ID
   definition: >-
     The unique identifier of an entity, made of a domain and an object ID, separated by a dot.
-    The domain identifies the entity type of the entity.
+    The domain identifies the entity type.
     The object ID identifies the entity within that domain.
     Renaming an entity doesn't change its entity ID.
   link: /docs/configuration/entities_domains/#entity-ids
