@@ -39,7 +39,7 @@ The following dashboards are shown in the sidebar by default:
 
 - [Overview dashboard](#overview-dashboard)
 - [Activity dashboard](#activity-dashboard)
-- Energy dashboard
+- [Energy dashboard](#energy-dashboard)
 - [History dashboard](#history-dashboard)
 - [Map dashboard](#map-dashboard)
 - [To-do lists dashboard](#to-do-lists-dashboard)
@@ -162,6 +162,16 @@ The predefined **History** dashboard is powered by the [History integration](/in
 ### Activity dashboard
 
 The predefined **Activity** dashboard is powered by the [Activity integration](/integrations/logbook/). To control which events to show or filter out, refer to the documentation of the Activity integration.
+
+### Energy dashboard
+
+The predefined **Energy** dashboard shows how much energy your home uses and produces, and what it costs.
+Home Assistant generates it from your energy settings.
+Until you add an energy source or device, the dashboard shows a setup wizard.
+After that, it only shows the tabs and cards for what you added, such as an **Electricity**, **Gas**, or **Water** tab, a **Now** tab with live values from power sensors, and a **Summary** tab that brings them together.
+
+To set up the **Energy** dashboard, add your energy sources and devices under {% my config_energy title="**Settings** > **Dashboards** > **Energy**" %}.
+For the steps, and to learn how to customize the **Energy** dashboard, refer to [Home energy management](/docs/energy/).
 
 ### Map dashboard
 
