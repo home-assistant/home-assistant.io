@@ -62,6 +62,8 @@ Each heating circuit also has an **Operating mode** select that offers all opera
 
 The `climate.set_temperature` action changes the temperature of the active program: the reduced or normal temperature, following your schedule, or the temperature of the preset if one is active. The presets *eco* and *comfort* are the Viessmann programs of the same name and end after 8 hours. Eco lowers the target temperature by 3 °C, and comfort heats to a temperature you configure. Number entities set the temperatures for the reduced, normal, and comfort programs, as well as the slope and shift of the heating curve.
 
+Devices that support extended heating also have an **Extended heating** switch per heating circuit, which keeps the last scheduled heating program active past its scheduled end time.
+
 The holiday programs appear as **Holiday** and **Holiday at home** binary sensors, with sensors for their start and end dates.
 
 ### Hot water
