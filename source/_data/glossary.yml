@@ -313,7 +313,8 @@
     - entities
 - term: entity integration
   definition: >-
-    An integration that provides an entity type for other integrations to use.
+    An integration that provides one kind of entity for other integrations to use.
+    Examples are the light and sensor integrations.
     An entity integration doesn't connect to a specific device or service itself.
   link: /docs/configuration/entity-and-system-integrations/#entity-integrations
   aliases:
