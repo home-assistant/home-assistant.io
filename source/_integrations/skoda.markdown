@@ -17,6 +17,7 @@ ha_platforms:
   - climate
   - device_tracker
   - number
+  - select
   - sensor
   - switch
 ha_quality_scale: bronze
@@ -37,7 +38,7 @@ Keep an eye on the mileage, fuel or battery level, and estimated driving range. 
 
 Track the battery's state of charge, electric range, charging power, charging state, and estimated time until fully charged. Get notified when charging starts, finishes, is unexpectedly interrupted, or fails with an error.
 
-Start or stop charging from Home Assistant, for example to charge only when electricity is cheap. You can also change the charge limit, for example to charge to 100 % only before a long trip. The integration cannot schedule charging.
+Start or stop charging from Home Assistant, for example to charge only when electricity is cheap. You can also change the charge limit, for example to charge to 100 % only before a long trip, or limit the AC charging current. The integration cannot schedule charging.
 
 ### Control climate and monitor auxiliary heating
 
@@ -110,6 +111,14 @@ Numbers are only created for settings the vehicle supports changing remotely.
 
 The vehicle applies a new value with a short delay. After you change it, the number shows the requested value until the next data update reports the actual value.
 
+### Selects
+
+Selects are only created for settings the vehicle supports changing remotely.
+
+- **Maximum charging current**: The maximum AC charging current: 5, 10, 13, or 32 A, for vehicles that support charging and accept a maximum charging current in amperes. Vehicles that accept this setting don't get the **Reduced charging current** switch.
+
+The vehicle applies a new value with a short delay. After you change it, the select shows the requested value until the next data update reports the actual value.
+
 ### Sensors
 
 - **Mileage**: Total distance driven, from the odometer.
@@ -136,6 +145,9 @@ Switches are only created for commands the vehicle supports remotely.
 
 - **Charging**: Starts or stops charging. On while the vehicle is charging. Charging can only start while the charging cable is connected.
 - **Active ventilation**: Starts or stops active ventilation, for supported vehicles. On while the vehicle reports ventilation or preheating.
+- **Reduced charging current**: Sets the AC charging current to reduced when on, or to maximum when off, for vehicles that support charging and accept a reduced or maximum charging current. Vehicles that accept this setting don't get the **Maximum charging current** select.
+
+Each vehicle accepts only one of the two ways to set the charging current, and reports which one in its supported operations. Home Assistant creates the matching entity. If the vehicle doesn't report which one it accepts, neither entity is created. Both are configuration entities, so they are listed under **Configuration** on the device page.
 
 The vehicle applies a command with a short delay. After you switch it, the switch shows the requested state until the next data update reports the actual state.
 
@@ -176,7 +188,7 @@ The Škoda public API enforces a rate limit per Vehicle Identification Number (V
 
 ## Known limitations
 
-- The integration can start and stop charging, active ventilation, and the air conditioning, and change the charge limit and the target cabin temperature. It cannot control auxiliary heating, schedule charging, or lock or unlock the vehicle.
+- The integration can start and stop charging, active ventilation, and the air conditioning, and change the charge limit, the charging current, and the target cabin temperature. It cannot control auxiliary heating, schedule charging, or lock or unlock the vehicle.
 - Available sensors depend on the vehicle's model, powertrain, equipment, and the validity of Škoda Connect licenses.
 
 ## Troubleshooting
