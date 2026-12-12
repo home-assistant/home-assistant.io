@@ -52,7 +52,11 @@ IP address:
 
 ## Supported functionality
 
-The Harbor Sleep integration provides select, sensor, and switch entities for the connected Harbor device.
+The Harbor Sleep integration provides binary sensor, select, sensor, and switch entities for the connected Harbor device.
+
+### Binary sensors
+
+- **Night vision**: On while the camera's infrared night vision is engaged. When **Night mode** is set to **Auto**, the camera turns night vision on and off by itself as the light changes, so use this sensor to see whether night vision is actually on, for example to trigger an automation when the room goes dark.
 
 ### Selects
 
