@@ -84,7 +84,7 @@ The monitored metrics are:
 - Receive and transmit rates of each LAN port, in kB/s (disabled by default)
 - Number of clients connected to each Wi-Fi network
 
-There is one Wi-Fi client sensor for each network and band. If you add a new network on the router, reload the integration to get its sensor.
+There is one Wi-Fi client sensor for each network and band. Sensors for new networks are added automatically.
 
 ## Binary sensor
 
