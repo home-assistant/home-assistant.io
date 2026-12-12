@@ -103,6 +103,8 @@ Gas boilers that report their target temperature have a **Boiler target temperat
 
 Gas boilers that report why their burner stopped have a diagnostic sensor for each stop reason, such as **Normal burner stops**, **Burner stops by flame loss**, and **Burner stops without ignition at start**. Each sensor counts how often the burner has stopped for that reason in total. These sensors are disabled by default, so enable the ones you want to follow.
 
+Pellet boilers that report their pellet storage have a **Fuel level** sensor that shows the amount of pellets currently in the storage in kilograms. The **Fuel capacity** and **Fuel minimum** diagnostic sensors show the size of the storage and the minimum amount. These two sensors are disabled by default, so enable them if you want to follow them.
+
 Devices that report their internal pump have an **Internal pump** binary sensor that shows whether the pump is running.
 
 Devices that report the modulation of their internal pump have the following sensors:
