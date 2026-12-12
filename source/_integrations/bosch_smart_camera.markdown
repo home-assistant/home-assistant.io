@@ -73,6 +73,10 @@ The **Firmware** entity shows the installed firmware version of a camera and whe
 
 The **Camera light** entity switches the light of an Eyes Outdoor camera on and off. The light cannot be dimmed. The entity is only added for the Eyes Outdoor camera.
 
+### Gen2 camera lights
+
+Gen2 outdoor cameras provide the dimmable lights **Front light**, **Top LED** and **Bottom LED**. Setting a brightness of 0 turns a light off. The color or white balance configured on the camera is kept.
+
 ## Data updates
 
 The integration polls the Bosch cloud for the list of cameras every 5 minutes. The image of a camera is only retrieved when it is requested.
