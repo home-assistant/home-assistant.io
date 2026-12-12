@@ -23,7 +23,7 @@ Ubiquiti UISP products cannot be managed from their popular [UniFi](/integration
 
 ## Prerequisites
 
-This integration only supports devices running airOS 6 or 8 and already configured using your browser or the UISP app.
+This integration only supports devices running airOS 6 or 8, or airMAX GigaBeam devices running their own firmware version 1, already configured using your browser or the UISP app.
 
 {% include integrations/config_flow.md %}
 
@@ -46,6 +46,11 @@ Do you have a device that works? We’d love to hear [your experience](#feedback
 - NanoStation 5AC Loco (Loco5AC)
 - PowerBeam 5AC: 620 (PBE-5AC-620) and Gen2 (PBE-5AC-Gen2)
 
+### airMAX GigaBeam
+
+- GigaBeam (GBE) running firmware 1.4 and 1.5
+
+See [GigaBeam](#gigabeam) for the additional entities provided for these devices.
 
 ## Operating roles
 
@@ -97,9 +102,39 @@ These sensors show the actual data transfer rate (receive and transmit) for this
 
 Performance in <abbr title="decibels">dB</abbr> for the device antenna. See [Gain](https://en.wikipedia.org/wiki/Gain_(antenna)) on Wikipedia.
 
+## GigaBeam
+
+The airMAX GigaBeam establishes its link over two radios: a 60 GHz radio providing the main, high-capacity link and a 5 GHz radio acting as a backup. When the 60 GHz link is interrupted, for example by heavy rain, traffic automatically continues over the 5 GHz radio.
+
+The common sensors, such as [Wireless Frequency](#wireless-frequency) and [Download capacity & Upload capacity](#download-capacity--upload-capacity), report on the 60 GHz main radio. In addition, the following entities are provided for GigaBeam devices.
+
+### 60 GHz link and 5 GHz link
+
+Binary sensors showing whether each radio currently has a link with the remote device. Use the 5 GHz link to detect when your backup is unavailable.
+
+### Active band
+
+Shows which radio is currently carrying the traffic, either `60 GHz` or `5 GHz`.
+
+### Link availability, 60 GHz availability and 5 GHz availability
+
+The percentage of the wireless service time, as counted by the device across reboots, that the link and each of the radios was connected.
+
+### Additional sensors
+
+The following sensors are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) and can be enabled when needed:
+
+- **60 GHz signal** and **5 GHz signal**: The received signal strength of each radio.
+- **60 GHz signal-to-noise ratio**: The signal-to-noise ratio of the 60 GHz radio.
+- **60 GHz link uptime** and **5 GHz link uptime**: How long each radio has been connected since its link was last established.
+- **60 GHz connected time** and **5 GHz connected time**: The total time each radio was connected, as counted by the device across reboots.
+- **5 GHz frequency**: The frequency of the 5 GHz backup radio.
+- **5 GHz download capacity** and **5 GHz upload capacity**: The estimated link capacity of the 5 GHz backup radio.
+- **Time since NTP sync**: How long ago the device clock was last synchronized with its <abbr title="Network Time Protocol">NTP</abbr> server, according to the device's own clock. A steadily growing value means the device has not synchronized recently, for example because its NTP server cannot be reached. A negative value means the device clock moved backward after the last synchronization, so the clock is incorrect. An incorrect clock also affects the availability values reported by the device.
+
 ## Update
 
-Firmware updates are supported for devices running firmware v8. A link to the release notes is provided, and we strongly recommend reviewing them to avoid unforeseen consequences. Starting an update from Home Assistant will download the available firmware and begin installation on the device.
+Firmware updates are supported for devices running firmware v8. Firmware updates for GigaBeam devices are not supported. A link to the release notes is provided, and we strongly recommend reviewing them to avoid unforeseen consequences. Starting an update from Home Assistant will download the available firmware and begin installation on the device.
 
 {% important %}
 Updating firmware will interrupt connectivity. Always review the release notes to confirm compatibility and follow any upgrade order that Ubiquiti recommends for your local and remote devices.
@@ -112,7 +147,7 @@ Device data is polled every 60 seconds. Firmware availability is checked once pe
 
 ## Examples
 
-### Detect link degradation
+### Automation: Detect link degradation
 
 As both stations need to maintain <abbr title="Line-of-Sight">LoS</abbr> between each other, the greater their distance, the more likely something will occasionally obstruct the path. A construction site crane might be in the way, or your local window cleaners might have slightly tapped your Access Point, causing its antenna to become misaligned. While the link might still be operational, it will definitely not be providing the capacity it had before. This automation example will notify you of an unexpected change in your link's capacity bandwidth.
 
@@ -142,6 +177,27 @@ automation:
 ```
 
 The above currently caters for a 25% degradation of 450 Mbit/s. If you want to consider your actual capacity in a dynamic approach, we suggest looking into the [Statistics](/integrations/statistics/) integration.
+
+### Automation: Detect a GigaBeam running without backup
+
+When the 5 GHz backup link of a GigaBeam is down, an interruption of the 60 GHz link will take your connection down entirely. This automation notifies you when the 5 GHz link has been down for 10 minutes.
+
+```yaml
+automation:
+  alias: "GigaBeam backup link down"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.gigabeam_5_ghz_link
+      to: "off"
+      for:
+        minutes: 10
+  actions:
+    - action: notify.send_message
+      data:
+        message: "The GigaBeam 5 GHz backup link is down"
+      target:
+        entity_id: notify.notifier
+```
 
 ## Troubleshooting
 
