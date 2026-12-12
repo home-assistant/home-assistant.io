@@ -10,6 +10,14 @@ As the Eagle 3 runs the same API as the Eagle 200, Home Assistant will set up yo
 
 {% include integrations/config_flow.md %}
 
+## Reconfiguration
+
+To update the hostname, IP address, or installation code, go to **Settings** > **Devices & services**, select **Rainforest Eagle**, and choose
+**Reconfigure** from the entry's three-dot menu.
+
+The Cloud ID is read-only. Reconfiguration keeps the existing gateway and meter. If the configured meter is disconnected, wait for it to reconnect and
+try again. If you are replacing the gateway, add it as a new integration entry.
+
 ## Meter connectivity
 
 For Eagle-200 and Eagle 3 gateways, the **Meter connectivity** binary sensor reports whether the gateway is connected to its electricity meter. Its state is **Connected** or **Disconnected**. If Home Assistant cannot retrieve data from the gateway, the sensor becomes **Unavailable** instead.
