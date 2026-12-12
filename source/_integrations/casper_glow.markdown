@@ -1,27 +1,7 @@
 ---
-title: Casper Glow
 description: Instructions on how to integrate Casper Glow lights into Home Assistant.
-ha_category:
-  - Binary Sensor
-  - Button
-  - Light
-  - Select
-  - Sensor
-ha_bluetooth: true
 ha_release: 2026.4
-ha_iot_class: Local Polling
-ha_codeowners:
-  - '@mikeodr'
 ha_domain: casper_glow
-ha_config_flow: true
-ha_platforms:
-  - binary_sensor
-  - button
-  - light
-  - select
-  - sensor
-ha_integration_type: device
-ha_quality_scale: silver
 ---
 
 The **Casper Glow** {% term integration %} allows you to control your [Casper Glow](https://casper.com/products/glow) light from Home Assistant over Bluetooth. The Casper Glow is a portable dimmable light designed as a sleep aid, featuring a gentle dimming sequence that gradually lowers brightness to help you fall asleep. You can incorporate it into your bedtime automations to control brightness levels.
@@ -77,10 +57,37 @@ The **Casper Glow** {% term integration %} provides the following entities.
 - **Battery**
   - **Description**: Reports the current battery level of the Glow as a percentage.
 
+- **Dimming end time** ([disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity))
+  - **Description**: Shows the projected time when the current dimming sequence will end. This value is a timestamp that updates only when there is a significant change during a poll interval. Such as pausing or resuming dimming, or manually adjusting the physical light.
+
 #### Selects
 
 - **Dimming time**
   - **Description**: Configures how long the dimming sequence lasts before the light turns off. You can choose between 15, 30, 45, 60, or 90 minutes. The new dimming time takes effect the next time the light is turned on.
+
+## Examples
+
+### Bedtime routine
+
+Start a dimming sequence at a set time each night. This blueprint lets you pick your bedtime and how long the light takes to dim, so your Glow is ready when you are.
+
+{% blueprint_example blueprint="casper_glow/bedtime_routine.yaml" %}
+
+### Pause on motion
+
+Keep the light from dimming while you're still up. This blueprint pauses the dimming sequence whenever motion is detected, so the light holds its brightness until you settle in.
+
+{% blueprint_example blueprint="casper_glow/pause_on_motion.yaml" %}
+
+### Turn on and hold at nightlight level
+
+Turn on the Glow and let it dim down to a soft nightlight, then hold it there. This blueprint starts the dimming sequence and automatically pauses it when a set number of minutes remain, leaving a gentle glow in the room through the night.
+
+{% note %}
+The `sensor.jar_dimming_end_time` sensor is disabled by default. You must enable it manually for this blueprint to work correctly.
+{% endnote %}
+
+{% blueprint_example blueprint="casper_glow/turn_on_pause_nightlight.yaml" %}
 
 ## Data updates
 

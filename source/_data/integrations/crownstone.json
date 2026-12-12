@@ -1,0 +1,6 @@
+{
+  "domain": "crownstone",
+  "name": "Crownstone",
+  "integration_type": "system",
+  "iot_class": "cloud_push"
+}

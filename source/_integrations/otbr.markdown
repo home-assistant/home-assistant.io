@@ -1,14 +1,6 @@
 ---
-title: OpenThread Border Router
-ha_category:
-  - Other
 ha_release: 2023.2
-ha_codeowners:
-  - '@home-assistant/core'
 ha_domain: otbr
-ha_iot_class: Local Polling
-ha_integration_type: service
-ha_config_flow: true
 ---
 
 The **OpenThread Border Router** {% term integration %} allows calling an OpenThread Border Router's REST API from Python and via WebSocket.
@@ -22,5 +14,7 @@ This integration is installed automatically when the **OpenThread Border Router*
 Installing this integration manually is an advanced use case, for example if you run your own border router. If you do have such a use case, follow these steps:
 
 {% include integrations/config_flow.md %}
+
+When asked to provide a URL, enter the address of your border router's REST API. The URL uses plain HTTP, not HTTPS, and includes the host and port of your border router. A standard OpenThread border router exposes its REST API on port `8081`, so your URL typically looks like `http://192.168.1.42:8081`. Replace the IP address with your border router's IP address.
 
 To view the app documentation, go to {% my supervisor_addon title="**Settings** > **Apps** > **OpenThread Border Router**" addon="core_openthread_border_router" %} and select the **Documentation** tab.

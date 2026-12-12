@@ -1,37 +1,19 @@
 ---
-title: SMLIGHT SLZB
 description: The SMLIGHT SLZB integration allows users to monitor and manage their SMLIGHT SLZB devices from directly within Home Assistant.
-ha_category:
-  - Binary sensor
-  - Button
-  - Remote
-  - Sensor
-  - Switch
-  - Update
 ha_release: 2024.9
-ha_iot_class: Local Push
-ha_config_flow: true
 ha_domain: smlight
-ha_zeroconf: true
-ha_platforms:
-  - binary_sensor
-  - button
-  - diagnostics
-  - light
-  - remote
-  - sensor
-  - switch
-  - update
-ha_codeowners:
-  - '@tl-sl'
-ha_integration_type: device
-ha_dhcp: true
-ha_quality_scale: silver
 ---
 
-The [SMLIGHT](https://smlight.tech) SLZB Ethernet Zigbee coordinators provide a reliable and convenient way to integrate Zigbee devices into your smart home setup. By placing the Zigbee gateway closer to your devices, you can improve connectivity and reduce interference, avoiding the limitations of gateways hidden in cupboards or distant locations.
+The **SMLIGHT SLZB** {% term integration %} allows you to monitor and manage your [SLZB](https://smlight.tech/) devices directly from Home Assistant. This integration provides direct access to many features available in the SLZB device's web UI, such as managing firmware updates, monitoring device health through diagnostic sensors, and controlling settings like LED modes or restarting the device.
 
-The **SMLIGHT SLZB** {% term integration %} allows you to monitor and manage your SLZB devices directly from Home Assistant. This integration provides direct access to many features available in the SLZB device's web UI, such as managing firmware updates, monitoring device health through diagnostic sensors, and controlling settings like LED modes or restarting the device. These features can also be incorporated into your automations for central control.
+## Use cases
+
+Here are some examples of how you can use the SMLIGHT integration in your smart home:
+
+- Automated off-peak upgrades: Set up an automation to automatically install SMLIGHT core or Zigbee firmware updates during off-peak hours (for example, at 3:00 AM on a Tuesday) to ensure your coordinators are always up to date with zero manual intervention or network disruption.
+- Status LED sleep scheduling: Use an automation to turn off status LEDs overnight when the room is occupied or when your house enters "Sleep" mode by toggling the **Disable LEDs** switch.
+- Hardware health alerts: Create an automation to send an alert if the **Core temperature** or **Zigbee temperature** exceeds a threshold (for example, 65°C), which is particularly useful if the device is installed in a hot attic, server cabinet, or electrical closet.
+- Infrared (IR) control: Connect the IR Emitter entity of an SLZB-Ultima device to a media player or climate platform via an infrared integration to automate legacy televisions or air conditioners when room occupancy is detected.
 
 ## Prerequisites
 
@@ -119,31 +101,79 @@ The following update entities will be created:
 
 - **Core firmware** - Core firmware updates of SLZB firmware
 - **Zigbee firmware** - Firmware updates of Zigbee chip
+- **Z-Wave firmware** - Firmware updates of the Z-Wave chip, on devices with a Z-Wave radio
 
 The updates offered in Home Assistant will match your currently installed firmware. This is based on the firmware channel (dev, release) and for Zigbee also on the firmware type (coordinator, router, Thread). If you wish to switch channels, install the different firmware type in the SMLIGHT web UI. You will get notifications when new firmware updates are available to install.
+
+#### Installing a specific firmware version
+
+By default, the update entities install the latest firmware. You can also install a specific version, for example to go back to a previous version after an update.
+
+1. Go to {% my tools_actions title="**Settings** > **Tools** > **Actions**" %}.
+2. Search for and select **Update: Install update**.
+3. As the target, select the **Core firmware**, **Zigbee firmware**, or **Z-Wave firmware** update entity of your SLZB device.
+4. Enable **Version** and enter the version you want to install.
+5. Select **Perform action**.
+
+You can also use the **Install update** action with a version in an automation or a script.
+
+For core firmware, the version looks like `v3.4.3.dev1`. For Zigbee firmware, it's the firmware release date, for example, `20250212`. You can only install a version that SMLIGHT offers on your device's current firmware channel and, for Zigbee, its current firmware type. Home Assistant shows an error if the version isn't available or is already installed. Installing core firmware restarts the SLZB device.
+
+{% details "YAML example for installing a specific core firmware version" %}
+
+{% example %}
+action: |
+  action: update.install
+  target:
+    entity_id: update.slzb_ultima3_core_firmware
+  data:
+    version: "v3.4.3.dev1"
+{% endexample %}
+
+{% enddetails %}
+
+For more details, see the [**Install update**](/actions/update.install/) action.
 
 ### Peripherals
 
 SLZB-Ultima devices support additional peripherals not found on other SLZB adapters, including an Ambilight LED strip, an infrared remote controller, and a buzzer. Support for these peripherals is being added progressively. The following entities are currently available.
 
-### Lights
+#### Lights
 
 - **Ambilight** - Controls the LED strip on the front of the Ultima device, including selecting built-in effects. The `color2`, `speed`, and `direction` properties used by some effects are not yet supported.
 
-### Remote
+#### Infrared
 
-- **IR Remote** - Sends raw infrared codes using the built-in IR transmitter on the Ultima device.
+- **Infrared emitter** - Allows other integrations to send infrared commands.
+- **Infrared receiver** - Allows other integrations to receive infrared signals.
 
-To send a raw IR code, use the [`remote.send_command`](/integrations/remote/) action. Pass the raw IR code as the `command` parameter. Raw IR codes can be captured from a physical remote using the IR receiver in the SLZB-OS web UI, under **IR Learn & Replay**.
+For more details, see the [Infrared integration](/integrations/infrared/).
 
-```yaml
-actions:
-  - action: remote.send_command
-    target:
-      entity_id: remote.slzb_ultima_ir_remote
-    data:
-      command: "b6580d200d200d0a0c0a0d090d0a0d090d200d0a..."
-```
+## Bluetooth remote adapter (proxy)
+
+SMLIGHT SLZB U-series devices running SLZB-OS can act as a Bluetooth remote adapter (proxy). They scan for and forward Bluetooth advertisement data to Home Assistant.
+
+To use the Bluetooth remote adapter, select a [scanning mode](/connectivity/bluetooth/#scanning-modes) in the integration options:
+
+1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
+2. Select **Configure** on the **SMLIGHT SLZB** card.
+3. Select a **Bluetooth scanning mode**.
+
+Setting a mode other than **Disabled** automatically enables the Bluetooth remote adapter on the SMLIGHT device.
+
+{% important %}
+Changing the mode from **Disabled** to another mode, or back to **Disabled**, restarts the SLZB device to apply the change. During the restart, its Zigbee or Thread radios are unavailable. Applications connected to them, such as ZHA, Zigbee2MQTT, or an OpenThread Border Router, lose their connection and might not reconnect automatically. Make this change at a convenient time, and check those applications afterward. Changing between the other modes does not restart the device.
+{% endimportant %}
+
+{% tip %}
+SMLIGHT devices do _not_ support proxying active (GATT) connections.
+{% endtip %}
+
+For more details, see [Remote adapters (Bluetooth proxies)](/connectivity/bluetooth/#remote-adapters-bluetooth-proxies) in the [Bluetooth integration](/integrations/bluetooth).
+
+## Actions
+
+{% include integrations/actions.md %}
 
 ## Removing the integration
 
@@ -163,7 +193,7 @@ Certain advanced features are not supported directly within this integration and
 
 ## Troubleshooting
 
-- In the unlikely event you encounter issues after a firmware update, you can always downgrade the firmware to a previously stable version using the device's web UI.
+- In the unlikely event you encounter issues after a firmware update, you can go back to a previous firmware version from Home Assistant, as described in [Installing a specific firmware version](#installing-a-specific-firmware-version), or from the device's web UI.
 
 - If you require access to the SLZB device over IPv6, this can be enabled on the device's web UI.
 

@@ -1,145 +1,175 @@
 ---
-title: OpenDisplay
 description: Instructions on how to integrate OpenDisplay e-paper displays into Home Assistant.
-ha_category:
-  - DIY
-ha_bluetooth: true
 ha_release: 2026.4
-ha_iot_class: Local Push
-ha_codeowners:
-  - '@g4bri3lDev'
 ha_domain: opendisplay
-ha_config_flow: true
-ha_platforms:
-  - diagnostics
-ha_integration_type: device
-ha_quality_scale: silver
 ---
 
-The **OpenDisplay** {% term integration %} lets you use [OpenDisplay](https://opendisplay.org/) e-paper displays with Home Assistant over Bluetooth Low Energy.
+The **OpenDisplay** {% term integration %} lets you use [OpenDisplay](https://opendisplay.org/) e-paper displays with Home Assistant over Bluetooth Low Energy. You can upload images to the display from automations and scripts.
 
 ## Supported devices
 
-Any device running the [OpenDisplay firmware](https://opendisplay.org/firmware/install/).
-For a full list of supported boards and displays, see the [OpenDisplay hardware compatibility page](https://opendisplay.org/firmware/seeed_display_compatibility.html).
+Any device running the [OpenDisplay firmware](https://opendisplay.org/firmware/install/) is supported. For a full list of supported boards and displays, see the [OpenDisplay hardware compatibility page](https://opendisplay.org/firmware/seeed_display_compatibility.html).
 
 ## Unsupported devices
 
-- Displays with 40-pin or 60-pin connectors (for example, 10.3" monochrome panels) are not supported due to connector incompatibility.
-- Shelly Bluetooth proxies do not support active BLE connections and cannot be used to upload images.
+- Displays with 40-pin or 60-pin connectors, such as 10.3-inch monochrome panels, are not supported because of connector incompatibility.
+- Shelly Bluetooth proxies do not support active Bluetooth Low Energy connections and cannot upload images.
 
 ## Prerequisites
 
-- A working [Bluetooth](/integrations/bluetooth) setup that supports active connections:
-  - **Built-in adapter**: Supported
-  - **ESPHome Bluetooth proxy**: Supported (firmware 2022.9.3 or later)
-  - **Shelly Bluetooth proxy**: Not supported
-- An OpenDisplay device powered on and within Bluetooth range.
+- A working [Bluetooth](/integrations/bluetooth) setup that supports active connections, for example:
+  - Built-in Bluetooth adapter
+  - ESPHome Bluetooth proxy with firmware 2022.9.3 or later
+- An OpenDisplay device that is powered on and within Bluetooth range.
 
 {% include integrations/config_flow.md %}
 
 Once the [Bluetooth](/integrations/bluetooth) integration is active, OpenDisplay devices are discovered automatically.
 
-## Actions
+### Encryption
 
-### Action: Upload image
+OpenDisplay devices can require AES-128 encryption for Bluetooth Low Energy communication. If your device requires encryption, the setup flow asks for the 32-character hexadecimal encryption key after the initial connection attempt. The device shows the key when it starts.
 
-The `opendisplay.upload_image` action allows you to upload an image to a display. The image is resized and dithered to match the display's resolution and color palette.
+{% tip %}
+To avoid typing the key, scan the QR code on the device display. The page that opens shows the encryption key. Copy the key, and paste it into Home Assistant.
+{% endtip %}
 
-| Data attribute      | Description                                                                                      | Required | Default   |
-| ------------------- | ------------------------------------------------------------------------------------------------ | -------- | --------- |
-| `device_id`         | The OpenDisplay device to upload the image to.                                                   | Yes      | -         |
-| `image`             | The image to upload, selected from a media source.                                               | Yes      | -         |
-| `rotation`          | Clockwise rotation in degrees: 0, 90, 180, or 270.                                               | No       | 0         |
-| `dither_mode`       | Dithering algorithm for converting to the display's color palette.                               | No       | Burkes    |
-| `refresh_mode`      | Refresh mode to use. Full clears ghosting but is slower; fast is not supported on all displays.  | No       | Full      |
-| `fit_mode`          | How the image is fitted to the display.                                                          | No       | Contain   |
-| `tone_compression`  | Dynamic range compression strength as a percentage (0–100). Omit to use automatic adjustment.    | No       | Automatic |
+If the encryption key changes after you set up the device, Home Assistant prompts you to enter the new key.
 
-**Refresh modes**:
+## Supported functionality
 
-- **Full**: Clears ghosting but takes longer
-- **Fast**: Faster refresh, not supported on all displays
+The **OpenDisplay** integration provides the following entities.
 
-**Dither modes**: None, Burkes, Ordered, Floyd-Steinberg, Atkinson, Stucki, Sierra, Sierra Lite, Jarvis, Judice, and Ninke
+### Binary sensors
 
-**Fit modes**:
+- **Connectivity**: Reports whether Home Assistant has recently received a Bluetooth Low Energy advertisement from the device.
 
-- **Contain**: Scale to fit within the display, pad remaining space with white
-- **Cover**: Scale to fill the display, crop edges that overflow
-- **Stretch**: Distort to fill the exact display dimensions
-- **Crop**: Center-crop at native resolution without scaling
+### Sensors
 
-## Examples
+Devices configured with [OpenDisplay Flex](https://opendisplay.org/protocol/flex-standard.html), including devices set up with an OpenDisplay Toolbox preset, can provide the following diagnostic sensors. Other OpenDisplay devices provide only the **Connectivity** binary sensor.
 
-### Uploading an image
+- **Temperature**: The device chip temperature. [Disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
+- **Battery voltage**: The voltage of the attached battery. Available when the device uses battery or solar power. Disabled by default.
+- **Battery**: The battery charge as a percentage. Available when the device uses battery or solar power.
 
-{% details "Upload an image from local media" %}
+### Button events
 
-{% raw %}
+[OpenDisplay Flex](https://opendisplay.org/protocol/flex-standard.html) devices with configured physical inputs provide {% term event %} entities. Home Assistant creates one event entity for each physical button.
 
-```yaml
-action: opendisplay.upload_image
-data:
-  device_id: "your_device_id"
-  image:
-    media_content_id: "media-source://media_source/local/photo.png"
-    media_content_type: "image/png"
-```
+- `press_start`: The button was pressed.
+- `press_end`: The button was released.
 
-{% endraw %}
+To start an automation when you press a button, use the [Button pressed](/triggers/button.pressed/) trigger.
+
+{% note %}
+Home Assistant detects button events by comparing Bluetooth Low Energy advertisements, so it does not need an active Bluetooth connection. A press and release that happens between two advertisements might not be detected.
+{% endnote %}
+
+{% include integrations/actions.md %}
+
+## OpenDisplay automation examples
+
+You can use automations to show information or images at useful times.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Show a daily image every morning
+
+Show an image from your media folder on the display each morning.
+
+- **Trigger**: Time: 07:00:00
+- **Action**: OpenDisplay: Upload image
+  - **Device**: Your OpenDisplay device
+  - **Image**: The image to show
+
+{% details "Show example YAML" %}
+
+{% example %}
+automation: |
+  alias: "Show the daily image on the display"
+  triggers:
+    - trigger: time
+      at: "07:00:00"
+  actions:
+    - action: opendisplay.upload_image
+      data:
+        device_id: "a1b2c3d4e5f6"
+        image:
+          media_content_id: "media-source://media_source/local/daily.png"
+          media_content_type: "image/png"
+{% endexample %}
 
 {% enddetails %}
 
-### Updating the display on a schedule
+### Automation: Show an image at sunset
 
-You can use an {% term automation %} to refresh the display at a set time each day.
+Change the display image when the sun sets.
 
-{% details "Update display daily at 8:00 AM" %}
+- **Trigger**: Sunset
+- **Action**: OpenDisplay: Upload image
+  - **Device**: Your OpenDisplay device
+  - **Image**: The image to show
 
-{% raw %}
+{% details "Show example YAML" %}
 
-```yaml
-triggers:
-  - trigger: time
-    at: "08:00:00"
-actions:
-  - action: opendisplay.upload_image
-    data:
-      device_id: "your_device_id"
-      image:
-        media_content_id: "media-source://media_source/local/daily.png"
-        media_content_type: "image/png"
-```
-
-{% endraw %}
+{% example %}
+automation: |
+  alias: "Show a sunset image on the display"
+  triggers:
+    - trigger: sun.sunset
+  actions:
+    - action: opendisplay.upload_image
+      data:
+        device_id: "a1b2c3d4e5f6"
+        image:
+          media_content_id: "media-source://media_source/local/sunset.png"
+          media_content_type: "image/png"
+{% endexample %}
 
 {% enddetails %}
 
 ## Known limitations
 
-- BLE range is limited. Displays far from a Bluetooth adapter may experience unreliable transfers.
-- Starting a new upload while one is already in progress cancels the ongoing transfer.
+- Bluetooth Low Energy range is limited. Displays far from a Bluetooth adapter can have unreliable transfers.
+- Starting a new image upload cancels an upload that is already in progress for the same integration entry.
 
 ## Troubleshooting
 
-{% details "Device is not discovered" %}
+### Device is not discovered
 
-Check that the [Bluetooth](/integrations/bluetooth) integration is set up and working, then confirm your OpenDisplay device is powered on and in range of your Home Assistant host or a Bluetooth proxy.
+#### Resolution
 
-{% enddetails %}
+Check that the [Bluetooth](/integrations/bluetooth) integration is set up and working. Then, confirm that your OpenDisplay device is powered on and within range of your Home Assistant host or an ESPHome Bluetooth proxy.
 
-{% details "Upload fails with a connection error" %}
+### Authentication fails
 
-BLE connections can drop at longer ranges. Try moving the display closer to your Bluetooth adapter. If you are using an ESPHome proxy, check that it has a stable Wi-Fi connection.
+#### Description
 
-{% enddetails %}
+The encryption key stored in Home Assistant no longer matches the key on the device.
 
-{% details "Image appears rotated or upside down" %}
+#### Resolution
 
-The integration applies EXIF orientation automatically. If the result is still rotated, use the `rotation` parameter in the **Upload image** action to correct it manually.
+Go to {% my integration domain="opendisplay" title="**Settings** > **Devices & services** > **OpenDisplay**" %}, and select **Re-authenticate** to enter the correct key.
 
-{% enddetails %}
+### Image upload fails with a connection error
+
+#### Description
+
+Bluetooth Low Energy connections can drop at longer ranges.
+
+#### Resolution
+
+Move the display closer to your Bluetooth adapter. If you use an ESPHome Bluetooth proxy, check that it has a stable Wi-Fi connection.
+
+### Image appears rotated or upside down
+
+#### Description
+
+Home Assistant applies EXIF orientation automatically before processing the image.
+
+#### Resolution
+
+If the image is still rotated, use the **Rotation** option in the **Upload image** action to correct it.
 
 ## Removing the integration
 

@@ -1,27 +1,7 @@
 ---
-title: Bosch Alarm
 description: Integrate Bosch Alarms.
-ha_category:
-  - Alarm
-  - Binary Sensor
-  - Sensor
-  - Switch
 ha_release: 2025.4
-ha_iot_class: Local Push
-ha_config_flow: true
-ha_codeowners:
-  - '@mag1024'
-  - '@sanjay900'
 ha_domain: bosch_alarm
-ha_platforms:
-  - alarm_control_panel
-  - binary_sensor
-  - diagnostics
-  - sensor
-  - switch
-ha_integration_type: device
-ha_quality_scale: platinum
-ha_dhcp: true
 ---
 
 The **Bosch Alarm Panel** {% term integration %} allows you to connect your [Bosch Alarm Panel](https://www.boschsecurity.com) to Home Assistant to control and monitor your Bosch Alarm Panel.
@@ -62,19 +42,32 @@ The following {% term entities %} are provided:
 
 - [Alarm Control Panel](#alarm-control-panel)
 - [Binary Sensor](#binary-sensor)
+- [Button](#button)
 - [Sensor](#sensor)
 - [Switch](#switch)
 
 ### Alarm Control Panel
 
 This integration adds an Alarm Control Panel device for each configured area, with the ability to issue arm/disarm commands.
-This entity reports state (_disarmed_, _armed_away_, etc.).
- 
+This entity reports state, such as _disarmed_ or _armed_away_.
+
+Personal emergency (panic), fire, and gas alarms are reported as _triggered_ even when the area is disarmed. Burglary alarms are only reported as _triggered_ while the area is armed. A panic alarm applies to the whole panel, so every area reports it.
+
 ### Binary Sensor
 
 A binary sensor is added for each point configured on your alarm.
 
 Two binary sensors are added for each area to indicate whether it can be armed away or armed home.
+
+### Button
+
+A **Panic alarm** button is added to the panel device. Pressing it raises a panic alarm on the panel, recorded against the integration's configured user.
+
+The button is only available on panels that support raising a panic alarm remotely, and only when the integration is configured with a _User_ code (Solution) or an _Installer_ code (AMAX), as the panel needs a logged-in user to raise the alarm.
+
+{% warning %}
+A panic alarm is a real alarm. Depending on how your panel is programmed, it can sound the sirens and be reported to your monitoring service. The integration cannot cancel a panic alarm once it has been raised; clear it from a codepad.
+{% endwarning %}
 
 ### Sensor
 
@@ -107,33 +100,9 @@ A switch is added for each output configured on the panel. Note that for some pa
 
 Three switches are added per door, which allow for locking, securing, or momentarily unlocking the door.
 
-## Actions
+A **Bypassed** switch is added for each point that can be bypassed. Turning it on bypasses the point, so it is ignored when the area is armed, and turning it off restores the point. Bypass switches are only added on panels that support bypassing points remotely, and only for points that the integration's configured user is authorized to bypass. Points bypassed or restored from a codepad are also reflected in the switch.
 
-The integration provides the following actions.
-
-### Action: Set panel date and time
-
-The `bosch_alarm.set_date_time` action is used to update the date and time on the panel.
-
-- **Data attribute**: `config_entry_id`
-  - **Description**: The ID of the config entry of the panel being updated.
-  - **Optional**: No
-
-- **Data attribute**: `datetime`
-  - **Description**: The date and time to set. Defaults to the current date and time if it is not set.
-  - **Optional**: Yes
-
-{% raw %}
-
-```yaml
-# Example: Update the panel’s date and time
-action: bosch_alarm.set_date_time
-data:
-  config_entry_id: "YOUR_CONFIG_ENTRY_ID"
-  datetime: "2025-05-01T12:00:00"
-```
-
-{% endraw %}
+{% include integrations/actions.md %}
 
 ## Authentication
 
@@ -147,7 +116,7 @@ The integration will prompt for the required passcodes, which depend on the pane
 | G Series | Automation |
 | AMAX     | Both       |
 
-[^2]: The user needs to have the "master code functions" authority if you wish to interact with history events.
+[^2]: The user needs to have the "master code functions" authority if you wish to interact with history events, and the authority to bypass points if you wish to bypass points.
 
 {% important %}
 Since the _Mode 2_ automation user has "superuser" privileges, it bypasses the regularly configured alarm pin: you will _not_ be prompted for a _User_ code when arming/disarming through the integration.
@@ -163,13 +132,12 @@ At startup, the integration checks whether your panel supports push data updates
 
 ### Turning on lights when walking into a room
 
-{% raw %}
 
 ```yaml
 automation:
   - alias: "Turn on light when walking into room"
     triggers:
-      - platform: state
+      - trigger: state
         entity_id:
           - binary_sensor.bosch_solution_3000_bedroom
         to: "on"
@@ -181,7 +149,6 @@ automation:
 
 ```
 
-{% endraw %}
 
 ## Reconfiguration
 
@@ -269,6 +236,7 @@ Some older firmwares for these panels use outdated certificates that are no long
 ## Known limitations
 
 - The integration does not allow you to configure the panel; you can instead do this via the panel's configuration utility.
+- A panic alarm raised through the integration cannot be canceled through the integration. It needs to be cleared from a codepad.
 - Some older firmware versions for the Solution / AMAX series panels only support a single connection at a time. If you try to have a cloud connection and use the integration on these panels simultaneously, the panel's network stack can lock up, and the integration will stop working.
 
 ## Removing the integration

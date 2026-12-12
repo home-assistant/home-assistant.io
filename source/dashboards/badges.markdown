@@ -16,10 +16,7 @@ related:
 
 Badges are small widgets that sit at the top of a dashboard view, above all the cards. They give you an at-a-glance overview of entity states. This is perfect for things like temperatures, open windows, or who is home.
 
-<p class="img">
-  <img src="/images/dashboards/badges.png" alt="Badges">
-  Badges at the top of a panel.
-</p>
+{% include dashboard/demo.html demo="badges_top" caption="Badges at the top of a view." %}
 
 ## Adding a badge to your dashboard
 
@@ -76,7 +73,7 @@ entity:
   type: string
 name:
   required: false
-  description: Overwrites friendly name. Can be a string, or a name configuration object. See [naming documentation](/dashboards/naming/).
+  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [naming documentation](/dashboards/naming/).
   type: [string, map, list]
 icon:
   required: false
@@ -112,6 +109,16 @@ state_content:
   description: >
     Content to display for the state. Can be `state`, `last_changed`, `last_updated`, or any attribute of the entity. Can be either a string with a single item, or a list of string items. Default depends on the entity domain.
   type: [string, list]
+time_format:
+  required: false
+  description: >
+    Controls how timestamp and date values in `state_content` are formatted.
+    For timestamps, valid values are `relative`, `total`, `date`, `time`, and `datetime`.
+    For sensors with device class `date`, date entities, and **Date and/or time** helpers that only have a date, valid values are `relative` and `date`. Other values show the date.
+    If not set, these entities show the date in the date format from your profile.
+    A relative date, such as "tomorrow", counts calendar days in the time zone from your profile.
+    Can also be defined as a map with a `type` key and an optional `style` key (`long` or `short`).
+  type: [string, map]
 tap_action:
   required: false
   description: Action taken on card tap. See [action documentation](/dashboards/actions/#tap-action). By default, it will show the "more-info" dialog.
@@ -125,6 +132,158 @@ double_tap_action:
   description: Action taken on double tap. See [action documentation](/dashboards/actions/#double-tap-action).
   type: map
 {% endconfiguration %}
+
+## Alert badge
+
+The alert badge is the badge version of the [alert card](/dashboards/alert/). It highlights an entity that needs attention, showing its name and state over a colored background that can pulse to draw the eye. By default, selecting the badge opens the **More info** dialog. This badge supports [actions](/dashboards/actions/).
+
+Like the card, it supports alarm control panel, binary sensor, cover, and lock entities, and only shows its color and pulse while the entity is in an [alert state](/dashboards/alert/). The rest of the time, it uses the clear color, if you set one. To hide the badge when nothing needs attention, add a [visibility condition](/dashboards/cards/#showing-or-hiding-a-card-or-badge-conditionally) on the entity's state.
+
+{% include dashboard/demo.html demo="badges_alert" caption="Alert badges with red, orange, amber, and no color." %}
+
+```yaml
+type: alert
+entity: binary_sensor.kitchen_leak
+clear_color: green
+```
+
+{% configuration alert %}
+type:
+  required: true
+  description: "`alert`"
+  type: string
+entity:
+  required: true
+  description: Entity ID of an alarm control panel, binary sensor, cover, or lock.
+  type: string
+name:
+  required: false
+  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [naming documentation](/dashboards/naming/).
+  type: [string, map, list]
+icon:
+  required: false
+  description: Overwrites the entity icon.
+  type: string
+alert_color:
+  required: false
+  description: The color of the icon and background while the entity is in an alert state. Accepts `state`, a [color token](/dashboards/tile/#available-colors), or hex color code. Set to `none` for no color.
+  type: string
+  default: state
+clear_color:
+  required: false
+  description: The color of the icon and background when the entity isn't in an alert state. Accepts the same values as `alert_color`.
+  type: string
+  default: none
+pulse:
+  required: false
+  description: Animates the colored background while the entity is in an alert state. When reduced motion is turned on in your system settings, the background stays tinted instead.
+  type: boolean
+  default: false
+show_name:
+  required: false
+  description: Show the name.
+  type: boolean
+  default: "true"
+show_icon:
+  required: false
+  description: Show the icon.
+  type: boolean
+  default: "true"
+show_state:
+  required: false
+  description: Show the state.
+  type: boolean
+  default: "true"
+tap_action:
+  required: false
+  description: Action taken on badge tap. See [action documentation](/dashboards/actions/#tap-action). By default, it will show the "more-info" dialog.
+  type: map
+hold_action:
+  required: false
+  description: Action taken on tap-and-hold. See [action documentation](/dashboards/actions/#hold-action).
+  type: map
+double_tap_action:
+  required: false
+  description: Action taken on double tap. See [action documentation](/dashboards/actions/#double-tap-action).
+  type: map
+{% endconfiguration %}
+
+## Shortcut badge
+
+The shortcut badge gives you a quick way to trigger an action from your dashboard. You can use it to navigate to another page, open a URL, launch the voice assistant, or perform an action.
+
+The label, icon, and color are automatically resolved from the action you configure. For example, if you navigate to a dashboard view, the shortcut picks up the view's title and icon. You can override any of these values if you want something different.
+
+```yaml
+type: shortcut
+tap_action:
+  action: navigate
+  navigation_path: "/lovelace/kitchen"
+```
+
+{% configuration shortcut %}
+type:
+  required: true
+  description: "`shortcut`"
+  type: string
+text:
+  required: false
+  description: The text displayed on the badge. If not set, the text is resolved automatically from the configured `tap_action`.
+  type: string
+icon:
+  required: false
+  description: The icon displayed on the badge. If not set, the icon is resolved automatically from the configured `tap_action`.
+  type: string
+color:
+  required: false
+  description: The color of the icon and background accent. Accepts a [color token](/dashboards/tile/#available-colors) or hex color code.
+  type: string
+  default: primary
+tap_action:
+  required: true
+  description: The action taken on badge tap. For more information, see the [action documentation](/dashboards/actions/#tap-action).
+  type: map
+hold_action:
+  required: false
+  description: The action taken on badge tap-and-hold. For more information, see the [action documentation](/dashboards/actions/#hold-action).
+  type: map
+double_tap_action:
+  required: false
+  description: The action taken on badge double tap. For more information, see the [action documentation](/dashboards/actions/#double-tap-action).
+  type: map
+{% endconfiguration %}
+
+### Examples
+
+Open an external URL with a custom label and icon:
+
+```yaml
+type: shortcut
+text: "Home Assistant docs"
+icon: mdi:book-open-variant
+tap_action:
+  action: url
+  url_path: "https://www.home-assistant.io"
+```
+
+Launch the voice assistant:
+
+```yaml
+type: shortcut
+tap_action:
+  action: assist
+```
+
+Perform an action with a custom color:
+
+```yaml
+type: shortcut
+text: "Good night"
+color: indigo
+tap_action:
+  action: perform-action
+  perform_action: script.good_night
+```
 
 ## Entity filter badge
 
@@ -166,7 +325,7 @@ entity:
   type: string
 name:
   required: false
-  description: Overwrites friendly name. Can be a string, or a name configuration object. See [naming documentation](/dashboards/naming/).
+  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [naming documentation](/dashboards/naming/).
   type: [string, map, list]
 icon:
   required: false
