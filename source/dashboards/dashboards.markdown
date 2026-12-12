@@ -168,7 +168,7 @@ The predefined **Activity** dashboard is powered by the [Activity integration](/
 ### Energy dashboard
 
 The predefined **Energy** dashboard shows how much energy your home consumes, stores, and produces, where it is used, and what it costs.
-Home Assistant generates the dashboard from the energy sources and devices you add under {% my config_energy title="**Settings** > **Dashboards** > **Energy**" %}.
+Home Assistant generates the dashboard from the energy sources and devices you add under {% my config_energy title="**Settings** > **Energy**" %}.
 A setup wizard is provided to get started and additional devices can be added over time.
 
 The dashboard has a tab for each utility you track, such as **Electricity**, **Gas**, or **Water**.
