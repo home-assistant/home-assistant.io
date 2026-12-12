@@ -37,3 +37,5 @@ Along with the event the following payload parameters are available:
         message: "{{ trigger.event.data.filename }} download failed"
         title: "Download Failed"
  ```
+
+To show a downloaded image in a notification on your TV, refer to [Automation: show an image from a remote server](/integrations/nfandroidtv/#automation-show-an-image-from-a-remote-server) on the Notifications for Android TV / Fire TV page.
