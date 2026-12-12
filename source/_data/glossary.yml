@@ -560,7 +560,7 @@
 - term: object ID
   definition: >-
     The second part of an entity ID, after the dot.
-    It identifies the entity within its domain.
+    It identifies the entity within its entity type.
   link: /docs/configuration/entities_domains/#entity-ids
   aliases:
     - object IDs
