@@ -391,9 +391,9 @@ alexa:
                   type: string
                 display_categories:
                   description: >-
-                    Display category and iconography each entity is shown in the Alexa app. Separate each category with a comma. First category is primary. e.g., `MUSIC_SYSTEM,STREAMING_DEVICE,SPEAKER`. See [Alexa Display Categories](#alexa-display-categories) for a list of available categories.
+                    The display category and iconography under which each entity appears in the Alexa app, either as a single category or as a list of categories. The first category is primary. For example, `[MUSIC_SYSTEM, STREAMING_DEVICE, SPEAKER]`. Configuring the categories as a comma-separated string is deprecated and will stop working in Home Assistant 2027.7. See [Alexa Display Categories](#alexa-display-categories) for a list of available categories.
                   required: false
-                  type: string
+                  type: [string, list]
 {% endconfiguration %}
 
 <!-- omit in toc -->
@@ -461,7 +461,9 @@ Configure a display category to override the display category and iconography ea
 
 ```yaml
 light.kitchen_light:
-  display_categories: LIGHT,SWITCH
+  display_categories:
+    - LIGHT
+    - SWITCH
 ```
 
 {% note %}
