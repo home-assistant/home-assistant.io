@@ -274,8 +274,7 @@
   definition: >-
     The unique identifier of an integration.
     An action name starts with the domain of the integration that provides the action.
-    An entity ID starts with the domain of the integration that provides the entity type of the entity.
-    For example, the entity ID of a Hue bulb is `light.kitchen`, not `hue.kitchen`.
+    An entity ID also starts with a domain, which can differ from the domain of the integration that set up the entity.
   link: /docs/configuration/entities_domains/#domains
   aliases:
     - domains
