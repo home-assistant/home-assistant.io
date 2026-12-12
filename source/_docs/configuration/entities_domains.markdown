@@ -59,9 +59,9 @@ For details, refer to [Entity and system integrations](/docs/configuration/entit
 ## Entity IDs
 
 Every entity has an entity ID, which is its unique identifier in Home Assistant.
-An entity ID has two parts, separated by a dot: the entity type and the object ID.
-The name of the entity type is a domain.
-For example, in `light.bed_light`, `light` is the entity type and `bed_light` is the object ID.
+An entity ID has two parts, separated by a dot: the domain and the object ID.
+The domain is the name of the entity type.
+For example, in `light.bed_light`, `light` is the domain and `bed_light` is the object ID.
 
 When Home Assistant creates an entity, it suggests a default object ID based on the name of the entity and where the entity belongs, like its device or area.
 Changing the name of the entity later doesn't change its entity ID.
