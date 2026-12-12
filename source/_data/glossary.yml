@@ -290,7 +290,7 @@
     A single piece of information or function that Home Assistant tracks or controls, with a state that shows its current value.
     An entity usually belongs to a device or a service.
     Helpers, automations, scripts, and scenes are entities too.
-    Each entity belongs to a domain, which sets what type of entity it is.
+    Each entity has an entity type, which tells Home Assistant what kind of entity it is.
     An entity can also have attributes with more details about its state.
   excerpt: >-
     A single piece of information or function that Home Assistant tracks or controls, with a state that shows its current value.
