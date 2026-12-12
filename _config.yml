@@ -288,6 +288,13 @@ installation:
         - name: "ODROID-M1S"
           key: "odroid-m1s"
 
+    khadas-vim3:
+      board: Khadas VIM3
+      installation_media: "SD card"
+      variants:
+        - name: "Khadas VIM3"
+          key: "khadas-vim3"
+
     raspberrypi:
       board: Raspberry Pi
       installation_media: "SD card"
