@@ -25,7 +25,11 @@ URL:
   description: The base URL of your LiteLLM proxy, including the host and port. The integration automatically appends the OpenAI `/v1` path if it is missing.
 API key:
   description: An optional LiteLLM API key or virtual key. Leave it empty if your proxy does not require authentication.
+Custom HTTP headers:
+  description: Optional HTTP headers to send with every request to the proxy, as header name and value pairs. Use this to identify Home Assistant to your proxy or to a usage tracking service, for example `x-bf-dim-user: alice` for a Bifrost gateway.
 {% endconfiguration_basic %}
+
+To change the URL, API key, or custom HTTP headers later, go to {% my integrations title="**Settings** > **Devices & services**" %}, select the three dots {% icon "mdi:dots-vertical" %} menu on the LiteLLM integration entry, then select **Reconfigure**.
 
 ### Adding a conversation agent
 
