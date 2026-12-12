@@ -311,6 +311,14 @@
     entities. An entity is usually part of a device or a service.
   aliases:
     - entities
+- term: entity ID
+  definition: >-
+    The unique identifier of an entity, made of a domain and an object ID, separated by a dot.
+    It has the form `<domain>.<object ID>`.
+    Changing the name of an entity doesn't change its entity ID.
+  link: /docs/configuration/entities_domains/#entity-ids
+  aliases:
+    - entity IDs
 - term: event
   definition: >-
     Every time something happens in Home Assistant, an event is fired. Different types of events are fired when, for example, an entity's state changes, an action such as `light.turn_on` is performed, or Home Assistant starts. All entities produce state change events. Every time the state or the attributes of an entity change, a state change event is produced. Events can be used to trigger automations. For example, you can trigger an automation to turn on a speaker in a room when a light in that room turns on.
