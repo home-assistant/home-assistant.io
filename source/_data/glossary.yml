@@ -557,6 +557,12 @@
   link: /integrations/#notifications
   aliases:
     - notifications
+- term: object ID
+  definition: >-
+    The part of an entity ID that identifies the entity within its domain.
+  link: /docs/configuration/entities_domains/#entity-ids
+  aliases:
+    - object IDs
 - term: package
   definition: >
     Packages allow you to bundle different component configurations together.
