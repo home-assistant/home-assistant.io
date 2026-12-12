@@ -51,7 +51,7 @@ The direction of travel needs a few positions to be determined. For a reliable r
 
 For each tracked device or person, a sensor is created showing its average speed over the last 10 minutes, in meters per second (m/s) or in miles per hour (mph) depending on your [Home Assistant Unit System](/docs/configuration/basic) selection. It is computed from the distance traveled between the positions reported during that period.
 
-The state is `unknown` until a second position has been reported. The speed is 0 when the device or person is stationary. When it stops reporting its position while moving, the speed goes down gradually, and is back to 0 at most 10 minutes after the last reported position.
+The state is `unknown` until a second position has been reported. When the recent positions stay within the small area described above, the speed is set to 0. Until there are enough recent positions for this check (about 3 minutes), a device or person moving slower than the minimum speed is reported as `stationary` by the direction of travel sensor while its speed is still nonzero. When it stops reporting its position while moving, the speed goes down gradually, and is back to 0 at most 10 minutes after the last reported position.
 
 ### Nearest device
 
