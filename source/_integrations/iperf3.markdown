@@ -2,105 +2,64 @@
 description: How to use Iperf3 within Home Assistant to measure your network bandwidth.
 ha_release: 0.71
 ha_domain: iperf3
-related:
-  - docs: /docs/configuration/
-    title: Configuration file
 ---
 
-The **Iperf3** {% term integration %} allows you to measure network bandwidth performance against a private or public [Iperf3](https://software.es.net/iperf/index.html) server.
+The **Iperf3** {% term integration %} allows you to measure network performance, including upload and download speeds, against a private or public iperf3 server.
 
-Enabling this {% term integration %} will automatically create the Iperf3 sensors for the monitored conditions (below). By default, it will run every hour. The user can change the update frequency in the configuration by defining the `scan_interval` for a Iperf3 test to run.
+## About iperf3
 
-## Setup
+iperf3 is an open-source tool for measuring network performance. It generates TCP or UDP traffic between a client and server to measure available network bandwidth and throughput.
 
-This integration requires the `iperf3` command to be installed on your OS. Please, refer to the [official Iperf3 documentation](https://software.es.net/iperf/obtaining.html) for installation instructions.
+## Prerequisites
 
-## Configuration
+This integration requires a running **iperf3 server** to perform speed tests against.
 
-To add the `iperf3` sensor to your installation, add the following to your {% term "`configuration.yaml`" %} file.
-{% include integrations/restart_ha_after_config_inclusion.md %}
+1. **Use a public server:** You can find lists of publicly available servers at [iperf3serverlist.net](https://iperf3serverlist.net) and [iperf.fr](https://iperf.fr/iperf-servers.php).
+2. **Set up your own server:** To run a private iperf3 server, refer to the [iperf3 documentation](https://software.es.net/iperf/invoking.html).
 
-Once per hour, on the hour (default):
+{% include integrations/config_flow.md %}
 
-```yaml
-# Example configuration.yaml entry
-iperf3:
-  hosts:
-    - host: iperf.he.net
-```
+{% configuration_basic %}
+Host:
+    description: "Hostname or IP address of the iperf3 server to test against."
+Port:
+    description: "Port number of the iperf3 server (default: 5201)."
+Duration:
+    description: "Test duration in seconds (default: 10, range: 5-10)."
+Parallel streams:
+    description: "Number of parallel streams to use during the test (default: 1, range: 1-20)."
+Protocol:
+    description: "Network protocol to use for the test: TCP or UDP (default: TCP)."
+{% endconfiguration_basic %}
 
-{% configuration %}
-  monitored_conditions:
-    description: Sensors to display in the frontend.
-    required: false
-    type: list
-    keys:
-      download:
-        description: The download speed (Mbit/s).
-      upload:
-        description: The upload speed (Mbit/s).
-  hosts:
-    description: A list of Iperf3 servers to perform the test against.
-    required: true
-    type: list
-  scan_interval:
-    description: "Minimum time interval between updates. Supported formats: `scan_interval: 'HH:MM:SS'`, `scan_interval: 'HH:MM'` and Time period dictionary (see example below)."
-    required: false
-    default: 60 minutes
-    type: time
-  manual:
-    description: "`true` or `false` to turn manual mode on or off. Manual mode will disable scheduled tests."
-    required: false
-    type: boolean
-    default: false
-{% endconfiguration %}
+<br>
 
-Configuration variables (host):
+{% important %}
 
-{% configuration %}
-  host:
-    description: Server name/IP address running Iperf3 to test against.
-    required: true
-    type: string
-  port:
-    description: Port that Iperf3 is running on.
-    required: false
-    default: 5201
-    type: integer
-  duration:
-    description: Specify the test duration in seconds. Default is 10 and the valid range is from 5 to 10.
-    required: false
-    default: 10
-    type: integer
-  parallel:
-    description: Specify the number of concurrent streams to connect to the server. Default is 1 and the valid range is from 1 to 20.
-    default: 1
-    type: integer
-  protocol:
-    description: Specify the protocol to be used on the test. Default is TCP and the valid values are TCP or UDP. If your Iperf3 server is located in the Internet, consider to use TCP instead of UDP. If the protocol is set to use UDP, the sensor may not get updated due to package retransmission issues due to its nature.
-    required: false
-    default: tcp
-    type: string
-{% endconfiguration %}
+Increasing the number of **parallel streams** can improve throughput in some situations but also increases CPU usage.
 
-### Time period dictionary example
+{% endimportant %}
 
-```yaml
-scan_interval:
-  # At least one of these must be specified:
-  days: 0
-  hours: 0
-  minutes: 3
-  seconds: 30
-  milliseconds: 0
-```
+## Supported functionality
 
-You can find a list of public Iperf3 servers [here](https://iperf.fr/iperf-servers.php). You can also start your own Iperf3 server using the [mlabbe/iperf3's](https://hub.docker.com/r/mlabbe/iperf3/) Docker image or just refer to your `iperf3` command's man page.
+The **Iperf3** integration provides the following entities.
 
-The frequency when the test will be automatically triggered can be adjusted by setting the value `scan_interval` in seconds.
+### Sensors
 
-Parallel streams can help in some situations. As TCP attempts to be fair and conservative, you may consider increasing the `parallel` attribute. Use this value with careful and refer to Iperf3 man page for more information.
+- **Download**
+  - **Description**: Download bandwidth measured during the speed test.
 
-You can use the `sensor.iperf3_update` action to trigger a manual speed test for all sensors. Iperf3 has its own action that allows performing a speed test on a particular entity.
+- **Upload**
+  - **Description**: Upload bandwidth measured during the speed test.
 
 {% include integrations/actions.md %}
+
+## Data updates
+
+The **Iperf3** integration performs a speedtest every 60 minutes by default.
+
+## Removing the integration
+
+This integration follows standard integration removal.
+
+{% include integrations/remove_device_service.md %}
