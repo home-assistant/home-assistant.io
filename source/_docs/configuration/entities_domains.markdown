@@ -14,12 +14,14 @@ All your entities are listed in the entities table, under {% my entities title="
 
 ## Entity types
 
-An entity type is a category of entities that share the same possible states, attributes, and actions.
-Entities of one type also look and behave the same in the user interface.
+An entity type is a category of entities that have the same kind of states and attributes.
+Entities of one type also offer the same standard actions, if the type has any, and look similar in the user interface.
 Examples are lights, sensors, and switches.
+Not every entity of a type can do the same.
+For example, not every light can be dimmed.
 
 A Philips Hue bulb and an IKEA bulb are both lights.
-Both use the light entity type, so you control them in the same way:
+Both use the light entity type, so you can control them with the same actions:
 
 ```yaml
 actions:
@@ -34,31 +36,38 @@ actions:
 ```
 
 Both entity IDs start with `light`.
-This is the name of the entity type.
-It is also the domain of the light integration, which provides the entity type. For details, refer to [Domains](#domains).
+This is the domain of the light integration, which provides the light entity type.
+The domain also names the entity type.
+For details, refer to [Domains](#domains).
 The action `light.turn_on` works for both bulbs, because both are lights.
-The rest of the entity ID, like `kitchen`, comes from the name of the entity, not from the brand or the integration.
+The rest of the entity ID, like `kitchen`, is the object ID.
+It identifies the entity, not the entity type or the integration.
 
-Each entity type is provided by an entity {% term integration %}, like the light, sensor, or switch integration.
+Each entity type is provided by an {% term integration %}.
+Entity integrations, like the light, sensor, and switch integrations, provide entity types that other integrations use.
 Integrations that connect Home Assistant to a specific device, service, or protocol, like Hue, Matter, or Zigbee, use these entity types for their entities.
-This is why a Hue bulb and an IKEA bulb look and behave the same in Home Assistant.
+This is why a Hue bulb and an IKEA bulb look and behave in a similar way in Home Assistant.
 
-The integrations that provide entity types are also referred to as *building block integrations* or *entity integrations*.
+Entity integrations are also referred to as *building block integrations*.
 For the list, refer to [All entity and system integrations](/docs/configuration/all-entity-and-system-integrations/#entity-integrations).
-Some system integrations also provide an entity type, for example, automation and script.
-Other system integrations, like Recorder and HTTP, provide features of Home Assistant itself.
+Some system integrations also provide an entity type.
+Examples are automation and script.
+Other system integrations provide features of Home Assistant itself.
+Examples are Recorder and HTTP.
 For details, refer to [Entity and system integrations](/docs/configuration/entity-and-system-integrations/).
 
 ## Entity IDs
 
 Every entity has an entity ID, which is its unique name in Home Assistant.
-An entity ID has two parts, separated by a dot: the entity type and the object ID.
-For example, in `light.bed_light`, `light` is the entity type and `bed_light` is the object ID.
+An entity ID has two parts, separated by a dot: the domain and the object ID.
+The domain is the domain of the integration that provides the entity type of the entity.
+For example, in `light.bed_light`, `light` is the domain and `bed_light` is the object ID.
 
-Home Assistant creates the object ID from the name of the entity.
-A name can contain a brand name, but that doesn't change the entity type.
-For example, a light named "Hue kitchen" gets the entity ID `light.hue_kitchen`.
-Its entity type is still `light`, and `hue` is only part of the name.
+When Home Assistant creates an entity, it builds the default object ID from the names of the entity and its device.
+Renaming the entity later doesn't change its entity ID.
+A name can contain a brand name, but that doesn't change the domain.
+For example, a light named "Hue kitchen" gets the entity ID `light.hue_kitchen` by default.
+Its domain is still `light`, and `hue` is only part of the name.
 
 Some helpers provide an entity type of their own.
 For example, the entity ID `input_boolean.guest_mode` starts with `input_boolean`, because the input boolean helper provides that entity type.
@@ -69,7 +78,7 @@ Each integration in Home Assistant has a unique identifier: a domain.
 For example, the domain of the light integration is `light`, and the domain of the Philips Hue integration is `hue`.
 A domain appears at the start of entity IDs and action names:
 
-- In an entity ID, the first part is the domain of the integration that provides the entity type. For the light entity type, that is `light`. This is why the entity type and its domain are the same word in an entity ID. The domain of an entity integration is also called an entity domain.
+- In an entity ID, the first part is the domain of the integration that provides the entity type. For the light entity type, that is `light`.
 - In an {% term action %} name, the first part is the domain of the integration that provides the action. An integration can provide actions of its own, which start with its own domain, not with an entity type.
 
 The following example uses both:
@@ -87,5 +96,5 @@ actions:
 ```
 
 The Hue integration provides the action `hue.activate_scene`, so its name starts with `hue`.
-The entity IDs start with `light` and `scene`, because those are the entity types of the entities.
+The entity IDs start with `light` and `scene`, because the light and scene integrations provide the entity types of those entities.
 No entity ID starts with `hue`, because Hue doesn't provide an entity type of its own.
