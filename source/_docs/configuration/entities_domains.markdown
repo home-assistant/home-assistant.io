@@ -41,7 +41,7 @@ The domain also names the entity type.
 For details, refer to [Domains](#domains).
 The action `light.turn_on` works for both bulbs, because both are lights.
 The rest of the entity ID, like `kitchen`, is the object ID.
-It identifies the entity, not the entity type or the integration.
+Together with the entity type, it identifies the entity.
 
 Each entity type is provided by an {% term integration %}.
 Entity integrations, like the light, sensor, and switch integrations, provide entity types that other integrations use.
@@ -64,7 +64,7 @@ The name of the entity type is a domain.
 For example, in `light.bed_light`, `light` is the entity type and `bed_light` is the object ID.
 
 When Home Assistant creates an entity, it suggests a default object ID based on the name of the entity and where the entity belongs, like its device or area.
-Renaming the entity later doesn't change its entity ID.
+Changing the name of the entity later doesn't change its entity ID.
 A name can contain a brand name, but that doesn't change the entity type.
 For example, a light named "Hue kitchen" gets the entity ID `light.hue_kitchen` by default.
 Its entity type is still `light`, and `hue` is only part of the name.
