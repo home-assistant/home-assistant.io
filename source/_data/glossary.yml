@@ -313,9 +313,10 @@
     - entities
 - term: entity type
   definition: >-
-    A category of entities that have the same kind of states and attributes.
-    Entity integrations provide entity types, and some system integrations and helpers do too.
+    A kind of entity whose entities have the same kind of states and attributes.
+    An integration provides each entity type, and integrations use it for their entities.
     Entities of one type offer the same standard actions, if the type has any.
+    The name of an entity type is the domain of the integration that provides it.
   link: /docs/configuration/entities_domains/#entity-types
   aliases:
     - entity types
