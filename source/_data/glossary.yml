@@ -313,8 +313,8 @@
     - entities
 - term: entity ID
   definition: >-
-    The unique identifier of an entity, made of an entity type and an object ID, separated by a dot.
-    It has the form `<entity type>.<object ID>`.
+    The unique identifier of an entity, made of a domain and an object ID, separated by a dot.
+    It has the form `<domain>.<object ID>`.
     Changing the name of an entity doesn't change its entity ID.
   link: /docs/configuration/entities_domains/#entity-ids
   aliases:
