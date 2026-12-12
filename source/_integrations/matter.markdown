@@ -33,6 +33,7 @@ If you run Home Assistant in a container, you can run a Docker image of the [Mat
 Home Assistant supports cameras that use Matter 1.5 or later. Camera support requires the Matter Server app 9.3.0 or newer. If you run the Matter server in a container, use [Matter Server](https://github.com/matter-js/matterjs-server) 1.5.0 or newer.
 
 After you add a Matter camera, you can watch its live video, take snapshots, and use the camera in your dashboards and automations, like any other camera in Home Assistant. The live video is streamed with <abbr title="Web Real-Time Communication">WebRTC</abbr>, directly between your browser and the camera. When privacy mode is turned on in the camera, the camera entity shows as off.
+Cameras that support the night vision feature also expose a **Night vision** configuration select entity with **Off**, **On**, and **Auto** options.
 
 If your camera supports two-way audio, you can also talk through it. For the steps, refer to [Talking through a Matter camera](#talking-through-a-matter-camera).
 
@@ -378,6 +379,26 @@ Notification of an OTA update for a Matter device
 {% note %}
 Home Assistant Matter updates currently don't work for Thread devices on a Thread network with (any) Apple border routers. Instead, you'll typically see a "Target node did not process the update file" error. Apple border routers don't forward the mDNS packets needed to discover the update provider on the Home Assistant end. The Apple Home ecosystem might offer updates from their end as an alternative (for example, for Eve devices).
 {% endnote %}
+
+## Supported functionality
+
+The **Matter** integration creates entities based on the device types and features each device exposes.
+
+### Covers
+
+- **Window coverings and Matter 1.5 closures**
+  - **Description**: Controls window coverings and Matter 1.5 closure devices, such as garage doors, gates, blinds, and roof windows. Depending on what the device exposes, entities support open, close, and stop controls, lift, sliding, or rotation position, and tilt. The cover device class is set from the device's Matter semantic tags.
+
+### Selects
+
+- **Night vision**
+  - **Description**: Controls night vision on Matter cameras that support the night vision feature.
+  - **Options**: **Off**, **On**, **Auto**
+
+### Sensors
+
+- **Battery quantity**
+  - **Description**: Diagnostic sensor showing how many batteries a battery-powered Matter device uses, paired with the **Battery type** diagnostic sensor when reported by the device.
 
 {% include integrations/actions.md %}
 
