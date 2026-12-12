@@ -63,6 +63,8 @@ A Motion Detector II gets an **Occupancy** binary sensor and a **Tamper** diagno
 
 A Shutter Contact II Plus gets a **Vibration** binary sensor that turns on while the contact detects vibration.
 
+A Shutter Control, Micromodule Shutter Control, or Micromodule Blinds gets a **Calibration required** diagnostic binary sensor that turns on while the device has no end-position calibration.
+
 A Smoke Detection System gets a **Smoke** binary sensor. It turns on while the system reports a smoke alarm, including a pre-alarm or a muted alarm, and turns off when the alarm ends.
 
 ### Buttons
