@@ -6,20 +6,74 @@ ha_domain: snmp
 
 Many routers, Wi-Fi access points, printers, and other network-connected devices support the [Simple Network Management Protocol (SNMP)](https://en.wikipedia.org/wiki/Simple_Network_Management_Protocol). This is a standardized method for monitoring/managing network-connected devices. SNMP uses a tree-like hierarchy where each node is an object. Many of these objects contain continuously updated lists of metrics like network interfaces throughput, disk activity, active devices on the network, toner levels, and such.
 
-There is currently support for the following device types within Home Assistant:
+The following sections describe how to configure and use the integration:
 
-- [Presence detection](#presence-detection)
-- [Sensor](#sensor)
-  - [Finding OIDs](#finding-oids)
-  - [Examples](#examples)
-    - [Printer uptime minutes](#printer-uptime-minutes)
-- [Switch](#switch)
+- [Adding the integration](#adding-the-integration)
+  - [SNMP v1 and v2c configuration](#snmp-v1-and-v2c-configuration)
+  - [SNMP v3 configuration](#snmp-v3-configuration)
+  - [Base OID](#base-oid)
+  - [Finding the Base OID](#finding-the-base-oid)
+  - [Changing the tracked table](#changing-the-tracked-table)
+  - [Tracked devices and entities](#tracked-devices-and-entities)
+  - [Polling](#polling)
+- [YAML configuration](#yaml-configuration)
+  - [Device tracker (deprecated)](#device-tracker-deprecated)
+  - [Sensor](#sensor)
+    - [Finding OIDs](#finding-oids)
+    - [Examples](#examples)
+      - [Printer uptime minutes](#printer-uptime-minutes)
+  - [Switch](#switch)
+- [Removing the integration](#removing-the-integration)
 
 {% important %}
 This device tracker needs SNMP to be enabled on the target network device. It could be that you need to install SNMP support manually on your router, switch, server, or any other device that you will be trying to extract information from.
 {% endimportant %}
 
-## Presence detection
+{% important %}
+The integration identifies the SNMP device itself by the host, port and, for SNMP v3, the context name you configure, not by a MAC address, so give the device a static IP address or a DHCP reservation. The tracked devices are identified by the MAC address the table reports.
+{% endimportant %}
+
+## Adding the integration
+
+The device tracker is configured through the user interface as part of adding the SNMP integration.
+
+{% include integrations/config_flow.md %}
+
+The setup flow asks for the following information, in this order:
+
+1. **Host**: The IP address or hostname of the SNMP device.
+2. **Port**: The SNMP port. The default is `161`.
+3. **SNMP version**: Choose `1`, `2c`, or `3`.
+4. **Credentials**: For SNMP v1 or v2c, enter the community string. Most devices use `public` with read-only permission, which is sufficient for most purposes. For SNMP v3, enter the user name. Optionally, enter an authentication key and protocol, and a privacy key and protocol. A privacy key requires an authentication key.
+5. **Base OID**: The OID of the table column that holds the MAC addresses of the connected devices. The setup flow asks for the Base OID directly after the credentials.
+
+### SNMP v1 and v2c configuration
+
+- **Community**: The SNMP community which is set for the device. Most devices have a default community set to `public` with read-only permission (which is sufficient for most purposes).
+
+### SNMP v3 configuration
+
+If you choose version 3, you will also need to provide:
+
+- **Username**
+- **Authentication key** and **protocol** (such as MD5 or SHA)
+- **Privacy key** and **protocol** (such as DES or AES)
+- **Context name** (optional)
+
+A privacy key requires an authentication key, and a key requires its protocol. Those combinations are checked before the credentials are tried. Two SNMPv3 devices on the same host and port can only be told apart by their context name, so the context is part of the device's identity.
+
+### Base OID
+
+The Base OID is the OID of a table column, not the OID of the table itself or of a single row. The column must contain the MAC addresses of the connected devices.
+
+For example:
+
+- `1.3.6.1.2.1.4.22.1.2` is the MAC address column of the ARP table.
+- `1.3.6.1.2.1.17.4.3.1.1` is the MAC address column of the bridge forwarding table, used by switches and access points.
+
+Enter a numeric OID. Object names are rejected with the message "The OID could not be resolved." To find the Base OID, check your device's documentation or its MIB file.
+
+### Finding the Base OID
 
 The following OIDs refer to the current MAC Address table from various common router brands. These reflect all recent devices seen on the network. However, since devices are usually not removed from these internal tables until after a predefined timeout (typically in a range of 5-15 minutes after they were last active on the network, depending on the specific manufacturer's implementation), this is less effective for [device tracking](/integrations/device_tracker/) than desirable. If near-realtime values are needed, it is recommended to use [Ping](/integrations/ping) or [Nmap](/integrations/nmap_tracker) integrations instead.
 
@@ -42,7 +96,38 @@ The following OIDs refer to the current MAC Address table from various common ro
 | TP-Link  | Archer VR600                     | `1.3.6.1.2.1.3.1.1.2`                           |
 | Ubiquiti | Edgerouter Lite v1.9.0           | `1.3.6.1.2.1.4.22.1.2`                          |
 
-To use SNMP version 1 or 2c in your installation, add the following to your `configuration.yaml` file:
+### Changing the tracked table
+
+An SNMP device entry has one device tracker, and that tracker watches one table column. To watch a different table of the same device, open the SNMP integration entry, select the three dots {% icon "mdi:dots-vertical" %} next to the device tracker, select **Reconfigure**, and enter the other Base OID.
+
+The trackers of the previous table are kept. An ARP style table only lists the devices which are present right now, so a MAC it no longer reports becomes `not_home`. A tracker whose device has left for good can be deleted from its device page.
+
+### Tracked devices and entities
+
+Every MAC address the table reports becomes a device of its own, connected through that MAC address and grouped under the SNMP device. Its tracker entity is named after the MAC address, for example `device_tracker.00_11_22_33_44_55`. For tables indexed by IP address, the entity also carries the `ip` attribute.
+
+Tracked devices are created as entities which are disabled by default.
+To enable a tracked device:
+
+1. Go to {% my entities title="**Settings** > **Devices & services** > **Entities**" %}.
+2. Select the SNMP device tracker entity.
+3. Select the {% icon "mdi:cog" %} icon and turn on **Enabled**.
+
+### Polling
+
+The integration polls each device tracker every 30 seconds. This is fixed and cannot be changed.
+
+A failed poll does not change the state of the tracked devices: the previous result is kept, and the entities become unavailable only after three failed polls in a row, about 90 seconds after the device stopped answering.
+
+## YAML configuration
+
+The `sensor` and `switch` platforms are configured in YAML. The `device_tracker` platform can also still be configured in YAML, but this is deprecated.
+
+### Device tracker (deprecated)
+
+The YAML `device_tracker` platform is deprecated and will be removed in Home Assistant Core 2027.5. While it is configured, a repair issue in Home Assistant points you to the user interface setup.
+
+Only the `device_tracker` platform is affected. The `sensor` and `switch` platforms remain YAML-only and are not deprecated.
 
 ```yaml
 # Example configuration.yaml entry for SNMP version 1 or 2c
@@ -53,47 +138,23 @@ device_tracker:
     baseoid: 1.3.6.1.4.1.14988.1.1.1.2.1.1
 ```
 
-If your network device supports SNMP version 3 and is configured appropriately, you can enable encryption by adding `auth_key` and `priv_key` variables. Example configuration:
+To migrate from YAML to the user interface:
 
-```yaml
-# Example configuration.yaml entry for SNMP version 3
-device_tracker:
-  - platform: snmp
-    host: 192.168.1.1
-    community: USERNAME
-    auth_key: AUTHPASS
-    priv_key: PRIVPASS
-    baseoid: 1.3.6.1.4.1.14988.1.1.1.2.1.1
-```
+1. Remove the SNMP `device_tracker` platform from your `configuration.yaml` file.
+2. Delete the entries of the devices SNMP tracked from `known_devices.yaml`. They have `track: true`; match them on their `mac` field. Leave the file in place if another device tracker still uses it.
+3. Restart Home Assistant.
+4. Add the SNMP integration through the user interface and enter the Base OID.
+5. Enable the device tracker entities you want to use, and optionally rename them to the entity IDs you used before.
 
-{% configuration %}
-host:
-  description: The IP address of the router, e.g., 192.168.1.1.
-  required: true
-  type: string
-community:
-  description: The SNMP community which is set for the device. Most devices have a default community set to `public` with read-only permission (which is sufficient for most purposes).
-  required: true
-  type: string
-baseoid:
-  description: The OID prefix where wireless client registrations can be found, usually vendor specific. It's advised to use the numerical notation. To find this base OID, check vendor documentation or check the MIB file for your device.
-  required: true
-  type: string
-auth_key:
-  description: "Authentication key for SNMPv3. Variable `priv_key` must also be set."
-  required: inclusive
-  type: string
-priv_key:
-  description: "Privacy key SNMPv3. Variable `auth_key` must also be set."
-  required: inclusive
-  type: string
-{% endconfiguration %}
+If a restored legacy entry is still present when the new tracker is created, the new entity gets a `_2` suffix instead of the previous entity ID.
 
-See the [device tracker integration page](/integrations/device_tracker/) for instructions how to configure the people to be tracked.
+While the YAML platform and the user interface entry track the same MAC address, the legacy platform logs `The see service is not supported for this entity device_tracker.<entity>` once per scan and does not create a second entity. The message stops once the YAML platform is removed.
 
-{% include integrations/using_templates.md %}
+The legacy `consider_home` and `new_device_defaults` options are not carried over. A device is marked as away as soon as it leaves the tracked table.
 
-## Sensor
+See the [device tracker integration page](/integrations/device_tracker/) for instructions on how to configure the people to be tracked.
+
+### Sensor
 
 The `snmp` sensor platform displays values made available by network devices through the SNMP protocol.
 
@@ -124,7 +185,7 @@ auth_protocol:
   type: string
   default: 'none'
 baseoid:
-  description: The OID where the information is located. It's advised to use the numerical notation.
+  description: The OID where the information is located. Use numerical notation.
   required: true
   type: string
 community:
@@ -141,7 +202,7 @@ device_class:
   required: false
   type: string
 host:
-  description: The IP address of your host, e.g., `192.168.1.32`.
+  description: The IP address of your host (for example, `192.168.1.32`).
   required: false
   type: string
   default: 'localhost'
@@ -201,6 +262,8 @@ version:
   default: '1'
 {% endconfiguration %}
 
+{% include integrations/using_templates.md %}
+
 Valid values for `auth_protocol`:
 
 - **none**
@@ -220,7 +283,7 @@ Valid values for `priv_protocol`:
 - **aes-cfb-192**
 - **aes-cfb-256**
 
-### Finding OIDs
+#### Finding OIDs
 
 OIDs may vary on different systems because they are vendor-specific. The best place to find OIDs is in your device's manual or vendor documentation. For example, the following OIDs are for the load of a Linux system.
 
@@ -235,9 +298,9 @@ $ snmpwalk -Os -c public -v 2c 192.168.1.32 1.3.6.1.4.1.2021.10.1.3.1
 laLoad.1 = STRING: 0.19
 ```
 
-### Examples
+#### Examples
 
-#### Printer uptime minutes
+##### Printer uptime minutes
 
 According to the most common SNMP standard, the uptime of a device is accessible under OID `1.3.6.1.2.1.1.3.0`. The value represented using a format called `TimeTicks`, in units of hundredths of a second.
 
@@ -259,7 +322,7 @@ The `accept_errors` option will allow the sensor to work even if the printer is 
 
 The `value_template` option converts the original value to minutes.
 
-## Switch
+### Switch
 
 The `snmp` switch platform allows you to control SNMP-enabled equipment.
 
@@ -428,3 +491,13 @@ switch:
     payload_off: 3000
     vartype: Gauge32
 ```
+
+## Removing the integration
+
+To stop tracking a table, open the SNMP integration entry, select the three dots {% icon "mdi:dots-vertical" %} next to the device tracker, and select **Delete**.
+
+To stop tracking a single device, open the device and select **Delete**.
+
+The `sensor` and `switch` platforms are configured in YAML and are not part of the config entry. To stop using SNMP altogether, remove those platforms from your `configuration.yaml` file and restart Home Assistant, then delete the integration entry:
+
+{% include integrations/remove_device_service.md %}
