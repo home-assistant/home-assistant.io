@@ -8,6 +8,8 @@ related:
     title: History integration
   - docs: /integrations/todo/
     title: To-do list integration
+  - docs: /docs/energy/
+    title: Home energy management
   - docs: /dashboards/views/
     title: Views
   - docs: /dashboards/iframe/
@@ -166,12 +168,16 @@ The predefined **Activity** dashboard is powered by the [Activity integration](/
 ### Energy dashboard
 
 The predefined **Energy** dashboard shows how much energy your home uses and produces, and what it costs.
-Home Assistant generates it from your energy settings.
-Until you add an energy source or device, the dashboard shows a setup wizard.
-After that, it only shows the tabs and cards for what you added, such as an **Electricity**, **Gas**, or **Water** tab, a **Now** tab with live values from power sensors, and a **Summary** tab that brings them together.
+You can also track other utilities, such as water.
+Home Assistant generates the dashboard from the energy sources and devices you add under {% my config_energy title="**Settings** > **Dashboards** > **Energy**" %}.
+Until you add one, the dashboard shows a setup wizard.
 
-To set up the **Energy** dashboard, add your energy sources and devices under {% my config_energy title="**Settings** > **Dashboards** > **Energy**" %}.
-For the steps, and to learn how to customize the **Energy** dashboard, refer to [Home energy management](/docs/energy/).
+The dashboard has a tab for each utility you track, such as **Electricity**, **Gas**, or **Water**.
+The **Summary** tab brings them together, and the **Now** tab shows the power your home uses and produces right now.
+
+![Energy usage graph on the Energy dashboard, with hourly bars for electricity from the grid, electricity from solar panels, and electricity returned to the grid](/images/blog/2021-08-energy/energy-usage.png)
+
+To learn how to set up and customize the **Energy** dashboard, refer to [Home energy management](/docs/energy/).
 
 ### Map dashboard
 
