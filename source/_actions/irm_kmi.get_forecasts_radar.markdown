@@ -95,7 +95,6 @@ weather.brussels:
 ## Good to know
 
 - Without past forecasts, the first entry is the radar frame that covers the current time. Its `datetime` is the start of that frame, so it can be several minutes in the past.
-- Frames are 10 minutes apart in Belgium and Luxembourg, and 5 minutes apart in the Netherlands. Don't count on a fixed number of frames.
 - The action uses the radar data from the last update of the integration. It does not send a new request to the provider.
 - If the provider has no radar data for the location, the action fails with the error "The rain radar reported no forecast for this location". Try again after the next update.
 
