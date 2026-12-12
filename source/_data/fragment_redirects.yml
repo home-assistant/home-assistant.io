@@ -306,3 +306,9 @@
   prerequisites: /voice_control/assist_create_open_ai_personality/#creating-an-assistant-with-an-ai-personality
 "/integrations/llm/":
   what-the-home-assistant-ai-tools-can-reach: /integrations/llm/#what-the-home-assistant-ai-tools-can-do
+"/integrations/lametric/":
+  notify-entity: /integrations/lametric/#notifications
+  legacy-notify-action: /actions/lametric.send_message/#options-in-yaml
+  examples: /integrations/lametric/#lametric-automation-examples
+  notify-on-arrival: /integrations/lametric/#automation-notify-on-arrival
+  doorbell-notification-with-sound: /integrations/lametric/#automation-doorbell-notification-with-sound

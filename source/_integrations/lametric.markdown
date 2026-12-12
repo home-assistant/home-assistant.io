@@ -121,75 +121,32 @@ The integration provides an update entity that shows whether a firmware update i
 
 ## Notifications
 
-You can send notifications to your LaMetric device in two ways: using the notify entity (recommended) or the legacy notify action.
+Each LaMetric device provides a notify entity named **Message**. For example, a device called "My LaMetric" provides the entity `notify.my_lametric_message`.
 
-### Notify entity
+Use the notify entity with one of these actions:
 
-Each LaMetric device provides a notify entity that you can use with the [`notify.send_message`](/actions/notify.send_message/) action. This is the recommended way to send notifications.
+- [`lametric.send_message`](/actions/lametric.send_message/): sends a message with an icon, and optionally a sound, a priority, an icon type, and the number of cycles. Without an icon, it shows the default LaMetric icon.
+- [`notify.send_message`](/actions/notify.send_message/): sends a plain text message, without an icon or any of the options above.
 
-The entity is named after your device. For example, a device called "My LaMetric" provides the entity `notify.my_lametric`.
-
-To send a message, target the entity and provide the message text:
+To send a message with an icon and a sound, target the notify entity:
 
 ```yaml
-action: notify.send_message
+action: lametric.send_message
 target:
-  entity_id: notify.my_lametric
+  entity_id: notify.my_lametric_message
 data:
   message: "Hello from Home Assistant!"
+  icon: "a7956"
+  sound: "notification"
 ```
-
-The notify entity supports only the message text. To use the additional options described below, use the legacy notify action.
-
-### Legacy notify action
-
-Each LaMetric device added to Home Assistant also has its own `notify.` action. The action name matches the name of your device as shown in your LaMetric account. For example, if you have a device called "My LaMetric", the action becomes `notify.my_lametric`.
-
-The notification action against a LaMetric device accepts the following additional optional parameters:
-
-{% configuration "notification" %}
-icon:
-  description: "The ID of an icon or animation. The full list of icons and their IDs is in the [LaMetric icon gallery](https://developer.lametric.com/icons)."
-  required: false
-  type: string
-cycles:
-  description: "How many times the notification is displayed. Set to `0` to keep it on screen until it is dismissed."
-  required: false
-  type: integer
-  default: 1
-priority:
-  description: "Defines the priority of the notification. Allowed values are `info`, `warning`, and `critical`."
-  required: false
-  type: string
-  default: info
-icon_type:
-  description: "Defines the nature of the notification. Allowed values are `none`, `info`, and `alert`."
-  required: false
-  type: string
-  default: none
-sound:
-  description: "The sound to play with the notification. For the list of supported sounds, see [Notification sounds](#notification-sounds)."
-  required: false
-  type: string
-  default: none
-sound_url:
-  description: "An MP3 file to play with the notification, instead of a built-in sound: a media source ID of a file in Home Assistant, or the URL of the file. When `sound` is given as well, that sound plays when the file cannot be fetched."
-  required: false
-  type: string
-repeat:
-  description: "How many times the sound is played with the notification. Set to `0` to keep playing it until the notification is dismissed. Does not apply to sounds fetched from a URL."
-  required: false
-  type: integer
-  default: 1
-{% endconfiguration %}
 
 ## Data updates
 
 The integration polls the LaMetric device every 30 seconds over the local network for the latest state.
 
-## Examples
+## LaMetric automation examples
 
-### Notify on arrival
+### Automation: Notify on arrival
 
 Send a notification to the LaMetric device when someone arrives at school, with a custom sound, icon, and priority:
 
@@ -201,18 +158,19 @@ triggers:
     from: "not_home"
     to: "school"
 actions:
-  - action: notify.my_lametric
+  - action: lametric.send_message
+    target:
+      entity_id: notify.my_lametric_message
     data:
       message: "Tom has arrived at school!"
-      data:
-        sound: "notification"
-        icon: "51"
-        cycles: 0
-        priority: "critical"
-        icon_type: "info"
+      sound: "notification"
+      icon: "51"
+      cycles: 0
+      priority: "critical"
+      icon_type: "info"
 ```
 
-### Doorbell notification with sound
+### Automation: Doorbell notification with sound
 
 Play a sound and show a message on the LaMetric device when the doorbell is pressed:
 
@@ -221,21 +179,23 @@ alias: "Doorbell notification"
 triggers:
   - trigger: state
     entity_id: binary_sensor.doorbell
+    from: "off"
     to: "on"
 actions:
-  - action: notify.my_lametric
+  - action: lametric.send_message
+    target:
+      entity_id: notify.my_lametric_message
     data:
       message: "Ding dong!"
-      data:
-        sound: "knock-knock"
-        icon: "a13710"
-        priority: critical
-        icon_type: alert
+      sound: "knock-knock"
+      icon: "a13710"
+      priority: critical
+      icon_type: alert
 ```
 
 ## Notification sounds
 
-The following notification sounds can be used with the `sound` parameter on the notify and action calls. To play your own sound instead, use the `sound_url` parameter: pick an MP3 file from your media in Home Assistant, or enter the URL of one. The device fetches and plays it, so it must be able to reach Home Assistant, or the URL, on the network.
+The following notification sounds can be used with the `sound` parameter of the `lametric.send_message`, `lametric.message`, and `lametric.chart` actions. To play your own sound instead, use the `sound_url` parameter: pick an MP3 file from your media in Home Assistant, or enter the URL of one. The device fetches and plays it, so it must be able to reach Home Assistant, or the URL, on the network.
 
 - `alarm1`
 - `alarm2`
@@ -310,7 +270,7 @@ If you see a "Cannot connect" error when adding the device manually, verify that
 
 When the LaMetric device is in kiosk mode, it only accepts notifications with the `critical` priority, and refuses all others with the message "Only notifications with priority 'critical' are allowed in current mode".
 
-The notify entity always sends notifications with the `info` priority. To send a notification to a device in kiosk mode, use the `lametric.message` action or the [legacy notify action](#legacy-notify-action) with the priority set to `critical`.
+The `notify.send_message` action always sends notifications with the `info` priority. To send a notification to a device in kiosk mode, use the `lametric.send_message` or `lametric.message` action with the priority set to `critical`.
 
 ## Use your own LaMetric application credentials
 
