@@ -49,6 +49,8 @@ The integration creates entities for the data points your device reports, so the
 
 ### Heating
 
+Each heating circuit appears as a separate device with its entities, so you can assign it to its own area. The device has the circuit's name from the ViCare app, or **Heating circuit 0**, **Heating circuit 1**, and so on if the circuit has none.
+
 Each heating circuit has a **Heating** climate entity. It shows the room temperature if the device measures one, and the supply temperature otherwise.
 
 The HVAC modes of the climate entity map to the Viessmann operation modes:
