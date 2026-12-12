@@ -311,6 +311,16 @@
     entities. An entity is usually part of a device or a service.
   aliases:
     - entities
+- term: entity integration
+  definition: >-
+    An integration that provides one kind of entity for other integrations to use.
+    Examples are the light and sensor integrations.
+    An entity integration doesn't connect to a specific device or service itself.
+  link: /docs/configuration/entity-and-system-integrations/#entity-integrations
+  aliases:
+    - entity integrations
+    - building block integration
+    - building block integrations
 - term: event
   definition: >-
     Every time something happens in Home Assistant, an event is fired. Different types of events are fired when, for example, an entity's state changes, an action such as `light.turn_on` is performed, or Home Assistant starts. All entities produce state change events. Every time the state or the attributes of an entity change, a state change event is produced. Events can be used to trigger automations. For example, you can trigger an automation to turn on a speaker in a room when a light in that room turns on.
