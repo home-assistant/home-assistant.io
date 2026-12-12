@@ -20,3 +20,32 @@ Features not currently supported:
 
 - Deako groups
 - Deako scenes
+
+## Troubleshooting
+
+{% details "Failed to send device list request" %}
+
+### Symptom: "Failed to find devices: Failed to send device list request"
+
+The Deako integration shows "Failed setup, will retry: Failed to find devices: Failed to send device list request".
+The logs show repeated connection timeouts from `pydeako.deako`.
+
+#### Description
+
+Home Assistant found a Deako device on your network but couldn't open a connection to it.
+One cause is another client, such as a second Home Assistant instance with the Deako integration, that is already connected to the same Deako device.
+
+#### Resolution
+
+1. In the Deako app, check that your devices are online.
+2. Check that no other Home Assistant instance on your network runs the Deako integration, for example an old installation or a test instance. Stop it or remove the integration from it.
+3. Make sure Home Assistant and your Deako devices are on the same network.
+4. Turn off power to the Deako device for 30 seconds, then turn it back on. This restarts the device and closes any connection that is stuck on it.
+5. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select **Deako**. Select the three dots {% icon "mdi:dots-vertical" %} menu, then select **Reload**.
+
+The problem is solved when the integration shows as loaded and your lights respond.
+If it keeps failing, [enable debug logging](/docs/configuration/troubleshooting/#enabling-debug-logging) for the Deako integration and include the log when you report the issue.
+The `Connecting to` lines show which IP address Home Assistant tries.
+Check that it matches the device's address in your router.
+
+{% enddetails %}
