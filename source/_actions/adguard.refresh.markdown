@@ -9,6 +9,7 @@ related_actions:
   - adguard.enable_url
   - adguard.disable_url
   - adguard.pause_protection
+  - adguard.clear_cache
 ---
 
 The **AdGuard Home: Refresh** action tells AdGuard Home to re-download all of its filter subscriptions and pull in the latest blocking rules. This keeps your blocklists current and applies any changes right away.
