@@ -179,6 +179,7 @@ alias: "Doorbell notification"
 triggers:
   - trigger: state
     entity_id: binary_sensor.doorbell
+    from: "off"
     to: "on"
 actions:
   - action: lametric.send_message

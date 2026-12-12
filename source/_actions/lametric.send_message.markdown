@@ -131,6 +131,7 @@ When the washing machine finishes, show a message with a sound that stays on scr
 
 - **Trigger**: State changed
   - **Entity**: Washing machine (`binary_sensor.washing_machine_running`)
+  - **From**: On
   - **To**: Off
 - **Action**: Send a message
   - **Target**: My LaMetric Message (`notify.my_lametric_message`)
@@ -147,6 +148,7 @@ automation: |
   triggers:
     - trigger: state
       entity_id: binary_sensor.washing_machine_running
+      from: "on"
       to: "off"
   actions:
     - action: lametric.send_message
@@ -167,6 +169,7 @@ When someone presses the doorbell, play a knock sound and show a message with a 
 
 - **Trigger**: State changed
   - **Entity**: Doorbell (`binary_sensor.doorbell`)
+  - **From**: Off
   - **To**: On
 - **Action**: Send a message
   - **Target**: My LaMetric Message (`notify.my_lametric_message`)
@@ -184,6 +187,7 @@ automation: |
   triggers:
     - trigger: state
       entity_id: binary_sensor.doorbell
+      from: "off"
       to: "on"
   actions:
     - action: lametric.send_message
