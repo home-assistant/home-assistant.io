@@ -126,7 +126,7 @@ The easiest way to check if the integration is working is to check [My Google Ac
 
 ## Limitations/known issues
 
-- Text responses are no longer returned by the Google Assistant SDK API; responses are delivered as audio. When using the [`google_assistant_sdk.send_text_command`](/actions/google_assistant_sdk.send_text_command/) action, provide a `media_player` entity to hear feedback. When using the [conversation agent](#conversation-agent) in Assist with audio output, Google Assistant's spoken response plays natively without a `media_player` entity.
+- The Google Assistant SDK API often omits text responses and delivers responses as audio. When using the [`google_assistant_sdk.send_text_command`](/actions/google_assistant_sdk.send_text_command/) action, provide a `media_player` entity to hear feedback. When using the [conversation agent](#conversation-agent) in Assist with audio output, Google Assistant's spoken response plays natively without a `media_player` entity.
 - Multiple Google accounts are not supported.
 - If you see the issued commands in [My Google Activity](https://myactivity.google.com/myactivity), the integration is working fine. If the commands don't have the expected outcome, don't open an issue in the Home Assistant Core project or the [underlying library](https://github.com/tronikos/gassist_text). You should instead report the issue directly to Google [here](https://github.com/googlesamples/assistant-sdk-python/issues). Examples of known Google Assistant API issues:
   - Media playback commands (other than play news, play podcast, play white noise, or play rain sounds) don't work.
@@ -178,14 +178,14 @@ Multi-turn follow-up conversations are also supported: when Google Assistant ask
 
 You can use it in the following ways:
 
-- Select **Google Assistant SDK** as the **Assistant** on {% term "voice satellites" %}, such as [Home Assistant Voice Preview Edition](/voice-pe/), [ESPHome](/integrations/esphome/), or [Wyoming](/integrations/wyoming/), to talk directly with Google Assistant and hear its spoken responses.
+- Select **Google Assistant SDK** as the **Assistant** on {% term "voice satellites" %}, such as [Home Assistant Voice Preview Edition](/voice-pe/) or [ESPHome](/integrations/esphome/) devices, to talk directly with Google Assistant and hear its spoken responses.
 - Select the Assist icon at the top right of your dashboard, or open Assist in the {% term "Home Assistant Companion app" %}, and choose **Google Assistant SDK** to converse by voice or text.
 - Call the `conversation.process` action in automations or scripts.
 
 ![Screenshot Conversation](/images/integrations/google_assistant_sdk/conversation.png)
 
 {% note %}
-When the Google Assistant API omits display text from a response, such as for home control commands like turning on the lights, text chat displays `<empty response>`.
+The Google Assistant API often omits display text from responses, in which case text chat displays `<empty response>`.
 When you use Assist with audio output, Google Assistant's spoken audio response still plays natively.
 For these responses, Google Assistant returns HTML instead of plain text, and Home Assistant integrations are [not allowed](https://github.com/home-assistant/architecture/blob/master/adr/0004-webscraping.md) to parse HTML.
 {% endnote %}
