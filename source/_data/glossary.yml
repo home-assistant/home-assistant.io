@@ -274,17 +274,12 @@
   definition: >-
     The unique identifier of an integration.
     An action name starts with the domain of the integration that provides the action.
-    An entity ID starts with a domain too, which shows what kind of entity it is.
-    This kind of entity is also called the entity type.
-    The domain of an entity can differ from the domain of the integration that set up the entity.
+    An entity ID starts with the domain of the integration that provides the entity type of the entity.
+    This can differ from the domain of the integration that set up the entity.
     For example, every light has an entity ID that starts with `light`, whichever integration set it up.
   link: /docs/configuration/entities_domains/#domains
   aliases:
     - domains
-    - entity type
-    - entity types
-    - entity domain
-    - entity domains
 - term: entity
   definition: |-
     An entity represents a sensor, actor, or function in Home Assistant.
