@@ -4,7 +4,7 @@ group :development do
   gem 'rake', '13.4.2'
   gem 'jekyll', '4.4.1'
   gem 'stringex', '2.8.6'
-  gem 'sass-embedded', '1.108.2'
+  gem 'sass-embedded', '1.109.0'
   gem 'rubocop', '1.93.0'
   gem 'ruby-lsp', '0.26.11'
   gem 'rackup', '2.3.1'
