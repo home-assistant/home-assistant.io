@@ -78,3 +78,6 @@ The following controllable port types are supported:
 
 - Output
 - Relay
+- Virtual input
+
+Devices that support virtual inputs get a **Virtual input** switch for each of them. These switches are disabled by default; enable the ones you need. Turning a virtual input on or off can trigger action rules on the device, for example to start a recording or set an output port. A virtual input stays on until it is turned off.
