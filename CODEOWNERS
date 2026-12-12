@@ -165,7 +165,6 @@ source/_integrations/bring.markdown @miaucl @tr4nt0r
 source/_integrations/broadlink.markdown @danielhiversen @felipediel @L-I-Am @DAB-LABS
 source/_integrations/brother.markdown @bieniu
 source/_integrations/brottsplatskartan.markdown @gjohansson-ST
-source/_integrations/brunt.markdown @eavanvalkenburg
 source/_integrations/bryant_evolution.markdown @danielsmyers
 source/_integrations/bsblan.markdown @liudger
 source/_integrations/bswitch.markdown @jafar-atili
@@ -1593,6 +1592,7 @@ source/_actions/forecast_solar.get_forecast.markdown @klaasnicolaas @frenck
 source/_actions/foscam.ptz.markdown @Foscam-wangzhengyu
 source/_actions/foscam.ptz_preset.markdown @Foscam-wangzhengyu
 source/_actions/fritz.dial.markdown @AaronDavidSchneider @chemelli74 @mib1185
+source/_actions/fritz.get_mesh_info.markdown @AaronDavidSchneider @chemelli74 @mib1185
 source/_actions/fritz.set_guest_wifi_password.markdown @AaronDavidSchneider @chemelli74 @mib1185
 source/_actions/frontend.reload_themes.markdown @home-assistant/frontend
 source/_actions/frontend.set_theme.markdown @home-assistant/frontend
