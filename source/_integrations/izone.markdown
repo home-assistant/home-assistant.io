@@ -51,15 +51,15 @@ Change the address when your Smart Hub gets a new IP address that Home Assistant
 
 1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select **iZone**.
 2. On the entry of the controller, select the three-dot {% icon "mdi:dots-vertical" %} menu, then select **Reconfigure**.
-3. Enter the new IP address or hostname of the Smart Hub in the **Host** field, and select **Submit**.
-   - Result: Home Assistant saves the new address, and the iZone entities stay available.
+3. Enter the new IPv4 address or hostname of the Smart Hub in the **Host** field, and select **Submit**. IPv6 addresses aren't supported.
+   - Result: Home Assistant saves the new address. If the iZone entities were unavailable, they become available again.
 
-If the address belongs to a different iZone controller that's already set up with another address, Home Assistant saves the new address for that controller instead.
-The controller you're reconfiguring keeps its address.
-If the address belongs to any other controller, the form tells you which controller it found, and you can enter another address.
+If the address belongs to another iZone controller:
 
-You can also choose **Enter host** when you add the integration, and enter a new address for a controller that's already set up.
-Home Assistant then offers to save the new address for that controller.
+- If that controller is already set up with a different address, Home Assistant saves the new address for that controller instead. The controller you're reconfiguring keeps its address.
+- Otherwise, the form tells you which controller it found, and you can enter another address.
+
+You can also choose **Enter host** when you add the integration, and enter a new address for a controller that's already set up. Home Assistant then offers to save the new address for that controller. If you enter the address it already has, Home Assistant tells you the controller is already configured.
 
 If you enter a hostname, Home Assistant keeps it.
 Discovery only replaces a stored IP address.
