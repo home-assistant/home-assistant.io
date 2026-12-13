@@ -161,23 +161,63 @@ automation:
 
 ## Troubleshooting
 
-### The device does not respond
+{% details "The device does not respond" %}
+
+### Symptom: The device does not respond
+
+Turning on the device, changing the volume, or pressing a button has no effect.
+
+#### Resolution
 
 1. Make sure the infrared transmitter has a clear line of sight to the IR receiver on the front of the NAD device.
 2. Check that the NAD device is set to IR channel 0.
 3. Check that the infrared transmitter itself works, for example by controlling another device with it.
 
-### A source or sound mode does nothing
+{% enddetails %}
+
+{% details "A source or sound mode does nothing" %}
+
+### Symptom: A source or sound mode does nothing
+
+Selecting a source or sound mode has no effect, while other commands work.
+
+#### Description
 
 Not every NAD model has every input or every listening mode. Selecting a source or sound mode that your model does not have has no effect.
 
-### A button does nothing
+{% enddetails %}
 
-Not every NAD model has every key. Buttons for keys that your model does not have are sent, but the device ignores them. Check whether the remote of your device has the key. If it does not, your model most likely does not support it, and you can disable the button.
+{% details "A button does nothing" %}
 
-### The integration fails to set up after removing the infrared transmitter
+### Symptom: A button does nothing
 
-If the infrared transmitter entity used by a NAD device has been removed, the integration cannot set up that device and shows the error: "The infrared emitter used by this NAD device no longer exists." Remove the NAD device and add it again with another infrared transmitter.
+Pressing a button has no effect, while other commands work.
+
+#### Description
+
+Not every NAD model has every key. Buttons for keys that your model does not have are sent, but the device ignores them.
+
+#### Resolution
+
+Check whether the remote of your device has the key. If it does not, your model most likely does not support it, and you can disable the button.
+
+{% enddetails %}
+
+{% details "The integration fails to set up after removing the infrared transmitter" %}
+
+### Symptom: The integration fails to set up
+
+The NAD device is not set up, and the integration shows the error "The infrared emitter used by this NAD device no longer exists."
+
+#### Description
+
+The infrared transmitter entity used by the NAD device has been removed, so the integration cannot find it.
+
+#### Resolution
+
+Remove the NAD device and add it again with another infrared transmitter.
+
+{% enddetails %}
 
 ## Removing the integration
 
