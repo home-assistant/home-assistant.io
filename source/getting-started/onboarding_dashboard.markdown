@@ -16,7 +16,7 @@ Each view shows cards.
 A card shows a {% term device %} or an {% term entity %}, and often lets you control it.
 For example, a card can show a {% term light %} and let you turn it on or off.
 
-Home Assistant comes with several [built-in dashboards](/dashboards/dashboards/#home-assistant-built-in-dashboards).
+Home Assistant comes with several [built-in dashboards](/dashboards/dashboards/#dashboards-that-home-assistant-creates-for-you).
 Examples are **Overview**, **Energy**, and **History**.
 
 ## The Overview dashboard

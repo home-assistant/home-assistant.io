@@ -351,6 +351,8 @@
 "/dashboards/dashboards/":
   home-dashboard: /dashboards/dashboards/#overview-dashboard
   editing-the-home-dashboard: /dashboards/dashboards/#personalizing-the-overview-dashboard
+  home-assistant-built-in-dashboards: /dashboards/dashboards/#dashboards-that-home-assistant-creates-for-you
+  dashboards-only-shown-in-the-dashboard-list-by-default: /dashboards/dashboards/#built-in-dashboards
   reorganizing-items-in-the-sidebar: /dashboards/customizing-the-sidebar/#reordering-and-hiding-sidebar-items
   restoring-the-sidebar-to-its-defaults: /dashboards/customizing-the-sidebar/#resetting-the-sidebar-to-its-defaults
 "/dashboards/customizing-the-sidebar/":
