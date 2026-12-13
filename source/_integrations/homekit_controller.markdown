@@ -160,7 +160,7 @@ There is currently support for the following device types (also called *domains*
 - Lock (HomeKit lock)
 - Switch (HomeKit switches, outlets and valves)
 - Number (HomeKit valve duration controls)
-- Binary sensor (HomeKit motion, contact, occupancy, carbon monoxide, smoke, low battery, and fault sensors, and the accessory output of ecobee thermostats, such as a humidifier)
+- Binary sensor (HomeKit motion, contact, occupancy, carbon monoxide, smoke, low battery, and fault sensors. On ecobee thermostats, an accessory sensor also shows when the thermostat is running its accessory equipment, such as a humidifier)
 - Sensor (HomeKit humidity, temperature, co2 and light level sensors)
 - Fan
 - Air quality
