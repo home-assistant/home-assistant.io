@@ -6,7 +6,7 @@ ha_domain: zamg
 
 The **GeoSphere Austria** {% term integration %} uses meteorological details published by the Austrian weather service [GeoSphere Austria](https://www.geosphere.at).
 
-With this integration, it is possible to get weather station data from more than 280 GeoSphere stations across Austria. The integration uses the [datahub-api](https://dataset.api.hub.geosphere.at/v1/docs/index.html).
+With this integration, it is possible to get weather station data from 285 active GeoSphere stations across Austria. The station metadata lists 288 stations in total. The integration uses the [datahub-api](https://dataset.api.hub.geosphere.at/v1/docs/index.html).
 
 {% include integrations/config_flow.md %}
 
