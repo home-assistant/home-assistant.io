@@ -270,7 +270,7 @@ The RouterBOARD update entity is only created on devices that report RouterBOARD
 
 {% details "A wired device shows as not home while it's connected" %}
 
-### Symptom
+#### Symptom
 
 A wired device shows as `not_home` even though it is connected to the network.
 
@@ -290,7 +290,7 @@ Optionally, enable **Enable ARP ping** so the integration verifies that the devi
 
 {% details "Setup fails with a connection or authentication error" %}
 
-### Symptom
+#### Symptom
 
 The integration cannot be set up due to a connection or authentication error.
 
@@ -304,7 +304,7 @@ The integration cannot be set up due to a connection or authentication error.
 
 {% details "Management actions fail after changing user privileges" %}
 
-### Symptom
+#### Symptom
 
 After changing the privileges of the RouterOS user used by Home Assistant, management actions such as creating backups, installing updates, or restarting the device may still fail with a permission error.
 
