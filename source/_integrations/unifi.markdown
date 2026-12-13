@@ -29,7 +29,7 @@ It is recommended to run latest stable versions of UniFi Network and UniFi OS.
 {% important %}
 **Early Access and Release Candidate versions are not supported by Home Assistant.**
 
-Using Early Access Release Candidate versions of UniFi Network or UniFi OS can bring unexpected changes. If you choose to opt into either the Early Access or the Release Candidate release channel and anything breaks in Home Assistant, you will need to wait until that version goes to the official Stable Release channel before it is expected to work.
+Using Early Access or Release Candidate versions of UniFi Network or UniFi OS can bring unexpected changes. If you choose to opt into either the Early Access or the Release Candidate release channel and anything breaks in Home Assistant, you will need to wait until that version goes to the official Stable Release channel before it is expected to work.
 {% endimportant %}
 
 ### Local user
