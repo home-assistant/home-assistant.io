@@ -268,13 +268,31 @@ The RouterBOARD update entity is only created on devices that report RouterBOARD
 
 ## Troubleshooting
 
-### A wired device shows as not home while it's connected
+{% details "A wired device shows as not home while it's connected" %}
+
+### Symptom
+
+A wired device shows as `not_home` even though it is connected to the network.
+
+#### Description
+
+The integration tracks wired devices from the router's DHCP lease table, which it uses automatically when the wireless registration table returns no devices, and always when **Force scanning using DHCP** is enabled.
+
+A wired device without a DHCP lease, such as one with a manually configured static IP address, can't be tracked.
 
 #### Resolution
 
-The integration tracks wired devices from the router's DHCP lease table, which it uses automatically when the wireless registration table returns no devices, and always when **Force scanning using DHCP** is enabled. If a wired device that has a DHCP lease still shows as `not_home` while it's connected, enable the **Force scanning using DHCP** [configuration option](#configuration-options) so the lease table is always scanned, and optionally enable **Enable ARP ping** so the integration verifies that the device is still reachable instead of trusting the lease. A wired device without a DHCP lease, such as one with a manually configured static IP address, can't be tracked.
+If the wired device has a DHCP lease, enable the **Force scanning using DHCP** [configuration option](#configuration-options) so the lease table is always scanned.
 
-### Setup fails with a connection or authentication error
+Optionally, enable **Enable ARP ping** so the integration verifies that the device is still reachable instead of trusting the DHCP lease.
+
+{% enddetails %}
+
+{% details "Setup fails with a connection or authentication error" %}
+
+### Symptom
+
+The integration cannot be set up due to a connection or authentication error.
 
 #### Resolution
 
@@ -282,9 +300,15 @@ The integration tracks wired devices from the router's DHCP lease table, which i
 2. Make sure the username and password are correct and that the user has at least the `read`, `api`, and `test` [privileges](#the-user-privileges-in-routeros).
 3. If you use the `api-ssl` service, make sure **Verify SSL certificate** matches your certificate setup.
 
-### Management actions fail after changing user privileges
+{% enddetails %}
 
-If you have changed the privileges of the RouterOS user used by Home Assistant, management actions such as creating backups, installing updates, or restarting the device may still fail with a permission error.
+{% details "Management actions fail after changing user privileges" %}
+
+### Symptom
+
+After changing the privileges of the RouterOS user used by Home Assistant, management actions such as creating backups, installing updates, or restarting the device may still fail with a permission error.
+
+#### Description
 
 The integration reuses an existing API connection, so changes to user privileges may not take effect immediately.
 
@@ -293,8 +317,10 @@ The integration reuses an existing API connection, so changes to user privileges
 Reload the MikroTik integration entry to establish a new API connection with the updated user privileges:
 
 1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
-2. Select the MikroTik integration.
+2. Select the **MikroTik** integration.
 3. Open the three-dot menu {% icon "mdi:dots-vertical" %} of the affected integration entry and select **Reload**.
+
+{% enddetails %}
 
 ## Removing the integration
 
