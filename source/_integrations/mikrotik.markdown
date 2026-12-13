@@ -1,5 +1,5 @@
 ---
-description: Instructions on how to integrate MikroTik/RouterOS based devices into Home Assistant.
+description: Instructions on how to integrate MikroTik/RouterOS-based devices into Home Assistant.
 ha_release: 0.44
 ha_domain: mikrotik
 ---
@@ -10,6 +10,7 @@ Common use cases include:
 
 - Track connected devices for presence detection to trigger automations when family members arrive home or leave.
 - Monitor router health, such as CPU, memory, and disk usage, or device temperature and power voltage.
+- Create system backups manually or as part of an automation.
 - Get notified about RouterOS and RouterBOARD firmware updates and install them from Home Assistant.
 - Enable or disable specific Ethernet or Wi-Fi interfaces, or <abbr title="Power over Ethernet">PoE</abbr> output on interfaces that support it.
 - Restart or shut down the router as part of an automation.
@@ -25,7 +26,7 @@ Some entities depend on hardware and firmware capabilities and are only created 
 
 ## Prerequisites
 
-You have to enable accessing the RouterOS API on your router to use this platform.
+To use this integration, enable the RouterOS API on your device.
 
 RouterOS uses a ping test to determine client presence, make sure you are not blocking this on the client (Windows firewall default behavior), as this will result in the provided `device_tracker` having the state `not_home`.
 
@@ -63,7 +64,7 @@ The integration provides the following configuration options:
 
 {% configuration_basic %}
 Force scanning using DHCP:
-  description: "When disabled (default), the integration detects devices from the wireless registration table (CAPSman, wireless, wifiwave2, or wifi). When enabled, it uses the DHCP lease table instead. Enable this if you also want to detect wired (non-wireless) devices connected to your router."
+  description: "When disabled (default), the integration detects devices from the wireless registration table (CAPsMAN, wireless, wifiwave2, or wifi). When enabled, it uses the DHCP lease table instead. Enable this if you also want to detect wired (non-wireless) devices connected to your router."
 Enable ARP ping:
   description: "When enabled, the integration sends an ARP ping to each non-wireless device that has an active DHCP address to verify that the device is actually reachable on the network. This prevents stale DHCP leases from keeping a device marked as home after it has left."
 Consider home interval:
@@ -81,7 +82,7 @@ To use SSL to connect to the API (via `api-ssl` instead of `api` service) furthe
 /ip service enable api-ssl
 ```
 
-If everything is working fine you can disable the pure `api` service in RouterOS:
+Once the SSL connection is working, you can disable the unencrypted `api` service.
 
 ```bash
 /ip service disable api
@@ -89,7 +90,7 @@ If everything is working fine you can disable the pure `api` service in RouterOS
 
 ## The user privileges in RouterOS
 
-For presence detection and monitoring, the integration only needs limited privileges. To enhance the security of your MikroTik device, create a "read only" group with solely API and ping test permissions and add a user to that group:
+For presence detection and monitoring, the integration only needs limited privileges. To enhance the security of your MikroTik device, create a read-only group with the `read`, `api`, and `test` privileges and add a user to that group:
 
 ```bash
 /user
@@ -100,24 +101,35 @@ add group=homeassistant name=homeassistant
 You will be prompted to set a password for the newly created user. Depending on your RouterOS version and configuration, you might need to set a password yourself:
 
 ```bash
-/user set [find username=homeassistant] password=PASSWORD
+/user set [find name=homeassistant] password=PASSWORD
 ```
 
-This read-only group isn't enough for the entities that change something on the router:
+The read-only group is sufficient for monitoring but requires additional privileges to use the management features of this integration:
 
-- The interface switches and the PoE out select change the router configuration, which requires the `write` privilege.
-- The **Restart** button requires the `reboot` privilege.
-- The **Shutdown** button and installing RouterOS or RouterBOARD updates also need more than the read-only group. If an action fails with `not enough permissions`, check the policies of the user's group. For a description of each policy, see the [MikroTik user documentation](https://help.mikrotik.com/docs/spaces/ROS/pages/8978504/User).
+- Controlling interfaces and PoE output requires the `write` privilege.
+- The **Restart** and **Shutdown** buttons require the `reboot` privilege.
+- The **Backup** button requires the `policy` privilege.
+- To install RouterOS and RouterBOARD firmware updates, create system backups, and perform the associated restarts, grant the `write`, `policy`, and `reboot` privileges.
+
+For users who want to use all management features provided by this integration, extend the privileges of the previously created group:
+
+```bash
+/user group set [find name=homeassistant] policy=read,api,test,write,policy,reboot
+```
+
+Only grant the additional privileges required for the features you intend to use. Be aware that the `write` and `policy` privileges also allow configuration changes and user management.
+
+If an action fails with `not enough permissions`, check the policies assigned to the user's group. For more information about individual privileges, refer to the [MikroTik user documentation](https://manual.mikrotik.com/docs/authentication-authorization-accounting/user/).
 
 ## Supported functionality
 
 The **MikroTik** {% term integration %} provides the following entities.
 
-### Binary Sensor
+### Binary sensor
 
-The integration creates binary sensor entities when the connected device exposes that information. Not every device supports every sensor.
+The integration creates binary sensor entities when the connected device exposes that information. Not every device supports every binary sensor.
 
-- **Interface**: Ethernet, Wifi, Bridge connectivity
+- **Interface**: Ethernet, Wi-Fi, and bridge connectivity.
 
 ### Sensors
 
@@ -135,6 +147,7 @@ The integration creates sensor entities when the connected device exposes that i
 
 The integration creates the following button entities:
 
+- **Backup**: Creates a binary system backup of the MikroTik device. The backup file is stored on the device itself and is not downloaded to Home Assistant.
 - **Restart**: Reboots the MikroTik device.
 - **Shutdown**: Powers off the MikroTik device. After a shutdown, the device is no longer reachable over the network and cannot be powered back on remotely from Home Assistant.
 
@@ -142,21 +155,25 @@ The integration creates the following button entities:
 
 The integration creates select entities when the connected device exposes that information. Not every device supports every select entity.
 
-- **Poe (out)**: Set PoE out behavior for specific interface: `off`, `auto-on`, `forced-on`
+- **PoE (out)**: Set PoE out behavior for specific interface: `off`, `auto-on`, `forced-on`
 
 ### Switches
 
-The integration creates switch entities when the connected device exposes that information. Not every device supports every sensor.
+The integration creates switch entities when the connected device exposes that information. Not every device supports every switch.
 
 - Ethernet
-- Wifi
+- Wi-Fi
 
 ### Update
 
-The integration creates the following update entities:
+The integration provides the following update entities:
 
-- **RouterOS**: Updates OS firmware.
-- **RouterBOARD**: Updates BOARD firmware.
+- **RouterOS**: Installs RouterOS updates and automatically restarts the device. You can optionally create a system backup before installing the update.
+- **RouterBOARD**: Installs RouterBOARD firmware updates. Unlike RouterOS updates, RouterBOARD firmware updates do not automatically restart the device.
+
+{% note %}
+A restart is required to activate the newly installed RouterBOARD firmware. You can use the **Restart** button provided by this integration. Until the device is restarted, the RouterBOARD update entity may continue to indicate that an update is available.
+{% endnote %}
 
 ## MikroTik automation examples
 
@@ -218,9 +235,36 @@ The **MikroTik** {% term integration %} {% term polling polls %} the router's Ro
 
 ## Known limitations
 
-- Presence detection only tracks clients connected to the router configured in the {% term integration %}. If your network has multiple MikroTik devices, such as a separate wireless access point or a CAPsMAN cluster, add each device as its own integration entry to track the devices connected to it.
-- The RouterBOARD update entity is only created on devices that report RouterBOARD information. It's not available on the Cloud Hosted Router (CHR) or other installations without a RouterBOARD.
-- Tracking isn't limited to MikroTik-branded devices, but not every connected client is tracked. Wireless clients are tracked through the router's wireless registration table, even without a DHCP lease. Wired clients are tracked from the DHCP lease table, which the integration uses when the wireless registration table returns no devices or when **Force scanning using DHCP** is enabled. A wired device without a DHCP lease, such as one with a manually configured static IP address, isn't tracked.
+### Presence detection across multiple devices
+
+Presence detection only tracks clients connected to the router configured in the {% term integration %}. If your network has multiple MikroTik devices, such as a separate wireless access point or a CAPsMAN cluster, add each device as its own integration entry to track the clients connected to it.
+
+### Client tracking
+
+Tracking isn't limited to MikroTik-branded devices, but not every connected client is tracked.
+
+Wireless clients are tracked through the router's wireless registration table, even without a DHCP lease. Wired clients are tracked from the DHCP lease table, which the integration uses when the wireless registration table returns no devices or when **Force scanning using DHCP** is enabled.
+
+A wired device without a DHCP lease, such as one with a manually configured static IP address, isn't tracked.
+
+### RouterOS update detection
+
+The integration relies on the update information provided by the MikroTik device and does not initiate RouterOS update checks itself. If the device has not recently checked for updates, Home Assistant may not report an available update.
+
+To keep the update information up to date, configure periodic update checks using the built-in [RouterOS scheduler](https://manual.mikrotik.com/docs/system-information-and-utilities/scheduler/). The following example checks for updates once a day at 06:00:
+
+```bash
+/system scheduler add name=check-for-updates \
+    interval=1d start-time=06:00:00 \
+    on-event="/system package update check-for-updates" \
+    policy=read,write,policy
+```
+
+This only checks for available updates. It does not install updates or restart the device. Home Assistant retrieves the updated information during its next polling cycle.
+
+### RouterBOARD update availability
+
+The RouterBOARD update entity is only created on devices that report RouterBOARD information. It is not available on the Cloud Hosted Router (CHR) or other installations without a RouterBOARD.
 
 ## Troubleshooting
 
@@ -237,6 +281,20 @@ The integration tracks wired devices from the router's DHCP lease table, which i
 1. Make sure the RouterOS API service is enabled and reachable on the configured port, as described under [Prerequisites](#prerequisites).
 2. Make sure the username and password are correct and that the user has at least the `read`, `api`, and `test` [privileges](#the-user-privileges-in-routeros).
 3. If you use the `api-ssl` service, make sure **Verify SSL certificate** matches your certificate setup.
+
+### Management actions fail after changing user privileges
+
+If you have changed the privileges of the RouterOS user used by Home Assistant, management actions such as creating backups, installing updates, or restarting the device may still fail with a permission error.
+
+The integration reuses an existing API connection, so changes to user privileges may not take effect immediately.
+
+#### Resolution
+
+Reload the MikroTik integration entry to establish a new API connection with the updated user privileges:
+
+1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
+2. Select the MikroTik integration.
+3. Open the three-dot menu {% icon "mdi:dots-vertical" %} of the affected integration entry and select **Reload**.
 
 ## Removing the integration
 
