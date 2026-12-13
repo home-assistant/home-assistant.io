@@ -9,7 +9,7 @@ related_triggers:
 
 The **TV turn on requested** trigger fires when Home Assistant requests a Panasonic Viera TV to power on, with the `media_player.turn_on` or `remote.turn_on` action. Use it to react to that request and carry out the actual turn-on step, such as sending a Wake-on-LAN packet, switching a smart plug or sending an infrared command.
 
-Most Panasonic Viera TVs stop answering on the network once they are in standby, so the integration cannot turn them on by itself. While an automation listens to this trigger, the TV runs the automation instead of sending its power key, and it stays available in Home Assistant even when it does not answer.
+Most Panasonic Viera TVs stop answering on the network once they are in standby, so the integration cannot turn them on by itself. While an automation listens to this trigger, Home Assistant runs the automation instead of sending the power key to the TV, and the TV stays available in Home Assistant even when it does not answer.
 The automation takes priority, so its actions must include a method that powers on the TV.
 
 {% include triggers/ui_header.md %}
@@ -112,7 +112,7 @@ When something requests the Panasonic Viera TV to turn on, the automation switch
 
 - **Trigger**: TV turn on requested
   - **Devices**: Living room TV
-- **Action**: Switch: Turn on
+- **Action**: Turn on switch
   - **Target**: TV plug (`switch.tv_plug`)
 
 {% details "YAML example for turning on the TV with a smart plug" %}

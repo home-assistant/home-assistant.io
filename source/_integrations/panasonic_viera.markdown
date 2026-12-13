@@ -28,6 +28,38 @@ To turn on your TV, the integration sends it the power key. Most models stop ans
 
 Create an automation with the [TV turn on requested](/triggers/panasonic_viera.turn_on/) trigger to turn on the TV by other means, such as [Wake-on-LAN](/integrations/wake_on_lan/) or a smart plug. When such an automation exists, it is run instead of the power key, and the TV stays available while it is off.
 
+## Panasonic Viera automation examples
+
+Here is an example of how you can use the Panasonic Viera trigger in an automation. The [TV turn on requested](/triggers/panasonic_viera.turn_on/) page has more, including a smart plug.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: turn on the TV with Wake-on-LAN
+
+When something requests the TV to turn on, the automation sends a Wake-on-LAN magic packet. Set up the [Wake-on-LAN integration](/integrations/wake_on_lan/) and enable **Powered On By Apps** on the TV before using this example.
+
+- **Trigger**: TV turn on requested
+  - **Entities**: Living room TV (`media_player.living_room_tv`)
+- **Action**: Send magic packet
+  - **MAC address**: `AA:BB:CC:DD:EE:FF`
+
+{% details "YAML example for turning on the TV with Wake-on-LAN" %}
+
+{% example %}
+automation: |
+  alias: "Turn on the living room TV with Wake-on-LAN"
+  triggers:
+    - trigger: panasonic_viera.turn_on
+      options:
+        entity_id: media_player.living_room_tv
+  actions:
+    - action: wake_on_lan.send_magic_packet
+      data:
+        mac: "AA:BB:CC:DD:EE:FF"
+{% endexample %}
+
+{% enddetails %}
+
 ## Manual configuration
 
 If you prefer to use YAML to set up your Panasonic Viera TV, you can still do it. It also allows for some extra settings.
