@@ -58,11 +58,13 @@ action: |
     command: "Switch.Set"
     params:
       id: 0
-      on: true
+      "on": true
       toggle_after: 30
 {% endexample %}
 
 The timer runs on the device, so the switch also turns off when Home Assistant or your Wi-Fi network is not available.
+
+The parameter name `on` is in quotes because, without them, it's read as the value `true` instead of the name `on`, and the device rejects the command. The same applies to `off`, `yes`, and `no`. Put quotes around these parameter names in YAML and when you enter parameters in the UI.
 
 ### Options in YAML
 
@@ -128,7 +130,7 @@ If the action fails, the error message tells you why:
 - **Command ... is not allowed for ...**: The command is one of the reset commands that Home Assistant doesn't send.
 - **... is a sleeping device and does not support commands**: The device is battery-powered and sleeps most of the time, so Home Assistant can't reach it on demand.
 - **Command parameters for ... must be text, number or boolean values**: A parameter for a generation 1 device contains a nested value.
-- **Command ... failed for ... with error ...**: A generation 2 or later device rejected the command. The error code and the message come from the device and describe what is wrong, for example a missing parameter or an unknown method.
+- **Command ... failed for ... with error ...**: A generation 2 or later device rejected the command. The error code and the message come from the device and describe what is wrong, for example a missing parameter or an unknown method. If the device reports that the `on` parameter is missing, put the parameter name in quotes: `"on": true`.
 - **Command ... failed for ... with HTTP status ...**: A generation 1 device rejected the command. Status 404 means the endpoint doesn't exist on the device. Status 400 means a parameter is not valid.
 - **Device communication error occurred for ...**: Home Assistant can't reach the device. Check that the device is powered on and connected to your network, then try again.
 - **Authentication failed for ..., please update your credentials**: The device no longer accepts the stored credentials. Go to {% my integrations title="**Settings** > **Devices & services**" %} and enter the new credentials for the device when Home Assistant asks for them.
@@ -146,7 +148,7 @@ When you water the garden every morning, you can let the device switch the pump 
 - **Action**: Shelly: Send command
   - **Device**: Garden pump
   - **Command**: Switch.Set
-  - **Parameters**: `id: 0`, `on: true`, `toggle_after: 600`
+  - **Parameters**: `id: 0`, `"on": true`, `toggle_after: 600`
 
 {% details "YAML example for running a water pump for a fixed time" %}
 
@@ -163,7 +165,7 @@ automation: |
         command: "Switch.Set"
         params:
           id: 0
-          on: true
+          "on": true
           toggle_after: 600
 {% endexample %}
 

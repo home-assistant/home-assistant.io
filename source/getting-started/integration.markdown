@@ -14,7 +14,7 @@ Along the way, you learn the following:
 
 - How to add an integration.
 - Where to find the page of an integration, and the entities that it provides.
-- How to rename an integration entry.
+- How to rename a service, and the sensor that it provides.
 
 ## Prerequisites
 
@@ -49,17 +49,16 @@ Each integration has its own page. It lists the entries of the integration, and 
      - The automations, scripts, and scenes that use the service.
      - The activity of the service, like changes and updates.
 
-## Step 3: Rename the Workday entry
+## Step 3: Rename the Workday service
 
-1. Go back to the Workday integration page.
-2. On the entry, select **Menu** {% icon "mdi:dots-vertical" %} > **Rename**.
-3. Enter a new name, for example `Workday`, then select **OK**.
-   - Result: The entry shows the new name.
+1. On the service page, in the top-right corner, select **Edit settings** {% icon "mdi:pencil" %}.
+2. In the **Name** field, enter `Workday`.
+3. Select **Update**.
+   - Result: The service is called **Workday**. The binary sensor uses the same name.
 
 ## Step 4: Check the Workday sensor
 
-1. On the entry, select **1 service**.
-2. Under **Sensors**, select the binary sensor.
+1. Under **Sensors**, select the binary sensor.
    - Result: The sensor shows **On** if tomorrow is a workday, and **Off** if it isn't.
 
 You've added your first integration. You're now ready to use **Workday** in an automation.

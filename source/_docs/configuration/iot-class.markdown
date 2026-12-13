@@ -22,10 +22,13 @@ To find integrations by connection or IoT class, refer to [Finding integrations 
 ## Local and cloud integrations
 
 A local {% term integration %} talks directly to the {% term device %} or {% term service %}.
-The connection stays in your home and runs over your network, using a radio such as Zigbee or Bluetooth, or a cable.
+The connection can use a radio or a cable.
+Examples are Zigbee and Bluetooth.
+The connection can also go through your local network.
+In that case, the device offers an HTTP API that Home Assistant communicates with directly.
 A local integration can keep working when your internet connection is down.
 
-A cloud integration talks to a cloud server, which is usually run by the manufacturer.
+A cloud integration talks to a cloud server outside your home network.
 A cloud integration needs a working internet connection.
 The integration also depends on the cloud server being available.
 

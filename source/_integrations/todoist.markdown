@@ -10,7 +10,7 @@ related:
   - docs: /dashboards/todo-list/
     title: To-do list card
   - docs: /dashboards/dashboards/
-    title: Dashboards
+    title: Managing dashboards
   - docs: /integrations/calendar/
     title: Calendar
   - url: https://todoist.com

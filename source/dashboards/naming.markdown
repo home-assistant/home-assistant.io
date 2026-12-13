@@ -40,6 +40,12 @@ Some parts are left out when they would not help to identify the entity:
 To change the default name everywhere in Home Assistant, rename the entity or its device.
 To change the name only on one card or badge, set the name in the card or badge as described below.
 
+On the **Overview** dashboard and other dashboards that Home Assistant generates for you, you can't set names on individual cards.
+These dashboards show the default name of each entity. On cards that are grouped under their device, they show only the entity name.
+To set names on individual cards, use a dashboard you created.
+If you created it from a template, such as **Overview (Legacy)**, first [take control](/dashboards/dashboards/#taking-control-of-a-generated-dashboard) of it.
+After you take control, the dashboard no longer updates automatically, for example when you add new devices.
+
 ## Changing the name in the dashboard editor
 
 1. In the top-right corner of your dashboard, select **Edit dashboard** ({% icon "mdi:pencil" %}), then select {% icon "mdi:pencil" %} on the card or badge you want to change.

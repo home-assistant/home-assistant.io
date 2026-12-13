@@ -1,6 +1,6 @@
 ---
-title: "Multiple dashboards"
-description: "Create more than one dashboard in Home Assistant: a private overview for yourself, a simpler one for the rest of the household, and a tablet view in the kitchen."
+title: "Managing dashboards"
+description: "Manage dashboards in Home Assistant, including built-in dashboards, creating and editing dashboards, and adding them to the sidebar."
 related:
   - docs: /integrations/logbook/
     title: Activity integration
@@ -29,18 +29,27 @@ Screenshot of the Dashboard list.
 
 ## Home Assistant built-in dashboards
 
-**Built-in** dashboards are available out of the box, cannot be deleted, and there are limited options on how much you can edit them.
+Home Assistant provides built-in dashboards out of the box.
+You can't delete built-in dashboards, and you can edit built-in dashboards only to a limited degree.
+In the dashboard list, the **Type** column shows **Built-in** for these dashboards.
 
 ### Dashboards shown in the sidebar by default
 
-Predefined dashboards that are available in the sidebar by default:
+The following dashboards are shown in the sidebar by default:
 
-- [Overview dashboard](#overview-dashboard). Category: built-in. It is shown in the sidebar only while it is set as your default dashboard. If you set another dashboard as default, that dashboard appears in the sidebar instead.
-- [Activity dashboard](#activity-dashboard). Category: built-in.
-- Energy dashboard. Category: built-in.
-- [History dashboard](#history-dashboard). Category: built-in.
-- [Map dashboard](#map-dashboard). Category: User created. The Map dashboard is an exception: it is available out of the box, but you can rename or delete it like your own dashboards. This is why it is categorized as a **User created** dashboard. To change its cards, [take control](#taking-control-of-a-generated-dashboard) of it.
-- [To-do lists dashboard](#to-do-lists-dashboard). Category: built-in.
+- [Overview dashboard](#overview-dashboard)
+- [Activity dashboard](#activity-dashboard)
+- Energy dashboard
+- [History dashboard](#history-dashboard)
+- [Map dashboard](#map-dashboard)
+- [To-do lists dashboard](#to-do-lists-dashboard)
+
+The **Overview** dashboard is shown in the sidebar only while it is set as your default dashboard.
+If you set another dashboard as default, that dashboard appears in the sidebar instead.
+
+The **Map** dashboard is an exception.
+Home Assistant provides the **Map** dashboard out of the box, but you can rename or delete the dashboard like your own dashboards, so the **Type** column shows **User created**.
+To change the cards, [take control](#taking-control-of-a-generated-dashboard) of the **Map** dashboard.
 
 <p class='img'>
 <img src='/images/dashboards/dashboards-out-of-the-box.png' alt='Screenshot of the dashboard list on a new installation'>
@@ -49,13 +58,14 @@ Screenshot of the Dashboard list on a new installation.
 
 ### Dashboards only shown in the dashboard list by default
 
-Some of the built-in dashboards are not shown in the sidebar by default, but are listed under {% my lovelace_dashboards title="**Settings** > **Dashboards**" %}.
+Some built-in dashboards are not shown in the sidebar by default, but are listed under {% my lovelace_dashboards title="**Settings** > **Dashboards**" %}:
 
-- **Lights** dashboards: Overview of your lights, [grouped](/docs/organizing/) by [floors](/docs/organizing/floors/) and [areas](/docs/organizing/areas/).
-- **Security** dashboards: Overview of your security-related devices, [grouped](/docs/organizing/) by [floors](/docs/organizing/floors/) and [areas](/docs/organizing/areas/). The security-related devices include devices such as alarm, lock, camera, doors/covers, motion sensors, and binary sensor.
-- **Climate** dashboards: Overview of your climate devices, [grouped](/docs/organizing/) by [floors](/docs/organizing/floors/) and [areas](/docs/organizing/areas/). The climate dashboard includes devices such as heating and cooling devices, windows, and fans.
-- **Energy** dashboards: Allows you to visualize your energy consumption and production, if you have such entities available. This includes electricity from grid and from solar panels, gas and water consumption, and the status of your battery storage.
-- **Maintenance** dashboard: Overview of your battery entities, [grouped](/docs/organizing/) by [floors](/docs/organizing/floors/) and [areas](/docs/organizing/areas/). Low batteries are highlighted so you can spot the ones that need attention at a glance.
+- The **Lights** dashboard shows your {% term lights %}, grouped by {% term floors %} and {% term areas %}.
+- The **Security** dashboard shows your security-related {% term devices %}, grouped by floors and areas.
+  For more information, refer to [Security dashboard](#security-dashboard).
+- The **Climate** dashboard shows your climate devices, grouped by floors and areas.
+- The **Maintenance** dashboard shows your battery {% term entities %}, grouped by floors and areas.
+  Low batteries are highlighted, so you can spot the batteries that need attention at a glance.
 
 Not all of the predefined dashboards are listed under {% my lovelace_dashboards title="**Settings** > **Dashboards**" %}. The **Activity** and **History** dashboards for example are powered by their respective integrations.
 
@@ -225,23 +235,36 @@ embedding them into a Home Assistant dashboard.
 
 ## Setting a default dashboard
 
-The default dashboard is the dashboard that is shown when you open Home Assistant. It is listed on top of the sidebar.
+The default dashboard is the dashboard that is shown when you open Home Assistant.
+It is listed at the top of the sidebar.
+You can set a default dashboard for all users, and each user can choose a personal default dashboard.
+A personal default dashboard takes priority over the default dashboard for all users.
 
-- If you have administrator rights, you can set an initial default dashboard for all users.
-   1. Go to {% my lovelace_dashboards title="**Settings** > **Dashboards**" %}.
-   2. In the list of dashboards, find the dashboard of interest and select the {% icon "mdi:dots-vertical" %} menu.
-   3. Select **Set as default**.
+### Setting the default dashboard for all users
 
-      ![Setting a default dashboard for all users](/images/dashboards/dashboards-set-default.png)
+Prerequisites:
 
-   4. **Result**: This dashboard is shown to all users when they open Home Assistant.
-- To change your personal default dashboard, you don't need administrator rights.
-   1. Go to {% my profile_preferences title="**User profile** > **Appearance**" %}.
-   2. Next to **Dashboard**, select your default dashboard.
+- You need administrator rights.
 
-      ![Changing your own default dashboard](/images/dashboards/dashboard-change-your-default.png)
-   3. If you want your wall tablet to use a different dashboard than your other devices, use a separate user profile for your wall tablet.
-      - If you set your phone to one dashboard and your wall tablet to another, using the same user, they’ll both revert to the default dashboard.
+1. Go to {% my lovelace_dashboards title="**Settings** > **Dashboards**" %}.
+2. On the right of the dashboard you want to set as the default, select the **Overflow menu** {% icon "mdi:dots-vertical" %} and then **Set as default**.
+   - For the dashboard that is already the default, **Set as default** is not available.
+   - A dashboard that is **Admin-only** can't be the default dashboard. To set it as the default anyway, turn off **Admin-only** for the dashboard first.
+3. In the **Set as default dashboard?** dialog, select **OK**.
+   - Result: Home Assistant shows the dashboard to all users who have not chosen a personal default dashboard.
+
+### Changing your own default dashboard
+
+You do not need administrator rights to change your own default dashboard.
+Your choice applies to your account on every device where you sign in.
+
+1. Go to {% my profile_preferences title="**User profile** > **Appearance**" %}.
+2. Next to **Dashboard**, select your default dashboard.
+
+   ![Changing your own default dashboard](/images/dashboards/dashboard-change-your-default.png)
+   - To use the default dashboard for all users again, select **Auto (use system settings)**.
+
+To use a different default dashboard on a wall tablet, sign in on the wall tablet with a separate user.
 
 ## Creating a new dashboard
 
@@ -338,12 +361,14 @@ To start a new dashboard from one that you already have, duplicate it. The copy 
 
 ## Deleting dashboards
 
-If you do not use one of the predefined dashboards, or created a dashboard you no longer need, you can delete that dashboard. It will then no longer show in the sidebar.
+If you created a dashboard that you no longer need, you can delete the dashboard.
+You can also delete the [Map dashboard](#map-dashboard).
+After you delete a dashboard, the dashboard is no longer shown in the sidebar.
 
 1. Go to {% my lovelace_dashboards title="**Settings** > **Dashboards**" %}.
-2. From the list of dashboards, select the dashboard you want to delete.
-3. In the dialog, select **Delete**.
-   ![Deleting a dashboard](/images/dashboards/delete_dashboard.png)
+2. On the right of the dashboard you want to delete, select the **Overflow menu** {% icon "mdi:dots-vertical" %} and then **Delete**.
+3. In the confirmation dialog, select **Delete**.
+   - Result: The dashboard is permanently deleted.
 
 To delete several dashboards at once:
 
@@ -357,7 +382,7 @@ You can only delete dashboards you created in the UI. Built-in dashboards and da
 
 ## Adding or removing a dashboard from the sidebar
 
-Except for the built-in **Overview**, any dashboard that is listed in {% my lovelace_dashboards title="**Settings** > **Dashboards**" %} can be added to or removed from the vertical bar on the left side of Home Assistant UI at any time. This is different from [reordering or hiding items that are already in the sidebar](/dashboards/customizing-the-sidebar/#reorganizing-items-in-the-sidebar).
+Except for the built-in **Overview**, any dashboard that is listed in {% my lovelace_dashboards title="**Settings** > **Dashboards**" %} can be added to or removed from the vertical bar on the left side of Home Assistant UI at any time. This is different from [reordering or hiding items that are already in the sidebar](/dashboards/customizing-the-sidebar/#reordering-and-hiding-sidebar-items).
 
 To add or remove a dashboard from the sidebar:
 
