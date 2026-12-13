@@ -68,6 +68,7 @@ For security, create a dedicated Proxmox VE user for Home Assistant and grant on
 Home Assistant only creates the entities your Proxmox VE user has privileges for. The privileges you need depend on what you want to do:
 
 - Monitor nodes, VMs, containers, and storages: the `PVEAuditor` role.
+- See whether the QEMU guest agent of a VM responds: `VM.GuestAgent.Audit`, included in the `PVEAuditor` role.
 - Start, stop, and restart VMs and containers: `VM.PowerMgmt`, included in the `PVEVMUser` role.
 - Create snapshots: `VM.Snapshot`, included in the `PVEVMAdmin` role.
 - Restart and shut down nodes: `Sys.PowerMgmt`.
@@ -180,6 +181,7 @@ Some entities are not enabled by default. You can enable them from the device pa
 ### Binary sensors
 
 - **Backup status**: for the node. Shows **Problem** if the last backup was not successful, for example because it failed or was canceled, and **OK** if it was successful or no backup exists.
+- **Guest agent**: for each VM with the QEMU guest agent enabled in Proxmox VE. Shows **Connected** if the agent in the VM responds, and **Disconnected** if the VM is running but its agent does not respond, for example because the guest operating system hangs. Unavailable while the VM is stopped. The sensor is added when you enable the agent of a VM, and removed when you disable it.
 - **Status**: for each node/VM/LXC. Shows **Running** if the node is online or the VM/LXC is running, and **Not running** for any other state.
 - **Storage active**: for each storage. Shows **Active** if the storage is available on the node, or **Inactive** if it is not.
 - **Storage enabled**: for each storage. Shows **Enabled** if the storage is enabled in Proxmox VE, or **Disabled** if it is not.
@@ -216,6 +218,7 @@ For each node in your Proxmox VE environment, the update entity shows whether th
 - See at a glance on a dashboard whether your nodes, VMs, and containers are running, and how much CPU and memory they use.
 - Get notified when a storage is almost full, or when a VM or container is running low on memory.
 - Get notified when a backup fails, or when a node has updates available.
+- Detect a VM that is running but no longer responds, and reset it automatically.
 - Shut down non-essential VMs when your uninterruptible power supply (UPS) switches to battery, and start them again when the power is back.
 - Start a VM only when you need it, such as a game server, and shut it down again at night.
 - Create a snapshot of a VM or container on a schedule, so you can go back to an earlier state if something goes wrong.
@@ -248,6 +251,35 @@ automation: |
       target:
         entity_id: notify.notifier
 {% endexample %}
+
+### Automation: Reset a VM that stopped responding
+
+This example automation resets a VM when its guest agent has not responded for 5 minutes while the VM is running. It uses the **Guest agent** binary sensor and the **Reset** button, which needs `VM.PowerMgmt`.
+
+{% example %}
+automation: |
+  alias: "Proxmox reset unresponsive database VM"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.databaseserver_guest_agent
+      from: "on"
+      to: "off"
+      for:
+        minutes: 5
+  actions:
+    - action: button.press
+      target:
+        entity_id: button.databaseserver_reset
+    - action: notify.send_message
+      data:
+        message: "The Database Server VM stopped responding and was reset."
+      target:
+        entity_id: notify.notifier
+{% endexample %}
+
+{% caution %}
+**Reset** restarts the VM immediately, like pressing the reset button of a computer, and may damage data. Only use it for a VM that no longer responds.
+{% endcaution %}
 
 ### Automation: Alert for a failed backup
 
@@ -298,6 +330,8 @@ Home Assistant does not remove snapshots. Each time the automation runs, it adds
 - Snapshots created with the **Create snapshot** button are not removed automatically. VM snapshots do not include the RAM state.
 - Not all storage types and data are fully available through the Proxmox VE API.
 - The **Suspend all** button requires Proxmox VE 8.1 or later.
+- The **Guest agent** binary sensor requires Proxmox VE 9 or later, and is only available for VMs with the QEMU guest agent installed and enabled. Containers do not have a guest agent.
+- If you remove `VM.GuestAgent.Audit` for a VM that has a **Guest agent** binary sensor, the sensor is not removed. After you reload the integration, you can remove it from the device page.
 - Authentication with an API token requires Proxmox VE 6.2 or later.
 
 ## Troubleshooting
