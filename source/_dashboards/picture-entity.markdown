@@ -123,6 +123,16 @@ entity: light.bed_light
 image: /local/bed_light.png
 ```
 
+Set an `aspect_ratio` of 16:9 with `fit_mode: contain` to show the whole image inside the card area without cropping:
+
+```yaml
+type: picture-entity
+entity: light.bed_light
+image: /local/bed_light.png
+aspect_ratio: 16:9
+fit_mode: contain
+```
+
 Use an entity's `entity_picture` attribute to show an entity-provided image, like an update entity that shows a component logo:
 
 ```yaml
