@@ -19,6 +19,10 @@
 //   - The bezel is two white rings around a brand-blue gap instead of
 //     a `double` border, whose transparent gap only reads as two rings
 //     over the hero's gradient and merges into one on other backgrounds.
+//   - A "Not a screenshot" sticker pops in on the corner of the phone
+//     when the demo starts loading, telling visitors they can use it, and
+//     fades out once they start using it. Same as the sticker in the
+//     Jekyll hero.
 //   - The commented-out mouse-tilt script and the unused `floaty-demo`
 //     and `box-shadow-color` keyframes are not carried over.
 import "../styles/tokens.scss";
@@ -27,13 +31,19 @@ import screenshotUrl from "../assets/demo-phone-screenshot.png?url";
 ---
 
 <div class="demo-phone">
-  <div class="frame">
-    <div class="screen">
-      <img src={loadingUrl} alt="" width="640" height="1136" loading="lazy" />
-      <iframe
-        title="Home Assistant demo"
-        data-demo-src="https://demo.home-assistant.io/?frontpage"></iframe>
+  <div class="device">
+    <div class="frame">
+      <div class="screen">
+        <img src={loadingUrl} alt="" width="640" height="1136" loading="lazy" />
+        <iframe
+          title="Home Assistant demo"
+          data-demo-src="https://demo.home-assistant.io/?frontpage"></iframe>
+      </div>
     </div>
+    <p class="sticker" aria-hidden="true">
+      <strong>Not a screenshot.</strong>
+      <span>Go ahead, tap something.</span>
+    </p>
   </div>
   <a
     class="screenshot"
@@ -72,6 +82,22 @@ import screenshotUrl from "../assets/demo-phone-screenshot.png?url";
     );
     for (const frame of pending) {
       if (!frame.checkVisibility()) continue;
+      const phone = frame.closest(".demo-phone");
+      phone?.classList.add("is-live");
+      // On the first interaction with the demo, hide the sticker and
+      // count it once in Plausible. Check focus on the next task: during
+      // `blur`, some browsers (such as Firefox) have not moved focus into
+      // the demo yet.
+      const onBlur = () => {
+        setTimeout(() => {
+          if (document.activeElement !== frame) return;
+          removeEventListener("blur", onBlur);
+          phone?.classList.add("is-used");
+          const plausible = (window as { plausible?: Function }).plausible;
+          if (typeof plausible === "function") plausible("Demo interaction");
+        });
+      };
+      addEventListener("blur", onBlur);
       frame.src = frame.dataset.demoSrc ?? "";
       delete frame.dataset.demoSrc;
     }
@@ -86,7 +112,7 @@ import screenshotUrl from "../assets/demo-phone-screenshot.png?url";
 <style lang="scss">
   @use "../styles/breakpoints";
 
-  .frame {
+  .device {
     display: none;
   }
 
@@ -105,6 +131,66 @@ import screenshotUrl from "../assets/demo-phone-screenshot.png?url";
   @media only screen and (min-width: breakpoints.$desk) {
     .screenshot {
       display: none;
+    }
+
+    /* The phone and the "Not a screenshot" sticker on its corner. The
+       sticker pops in on the first interaction, when the demo starts
+       loading, and fades out once the visitor starts using it. */
+    .device {
+      display: block;
+      margin: 0 auto;
+      position: relative;
+      width: fit-content;
+    }
+
+    .sticker {
+      background: var(--color-text-inverse);
+      border-radius: 0.75rem;
+      box-shadow: 0 0.625rem 1.5rem hsl(220 100% 20% / 30%);
+      color: var(--color-text);
+      line-height: 1.15;
+      margin: 0;
+      opacity: 0;
+      padding: 0.625rem 1rem 0.5625rem;
+      pointer-events: none;
+      position: absolute;
+      right: -2.5rem;
+      top: -1rem;
+      transform: rotate(8deg) scale(0.6);
+      transition:
+        opacity 0.3s ease,
+        transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+      z-index: 1;
+
+      strong {
+        display: block;
+        font-size: 1.125rem;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+
+      span {
+        color: var(--color-text-muted);
+        display: block;
+        font-size: 0.875rem;
+        margin-top: 0.125rem;
+      }
+    }
+
+    .demo-phone:global(.is-live) .sticker {
+      opacity: 1;
+      transform: rotate(8deg);
+    }
+
+    .demo-phone:global(.is-used) .sticker {
+      opacity: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .sticker {
+        transform: rotate(8deg);
+        transition: opacity 0.3s ease;
+      }
     }
 
     /* The phone is artwork: its bezel, corner radii and drop shadow

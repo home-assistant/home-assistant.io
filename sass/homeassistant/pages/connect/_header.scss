@@ -349,6 +349,8 @@
 .site-header {
     position: relative;
     margin-bottom: 0;
+    // The alert banner offset (_overrides.scss) is for the fixed header.
+    top: 0;
 }
 
 @keyframes underlineWaveMove {

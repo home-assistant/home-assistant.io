@@ -195,6 +195,63 @@
       z-index: 1;
     }
   }
+  // The phone and the "Not a screenshot" sticker on its corner. The
+  // sticker pops in on the first interaction, when the demo starts
+  // loading, and fades out once the visitor starts using the demo.
+  .demo-device {
+    margin: 0 auto;
+    max-width: 400px;
+    position: relative;
+  }
+
+  .demo-sticker {
+    background: $white;
+    border-radius: 12px;
+    box-shadow: 0 10px 24px hsla(220, 100%, 20%, .3);
+    color: #0d1c2b;
+    line-height: 1.15;
+    margin: 0;
+    opacity: 0;
+    padding: 10px 16px 9px;
+    pointer-events: none;
+    position: absolute;
+    right: -40px;
+    text-align: left;
+    top: -16px;
+    transform: rotate(8deg) scale(.6);
+    transition: opacity .3s ease, transform .5s cubic-bezier(.3, 1.6, .5, 1);
+    z-index: 2;
+
+    strong {
+      display: block;
+      font-size: 1.125rem;
+      font-weight: 700;
+      letter-spacing: -.2px;
+    }
+
+    span {
+      color: #4a5866;
+      display: block;
+      font-size: .875rem;
+      margin-top: 2px;
+    }
+  }
+
+  .hero-demo.is-live .demo-sticker {
+    opacity: 1;
+    transform: rotate(8deg);
+  }
+
+  .hero-demo.is-used .demo-sticker {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero .demo-sticker {
+    transform: rotate(8deg);
+    transition: opacity .3s ease;
+  }
 }
 
 @keyframes floaty-demo {
@@ -270,7 +327,7 @@
       flex-direction: column;
     }
 
-    .demo-frame-wrapper {
+    .demo-device {
       display: none;
     }
 

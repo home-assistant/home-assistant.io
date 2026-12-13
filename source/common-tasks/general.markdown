@@ -11,6 +11,10 @@ To create, store, download, or restore a backup, refer to [Backups](/common-task
 
 {% include common-tasks/enable_entities.md %}
 
+## Integrations
+
+To add an integration, add another instance of an integration, or remove an integration instance, refer to [Integrations](/common-tasks/general/integrations/).
+
 ## Defining a custom polling interval
 
 ### What is data polling?
@@ -39,10 +43,3 @@ To find out whether an entity polls or pushes data, check the integration that p
 3. Find its IoT class on the page. A class that ends in Push, such as Local Push, means the integration mainly receives data. A class that ends in Polling, such as Cloud Polling, means it asks for data. Use the IoT class as a general indication of how the integration gets data. It does not necessarily describe every entity.
 4. If the page has a **Data updates** section, read it to find entity-specific behavior, including whether entities support polling, push updates, or both.
 
-## Removing an integration instance
-
-If you no longer want to use a device or service in Home Assistant, you can remove its integration instance, including all its devices and entities.
-
-The following steps work for most integrations. Some integrations need more steps, such as resetting the device or deleting credentials. For these steps, refer to the documentation of the integration.
-
-{% include integrations/remove_device_service.md %}

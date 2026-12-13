@@ -282,6 +282,20 @@ This section provides a bit more information on some of the categories:
 
 **IP addresses**: Typically more than one IPv6 address is shown: link local, unique local, and global unicast. In some cases a device also supports IPv4. In that case there will also be listed an IPv4 address here.
 
+## Devices with several outlets
+
+Some Matter devices, such as power strips and dual plugs, have several outlets.
+Home Assistant shows each outlet as a separate [child device](/docs/configuration/customizing-entities/#parent-and-child-devices) when one set of labels reported by the device gives every outlet a different name, such as Top and Bottom.
+When the device cannot supply distinct names for all outlets from a single set of labels, Home Assistant groups the outlets on the main device.
+This feature applies to plug-in outlets on devices connected directly to Home Assistant through Matter.
+
+When Home Assistant can link a power or energy sensor to a single outlet, the sensor appears on that outlet's child device.
+Sensors that measure the whole device or several outlets together stay on the main device.
+
+You can rename each child device and assign it to its own {% term area %}.
+By default, the full entity name starts with the parent device's name.
+If you assign the child device directly to an area, Home Assistant leaves out the parent device's name.
+
 ## Talking through a Matter camera
 
 Prerequisites:

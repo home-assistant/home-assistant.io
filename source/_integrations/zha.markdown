@@ -241,6 +241,16 @@ These sections both provide helpful advice on improving your Zigbee network perf
 3. Reset your Zigbee devices to factory default settings according to the device instructions provided by the manufacturer (for example, turn lights on and off up to 10 times; switches usually have a reset button or pin). It might take a few seconds for the devices to appear. You can select **Show logs** for more verbose output.
 4. Once the device joins, it will appear on that page and will be automatically added to your devices. You can optionally change its name and add it to an area (you can change this later). If the network has closed, select **Try again** to add another device, or go back to the list of added devices.
 
+### Devices with several outputs
+
+Some Zigbee devices have several identical outputs, such as multi-gang switches and relays, power strips, dual dimmers, dual cover modules, dual plugs, and dual valves.
+For models that ZHA supports splitting, Home Assistant shows each output as a separate [child device](/docs/configuration/customizing-entities/#parent-and-child-devices).
+The entities for each output belong to its child device, so you can give each output its own name and {% term area %}.
+Device triggers, such as button presses, and entities that apply to the whole device, such as firmware updates or total power use, stay on the main device.
+
+By default, the full entity name starts with the parent device's name.
+If you assign the child device directly to an area, Home Assistant leaves out the parent device's name.
+
 ### Adding Green Power devices
 
 Zigbee Green Power devices, such as the Philips Hue Tap and some "Friends of Hue" switches, have no battery. They send short messages that nearby Zigbee router devices pass on to the Zigbee coordinator.

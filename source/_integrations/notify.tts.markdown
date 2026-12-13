@@ -19,7 +19,7 @@ In your {% term "`configuration.yaml`" %} file type:
 notify:
   - platform: tts
     name: in_the_living_room
-    entity_id: tts.google_en_com
+    entity_id: tts.google_translate_en_com
     media_player: media_player.living_room
 ```
 

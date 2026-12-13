@@ -1,0 +1,110 @@
+// Screenshots with numbered, clickable callouts.
+// Used by source/_includes/docs/image_callouts.html.
+
+@use '../variables' as *;
+
+// Home Assistant blue for the outlines, and the darker blue behind the white
+// numbers, so that they stay readable.
+$callout-color: $primary-color;
+$callout-marker-color: $blueDark;
+
+figure.image-callouts {
+  margin: 1.5em 0;
+
+  svg {
+    display: block;
+    // Large markers on narrow screens can reach past the edge of the screenshot.
+    overflow: visible;
+    width: 100%;
+    height: auto;
+    border: 1px solid rgba(0, 0, 0, .12);
+    border-radius: 8px;
+  }
+
+  .callout-area {
+    fill: transparent;
+    stroke: $callout-color;
+    stroke-width: 3;
+    // Keep the outline the same width on screen at any image size.
+    vector-effect: non-scaling-stroke;
+  }
+
+  .callout-marker {
+    fill: $callout-marker-color;
+    stroke: #fff;
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+    r: 16px;
+  }
+
+  .callout-number {
+    fill: #fff;
+    font-size: 18px;
+    font-weight: 700;
+    text-anchor: middle;
+    pointer-events: none;
+  }
+
+  a.callout {
+    cursor: pointer;
+    // Article links are underlined, and SVG text inherits it.
+    text-decoration: none;
+
+    &:hover .callout-area,
+    &:focus .callout-area {
+      fill: rgba($callout-color, .15);
+      stroke-width: 5;
+    }
+
+    &:focus {
+      outline: none;
+    }
+
+    &:focus-visible .callout-marker {
+      stroke: #000;
+      stroke-width: 3;
+    }
+  }
+
+  // The image scales down on narrow screens, and the markers with it. Enlarge
+  // them, in image pixels, so that they stay readable and easy to tap.
+  @media (max-width: 900px) {
+    .callout-marker {
+      r: 22px;
+    }
+
+    .callout-number {
+      font-size: 28px;
+    }
+  }
+
+  @media (max-width: 500px) {
+    .callout-marker {
+      r: 36px;
+    }
+
+    .callout-number {
+      font-size: 46px;
+    }
+  }
+
+  figcaption {
+    margin-top: .5em;
+    font-style: italic;
+    text-align: center;
+  }
+}
+
+// The legend item that a callout links to. The label of each legend item is
+// wrapped in <span class="callout-target">, because CommonMark can't set IDs on
+// list items.
+li:has(> .callout-target:target) {
+  background-color: rgba($callout-color, .15);
+  border-radius: 4px;
+  outline: 2px solid $callout-color;
+  outline-offset: 2px;
+}
+
+.callout-target {
+  scroll-margin-top: 120px;
+}

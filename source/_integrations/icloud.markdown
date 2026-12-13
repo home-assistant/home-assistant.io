@@ -19,6 +19,17 @@ It does require that your devices are registered with the [Find My](https://www.
 
 {% include integrations/config_flow.md %}
 
+{% configuration_basic %}
+Email:
+  description: The email address of your Apple Account.
+Main password (MFA):
+  description: Your regular Apple Account password. If Apple requires [two-factor authentication](#two-factor-authentication), Home Assistant asks for a verification code in the next step.
+With family:
+  description: Also add the devices of the members of your Apple Family Sharing group that you can see in Find My. Each family member's device gets the same entities as your own devices. Defaults to `false`, which means that only your own devices are added. You can only choose this when you add the integration. To change it later, remove the integration and add it again.
+Include completed reminders:
+  description: Fetch completed reminders as well as unfinished ones. Defaults to `false`. You can change this later in the [configuration options](#configuration-options).
+{% endconfiguration_basic %}
+
 {% warning %}
 You may receive recurring emails and notifications from Apple stating that someone has logged into your account if the integration is improperly configured. If this occurs, select `Don't Allow` on your iOS device and reconfigure the Integration Credentials when prompted.
 

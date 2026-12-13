@@ -31,7 +31,7 @@ manually:
 - In the bottom right corner, select the
   **{% my config_flow_start icon domain=domain %}** button.
 {% endif %}
-- From the list, select **{{ name }}**.
+- Search for **{{ name }}** and select it.
 - Follow the instructions on screen to complete the setup.
 
 {% enddetails %}
