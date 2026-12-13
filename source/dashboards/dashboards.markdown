@@ -34,7 +34,8 @@ Screenshot of the Dashboard list.
 Home Assistant creates several dashboards for you.
 Under {% my lovelace_dashboards title="**Settings** > **Dashboards**" %}, the **Type** column shows **Built-in** for some of the dashboards that Home Assistant provides.
 Every other dashboard in the list has the type **User created**.
-The **Map** dashboard is one of them.It is created when you set up Home Assistant for the first time but it has type **User created**.
+The **Map** dashboard is one of them.
+It is created when you set up Home Assistant for the first time but it has type **User created**.
 
 <p class='img'>
 <img src='/images/dashboards/dashboards-out-of-the-box.png' alt='Screenshot of the dashboard list on a new installation'>
