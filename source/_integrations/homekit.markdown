@@ -418,7 +418,7 @@ If you already know the stream properties, you can adjust these options to short
 To enable them, go to **Settings** > **Devices & services**, select **Configure** on your HomeKit entry, and select **Configure advanced FFmpeg input options per camera**. Each camera then gets an **Advanced FFmpeg options** page with these fields:
 
 - **Scan all PMTs**: `auto`, `enabled`, or `disabled`.
-- **FPS probe size**: the number of frames FFmpeg probes to detect the frame rate.
+- **FPS probe size**: the number of frames FFmpeg probes to detect the frame rate. `-1` keeps FFmpeg's automatic default; `0` disables frame rate probing.
 - **Analyze duration**: accepts `ms` or `s`, for example `1000ms` or `1s`. A plain number is in microseconds.
 - **Probe size**: accepts `B`, `K`, `M`, `KiB`, and `MiB`, for example `128KiB` or `5M`. A plain number is in bytes.
 
