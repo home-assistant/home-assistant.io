@@ -6,7 +6,7 @@ ha_domain: zamg
 
 The **GeoSphere Austria** {% term integration %} uses meteorological details published by the Austrian weather service [GeoSphere Austria](https://www.geosphere.at).
 
-With this integration, it is possible to get weather station data from up to 228 different GeoSphere stations across Austria. The integration uses the [datahub-api](https://dataset.api.hub.geosphere.at/v1/docs/index.html).
+With this integration, it is possible to get weather station data from more than 280 GeoSphere stations across Austria. The integration uses the [datahub-api](https://dataset.api.hub.geosphere.at/v1/docs/index.html).
 
 {% include integrations/config_flow.md %}
 
@@ -38,5 +38,7 @@ This integration provides the following sensors:
 |Global Radiation|Global Radiation in the last 10 minutes in W/m²|
 
 {% note %}
-Not every station supports every sensor.
+Not every station supports every sensor. Some stations measure only a few values, for example only wind.
+If the station suggested during setup provides only a few sensors, add the integration again with another station nearby, then delete the first entry.
+The station list shows each station's ID, which tells stations with the same name apart: for example, of the two **NEUSIEDL AM SEE** stations, 11194 measures only wind, while 11072 also measures temperature, humidity, pressure, and precipitation.
 {% endnote %}
