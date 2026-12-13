@@ -68,7 +68,7 @@ For security, create a dedicated Proxmox VE user for Home Assistant and grant on
 Home Assistant only creates the entities your Proxmox VE user has privileges for. The privileges you need depend on what you want to do:
 
 - Monitor nodes, VMs, containers, and storages: the `PVEAuditor` role.
-- See whether the QEMU guest agent of a VM responds: `VM.GuestAgent.Audit`, included in the `PVEAuditor` role.
+- See whether the QEMU guest agent of a VM responds: `VM.GuestAgent.Audit` or `VM.GuestAgent.Unrestricted`. `VM.GuestAgent.Audit` is included in the `PVEAuditor` role.
 - Start, stop, and restart VMs and containers: `VM.PowerMgmt`, included in the `PVEVMUser` role.
 - Create snapshots: `VM.Snapshot`, included in the `PVEVMAdmin` role.
 - Restart and shut down nodes: `Sys.PowerMgmt`.
@@ -330,7 +330,7 @@ Home Assistant does not remove snapshots. Each time the automation runs, it adds
 - Snapshots created with the **Create snapshot** button are not removed automatically. VM snapshots do not include the RAM state.
 - Not all storage types and data are fully available through the Proxmox VE API.
 - The **Suspend all** button requires Proxmox VE 8.1 or later.
-- The **Guest agent** binary sensor requires Proxmox VE 9 or later, and is only available for VMs with the QEMU guest agent installed and enabled. Containers do not have a guest agent.
+- The **Guest agent** binary sensor requires Proxmox VE 9 or later, and is only available for VMs with the QEMU guest agent enabled in Proxmox VE. If the agent is enabled but not installed or not running in the VM, the sensor shows **Disconnected**. Containers do not have a guest agent.
 - If you remove `VM.GuestAgent.Audit` for a VM that has a **Guest agent** binary sensor, the sensor is not removed. After you reload the integration, you can remove it from the device page.
 - Authentication with an API token requires Proxmox VE 6.2 or later.
 
