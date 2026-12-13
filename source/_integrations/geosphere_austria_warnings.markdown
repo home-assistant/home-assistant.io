@@ -72,7 +72,7 @@ To get every warning with its full text, impacts, and recommendations, use the [
 
 {% include integrations/actions.md %}
 
-## Automation examples
+## Automation and sensor examples
 
 The real power of this integration is to allow the creation of automations based on official weather warnings.
 
@@ -157,6 +157,51 @@ automation: |
 {% endexample %}
 
 {% enddetails %}
+
+### Sensor: Report active orange or red (thunder) storm warning
+
+Reports whether there is any currently active orange or red storm warning even if another warning is ranked higher at the given time.
+
+Setting up [trigger-based templates](/integrations/template/#trigger-based-template-entities) is not available from the Home Assistant user-interface and requires [adding them to `configuration.yaml`](/docs/configuration/).
+
+{% example %}
+template:
+  - trigger_variables:
+      # The entity ID of the “active warnings“ entity for the municipality you’d like to filter
+      weather_entity: sensor.outside_weather_warnings_active_warnings
+    triggers:
+      - trigger: state
+        entity_id: sensor.outside_weather_warnings_active_warnings  # Repeat entity ID from above
+      - trigger: homeassistant
+        event: start
+      - trigger: time_pattern
+        minutes: "/5"
+    actions:
+      # Retrieves all currently active warnings for the relevant municipality
+      - action: geosphere_austria_warnings.get_warnings
+        data:
+          config_entry_id: "{{ device_attr(device_id(weather_entity), 'config_entry_id') }}"
+        response_variable: warnings
+      # Filters the active warnings to include only those of type “storm” or
+      # “thunderstorm” and with a severity of “orange” or “red”, then checks
+      # if their total number is greater than zero
+      - variables:
+          active_warning: >-
+            {{
+              warnings.active_warnings
+              | selectattr("type", "in", ["storm", "thunderstorm"])
+              | selectattr("level", "in", ["orange", "red"])
+              | list | length
+              > 0
+            }}
+    binary_sensor:
+      - name: Storm Warning Active
+        device_class: safety
+        unique_id: 3d323b3622f443b9a0cd247ba5c71b69  # Must be unique for every sensor
+        state: "{{ active_warning }}"  # Uses result of above filtering
+        # Icon selection: First mdi:-name is active warning, second is no warning
+        icon: "{{ iif(active_warning, 'mdi:weather-windy', 'mdi:cloud-check-outline') }}"
+{% endexample %}
 
 ## Data updates
 
