@@ -121,10 +121,10 @@ The schedule will be displayed recurrently: If you set the machine to start up o
 
 | Water heater name | Description | Available for machines | Controllable through | Remarks |
 |-------------------|-------------| ---------------------- | -------------------- | ------- |
-| **Coffee boiler** | Shows the current temperature of the coffee boiler and lets you set its target temperature | `all` | <iconify-icon inline title="Bluetooth" icon="material-symbols:bluetooth"></iconify-icon> | Only created when the machine is set up with Bluetooth, and only available while it is connected over Bluetooth |
-| **Steam boiler** | Shows the current temperature of the steam boiler and lets you set its target temperature | `GS3 AV`, `GS3 MP` | <iconify-icon inline title="Bluetooth" icon="material-symbols:bluetooth"></iconify-icon> | Only created when the machine is set up with Bluetooth, and only available while it is connected over Bluetooth |
+| **Coffee boiler** | Shows the current temperature of the coffee boiler and lets you set its target temperature | `all` | {% icon "material-symbols:cloud-outline" title="La Marzocco Cloud" %} <iconify-icon inline title="Bluetooth" icon="material-symbols:bluetooth"></iconify-icon> | Only created when the machine is set up with Bluetooth |
+| **Steam boiler** | Shows the current temperature of the steam boiler and lets you set its target temperature | `GS3 AV`, `GS3 MP` | {% icon "material-symbols:cloud-outline" title="La Marzocco Cloud" %} <iconify-icon inline title="Bluetooth" icon="material-symbols:bluetooth"></iconify-icon> | Only created when the machine is set up with Bluetooth |
 
-The machine only reports the current temperature while it is turned on, as it is sent over the Bluetooth connection that is held active for real-time updates (see [Data updates](#data-updates)).
+The current temperature is only shown while the machine is turned on and connected over Bluetooth, as it is sent over the Bluetooth connection that is held active for real-time updates (see [Data updates](#data-updates)). The target temperature and the operation mode stay available without it.
 
 The operation mode of a water heater shows the mode of the machine, or **Off** while its boiler is turned off:
 
