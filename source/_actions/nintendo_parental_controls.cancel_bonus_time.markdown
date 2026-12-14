@@ -28,6 +28,7 @@ To cancel bonus time from an automation or a script:
 {% options_ui %}
 Device:
   description: The Nintendo Switch to cancel bonus time on.
+  required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
@@ -59,12 +60,15 @@ device_id:
 
 ### Automation: Take back bonus time when homework is not done
 
-This automation cancels the bonus screen time at 18:00 if a helper that tracks finished homework is still off.
+This automation cancels the bonus screen time at 18:00 if a user-created toggle {% term helper %} that tracks finished homework is still off. Create this helper separately before using the example, and replace `input_boolean.homework_done` with its entity ID.
 
-- Trigger: the time is 18:00
-- Condition: the homework-done helper is off
-- Action: cancel bonus time on the Nintendo Switch
-  - Device: the child's Nintendo Switch
+- **Trigger**: Time
+  - **At**: 18:00
+- **Condition**: State
+  - **Entity**: Homework done (input boolean)
+  - **State**: Off
+- **Action**: Cancel bonus time
+  - **Device**: The child's Nintendo Switch
 
 {% details "Show example YAML" %}
 
@@ -78,6 +82,33 @@ automation: |
     - condition: state
       entity_id: input_boolean.homework_done
       state: "off"
+  actions:
+    - action: nintendo_parental_controls.cancel_bonus_time
+      data:
+        device_id: 1b4a46c6d0f3406c80d275f5b0c6483b
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Take back bonus time when a no-gaming event starts
+
+This automation cancels the bonus screen time whenever an event starts on a calendar you use for times without gaming, such as family dinner or a trip. Create the calendar separately, for example with the [Local calendar](/integrations/local_calendar/) integration, and replace `calendar.no_gaming` with its entity ID.
+
+- **Trigger**: Calendar
+  - **Entity**: No gaming (calendar)
+  - **Event**: Event started
+- **Action**: Cancel bonus time
+  - **Device**: The child's Nintendo Switch
+
+{% details "Show example YAML" %}
+
+{% example %}
+automation: |
+  alias: "Cancel bonus screen time when a no-gaming event starts"
+  triggers:
+    - trigger: calendar
+      event: start
+      entity_id: calendar.no_gaming
   actions:
     - action: nintendo_parental_controls.cancel_bonus_time
       data:
