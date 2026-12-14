@@ -369,3 +369,5 @@
   to-dim-the-light-the-night-before-a-workday: /getting-started/automation/#getting-a-frost-warning-the-evening-before-a-workday
 "/getting-started/integration/":
   step-3-rename-the-workday-entry: /getting-started/integration/#step-3-rename-the-workday-service
+"/integrations/person/":
+  configuring-the-person-integration-via-the-home-assistant-configuration-panel: /integrations/person/#enabling-the-person-integration

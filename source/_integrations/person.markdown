@@ -63,16 +63,22 @@ If you have administrator rights, you can add other persons to Home Assistant an
 6. If you have already set up devices for [presence detection](/getting-started/presence-detection/), select the devices that belong to this person.
 7. To save the person, select **Add**.
 
-### Adding a device tracker to an existing person
+## Adding a device tracker to an existing person
 
-If you set up a new presence detection integration after creating a person, add the new device tracker to that person.
+When you sign in to the Home Assistant Companion app with a user account that is linked to a person, Home Assistant adds the device tracker of the phone to that person for you.
+This device tracker is a [position tracker](/integrations/device_tracker/#position-trackers), because it reports the location of the phone.
+Add all other device trackers to the person yourself.
+This includes device trackers from other presence detection integrations.
+It also includes the device tracker of an app that was signed in with a user account that is not linked to a person.
+An example of a device tracker from another integration is a [connection tracker](/integrations/device_tracker/#connection-trackers) from your router.
 
 1. Go to {% my people title="**Settings** > **People**" %} and select the person.
 2. Under **Select the devices that belong to this person**, select **Add entity**.
+   - If the person has no device trackers yet, there is no **Add entity** button. Select the field instead.
 3. Select the device tracker entity you want to add.
 4. Select **Save**.
 
-### Linking an existing user account to a person
+## Linking an existing user account to a person
 
 If someone already has a user account, for example because you created it on the **Users** tab, you can link that account to a person. This way, the person can sign in with their existing login, and you do not need to create a new user account.
 
@@ -85,7 +91,7 @@ If someone already has a user account, for example because you created it on the
 5. If you are adding a new person, select **Add** to save the person.
    - For an existing person, the user account is linked right away.
 
-### Customizing the picture for a person
+## Customizing the picture for a person
 
 To upload a picture in the frontend, open a person's page, select an image file or drag and drop one into the input field, and then crop it.
 
@@ -95,7 +101,7 @@ You can also change your own picture and name from your user profile. For the st
 
 See the documentation about [hosting files](/integrations/http/#hosting-files) for more information about the `www` folder.
 
-## Configuring the `person` integration via the Home Assistant configuration panel
+## Enabling the person integration
 
 This integration is enabled by default, unless you've disabled or removed the [`default_config:`](/integrations/default_config/) line from your configuration. If that is the case, enable it manually by adding the following to your configuration:
 
