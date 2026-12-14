@@ -15,7 +15,6 @@
     "cloud"
   ],
   "platforms": [
-    "air_quality",
     "sensor"
   ]
 }

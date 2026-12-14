@@ -1,18 +1,7 @@
 ---
-title: Intesis Modbus
 description: Instructions on how to integrate air conditioners connected to an Intesis Modbus gateway into Home Assistant.
 ha_release: 2026.12
 ha_domain: intesis_modbus
-ha_categories:
-  - climate.heat_pumps_air_conditioning
-ha_iot_class: Local Polling
-ha_codeowners:
-  - '@TimoPtr'
-ha_config_flow: true
-ha_integration_type: device
-ha_platforms:
-  - climate
-ha_quality_scale: platinum
 related:
   - url: https://www.intesis.com
     title: Intesis
@@ -161,7 +150,7 @@ The **Intesis Modbus** integration provides the following entities.
 - **Gateway disabled**
   - **Description**: Disables the gateway, so it stops passing commands to the air conditioner.
   - **Remarks**: This switch is disabled by default.
-- **XY bus master**
+- **Bus master**
   - **Description**: Makes the gateway the master on the control bus of the air conditioner. Exactly one device on that bus has to be the master.
   - **Remarks**: This switch is disabled by default. Only change it if you know how the remote controller of the air conditioner is set.
 

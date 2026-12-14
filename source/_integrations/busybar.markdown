@@ -1,20 +1,7 @@
 ---
-title: BUSY Bar
 description: Monitor the battery and Wi-Fi connection of your BUSY Bar and press its keys from Home Assistant.
-ha_categories:
-  - sensors
 ha_release: 2026.12
-ha_iot_class: Local Polling
-ha_codeowners:
-  - '@truetug'
-  - '@gornekich'
 ha_domain: busybar
-ha_config_flow: true
-ha_zeroconf: true
-ha_platforms:
-  - button
-  - sensor
-ha_integration_type: device
 ---
 
 The **BUSY Bar** {% term integration %} monitors the battery and Wi-Fi connection of your [BUSY Bar](https://busy.app) and lets you press its keys from Home Assistant. It communicates directly with the bar over your local network. No cloud account is required.

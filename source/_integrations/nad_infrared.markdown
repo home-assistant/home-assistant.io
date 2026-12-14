@@ -1,18 +1,7 @@
 ---
-title: NAD Infrared
 description: Integration to control NAD receivers, amplifiers, CD players and cassette decks using an infrared transmitter.
-ha_categories:
-  - media_entertainment.speakers_audio
 ha_release: 2026.12
-ha_iot_class: Assumed State
-ha_codeowners:
-  - '@rrooggiieerr'
 ha_domain: nad_infrared
-ha_config_flow: true
-ha_platforms:
-  - media_player
-ha_integration_type: device
-ha_quality_scale: silver
 ---
 
 The **NAD Infrared** {% term integration %} lets you control NAD audio equipment using an infrared emitter that is already set up in Home Assistant. It supports NAD receivers, amplifiers, CD players, and cassette decks.
