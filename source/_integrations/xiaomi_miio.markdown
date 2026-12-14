@@ -59,7 +59,7 @@ API token:
 
 {% details "Signing in to the Xiaomi Home account fails" %}
 
-### Symptom: "Could not log in to Xiaomi Home, check the credentials"
+### Symptom: "Could not log in to Xiaomi Home, check the credentials."
 
 Setup or reauthentication fails with this message even though your username and password are correct.
 
