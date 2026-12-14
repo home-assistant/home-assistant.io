@@ -110,10 +110,10 @@ The power station device has these binary sensors:
 
 ### Wallboxes
 
-Each E3/DC wallbox the power station reaches gets its own device, connected through the power station. The device is named after the wallbox's slot in the power station's wallbox setup, such as **Wallbox 1**. Each wallbox has these binary sensors:
+Each E3/DC wallbox the power station reaches gets its own device, connected through the power station. The devices are numbered by their slot in the power station's wallbox setup, starting with **Wallbox 1**. Each wallbox has these binary sensors:
 
 - **Charging**: a vehicle is charging.
-- **Type 2 plug**: the Type 2 plug is plugged in. The Multi Connect I, Multi Connect II and efy report it only while the plug is also connected to a vehicle.
+- **Type 2 plug**: the Type 2 plug is plugged in. The Multi Connect I, Multi Connect II, and efy report it only while the plug is also connected to a vehicle.
 
 Wallboxes appear as soon as the power station reports them, and their sensors become unavailable when it no longer reaches them. If the E3/DC app shows a wallbox that Home Assistant doesn't, check that the IP address in the power station's wallbox settings is the wallbox's current address.
 
