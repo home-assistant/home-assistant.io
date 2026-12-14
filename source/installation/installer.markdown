@@ -16,20 +16,19 @@ Installing Home Assistant with the Home Assistant Installer requires two main co
 
 For example, your laptop runs the installer, and a Raspberry Pi runs Home Assistant.
 
-The {% term "Home Assistant Operating System" %} uses all of the hardware's resources.
-If you choose a computer to install and run Home Assistant, the installer erases the computer drive, so don't use a computer that you still need for other things.
-If you use a virtual machine to install and run Home Assistant, only the virtual machine is used, not the server or Mac that it runs on.
-To find out which hardware you can use, refer to the [supported hardware and virtual machines](#supported-hardware-and-virtual-machines).
+The "Home Assistant Operating System" uses all of the hardware's resources.
+When you use a computer to install and run Home Assistant, the installer erases the computer drive, so don't choose a computer that you still need for other things.
+If you use a virtual machine to install and run Home Assistant, only the virtual machine is used, not the server or PC that it runs on.
 
 The installation with the Home Assistant Installer has the following stages:
 
 1. Prepare the system that will run Home Assistant.
-   - For example, put the SD card of your Raspberry Pi in your computer, or make sure your Proxmox server is running.
+   - For example, take the SD card out of your Raspberry Pi in your computer, or make sure your Proxmox server is running.
 2. Get the Home Assistant Installer on your computer, start it, and follow its steps.
-   - Result: The installer sets up the {% term "Home Assistant Operating System" %} on your system. When Home Assistant is ready, the installer finds it on your network, and you can open it.
+   - Result: The installer sets up the Home Assistant Operating System on your system. When Home Assistant is ready, the installer finds it on your network, and you can open it.
 3. Optionally, remove the installer from your computer.
 
-The installation guide of your system has the steps for each stage. Select your system under [Supported hardware and virtual machines](#supported-hardware-and-virtual-machines).
+The installation guide of your system has the steps for each stage.
 
 ## Supported hardware and virtual machines
 

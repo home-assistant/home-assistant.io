@@ -11,7 +11,7 @@ After you have installed Home Assistant on your {{ include.device }}, follow the
 You can also enter <a href="http://homeassistant.local" target="_blank">homeassistant.local</a> in the browser of your computer.
 
 {% note %}
-If you are running an older Windows version or have a stricter network configuration, you might need to access Home Assistant at <a href="http://homeassistant" target="_blank">homeassistant</a> or `http://X.X.X.X` (replace X.X.X.X with your {{ include.device }}’s IP address).
+If you are running an older Windows version or have a stricter network configuration, you might need to access Home Assistant at `http://homeassistant` or `http://X.X.X.X` (replace `X.X.X.X` with your {{ include.device }}’s IP address).
 
 If Home Assistant does not open without a port number, try <a href="http://homeassistant.local:8123" target="_blank">homeassistant.local:8123</a>, <a href="http://homeassistant:8123" target="_blank">homeassistant:8123</a>, or `http://X.X.X.X:8123`.
 If port `80` is already in use, for example, if you use a reverse proxy, Home Assistant uses port `8123`.
