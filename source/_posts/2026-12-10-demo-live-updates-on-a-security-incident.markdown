@@ -14,10 +14,6 @@ status: ongoing
 
 Please update your Home Assistant to **2026.12.2** now to fix critical security vulnerabilities in orjson, a library Home Assistant uses to handle JSON.
 
-{% note %}
-This is a demo of a live blog post, made for a pull request preview. The updates below are sample content, written to show how the timeline looks. For the real announcement, read [Critical security update in Home Assistant 2026.12.2](/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/).
-{% endnote %}
-
 <!--more-->
 
 There is no evidence the vulnerabilities were exploited in any Home Assistant instance. This post is where we share what we know as it develops.

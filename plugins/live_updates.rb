@@ -44,6 +44,16 @@ module Jekyll
       time.strftime("%B %-d, %Y, %H:%M UTC")
     end
 
+    # The note above the updates. On one unindented line, so the post's
+    # Markdown keeps it as HTML.
+    def self.notice(doc)
+      if doc.data["status"] == "resolved"
+        %(<div class="live-notice live-notice-resolved">{% icon "mdi:check-circle-outline" %}<p>This event is resolved. The last update was on #{doc.data["updated_formatted"]}. The updates below are kept for reference.</p></div>)
+      else
+        %(<div class="live-notice">{% icon "mdi:information-outline" %}<p>This post will be updated as this event is ongoing. The newest update is at the top.</p></div>)
+      end
+    end
+
     class Block < Liquid::Block
       SYNTAX = /\A\s*(\S+)(?:\s+title="([^"]*)")?\s*\z/
 
@@ -135,6 +145,9 @@ Jekyll::Hooks.register :posts, :pre_render do |doc|
     #{summary}
 
     <h2 class="live-timeline-title" id="updates">Updates</h2>
+
+    #{Jekyll::LiveUpdates.notice(doc)}
+
     <div class="live-timeline">
     #{timeline}
     </div>
