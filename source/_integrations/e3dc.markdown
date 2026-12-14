@@ -135,7 +135,9 @@ Power meters appear as soon as the power station reports them, including ones yo
 If the power station no longer reports a power meter or an additional inverter, its sensors become unavailable.
 An additional inverter also stops reporting while it sleeps, for example, at night. Its sensors come back when it wakes up.
 
-If you removed a power meter or an additional inverter for good, you can delete its device:
+### Deleting devices
+
+If you removed a power meter, an additional inverter, or a wallbox for good, you can delete its device:
 
 1. Go to {% my devices title="**Settings** > **Devices & services** > **Devices**" %} and select the device.
 2. Select the three-dot {% icon "mdi:dots-vertical" %} menu, and then select **Delete**.
