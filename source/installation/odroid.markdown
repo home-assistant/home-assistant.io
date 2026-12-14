@@ -122,7 +122,7 @@ Result: The ODROID-N2+ shows up as a drive on your computer. Continue with [Writ
 
 #### Booting an ODROID-M1S into mass-storage mode
 
-Home Assistant can be flashed to an ODROID-M1S by connecting the device directly to your computer via the USB-OTG connection on the front of the board. 
+Home Assistant can be flashed to an ODROID-M1S by connecting the device directly to your computer via the USB-OTG connection on the front of the board.
 Unlike other ODROID boards, the M1S does not have a socket for an optional  <abbr title="embedded MultiMediaCard">eMMC</abbr> module. It also does not have a separate flash chip that holds a dedicated bootloader.
 Instead, the M1S has a built-in 64GB <abbr title="embedded MultiMediaCard">eMMC</abbr> soldered directly on the board that holds a bootloader by default. This guide shows you how to install the {% term "Home Assistant Operating System" %} to the built-in <abbr title="embedded MultiMediaCard">eMMC</abbr>.
 
@@ -259,7 +259,6 @@ Back up your data before you continue.
     {% endfor %}
     {% endtabbed_block %}
 
-    *Select and copy the URL or use the "copy" button that appears when you hover it.*
    - Paste the URL into your browser to start the download.
 4. Extract the file you just downloaded.
 5. Select **Flash from file** and select the image you just extracted.
@@ -273,18 +272,17 @@ Back up your data before you continue.
 
 7. Select the boot medium (eMMC module or SD card) you want to use for your installation.
 
-
     ![balenaEtcher showing Flash from file selected.](/images/installation/etcher1_file.png)
 
-6. **Select target**.
+8. **Select target**.
 
     ![balenaEtcher showing the select target button highlighted.](/images/installation/etcher3.png)
 
-7. Select the boot medium (eMMC module or SD card) you want to use for your installation.
+9. Select the boot medium (eMMC module or SD card) you want to use for your installation.
 
     ![balenaEtcher showing the targets available.](/images/installation/etcher4.png)
 
-8. Select **Flash!** to start writing the image.
+10. Select **Flash!** to start writing the image.
     - If the operation fails, decompress the .xz file and try again.
 
     ![balenaEtcher showing the Flash button highlighted.](/images/installation/etcher5.png)
