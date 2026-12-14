@@ -99,7 +99,7 @@ Heat pumps that report the heat they produce have the following sensors:
 
 Heat pumps that report their current power consumption have a **Power consumption** sensor that shows the electrical power the heat pump draws right now. Viessmann updates the daily consumption values only about once a day, so this sensor is the one to use for live consumption.
 
-The Vitocharge VX3 has a **PV string _name_ power** sensor for each of its PV strings, named after the string as configured on the device, for example **PV string A power**. Comparing the strings shows a failed or shaded string. A **PV string _name_ voltage** sensor for each string is disabled by default.
+Devices that report their PV strings, such as the Vitocharge VX3, have a **PV string _name_ power** sensor for each enabled PV string. The sensor is named after the string as configured on the device, for example, **PV string A power**. If a string has no name, its number is used instead, for example **PV string 0 power**. Comparing the strings can show a string that is failing or shaded. A **PV string _name_ voltage** sensor for each string is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
 
 Gas boilers that report their target temperature have a **Boiler target temperature** sensor that shows the temperature the boiler currently heats its water to.
 
