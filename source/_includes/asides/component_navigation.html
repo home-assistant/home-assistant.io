@@ -52,7 +52,7 @@
       {% if page.ha_iot_class == "Cloud Push" %}<iconify-icon icon='mdi:cloud-download'></iconify-icon>{%- endif -%}
       {% if page.ha_iot_class == "Local Polling" %}<iconify-icon icon='mdi:download-network-outline'></iconify-icon>{%- endif -%}
       {% if page.ha_iot_class == "Local Push" %}<iconify-icon icon='mdi:upload-network-outline'></iconify-icon>{%- endif -%}
-      &nbsp;Its IoT class is <a href='/blog/2016/02/12/classifying-the-internet-of-things/#classifiers'>{{ page.ha_iot_class }}.</a>
+      &nbsp;Its IoT class is <a href='/docs/configuration/iot-class/#{{ page.ha_iot_class | slugify }}'>{{ page.ha_iot_class }}.</a>
     </div>
     {%- endif -%}
 
