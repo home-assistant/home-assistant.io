@@ -19,6 +19,8 @@ The newer **Roth Touchline SL** system is not supported by this integration. Use
 
 {% include integrations/config_flow.md %}
 
+Home Assistant finds Touchline controllers on your network in two ways. When a controller connects to your network, it is shown as **Discovered**. When you add the integration yourself, Home Assistant searches your network and lists the controllers it finds.
+
 {% configuration_basic %}
 Controller:
   description: Select a controller that Home Assistant found on your network, or choose to enter its URL manually. Controllers that are already set up are not listed.
