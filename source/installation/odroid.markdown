@@ -266,15 +266,24 @@ Back up your data before you continue.
 4. Extract the file you just downloaded.
 5. Select **Flash from file** and select the image you just extracted.
    - Do not use **Flash from URL**. It does not work on some systems.
+
     ![balenaEtcher showing Flash from file selected.](/images/installation/etcher1_file.png)
+
 6. **Select target**.
+
     ![balenaEtcher showing the select target button highlighted.](/images/installation/etcher3.png)
+
 7. Select the boot medium (eMMC module or SD card) you want to use for your installation.
+
     ![balenaEtcher showing the targets available.](/images/installation/etcher4.png)
+
 8. Select **Flash!** to start writing the image.
     - If the operation fails, decompress the .xz file and try again.
+
     ![balenaEtcher showing the Flash button highlighted.](/images/installation/etcher5.png)
+
     - When balenaEtcher has finished writing the image, you see a confirmation.
+
     ![balenaEtcher showing that the installation has completed.](/images/installation/etcher6.png)
 
 Then continue with [Starting up your ODROID](#starting-up-your-odroid).
