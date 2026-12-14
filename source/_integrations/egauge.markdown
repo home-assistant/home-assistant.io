@@ -92,6 +92,8 @@ Select only the registers that report the value back to front. Flipping a regist
 
 The option changes what the integration reports from then on. Statistics that Home Assistant has already recorded keep the values they were calculated from.
 
+If Home Assistant recorded the energy sensor of a register before you flipped it, the energy statistics show one large false increase in the period the flip takes effect. Home Assistant measures the first flipped reading against the last value it recorded before the flip, which was negative. To remove the spike, [adjust the statistic](/docs/tools/dev-tools/#adjusting-a-statistic): select **Outliers**, select the spike, and enter the energy the register actually used in that period, or `0`.
+
 ## Known limitations
 
 - The integration currently only supports a subset of register types. See [Sensor](#sensors) for this list of supported types.
