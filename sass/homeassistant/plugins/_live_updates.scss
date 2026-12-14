@@ -1,0 +1,223 @@
+// Live blog posts (see plugins/live_updates.rb): the status pill, the note
+// at the top of the post, the timeline of updates and the latest update on
+// the blog list.
+
+$live-yellow: #ffd502;
+$live-black: #1d2126;
+$live-white: #f2f4f9;
+$live-grey: #6e7191;
+$live-green: #528c77;
+$live-line: #e3e6ee;
+
+.live-status {
+  align-items: center;
+  background: $live-black;
+  border-radius: 999px;
+  color: $live-white;
+  display: inline-flex;
+  font-size: 13px;
+  font-weight: 700;
+  gap: 8px;
+  line-height: 1.4;
+  margin: 0 0 12px;
+  padding: 4px 12px 4px 10px;
+
+  .live-status-dot {
+    background: $live-yellow;
+    border-radius: 50%;
+    height: 8px;
+    position: relative;
+    width: 8px;
+
+    &::after {
+      animation: live-ping 1.8s ease-out infinite;
+      border: 2px solid $live-yellow;
+      border-radius: 50%;
+      content: "";
+      inset: -4px;
+      opacity: 0;
+      position: absolute;
+    }
+  }
+
+  &.live-status-resolved {
+    background: $live-white;
+    color: $live-black;
+
+    .live-status-dot {
+      background: $live-green;
+
+      &::after {
+        animation: none;
+        display: none;
+      }
+    }
+  }
+}
+
+@keyframes live-ping {
+  0% {
+    opacity: 0.7;
+    transform: scale(0.6);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+.live-notice {
+  align-items: flex-start;
+  background: $live-white;
+  border-radius: 12px;
+  display: flex;
+  gap: 12px;
+  margin: 0 0 28px;
+  padding: 14px 16px;
+
+  iconify-icon {
+    flex: none;
+    font-size: 20px;
+    margin-top: 2px;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  a {
+    font-weight: 600;
+  }
+
+  &.live-notice-resolved iconify-icon {
+    color: $live-green;
+  }
+}
+
+.live-timeline-title {
+  margin-top: 1.5em;
+}
+
+ol.live-timeline {
+  list-style: none;
+  margin: 0 0 1.5em;
+  padding: 0;
+  position: relative;
+
+  // The line that joins the updates.
+  &::before {
+    background: $live-line;
+    bottom: 10px;
+    content: "";
+    left: 7px;
+    position: absolute;
+    top: 10px;
+    width: 2px;
+  }
+
+  > li.live-update {
+    letter-spacing: normal;
+    list-style: none;
+    margin: 0;
+    padding: 0 0 32px 36px;
+    position: relative;
+    scroll-margin-top: calc(var(--header-height, 68px) + var(--alert-banner-offset, 0px) + 16px);
+
+    &:last-child {
+      padding-bottom: 0;
+    }
+
+    // The dot on the line.
+    &::before {
+      background: #fff;
+      border: 3px solid $live-grey;
+      border-radius: 50%;
+      box-sizing: border-box;
+      content: "";
+      height: 16px;
+      left: 0;
+      position: absolute;
+      top: 5px;
+      width: 16px;
+    }
+
+    &:first-child::before {
+      background: $live-yellow;
+      border-color: $live-black;
+    }
+
+    &:target .live-update-card {
+      box-shadow: 0 0 0 2px $live-yellow;
+    }
+  }
+}
+
+.live-update-when {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-bottom: 6px;
+
+  time {
+    font-weight: 700;
+  }
+
+  .live-update-link {
+    color: $live-grey;
+    font-size: 14px;
+    margin-left: auto;
+  }
+}
+
+.live-update-card {
+  border: 1px solid $live-line;
+  border-radius: 12px;
+  padding: 16px 18px;
+
+  .live-update-title {
+    margin: 0 0 8px;
+  }
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+.live-latest {
+  background: $live-white;
+  border-radius: 10px;
+  color: $live-black;
+  display: block;
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  text-decoration: none;
+
+  &:hover {
+    color: $live-black;
+    text-decoration: none;
+
+    .live-latest-title {
+      text-decoration: underline;
+    }
+  }
+
+  .live-latest-when {
+    color: $live-grey;
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .live-latest-title {
+    font-weight: 600;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-status .live-status-dot::after {
+    animation: none;
+    display: none;
+  }
+}

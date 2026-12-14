@@ -31,6 +31,8 @@
   </script>
   {% endunless %}
 
+  {% assign live_part = "status" %}{% include blog/post/live.html %}
+
   {% if index %}
   <h1>
     <a href="{{ post.url }}">{{ post.title }}</a>
@@ -74,6 +76,7 @@
     {% endif %}
     {% assign blog_post_link = 'href="' | append: post.url | append:"#" %}
     {{ post.excerpt | replace: 'href="#', blog_post_link }}
+    {% assign live_part = "latest" %}{% include blog/post/live.html %}
     {% if post.external_url %}
       <a class="btn pull-right" href="{{ post.url }}">Read on {{ post.external_source | default: "the original site" }} &rarr;</a>
     {% elsif post.content contains site.excerpt_separator %}
@@ -81,6 +84,7 @@
     {% endif %}
   </div>
 {% else %}
+  {% assign live_part = "notice" %}{% include blog/post/live.html %}
   {% if post.hero_image %}
   <p><img src="{{ post.hero_image }}" alt="{{ post.hero_image_alt | default: post.title | escape }}" style="border: 0;box-shadow: none;"></p>
   {% endif %}

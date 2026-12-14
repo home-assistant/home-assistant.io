@@ -1,0 +1,33 @@
+{% comment %}
+  Parts of a live blog post (see plugins/live_updates.rb).
+  Set `live_part` to "status", "notice" or "latest" before including.
+{% endcomment %}
+{% if post.live %}
+  {% assign live_resolved = false %}
+  {% if post.status == "resolved" %}{% assign live_resolved = true %}{% endif %}
+
+  {% if live_part == "status" %}
+    {% if live_resolved %}
+    <p class="live-status live-status-resolved"><span class="live-status-dot"></span>Resolved</p>
+    {% else %}
+    <p class="live-status"><span class="live-status-dot"></span>Live updates</p>
+    {% endif %}
+
+  {% elsif live_part == "notice" %}
+    <div class="live-notice{% if live_resolved %} live-notice-resolved{% endif %}">
+      {% if live_resolved %}
+        {% icon "mdi:check-circle-outline" %}
+        <p>This event is resolved. The last update was on {{ post.updated_formatted }}. The updates below are kept for reference.</p>
+      {% else %}
+        {% icon "mdi:information-outline" %}
+        <p>This post will be updated as this event is ongoing. The newest update is at the top. <a href="#{{ post.live_latest_anchor }}">Go to the latest update</a></p>
+      {% endif %}
+    </div>
+
+  {% elsif live_part == "latest" and post.updated_formatted %}
+    <a class="live-latest" href="{{ post.url }}#{{ post.live_latest_anchor }}">
+      <span class="live-latest-when">{% if live_resolved %}Final update{% else %}Latest update{% endif %} · {{ post.updated_formatted }}</span>
+      {% if post.live_latest_title %}<span class="live-latest-title">{{ post.live_latest_title }}</span>{% endif %}
+    </a>
+  {% endif %}
+{% endif %}

@@ -38,6 +38,7 @@
 @use 'plugins/template_functions' as *;
 @use 'plugins/dashboard_demo' as *;
 @use 'plugins/image_callouts' as *;
+@use 'plugins/live_updates' as *;
 
 @use 'base/sidebar' as *;
 @use 'aside/buy_dialog' as *;
