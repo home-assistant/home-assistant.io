@@ -28,6 +28,16 @@ Host:
   description: The IP address or URL of your Roth Touchline controller, for example `192.168.1.1` or `http://192.168.1.1`. If you leave out `http://`, Home Assistant adds it. Only asked for when you enter the URL manually.
 {% endconfiguration_basic %}
 
+## Reconfiguration
+
+If the address of the controller changes, you can update it without removing and re-adding the integration:
+
+1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select **Roth Touchline**.
+2. Next to the controller, select the three dots {% icon "mdi:dots-vertical" %} menu and choose **Reconfigure**.
+3. Enter the new IP address or URL of the controller and select **Submit**.
+
+Home Assistant checks that it can reach the controller at the new address, and that it is the same controller. If it is a different controller, the address is not changed. Your thermostats keep their entities and entity IDs.
+
 ## Supported functionality
 
 The controller is added to Home Assistant as a device, with its serial number and firmware version. Each thermostat that is paired with the controller is added as a separate device, connected through the controller.
@@ -147,7 +157,7 @@ Home Assistant cannot reach the controller. This usually happens when the contro
 
 1. Check that the controller is powered on and connected to the network.
 2. Open the controller's web page in a browser to check that it responds.
-3. If the controller got a new IP address, Home Assistant updates the URL automatically when it sees the controller on the network, as long as the URL contains an IP address. If you entered a host name instead, make sure it points to the new address.
+3. If the controller got a new IP address, Home Assistant updates the URL automatically when it sees the controller on the network, as long as the URL contains an IP address. If you entered a host name instead, make sure it points to the new address, or [reconfigure](#reconfiguration) the integration with the new address.
 
 {% enddetails %}
 
