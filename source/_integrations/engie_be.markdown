@@ -80,7 +80,7 @@ Injection sensors only appear when your contract includes injection, for example
 
 On a fixed or variable tariff with more than one rate period, each electricity meter gets a **Supplier offtake slot** sensor. The sensor shows the rate period that is active now: Day, Exclusive night, Off-peak, Peak, Super off-peak, or Total hours. The value switches exactly when the rate period changes, so automations can trigger on the switch.
 
-When your contract includes injection, for example when you have solar panels, the meter also gets a **Supplier injection slot** sensor.
+When the meter has an injection schedule with more than one rate period, it also gets a **Supplier injection slot** sensor.
 
 When an address has more than one meter with slot sensors, the last four digits of the meter's EAN are added to the names, so you can tell the meters apart. Addresses on a dynamic tariff get no slot sensors.
 
