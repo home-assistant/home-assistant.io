@@ -45,10 +45,10 @@ To create the virtual machine, follow these steps:
 
 1. In UTM, select the **Home Assistant** virtual machine and select **Run** {% icon "mdi:play" %} on the toolbar.
    - Result: The Home Assistant Operating System starts. On the first start, it downloads and installs Home Assistant. This can take up to 20 minutes.
-2. In the browser of your Mac, go to <a href="http://homeassistant.local" target="_blank">homeassistant.local</a>.
+2. In the browser of your Mac, go to `http://homeassistant.local`.
 
 {% note %}
-If you have a stricter network configuration, you might need to access Home Assistant at <a href="http://homeassistant" target="_blank">homeassistant</a> or `http://X.X.X.X` (replace X.X.X.X with your virtual machine's IP address). In UTM, the address shows under **Guest IP** in the details of the virtual machine.
+If you have a stricter network configuration, you might need to access Home Assistant at `http://homeassistant` or `http://X.X.X.X` (replace X.X.X.X with your virtual machine's IP address). In UTM, the address shows under **Guest IP** in the details of the virtual machine.
 {% endnote %}
 
 With the Home Assistant Operating System installed and accessible, you can continue with onboarding.
