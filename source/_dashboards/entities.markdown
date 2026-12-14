@@ -78,7 +78,7 @@ type:
   type: string
 name:
   required: false
-  description: Overwrites friendly name. Can be a string, or a name configuration object. See [naming documentation](/dashboards/naming/).
+  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [naming documentation](/dashboards/naming/).
   type: [string, map, list]
 icon:
   required: false
@@ -96,7 +96,13 @@ secondary_info:
   type: [string, list]
 time_format:
   required: false
-  description: "How timestamp states should be formatted. Valid values are: `relative`, `total`, `date`, `time` and `datetime`. Can also be defined as a map with a `type` key and an optional `style` key (`long` or `short`)."
+  description: >
+    Controls how timestamp and date sensor states are formatted.
+    For timestamps, valid values are `relative`, `total`, `date`, `time`, and `datetime`.
+    For sensors with device class `date`, valid values are `relative` and `date`. Other values show the date.
+    If not set, these sensors show the date in the date format from your profile.
+    A relative date, such as "tomorrow", counts calendar days in the time zone from your profile.
+    Can also be defined as a map with a `type` key and an optional `style` key (`long` or `short`).
   type: [string, map]
 action_name:
   required: false
@@ -153,7 +159,7 @@ suffix:
   type: string
 name:
   required: false
-  description: Overwrites friendly name. Can be a string, or a name configuration object. See [naming documentation](/dashboards/naming/).
+  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [naming documentation](/dashboards/naming/).
   type: [string, map, list]
 icon:
   required: false
@@ -182,7 +188,7 @@ name:
   required: false
   description: "Row label. Either `entity` or `name` (or both) needs to be provided."
   type: string
-  default: "Friendly name of `entity` if specified."
+  default: "Default name of `entity` if specified."
 icon:
   required: false
   description: An icon to display to the left of the main label.
@@ -234,7 +240,7 @@ entities:
       type: string
     name:
       required: false
-      description: Overwrites friendly name. Can be a string, or a name configuration object. See [naming documentation](/dashboards/naming/).
+      description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [naming documentation](/dashboards/naming/).
       type: [string, map, list]
       default: Entity name
     show_name:
@@ -398,10 +404,7 @@ entities:
 
 Above the divider are regular entity rows, below one of type `buttons`. Note that regular entity rows automatically show the entity name, whereas for buttons you have to explicitly specify a label / name.
 
-<p class='img'>
-<img src='/images/dashboards/entity_row_buttons.jpg' alt='Screenshot of buttons row'>
-Screenshot of buttons row.
-</p>
+{% include dashboard/demo.html demo="entities_buttons_row" caption="Regular entity rows, and a buttons row below the divider." %}
 
 ```yaml
 type: entities

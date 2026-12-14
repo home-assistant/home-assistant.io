@@ -37,13 +37,26 @@ For each Airzone system (HVAC machine), the following *binary sensors* are creat
 | :------------------ | :--------------------------------- |
 | problems            | System has errors or warnings.     |
 
+For the Airzone WebServer, the following *binary sensors* are created:
+
+| Condition             | Description                                                 |
+| :-------------------- | :---------------------------------------------------------- |
+| cloud_connected       | WebServer is connected to Airzone Cloud. Diagnostic sensor. |
+| dhw_api_feature       | WebServer exposes DHW API feature. Diagnostic sensor.       |
+| iaq_api_feature       | WebServer exposes IAQ API feature. Diagnostic sensor.       |
+| systems_api_feature   | WebServer exposes Systems API feature. Diagnostic sensor.   |
+| webserver_api_feature | WebServer exposes WebServer API feature. Diagnostic sensor. |
+| mqtt_online           | WebServer is connected to MQTT. Diagnostic sensor.          |
+
 For each Airzone zone (thermostat), the following *binary sensors* are created:
 
 | Condition           | Description                        |
 | :------------------ | :--------------------------------- |
 | air_demand          | HVAC is running.                   |
 | battery_low         | Thermostat battery warning.        |
+| cold_demand         | Cooling is running.                |
 | floor_demand        | Radiating floor is running.        |
+| heat_demand         | Heating is running.                |
 | problems            | Zone has errors or warnings.       |
 
 ## Climate
@@ -81,22 +94,32 @@ For the Airzone DHW, the following *sensors* are created:
 
 For the Airzone WebServer, the following *sensors* are created:
 
-| Condition           | Description                        |
-| :------------------ | :--------------------------------- |
-| rssi                | WiFi RSSI.                         |
+| Condition           | Description                                                     |
+| :------------------ | :-------------------------------------------------------------- |
+| interface           | Network interface in use: Ethernet or Wi-Fi. Diagnostic sensor. |
+| local_api_version   | Local API version. Diagnostic sensor.                           |
+| rssi                | WiFi RSSI.                                                      |
 
 For each Airzone zone (thermostat), the following *sensors* are created:
 
 | Condition           | Description                              |
 | :------------------ | :--------------------------------------- |
 | battery             | Current zone thermostat battery.         |
+| eco_adapt           | Eco-Adapt mode: off, manual, A, A+, or A++. Diagnostic sensor. |
 | humidity            | Current zone relative humidity.          |
+| outdoor_temperature | Current outdoor temperature.             |
+| return_temperature  | Current return temperature. Diagnostic sensor. |
 | temperature         | Current zone temperature.                |
 | signal_strength     | Current zone thermostat signal strength. |
 
 ## Switch
 
-For each Airzone zone (thermostat), a *switch entity* is created.
+For each Airzone zone (thermostat), the following *switch entities* are created:
+
+| Condition           | Description                                                  |
+| :------------------ | :----------------------------------------------------------- |
+| power               | Turns the zone on or off.                                    |
+| anti_freeze         | Anti-freeze protection. Only created for zones that support it. |
 
 ## Water heater
 
