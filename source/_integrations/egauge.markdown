@@ -92,7 +92,7 @@ Select only the registers that report the value back to front. A flipped registe
 
 The option changes what the integration reports from then on. Statistics that Home Assistant has already recorded keep the values they were calculated from.
 
-If Home Assistant recorded the energy sensor while the register read backwards, it skipped those negative readings. When you flip the register, the energy statistics drop once, in the period the flip takes effect, by the energy the register used while it read backwards, and then count normally. To remove the drop, [adjust the statistic](/docs/tools/dev-tools/#adjusting-a-statistic): select **Outliers**, select the drop, and enter the energy the register actually used in that period, or `0`.
+If Home Assistant recorded the energy sensor while the register read backwards, it skipped those negative readings. When you flip the register, the energy statistics drop once, in the period the flip takes effect, by the energy the register used while Home Assistant recorded it backwards, and then count normally. The same happens when you flip a register again after a time unflipped. To remove the drop, [adjust the statistic](/docs/tools/dev-tools/#adjusting-a-statistic): select **Outliers**, select the drop, and enter the energy the register actually used in that period, or `0`.
 
 ## Known limitations
 
