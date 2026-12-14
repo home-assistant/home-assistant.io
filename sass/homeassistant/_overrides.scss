@@ -2160,6 +2160,12 @@ h6 {
       white-space: normal;
     }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__cta {
+      transition: none;
+    }
+  }
 }
 
 // The alert banner scrolls away with the page. The fixed header and the
