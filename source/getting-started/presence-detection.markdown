@@ -41,6 +41,8 @@ Along the way, you learn the following:
    - Home Assistant links the phone to your person, so it knows that the location of the phone is your location.
      For more information about users and people, refer to [People and users](/getting-started/concepts-terminology/#people-and-users).
 3. When the app asks for location permission, select **Share my location**.
+   - On Android 12 and later, the app also asks for the **Nearby devices** permission. Select **Allow**.
+     The app needs this permission to share your location.
 4. Allow location access all the time, so Home Assistant also gets your location when the app isn't open:
    - On iPhone, select **Allow While Using the App** first, and then **Allow always** when your phone asks again.
    - On Android 7 to 9, select **Allow**. This also allows location access when the app isn't open.
