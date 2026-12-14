@@ -86,13 +86,13 @@ Some installations report a power register backwards, for example a current tran
 
 The dialog reads the register list from the device and offers every power register the device reports, including any added since the integration was set up. Select the registers whose sign you want to flip, and then select **Submit**. The integration reloads, so the change applies without a restart, and a newly added register gets its sensors.
 
-The power sensor of a selected register reports the opposite sign. Its energy sensor counts the energy the register has used since you flipped it, starting from 0, whatever the device's own counter showed before. Voltage and current sensors keep reporting the values that the device sends. If you stop flipping a register and later flip it again, its energy sensor starts counting from 0 again.
+The power sensor of a selected register reports the opposite sign. Its energy comes from a separate sensor, **Inverted energy**, which counts the energy the register has used since you flipped it, starting from 0. While the register is flipped, its original **Energy** sensor shows as unavailable; its name, area, and recorded statistics stay as they were, and it comes back when you stop flipping the register. If you flip the register again later, **Inverted energy** counts on from where it stopped. Voltage and current sensors keep reporting the values that the device sends.
+
+If you use the register in the [Energy dashboard](/docs/energy/), select its **Inverted energy** sensor there once after flipping it. Statistics that Home Assistant already recorded are not changed.
 
 Select only the registers that report the value back to front. A flipped register that reads positive values counts its energy downwards.
 
-The option changes what the integration reports from then on. Statistics that Home Assistant has already recorded keep the values they were calculated from.
-
-If Home Assistant recorded the energy sensor while the register read backwards, it skipped those negative readings. When you flip the register, the energy statistics drop once, in the period the flip takes effect, by the energy the register used while Home Assistant recorded it backwards, and then count normally. The same happens when you flip a register again after a time unflipped. To remove the drop, [adjust the statistic](/docs/tools/dev-tools/#adjusting-a-statistic): select **Outliers**, select the drop, and enter the energy the register actually used in that period, or `0`.
+If you stop flipping a register whose own counter went down while it was flipped, its original **Energy** sensor records that drop when it returns, as it would have without the option.
 
 ## Known limitations
 
