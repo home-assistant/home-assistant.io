@@ -297,6 +297,14 @@
   link: /docs/configuration/entities_domains/
   aliases:
     - entities
+- term: entity ID
+  definition: >-
+    The unique identifier of an entity, made of a domain and an object ID, separated by a dot.
+    It has the form `<domain>.<object ID>`.
+    Changing the name of an entity doesn't change its entity ID.
+  link: /docs/configuration/entities_domains/#entity-ids
+  aliases:
+    - entity IDs
 - term: entity integration
   definition: >-
     An integration that provides one kind of entity for other integrations to use.
