@@ -80,7 +80,7 @@ To change the location or the size of your home zone, refer to [Zones](/integrat
 - Set up presence detection for the other people in your home.
   Each person installs the Companion app, and signs in with their own user account.
   Home Assistant then links their phone to them.
-  For people who don't have their own user account, or for an extra device, refer to [Adding a device tracker to an existing person](/integrations/person/#adding-a-device-tracker-to-an-existing-person).
+  For people who don't have their own user account, or for devices that don't use the Companion app, refer to [Adding a device tracker to an existing person](/integrations/person/#adding-a-device-tracker-to-an-existing-person).
 - Use a smartwatch with the Companion app.
   To share its location when you are away from home, the smartwatch needs its own mobile plan.
 - Add more zones, like your office or your school, and use them in automations.
