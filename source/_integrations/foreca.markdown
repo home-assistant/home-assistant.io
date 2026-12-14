@@ -45,7 +45,7 @@ To change a location afterward, go to {% my integrations title="**Settings** > *
 
 {% configuration_basic %}
 Observation station:
-    description: "The weather station the observation sensors read. **Nearest station** lets Foreca pick a station close to the location with recent and complete measurements. The list also offers the stations reporting near the location, up to six, with their distance and direction."
+    description: "The weather station the observation sensors read. **Nearest station**, the default, lets Foreca pick a station close to the location with recent and complete measurements. The list also offers the stations reporting near the location, up to six, with their distance and direction when Foreca reports them."
 {% endconfiguration_basic %}
 
 ## Supported functionality
@@ -91,7 +91,7 @@ Each location also gets three sensors for the current conditions:
 
 These sensors come from the same requests as the weather entity, so they add nothing to your request count.
 
-Each location also gets the latest measurements from the nearest weather station:
+Each location also gets the latest measurements from the nearest weather station, or from the station you chose for it:
 
 - **Observation station**: the name of the station the measurements come from. This is a diagnostic entity.
 - **Observation time**: when the station took the measurements. This is a diagnostic entity and is disabled by default.
@@ -117,7 +117,7 @@ Each location also gets the US EPA air quality index for the current hour:
 
 ## Data updates
 
-The integration {% term polling polls %} the Foreca Weather API every 30 minutes. Each update uses six requests per location: three for the forecast and current conditions, two for the weather station sensors, and one for the air quality sensors. That's around 290 requests per day for one location, which stays well inside the Freemium plan's daily limit of 2,000 requests. Each location you add polls separately, so that limit allows around 6 locations. Choosing an observation station does not change the request count.
+The integration {% term polling polls %} the Foreca Weather API every 30 minutes. Each update uses six requests per location: three for the forecast and current conditions, two for the weather station sensors, and one for the air quality sensors. That's around 290 requests per day for one location, which stays well inside the Freemium plan's daily limit of 2,000 requests. Each location you add polls separately, so that limit allows around 6 locations. Choosing an observation station does not change the request count of an update. Opening a location's settings to choose one uses one request.
 Because the integration polls continuously, a Freemium key used this way does not go idle.
 
 You can save requests by disabling sensors:
