@@ -129,7 +129,7 @@ Set an `aspect_ratio` of 16:9 with `fit_mode: contain` to show the whole image i
 type: picture-entity
 entity: light.bed_light
 image: /local/bed_light.png
-aspect_ratio: 16:9
+aspect_ratio: "16:9"
 fit_mode: contain
 ```
 
