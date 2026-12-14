@@ -1,6 +1,6 @@
 ---
 title: "Integrations"
-description: "How to add an integration, add another instance of an integration, and remove an integration instance from Home Assistant."
+description: "How to add an integration, add another instance of an integration, remove an integration instance, and find integrations by connection or IoT class."
 related:
   - docs: /docs/apps-and-integrations/
     title: Apps and integrations
@@ -8,6 +8,8 @@ related:
     title: List of integrations
   - docs: /getting-started/integration/
     title: "Tutorial: Add your first integration"
+  - docs: /docs/configuration/iot-class/
+    title: IoT class
 ---
 
 These tasks work the same way for every integration.
@@ -55,3 +57,18 @@ If you no longer want to use a device or service in Home Assistant, you can remo
 The following steps work for most integrations. Some integrations need more steps, such as resetting the device or deleting credentials. For these steps, refer to the documentation of the integration.
 
 {% include integrations/remove_device_service_steps.md %}
+
+## Finding integrations by connection or IoT class
+
+When you choose a new {% term device %}, you can check which {% term integrations %} connect to the device locally before you buy.
+The IoT class of an integration tells you whether the integration connects locally or through the cloud.
+For more information, refer to [IoT class](/docs/configuration/iot-class/).
+
+1. Go to the [integrations page](/integrations/).
+2. Under **Filters**, select an option:
+   - To see all local or all cloud integrations, under **Connection**, select **Local** or **Cloud**.
+   - To see the integrations of one class, under **IoT Class**, select the class.
+3. Combine the filter with a category, or enter a brand name in the search field.
+   - Result: The page lists the integrations that match.
+
+You can also open the list of [local integrations](/integrations/?connection=local) or [cloud integrations](/integrations/?connection=cloud) directly.

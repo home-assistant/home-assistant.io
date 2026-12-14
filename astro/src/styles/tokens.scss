@@ -18,13 +18,38 @@
 	--color-highlight: #1abcf2;
 	--color-highlight-shade: #086585;
 
+	/* The marketing design system's brand colors (Figma library "Design
+	   System - Marketing Website"): "Colors/Default/HA Blue", its light
+	   tint (the tertiary label and call to action), its dark shade
+	   ("Surface/Icon Background - Active"), the Green call to action and
+	   label, and the light blue panel behind icons and highlights.
+	   Components use them through the semantic tokens below where one
+	   exists. */
+	--color-ha-blue: #18bcf2;
+	--color-ha-blue-light: #b9e6fc;
+	--color-ha-blue-dark: #006895;
+	--color-green: #16f3be;
+	--color-light-blue: #ccf2ff;
+
 	--color-page: #fbfbfb;
 	--color-surface: #fff;
 	--color-surface-subtle: #e8edf0;
-	--color-footer-surface: #f2f4f9;
+	/* "HA White": the light band behind a section, and the footer. */
+	--color-surface-light: #f2f4f9;
+	--color-footer-surface: var(--color-surface-light);
+	/* "Surface/Banner background" and "Surface/Bannner stroke": a faint
+	   panel and its hairline border on a light surface. */
+	--color-banner-surface: rgb(0 0 0 / 3%);
+	--color-banner-stroke: rgb(0 0 0 / 8%);
 	--color-header-surface: rgb(251 251 251 / 80%);
 	--color-hover-wash: rgb(26 188 242 / 10%);
 	--color-hover-wash-inverse: rgb(255 255 255 / 15%);
+	/* Label backgrounds (Label.astro): the marketing design system's
+	   default and tertiary labels. Its secondary label is --color-ink. */
+	--color-label: var(--color-ha-blue);
+	--color-label-tertiary: var(--color-ha-blue-light);
+	/* An active icon or toggle: the FAQ's "+" points, icons in a ring. */
+	--color-icon-active: var(--color-ha-blue-dark);
 	/* The Connect product line's accent, and its pressed shade. */
 	--color-connect-line: #005fbe;
 	--color-connect-line-shade: #003972;
@@ -34,6 +59,7 @@
 	--font-sans: "Instrument Sans", "Helvetica Neue", Helvetica, Arial,
 		sans-serif;
 	--font-heading: "Figtree", "Helvetica Neue", Arial, sans-serif;
+	--font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
 	--font-size-xsmall: 0.625rem;
 	--font-size-small: 0.75rem;
@@ -66,6 +92,9 @@
 	--radius-xsmall: 0.25rem;
 	--radius-small: 0.5rem;
 	--radius-medium: 1rem;
+	/* The design system's "Border Radius/l" (20px): large cards and
+	   panels. Its 12px radius ("s") snaps to --radius-medium. */
+	--radius-large: 1.25rem;
 	--radius-pill: 62.5rem;
 
 	--shadow-panel: 0 0 1px rgb(0 0 0 / 50%), 0 0.5rem 1.5rem rgb(0 0 0 / 10%);

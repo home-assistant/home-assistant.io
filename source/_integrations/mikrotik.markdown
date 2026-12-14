@@ -89,7 +89,7 @@ If everything is working fine you can disable the pure `api` service in RouterOS
 
 ## The user privileges in RouterOS
 
-To use this device tracker, you only need limited privileges. To enhance the security of your MikroTik device, create a "read only" group with solely API and ping test permissions and add a user to that group:
+For presence detection and monitoring, the integration only needs limited privileges. To enhance the security of your MikroTik device, create a "read only" group with solely API and ping test permissions and add a user to that group:
 
 ```bash
 /user
@@ -102,6 +102,12 @@ You will be prompted to set a password for the newly created user. Depending on 
 ```bash
 /user set [find username=homeassistant] password=PASSWORD
 ```
+
+This read-only group isn't enough for the entities that change something on the router:
+
+- The interface switches and the PoE out select change the router configuration, which requires the `write` privilege.
+- The **Restart** button requires the `reboot` privilege.
+- The **Shutdown** button and installing RouterOS or RouterBOARD updates also need more than the read-only group. If an action fails with `not enough permissions`, check the policies of the user's group. For a description of each policy, see the [MikroTik user documentation](https://help.mikrotik.com/docs/spaces/ROS/pages/8978504/User).
 
 ## Supported functionality
 

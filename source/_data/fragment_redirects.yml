@@ -427,6 +427,8 @@
 "/dashboards/dashboards/":
   home-dashboard: /dashboards/dashboards/#overview-dashboard
   editing-the-home-dashboard: /dashboards/dashboards/#personalizing-the-overview-dashboard
+  home-assistant-built-in-dashboards: /dashboards/dashboards/#dashboards-that-home-assistant-creates-for-you
+  dashboards-only-shown-in-the-dashboard-list-by-default: /dashboards/dashboards/#built-in-dashboards
   reorganizing-items-in-the-sidebar: /dashboards/customizing-the-sidebar/#reordering-and-hiding-sidebar-items
   restoring-the-sidebar-to-its-defaults: /dashboards/customizing-the-sidebar/#resetting-the-sidebar-to-its-defaults
 "/dashboards/customizing-the-sidebar/":
@@ -445,3 +447,8 @@
   to-dim-the-light-the-night-before-a-workday: /getting-started/automation/#getting-a-frost-warning-the-evening-before-a-workday
 "/getting-started/integration/":
   step-3-rename-the-workday-entry: /getting-started/integration/#step-3-rename-the-workday-service
+"/getting-started/presence-detection/":
+  about-setting-up-zone-presence-detection: /getting-started/presence-detection/#next-steps
+  adding-zone-presence-detection-with-a-mobile-phone: /getting-started/presence-detection/#step-1-share-the-location-of-your-phone
+  to-add-zone-presence-detection-with-a-mobile-phone: /getting-started/presence-detection/#step-1-share-the-location-of-your-phone
+  adding-presence-detection-for-other-persons-in-your-home: /getting-started/presence-detection/#next-steps

@@ -100,7 +100,7 @@ jobs:
             homeassistant/generated
 
       - name: Set up Ruby
-        uses: ruby/setup-ruby@dded702b094698505298fa97dd589e6cd7f0db38 # v1.347.0
+        uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
         with:
           bundler-cache: true
 
@@ -113,7 +113,8 @@ jobs:
           BRANCH: ${{ needs.plan.outputs.branch }}
           CORE: ${{ needs.plan.outputs.core }}
         run: |
-          paths=(source/_data/integrations source/_data/integration_categories.json source/_data/integration_connectivity.json CODEOWNERS)
+          paths=(source/_data/integrations source/_data/integration_categories.json source/_data/integration_connectivity.json source/_integrations CODEOWNERS)
+          
           if [ -z "$(git status --porcelain -- "${paths[@]}")" ]; then
             echo "Already in sync with core $CORE"
             exit 0
