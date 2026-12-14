@@ -8,6 +8,8 @@ related:
     title: Card actions
   - docs: /dashboards/cards/
     title: Dashboard cards
+  - docs: /dashboards/content/
+    title: Card content
 ---
 
 The Heading card structures your dashboard by providing title, icon and navigation. This card supports [actions](/dashboards/actions/).
@@ -77,10 +79,11 @@ entity:
   required: true
   description: Entity ID.
   type: string
-name:
+content:
   required: false
-  description: Overwrites the entity name. The name will be only displayed if `state_content` includes `name` token.
-  type: string
+  description: Text of the badge. Can be a string, or a list of content parts. Set it to `false` to show only the icon. See [content documentation](/dashboards/content/).
+  type: [string, list, boolean]
+  default: The default depends on the entity domain.
 icon:
   required: false
   description: Overwrites the entity icon.
@@ -95,16 +98,6 @@ show_icon:
   description: Show the icon
   type: boolean
   default: "true"
-show_state:
-  required: false
-  description: Show the state.
-  type: boolean
-  default: "false"
-state_content:
-  required: false
-  description: >
-    Content to display for the state. Can be `state`, `name`, `last_changed`, `last_updated`, or any attribute of the entity. Can be either a string with a single item, or a list of string items. Default depends on the entity domain.
-  type: [string, list]
 tap_action:
   required: false
   description: Action taken on card tap. See [action documentation](/dashboards/actions/#tap-action). By default, it will do nothing.
