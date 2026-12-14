@@ -99,7 +99,7 @@ Make sure the Switch has access to the internet, without this, usage data is not
 
 ### Entities of one Switch are unavailable
 
-Home Assistant marks a Switch's entities as unavailable when it could not fetch that Switch's data from Nintendo in the last update, instead of showing old values. A warning is logged when this happens and an info message when the Switch is available again. This usually clears on its own at the next update. If it doesn't, check the Switch in the Nintendo Switch Parental Controls app.
+Home Assistant marks a Switch's entities as unavailable when it could not fetch that Switch's data from Nintendo in the last update, instead of showing old values. This usually clears on its own at the next update. If it doesn't, check the Switch in the Nintendo Switch Parental Controls app.
 
 ## Removing the integration
 
