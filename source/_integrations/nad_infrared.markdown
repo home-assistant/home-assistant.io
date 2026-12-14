@@ -4,9 +4,6 @@ description: Integration to control NAD receivers, amplifiers, tuners, CD player
 ha_categories:
   - media_entertainment.speakers_audio
 ha_release: 2026.12
-ha_iot_class: Assumed State
-ha_codeowners:
-  - '@rrooggiieerr'
 ha_domain: nad_infrared
 ha_config_flow: true
 ha_platforms:

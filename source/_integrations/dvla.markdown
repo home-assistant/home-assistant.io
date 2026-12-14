@@ -1,18 +1,7 @@
 ---
-title: DVLA
 description: Instructions on how to integrate the DVLA Vehicle Enquiry Service with Home Assistant.
-ha_categories:
-  - vehicles_transport.cars_evs
 ha_release: 2027.1
-ha_iot_class: Cloud Polling
-ha_config_flow: true
-ha_codeowners:
-  - '@jampez77'
 ha_domain: dvla
-ha_platforms:
-  - sensor
-ha_integration_type: service
-ha_quality_scale: bronze
 ---
 
 The **DVLA** {% term integration %} retrieves vehicle information from the UK Driver and Vehicle Licensing Agency (DVLA) [Vehicle Enquiry Service](https://www.gov.uk/get-vehicle-information-from-dvla).
