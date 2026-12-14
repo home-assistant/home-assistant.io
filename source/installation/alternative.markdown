@@ -25,7 +25,8 @@ Prerequisites:
 
 - A hypervisor. For example, VMware ESXi.
   - If you use Proxmox, follow the steps for [Proxmox](/installation/proxmox/).
-  - If you use VirtualBox or KVM on your computer, follow the steps for [Windows](/installation/windows/), [macOS](/installation/macos/), or [Linux](/installation/linux/).
+  - If you use VirtualBox or KVM on your computer, follow the steps for [Windows](/installation/windows/) or [Linux](/installation/linux/).
+  - If you use UTM on a Mac, follow the steps for [macOS](/installation/macos/).
 
 ### Download the appropriate image
 
