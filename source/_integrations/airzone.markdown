@@ -89,10 +89,11 @@ For the Airzone DHW, the following *sensors* are created:
 
 For the Airzone WebServer, the following *sensors* are created:
 
-| Condition           | Description                        |
-| :------------------ | :--------------------------------- |
+| Condition           | Description                                                     |
+| :------------------ | :-------------------------------------------------------------- |
 | interface           | Network interface in use: Ethernet or Wi-Fi. Diagnostic sensor. |
-| rssi                | WiFi RSSI.                         |
+| local_api_version   | Local API version. Diagnostic sensor.                           |
+| rssi                | WiFi RSSI.                                                      |
 
 For each Airzone zone (thermostat), the following *sensors* are created:
 

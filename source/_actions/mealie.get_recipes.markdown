@@ -38,6 +38,9 @@ Search terms:
 Result limit:
   description: The maximum number of recipes to return. Defaults to 10.
   required: false
+Page:
+  description: The page of recipes to return. Defaults to the first page. The response includes the total number of pages available.
+  required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
@@ -72,13 +75,20 @@ result_limit:
   required: false
   type: integer
   default: 10
+page:
+  description: The page of recipes to return.
+  required: false
+  type: integer
+  default: 1
 {% endoptions_yaml %}
 
 ## Response data
 
 {% include actions/response.md %}
 
-The action returns a list of recipes that match the search, each with a brief description. Use the recipe ID or slug from the response with the [`mealie.get_recipe`](/actions/mealie.get_recipe/) action to get the full details.
+The response contains a `recipes` object with an `items` list of matching recipes, each with a brief description. The object also includes `page`, `per_page`, `total`, and `total_pages`. Use the recipe ID or slug from the response with the [`mealie.get_recipe`](/actions/mealie.get_recipe/) action to get the full details.
+
+To get all recipes, repeatedly call this action with the next page in the `page` parameter until you reach `total_pages`.
 
 ## Good to know
 

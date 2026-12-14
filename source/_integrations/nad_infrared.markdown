@@ -49,6 +49,17 @@ Infrared emitter:
 
 You can add the integration multiple times, once for each NAD device you want to control. Devices of different types can share the same infrared emitter. Each combination of device type and emitter can only be added once.
 
+## Reconfiguring the integration
+
+If you replace your infrared emitter, you can switch the NAD device to the new one without removing and re-adding the integration.
+
+1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
+2. Find the **NAD Infrared** integration and select it.
+3. Next to the NAD device, select the three dots {% icon "mdi:dots-vertical" %} menu and choose **Reconfigure**.
+4. Select the infrared emitter you want to use, then select **Submit**.
+
+You can only change the infrared emitter, not the device type. You can't select an emitter that another NAD device of the same type already uses.
+
 ## Supported devices
 
 The integration uses the IR codes that NAD publishes for its equipment, combined with codes from the open [IRDB](https://github.com/probonopd/irdb) and codes captured from a NAD AVR 4 remote. All NAD components share the same IR address, so most NAD equipment from the same era is expected to work.

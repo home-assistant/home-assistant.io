@@ -45,6 +45,26 @@ If **Search for devices** does not find a controller, Home Assistant asks for th
 Smart Hubs also advertise themselves for Apple HomeKit. Home Assistant may therefore show a separate [HomeKit Device](/integrations/homekit_controller/) discovery for the same Smart Hub. Set up the **iZone** discovery (or add iZone manually) and ignore the HomeKit Device discovery. The HomeKit Device path does not provide working climate control for these Smart Hubs.
 {% endtip %}
 
+## Changing the Smart Hub address
+
+Change the address when your Smart Hub gets a new IP address that Home Assistant can't find through discovery, or when you want to use a hostname instead.
+
+1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select **iZone**.
+2. On the entry of the controller, select the three-dot {% icon "mdi:dots-vertical" %} menu, then select **Reconfigure**.
+3. Enter the new IPv4 address or hostname of the Smart Hub in the **Host** field, and select **Submit**. IPv6 addresses aren't supported.
+   - Result: Home Assistant saves the new address. If the iZone entities were unavailable, they become available again.
+
+If the address belongs to another iZone controller:
+
+- If that controller is already set up with a different address, Home Assistant saves the new address for that controller instead. The controller you're reconfiguring keeps its address.
+- If that controller isn't set up yet, Home Assistant adds it to your discovered devices, so you can set it up later. Enter the address of the controller you're reconfiguring.
+- Otherwise, the form tells you which controller it found, so you can enter the right address.
+
+You can also choose **Enter host** when you add the integration, and enter a new address for a controller that's already set up. Home Assistant then offers to save the new address for that controller. If you enter the address it already has, Home Assistant tells you the controller is already configured.
+
+If you enter a hostname, Home Assistant keeps it.
+Discovery only replaces a stored IP address.
+
 ## Multiple iZone systems
 
 If you have more than one iZone system on your local network, the iZone integration discovers all available controllers and shows them during setup. You can then choose the controller you want to configure.
@@ -422,7 +442,9 @@ Home Assistant can't get the state of the iZone system. Either the Smart Hub doe
 2. Make sure the air conditioning unit and the iZone touchscreen have power.
 3. Wait for the next update. Home Assistant keeps retrying, and the entities become available again when the system responds.
 
-If the Smart Hub got a new IP address and UDP discovery can't reach it, Home Assistant can't find it again. Make sure discovery works, as described in [Network settings](#network-settings), or reserve an IP address for the Smart Hub in your router.
+If the Smart Hub got a new IP address and UDP discovery can't reach it, Home Assistant can't find it again.
+Enter the new address as described in [Changing the Smart Hub address](#changing-the-smart-hub-address).
+To keep this from happening again, make sure discovery works, as described in [Network settings](#network-settings), or reserve an IP address for the Smart Hub in your router.
 
 {% enddetails %}
 

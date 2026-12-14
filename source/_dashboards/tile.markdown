@@ -65,7 +65,12 @@ state_content:
 time_format:
   required: false
   description: >
-    Controls how timestamps in `state_content` are formatted. Valid values are `relative`, `total`, `date`, `time`, and `datetime`. Can also be defined as a map with a `type` key and an optional `style` key (`long` or `short`).
+    Controls how timestamp and date values in `state_content` are formatted.
+    For timestamps, valid values are `relative`, `total`, `date`, `time`, and `datetime`.
+    For sensors with device class `date`, date entities, and **Date and/or time** helpers that only have a date, valid values are `relative` and `date`. Other values show the date.
+    If not set, these entities show the date in the date format from your profile.
+    A relative date, such as "tomorrow", counts calendar days in the time zone from your profile.
+    Can also be defined as a map with a `type` key and an optional `style` key (`long` or `short`).
   type: [string, map]
 tap_action:
   required: false
