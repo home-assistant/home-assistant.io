@@ -79,7 +79,10 @@ To pair your Powerwall or Backup Gateway:
 
 Once paired, Home Assistant stores your Powerwall's address and password and sends energy commands to it directly, falling back to the cloud automatically whenever your Powerwall can't be reached.
 
-If the saved address later reaches a different Powerwall system, for example after your router gives that address to another device, Home Assistant stops using local control for that energy site, sends its commands through the cloud, and raises a repair. To fix it, reconfigure the energy site to pair it again with the correct address. Giving your Powerwall a fixed address on your router stops this from happening again.
+If the saved address later reaches a different Powerwall system, for example, after your router gives that address to another device, Home Assistant first tries to find your Powerwall at its new address and saves that address automatically.
+If it can't find your Powerwall, Home Assistant sends the commands for that energy site through the cloud and shows the **Local control unavailable** repair.
+To fix it, go to {% my repairs title="**Settings** > **System** > **Repairs**" %}, select the repair, and enter the current address of your Powerwall.
+To keep this from happening again, give your Powerwall a fixed address on your router.
 
 A paired energy site also gets extra entities that are only available from your Powerwall over your local network, such as **Grid OK** and **Contactor closed**. They are marked **Local** in the [energy site entity table](#energy-sites). Each one is only created when your Powerwall reports its value, and it becomes unavailable while your Powerwall can't be reached. If your Powerwall can't be reached when Home Assistant starts, these entities are still created and stay unavailable, then update on their own once your Powerwall responds, with no reload needed.
 
