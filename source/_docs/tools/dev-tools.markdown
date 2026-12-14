@@ -64,6 +64,14 @@ The list can contain hundreds of {% term entities %}. To find the entity you are
    - Result: The list only shows the entities that match the search and all filters.
 4. Optional: To show, hide, or reorder columns, select **Customize table** {% icon "mdi:table-cog" %}.
    - For example, show **Raw state** to see states as Home Assistant stores them, like `on` instead of **On**, or **Attributes** to see the attributes of each entity in the list.
+5. Optional: To make a column wider or narrower, drag the handle at the edge of its heading.
+   You can't make a column narrower than its heading.
+   - To fit the column to its content, double-click the handle.
+   - To resize without dragging, select the handle and choose **Wider**, **Narrower**, **Fit to content**, **Reset width**, or **Reset all widths**.
+   - To use the keyboard, press <kbd>Tab</kbd> until the handle has focus, then use the left and right arrow keys to adjust the width.
+     Hold <kbd>Shift</kbd> for larger steps, or press <kbd>Enter</kbd> or <kbd>Space</kbd> to open the menu.
+   - Home Assistant saves the column widths in this browser.
+     Selecting **Customize table** > **Restore defaults** also resets all column widths.
 
 ### Viewing the details of an entity
 
