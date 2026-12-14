@@ -81,7 +81,7 @@ To set up Home Assistant OS on Proxmox, follow these steps:
 4. Select **Next**.
    - If the installer asks **Trust this Proxmox server?**, check that the server is your own Proxmox server, then select **Trust and connect**. For details, refer to [Checking the certificate of your Proxmox server](#checking-the-certificate-of-your-proxmox-server).
 5. On the **Configure virtual machine** screen, select the **Node**, the **Storage** for the virtual machine disk, and the **Network bridge**.
-   - If your network uses VLANs, open **Advanced**, then enter the **VLAN tag (optional)**. The network bridge must be VLAN-aware.
+   - If your network uses <abbr title="virtual local area networks">VLANs</abbr>, open **Advanced**, then enter the **VLAN tag (optional)**. The network bridge must be VLAN-aware.
 6. If the installer shows **Import storage required** below **Network bridge**, select **Enable Import...**. Then check the name of the storage and select **Enable Import**.
    - The import content type applies to your entire Proxmox cluster and stays enabled after the installation. To disable it later, refer to [Disabling the import content type on a storage](#disabling-the-import-content-type-on-a-storage).
    - Result: The installer adds the import content type to that storage. The other content types of the storage don't change.

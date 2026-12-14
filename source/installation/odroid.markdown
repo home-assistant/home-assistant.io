@@ -35,8 +35,6 @@ Related components:
 - [eMMC Module](https://ameridroid.com/products/emmc-module-n2-linux-red-dot)
 - [Case](https://ameridroid.com/products/odroid-n2-case)
 
-*These are affiliated links. We get commissions for purchases made through links in this post.*
-
 ## Installing the Home Assistant Operating System with the Home Assistant Installer
 
 Follow these sections in order. At the end, Home Assistant runs on your ODROID, and you can open it in your browser.
@@ -84,7 +82,7 @@ Prerequisites:
 - An HDMI cable and a monitor.
 - A USB keyboard.
 - A USB 2.0 to micro-USB cable.
-- If your board came in a Home Assistant Blue: a No. 2 hex key to open the case.
+- If your board came in a Home Assistant Blue: a number 2 hex key to open the case.
 
 To connect the ODROID-N2+ to your computer, follow these steps:
 
@@ -168,7 +166,7 @@ The ODROID-M1 can't start from an NVMe drive. You can add one as a data disk aft
 
 Prerequisites:
 
-- The boot medium, connected to your computer as described in [Connecting the boot medium to your computer](#connecting-the-boot-medium-to-your-computer). It needs at least 16 GB, and 32 GB or more is recommended.
+- The boot medium, connected to your computer as described in [Connecting the boot medium to your computer](#connecting-the-boot-medium-to-your-computer). It needs at least 16 GB storage, and 32 GB or more is recommended.
 - The Home Assistant Installer, started on your computer. For the steps, refer to [Getting the Home Assistant Installer on your computer](#getting-the-home-assistant-installer-on-your-computer).
 - Administrator access on your computer. The installer needs it to write the drive.
 

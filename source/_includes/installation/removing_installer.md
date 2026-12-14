@@ -11,8 +11,8 @@ If you want to keep the installer for later, for example to set up another syste
     2. Next to **Home Assistant Installer**, select the three dots {% icon "mdi:dots-horizontal" %} > **Uninstall**, and confirm with **Uninstall**.
        - On Windows 10, go to **Settings** > **Apps** > **Apps & features** instead. Select **Home Assistant Installer**, then select **Uninstall** twice.
        - Result: The uninstall window of the Home Assistant Installer opens.
-    3. Select **Uninstall**.
-       - To also remove the settings of the installer, select **Delete the application data** first.
+    3. Optional: To also remove the settings of the installer, select **Delete the application data**.
+    4. Select **Uninstall**.
        - Result: The installer is removed.
 
 - title: macOS

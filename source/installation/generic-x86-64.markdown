@@ -338,7 +338,7 @@ To install Home Assistant OS from Ubuntu on a USB flash drive, follow these step
         ![Restore disk image: Restoring...](/images/installation/haos_restoring.png)
 
 7. After the Home Assistant Operating System is installed, shut down the system.
-   - Once Ubuntu has been shut down, remove the USB flash drive (Ubuntu will inform you when this is the case).
+   - After Ubuntu has been shut down, remove the USB flash drive (Ubuntu will inform you when this is the case).
 8. Power on the mini PC.
    - If the mini PC starts another operating system instead of Home Assistant, move the drive with Home Assistant to the top of the boot order. For the steps, refer to [Changing the boot order of your mini PC](#changing-the-boot-order-of-your-mini-pc).
 9. In the browser of your computer, go to <a href="http://homeassistant.local" target="_blank">homeassistant.local</a>.
@@ -373,7 +373,6 @@ To write the image to the drive with balenaEtcher, follow these steps:
     {{release_url}}/{{site.data.version_data.hassos['generic-x86-64']}}/haos_generic-x86-64-{{site.data.version_data.hassos['generic-x86-64']}}.img.xz
     {% raw %}```{% endraw %}
 
-    *Select and copy the URL or use the "copy" button that appears when you hover it.*
 4. Paste the URL into your browser to start the download.
 5. Extract the file you just downloaded.
 6. Select **Flash from file** and select the image you just extracted.
