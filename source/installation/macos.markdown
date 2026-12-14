@@ -4,7 +4,7 @@ description: "Run Home Assistant on your Mac, in a virtual machine."
 installation_type: macos
 ---
 {% comment %}
-The UTM tab comes from source/_includes/installation/vm/utm.md.
+The UTM steps comes from source/_includes/installation/vm/utm.md.
 {% endcomment %}
 
 On a Mac, Home Assistant runs in a virtual machine. Your Mac keeps running macOS, and the {% term "Home Assistant Operating System" %} runs in a virtual machine next to it.
@@ -26,7 +26,7 @@ Download the image that matches the chip of your Mac:
 
 To check which chip your Mac has, go to **Apple menu** {% icon "mdi:apple" %} > **About This Mac**.
 
-After downloading the image, unzip the image before continuing. To unzip it, double-click the `.qcow2.xz` file. The result is a `.qcow2` file.
+After downloading the image, decompress the image to a `.qcow2` file before continuing.
 
 ### Create and configure the virtual machine
 
@@ -39,11 +39,7 @@ The virtual machine needs at least the following resources:
 
 To create the virtual machine, follow these steps:
 
-{% tabbed_block %}
-
 {% include installation/vm/utm.md %}
-
-{% endtabbed_block %}
 
 ### Start up your virtual machine
 
