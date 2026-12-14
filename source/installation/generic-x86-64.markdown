@@ -58,14 +58,17 @@ To prepare your mini PC, follow these steps:
    - Start pressing the key right after you power on the mini PC. If the mini PC starts its operating system instead, power it off and try again, or try another key.
 
    ![Enter BIOS using F2, Del, F1, or F10 key](/images/installation/intel-nuc-enter-bios.jpg)
+
 3. Make sure the UEFI Boot mode is enabled.
    - Look in the **Boot** menu. The setting is often called **UEFI Boot**, **Boot mode**, or **UEFI/Legacy boot**. Choose **UEFI**, not **Legacy** or **CSM**.
 
    ![Enable UEFI Boot mode](/images/installation/intel-nuc-uefi-boot.jpg)
+
 4. Disable Secure Boot.
    - Look in the **Boot** or **Security** menu. The setting is usually called **Secure Boot**.
 
    ![Disable Secure Boot mode](/images/installation/intel-nuc-disable-secure-boot.jpg)
+
 5. If the BIOS has a SATA mode setting, set it to **AHCI**, not RAID or RST.
    - Look in the **Advanced** menu, under a name like **SATA configuration** or **Storage**. If you can't find this setting, skip this step.
 6. If the BIOS has a setting for booting from USB devices, enable it.
@@ -148,13 +151,13 @@ To install Home Assistant OS from a USB installer, follow these steps:
 8. Remove the USB stick from your computer, and insert it into the mini PC.
    - Keep the Home Assistant Installer open on your computer.
 9. Power on the mini PC and start it from the USB stick.
-   - To start from the USB stick, open the boot menu of the mini PC while it starts. Often, the key for the boot menu is `F10`, `F11`, or `F12`.
+   - To start from the USB stick, open the boot menu of the mini PC while it starts. Often, the key for the boot menu is <kbd>F10</kbd>, <kbd>F11</kbd>, or <kbd>F12</kbd>.
    - If the mini PC has no boot menu, or the USB stick isn't listed, move the USB stick to the top of the boot order. For the steps, refer to [Changing the boot order of your mini PC](#changing-the-boot-order-of-your-mini-pc).
    - Result: The mini PC shows **Home Assistant Installer**, with a list of disks.
 10. On the mini PC, select the drive for Home Assistant and press <kbd>Enter</kbd>.
     - Use the arrow keys and <kbd>Enter</kbd>.
     - The list shows which disks can't be used, and why. For example, **Can't be used: smaller than 32 GB**.
-    - Some devices are listed under **Not shown:** instead. For example, the USB stick itself, other USB drives, SD cards, and disks without 512-byte sectors.
+    - Some devices are listed under **Not shown** instead. For example, the USB stick itself, other USB drives, SD cards, and disks without 512-byte sectors.
 11. On the **Erase this disk?** screen, select **Erase and install**.
     - Keep the USB stick connected.
     - Result: The installer on the USB stick writes Home Assistant OS to the drive, then shows **Home Assistant OS is installed**.
@@ -298,10 +301,10 @@ Back up your data before you continue.
 To install Home Assistant OS from Ubuntu on a USB flash drive, follow these steps:
 
 1. Create a *live operating system* on a USB flash drive:
-   - Follow the [Ubuntu Desktop instructions](https://documentation.ubuntu.com/desktop/en/latest/tutorial/try-ubuntu-desktop/) on writing an Ubuntu Desktop iso file onto a USB device.
+   - Follow the [Ubuntu Desktop instructions](https://documentation.ubuntu.com/desktop/en/latest/tutorial/try-ubuntu-desktop/) on writing an Ubuntu Desktop ISO file onto a USB device.
 2. Insert the USB flash drive into the system on which you want to run Home Assistant.
    - Boot the live operating system.
-   - You might need to adjust boot order or use F10 (might be a different F-key depending on the BIOS) to select the USB flash drive as boot device. For the steps to change the boot order, refer to [Changing the boot order of your mini PC](#changing-the-boot-order-of-your-mini-pc).
+   - You might need to adjust boot order or use <kbd>F10</kbd> (it might be a different F-key depending on the BIOS) to select the USB flash drive as boot device. For the steps to change the boot order, refer to [Changing the boot order of your mini PC](#changing-the-boot-order-of-your-mini-pc).
 3. When prompted, make sure to select **Try Ubuntu**. This runs Ubuntu on the USB flash device.
    - The system then starts Ubuntu.
    - Connect your system to your network and make sure it has internet access.
@@ -311,20 +314,30 @@ To install Home Assistant OS from Ubuntu on a USB flash drive, follow these step
 6. In the applications, search and open **Disks** and start restoring the Home Assistant OS image:
    1. In **Disks**, on the left side, select the internal disk device you want to install Home Assistant OS onto.
    2. On top of the screen, select the three dots {% icon "mdi:dots-vertical" %} menu and select **Restore Disk Image...**.
+
       ![Restore disk image: select three dots menu](/images/installation/ubuntu_restore_disk_image.png)
+
    3. Select the image you just downloaded.
+
       ![Restore disk image: select image](/images/installation/select_haos.png)
+
    4. Select **Start Restoring...**.
+
       ![Restore disk image: start restoring](/images/installation/start_restoring.png)
+
    5. Confirm by selecting **Restore**.
+
       ![Restore disk image: select Restore](/images/installation/restore.png)
+
       - If you get an **Error unmounting filesystem** message that says **target is busy**, one of the following is the likely cause:
         - Ubuntu is running from your internal disk instead of the USB flash drive. Restart the mini PC from the USB flash drive. When prompted, select **Try Ubuntu**, not **Install Ubuntu**.
         - Live Ubuntu is using the swap partition of an existing Linux installation. If the drive you're installing Home Assistant OS onto has a **Swap** partition, select it and select the stop button to unmount it. Then try restoring again.
    6. In the partitions overview, you should now see the restore operation in progress.
       - The Home Assistant Operating System is now being installed on your system.
+
         ![Restore disk image: Restoring...](/images/installation/haos_restoring.png)
-7. Once the Home Assistant Operating System is installed, shut down the system.
+
+7. After the Home Assistant Operating System is installed, shut down the system.
    - Once Ubuntu has been shut down, remove the USB flash drive (Ubuntu will inform you when this is the case).
 8. Power on the mini PC.
    - If the mini PC starts another operating system instead of Home Assistant, move the drive with Home Assistant to the top of the boot order. For the steps, refer to [Changing the boot order of your mini PC](#changing-the-boot-order-of-your-mini-pc).
@@ -365,16 +378,26 @@ To write the image to the drive with balenaEtcher, follow these steps:
 5. Extract the file you just downloaded.
 6. Select **Flash from file** and select the image you just extracted.
    - Do not use **Flash from URL**. It does not work on some systems.
+
     ![balenaEtcher showing Flash from file selected.](/images/installation/etcher1_file.png)
+    
 7. **Select target**.
+
     ![balenaEtcher showing the select target button highlighted.](/images/installation/etcher3.png)
+    
 8. Select the boot medium (storage device) you want to use for your installation.
+
     ![balenaEtcher showing the targets available.](/images/installation/etcher4.png)
+    
 9. Select **Flash!** to start writing the image.
-    - If the operation fails, decompress the .xz file and try again.
+    - If the operation fails, extract the .xz file and try again.
+
     ![balenaEtcher showing the Flash button highlighted.](/images/installation/etcher5.png)
+    
     - When balenaEtcher has finished writing the image, you will see a confirmation.
+
     ![balenaEtcher showing that the installation has completed.](/images/installation/etcher6.png)
+    
 10. Install the drive in your mini PC.
 11. If the Ethernet cable isn't connected, connect one end to your mini PC and the other end to your router or a network switch. Use the same network as your computer, and make sure that your network has internet access.
 12. Power on the mini PC.

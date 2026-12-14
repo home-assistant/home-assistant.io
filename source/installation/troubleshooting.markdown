@@ -266,7 +266,7 @@ To resolve this issue, try the following steps:
 3. If the installer still doesn't find your device, select **Skip**.
    - Result: The installer shows how to open Home Assistant yourself. Home Assistant can take about 20 minutes to finish installing.
 4. In your browser, open <a href="http://homeassistant.local" target="_blank">homeassistant.local</a>.
-   - If that doesn't open, find the IP address of your device in your router, then open `http://X.X.X.X`. Replace X.X.X.X with the IP address.
+   - If that doesn't open, find the IP address of your device in your router, then open `http://X.X.X.X`. Replace `X.X.X.X` with the IP address.
    - For more help, refer to [Can't access Home Assistant in your browser](#symptom-cant-access-home-assistant-in-your-browser).
 
 {% enddetails %}

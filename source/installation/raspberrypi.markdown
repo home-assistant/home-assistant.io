@@ -108,22 +108,32 @@ If the Home Assistant Installer doesn't work for you, you can write Home Assista
 
 1. Download and install the Raspberry Pi Imager on your computer as described under [https://www.raspberrypi.com/software/](https://www.raspberrypi.com/software/).
    - If Raspberry Pi Imager is not supported by your platform, refer to [Raspberry Pi Imager doesn't work on my computer](#symptom-raspberry-pi-imager-doesnt-work-on-my-computer).
+   - If Raspberry Pi Imager is not supported by your platform, refer to [Raspberry Pi Imager doesn't work on my computer](#symptom-raspberry-pi-imager-doesnt-work-on-my-computer).
 2. Open the Raspberry Pi Imager and select **OS**.
+
     ![Open Raspberry Pi Imager](/images/installation/rpi_imager_start.png)
+    
 3. Choose the operating system type:
    - Select **Other specific-purpose OS** > **Home automation** > **Home Assistant**.
+
     ![Choose the operating system type: Other specific-purpose OS](/images/installation/rpi-ha-1.webp)
+    
 4. Choose the Home Assistant OS that matches your hardware (RPi&nbsp;4 or RPi&nbsp;5).
+
     ![Choose the Home Assistant OS](/images/installation/rpi-ha-2.webp)
+    
 5. Choose the storage:
    1. Insert the SD card into the computer.
       - Raspberry Pi Imager erases everything on the SD card.
    2. Select your SD card.
+
     ![Select the storage](/images/installation/rpi-select-sd-card.png)
+    
 6. Write the installer onto the SD card:
-   1. To start the process, select **Next**, then choose **Write**.
-   2. Wait for the Home Assistant OS to be written to the SD card.
+@@ -50,63 +126,99 @@
+
     ![Select write](/images/installation/rpi_choose_write.png)
+    
 7. Select **Finish** and eject the SD card.
 
 Then continue with [Starting up your Raspberry Pi](#starting-up-your-raspberry-pi).
