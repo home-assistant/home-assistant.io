@@ -76,14 +76,14 @@ module Jekyll
         # while the unindented HTML lines around it are kept as they are.
         <<~MARKUP
 
-          <li class="live-update" id="#{anchor}">
+          <div class="live-update" id="#{anchor}">
           <div class="live-update-when"><time datetime="#{@time.iso8601}">#{LiveUpdates.format(@time)}</time><a class="live-update-link" href="##{anchor}" aria-label="Link to this update">Link</a></div>
           <div class="live-update-card">#{title}
 
           #{body}
 
           </div>
-          </li>
+          </div>
 
         MARKUP
       end
@@ -135,8 +135,8 @@ Jekyll::Hooks.register :posts, :pre_render do |doc|
     #{summary}
 
     <h2 class="live-timeline-title" id="updates">Updates</h2>
-    <ol class="live-timeline">
+    <div class="live-timeline">
     #{timeline}
-    </ol>
+    </div>
   CONTENT
 end

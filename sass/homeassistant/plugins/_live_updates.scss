@@ -26,18 +26,7 @@ $live-line: #e3e6ee;
     background: $live-yellow;
     border-radius: 50%;
     height: 8px;
-    position: relative;
     width: 8px;
-
-    &::after {
-      animation: live-ping 1.8s ease-out infinite;
-      border: 2px solid $live-yellow;
-      border-radius: 50%;
-      content: "";
-      inset: -4px;
-      opacity: 0;
-      position: absolute;
-    }
   }
 
   &.live-status-resolved {
@@ -46,24 +35,7 @@ $live-line: #e3e6ee;
 
     .live-status-dot {
       background: $live-green;
-
-      &::after {
-        animation: none;
-        display: none;
-      }
     }
-  }
-}
-
-@keyframes live-ping {
-  0% {
-    opacity: 0.7;
-    transform: scale(0.6);
-  }
-
-  100% {
-    opacity: 0;
-    transform: scale(1.6);
   }
 }
 
@@ -99,57 +71,50 @@ $live-line: #e3e6ee;
   margin-top: 1.5em;
 }
 
-ol.live-timeline {
-  list-style: none;
+.live-timeline {
   margin: 0 0 1.5em;
-  padding: 0;
   position: relative;
 
-  // The line that joins the updates.
+  // The line that joins the updates, through the middle of each dot.
   &::before {
     background: $live-line;
-    bottom: 10px;
+    bottom: 12px;
     content: "";
-    left: 7px;
+    left: 4px;
     position: absolute;
-    top: 10px;
-    width: 2px;
+    top: 12px;
+    width: 1px;
+  }
+}
+
+.live-update {
+  padding: 0 0 28px 28px;
+  position: relative;
+  scroll-margin-top: calc(var(--header-height, 68px) + var(--alert-banner-offset, 0px) + 16px);
+
+  &:last-child {
+    padding-bottom: 0;
   }
 
-  > li.live-update {
-    letter-spacing: normal;
-    list-style: none;
-    margin: 0;
-    padding: 0 0 32px 36px;
-    position: relative;
-    scroll-margin-top: calc(var(--header-height, 68px) + var(--alert-banner-offset, 0px) + 16px);
+  // The dot on the line, centered on the first line of the time.
+  &::before {
+    background: $live-grey;
+    border-radius: 50%;
+    content: "";
+    height: 9px;
+    left: 0;
+    position: absolute;
+    top: 8px;
+    width: 9px;
+  }
 
-    &:last-child {
-      padding-bottom: 0;
-    }
+  // The newest update.
+  &:first-child::before {
+    background: $live-black;
+  }
 
-    // The dot on the line.
-    &::before {
-      background: #fff;
-      border: 3px solid $live-grey;
-      border-radius: 50%;
-      box-sizing: border-box;
-      content: "";
-      height: 16px;
-      left: 0;
-      position: absolute;
-      top: 5px;
-      width: 16px;
-    }
-
-    &:first-child::before {
-      background: $live-yellow;
-      border-color: $live-black;
-    }
-
-    &:target .live-update-card {
-      box-shadow: 0 0 0 2px $live-yellow;
-    }
+  &:target .live-update-card {
+    border-color: $live-grey;
   }
 }
 
@@ -158,7 +123,7 @@ ol.live-timeline {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 12px;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 
   time {
     font-weight: 700;
@@ -176,8 +141,14 @@ ol.live-timeline {
   border-radius: 12px;
   padding: 16px 18px;
 
+  // A short heading, in sentence case, not the post's larger heading style.
   .live-update-title {
-    margin: 0 0 8px;
+    font-size: 1.1em;
+    font-weight: 700;
+    letter-spacing: normal;
+    line-height: 1.4;
+    margin: 0 0 6px;
+    text-transform: none;
   }
 
   > :last-child {
@@ -212,12 +183,5 @@ ol.live-timeline {
 
   .live-latest-title {
     font-weight: 600;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .live-status .live-status-dot::after {
-    animation: none;
-    display: none;
   }
 }
