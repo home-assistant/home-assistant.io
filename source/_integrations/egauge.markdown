@@ -92,7 +92,7 @@ If you use the register in the [Energy dashboard](/docs/energy/), select its **I
 
 Select only the registers that report the value back to front. A flipped register that reads positive values counts its energy downwards.
 
-If you stop flipping a register whose own counter went down while it was flipped, its original **Energy** sensor records that drop when it returns, as it would have without the option.
+If you stop flipping a register whose own counter went down while it was flipped, its original **Energy** sensor returns with the lower reading: its statistics subtract a drop of up to 10%, and count a larger drop as a meter reset, which adds the whole reading once.
 
 ## Known limitations
 
