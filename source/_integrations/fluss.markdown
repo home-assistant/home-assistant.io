@@ -51,16 +51,16 @@ The integration {% term polling polls %} the Fluss+ cloud API every 30 minutes f
 
 ## Troubleshooting
 
-{% details "The cover is unavailable, but the button works" %}
+{% details "The cover is unavailable or missing, but the button works" %}
 
-### Symptom: The cover is unavailable, but the button still works
+### Symptom: The cover is unavailable or missing, but the button still works
 
-The cover entity of a Fluss+ device is unavailable, while its button is available.
+The cover entity of a Fluss+ device is unavailable or doesn't exist, while its button is available.
 
 #### Description
 
 The Fluss+ cloud API refused the status request, for example because your account reached its API usage limit for the current billing cycle.
-The integration keeps running, so the buttons stay available. The cover can't show a position without a status, so it becomes unavailable.
+The integration keeps running, so the buttons stay available. Without a status, the cover can't show a position, so it becomes unavailable. If Home Assistant couldn't read the status when it started, the cover isn't created until a status request succeeds.
 
 #### Resolution
 
@@ -75,7 +75,7 @@ If the limit is reached, pressing a button shows the error that the Fluss+ API r
 
 ### Symptom: Home Assistant asks you to reauthenticate
 
-Home Assistant shows a repair or a notification that the Fluss+ integration needs to be reauthenticated.
+In {% my integrations title="**Settings** > **Devices & services**" %}, the Fluss+ integration asks you to reauthenticate.
 
 #### Description
 
