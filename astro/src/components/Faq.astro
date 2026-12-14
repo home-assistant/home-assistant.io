@@ -38,8 +38,9 @@ export interface FaqItem {
 
 interface Props {
   items: FaqItem[];
-  // The section's heading and id; the id also prefixes the questions'
-  // ids, so change it when a page shows more than one FAQ.
+  // The section's heading and id; the id also prefixes the heading's
+  // and the questions' ids (the heading names the section for screen
+  // readers), so change it when a page shows more than one FAQ.
   title?: string;
   id?: string;
   class?: string;
@@ -67,9 +68,13 @@ const schemaJson = JSON.stringify(schema).replace(/</g, "\\u003c");
 
 <script type="application/ld+json" set:html={schemaJson} />
 
-<section class:list={["faq", className]} id={id}>
+<section
+  class:list={["faq", className]}
+  id={id}
+  aria-labelledby={`${id}-heading`}
+>
   <div class="inner">
-    <h2>{title}</h2>
+    <h2 id={`${id}-heading`}>{title}</h2>
     {
       items.map(({ question, answer, cta }: FaqItem, i: number) => (
         <div class="item">
