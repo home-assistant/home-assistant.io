@@ -297,6 +297,16 @@
   link: /docs/configuration/entities_domains/
   aliases:
     - entities
+- term: entity integration
+  definition: >-
+    An integration that provides one kind of entity for other integrations to use.
+    Examples are the light and sensor integrations.
+    An entity integration doesn't connect to a specific device or service itself.
+  link: /docs/configuration/entity-and-system-integrations/#entity-integrations
+  aliases:
+    - entity integrations
+    - building block integration
+    - building block integrations
 - term: entity type
   definition: >-
     A category of entities that have the same kind of states and attributes.
