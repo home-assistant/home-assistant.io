@@ -132,6 +132,19 @@ The power station's own inverter gets its own device, **Inverter 1**, as a part 
 
 Power meters appear as soon as the power station reports them, including ones you add later. An additional inverter that you connect later appears within 10 minutes.
 
+If the power station no longer reports a power meter or an additional inverter, its sensors become unavailable.
+An additional inverter also stops reporting while it sleeps, for example, at night. Its sensors come back when it wakes up.
+
+### Deleting devices
+
+If you removed a power meter, an additional inverter, or a wallbox for good, you can delete its device:
+
+1. Go to {% my devices title="**Settings** > **Devices & services** > **Devices**" %} and select the device.
+2. Select the three-dot {% icon "mdi:dots-vertical" %} menu, and then select **Delete**.
+
+You can only delete the device while the power station doesn't report the part. You can't delete the power station device or **Inverter 1**.
+If the power station reports the part again later, its device comes back.
+
 ## Data updates
 
 The integration polls the power station every 5 seconds. Every 10 minutes, it also looks for additional inverters that you connected after the integration started.
