@@ -55,7 +55,12 @@ The integration provides the following types of subentries:
 - [Conversation](/integrations/conversation/)
 - [AI Task](/integrations/ai_task/)
 
-When you set up the integration, it adds one of each, using the chat model you selected. To add more, go to {% my integrations title="**Settings** > **Devices & services**" %}, select the **llama.cpp** integration, and select **Add conversation agent** or **Add AI task**.
+When you set up the integration, it adds a conversation agent and an AI task, both using the chat model you selected. The AI task is named after the model, followed by **AI task**.
+
+To add another conversation agent or AI task:
+
+1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select the **llama.cpp** integration.
+2. Select **Add conversation agent** or **Add AI task**.
 
 The conversation agent has the following configuration options:
 
@@ -92,7 +97,7 @@ The **llama.cpp** integration provides the following entities:
 
 ### Generating data with AI
 
-Use the [`ai_task.generate_data`](/actions/ai_task.generate_data/) action in your automations and scripts to generate text or structured data. If your model supports image input, you can also attach images, such as a camera snapshot.
+Use the [`ai_task.generate_data`](/actions/ai_task.generate_data/) action in your automations and scripts to generate text or structured data. You can also attach images, such as a camera snapshot. This only works if the model on your server supports image input.
 
 ## Known limitations
 
@@ -100,7 +105,7 @@ This integration requires an external server that implements the OpenAI-compatib
 
 The AI task has the following limitations:
 
-- It only accepts image attachments. Other files, such as PDF documents, are rejected.
+- It only accepts image attachments. Other files, such as PDF documents, cause the action to fail with an error.
 - It cannot generate images.
 
 ## Troubleshooting
