@@ -30,13 +30,13 @@ Along the way, you learn the following:
 
 - You have [installed Home Assistant](/installation/) and completed the [onboarding](/getting-started/onboarding/).
 - You have a phone with Android 7 or later, or an iPhone with iOS 16.4 or later.
-- To share your location when you are away from home, your phone needs mobile data, and Home Assistant needs [remote access](/docs/configuration/remote/). For example, you can set up remote access with [Home Assistant Link](/link/).
+- To share your location when you are away from home, your phone needs an internet connection, and Home Assistant needs [remote access](/docs/configuration/remote/). For example, you can set up remote access with [Home Assistant Link](/link/).
 
 ## Step 1: Share the location of your phone
 
 1. Install the Home Assistant Companion app on your phone.
    - For the steps, refer to [Getting started](https://companion.home-assistant.io/docs/getting_started/) in the Companion app documentation.
-   - If you already installed the app, continue with [Step 2: Find your phone and its location](#step-2-find-your-phone-and-its-location).
+   - If you already installed the app, continue with the next step.
 2. Open the app and sign in to Home Assistant with your own user account.
    - Home Assistant links the phone to your person, so it knows that the location of the phone is your location.
      For more information about users and people, refer to [People and users](/getting-started/concepts-terminology/#people-and-users).
