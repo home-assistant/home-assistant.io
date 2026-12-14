@@ -55,7 +55,7 @@ Along the way, you learn the following:
    - Result: The integration page opens, and lists your phone.
 2. Select your phone.
    - Result: The device page opens. It shows the {% term entities %} of your phone.
-     One of them is a {% term "device tracker" %}, which shows the location of your phone.
+     One of them is a {% term "device tracker" %}, which shows the location of your phone. To check if it is a device tracker entity, select the entity and then **Settings** {% icon "mdi:cog-outline" %}. The domain of the  {% term "entity ID" %} must be `device_tracker`.
 3. To see where your phone is, open the **Map** dashboard.
    - Home Assistant created the **Map** dashboard during onboarding.
    - Result: A marker with your picture or your initials shows the location of your phone. Under **People**, you are listed as **Me**.
