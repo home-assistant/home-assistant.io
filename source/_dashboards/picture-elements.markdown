@@ -113,9 +113,11 @@ dark_mode_filter:
 
 ### Image size
 
-The image always fills the full width of the card. By default, the height follows the proportions of the image, so the whole image is shown.
+The image always fills the full width of the card. By default, the height follows the image's proportions, so the whole image is shown.
 
-To give the card a fixed shape, add `aspect_ratio` at the top level of the card configuration, next to `image`. If the image has a different shape, it is cropped to fill the card. This card has no `fit_mode` option, so you can't fit the whole image into a fixed shape without cropping it.
+To give the card a fixed shape, add `aspect_ratio` at the top level of the card configuration, next to `image`. If the image has a different shape, its edges are cropped to fill the card. This card has no `fit_mode` option. To show the whole image, leave out `aspect_ratio`.
+
+Element positions are relative to the card, not the image. If you add or change `aspect_ratio` on a card that already has elements, check their positions, because the cropped image no longer lines up with them in the same way.
 
 ```yaml
 type: picture-elements
