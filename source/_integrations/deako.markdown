@@ -33,7 +33,7 @@ The logs show repeated connection timeouts from `pydeako.deako`.
 #### Description
 
 Home Assistant found a Deako device on your network but couldn't open a connection to it.
-One cause is another client, such as a second Home Assistant instance with the Deako integration, that is already connected to the same Deako device.
+This can happen when another client is already connected to the same Deako device, such as a second Home Assistant instance with the Deako integration.
 
 #### Resolution
 
@@ -44,8 +44,9 @@ One cause is another client, such as a second Home Assistant instance with the D
 5. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select **Deako**. Select the three dots {% icon "mdi:dots-vertical" %} menu, then select **Reload**.
 
 The problem is solved when the integration shows as loaded and your lights respond.
-If it keeps failing, [enable debug logging](/docs/configuration/troubleshooting/#enabling-debug-logging) for the Deako integration and include the log when you report the issue.
-The `Connecting to` lines show which IP address Home Assistant tries.
-Check that it matches the device's address in your router.
+
+If it keeps failing, [enable debug logging](/docs/configuration/troubleshooting/#enabling-debug-logging) for the Deako integration and reload it.
+The `Connecting to` lines in the log show which IP address Home Assistant tries. Check that it matches the address of the Deako device in your router.
+If it does, [open an issue](https://github.com/home-assistant/core/issues) and include the log.
 
 {% enddetails %}
