@@ -93,6 +93,11 @@ To pair your Powerwall or Backup Gateway:
 
 Once paired, Home Assistant stores your Powerwall's address and password and sends energy commands to it directly, falling back to the cloud automatically whenever your Powerwall can't be reached.
 
+If the saved address later reaches a different Powerwall system, for example, after your router gives that address to another device, Home Assistant first tries to find your Powerwall at its new address and saves that address automatically.
+If it can't find your Powerwall, Home Assistant sends the commands for that energy site through the cloud and shows the **Local control unavailable** repair.
+To fix it, go to {% my repairs title="**Settings** > **System** > **Repairs**" %}, select the repair, and enter the current address of your Powerwall.
+To keep this from happening again, give your Powerwall a fixed address on your router.
+
 A paired energy site also gets extra entities that are only available from your Powerwall over your local network, such as **Grid OK** and **Contactor closed**. They are marked **Local** in the [energy site entity table](#energy-sites). Each one is only created when your Powerwall reports its value, and it becomes unavailable while your Powerwall can't be reached. If your Powerwall can't be reached when Home Assistant starts, these entities are still created and stay unavailable, then update on their own once your Powerwall responds, with no reload needed.
 
 The [Dispatch battery power](/actions/teslemetry.dispatch_battery_power/) action, which charges or discharges the Powerwall at a set power for a set time, and the [Resume battery operation](/actions/teslemetry.resume_battery_operation/) action, which returns it to its normal operation early, work for any energy site with a Powerwall. On a paired energy site, they are sent directly to your Powerwall first, and through Teslemetry whenever your Powerwall can't be reached.
@@ -192,6 +197,7 @@ Only vehicle controls send commands over Bluetooth. While a paired vehicle that 
 |Button|Wake|Yes|—|Yes|
 |Climate|Cabin overheat protection|Yes|Both|Yes|
 |Climate|Climate|Yes|Both|Yes|
+|Climate|Passenger climate|No|Both|Yes|
 |Cover|Charge port door|Yes|Both|Yes|
 |Cover|Frunk|Yes|Both|Yes|
 |Cover|Sunroof|No|Polling|Yes|
@@ -416,6 +422,10 @@ Charge on solar lets your Tesla vehicle keep charging while your home has excess
 There's no separate upper limit entity for charge on solar. It reuses the vehicle's existing **Charge limit** number as the upper bound, so the lower limit can never be set above it. If you lower the charge limit below the current lower limit, the lower limit follows it down on the next update from the vehicle.
 
 If you disable the Labs preview feature, or the `Vehicle commands` scope is no longer granted, both entities are removed until they become available again.
+
+## Passenger climate
+
+The **Passenger climate** entity controls the front passenger temperature. Its **Sync with driver** preset sets the passenger temperature to the driver temperature, and its **Split** preset lets you set a separate passenger temperature. Tesla does not report whether the front temperatures are synced, so the preset shows **Sync with driver** whenever both temperatures are equal. While the passenger temperature is split, changing the **Climate** temperature keeps the passenger temperature.
 
 ## Energy dashboard
 

@@ -1,5 +1,4 @@
 ---
-title: ENGIE Belgium
 description: Instructions on how to integrate ENGIE Belgium energy prices and capacity tariff peaks into Home Assistant.
 ha_release: 2026.11
 ha_domain: engie_be
