@@ -124,7 +124,7 @@ Each location also gets the US EPA air quality index for the current hour:
 The integration {% term polling polls %} the Foreca Weather API every 30 minutes. Each update uses six requests per location: three for the forecast and current conditions, two for the weather station sensors, and one for the air quality sensors. That's around 290 requests per day for one location, which stays well inside the Freemium plan's daily limit of 2,000 requests. Each location you add polls separately, so that limit allows around 6 locations. Choosing an observation station does not change the request count.
 Because the integration polls continuously, a Freemium key used this way does not go idle.
 
-When the home location changes, a location that follows home retrieves the weather for the new place once the home has stayed there for one minute, so a home on the move uses no extra requests for the places it passes through.
+When the home location changes, a location that follows home retrieves the weather for the new place once the home has stayed there for one minute, so a home on the move uses no extra requests for the places it passes through; a regular update in between uses the latest place.
 
 You can save requests by disabling sensors:
 
