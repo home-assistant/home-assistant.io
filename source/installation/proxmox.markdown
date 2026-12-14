@@ -168,7 +168,14 @@ In the following paths, replace `VM_ID`, `STORAGE`, and `BRIDGE` with your own v
 The account needs these permissions:
 
 - On the virtual machine, `/vms/VM_ID`:
-  `VM.Allocate`, `VM.Config.CPU`, `VM.Config.Memory`, `VM.Config.Options`, `VM.Config.HWType`, `VM.Config.Network`, `VM.Config.Disk`, and `VM.PowerMgmt`.
+  - `VM.Allocate`
+  - `VM.Config.CPU`
+  - `VM.Config.Disk`
+  - `VM.Config.HWType`
+  - `VM.Config.Memory`
+  - `VM.Config.Network`
+  - `VM.Config.Options`
+  - `VM.PowerMgmt`
 - On the storage for the disk of the virtual machine, `/storage/STORAGE`:
   `Datastore.AllocateSpace`.
 - On the storage with the **Import** content type, `/storage/STORAGE`:

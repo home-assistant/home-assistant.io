@@ -275,6 +275,15 @@ Back up your data before you continue.
 
 7. Select the boot medium (eMMC module or SD card) you want to use for your installation.
 
+
+    ![balenaEtcher showing Flash from file selected.](/images/installation/etcher1_file.png)
+
+6. **Select target**.
+
+    ![balenaEtcher showing the select target button highlighted.](/images/installation/etcher3.png)
+
+7. Select the boot medium (eMMC module or SD card) you want to use for your installation.
+
     ![balenaEtcher showing the targets available.](/images/installation/etcher4.png)
 
 8. Select **Flash!** to start writing the image.
