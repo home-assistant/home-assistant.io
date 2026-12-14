@@ -71,7 +71,7 @@ Each hourly entry includes:
 - `snow_accumulation`: the thickness of snow falling during the hour that ends at `datetime`, in the precipitation unit.
 - `snow_depth`: the snow depth on the ground, in the precipitation unit.
 - `solar_radiation`: the ground-level solar radiation, in W/m².
-- `symbol`: Foreca's code for the weather, such as `d421`. [Foreca's symbol codes](https://developer.foreca.com/resources) explains it.
+- `symbol`: Foreca's code for the weather, such as `d421`. [Foreca's symbol codes](https://developer.foreca.com/resources) explain it.
 - `thunderstorm_probability`: the probability of thunder, in percent.
 - `visibility`: the visibility, in the visibility unit.
 
