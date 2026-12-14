@@ -272,45 +272,49 @@
     they are discovered.
 - term: domain
   definition: >-
-    Each integration in Home Assistant has a unique identifier: a domain. All of
-    the entities and actions available in Home Assistant are provided by
-    integrations and thus belong to such a domain. The first part of the entity
-    or action, before the `.` shows the domain they belong to. For example
-    `light.kitchen` is an entity in the `light` domain from the [light
-    integration](/integrations/light), while `hue.activate_scene` is the
-    `activate_scene` action for the `hue` domain which belongs to the [Hue
-    integration](/integrations/hue).
-  excerpt: >
-    Each integration in Home Assistant has a unique identifier: The domain. It
-    is often shown as the first part (before the dot) of entity IDs.
+    The unique identifier of an integration.
+    An action name starts with the domain of the integration that provides the action.
+    An entity ID starts with the domain of the integration that provides the entity type of the entity.
+    This can differ from the domain of the integration that set up the entity.
+    For example, every light has an entity ID that starts with `light`, whichever integration set it up.
+  excerpt: >-
+    The unique identifier of an integration.
+    An action name starts with the domain of the integration that provides the action.
+    An entity ID starts with the domain of the integration that provides the entity type of the entity.
+  link: /docs/configuration/entities_domains/#domains
   aliases:
     - domains
 - term: entity
-  definition: |-
-    An entity represents a sensor, actor, or function in Home Assistant.
-    Entities are used to monitor physical properties or to control other
-    entities. An entity is usually part of a device or a service. Entities have
-    states. **Example for entities as part of a device** A combined temperature
-    and humidity sensor device provides two sensor entities. One for temperature
-    (such as `sensor.temperature` with state `21.0` and unit `°C`) and one for
-    humidity (such as `sensor.humidity` with state `65.4` and unit `%`). **Example
-    for entities as part of a service** A weather service that provides 3
-    entities: wind speed, air pressure, and ozon level. **Example of an entity
-    used for control** A fan that is turned on when the temperature exceeds
-    30&nbsp;°C. There are standardized types of entities for common integrations
-    such as light, switch, camera, sensor, fan, or vacuum. Some entities are not
-    part of a device or service. Examples of standalone entities are automation,
-    script, scene entities, and helper entities (such as input helpers). Most
-    properties of entities are related to the state. Entities have optional
-    attributes such as friendly name, unit of measurement, and an icon or
-    picture that can be displayed in the frontend.
+  definition: >-
+    A single item that Home Assistant tracks or controls, with a state that shows its current value.
+    An entity usually belongs to a device or a service.
+    Helpers, automations, scripts, and scenes are entities too.
+    Each entity has exactly one entity type.
+    An entity can also have attributes with more details about its state.
+  excerpt: >-
+    A single item that Home Assistant tracks or controls, with a state that shows its current value.
+    An entity usually belongs to a device or a service.
   link: /docs/configuration/entities_domains/
-  excerpt: >
-    An entity represents a sensor, actor, or function in Home Assistant.
-    Entities are used to monitor physical properties or to control other
-    entities. An entity is usually part of a device or a service.
   aliases:
     - entities
+- term: entity ID
+  definition: >-
+    The unique identifier of an entity, made of a domain and an object ID, separated by a dot.
+    It has the form `<domain>.<object ID>`.
+    Changing the name of an entity doesn't change its entity ID.
+  link: /docs/configuration/entities_domains/#entity-ids
+  aliases:
+    - entity IDs
+- term: entity integration
+  definition: >-
+    An integration that provides one kind of entity for other integrations to use.
+    Examples are the light and sensor integrations.
+    An entity integration doesn't connect to a specific device or service itself.
+  link: /docs/configuration/entity-and-system-integrations/#entity-integrations
+  aliases:
+    - entity integrations
+    - building block integration
+    - building block integrations
 - term: entity type
   definition: >-
     A category of entities that have the same kind of states and attributes.
@@ -568,6 +572,13 @@
   link: /integrations/#notifications
   aliases:
     - notifications
+- term: object ID
+  definition: >-
+    The second part of an entity ID, after the dot.
+    It identifies the entity within its domain.
+  link: /docs/configuration/entities_domains/#entity-ids
+  aliases:
+    - object IDs
 - term: package
   definition: >
     Packages allow you to bundle different component configurations together.
@@ -699,13 +710,25 @@
     - switches
 - term: template
   definition: >-
-    A template is an automation definition that can include variables for the
-    action or data from the trigger values. This allows automations to generate
-    dynamic actions.
-  link: /docs/automation/trigger-data/
+    A piece of code that you enter instead of a fixed value.
+    Home Assistant calculates the result each time it needs the value.
+    A template can mix plain text with code and can use the current states of your entities.
+    Templates are written in the Jinja2 template language.
+    Many fields in automations, scripts, notifications, and some integrations accept templates, and template entities are built from them.
+  excerpt: >-
+    A piece of code that you enter instead of a fixed value.
+    Home Assistant calculates the result each time it needs the value.
+  link: /docs/templating/introduction/
   aliases:
     - templates
 
+- term: template entity
+  definition: >-
+    An entity whose state and other properties are calculated from templates.
+    You create template entities with the Template integration.
+  link: /integrations/template/
+  aliases:
+    - template entities
 - term: text-to-speech
   definition: >-
     Technology that turns text into spoken words. Assist uses text-to-speech to reply out loud. Home Assistant can also use it to make announcements on media players and voice satellites. Integrations provide text-to-speech. Some run locally, and others run in the cloud.

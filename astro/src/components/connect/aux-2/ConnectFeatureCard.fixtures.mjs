@@ -13,6 +13,7 @@ const card = (icon, title, slot) => ({ props: { icon, title }, slot });
 
 export default {
   title: "Connect feature card",
+  width: "40rem",
   description:
     "Icon, title and description of a product feature on a dark card. " +
     "Icon above the text on phones, beside it from 992px.",

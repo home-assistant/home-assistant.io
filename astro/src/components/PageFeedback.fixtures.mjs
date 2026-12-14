@@ -2,6 +2,7 @@
 // local storage: clear it to vote again in the preview.
 export default {
   title: "Page feedback",
+  width: "40rem",
   description:
     "“Was this page helpful?” vote and links to edit the page, " +
     "give feedback and see given feedback.",

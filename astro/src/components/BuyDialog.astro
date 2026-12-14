@@ -180,6 +180,8 @@ const id = `buy-${product}`;
 </dialog>
 
 <script>
+  import { track } from "../lib/analytics";
+
   const dialog = document.querySelector<HTMLDialogElement>(
     "[data-buy-dialog-root]",
   );
@@ -233,11 +235,7 @@ const id = `buy-${product}`;
       selectRegion();
       dialog.showModal();
       document.documentElement.style.overflow = "hidden";
-      const plausible = (window as { plausible?: Function }).plausible;
-      if (typeof plausible === "function") {
-        if (context) plausible("Buy Dialog", { props: { context } });
-        else plausible("Buy Dialog");
-      }
+      track("Buy Dialog", context ? { context } : undefined);
     };
 
     dialog.addEventListener("close", () => {

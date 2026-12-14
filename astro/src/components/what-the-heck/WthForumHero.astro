@@ -116,6 +116,7 @@ const ideas = [
 </section>
 
 <style lang="scss">
+  @use "../../styles/a11y";
   .fh {
     position: relative;
   }
@@ -323,7 +324,7 @@ const ideas = [
 
   @keyframes wth-rise { from { opacity: 0; transform: translateY(1.5rem); } }
   @keyframes wth-pop { from { opacity: 0; transform: scale(0.7); } }
-  .visually-hidden { clip: rect(0 0 0 0); height: 1px; overflow: hidden; position: absolute; white-space: nowrap; width: 1px; }
+  .visually-hidden { @include a11y.visually-hidden; }
 
   /* Narrower or shorter screens: only the outer columns of cards, so the
      middle keeps room to breathe. */

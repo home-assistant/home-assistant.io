@@ -5,6 +5,7 @@
 // full distributor list; the AUX-2 list is still empty.
 export default {
   title: "Buy dialog",
+  width: "20rem",
   description:
     "Where to buy a product: its distributors by shipping region, " +
     "from source/_data/products.yml.",
