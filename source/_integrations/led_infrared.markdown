@@ -54,7 +54,7 @@ This integration supports many branded and unbranded LED bulbs, lamps, and LED s
 
 {% details "6-key remote" %}
 
-A remote with on and off keys and four timer keys (4, 6, 8, and 10 hours). It is commonly supplied with LED candles, such as those from Sompex.
+![6-key remote](/images/integrations/led_infrared/6-key.png)
 
 {% enddetails %}
 
