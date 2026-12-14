@@ -32,7 +32,7 @@ The **Alexa** and **Google Home** cards have their own **Expose new entities** s
 
 ## Alexa and Google Home
 
-With [Home Assistant Link](/integrations/link/), you can also control your {% term entities %} with Alexa or Google Home. Each of them has its own card on the **Voice assistants** page, with its own exposure settings. You expose entities to them the same way as to {% term Assist %}.
+With [Home Assistant Link](/integrations/cloud/), you can also control your {% term entities %} with Alexa or Google Home. Each of them has its own card on the **Voice assistants** page, with its own exposure settings. You expose entities to them the same way as to {% term Assist %}.
 
 To use Alexa or Google Home this way, you need the following:
 

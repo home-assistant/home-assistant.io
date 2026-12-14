@@ -29,16 +29,6 @@ Port:
   description: "The SSH port of your UniFi AP (default: 22)."
 {% endconfiguration_basic %}
 
-## Migrating from YAML configuration
-
-If you previously configured the integration through `configuration.yaml`:
-
-1. Set up the integration through the UI to provide your credentials.
-2. Remove the `unifi_direct` entry under `device_tracker:` from your `configuration.yaml` file.
-3. Restart Home Assistant.
-
-A repair issue in {% my integrations title="**Settings** > **Devices & services**" %} will guide you through the same steps.
-
 ## Supported functionality
 
 The integration creates a {% term "device tracker" %} entity for each device known to your UniFi AP.

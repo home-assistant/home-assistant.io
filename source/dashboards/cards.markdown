@@ -127,9 +127,7 @@ Some cards have support for [tap actions](/dashboards/actions/). These actions d
 
 Some cards have support for [features](/dashboards/features/). These widgets add quick controls to the card. Supported features depend on the card and entity capabilities. Multiple features can be added to a single card.
 
-<p class='img'><img src='/images/dashboards/features/screenshot-tile-feature-grid.png' alt="Screenshot of tile cards with features.">
-Screenshot of tile cards with features.
-</p>
+{% include dashboard/demo.html demo="tile_feature_grid" caption="Tile cards with features." %}
 
 Some cards have support for [header and footer widgets](/dashboards/header-footer/). These widgets fill up the entire available space in a card.
 

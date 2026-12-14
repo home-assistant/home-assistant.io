@@ -68,6 +68,8 @@ The holiday programs appear as **Holiday** and **Holiday at home** binary sensor
 
 The **Domestic hot water** water heater entity shows the hot water temperature and sets its target. It cannot switch hot water on or off. Use the **DHW operating mode** select if your device has one, or the **Operating mode** select of the heating circuit.
 
+Devices with legionella protection have a **DHW legionella protection** binary sensor. It is on only while the device heats the hot water to the legionella protection temperature. At all other times it is off, also while the function is switched on but not running.
+
 The **Activate one-time charge** button heats the hot water once, also outside of the schedule. Depending on the device, it heats to the normal temperature or to the **DHW secondary temperature**. The **Deactivate one-time charge** button stops it.
 
 If your device has a domestic hot water circulation pump, you can read its weekly schedule with the [Get circulation schedule](/actions/vicare.get_circulation_schedule/) action and change it with the [Set circulation schedule](/actions/vicare.set_circulation_schedule/) action.
@@ -94,6 +96,14 @@ Heat pumps that report the heat they produce have the following sensors:
 - **Heat production**: the current heat output
 - **Heating heat production today**: the heat produced for heating today
 - **DHW heat production today**: the heat produced for domestic hot water today
+
+Heat pumps that report their current power consumption have a **Power consumption** sensor that shows the electrical power the heat pump draws right now. Viessmann updates the daily consumption values only about once a day, so this sensor is the one to use for live consumption.
+
+Devices that report their PV strings, such as the Vitocharge VX3, have a **PV string _name_ power** sensor for each enabled PV string. The sensor is named after the string as configured on the device, for example, **PV string A power**. If a string has no name, its number is used instead, for example **PV string 0 power**. Comparing the strings can show a string that is failing or shaded. A **PV string _name_ voltage** sensor for each string is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
+
+Gas boilers that report their target temperature have a **Boiler target temperature** sensor that shows the temperature the boiler currently heats its water to.
+
+Gas boilers that report why their burner stopped have a diagnostic sensor for each stop reason, such as **Normal burner stops**, **Burner stops by flame loss**, and **Burner stops without ignition at start**. Each sensor counts how often the burner has stopped for that reason in total. These sensors are disabled by default, so enable the ones you want to follow.
 
 Devices that report their internal pump have an **Internal pump** binary sensor that shows whether the pump is running.
 

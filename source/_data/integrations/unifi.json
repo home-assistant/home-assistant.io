@@ -17,6 +17,7 @@
   ],
   "platforms": [
     "button",
+    "date",
     "device_tracker",
     "diagnostics",
     "image",
@@ -24,6 +25,7 @@
     "select",
     "sensor",
     "switch",
+    "time",
     "update"
   ]
 }

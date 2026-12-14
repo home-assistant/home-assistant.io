@@ -18,6 +18,7 @@
   "platforms": [
     "alarm_control_panel",
     "binary_sensor",
+    "button",
     "diagnostics",
     "sensor",
     "switch"

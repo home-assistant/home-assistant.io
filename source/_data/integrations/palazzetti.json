@@ -7,7 +7,7 @@
   ],
   "config_flow": true,
   "iot_class": "local_polling",
-  "quality_scale": "silver",
+  "quality_scale": "gold",
   "categories": [
     "climate.thermostats_heating"
   ],
@@ -17,7 +17,9 @@
   "platforms": [
     "button",
     "climate",
+    "cover",
     "diagnostics",
+    "light",
     "number",
     "sensor"
   ],

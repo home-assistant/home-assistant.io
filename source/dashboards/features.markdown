@@ -12,9 +12,7 @@ related:
 
 Some dashboard cards have support for features. These widgets add quick controls to the card. Supported features depend on the card and entity capabilities. Multiple features can be added to a single card.
 
-<p class='img'><img src='/images/dashboards/features/screenshot-tile-feature-grid.png' alt="Screenshot of tile cards with features.">
-Screenshot of tile cards with features.
-</p>
+{% include dashboard/demo.html demo="tile_feature_grid" caption="Tile cards with features." %}
 
 Features can be enabled on the following cards:
 
@@ -1031,6 +1029,28 @@ style:
   description: "How the target temperature should be displayed. It can be either `buttons` or `slider`."
   type: string
   default: buttons
+{% endconfiguration %}
+
+## Time
+
+Widget that displays hour and minute dropdowns to set the time for the [time](/integrations/time), [datetime](/integrations/datetime), and [input datetime](/integrations/input_datetime) entities. Input datetime entities need to include a time. When the time is shown in 12-hour format, an AM/PM dropdown is shown as well. For datetime and input datetime entities with a date, only the time changes and the date is kept.
+
+{% include dashboard/demo.html demo="feature_time" caption="The tile card with the time feature." %}
+
+```yaml
+features:
+  - type: "time-set"
+```
+
+{% configuration features %}
+type:
+  required: true
+  description: "`time-set`"
+  type: string
+time_format:
+  required: false
+  description: "The time format to show. It can be `language`, `system`, `12`, or `24`. Use `24` for times that are durations rather than a time of day. If not set, it follows the time format in your user profile."
+  type: string
 {% endconfiguration %}
 
 ## Timer actions

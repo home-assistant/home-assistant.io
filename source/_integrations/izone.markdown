@@ -45,6 +45,26 @@ If **Search for devices** does not find a controller, Home Assistant asks for th
 Smart Hubs also advertise themselves for Apple HomeKit. Home Assistant may therefore show a separate [HomeKit Device](/integrations/homekit_controller/) discovery for the same Smart Hub. Set up the **iZone** discovery (or add iZone manually) and ignore the HomeKit Device discovery. The HomeKit Device path does not provide working climate control for these Smart Hubs.
 {% endtip %}
 
+## Changing the Smart Hub address
+
+Change the address when your Smart Hub gets a new IP address that Home Assistant can't find through discovery, or when you want to use a hostname instead.
+
+1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select **iZone**.
+2. On the entry of the controller, select the three-dot {% icon "mdi:dots-vertical" %} menu, then select **Reconfigure**.
+3. Enter the new IPv4 address or hostname of the Smart Hub in the **Host** field, and select **Submit**. IPv6 addresses aren't supported.
+   - Result: Home Assistant saves the new address. If the iZone entities were unavailable, they become available again.
+
+If the address belongs to another iZone controller:
+
+- If that controller is already set up with a different address, Home Assistant saves the new address for that controller instead. The controller you're reconfiguring keeps its address.
+- If that controller isn't set up yet, Home Assistant adds it to your discovered devices, so you can set it up later. Enter the address of the controller you're reconfiguring.
+- Otherwise, the form tells you which controller it found, so you can enter the right address.
+
+You can also choose **Enter host** when you add the integration, and enter a new address for a controller that's already set up. Home Assistant then offers to save the new address for that controller. If you enter the address it already has, Home Assistant tells you the controller is already configured.
+
+If you enter a hostname, Home Assistant keeps it.
+Discovery only replaces a stored IP address.
+
 ## Multiple iZone systems
 
 If you have more than one iZone system on your local network, the iZone integration discovers all available controllers and shows them during setup. You can then choose the controller you want to configure.
@@ -334,6 +354,61 @@ To keep the address from changing, reserve an IP address for the Smart Hub in yo
 
 {% enddetails %}
 
+{% details "The Smart Hub hostname doesn't resolve" %}
+
+### Symptom: "The hostname didn't resolve to an IPv4 address"
+
+When you enter a hostname in the **Host** field, the form shows the message "The hostname didn't resolve to an IPv4 address". Or the integration entry shows the error "Unable to resolve iZone Smart Hub host name", followed by the hostname.
+
+#### Description
+
+Home Assistant can't find an IPv4 address for the hostname. The Smart Hub only supports IPv4.
+
+#### Resolution
+
+1. Check that the hostname is spelled correctly.
+2. Make sure your router or DNS server has an IPv4 address for the hostname.
+3. Enter the Smart Hub IP address instead of the hostname.
+
+{% enddetails %}
+
+{% details "Another device answers at the Smart Hub address" %}
+
+### Symptom: "A device answered at this address, but not with iZone controller data"
+
+When you enter the Smart Hub address in the **Host** field, the form shows the message "A device answered at this address, but not with iZone controller data". Or the integration entry shows an error that the device at the address didn't reply with iZone controller data.
+
+#### Description
+
+A device answers on TCP port `80` at the address, but its reply isn't from an iZone controller. Usually the address belongs to another device, for example after your router gave the Smart Hub address to something else.
+
+#### Resolution
+
+1. In your router's list of connected devices, check which device has the address.
+2. Enter the address of the Smart Hub.
+3. To keep the address from changing, reserve an IP address for the Smart Hub in your router.
+
+If the address belongs to the Smart Hub, download the [diagnostics](#diagnostics) and report an issue.
+
+{% enddetails %}
+
+{% details "A different iZone controller answers at the address" %}
+
+### Symptom: "A different iZone controller answered at the address"
+
+The integration entry shows an error that a different iZone controller answered at the address instead of this controller. Or setting up a discovered controller ends with the message "A different iZone controller answered at the address this controller was discovered at".
+
+#### Description
+
+You have more than one Smart Hub, and they swapped IP addresses, for example after your router restarted. Home Assistant keeps retrying, and finds the controller at its new address when discovery can reach it.
+
+#### Resolution
+
+1. Make sure discovery works, as described in [Network settings](#network-settings).
+2. To keep the addresses from changing, reserve an IP address for each Smart Hub in your router.
+
+{% enddetails %}
+
 {% details "The Smart Hub isn't paired" %}
 
 ### Symptom: "This iZone Smart Hub is not paired with an air conditioner"
@@ -367,7 +442,9 @@ Home Assistant can't get the state of the iZone system. Either the Smart Hub doe
 2. Make sure the air conditioning unit and the iZone touchscreen have power.
 3. Wait for the next update. Home Assistant keeps retrying, and the entities become available again when the system responds.
 
-If the Smart Hub got a new IP address and UDP discovery can't reach it, Home Assistant can't find it again. Make sure discovery works, as described in [Network settings](#network-settings), or reserve an IP address for the Smart Hub in your router.
+If the Smart Hub got a new IP address and UDP discovery can't reach it, Home Assistant can't find it again.
+Enter the new address as described in [Changing the Smart Hub address](#changing-the-smart-hub-address).
+To keep this from happening again, make sure discovery works, as described in [Network settings](#network-settings), or reserve an IP address for the Smart Hub in your router.
 
 {% enddetails %}
 

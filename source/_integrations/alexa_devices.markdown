@@ -21,6 +21,7 @@ There is support for the following device families within Home Assistant:
 - **Amazon Fire TV Stick**
 - **Amazon Fire Tablet**
 - **Amazon Air Quality Monitor**
+- **Amazon Smart Plug**
 - **Amazon Smart Thermostat**
 - **Third-party devices** with built-in Alexa capabilities.
 
@@ -73,7 +74,7 @@ The integration creates sensor entities when the connected device exposes that i
 
 ### Alarm, timer, and reminder sensors
 
-All Alexa-enabled devices have timestamp sensors that show the next scheduled alarm, timer, and reminder along with their labels.
+All Alexa-enabled devices have timestamp sensors that show the next scheduled alarm, timer, and reminder along with their labels. These sensors will show as unavailable if there is no next scheduled event.
 
 ### Environmental and device sensors
 
@@ -97,8 +98,9 @@ In addition to sensors, you can use the following entities:
 - **Light** - Echo Glow on/off, brightness, color, and light modes such as **Campfire** or **Disco** as effects
 - **Media Player** - Play audio/video from several sources
 - **Notify** - Speak and Announce notifications
+- **Number** - Brightness controls on Amazon Smart Thermostat
 - **Select** - Select Drop In status
-- **Switch** - Do not disturb
+- **Switch** - Do not disturb, Amazon Smart Plug, AQM LED
 - **To-do list** - Shopping, to-do, and custom lists.
 
 ## Examples
@@ -284,21 +286,20 @@ automation:
 
 ## Data updates
 
-This integration {% term polling polls %} Amazon for sensor data every five minutes by default. It checks for new devices at startup and then once every 24 hours.
+This integration uses a mix of real-time push events and {% term polling polling %} Amazon for data. It checks for new devices at startup and then once every 24 hours.
 
-The following items are updated through push events, so changes appear in Home Assistant without waiting for the polling interval:
+Where possible updates are applied as soon as Amazon sends updates but the following entities are updated by {% term polling polling %} every five minutes by default:
 
-- To-do and shopping lists
-- Voice interaction history
-- Volume
-- Media state
-- Do not disturb status
-- Light state
-- Thermostat mode, target temperatures, current temperature, and fan mode
+- Communication settings
+- Connectivity
+- HVAC primary heater, cooler and fan stages
+- Illuminance
+- Motion Sensor
 
 ## Known limitations
 
 - This integration requires multi-factor authentication using an authentication app (such as Microsoft Authenticator). To enable MFA, in your Amazon account settings, select **Login & Security** > **2-step verification** > **Backup methods** > **Add new app**. See [Amazon's documentation](https://www.amazon.com/gp/help/customer/display.html?nodeId=G9MX9LXNWXFKMJYU) for more information.
+- Media playback on speaker groups is inconsistent. If you swap between media playback on a speaker group and a device within the group this can result in the wrong media item being shown.
 - Reminders may not be added to the sensor if the configured account is linked to an Alexa Household.
 - The thermostat cannot change its HVAC mode and target temperature in the same action. To change both, use two actions: first set the HVAC mode, then set the temperature.
 - The thermostat does not report whether it is currently heating or cooling.
@@ -331,8 +332,6 @@ To test this, open your local Amazon shopping site in a private browser window a
 Some sensors, particularly illuminance and motion sensors, show stale data.
 
 ##### Description
-
-Amazon sometimes only sends sensor updates when it detects that the sensor is used in Alexa.
 
 Amazon sometimes only sends sensor updates when it detects that the sensor is used in Alexa.
 
