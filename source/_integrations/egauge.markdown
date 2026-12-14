@@ -84,7 +84,7 @@ The **eGauge** integration {% term polling polls %} the device every 30 seconds.
 
 Some installations report a power register backwards, for example a current transformer that was clamped in the wrong direction, or a register that is configured to report generation as a negative number. You can flip the sign of individual power registers. Go to {% my integrations title="**Settings** > **Devices & services**" %}, select **eGauge**, and then select the cogwheel {% icon "mdi:cog-outline" %}.
 
-The dialog reads the register list from the device and offers the power registers that the integration is currently exposing. Select the registers whose sign you want to flip, and then select **Submit**. The integration reloads, so the change applies without a restart.
+The dialog reads the register list from the device and offers every power register the device reports, including any added since the integration was set up. Select the registers whose sign you want to flip, and then select **Submit**. The integration reloads, so the change applies without a restart, and a newly added register gets its sensors.
 
 The power and energy sensors of a selected register are both affected. The eGauge accumulates its counters from the same measurement it reports as power, so a register whose power reads negative has an energy counter that runs negative too, and flipping the sign leaves an increasing, non-negative total. Voltage and current sensors keep reporting the values that the device sends.
 
