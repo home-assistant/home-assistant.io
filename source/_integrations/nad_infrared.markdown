@@ -1,5 +1,5 @@
 ---
-description: Integration to control NAD receivers, amplifiers, tuners, CD players, and cassette decks using an infrared transmitter.
+description: Integration to control NAD receivers, amplifiers, tuners, CD players, and cassette decks using an infrared transmitter, and to follow their own remote using an infrared receiver.
 ha_release: 2026.12
 ha_domain: nad_infrared
 ---
@@ -8,6 +8,8 @@ The **NAD Infrared** {% term integration %} lets you control NAD audio equipment
 
 Because the integration communicates over infrared, it operates in a one-way, fire-and-forget fashion: commands are sent to the device but there is no feedback channel to confirm the current state. The integration therefore uses assumed states.
 
+You can optionally select an infrared receiver during setup. When the receiver captures a command from the device's own remote, the integration updates the media player to match. For example, turning the receiver on with its remote updates the media player to **On** in Home Assistant.
+
 ## Use cases
 
 - Turn on your receiver and switch to the right input when your TV or media player turns on.
@@ -15,6 +17,7 @@ Because the integration communicates over infrared, it operates in a one-way, fi
 - Turn off the receiver when everyone leaves the house or when you go to bed.
 - Control a NAD CD player or cassette deck from the same dashboard as the rest of your system.
 - Jump to a radio preset or switch the tuner to FM with a button on your dashboard.
+- Keep using the remote of your NAD device. With an infrared receiver, the media player follows the changes you make with it.
 
 ## Prerequisites
 
@@ -22,31 +25,35 @@ Because the integration communicates over infrared, it operates in a one-way, fi
 
 For example, you can use an ESPHome device with an IR LED pointed at your NAD equipment.
 
+To follow the remote of your NAD device, you can optionally set up an infrared receiver positioned so that it can capture commands from the remote. A receiver keeps the media player in sync when the remote is used, but it is not required to control the device from Home Assistant.
+
 NAD receivers and amplifiers can be set to one of several IR channels, so that two NAD devices in the same room can be controlled separately. This integration only works with **IR channel 0**, which is the factory default. If your receiver does not respond, check its IR channel setting. On many NAD receivers, you can toggle the IR channel by pressing the **Source <** and **Power** buttons on the front panel at the same time.
 
 {% include integrations/config_flow.md %}
 
-When adding the integration, first select the type of NAD device you want to control, then select the infrared emitter.
+When adding the integration, first select the type of NAD device you want to control, then select the infrared emitter and, optionally, the infrared receiver.
 
 {% configuration_basic %}
 Device type:
   description: "The type of NAD device to control: **Receiver (amplifier with tuner)**, **Amplifier**, **Tuner**, **CD player**, or **Cassette deck**."
 Infrared emitter:
   description: The infrared emitter entity to use for sending commands. This entity comes from another integration that is already set up with an infrared emitter, such as ESPHome.
+Infrared receiver:
+  description: The optional infrared receiver entity to use for capturing commands from the device's own remote. This entity comes from another integration that is already set up with an infrared receiver, such as ESPHome. Tuners have no media player to keep in sync, so they do not offer this option.
 {% endconfiguration_basic %}
 
-You can add the integration multiple times, once for each NAD device you want to control. Devices of different types can share the same infrared emitter. Each combination of device type and emitter can only be added once.
+You can add the integration multiple times, once for each NAD device you want to control. Devices of different types can share the same infrared emitter and infrared receiver. Each combination of device type and emitter, or device type and receiver, can only be added once.
 
 ## Reconfiguring the integration
 
-If you replace your infrared emitter, you can switch the NAD device to the new one without removing and re-adding the integration.
+If you replace your infrared emitter, or want to add, change, or remove the infrared receiver, you can do so without removing and re-adding the integration.
 
 1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
 2. Find the **NAD Infrared** integration and select it.
 3. Next to the NAD device, select the three dots {% icon "mdi:dots-vertical" %} menu and choose **Reconfigure**.
-4. Select the infrared emitter you want to use, then select **Submit**.
+4. Select the infrared emitter you want to use and, optionally, the infrared receiver, then select **Submit**.
 
-You can only change the infrared emitter, not the device type. You can't select an emitter that another NAD device of the same type already uses.
+You can only change the infrared emitter and receiver, not the device type. You can't select an emitter or receiver that another NAD device of the same type already uses.
 
 ## Supported devices
 
@@ -95,6 +102,22 @@ The following buttons are disabled by default, because not every device has thes
 
 Pressing a button only sends the key; the integration does not track what it changes on the device.
 
+## Data updates
+
+The integration does not {% term polling poll %} the NAD device. After sending a command, it updates the media player to reflect the expected result.
+
+If you configure an infrared receiver, the integration also updates the assumed state when the receiver captures a command from the device's own remote:
+
+- **Receiver and amplifier**
+  - **On**, **Off**, and the power toggle: Set the media player to on or off. When the state is unknown, the power toggle leaves it unknown.
+  - **Input keys**, such as **Input 1** or **Tuner**: Set the source.
+  - **Listening mode keys**, such as **Dolby Pro Logic IIx Movie**: Set the sound mode.
+  - **Source up** and **Source down**, and the surround mode key: These keys step through the inputs or listening modes, so the integration cannot know which one is selected. They clear the source or sound mode.
+- **CD player**: **Play**, **Pause**, and **Stop** set the media player to playing, paused, or idle.
+- **Cassette deck**: **Play**, **Reverse play**, **Pause**, and **Stop** on deck B set the media player to playing, paused, or idle. Keys for deck A do not change the state.
+
+Other keys, and commands from other remotes, do not change the state. All NAD components share the same IR address, so one infrared receiver can follow the remotes of several NAD devices at the same time.
+
 ## NAD Infrared automation examples
 
 ### Automation: Turn on the receiver and select an input
@@ -138,7 +161,7 @@ automation:
 
 ## Known limitations
 
-- The integration uses assumed state, meaning Home Assistant cannot read the actual state of the device (for example, whether it is on or off, what the current volume is, or which source is active). Changes made with the physical remote or the front panel are not reflected in Home Assistant.
+- The integration uses assumed state, meaning Home Assistant cannot read the actual state of the device (for example, whether it is on or off, what the current volume is, or which source is active). Without an infrared receiver, changes made with the remote or the front panel are not reflected in Home Assistant. With a receiver, only the remote is followed, and a command the receiver misses still makes the state drift.
 - Volume control is step-based only; there is no way to set an absolute volume level.
 - NAD receivers and amplifiers only have a mute toggle, not separate mute on and mute off commands. Muting and unmuting both send the toggle, and the mute state is not tracked.
 - Selecting **Tuner** as the source while the tuner is already selected steps to the next band (AM → FM → DAB), the same as pressing the key on the remote twice.
@@ -160,6 +183,23 @@ Turning on the device, changing the volume, or pressing a button has no effect.
 1. Make sure the infrared transmitter has a clear line of sight to the IR receiver on the front of the NAD device.
 2. Check that the NAD device is set to IR channel 0.
 3. Check that the infrared transmitter itself works, for example by controlling another device with it.
+
+{% enddetails %}
+
+{% details "Commands from the remote do not update the media player" %}
+
+### Symptom: Pressing the remote does not update the media player
+
+The NAD device responds to its remote, but the media player in Home Assistant does not change.
+
+#### Description
+
+The integration can only follow the remote when an infrared receiver is set up and picks up the remote's signals. Only the keys listed under [Data updates](#data-updates) change the state.
+
+#### Resolution
+
+1. Make sure you selected an infrared receiver during setup, or add one by [reconfiguring the integration](#reconfiguring-the-integration).
+2. Check that the infrared receiver entity updates when you press a button on the remote. If it does not, refer to [An infrared receiver does not pick up signals](/connectivity/infrared/#an-infrared-receiver-does-not-pick-up-signals).
 
 {% enddetails %}
 
@@ -191,19 +231,19 @@ Check whether the remote of your device has the key. If it does not, your model 
 
 {% enddetails %}
 
-{% details "The integration fails to set up after removing the infrared transmitter" %}
+{% details "The integration fails to set up after removing the infrared transmitter or receiver" %}
 
 ### Symptom: The integration fails to set up
 
-The NAD device is not set up, and the integration shows the error "The infrared emitter used by this NAD device no longer exists."
+The NAD device is not set up, and the integration shows the error "The infrared emitter used by this NAD device no longer exists" or "The infrared receiver used by this NAD device no longer exists."
 
 #### Description
 
-The infrared transmitter entity used by the NAD device has been removed, so the integration cannot find it.
+The infrared transmitter or receiver entity used by the NAD device has been removed, so the integration cannot find it.
 
 #### Resolution
 
-Remove the NAD device and add it again with another infrared transmitter.
+[Reconfigure the NAD device](#reconfiguring-the-integration) and select another infrared transmitter or receiver. To stop following the remote, clear the infrared receiver.
 
 {% enddetails %}
 
