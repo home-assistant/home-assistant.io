@@ -226,7 +226,10 @@ Every component ships as a set:
    (see `astro/README.md`): one variant per meaningful state, `props`
    and `slot` per variant, and the equivalent Jekyll `liquid` source
    for content components so the variants can drive the golden-output
-   parity tests.
+   parity tests. Set `wide: true` for a full-width component (a
+   header, a page section), or `width` (such as `"24rem"`) for one
+   used inside a section (a card, a label), so the browser shows it at
+   the size it is used at.
 3. A build check: `npx pnpm run build` in `astro/` must pass, and the
    component must render correctly in the component browser
    (`/component-preview/`) and its full-screen stage
