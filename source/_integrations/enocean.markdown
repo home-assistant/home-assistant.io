@@ -67,7 +67,7 @@ To remove a binary sensor, select the three dots {% icon "mdi:dots-vertical" %} 
 
 ### Binary sensors configured in YAML
 
-Configuring EnOcean binary sensors in {% term "`configuration.yaml`" %} is deprecated and will be removed in Home Assistant 2027.6.
+Configuring EnOcean binary sensors in {% term "`configuration.yaml`" %} is deprecated and will be removed in Home Assistant 2027.7.
 
 If you have binary sensors configured in YAML, they are imported into the EnOcean integration automatically when Home Assistant starts. Each one is then listed as a device under your EnOcean hub and keeps its entity ID. A repair issue is created to remind you to remove the YAML configuration:
 
@@ -78,7 +78,7 @@ A binary sensor is not imported in the following cases. The repair issue then sa
 
 - Its `id` is not four bytes long.
 - The EnOcean hub is not set up.
-- Another binary sensor with the same `id` but a different `device_class` has already been imported. A device can only be set up once.
+- Another binary sensor with the same `id` but a different `device_class` has already been imported. A device can only be set up once. Such a binary sensor keeps working from YAML until the YAML configuration is removed.
 
 The YAML configuration that is imported looks like this:
 
