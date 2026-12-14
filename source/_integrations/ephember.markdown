@@ -34,6 +34,15 @@ The supported operation modes map to the ON/OFF period selection of your timeswi
 
 If **All Day** is selected in the EMBER app, it shows as **Heat/Cool** in Home Assistant.
 
+### Boost
+
+Each zone has a **Boost** preset, which works like the boost button on your thermostat or programmer:
+
+- **Boost** (`boost`): Heats the zone for 1 hour at its boost temperature. The thermostat or programmer shows when the boost ends.
+- **None** (`none`): Ends the boost early.
+
+A boost started on a thermostat or in the EMBER app also shows as **Boost** in Home Assistant. The preset returns to **None** when the boost ends.
+
 ## Data updates
 
 The **EPH Controls** integration keeps a live connection to the EPH Ember cloud. Changes made in the EMBER app, on a thermostat, or in Home Assistant show up within seconds.
