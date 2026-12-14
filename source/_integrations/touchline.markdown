@@ -25,7 +25,7 @@ Home Assistant finds Touchline controllers on your network in two ways. When a c
 Controller:
   description: Select a controller that Home Assistant found on your network, or choose to enter its URL manually. Controllers that are already set up are not listed.
 Host:
-  description: The IP address or URL of your Roth Touchline controller, for example `192.168.1.1` or `http://192.168.1.1`. Only asked for when you enter the URL manually.
+  description: The IP address or URL of your Roth Touchline controller, for example `192.168.1.1` or `http://192.168.1.1`. If you leave out `http://`, Home Assistant adds it. Only asked for when you enter the URL manually.
 {% endconfiguration_basic %}
 
 ## Supported functionality
@@ -56,9 +56,9 @@ The integration {% term polling polls %} the controller every minute and reads t
 
 ## Examples
 
-### Lower the temperature when everyone leaves
+### Automation: Lower the temperature when everyone leaves
 
-This automation sets all thermostats to the **Away** preset when nobody is home, and back to **Program 1** when someone comes home.
+This automation sets the living room and bathroom thermostats to the **Away** preset when nobody is home, and back to **Program 1** when someone comes home.
 
 {% raw %}
 
@@ -86,7 +86,7 @@ automation:
 
 {% endraw %}
 
-### Turn down the heating when a window is open
+### Automation: Turn down the heating when a window is open
 
 This automation sets the bathroom to 5 °C when the window has been open for 5 minutes.
 
