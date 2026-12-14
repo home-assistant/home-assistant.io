@@ -112,28 +112,28 @@ If the Home Assistant Installer doesn't work for you, you can write Home Assista
 2. Open the Raspberry Pi Imager and select **OS**.
 
     ![Open Raspberry Pi Imager](/images/installation/rpi_imager_start.png)
-    
+
 3. Choose the operating system type:
    - Select **Other specific-purpose OS** > **Home automation** > **Home Assistant**.
 
     ![Choose the operating system type: Other specific-purpose OS](/images/installation/rpi-ha-1.webp)
-    
+
 4. Choose the Home Assistant OS that matches your hardware (RPi&nbsp;4 or RPi&nbsp;5).
 
     ![Choose the Home Assistant OS](/images/installation/rpi-ha-2.webp)
-    
+
 5. Choose the storage:
    1. Insert the SD card into the computer.
       - Raspberry Pi Imager erases everything on the SD card.
    2. Select your SD card.
 
     ![Select the storage](/images/installation/rpi-select-sd-card.png)
-    
+
 6. Write the installer onto the SD card:
 @@ -50,63 +126,99 @@
 
     ![Select write](/images/installation/rpi_choose_write.png)
-    
+
 7. Select **Finish** and eject the SD card.
 
 Then continue with [Starting up your Raspberry Pi](#starting-up-your-raspberry-pi).
@@ -143,11 +143,6 @@ Then continue with [Starting up your Raspberry Pi](#starting-up-your-raspberry-p
 The {% term "Home Assistant Operating System" %} is the recommended way to install Home Assistant.
 You can also install Home Assistant with the {% term "Home Assistant Container" %} method.
 To check the limitations and installation instructions, refer to [Home Assistant Container on Raspberry Pi](/installation/raspberrypi-other/).
-
-<div style="margin-top:50px">
-<p>
-    <i>We get commissions for purchases made through links in this post.</i></p>
-</div>
 
 ## Troubleshooting
 
