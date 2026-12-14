@@ -5,8 +5,7 @@ domain: lifx
 description: "Start the firmware-based Flame effect on a matrix LIFX light, such as the LIFX Tile or Candle."
 related_actions:
   - lifx.effect_morph
-  - lifx.effect_sky
-  - lifx.paint_theme
+  - lifx.effect_colorsweep
   - lifx.effect_stop
 ---
 
@@ -22,7 +21,7 @@ To start the Flame effect from an automation or a script:
 2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
 3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
 4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **LIFX: Flame effect**.
+5. From the search box, search for and select **Flame effect**.
 6. Select what you want to control. Under **By target** (see [Targets](#targets)), pick the area your LIFX lights are in (like your living room or bedroom). You can also select a floor, a device, a specific entity, or a label.
 7. Set **Speed** to control how quickly the flames move. Lower values make a livelier flame, higher values a slower one.
 8. Select **Save**.
@@ -88,7 +87,7 @@ power_on:
 Start a gentle flame on the mantel candle every evening as the sun goes down.
 
 - **Trigger**: Sunset
-- **Action**: LIFX: Flame effect
+- **Action**: Flame effect
   - **Target**: Mantel candle (`light.mantel_candle`)
   - **Speed**: `6` seconds
 
@@ -113,9 +112,9 @@ When the front door opens after sunset, run a lively flame on the entryway tiles
   - **Entity**: Front door sensor
   - **To**: Open
 - **Condition**: Sun is set
-- **Action**: LIFX: Flame effect
+- **Action**: Flame effect
   - **Target**: Entryway tiles (`light.entryway_tiles`)
-- **Action**: LIFX: Stop effect
+- **Action**: Stop effect
   - **Target**: Entryway tiles (`light.entryway_tiles`)
 
 {% example %}

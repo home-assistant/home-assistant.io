@@ -198,6 +198,8 @@ To find a device or an entity, the conversation agent first uses **Search Home A
   - To do this yourself: Refer to [Changing the attributes of an entity](/docs/configuration/customizing-entities/#changing-the-attributes-of-an-entity).
 - **Remove entity** (`config__remove_entity`): Removes an entity that its integration no longer provides. For example, the entity of a device that you removed. It can't remove an entity that the integration still provides. Changes things.
   - To do this yourself: Under {% my entities title="**Settings** > **Devices & services** > **Entities**" %}, select the entity, and then select **Settings** {% icon "mdi:cog-outline" %} > **Delete**.
+- **Get entity details** (`config__get_entity_details`): Returns the device and the integration that an entity belongs to. It helps find out why an entity is unavailable or not working. For the entity, it returns the state, the area, and whether it's disabled or hidden. For the device, it returns the name, the manufacturer, the model, whether it's disabled, and how many of its other entities are available, unavailable, or disabled. For the integration, it returns the status, such as loaded or failed to set up, the reason for an error, and any open repair issues. If the device belongs to a different integration than the entity, it returns both integrations. It also explains why the entity has no state or no device. Only reads.
+  - To do this yourself: Under {% my entities title="**Settings** > **Devices & services** > **Entities**" %}, select the entity. Then select **Menu** {% icon "mdi:dots-vertical" %} > **Related** to find its device and integration. To find repair issues, go to {% my repairs title="**Settings** > **System** > **Repairs**" %}.
 
 #### Automation, script, scene, blueprint, and trace AI tools
 
@@ -218,7 +220,7 @@ These AI tools only read data. They can't change, run, or turn on or off your au
 - **List blueprints** (`blueprint__list_blueprints`): Lists your blueprints, sorted by type and name. For each blueprint, it returns its type, such as automation or script, and its file path. The conversation agent uses both with **Get blueprint**. If the blueprint has them, it also returns its description, its author, and the address that you imported it from. For a blueprint that failed to load, it returns the error. Only reads.
   - To do this yourself: Go to {% my blueprints title="**Settings** > **Automations & scenes** > **Blueprints**" %}. The list shows your blueprints. For each blueprint, it shows its type and file name.
 - **Get blueprint** (`blueprint__get_blueprint`): Returns the YAML of a blueprint. This includes its inputs, and the triggers, conditions, and actions that use them. Only reads.
-- **List traces** (`trace__list_traces`): Lists the stored traces of an automation or a script, newest first. For each trace, it returns when the run started and finished, how it ended, what triggered it, and any error. By default, Home Assistant keeps the last 5 traces. Only reads.
+- **List traces** (`trace__list_traces`): Lists the stored traces of an automation or a script, newest first. For each trace, it returns when the run started and finished, how it ended, what triggered it, and any error. By default, Home Assistant keeps the last 5 traces for each way a run can end, such as finished or ended with an error. Only reads.
   - Some triggers also store a trace when they notice a change but don't start the automation. In the UI, these traces are marked **Did not trigger**. The AI tool lists them too.
   - An automation that you created in YAML needs an `id` for its traces to be stored. For details, refer to [Traces of automations created in YAML](/docs/automation/testing/#traces-of-automations-created-in-yaml).
   - To do this yourself: Refer to [Viewing the traces of an automation](/docs/automation/testing/#viewing-the-traces-of-an-automation).
@@ -343,7 +345,7 @@ Your own scripts can also become AI tools:
 ### Access to AI tools
 
 - Only administrators can use the Home Assistant {% term "AI tools" %}. Requests without an administrator account fail. For example, requests from a {% term "voice satellite" %} fail, and so do requests from users who aren't administrators. This also stops **Device control** on that {% term "conversation agent" %}, because the agent can't prepare any of its sets of AI tools.
-- The **Home Assistant Link** conversation agent of [Home Assistant Link](/integrations/link/) can't use the Home Assistant AI tools. It always uses **Device control**.
+- The **Home Assistant Link** conversation agent of [Home Assistant Link](/integrations/cloud/) can't use the Home Assistant AI tools. It always uses **Device control**.
 
 ### Entity history
 

@@ -65,7 +65,12 @@ state_content:
 time_format:
   required: false
   description: >
-    Controls how timestamps in `state_content` are formatted. Valid values are `relative`, `total`, `date`, `time`, and `datetime`. Can also be defined as a map with a `type` key and an optional `style` key (`long` or `short`).
+    Controls how timestamp and date values in `state_content` are formatted.
+    For timestamps, valid values are `relative`, `total`, `date`, `time`, and `datetime`.
+    For sensors with device class `date`, date entities, and **Date and/or time** helpers that only have a date, valid values are `relative` and `date`. Other values show the date.
+    If not set, these entities show the date in the date format from your profile.
+    A relative date, such as "tomorrow", counts calendar days in the time zone from your profile.
+    Can also be defined as a map with a `type` key and an optional `style` key (`long` or `short`).
   type: [string, map]
 tap_action:
   required: false
@@ -107,10 +112,14 @@ features_position:
 
 Alternatively, the card can be configured using YAML:
 
+{% include dashboard/demo.html demo="tile_cover" caption="The tile card." %}
+
 ```yaml
 type: tile
 entity: cover.kitchen_window
 ```
+
+{% include dashboard/demo.html demo="tile_icon_color" caption="The tile card with its own icon and color." %}
 
 ```yaml
 type: tile
@@ -125,12 +134,16 @@ entity: person.anne_therese
 show_entity_picture: true
 ```
 
+{% include dashboard/demo.html demo="tile_vertical" caption="A vertical tile card without the state." %}
+
 ```yaml
 type: tile
 entity: person.anne_therese
 vertical: true
 hide_state: true
 ```
+
+{% include dashboard/demo.html demo="tile_state_content" caption="The tile card showing the state, brightness, and when it last changed." %}
 
 ```yaml
 type: tile
@@ -140,6 +153,8 @@ state_content:
   - brightness
   - last-changed
 ```
+
+{% include dashboard/demo.html demo="tile_vacuum_commands" caption="The tile card with the vacuum commands feature." %}
 
 ```yaml
 type: tile

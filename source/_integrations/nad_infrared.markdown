@@ -1,18 +1,7 @@
 ---
-title: NAD Infrared
 description: Integration to control NAD receivers, amplifiers, CD players and cassette decks using an infrared transmitter.
-ha_categories:
-  - media_entertainment.speakers_audio
 ha_release: 2026.12
-ha_iot_class: Assumed State
-ha_codeowners:
-  - '@rrooggiieerr'
 ha_domain: nad_infrared
-ha_config_flow: true
-ha_platforms:
-  - media_player
-ha_integration_type: device
-ha_quality_scale: silver
 ---
 
 The **NAD Infrared** {% term integration %} lets you control NAD audio equipment using an infrared emitter that is already set up in Home Assistant. It supports NAD receivers, amplifiers, CD players, and cassette decks.
@@ -48,6 +37,17 @@ Infrared emitter:
 {% endconfiguration_basic %}
 
 You can add the integration multiple times, once for each NAD device you want to control. Devices of different types can share the same infrared emitter. Each combination of device type and emitter can only be added once.
+
+## Reconfiguring the integration
+
+If you replace your infrared emitter, you can switch the NAD device to the new one without removing and re-adding the integration.
+
+1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
+2. Find the **NAD Infrared** integration and select it.
+3. Next to the NAD device, select the three dots {% icon "mdi:dots-vertical" %} menu and choose **Reconfigure**.
+4. Select the infrared emitter you want to use, then select **Submit**.
+
+You can only change the infrared emitter, not the device type. You can't select an emitter that another NAD device of the same type already uses.
 
 ## Supported devices
 

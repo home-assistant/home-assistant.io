@@ -16,6 +16,8 @@
     "network"
   ],
   "platforms": [
+    "button",
+    "camera",
     "diagnostics",
     "light",
     "sensor"

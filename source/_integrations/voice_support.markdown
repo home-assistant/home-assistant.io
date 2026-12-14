@@ -1,5 +1,4 @@
 ---
-title: Voice support
 description: Test the next generation of voice in Home Assistant.
 ha_release: '2026.12'
 ha_domain: voice_support

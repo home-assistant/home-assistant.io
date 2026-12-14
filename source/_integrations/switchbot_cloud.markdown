@@ -95,6 +95,7 @@ Device names configured in the SwitchBot app are transferred into Home Assistant
 - [K10+ Pro](https://www.switch-bot.com/products/switchbot-mini-robot-vacuum-k10-pro)
 - [K10+ Pro Combo](https://www.switch-bot.com/products/switchbot-k10-pro-combo)
 - [K11+](https://www.switch-bot.com/products/switchbot-robot-vacuum-k11)
+- [K11+ Pro](https://www.switch-bot.com/products/switchbot-robot-vacuum-k11-pro)
 - [K20+ Pro](https://www.switchbot.jp/products/switchbot-robot-vacuum-cleaner-k20-pro)
 - [S20](https://www.switch-bot.com/products/switchbot-floor-cleaning-robot-s20)
 - [S10](https://www.switch-bot.com/products/switchbot-floor-cleaning-robot-s10)
@@ -513,7 +514,7 @@ For IR Appliances, the state is inferred from previous commands in Home Assistan
 SwitchBot's cloud pushes state updates to Home Assistant through a webhook. This is how vacuums, along with the water leak, contact, motion, and presence sensors, receive their state updates. For SwitchBot's cloud to deliver this webhook, your Home Assistant instance must be reachable from the internet, which requires one of the following:
 
 - A publicly reachable [`external_url`](/integrations/homeassistant/), or
-- A [Home Assistant Link](/integrations/link/) subscription, in which case the webhook is delivered automatically through a cloudhook.
+- A [Home Assistant Link](/integrations/cloud/) subscription, in which case the webhook is delivered automatically through a cloudhook.
 
 On a local-only installation with neither of these, SwitchBot's cloud cannot deliver the webhook, and these devices do not receive updates.
 
