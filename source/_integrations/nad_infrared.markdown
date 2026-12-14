@@ -213,6 +213,11 @@ Selecting a source or sound mode has no effect, while other commands work.
 
 Not every NAD model has every input or every listening mode. Selecting a source or sound mode that your model does not have has no effect.
 
+#### Resolution
+
+1. Check whether your model has the input or listening mode, for example on its front panel or in its manual.
+2. If it does not, select an input or listening mode that your model supports.
+
 {% enddetails %}
 
 {% details "A button does nothing" %}
