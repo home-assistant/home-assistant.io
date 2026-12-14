@@ -4,11 +4,13 @@ description: "Choose what a dashboard card shows about an entity: its names, its
 related:
   - docs: /dashboards/tile/
     title: Tile card
+  - docs: /dashboards/badges/#entity-badge
+    title: Entity badge
   - docs: /dashboards/naming/
     title: Card naming
 ---
 
-Some dashboard cards let you choose the text they show about an {% term entity %}.
+Some dashboard cards and badges let you choose the text they show about an {% term entity %}.
 You can combine several pieces of information in one text, like the names of the entity, its state, and its attributes.
 
 For example, a card for a light can show `Living room Bar lamp`, or `On · 68% · 5 minutes ago`.

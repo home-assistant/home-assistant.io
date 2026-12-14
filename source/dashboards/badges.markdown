@@ -8,6 +8,8 @@ related:
     title: Dashboard views
   - docs: /dashboards/actions/
     title: Badge actions
+  - docs: /dashboards/content/
+    title: Card content
   - docs: /dashboards/cards/#showing-or-hiding-a-card-or-badge-conditionally
     title: Showing or hiding a badge conditionally
   - docs: /dashboards/heading/#heading-badges
@@ -30,8 +32,9 @@ Badges are small widgets that sit at the top of a dashboard view, above all the 
 5. Select the entity for which you want to display a badge.
 6. Configure your badge.
    - The available options depend on the entity.
-   - Add the states you want to see.
-   - If you want, add a **Name**.
+   - Under **Content**, choose what the badge shows, like the state or an attribute.
+   - If you want a small text above it, like the name of the entity, add it under **Label**.
+   - To learn how to build these texts, see [card content](/dashboards/content/).
 
    ![Screenshot showing how to configure a badge](/images/dashboards/badge_configure.png)
 7. Under **Interactions**, you can define the tap behavior.
@@ -71,10 +74,15 @@ entity:
   required: true
   description: Entity ID.
   type: string
-name:
+label:
   required: false
-  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [naming documentation](/dashboards/naming/).
-  type: [string, map, list]
+  description: Small text shown above the content. Can be a string, or a list of content parts. By default, the badge has no label. The label is not shown when the content is empty. See [content documentation](/dashboards/content/).
+  type: [string, list]
+content:
+  required: false
+  description: Main text of the badge. Can be a string, or a list of content parts. Set it to `false` to show only the icon. See [content documentation](/dashboards/content/).
+  type: [string, list, boolean]
+  default: The default depends on the entity domain.
 icon:
   required: false
   description: Overwrites the entity icon.
@@ -89,30 +97,15 @@ show_entity_picture:
   description: If your entity has a picture, it will replace the icon.
   type: boolean
   default: false
-show_name:
-  required: false
-  description: Show the name.
-  type: boolean
-  default: "false"
 show_icon:
   required: false
   description: Show the icon.
   type: boolean
   default: "true"
-show_state:
-  required: false
-  description: Show the state.
-  type: boolean
-  default: "true"
-state_content:
-  required: false
-  description: >
-    Content to display for the state. Can be `state`, `last_changed`, `last_updated`, or any attribute of the entity. Can be either a string with a single item, or a list of string items. Default depends on the entity domain.
-  type: [string, list]
 time_format:
   required: false
   description: >
-    Controls how timestamp and date values in `state_content` are formatted.
+    Controls how timestamp and date values in `label` and `content` are formatted.
     For timestamps, valid values are `relative`, `total`, `date`, `time`, and `datetime`.
     For sensors with device class `date`, date entities, and **Date and/or time** helpers that only have a date, valid values are `relative` and `date`. Other values show the date.
     If not set, these entities show the date in the date format from your profile.
