@@ -33,6 +33,7 @@ primary:
   required: false
   description: Content of the first line. Can be a string, or a list of content parts. By default, it shows the name of the entity. Set it to `false` to hide the line. See [content documentation](/dashboards/content/).
   type: [string, list, boolean]
+  default: The name of the entity.
 secondary:
   required: false
   description: Content of the second line. Can be a string, or a list of content parts. The default depends on the entity domain. Set it to `false` to hide the line. See [content documentation](/dashboards/content/).
