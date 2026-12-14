@@ -40,7 +40,7 @@ List of models and their capabilities can be determined at [models documentation
 
 #### Keyterms
 
-If speech-to-text often mishears certain words, such as names, places, or song titles, add them as **Speech-to-text keyterms** in the integration options. ElevenLabs then recognizes these words more accurately.
+If speech-to-text often mishears certain words, such as names, places, or song titles, add them as **Speech-to-text keyterms** in the integration options. ElevenLabs then recognizes these words more accurately. Keyterms are not available with the Scribe v1 models.
 
 - Each keyterm must be shorter than 50 characters and have at most 5 words.
 - You can add up to 1000 keyterms.
