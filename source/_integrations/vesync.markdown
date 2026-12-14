@@ -155,7 +155,7 @@ The OasisMist 4.5L has a minimum light brightness of 40%, so its night light can
 | ----------------------- | ---------------------------------------------------------------------------------- | --------- |
 | `humidity`              | Current humidity (in %)                                                            | 35        |
 | `temperature`           | Current temperature (Superior6000S)                                                | 68        |
-| `drying_time_remaining` | Seconds left in the current wick drying cycle. Only available on humidifiers that support drying mode. | 1664      |
+| `drying_time_remaining` | Seconds left in the current wick drying cycle; unknown when not drying. Only available on humidifiers that support drying mode. | 1664      |
 
 | Number                  | Description                                                                        | Example   |
 | ----------------------- | ---------------------------------------------------------------------------------- | --------- |
