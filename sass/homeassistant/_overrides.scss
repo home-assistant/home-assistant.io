@@ -2135,9 +2135,15 @@ h6 {
   }
 
   // On narrow screens, show the full message, left-aligned, over as many
-  // lines as it needs.
+  // lines as it needs. The icon lines up with the first line of text and
+  // the button stays centered.
   @media (max-width: 600px) {
+    align-items: flex-start;
     padding: 10px 16px;
+
+    &__cta {
+      align-self: center;
+    }
 
     &__message {
       flex: 1;
