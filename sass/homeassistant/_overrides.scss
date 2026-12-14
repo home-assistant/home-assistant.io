@@ -2120,13 +2120,27 @@ h6 {
   }
 
   &__cta {
+    align-items: center;
     background: #1d2126;
     border-radius: 999px;
     color: #ffd502;
+    display: inline-flex;
     flex: none;
     font-size: 13px;
     font-weight: 600;
-    padding: 4px 12px;
+    gap: 6px;
+    // The arrow icon has a little space built in, so the right padding is
+    // smaller to make both sides look equal.
+    padding: 4px 10px 4px 12px;
+    transition: background-color 0.15s;
+
+    svg {
+      display: block;
+    }
+  }
+
+  &:hover &__cta {
+    background: #454b55;
   }
 
   // On narrow screens, show the full message, left-aligned, over as many
