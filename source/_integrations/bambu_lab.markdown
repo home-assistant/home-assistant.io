@@ -1,23 +1,7 @@
 ---
-title: Bambu Lab
 description: Instructions on how to follow your Bambu Lab 3D printer in Home Assistant, over your local network.
 ha_release: 2027.1
-ha_categories:
-  - computers_network.printers
-ha_iot_class: Local Push
-ha_config_flow: true
-ha_codeowners:
-  - "@joostlek"
-  - "@piitaya"
 ha_domain: bambu_lab
-ha_integration_type: device
-ha_platforms:
-  - button
-  - camera
-  - diagnostics
-  - light
-  - sensor
-ha_quality_scale: bronze
 related:
   - docs: /docs/automation/
     title: Automations
