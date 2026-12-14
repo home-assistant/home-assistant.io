@@ -126,6 +126,7 @@ Some commonly used commands are:
 
 - **Power saving mode**
   - **Description**: Sets the power saving mode of the TV to **Off**, **Low**, **High**, or **Picture off**. **Picture off** turns off the screen while the TV stays on, so the sound keeps playing. The entity is unavailable while the TV is in standby.
+  - **Remarks**: This entity is disabled by default. It is only added for TVs that support power saving modes.
 
 ## Using with Google Cast
 
