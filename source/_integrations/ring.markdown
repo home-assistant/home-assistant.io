@@ -64,6 +64,10 @@ Two camera entities are provided: `live_view` and `last_recording`.
 Downloading and playing Ring video from the `last_recording` camera will require a Ring Protect plan.
 {% endimportant %}
 
+To get a still image from a specific point in the video, use [Get recording frame](/actions/ring.get_recording_frame/).
+The **Last recording** camera provides a `recording_id` attribute that identifies the video.
+Use this text value to preserve every digit of the recording ID.
+
 #### Two-way audio
 
 If your Ring doorbell or camera supports two-way talk in the Ring app, you can talk through it from the live view camera entity in Home Assistant. For the steps, refer to [Talking through a camera](/integrations/camera/#talking-through-a-camera).
@@ -107,6 +111,8 @@ Once you have enabled the [Ring integration](/integrations/ring), you can start 
 
 Once you have enabled the [Ring integration](/integrations/ring), you can start using the number platform.
 Currently, it supports showing and setting the volume of the doorbell/chime ring, intercom voice volume, and intercom microphone volume.
+
+{% include integrations/actions.md %}
 
 ## Data updates
 
