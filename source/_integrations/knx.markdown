@@ -513,7 +513,7 @@ They show which communication objects and group addresses belong to a channel, a
 `list_spaces` and `describe_space` look at the building structure of your project, such as buildings, floors, and rooms.
 They show which devices and functions are placed in a space, and which spaces enclose it.
 These spaces are not Home Assistant {% term areas %}.
-`list_group_addresses` and `describe_group_address` also name the KNX entities that use a group address, and the Home Assistant entities whose state is exposed to it.
+`list_group_addresses` and `describe_group_address` also name the KNX entities that use a group address, and the Home Assistant entities whose state or attribute is exposed to it.
 All of these tools require a project file uploaded in the KNX panel.
 
 #### Data point types
@@ -533,7 +533,7 @@ With them, an agent can tell which entity a telegram on the bus belongs to, and 
 It covers entities and exposures configured in the KNX panel and in YAML.
 By default, it lists every group address in use.
 An agent can also ask for specific group addresses, including ones that nothing uses yet.
-Exposures of time and date are not included.
+Exposures of time, date, and datetime are not included.
 This tool works without a project file.
 With a project file, each group address also carries its name.
 
