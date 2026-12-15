@@ -19,6 +19,7 @@ Select the tab for your computer, then get the installer and start it.
     2. Under **Assets** of the newest release, download the file that ends in `_x64-setup.exe`.
     3. Double-click the downloaded `.exe` file.
        - If Smart App Control blocks the run, go to **Settings** > **Privacy & security** > **Windows Security** > **App & browser control**, select **Smart App Control settings** and turn it **Off**.
+         When you're done using Home Assistant Installer, consider turning Smart App Control back on.  
        - If Windows shows **Windows protected your PC**, select **More info**, then **Run anyway**.
        - Result: The setup of the Home Assistant Installer opens on its welcome screen. The setup adds the installer for your user account only, so it doesn't ask for an administrator password.
     4. Select **Next**.
