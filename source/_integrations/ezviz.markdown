@@ -22,6 +22,8 @@ The local RTSP server on your camera needs to be enabled. To do that:
 - Select your camera.
 - Select the gear-like icon in the top-right corner > **Local Server Settings** > **enable RTSP**.
 
+Once a camera has been set up with its verification code, you can also turn its local RTSP server on or off from Home Assistant with the **Local RTSP** switch of the camera. This is useful for cameras that turn RTSP off after a power cut.
+
 {% include integrations/config_flow.md %}
 
 If two-step verification is enabled on your EZVIZ account, EZVIZ sends you a verification code during setup. Enter this code in the **Verification code** field to finish the setup.
@@ -88,6 +90,12 @@ For battery powered cameras, you can use this entity to select the battery work 
 | Power save             | One video clip is shorter and saves more power.                                                      |
 | Super power saving     | Sleep mode is on. Active live view can wake up the camera.                                           |
 | Custom                 | The camera will use the schedules registered in the app.                                            |
+
+### Local RTSP switch
+
+Cameras set up with their verification code get a **Local RTSP** configuration switch. It shows whether the camera's local RTSP server is enabled and lets you turn it on or off. Home Assistant talks to the camera directly on your local network (port 8000), so the camera must be reachable from Home Assistant. If the camera does not answer locally, the switch is shown as unavailable.
+
+After a change, the camera restarts its local services, which can take up to a minute. Wait for it before changing the switch again.
 
 ### Light entity
 
