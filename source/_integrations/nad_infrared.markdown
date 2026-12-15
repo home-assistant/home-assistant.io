@@ -1,5 +1,5 @@
 ---
-description: Integration to control NAD receivers, amplifiers, tuners, CD players, and cassette decks using an infrared transmitter, and to follow their own remote using an infrared receiver.
+description: Integration to control NAD receivers, amplifiers, tuners, CD players, and cassette decks using an infrared emitter, and to follow their own remote using an infrared receiver.
 ha_release: 2026.12
 ha_domain: nad_infrared
 ---
@@ -180,9 +180,9 @@ Turning on the device, changing the volume, or pressing a button has no effect.
 
 #### Resolution
 
-1. Make sure the infrared transmitter has a clear line of sight to the IR receiver on the front of the NAD device.
+1. Make sure the infrared emitter has a clear line of sight to the IR receiver on the front of the NAD device.
 2. Check that the NAD device is set to IR channel 0.
-3. Check that the infrared transmitter itself works, for example by controlling another device with it.
+3. Check that the infrared emitter itself works, for example by controlling another device with it.
 
 {% enddetails %}
 
@@ -236,19 +236,19 @@ Check whether the remote of your device has the key. If it does not, your model 
 
 {% enddetails %}
 
-{% details "The integration fails to set up after removing the infrared transmitter or receiver" %}
+{% details "The infrared emitter or receiver used by this NAD device no longer exists" %}
 
-### Symptom: The integration fails to set up
+### Symptom: "The infrared emitter or receiver used by this NAD device no longer exists"
 
-The NAD device is not set up, and the integration shows the error "The infrared emitter used by this NAD device no longer exists" or "The infrared receiver used by this NAD device no longer exists."
+The NAD device isn't set up, and the integration shows the error "The infrared emitter used by this NAD device no longer exists" or "The infrared receiver used by this NAD device no longer exists."
 
 #### Description
 
-The infrared transmitter or receiver entity used by the NAD device has been removed, so the integration cannot find it.
+The infrared emitter or receiver entity used by the NAD device has been removed, so the integration can't find it.
 
 #### Resolution
 
-[Reconfigure the NAD device](#reconfiguring-the-integration) and select another infrared transmitter or receiver. To stop following the remote, clear the infrared receiver.
+[Reconfigure the NAD device](#reconfiguring-the-integration) and select a different infrared emitter or receiver. To stop following the remote, clear the infrared receiver.
 
 {% enddetails %}
 
