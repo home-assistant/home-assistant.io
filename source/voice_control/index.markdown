@@ -55,11 +55,12 @@ AI conversation agents can take a few seconds to answer, especially when they us
 Under **Waiting phrases** in the assistant, you can add short phrases, such as `One moment.` or `Just a second.`.
 When the conversation agent hasn't started to answer a second after your command, the assistant speaks one of them, and then the answer.
 Keep the phrases short and general, so that they fit any request.
-End them with a period instead of the "…" character, because some engines hold a phrase that ends with "…" back until the answer arrives.
+End them with a period instead of the `…` character, because some engines hold a phrase that ends with `…` back until the answer arrives.
 Waiting phrases need a {% term "text-to-speech" %} engine that supports streaming, such as Home Assistant Link.
 They are not used for commands that the built-in conversation agent handles.
 Once the answer is ready, it plays after the phrase.
-Voice satellites that only play the answer once it is complete, such as analog phones and some ESPHome devices, and engines that only start speaking once they have the whole text, such as Google Cloud voices other than Chirp 3 HD, play the phrase right before the answer.
+Voice satellites that only play the answer once it is complete, such as analog phones and some ESPHome devices, play the phrase right before the answer.
+Engines that only start speaking once they have the whole text, such as [Google Cloud](/integrations/google_cloud/) voices other than Chirp 3 HD, do the same.
 With Google Cloud Chirp 3 HD voices, an answer that arrives more than 5 seconds after the phrase is lost, because Google ends the call after 5 seconds without new text.
 
 ### Voice satellites
