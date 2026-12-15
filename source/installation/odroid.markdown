@@ -21,19 +21,28 @@ To get started, we suggest the ODROID-N2+, the board that powers our [Home Assis
 
 If unavailable, we also recommend the [ODROID-C4](https://ameridroid.com/products/odroid-c4).
 
-Boards:
+<div class="hardware-list">
 
-- ODROID-N2+, [2 GB RAM](https://ameridroid.com/products/odroid-n2-plus?variant=40371828719650) or [4 GB RAM](https://ameridroid.com/products/odroid-n2-plus?variant=40371828752418)
-- [ODROID-C4](https://ameridroid.com/products/odroid-c4)
-- [ODROID-M1](https://ameridroid.com/products/odroid-M1)
-- ODROID-M1S, [4 GB RAM](https://ameridroid.com/products/odroid-m1s?variant=47425396474135) or [8 GB RAM](https://ameridroid.com/products/odroid-m1s?variant=47425396506903)
+- ![](/images/installation/hardware/odroid.svg)One of these boards:
+  - ODROID-N2+, [2 GB RAM](https://ameridroid.com/products/odroid-n2-plus?variant=40371828719650) or [4 GB RAM](https://ameridroid.com/products/odroid-n2-plus?variant=40371828752418)
+  - [ODROID-C4](https://ameridroid.com/products/odroid-c4)
+  - [ODROID-M1](https://ameridroid.com/products/odroid-M1)
+  - ODROID-M1S, [4 GB RAM](https://ameridroid.com/products/odroid-m1s?variant=47425396474135) or [8 GB RAM](https://ameridroid.com/products/odroid-m1s?variant=47425396506903)
+- ![](/images/installation/hardware/power-supply.svg)[Power supply](https://ameridroid.com/products/12v-2a-power-supply-plug)
+- ![](/images/installation/hardware/battery-cr2032.svg)[CR2032 coin cell](https://ameridroid.com/products/rtc-bios-battery)
+- ![](/images/installation/hardware/emmc-module.svg)[eMMC module](https://ameridroid.com/products/emmc-module-n2-linux-red-dot) or SD card
+- ![](/images/installation/hardware/emmc-card-reader.svg)SD card reader or USB eMMC adapter, to connect the boot medium to your computer
 
+<<<<<<< Updated upstream
 Related components:
 
 - [Power Supply](https://ameridroid.com/products/12v-2a-power-supply-plug)
 - [CR2032 Coin Cell](https://ameridroid.com/products/rtc-bios-battery)
 - [eMMC Module](https://ameridroid.com/products/emmc-module-n2-linux-red-dot)
 - [Case](https://ameridroid.com/products/odroid-n2-case)
+=======
+</div>
+>>>>>>> Stashed changes
 
 ## Installing the Home Assistant Operating System with the Home Assistant Installer
 

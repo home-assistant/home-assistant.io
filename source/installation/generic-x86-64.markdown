@@ -25,12 +25,16 @@ In this guide, *mini PC* means the x86-64 computer that will run Home Assistant.
 
 ## Prerequisites
 
-- A mini PC with an Intel or AMD processor that supports 64-bit and UEFI boot.
+<div class="hardware-list">
+
+- ![](/images/installation/hardware/mini-pc.svg)A mini PC with an Intel or AMD processor that supports 64-bit and UEFI boot.
   - Most computers made in the last 10 years support UEFI boot.
-- A drive in the mini PC for Home Assistant, with at least 32&nbsp;GB. For example, an SSD or NVMe drive.
+- ![](/images/installation/hardware/ssd.svg)A drive in the mini PC for Home Assistant, with at least 32&nbsp;GB. For example, an SSD or NVMe drive.
   - The drive must support 512-byte logical sectors (512n or 512e). Most drives support this. Some NVMe SSDs and hard drives only use native 4K sectors (4Kn). Home Assistant OS can't start from these drives.
-- An Ethernet cable that connects the mini PC to your network. The network needs internet access, because Home Assistant downloads its latest version on the first start.
+- ![](/images/installation/hardware/ethernet-cable.svg)An Ethernet cable that connects the mini PC to your network. The network needs internet access, because Home Assistant downloads its latest version on the first start.
   - With [Method 2](#method-2-writing-home-assistant-os-to-the-drive-of-your-mini-pc), you can use Wi-Fi instead, if your mini PC has Wi-Fi.
+
+</div>
 
 ## Preparing your mini PC
 
