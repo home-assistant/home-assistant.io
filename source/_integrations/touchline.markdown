@@ -10,6 +10,8 @@ The **Roth Touchline** {% term integration %} lets you control [Touchline](https
 
 The integration works with the Roth Touchline floor heating controller that has a network port, and with the thermostats that are paired with it.
 
+## Unsupported devices
+
 The newer **Roth Touchline SL** system is not supported by this integration. Use the [Roth Touchline SL](/integrations/touchline_sl/) integration instead.
 
 ## Prerequisites
@@ -49,10 +51,10 @@ Each thermostat is added as a {% term climate %} {% term entity %}, which can:
 - Show the current temperature in the room.
 - Set the target temperature.
 - Set a preset:
-  - **None**: the thermostat keeps the target temperature.
-  - **Sleep**: the thermostat uses its night temperature.
-  - **Away**: the thermostat uses its holiday temperature.
-  - **Program 1**, **Program 2**, and **Program 3**: the thermostat follows one of the week programs that are stored on the controller.
+  - **None**: The thermostat keeps the target temperature.
+  - **Sleep**: The thermostat uses its night temperature.
+  - **Away**: The thermostat uses its holiday temperature.
+  - **Program 1**, **Program 2**, and **Program 3**: The thermostat follows one of the week programs that are stored on the controller.
 
 The only HVAC mode is **Heat**.
 
@@ -60,62 +62,105 @@ The only HVAC mode is **Heat**.
 
 A thermostat that you pair with the controller is added to Home Assistant automatically within a minute. When you remove a thermostat from the controller, its entity becomes unavailable. To remove it from Home Assistant, go to its device page and select **Delete** from the {% icon "mdi:dots-vertical" %} menu. A thermostat that the controller still reports cannot be deleted.
 
-## Data updates
+## Roth Touchline automation examples
 
-The integration {% term polling polls %} the controller every minute and reads the state of all thermostats in one request. After you change a target temperature or a preset, the integration reads the state again right away, so the change shows up in Home Assistant immediately. Changes made on a thermostat or in the controller's web page can take up to a minute to show up.
-
-## Examples
+{% include docs/paste_yaml_tip.md %}
 
 ### Automation: Lower the temperature when everyone leaves
 
 This automation sets the living room and bathroom thermostats to the **Away** preset when nobody is home, and back to **Program 1** when someone comes home.
 
-{% raw %}
+- **Triggers**:
+  - **Numeric state crossed threshold**: Home (`zone.home`) below 1, with trigger ID `away`
+  - **Numeric state crossed threshold**: Home (`zone.home`) above 0, with trigger ID `home`
+- **Action**: Choose
+  - **Option 1**: Triggered by `away`
+    - **Action**: Set thermostat preset mode
+      - **Targets**: Living room (`climate.living_room`) and Bathroom (`climate.bathroom`)
+      - **Preset mode**: Away
+  - **Option 2**: Triggered by `home`
+    - **Action**: Set thermostat preset mode
+      - **Targets**: Living room (`climate.living_room`) and Bathroom (`climate.bathroom`)
+      - **Preset mode**: Program 1
 
-```yaml
-automation:
-  - alias: "Floor heating follows presence"
-    triggers:
-      - trigger: state
-        entity_id: zone.home
-        to: "0"
-        id: away
-      - trigger: numeric_state
-        entity_id: zone.home
-        above: 0
-        id: home
-    actions:
-      - action: climate.set_preset_mode
-        target:
-          entity_id:
-            - climate.living_room
-            - climate.bathroom
-        data:
-          preset_mode: "{{ 'away' if trigger.id == 'away' else 'program_1' }}"
-```
+{% details "YAML example for lowering the temperature when everyone leaves" %}
 
-{% endraw %}
+{% example %}
+automation: |
+  alias: "Floor heating follows presence"
+  triggers:
+    - trigger: numeric_state
+      entity_id: zone.home
+      below: 1
+      id: away
+    - trigger: numeric_state
+      entity_id: zone.home
+      above: 0
+      id: home
+  actions:
+    - choose:
+        - conditions:
+            - condition: trigger
+              id: away
+          sequence:
+            - action: climate.set_preset_mode
+              target:
+                entity_id:
+                  - climate.living_room
+                  - climate.bathroom
+              data:
+                preset_mode: away
+        - conditions:
+            - condition: trigger
+              id: home
+          sequence:
+            - action: climate.set_preset_mode
+              target:
+                entity_id:
+                  - climate.living_room
+                  - climate.bathroom
+              data:
+                preset_mode: program_1
+{% endexample %}
+
+{% enddetails %}
 
 ### Automation: Turn down the heating when a window is open
 
 This automation sets the bathroom to 5 °C when the window has been open for 5 minutes.
 
-```yaml
-automation:
-  - alias: "Bathroom window open"
-    triggers:
-      - trigger: state
-        entity_id: binary_sensor.bathroom_window
-        to: "on"
-        for:
-          minutes: 5
-    actions:
-      - action: climate.set_temperature
-        target:
-          entity_id: climate.bathroom
-        data:
-          temperature: 5
-```
+- **Trigger**: State changed
+  - **Entity**: Bathroom window (`binary_sensor.bathroom_window`)
+  - **To**: Open
+  - **For at least**: 5 minutes
+- **Action**: Set thermostat target temperature
+  - **Target**: Bathroom (`climate.bathroom`)
+  - **Target temperature**: 5 °C
+
+{% details "YAML example for turning down the heating when a window is open" %}
+
+{% example %}
+automation: |
+  alias: "Bathroom window open"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.bathroom_window
+      to: "on"
+      for:
+        minutes: 5
+  actions:
+    - action: climate.set_temperature
+      target:
+        entity_id: climate.bathroom
+      data:
+        temperature: 5
+{% endexample %}
+
+{% enddetails %}
+
+## Data updates
+
+The integration {% term polling polls %} the controller every minute and reads the state of all thermostats in one request. After you change a target temperature or a preset, the integration reads the state again right away, so the change shows up in Home Assistant immediately. Changes made on a thermostat or on the controller's web page can take up to a minute to show up.
 
 ## Known limitations
 
@@ -128,7 +173,7 @@ automation:
 
 {% details "Setup fails with Failed to connect" %}
 
-### Symptom: setup fails with "Failed to connect"
+### Symptom: Setup fails with "Failed to connect"
 
 When you enter the address of the controller, the form shows **Failed to connect**.
 
@@ -145,7 +190,7 @@ Home Assistant cannot reach the controller at the address you entered, or the co
 
 {% details "All thermostats are unavailable" %}
 
-### Symptom: all thermostats are unavailable
+### Symptom: All thermostats are unavailable
 
 All climate entities of the controller are shown as unavailable.
 
