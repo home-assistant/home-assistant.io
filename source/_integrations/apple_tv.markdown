@@ -169,51 +169,79 @@ The Apple TV remote platform will automatically create a Binary sensor entity
 for each Apple TV configured on your Home Assistant instance to determine if the
 on-screen keyboard is active.
 
-### Example
-
-Create an automation that clears the search text whenever the on-screen keyboard
-is activated:
-
-```yaml
-description: "Always start with clear Apple TV search text"
-mode: single
-triggers:
-  - trigger: state
-    entity_id:
-      - binary_sensor.my_apple_tv_keyboard_focused
-    from: "off"
-    to: "on"
-actions:
-  - action: apple_tv.clear_keyboard_text
-    data:
-      config_entry_id: YOUR_CONFIG_ENTRY_ID
-```
-
 Three actions are available for sending text to the focused input field: [Set keyboard text](/actions/apple_tv.set_keyboard_text/), [Append keyboard text](/actions/apple_tv.append_keyboard_text/), and [Clear keyboard text](/actions/apple_tv.clear_keyboard_text/). They require that the keyboard is currently focused on the device.
 
 The `config_entry_id` can be found under {% my integrations title="**Settings** > **Devices & services**" %} > **Apple TV** > your device. It is the last part of the URL when viewing the device page.
 
-### Examples
-
-Type a search query when the keyboard appears:
-
-```yaml
-description: "Search for a show on Apple TV"
-mode: single
-triggers:
-  - trigger: state
-    entity_id:
-      - binary_sensor.my_apple_tv_keyboard_focused
-    from: "off"
-    to: "on"
-actions:
-  - action: apple_tv.set_keyboard_text
-    data:
-      config_entry_id: YOUR_CONFIG_ENTRY_ID
-      text: "Severance"
-```
+For automations that use the keyboard, see the [Apple TV automation examples](#apple-tv-automation-examples).
 
 {% include integrations/actions.md %}
+
+## Apple TV automation examples
+
+Use the keyboard sensor and actions to type for you on your Apple TV. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Clear the search text when the keyboard appears
+
+Clear the search text whenever the on-screen keyboard is activated.
+
+- **Trigger**: State changed
+  - **Entity**: My Apple TV Keyboard focused (`binary_sensor.my_apple_tv_keyboard_focused`)
+  - **From**: Off
+  - **To**: On
+- **Action**: Clear keyboard text
+  - **Apple TV**: Your Apple TV
+
+{% details "YAML example for clearing the search text" %}
+
+{% example %}
+automation: |
+  alias: "Always start with clear Apple TV search text"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.my_apple_tv_keyboard_focused
+      from: "off"
+      to: "on"
+  actions:
+    - action: apple_tv.clear_keyboard_text
+      data:
+        config_entry_id: YOUR_CONFIG_ENTRY_ID
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Type a search query when the keyboard appears
+
+Type a search query when the on-screen keyboard appears.
+
+- **Trigger**: State changed
+  - **Entity**: My Apple TV Keyboard focused (`binary_sensor.my_apple_tv_keyboard_focused`)
+  - **From**: Off
+  - **To**: On
+- **Action**: Set keyboard text
+  - **Apple TV**: Your Apple TV
+  - **Text**: `Severance`
+
+{% details "YAML example for typing a search query" %}
+
+{% example %}
+automation: |
+  alias: "Search for a show on Apple TV"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.my_apple_tv_keyboard_focused
+      from: "off"
+      to: "on"
+  actions:
+    - action: apple_tv.set_keyboard_text
+      data:
+        config_entry_id: YOUR_CONFIG_ENTRY_ID
+        text: "Severance"
+{% endexample %}
+
+{% enddetails %}
 
 ## FAQ
 

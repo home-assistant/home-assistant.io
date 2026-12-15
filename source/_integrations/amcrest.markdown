@@ -343,25 +343,45 @@ amcrest:
       - ptz_preset
 ```
 
-## Example automation to detect button presses on AD110 and AD410 doorbells
+## Amcrest automation examples
 
-Using this {% term trigger %} in an {% term automation %} will allow you to detect the press of the doorbell call button and create automations based upon it.
+Use the events of your Amcrest doorbell in automations. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
-```yaml
-# Example automations.yaml entry
-alias: "Doorbell Pressed"
-description: "Trigger when Amcrest Button Press Event Fires"
-triggers:
-  - trigger: event
-    event_type: amcrest
-    event_data:
-      event: "CallNoAnswered"
-      payload:
-        action: "Start"
-actions:
-  - type: flash
-    entity_id: light.living_room
-    domain: light
-```
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Detect button presses on AD110 and AD410 doorbells
+
+This {% term automation %} detects when someone presses the doorbell call button, and flashes a light.
+
+- **Trigger**: Manual event received
+  - **Event type**: `amcrest`
+  - **Event data**: `event: CallNoAnswered` and `payload` with `action: Start`
+- **Action**: Turn on light
+  - **Target**: Living room (`light.living_room`)
+  - **Flash**: Short
+
+{% details "YAML example for a doorbell press" %}
+
+<!-- textlint-disable terminology -->
+{% example %}
+automation: |
+  alias: "Doorbell pressed"
+  triggers:
+    - trigger: event
+      event_type: amcrest
+      event_data:
+        event: "CallNoAnswered"
+        payload:
+          action: "Start"
+  actions:
+    - action: light.turn_on
+      target:
+        entity_id: light.living_room
+      data:
+        flash: short
+{% endexample %}
+<!-- textlint-enable terminology -->
+
+{% enddetails %}
 
 To check if your Amcrest camera is supported/tested, visit the [supportability matrix](https://github.com/tchellomello/python-amcrest#supportability-matrix) link from the `python-amcrest` project.

@@ -169,33 +169,58 @@ Set up and configure Claude as a conversation agent in an [Assist pipeline](/int
 
 You can set the Claude AI Task entity as the default AI Task entity. To do this, go to {% my config_ai title="**Settings** > **System** > **AI**" %} and select the Claude AI Task entity. This makes the Claude AI Task entity the default for blueprints, and for the **Suggest with AI** button in various places in the interface.
 
-### Automation
+## Anthropic automation examples
 
-You can use `conversation.process` and `ai_task.generate_data` actions in your scripts and automations.
-Here is a simple automation that implements a Claude Telegram chatbot using [Telegram bot integration](/integrations/telegram_bot):
+You can use the `conversation.process` and `ai_task.generate_data` actions in your scripts and automations. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
+{% include docs/paste_yaml_tip.md %}
 
-```yaml
-triggers:
-  - trigger: state
-    entity_id:
-      - event.bot_update_event # Replace with your Telegram bot event entity
-conditions: "{{ trigger.to_state.attributes.event_type == 'telegram_text' }}"
-actions:
-  - action: conversation.process
-    data:
-      agent_id: conversation.claude_conversation # Replace with your Claude conversation entity
-      conversation_id: "telegram_{{ trigger.to_state.attributes.chat_id }}"
-      text: "{{ trigger.to_state.attributes.text }}"
-    response_variable: response
-  - action: telegram_bot.send_message
-    data:
-      chat_id: "{{ trigger.to_state.attributes.chat_id }}"
-      message: "{{ response.response.speech.plain.speech }}"
-      parse_mode: plain_text
-      config_entry_id: "{{ trigger.to_state.attributes.bot.config_entry_id }}"
-```
+### Automation: Claude Telegram chatbot
 
+This automation turns Claude into a Telegram chatbot using the [Telegram bot integration](/integrations/telegram_bot).
+
+- **Trigger**: State changed
+  - **Entity**: Your Telegram bot event entity
+- **Condition**: Template
+  - **Value template**: The template from the YAML example, which only continues for text messages
+- **Action**: Process conversation
+  - **Agent**: Your Claude conversation agent
+  - **Text** and **Conversation ID**: The templates from the YAML example
+  - **Response variable**: `response`
+- **Action**: Send message
+  - **Chat ID**, **Message**, and **Config entry ID**: The templates from the YAML example
+  - **Parse mode**: `plain_text`
+
+{% details "YAML example for a Claude Telegram chatbot" %}
+
+{% example %}
+automation: |
+  alias: "Claude Telegram chatbot"
+  triggers:
+    - trigger: state
+      # Replace with your Telegram bot event entity
+      entity_id: event.bot_update_event
+  conditions:
+    - >
+      {{ trigger.to_state.attributes.event_type == 'telegram_text' }}
+  actions:
+    - action: conversation.process
+      data:
+        # Replace with your Claude conversation entity
+        agent_id: conversation.claude_conversation
+        conversation_id: "telegram_{{ trigger.to_state.attributes.chat_id }}"
+        text: "{{ trigger.to_state.attributes.text }}"
+      response_variable: response
+    - action: telegram_bot.send_message
+      data:
+        chat_id: "{{ trigger.to_state.attributes.chat_id }}"
+        message: "{{ response.response.speech.plain.speech }}"
+        parse_mode: plain_text
+        config_entry_id: >
+          {{ trigger.to_state.attributes.bot.config_entry_id }}
+{% endexample %}
+
+{% enddetails %}
 
 ## Troubleshooting
 

@@ -270,8 +270,17 @@ Telegram, where the user is presented with buttons to execute certain actions.
 Based on the example above you can make an automation to stop further messages,
 but you will still receive the done message.
 
-```yaml
-- alias: "Telegram callback to stop alerts for garage door"
+- **Trigger**: Manual event received
+  - **Event type**: `telegram_callback`
+  - **Event data**: `data: "/garage_acknowledge"`
+- **Action**: Turn off
+  - **Target**: Garage door (`alert.garage_door`)
+
+{% details "YAML example for stopping alerts from a Telegram button" %}
+
+{% example %}
+automation: |
+  alias: "Telegram callback to stop alerts for garage door"
   triggers:
     - trigger: event
       event_type: telegram_callback
@@ -281,7 +290,9 @@ but you will still receive the done message.
     - action: alert.turn_off
       target:
         entity_id: alert.garage_door
-```
+{% endexample %}
+
+{% enddetails %}
 
 Notifications sent to Home Assistant Companion apps support [replacing](https://companion.home-assistant.io/docs/notifications/notifications-basic/#replacing) and [clearing](https://companion.home-assistant.io/docs/notifications/notifications-basic/#replacing) notifications. To use these functions with alerts, set a `tag` in the message data, send `clear_notification` as the `done_message`, and use `mobile_app_*` as the notifier:
 
