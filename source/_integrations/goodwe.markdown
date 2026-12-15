@@ -42,10 +42,33 @@ These entities are only available on inverters that support fast charging, such 
 Fast charging can draw a lot of power from the grid. Start with a lower fast charging power to check how your installation behaves.
 {% endnote %}
 
-The following example charges the battery to 90% at half power every night at 02:00:
+## GoodWe automation examples
 
-```yaml
-- alias: "GoodWe night battery charging"
+The following example shows how to use the integration in Home Assistant automations. Use it as a starting point for your own automations, and replace the entity IDs with those of your own inverter.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Charge the battery at night
+
+Charge the battery from the grid while energy is cheap. This automation starts fast charging every night at 02:00, at half of the inverter's rated power, and the inverter stops charging when the battery reaches 90%.
+
+- **Trigger**: Time: 02:00
+- **Action**: Set number value
+  - **Target**: Fast charging target SoC
+  - **Value**: `90`
+- **Action**: Set number value
+  - **Target**: Fast charging power
+  - **Value**: `50`
+- **Action**: Turn on switch
+  - **Target**: Fast charging
+
+If your inverter does not have the **Fast charging power** entity, leave out the action that sets it.
+
+{% details "YAML example for charging the battery at night" %}
+
+{% example %}
+automation: |
+  alias: "Charge the battery at night"
   triggers:
     - trigger: time
       at: "02:00:00"
@@ -55,6 +78,7 @@ The following example charges the battery to 90% at half power every night at 02
         entity_id: number.goodwe_fast_charging_target_soc
       data:
         value: 90
+    # Leave out this action if your inverter does not have this entity
     - action: number.set_value
       target:
         entity_id: number.goodwe_fast_charging_power
@@ -63,7 +87,9 @@ The following example charges the battery to 90% at half power every night at 02
     - action: switch.turn_on
       target:
         entity_id: switch.goodwe_fast_charging
-```
+{% endexample %}
+
+{% enddetails %}
 
 ## Inverter polling interval
 
