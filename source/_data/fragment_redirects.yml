@@ -330,8 +330,8 @@
   enabling-spi-boot-mode: /installation/odroid/#connecting-an-odroid-n2-without-an-adapter
   enabling-usb-drive-mode: /installation/odroid/#connecting-an-odroid-n2-without-an-adapter
   writing-home-assistant-to-your-boot-medium: /installation/odroid/#writing-home-assistant-os-to-your-boot-medium
-  other-ways-to-install-home-assistant: /installation/odroid/#other-ways-to-install-the-home-assistant-operating-system
-  writing-home-assistant-with-balenaetcher: /installation/odroid/#writing-home-assistant-os-with-balenaetcher
+  other-ways-to-install-home-assistant: /installation/odroid/#installing-the-home-assistant-operating-system-with-the-home-assistant-installer
+  writing-home-assistant-with-balenaetcher: /installation/odroid/#writing-home-assistant-os-to-your-boot-medium
   write-the-image-to-your-boot-medium: /installation/odroid/#writing-home-assistant-os-to-your-boot-medium
   install-home-assistant-operating-system: /installation/odroid/#writing-home-assistant-os-to-your-boot-medium
   installing-home-assistant-operating-system: /installation/odroid/#writing-home-assistant-os-to-your-boot-medium
