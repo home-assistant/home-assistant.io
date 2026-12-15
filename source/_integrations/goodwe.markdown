@@ -28,13 +28,13 @@ For the other inverter families, if such sensors are not directly available by t
 
 ## Fast charging
 
-Fast charging (called *Immediate charge to battery* in the SolarGo app) charges the battery right away, also from the grid, until a target state of charge is reached. This is useful, for example, to charge the battery when grid energy is cheap.
+Fast charging (called _Immediate charge to battery_ in the SolarGo app) charges the battery right away, also from the grid, until a target state of charge is reached. This is useful, for example, to charge the battery when grid energy is cheap.
 
 The integration provides these entities for fast charging:
 
 - **Fast charging**: A switch that starts (on) and stops (off) fast charging.
 - **Fast charging target SoC**: The battery state of charge (in %) at which fast charging stops.
-- **Fast charging power**: The power used for fast charging (in %).
+- **Fast charging power**: The power used for fast charging (in % of the inverter's rated power). This entity is not available on all inverters that support fast charging.
 
 These entities are only available on inverters that support fast charging, such as the ET family with ARM firmware version 19 or newer.
 
@@ -45,7 +45,7 @@ Fast charging can draw a lot of power from the grid. Start with a lower fast cha
 The following example charges the battery to 90% at half power every night at 02:00:
 
 ```yaml
-- alias: "Goodwe night battery charging"
+- alias: "GoodWe night battery charging"
   triggers:
     - trigger: time
       at: "02:00:00"
