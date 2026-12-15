@@ -82,7 +82,7 @@ The FRITZ!Box Tools integration provides the following main features:
 - **{% term "Binary sensor" %}** - connectivity status.
 - **{% term Image %}** - QR code for Guest Wi-Fi.
 - **{% term Button %}** - reboot, reconnect, firmware update.
-- **{% term Select %}** - per-device internet access profiles.
+- **Select** - per-device internet access profiles.
 - **{% term Sensor %}** - external IP address, uptime, CPU temperature, network monitors, and link sensors.
 - **{% term Switch %}** - call deflection, port forward, parental control and Wi-Fi networks.
 - **{% term Update %}** - firmware status of the device.
@@ -105,7 +105,7 @@ Parental control {% term switches %} can be used to enable and disable internet 
 
 ### Internet profile selects
 
-Internet profile {% term selects %} can be used to view and change the FRITZ!Box parental-control access profile assigned to each tracked network device (such as **Standard**, **Guest**, **Unrestricted**, or custom profiles configured in the FRITZ!Box under **Internet** > **Filters** > **Access Profiles**).
+Internet profile select entities can be used to view and change the FRITZ!Box parental-control access profile assigned to each tracked network device (such as **Standard**, **Guest**, **Unrestricted**, or custom profiles configured in the FRITZ!Box under **Internet** > **Filters** > **Access Profiles**).
 
 ### Device tracker
 
