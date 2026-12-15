@@ -33,8 +33,8 @@ Badges are small widgets that sit at the top of a dashboard view, above all the 
 6. Configure your badge.
    - The available options depend on the entity.
    - Under **Content**, choose what the badge shows, like the state or an attribute.
-   - If you want a small text above it, like the name of the entity, add it under **Label**.
-   - To learn how to build these texts, see [card content](/dashboards/content/).
+   - To show a label above the content, like the name of the entity, add it under **Label**.
+   - To learn how to combine names, the state, attributes, and your own text, see [Card content](/dashboards/content/).
 
    ![Screenshot showing how to configure a badge](/images/dashboards/badge_configure.png)
 7. Under **Interactions**, you can define the tap behavior.
@@ -58,7 +58,7 @@ Badges are small widgets that sit at the top of a dashboard view, above all the 
 
 ## Entity badge
 
-The Entity badge allows you to display the state of an entity. This badge supports [actions](/dashboards/actions/).
+The entity badge shows information about an entity, such as its state, name, or an attribute. This badge supports [actions](/dashboards/actions/).
 
 ```yaml
 type: entity
@@ -76,13 +76,13 @@ entity:
   type: string
 label:
   required: false
-  description: Small text shown above the content. Can be a string, or a list of content parts. By default, the badge has no label. The label is not shown when the content is empty. See [content documentation](/dashboards/content/).
+  description: Small text shown above the content. Can be a string or a list of content parts. By default, the badge has no label. The label is not shown when the content is empty. See [Card content](/dashboards/content/).
   type: [string, list]
 content:
   required: false
-  description: Main text of the badge. Can be a string, or a list of content parts. Set it to `false` to show only the icon. See [content documentation](/dashboards/content/).
+  description: Main text of the badge. Can be a string or a list of content parts. Set it to `false` to show only the icon. See [Card content](/dashboards/content/).
   type: [string, list, boolean]
-  default: The default depends on the entity domain.
+  default: Depends on the entity type.
 icon:
   required: false
   description: Overwrites the entity icon.
