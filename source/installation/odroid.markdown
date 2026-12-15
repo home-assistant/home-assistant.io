@@ -58,6 +58,8 @@ Follow only the section for your board:
 
 Writing Home Assistant OS erases everything on the boot medium. If the boot medium has files that you want to keep, copy them first.
 
+{% details "Connecting an eMMC module or SD card with an adapter or card reader" %}
+
 #### Connecting an eMMC module or SD card with an adapter or card reader
 
 Prerequisites:
@@ -67,6 +69,10 @@ Prerequisites:
 
 1. Connect the boot medium (eMMC module or SD card) to your computer with the USB eMMC adapter or the SD card reader.
 2. Continue with [Writing Home Assistant OS to your boot medium](#writing-home-assistant-os-to-your-boot-medium), or with [Writing Home Assistant OS with balenaEtcher](#writing-home-assistant-os-with-balenaetcher) if you use balenaEtcher.
+
+{% enddetails %}
+
+{% details "Connecting an ODROID-N2+ without an adapter" %}
 
 #### Connecting an ODROID-N2+ without an adapter
 
@@ -120,6 +126,10 @@ To connect the ODROID-N2+ to your computer, follow these steps:
 
 Result: The ODROID-N2+ shows up as a drive on your computer. Continue with [Writing Home Assistant OS to your boot medium](#writing-home-assistant-os-to-your-boot-medium), and select the ODROID-N2+ as the drive. If you use balenaEtcher, continue with [Writing Home Assistant OS with balenaEtcher](#writing-home-assistant-os-with-balenaetcher) instead.
 
+{% enddetails %}
+
+{% details "Booting an ODROID-M1S into mass-storage mode" %}
+
 #### Booting an ODROID-M1S into mass-storage mode
 
 Home Assistant can be flashed to an ODROID-M1S by connecting the device directly to your computer via the USB-OTG connection on the front of the board.
@@ -154,6 +164,10 @@ Prerequisites:
 6. Continue with [Writing Home Assistant OS to your boot medium](#writing-home-assistant-os-to-your-boot-medium), and select the ODROID-M1S as the drive.
    - If you use balenaEtcher, continue with [Writing Home Assistant OS with balenaEtcher](#writing-home-assistant-os-with-balenaetcher) instead.
 
+{% enddetails %}
+
+{% details "Updating Petitboot on an ODROID-M1" %}
+
 #### Updating Petitboot on an ODROID-M1
 
 The ODROID-M1 can start from an SD card or an eMMC module.
@@ -161,6 +175,8 @@ To use an eMMC module, first update the Petitboot firmware of your ODROID-M1 to 
 Then connect the eMMC module with a USB adapter, as described in [Connecting an eMMC module or SD card with an adapter or card reader](#connecting-an-emmc-module-or-sd-card-with-an-adapter-or-card-reader).
 
 The ODROID-M1 can't start from an NVMe drive. You can add one as a data disk after the installation.
+
+{% enddetails %}
 
 ### Writing Home Assistant OS to your boot medium
 
