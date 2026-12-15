@@ -771,7 +771,7 @@ A component config part in a device discovery payload must have the `platform` (
 
 ##### Removing components with device discovery
 
-To remove the components, publish an empty (retained) string payload to the discovery topic. This will remove all components of the device, including disabled entities, and clear the published discovery payload. It will also remove the device entry if there are no further references to it. Removing the device in Home Assistant also clears all device discovery payloads that describe the device. A device that also has entities from YAML or from an MQTT device configured in the UI is kept. Only its discovered components are removed, and an error names the entities that keep the device.
+To remove the components, publish an empty (retained) string payload to the discovery topic. This will remove all components of the device, including disabled entities, and clear the published discovery payload. It will also remove the device entry if there are no further references to it. Removing the device in Home Assistant also clears all device discovery payloads that describe the device. A device that also has entities from YAML or from an MQTT device configured in the UI is kept. Only its components from device discovery are removed, and an error names the entities that keep the device.
 
 A device discovery payload describes the desired state of the device. When an update omits a component or a child device that was discovered before, Home Assistant removes it, including disabled entities. The device, and the child devices that are still in the payload, keep their device ID. To remove the humidity sensor from the example above, publish the payload without it:
 
@@ -815,7 +815,7 @@ To remove a single component that was discovered through device discovery, use i
 
 When an entity that was discovered through device discovery is removed from Home Assistant, the device discovery payload is not cleared, as that would remove all components of the device. The entity will be added again when a device discovery payload is received that still contains the component. To prevent this, disable the entity instead, or remove the component from the device discovery payload as described above.
 
-Removing a child device in Home Assistant removes the child device and its entities, and the parent device when it has no other components or child devices left. The device discovery payloads that describe only that child device are cleared, so it is not added again. When a device discovery payload also has other components, the child device is not removed, and an error names the topic and the application that publishes it. In that case, configure the application to remove the child device from the device discovery payload.
+Removing a child device in Home Assistant removes the child device and its entities, and the parent device when it has no other components or child devices left. The device discovery payloads that describe only that child device are cleared, so it is not added again, unless the application publishes it again. When a device discovery payload also has other components, the child device is not removed, and an error names the topic and the application that publishes it. In that case, configure the application to remove the child device from the device discovery payload.
 
 ##### Migration from single component to device discovery
 
