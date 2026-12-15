@@ -23,7 +23,7 @@ If you use a virtual machine to install and run Home Assistant, only the virtual
 The installation with the Home Assistant Installer has the following stages:
 
 1. Prepare the system that will run Home Assistant.
-   - For example, take the SD card out of your Raspberry Pi in your computer, or make sure your Proxmox server is running.
+   - For example, if you a Proxmox server, make sure it is running.
 2. Get the Home Assistant Installer on your computer, start it, and follow its steps.
    - Result: The installer sets up the Home Assistant Operating System on your system. When Home Assistant is ready, the installer finds it on your network, and you can open it.
 3. Optionally, remove the installer from your computer.
@@ -36,7 +36,7 @@ The Home Assistant Installer guides you through setting up the {% term "Home Ass
 
 - **Raspberry Pi & other boards**: Single board computers, like a [Raspberry Pi](/installation/raspberrypi/) or an [ODROID](/installation/odroid/).
 - **Mini PC or other computer**: A small computer, like an [Intel NUC](/installation/generic-x86-64/), or a PC that you no longer use.
-- **Home Assistant hardware**: Reinstall Home Assistant on Home Assistant Green, Yellow, or Blue.
+- **Home Assistant hardware**: Reinstall Home Assistant on [Home Assistant Green](https://support.nabucasa.com/hc/categories/24638797677853), [Yellow](https://support.nabucasa.com/hc/categories/24734575925149), or Blue.
 - **Proxmox server**: A virtual machine on your [Proxmox](/installation/proxmox/) virtualization server.
 - **Virtual machine**: A virtual machine in the free UTM app, on a Mac with Apple silicon.
 
