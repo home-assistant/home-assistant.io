@@ -87,7 +87,7 @@ These sensors come from the same requests as the weather entity, so they add not
 Each location also gets the latest measurements from the nearest weather station:
 
 - **Observation station**: the name of the station the measurements come from. This is a diagnostic entity.
-- **Distance to observation station**: how far the station is from the location, in whole kilometers. This is a diagnostic entity.
+- **Distance to observation station**: how far the station is from the location, in kilometers or miles, depending on your unit system. This is a diagnostic entity.
 - **Observation time**: when the station took the measurements. This is a diagnostic entity and is disabled by default.
 - **Observed temperature** and **Observed humidity**.
 - **Observed condition**: the weather the station reports, such as sunny, rainy, or snowy. Disabled by default.
