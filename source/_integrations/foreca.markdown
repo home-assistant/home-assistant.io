@@ -50,7 +50,7 @@ Observation station:
     description: "The weather station the observation sensors read. **Nearest station**, the default, lets Foreca pick a station close to the location with recent and complete measurements. The list also offers the stations reporting near the location, up to six, with their distance and direction when Foreca reports them."
 {% endconfiguration_basic %}
 
-A location that stops following home stays where the home is at that moment.
+A location that stops following home stays where the home was when you opened its settings.
 
 ## Supported functionality
 
