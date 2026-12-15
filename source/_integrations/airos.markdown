@@ -23,7 +23,7 @@ Ubiquiti UISP products cannot be managed from their popular [UniFi](/integration
 
 ## Prerequisites
 
-This integration only supports devices running airOS 6 or 8, or airMAX GigaBeam devices running their own firmware version 1, already configured using your browser or the UISP app.
+This integration supports devices running airOS 6 or 8, and airMAX GigaBeam devices running GigaBeam firmware 1.x. The device must already be set up using your browser or the UISP app.
 
 {% include integrations/config_flow.md %}
 
@@ -50,7 +50,7 @@ Do you have a device that works? We’d love to hear [your experience](#feedback
 
 - GigaBeam (GBE) running firmware 1.4 and 1.5
 
-See [GigaBeam](#gigabeam) for the additional entities provided for these devices.
+For the extra entities on these devices, see [GigaBeam](#gigabeam).
 
 ## Operating roles
 
@@ -116,9 +116,9 @@ Binary sensors showing whether each radio currently has a link with the remote d
 
 Shows which radio is currently carrying the traffic, either `60 GHz` or `5 GHz`.
 
-### Link availability, 60 GHz availability and 5 GHz availability
+### Link availability, 60 GHz availability, and 5 GHz availability
 
-The percentage of the wireless service time, as counted by the device across reboots, that the link and each of the radios was connected.
+The percentage of time that the link and each radio were connected, out of the total time the wireless service has been running. The device keeps counting across reboots.
 
 ### Additional sensors
 
@@ -130,7 +130,7 @@ The following sensors are [disabled by default](/docs/configuration/customizing-
 - **60 GHz connected time** and **5 GHz connected time**: The total time each radio was connected, as counted by the device across reboots.
 - **5 GHz frequency**: The frequency of the 5 GHz backup radio.
 - **5 GHz download capacity** and **5 GHz upload capacity**: The estimated link capacity of the 5 GHz backup radio.
-- **Time since NTP sync**: How long ago the device clock was last synchronized with its <abbr title="Network Time Protocol">NTP</abbr> server, according to the device's own clock. A steadily growing value means the device has not synchronized recently, for example because its NTP server cannot be reached. A negative value means the device clock moved backward after the last synchronization, so the clock is incorrect. An incorrect clock also affects the availability values reported by the device.
+- **Time since NTP sync**: How long ago the device clock was last synchronized with its <abbr title="Network Time Protocol">NTP</abbr> server, according to the device's own clock. A large value means the device hasn't synchronized recently, for example because it can't reach its NTP server. A negative value means the device clock moved backward after the last synchronization, so the clock is wrong. A wrong clock also affects the availability values the device reports.
 
 ## Update
 
@@ -180,10 +180,20 @@ The above currently caters for a 25% degradation of 450 Mbit/s. If you want to c
 
 ### Automation: Detect a GigaBeam running without backup
 
-When the 5 GHz backup link of a GigaBeam is down, an interruption of the 60 GHz link will take your connection down entirely. This automation notifies you when the 5 GHz link has been down for 10 minutes.
+When the 5 GHz backup link of a GigaBeam is down, an interruption of the 60 GHz link takes your connection down completely. This automation notifies you when the 5 GHz link has been down for 10 minutes.
 
-```yaml
-automation:
+- **Trigger**: State changed
+  - **Entity**: GigaBeam 5 GHz link (`binary_sensor.gigabeam_5_ghz_link`)
+  - **To**: Disconnected
+  - **For at least**: 10 minutes
+- **Action**: Send a notification message
+  - **Target**: Notifier (`notify.notifier`)
+  - **Message**: The GigaBeam 5 GHz backup link is down
+
+{% details "YAML example for detecting a GigaBeam running without backup" %}
+
+{% example %}
+automation: |
   alias: "GigaBeam backup link down"
   triggers:
     - trigger: state
@@ -193,11 +203,13 @@ automation:
         minutes: 10
   actions:
     - action: notify.send_message
-      data:
-        message: "The GigaBeam 5 GHz backup link is down"
       target:
         entity_id: notify.notifier
-```
+      data:
+        message: "The GigaBeam 5 GHz backup link is down"
+{% endexample %}
+
+{% enddetails %}
 
 ## Troubleshooting
 
