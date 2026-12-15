@@ -73,11 +73,11 @@ The **Bambu Lab** integration adds your printer as a device, with the following 
 
 - **Door**
   - **Description**: Whether the door of the printer is open.
-  - **Available for printers**: Printers with a door sensor: the H2C, H2D, H2D Pro, H2S, H3C, P2S, P3C, X1 Carbon, X1E, and X2D.
+  - **Available for printers**: Printers with a door sensor.
   - **Remarks**: The X1 Carbon and X1E only report their door with recent firmware. With older firmware, Home Assistant doesn't add this sensor.
 - **Top cover**
   - **Description**: Whether the top cover of the printer is open.
-  - **Available for printers**: Printers with a top cover sensor: the H2C, H2D, H2D Pro, and H2S.
+  - **Available for printers**: Printers with a top cover sensor.
 
 ### Buttons
 
