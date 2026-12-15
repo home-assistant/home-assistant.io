@@ -19,10 +19,10 @@ The following steps use the UTM wizard to create the virtual machine and import 
 8. In the **Shared Directory** step, leave the directory empty and select **Continue**.
    - Home Assistant doesn't use a shared directory.
 9. In the **Summary** step, specify the following settings:
-   - **Name**: Enter **Home Assistant**.
+   - **Name**: Enter `Home Assistant`.
    - **Open VM Settings**: Select the checkbox.
 10. Select **Save**.
-   - Result: UTM imports the disk image and opens the settings of the new virtual machine.
+    - Result: UTM imports the disk image and opens the settings of the new virtual machine.
 
 #### Configure network
 
@@ -36,7 +36,8 @@ The following steps use the UTM wizard to create the virtual machine and import 
 
 #### Use a shared network if bridging doesn't work
 
-UTM marks bridged networking as an advanced mode. Over Wi-Fi, a bridged virtual machine can't use its own network identity, because Wi-Fi only accepts one device address per connection. On some Wi-Fi networks, the virtual machine then doesn't get an address, and Home Assistant isn't reachable.
+Bridging over Wi-Fi doesn't work on every network.
+If it doesn't work on yours, the virtual machine doesn't get an address, and you can't open Home Assistant.
 
 You know that bridging doesn't work on your network if, after the first start, both of the following are true:
 
