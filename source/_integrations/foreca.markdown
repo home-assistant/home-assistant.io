@@ -76,11 +76,12 @@ The hourly forecast includes:
 
 ### Sensors
 
-Each location also gets three sensors for the current conditions:
+Each location also gets four sensors for the current conditions:
 
 - **Precipitation intensity**: the current rate of precipitation, in mm/h.
 - **Precipitation probability**: the current probability of precipitation, in percent.
 - **Thunderstorm probability**: the current probability of thunder, in percent.
+- **Weather symbol**: Foreca's code for the current weather, such as `d421` for overcast with sleet showers in the daytime. It describes the weather in more detail than the weather entity's condition. For what each code means, see [Foreca's symbol codes](https://developer.foreca.com/resources). [Disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
 
 These sensors come from the same requests as the weather entity, so they add nothing to your request count.
 
