@@ -6,6 +6,8 @@ related:
     title: Tile card
   - docs: /dashboards/badges/#entity-badge
     title: Entity badge
+  - docs: /dashboards/heading/#entity-badge
+    title: Heading card
   - docs: /dashboards/naming/
     title: Card naming
 ---
