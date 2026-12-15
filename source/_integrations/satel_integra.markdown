@@ -63,7 +63,7 @@ After setting up the connection details, you can configure partitions, zones, an
 A list of all partition, zone, and output IDs can be acquired by running the DLOADX program and connecting to your alarm.
 To create the respective entities, select the **Add partition**, **Add zone**, **Add output**, or **Add switchable output** buttons. Follow the instructions in the UI to set up the individual entities.
 
-Result: Each partition will have its own alarm panel. Each zone will have a main binary sensor for its violation state, plus **Tamper**, **Bypass**, **Alarm**, and **Alarm memory** binary sensors that are disabled by default. Each output will have a binary sensor, and a switch will be created for each switchable output. Sensors will be created for each zone that has temperature sensor support enabled.
+Result: Each partition has its own alarm panel. Each zone has a main binary sensor for its violation state, plus **Tamper**, **Bypass**, **Alarm**, and **Alarm memory** binary sensors that are disabled by default. Each output has a binary sensor, and each switchable output has a switch. Each zone with temperature sensor support enabled also gets a sensor.
 
 Having configured the zones and the outputs, you can use them for automation, such as to react on the movement in your bedroom.
 For example:
