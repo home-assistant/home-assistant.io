@@ -1,5 +1,4 @@
 After you've set up Home Assistant, you can remove the Home Assistant Installer from your computer. Your Home Assistant keeps working.
-The Home Assistant images that the installer downloaded are already gone, because the installer deletes them when it closes.
 If you want to keep the installer for later, for example to set up another system, you can skip this.
 
 {% tabbed_block %}

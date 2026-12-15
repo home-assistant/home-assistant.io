@@ -13,7 +13,6 @@ The Home Assistant Installer runs on your computer, not on the Proxmox server.
 ## Prerequisites
 
 - Proxmox VE 8.4.1 or later.
-  Older versions can't import a disk image through the Proxmox API, so the installer stops with a message to upgrade.
 - A computer that can open the Proxmox web interface.
   The installer connects to the same address, for example `https://192.168.1.100:8006`.
 - The username and password of a Proxmox account that can create virtual machines and change storage settings.
