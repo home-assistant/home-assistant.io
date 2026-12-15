@@ -1,7 +1,13 @@
-<a class="alert-banner" href="/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/">
+{%- comment -%}
+  The site-wide banner. A blog post turns it on with `sitewide_banner` in its
+  front matter: see plugins/sitewide_banner.rb.
+{%- endcomment -%}
+{%- assign banner = site.sitewide_banner -%}
+{%- if banner -%}
+<a class="alert-banner alert-banner--{{ banner.type }}" href="{{ banner.url }}">
   <svg class="alert-banner__icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5c.7 0 1.3.4 1.7 1l8.6 15c.8 1.3-.2 3-1.7 3H3.4c-1.5 0-2.5-1.7-1.7-3l8.6-15c.4-.6 1-1 1.7-1Zm0 6a1 1 0 0 0-1 1v4.5a1 1 0 1 0 2 0V9.5a1 1 0 0 0-1-1Zm0 8.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Z"/></svg>
   <span class="alert-banner__message">
-    <strong>Critical security update:</strong> Update to Home Assistant 2026.12.2 or later.
+    <strong>{{ banner.title | escape }}{% if banner.message != "" %}:{% endif %}</strong>{% if banner.message != "" %} {{ banner.message | escape }}{% endif %}
   </span>
   <span class="alert-banner__cta">More info<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
 </a>
@@ -26,3 +32,4 @@
     });
   })();
 </script>
+{%- endif -%}

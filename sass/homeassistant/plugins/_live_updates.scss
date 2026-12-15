@@ -156,6 +156,10 @@ $live-line: #e3e6ee;
   }
 }
 
+// Raise specificity above the post and listing link styles
+// (`article.post a`, `article.listing a`), which underline every link.
+article.listing a.live-latest,
+article.post a.live-latest,
 .live-latest {
   background: $live-white;
   border-radius: 10px;
@@ -168,10 +172,6 @@ $live-line: #e3e6ee;
   &:hover {
     color: $live-black;
     text-decoration: none;
-
-    .live-latest-title {
-      text-decoration: underline;
-    }
   }
 
   .live-latest-when {
