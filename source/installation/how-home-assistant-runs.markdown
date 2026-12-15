@@ -56,7 +56,7 @@ You can run Home Assistant on the following systems. Each link leads to the inst
 How you install Home Assistant depends on the system. For most systems, you use the Home Assistant OS image. An image is a single file that contains the complete operating system.
 
 - Home Assistant Green comes with Home Assistant already installed. You connect power and your network.
-- For a Raspberry Pi, an ODROID, or a mini PC, you write the Home Assistant OS image to its drive. For example, you can use Raspberry Pi Imager. The installation guide of your system has the steps.
+- For a Raspberry Pi, an ODROID, or a mini PC, you write the Home Assistant OS image to its drive with the [Home Assistant Installer](/installation/installer/). The installation guide of your system has the steps.
 - For a virtual machine, you download the Home Assistant OS image for your virtualization software, and create a virtual machine with it.
 
 When the installation is finished, open `homeassistant.local` in a browser on a device on the same network for Home Assistant OS. For Home Assistant Container, open `http://YOUR_HOST:8123`, where `YOUR_HOST` is the host name or IP address of the computer running the container. Then, [create your account and set up Home Assistant](/getting-started/onboarding/).
