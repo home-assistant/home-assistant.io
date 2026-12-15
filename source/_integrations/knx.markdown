@@ -533,7 +533,7 @@ With them, an agent can tell which entity a telegram on the bus belongs to, and 
 It covers entities and exposures configured in the KNX panel and in YAML.
 By default, it lists every group address in use.
 An agent can also ask for specific group addresses, including ones that nothing uses yet.
-Exposures of time, date, and datetime are not included.
+Exposures that [serve the current time](#serve-current-time) or date are not included.
 This tool works without a project file.
 With a project file, each group address also carries its name.
 
