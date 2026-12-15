@@ -160,7 +160,6 @@ To install Home Assistant OS from a USB installer, follow these steps:
    - Result: The mini PC shows **Home Assistant Installer**, with a list of disks.
 10. On the mini PC, select the drive for Home Assistant and press <kbd>Enter</kbd>.
     - Use the arrow keys and <kbd>Enter</kbd>.
-    - The list shows which disks can't be used, and why. For example, **Can't be used: smaller than 32 GB**.
     - Some devices are listed under **Not shown** instead. For example, the USB stick itself, other USB drives, SD cards, and disks without 512-byte sectors.
 11. On the **Erase this disk?** screen, select **Erase and install**.
     - Keep the USB stick connected.
