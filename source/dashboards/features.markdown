@@ -23,7 +23,7 @@ Features can be enabled on the following cards:
 
 ## Customizing features
 
-1. Edit the card and go to **Features**. On some cards, you need to expand the **Features** section first.
+1. Edit the card and go to **Features**.
 2. To add an additional feature to your card, select **Add feature**.
    - **Info**: The available options for a feature depend on the entity and type of feature.
      - For example, not all entities have a [toggle](#toggle) or a [counter-action](#counter-actions).
