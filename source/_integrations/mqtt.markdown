@@ -191,6 +191,8 @@ Keep the following in mind:
 
 When the app reports its unix socket and Home Assistant can reach it, the automatic setup of the MQTT integration with the Mosquitto broker app, and the discovery of the app, offer a choice between **Over the network** and **Through the unix socket (recommended)**. Existing MQTT integration entries are not converted automatically. To use the unix socket for an existing entry, reconfigure the MQTT broker settings and select **Through a unix socket**.
 
+If the MQTT integration already connects to the Mosquitto broker app over the network and the app offers a unix socket, Home Assistant shows the repair **The Mosquitto broker app offers a unix socket** when the MQTT integration is set up. Select **Submit** to connect through the unix socket. The network settings are kept, so Home Assistant connects over the network if the unix socket is not available.
+
 #### When the unix socket is not available
 
 If Home Assistant cannot connect through the unix socket, and the broker settings also contain a hostname and port, Home Assistant connects over the network instead, as long as the broker is reachable that way. The broker settings are not changed. Home Assistant keeps checking the unix socket, and switches back as soon as it can connect through it. After a restart, Home Assistant always tries the unix socket first.
