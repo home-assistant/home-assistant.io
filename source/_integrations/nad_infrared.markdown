@@ -1,10 +1,10 @@
 ---
-description: Integration to control NAD receivers, amplifiers, CD players and cassette decks using an infrared transmitter.
+description: Integration to control NAD receivers, amplifiers, tuners, CD players, and cassette decks using an infrared emitter.
 ha_release: 2026.12
 ha_domain: nad_infrared
 ---
 
-The **NAD Infrared** {% term integration %} lets you control NAD audio equipment using an infrared emitter that is already set up in Home Assistant. It supports NAD receivers, amplifiers, CD players, and cassette decks.
+The **NAD Infrared** {% term integration %} lets you control NAD audio equipment using an infrared emitter that is already set up in Home Assistant. It supports NAD receivers, amplifiers, tuners, CD players, and cassette decks.
 
 Because the integration communicates over infrared, it operates in a one-way, fire-and-forget fashion: commands are sent to the device but there is no feedback channel to confirm the current state. The integration therefore uses assumed states.
 
@@ -14,6 +14,7 @@ Because the integration communicates over infrared, it operates in a one-way, fi
 - Switch the receiver to the tuner and your favorite listening mode with a single tap or a morning routine.
 - Turn off the receiver when everyone leaves the house or when you go to bed.
 - Control a NAD CD player or cassette deck from the same dashboard as the rest of your system.
+- Jump to a radio preset or switch the tuner to FM with a button on your dashboard.
 
 ## Prerequisites
 
@@ -25,13 +26,11 @@ NAD receivers and amplifiers can be set to one of several IR channels, so that t
 
 {% include integrations/config_flow.md %}
 
-When adding the integration, first select the type of NAD device you want to control, then select the infrared transmitter.
-
 When adding the integration, first select the type of NAD device you want to control, then select the infrared emitter.
 
 {% configuration_basic %}
 Device type:
-  description: "The type of NAD device to control: **Receiver (amplifier with tuner)**, **Amplifier**, **CD player**, or **Cassette deck**."
+  description: "The type of NAD device to control: **Receiver (amplifier with tuner)**, **Amplifier**, **Tuner**, **CD player**, or **Cassette deck**."
 Infrared emitter:
   description: The infrared emitter entity to use for sending commands. This entity comes from another integration that is already set up with an infrared emitter, such as ESPHome.
 {% endconfiguration_basic %}
@@ -65,7 +64,7 @@ If you own NAD equipment that uses codes not covered by this integration, you ca
 
 ### Media player
 
-Each NAD device gets one media player entity. Its features depend on the device type you selected.
+Receivers, amplifiers, CD players, and cassette decks get one media player entity. Its features depend on the device type you selected. Tuners only get [buttons](#buttons).
 
 - **Receiver and amplifier**
   - **Supported features**: Turn on, turn off, volume up, volume down, mute, source select, and sound mode select.
@@ -77,6 +76,24 @@ Each NAD device gets one media player entity. Its features depend on the device 
 - **Cassette deck**
   - **Supported features**: Play, pause, and stop.
   - The commands are sent to deck B. Single-cassette decks also respond to the deck B commands.
+
+### Buttons
+
+Buttons send the other keys of the NAD remote. Power, volume, mute, the inputs, the listening modes, and play, pause, and stop are controlled by the media player, so there are no buttons for them.
+The buttons depend on the device type you selected.
+
+- **Receiver**: The amplifier and tuner buttons below.
+- **Amplifier**: Cursor up, Cursor down, Cursor left, Cursor right, Enter, Menu, A/V preset 1 to A/V preset 5, Audyssey, Late night, Tone defeat, Speaker A, Speaker B, Center volume up, Center volume down, Surround volume up, Surround volume down, Subwoofer volume up, Subwoofer volume down, Display, Dimmer, Sleep, and Test tone. Test tone is listed under the device's configuration.
+- **Tuner**: AM, FM, DAB, Tuner mode, Tune up, Tune down, Search up, Search down, Preset up, Preset down, Preset/tune, Memory, Delete preset, Bank, FM blend, and Tuner enter. On North American models, the DAB button selects XM satellite radio.
+- **CD player**: Repeat, Random, Time, Scan back, Scan forward, and Open/close.
+- **Cassette deck**: Deck B reverse play, Deck B fast forward, Deck B rewind, and Deck B record.
+
+The following buttons are disabled by default, because not every device has these keys. To use one that your device supports, open the device page, select the button, and enable it in its settings.
+
+- **Tuner**: Number 0 to Number 10, and +10.
+- **CD player**: Next disc and Disc 1 to Disc 5. These are for CD changers.
+
+Pressing a button only sends the key; the integration does not track what it changes on the device.
 
 ## NAD Infrared automation examples
 
@@ -125,25 +142,75 @@ automation:
 - Volume control is step-based only; there is no way to set an absolute volume level.
 - NAD receivers and amplifiers only have a mute toggle, not separate mute on and mute off commands. Muting and unmuting both send the toggle, and the mute state is not tracked.
 - Selecting **Tuner** as the source while the tuner is already selected steps to the next band (AM → FM → DAB), the same as pressing the key on the remote twice.
-- No power commands are known for NAD CD players and cassette decks, so their media players cannot turn them on or off.
-- Fast forward, rewind, reverse play, and recording on cassette decks are not available.
+- No power commands are known for NAD tuners, CD players, and cassette decks, so Home Assistant cannot turn them on or off.
+- Fast forward, rewind, reverse play, and recording on cassette decks are only available as buttons. The media player does not show them as its state.
+- Deck A of a double cassette deck cannot be controlled.
 - Only IR channel 0 is supported. On IR channels 1 to 4, NAD uses a different frame format.
 
 ## Troubleshooting
 
-### The device does not respond
+{% details "The device does not respond" %}
 
-1. Make sure the infrared transmitter has a clear line of sight to the IR receiver on the front of the NAD device.
+### Symptom: The device does not respond
+
+Turning on the device, changing the volume, or pressing a button has no effect.
+
+#### Resolution
+
+1. Make sure the infrared emitter has a clear line of sight to the IR receiver on the front of the NAD device.
 2. Check that the NAD device is set to IR channel 0.
-3. Check that the infrared transmitter itself works, for example by controlling another device with it.
+3. Check that the infrared emitter itself works, for example by controlling another device with it.
 
-### A source or sound mode does nothing
+{% enddetails %}
+
+{% details "A source or sound mode does nothing" %}
+
+### Symptom: A source or sound mode does nothing
+
+Selecting a source or sound mode has no effect, while other commands work.
+
+#### Description
 
 Not every NAD model has every input or every listening mode. Selecting a source or sound mode that your model does not have has no effect.
 
-### The integration fails to set up after removing the infrared transmitter
+#### Resolution
 
-If the infrared transmitter entity used by a NAD device has been removed, the integration cannot set up that device and shows the error: "The infrared emitter used by this NAD device no longer exists." Remove the NAD device and add it again with another infrared transmitter.
+1. Check whether your model has the input or listening mode, for example on its front panel or in its manual.
+2. If it does not, select an input or listening mode that your model supports.
+
+{% enddetails %}
+
+{% details "A button does nothing" %}
+
+### Symptom: A button does nothing
+
+Pressing a button has no effect, while other commands work.
+
+#### Description
+
+Not every NAD model has every key. Buttons for keys that your model does not have are sent, but the device ignores them.
+
+#### Resolution
+
+Check whether the remote of your device has the key. If it does not, your model most likely does not support it, and you can disable the button.
+
+{% enddetails %}
+
+{% details "The infrared emitter used by this NAD device no longer exists" %}
+
+### Symptom: "The infrared emitter used by this NAD device no longer exists"
+
+The NAD device isn't set up, and the integration shows the error "The infrared emitter used by this NAD device no longer exists."
+
+#### Description
+
+The infrared emitter entity used by the NAD device has been removed, so the integration can't find it.
+
+#### Resolution
+
+[Reconfigure the NAD device](#reconfiguring-the-integration) and select a different infrared emitter.
+
+{% enddetails %}
 
 ## Removing the integration
 
