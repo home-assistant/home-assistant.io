@@ -1,4 +1,4 @@
-{% capture date %}{% if post.live_published %}{{ post.live_published }}{% else %}{{ post.date }}{% endif %}{% endcapture %}
+{% capture date %}{{ post.date }}{% endcapture %}
 {% capture date_formatted %}{{ post.date_formatted }}{% endcapture %}
 {% capture has_date %}{{ date | size }}{% endcapture %}
 

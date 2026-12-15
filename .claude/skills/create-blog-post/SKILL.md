@@ -306,7 +306,7 @@ sitewide_banner:
 How the banner works:
 
 - The whole banner is one link to the post. On phones, it shows the full message over several lines rather than cutting it short.
-- Only one banner is shown at a time. If several posts have `sitewide_banner`, the newest post wins.
+- Only one banner is shown at a time. If several posts have `sitewide_banner`, the post with the newest publish date wins. Live updates don't change which post that is.
 - The banner is set when the site is built. It appears or changes with the next deploy after the post is merged. A banner with `until` disappears with the first deploy after that day, not at midnight exactly.
 - Removing the banner is a separate step from resolving the event. After a security incident is resolved, people still need to update, so keep the banner up until most people have. Then remove `sitewide_banner` or set `until`.
 - Each click on the banner sends a **Site Banner** event to Plausible, with a `link` property set to the post's URL. This shows how much each banner is used.
@@ -334,9 +334,9 @@ How live posts work:
 
 - The updates show as a timeline below the summary, newest first. They can be written in any order in the file.
 - A **Live updates** pill shows above the title. A note above the timeline says the post will be updated as the event is ongoing. When the post is resolved, both change to say so.
-- Each update has its own link, such as `#update-20261211-1430`, so people can share a specific update.
-- The newest update sets the post's **Updated** date and moves the post to the top of the blog list, where it shows the latest update's time and title. The post's URL and publish date never change.
-- Times are always UTC. Write them as `YYYY-MM-DDTHH:MM:SSZ`.
+- Each update has its own link, such as `#update-20261211-143000`, so people can share a specific update.
+- The newest update sets the post's **Updated** date and moves the post up the blog list, where it shows the latest update's time and title. The post's URL, publish date, and place in the archives never change.
+- Times are always UTC. Write them as `YYYY-MM-DDTHH:MM:SSZ`. Each update needs its own time: the build stops if two updates in a post have the same time.
 - The code is in `plugins/live_updates.rb` and `source/_includes/blog/post/live.html`, with styles in `sass/homeassistant/plugins/_live_updates.scss`.
 
 ### Example

@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "cgi"
+require "jekyll-paginate"
 require "time"
 
 # Live blog posts: a post that is updated as an event develops, such as a
@@ -15,8 +16,8 @@ require "time"
 #
 # Updates can be written in any order. The site shows them as a timeline,
 # newest first, below the rest of the post. The newest update sets the
-# post's "Updated" date and its place in the blog list. The post keeps its
-# original date, so its URL never changes.
+# post's "Updated" date and moves it up the blog list. The post's own date
+# never changes, so its URL and its place in the archives stay the same.
 #
 # Set `status: resolved` when the event is over.
 module Jekyll
@@ -37,7 +38,7 @@ module Jekyll
     end
 
     def self.anchor(time)
-      "update-#{time.strftime('%Y%m%d-%H%M')}"
+      "update-#{time.strftime('%Y%m%d-%H%M%S')}"
     end
 
     def self.format(time)
@@ -103,8 +104,7 @@ end
 
 Liquid::Template.register_tag("live_update", Jekyll::LiveUpdates::Block)
 
-# Read the newest update of each live post, set its "Updated" date, and
-# move it to its place in the blog list.
+# Read the newest update of each live post and set its "Updated" date.
 Jekyll::Hooks.register :site, :post_read do |site|
   site.posts.docs.each do |doc|
     next unless Jekyll::LiveUpdates.live?(doc)
@@ -112,23 +112,53 @@ Jekyll::Hooks.register :site, :post_read do |site|
     blocks = Jekyll::LiveUpdates.blocks(doc.content)
     next if blocks.empty?
 
+    duplicate = blocks.map(&:first).tally.find { |_, count| count > 1 }
+    if duplicate
+      raise ArgumentError,
+            "#{doc.relative_path}: two live updates have the same time, #{duplicate.first.iso8601}. Give each update its own time."
+    end
+
     latest, _, title = blocks.max_by(&:first)
-
-    # Jekyll lists posts by their date, so a live post takes the date of its
-    # newest update. Its URL is worked out first, from the original date, so
-    # it never changes, and the original date is kept for display.
-    doc.url
-    doc.data["live_published"] = doc.date
-    doc.data["date"] = latest if latest > doc.date
-
     doc.data["updated"] = latest
     doc.data["updated_formatted"] = Jekyll::LiveUpdates.format(latest)
     doc.data["live_latest_anchor"] = Jekyll::LiveUpdates.anchor(latest)
     doc.data["live_latest_title"] = title
   end
-
-  site.posts.docs.sort!
 end
+
+# In the blog list only, place a live post by its newest update rather than
+# its own date. Everywhere else, such as the archives and the feed, posts
+# keep their order by date. Same as jekyll-paginate's own paginate method,
+# with the posts sorted first.
+module Jekyll
+  module LiveUpdates
+    module BlogListOrder
+      def paginate(site, page)
+        all_posts = site.site_payload["site"]["posts"].reject { |post| post["hidden"] }
+        all_posts = all_posts.each_with_index.sort_by do |post, index|
+          time = post.data["updated"] if LiveUpdates.live?(post)
+          time = post.date if time.nil? || time < post.date
+          [-time.to_f, index]
+        end.map(&:first)
+
+        pages = Paginate::Pager.calculate_pages(all_posts, site.config["paginate"].to_i)
+        (1..pages).each do |num_page|
+          pager = Paginate::Pager.new(site, num_page, all_posts, pages)
+          if num_page > 1
+            newpage = Page.new(site, site.source, page.dir, page.name)
+            newpage.pager = pager
+            newpage.dir = Paginate::Pager.paginate_path(site, num_page)
+            site.pages << newpage
+          else
+            page.pager = pager
+          end
+        end
+      end
+    end
+  end
+end
+
+Jekyll::Paginate::Pagination.prepend(Jekyll::LiveUpdates::BlogListOrder)
 
 # Move the update blocks out of the text, newest first, into a timeline at
 # the end of the post.

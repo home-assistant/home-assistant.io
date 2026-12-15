@@ -31,7 +31,7 @@ module Jekyll
 
     def self.find(site)
       today = Date.today
-      site.posts.docs.reverse_each do |post|
+      candidates = site.posts.docs.filter_map do |post|
         banner = post.data["sitewide_banner"]
         next unless banner
 
@@ -44,14 +44,19 @@ module Jekyll
         last_day = banner["until"]
         next if last_day && Date.parse(last_day.to_s) < today
 
-        return {
-          "type" => banner["type"],
-          "url" => post.url,
-          "title" => (banner["title"] || post.data["title"]).to_s,
-          "message" => banner["message"].to_s,
-        }
+        [post, banner]
       end
-      nil
+
+      # The newest post by its own date, whatever its place in the blog list.
+      post, banner = candidates.max_by { |candidate, _| candidate.date }
+      return unless post
+
+      {
+        "type" => banner["type"],
+        "url" => post.url,
+        "title" => (banner["title"] || post.data["title"]).to_s,
+        "message" => banner["message"].to_s,
+      }
     end
   end
 

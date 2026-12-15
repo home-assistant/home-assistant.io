@@ -19,7 +19,7 @@
   {% elsif live_part == "latest" and live_post.updated_formatted %}
     <a class="live-latest" href="{{ live_post.url }}#{{ live_post.live_latest_anchor }}">
       <span class="live-latest-when">{% if live_resolved %}Final update{% else %}Latest update{% endif %} · {{ live_post.updated_formatted }}</span>
-      {% if live_post.live_latest_title %}<span class="live-latest-title">{{ live_post.live_latest_title }}</span>{% endif %}
+      {% if live_post.live_latest_title %}<span class="live-latest-title">{{ live_post.live_latest_title | escape }}</span>{% endif %}
     </a>
   {% endif %}
 {% endif %}
