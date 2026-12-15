@@ -62,6 +62,39 @@ Depending on the product profile and the parameters the device reports, a light 
 
 ESP-Weaver maps ESP RainMaker parameters to Home Assistant attributes using YAML product profiles from the `esp-weaver-profiles` package.
 
+## ESP-Weaver automation examples
+
+You can use ESP-Weaver light entities in Home Assistant automations just like any other light.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Turning on a light at sunset
+
+Turn on an ESP-Weaver light automatically at sunset with a set brightness.
+
+- **Trigger**: Sun: Sunset
+- **Action**: Turn on light
+  - **Target**: Your ESP-Weaver light (`light.desk_lamp_lightbulb`)
+  - **Brightness**: 80%
+
+{% details "YAML example for turning on a light at sunset" %}
+
+{% example %}
+automation: |
+  alias: "Turn on ESP-Weaver light at sunset"
+  triggers:
+    - trigger: sun
+      event: sunset
+  actions:
+    - action: light.turn_on
+      target:
+        entity_id: light.desk_lamp_lightbulb
+      data:
+        brightness_pct: 80
+{% endexample %}
+
+{% enddetails %}
+
 ## Data updates
 
 ESP RainMaker firmware does not push state changes to Home Assistant. ESP-Weaver uses {% term polling %} to read each device on the local network about every 60 seconds. Commands you send from Home Assistant are written directly to the device, while changes made elsewhere (for example, in the ESP RainMaker app) can take up to about a minute to appear in Home Assistant.
