@@ -52,7 +52,7 @@ A conversation agent understands your request and decides what to do. The [built
 If you turn on **Prefer handling commands locally** in the assistant, the built-in conversation agent tries each command first. Only commands that it doesn't understand go to the AI conversation agent.
 
 AI conversation agents can take a few seconds to answer, especially when they use {% term "AI tools" %}.
-Under **Waiting phrases** in the assistant, you can add short phrases, such as "One moment" or "Just a second".
+Under **Waiting phrases** in the assistant, you can add short phrases, such as `One moment.` or `Just a second.`.
 When the conversation agent hasn't started to answer a second after your command, the assistant speaks one of them, and then the answer.
 Keep the phrases short and general, so that they fit any request.
 End them with a period instead of the "…" character, because some engines hold a phrase that ends with "…" back until the answer arrives.
