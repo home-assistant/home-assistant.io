@@ -16,5 +16,13 @@
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
     update();
+
+    // Count banner clicks in Plausible, with the page the banner links to,
+    // so we can see how much each banner is used.
+    banner.addEventListener("click", () => {
+      if (typeof window.plausible === "function") {
+        window.plausible("Site Banner", { props: { link: banner.getAttribute("href") } });
+      }
+    });
   })();
 </script>
