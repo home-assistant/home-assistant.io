@@ -92,8 +92,9 @@ image:
   type: string
 secondary:
   required: false
-  description: Content of the second line, shown under the name. Can be a string or a list of content parts. If not set, the row has no second line. See [Card content](/dashboards/content/).
+  description: Content of the second line, shown under the name. Can be a string or a list of content parts. See [Card content](/dashboards/content/).
   type: [string, list]
+  default: No second line.
 time_format:
   required: false
   description: >
