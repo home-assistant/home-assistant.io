@@ -4,11 +4,13 @@ description: "Choose what a dashboard card shows about an entity: its names, its
 related:
   - docs: /dashboards/tile/
     title: Tile card
+  - docs: /dashboards/badges/#entity-badge
+    title: Entity badge
   - docs: /dashboards/naming/
     title: Card naming
 ---
 
-Some dashboard cards let you choose the text they show about an {% term entity %}.
+Some dashboard cards and badges let you choose the text they show about an {% term entity %}.
 You can combine several pieces of information, such as the entity's name, state, and attributes.
 
 For example, a card for a light can show "Living room Bar lamp" or "On · 68% · 5 minutes ago".
@@ -30,18 +32,18 @@ If the content has attributes but no state, and none of the attributes has a val
 
 ## Default content
 
-If you don't change the content, the card shows its default content.
-Depending on the option, the default is the name or the state of the entity:
+If you don't change the content, the card or badge shows its default content.
+Depending on the option, the default is the name or the state of the entity, or nothing:
 
-- **Name**: The default name of the entity. See [default name](/dashboards/naming/#default-name).
-- **State**: The state of the entity. For some entities, it shows more useful information instead. For example, a light shows its brightness, and a climate entity shows its state and its current temperature.
+- Name: The default name of the entity. See [default name](/dashboards/naming/#default-name).
+- State: The state of the entity. For some entities, it shows more useful information instead. For example, a light shows its brightness, and a climate entity shows its state and its current temperature.
 
-Each card's documentation lists the default for each option.
+The documentation of each card and badge lists the default for each of its options.
 
 ## Changing the content in the dashboard editor
 
-1. In the top-right corner of your dashboard, select **Edit dashboard** ({% icon "mdi:pencil" %}), then select {% icon "mdi:pencil" %} on the card you want to change.
-2. Go to the field you want to change, for example **Primary information**.
+1. In the top-right corner of your dashboard, select **Edit dashboard** ({% icon "mdi:pencil" %}), then select the card or badge you want to change.
+2. Go to the field you want to change, for example, **Primary information** on a tile card, or **Content** on an entity badge.
 3. Build the content from its parts:
    - To add a part, select **Add**, then select a name, the state, or an attribute.
      Next to most options, you see the current value for the entity.
