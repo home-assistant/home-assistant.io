@@ -83,6 +83,7 @@ This method is useful, for example, if you are on the page of a device and want 
 You can choose to show or hide certain cards or [badges](/dashboards/badges/) based on different conditions. You can use conditions about the person viewing the dashboard and their device, such as **User**, **Screen**, **Location**, and **Time**. You can also use the same conditions as in automations, such as **Entity state**, **Template**, **Sun**, **Zone**, and **Device**. The [available conditions](/dashboards/conditional/#conditions-options) are the same as the ones for the conditional card.
 
 1. On the **Visibility** tab, select **Add condition**.
+   - On the tile card and the entity badge, the visibility settings are on the **Extras** tab, under **Visibility**.
    - Troubleshooting: Don't see a **Visibility** tab?
      - It is not available inside nested cards: vertical stack, horizontal stack, and grid card
 2. Select the type of condition, and enter the parameters.
