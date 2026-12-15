@@ -81,9 +81,9 @@ entity:
   type: string
 content:
   required: false
-  description: Text of the badge. Can be a string, or a list of content parts. Set it to `false` to show only the icon. See [content documentation](/dashboards/content/).
+  description: Text of the badge. Can be a string or a list of content parts. Set it to `false` to show only the icon. See [Card content](/dashboards/content/).
   type: [string, list, boolean]
-  default: The default depends on the entity domain.
+  default: Depends on the entity type.
 icon:
   required: false
   description: Overwrites the entity icon.
