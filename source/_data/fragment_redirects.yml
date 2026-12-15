@@ -312,18 +312,8 @@
   creating-a-voice-assistant-personality-with-an-llm-based-conversation-agent: /voice_control/assist_create_open_ai_personality/#creating-an-assistant-with-an-ai-personality
   prerequisites: /voice_control/assist_create_open_ai_personality/#creating-an-assistant-with-an-ai-personality
 "/installation/installer/":
-  what-the-home-assistant-installer-can-set-up: /installation/installer/#supported-hardware-and-virtual-machines
-  windows: /installation/installer/#supported-hardware-and-virtual-machines
-  adding-the-home-assistant-installer-to-your-windows-computer: /installation/installer/#supported-hardware-and-virtual-machines
-  starting-the-home-assistant-installer-on-windows: /installation/installer/#supported-hardware-and-virtual-machines
   updating-the-home-assistant-installer-on-windows: /installation/installer/#updating-the-home-assistant-installer
-  removing-the-home-assistant-installer-from-your-windows-computer: /installation/installer/#supported-hardware-and-virtual-machines
-  macos: /installation/installer/#supported-hardware-and-virtual-machines
-  linux: /installation/installer/#supported-hardware-and-virtual-machines
-  downloading-the-home-assistant-installer-on-linux: /installation/installer/#supported-hardware-and-virtual-machines
-  starting-the-home-assistant-installer-on-linux: /installation/installer/#supported-hardware-and-virtual-machines
   updating-the-home-assistant-installer-on-linux: /installation/installer/#updating-the-home-assistant-installer
-  removing-the-home-assistant-installer-from-your-linux-computer: /installation/installer/#supported-hardware-and-virtual-machines
   troubleshooting: /installation/troubleshooting/
 "/installation/raspberrypi/":
   writing-home-assistant-to-your-sd-card: /installation/raspberrypi/#writing-home-assistant-os-to-your-sd-card
