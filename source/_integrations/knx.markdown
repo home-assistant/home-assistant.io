@@ -508,12 +508,12 @@ The tools are organized in groups. If a tool cannot run, it reports the reason b
 #### ETS project
 
 `get_project_info`, `list_group_addresses`, `describe_group_address`, `list_devices`, `list_communication_objects`, `list_functions`, `describe_function`, and `get_topology` answer questions about your installation: group addresses and their names, devices and their communication objects, functional blocks, and the area and line topology.
+`list_group_addresses` and `describe_group_address` also show the KNX entities that use a group address, and the Home Assistant entities whose state or attribute is exposed to it.
 `list_channels`, `describe_channel`, and `find_similar_channels` look at the channels of a device, such as one output of a switch actuator.
 They show which communication objects and group addresses belong to a channel, and find channels of the same kind across your installation.
 `list_spaces` and `describe_space` look at the building structure of your project, such as buildings, floors, and rooms.
 They show which devices and functions are placed in a space, and which spaces enclose it.
 These spaces are not Home Assistant {% term areas %}.
-`list_group_addresses` and `describe_group_address` also name the KNX entities that use a group address, and the Home Assistant entities whose state or attribute is exposed to it.
 All of these tools require a project file uploaded in the KNX panel.
 
 #### Data point types
@@ -537,7 +537,7 @@ Exposures that [serve the current time](#serve-current-time) or date are not inc
 This tool works without a project file.
 With a project file, each group address also carries its name.
 
-`describe_entity_group_addresses` shows which devices and channels of your ETS project the group addresses of one KNX entity are linked to.
+`describe_entity_group_addresses` shows, for one KNX entity, which devices and channels of your ETS project its group addresses are linked to.
 This helps an agent notice a group address that belongs to a different channel than the rest of the entity, which can point to a configuration mistake.
 It is not always a mistake, because entities such as climate can use several devices.
 This tool requires a project file uploaded in the KNX panel.
