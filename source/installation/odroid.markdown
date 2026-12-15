@@ -173,18 +173,40 @@ Prerequisites:
 To write Home Assistant OS to your boot medium with the Home Assistant Installer:
 
 1. In the Home Assistant Installer, select **Let's go**.
+
+   ![The welcome screen of the Home Assistant Installer.](/images/installation/odroid/01-welcome.png)
+
 2. Select **Raspberry Pi & other boards** and select your ODROID.
+
+   ![The What would you like to install on? screen.](/images/installation/odroid/02-path-selection.png)
+
+   ![The Select your device screen.](/images/installation/odroid/03-device.png)
+
 3. Under **Select your drive**, select your boot medium.
    - On Windows, the installer first says that writing to a drive needs administrator access. Select **Restart as administrator**, then select **Yes** in the Windows prompt. The installer opens again on this step, with your choices kept.
    - Check the size and name of the drive, so that you don't erase another drive.
    - If your boot medium isn't listed, select **Refresh**.
    - Select **Next**.
+
+   ![The Select your drive screen.](/images/installation/odroid/04-drive.png)
+
 4. Check your selections and select **Install**.
+
+   ![The Ready to install screen.](/images/installation/odroid/06-confirm.png)
+
 5. In the **Erase drive and install?** dialog, select **Erase and install**.
+
+   ![The Erase drive and install? dialog.](/images/installation/odroid/07-erase-dialog.png)
+
    - On macOS and Linux, your computer asks for permission to write the drive. For what to select, refer to [Allowing the Home Assistant Installer to write to the drive](#allowing-the-home-assistant-installer-to-write-to-the-drive).
    - Result: The installer downloads Home Assistant OS, writes it to the boot medium, and verifies what it wrote. Then it ejects the boot medium.
    - If the installer says that your computer couldn't eject the drive, eject the boot medium before you take it out.
+
+   ![The installer downloading the Home Assistant image.](/images/installation/odroid/08-progress.png)
+
 6. Keep the installer open and continue with [Starting up your ODROID](#starting-up-your-odroid).
+
+   ![The Almost there! screen.](/images/installation/odroid/09-success.png)
 
 #### Allowing the Home Assistant Installer to write to the drive
 
@@ -201,8 +223,13 @@ To write Home Assistant OS to your boot medium with the Home Assistant Installer
 4. If you wrote the boot medium with the Home Assistant Installer, select **Next** in it.
    - Keep the ODROID powered.
    - Result: The installer looks for your ODROID on the network.
+
+   ![The installer looking for the device on the network.](/images/installation/odroid/10-setup.png)
+
 5. Wait until Home Assistant has finished installing.
    - Allow about 20 minutes, depending on your internet connection. On its first start, Home Assistant OS downloads the latest version of Home Assistant, so your network needs internet access.
+
+   ![The You're all set! screen.](/images/installation/odroid/11-done.png)
 
 ### Accessing Home Assistant
 
