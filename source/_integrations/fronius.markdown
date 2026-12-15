@@ -90,7 +90,7 @@ Each device adds a set of sensors to Home Assistant.
 - Inverter
 
   The energy produced on the current day, year (not for Gen24 devices), and total produced energy, power, current, voltage, frequency, status, and error message for an individual inverter.
-  The numeric status and error codes and the state and color of the status LED are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
+  The AC voltage, the frequency, the numeric status and error codes, and the state and color of the status LED are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
   Updated every minute.
 
 - Meter
