@@ -23,7 +23,7 @@ If you use a virtual machine to install and run Home Assistant, only the virtual
 The installation with the Home Assistant Installer has the following stages:
 
 1. Prepare the system that will run Home Assistant.
-   - For example, if you a Proxmox server, make sure it is running.
+   - For example, if you use a Proxmox server, make sure it is running.
 2. Get the Home Assistant Installer on your computer, start it, and follow its steps.
    - Result: The installer sets up the Home Assistant Operating System on your system. When Home Assistant is ready, the installer finds it on your network, and you can open it.
 3. Optionally, remove the installer from your computer.
