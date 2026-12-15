@@ -87,11 +87,7 @@ Each device adds a set of sensors to Home Assistant.
     - Current relative self-consumption of produced energy
     - Current relative autonomy
 
-    Some of these sensors are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity):
-
-    - The energy sensors, because the energy sensors of the individual inverters are the better choice.
-    - The power sensors that use positive and negative values, because they are hard to use in the energy dashboard. The separate sensors for each direction are always positive and are enabled instead.
-    - `Power load generated`, because it is only relevant if another inverter or generator is connected in the load path, which is uncommon.
+    The energy sensors, the power sensors that use positive and negative values, and `Power load generated` are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity). The inverters' energy sensors and the separate power sensors for each direction are easier to use.
 
 - Inverter
 
