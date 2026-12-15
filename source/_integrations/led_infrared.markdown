@@ -87,8 +87,8 @@ A light entity is created when an infrared emitter is configured.
 
 - **Light**
   - **Description**: Represents the LED device and allows it to be controlled using infrared (IR) commands.
-  - **Supported features**: Turn on, turn off, and select effects.
-  - **Available effects**: Depend on the capabilities of the configured IR remote. The 6-key remote has no effects, so the light can only be turned on and off.
+  - **Supported features**: Turn on and turn off. Selecting effects is also supported if the configured IR remote has effects.
+  - **Available effects**: Depend on the capabilities of the configured IR remote. The 6-key remote has no effects.
 
 ### Buttons
 
