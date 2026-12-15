@@ -29,6 +29,7 @@ The installation with the Home Assistant Installer has the following stages:
 3. Optionally, remove the installer from your computer.
 
 The installation guide of your system has the steps for each stage.
+For instructions on getting the Home Assistant Installer, select your system under [Supported hardware and virtual machines](#supported-hardware-and-virtual-machines).
 
 ## Supported hardware and virtual machines
 
