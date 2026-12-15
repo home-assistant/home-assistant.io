@@ -135,7 +135,8 @@ If the Home Assistant Installer doesn't work for you, you can write Home Assista
     ![Select the storage](/images/installation/rpi-select-sd-card.png)
 
 6. Write the installer onto the SD card:
-@@ -50,63 +126,99 @@
+   1. To start the process, select **Next**, then choose **Write**.
+   2. Wait for the Home Assistant OS to be written to the SD card.
 
     ![Select write](/images/installation/rpi_choose_write.png)
 
