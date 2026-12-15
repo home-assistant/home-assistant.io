@@ -70,10 +70,10 @@ icon:
   description: Overwrites icon or entity picture. You can use any icon from [Material Design Icons](https://pictogrammers.com/library/mdi/). Prefix the icon name with `mdi:`, ie `mdi:home`.
   type: string
   default: Entity domain icon
-secondary_info:
+secondary:
   required: false
-  description: "Show additional info. Values: `entity-id`, `last-changed`."
-  type: string
+  description: Content of the second line, shown under the name. Can be a string or a list of content parts. If not set, the row has no second line. See [Card content](/dashboards/content/).
+  type: [string, list]
 format:
   required: false
   description: "How the state should be formatted. Currently only used for timestamp sensors. Valid values are: `relative`, `total`, `date`, `time` and `datetime`."
