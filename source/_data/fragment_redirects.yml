@@ -317,15 +317,15 @@
   troubleshooting: /installation/troubleshooting/
 "/installation/raspberrypi/":
   writing-home-assistant-to-your-sd-card: /installation/raspberrypi/#writing-home-assistant-os-to-your-sd-card
-  other-ways-to-install-home-assistant: /installation/raspberrypi/#other-ways-to-install-the-home-assistant-operating-system
-  writing-home-assistant-with-raspberry-pi-imager: /installation/raspberrypi/#writing-home-assistant-os-with-raspberry-pi-imager
+  other-ways-to-install-home-assistant: /installation/raspberrypi/#installing-the-home-assistant-operating-system-with-the-home-assistant-installer
+  writing-home-assistant-with-raspberry-pi-imager: /installation/raspberrypi/#writing-home-assistant-os-to-your-sd-card
   write-the-image-to-your-sd-card: /installation/raspberrypi/#writing-home-assistant-os-to-your-sd-card
   install-home-assistant-operating-system: /installation/raspberrypi/#writing-home-assistant-os-to-your-sd-card
   installing-home-assistant-operating-system: /installation/raspberrypi/#writing-home-assistant-os-to-your-sd-card
   install-home-assistant-container: /installation/raspberrypi/#installing-home-assistant-container
   start-up-your-raspberry-pi: /installation/raspberrypi/#starting-up-your-raspberry-pi
   access-home-assistant: /installation/raspberrypi/#accessing-home-assistant
-  downloading-the-home-assistant-image: /installation/raspberrypi/#writing-home-assistant-os-with-raspberry-pi-imager
+  downloading-the-home-assistant-image: /installation/raspberrypi/#writing-home-assistant-os-to-your-sd-card
 "/installation/odroid/":
   enabling-spi-boot-mode: /installation/odroid/#connecting-an-odroid-n2-without-an-adapter
   enabling-usb-drive-mode: /installation/odroid/#connecting-an-odroid-n2-without-an-adapter
