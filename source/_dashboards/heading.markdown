@@ -63,7 +63,7 @@ The following badge types are available for heading cards:
 
 ### Entity badge
 
-The Entity badge allows you to display the state of an entity in the heading card.
+The entity badge shows information about an entity in the heading card, such as its state, name, or an attribute.
 
 ```yaml
 type: entity
