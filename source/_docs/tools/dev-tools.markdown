@@ -77,7 +77,7 @@ When values are cut off, such as long attributes, you can make a column wider. R
    - To use the keyboard, press <kbd>Tab</kbd> until the handle has focus, then press <kbd>←</kbd> or <kbd>→</kbd>. Hold <kbd>Shift</kbd> for larger steps. To open the menu, press <kbd>Enter</kbd> or <kbd>Space</kbd>.
    - Result: Home Assistant saves the column widths in this browser.
 
-To reset all column widths, you can also select **Customize table** {% icon "mdi:table-cog" %} > **Restore defaults**.
+To reset the column widths together with which columns are shown and their order, select **Customize table** {% icon "mdi:table-cog" %} > **Restore defaults**.
 
 ### Viewing the details of an entity
 
