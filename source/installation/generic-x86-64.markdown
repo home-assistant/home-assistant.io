@@ -40,10 +40,12 @@ In this guide, *mini PC* means the x86-64 computer that will run Home Assistant.
 
 Before you install the Home Assistant Operating System, connect the mini PC and change a few settings in its BIOS.
 The BIOS is the settings menu of the mini PC. It opens before any operating system starts.
-To start Home Assistant OS, the mini PC needs UEFI boot mode enabled and Secure Boot disabled.
-To start the mini PC from a USB stick, booting from USB must be allowed.
-So that Home Assistant OS can find the drive, the SATA mode must be AHCI.
-The Home Assistant Installer also reminds you of this.
+Make sure the following are set in the mini PC's BIOS:
+
+- UEFI boot mode must be enabled.
+- Secure Boot must be disabled.
+- To start the mini PC from a USB stick, booting from USB must be allowed.
+- The SATA mode must be AHCI for Home Assistant OS to find the drive.
 
 Every BIOS looks different, and the settings can have slightly different names. Some tips for finding your way:
 
