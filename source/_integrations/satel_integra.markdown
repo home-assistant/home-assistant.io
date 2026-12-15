@@ -158,7 +158,7 @@ automation: |
     - trigger: time
       at: "04:00:00"
   actions:
-    - action: satel_integra.set_time
+    - action: satel_integra.set_date_time
       data:
         config_entry_id: a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4
 {% endexample %}

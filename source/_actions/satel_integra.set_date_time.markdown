@@ -1,6 +1,6 @@
 ---
 title: "Set date & time"
-action: satel_integra.set_time
+action: satel_integra.set_date_time
 domain: satel_integra
 description: "Sets the date and time on a Satel Integra alarm panel."
 ---
@@ -38,11 +38,11 @@ Date & time:
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `satel_integra.set_time`. A basic example looks like this:
+In YAML, refer to this action as `satel_integra.set_date_time`. A basic example looks like this:
 
 {% example %}
 action: |
-  action: satel_integra.set_time
+  action: satel_integra.set_date_time
   data:
     config_entry_id: a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4
     datetime: "2026-11-22 15:00:00"
@@ -94,7 +94,7 @@ automation: |
     - trigger: time
       at: "04:00:00"
   actions:
-    - action: satel_integra.set_time
+    - action: satel_integra.set_date_time
       data:
         config_entry_id: a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4
 {% endexample %}
@@ -122,7 +122,7 @@ automation: |
       from: "on"
       to: "off"
   actions:
-    - action: satel_integra.set_time
+    - action: satel_integra.set_date_time
       data:
         config_entry_id: a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4
 {% endexample %}
