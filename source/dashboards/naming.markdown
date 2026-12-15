@@ -42,15 +42,16 @@ To change the name only on one card or badge, set the name in the card or badge 
 
 1. In the top-right corner of your dashboard, select **Edit dashboard** ({% icon "mdi:pencil" %}), then select {% icon "mdi:pencil" %} on the card or badge you want to change.
 2. If the editor has a **Content** section, expand it.
-3. In the **Name** field, choose how to build the name:
-   - To combine parts of the name, select **Composed**.
-     - To add a part, select **Add**, then select **Entity**, **Device**, **Parent device**, **Area**, or **Floor**.
-       To add your own text, enter it in the search field and select it.
-     - To change the order, drag the parts.
-     - To remove a part, select its {% icon "mdi:close" %} button.
-   - To enter your own name, select **Custom** and enter the name.
-4. To go back to the default name, select **Restore default name** ({% icon "mdi:restore" %}).
-5. Select **Save**.
+3. In the **Name** field, build the name from its parts:
+   - To add a part, select **Add**, then select **Entity name**, **Device name**, **Parent device name**, **Area name**, or **Floor name**.
+     Next to each option, you see the current value for the entity.
+   - To add your own text, select **Add**, then select **Text**. Enter your text and select {% icon "mdi:check" %}.
+   - To change a part, select it.
+   - To change the order, drag the parts.
+   - To remove a part, select its {% icon "mdi:close" %} button.
+   - To use only your own name, remove the other parts and keep your text.
+   - To go back to the default name, select **Restore default** ({% icon "mdi:restore" %}).
+4. Select **Save**.
 
 You can also set the name in YAML, as described in the following sections.
 
