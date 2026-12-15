@@ -117,6 +117,23 @@ In **offline mode**, most entities will become unavailable. Only those marked wi
 The integration exposes a {% term calendar %} for the machine's auto-on/off schedule. It only displays the schedule; you can't make changes to the schedule from the calendar.
 The schedule will be displayed recurrently: If you set the machine to start up on Mondays at 8:00 and shut down at 9:00, you will get events for all Mondays in your calendar. On days when you have the auto on/off feature disabled, you will not get an event in the calendar. Also, if you have the auto on/off feature disabled globally (for example, through the switch "Auto on/off"), there will be no events in the calendar.
 
+## Water heater
+
+| Water heater name | Description | Available for machines | Controllable through | Remarks |
+|-------------------|-------------| ---------------------- | -------------------- | ------- |
+| **Coffee boiler** | Shows the current temperature of the coffee boiler and lets you set its target temperature | `all` | {% icon "material-symbols:cloud-outline" title="La Marzocco Cloud" %} <iconify-icon inline title="Bluetooth" icon="material-symbols:bluetooth"></iconify-icon> | Only created when the machine is set up with Bluetooth |
+| **Steam boiler** | Shows the current temperature of the steam boiler and lets you set its target temperature | `GS3 AV`, `GS3 MP` | {% icon "material-symbols:cloud-outline" title="La Marzocco Cloud" %} <iconify-icon inline title="Bluetooth" icon="material-symbols:bluetooth"></iconify-icon> | Only created when the machine is set up with Bluetooth |
+
+The current temperature is only shown while the machine is turned on and connected over Bluetooth, as it is sent over the Bluetooth connection that is held active for real-time updates (see [Data updates](#data-updates)). The target temperature and the operation mode stay available without it.
+
+The operation mode of a water heater shows the mode of the machine, or **Off** while its boiler is turned off:
+
+| Machine mode | Operation mode |
+|--------------|----------------|
+| Brewing mode | Electric |
+| Eco mode | Eco |
+| Standby | Off |
+
 ## Supported devices
 
 Currently, only devices from the **"Home"** range are supported:

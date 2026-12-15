@@ -1,18 +1,7 @@
 ---
-title: Sony TV RS-232
 description: Instructions on how to integrate Sony Bravia TVs via their RS-232 serial port into Home Assistant.
-ha_categories:
-  - media_entertainment.tv_streaming
 ha_release: 2027.1
-ha_iot_class: Local Polling
-ha_codeowners:
-  - '@bbangert'
-ha_config_flow: true
 ha_domain: sony_tv_rs232
-ha_platforms:
-  - media_player
-ha_integration_type: device
-ha_quality_scale: bronze
 ---
 
 The **Sony TV RS-232** {% term integration %} lets you control Sony Bravia TVs through their RS-232 serial port. Home Assistant talks directly to the TV, so it works locally and on TVs whose network control is disabled. It also suits installs that were wired for serial, like wall-mounted TVs or rooms with a serial matrix.
