@@ -189,7 +189,7 @@ Every app with write access to the `share` folder can replace the socket and cap
 Keep the following in mind:
 
 - The app needs read and write access to the `share` folder to create the socket.
-- The socket is owned by `root` and the `root` group, and is not accessible to other users. Home Assistant Core runs as `root`, so it can connect. Apps that do not run as `root` cannot connect through the socket.
+- The socket is owned by `root` and the `root` group, and is readable and writable by both. Other users cannot connect. Home Assistant Core runs as `root`, so it can connect. Apps that run as another user and are not in the `root` group cannot connect through the socket.
 - Connections through the socket use the same logins as the network ports.
 
 When the app offers a Unix socket that Home Assistant can reach, the automatic setup of the MQTT integration and the discovery of the app ask how Home Assistant connects. Select **Through the unix socket (recommended)** to use the socket, or **Over the network**. Existing MQTT integration entries are not converted automatically. To use the Unix socket for an existing entry, reconfigure the MQTT broker settings and select **Through a unix socket**.
