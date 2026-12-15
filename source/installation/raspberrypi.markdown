@@ -21,12 +21,17 @@ Home Assistant Container doesn't support apps.
 
 To install Home Assistant on a Raspberry Pi, you need the following hardware:
 
-- [Raspberry Pi 5](https://www.amazon.com/dp/B0CRSPKPNG) or [Raspberry Pi 4](https://www.amazon.com/dp/B07TC2BK1X) with [power supply](https://www.amazon.com/dp/B07TYQRXTK) (make sure to choose a model with at least 2&nbsp;GB of RAM).
-- [Micro SD Card](https://www.amazon.com/dp/B07G3GMRYF).
+<div class="hardware-list">
+
+- ![](/images/installation/hardware/raspberry-pi-5.svg)[Raspberry Pi 5](https://www.amazon.com/dp/B0CRSPKPNG) or [Raspberry Pi 4](https://www.amazon.com/dp/B07TC2BK1X) (make sure to choose a model with at least 2&nbsp;GB of RAM).
+- ![](/images/installation/hardware/power-supply.svg)[Power supply](https://www.amazon.com/dp/B07TYQRXTK) for your Raspberry Pi.
+- ![](/images/installation/hardware/sd-card.svg)[Micro SD Card](https://www.amazon.com/dp/B07G3GMRYF).
   - Ideally get one that is [Application Class 2](https://www.sdcard.org/developers/overview/application/index.html). Check for the label **A2** on the card. Application Class 2 cards perform better especially on small read and write operations and are better suited to host applications.
   - Make sure to use a card that provides at least 32&nbsp;GB.
-- SD Card reader. This is already part of most laptops, but you can purchase a [standalone USB adapter](https://www.amazon.com/dp/B0B9QZ4W4Y) if you don't have one. Any brand works.
-- [Ethernet cable](https://www.amazon.com/dp/B00N2VISLW). An Ethernet connection is more reliable and highly recommended. Home Assistant can also work with Wi-Fi, which you can set up in the Home Assistant Installer.
+- ![](/images/installation/hardware/card-reader.svg)SD Card reader. This is already part of most laptops, but you can purchase a [standalone USB adapter](https://www.amazon.com/dp/B0B9QZ4W4Y) if you don't have one. Any brand works.
+- ![](/images/installation/hardware/ethernet-cable.svg)[Ethernet cable](https://www.amazon.com/dp/B00N2VISLW). An Ethernet connection is more reliable and highly recommended. Home Assistant can also work with Wi-Fi, which you can set up in the Home Assistant Installer.
+
+</div>
 
 {% note %}
 Remember to ensure you're using an [appropriate power supply](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#power-supply) with your Raspberry Pi. Mobile chargers may not be suitable, since some are designed to only provide the full power with that manufacturer's handsets. USB ports on your computer also will not supply enough power and must not be used.
