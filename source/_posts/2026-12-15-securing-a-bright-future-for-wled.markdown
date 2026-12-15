@@ -10,7 +10,7 @@ categories:
   - Announcements
 external_url: "https://www.openhomefoundation.org/blog/securing-a-bright-future-for-wled/"
 external_source: "Open Home Foundation"
-og_image: "https://www.openhomefoundation.org/assets/images/blog/securing-a-bright-future-for-wled/og.webp"
+og_image: "https://www.openhomefoundation.org/assets/images/blog/securing-a-bright-future-for-wled/card.webp"
 ---
 
 When Christian Schwinne wanted to control his LED strips from his phone back in 2016, he couldn’t find the software to do it, so he built it himself. It’s a story that strikes a chord with me. A few years earlier, I’d started Home Assistant in much the same way: to take control of my own smart lights.<!--more-->
