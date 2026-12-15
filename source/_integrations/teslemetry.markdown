@@ -111,6 +111,8 @@ These are the entities available in the Teslemetry integration. Not all entities
 |Button|Honk horn|Yes|
 |Button|Keyless driving|Yes|
 |Button|Play fart|Yes|
+|Button|Start battery preconditioning|Yes|
+|Button|Stop battery preconditioning|Yes|
 |Button|Wake|Yes|
 |Climate|Cabin overheat protection|Yes|
 |Climate|Climate|Yes|
