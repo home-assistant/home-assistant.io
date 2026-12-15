@@ -82,6 +82,7 @@ Each item shows the name you see in the Home Assistant interface, followed by th
 - **Duration** (`duration`): Duration, in `d`, `h`, `min`, `s`, `ms`, or `μs`.
 - **Energy** (`energy`): Energy, in `J`, `kJ`, `MJ`, `GJ`, `mWh`, `Wh`, `kWh`, `MWh`, `GWh`, `TWh`, `cal`, `kcal`, `Mcal`, `Gcal`, or `thm`.
 - **Energy per distance** (`energy_distance`): Energy used per distance, in `kWh/100km`, `Wh/km`, `mi/kWh`, or `km/kWh`.
+- **Energy price** (`energy_price`): Price of one unit of energy, such as an electricity tariff. The unit is a three-letter currency code from [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217#Active_codes) over one of the `energy` units, such as `EUR/kWh` or `SEK/MWh`.
 - **Stored energy** (`energy_storage`): Stored energy, such as in a battery, in `J`, `kJ`, `MJ`, `GJ`, `mWh`, `Wh`, `kWh`, `MWh`, `GWh`, `TWh`, `cal`, `kcal`, `Mcal`, `Gcal`, or `thm`.
 - **Sensor** (`enum`): A sensor with a fixed list of possible text states.
 - **Frequency** (`frequency`): Frequency, in `mHz`, `Hz`, `kHz`, `MHz`, or `GHz`.
