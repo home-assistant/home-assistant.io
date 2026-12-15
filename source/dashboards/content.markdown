@@ -11,11 +11,11 @@ related:
 ---
 
 Some dashboard cards and badges let you choose the text they show about an {% term entity %}.
-You can combine several pieces of information in one text, like the names of the entity, its state, and its attributes.
+You can combine several pieces of information, such as the entity's name, state, and attributes.
 
-For example, a card for a light can show `Living room Bar lamp`, or `On · 68% · 5 minutes ago`.
+For example, a card for a light can show "Living room Bar lamp" or "On · 68% · 5 minutes ago".
 
-## Parts of the content
+## Card content: different parts
 
 The content is built from parts, shown in the order you choose:
 
@@ -24,11 +24,11 @@ The content is built from parts, shown in the order you choose:
 - **Attributes**: Any attribute of the entity, like the brightness of a light or the current temperature of a thermostat.
 - **Text**: Your own text, like a label.
 
-Home Assistant separates the parts for you: names with a space, the state and attributes with a dot (`·`).
-For example, **Area name** and **Entity name** show `Living room Bar lamp`, and **State** and **Brightness** show `On · 68%`.
+Home Assistant adds the separators for you. Names and text are separated with a space. The state and attributes are separated with a dot (`·`).
+For example, **Area name** and **Entity name** show "Living room Bar lamp", and **State** and **Brightness** show "On · 68%".
 
 A part without a value is left out. For example, the area name is not shown when the entity has no area.
-If none of the attributes has a value and the content doesn't show the state, the state is shown instead.
+If the content has attributes but no state, and none of the attributes has a value, the card shows the state instead.
 
 ## Default content
 
@@ -38,7 +38,7 @@ Depending on the option, the default is the name or the state of the entity:
 - **Name**: The default name of the entity. See [default name](/dashboards/naming/#default-name).
 - **State**: The state of the entity. For some entities, it shows more useful information instead. For example, a light shows its brightness, and a climate entity shows its state and its current temperature.
 
-The documentation of each card tells you which default its options use.
+Each card's documentation lists the default for each option.
 
 ## Changing the content in the dashboard editor
 
@@ -51,16 +51,17 @@ The documentation of each card tells you which default its options use.
    - To change a part, select it.
    - To change the order, drag the parts. If the card has several of these fields, you can also drag a part from one field to another.
    - To remove a part, select its {% icon "mdi:close" %} button.
-4. To show nothing, remove all the parts.
-5. To go back to the default content, select **Restore default** ({% icon "mdi:restore" %}).
-6. Select **Save**.
+   - To show nothing, remove all the parts.
+   - To go back to the default content, select **Restore default** ({% icon "mdi:restore" %}).
+4. Select **Save**.
 
 ## Content in YAML
 
 You can also set the content in YAML.
-The name of the option depends on the card. The following snippets use an option called `secondary`.
+The name of the option depends on the card.
+The following snippets use an option called `secondary`.
 
-To show a fixed text, use a string:
+To show fixed text, use a string:
 
 ```yaml
 secondary: "My custom text"

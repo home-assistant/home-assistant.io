@@ -1,18 +1,7 @@
 ---
-title: Zendure
 description: Instructions on how to integrate Zendure energy storage devices into Home Assistant.
-ha_categories:
-  - energy.solar_batteries
 ha_release: 2027.1
-ha_iot_class: Local Polling
-ha_config_flow: true
-ha_codeowners:
-  - '@shinecodes-lala'
 ha_domain: zendure
-ha_platforms:
-  - sensor
-ha_integration_type: device
-ha_quality_scale: bronze
 ---
 
 The **Zendure** {% term integration %} lets you monitor [Zendure](https://zendure.com/) home energy storage systems, such as the SolarFlow 2400 AC+, directly over your local network.
