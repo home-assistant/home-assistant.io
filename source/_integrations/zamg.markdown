@@ -35,7 +35,7 @@ The forecast is updated every hour and covers about the next two days. It is ava
 
 GeoSphere Austria's weather symbols don't distinguish day and night. The integration shows the condition **Clear, night** instead of **Sunny** when the forecast global radiation of the hour is 0. An hour with sunrise or sunset counts as daytime.
 
-The station data does not depend on the forecast: if the forecast cannot be fetched, the station values are still updated, and the condition is unknown until the forecast is available again.
+The station data does not depend on the forecast: if the forecast cannot be fetched, the station values are still updated. The last forecast is kept for up to 3 hours. After that, the condition and cloud coverage are unknown and no hourly forecast is available, until the forecast can be fetched again.
 
 ## Sensor
 
