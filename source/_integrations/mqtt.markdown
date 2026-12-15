@@ -92,7 +92,7 @@ To change the settings later, follow these steps:
 
 1. Go to **{% my integrations title="Settings > Devices & services" %}**.
 2. Select the MQTT integration.
-3. Reconfigure the MQTT broker settings via {% my integrations title="**Settings** > **Devices & services**" %}, select {% icon "mdi:dots-vertical" %}, and select **Reconfigure**.
+3. Select {% icon "mdi:dots-vertical" %} **Menu**, and then select **Reconfigure**.
 4. Select **Over the network (hostname or IP address)** or **Through a unix socket**. The configured option is marked with a check mark (✓). During an automatic fallback to the network, the Unix socket stays marked, because it is still the configured option.
 
 MQTT subentries can also be reconfigured. Additional entities can be added, or an entity can be removed from the sub entry. Each MQTT subentry holds one MQTT device. The MQTT device must have at least one entity.
@@ -296,7 +296,7 @@ With `use_identity_as_username`, Mosquitto uses the common name (CN) of the clie
 
 1. Go to **{% my integrations title="Settings > Devices & services" %}**.
 2. Select the MQTT integration.
-3. Select {% icon "mdi:dots-vertical" %} and select **Reconfigure**, and then select **Over the network (hostname or IP address)**.
+3. Select {% icon "mdi:dots-vertical" %} **Menu**, select **Reconfigure**, and then select **Over the network (hostname or IP address)**.
 4. Set **Port** to `8883`. When you use the Mosquitto broker app, keep `core-mosquitto` as **Broker**, and keep the username and password.
 5. Expand **Other settings**, and set the following:
    - **Broker certificate validation**: **Custom**
