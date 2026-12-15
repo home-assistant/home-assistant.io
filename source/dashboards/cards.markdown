@@ -86,7 +86,7 @@ You can choose to show or hide certain cards or [badges](/dashboards/badges/) ba
    - On the tile card and the entity badge, they are on the **Extras** tab, under **Visibility**.
    - On the other cards and badges, they are on the **Visibility** tab.
    - Troubleshooting: Don't see the visibility settings?
-     - They are not available inside nested cards: vertical stack, horizontal stack, and grid card
+     - They are not available inside nested cards: vertical stack, horizontal stack, and grid card.
 2. Select the type of condition, and enter the parameters.
    - If you define multiple conditions, the card or badge is only shown when all conditions are met.
    - If you did not define any conditions, the card or badge is always shown to all users.
