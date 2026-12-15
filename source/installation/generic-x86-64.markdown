@@ -147,7 +147,7 @@ To install Home Assistant OS from a USB installer, follow these steps:
 4. On the **How will you install?** screen, select **Create a USB installer**.
 5. On the **Select your drive** screen, select your USB stick, then select **Next**.
    - On Windows, the installer first says that writing to a drive needs administrator access. Select **Restart as administrator**, then select **Yes** in the Windows prompt. The installer opens again on this step, with your choices kept.
-   - Check the size and name of the drive, so that you don't erase another drive. On macOS and Linux, the installer shows the name that your file manager shows for the drive.
+   - Check the size and name of the drive, so that you don't erase another drive.
    - If your USB stick isn't listed, select **Refresh**.
 6. On the **Ready to create** screen, check your selections, then select **Create**.
 7. In the **Erase drive and create?** dialog, select **Erase and create**.
@@ -197,7 +197,7 @@ To write Home Assistant OS to the drive of your mini PC, follow these steps:
    - The **ARM (aarch64)** option is for ARM64 computers with UEFI firmware. For example, Ampere-based servers. This guide doesn't cover them. For these computers, refer to [Generic systems](https://contributors.home-assistant.io/os/operating-system/generic/) in the developer documentation.
 6. On the **Select your drive** screen, select the drive of the mini PC, then select **Next**.
    - On Windows, the installer first says that writing to a drive needs administrator access. Select **Restart as administrator**, then select **Yes** in the Windows prompt. The installer opens again on this step, with your choices kept.
-   - Check the size and name of the drive, so that you don't erase another drive. On macOS and Linux, the installer shows the name that your file manager shows for the drive.
+   - Check the size and name of the drive, so that you don't erase another drive.
    - If the drive isn't listed, select **Refresh**.
 7. Under **Set up Wi-Fi**, leave **Connect to Wi-Fi** turned off to use Ethernet.
    - Ethernet is recommended. For more information, refer to [How Home Assistant runs](/installation/how-home-assistant-runs/).
