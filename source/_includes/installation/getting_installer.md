@@ -1,6 +1,6 @@
 The Home Assistant Installer runs on your computer, not on the {{ include.device }}.
 It's available for Windows, macOS, and Linux.
-It looks up the latest version of the {% term "Home Assistant Operating System" %} on `version.home-assistant.io`, downloads it from GitHub, and checks its signature with Sigstore, so your computer needs an internet connection.
+It looks up the latest version of the {% term "Home Assistant Operating System" %}, downloads it from GitHub, and verifies its signature, so your computer needs an internet connection.
 
 Select the tab for your computer, then get the installer and start it.
 
