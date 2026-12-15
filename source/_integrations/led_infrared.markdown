@@ -269,10 +269,26 @@ If your LED Infrared setup is not working as expected, first make sure the infra
 
 Some remotes can use overlapping infrared codes with other devices, which may cause the same code to be interpreted for different functions. If you notice unexpected behavior, try isolating the remote or checking whether another infrared device is using similar codes.
 
-If a light that uses the 21-key remote with **Flash**, **Strobe**, **Fade**, and **Smooth** keys stops reacting after **Strobe**, **Fade**, or dimming was selected with the remote, press **Off** on the remote several times until the light turns off.
-If that does not help, disconnect the light from its power or remove its batteries for a moment.
-
 For additional troubleshooting steps and guidance, see the [infrared troubleshooting](/connectivity/infrared/#troubleshooting) section.
+
+{% details "The light hardly reacts after Strobe, Fade, or dimming" %}
+
+### Symptom: The light hardly reacts after Strobe, Fade, or dimming
+
+A light that uses the 21-key remote with **Flash**, **Strobe**, **Fade**, and **Smooth** keys stops reacting to Home Assistant and its remote, or only reacts now and then.
+This happens after **Strobe**, **Fade**, or one of the brightness keys was pressed on the remote.
+
+#### Description
+
+While the light runs **Strobe** or **Fade**, or after it is dimmed, it only catches infrared commands occasionally.
+Home Assistant does not offer these functions for this remote, but they can still be selected with the remote itself.
+
+#### Resolution
+
+1. Press **Off** on the remote, or turn off the light in Home Assistant, several times until the light turns off.
+2. If that does not help, disconnect the light from its power or remove its batteries for a moment.
+
+{% enddetails %}
 
 If you need to report an issue, enable [debug logging](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics), then reload the integration. Reproduce the issue, disable debug logging, and attach the automatically downloaded debug log to your report.
 
