@@ -33,16 +33,7 @@ If unavailable, we also recommend the [ODROID-C4](https://ameridroid.com/product
 - ![](/images/installation/hardware/emmc-module.svg)[eMMC module](https://ameridroid.com/products/emmc-module-n2-linux-red-dot) or SD card
 - ![](/images/installation/hardware/emmc-card-reader.svg)SD card reader or USB eMMC adapter, to connect the boot medium to your computer
 
-<<<<<<< Updated upstream
-Related components:
-
-- [Power Supply](https://ameridroid.com/products/12v-2a-power-supply-plug)
-- [CR2032 Coin Cell](https://ameridroid.com/products/rtc-bios-battery)
-- [eMMC Module](https://ameridroid.com/products/emmc-module-n2-linux-red-dot)
-- [Case](https://ameridroid.com/products/odroid-n2-case)
-=======
 </div>
->>>>>>> Stashed changes
 
 ## Installing the Home Assistant Operating System with the Home Assistant Installer
 
