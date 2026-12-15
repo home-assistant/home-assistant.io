@@ -9,8 +9,6 @@ related_actions:
 
 The **Viessmann ViCare: Schedule holiday** action schedules a holiday program of your Viessmann heating device for a start and an end date. The device switches to the program on the start date and back to its normal operation after the end date.
 
-{% include actions/targets.md domain="climate" %}
-
 {% include actions/ui_header.md %}
 
 To schedule a holiday from an automation or a script:
@@ -20,8 +18,9 @@ To schedule a holiday from an automation or a script:
 3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
 4. In the **Then do** section, select **Add action**.
 5. From the search box, search for and select **Viessmann ViCare: Schedule holiday**.
-6. Select the climate entity as the target, then enter the **Start date** and the **End date**.
-7. Select **Save**.
+6. Select what you want to control. Under **By target** (see [Targets](#targets)), select the climate entity of your Viessmann device.
+7. Enter the **Start date** and the **End date**.
+8. Select **Save**.
 
 ### Options in the UI
 
@@ -51,7 +50,7 @@ action: |
     end_date: "2027-01-06"
 {% endexample %}
 
-This schedules the holiday program from December 20 to January 6.
+This schedules the **Holiday** program from December 20, 2026, to January 6, 2027.
 
 ### Options in YAML
 
@@ -71,12 +70,14 @@ end_date:
   type: string
 {% endoptions_yaml %}
 
+{% include actions/targets.md domain="climate" %}
+
 ## Good to know
 
-- The holiday program applies to the whole device, not only to the heating circuit of the climate entity you target. Target only one climate entity per device: every additional one sends the same command again and counts against the daily API limit.
-- Not every device has the **Holiday at home** program. If yours doesn't, the action fails with an error saying the device does not support it.
-- Some devices reject a holiday that starts and ends on the same day.
-- The **Holiday** and **Holiday at home** binary sensors and their start and end date sensors show the scheduled holiday.
+- The holiday program applies to the whole device, not only to the heating circuit of the climate entity you target. Target only one climate entity per device. Each additional entity sends the same command again, which counts against the daily API limit.
+- Not every device has the **Holiday at home** program. If yours doesn't, the action fails with the error "This device does not support the holiday_at_home program".
+- Some devices don't accept a holiday that starts and ends on the same day. The action then fails with an error that starts with "Unable to schedule the holiday program".
+- The **Holiday** and **Holiday at home** binary sensors show whether the program is active. Their start and end date sensors show the scheduled dates.
 
 {% include actions/try_it.md %}
 
@@ -86,14 +87,17 @@ end_date:
 
 This automation schedules the holiday program when an all-day event called "Holiday" starts in your calendar. All-day events end on the day after their last day, so the end date is moved back by one day.
 
-- Trigger: an event starts in the calendar
-- Condition: the event is called "Holiday"
-- Action: schedule the holiday
-  - Target: the living room climate entity
-  - Start date: the first day of the event
-  - End date: the last day of the event
+- **Trigger**: Calendar
+  - **Entity**: Family (`calendar.family`)
+  - **Event**: Event start
+- **Condition**: Template
+  - **Value template**: The event is an all-day event called "Holiday"
+- **Action**: Viessmann ViCare: Schedule holiday
+  - **Target**: Living room (`climate.living_room`)
+  - **Start date**: The first day of the event
+  - **End date**: The last day of the event
 
-{% details "Show example YAML" %}
+{% details "YAML example for scheduling the holiday from a calendar" %}
 
 {% example %}
 automation: |
@@ -104,14 +108,18 @@ automation: |
       entity_id: calendar.family
   conditions:
     - condition: template
-      value_template: "{{ trigger.calendar_event.summary == 'Holiday' }}"
+      value_template: >
+        {{ trigger.calendar_event.all_day
+           and trigger.calendar_event.summary == 'Holiday' }}
   actions:
     - action: vicare.schedule_holiday
       target:
         entity_id: climate.living_room
       data:
         start_date: "{{ trigger.calendar_event.start }}"
-        end_date: "{{ (strptime(trigger.calendar_event.end, '%Y-%m-%d') - timedelta(days=1)).date() }}"
+        end_date: >
+          {{ (as_datetime(trigger.calendar_event.end)
+              - timedelta(days=1)).date() }}
 {% endexample %}
 
 {% enddetails %}

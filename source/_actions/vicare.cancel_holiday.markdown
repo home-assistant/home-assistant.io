@@ -9,8 +9,6 @@ related_actions:
 
 The **Viessmann ViCare: Cancel holiday** action cancels a holiday program of your Viessmann heating device, whether it is still scheduled or already running.
 
-{% include actions/targets.md domain="climate" %}
-
 {% include actions/ui_header.md %}
 
 To cancel a holiday from an automation or a script:
@@ -20,7 +18,7 @@ To cancel a holiday from an automation or a script:
 3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
 4. In the **Then do** section, select **Add action**.
 5. From the search box, search for and select **Viessmann ViCare: Cancel holiday**.
-6. Select the climate entity as the target.
+6. Select what you want to control. Under **By target** (see [Targets](#targets)), select the climate entity of your Viessmann device.
 7. Select **Save**.
 
 ### Options in the UI
@@ -42,7 +40,7 @@ action: |
     entity_id: climate.living_room
 {% endexample %}
 
-This cancels the holiday program of the device.
+This cancels the **Holiday** program of the device that `climate.living_room` belongs to.
 
 ### Options in YAML
 
@@ -54,10 +52,12 @@ program:
   default: holiday
 {% endoptions_yaml %}
 
+{% include actions/targets.md domain="climate" %}
+
 ## Good to know
 
-- The holiday program applies to the whole device, so cancelling it through one climate entity cancels it for all heating circuits of the device. Target only one climate entity per device: every additional one sends the same command again and counts against the daily API limit.
-- Not every device has the **Holiday at home** program. If yours doesn't, the action fails with an error saying the device does not support it.
+- The holiday program applies to the whole device. Canceling it through one climate entity cancels it for all heating circuits of the device. Target only one climate entity per device. Each additional entity sends the same command again, which counts against the daily API limit.
+- Not every device has the **Holiday at home** program. If yours doesn't, the action fails with the error "This device does not support the holiday_at_home program".
 
 {% include actions/try_it.md %}
 
@@ -67,12 +67,16 @@ program:
 
 This automation cancels the holiday program as soon as someone is home again.
 
-- Trigger: the number of people at home rises above zero
-- Condition: the holiday program is active
-- Action: cancel the holiday
-  - Target: the living room climate entity
+- **Trigger**: Numeric state
+  - **Entity**: Home (`zone.home`)
+  - **Above**: 0
+- **Condition**: State
+  - **Entity**: Holiday (`binary_sensor.heating_holiday`)
+  - **State**: On
+- **Action**: Viessmann ViCare: Cancel holiday
+  - **Target**: Living room (`climate.living_room`)
 
-{% details "Show example YAML" %}
+{% details "YAML example for canceling the holiday when you come home early" %}
 
 {% example %}
 automation: |
