@@ -299,7 +299,7 @@ sitewide_banner:
 - `type` (required): the banner's style. Only `security` is supported: HA Yellow with HA Black text, a warning icon, and a **More info** button. The build fails if the type is missing or unknown.
 - `title` (optional): the bold text at the start of the banner. Defaults to the post title. Keep it short, such as "Critical security update", because post titles are usually too long for a banner.
 - `message` (optional): one short sentence after the title that says what readers need to do. Use sentence case and end with a period.
-- `until` (optional): the last day the banner is shown, as `YYYY-MM-DD`. Without it, the banner stays until someone removes `sitewide_banner` from the post.
+- `until` (optional): the last day the banner is shown, as `YYYY-MM-DD` in UTC. For example, for a banner that stays up for a week from a post dated December 11, use `until: 2026-12-17`. Without it, the banner stays until someone removes `sitewide_banner` from the post.
 
 `sitewide_banner: security` on its own also works, with the post title as the banner text.
 
@@ -307,7 +307,7 @@ How the banner works:
 
 - The whole banner is one link to the post. On phones, it shows the full message over several lines rather than cutting it short.
 - Only one banner is shown at a time. If several posts have `sitewide_banner`, the post with the newest publish date wins. Live updates don't change which post that is.
-- The banner is set when the site is built. It appears or changes with the next deploy after the post is merged. A banner with `until` disappears with the first deploy after that day, not at midnight exactly.
+- The banner is set when the site is built. It appears or changes with the next deploy after the post is merged. A banner with `until` is hidden from midnight UTC after that day: visitors' browsers hide it on time, and builds after that day leave it out, so no deploy is needed to take it down.
 - Removing the banner is a separate step from resolving the event. After a security incident is resolved, people still need to update, so keep the banner up until most people have. Then remove `sitewide_banner` or set `until`.
 - Each click on the banner sends a **Site Banner** event to Plausible, with a `link` property set to the post's URL. This shows how much each banner is used.
 - The code is in `plugins/sitewide_banner.rb` and `source/_includes/site/alert_banner.html`, with styles in `sass/homeassistant/_overrides.scss` (`.alert-banner`). ESPHome and Music Assistant use the same banner design on their own sites.

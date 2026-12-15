@@ -13,6 +13,7 @@ sitewide_banner:
   type: security
   title: Critical security update
   message: Update to Home Assistant 2026.12.2 or later.
+  until: 2026-12-17
 ---
 
 <img src="/images/blog/2026-12-critical-security-update-in-home-assistant-2026-12-2/art.webp" alt="Critical security update in Home Assistant 2026.12.2" style="border: 0;box-shadow: none;">
