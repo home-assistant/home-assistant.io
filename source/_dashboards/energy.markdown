@@ -29,7 +29,7 @@ To show or hide cards on the built-in Energy dashboard, see [customizing the Ene
 
 This card allows you to pick what data to show. Changing it in this card will influence the data in all other cards.
 Specific dates and ranges can be selected by opening the date range picker. The current period can be compared to the previous one using the compare data option within the menu.
-With `show_combine_sources`, the menu also has a **Combine sources** option for the energy cards linked to this date picker. The Energy dashboard turns it on for its **Electricity**, **Gas**, and **Water** tabs when they have two or more sources of the same type. For more information, see [combining sources of the same type](/docs/energy/#combining-sources-of-the-same-type).
+With `show_combine_sources`, the menu also has a **Combine sources** option for the energy cards linked to this date picker. The Energy dashboard turns it on for its **Electricity**, **Gas**, **Water**, and **Heat** tabs when they have two or more sources of the same type. For more information, see [combining sources of the same type](/docs/energy/#combining-sources-of-the-same-type).
 
 ### YAML configuration
 
@@ -233,6 +233,105 @@ combine_sources:
 type: energy-gas-graph
 ```
 
+## Gas devices detail graph
+
+<p class='img'>
+  <img src='/images/dashboards/energy/gas-devices-detail-graph.png' alt='Screenshot of the gas devices detail graph card'>
+  Screenshot of the gas devices detail graph card.
+</p>
+
+The **Gas devices detail graph** card shows the gas usage of your individual devices on a time scale, in the unit of your gas sources. Untracked consumption is what your gas sources used that none of the devices account for.
+
+This card displays historical gas data based on the selected date range from the energy date picker.
+
+### YAML configuration
+
+The following YAML options are available:
+
+{% configuration %}
+type:
+  required: true
+  description: "`gas-devices-detail-graph`"
+  type: string
+collection_key:
+  required: false
+  description: "Collection key to use for the card. This links the card to a specific energy dashboard collection. If not provided, defaults to the current dashboard page URL."
+  type: string
+title:
+  required: false
+  description: The title of the card.
+  type: string
+max_devices:
+  required: false
+  description: By default, this card will show all your gas devices. Optionally, the number of devices can be limited by adding the `max_devices` option and specifying the maximum number of devices to show. If there are more devices available than shown, the devices with the highest gas usage are shown.
+  type: integer
+expand_legend:
+  required: false
+  description: Show all legend items when the card loads. By default, a long legend is collapsed and you select **More** to see the remaining items, which can hide entries such as untracked consumption.
+  type: boolean
+  default: false
+{% endconfiguration %}
+
+### Example
+
+```yaml
+type: gas-devices-detail-graph
+```
+
+## Gas devices graph
+
+<p class='img'>
+  <img src='/images/dashboards/energy/gas-devices-graph.png' alt='Screenshot of the gas devices graph card'>
+  Screenshot of the gas devices graph card.
+</p>
+
+The **Gas devices graph** card shows the gas usage per device, in the unit of your gas sources. It is sorted by usage. Untracked consumption is what your gas sources used that none of the devices account for.
+
+This card displays historical gas data based on the selected date range from the energy date picker.
+
+### YAML configuration
+
+The following YAML options are available:
+
+{% configuration %}
+type:
+  required: true
+  description: "`gas-devices-graph`"
+  type: string
+collection_key:
+  required: false
+  description: "Collection key to use for the card. This links the card to a specific energy dashboard collection. If not provided, defaults to the current dashboard page URL."
+  type: string
+title:
+  required: false
+  description: The title of the card.
+  type: string
+max_devices:
+  required: false
+  description: By default, this card will show all your gas devices. Optionally, the number of devices can be limited by adding the `max_devices` option and specifying the maximum number of devices to show. If there are more devices available than shown, the devices with the highest gas usage are shown.
+  type: integer
+modes:
+  required: false
+  description: "List of chart types the card can show, `bar` and/or `pie`. If more than one is listed, a button in the card header switches between them. If not set, both are available."
+  type: list
+hide_compound_stats:
+  required: false
+  description: Hide upstream gas devices. These are devices that are set as `included_in_stat` of another device.
+  type: boolean
+  default: false
+expand_legend:
+  required: false
+  description: Show all legend items when the card loads. This applies to the pie chart, where a long legend is collapsed and you select **More** to see the remaining items.
+  type: boolean
+  default: false
+{% endconfiguration %}
+
+### Example
+
+```yaml
+type: gas-devices-graph
+```
+
 ## Gas Sankey graph
 
 <p class='img'>
@@ -286,6 +385,11 @@ show_values:
   description: Whether to show the numeric values on each node.
   type: boolean
   default: false
+show_untracked:
+  required: false
+  description: Whether to show untracked consumption nodes for your home and upstream devices.
+  type: boolean
+  default: true
 {% endconfiguration %}
 
 ### Examples
@@ -356,6 +460,11 @@ show_values:
   description: Whether to show the numeric values on each node.
   type: boolean
   default: false
+show_untracked:
+  required: false
+  description: Whether to show untracked consumption nodes for your home and upstream devices.
+  type: boolean
+  default: true
 {% endconfiguration %}
 
 ### Examples
@@ -408,6 +517,95 @@ combine_sources:
 
 ```yaml
 type: energy-water-graph
+```
+
+## Water devices detail graph
+
+The **Water devices detail graph** card shows the water usage of your individual devices on a time scale, in the unit of your water sources. Untracked consumption is what your water sources used that none of the devices account for.
+
+This card displays historical water data based on the selected date range from the energy date picker.
+
+### YAML configuration
+
+The following YAML options are available:
+
+{% configuration %}
+type:
+  required: true
+  description: "`water-devices-detail-graph`"
+  type: string
+collection_key:
+  required: false
+  description: "Collection key to use for the card. This links the card to a specific energy dashboard collection. If not provided, defaults to the current dashboard page URL."
+  type: string
+title:
+  required: false
+  description: The title of the card.
+  type: string
+max_devices:
+  required: false
+  description: By default, this card will show all your water devices. Optionally, the number of devices can be limited by adding the `max_devices` option and specifying the maximum number of devices to show. If there are more devices available than shown, the devices with the highest water usage are shown.
+  type: integer
+expand_legend:
+  required: false
+  description: Show all legend items when the card loads. By default, a long legend is collapsed and you select **More** to see the remaining items, which can hide entries such as untracked consumption.
+  type: boolean
+  default: false
+{% endconfiguration %}
+
+### Example
+
+```yaml
+type: water-devices-detail-graph
+```
+
+## Water devices graph
+
+The **Water devices graph** card shows the water usage per device, in the unit of your water sources. It is sorted by usage. Untracked consumption is what your water sources used that none of the devices account for.
+
+This card displays historical water data based on the selected date range from the energy date picker.
+
+### YAML configuration
+
+The following YAML options are available:
+
+{% configuration %}
+type:
+  required: true
+  description: "`water-devices-graph`"
+  type: string
+collection_key:
+  required: false
+  description: "Collection key to use for the card. This links the card to a specific energy dashboard collection. If not provided, defaults to the current dashboard page URL."
+  type: string
+title:
+  required: false
+  description: The title of the card.
+  type: string
+max_devices:
+  required: false
+  description: By default, this card will show all your water devices. Optionally, the number of devices can be limited by adding the `max_devices` option and specifying the maximum number of devices to show. If there are more devices available than shown, the devices with the highest water usage are shown.
+  type: integer
+modes:
+  required: false
+  description: "List of chart types the card can show, `bar` and/or `pie`. If more than one is listed, a button in the card header switches between them. If not set, both are available."
+  type: list
+hide_compound_stats:
+  required: false
+  description: Hide upstream water devices. These are devices that are set as `included_in_stat` of another device.
+  type: boolean
+  default: false
+expand_legend:
+  required: false
+  description: Show all legend items when the card loads. This applies to the pie chart, where a long legend is collapsed and you select **More** to see the remaining items.
+  type: boolean
+  default: false
+{% endconfiguration %}
+
+### Example
+
+```yaml
+type: water-devices-graph
 ```
 
 ## Water Sankey graph
@@ -463,6 +661,11 @@ show_values:
   description: Whether to show the numeric values on each node.
   type: boolean
   default: false
+show_untracked:
+  required: false
+  description: Whether to show untracked consumption nodes for your home and upstream devices.
+  type: boolean
+  default: true
 combine_sources:
   required: false
   description: "When true, shows all water sources as one **Water** node. If not set, the card follows the **Combine sources** option of a linked [energy date picker](#energy-date-picker) once that option is shown. A source type with only one source is not changed."
@@ -536,6 +739,11 @@ show_values:
   description: Whether to show the numeric values on each node.
   type: boolean
   default: false
+show_untracked:
+  required: false
+  description: Whether to show untracked consumption nodes for your home and upstream devices.
+  type: boolean
+  default: true
 combine_sources:
   required: false
   description: "When true, shows all water sources as one **Water** node. If not set, the card follows the **Combine sources** option of a linked [energy date picker](#energy-date-picker) once that option is shown. A source type with only one source is not changed."
@@ -556,6 +764,40 @@ type: water-flow-sankey
 layout: horizontal
 ```
 
+## Heat consumption graph
+
+The heat consumption graph card shows the amount of heat consumed per source.
+
+### YAML configuration
+
+The following YAML options are available:
+
+{% configuration %}
+type:
+  required: true
+  description: "`energy-heat-graph`"
+  type: string
+collection_key:
+  required: false
+  description: "Collection key to use for the card. This links the card to a specific energy dashboard collection. If not provided, defaults to the current dashboard page URL."
+  type: string
+title:
+  required: false
+  description: When defined, shows a card header with the title string and total heat consumed chip.
+  type: string
+combine_sources:
+  required: false
+  description: "When true, shows all heat sources as one series. If not set, the card follows the **Combine sources** option of a linked [energy date picker](#energy-date-picker) once that option is shown. A source type with only one source is not changed."
+  type: boolean
+  default: false
+{% endconfiguration %}
+
+### Example
+
+```yaml
+type: energy-heat-graph
+```
+
 ## Energy distribution
 
 <p class='img'>
@@ -566,6 +808,13 @@ layout: horizontal
 The energy distribution card shows how the energy flowed, from the grid to your house, from your solar panels to your house and/or back to the grid.
 
 If setup, it will also tell you how many kWh of the energy you got from the grid was produced without using fossil fuels.
+
+If you have a home battery, the card also shows where its energy comes from and where it goes. If your battery has [sensors for each direction](/docs/energy/battery/#sensors-for-each-direction), these flows are measured. Otherwise, the card estimates them from your battery's totals.
+
+The card has no flow from one battery to another. If one battery charges another, what the card shows depends on your batteries:
+
+- With sensors for each direction, the card shows what those sensors measure. For example, energy from the first battery to your home, and energy from the grid or solar into the second battery.
+- With only total in and out, the charging and the discharging can cancel each other out. The card might then not show the transfer at all.
 
 ### YAML configuration
 
@@ -619,7 +868,7 @@ type:
   type: string
 types:
   required: false
-  description: "If defined, table displays listed types of consumption only. Valid values are: `grid`, `solar`, `battery`, `gas`, and `water`."
+  description: "If defined, table displays listed types of consumption only. Valid values are: `grid`, `solar`, `battery`, `gas`, `water`, and `heat`."
   type: list
 show_only_totals:
   required: false
@@ -827,6 +1076,13 @@ max_devices: 5
 
 The sankey energy graph shows the flow of energy in your home. It starts with sources and flows into the various consumers. Devices are grouped into floors and areas if these are configured. Devices combined into the **Other** node are not part of any floor or area.
 
+If your battery has [sensors for each direction](/docs/energy/battery/#sensors-for-each-direction), the energy flowing into and out of the battery is measured. Otherwise, the card estimates these flows from your battery's totals.
+
+The graph has no flow from one battery to another. If one battery charges another, what the graph shows depends on your batteries:
+
+- With sensors for each direction, the graph shows what those sensors measure. For example, energy from the first battery to your home, and energy from the grid or solar into the second battery.
+- With only total in and out, the charging and the discharging can cancel each other out. The graph might then not show the transfer at all.
+
 ### YAML configuration
 
 The following YAML options are available:
@@ -865,6 +1121,11 @@ show_values:
   description: Whether to show the numeric values on each node.
   type: boolean
   default: false
+show_untracked:
+  required: false
+  description: Whether to show untracked consumption nodes for your home and upstream devices.
+  type: boolean
+  default: true
 combine_sources:
   required: false
   description: "When true, shows one node per source type, like one **Solar** node for all your solar panels. When false, each source gets its own node. If not set, the card follows the **Combine sources** option of a linked [energy date picker](#energy-date-picker) once that option is shown. A source type with only one source is not changed."
@@ -895,6 +1156,13 @@ layout: vertical
 The power Sankey graph shows the real-time flow of power in your home. Unlike the energy Sankey card, which shows historical energy data based on the selected date range, this card displays current power values and is not affected by the date picker selection.
 
 It visualizes the instantaneous power flow from sources (like the grid, solar panels, and battery) to consumers in your home. Devices are grouped into floors and areas if these are configured. Devices combined into the **Other** node are not part of any floor or area.
+
+For a battery with [sensors for each direction](/docs/energy/battery/#sensors-for-each-direction), the card shows the power that the battery's [power sensors](/docs/energy/battery/#power-sensors-for-each-direction) measure. A direction without a power sensor counts as 0 W. For a battery with only total in and out, the card estimates these flows from the battery's net power.
+
+The graph has no flow from one battery to another. If one battery charges another, what the graph shows depends on your batteries:
+
+- With power sensors for each direction, the graph shows what those sensors measure. For example, power from the first battery to your home, and power from the grid or solar into the second battery.
+- With only total in and out, the charging and the discharging power cancel each other out. The graph might then not show the transfer at all.
 
 ### YAML configuration
 
@@ -938,6 +1206,11 @@ show_values:
   description: Whether to show the numeric values on each node.
   type: boolean
   default: false
+show_untracked:
+  required: false
+  description: Whether to show untracked consumption nodes for your home and upstream devices.
+  type: boolean
+  default: true
 combine_sources:
   required: false
   description: "When true, shows one node per source type, like one **Solar** node for all your solar panels. When false, each source gets its own node. If not set, the card follows the **Combine sources** option of a linked [energy date picker](#energy-date-picker) once that option is shown. A source type with only one source is not changed."
@@ -958,14 +1231,16 @@ type: power-sankey
 layout: horizontal
 ```
 
-## Power sources graph
+<span id="power-sources-graph"></span>
+
+## Power profile graph
 
 <p class='img'>
-  <img src='/images/dashboards/energy/power-sources.png' alt='Screenshot of the Sankey sources graph card'>
-  Screenshot of the power Sankey graph card.
+  <img src='/images/dashboards/energy/power-sources.png' alt='Screenshot of the Power profile graph card'>
+  Screenshot of the Power profile graph card.
 </p>
 
-The power sources graph shows historical power data.
+The power profile graph shows historical power data.
 
 ### YAML configuration
 
@@ -1098,9 +1373,12 @@ type: water-total
 
 By default, all energy cards on the current dashboard are linked together. Any `energy-date-selection` cards on this dashboard control what data is shown. If there are none, a default date of today is used. When you add multiple date selection cards, they always show the same date. Any `energy-date-selection` card on a different dashboard does not affect energy cards on the current dashboard.
 
-To enable multiple different date selections on the same dashboard, they must be linked to different collections. This is done using the `collection_key` parameter, either in the visual editor or in the card YAML, with a value of any custom string that begins with `energy_` (strings that do not start with `energy_` will generate an error).
+To show different dates on the same dashboard, link the cards to different collections with the `collection_key` option.
+All energy cards support `collection_key`.
+Each key starts with `energy_`, followed by any text you choose, like `energy_2`.
 
-All energy cards support use of `collection_key` option.
+- In the visual editor, the **Energy card collection key** field already shows `energy_`, so enter only the part after it, like `2`.
+- In YAML, enter the full key, like `energy_2`. A key that doesn't start with `energy_` causes an error.
 
 ### Examples
 

@@ -7,7 +7,7 @@
   ],
   "config_flow": true,
   "iot_class": "local_polling",
-  "quality_scale": "silver",
+  "quality_scale": "platinum",
   "categories": [
     "climate.heat_pumps_air_conditioning"
   ],
@@ -15,6 +15,7 @@
     "network"
   ],
   "platforms": [
+    "binary_sensor",
     "climate",
     "diagnostics",
     "number",

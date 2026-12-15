@@ -17,6 +17,7 @@
   "platforms": [
     "binary_sensor",
     "diagnostics",
+    "event",
     "image",
     "media_player",
     "remote",

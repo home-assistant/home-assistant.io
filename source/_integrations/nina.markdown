@@ -15,25 +15,17 @@ Use case: Make your home react to official warnings. For example, you can turn o
 {% configuration_basic %}
 City/county:
   description: "City/county to receive warnings for. Grouped for better searchability."
-Maximum warnings:
-  description: "Maximum warnings fetched per city/county"
-Affected area filter:
-  description: "Whitelist regex to filter warnings based on affected areas. For details see below."
-Headline blocklist:
-  description: "Blacklist regex to filter warning based on headlines. For details see below."
 {% endconfiguration_basic %}
 
 {% include integrations/option_flow.md %}
 
 {% configuration_basic %}
-City/county:
-  description: "City/county to receive warnings for. Grouped for better searchability."
 Maximum warnings:
-  description: "Maximum warnings fetched per city/county"
+  description: "Maximum warnings fetched per city/county."
 Affected area filter:
   description: "Whitelist regex to filter warnings based on affected areas. For details see below."
 Headline blocklist:
-  description: "Blacklist regex to filter warning based on headlines. For details see below."
+  description: "Blacklist regex to filter warnings based on headlines. For details see below."
 {% endconfiguration_basic %}
 
 ## Filter
@@ -78,7 +70,7 @@ This integration provides the following entities for each warning slot.
 
 - **Affected areas**:
   - **Description**: Areas affected by the warning.
-  - **Remarks**: Shortened to 250 chars. To get all areas please use the `nina.get_affected_areas` action.
+  - **Remarks**: Shortened to 250 characters. To get all areas, use the [Get warning details](#action-get-warning-details) action (`nina.get_details`).
 - **Expires**:
   - **Description**: Expiration timestamp of the warning.
 - **Headline**:

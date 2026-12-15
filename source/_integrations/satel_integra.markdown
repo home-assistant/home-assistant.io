@@ -62,7 +62,8 @@ After setting up the connection details, you can configure partitions, zones, an
 
 A list of all partition, zone, and output IDs can be acquired by running the DLOADX program and connecting to your alarm.
 To create the respective entities, select the **Add partition**, **Add zone**, **Add output**, or **Add switchable output** buttons. Follow the instructions in the UI to set up the individual entities.
-**Result**: Each partition will have its own alarm panel. Each zone and output will have a binary sensor, and a switch will be created for each switchable output. Sensors will be created for each zone that has temperature sensor support enabled.
+
+Result: Each partition has its own alarm panel. Each zone has a main binary sensor for its violation state, plus **Tamper**, **Bypass**, **Alarm**, and **Alarm memory** binary sensors that are disabled by default. Each output has a binary sensor, and each switchable output has a switch. Each zone with temperature sensor support enabled also gets a sensor.
 
 Having configured the zones and the outputs, you can use them for automation, such as to react on the movement in your bedroom.
 For example:
@@ -83,6 +84,23 @@ For example:
 
 ### Binary sensors
 
+#### Zone sensors
+
+Each configured zone has a main binary sensor named after the zone. It reports whether the panel detects a zone violation, such as motion or an open door. The sensor uses the type selected when configuring the zone, such as motion or door, to display its state. A zone violation is not the same as a triggered alarm.
+
+Each zone also has the following additional binary sensors:
+
+- **Tamper**: Whether the panel reports a tamper condition for the zone.
+- **Bypass**: Whether the panel reports that the zone is bypassed. This sensor only reports the bypass status; it cannot bypass or unbypass the zone.
+- **Alarm**: Whether the zone is currently causing an alarm. Use it to tell which zone triggered the alarm.
+- **Alarm memory**: Whether the panel remembers an alarm from the zone. It stays on after the alarm ends, until the panel clears its alarm memory.
+
+{% tip %}
+The **Tamper**, **Bypass**, **Alarm**, and **Alarm memory** sensors are disabled by default. See [Enabling and disabling entities](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) to enable them.
+{% endtip %}
+
+#### System status sensors
+
 - **Service mode**: Whether the panel is in service mode, activated during maintenance. Use it to pause automations while the panel is under maintenance.
 - **System trouble**: Whether any system trouble is active on the alarm panel.
 
@@ -91,6 +109,8 @@ For example:
 {% tip %}
 The individual trouble sensors are disabled by default. See [Enabling and disabling entities](/docs/configuration/customizing-devices/#disabling-or-enabling-an-entity) to enable them.
 {% endtip %}
+
+{% details "Individual trouble sensors" %}
 
 - **Panel AC trouble**: Whether the panel has lost its AC power supply.
 - **Panel battery trouble**: Whether there is a fault with the panel backup battery.
@@ -112,6 +132,8 @@ The individual trouble sensors are disabled by default. See [Enabling and disabl
 - **Telephone line no signal trouble**: Whether there is no signal detected on the telephone line.
 - **Telephone line voltage or auxiliary processor trouble**: Whether there is a telephone line voltage fault or an auxiliary processor fault, depending on the panel model.
 - **Monitoring station {number} trouble**: Whether there is a trouble communicating with the specified monitoring station (stations 1–2).
+
+{% enddetails %}
 
 ## Removing the integration
 
