@@ -42,6 +42,7 @@ import { blogUrl, forumUrl } from "../../lib/wth.mjs";
 
 <style lang="scss">
   @use "../../styles/breakpoints";
+  @use "../../styles/a11y";
 
   #hero {
     /* The key visual's background: a faint blue-to-mint wash over white. */
@@ -112,12 +113,7 @@ import { blogUrl, forumUrl } from "../../lib/wth.mjs";
   }
 
   .visually-hidden {
-    clip-path: inset(50%);
-    height: 1px;
-    overflow: hidden;
-    position: absolute;
-    white-space: nowrap;
-    width: 1px;
+    @include a11y.visually-hidden;
   }
 
   @media only screen and (min-width: breakpoints.$lap) {

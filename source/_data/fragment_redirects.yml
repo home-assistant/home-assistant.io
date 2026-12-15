@@ -371,3 +371,8 @@
   step-3-rename-the-workday-entry: /getting-started/integration/#step-3-rename-the-workday-service
 "/integrations/person/":
   configuring-the-person-integration-via-the-home-assistant-configuration-panel: /integrations/person/#enabling-the-person-integration
+"/getting-started/presence-detection/":
+  about-setting-up-zone-presence-detection: /getting-started/presence-detection/#next-steps
+  adding-zone-presence-detection-with-a-mobile-phone: /getting-started/presence-detection/#step-1-share-the-location-of-your-phone
+  to-add-zone-presence-detection-with-a-mobile-phone: /getting-started/presence-detection/#step-1-share-the-location-of-your-phone
+  adding-presence-detection-for-other-persons-in-your-home: /getting-started/presence-detection/#next-steps

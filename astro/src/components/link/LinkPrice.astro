@@ -4,7 +4,7 @@
 // free trial button and the price terms. Ported as is from the Link
 // concept artifact ("Price section" in the marketing design system).
 // Without the script the monthly price shows.
-import LinkCta from "./LinkCta.astro";
+import Button from "../Button.astro";
 
 interface Plan {
   usd: string;
@@ -30,8 +30,8 @@ const plans = [
 <div class="price-section" data-plan="month" id="price-section">
   <p class="price-section__title">{title}</p>
   <div class="price-toggle" role="group" aria-label="Billing period">
-    <LinkCta id="plan-month" aria-pressed="true" aria-controls="price-section">Monthly</LinkCta>
-    <LinkCta id="plan-year" aria-pressed="false" aria-controls="price-section">Yearly</LinkCta>
+    <button class="plan" id="plan-month" type="button" aria-pressed="true" aria-controls="price-section">Monthly</button>
+    <button class="plan" id="plan-year" type="button" aria-pressed="false" aria-controls="price-section">Yearly</button>
   </div>
   <div class="price-display" aria-live="polite">
     {
@@ -55,9 +55,7 @@ const plans = [
       ))
     }
   </div>
-  <span class="cta-single">
-    <LinkCta href={ctaHref}>{ctaLabel}</LinkCta>
-  </span>
+  <Button href={ctaHref}>{ctaLabel}</Button>
   <div class="note-wrap">
     <p class="note">*{note}</p>
   </div>
@@ -78,19 +76,32 @@ const plans = [
   );
 </script>
 
-<style>
+<style lang="scss">
+  @use "../../styles/a11y";
+  @use "../../styles/breakpoints";
+
+  p {
+    margin: 0;
+  }
+
+  .sr-only {
+    @include a11y.visually-hidden;
+  }
+
   .price-section {
+    align-items: center;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    text-align: center;
     isolation: isolate;
     position: relative;
+    text-align: center;
   }
+
   /* A blue glow behind the price, as on the Connect pages (AUX-2's
      ConnectPrice). An ellipse that fits the section's height, so it
      fades out before the edges and never spills onto the section
-     above. It grows slightly as the block scrolls into view. */
+     above. It grows slightly as the block scrolls into view
+     (revealAll in src/lib/motion.ts). */
   .price-section::before {
     background: radial-gradient(
       ellipse closest-side,
@@ -108,126 +119,164 @@ const plans = [
     width: min(100%, 44rem);
     z-index: -1;
   }
-  :global(.js-reveal [data-reveal]:not(.is-in)) .price-section::before {
+
+  :global(html.js-reveal [data-reveal]:not(.is-in)) .price-section::before {
     transform: translateX(-50%) scale(0.85);
   }
+
   .price-section__title {
-    padding: 12px 0;
-    font-family: var(--fonts-primary);
+    color: var(--color-ink);
+    font-family: var(--font-heading);
+    font-size: var(--font-size-xlarge);
     font-weight: 500;
-    font-size: var(--subtitle-m);
     line-height: 1.2;
-    color: var(--text-subtitle);
+    padding-block: var(--space-small);
+
+    @media only screen and (min-width: breakpoints.$tab) {
+      font-size: var(--font-size-heading);
+      padding-block: var(--space-medium);
+    }
   }
+
   .price-toggle {
+    border-radius: var(--radius-pill);
+    box-shadow: inset 0 0 0 1px var(--color-banner-stroke);
     display: inline-flex;
-    gap: 8px;
-    padding: 4px;
-    margin: 12px 0 0;
-    border-radius: var(--r-full);
-    box-shadow: inset 0 0 0 1px var(--banner-stroke);
+    gap: var(--space-small);
+    margin: var(--space-medium) 0 0;
+    padding: var(--space-xsmall);
   }
-  .price-toggle :global(button.cta[aria-pressed="true"]) {
-    background: var(--cta-secondary);
-    color: #fff;
-    border-color: var(--cta-secondary);
+
+  /* The two halves of the toggle: pills the size of the design
+     system's mobile call to action, navy when chosen. */
+  .plan {
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--radius-pill);
+    color: var(--color-ink);
+    cursor: pointer;
+    font-family: var(--font-heading);
+    font-size: var(--font-size-small);
+    font-weight: 600;
+    height: 2rem;
+    line-height: 1;
+    padding: 0 var(--space-large);
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease;
+
+    &:hover {
+      border-color: var(--color-ha-blue-dark);
+    }
+
+    &[aria-pressed="true"] {
+      background: var(--color-ink);
+      border-color: var(--color-ink);
+      color: var(--color-text-inverse);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-ha-blue-dark);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+
+    @media only screen and (min-width: breakpoints.$tab) {
+      font-size: var(--font-size-medium);
+      height: 2.375rem;
+      padding: 0 var(--space-xlarge);
+    }
   }
-  .price-toggle :global(button.cta[aria-pressed="false"]) {
-    color: var(--text-display);
-    border-color: transparent;
-  }
-  .price-toggle :global(button.cta[aria-pressed="false"]:hover) {
-    border-color: var(--cta-secondary-hover);
-  }
+
   .price-display {
     display: grid;
-    padding-bottom: 24px;
+    padding-bottom: var(--space-medium);
+
+    @media only screen and (min-width: breakpoints.$tab) {
+      padding-bottom: var(--space-xlarge);
+    }
   }
+
   .price-plan {
     grid-area: 1 / 1;
     transition:
       opacity 0.3s ease,
       transform 0.3s ease;
   }
+
   [data-plan="month"] .price-plan--year,
   [data-plan="year"] .price-plan--month {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(var(--space-small));
     visibility: hidden;
   }
+
+  /* The price in display type, as in ConnectPrice. */
   .price-amount {
-    padding: 20px 0 0;
-    font-family: var(--fonts-primary);
-    font-weight: 700;
-    font-size: 128px;
-    letter-spacing: -4px;
-    line-height: 1;
-    color: var(--text-display);
-    white-space: nowrap;
+    color: var(--color-ink);
+    font-family: var(--font-heading);
     font-feature-settings:
       "lnum" 1,
       "pnum" 1;
+    font-size: var(--font-size-hero);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    padding-top: var(--space-xlarge);
+    white-space: nowrap;
+
+    @media only screen and (min-width: breakpoints.$tab) {
+      font-size: var(--font-size-display);
+    }
   }
+
   .slash {
     opacity: 0.2;
-    padding: 0 6px;
+    padding-inline: 0.05em;
   }
+
   .star {
-    font-size: 36px;
-    vertical-align: top;
+    font-size: var(--font-size-xxlarge);
     letter-spacing: 0;
-    margin-left: 4px;
+    margin-left: var(--space-xsmall);
+    vertical-align: top;
+
+    @media only screen and (min-width: breakpoints.$tab) {
+      font-size: 0.28em;
+    }
   }
+
   .price-per {
-    font-family: var(--fonts-primary);
+    color: var(--color-ink-muted);
+    font-family: var(--font-heading);
+    font-size: var(--font-size-prose);
     font-weight: 500;
-    font-size: var(--subtitle-s);
-    color: var(--text-body);
-    padding-top: 4px;
+    padding-top: var(--space-xsmall);
+
+    @media only screen and (min-width: breakpoints.$tab) {
+      font-size: var(--font-size-xlarge);
+    }
   }
-  .cta-single {
-    padding: 4px;
-    display: inline-flex;
-  }
+
   .note-wrap {
-    padding-top: 40px;
+    padding-top: var(--space-xxlarge);
   }
+
   .note {
-    max-width: 440px;
-    padding: 16px;
-    border-radius: var(--r-xs);
-    background: #c5c6c933;
     backdrop-filter: blur(2px);
-    font-size: var(--body-s);
+    background: rgb(197 198 201 / 20%);
+    border-radius: var(--radius-small);
+    color: var(--color-ink-muted);
+    font-size: var(--font-size-small);
     line-height: 1.2;
-    color: var(--text-body);
+    max-width: 27.5rem;
+    padding: var(--space-large);
   }
-  @media (max-width: 1100px) {
-    .price-amount {
-      font-size: 96px;
-    }
-  }
-  @media (max-width: 767px) {
-    .price-section__title {
-      padding: 8px 0;
-    }
-    .price-display {
-      padding-bottom: 12px;
-    }
-    .price-amount {
-      font-size: 52px;
-      letter-spacing: -2px;
-    }
-    .slash {
-      padding: 0 2px;
-    }
-    .star {
-      font-size: 24px;
-    }
-    .cta-single {
-      padding: 6px;
-    }
-  }
+
   @media (prefers-reduced-motion: reduce) {
     .price-plan {
       transition: none;

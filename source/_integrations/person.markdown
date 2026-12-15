@@ -9,7 +9,13 @@ related:
     title: Zone
 ---
 
-The **Person** {% term integration %} allows connecting [device tracker](/integrations/device_tracker/) entities to one or more person entities. You can use person entities with [zones](/integrations/zone/) to create automations that react when someone enters or leaves a place. The state updates of a connected device tracker set the state of the person. When you use multiple device trackers, the state of the person is determined in this order:
+The **Person** {% term integration %} allows connecting [device tracker](/integrations/device_tracker/) entities to one or more person entities. You can use person entities with [zones](/integrations/zone/) to create automations that react when someone enters or leaves a place. The state updates of a connected device tracker set the state of the person. For the order in which Home Assistant uses multiple device trackers, refer to [How Home Assistant decides the state of a person](#how-home-assistant-decides-the-state-of-a-person).
+
+You can manage persons {% my people title="via the UI from the person page inside the configuration panel" %} or via YAML in your {% term "`configuration.yaml`" %} file.
+
+## How Home Assistant decides the state of a person
+
+When you use multiple device trackers, the state of the person is determined in this order:
 
 1. If one or more [connection trackers](/integrations/device_tracker/#connection-trackers) are connected, the tracker most recently updated will be used.
 2. If there are [position trackers](/integrations/device_tracker/#position-trackers), the most recently updated tracker will be used.
@@ -28,8 +34,6 @@ Let's say, for example, that you have three trackers: `tracker_gps`, `tracker_ro
 In short, when you're at home, your position is determined first by connection trackers (if any) and then by position trackers. When you're outside your home, your position is determined first by position trackers and then by connection trackers.
 
 In addition to the state, the person will have the state attributes `latitude`, `longitude`, `gps_accuracy` and `in_zones` copied from the source device tracker.
-
-You can manage persons {% my people title="via the UI from the person page inside the configuration panel" %} or via YAML in your {% term "`configuration.yaml`" %} file.
 
 ## Triggers
 
