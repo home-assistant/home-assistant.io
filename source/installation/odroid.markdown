@@ -176,7 +176,7 @@ To write Home Assistant OS to your boot medium with the Home Assistant Installer
 2. Select **Raspberry Pi & other boards** and select your ODROID.
 3. Under **Select your drive**, select your boot medium.
    - On Windows, the installer first says that writing to a drive needs administrator access. Select **Restart as administrator**, then select **Yes** in the Windows prompt. The installer opens again on this step, with your choices kept.
-   - Check the size and model of the drive, so that you don't erase another drive.
+   - Check the size and name of the drive, so that you don't erase another drive.
    - If your boot medium isn't listed, select **Refresh**.
    - Select **Next**.
 4. Check your selections and select **Install**.
