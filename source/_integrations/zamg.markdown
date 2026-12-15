@@ -12,8 +12,30 @@ With this integration, it is possible to get weather station data from up to 228
 
 There is currently support for the following device types within Home Assistant:
 
-- **Weather** - It displays the current temperature, humidity, pressure and wind speed, but it doesn't have support for conditions which is a key feature of the `weather` platforms.
+- **[Weather](#weather)**
 - **[Sensor](#sensor)**
+
+## Weather
+
+The weather entity combines the measurements of the station with the weather model forecast of GeoSphere Austria for the location of the station.
+
+|Name|Current|Hourly forecast|Description|
+|----|-------|---------------|-----------|
+|Condition|Forecast|Y|Weather condition|
+|Temperature|Station|Y|Temperature in °C|
+|Humidity|Station|Y|Humidity in %|
+|Pressure|Station|Y|Station pressure in hPa (current), sea level pressure in hPa (forecast)|
+|Wind Speed|Station|Y|Wind speed in km/h|
+|Wind Bearing|Station|Y|Wind bearing in °|
+|Wind Gust Speed| |Y|Max wind speed in the hour in km/h|
+|Cloud Coverage|Forecast|Y|Cloud coverage in %|
+|Precipitation| |Y|Precipitation in the hour in mm|
+
+The forecast is updated every hour and covers about the next two days. It is available through the [`weather.get_forecasts`](/integrations/weather/#action-weatherget_forecasts) action. A daily forecast is not available.
+
+GeoSphere Austria's weather symbols don't distinguish day and night. The integration shows the condition **Clear, night** instead of **Sunny** when the forecast global radiation of the hour is 0. An hour with sunrise or sunset counts as daytime.
+
+The station data does not depend on the forecast: if the forecast cannot be fetched, the station values are still updated, and the condition is unknown until the forecast is available again.
 
 ## Sensor
 
