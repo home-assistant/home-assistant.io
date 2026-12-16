@@ -47,7 +47,11 @@ Follow these sections in order. At the end, Home Assistant runs on your Raspberr
 
 {% include installation/getting_installer.md device="Raspberry Pi" %}
 
-### Step 2: Writing Home Assistant OS to your SD card
+### Step 2: Allowing the Home Assistant Installer to write to the SD card
+
+{% include installation/drive_write_prompts.md %}
+
+### Step 3: Writing Home Assistant OS to your SD card
 
 To write Home Assistant OS to your SD card with the Home Assistant Installer:
 
@@ -91,7 +95,6 @@ To write Home Assistant OS to your SD card with the Home Assistant Installer:
 
    ![The Erase drive and install? dialog.](/images/installation/raspberrypi/07-erase-dialog.png)
 
-   - On macOS and Linux, your computer asks for permission to write the drive. For what to select, refer to [Allowing the Home Assistant Installer to write to the drive](#allowing-the-home-assistant-installer-to-write-to-the-drive).
    - Result: The installer downloads Home Assistant OS, writes it to the SD card, and verifies what it wrote. Then it ejects the SD card.
    - If the installer says that your computer couldn't eject the drive, eject the SD card before you take it out.
 
@@ -101,11 +104,7 @@ To write Home Assistant OS to your SD card with the Home Assistant Installer:
 
    ![The Almost there! screen.](/images/installation/raspberrypi/09-success.png)
 
-#### Allowing the Home Assistant Installer to write to the drive
-
-{% include installation/drive_write_prompts.md %}
-
-### Step 3: Starting up your Raspberry Pi
+### Step 4: Starting up your Raspberry Pi
 
 To start your Raspberry Pi:
 
@@ -124,7 +123,7 @@ To start your Raspberry Pi:
 
    ![The You're all set! screen with the Open Home Assistant button.](/images/installation/raspberrypi/11-done.png)
 
-### Step 4: Opening Home Assistant
+### Step 5: Opening Home Assistant
 
 {% include installation/accessing_home_assistant.md device="Raspberry Pi" %}
 
