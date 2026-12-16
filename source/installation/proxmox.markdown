@@ -10,7 +10,11 @@ You don't need to download an image or create the virtual machine yourself.
 The [Home Assistant Installer](/installation/installer/) connects to your Proxmox server and creates the virtual machine for you.
 The Home Assistant Installer runs on your computer, not on the Proxmox server.
 
-## Prerequisites
+## Installing Home Assistant Operating System
+
+Follow these sections in order. At the end, Home Assistant runs in a virtual machine on your Proxmox VE server, and you can open it in your browser.
+
+### Prerequisites
 
 <div class="hardware-list">
 
@@ -24,7 +28,7 @@ The Home Assistant Installer runs on your computer, not on the Proxmox server.
 
 </div>
 
-## Preparing your Proxmox VE server
+### Step 1: Preparing your Proxmox VE server
 
 Your Proxmox VE server needs the following:
 
@@ -50,27 +54,18 @@ To prepare your Proxmox VE server:
    - Select the storage, for example `local`, then select **Edit**.
    - Under **Content**, select **Import**. Keep the other content types selected.
    - Select **OK**.
-   - Result: Your Proxmox VE server is ready. Next, [get the Home Assistant Installer on your computer](#getting-the-home-assistant-installer-on-your-computer).
+   - Result: Your Proxmox VE server is ready. Next, [get the Home Assistant Installer on your computer](#step-2-getting-the-home-assistant-installer-on-your-computer).
 
 {% note %}
 The import content type applies to your entire Proxmox cluster and stays enabled after the installation, also when the installer enabled it for you.
 If nothing else on your Proxmox server needs it, you can deselect **Import** on the storage after the installation.
 {% endnote %}
 
-## Installing the Home Assistant Operating System with the Home Assistant Installer
-
-Follow these sections in order. At the end, Home Assistant runs in a virtual machine on your Proxmox VE server, and you can open it in your browser.
-
-### Getting the Home Assistant Installer on your computer
+### Step 2: Getting the Home Assistant Installer on your computer
 
 {% include installation/getting_installer.md device="Proxmox server" %}
 
-### Setting up Home Assistant OS on Proxmox
-
-Prerequisites:
-
-- Your Proxmox VE server, prepared as described in [Preparing your Proxmox VE server](#preparing-your-proxmox-ve-server).
-- The Home Assistant Installer, started on your computer. For the steps, refer to [Getting the Home Assistant Installer on your computer](#getting-the-home-assistant-installer-on-your-computer).
+### Step 3: Setting up Home Assistant OS on Proxmox
 
 To set up Home Assistant OS on Proxmox, follow these steps:
 
@@ -121,7 +116,7 @@ To set up Home Assistant OS on Proxmox, follow these steps:
 
    ![The You're all set! screen. It says that Home Assistant is running on Proxmox, lists two next steps, and warns that the installer enabled the import content type on the local storage.](/images/installation/proxmox/05-success.png)
 
-### Accessing Home Assistant
+### Step 4: Opening Home Assistant
 
 When the installer shows **You're all set!**, open Home Assistant from there:
 
@@ -134,9 +129,8 @@ When the installer shows **You're all set!**, open Home Assistant from there:
 
 With the Home Assistant Operating System installed and accessible, you can continue with [onboarding](/getting-started/onboarding/).
 
-### Removing the Home Assistant Installer
-
-{% include installation/removing_installer.md %}
+After the installation, you can remove the Home Assistant Installer from your computer.
+For the steps, refer to [Removing the Home Assistant Installer](/installation/installer/#removing-the-home-assistant-installer).
 
 ## Virtual machine settings
 

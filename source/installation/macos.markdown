@@ -16,17 +16,7 @@ For everyday use, a device that only runs Home Assistant, like [Home Assistant G
 Follow these sections in order.
 At the end, Home Assistant runs in a virtual machine in UTM, and you can open it in your browser.
 
-### Step 1: Getting the Home Assistant Installer on your Mac
-
-Prerequisites:
-
-- A Mac with Apple silicon and macOS 14.5 or newer.
-
-{% include installation/getting_installer_macos.md %}
-
-### Step 2: Setting up Home Assistant OS in UTM
-
-Prerequisites:
+### Prerequisites
 
 - A Mac with Apple silicon, for example an M1 chip or later, and macOS 14.5 or newer.
   - To check which chip your Mac has, go to **Apple menu** {% icon "mdi:apple" %} > **About This Mac**.
@@ -34,6 +24,12 @@ Prerequisites:
 You don't need to install UTM first. The installer checks for it and helps you get it.
 
 If your Mac has an Intel processor, you can use it to install Home Assistant on another device with the Home Assistant Installer, for example on a [Raspberry Pi](/installation/raspberrypi/), a [mini PC](/installation/generic-x86-64/), or a [Proxmox server](/installation/proxmox/).
+
+### Step 1: Getting the Home Assistant Installer on your Mac
+
+{% include installation/getting_installer_macos.md %}
+
+### Step 2: Setting up Home Assistant OS in UTM
 
 To set up Home Assistant OS in UTM, follow these steps:
 
@@ -95,6 +91,9 @@ With the Home Assistant Operating System installed and accessible, you can conti
 
 The virtual machine keeps running after you close the installer.
 To stop or start it later, open UTM.
+
+After the installation, you can remove the Home Assistant Installer from your Mac.
+For the steps, refer to [Removing the Home Assistant Installer](/installation/installer/#removing-the-home-assistant-installer).
 
 ## Virtual machine settings
 

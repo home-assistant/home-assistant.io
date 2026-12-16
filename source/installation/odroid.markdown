@@ -34,15 +34,24 @@ If unavailable, we also recommend the [ODROID-C4](https://ameridroid.com/product
 
 </div>
 
-## Installing the Home Assistant Operating System with the Home Assistant Installer
+## Installing Home Assistant Operating System
 
 Follow these sections in order. At the end, Home Assistant runs on your ODROID, and you can open it in your browser.
 
-### Getting the Home Assistant Installer on your computer
+### Prerequisites
+
+- A boot medium for your ODROID: an eMMC module or an SD card. It needs at least 16 GB storage, and 32 GB or more is recommended.
+- Administrator access on your computer. The installer needs it to write the boot medium.
+
+### Step 1: Getting the Home Assistant Installer on your computer
 
 {% include installation/getting_installer.md device="ODROID" %}
 
-### Connecting the boot medium to your computer
+### Step 2: Allowing the Home Assistant Installer to write to the boot medium
+
+{% include installation/drive_write_prompts.md %}
+
+### Step 3: Connecting the boot medium to your computer
 
 Home Assistant is written to the boot medium of your ODROID: an eMMC module or an SD card.
 Connect it to your computer first.
@@ -67,7 +76,7 @@ Prerequisites:
 - For an SD card: an SD card reader, if your computer doesn't have one.
 
 1. Connect the boot medium (eMMC module or SD card) to your computer with the USB eMMC adapter or the SD card reader.
-2. Continue with [Writing Home Assistant OS to your boot medium](#writing-home-assistant-os-to-your-boot-medium).
+2. Continue with [Writing Home Assistant OS to your boot medium](#step-4-writing-home-assistant-os-to-your-boot-medium).
 
 {% enddetails %}
 
@@ -123,7 +132,7 @@ To connect the ODROID-N2+ to your computer, follow these steps:
 
    - Result: The ODROID-N2+ and its USB-OTG port act as a memory card reader.
 
-Result: The ODROID-N2+ shows up as a drive on your computer. Continue with [Writing Home Assistant OS to your boot medium](#writing-home-assistant-os-to-your-boot-medium), and select the ODROID-N2+ as the drive.
+Result: The ODROID-N2+ shows up as a drive on your computer. Continue with [Writing Home Assistant OS to your boot medium](#step-4-writing-home-assistant-os-to-your-boot-medium), and select the ODROID-N2+ as the drive.
 
 {% enddetails %}
 
@@ -160,7 +169,7 @@ Prerequisites:
 4. Connect the ODROID-M1S to your computer with the USB 2.0 to micro-USB cable.
 5. Connect the power to start the ODROID-M1S.
    - Result: The ODROID-M1S starts from the SD card, and its eMMC shows up as a USB drive on your computer.
-6. Continue with [Writing Home Assistant OS to your boot medium](#writing-home-assistant-os-to-your-boot-medium), and select the ODROID-M1S as the drive.
+6. Continue with [Writing Home Assistant OS to your boot medium](#step-4-writing-home-assistant-os-to-your-boot-medium), and select the ODROID-M1S as the drive.
 
 {% enddetails %}
 
@@ -176,13 +185,7 @@ The ODROID-M1 can't start from an NVMe drive. You can add one as a data disk aft
 
 {% enddetails %}
 
-### Writing Home Assistant OS to your boot medium
-
-Prerequisites:
-
-- The boot medium, connected to your computer as described in [Connecting the boot medium to your computer](#connecting-the-boot-medium-to-your-computer). It needs at least 16 GB storage, and 32 GB or more is recommended.
-- The Home Assistant Installer, started on your computer. For the steps, refer to [Getting the Home Assistant Installer on your computer](#getting-the-home-assistant-installer-on-your-computer).
-- Administrator access on your computer. The installer needs it to write the drive.
+### Step 4: Writing Home Assistant OS to your boot medium
 
 To write Home Assistant OS to your boot medium with the Home Assistant Installer:
 
@@ -215,21 +218,17 @@ To write Home Assistant OS to your boot medium with the Home Assistant Installer
 
    ![The Erase drive and install? dialog.](/images/installation/odroid/07-erase-dialog.png)
 
-   - On macOS and Linux, your computer asks for permission to write the drive. For what to select, refer to [Allowing the Home Assistant Installer to write to the drive](#allowing-the-home-assistant-installer-to-write-to-the-drive).
+   - On macOS and Linux, your computer asks for permission to write the drive. For what to select, refer to [Allowing the Home Assistant Installer to write to the boot medium](#step-2-allowing-the-home-assistant-installer-to-write-to-the-boot-medium).
    - Result: The installer downloads Home Assistant OS, writes it to the boot medium, and verifies what it wrote. Then it ejects the boot medium.
    - If the installer says that your computer couldn't eject the drive, eject the boot medium before you take it out.
 
    ![The installer downloading the Home Assistant image.](/images/installation/odroid/08-progress.png)
 
-6. Keep the installer open and continue with [Starting up your ODROID](#starting-up-your-odroid).
+6. Keep the installer open and continue with [Starting up your ODROID](#step-5-starting-up-your-odroid).
 
    ![The Almost there! screen.](/images/installation/odroid/09-success.png)
 
-#### Allowing the Home Assistant Installer to write to the drive
-
-{% include installation/drive_write_prompts.md %}
-
-### Starting up your ODROID
+### Step 5: Starting up your ODROID
 
 1. Get your ODROID ready to start from the boot medium, depending on how you connected it:
    - If you used a USB adapter or card reader, insert the eMMC module or SD card into your ODROID.
@@ -248,13 +247,12 @@ To write Home Assistant OS to your boot medium with the Home Assistant Installer
 
    ![The You're all set! screen with the Open Home Assistant button.](/images/installation/odroid/11-done.png)
 
-### Accessing Home Assistant
+### Step 6: Opening Home Assistant
 
 {% include installation/accessing_home_assistant.md device="ODROID" %}
 
-### Removing the Home Assistant Installer
-
-{% include installation/removing_installer.md %}
+After the installation, you can remove the Home Assistant Installer from your computer.
+For the steps, refer to [Removing the Home Assistant Installer](/installation/installer/#removing-the-home-assistant-installer).
 
 {% include installation/container.md %}
 

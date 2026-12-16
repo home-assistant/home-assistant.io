@@ -316,12 +316,11 @@
   updating-the-home-assistant-installer-on-linux: /installation/installer/#updating-the-home-assistant-installer
   troubleshooting: /installation/troubleshooting/
 "/installation/raspberrypi/":
-  writing-home-assistant-to-your-sd-card: /installation/raspberrypi/#step-2-writing-home-assistant-os-to-your-sd-card
+  writing-home-assistant-to-your-sd-card: /installation/raspberrypi/#step-3-writing-home-assistant-os-to-your-sd-card
   other-ways-to-install-home-assistant: /installation/raspberrypi/#installing-home-assistant-operating-system
   writing-home-assistant-with-raspberry-pi-imager: /installation/raspberrypi/#step-3-writing-home-assistant-os-to-your-sd-card
   write-the-image-to-your-sd-card: /installation/raspberrypi/#step-3-writing-home-assistant-os-to-your-sd-card
   install-home-assistant-operating-system: /installation/raspberrypi/#step-3-writing-home-assistant-os-to-your-sd-card
-  installing-home-assistant-operating-system: /installation/raspberrypi/#step-3-writing-home-assistant-os-to-your-sd-card
   install-home-assistant-container: /installation/raspberrypi-other/
   start-up-your-raspberry-pi: /installation/raspberrypi/#step-4-starting-up-your-raspberry-pi
   access-home-assistant: /installation/raspberrypi/#step-5-opening-home-assistant
@@ -329,23 +328,30 @@
 "/installation/odroid/":
   enabling-spi-boot-mode: /installation/odroid/#connecting-an-odroid-n2-without-an-adapter
   enabling-usb-drive-mode: /installation/odroid/#connecting-an-odroid-n2-without-an-adapter
-  writing-home-assistant-to-your-boot-medium: /installation/odroid/#writing-home-assistant-os-to-your-boot-medium
-  other-ways-to-install-home-assistant: /installation/odroid/#installing-the-home-assistant-operating-system-with-the-home-assistant-installer
-  writing-home-assistant-with-balenaetcher: /installation/odroid/#writing-home-assistant-os-to-your-boot-medium
-  write-the-image-to-your-boot-medium: /installation/odroid/#writing-home-assistant-os-to-your-boot-medium
-  install-home-assistant-operating-system: /installation/odroid/#writing-home-assistant-os-to-your-boot-medium
-  installing-home-assistant-operating-system: /installation/odroid/#writing-home-assistant-os-to-your-boot-medium
+  writing-home-assistant-to-your-boot-medium: /installation/odroid/#step-4-writing-home-assistant-os-to-your-boot-medium
+  other-ways-to-install-home-assistant: /installation/odroid/#installing-home-assistant-operating-system
+  writing-home-assistant-with-balenaetcher: /installation/odroid/#step-4-writing-home-assistant-os-to-your-boot-medium
+  write-the-image-to-your-boot-medium: /installation/odroid/#step-4-writing-home-assistant-os-to-your-boot-medium
+  install-home-assistant-operating-system: /installation/odroid/#step-4-writing-home-assistant-os-to-your-boot-medium
   flashing-an-odroid-n2: /installation/odroid/#connecting-an-odroid-n2-without-an-adapter
   flashing-an-odroid-m1s: /installation/odroid/#booting-an-odroid-m1s-into-mass-storage-mode
   booting-into-mass-storage-mode: /installation/odroid/#booting-an-odroid-m1s-into-mass-storage-mode
   restoring-the-hardkernel-bootloader: /installation/odroid/#restoring-the-hardkernel-bootloader-on-an-odroid-m1s
-  start-up-your-odroid: /installation/odroid/#starting-up-your-odroid
+  start-up-your-odroid: /installation/odroid/#step-5-starting-up-your-odroid
   boot-into-mass-storage-mode: /installation/odroid/#booting-an-odroid-m1s-into-mass-storage-mode
   what-you-will-need: /installation/odroid/#connecting-an-odroid-n2-without-an-adapter
   what-you-will-need-1: /installation/odroid/#booting-an-odroid-m1s-into-mass-storage-mode
-  flashing-home-assistant: /installation/odroid/#writing-home-assistant-os-to-your-boot-medium
-  flashing-home-assistant-m1s: /installation/odroid/#writing-home-assistant-os-to-your-boot-medium
+  flashing-home-assistant: /installation/odroid/#step-4-writing-home-assistant-os-to-your-boot-medium
+  flashing-home-assistant-m1s: /installation/odroid/#step-4-writing-home-assistant-os-to-your-boot-medium
   hk-recovery: /installation/odroid/#restoring-the-hardkernel-bootloader-on-an-odroid-m1s
+  installing-the-home-assistant-operating-system-with-the-home-assistant-installer: /installation/odroid/#installing-home-assistant-operating-system
+  getting-the-home-assistant-installer-on-your-computer: /installation/odroid/#step-1-getting-the-home-assistant-installer-on-your-computer
+  connecting-the-boot-medium-to-your-computer: /installation/odroid/#step-3-connecting-the-boot-medium-to-your-computer
+  allowing-the-home-assistant-installer-to-write-to-the-drive: /installation/odroid/#step-2-allowing-the-home-assistant-installer-to-write-to-the-boot-medium
+  writing-home-assistant-os-to-your-boot-medium: /installation/odroid/#step-4-writing-home-assistant-os-to-your-boot-medium
+  starting-up-your-odroid: /installation/odroid/#step-5-starting-up-your-odroid
+  accessing-home-assistant: /installation/odroid/#step-6-opening-home-assistant
+  removing-the-home-assistant-installer: /installation/installer/#removing-the-home-assistant-installer
 "/installation/generic-x86-64/":
   creating-a-usb-installer: /installation/generic-x86-64/#method-1-installing-home-assistant-os-from-a-usb-installer
   installing-home-assistant-os-from-the-usb-installer: /installation/generic-x86-64/#method-1-installing-home-assistant-os-from-a-usb-installer
@@ -454,4 +460,10 @@
   to-add-zone-presence-detection-with-a-mobile-phone: /getting-started/presence-detection/#step-1-share-the-location-of-your-phone
   adding-presence-detection-for-other-persons-in-your-home: /getting-started/presence-detection/#next-steps
 "/installation/proxmox/":
-  setting-up-home-assistant-on-proxmox: /installation/proxmox/#setting-up-home-assistant-os-on-proxmox
+  setting-up-home-assistant-on-proxmox: /installation/proxmox/#step-3-setting-up-home-assistant-os-on-proxmox
+  installing-the-home-assistant-operating-system-with-the-home-assistant-installer: /installation/proxmox/#installing-home-assistant-operating-system
+  preparing-your-proxmox-ve-server: /installation/proxmox/#step-1-preparing-your-proxmox-ve-server
+  getting-the-home-assistant-installer-on-your-computer: /installation/proxmox/#step-2-getting-the-home-assistant-installer-on-your-computer
+  setting-up-home-assistant-os-on-proxmox: /installation/proxmox/#step-3-setting-up-home-assistant-os-on-proxmox
+  accessing-home-assistant: /installation/proxmox/#step-4-opening-home-assistant
+  removing-the-home-assistant-installer: /installation/installer/#removing-the-home-assistant-installer
