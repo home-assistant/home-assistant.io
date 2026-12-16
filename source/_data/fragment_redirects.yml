@@ -377,13 +377,13 @@
   method-1-installing-home-assistant-os-from-ubuntu-on-a-usb-flash-drive: /installation/generic-x86-64/#installing-the-home-assistant-operating-system-with-the-home-assistant-installer
   method-2-writing-home-assistant-os-with-balenaetcher: /installation/generic-x86-64/#installing-the-home-assistant-operating-system-with-the-home-assistant-installer
 "/installation/macos/":
-  install-home-assistant-operating-system: /installation/macos/#installing-the-home-assistant-operating-system-with-the-home-assistant-installer
-  download-the-appropriate-image: /installation/macos/#setting-up-home-assistant-os-in-utm
-  download-and-decompress-the-appropriate-image: /installation/macos/#setting-up-home-assistant-os-in-utm
-  create-and-configure-the-virtual-machine: /installation/macos/#setting-up-home-assistant-os-in-utm
-  create-the-virtual-machine: /installation/macos/#setting-up-home-assistant-os-in-utm
+  install-home-assistant-operating-system: /installation/macos/#installing-home-assistant-operating-system
+  download-the-appropriate-image: /installation/macos/#step-2-setting-up-home-assistant-os-in-utm
+  download-and-decompress-the-appropriate-image: /installation/macos/#step-2-setting-up-home-assistant-os-in-utm
+  create-and-configure-the-virtual-machine: /installation/macos/#step-2-setting-up-home-assistant-os-in-utm
+  create-the-virtual-machine: /installation/macos/#step-2-setting-up-home-assistant-os-in-utm
   configure-network: /installation/macos/#virtual-machine-settings
-  start-up-your-virtual-machine: /installation/macos/#accessing-home-assistant
+  start-up-your-virtual-machine: /installation/macos/#step-3-opening-home-assistant
 "/installation/linux/":
   no-access-to-the-frontend: /installation/linux/#symptom-home-assistant-doesnt-open-on-other-devices
 # Blog post headings renamed from Home Assistant Cloud to Home Assistant Link.

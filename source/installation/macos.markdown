@@ -11,12 +11,12 @@ A virtual machine on your Mac only runs while your Mac is on and you're signed i
 This works well for trying Home Assistant.
 For everyday use, a device that only runs Home Assistant, like [Home Assistant Green](/installation/green/) or a [Raspberry Pi](/installation/raspberrypi/), works better.
 
-## Installing the Home Assistant Operating System with the Home Assistant Installer
+## Installing Home Assistant Operating System
 
 Follow these sections in order.
 At the end, Home Assistant runs in a virtual machine in UTM, and you can open it in your browser.
 
-### Getting the Home Assistant Installer on your Mac
+### Step 1: Getting the Home Assistant Installer on your Mac
 
 Prerequisites:
 
@@ -24,13 +24,13 @@ Prerequisites:
 
 {% include installation/getting_installer_macos.md %}
 
-### Setting up Home Assistant OS in UTM
+### Step 2: Setting up Home Assistant OS in UTM
 
 Prerequisites:
 
 - A Mac with Apple silicon, for example an M1 chip or later, and macOS 14.5 or newer.
   - To check which chip your Mac has, go to **Apple menu** {% icon "mdi:apple" %} > **About This Mac**.
-- The Home Assistant Installer, started on your Mac. For the steps, refer to [Getting the Home Assistant Installer on your Mac](#getting-the-home-assistant-installer-on-your-mac).
+- The Home Assistant Installer, started on your Mac. For the steps, refer to [Getting the Home Assistant Installer on your Mac](#step-1-getting-the-home-assistant-installer-on-your-mac).
 
 You don't need to install UTM first. The installer checks for it and helps you get it.
 
@@ -84,7 +84,7 @@ To set up Home Assistant OS in UTM, follow these steps:
 
    ![The You're all set! screen. It says that Home Assistant is running in UTM, lists two next steps, and has a tip that the virtual machine keeps running after you close the installer.](/images/installation/macos/06-success.png)
 
-### Accessing Home Assistant
+### Step 3: Opening Home Assistant
 
 When the installer shows **You're all set!**, open Home Assistant from there:
 
@@ -97,7 +97,7 @@ With the Home Assistant Operating System installed and accessible, you can conti
 The virtual machine keeps running after you close the installer.
 To stop or start it later, open UTM.
 
-### Removing the Home Assistant Installer
+## Removing the Home Assistant Installer
 
 {% include installation/removing_installer.md %}
 
