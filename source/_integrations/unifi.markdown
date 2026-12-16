@@ -351,3 +351,30 @@ logger:
     aiounifi: debug
     homeassistant.components.unifi: debug
 ```
+
+## Troubleshooting
+
+{% details "Home Assistant can't connect to UniFi Network with Verify SSL enabled" %}
+
+### Symptom
+
+Home Assistant can't connect to UniFi Network, and the logs show a certificate verification error.
+
+#### Description
+
+Home Assistant needs to trust the certificate that UniFi Network presents.
+The certificate must also cover the address you enter in **Host**.
+For example, a certificate issued only for `unifi.example.com` won't work if you enter the console's IP address.
+
+#### Resolution
+
+1. Check which hostname the certificate covers.
+   If your console uses a self-signed certificate that Home Assistant doesn't trust, install and activate a trusted certificate on the console.
+2. Make sure the hostname resolves to the console's local IP address from Home Assistant.
+   If needed, add a record to your local DNS server.
+3. In Home Assistant, go to **Settings** > **Devices & services** and select **UniFi Network**.
+4. Open the three-dot menu next to the affected entry and select **Reconfigure**.
+5. Enter the hostname in **Host**, enable **Verify SSL**, and submit the form.
+6. Check that the integration connects and that your UniFi Network entities update.
+
+{% enddetails %}
