@@ -104,20 +104,20 @@ You will be prompted to set a password for the newly created user. Depending on 
 /user set [find name=homeassistant] password=PASSWORD
 ```
 
-The read-only group is sufficient for monitoring but requires additional privileges to use the management features of this integration:
+The read-only group is enough for monitoring. The management features of this integration need additional privileges:
 
 - Controlling interfaces and PoE output requires the `write` privilege.
 - The **Restart** and **Shutdown** buttons require the `reboot` privilege.
 - The **Backup** button requires the `policy` privilege.
-- To install RouterOS and RouterBOARD firmware updates, create system backups, and perform the associated restarts, grant the `write`, `policy`, and `reboot` privileges.
+- Installing RouterOS and RouterBOARD firmware updates requires the `write`, `policy`, and `reboot` privileges.
 
-For users who want to use all management features provided by this integration, extend the privileges of the previously created group:
+To use all management features of this integration, add these privileges to the group you created:
 
 ```bash
 /user group set [find name=homeassistant] policy=read,api,test,write,policy,reboot
 ```
 
-Only grant the additional privileges required for the features you intend to use. Be aware that the `write` and `policy` privileges also allow configuration changes and user management.
+Only grant the additional privileges that the features you use need. The `write` and `policy` privileges can also change the configuration and manage users.
 
 If an action fails with `not enough permissions`, check the policies assigned to the user's group. For more information about individual privileges, refer to the [MikroTik user documentation](https://manual.mikrotik.com/docs/authentication-authorization-accounting/user/).
 
@@ -162,14 +162,14 @@ The integration creates select entities when the connected device exposes that i
 The integration creates switch entities when the connected device exposes that information. Not every device supports every switch.
 
 - Ethernet
-- Wi-Fi
+- WLAN
 
 ### Update
 
 The integration provides the following update entities:
 
 - **RouterOS**: Installs RouterOS updates and automatically restarts the device. You can optionally create a system backup before installing the update.
-- **RouterBOARD**: Installs RouterBOARD firmware updates. Unlike RouterOS updates, RouterBOARD firmware updates do not automatically restart the device.
+- **RouterBOARD**: Installs RouterBOARD firmware updates. Unlike with RouterOS updates, Home Assistant does not automatically restart the device after installing a RouterBOARD firmware update.
 
 {% note %}
 A restart is required to activate the newly installed RouterBOARD firmware. You can use the **Restart** button provided by this integration. Until the device is restarted, the RouterBOARD update entity may continue to indicate that an update is available.
@@ -270,13 +270,13 @@ The RouterBOARD update entity is only created on devices that report RouterBOARD
 
 {% details "A wired device shows as not home while it's connected" %}
 
-### Symptom
+### Symptom: A wired device shows as not home
 
 A wired device shows as `not_home` even though it is connected to the network.
 
 #### Description
 
-The integration tracks wired devices from the router's DHCP lease table, which it uses automatically when the wireless registration table returns no devices, and always when **Force scanning using DHCP** is enabled.
+The integration tracks wired devices through the DHCP lease table of the router. It uses this table when the wireless registration table returns no devices, and always when **Force scanning using DHCP** is turned on.
 
 A wired device without a DHCP lease, such as one with a manually configured static IP address, can't be tracked.
 
@@ -290,9 +290,9 @@ Optionally, enable **Enable ARP ping** so the integration verifies that the devi
 
 {% details "Setup fails with a connection or authentication error" %}
 
-### Symptom
+### Symptom: Setup fails with a connection or authentication error
 
-The integration cannot be set up due to a connection or authentication error.
+Home Assistant can't set up the integration and shows a connection or authentication error.
 
 #### Resolution
 
@@ -304,21 +304,20 @@ The integration cannot be set up due to a connection or authentication error.
 
 {% details "Management actions fail after changing user privileges" %}
 
-### Symptom
+### Symptom: Management actions fail after changing user privileges
 
-After changing the privileges of the RouterOS user used by Home Assistant, management actions such as creating backups, installing updates, or restarting the device may still fail with a permission error.
+You changed the privileges of the RouterOS user that Home Assistant uses, but actions such as creating backups, installing updates, or restarting the device still fail with `not enough permissions`.
 
 #### Description
 
-The integration reuses an existing API connection, so changes to user privileges may not take effect immediately.
+The integration keeps using its existing connection to the router, so the new privileges don't apply until it connects again.
 
 #### Resolution
 
-Reload the MikroTik integration entry to establish a new API connection with the updated user privileges:
+Reload the integration so it connects again with the new privileges:
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
-2. Select the **MikroTik** integration.
-3. Open the three-dot menu {% icon "mdi:dots-vertical" %} of the affected integration entry and select **Reload**.
+1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select **MikroTik**.
+2. Next to the integration entry, select the three-dot {% icon "mdi:dots-vertical" %} menu, and then select **Reload**.
 
 {% enddetails %}
 
