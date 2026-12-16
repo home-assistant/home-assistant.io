@@ -71,6 +71,9 @@ To write Home Assistant OS to your SD card with the Home Assistant Installer:
 
 5. Under **Select your drive**, select your SD card.
    - On Windows, the installer first says that writing to a drive needs administrator access. Select **Restart as administrator**, then select **Yes** in the Windows prompt. The installer opens again on this step, with your choices kept.
+
+     ![The Select your drive screen on Windows with the message that writing to a drive needs administrator access and the Restart as administrator button.](/images/installation/raspberrypi/04a-admin.png)
+
    - Check the size and name of the drive, so that you don't erase another drive.
    - If your SD card isn't listed, select **Refresh**.
    - Select **Next**.
