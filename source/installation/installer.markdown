@@ -75,3 +75,7 @@ What happens during the update depends on your computer:
 {% endtabbed_block %}
 
 If the update can't be installed, download the new version the same way as the first time. For the steps, refer to **Getting the Home Assistant Installer on your computer** in the installation guide of your system. For example, [Raspberry Pi](/installation/raspberrypi/#getting-the-home-assistant-installer-on-your-computer) or [Proxmox](/installation/proxmox/#getting-the-home-assistant-installer-on-your-computer).
+
+## Removing the Home Assistant Installer
+
+{% include installation/removing_installer.md %}
