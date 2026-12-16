@@ -319,7 +319,7 @@ Use your API client only for one Home Assistant installation. Two installations 
 ## Known limitations
 
 - Values are as fresh as the last poll. A change made in the ViCare app or at the device shows up in Home Assistant with the next poll.
-- Errors read from the event history show up with the next read of the history, about 11 minutes later with one gateway. An error whose raise is no longer among the newest errors of the gateway no longer counts as active.
+- Errors read from the event history show up with the next read of the history, about 11 minutes later with one gateway. An error whose raise is no longer among the newest errors of the gateway no longer counts as active. If the event history cannot be read for about 33 minutes, the **Problem** sensor becomes unavailable until the next successful read.
 - The water heater entity sets the target temperature only. Switching hot water on or off goes through the operating mode selects.
 - The Viessmann API does not provide the names of the rooms of a ViCare room control.
 
