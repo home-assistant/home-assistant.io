@@ -67,7 +67,17 @@ If you plan to send all state changes from one or more entities within Home Assi
 
 The notification service will translate the data given to a JSON object on the service bus. The `message` field will always be set, but the fields `target` and `title` are optional and are only included in the service bus message if set. Any input given in the `data` section, will be flattened to the root of the JSON object and follow the structure given. All input given in the data section will be included in the message.
 
-See the following example for how an automation trigger translates to a message on the service bus.
+For an example of how the data of an action translates to a message on the service bus, see the [Azure Service Bus automation examples](#azure-service-bus-automation-examples).
+
+## Azure Service Bus automation examples
+
+Use the notification action to send messages from your automations to Azure Service Bus. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Send a message to the service bus at sunset
+
+Send a message with custom fields to the `test_queue` queue when the sun sets.
 
 - **Trigger**: Sunset
 - **Action**: Send a notification with test_queue
@@ -76,6 +86,8 @@ See the following example for how an automation trigger translates to a message 
   - **Data**: The custom fields from the YAML example
 
 {% details "YAML example for sending a message to the service bus" %}
+
+Replace `notify.test_queue` with the notify action of your queue or topic.
 
 {% example %}
 automation: |

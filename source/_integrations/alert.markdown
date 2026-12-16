@@ -267,32 +267,7 @@ alert:
 This particular example relies on the `inline_keyboard` functionality of
 Telegram, where the user is presented with buttons to execute certain actions.
 
-Based on the example above you can make an automation to stop further messages,
-but you will still receive the done message.
-
-- **Trigger**: Manual event received
-  - **Event type**: `telegram_callback`
-  - **Event data**: `data: "/garage_acknowledge"`
-- **Action**: Turn off
-  - **Target**: Garage door (`alert.garage_door`)
-
-{% details "YAML example for stopping alerts from a Telegram button" %}
-
-{% example %}
-automation: |
-  alias: "Telegram callback to stop alerts for garage door"
-  triggers:
-    - trigger: event
-      event_type: telegram_callback
-      event_data:
-        data: "/garage_acknowledge"
-  actions:
-    - action: alert.turn_off
-      target:
-        entity_id: alert.garage_door
-{% endexample %}
-
-{% enddetails %}
+To stop further messages from the **Acknowledge** button, use an automation like [Stop alerts from a Telegram button](#automation-stop-alerts-from-a-telegram-button).
 
 Notifications sent to Home Assistant Companion apps support [replacing](https://companion.home-assistant.io/docs/notifications/notifications-basic/#replacing) and [clearing](https://companion.home-assistant.io/docs/notifications/notifications-basic/#replacing) notifications. To use these functions with alerts, set a `tag` in the message data, send `clear_notification` as the `done_message`, and use `mobile_app_*` as the notifier:
 
@@ -343,6 +318,34 @@ automation: |
       event_type: mobile_app_notification_action
       event_data:
         action: ACKNOWLEDGE_GARAGE
+  actions:
+    - action: alert.turn_off
+      target:
+        entity_id: alert.garage_door
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Stop alerts from a Telegram button
+
+When you select the **Acknowledge** button in the Telegram message of the [Telegram example](#additional-parameters-for-notifiers), stop further messages. You still receive the done message.
+
+- **Trigger**: Manual event received
+  - **Event type**: `telegram_callback`
+  - **Event data**: `data: "/garage_acknowledge"`
+- **Action**: Turn off
+  - **Target**: Garage door (`alert.garage_door`)
+
+{% details "YAML example for stopping alerts from a Telegram button" %}
+
+{% example %}
+automation: |
+  alias: "Telegram callback to stop alerts for garage door"
+  triggers:
+    - trigger: event
+      event_type: telegram_callback
+      event_data:
+        data: "/garage_acknowledge"
   actions:
     - action: alert.turn_off
       target:

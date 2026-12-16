@@ -103,7 +103,43 @@ In addition to sensors, you can use the following entities:
 - **Switch** - Do not disturb, Amazon Smart Plug, AQM LED
 - **To-do list** - Shopping, to-do, and custom lists.
 
-## Examples
+## Alexa Devices automation examples
+
+Use your Echo devices to greet you or to announce what happens at home. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Send an announcement when you arrive home
+
+Announce a welcome message on your Echo device when you arrive home.
+
+- **Trigger**: State changed
+  - **Entity**: Simone (`person.simone`)
+  - **To**: Home
+- **Action**: Send a notification message
+  - **Target**: Echo Dot living room announce (`notify.echo_dot_living_room_announce`)
+  - **Message**: Welcome home, Simone
+
+{% details "YAML example for an arrival announcement" %}
+
+Replace the entity IDs with the ones of your person and Echo device.
+
+{% example %}
+automation: |
+  alias: "Alexa announce"
+  triggers:
+    - trigger: state
+      entity_id: person.simone
+      to: "home"
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.echo_dot_living_room_announce
+      data:
+        message: "Welcome home, Simone"
+{% endexample %}
+
+{% enddetails %}
 
 ### Using advanced markup in a notification
 
@@ -247,7 +283,9 @@ This sensor automatically tracks all Alexa devices in the integration and does n
 
 The sensor exposes `media_player`, `notify_speak`, `notify_announce`, `voice_command`, `voice_reply`, `person_first_name`, `person_type`, and device metadata `device_id`, `serial_number`, and `event_entity` as attributes for use in automations. The `person_first_name` and `person_type` attributes are only populated when Alexa's Voice ID recognizes the speaker.
 
-For example, the following automation announces motion on the Alexa device you used last.
+### Automation: Reply on the last Alexa device used
+
+Announce motion on the Alexa device you used last. This example needs the ["Last called" sensor](#create-a-last-called-sensor).
 
 - **Trigger**: State changed
   - **Entity**: Motion (`binary_sensor.motion`)
@@ -272,44 +310,6 @@ automation: |
           {{ state_attr('sensor.alexa_devices_last_called', 'notify_speak') }}
       data:
         message: "Motion detected"
-{% endexample %}
-
-{% enddetails %}
-
-## Alexa Devices automation examples
-
-Use your Echo devices to greet you or to announce what happens at home. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
-
-{% include docs/paste_yaml_tip.md %}
-
-### Automation: Send an announcement when you arrive home
-
-Announce a welcome message on your Echo device when you arrive home.
-
-- **Trigger**: State changed
-  - **Entity**: Simone (`person.simone`)
-  - **To**: Home
-- **Action**: Send a notification message
-  - **Target**: Echo Dot living room announce (`notify.echo_dot_living_room_announce`)
-  - **Message**: Welcome home, Simone
-
-{% details "YAML example for an arrival announcement" %}
-
-Replace the entity IDs with the ones of your person and Echo device.
-
-{% example %}
-automation: |
-  alias: "Alexa announce"
-  triggers:
-    - trigger: state
-      entity_id: person.simone
-      to: "home"
-  actions:
-    - action: notify.send_message
-      target:
-        entity_id: notify.echo_dot_living_room_announce
-      data:
-        message: "Welcome home, Simone"
 {% endexample %}
 
 {% enddetails %}
