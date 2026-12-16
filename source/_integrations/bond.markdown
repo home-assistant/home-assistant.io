@@ -38,12 +38,13 @@ upgrade your firmware from Bond app before adding this integration.
 
 Bond lights support the features their device advertises:
 
-- On/off for every light.
-- Brightness for dimmable lights.
-- Color temperature for lights that support it.
-- Color (hue and saturation) for lights that support the Bond color feature, such as RGB light controllers.
+- On/off for every light
+- Brightness for dimmable lights
+- Color temperature for lights that support it
+- Color (hue and saturation) for lights that support the Bond color feature, such as RGB light controllers
 
-Bond does not report whether a light that supports both color and color temperature is showing a color or a white temperature. Home Assistant shows the mode it last set, and keeps it across restarts.
+Bond does not report whether a light that supports both color and color temperature is showing a color or a white temperature.
+Home Assistant shows the mode it last set, and keeps it across restarts.
 
 ## BPUP support (Push updates)
 
