@@ -49,7 +49,7 @@ The following sensor types are supported:
 - Sound detection
 - Day/night mode
 - Inputs and Supervised Inputs
-- Air quality alarms, vaping or smoking, and sensor masking, on air quality sensors such as the Axis D6310
+- Air quality alarms, vaping or smoking, and sensor masking on air quality sensors such as the Axis D6310
 
 ## Camera
 
@@ -80,7 +80,7 @@ Air quality sensors, such as the Axis D6310, report these values:
 - Temperature
 - Humidity
 - Carbon dioxide (CO2)
-- Particulate matter (PM1, PM2.5, PM4 and PM10)
+- Particulate matter (PM1, PM2.5, PM4, and PM10)
 - Air quality index (AQI)
 - VOC index
 - NOx index
