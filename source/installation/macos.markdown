@@ -30,7 +30,6 @@ Prerequisites:
 
 - A Mac with Apple silicon, for example an M1 chip or later, and macOS 14.5 or newer.
   - To check which chip your Mac has, go to **Apple menu** {% icon "mdi:apple" %} > **About This Mac**.
-- The Home Assistant Installer, started on your Mac. For the steps, refer to [Getting the Home Assistant Installer on your Mac](#step-1-getting-the-home-assistant-installer-on-your-mac).
 
 You don't need to install UTM first. The installer checks for it and helps you get it.
 
