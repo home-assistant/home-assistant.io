@@ -1,6 +1,6 @@
 ---
 title: "Installation"
-description: "Install Home Assistant"
+description: "Get started with Home Assistant: buy Home Assistant Green, build your own Home Assistant device, or host Home Assistant on a system you already run."
 body_id: getting_started
 show_title: true
 toc: true
@@ -8,77 +8,44 @@ toc: true
 
 <div class="intro">
   <p class="lead">
-    Home Assistant runs on your own hardware, so your smart home keeps
-    working even when the internet is down and your data stays at home with
-    you. The quickest way to start is with
-    <a href="/green/">Home Assistant Green</a>, which comes with Home
-    Assistant already installed. Just add power and your network. You
-    can also build your own hub with Home Assistant Yellow, install on a
-    Raspberry Pi or a computer you already own, or run Home Assistant in a
-    container or virtual machine. Pick the option below that fits you best.
-    New to Home Assistant? Read
-    <a href="/installation/how-home-assistant-runs/">how Home Assistant runs</a>
-    first.
+    Home Assistant runs on a system in your home that stays on all the time.
+    There are three ways to get that system. Pick the one that fits you.
   </p>
 </div>
 
 <div class="installations">
-  <span class="label">Ready to use out of the box</span>
-
-  <h2>Start right away with Home Assistant Green</h2>
-  <p>
-    The affordable Home Assistant Green comes with <a href="/installation/#about-installation-types">Home Assistant Operating System</a> already installed. Connect power and your network, and you're up and running. No assembly or flashing required.
-  </p>
+  <span class="label">Buy</span>
 
   <div class="installations-card">
     <div class="material-card text">
       <div class="content-container">
         <div class="image">
-          <img src="/images/installation/green.jpg" />
+          <img src="/images/installation/green.jpg" alt="Home Assistant Green" />
         </div>
         <div class="content">
-          <h3>Home Assistant Green</h3>
-          <p>The easiest way to get started with Home Assistant</p>
-          <div class="columns">
-            <div>
-              <b>SKILLS REQUIRED</b>
-              <ul>
-                <li>Interest in setting up a smart home</li>
-                <li>Setting up a system without a monitor or keyboard</li>
-              </ul>
-            </div>
-            <div>
-              <b>TOOLS REQUIRED</b>
-              <ul>
-                <li>Ethernet connection</li>
-              </ul>
-            </div>
-          </div>
+          <h2 id="buy">Buy Home Assistant Green</h2>
+          <p>
+            Choose this if you want a ready-made device.
+            Home Assistant Green comes with Home Assistant already installed.
+            You connect it to power and your network, and you're ready to start.
+          </p>
           <div class="buttons">
-            <a href="/green" class="button accent"
-              >Get Home Assistant Green {% include assets/chevron_right.html
-              %}</a
+            <a href="/green/" class="button accent"
+              >Get Home Assistant Green {% include assets/chevron_right.html %}</a
             >
             <a
               href="https://support.nabucasa.com/hc/articles/24737667232413"
               class="button"
               target="_blank"
-              >View tutorial {% include assets/chevron_right.html %}</a
+              >Set up Home Assistant Green {% include assets/chevron_right.html %}</a
             >
           </div>
         </div>
       </div>
     </div>
   </div>
-</div>
 
-<div class="installations second">
-  <span class="label">Install on hardware you already have</span>
-
-  <h2>Bring your own hardware</h2>
-  <p>
-    Flash <a href="/installation/#about-installation-types">Home Assistant Operating System</a> onto hardware you already own, such as a Raspberry Pi, an Odroid, or an x86-64 machine. This is the recommended installation type for most people who bring their own hardware.
-  </p>
+  <span class="label">Build</span>
 
   <div class="installations-card">
     <div class="material-card text">
@@ -87,32 +54,14 @@ toc: true
           <img src="/images/installation/rpi.jpg" alt="Raspberry Pi" />
         </div>
         <div class="content">
-          <h3>Install Home Assistant on Raspberry Pi</h3>
-          <p>A great option if you already have a Raspberry Pi or want to put one to use.</p>
-          <div class="columns">
-            <div>
-              <b>SKILLS REQUIRED</b>
-              <ul>
-                <li>Assembling a Raspberry Pi setup</li>
-                <li>Flashing a Raspberry Pi</li>
-                <li>Setting up a system without a monitor or keyboard</li>
-              </ul>
-            </div>
-            <div>
-              <b>TOOLS REQUIRED</b>
-              <ul>
-                <li>Raspberry Pi 4 or 5 with power supply (minimum 2 GB RAM)</li>
-                <li>microSD memory card</li>
-                <li>Ethernet connection</li>
-              </ul>
-            </div>
-          </div>
+          <h2 id="build">Build your own Home Assistant device</h2>
+          <p>
+            Choose this if you want a device that only runs Home Assistant, like a Raspberry Pi or a mini PC.
+            The Home Assistant Installer on your computer installs Home Assistant on it for you.
+          </p>
           <div class="buttons">
-            <a href="https://www.amazon.com/dp/B0CRSPKPNG" class="button accent"
-              >Get Raspberry Pi {% include assets/chevron_right.html %}</a
-            >
-            <a href="/installation/raspberrypi" class="button"
-              >View tutorial {% include assets/chevron_right.html %}</a
+            <a href="/installation/build/" class="button accent"
+              >Choose your device {% include assets/chevron_right.html %}</a
             >
           </div>
         </div>
@@ -120,74 +69,23 @@ toc: true
     </div>
   </div>
 
-  <div class="installations-card">
-    <div class="material-card text">
-      <div class="content-container">
-        <div class="image">
-          <img src="/images/installation/odroid.jpg" />
-        </div>
-        <div class="content">
-          <h3>Install Home Assistant on Odroid devices</h3>
-          <p>A more powerful alternative to Raspberry Pi</p>
-          <div class="columns">
-            <div>
-              <b>SKILLS REQUIRED</b>
-              <ul>
-                <li>Writing a boot image to an SD card or eMMC</li>
-                <li>Installing an SD card or eMMC</li>
-                <li>Setting up a system without a monitor or keyboard</li>
-              </ul>
-            </div>
-            <div>
-              <b>TOOLS REQUIRED</b>
-              <ul>
-                <li>An Odroid device</li>
-                <li>microSD memory card or eMMC</li>
-                <li>Ethernet connection</li>
-              </ul>
-            </div>
-          </div>
-          <div class="buttons">
-            <a href="/installation/odroid" class="button"
-              >View tutorial {% include assets/chevron_right.html %}</a
-            >
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+  <span class="label">Host</span>
 
   <div class="installations-card">
     <div class="material-card text">
       <div class="content-container">
         <div class="image">
-          <img src="/images/installation/x86.jpg" />
+          <img src="/images/installation/x86.jpg" alt="A mini PC" />
         </div>
         <div class="content">
-          <h3>Install Home Assistant on x86-64 machines</h3>
-          <p>Repurpose workstation hardware to run Home Assistant</p>
-          <div class="columns">
-            <div>
-              <b>SKILLS REQUIRED</b>
-              <ul>
-                <li>Writing a boot image to a USB stick</li>
-                <li>Configuring the BIOS</li>
-                <li>Setting up a system without a monitor or keyboard</li>
-              </ul>
-            </div>
-            <div>
-              <b>TOOLS REQUIRED</b>
-              <ul>
-                <li>An x86-64 machine</li>
-                <li>Storage hard drive</li>
-                <li>USB stick</li>
-                <li>Ethernet connection</li>
-              </ul>
-            </div>
-          </div>
+          <h2 id="host">Host Home Assistant on your own system</h2>
+          <p>
+            Choose this if you already have a server or computer that runs other things, and you want to add Home Assistant to it.
+            Home Assistant then runs in a virtual machine, for example on Proxmox or on your Mac, or in a container with Docker.
+          </p>
           <div class="buttons">
-            <a href="/installation/generic-x86-64" class="button"
-              >View tutorial {% include assets/chevron_right.html %}</a
+            <a href="/installation/host/" class="button accent"
+              >Choose your system {% include assets/chevron_right.html %}</a
             >
           </div>
         </div>
@@ -196,310 +94,7 @@ toc: true
   </div>
 </div>
 
-<div class="installations second">
-  <span class="label">Run in a container or virtual machine</span>
-
-  <h2>Use a container or virtual machine</h2>
-  <p>
-    Run Home Assistant on a system you manage yourself, using Docker or a
-    virtual machine. These options suit people who are comfortable with the
-    command line, containers, or virtualization. Container installations use
-    <a href="/installation/#about-installation-types">Home Assistant Container</a>, which doesn't include {% term "apps" %}.
-  </p>
-
-  <div class="installations-card">
-    <div class="material-card text">
-      <div class="content-container">
-        <div class="image">
-          <img
-            src="/images/installation/rpi.jpg"
-          />
-        </div>
-        <div class="content">
-          <h3>Install Home Assistant Container on Raspberry Pi</h3>
-          <p>A low-cost DIY solution to get started with Home Assistant</p>
-          <div class="columns">
-            <div>
-              <b>SKILLS REQUIRED</b>
-              <ul>
-                <li>Assembling a Raspberry Pi setup</li>
-                <li>Flashing a Raspberry Pi</li>
-                <li>Working with a headless system</li>
-                <li>Using Docker</li>
-                <li>Using Linux command line</li>
-              </ul>
-            </div>
-            <div>
-              <b>TOOLS REQUIRED</b>
-              <ul>
-                <li>Raspberry Pi 3, 4, or 5 with power supply</li>
-                <li>microSD memory card</li>
-                <li>Ethernet connection</li>
-              </ul>
-            </div>
-          </div>
-          <div class="buttons">
-            <a href="https://www.amazon.com/dp/B0CRSPKPNG" class="button accent"
-              >Get Raspberry Pi {% include assets/chevron_right.html %}</a
-            >
-            <a href="/installation/raspberrypi-other" class="button"
-              >View tutorial {% include assets/chevron_right.html %}</a
-            >
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="installations-card">
-    <div class="material-card text">
-      <div class="content-container">
-        <div class="icon">
-          <img src="/images/installation/linux.svg" />
-        </div>
-        <div class="content">
-          <h3>Install Home Assistant on Linux</h3>
-          <p>Use Home Assistant OS or Home Assistant Container</p>
-          <div class="columns">
-            <div>
-              <b>SKILLS REQUIRED</b>
-              <ul>
-                <li>Using Linux</li>
-                <li>Using Linux command line</li>
-                <li>Using Docker Compose (for HA Container)</li>
-              </ul>
-            </div>
-            <div>
-              <b>TOOLS REQUIRED</b>
-              <ul>
-                <li>Machine with Linux installed</li>
-              </ul>
-            </div>
-          </div>
-          <div class="buttons">
-            <a href="/installation/linux" class="button"
-              >View tutorial {% include assets/chevron_right.html %}</a
-            >
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="installations-card">
-    <div class="material-card text">
-      <div class="content-container">
-        <div class="icon">
-            <img src="/images/installation/macos.svg" />
-        </div>
-        <div class="content">
-          <h3>Install Home Assistant on macOS</h3>
-          <p>Use Home Assistant OS on a VM</p>
-          <div class="columns">
-            <div>
-              <b>SKILLS REQUIRED</b>
-              <ul>
-                <li>Setting up a virtual machine</li>
-                <li>Using the macOS command line</li>
-              </ul>
-            </div>
-            <div>
-              <b>TOOLS REQUIRED</b>
-              <ul>
-                <li>Machine with macOS installed</li>
-                <li>Virtualization software (for VM)</li>
-              </ul>
-            </div>
-          </div>
-          <div class="buttons">
-            <a href="/installation/macos" class="button"
-              >View tutorial {% include assets/chevron_right.html %}</a
-            >
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="installations-card">
-    <div class="material-card text">
-      <div class="content-container">
-        <div class="icon">
-            <img src="/images/installation/windows.svg" />
-        </div>
-        <div class="content">
-          <h3>Install Home Assistant on Windows</h3>
-          <p>Use Home Assistant OS on a VM</p>
-          <div class="columns">
-            <div>
-              <b>SKILLS REQUIRED</b>
-              <ul>
-                <li>Setting up a virtual machine</li>
-                <li>Using the Windows command line</li>
-              </ul>
-            </div>
-            <div>
-              <b>TOOLS REQUIRED</b>
-              <ul>
-                <li>Machine with Windows installed</li>
-                <li>Virtualization software (for VM)</li>
-              </ul>
-            </div>
-          </div>
-          <div class="buttons">
-            <a href="/installation/windows" class="button"
-              >View tutorial {% include assets/chevron_right.html %}</a
-            >
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="installations-card">
-    <div class="material-card text">
-      <div class="content-container">
-        <div class="icon">
-        </div>
-        <div class="content">
-          <h3>Install Home Assistant on Proxmox</h3>
-          <p>Use Home Assistant OS in a virtual machine on your Proxmox server</p>
-          <div class="columns">
-            <div>
-              <b>SKILLS REQUIRED</b>
-              <ul>
-                <li>Managing a Proxmox server</li>
-                <li>Using the Home Assistant Installer</li>
-              </ul>
-            </div>
-            <div>
-              <b>TOOLS REQUIRED</b>
-              <ul>
-                <li>Proxmox VE 8.4.1 or later</li>
-                <li>A computer to run the Home Assistant Installer</li>
-              </ul>
-            </div>
-          </div>
-          <div class="buttons">
-            <a href="/installation/proxmox" class="button"
-              >View tutorial {% include assets/chevron_right.html %}</a
-            >
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="installations-card">
-    <div class="material-card text">
-      <div class="content-container">
-        <div class="icon">
-        </div>
-        <div class="content">
-          <h3>Install Home Assistant on other systems</h3>
-          <p>Use Home Assistant on virtual machines, Home Assistant Container with NAS, or other</p>
-          <div class="columns">
-            <div>
-              <b>SKILLS REQUIRED</b>
-              <ul>
-                <li>Setting up a virtual machine or NAS app</li>
-                <li>Finding a device's IP address on your router</li>
-              </ul>
-            </div>
-            <div>
-              <b>TOOLS REQUIRED</b>
-              <ul>
-                <li>A system that can run virtual machines or containers</li>
-              </ul>
-            </div>
-          </div>
-          <div class="buttons">
-            <a href="/installation/alternative" class="button"
-              >View tutorial {% include assets/chevron_right.html %}</a
-            >
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-
- <h2 id="about-installation-types">About installation types</h2>
-  <p>
-    Home Assistant offers two different installation types. Home Assistant Operating System is the recommended installation type.
-  </p>
-  <ul>
-    <li><b>Home Assistant Operating System</b>: An embedded,
-    minimalistic operating system designed to run the Home Assistant ecosystem
-    on single board computers (like the Home Assistant Green or a Raspberry Pi) or Virtual Machines. It
-    is the most convenient option in terms of installation and maintenance and it supports
-    {% term "apps" %}. Home Assistant Operating System is
-    the recommended installation type for most users.</li>
-    <li>
-      <b>Home Assistant Container:</b> Container-based installation of Home Assistant. You need to bring your own system (such as Linux) with container orchestration (like Docker), and manually handle updates. Home Assistant Container installations don’t have access to {% term "apps" %}.
-      <ul>
-        <li>
-          <b>Note</b>: Some integrations, such as <b>Thread</b> and <b>Z-Wave</b>, are controlled by {% term "apps" %}. There is no out-of-the-box support for these on Container installations.
-        </li>
-      </ul>
-    </li>
-  </ul>
-
-  <div class="compare-installations">
-    <table>
-      <thead>
-        <tr>
-          <th></th>
-          <th>HA OS<sup>1</sup></th>
-          <th>Container<sup>1</sup></th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><a href="/docs/automation" target="_blank">Automations</a></td>
-          <td>{% icon "openmoji:check-mark" %}</td>
-          <td>{% icon "openmoji:check-mark" %}</td>
-        </tr>
-      <tr>
-        <td><a href="/dashboards" target="_blank">Dashboards</a></td>
-        <td>{% icon "openmoji:check-mark" %}</td>
-        <td>{% icon "openmoji:check-mark" %}</td>
-      </tr>
-      <tr>
-        <td><a href="/integrations" target="_blank">Integrations</a></td>
-        <td>{% icon "openmoji:check-mark" %}</td>
-        <td>{% icon "openmoji:check-mark" %}</td>
-      </tr>
-      <tr>
-        <td><a href="/docs/apps-and-integrations/#apps" target="_blank">Apps</a></td>
-        <td>{% icon "openmoji:check-mark" %}</td>
-        <td>{% icon "openmoji:cross-mark" %}</td>
-      </tr>
-      <tr>
-        <td><a href="/docs/blueprint" target="_blank">Blueprints</a></td>
-        <td>{% icon "openmoji:check-mark" %}</td>
-        <td>{% icon "openmoji:check-mark" %}</td>
-      </tr>
-      <tr>
-        <td>
-          One-click updates
-        </td>
-        <td>{% icon "openmoji:check-mark" %}</td>
-        <td>{% icon "openmoji:cross-mark" %}</td>
-      </tr>
-      <tr>
-        <td><a href="/common-tasks/general/backups/" target="_blank">Backups</a></td>
-        <td>{% icon "openmoji:check-mark" %}</td>
-        <td>{% icon "openmoji:check-mark" %}</td>
-      </tr>
-    </table>
-  </div>
-
-  <sub
-    >1: Names are abbreviated. The full names of the installation types are:
-    <ul>
-      <li style="margin-top: 0.4em">Home Assistant Operating System</li>
-      <li style="margin-top: 15px">Home Assistant Container</li>
-    </ul></sub
-  >
+<p>
+  To learn what Home Assistant needs to run and how these options differ, refer to
+  <a href="/installation/how-home-assistant-runs/">How Home Assistant runs</a>.
+</p>
