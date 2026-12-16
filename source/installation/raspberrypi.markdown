@@ -39,7 +39,7 @@ To install Home Assistant on a Raspberry Pi, you need the following hardware:
 Use an [appropriate power supply](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#power-supply) with your Raspberry Pi. Mobile chargers might not be suitable, since some are designed to only provide the full power with that manufacturer's handsets. USB ports on your computer will not supply enough power and must not be used.
 {% endnote %}
 
-## Installing Home Assistant OS
+## Installing Home Assistant Operating System
 
 Follow these sections in order. At the end, Home Assistant runs on your Raspberry Pi, and you can open it in your browser.
 
