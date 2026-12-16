@@ -96,7 +96,7 @@ The integration reads the serial number again and only accepts the new settings 
 
 The **Sofar** integration provides the following entities.
 
-The inverter's power limits, its passive-mode setpoints, and its battery cut-offs each span several registers that it only accepts written together, so they are actions rather than entities. All of them require an administrator.
+The inverter's power limits, its passive-mode setpoints, and its battery discharge and charge cut-offs each span several registers that it only accepts written together, so they are actions rather than entities. All of them require an administrator.
 
 ### Binary sensors
 
@@ -114,6 +114,12 @@ The inverter's power limits, its passive-mode setpoints, and its battery cut-off
   - The fault log is more detailed than the alarm history in the Sofar app. It also records brief faults that the inverter clears by itself, so you may see faults here that the app doesn't show.
   - Recent faults the inverter recorded while Home Assistant couldn't reach it are reported once the connection is back. Faults that were already in the log when you added the integration aren't reported.
   - **Occurred at** uses the inverter's own clock. If the time looks wrong, select the **RTC sync** button to correct the clock.
+
+### Numbers
+
+- **Battery priority cut-off state of charge**: The **Battery Priority Cut-off SOC** from the self-use settings in the SofarCloud app, from 10 to 100%. Only shown for inverters with battery storage that support it. Disabled by default.
+  - The inverter keeps this setting in one of its time-of-use rules, and shows one rule at a time. Opening the **Time-of-Use** page in the SofarCloud app switches it to another rule. Until it switches back, this number is unknown. Selecting **Read** in the app's **Self-use** view, or changing the value from Home Assistant, brings it back.
+  - Each change is stored in the inverter's permanent memory. A value that's already set isn't written again, but change it now and then rather than from automations that run often.
 
 ### Selects
 
