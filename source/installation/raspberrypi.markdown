@@ -57,23 +57,52 @@ To write Home Assistant OS to your SD card with the Home Assistant Installer:
 1. Insert the SD card into your computer.
    - The installer erases everything on the SD card when it writes Home Assistant OS. If the card has files that you want to keep, copy them first.
 2. In the Home Assistant Installer, select **Let's go**.
+
+   ![The welcome screen of the Home Assistant Installer.](/images/installation/raspberrypi/01-welcome.png)
+
 3. On the **What would you like to install on?** screen, select **Raspberry Pi & other boards**.
+
+   ![The What would you like to install on? screen.](/images/installation/raspberrypi/02-path-selection.png)
+
 4. On the **Select your device** screen, select your Raspberry Pi.
+
+   ![The Select your device screen.](/images/installation/raspberrypi/03-device.png)
+
 5. Under **Select your drive**, select your SD card.
    - On Windows, the installer first says that writing to a drive needs administrator access. Select **Restart as administrator**, then select **Yes** in the Windows prompt. The installer opens again on this step, with your choices kept.
+
+     ![The Select your drive screen on Windows with the message that writing to a drive needs administrator access and the Restart as administrator button.](/images/installation/raspberrypi/04a-admin.png)
+
    - Check the size and name of the drive, so that you don't erase another drive.
    - If your SD card isn't listed, select **Refresh**.
    - Select **Next**.
+
+   ![The Select your drive screen.](/images/installation/raspberrypi/04-drive.png)
+
 6. Under **Set up Wi-Fi**, leave **Connect to Wi-Fi** turned off to use Ethernet.
    - Ethernet is recommended. For more information, refer to [How Home Assistant runs](/installation/how-home-assistant-runs/).
    - To use Wi-Fi instead, turn on **Connect to Wi-Fi** and enter the **Network name** and **Password**. Only WPA2 and WPA2/WPA3 networks with a password work. Open networks, WPA3-only networks, and hidden networks aren't supported.
    - Select **Next**.
+
+   ![The Set up Wi-Fi screen.](/images/installation/raspberrypi/05-wifi.png)
+
 7. On the **Ready to install** screen, check your selections, then select **Install**.
+
+   ![The Ready to install screen.](/images/installation/raspberrypi/06-confirm.png)
+
 8. In the **Erase drive and install?** dialog, select **Erase and install**.
+
+   ![The Erase drive and install? dialog.](/images/installation/raspberrypi/07-erase-dialog.png)
+
    - On macOS and Linux, your computer asks for permission to write the drive. For what to select, refer to [Allowing the Home Assistant Installer to write to the drive](#allowing-the-home-assistant-installer-to-write-to-the-drive).
    - Result: The installer downloads Home Assistant OS, writes it to the SD card, and verifies what it wrote. Then it ejects the SD card.
    - If the installer says that your computer couldn't eject the drive, eject the SD card before you take it out.
+
+   ![The installer downloading the Home Assistant image.](/images/installation/raspberrypi/08-progress.png)
+
 9. Keep the installer open and continue with [Starting up your Raspberry Pi](#starting-up-your-raspberry-pi).
+
+   ![The Almost there! screen.](/images/installation/raspberrypi/09-success.png)
 
 #### Allowing the Home Assistant Installer to write to the drive
 
@@ -89,9 +118,14 @@ You do not need to install or configure another operating system on your Raspber
 3. Connect the power supply to start up the device.
 4. If you wrote the SD card with the Home Assistant Installer, select **Next** in it.
    - Result: The installer looks for your Raspberry Pi on the network. Keep the Raspberry Pi powered.
+
+   ![The installer looking for the device on the network.](/images/installation/raspberrypi/10-setup.png)
+
 5. Wait until Home Assistant has finished installing.
    - Allow about 20 minutes, depending on your internet connection. On its first start, Home Assistant OS downloads the latest version of Home Assistant.
    - If Home Assistant can't be reached after a few minutes, refer to [Home Assistant doesn't open after the Raspberry Pi starts](#symptom-home-assistant-doesnt-open-after-the-raspberry-pi-starts).
+
+   ![The You're all set! screen with the Open Home Assistant button.](/images/installation/raspberrypi/11-done.png)
 
 ### Accessing Home Assistant
 
