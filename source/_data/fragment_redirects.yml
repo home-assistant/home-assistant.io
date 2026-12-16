@@ -316,22 +316,22 @@
   updating-the-home-assistant-installer-on-linux: /installation/installer/#updating-the-home-assistant-installer
   troubleshooting: /installation/troubleshooting/
 "/installation/raspberrypi/":
-  writing-home-assistant-to-your-sd-card: /installation/raspberrypi/#writing-home-assistant-os-to-your-sd-card
-  other-ways-to-install-home-assistant: /installation/raspberrypi/#installing-the-home-assistant-operating-system-with-the-home-assistant-installer
-  writing-home-assistant-with-raspberry-pi-imager: /installation/raspberrypi/#writing-home-assistant-os-to-your-sd-card
-  write-the-image-to-your-sd-card: /installation/raspberrypi/#writing-home-assistant-os-to-your-sd-card
-  install-home-assistant-operating-system: /installation/raspberrypi/#writing-home-assistant-os-to-your-sd-card
-  installing-home-assistant-operating-system: /installation/raspberrypi/#writing-home-assistant-os-to-your-sd-card
-  install-home-assistant-container: /installation/raspberrypi/#installing-home-assistant-container
-  start-up-your-raspberry-pi: /installation/raspberrypi/#starting-up-your-raspberry-pi
-  access-home-assistant: /installation/raspberrypi/#accessing-home-assistant
-  downloading-the-home-assistant-image: /installation/raspberrypi/#writing-home-assistant-os-to-your-sd-card
+  writing-home-assistant-to-your-sd-card: /installation/raspberrypi/#step-2-writing-home-assistant-os-to-your-sd-card
+  other-ways-to-install-home-assistant: /installation/raspberrypi/#installing-home-assistant-operating-system
+  writing-home-assistant-with-raspberry-pi-imager: /installation/raspberrypi/#step-3-writing-home-assistant-os-to-your-sd-card
+  write-the-image-to-your-sd-card: /installation/raspberrypi/#step-3-writing-home-assistant-os-to-your-sd-card
+  install-home-assistant-operating-system: /installation/raspberrypi/#step-3-writing-home-assistant-os-to-your-sd-card
+  installing-home-assistant-operating-system: /installation/raspberrypi/#step-3-writing-home-assistant-os-to-your-sd-card
+  install-home-assistant-container: /installation/raspberrypi-other/
+  start-up-your-raspberry-pi: /installation/raspberrypi/#step-4-starting-up-your-raspberry-pi
+  access-home-assistant: /installation/raspberrypi/#step-5-opening-home-assistant
+  downloading-the-home-assistant-image: /installation/raspberrypi/#step-3-writing-home-assistant-os-to-your-sd-card
 "/installation/odroid/":
   enabling-spi-boot-mode: /installation/odroid/#connecting-an-odroid-n2-without-an-adapter
   enabling-usb-drive-mode: /installation/odroid/#connecting-an-odroid-n2-without-an-adapter
   writing-home-assistant-to-your-boot-medium: /installation/odroid/#writing-home-assistant-os-to-your-boot-medium
-  other-ways-to-install-home-assistant: /installation/odroid/#other-ways-to-install-the-home-assistant-operating-system
-  writing-home-assistant-with-balenaetcher: /installation/odroid/#writing-home-assistant-os-with-balenaetcher
+  other-ways-to-install-home-assistant: /installation/odroid/#installing-the-home-assistant-operating-system-with-the-home-assistant-installer
+  writing-home-assistant-with-balenaetcher: /installation/odroid/#writing-home-assistant-os-to-your-boot-medium
   write-the-image-to-your-boot-medium: /installation/odroid/#writing-home-assistant-os-to-your-boot-medium
   install-home-assistant-operating-system: /installation/odroid/#writing-home-assistant-os-to-your-boot-medium
   installing-home-assistant-operating-system: /installation/odroid/#writing-home-assistant-os-to-your-boot-medium
@@ -376,6 +376,14 @@
   other-ways-to-install-the-home-assistant-operating-system: /installation/generic-x86-64/#installing-the-home-assistant-operating-system-with-the-home-assistant-installer
   method-1-installing-home-assistant-os-from-ubuntu-on-a-usb-flash-drive: /installation/generic-x86-64/#installing-the-home-assistant-operating-system-with-the-home-assistant-installer
   method-2-writing-home-assistant-os-with-balenaetcher: /installation/generic-x86-64/#installing-the-home-assistant-operating-system-with-the-home-assistant-installer
+"/installation/macos/":
+  install-home-assistant-operating-system: /installation/macos/#installing-home-assistant-operating-system
+  download-the-appropriate-image: /installation/macos/#step-2-setting-up-home-assistant-os-in-utm
+  download-and-decompress-the-appropriate-image: /installation/macos/#step-2-setting-up-home-assistant-os-in-utm
+  create-and-configure-the-virtual-machine: /installation/macos/#step-2-setting-up-home-assistant-os-in-utm
+  create-the-virtual-machine: /installation/macos/#step-2-setting-up-home-assistant-os-in-utm
+  configure-network: /installation/macos/#virtual-machine-settings
+  start-up-your-virtual-machine: /installation/macos/#step-3-opening-home-assistant
 "/installation/linux/":
   no-access-to-the-frontend: /installation/linux/#symptom-home-assistant-doesnt-open-on-other-devices
 # Blog post headings renamed from Home Assistant Cloud to Home Assistant Link.

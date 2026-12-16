@@ -48,7 +48,7 @@ You can run Home Assistant on the following systems. Each link leads to the inst
   - Most computers made in the last 10 years can do this. The installation guide shows how to turn on UEFI mode.
 - A virtual machine with at least 2&nbsp;GB of RAM and 2 virtual processors.
   - For most homes, 4&nbsp;GB of RAM and 4 virtual processors work better.
-  - You create the virtual machine with virtualization software. For example, you can use VirtualBox, KVM, Proxmox, VMware, or Hyper-V. For the steps, refer to [Linux](/installation/linux/), [macOS](/installation/macos/), [Windows](/installation/windows/), or [Other systems](/installation/alternative/).
+  - You create the virtual machine with virtualization software. For example, you can use VirtualBox, KVM, Proxmox, VMware, Hyper-V, or UTM on a Mac. For the steps, refer to [Linux](/installation/linux/), [macOS](/installation/macos/), [Windows](/installation/windows/), or [Other systems](/installation/alternative/).
 - Home Assistant Container, on your own [Linux](/installation/linux/) system with Docker.
 
 ## Ways to install Home Assistant

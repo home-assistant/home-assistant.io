@@ -9,7 +9,6 @@ installation_type: odroid
 To install Home Assistant on your ODROID, you connect its boot medium to your computer and write the {% term "Home Assistant Operating System" %} to it with the [Home Assistant Installer](/installation/installer/). Then you start your ODROID from that boot medium.
 This is the recommended way to install the Home Assistant Operating System.
 
-If the installer doesn't work for you, refer to [Other ways to install the Home Assistant Operating System](#other-ways-to-install-the-home-assistant-operating-system).
 To run Home Assistant next to other software instead, use [Home Assistant Container](#install-home-assistant-container).
 Home Assistant Container doesn't support apps.
 
@@ -46,7 +45,7 @@ Follow these sections in order. At the end, Home Assistant runs on your ODROID, 
 ### Connecting the boot medium to your computer
 
 Home Assistant is written to the boot medium of your ODROID: an eMMC module or an SD card.
-Connect it to your computer first, both for the Home Assistant Installer and for balenaEtcher.
+Connect it to your computer first.
 How you connect it depends on your board.
 Follow only the section for your board:
 
@@ -68,7 +67,7 @@ Prerequisites:
 - For an SD card: an SD card reader, if your computer doesn't have one.
 
 1. Connect the boot medium (eMMC module or SD card) to your computer with the USB eMMC adapter or the SD card reader.
-2. Continue with [Writing Home Assistant OS to your boot medium](#writing-home-assistant-os-to-your-boot-medium), or with [Writing Home Assistant OS with balenaEtcher](#writing-home-assistant-os-with-balenaetcher) if you use balenaEtcher.
+2. Continue with [Writing Home Assistant OS to your boot medium](#writing-home-assistant-os-to-your-boot-medium).
 
 {% enddetails %}
 
@@ -124,7 +123,7 @@ To connect the ODROID-N2+ to your computer, follow these steps:
 
    - Result: The ODROID-N2+ and its USB-OTG port act as a memory card reader.
 
-Result: The ODROID-N2+ shows up as a drive on your computer. Continue with [Writing Home Assistant OS to your boot medium](#writing-home-assistant-os-to-your-boot-medium), and select the ODROID-N2+ as the drive. If you use balenaEtcher, continue with [Writing Home Assistant OS with balenaEtcher](#writing-home-assistant-os-with-balenaetcher) instead.
+Result: The ODROID-N2+ shows up as a drive on your computer. Continue with [Writing Home Assistant OS to your boot medium](#writing-home-assistant-os-to-your-boot-medium), and select the ODROID-N2+ as the drive.
 
 {% enddetails %}
 
@@ -162,7 +161,6 @@ Prerequisites:
 5. Connect the power to start the ODROID-M1S.
    - Result: The ODROID-M1S starts from the SD card, and its eMMC shows up as a USB drive on your computer.
 6. Continue with [Writing Home Assistant OS to your boot medium](#writing-home-assistant-os-to-your-boot-medium), and select the ODROID-M1S as the drive.
-   - If you use balenaEtcher, continue with [Writing Home Assistant OS with balenaEtcher](#writing-home-assistant-os-with-balenaetcher) instead.
 
 {% enddetails %}
 
@@ -258,87 +256,6 @@ To write Home Assistant OS to your boot medium with the Home Assistant Installer
 
 {% include installation/removing_installer.md %}
 
-## Other ways to install the Home Assistant Operating System
-
-The [Home Assistant Installer](/installation/installer/) is the recommended way to install the {% term "Home Assistant Operating System" %}.
-If the installer doesn't run on your computer, or it can't write to your drive, write the Home Assistant Operating System with [balenaEtcher](#writing-home-assistant-os-with-balenaetcher) instead.
-
-### Writing Home Assistant OS with balenaEtcher
-
-If the Home Assistant Installer doesn't work for you, you can write Home Assistant OS to your boot medium with balenaEtcher instead.
-On an ODROID-N2+ or ODROID-M1S, you can also use balenaEtcher after you connected the board itself. Use **Flash from file**. **Flash from URL** does not work on all systems.
-
-Prerequisites:
-
-- You backed up the data on your boot medium.
-  If Home Assistant is already installed on it, [create a backup](/common-tasks/general/backups/#creating-a-manual-backup) and [download it](/common-tasks/general/backups/#downloading-your-local-backups) to another device.
-
-{% caution %}
-**Risk of data loss**
-
-This procedure writes the {% term "Home Assistant Operating System" %} onto your boot medium.
-It erases all data on it, including any operating system that is installed.
-Back up your data before you continue.
-{% endcaution %}
-
-1. Attach the Home Assistant boot medium (eMMC module or SD card) to your computer.
-   - For your board, refer to [Connecting the boot medium to your computer](#connecting-the-boot-medium-to-your-computer).
-2. Download and start <a href="https://www.balena.io/etcher" target="_blank">balenaEtcher</a>. You might need to run it with administrator privileges on Windows.
-3. Download the image to your computer.
-   - Copy the URL for the image. Make sure to select the correct link for your version of ODROID.
-    {% tabbed_block %}
-    {% for variant in site.installation.types[page.installation_type].variants %}
-
-    - title: {{ variant.name }}
-      content: |
-
-        {% raw %}```{% endraw %}text
-        {{release_url}}/{{site.data.version_data.hassos[variant.key]}}/haos_{{ variant.key }}-{{site.data.version_data.hassos[variant.key]}}.img.xz
-        {% raw %}```{% endraw %}
-
-        {% if variant.key == "odroid-n2" %}
-        [Guide: Flashing ODROID-N2 using OTG-USB](#connecting-an-odroid-n2-without-an-adapter)
-        {% elsif variant.key == "odroid-m1s" %}
-        [Guide: Flashing ODROID-M1S using OTG-USB](#booting-an-odroid-m1s-into-mass-storage-mode)
-        {% endif %}
-
-    {% endfor %}
-    {% endtabbed_block %}
-
-   - Paste the URL into your browser to start the download.
-4. Extract the file you just downloaded.
-5. Select **Flash from file** and select the image you just extracted.
-   - Do not use **Flash from URL**. It does not work on some systems.
-
-    ![balenaEtcher showing Flash from file selected.](/images/installation/etcher1_file.png)
-
-6. **Select target**.
-
-    ![balenaEtcher showing the select target button highlighted.](/images/installation/etcher3.png)
-
-7. Select the boot medium (eMMC module or SD card) you want to use for your installation.
-
-    ![balenaEtcher showing Flash from file selected.](/images/installation/etcher1_file.png)
-
-8. **Select target**.
-
-    ![balenaEtcher showing the select target button highlighted.](/images/installation/etcher3.png)
-
-9. Select the boot medium (eMMC module or SD card) you want to use for your installation.
-
-    ![balenaEtcher showing the targets available.](/images/installation/etcher4.png)
-
-10. Select **Flash!** to start writing the image.
-    - If the operation fails, decompress the .xz file and try again.
-
-    ![balenaEtcher showing the Flash button highlighted.](/images/installation/etcher5.png)
-
-    - When balenaEtcher has finished writing the image, you see a confirmation.
-
-    ![balenaEtcher showing that the installation has completed.](/images/installation/etcher6.png)
-
-Then continue with [Starting up your ODROID](#starting-up-your-odroid).
-
 {% include installation/container.md %}
 
 ## Restoring the Hardkernel bootloader on an ODROID-M1S
@@ -384,8 +301,7 @@ The Home Assistant Installer doesn't run on your computer, or it can't write Hom
 
 #### Resolution
 
-1. Check [Troubleshooting installation problems](/installation/troubleshooting/) for the problem that you see.
-2. If the installer still doesn't work, write Home Assistant OS to your boot medium with balenaEtcher instead. For the steps, refer to [Writing Home Assistant OS with balenaEtcher](#writing-home-assistant-os-with-balenaetcher).
+Check [Troubleshooting installation problems](/installation/troubleshooting/) for the problem that you see.
 
 {% enddetails %}
 
