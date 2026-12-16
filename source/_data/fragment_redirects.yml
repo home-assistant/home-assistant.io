@@ -459,4 +459,9 @@
   to-add-zone-presence-detection-with-a-mobile-phone: /getting-started/presence-detection/#step-1-share-the-location-of-your-phone
   adding-presence-detection-for-other-persons-in-your-home: /getting-started/presence-detection/#next-steps
 "/installation/proxmox/":
-  setting-up-home-assistant-on-proxmox: /installation/proxmox/#setting-up-home-assistant-os-on-proxmox
+  setting-up-home-assistant-on-proxmox: /installation/proxmox/#step-3-setting-up-home-assistant-os-on-proxmox
+  installing-the-home-assistant-operating-system-with-the-home-assistant-installer: /installation/proxmox/#installing-home-assistant-operating-system
+  preparing-your-proxmox-ve-server: /installation/proxmox/#step-1-preparing-your-proxmox-ve-server
+  getting-the-home-assistant-installer-on-your-computer: /installation/proxmox/#step-2-getting-the-home-assistant-installer-on-your-computer
+  setting-up-home-assistant-os-on-proxmox: /installation/proxmox/#step-3-setting-up-home-assistant-os-on-proxmox
+  accessing-home-assistant: /installation/proxmox/#step-4-opening-home-assistant
