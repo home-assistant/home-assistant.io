@@ -128,7 +128,7 @@ A shared network has the following limitations:
 
 - Only your Mac can open Home Assistant. Your phone, the Home Assistant Companion app, and other computers on your network can't reach it.
 - Home Assistant can't discover devices on your home network. Discovery uses network broadcasts, which don't pass through the shared network. You can still add devices by their address, if their integration allows it.
-- Devices that need to connect to Home Assistant themselves, like ESPHome devices or HomeKit accessories, might not work.
+- Features where other devices connect to Home Assistant, like HomeKit Bridge for the Apple Home app, might not work.
 
 To use a shared network:
 
