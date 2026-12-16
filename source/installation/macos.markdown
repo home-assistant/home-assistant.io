@@ -53,6 +53,8 @@ To set up Home Assistant OS in UTM, follow these steps:
    2. On the website, select **Download for Mac**, open the downloaded `.dmg` file, and drag **UTM** to the **Applications** folder.
    3. In the installer, select **I've installed UTM**.
 
+   ![The Virtual machine setup screen with UTM is not installed, and the Download UTM and I've installed UTM buttons.](/images/installation/macos/01a-utm-not-installed.png)
+
 4. When the installer shows **UTM is installed**, select **Allow control of UTM**.
    - Result: UTM opens, and macOS asks whether Home Assistant Installer may control UTM.
 
