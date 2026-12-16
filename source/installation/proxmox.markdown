@@ -10,7 +10,11 @@ You don't need to download an image or create the virtual machine yourself.
 The [Home Assistant Installer](/installation/installer/) connects to your Proxmox server and creates the virtual machine for you.
 The Home Assistant Installer runs on your computer, not on the Proxmox server.
 
-## Prerequisites
+## Installing Home Assistant Operating System
+
+Follow these sections in order. At the end, Home Assistant runs in a virtual machine on your Proxmox VE server, and you can open it in your browser.
+
+### Prerequisites
 
 <div class="hardware-list">
 
@@ -23,10 +27,6 @@ The Home Assistant Installer runs on your computer, not on the Proxmox server.
   - If the account uses two-factor authentication, you also need a code from your authenticator app. The installer only supports authenticator app (TOTP) codes. The installer doesn't support security keys, WebAuthn, Yubico OTP, or recovery codes.
 
 </div>
-
-## Installing Home Assistant Operating System
-
-Follow these sections in order. At the end, Home Assistant runs in a virtual machine on your Proxmox VE server, and you can open it in your browser.
 
 ### Step 1: Preparing your Proxmox VE server
 
@@ -66,11 +66,6 @@ If nothing else on your Proxmox server needs it, you can deselect **Import** on 
 {% include installation/getting_installer.md device="Proxmox server" %}
 
 ### Step 3: Setting up Home Assistant OS on Proxmox
-
-Prerequisites:
-
-- Your Proxmox VE server, prepared as described in [Preparing your Proxmox VE server](#step-1-preparing-your-proxmox-ve-server).
-- The Home Assistant Installer, started on your computer. For the steps, refer to [Getting the Home Assistant Installer on your computer](#step-2-getting-the-home-assistant-installer-on-your-computer).
 
 To set up Home Assistant OS on Proxmox, follow these steps:
 

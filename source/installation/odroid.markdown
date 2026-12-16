@@ -38,6 +38,11 @@ If unavailable, we also recommend the [ODROID-C4](https://ameridroid.com/product
 
 Follow these sections in order. At the end, Home Assistant runs on your ODROID, and you can open it in your browser.
 
+### Prerequisites
+
+- A boot medium for your ODROID: an eMMC module or an SD card. It needs at least 16 GB storage, and 32 GB or more is recommended.
+- Administrator access on your computer. The installer needs it to write the boot medium.
+
 ### Step 1: Getting the Home Assistant Installer on your computer
 
 {% include installation/getting_installer.md device="ODROID" %}
@@ -181,12 +186,6 @@ The ODROID-M1 can't start from an NVMe drive. You can add one as a data disk aft
 {% enddetails %}
 
 ### Step 4: Writing Home Assistant OS to your boot medium
-
-Prerequisites:
-
-- The boot medium, connected to your computer as described in [Connecting the boot medium to your computer](#step-3-connecting-the-boot-medium-to-your-computer). It needs at least 16 GB storage, and 32 GB or more is recommended.
-- The Home Assistant Installer, started on your computer. For the steps, refer to [Getting the Home Assistant Installer on your computer](#step-1-getting-the-home-assistant-installer-on-your-computer).
-- Administrator access on your computer. The installer needs it to write the drive.
 
 To write Home Assistant OS to your boot medium with the Home Assistant Installer:
 
