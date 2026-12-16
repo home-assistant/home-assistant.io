@@ -194,3 +194,5 @@ On the **Configure virtual machine** screen, enter another **Display name**.
 Or, if you don't need the old virtual machine anymore, remove it in UTM first.
 
 {% enddetails %}
+
+{% include installation/troubleshooting_mac_local_network.md %}

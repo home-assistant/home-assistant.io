@@ -313,6 +313,8 @@ To resolve this issue, try the following steps:
 
 {% enddetails %}
 
+{% include installation/troubleshooting_mac_local_network.md %}
+
 ## Problems during the first start
 
 {% details "Error installing Home Assistant" %}
