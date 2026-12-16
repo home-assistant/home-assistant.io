@@ -3,149 +3,194 @@ title: "macOS"
 description: "Run Home Assistant on your Mac, in a virtual machine."
 installation_type: macos
 ---
-On a Mac, Home Assistant runs in a virtual machine. Your Mac keeps running macOS, and the {% term "Home Assistant Operating System" %} runs in a virtual machine next to it.
+On a Mac, Home Assistant runs in a virtual machine.
+Your Mac keeps running macOS, and the {% term "Home Assistant Operating System" %} runs in a virtual machine next to it.
+The Home Assistant Installer creates the virtual machine for you in UTM, a free app for virtual machines on macOS.
 
 A virtual machine on your Mac only runs while your Mac is on and you're signed in.
 This works well for trying Home Assistant.
 For everyday use, a device that only runs Home Assistant, like [Home Assistant Green](/installation/green/) or a [Raspberry Pi](/installation/raspberrypi/), works better.
 
-## Install Home Assistant Operating System
+## Installing the Home Assistant Operating System with the Home Assistant Installer
 
-{% assign release_url = "https://github.com/home-assistant/operating-system/releases/download" %}
+Follow these sections in order.
+At the end, Home Assistant runs in a virtual machine in UTM, and you can open it in your browser.
+
+### Getting the Home Assistant Installer on your Mac
 
 Prerequisites:
 
-- A Mac with Apple silicon, for example an M1 chip or later.
+- A Mac with Apple silicon and macOS 14.5 or newer.
+
+{% include installation/getting_installer_macos.md %}
+
+### Setting up Home Assistant OS in UTM
+
+Prerequisites:
+
+- A Mac with Apple silicon, for example an M1 chip or later, and macOS 14.5 or newer.
   - To check which chip your Mac has, go to **Apple menu** {% icon "mdi:apple" %} > **About This Mac**.
-- [UTM](https://mac.getutm.app/) on your Mac.
-  - UTM is a free app for virtual machines on macOS. The paid version from the Mac App Store also works.
+- The Home Assistant Installer, started on your Mac. For the steps, refer to [Getting the Home Assistant Installer on your Mac](#getting-the-home-assistant-installer-on-your-mac).
 
-These steps are for Macs with Apple silicon.
-If your Mac has an Intel processor, you can use it to install Home Assistant on another device with the [Home Assistant Installer](/installation/installer/), for example on a [Raspberry Pi](/installation/raspberrypi/), a [mini PC](/installation/generic-x86-64/), or a [Proxmox server](/installation/proxmox/).
+You don't need to install UTM first. The installer checks for it and helps you get it.
 
-### Download the appropriate image
+If your Mac has an Intel processor, you can use it to install Home Assistant on another device with the Home Assistant Installer, for example on a [Raspberry Pi](/installation/raspberrypi/), a [mini PC](/installation/generic-x86-64/), or a [Proxmox server](/installation/proxmox/).
 
-- [UTM][qcow2_aarch64] (.qcow2.xz)
+To set up Home Assistant OS in UTM, follow these steps:
 
-After downloading the image, decompress it to a `.qcow2` file.
-For example, double-click the file in Finder.
+1. In the Home Assistant Installer, select **Let's go**.
 
-### Create and configure the virtual machine
+   ![The welcome screen of the Home Assistant Installer.](/images/installation/macos/welcome.png)
 
-When creating the virtual machine, assign memory and <abbr title="central processing unit">CPU</abbr> resources based on your expected workload. You can increase these resources later if your workload grows.
+2. On the **What would you like to install on?** screen, select **Virtual machine**.
+   - On a Mac with an Intel processor, the option says "Needs a Mac with Apple silicon" and you can't select it.
 
-The virtual machine needs at least the following resources:
+   ![The What would you like to install on? screen with the Virtual machine option.](/images/installation/macos/path-selection.png)
 
-- Memory: 2 GB of <abbr title="random-access memory">RAM</abbr>
-- Processors: 2 <abbr title="virtual CPUs">vCPUs</abbr>
+3. If the installer shows **UTM is not installed**, install UTM:
+   1. Select **Download UTM**.
+      - Result: The UTM website opens in your browser.
+   2. On the website, select **Download for Mac**, open the downloaded `.dmg` file, and drag **UTM** to the **Applications** folder.
+   3. In the installer, select **I've installed UTM**.
 
-To create the virtual machine, follow these steps:
+4. When the installer shows **UTM is installed**, select **Allow control of UTM**.
+   - Result: UTM opens, and macOS asks whether Home Assistant Installer may control UTM.
 
-#### Create the virtual machine
+   ![The Virtual machine setup screen. It says UTM is installed, explains that the installer needs to control UTM, and shows the Allow control of UTM button. Next is unavailable.](/images/installation/macos/01-check.png)
 
-The following steps use the UTM wizard to create the virtual machine and import the Home Assistant disk image (`.qcow2`) that you downloaded and decompressed earlier.
+5. In the macOS prompt, select **Allow**.
+   - The installer needs this permission to create the virtual machine in UTM.
+   - If you selected **Don't Allow**, refer to [The Home Assistant Installer is not allowed to control UTM](#symptom-the-home-assistant-installer-is-not-allowed-to-control-utm).
+   - Result: The installer shows **Ready to create a Home Assistant virtual machine**.
 
-1. Open UTM and select **Create a New Virtual Machine**.
-   - If you already have virtual machines in UTM, select the plus button {% icon "mdi:plus" %} on the toolbar instead.
-2. Select **Virtualize**.
-   - Don't select **Emulate**. Home Assistant runs much slower in an emulated virtual machine.
-3. Under **Custom**, select **Other**.
-4. In the **Other** step, specify the following settings:
-   - **Boot Device**: Select **Drive Image**.
-   - **Import Disk Image**: Select **Browse**, then select the `.qcow2` file.
-   - **UEFI Boot**: Keep the checkbox selected. Home Assistant requires <abbr title="Unified Extensible Firmware Interface">UEFI</abbr> to boot.
-5. Select **Continue**.
-6. In the **Hardware** step, specify the following settings:
-   - **Memory**: Set to at least **2048 MiB**, which is 2 GB.
-   - **CPU Cores**: Set to at least **2**.
-7. Select **Continue**.
-8. In the **Shared Directory** step, leave the directory empty and select **Continue**.
-   - Home Assistant doesn't use a shared directory.
-9. In the **Summary** step, specify the following settings:
-   - **Name**: Enter `Home Assistant`.
-   - **Open VM Settings**: Select the checkbox.
-10. Select **Save**.
-    - Result: UTM imports the disk image and opens the settings of the new virtual machine.
+   ![The Virtual machine setup screen. It says UTM is installed and Ready to create a Home Assistant virtual machine. Next is available.](/images/installation/macos/02-check-allowed.png)
 
-#### Configure network
+6. Select **Next**.
+7. On the **Configure virtual machine** screen, check the **Display name**, **CPU cores**, **Memory**, and **Disk size**, then select **Next**.
+   - The defaults suit most homes: 4 CPU cores, 4 GB of memory, and a 32 GB disk. For what each setting means, refer to [Virtual machine settings](#virtual-machine-settings).
 
-1. In the settings of the virtual machine, go to the **Network** section.
-2. In **Network Mode**, select **Bridged (Advanced)**.
-3. In **Bridged Interface**, select the network adapter you use for internet access. Home Assistant uses this adapter to communicate with other devices on your network.
-   - If your Mac has a wired connection, select your Ethernet adapter. A wired connection is the most reliable choice for a bridged network.
-   - If your Mac only uses Wi-Fi, select your Wi-Fi adapter. On most Macs, this is `en0`. Bridging over Wi-Fi works on many networks, but not on all of them. If Home Assistant doesn't open after the first start, refer to [Home Assistant doesn't open at homeassistant.local](#symptom-home-assistant-doesnt-open-at-homeassistantlocal).
-   - Don't select a <abbr title="virtual private network">VPN</abbr> adapter or **Thunderbolt Bridge**. The virtual machine can't connect to your network through them.
-4. Select **Save**.
+   ![The Configure virtual machine screen. The display name is Home Assistant, and the sliders are set to 4 CPU cores, 4 GB of memory, and a 32 GB disk.](/images/installation/macos/03-configure.png)
 
-{% details "Increase the disk size (optional)" %}
+8. On the **Ready to install** screen, check your settings, then select **Install**.
+   - The installer downloads the Home Assistant Operating System, creates the virtual machine in UTM, and starts it. Then it waits while Home Assistant installs. Allow up to 20 minutes, depending on your internet connection.
+   - Keep the installer open until it shows **You're all set!**. If you select **Cancel** before the virtual machine is created, the installation stops, and you need to start over.
+   - Result: The installer shows **You're all set!** and **Home Assistant is now running in UTM as "Home Assistant"**, with the address of Home Assistant.
 
-#### Increase the disk size (optional)
+   ![The Ready to install screen. It lists the virtual machine Home Assistant with 4 CPU cores and 4 GB of RAM, 32 GB of storage, and Home Assistant OS version 16.3.](/images/installation/macos/04-confirm.png)
 
-The disk of the virtual machine is 32 GB.
-If you plan to keep camera recordings or many backups, give the disk more space before you start the virtual machine.
+   ![The Home Assistant Installer at step 1 of 5, downloading Home Assistant OS. A progress bar shows 0 of 419.4 MB.](/images/installation/macos/05-progress.png)
 
-1. Select the **Home Assistant** virtual machine, then select **Edit** {% icon "mdi:tune-variant" %} on the toolbar.
-2. Under **Drives**, select the drive that you imported.
-3. Select **Resize…**, enter the new size, and confirm with **Resize**.
-4. Select **Save**.
+   ![The You're all set! screen. It says that Home Assistant is running in UTM, lists two next steps, and has a tip that the virtual machine keeps running after you close the installer.](/images/installation/macos/06-success.png)
 
-{% enddetails %}
+### Accessing Home Assistant
 
-### Start up your virtual machine
+When the installer shows **You're all set!**, open Home Assistant from there:
 
-1. In UTM, select the **Home Assistant** virtual machine, then select **Run** {% icon "mdi:play" %} on the toolbar.
-   - Result: The Home Assistant Operating System starts. On the first start, it downloads and installs Home Assistant. This can take up to 20 minutes.
-2. In the browser of your Mac, go to <a href="http://homeassistant.local" target="_blank">homeassistant.local</a>.
+1. On the **You're all set!** screen, under **Next steps**, select the address of Home Assistant, for example `192.168.1.100`.
+   - If you closed the installer, enter `http://homeassistant.local` in your browser instead. If that doesn't open, use the IP address of the virtual machine. In UTM, it shows under **Guest IP** in the details of the virtual machine.
+   - Result: Home Assistant opens in your browser.
 
-{% note %}
-If you have a stricter network configuration, you might need to access Home Assistant at `http://homeassistant` or `http://X.X.X.X` (replace X.X.X.X with your virtual machine's <abbr title="Internet Protocol">IP</abbr> address). In UTM, the address shows under **Guest IP** in the details of the virtual machine.
-{% endnote %}
+With the Home Assistant Operating System installed and accessible, you can continue with [onboarding](/getting-started/onboarding/).
 
-With the Home Assistant Operating System installed and accessible, you can continue with onboarding.
+The virtual machine keeps running after you close the installer.
+To stop or start it later, open UTM.
 
-{% include getting-started/next_step.html step="Onboarding" link="/getting-started/onboarding/" %}
+### Removing the Home Assistant Installer
 
-[qcow2_aarch64]: {{release_url}}/{{site.data.version_data.hassos['ova']}}/haos_generic-aarch64-{{site.data.version_data.hassos['ova']}}.qcow2.xz
+{% include installation/removing_installer.md %}
+
+## Virtual machine settings
+
+The installer creates the virtual machine with the following settings:
+
+- **Display name**: The name of the virtual machine in UTM. The default is `Home Assistant`. UTM can't have 2 virtual machines with the same name.
+- **CPU cores**: The default is 4. Home Assistant needs at least 2.
+- **Memory**: The default is 4 GB. Home Assistant needs at least 2 GB.
+- **Disk size**: The default is 32 GB. Choose more if you plan to keep camera recordings or many backups.
+- **Network**: The installer connects the virtual machine to your home network with a bridged network, on the network adapter your Mac uses for internet access. Other devices on your network can then reach Home Assistant.
 
 ## Troubleshooting
 
 For problems that aren't specific to a Mac, refer to [Troubleshooting installation problems](/installation/troubleshooting/).
 
-{% details "Home Assistant doesn't open at homeassistant.local" %}
+{% details "The Home Assistant Installer is not allowed to control UTM" %}
 
-### Symptom: Home Assistant doesn't open at homeassistant.local
+### Symptom: The Home Assistant Installer is not allowed to control UTM
 
-You started the virtual machine for the first time, and both of the following are true:
-
-- `http://homeassistant.local` doesn't open in the browser of your Mac, even after 20 minutes.
-- In UTM, the details of the virtual machine show no **Guest IP**, or an address outside your home network.
+The installer shows **Home Assistant Installer is not allowed to control UTM**.
 
 #### Description
 
+macOS only lets an app control another app after you allow it.
+If you selected **Don't Allow** in the macOS prompt, the installer can't create the virtual machine.
+
+#### Resolution
+
+1. Go to **System Settings** > **Privacy & Security** > **Automation**.
+2. Under **Home Assistant Installer**, turn on **UTM**.
+3. In the installer, try again.
+
+{% enddetails %}
+
+{% details "The virtual machine doesn't get an address on your network" %}
+
+### Symptom: The virtual machine doesn't get an address on your network
+
+The installation fails, and the installer shows: "The virtual machine did not report an IPv4 address within 5 minutes. Check that it is running in UTM and connected to the network, then try again."
+In UTM, the virtual machine is **Started**, but **Guest IP** is empty or shows only an address that starts with `fe80:`.
+
+#### Description
+
+Home Assistant is running in the virtual machine, but the virtual machine has no address on your home network.
+An address that starts with `fe80:` is one the virtual machine gives itself. It doesn't come from your router.
+
 The virtual machine uses a bridged network to get an address on your home network.
 Bridging over Wi-Fi doesn't work on every network.
+For details, refer to the [network settings in the UTM documentation](https://docs.getutm.app/settings-qemu/devices/network/network/).
 If it doesn't work on yours, the virtual machine doesn't get an address, and you can't open Home Assistant.
 
 #### Resolution
 
-Use a shared network.
+First, check that the virtual machine is running: open UTM and look at the status of the virtual machine.
+If it's stopped, start it, then select **Try again** in the installer.
+
+If the virtual machine is running but still has no address, the bridged network doesn't work on your network.
+If your Mac can use a wired connection, connect it with an Ethernet cable, then run the installer again.
+
+Otherwise, use a shared network.
 With a shared network, the virtual machine shares the network connection of your Mac and always gets an address.
 
 A shared network has the following limitations:
 
-- Only your Mac can open Home Assistant. Your phone, the Home Assistant Companion app, and other computers on your network can't reach it.
+- Only your Mac can open Home Assistant. Other devices on your network, like your phone, can't reach it.
+  With [Home Assistant Link](/link/), you can still open Home Assistant from your phone and other devices.
 - Home Assistant can't discover devices on your home network. Discovery uses network broadcasts, which don't pass through the shared network. You can still add devices by their address, if their integration allows it.
 - Features where other devices connect to Home Assistant, like HomeKit Bridge for the Apple Home app, might not work.
 
 To use a shared network:
 
-1. In UTM, stop the virtual machine.
+1. In UTM, stop the virtual machine: in the upper-right corner, select the stop icon {% icon "mdi:square" %}.
 2. Select the virtual machine, then select **Edit** {% icon "mdi:tune-variant" %} on the toolbar.
 3. Go to the **Network** section.
 4. In **Network Mode**, select **Shared Network**.
-5. Select **Save**, then start the virtual machine.
+5. Select **Save**, then start the virtual machine: in the upper-right corner, select the play icon {% icon "mdi:play" %}.
 6. In the details of the virtual machine, check the address under **Guest IP**, for example `192.168.64.2`.
 7. In the browser of your Mac, go to `http://` followed by that address.
    - `http://homeassistant.local` might not work with a shared network.
+
+With the Home Assistant Operating System installed and accessible, you can continue with [onboarding](/getting-started/onboarding/).
+
+{% enddetails %}
+
+{% details "UTM already has a virtual machine with this name" %}
+
+### Symptom: UTM already has a virtual machine with this name
+
+The installer shows **UTM already has a virtual machine named "Home Assistant"**.
+
+#### Resolution
+
+On the **Configure virtual machine** screen, enter another **Display name**.
+Or, if you don't need the old virtual machine anymore, remove it in UTM first.
 
 {% enddetails %}
