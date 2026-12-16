@@ -99,6 +99,8 @@ Add a blocklist with social media sites at the start of the work day.
 
 {% details "YAML example for blocking social media" %}
 
+Replace `https://example.com/social-media-blocklist.txt` with the URL of your blocklist.
+
 {% example %}
 automation: |
   alias: "Block social media during work"
@@ -125,6 +127,8 @@ Remove the social media blocklist at the end of the work day.
   - **URL**: The URL of your blocklist
 
 {% details "YAML example for unblocking social media" %}
+
+Replace `https://example.com/social-media-blocklist.txt` with the URL of your blocklist.
 
 {% example %}
 automation: |
