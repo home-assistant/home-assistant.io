@@ -4,8 +4,17 @@ After you have installed Home Assistant on your {{ include.device }}, follow the
    - If you closed it, start it again, as described in [Getting the Home Assistant Installer on your computer](#getting-the-home-assistant-installer-on-your-computer).
 2. Select **Open Home Assistant**.
    - The installer shows this button when your {{ include.device }} is ready.
+
+     ![The You're all set! screen with the Open Home Assistant button.](/images/installation/access-open-home-assistant.png)
+
    - If you started the installer again, it shows your new Home Assistant on its welcome screen instead, marked **Not set up yet**. Select it there.
+
+     ![The welcome screen of the Home Assistant Installer. Under Home Assistant on your network, it lists Home at 192.168.1.30:8123, marked Not set up yet.](/images/installation/access-welcome-not-set-up.png)
+
    - If the installer shows **Your device didn't show up**, follow the tips that it shows. For example, make sure that your computer is on the same network as your {{ include.device }}, not on a guest network or a VPN.
+
+     ![The Your device didn't show up message, with tips to check the device and the network, and other ways to find the device.](/images/installation/access-device-not-found.png)
+
    - Result: Home Assistant opens in your browser.
 
 You can also enter <a href="http://homeassistant.local" target="_blank">homeassistant.local</a> in the browser of your computer.
