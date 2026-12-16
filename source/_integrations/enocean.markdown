@@ -338,29 +338,7 @@ Use the `button_pressed` events of your EnOcean switches to control your lights.
 
 ### Automation: Switch lights on and off with a rocker switch
 
-Switch two lights on and off when you release a button on a dual rocker switch. The `which` value of the event selects the light, and the `onoff` value turns it on or off.
-
-- **Trigger**: Manual event received
-  - **Event type**: `button_pressed`
-  - **Event data**: `id: [0xYY, 0xYY, 0xYY, 0xYY]`, `pushed: 0`, `which: 1`, and `onoff: 1`
-  - **Trigger ID**: `left_on`
-- **Trigger**: Manual event received
-  - **Event type**: `button_pressed`
-  - **Event data**: `id: [0xYY, 0xYY, 0xYY, 0xYY]`, `pushed: 0`, `which: 1`, and `onoff: 0`
-  - **Trigger ID**: `left_off`
-- **Trigger**: Manual event received
-  - **Event type**: `button_pressed`
-  - **Event data**: `id: [0xYY, 0xYY, 0xYY, 0xYY]`, `pushed: 0`, `which: 0`, and `onoff: 1`
-  - **Trigger ID**: `right_on`
-- **Trigger**: Manual event received
-  - **Event type**: `button_pressed`
-  - **Event data**: `id: [0xYY, 0xYY, 0xYY, 0xYY]`, `pushed: 0`, `which: 0`, and `onoff: 0`
-  - **Trigger ID**: `right_off`
-- **Action**: Choose
-  - **Option 1**: Triggered by `left_on`, then Turn on light, with the target Hall left (`light.hall_left`)
-  - **Option 2**: Triggered by `left_off`, then Turn off light, with the target Hall left (`light.hall_left`)
-  - **Option 3**: Triggered by `right_on`, then Turn on light, with the target Hall right (`light.hall_right`)
-  - **Option 4**: Triggered by `right_off`, then Turn off light, with the target Hall right (`light.hall_right`)
+Switch two lights on and off when you release a button on a dual rocker switch. The `which` value of the event selects the light, and the `onoff` value turns it on or off. Because templates choose the action and the light, the automation editor cannot show these as separate steps. Paste the YAML example to create this automation.
 
 {% details "YAML example for switching lights with a rocker switch" %}
 
@@ -375,63 +353,14 @@ automation: |
       event_data:
         id: [0xYY, 0xYY, 0xYY, 0xYY]
         pushed: 0
-        which: 1
-        onoff: 1
-      id: left_on
-    - trigger: event
-      event_type: button_pressed
-      event_data:
-        id: [0xYY, 0xYY, 0xYY, 0xYY]
-        pushed: 0
-        which: 1
-        onoff: 0
-      id: left_off
-    - trigger: event
-      event_type: button_pressed
-      event_data:
-        id: [0xYY, 0xYY, 0xYY, 0xYY]
-        pushed: 0
-        which: 0
-        onoff: 1
-      id: right_on
-    - trigger: event
-      event_type: button_pressed
-      event_data:
-        id: [0xYY, 0xYY, 0xYY, 0xYY]
-        pushed: 0
-        which: 0
-        onoff: 0
-      id: right_off
   actions:
-    - choose:
-        - conditions:
-            - condition: trigger
-              id: left_on
-          sequence:
-            - action: light.turn_on
-              target:
-                entity_id: light.hall_left
-        - conditions:
-            - condition: trigger
-              id: left_off
-          sequence:
-            - action: light.turn_off
-              target:
-                entity_id: light.hall_left
-        - conditions:
-            - condition: trigger
-              id: right_on
-          sequence:
-            - action: light.turn_on
-              target:
-                entity_id: light.hall_right
-        - conditions:
-            - condition: trigger
-              id: right_off
-          sequence:
-            - action: light.turn_off
-              target:
-                entity_id: light.hall_right
+    - action: >
+        {% if trigger.event.data.onoff %} light.turn_on
+        {% else %} light.turn_off {% endif %}
+      target:
+        entity_id: >
+          {% if trigger.event.data.which == 1 %} light.hall_left
+          {% else %} light.hall_right {% endif %}
 {% endexample %}
 
 {% enddetails %}
