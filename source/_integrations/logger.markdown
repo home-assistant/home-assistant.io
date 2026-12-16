@@ -43,8 +43,18 @@ logger:
     type: map
     keys:
       '&lt;component_namespace&gt;':
-        description: Logger namespace of the integration and a list of Regular Expressions. See [Log Filters](#log-filters).
-        type: list
+        description: Logger namespace and either a list of Regular Expressions, or a map with `patterns` and `include_children`. See [Log Filters](#log-filters).
+        type: [list, map]
+        keys:
+          patterns:
+            description: List of Regular Expressions. A message matching any of them is omitted.
+            required: true
+            type: list
+          include_children:
+            description: Also apply the filter to all loggers below this namespace. See [Filtering child loggers](#filtering-child-loggers).
+            required: false
+            type: boolean
+            default: false
 {% endconfiguration %}
 
 ### Log levels
@@ -118,14 +128,51 @@ An example configuration might look like this:
 logger:
   default: info
   filters:
-    # Filters out all entries containing "unable to connect" system wide
-    "":
-      - "unable to connect"
-
     # Filters out all "HTTP 429" errors for my_integration
     custom_components.my_integration:
       - "HTTP 429"
 ```
+
+A filter only applies to the exact namespace you configure. To find the namespace of a message, look at the part between square brackets in the log entry:
+
+```txt
+2026-12-16 03:00:12 ERROR (MainThread) [homeassistant.components.mqtt.client] Unable to connect to the MQTT broker: Server unavailable
+```
+
+Here the namespace is `homeassistant.components.mqtt.client`, not `homeassistant.components.mqtt`.
+
+#### Filtering child loggers
+
+Many integrations and libraries log from several namespaces below a common one, such as `homeassistant.components.mqtt.client` and `homeassistant.components.mqtt.discovery`. These are called child loggers. A filter on `homeassistant.components.mqtt` does not apply to them by default.
+
+Set `include_children: true` to apply a filter to a namespace and everything below it. For example, if your MQTT broker restarts every night for updates, you can hide the reconnect errors from the whole MQTT integration:
+
+```yaml
+# Example configuration.yaml entry
+logger:
+  filters:
+    homeassistant.components.mqtt:
+      patterns:
+        - "Unable to connect to the MQTT broker"
+      include_children: true
+```
+
+To filter a message everywhere in Home Assistant, use an empty namespace together with `include_children`:
+
+```yaml
+# Example configuration.yaml entry
+logger:
+  filters:
+    # Filters out all entries containing "unable to connect" system wide
+    "":
+      patterns:
+        - "unable to connect"
+      include_children: true
+```
+
+{% tip %}
+Filters hide messages; they don't fix the underlying problem. Use them for messages you have looked into and know to be harmless.
+{% endtip %}
 
 {% note %}
 To learn more about Regular Expression, see the [Python documentation](https://docs.python.org/3/library/re.html)
