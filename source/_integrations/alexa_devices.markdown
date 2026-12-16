@@ -66,6 +66,34 @@ Audio files must meet certain criteria on size, bit and sample rates and must be
 
 Amazon provide a set of [sounds you can use](https://developer.amazon.com/en-US/docs/alexa/custom-skills/ask-soundlibrary.html) which contains the markup you will need for that clip.
 
+For example:
+
+```yaml
+action: notify.send_message
+data:
+  message: >
+    Hello, lets have some examples.
+    <amazon:emotion name="excited" intensity="medium"> This is me being mildly excited! </amazon:emotion>
+    The farmer's dog was called <say-as interpret-as='spell-out'>bingo</say-as>.
+    <prosody pitch='high'> I can sing high </prosody> <prosody pitch='low'> and I can sing low </prosody>
+target:
+  entity_id: notify.study_dot_speak
+```
+
+```yaml
+action: notify.send_message
+data:
+  message: >
+    Stop! <break time='3s'/> Hammer Time. Watch out
+    <audio src="soundbank://soundlibrary/scifi/amzn_sfx_scifi_laser_gun_battle_01"/>
+    Shields up! <audio src="soundbank://soundlibrary/scifi/amzn_sfx_scifi_shields_up_01" />
+    <amazon:effect name="whispered">
+      <prosody rate="x-slow"><prosody volume="loud">Enough now</prosody></prosody>
+    </amazon:effect>
+target:
+  entity_id: notify.study_dot_speak
+```
+
 {% enddetails %}
 
 ## Sensors
@@ -103,39 +131,9 @@ In addition to sensors, you can use the following entities:
 - **Switch** - Do not disturb, Amazon Smart Plug, AQM LED
 - **To-do list** - Shopping, to-do, and custom lists.
 
-## Examples
+## Creating a "Last Called" sensor
 
-### Using advanced markup in a notification
-
-```yaml
-action: notify.send_message
-data:
-  message: >
-    Hello, lets have some examples.
-    <amazon:emotion name="excited" intensity="medium"> This is me being mildly excited! </amazon:emotion>
-    The farmer's dog was called <say-as interpret-as='spell-out'>bingo</say-as>.
-    <prosody pitch='high'> I can sing high </prosody> <prosody pitch='low'> and I can sing low </prosody>
-target:
-  entity_id: notify.study_dot_speak
-```
-
-```yaml
-action: notify.send_message
-data:
-  message: >
-    Stop! <break time='3s'/> Hammer Time. Watch out
-    <audio src="soundbank://soundlibrary/scifi/amzn_sfx_scifi_laser_gun_battle_01"/>
-    Shields up! <audio src="soundbank://soundlibrary/scifi/amzn_sfx_scifi_shields_up_01" />
-    <amazon:effect name="whispered">
-      <prosody rate="x-slow"><prosody volume="loud">Enough now</prosody></prosody>
-    </amazon:effect>
-target:
-  entity_id: notify.study_dot_speak
-```
-
-### Create a "Last Called" sensor
-
-The integration exposes an event entity for each Alexa device that records voice interactions. Each voice interaction updates the corresponding event entity with details such as the recognized intent, the spoken command, and Alexa's reply. When Alexa's Voice ID recognizes the speaker, the event also includes the person's first name and type (for example, `ADULT` or `CHILD`). The following state-based template sensor tracks the Alexa device that most recently received a voice command and exposes related entities and attributes for use in automations.
+The integration exposes an event entity for each Alexa device that records voice interactions. Each voice interaction updates the corresponding event entity with details such as the recognized intent, the spoken command, and Alexa's reply. When Alexa's Voice ID recognizes the speaker, the event also includes the person's first name and type (for example, `ADULT` or `CHILD`). The following state-based template sensor tracks the Alexa device that most recently received a voice command and exposes related entities and attributes for use in automations. For an automation that uses it, see [Reply on the last Alexa device used](#automation-reply-on-the-last-alexa-device-used).
 
 {% details "Template sensor" %}
 
@@ -243,7 +241,7 @@ template:
 
 This sensor automatically tracks all Alexa devices in the integration and does not require any changes when devices are added, removed, or renamed.
 
-#### Attributes
+### Attributes
 
 The sensor exposes `media_player`, `notify_speak`, `notify_announce`, `voice_command`, `voice_reply`, `person_first_name`, `person_type`, and device metadata `device_id`, `serial_number`, and `event_entity` as attributes for use in automations. The `person_first_name` and `person_type` attributes are only populated when Alexa's Voice ID recognizes the speaker.
 
@@ -287,7 +285,7 @@ automation: |
 
 ### Automation: Reply on the last Alexa device used
 
-Announce motion on the Alexa device you used last. This example needs the ["Last called" sensor](#create-a-last-called-sensor).
+Announce motion on the Alexa device you used last. This example needs the ["Last Called" sensor](#creating-a-last-called-sensor).
 
 - **Trigger**: State changed
   - **Entity**: Motion (`binary_sensor.motion`)
