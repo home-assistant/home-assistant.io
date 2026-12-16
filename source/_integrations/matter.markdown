@@ -381,7 +381,7 @@ You have a device that takes button presses as inputs (such as a Tuo Smart Butto
 
 ## Automate on a doorbell ring
 
-A Matter doorbell creates a **Doorbell** {% term event %} entity with the [doorbell device class](/integrations/event/#device-class). Each time someone presses the doorbell button, the entity reports a **Ring** event.
+A Matter doorbell, including the button of an audio or video doorbell, creates a **Doorbell** {% term "event entity" %} with the [doorbell device class](/integrations/event/#device-class). Each time someone presses the doorbell button, the entity reports a **Ring** event.
 
 A press reports a single **Ring** event, even on a doorbell that also detects long presses or multiple presses. The doorbell doesn't create a separate button entity for the same button.
 
