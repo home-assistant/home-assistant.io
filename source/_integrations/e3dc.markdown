@@ -107,13 +107,7 @@ The power station device has these binary sensors:
 - **Feed-in limited**: output is throttled because the maximum feed-in was reached.
 - **Charging lockout period** and **Discharging lockout period**: a lockout time from **Smart Charge** is active. Disabled by default.
 
-## Data updates
-
-The integration polls the power station every 5 seconds.
-
-## Examples
-
-### Energy dashboard
+## Using the power station in the Energy dashboard
 
 The power station reports power, but no energy totals. The **Energy** dashboard can create the energy sensors from the power sensors. Those sensors start counting when you create them.
 
@@ -137,68 +131,121 @@ The power station reports power, but no energy totals. The **Energy** dashboard 
 5. Under **Electricity grid**, select **Add grid connection**. Set **Type of power measurement** to **Two sensors**, select the grid import and export sensors, and select **Save**. Then select **Create** to create the energy sensors.
 6. Under **Home battery storage**, select **Add battery system**. Under **What does your battery measure?**, select **Only total in and out**. Set **Type of power measurement** to **Two sensors**, select the battery discharging and charging sensors, and select **Save**. Then select **Create** to create the energy sensors.
 
-### Notify about a power outage
+## E3/DC automation examples
 
-If the power station supports emergency power, its **Emergency power** sensor changes to **Active** when the grid fails. This automation sends a notification to your phone then, and another one once the grid is back. Replace the entity ID with that of your power station, and the notify action with your own.
+Use the E3/DC sensors to react to power outages and to use surplus solar power. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
-```yaml
-alias: "Notify about a power outage"
-triggers:
-  - trigger: state
-    entity_id: sensor.e3_dc_s10_x_emergency_power
-    to: "active"
-    id: outage
-  - trigger: state
-    entity_id: sensor.e3_dc_s10_x_emergency_power
-    from: "active"
-    to: "inactive"
-    id: restored
-actions:
-  - if:
-      - condition: trigger
-        id: outage
-    then:
-      - action: notify.mobile_app_your_phone
-        data:
-          message: "Power outage. The house runs on the battery."
-    else:
-      - action: notify.mobile_app_your_phone
-        data:
-          message: "The grid is back."
-```
+{% include docs/paste_yaml_tip.md %}
 
-### Use surplus solar power
+### Automation: Notify about a power outage
 
-**Grid power** is negative while the power station feeds power into the grid. This automation turns on a device, such as a pool pump or a heater on a smart plug, after the power station has fed in more than 1500 W for 10 minutes. It turns the device off again after the house has drawn power from the grid for 5 minutes. Set the 1500 W to about the power the device needs. Replace the entity IDs with those of your power station and your device.
+If the power station supports emergency power, its **Emergency power** sensor changes to **Active** when the grid fails. Send a notification to your phone at that moment, and another one when the grid is back.
 
-```yaml
-alias: "Run the pool pump on surplus solar power"
-triggers:
-  - trigger: numeric_state
-    entity_id: sensor.e3_dc_s10_x_grid_power
-    below: -1500
-    for:
-      minutes: 10
-    id: surplus
-  - trigger: numeric_state
-    entity_id: sensor.e3_dc_s10_x_grid_power
-    above: 0
-    for:
-      minutes: 5
-    id: import
-actions:
-  - if:
-      - condition: trigger
-        id: surplus
-    then:
-      - action: switch.turn_on
-        target:
-          entity_id: switch.pool_pump
-    else:
-      - action: switch.turn_off
-        target:
-          entity_id: switch.pool_pump
-```
+- **Trigger**: State changed
+  - **Entity**: E3/DC S10 X Emergency power (`sensor.e3_dc_s10_x_emergency_power`)
+  - **To**: Active
+  - **Trigger ID**: `outage`
+- **Trigger**: State changed
+  - **Entity**: E3/DC S10 X Emergency power (`sensor.e3_dc_s10_x_emergency_power`)
+  - **From**: Active
+  - **To**: Inactive
+  - **Trigger ID**: `restored`
+- **Action**: If-then
+  - **If**: Triggered by `outage`
+  - **Then**: Send a notification via mobile_app_your_phone, with the message `Power outage. The house runs on the battery.`
+  - **Else**: Send a notification via mobile_app_your_phone, with the message `The grid is back.`
+
+{% details "YAML example for a power outage notification" %}
+
+Replace the entity ID with the one of your power station, and `notify.mobile_app_your_phone` with your own notify action.
+
+{% example %}
+automation: |
+  alias: "Notify about a power outage"
+  triggers:
+    - trigger: state
+      entity_id: sensor.e3_dc_s10_x_emergency_power
+      to: "active"
+      id: outage
+    - trigger: state
+      entity_id: sensor.e3_dc_s10_x_emergency_power
+      from: "active"
+      to: "inactive"
+      id: restored
+  actions:
+    - if:
+        - condition: trigger
+          id: outage
+      then:
+        - action: notify.mobile_app_your_phone
+          data:
+            message: "Power outage. The house runs on the battery."
+      else:
+        - action: notify.mobile_app_your_phone
+          data:
+            message: "The grid is back."
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Use surplus solar power
+
+**Grid power** is negative while the power station feeds power into the grid. Turn on a device, such as a pool pump or a heater on a smart plug, after the power station has fed in more than 1500 W for 10 minutes. Turn the device off again after the house has drawn power from the grid for 5 minutes. Set the 1500 W to about the power the device needs.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: E3/DC S10 X Grid power (`sensor.e3_dc_s10_x_grid_power`)
+  - **Below**: `-1500`
+  - **For at least**: 10 minutes
+  - **Trigger ID**: `surplus`
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: E3/DC S10 X Grid power (`sensor.e3_dc_s10_x_grid_power`)
+  - **Above**: `0`
+  - **For at least**: 5 minutes
+  - **Trigger ID**: `import`
+- **Action**: If-then
+  - **If**: Triggered by `surplus`
+  - **Then**: Turn on switch, with the target Pool pump (`switch.pool_pump`)
+  - **Else**: Turn off switch, with the target Pool pump (`switch.pool_pump`)
+
+{% details "YAML example for using surplus solar power" %}
+
+Replace the entity IDs with the ones of your power station and your device.
+
+{% example %}
+automation: |
+  alias: "Run the pool pump on surplus solar power"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.e3_dc_s10_x_grid_power
+      below: -1500
+      for:
+        minutes: 10
+      id: surplus
+    - trigger: numeric_state
+      entity_id: sensor.e3_dc_s10_x_grid_power
+      above: 0
+      for:
+        minutes: 5
+      id: import
+  actions:
+    - if:
+        - condition: trigger
+          id: surplus
+      then:
+        - action: switch.turn_on
+          target:
+            entity_id: switch.pool_pump
+      else:
+        - action: switch.turn_off
+          target:
+            entity_id: switch.pool_pump
+{% endexample %}
+
+{% enddetails %}
+
+## Data updates
+
+The integration polls the power station every 5 seconds.
 
 ## Known limitations
 

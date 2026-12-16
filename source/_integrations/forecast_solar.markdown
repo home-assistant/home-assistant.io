@@ -163,42 +163,74 @@ The Energy dashboard now overlays the expected production on your solar graph.
 
 {% include integrations/actions.md %}
 
-## Examples
+## Forecast.Solar automation examples
+
+Use the Forecast.Solar sensors to plan around your expected solar production. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
 
 ### Automation: Act on a high solar forecast for tomorrow
 
-This example sends a notification when the estimated energy production for tomorrow rises above 10 kWh.
+Send a notification when the estimated energy production for tomorrow rises above 10 kWh.
 
-```yaml
-alias: "High solar forecast tomorrow"
-triggers:
-  - trigger: numeric_state
-    entity_id: sensor.energy_production_tomorrow
-    above: 10
-actions:
-  - action: notify.send_message
-    target:
-      entity_id: notify.my_device
-    data:
-      message: "More than 10 kWh of solar production is forecast for tomorrow."
-```
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Estimated energy production - tomorrow (`sensor.energy_production_tomorrow`)
+  - **Above**: `10`
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Message**: `More than 10 kWh of solar production is forecast for tomorrow.`
+
+{% details "YAML example for a high solar forecast notification" %}
+
+Replace the entity IDs with the ones of your Forecast.Solar sensor and notification device.
+
+{% example %}
+automation: |
+  alias: "High solar forecast tomorrow"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.energy_production_tomorrow
+      above: 10
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: >
+          More than 10 kWh of solar production is forecast for tomorrow.
+{% endexample %}
+
+{% enddetails %}
 
 ### Automation: Act at the solar production peak
 
-This example sends a notification at today's forecast highest-power-peak time.
+Send a notification at today's forecast highest-power-peak time.
 
-```yaml
-alias: "Forecast.Solar production peak"
-triggers:
-  - trigger: time
-    at: sensor.power_highest_peak_time_today
-actions:
-  - action: notify.send_message
-    target:
-      entity_id: notify.my_device
-    data:
-      message: "The forecast solar production peak has started."
-```
+- **Trigger**: Time
+  - **At time**: Highest power peak time - today (`sensor.power_highest_peak_time_today`)
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Message**: `The forecast solar production peak has started.`
+
+{% details "YAML example for a notification at the production peak" %}
+
+Replace the entity IDs with the ones of your Forecast.Solar sensor and notification device.
+
+{% example %}
+automation: |
+  alias: "Forecast.Solar production peak"
+  triggers:
+    - trigger: time
+      at: sensor.power_highest_peak_time_today
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: "The forecast solar production peak has started."
+{% endexample %}
+
+{% enddetails %}
 
 ## Data updates
 

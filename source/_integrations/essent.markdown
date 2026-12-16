@@ -45,30 +45,46 @@ The following sensors are created for gas prices:
 - **Current gas purchasing fee** - Supplier purchasing fee component (disabled by default)
 - **Current gas tax** - Tax component of the current price (disabled by default)
 
+## Essent automation examples
+
+Use the Essent price sensors to run your appliances when electricity is cheapest. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Smart EV charging
+
+Charge your electric vehicle when electricity prices are lowest.
+
+- **Trigger**: Template
+  - **Value template**: The template from the YAML example, which is true when the current electricity price equals today's lowest price
+- **Action**: Turn on switch
+  - **Target**: EV charger (`switch.ev_charger`)
+
+{% details "YAML example for charging your EV at the lowest price" %}
+
+Replace the entity IDs with the ones of your Essent price sensors and EV charger switch.
+
+{% example %}
+automation: |
+  alias: "Charge EV at lowest price"
+  triggers:
+    - trigger: template
+      value_template: >
+        {{ states('sensor.essent_current_electricity_price') ==
+        states('sensor.essent_lowest_electricity_price_today') }}
+  actions:
+    - action: switch.turn_on
+      target:
+        entity_id: switch.ev_charger
+{% endexample %}
+
+{% enddetails %}
+
 ## Data updates
 
 The API is polled every hour to fetch price data. Each call fetches all hourly prices for today and tomorrow (when available). Tomorrow's prices typically appear after 12:00 CET for electricity and 19:00 CET for gas.
 
 Sensors update on the hour using cached API data, so they advance to the current price without additional API calls between polls.
-
-## Examples
-
-### Smart EV charging
-
-Charge your electric vehicle when electricity prices are lowest:
-
-```yaml
-alias: Charge EV at lowest price
-triggers:
-  - trigger: template
-    value_template: >-
-      {{ states('sensor.essent_current_electricity_price') ==
-      states('sensor.essent_lowest_electricity_price_today') }}
-actions:
-  - action: switch.turn_on
-    target:
-      entity_id: switch.ev_charger
-```
 
 ## Troubleshooting
 

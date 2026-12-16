@@ -130,8 +130,6 @@ WiFi {% term switches %} are created for each SSID the FRITZ!Box is serving. Wit
 
 **Note 2**: For mesh repeaters, these switches are disabled by default, but can be enabled. When your mesh is based on a WiFi connection between the mesh master and the mesh repeater, the WiFi switches won't be created for the mesh repeater either.
 
-## Example Automations and Scripts
-
 ## Use cases
 
 You can use the FRITZ!Box Tools integration for a variety of smart home scenarios, such as:
@@ -143,9 +141,7 @@ You can use the FRITZ!Box Tools integration for a variety of smart home scenario
 - _Monitor your network health_: Get alerts if your FRITZ!Box goes offline, or monitor network statistics and device status.
 - _Automate port forwarding_: Enable or disable port forwarding rules for your Home Assistant host as needed for remote access or security.
 
-Below are some example automations and scripts to help you get started:
-
-### Script: Reconnect / get new IP
+## Reconnecting to get a new IP address
 
 The following {% term script %} can be used to easily add a reconnect button to your UI. If you want to reboot your FRITZ!Box, you can use `fritz.reboot` instead.
 
@@ -159,11 +155,28 @@ fritz_box_reconnect:
 
 ```
 
+## FRITZ!Box Tools automation examples
+
+Use the FRITZ!Box Tools buttons and switches to manage your network from your automations. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
 ### Automation: Reconnect / get new IP every night
 
-```yaml
-automation:
-- alias: "Reconnect FRITZ!Box"
+Reconnect your FRITZ!Box every night at 05:00 to get a new external IP address.
+
+- **Trigger**: Time
+  - **At time**: `05:00`
+- **Action**: Press button
+  - **Target**: FRITZ!Box 7530 Reconnect (`button.fritzbox_7530_reconnect`)
+
+{% details "YAML example for reconnecting every night" %}
+
+Replace the entity ID with the one of your FRITZ!Box reconnect button.
+
+{% example %}
+automation: |
+  alias: "Reconnect FRITZ!Box"
   triggers:
     - trigger: time
       at: "05:00:00"
@@ -171,25 +184,40 @@ automation:
     - action: button.press
       target:
         entity_id: button.fritzbox_7530_reconnect
+{% endexample %}
 
-```
+{% enddetails %}
 
 ### Automation: Phone notification with Wi-Fi credentials when guest Wi-Fi is created
 
-```yaml
-automation:
-  - alias: "Guests Wi-Fi Turned On -> Send Password To Phone"
-    triggers:
-      - trigger: state
-        entity_id: switch.fritzbox_7530_wifi_myssid
-        to: "on"
-    actions:
-      - action: notify.notify
-        data:
-          title: "Guest Wi-Fi is enabled"
-          message: "Password: ..."
+Send the guest Wi-Fi password to your phone when you turn on the guest Wi-Fi.
 
-```
+- **Trigger**: State changed
+  - **Entity**: FRITZ!Box 7530 Wi-Fi myssid (`switch.fritzbox_7530_wifi_myssid`)
+  - **To**: On
+- **Action**: Send a notification
+  - **Title**: `Guest Wi-Fi is enabled`
+  - **Message**: `Password: ...`
+
+{% details "YAML example for sending the guest Wi-Fi password" %}
+
+Replace the entity ID with the one of your guest Wi-Fi switch, and `...` with the password of your guest Wi-Fi.
+
+{% example %}
+automation: |
+  alias: "Guest Wi-Fi turned on, send password to phone"
+  triggers:
+    - trigger: state
+      entity_id: switch.fritzbox_7530_wifi_myssid
+      to: "on"
+  actions:
+    - action: notify.notify
+      data:
+        title: "Guest Wi-Fi is enabled"
+        message: "Password: ..."
+{% endexample %}
+
+{% enddetails %}
 
 ## Troubleshooting
 
