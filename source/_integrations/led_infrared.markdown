@@ -54,7 +54,6 @@ This integration supports many branded and unbranded LED bulbs, lamps, and LED s
 
 {% details "8-key remote" %}
 
-Used by, for example, Action rechargeable LED tea lights.
 
 ![8-key remote](/images/integrations/led_infrared/8-key.png)
 
