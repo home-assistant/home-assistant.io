@@ -328,23 +328,29 @@
 "/installation/odroid/":
   enabling-spi-boot-mode: /installation/odroid/#connecting-an-odroid-n2-without-an-adapter
   enabling-usb-drive-mode: /installation/odroid/#connecting-an-odroid-n2-without-an-adapter
-  writing-home-assistant-to-your-boot-medium: /installation/odroid/#writing-home-assistant-os-to-your-boot-medium
-  other-ways-to-install-home-assistant: /installation/odroid/#installing-the-home-assistant-operating-system-with-the-home-assistant-installer
-  writing-home-assistant-with-balenaetcher: /installation/odroid/#writing-home-assistant-os-to-your-boot-medium
-  write-the-image-to-your-boot-medium: /installation/odroid/#writing-home-assistant-os-to-your-boot-medium
-  install-home-assistant-operating-system: /installation/odroid/#writing-home-assistant-os-to-your-boot-medium
-  installing-home-assistant-operating-system: /installation/odroid/#writing-home-assistant-os-to-your-boot-medium
+  writing-home-assistant-to-your-boot-medium: /installation/odroid/#step-4-writing-home-assistant-os-to-your-boot-medium
+  other-ways-to-install-home-assistant: /installation/odroid/#installing-home-assistant-operating-system
+  writing-home-assistant-with-balenaetcher: /installation/odroid/#step-4-writing-home-assistant-os-to-your-boot-medium
+  write-the-image-to-your-boot-medium: /installation/odroid/#step-4-writing-home-assistant-os-to-your-boot-medium
+  install-home-assistant-operating-system: /installation/odroid/#step-4-writing-home-assistant-os-to-your-boot-medium
   flashing-an-odroid-n2: /installation/odroid/#connecting-an-odroid-n2-without-an-adapter
   flashing-an-odroid-m1s: /installation/odroid/#booting-an-odroid-m1s-into-mass-storage-mode
   booting-into-mass-storage-mode: /installation/odroid/#booting-an-odroid-m1s-into-mass-storage-mode
   restoring-the-hardkernel-bootloader: /installation/odroid/#restoring-the-hardkernel-bootloader-on-an-odroid-m1s
-  start-up-your-odroid: /installation/odroid/#starting-up-your-odroid
+  start-up-your-odroid: /installation/odroid/#step-5-starting-up-your-odroid
   boot-into-mass-storage-mode: /installation/odroid/#booting-an-odroid-m1s-into-mass-storage-mode
   what-you-will-need: /installation/odroid/#connecting-an-odroid-n2-without-an-adapter
   what-you-will-need-1: /installation/odroid/#booting-an-odroid-m1s-into-mass-storage-mode
-  flashing-home-assistant: /installation/odroid/#writing-home-assistant-os-to-your-boot-medium
-  flashing-home-assistant-m1s: /installation/odroid/#writing-home-assistant-os-to-your-boot-medium
+  flashing-home-assistant: /installation/odroid/#step-4-writing-home-assistant-os-to-your-boot-medium
+  flashing-home-assistant-m1s: /installation/odroid/#step-4-writing-home-assistant-os-to-your-boot-medium
   hk-recovery: /installation/odroid/#restoring-the-hardkernel-bootloader-on-an-odroid-m1s
+  installing-the-home-assistant-operating-system-with-the-home-assistant-installer: /installation/odroid/#installing-home-assistant-operating-system
+  getting-the-home-assistant-installer-on-your-computer: /installation/odroid/#step-1-getting-the-home-assistant-installer-on-your-computer
+  connecting-the-boot-medium-to-your-computer: /installation/odroid/#step-3-connecting-the-boot-medium-to-your-computer
+  allowing-the-home-assistant-installer-to-write-to-the-drive: /installation/odroid/#step-2-allowing-the-home-assistant-installer-to-write-to-the-boot-medium
+  writing-home-assistant-os-to-your-boot-medium: /installation/odroid/#step-4-writing-home-assistant-os-to-your-boot-medium
+  starting-up-your-odroid: /installation/odroid/#step-5-starting-up-your-odroid
+  accessing-home-assistant: /installation/odroid/#step-6-opening-home-assistant
 "/installation/generic-x86-64/":
   creating-a-usb-installer: /installation/generic-x86-64/#method-1-installing-home-assistant-os-from-a-usb-installer
   installing-home-assistant-os-from-the-usb-installer: /installation/generic-x86-64/#method-1-installing-home-assistant-os-from-a-usb-installer
