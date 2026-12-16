@@ -126,7 +126,7 @@ sunday:
 Each charging slot in a day's list has the following fields:
 
 - `start_time`: Required. The time the slot starts, in `HH:MM` format. Seconds are not supported.
-- `current_limit`: Required. The charge current limit for the slot, in amperes, as a non-negative whole number. A limit of `0` means no charging.
+- `current_limit`: Required. The charge current limit for the slot, in amperes, as a whole number from `0` to `32`. A limit of `0` means no charging.
 
 Each slot applies from its start time until the next slot starts. The last slot of the day applies until the end of the day. Slots are sorted by start time before they are written to the charger.
 
