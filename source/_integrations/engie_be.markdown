@@ -123,13 +123,13 @@ Addresses on a dynamic tariff get the **EPEX tomorrow prices available** binary 
 
 ### Date and time
 
-Each electric vehicle on your account that has an active ENGIE Smart Charge session gets its own device with a **Departure time** entity. The entity shows the departure time of the current session. You can change it on a dashboard or in an automation, like you would in the ENGIE Smart App. The target battery level and the direct charging setting of the session stay as they are.
+Each active electric vehicle listed in the ENGIE Smart App gets its own device. Vehicles that support ENGIE Smart Charge get a **Smart Charge departure time** entity on that device. The entity shows the departure time of the current Smart Charge session. You can change it on a dashboard or in an automation, like you would in the ENGIE Smart App. The target battery level and the direct charging setting of the session stay as they are.
 
 ENGIE only accepts a departure time up to 7 days ahead. If you set a later time, Home Assistant shows an error and sends nothing to ENGIE.
 
-The **Departure time** entity of a vehicle is created once the vehicle has an active Smart Charge session. After that, the entity stays on the vehicle's device. It is unavailable while the vehicle has no active session, and it becomes available again when a new session starts.
+The **Smart Charge departure time** entity is unavailable while the vehicle has no active Smart Charge session, including as soon as the vehicle reports being unplugged. It becomes available again when a new session starts.
 
-You can remove the device of a vehicle once it no longer has an active Smart Charge session. While a session is active, Home Assistant refuses the removal.
+When ENGIE no longer lists a vehicle, Home Assistant removes its device on the next check. You can also remove the device yourself once ENGIE no longer lists the vehicle. While the vehicle is still listed, or while the vehicles cannot be checked, Home Assistant refuses the removal.
 
 ## ENGIE Belgium automation examples
 
@@ -190,7 +190,7 @@ Your password is only used to sign in, and it is never stored. The integration k
 - Price sensors appear only while a price period covers the current day. During a gap between contract periods, they become unavailable until a new price period starts.
 - If Home Assistant restarts at the exact moment the sign-in tokens are being renewed, the integration can lose the session and its sensors stay unavailable until you sign in again.
 - The departure time can be set up to 7 days ahead.
-- The **Departure time** entity is created when a vehicle has an active Smart Charge session, and it is unavailable between sessions.
+- The **Smart Charge departure time** entity is only created for vehicles that support Smart Charge, and it is unavailable between sessions and while the vehicle is unplugged.
 - You can only change the departure time of the current session. To change the target battery level or the weekly charging schedule, use the ENGIE Smart App.
 
 ## Troubleshooting
@@ -259,19 +259,19 @@ Nothing needs fixing. The sensors switch to the new peak on their own once ENGIE
 
 {% enddetails %}
 
-{% details "The Departure time entity is missing or unavailable" %}
+{% details "The Smart Charge departure time entity is missing or unavailable" %}
 
-### Symptom: The Departure time entity is missing or unavailable
+### Symptom: The Smart Charge departure time entity is missing or unavailable
 
-A vehicle has no **Departure time** entity, or the entity is unavailable.
+A vehicle has no **Smart Charge departure time** entity, or the entity is unavailable.
 
 #### Description
 
-ENGIE only provides the settings of a vehicle while it has an active Smart Charge session. The entity is created once a session is active, and it is unavailable whenever there is none.
+The entity is only created for vehicles that support ENGIE Smart Charge. It is unavailable while the vehicle has no active Smart Charge session. ENGIE keeps the settings of a finished session after you unplug, so the entity also becomes unavailable as soon as the vehicle reports being unplugged.
 
 #### Resolution
 
-Plug in the vehicle and start a Smart Charge session in the ENGIE Smart App. The entity appears, or becomes available again, within 15 minutes.
+Check in the ENGIE Smart App that the vehicle supports Smart Charge. Plug in the vehicle and start a Smart Charge session. The entity becomes available again within 15 minutes.
 
 {% enddetails %}
 
