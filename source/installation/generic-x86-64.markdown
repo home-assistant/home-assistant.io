@@ -7,8 +7,6 @@ installation_type: generic-x86-64
 The Container section comes from source/_includes/installation/container.md.
 {% endcomment %}
 
-{% assign release_url = "https://github.com/home-assistant/operating-system/releases/download" %}
-
 On an x86-64 computer, the {% term "Home Assistant Operating System" %} runs directly on the hardware, without another operating system.
 For example, an Intel NUC, a Beelink or Minisforum mini PC, or a desktop PC that you no longer use.
 The Home Assistant Operating System replaces everything on the drive of that computer.
@@ -16,7 +14,6 @@ The Home Assistant Operating System replaces everything on the drive of that com
 The [Home Assistant Installer](/installation/installer/) installs the Home Assistant Operating System for you. For the steps, refer to [Installing the Home Assistant Operating System with the Home Assistant Installer](#installing-the-home-assistant-operating-system-with-the-home-assistant-installer).
 This is the recommended way to install the Home Assistant Operating System.
 
-If the installer doesn't work for you, refer to [Other ways to install the Home Assistant Operating System](#other-ways-to-install-the-home-assistant-operating-system).
 To run Home Assistant next to other software instead, use [Home Assistant Container](#install-home-assistant-container).
 Home Assistant Container doesn't support apps.
 
@@ -78,7 +75,7 @@ To prepare your mini PC, follow these steps:
 5. If the BIOS has a SATA mode setting, set it to **AHCI**, not RAID or RST.
    - Look in the **Advanced** menu, under a name like **SATA configuration** or **Storage**. If you can't find this setting, skip this step.
 6. If the BIOS has a setting for booting from USB devices, enable it.
-   - You need this for Method 1, for Method 3 with a USB stick, and for the Ubuntu method. You don't need it if you write the drive on your computer, with Method 2 or with balenaEtcher.
+   - You need this for Method 1 and for Method 3 with a USB stick. You don't need it if you write the drive on your computer with Method 2.
    - Look in the **Boot** menu. The setting is often called **USB boot** or **Boot from USB devices**. If you can't find this setting, skip this step.
 7. Save your changes, then power off the mini PC.
    - Use the save key shown at the bottom of the screen, often <kbd>F10</kbd>, or choose **Save changes and exit** in the **Exit** menu. Confirm with <kbd>Enter</kbd>.
@@ -277,139 +274,6 @@ Follow these steps after [Method 2: Writing Home Assistant OS to the drive of yo
 
 {% include installation/removing_installer.md %}
 
-## Other ways to install the Home Assistant Operating System
-
-The [Home Assistant Installer](/installation/installer/) is the recommended way to install the {% term "Home Assistant Operating System" %}.
-If the installer doesn't run on your computer, or it can't write to your drive, write the Home Assistant Operating System with [Ubuntu on a USB flash drive](#method-1-installing-home-assistant-os-from-ubuntu-on-a-usb-flash-drive) or [balenaEtcher](#method-2-writing-home-assistant-os-with-balenaetcher) instead.
-
-To install the Home Assistant Operating System without the Home Assistant Installer, choose one of the following methods, and follow only the steps of that method.
-If you only need the image, [download the image][generic-x86-64].
-
-### Method 1: Installing Home Assistant OS from Ubuntu on a USB flash drive
-
-Prerequisites:
-
-- You prepared your mini PC. For the steps, refer to [Preparing your mini PC](#preparing-your-mini-pc).
-- A USB flash drive with at least 8&nbsp;GB.
-- An internet connection.
-- You backed up the data on the internal drive of your mini PC.
-  If Home Assistant is already installed on it, [create a backup](/common-tasks/general/backups/#creating-a-manual-backup) and [download it](/common-tasks/general/backups/#downloading-your-local-backups) to another device.
-
-{% caution %}
-**Risk of data loss**
-
-This procedure writes the {% term "Home Assistant Operating System" %} onto the internal drive of your mini PC.
-It erases all data on it, including any operating system that is installed.
-Back up your data before you continue.
-{% endcaution %}
-
-To install Home Assistant OS from Ubuntu on a USB flash drive, follow these steps:
-
-1. Create a *live operating system* on a USB flash drive:
-   - Follow the [Ubuntu Desktop instructions](https://documentation.ubuntu.com/desktop/en/latest/tutorial/try-ubuntu-desktop/) on writing an Ubuntu Desktop ISO file onto a USB device.
-2. Insert the USB flash drive into the system on which you want to run Home Assistant.
-   - Boot the live operating system.
-   - You might need to adjust boot order or use <kbd>F10</kbd> (it might be a different F-key depending on the BIOS) to select the USB flash drive as boot device. For the steps to change the boot order, refer to [Changing the boot order of your mini PC](#changing-the-boot-order-of-your-mini-pc).
-3. When prompted, make sure to select **Try Ubuntu**. This runs Ubuntu on the USB flash device.
-   - The system then starts Ubuntu.
-   - Connect your system to your network and make sure it has internet access.
-4. In Ubuntu, open a browser and open the current documentation page, so you can follow the steps.
-   - From there, [download the image][generic-x86-64].
-5. In Ubuntu, in the bottom left corner, select **Show Applications**.
-6. In the applications, search and open **Disks** and start restoring the Home Assistant OS image:
-   1. In **Disks**, on the left side, select the internal disk device you want to install Home Assistant OS onto.
-   2. On top of the screen, select the three dots {% icon "mdi:dots-vertical" %} menu and select **Restore Disk Image...**.
-
-      ![Restore disk image: select three dots menu](/images/installation/ubuntu_restore_disk_image.png)
-
-   3. Select the image you just downloaded.
-
-      ![Restore disk image: select image](/images/installation/select_haos.png)
-
-   4. Select **Start Restoring...**.
-
-      ![Restore disk image: start restoring](/images/installation/start_restoring.png)
-
-   5. Confirm by selecting **Restore**.
-
-      ![Restore disk image: select Restore](/images/installation/restore.png)
-
-      - If you get an **Error unmounting filesystem** message that says **target is busy**, one of the following is the likely cause:
-        - Ubuntu is running from your internal disk instead of the USB flash drive. Restart the mini PC from the USB flash drive. When prompted, select **Try Ubuntu**, not **Install Ubuntu**.
-        - Live Ubuntu is using the swap partition of an existing Linux installation. If the drive you're installing Home Assistant OS onto has a **Swap** partition, select it and select the stop button to unmount it. Then try restoring again.
-   6. In the partitions overview, you should now see the restore operation in progress.
-      - The Home Assistant Operating System is now being installed on your system.
-
-        ![Restore disk image: Restoring...](/images/installation/haos_restoring.png)
-
-7. After the Home Assistant Operating System is installed, shut down the system.
-   - After Ubuntu has been shut down, remove the USB flash drive (Ubuntu will inform you when this is the case).
-8. Power on the mini PC.
-   - If the mini PC starts another operating system instead of Home Assistant, move the drive with Home Assistant to the top of the boot order. For the steps, refer to [Changing the boot order of your mini PC](#changing-the-boot-order-of-your-mini-pc).
-9. In the browser of your computer, go to <a href="http://homeassistant.local" target="_blank">homeassistant.local</a>.
-    - If Home Assistant doesn't open, try the other addresses in [Accessing Home Assistant](#accessing-home-assistant).
-
-### Method 2: Writing Home Assistant OS with balenaEtcher
-
-Prerequisites:
-
-- You prepared your mini PC. For the steps, refer to [Preparing your mini PC](#preparing-your-mini-pc).
-- A USB adapter for the drive of the mini PC.
-- An internet connection.
-- You backed up the data on the drive of your mini PC.
-  If Home Assistant is already installed on it, [create a backup](/common-tasks/general/backups/#creating-a-manual-backup) and [download it](/common-tasks/general/backups/#downloading-your-local-backups) to another device.
-
-{% caution %}
-**Risk of data loss**
-
-This procedure writes the {% term "Home Assistant Operating System" %} onto the drive of your mini PC.
-It erases all data on it, including any operating system that is installed.
-Back up your data before you continue.
-{% endcaution %}
-
-To write the image to the drive with balenaEtcher, follow these steps:
-
-1. Attach the Home Assistant boot medium (storage device) to your computer.
-2. Download and start <a href="https://www.balena.io/etcher" target="_blank">balenaEtcher</a>. You might need to run it with administrator privileges on Windows.
-3. Download the image to your computer.
-   - Copy the URL for the image.
-
-    {% raw %}```{% endraw %}text
-    {{release_url}}/{{site.data.version_data.hassos['generic-x86-64']}}/haos_generic-x86-64-{{site.data.version_data.hassos['generic-x86-64']}}.img.xz
-    {% raw %}```{% endraw %}
-
-4. Paste the URL into your browser to start the download.
-5. Extract the file you just downloaded.
-6. Select **Flash from file** and select the image you just extracted.
-   - Do not use **Flash from URL**. It does not work on some systems.
-
-    ![balenaEtcher showing Flash from file selected.](/images/installation/etcher1_file.png)
-    
-7. **Select target**.
-
-    ![balenaEtcher showing the select target button highlighted.](/images/installation/etcher3.png)
-    
-8. Select the boot medium (storage device) you want to use for your installation.
-
-    ![balenaEtcher showing the targets available.](/images/installation/etcher4.png)
-    
-9. Select **Flash!** to start writing the image.
-    - If the operation fails, extract the .xz file and try again.
-
-    ![balenaEtcher showing the Flash button highlighted.](/images/installation/etcher5.png)
-    
-    - When balenaEtcher has finished writing the image, you will see a confirmation.
-
-    ![balenaEtcher showing that the installation has completed.](/images/installation/etcher6.png)
-    
-10. Install the drive in your mini PC.
-11. If the Ethernet cable isn't connected, connect one end to your mini PC and the other end to your router or a network switch. Use the same network as your computer, and make sure that your network has internet access.
-12. Power on the mini PC.
-    - If the mini PC starts another operating system instead of Home Assistant, move the drive with Home Assistant to the top of the boot order. For the steps, refer to [Changing the boot order of your mini PC](#changing-the-boot-order-of-your-mini-pc).
-    - Result: Home Assistant starts and downloads its latest version. Allow about 20 minutes, depending on your internet connection.
-13. In the browser of your computer, go to <a href="http://homeassistant.local" target="_blank">homeassistant.local</a>.
-    - If Home Assistant doesn't open, try the other addresses in [Accessing Home Assistant](#accessing-home-assistant).
-
 {% include installation/container.md %}
 
 ## Troubleshooting
@@ -422,8 +286,7 @@ The Home Assistant Installer doesn't run on your computer, or it can't install H
 
 #### Resolution
 
-1. Check [Troubleshooting installation problems](/installation/troubleshooting/) for the problem that you see. For example, a blocked network, the request limit of GitHub, or a drive that is in use.
-2. If the installer still doesn't work, write the {% term "Home Assistant Operating System" %} image yourself. For the steps, refer to [Other ways to install the Home Assistant Operating System](#other-ways-to-install-the-home-assistant-operating-system).
+Check [Troubleshooting installation problems](/installation/troubleshooting/) for the problem that you see. For example, a blocked network, the request limit of GitHub, or a drive that is in use.
 
 {% enddetails %}
 
@@ -453,5 +316,3 @@ Or else, the BIOS might provide you with a tool to add boot options, there you c
   ```
 
 {% enddetails %}
-
-[generic-x86-64]: {{release_url}}/{{site.data.version_data.hassos['generic-x86-64']}}/haos_generic-x86-64-{{site.data.version_data.hassos['generic-x86-64']}}.img.xz
