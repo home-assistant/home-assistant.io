@@ -356,9 +356,9 @@ logger:
 
 {% details "Home Assistant can't connect to UniFi Network with Verify SSL enabled" %}
 
-### Symptom
+### Symptom: Home Assistant can't connect to UniFi Network
 
-Home Assistant can't connect to UniFi Network, and the logs show a certificate verification error.
+The Home Assistant logs show a certificate verification error.
 
 #### Description
 
