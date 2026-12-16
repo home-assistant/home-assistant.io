@@ -79,7 +79,8 @@ The following steps use the UTM wizard to create the virtual machine and import 
 
 #### Increase the disk size (optional)
 
-The disk of the virtual machine has the size of the Home Assistant image. If you plan to keep camera recordings or many backups, give the disk more space before you start the virtual machine.
+The disk of the virtual machine is 32 GB.
+If you plan to keep camera recordings or many backups, give the disk more space before you start the virtual machine.
 
 1. Select the **Home Assistant** virtual machine, then select **Edit** {% icon "mdi:tune-variant" %} on the toolbar.
 2. Under **Drives**, select the drive that you imported.
