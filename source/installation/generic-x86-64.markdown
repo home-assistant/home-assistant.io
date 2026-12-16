@@ -143,7 +143,13 @@ To install Home Assistant OS from a USB installer, follow these steps:
 
 1. Insert the USB stick into your computer.
 2. In the Home Assistant Installer, select **Let's go**.
+
+   ![The welcome screen of the Home Assistant Installer.](/images/installation/minipc-installer/welcome.png)
+
 3. On the **What would you like to install on?** screen, select **Mini PC or other computer**.
+
+   ![The What would you like to install on? screen with the Mini PC or other computer option.](/images/installation/minipc-installer/path-selection.png)
+
 4. On the **How will you install?** screen, select **Create a USB installer**.
 
    ![The How will you install? screen with Create a USB installer as the first option.](/images/installation/minipc-usb-stick/01-method.png)
@@ -225,7 +231,13 @@ To write Home Assistant OS to the drive of your mini PC, follow these steps:
 
 1. Take the drive out of the mini PC and connect the drive to your computer with the USB adapter.
 2. In the Home Assistant Installer, select **Let's go**.
+
+   ![The welcome screen of the Home Assistant Installer.](/images/installation/minipc-installer/welcome.png)
+
 3. On the **What would you like to install on?** screen, select **Mini PC or other computer**.
+
+   ![The What would you like to install on? screen with the Mini PC or other computer option.](/images/installation/minipc-installer/path-selection.png)
+
 4. On the **How will you install?** screen, select **Write the mini PC's drive here**.
 
    ![The How will you install? screen with Write the mini PC's drive here as the second option.](/images/installation/minipc-usb-stick/01-method.png)
@@ -280,7 +292,13 @@ Prerequisites:
 To install Home Assistant OS from an ISO file, follow these steps:
 
 1. In the Home Assistant Installer, select **Let's go**.
+
+   ![The welcome screen of the Home Assistant Installer.](/images/installation/minipc-installer/welcome.png)
+
 2. On the **What would you like to install on?** screen, select **Mini PC or other computer**.
+
+   ![The What would you like to install on? screen with the Mini PC or other computer option.](/images/installation/minipc-installer/path-selection.png)
+
 3. On the **How will you install?** screen, select **Save an ISO file**.
 
    ![The How will you install? screen with Save an ISO file as the third option.](/images/installation/minipc-usb-stick/01-method.png)
