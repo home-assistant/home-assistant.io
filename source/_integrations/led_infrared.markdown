@@ -52,6 +52,14 @@ This integration supports many branded and unbranded LED bulbs, lamps, and LED s
 
 {% enddetails %}
 
+{% details "8-key remote" %}
+
+Used by, for example, Action rechargeable LED tea lights.
+
+![8-key remote](/images/integrations/led_infrared/8-key.png)
+
+{% enddetails %}
+
 {% details "6-key remote" %}
 
 ![6-key remote](/images/integrations/led_infrared/6-key.png)
@@ -94,11 +102,11 @@ A light entity is created when an infrared emitter is configured.
 
 - **Brightness up**
   - **Description**: Increases the brightness of the light by one step.
-  - **Available for**: 10-key remote, 13-key remote, 21-key remote, 24-key remote, 40-key remote, 44-key remote
+  - **Available for**: 8-key remote, 10-key remote, 13-key remote, 21-key remote, 24-key remote, 40-key remote, 44-key remote
 
 - **Brightness down**
   - **Description**: Decreases the brightness of the light by one step.
-  - **Available for**: 10-key remote, 13-key remote, 21-key remote, 24-key remote, 40-key remote, 44-key remote
+  - **Available for**: 8-key remote, 10-key remote, 13-key remote, 21-key remote, 24-key remote, 40-key remote, 44-key remote
 
 - **Timer**
   - **Description**: Enables the timer, turning the light on for 6 hours and off for 18 hours in a repeating 24-hour cycle.
@@ -110,7 +118,7 @@ A light entity is created when an infrared emitter is configured.
 
 - **Timer 4h**
   - **Description**: Enables the timer, turning the light on for 4 hours and off for 20 hours in a repeating 24-hour cycle.
-  - **Available for**: 6-key remote, 10-key remote
+  - **Available for**: 6-key remote, 8-key remote, 10-key remote
 
 - **Timer 6h**
   - **Description**: Enables the timer, turning the light on for 6 hours and off for 18 hours in a repeating 24-hour cycle.
@@ -118,7 +126,7 @@ A light entity is created when an infrared emitter is configured.
 
 - **Timer 8h**
   - **Description**: Enables the timer, turning the light on for 8 hours and off for 16 hours in a repeating 24-hour cycle.
-  - **Available for**: 6-key remote, 10-key remote
+  - **Available for**: 6-key remote, 8-key remote, 10-key remote
 
 - **Timer 10h**
   - **Description**: Enables the timer, turning the light on for 10 hours and off for 14 hours in a repeating 24-hour cycle.
