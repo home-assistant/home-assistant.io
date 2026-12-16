@@ -366,7 +366,7 @@ layout: null
 /ecosystem/notebooks/stats https://contributors.home-assistant.io/data/
 /examples/notify.mqtt /integrations/mqtt/#mqtt-notifications
 /ios/whats-new https://companion.home-assistant.io/docs/getting_started/getting-started
-/installation/#about-installation-methods /installation/#about-installation-types
+/installation/#about-installation-methods /installation/how-home-assistant-runs/#installation-types
 /installation/nuc /installation/generic-x86-64
 /integrations/auth /docs/authentication
 /integrations/automation /docs/automation

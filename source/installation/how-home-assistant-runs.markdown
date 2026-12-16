@@ -32,7 +32,18 @@ You can run Home Assistant OS in one of the following ways:
 
 Home Assistant isn't an app that you install on Windows or macOS like other software. To use your Windows or Mac computer, you run Home Assistant OS in a virtual machine on it.
 
-There is also {% term "Home Assistant Container" %}, which runs next to other software on your own Linux system. It doesn't support apps. For the differences, refer to [About installation types](/installation/#about-installation-types).
+There is also {% term "Home Assistant Container" %}, which runs next to other software on your own Linux system. It doesn't support apps. For the differences, refer to [Installation types](#installation-types).
+
+## Installation types
+
+Home Assistant has two installation types:
+
+- {% term "Home Assistant Operating System" %}: A complete operating system that runs Home Assistant on a device or in a virtual machine. It includes {% term apps %} and one-click updates. This is the recommended installation type.
+- {% term "Home Assistant Container" %}: Home Assistant in a container, for example with Docker, on a system that you manage yourself. You update the container yourself, and it doesn't support {% term apps %}.
+  - Some features, like Thread and Z-Wave, are set up with apps on Home Assistant OS. With Home Assistant Container, you need to set them up yourself.
+
+Both installation types support [automations](/docs/automation/), [dashboards](/dashboards/), [integrations](/integrations/), [blueprints](/docs/blueprint/), and [backups](/common-tasks/general/backups/).
+Only Home Assistant OS supports [apps](/docs/apps-and-integrations/#apps) and one-click updates.
 
 ## Systems you can run Home Assistant on
 

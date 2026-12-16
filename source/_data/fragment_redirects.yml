@@ -280,6 +280,9 @@
 # the browser keeps the anchor.
 "/installation/":
   snapshots: /common-tasks/general/backups/
+  about-installation-types: /installation/how-home-assistant-runs/#installation-types
+  about-installation-methods: /installation/how-home-assistant-runs/#installation-types
+  compare-installation-methods: /installation/how-home-assistant-runs/#installation-types
 "/installation/troubleshooting/":
   cant-access-home-assistant-in-my-browser: /installation/troubleshooting/#symptom-cant-access-home-assistant-in-your-browser
   error-installing-home-assistant: /installation/troubleshooting/#symptom-error-installing-home-assistant
