@@ -27,7 +27,8 @@ To retrieve the charging schedule from an automation or a script:
 3. In the **Then do** section, select **Add action**.
 4. From the search box, search for and select **Peblar: Get charging schedule**.
 5. Under **Peblar EV charger**, select the Peblar charger to retrieve the schedule from.
-6. Select **Save**.
+6. In the **Response variable** field, enter a name to store the schedule in, such as `schedule`.
+7. Select **Save**.
 
 ### Options in the UI
 
@@ -46,7 +47,10 @@ action: |
   action: peblar.get_charging_schedule
   data:
     config_entry_id: "01234567890abcdef01234567890abcd"
+  response_variable: schedule
 {% endexample %}
+
+This retrieves the charging schedule and stores it in the `schedule` response variable.
 
 ### Options in YAML
 
@@ -82,7 +86,7 @@ wednesday: []
 # ... and so on until sunday
 ```
 
-The schedule uses the same format as the [Set charging schedule](/actions/peblar.set_charging_schedule/) action, so you can pass the response back unchanged.
+The schedule uses the same format as the [Set charging schedule](/actions/peblar.set_charging_schedule/) action, so you can pass the weekday lists back unchanged. The set action still needs its own `config_entry_id` field.
 
 ## Good to know
 
@@ -179,7 +183,15 @@ automation: |
     - delay:
         hours: 1
     - action: peblar.set_charging_schedule
-      data: "{{ saved_schedule }}"
+      data:
+        config_entry_id: "01234567890abcdef01234567890abcd"
+        monday: "{{ saved_schedule.monday }}"
+        tuesday: "{{ saved_schedule.tuesday }}"
+        wednesday: "{{ saved_schedule.wednesday }}"
+        thursday: "{{ saved_schedule.thursday }}"
+        friday: "{{ saved_schedule.friday }}"
+        saturday: "{{ saved_schedule.saturday }}"
+        sunday: "{{ saved_schedule.sunday }}"
 {% endexample %}
 
 {% enddetails %}

@@ -134,7 +134,7 @@ To clear the schedule for a day, pass an empty list for that day, for example `s
 
 Days you leave out keep their current schedule. The schedule only affects charging when the **Smart charging** select entity is set to **Scheduled**.
 
-Use the [Get charging schedule](/actions/peblar.get_charging_schedule/) action to read the current schedule. Its response uses the same format as this action, so you can pass a saved response back unchanged.
+Use the [Get charging schedule](/actions/peblar.get_charging_schedule/) action to read the current schedule. Its response uses the same format as this action, so you can pass the saved weekday values to `data` together with the required `config_entry_id` field.
 
 {% include actions/more_examples.md %}
 
