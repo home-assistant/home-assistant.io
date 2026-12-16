@@ -378,6 +378,9 @@ To install Home Assistant OS from an ISO file, follow these steps:
 
 {% include installation/accessing_home_assistant.md device="mini PC" %}
 
+After the installation, you can remove the Home Assistant Installer from your computer.
+For the steps, refer to [Removing the Home Assistant Installer](/installation/installer/#removing-the-home-assistant-installer).
+
 ## Troubleshooting
 
 {% details "The Home Assistant Installer doesn't work on my computer" %}
