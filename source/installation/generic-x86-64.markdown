@@ -159,13 +159,16 @@ To install Home Assistant OS from a USB installer, follow these steps:
    ![The Select your drive screen with the USB stick selected.](/images/installation/minipc-usb-stick/02-usb-stick.png)
 
    - On Windows, the installer first says that writing to a drive needs administrator access. Select **Restart as administrator**, then select **Yes** in the Windows prompt. The installer opens again on this step, with your choices kept.
+
+     ![The Select your drive screen on Windows with the message that writing to a drive needs administrator access and the Restart as administrator button.](/images/installation/minipc-usb-stick/02a-admin.png)
+
    - Check the size and name of the drive, so that you don't erase another drive.
    - If your USB stick isn't listed, select **Refresh**.
 6. On the **Ready to create** screen, check your selections, then select **Create**.
 
    ![The Ready to create screen with the Home Assistant OS version and the USB stick.](/images/installation/minipc-usb-stick/03-summary.png)
 
-7. In the **Erase drive and create?** dialog, select **Erase and create**.
+7. In the **Erase drive and install?** dialog, select **Erase and install**.
 
    ![The Erase drive and install? dialog for the USB stick.](/images/installation/minipc-usb-stick/04-erase-dialog.png)
 
@@ -252,6 +255,9 @@ To write Home Assistant OS to the drive of your mini PC, follow these steps:
    ![The Select your drive screen with the drive of the mini PC selected.](/images/installation/minipc-drive/03-drive.png)
 
    - On Windows, the installer first says that writing to a drive needs administrator access. Select **Restart as administrator**, then select **Yes** in the Windows prompt. The installer opens again on this step, with your choices kept.
+
+     ![The Select your drive screen on Windows with the message that writing to a drive needs administrator access and the Restart as administrator button.](/images/installation/minipc-drive/03a-admin.png)
+
    - Check the size and name of the drive, so that you don't erase another drive.
    - If the drive isn't listed, select **Refresh**.
 7. Under **Set up Wi-Fi**, leave **Connect to Wi-Fi** turned off to use Ethernet.
