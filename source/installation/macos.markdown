@@ -109,6 +109,8 @@ With the Home Assistant Operating System installed and accessible, you can conti
 
 ## Troubleshooting
 
+For problems that aren't specific to a Mac, refer to [Troubleshooting installation problems](/installation/troubleshooting/).
+
 {% details "Home Assistant doesn't open at homeassistant.local" %}
 
 ### Symptom: Home Assistant doesn't open at homeassistant.local
