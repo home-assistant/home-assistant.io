@@ -1,5 +1,5 @@
 ---
-description: Instructions on how to integrate Schlage WiFi smart locks into Home Assistant.
+description: Instructions on how to integrate Schlage WiFi and Bluetooth smart locks into Home Assistant.
 ha_release: 2023.9
 ha_domain: schlage
 ---
@@ -8,7 +8,9 @@ ha_domain: schlage
 
 The **Schlage** {% term integration %} controls those locks through Schlage's cloud API. It reports lock state, battery level, and keypad status, and exposes the lock's settings so they can be changed from Home Assistant.
 
-Here are some of the things you can do once your locks are in Home Assistant:
+The Schlage Sense BE479 connects locally over Bluetooth. You can check the bolt position, lock or unlock the door, and manage PIN codes without a Schlage account.
+
+Here are some of the things you can do once your WiFi locks are in Home Assistant:
 
 - Lock all doors at bedtime or when the last person leaves home.
 - Get notified when a lock jams, its battery runs low, or its keypad is disabled after too many wrong codes.
@@ -20,6 +22,7 @@ Here are some of the things you can do once your locks are in Home Assistant:
 
 The following devices are known to work with the integration:
 
+- Schlage Sense Smart Deadbolt (BE479) over Bluetooth
 - Schlage Encode Smart WiFi Deadbolt
 - Schlage Encode Smart WiFi Lever
 - Schlage Encode Plus Smart WiFi Deadbolt
@@ -35,12 +38,25 @@ The following devices are not supported by the integration:
 
 ## Prerequisites
 
+### Schlage Sense
+
+You need a [Bluetooth adapter](/integrations/bluetooth/) or a Bluetooth proxy that supports active connections within range of the lock. Have the Bluetooth address and six-digit programming code ready. If another controller already manages the lock, keep it connected. Home Assistant cannot transfer that pairing.
+
+### Schlage Home account
+
 1. Install the **Schlage Home** app on your phone and create a Schlage account.
 2. Add your locks to your account in the app.
 
 The integration signs in with the email address and password of your Schlage account. Only accounts that sign in with an email address and password are supported.
 
 {% include integrations/config_flow.md %}
+
+For a WiFi lock, select **Schlage Home account** and enter your account details. For an unpaired Sense, follow these steps.
+
+1. Select **Schlage Sense via Bluetooth**.
+2. Enter the lock's Bluetooth address.
+3. Keep the door open. Press the outside Schlage button, enter the programming code, then press **0**.
+4. Enter the programming code in Home Assistant. Check that the reported state matches the bolt before closing the door.
 
 {% configuration_basic %}
 Username:
@@ -61,7 +77,9 @@ You can't switch to a different Schlage account this way.
 
 ## Supported functionality
 
-The **Schlage** integration provides the following entities for each lock.
+Schlage Sense provides a lock entity and the PIN code actions. If the lock cannot determine the bolt position, Home Assistant shows **Unknown**.
+
+WiFi locks provide the following entities.
 
 ### Binary sensors
 
@@ -154,13 +172,15 @@ automation: |
 
 ## Data updates
 
-The **Schlage** integration {% term polling polls %} Schlage's cloud API for the state of your locks every 30 seconds. After you lock or unlock from Home Assistant, it also updates right away. Changes made in another way, such as with the keypad or the thumbturn, can take up to 30 seconds to show up.
+Home Assistant checks the Sense bolt position over Bluetooth every two minutes and after each lock or unlock command.
+
+For WiFi locks, the **Schlage** integration {% term polling polls %} Schlage's cloud API for the state of your locks every 30 seconds. After you lock or unlock from Home Assistant, it also updates right away. Changes made in another way, such as with the keypad or the thumbturn, can take up to 30 seconds to show up.
 
 ## Known limitations
 
-- The integration only works through Schlage's cloud. When your internet connection or Schlage's service is down, you can't control your locks from Home Assistant.
-- A lock that has been switched from WiFi to Bluetooth in the Schlage Home app is no longer connected to the cloud, so Home Assistant can't control it and may show an outdated state.
-- The integration can create permanent PIN codes and temporary PIN codes, but not PIN codes with a recurring weekly schedule.
+- WiFi locks rely on Schlage's cloud. When your internet connection or Schlage's service is down, you can't control your locks from Home Assistant.
+- An Encode lock that has been switched from WiFi to Bluetooth in the Schlage Home app is no longer connected to the cloud, so Home Assistant can't control it and may show an outdated state.
+- Sense supports permanent four-digit PINs. WiFi locks also support temporary PINs. You cannot create recurring weekly schedules.
 - Adding new locks to your account, managing key fobs, scheduled locking, and firmware updates are not supported. Use the Schlage Home app instead.
 
 ## Troubleshooting
@@ -190,7 +210,7 @@ Setup succeeds, but one or more of your locks are missing.
 
 #### Description
 
-The integration only finds locks that are connected to your Schlage account through WiFi. A lock that has been added to Apple Home may no longer be available through Schlage's cloud.
+The Schlage Home account option only finds locks that are connected to your Schlage account through WiFi. A lock that has been added to Apple Home may no longer be available through Schlage's cloud.
 
 #### Resolution
 
@@ -219,6 +239,6 @@ Schlage's cloud reports that the lock is not connected.
 
 ## Removing the integration
 
-This integration follows standard integration removal. No extra steps are required.
+Removing a Schlage Sense entry keeps its pairing information in Home Assistant. You can add the same lock again by entering its Bluetooth address.
 
 {% include integrations/remove_device_service.md %}
