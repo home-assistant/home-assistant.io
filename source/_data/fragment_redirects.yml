@@ -351,6 +351,7 @@
   writing-home-assistant-os-to-your-boot-medium: /installation/odroid/#step-4-writing-home-assistant-os-to-your-boot-medium
   starting-up-your-odroid: /installation/odroid/#step-5-starting-up-your-odroid
   accessing-home-assistant: /installation/odroid/#step-6-opening-home-assistant
+  removing-the-home-assistant-installer: /installation/installer/#removing-the-home-assistant-installer
 "/installation/generic-x86-64/":
   creating-a-usb-installer: /installation/generic-x86-64/#method-1-installing-home-assistant-os-from-a-usb-installer
   installing-home-assistant-os-from-the-usb-installer: /installation/generic-x86-64/#method-1-installing-home-assistant-os-from-a-usb-installer
@@ -465,3 +466,4 @@
   getting-the-home-assistant-installer-on-your-computer: /installation/proxmox/#step-2-getting-the-home-assistant-installer-on-your-computer
   setting-up-home-assistant-os-on-proxmox: /installation/proxmox/#step-3-setting-up-home-assistant-os-on-proxmox
   accessing-home-assistant: /installation/proxmox/#step-4-opening-home-assistant
+  removing-the-home-assistant-installer: /installation/installer/#removing-the-home-assistant-installer

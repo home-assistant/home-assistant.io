@@ -92,6 +92,9 @@ With the Home Assistant Operating System installed and accessible, you can conti
 The virtual machine keeps running after you close the installer.
 To stop or start it later, open UTM.
 
+After the installation, you can remove the Home Assistant Installer from your Mac.
+For the steps, refer to [Removing the Home Assistant Installer](/installation/installer/#removing-the-home-assistant-installer).
+
 ## Virtual machine settings
 
 The installer creates the virtual machine with the following settings:

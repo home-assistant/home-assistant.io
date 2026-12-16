@@ -251,9 +251,8 @@ To write Home Assistant OS to your boot medium with the Home Assistant Installer
 
 {% include installation/accessing_home_assistant.md device="ODROID" %}
 
-### Removing the Home Assistant Installer
-
-{% include installation/removing_installer.md %}
+After the installation, you can remove the Home Assistant Installer from your computer.
+For the steps, refer to [Removing the Home Assistant Installer](/installation/installer/#removing-the-home-assistant-installer).
 
 {% include installation/container.md %}
 
