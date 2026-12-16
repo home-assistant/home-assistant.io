@@ -126,6 +126,9 @@ To set up Home Assistant OS on Proxmox, follow these steps:
 When the installer shows **You're all set!**, open Home Assistant from there:
 
 1. On the **You're all set!** screen, select the address of Home Assistant.
+
+   ![The top of the You're all set! screen. Under Next steps, it says to open 192.168.1.150 in your browser.](/images/installation/proxmox/06-access-address.png)
+
    - If you closed the installer, enter `http://homeassistant.local` in your browser instead. If that doesn't open, use the IP address of the virtual machine. It shows in the Proxmox web interface, on the **Summary** of the virtual machine.
    - Result: Home Assistant opens in your browser.
 
