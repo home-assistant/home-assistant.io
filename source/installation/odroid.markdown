@@ -232,7 +232,7 @@ To write Home Assistant OS to your boot medium with the Home Assistant Installer
 5. Wait until Home Assistant has finished installing.
    - Allow about 20 minutes, depending on your internet connection. On its first start, Home Assistant OS downloads the latest version of Home Assistant, so your network needs internet access.
 
-   ![The You're all set! screen.](/images/installation/odroid/11-done.png)
+   ![The You're all set! screen with the Open Home Assistant button.](/images/installation/odroid/11-done.png)
 
 ### Accessing Home Assistant
 
