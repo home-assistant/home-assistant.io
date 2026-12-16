@@ -31,7 +31,7 @@ In this guide, *mini PC* means the x86-64 computer that will run Home Assistant.
   - The drive must support 512-byte logical sectors (512n or 512e). Most drives support this. Some NVMe SSDs and hard drives only use native 4K sectors (4Kn). Home Assistant OS can't start from these drives.
 - ![](/images/installation/hardware/ethernet-cable.svg)An Ethernet cable that connects the mini PC to your network.
   - The network needs internet access, because Home Assistant downloads its latest version on the first start.
-  - With [Method 2](#method-2-writing-home-assistant-os-to-the-drive-of-your-mini-pc), you can use Wi-Fi instead, if your mini PC has Wi-Fi.
+  - With [Method 2](#step-3-installing-home-assistant-os-with-one-of-three-methods), you can use Wi-Fi instead, if your mini PC has Wi-Fi.
 
 </div>
 
@@ -77,7 +77,7 @@ To prepare your mini PC, follow these steps:
 5. If the BIOS has a SATA mode setting, set it to **AHCI**, not RAID or RST.
    - Look in the **Advanced** menu, under a name like **SATA configuration** or **Storage**. If you can't find this setting, skip this step.
 6. If the BIOS has a setting for booting from USB devices, enable it.
-   - You need this for Method 1 and for Method 3 with a USB stick. You don't need it if you write the drive on your computer with Method 2.
+   - You need this for [Method 1](#step-3-installing-home-assistant-os-with-one-of-three-methods) and for [Method 3](#step-3-installing-home-assistant-os-with-one-of-three-methods) with a USB stick. You don't need it if you write the drive on your computer with Method 2.
    - Look in the **Boot** menu. The setting is often called **USB boot** or **Boot from USB devices**. If you can't find this setting, skip this step.
 7. Save your changes, then power off the mini PC.
    - Use the save key shown at the bottom of the screen, often <kbd>F10</kbd>, or choose **Save changes and exit** in the **Exit** menu. Confirm with <kbd>Enter</kbd>.
@@ -117,7 +117,7 @@ Follow these sections in order. At the end, Home Assistant runs on your mini PC,
 
 {% include installation/drive_write_prompts.md %}
 
-### Step3: Installing Home Assistant OS with one of three methods
+### Step 3: Installing Home Assistant OS with one of three methods
 
 With the Home Assistant Installer, you can install the {% term "Home Assistant Operating System" %} on your mini PC in three ways.
 Choose one of the following methods, and follow only the steps of that method.
@@ -168,7 +168,7 @@ To install Home Assistant OS from a USB installer, follow these steps:
 
    ![The Erase drive and install? dialog for the USB stick.](/images/installation/minipc-usb-stick/04-erase-dialog.png)
 
-   - On macOS and Linux, your computer asks for your password to write the drive. For what to select, refer to [Allowing the Home Assistant Installer to write to the drive](#allowing-the-home-assistant-installer-to-write-to-the-drive).
+   - On macOS and Linux, your computer asks for your password to write the drive. For what to select, refer to [Allowing the Home Assistant Installer to write to the drive](#step-2-allowing-the-home-assistant-installer-to-write-to-the-drive).
    - If the installer says that your computer couldn't eject the drive, eject the USB stick before you remove it.
    - Result: The installer downloads Home Assistant OS, writes the USB stick, checks it, and ejects it. Then it shows **Your USB stick is ready**.
 
@@ -213,11 +213,9 @@ To install Home Assistant OS from a USB installer, follow these steps:
 
     ![The You're all set! screen with the Open Home Assistant button.](/images/installation/minipc-usb-stick/08-done.png)
 
-14. Continue with [Accessing Home Assistant](#accessing-home-assistant).
-
 {% enddetails %}
 
-{% details "Method 2: Writing Home Assistant OS to the drive of your mini PC" %}
+{% details "Method 2: Writing Home Assistant OS to the drive and start your mini PC" %}
 
 Prerequisites:
 
@@ -270,7 +268,7 @@ To write Home Assistant OS to the drive of your mini PC, follow these steps:
 
    ![The Erase drive and install? dialog for the drive.](/images/installation/minipc-drive/06-erase-dialog.png)
 
-   - On macOS and Linux, your computer asks for your password to write the drive. For what to select, refer to [Allowing the Home Assistant Installer to write to the drive](#allowing-the-home-assistant-installer-to-write-to-the-drive).
+   - On macOS and Linux, your computer asks for your password to write the drive. For what to select, refer to [Allowing the Home Assistant Installer to write to the drive](#step-2-allowing-the-home-assistant-installer-to-write-to-the-drive).
    - Result: The installer downloads Home Assistant OS, writes it to the drive, and verifies what it wrote. Then the installer ejects the drive.
    - If the installer says that your computer couldn't eject the drive, eject the drive before you disconnect it.
 
@@ -278,7 +276,25 @@ To write Home Assistant OS to the drive of your mini PC, follow these steps:
 
    ![The Almost there! screen that says Home Assistant OS has been written to the storage device.](/images/installation/minipc-drive/08-success.png)
 
-10. Keep the installer open and continue with [Starting up your mini PC](#starting-up-your-mini-pc).
+10. Keep the installer open and install the drive in your mini PC.
+11. If the Ethernet cable isn't connected, connect one end to your mini PC and the other end to your router or a network switch. Use the same network as your computer, and make sure that your network has internet access.
+   - If you set up Wi-Fi in the installer, you can skip this step.
+12. Power on the mini PC.
+   - If you have a screen connected to the mini PC, after a minute or so the Home Assistant welcome banner appears.
+   - If the mini PC starts another operating system instead of Home Assistant, move the drive with Home Assistant to the top of the boot order. For the steps, refer to [Changing the boot order of your mini PC](#changing-the-boot-order-of-your-mini-pc).
+13. In the Home Assistant Installer, select **Next**.
+
+
+   ![The installer looking for the device on the network.](/images/installation/minipc-drive/09-setup.png)
+
+
+   - Keep the mini PC powered, and don't select **Skip** in the installer.
+   - Allow about 20 minutes for Home Assistant to finish installing, depending on your internet connection.
+   - If the installer shows **This is taking longer than usual** after 5 minutes, or **Your device didn't show up** after 30 minutes, follow the tips that it shows.
+   - Result: The installer shows **Open Home Assistant**.
+
+
+   ![The You're all set! screen with the Open Home Assistant button.](/images/installation/minipc-drive/10-done.png)
 
 {% enddetails %}
 
@@ -356,34 +372,9 @@ To install Home Assistant OS from an ISO file, follow these steps:
 
     ![The You're all set! screen with the Open Home Assistant button.](/images/installation/minipc-iso-file/06-done.png)
 
-12. Continue with [Accessing Home Assistant](#accessing-home-assistant).
-
 {% enddetails %}
 
-### Step 4: Starting up your mini PC
-
-Follow these steps after [Method 2: Writing Home Assistant OS to the drive of your mini PC](#method-2-writing-home-assistant-os-to-the-drive-of-your-mini-pc).
-
-1. Install the drive in your mini PC.
-2. If the Ethernet cable isn't connected, connect one end to your mini PC and the other end to your router or a network switch. Use the same network as your computer, and make sure that your network has internet access.
-   - If you set up Wi-Fi in the installer, you can skip this step.
-3. Power on the mini PC.
-   - If you have a screen connected to the mini PC, after a minute or so the Home Assistant welcome banner appears.
-   - If the mini PC starts another operating system instead of Home Assistant, move the drive with Home Assistant to the top of the boot order. For the steps, refer to [Changing the boot order of your mini PC](#changing-the-boot-order-of-your-mini-pc).
-4. In the Home Assistant Installer, select **Next**.
-
-   ![The installer looking for the device on the network.](/images/installation/minipc-drive/09-setup.png)
-
-   - Keep the mini PC powered, and don't select **Skip** in the installer.
-   - Allow about 20 minutes for Home Assistant to finish installing, depending on your internet connection.
-   - If the installer shows **This is taking longer than usual** after 5 minutes, or **Your device didn't show up** after 30 minutes, follow the tips that it shows.
-   - Result: The installer shows **Open Home Assistant**.
-
-   ![The You're all set! screen with the Open Home Assistant button.](/images/installation/minipc-drive/10-done.png)
-
-5. Continue with [Accessing Home Assistant](#accessing-home-assistant).
-
-### Step 5: Opening Home Assistant
+### Step 4: Opening Home Assistant
 
 {% include installation/accessing_home_assistant.md device="mini PC" %}
 
