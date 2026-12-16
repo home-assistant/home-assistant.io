@@ -29,7 +29,7 @@
 
     1. Select your new **Home Assistant** VM in the list, and then select **Settings** on the toolbar.
     2. Go to the **Storage** section.
-    3. Next to **Controller: SATA** (or **Controller: VirtioSCSI**), select the **Add hard disk** icon (the blue disk with a plus sign).
+    3. Next to **Controller: SATA**, select the **Add hard disk** icon (the blue disk with a plus sign).
     4. In the dialog that appears, select the **Add** button.
     5. Find and select the downloaded `.vdi` file.
     6. Select **Choose** to confirm the file.
