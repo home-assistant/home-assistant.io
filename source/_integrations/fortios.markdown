@@ -37,16 +37,16 @@ Verify SSL certificate:
 
 ## Migrating an existing YAML configuration
 
-If you already configured FortiOS under `device_tracker` in `configuration.yaml`, Home Assistant imports that configuration when it starts. The import preserves the host, API token, SSL verification setting, and `consider_home` grace period.
+Legacy FortiOS device tracking continues to work until Home Assistant 2027.5, when legacy device trackers are scheduled to be removed. YAML is not imported automatically. A repair guides you through the manual migration.
 
-The integration uses a fixed 12-second polling interval. The legacy `interval_seconds` setting is not imported, and previously stored `scan_interval` values do not change this interval.
+1. Note the host, API token, SSL verification setting, tracked devices, and any person or automation references before changing your configuration.
+2. Remove only the FortiOS platform blocks from `configuration.yaml`. Keep unrelated device tracker configurations.
+3. Review `known_devices.yaml` and remove only tracked entries belonging to FortiOS that you intend to migrate. Keep unrelated entries.
+4. Restart Home Assistant to release the old entity IDs.
+5. Add FortiOS under {% my integrations title="**Settings** > **Devices & services**" %} using the credentials you noted. Choose the appropriate SSL verification setting.
+6. Enable the trackers you want and update person assignments or automation references if entity IDs have changed.
 
-1. Keep your FortiOS YAML configuration until a FortiOS entry appears under {% my integrations title="**Settings** > **Devices & services**" %} and the import succeeds.
-2. Remove only the FortiOS platform block from `configuration.yaml` after confirming that the import succeeded. Keep unrelated device tracker configurations.
-3. If a repair identifies matching tracked entries in `known_devices.yaml`, review their use in person assignments and automations. Remove only the entries identified by the repair, then restart Home Assistant.
-4. Open the integration's entity list and enable the trackers you want to use. Update person assignments and automation references if entity IDs differ from your previous configuration.
-
-If the import fails, keep the YAML configuration. Correct the firmware, host, API token, or SSL verification setting indicated by the repair, then restart Home Assistant to retry. FortiOS 6.4.3 or newer is required. A successful import removes the import-failure repair.
+The UI integration uses a fixed 12-second polling interval and a three-minute grace period. Custom legacy polling and consider-home settings are not imported.
 
 ## Supported functionality
 
@@ -56,7 +56,7 @@ Home Assistant creates a tracker when a client is first reported online. Clients
 
 Trackers for devices not already known to Home Assistant are disabled by default. Enable the clients you want to track from the integration's entity list. Trackers for devices already registered in Home Assistant can be enabled automatically.
 
-A tracker shows `home` while the client is online. After its last online observation, it remains `home` for a grace period before changing to `not_home`. New configurations use a three-minute grace period. Imported YAML configurations retain their `consider_home` value. Clients that disappear from the FortiGate's list also use this grace period. The state changes on the next update after the grace period expires.
+A tracker shows `home` while the client is online. After its last online observation, it remains `home` for a grace period before changing to `not_home`. The UI integration uses a three-minute grace period. Clients that disappear from the FortiGate's list also use this grace period. The state changes on the next update after the grace period expires.
 
 ## Data updates
 
@@ -93,7 +93,7 @@ If the FortiGate serial number does not match the configured device, Home Assist
 
 ### Leftover known devices
 
-If a repair identifies entries in `known_devices.yaml`, remove only the matching tracked entries after reviewing their use in automations and person assignments. Restart Home Assistant and enable the new trackers you need. You do not need to delete the entire file or unrelated entries.
+If an old tracker still claims an entity ID, review the manual migration steps above. Do not delete the entire `known_devices.yaml` file or unrelated entries.
 
 ## Removing the integration
 
