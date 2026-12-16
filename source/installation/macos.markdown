@@ -17,9 +17,11 @@ Prerequisites:
 
 - A Mac with Apple silicon, for example an M1 chip or later.
   - To check which chip your Mac has, go to **Apple menu** {% icon "mdi:apple" %} > **About This Mac**.
-  - On a Mac with an Intel processor, you can't run Home Assistant in UTM. You can still use the [Home Assistant Installer](/installation/installer/) to write a drive for another device, like the SD card of a [Raspberry Pi](/installation/raspberrypi/) or a USB drive for a [mini PC](/installation/generic-x86-64/), or to install Home Assistant in a virtual machine on a [Proxmox server](/installation/proxmox/).
 - [UTM](https://mac.getutm.app/) on your Mac.
   - UTM is a free app for virtual machines on macOS. The paid version from the Mac App Store also works.
+
+These steps are for Macs with Apple silicon.
+If your Mac has an Intel processor, you can use it to install Home Assistant on another device with the [Home Assistant Installer](/installation/installer/), for example on a [Raspberry Pi](/installation/raspberrypi/), a [mini PC](/installation/generic-x86-64/), or a [Proxmox server](/installation/proxmox/).
 
 ### Download and decompress the appropriate image
 
