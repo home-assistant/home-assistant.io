@@ -100,7 +100,7 @@ To write Home Assistant OS to your SD card with the Home Assistant Installer:
 
    ![The installer downloading the Home Assistant image.](/images/installation/raspberrypi/08-progress.png)
 
-9. Keep the installer open and continue with [Starting up your Raspberry Pi](#starting-up-your-raspberry-pi).
+9. Keep the installer open and continue with [Starting up your Raspberry Pi](#step-4-starting-up-your-raspberry-pi).
 
    ![The Almost there! screen.](/images/installation/raspberrypi/09-success.png)
 
@@ -160,7 +160,7 @@ The network can also be of a type that isn't supported: an open network, a WPA3-
    - Result: The Raspberry Pi starts and joins your network over Ethernet. The installer finds it.
 4. If you want to use Wi-Fi, set it up later in Home Assistant, under {% my network title="**Settings** > **System** > **Network**" %}.
 
-If you can't use Ethernet, write Home Assistant OS to your SD card again, and check the network name and password carefully. For the steps, refer to [Writing Home Assistant OS to your SD card](#writing-home-assistant-os-to-your-sd-card).
+If you can't use Ethernet, write Home Assistant OS to your SD card again, and check the network name and password carefully. For the steps, refer to [Writing Home Assistant OS to your SD card](#step-3-writing-home-assistant-os-to-your-sd-card).
 
 {% enddetails %}
 
