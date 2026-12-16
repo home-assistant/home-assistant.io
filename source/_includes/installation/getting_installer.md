@@ -2,8 +2,6 @@ The Home Assistant Installer runs on your computer, not on the {{ include.device
 It's available for Windows, macOS, and Linux.
 It looks up the latest version of the {% term "Home Assistant Operating System" %}, downloads it from GitHub, and verifies its signature, so your computer needs an internet connection.
 
-Select the tab for your computer, then get the installer and start it.
-
 {% tabbed_block %}
 
 - title: Windows
@@ -13,7 +11,7 @@ Select the tab for your computer, then get the installer and start it.
 
     - A computer with Windows 10 or 11 and a 64-bit Intel or AMD processor.
 
-    To add the Home Assistant Installer to your Windows computer and start it:
+    To download, install, and start the Home Assistant Installer:
 
     1. Go to the [releases of the Home Assistant Installer](https://github.com/home-assistant/installer/releases).
     2. Under **Assets** of the newest release, download the file that ends in `_x64-setup.exe`.
@@ -39,7 +37,7 @@ Select the tab for your computer, then get the installer and start it.
 
     - A Mac with macOS 14.5 or newer. The same installer works on Macs with Apple silicon and on Macs with an Intel processor.
 
-    To add the Home Assistant Installer to your Mac and start it:
+    To download, install, and start the Home Assistant Installer:
 
     1. Go to the [releases of the Home Assistant Installer](https://github.com/home-assistant/installer/releases).
     2. Under **Assets** of the newest release, download the file that ends in `_universal.dmg`.
@@ -66,7 +64,7 @@ Select the tab for your computer, then get the installer and start it.
 
     On Linux, the installer comes as an AppImage: a single file that you can start without installing it. The releases page also has `.deb` and `.rpm` packages, but these steps use the AppImage.
 
-    To download the Home Assistant Installer on Linux and start it:
+    To download and start the Home Assistant Installer:
 
     1. Go to the [releases of the Home Assistant Installer](https://github.com/home-assistant/installer/releases).
     2. Under **Assets** of the newest release, download the file that ends in `_amd64.AppImage`.
@@ -78,5 +76,3 @@ Select the tab for your computer, then get the installer and start it.
        - Result: The installer opens on its welcome screen. Below **Let's go**, it lists the Home Assistant systems it finds on your network. You don't need to select one of them.
 
 {% endtabbed_block %}
-
-If you already have the installer, start it the same way.
