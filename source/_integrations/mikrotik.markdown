@@ -172,7 +172,7 @@ The integration provides the following update entities:
 - **RouterBOARD**: Installs RouterBOARD firmware updates. Unlike with RouterOS updates, Home Assistant does not automatically restart the device after installing a RouterBOARD firmware update.
 
 {% note %}
-A restart is required to activate the newly installed RouterBOARD firmware. You can use the **Restart** button provided by this integration. Until the device is restarted, the RouterBOARD update entity may continue to indicate that an update is available.
+The new RouterBOARD firmware is only active after the device restarts. Home Assistant doesn't restart the device for you. To restart it, use the **Restart** button. Until the device restarts, the RouterBOARD update entity can still show that an update is available.
 {% endnote %}
 
 ## MikroTik automation examples
@@ -249,9 +249,9 @@ A wired device without a DHCP lease, such as one with a manually configured stat
 
 ### RouterOS update detection
 
-The integration relies on the update information provided by the MikroTik device and does not initiate RouterOS update checks itself. If the device has not recently checked for updates, Home Assistant may not report an available update.
+The integration only shows the update information that the MikroTik device has. It doesn't check for RouterOS updates itself, so if the device hasn't checked recently, Home Assistant may not show an available update.
 
-To keep the update information up to date, configure periodic update checks using the built-in [RouterOS scheduler](https://manual.mikrotik.com/docs/system-information-and-utilities/scheduler/). The following example checks for updates once a day at 06:00:
+To keep the update information up to date, set up a daily update check with the [RouterOS scheduler](https://manual.mikrotik.com/docs/system-information-and-utilities/scheduler/). The following example checks for updates every day at 06:00:
 
 ```bash
 /system scheduler add name=check-for-updates \
@@ -259,8 +259,7 @@ To keep the update information up to date, configure periodic update checks usin
     on-event="/system package update check-for-updates" \
     policy=read,write,policy
 ```
-
-This only checks for available updates. It does not install updates or restart the device. Home Assistant retrieves the updated information during its next polling cycle.
+This only checks for updates. It doesn't install them or restart the device. Home Assistant shows the new information after its next update from the router.
 
 ### RouterBOARD update availability
 
