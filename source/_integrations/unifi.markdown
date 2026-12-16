@@ -372,8 +372,8 @@ For example, a certificate issued only for `unifi.example.com` won't work if you
    If your console uses a self-signed certificate that Home Assistant doesn't trust, install and activate a trusted certificate on the console.
 2. Make sure the hostname resolves to the console's local IP address from Home Assistant.
    If needed, add a record to your local DNS server.
-3. In Home Assistant, go to **Settings** > **Devices & services** and select **UniFi Network**.
-4. Open the three-dot menu next to the affected entry and select **Reconfigure**.
+3. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select **UniFi Network**.
+4. Open the three dots {% icon "mdi:dots-vertical" %} menu next to the affected entry and select **Reconfigure**.
 5. Enter the hostname in **Host**, enable **Verify SSL**, and submit the form.
 6. Check that the integration connects and that your UniFi Network entities update.
 
