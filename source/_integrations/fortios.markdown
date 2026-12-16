@@ -1,21 +1,10 @@
 ---
-title: FortiOS
 description: Instructions on how to use Fortinet FortiOS to track devices in Home Assistant.
-ha_category:
-  - Presence detection
-ha_iot_class: Local Polling
 ha_release: 0.97
 ha_domain: fortios
-ha_config_flow: true
-ha_platforms:
-  - device_tracker
-ha_codeowners:
-  - '@kimfrellsen'
-ha_integration_type: hub
 related:
   - docs: /integrations/device_tracker/
     title: Device tracking
-ha_quality_scale: legacy
 ---
 
 The FortiOS {% term integration %} tracks the presence of clients reported by a [Fortinet](https://www.fortinet.com/) FortiGate. You can set up and manage the integration from the Home Assistant interface.

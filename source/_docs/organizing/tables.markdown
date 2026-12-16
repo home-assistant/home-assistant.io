@@ -12,8 +12,8 @@ related:
     title: Categories
   - docs: /docs/organizing/
     title: Grouping your assets
-  - docs: /common-tasks/general/
-    title: Enabling or disabling entities and automations
+  - docs: /docs/configuration/customizing-entities/#disabling-or-enabling-an-entity
+    title: Disabling or enabling an entity
 ---
 
 Many pages under **Settings** show their items in a table, such as your devices, entities, automations, and helpers. Depending on the table, you can search, filter, group, sort, select several items at once, and choose which columns to show.
@@ -32,7 +32,7 @@ Selecting multiple items lets you change them all at the same time, instead of o
 
    ![Selecting multiple elements in a list](/images/organizing/multiselect_01.png)
 
-3. Apply your change to all selected items, such as [adding labels](/docs/organizing/labels/) or [enabling or disabling entities and automations](/common-tasks/general/).
+3. Apply your change to all selected items, such as [adding labels](/docs/organizing/labels/) or [enabling or disabling entities](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
 
 ## Filtering items in a table
 
@@ -47,6 +47,30 @@ Filters narrow the table down, so you only see the items that match.
    - To remove a filter, select **Clear filter**.
 
    ![Screenshots showing the filter panel that tables can have, allowing you to easily find what you are looking for](/images/organizing/filter-panel.png)
+
+### Finding items without an area, label, or other value
+
+Not every item has an area, a label, or a category. To find those items, select the **No …** option at the top of the filter's list, such as **No area**, **No device**, **No label**, or **No category**. You can select it together with other options. For example, select **No label** and **Lighting** to show the items that have the **Lighting** label or no label at all.
+
+Filters where every item always has a value, such as **Integrations**, don't have this option.
+
+### Filtering by floor and area
+
+In the **Areas** filter, areas are listed under their [floor](/docs/organizing/floors/):
+
+- Selecting a floor selects all of its areas. On the automations and scripts pages, this also shows the items that target the floor itself.
+- If you clear one area of a selected floor, its other areas stay selected, and the floor shows as partly selected.
+- If you select all areas of a floor, the floor is selected again.
+
+### Filtering entities by status
+
+On the entities page, the **Status** filter groups opposite statuses in pairs:
+
+- **Availability**: **Available** and **Unavailable**
+- **Activation**: **Enabled** and **Disabled**
+- **Visibility**: **Visible** and **Hidden**
+
+Selecting the name of a pair selects both of its statuses. A disabled entity counts as **Unavailable**, as it has no state while it is disabled.
 
 ## Grouping and sorting items in a table
 

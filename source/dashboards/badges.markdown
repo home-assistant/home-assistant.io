@@ -8,6 +8,8 @@ related:
     title: Dashboard views
   - docs: /dashboards/actions/
     title: Badge actions
+  - docs: /dashboards/content/
+    title: Card content
   - docs: /dashboards/cards/#showing-or-hiding-a-card-or-badge-conditionally
     title: Showing or hiding a badge conditionally
   - docs: /dashboards/heading/#heading-badges
@@ -16,10 +18,7 @@ related:
 
 Badges are small widgets that sit at the top of a dashboard view, above all the cards. They give you an at-a-glance overview of entity states. This is perfect for things like temperatures, open windows, or who is home.
 
-<p class="img">
-  <img src="/images/dashboards/badges.png" alt="Badges">
-  Badges at the top of a panel.
-</p>
+{% include dashboard/demo.html demo="badges_top" caption="Badges at the top of a view." %}
 
 ## Adding a badge to your dashboard
 
@@ -33,12 +32,13 @@ Badges are small widgets that sit at the top of a dashboard view, above all the 
 5. Select the entity for which you want to display a badge.
 6. Configure your badge.
    - The available options depend on the entity.
-   - Add the states you want to see.
-   - If you want, add a **Name**.
+   - Under **Content**, choose what the badge shows, like the state or an attribute.
+   - To show a label above the content, like the name of the entity, add it under **Label**.
+   - To learn how to combine names, the state, attributes, and your own text, see [Card content](/dashboards/content/).
 
    ![Screenshot showing how to configure a badge](/images/dashboards/badge_configure.png)
-7. Under **Interactions**, you can define the tap behavior.
-8. If you want this badge to be visible only to specific users or under a certain condition, open the **Visibility** tab to [define those conditions](/dashboards/cards/#showing-or-hiding-a-card-or-badge-conditionally).
+7. On the **Extras** tab, under **Interactions**, you can define the tap behavior.
+8. If you want this badge to be visible only to specific users or under a certain condition, go to **Visibility** on the **Extras** tab to [define those conditions](/dashboards/cards/#showing-or-hiding-a-card-or-badge-conditionally).
    - The [available conditions](/dashboards/conditional/#conditions-options) are the same as the ones for the conditional card.
 9. Select **Save**.
 
@@ -58,7 +58,7 @@ Badges are small widgets that sit at the top of a dashboard view, above all the 
 
 ## Entity badge
 
-The Entity badge allows you to display the state of an entity. This badge supports [actions](/dashboards/actions/).
+The entity badge shows information about an entity, such as its state, name, or an attribute. This badge supports [actions](/dashboards/actions/).
 
 ```yaml
 type: entity
@@ -74,10 +74,15 @@ entity:
   required: true
   description: Entity ID.
   type: string
-name:
+label:
   required: false
-  description: Overwrites friendly name. Can be a string, or a name configuration object. See [naming documentation](/dashboards/naming/).
-  type: [string, map, list]
+  description: Small text shown above the content. Can be a string or a list of content parts. By default, the badge has no label. The label is not shown when the content is empty. See [Card content](/dashboards/content/).
+  type: [string, list]
+content:
+  required: false
+  description: Main text of the badge. Can be a string or a list of content parts. Set it to `false` to show only the icon. See [Card content](/dashboards/content/).
+  type: [string, list, boolean]
+  default: Depends on the entity type.
 icon:
   required: false
   description: Overwrites the entity icon.
@@ -92,11 +97,86 @@ show_entity_picture:
   description: If your entity has a picture, it will replace the icon.
   type: boolean
   default: false
+show_icon:
+  required: false
+  description: Show the icon.
+  type: boolean
+  default: "true"
+time_format:
+  required: false
+  description: >
+    Controls how timestamp and date values in `label` and `content` are formatted.
+    For timestamps, valid values are `relative`, `total`, `date`, `time`, and `datetime`.
+    For sensors with device class `date`, date entities, and **Date and/or time** helpers that only have a date, valid values are `relative` and `date`. Other values show the date.
+    If not set, these entities show the date in the date format from your profile.
+    A relative date, such as "tomorrow", counts calendar days in the time zone from your profile.
+    Can also be defined as a map with a `type` key and an optional `style` key (`long` or `short`).
+  type: [string, map]
+tap_action:
+  required: false
+  description: Action taken on card tap. See [action documentation](/dashboards/actions/#tap-action). By default, it will show the "more-info" dialog.
+  type: map
+hold_action:
+  required: false
+  description: Action taken on tap-and-hold. See [action documentation](/dashboards/actions/#hold-action).
+  type: map
+double_tap_action:
+  required: false
+  description: Action taken on double tap. See [action documentation](/dashboards/actions/#double-tap-action).
+  type: map
+{% endconfiguration %}
+
+## Alert badge
+
+The alert badge is the badge version of the [alert card](/dashboards/alert/). It highlights an entity that needs attention, showing its name and state over a colored background that can pulse to draw the eye. By default, selecting the badge opens the **More info** dialog. This badge supports [actions](/dashboards/actions/).
+
+Like the card, it supports alarm control panel, binary sensor, cover, and lock entities, and only shows its color and pulse while the entity is in an [alert state](/dashboards/alert/). The rest of the time, it uses the clear color, if you set one. To hide the badge when nothing needs attention, add a [visibility condition](/dashboards/cards/#showing-or-hiding-a-card-or-badge-conditionally) on the entity's state.
+
+{% include dashboard/demo.html demo="badges_alert" caption="Alert badges with red, orange, amber, and no color." %}
+
+```yaml
+type: alert
+entity: binary_sensor.kitchen_leak
+clear_color: green
+```
+
+{% configuration alert %}
+type:
+  required: true
+  description: "`alert`"
+  type: string
+entity:
+  required: true
+  description: Entity ID of an alarm control panel, binary sensor, cover, or lock.
+  type: string
+name:
+  required: false
+  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [naming documentation](/dashboards/naming/).
+  type: [string, map, list]
+icon:
+  required: false
+  description: Overwrites the entity icon.
+  type: string
+alert_color:
+  required: false
+  description: The color of the icon and background while the entity is in an alert state. Accepts `state`, a [color token](/dashboards/tile/#available-colors), or hex color code. Set to `none` for no color.
+  type: string
+  default: state
+clear_color:
+  required: false
+  description: The color of the icon and background when the entity isn't in an alert state. Accepts the same values as `alert_color`.
+  type: string
+  default: none
+pulse:
+  required: false
+  description: Animates the colored background while the entity is in an alert state. When reduced motion is turned on in your system settings, the background stays tinted instead.
+  type: boolean
+  default: false
 show_name:
   required: false
   description: Show the name.
   type: boolean
-  default: "false"
+  default: "true"
 show_icon:
   required: false
   description: Show the icon.
@@ -107,19 +187,9 @@ show_state:
   description: Show the state.
   type: boolean
   default: "true"
-state_content:
-  required: false
-  description: >
-    Content to display for the state. Can be `state`, `last_changed`, `last_updated`, or any attribute of the entity. Can be either a string with a single item, or a list of string items. Default depends on the entity domain.
-  type: [string, list]
-time_format:
-  required: false
-  description: >
-    Controls how timestamps in `state_content` are formatted. Valid values are `relative`, `total`, `date`, `time`, and `datetime`. Can also be defined as a map with a `type` key and an optional `style` key (`long` or `short`).
-  type: [string, map]
 tap_action:
   required: false
-  description: Action taken on card tap. See [action documentation](/dashboards/actions/#tap-action). By default, it will show the "more-info" dialog.
+  description: Action taken on badge tap. See [action documentation](/dashboards/actions/#tap-action). By default, it will show the "more-info" dialog.
   type: map
 hold_action:
   required: false
@@ -248,7 +318,7 @@ entity:
   type: string
 name:
   required: false
-  description: Overwrites friendly name. Can be a string, or a name configuration object. See [naming documentation](/dashboards/naming/).
+  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [naming documentation](/dashboards/naming/).
   type: [string, map, list]
 icon:
   required: false

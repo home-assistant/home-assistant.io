@@ -1,30 +1,7 @@
 ---
-title: Axis
 description: Integration between network devices from Axis Communications with Home Assistant.
-ha_category:
-  - Binary sensor
-  - Camera
-  - Event
-  - Light
-  - Switch
-ha_config_flow: true
 ha_release: 0.45
-ha_iot_class: Local Push
-ha_codeowners:
-  - '@Kane610'
 ha_domain: axis
-ha_qa_scale: platinum
-ha_zeroconf: true
-ha_ssdp: true
-ha_dhcp: true
-ha_platforms:
-  - binary_sensor
-  - camera
-  - diagnostics
-  - event
-  - light
-  - switch
-ha_integration_type: device
 ---
 
 [Axis Communications](https://www.axis.com/) devices are surveillance cameras, speakers, access control and other security-related network connected hardware. Event API works with firmware 5.50 and newer.
@@ -101,3 +78,6 @@ The following controllable port types are supported:
 
 - Output
 - Relay
+- Virtual input
+
+Devices that support virtual inputs get a **Virtual input** switch for each of them. These switches are disabled by default; enable the ones you need. Turning a virtual input on or off can trigger action rules on the device, for example to start a recording or set an output port. A virtual input stays on until it is turned off.

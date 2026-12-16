@@ -23,7 +23,7 @@ You see states on your dashboards, and you can use them to start automations or 
 
 The state holds the main piece of information about an entity. For example, `on` or `off` for a light, `21.5` for a temperature sensor, or `home` for a person. Each entity has exactly one state, and the state holds only one value at a time.
 
-Two states have a special meaning:
+Two state values show that the entity has no actual value right now:
 
 - `unavailable`: The entity cannot provide its state right now. For example, Home Assistant cannot reach the device or service, or the integration of the entity has not been set up.
 - `unknown`: The entity has no value for its state.
@@ -51,7 +51,7 @@ In templates, you can read an attribute by its name, for example, `states.light.
 ## Using states in automations
 
 - To start an automation when the state or an attribute of an entity changes, use the [**State changed**](/triggers/state/) trigger.
-- To check the current state before an automation continues, use the [state condition](/docs/scripts/conditions/#state-condition).
+- To check the current state before an automation continues, use the [State condition](/conditions/state/).
 
 Behind the scenes, every change to a state or its attributes fires a [`state_changed` event](/docs/configuration/events/#state_changed).
 

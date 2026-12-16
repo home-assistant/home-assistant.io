@@ -1,33 +1,7 @@
 ---
-title: Abode
 description: Instructions on integrating Abode home security with Home Assistant.
-ha_category:
-  - Alarm
-  - Binary sensor
-  - Camera
-  - Cover
-  - Hub
-  - Light
-  - Lock
-  - Sensor
-  - Switch
 ha_release: 0.52
-ha_iot_class: Cloud Push
-ha_config_flow: true
-ha_codeowners:
-  - '@shred86'
 ha_domain: abode
-ha_homekit: true
-ha_platforms:
-  - alarm_control_panel
-  - binary_sensor
-  - camera
-  - cover
-  - light
-  - lock
-  - sensor
-  - switch
-ha_integration_type: integration
 ---
 
 The **Abode** {% term integration %} allows you to integrate your Abode Home Security systems into Home Assistant and use its alarm system and sensors to trigger automations.
@@ -87,3 +61,20 @@ and the inferred groups and their ranges of event codes are defined in
 [timeline.py](https://github.com/jaraco/jaraco.abode/blob/main/jaraco/abode/helpers/timeline.py).
 
 {% include integrations/actions.md %}
+
+## Removing a device
+
+When you remove a device from your Abode account, Home Assistant keeps its device entry.
+You can delete the entry yourself.
+
+Prerequisites:
+
+- The device is removed from your Abode account.
+- Home Assistant has restarted, or the Abode integration has been reloaded, since you removed the device. Until then, the integration still counts the device as part of your account.
+
+1. Go to {% my integrations title="**Settings** > **Devices & services**" %}, select **Abode**, and then select the device.
+2. Select the three dots {% icon "mdi:dots-vertical" %} menu and then select **Delete**.
+   - Result: The device and its entities are removed from Home Assistant.
+
+You can only delete a device that is no longer in your Abode account.
+Devices that are still in the account, including the alarm panel, can't be deleted.

@@ -1,40 +1,7 @@
 ---
-title: Midea
 description: Instructions on how to integrate devices with Midea protocol into Home Assistant.
-ha_category:
-  - Binary sensor
-  - Button
-  - Climate
-  - Fan
-  - Humidifier
-  - Light
-  - Number
-  - Select
-  - Switch
 ha_release: 2026.8
 ha_domain: midea
-ha_config_flow: true
-ha_codeowners:
-  - '@chemelli74'
-  - '@rokam'
-ha_iot_class: Local Polling
-ha_platforms:
-  - binary_sensor
-  - button
-  - climate
-  - diagnostics
-  - fan
-  - humidifier
-  - light
-  - number
-  - select
-  - sensor
-  - switch
-  - time
-  - water_heater
-ha_integration_type: device
-ha_quality_scale: gold
-ha_dhcp: true
 ---
 
 The **Midea** {% term integration %} lets you monitor and control home appliances that use the Midea protocol, communicating with them directly over your local network. Because Midea also manufactures appliances for many other brands, this integration works with rebranded devices that speak the same protocol, not only those sold as "Midea".
@@ -48,6 +15,7 @@ All control and status updates happen locally. During setup, you select one of s
 - Hold a target humidity in a basement or bedroom by running your Midea dehumidifier or humidifier on a schedule, or based on the humidity reported by another sensor.
 - Include Midea fans, lights, and the bathroom master in presence- or time-based automations so a room is ready before you walk in.
 - Track diagnostic data such as filter life, water tank level, and energy use, and get notified when a filter needs cleaning or a tank needs emptying.
+- Get notified when an air conditioner or dehumidifier reports an error, for example when it stops cooling or its water tank is removed.
 
 ## Supported devices
 
@@ -131,7 +99,7 @@ The integration pushes updates to Home Assistant upon changes for all main funct
 
 The **Midea** {% term integration %} provides the following entities:
 
-- Binary sensor: Door, Motion, Full dust, Salt, Tank full, etc.
+- Binary sensor: Door, Motion, Full dust, Problem, Salt, Tank full, etc.
 - Button
 - Climate
 - Fan
@@ -139,7 +107,7 @@ The **Midea** {% term integration %} provides the following entities:
 - Light
 - Number
 - Select
-- Sensor: Various diagnostic sensors.
+- Sensor: Various diagnostic sensors, including an error code sensor for air conditioners and dehumidifiers that shows the raw code the device reports. The error code sensor is disabled by default.
 - Switch
 - Time
 - Water heater

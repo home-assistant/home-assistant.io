@@ -99,7 +99,7 @@ The [Themes](/integrations/lifx/#themes) section of the LIFX integration page li
 - You can change the colors while the effect is running. The animation continues with the new colors.
 - **Power on** is on by default, so a light that is off is turned on before the effect starts.
 - To stop the animation, use [Stop effect](/actions/lifx.effect_stop/).
-- You can also start this effect with default options by calling [Turn on a light](/actions/light.turn_on/) with the effect set to `effect_move`.
+- You can also start this effect with default options by calling [Turn on light](/actions/light.turn_on/) with the effect set to `effect_move`.
 
 {% include actions/try_it.md %}
 
@@ -112,13 +112,14 @@ Set an evening mood on the living room strip when the sun goes down, with the co
 - **Trigger**: Sunset
 - **Action**: Move effect
   - **Target**: Living room strip (`light.living_room_strip`)
+  - **Speed**: `10` seconds
+  - **Theme**: Evening
 
 {% example %}
 automation: |
   alias: "Start the Move effect at sunset"
   triggers:
-    - trigger: sun
-      event: sunset
+    - trigger: sun.sunset
   actions:
     - action: lifx.effect_move
       target:
@@ -132,7 +133,9 @@ automation: |
 
 When someone arrives home, run a fast, colorful animation on the hallway beam for two minutes, then stop it.
 
-- **Trigger**: Anne arrives home
+- **Trigger**: State changed
+  - **Entity**: Anne person
+  - **To**: Home
 - **Action**: Move effect
   - **Target**: Hallway beam (`light.hallway_beam`)
 - **Action**: Stop effect

@@ -90,6 +90,8 @@ Start a two-hour Clean cycle in the bathroom at 2:00 AM. It runs until 4:00 AM, 
 - **Trigger**: Time: 02:00
 - **Action**: Set HEV cycle state
   - **Target**: Bathroom light (`light.bathroom`)
+  - **Enable**: On
+  - **Duration**: `7200` seconds
 
 {% example %}
 automation: |
@@ -110,10 +112,15 @@ automation: |
 
 If a motion sensor detects someone in the bathroom while a Clean cycle is running, stop the cycle straight away. The **Clean cycle** entity is used as a condition so the automation only acts when a cycle is actually running.
 
-- **Trigger**: State: motion detected in the bathroom
-- **Condition**: The bathroom Clean cycle is running
+- **Trigger**: State changed
+  - **Entity**: Bathroom motion sensor
+  - **To**: Detected
+- **Condition**: State
+  - **Entity**: Bathroom clean cycle sensor
+  - **State**: On
 - **Action**: Set HEV cycle state
   - **Target**: Bathroom light (`light.bathroom`)
+  - **Enable**: Off
 
 {% example %}
 automation: |

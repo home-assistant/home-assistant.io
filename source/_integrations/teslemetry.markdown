@@ -1,44 +1,7 @@
 ---
-title: Teslemetry
 description: Instructions on how to integrate Teslemetry within Home Assistant.
-ha_category:
-  - Binary sensor
-  - Button
-  - Calendar
-  - Car
-  - Climate
-  - Cover
-  - Device tracker
-  - Lock
-  - Media player
-  - Number
-  - Select
-  - Sensor
-  - Switch
-  - Update
 ha_release: 2024.2
-ha_iot_class: Cloud Polling
-ha_config_flow: true
-ha_codeowners:
-  - '@Bre77'
 ha_domain: teslemetry
-ha_platforms:
-  - binary_sensor
-  - button
-  - calendar
-  - climate
-  - cover
-  - device_tracker
-  - diagnostics
-  - lock
-  - media_player
-  - number
-  - select
-  - sensor
-  - switch
-  - update
-ha_integration_type: hub
-ha_quality_scale: platinum
 ---
 
 The **Teslemetry** {% term integration %} exposes various commands and sensors from the Tesla vehicles and energy sites connected to a [Teslemetry](https://teslemetry.com/) subscription.
@@ -47,7 +10,7 @@ The **Teslemetry** {% term integration %} exposes various commands and sensors f
 
 You must have a [Teslemetry](https://teslemetry.com) account with active subscription.
 
-The [virtual key](https://teslemetry.com/docs/topics/virtualkey) is Teslemetry's public key, installed in your vehicle through the Tesla app. It is required for fleet telemetry (live streaming) and signed vehicle commands. Since nearly all vehicles support both, nearly all customers need it: if your vehicle supports the virtual key, install it as a standard setup step. Vehicles without virtual-key support are the exception. They still work with Teslemetry at reduced capability—data by polling instead of streaming, and commands unsigned where Tesla permits.
+The [virtual key](https://teslemetry.com/docs/topics/virtualkey) is Teslemetry's public key, installed in your vehicle through the Tesla app. It is required for fleet telemetry (live streaming) and signed vehicle commands. Since nearly all vehicles support both, nearly all customers need it: if your vehicle supports the virtual key, install it as a standard setup step. Until the key is installed on such a vehicle, Home Assistant shows a repair issue, the vehicle's data does not update, and its commands fail. Once the key is installed, streaming starts without reloading the integration. Vehicles without virtual-key support are the exception. They still work with Teslemetry at reduced capability—data by polling instead of streaming, and commands unsigned where Tesla permits.
 
 {% include integrations/config_flow.md %}
 
@@ -57,8 +20,9 @@ By default, Teslemetry sends every vehicle command through the cloud. If Home As
 
 ### Requirements
 
-- A Bluetooth adapter available to Home Assistant, such as a built-in adapter or a [Bluetooth proxy](/integrations/bluetooth/#remote-adapters-bluetooth-proxies).
+- A Bluetooth adapter available to Home Assistant, such as a built-in adapter or a [Bluetooth proxy](/connectivity/bluetooth/#remote-adapters-bluetooth-proxies).
 - The vehicle must be within Bluetooth range of that adapter while you set up pairing.
+- The vehicle must support Tesla's vehicle command protocol. Vehicles that don't, such as certain pre-2021 Model S and Model X vehicles, are not listed when you add a local vehicle.
 
 ### Setting up Bluetooth control
 
@@ -74,6 +38,24 @@ You only need to do this once per vehicle. If Home Assistant's key is later remo
 
 When the vehicle is within Bluetooth range, its commands use the local connection first, with an automatic fallback to the cloud when needed. This can make commands like locking, unlocking, or flashing the lights feel noticeably faster. When the vehicle is away, its commands use the cloud, and it switches back to Bluetooth on its own when it returns.
 
+### Re-approving the Bluetooth key
+
+If the vehicle stops accepting Home Assistant's key, for example because the key was removed from the vehicle's **Locks** screen, its commands keep working through the cloud and Home Assistant raises a repair for that vehicle. To fix it:
+
+1. Go to {% my repairs title="**Settings** > **System** > **Repairs**" %} and select the **Re-approve the Bluetooth key** repair for the vehicle.
+2. Make sure the vehicle is within Bluetooth range, then select **Submit**. Home Assistant checks the key over Bluetooth, which works even while the vehicle is asleep. If the vehicle accepts the key again, the repair is resolved.
+3. If the vehicle still rejects the key, Home Assistant continues into the vehicle's Bluetooth reconfiguration. Select **Submit** to look for the vehicle over Bluetooth.
+4. When prompted, select **Submit**, then approve Home Assistant's virtual key by placing your key card against the center console card reader of the vehicle.
+
+You can also start the reconfiguration yourself: go to {% my integrations title="**Settings** > **Devices & services**" %}, select the **Teslemetry** integration, and on the vehicle's Bluetooth entry, select the cogwheel {% icon "mdi:cog-outline" %} (**Reconfigure local vehicle**).
+
+### Bluetooth connectivity sensors
+
+Each vehicle paired for Bluetooth control gets two diagnostic binary sensors. Vehicles without Bluetooth control don't have them.
+
+- **Bluetooth**: On when a Home Assistant Bluetooth adapter can currently see the vehicle, meaning the car is in range and reachable over Bluetooth. It does not mean Home Assistant is connected to the vehicle. It only listens for the vehicle's Bluetooth broadcasts, so it never connects to or wakes the car. When the vehicle leaves range, it can take up to about 195 seconds for its broadcasts to be considered stale, plus up to 300 seconds for Home Assistant's next check, before this sensor turns off.
+- **Bluetooth session**: On while Home Assistant has an open Bluetooth connection to the vehicle. A connection is only held while a command is being sent, so this sensor is off most of the time. It is disabled by default.
+
 ### Removing Bluetooth control
 
 Removing the Teslemetry integration, or the pairing for a single vehicle, stops Home Assistant from routing that vehicle's commands over Bluetooth and forgets the stored Bluetooth address. It does not revoke Home Assistant's virtual key from the vehicle itself. That key stays authorized on the car until you remove it there.
@@ -85,6 +67,8 @@ To fully revoke Home Assistant's access:
 3. When prompted, confirm the removal by tapping an authenticated key card or key fob against the center console card reader.
 
 If you use other apps that also connect to the vehicle over a virtual key, they'll appear in the same list, so make sure you remove the correct one.
+
+If you remove the key from the vehicle but keep the vehicle's Bluetooth pairing in Home Assistant, Home Assistant raises a repair the next time a command is rejected over Bluetooth. Remove the vehicle's pairing from the Teslemetry integration as well to stop using Bluetooth for it.
 
 ## Local Powerwall control
 
@@ -105,8 +89,20 @@ To pair your Powerwall or Backup Gateway:
 3. Under **Energy site**, choose the site whose Powerwall you want to control over your local network, then continue.
 4. On the **Approve the local access key** step, flick the On/Off switch on your primary Powerwall off and back on to approve Home Assistant's access, then continue. You only need to do this once.
 5. On the **Connect to your Powerwall system** step, confirm the local network address that Home Assistant discovered, or edit it if needed, and enter your Powerwall's Wi-Fi password in the **Password** field. Only the last 5 characters are needed - find them on the QR label behind the front cover of your Powerwall 3, or behind the Backup Gateway door on Powerwall 2.
+   If your site has a Backup Gateway 1, Home Assistant asks for its full gateway password instead.
 
 Once paired, Home Assistant stores your Powerwall's address and password and sends energy commands to it directly, falling back to the cloud automatically whenever your Powerwall can't be reached.
+
+If the saved address later reaches a different Powerwall system, for example, after your router gives that address to another device, Home Assistant first tries to find your Powerwall at its new address and saves that address automatically.
+If it can't find your Powerwall, Home Assistant sends the commands for that energy site through the cloud and shows the **Local control unavailable** repair.
+To fix it, go to {% my repairs title="**Settings** > **System** > **Repairs**" %}, select the repair, and enter the current address of your Powerwall.
+To keep this from happening again, give your Powerwall a fixed address on your router.
+
+A paired energy site also gets extra entities that are only available from your Powerwall over your local network, such as **Grid OK** and **Contactor closed**. They are marked **Local** in the [energy site entity table](#energy-sites). Each one is only created when your Powerwall reports its value, and it becomes unavailable while your Powerwall can't be reached. If your Powerwall can't be reached when Home Assistant starts, these entities are still created and stay unavailable, then update on their own once your Powerwall responds, with no reload needed.
+
+The [Dispatch battery power](/actions/teslemetry.dispatch_battery_power/) action, which charges or discharges the Powerwall at a set power for a set time, and the [Resume battery operation](/actions/teslemetry.resume_battery_operation/) action, which returns it to its normal operation early, work for any energy site with a Powerwall. On a paired energy site, they are sent directly to your Powerwall first, and through Teslemetry whenever your Powerwall can't be reached.
+
+A paired energy site also gets the voltage and current of each solar string connected to your primary Powerwall 3, such as **PV string A voltage** and **PV string A current**. Like the other **Local** entities, each one is only created when your Powerwall reports its value.
 
 {% note %}
 Removing the Teslemetry integration doesn't revoke the access key from your Powerwall system, so other apps or integrations using the same key keep working.
@@ -115,14 +111,16 @@ Removing the Teslemetry integration doesn't revoke the access key from your Powe
 ## Entities
 
 These are the entities available in the Teslemetry integration. Not all entities are enabled by default, and not all values are always available.
-Entities in the device tracker platform specifically require the `Vehicle location` scope, and will appear unavailable otherwise. 
+Entities in the device tracker platform specifically require the `Vehicle location` scope, and will appear unavailable otherwise.
+The **Charge on solar** switch and **Charge on solar lower limit** number are part of a Labs preview feature and only appear once you enable it, as described in [Charge on solar](#charge-on-solar) below.
+The **Enable keep accessory power** and **Disable keep accessory power** buttons are only created for vehicles on firmware 2025.38 or newer.
 
 ### Vehicles
 
 The **Bluetooth** column marks entities whose commands can control the vehicle over Bluetooth when it's paired and within range of a Home Assistant Bluetooth adapter. See [Bluetooth vehicle control](#bluetooth-vehicle-control) for setup and requirements.
 
 {% note %}
-Only vehicle controls send commands over Bluetooth. Reading state, and the updated state that follows a command, always comes through Teslemetry's cloud connection or data stream, even for an entity marked **Yes**. When the vehicle is out of Bluetooth range, its commands use the cloud, and individual commands the local connection can't complete fall back to the cloud automatically. Energy site and Wall Connector entities are not controlled over vehicle Bluetooth.
+Only vehicle controls send commands over Bluetooth. While a paired vehicle that streams its data is within Bluetooth range, the states it broadcasts over Bluetooth also update the **Lock**, the four door binary sensors, the **Charge port door**, **Frunk**, and **Trunk** covers, the Cybertruck tonneau cover, and the **Shift state** sensor, alongside Teslemetry's data stream. Every other state, and all state for a vehicle that polls, comes through Teslemetry's cloud connection or data stream, even for an entity marked **Yes**. The exceptions are the [Bluetooth connectivity sensors](#bluetooth-connectivity-sensors), which come from Home Assistant's own Bluetooth adapters. When the vehicle is out of Bluetooth range, its commands use the cloud, and individual commands the local connection can't complete fall back to the cloud automatically. Energy site and Wall Connector entities are not controlled over vehicle Bluetooth.
 {% endnote %}
 
 |Domain|Name|Enabled|Data|Bluetooth|
@@ -131,6 +129,8 @@ Only vehicle controls send commands over Bluetooth. Reading state, and the updat
 |Binary sensor|Automatic emergency braking off|No|Streaming|No|
 |Binary sensor|Battery heater|No|Both|No|
 |Binary sensor|Blind spot collision warning chime|No|Streaming|No|
+|Binary sensor|Bluetooth|Yes|Bluetooth|No|
+|Binary sensor|Bluetooth session|No|Bluetooth|No|
 |Binary sensor|BMS full charge|No|Streaming|No|
 |Binary sensor|Brake pedal|No|Streaming|No|
 |Binary sensor|Cabin overheat protection actively cooling|No|Polling|No|
@@ -143,7 +143,7 @@ Only vehicle controls send commands over Bluetooth. Reading state, and the updat
 |Binary sensor|DC DC|No|Streaming|No|
 |Binary sensor|Defrost for preconditioning|No|Streaming|No|
 |Binary sensor|Drive rail|No|Streaming|No|
-|Binary sensor|Driver seat belt|No|Streaming|No|
+|Binary sensor|Driver seat belt warning|No|Streaming|No|
 |Binary sensor|Driver seat occupied|No|Streaming|No|
 |Binary sensor|Emergency lane departure avoidance|No|Streaming|No|
 |Binary sensor|Europe vehicle|No|Streaming|No|
@@ -187,6 +187,8 @@ Only vehicle controls send commands over Bluetooth. Reading state, and the updat
 |Binary sensor|User present|Yes|Polling|No|
 |Binary sensor|Wi-Fi|Yes|Streaming|No|
 |Binary sensor|Wiper heat|No|Streaming|No|
+|Button|Disable keep accessory power|Yes|—|Yes|
+|Button|Enable keep accessory power|Yes|—|Yes|
 |Button|Flash lights|Yes|—|Yes|
 |Button|HomeLink|Yes|—|Yes|
 |Button|Honk horn|Yes|—|Yes|
@@ -195,6 +197,7 @@ Only vehicle controls send commands over Bluetooth. Reading state, and the updat
 |Button|Wake|Yes|—|Yes|
 |Climate|Cabin overheat protection|Yes|Both|Yes|
 |Climate|Climate|Yes|Both|Yes|
+|Climate|Passenger climate|No|Both|Yes|
 |Cover|Charge port door|Yes|Both|Yes|
 |Cover|Frunk|Yes|Both|Yes|
 |Cover|Sunroof|No|Polling|Yes|
@@ -209,6 +212,7 @@ Only vehicle controls send commands over Bluetooth. Reading state, and the updat
 |Media player|Media player|Yes|Both|Yes|
 |Number|Charge current|Yes|Both|Yes|
 |Number|Charge limit|Yes|Both|Yes|
+|Number|Charge on solar lower limit|Yes|Both|No|
 |Select|Seat cooler front left|Yes|Both|Yes|
 |Select|Seat cooler front right|Yes|Both|Yes|
 |Select|Seat heater front left|Yes|Both|Yes|
@@ -219,6 +223,7 @@ Only vehicle controls send commands over Bluetooth. Reading state, and the updat
 |Select|Seat heater third row left|No|Polling|Yes|
 |Select|Seat heater third row right|No|Polling|Yes|
 |Select|Steering wheel heater|Yes|Both|Yes|
+|Sensor|AC charging energy in|No|Streaming|No|
 |Sensor|Battery level|Yes|Both|No|
 |Sensor|Battery range|Yes|Polling|No|
 |Sensor|BMS state|No|Streaming|No|
@@ -315,6 +320,7 @@ Only vehicle controls send commands over Bluetooth. Reading state, and the updat
 |Switch|Auto seat climate right|Yes|Both|Yes|
 |Switch|Auto steering wheel heater|Yes|Both|Yes|
 |Switch|Charge|Yes|Both|Yes|
+|Switch|Charge on solar|Yes|Both|No|
 |Switch|Defrost|Yes|Both|Yes|
 |Switch|Guest mode|Yes|Streaming|Yes|
 |Switch|Sentry mode|Yes|Both|Yes|
@@ -326,9 +332,16 @@ Only vehicle controls send commands over Bluetooth. Reading state, and the updat
 |Domain|Name|Enabled|Data|
 |---|---|---|---|
 |Binary sensor|Backup capable|Yes|Polling|
+|Binary sensor|Contactor closed|Yes|Local|
+|Binary sensor|ESCAN firmware updating|Yes|Local|
+|Binary sensor|Grid OK|Yes|Local|
 |Binary sensor|Grid services active|Yes|Polling|
 |Binary sensor|Grid services enabled|Yes|Polling|
 |Binary sensor|Grid status|Yes|Polling|
+|Binary sensor|Microgrid OK|Yes|Local|
+|Binary sensor|PW3CAN firmware updating|Yes|Local|
+|Binary sensor|Site manager running|Yes|Local|
+|Binary sensor|Site running|Yes|Local|
 |Binary sensor|Storm watch active|Yes|Polling|
 |Calendar|Buy tariff|Yes|Polling|
 |Calendar|Sell tariff|Yes|Polling|
@@ -337,6 +350,7 @@ Only vehicle controls send commands over Bluetooth. Reading state, and the updat
 |Select|Allow export|Yes|Polling|
 |Select|Operation mode|Yes|Polling|
 |Sensor|Battery power|Yes|Polling|
+|Sensor|Conductor power|No|Local|
 |Sensor|Consumer imported from battery|No|Polling|
 |Sensor|Consumer imported from generator|No|Polling|
 |Sensor|Consumer imported from grid|No|Polling|
@@ -356,9 +370,22 @@ Only vehicle controls send commands over Bluetooth. Reading state, and the updat
 |Sensor|Island status|Yes|Polling|
 |Sensor|Load power|Yes|Polling|
 |Sensor|Percentage charged|Yes|Polling|
+|Sensor|PV string A current|Yes|Local|
+|Sensor|PV string A voltage|Yes|Local|
+|Sensor|PV string B current|Yes|Local|
+|Sensor|PV string B voltage|Yes|Local|
+|Sensor|PV string C current|Yes|Local|
+|Sensor|PV string C voltage|Yes|Local|
+|Sensor|PV string D current|Yes|Local|
+|Sensor|PV string D voltage|Yes|Local|
+|Sensor|PV string E current|Yes|Local|
+|Sensor|PV string E voltage|Yes|Local|
+|Sensor|PV string F current|Yes|Local|
+|Sensor|PV string F voltage|Yes|Local|
 |Sensor|Solar exported|No|Polling|
 |Sensor|Solar generated|Yes|Polling|
 |Sensor|Solar power|Yes|Polling|
+|Sensor|Solar RGM power|No|Local|
 |Sensor|Version|Yes|Polling|
 |Sensor|VPP backup reserve|Yes|Polling|
 |Switch|Allow charging from grid|Yes|Polling|
@@ -368,6 +395,7 @@ Only vehicle controls send commands over Bluetooth. Reading state, and the updat
 
 |Domain|Name|Enabled|Data|
 |---|---|---|---|
+|Sensor|Energy delivered|Yes|Streaming|
 |Sensor|Fault state|No|Polling|
 |Sensor|Power|Yes|Polling|
 |Sensor|State|Yes|Polling|
@@ -380,6 +408,25 @@ Only vehicle controls send commands over Bluetooth. Reading state, and the updat
 |Sensor|Teslemetry credits|Yes|Streaming|
 
 {% include integrations/actions.md %}
+
+## Charge on solar
+
+{% labs %}
+Requires the **Charge on solar** Labs preview feature. Enable it at {% my labs title="**Settings** > **System** > **Labs**" %}.
+{% endlabs %}
+
+Charge on solar lets your Tesla vehicle keep charging while your home has excess solar power, and pause again once that excess runs out. Enabling the **Charge on solar** Labs preview feature adds two entities to each vehicle when your Teslemetry account has granted the `Vehicle commands` scope:
+
+- A **Charge on solar** switch to turn the mode on or off.
+- A **Charge on solar lower limit** number for the battery percentage the vehicle keeps charging to even without solar, so it doesn't sit too low.
+
+There's no separate upper limit entity for charge on solar. It reuses the vehicle's existing **Charge limit** number as the upper bound, so the lower limit can never be set above it. If you lower the charge limit below the current lower limit, the lower limit follows it down on the next update from the vehicle.
+
+If you disable the Labs preview feature, or the `Vehicle commands` scope is no longer granted, both entities are removed until they become available again.
+
+## Passenger climate
+
+The **Passenger climate** entity controls the front passenger temperature. Its **Sync with driver** preset sets the passenger temperature to the driver temperature, and its **Split** preset lets you set a separate passenger temperature. Tesla does not report whether the front temperatures are synced, so the preset shows **Sync with driver** whenever both temperatures are equal. While the passenger temperature is split, changing the **Climate** temperature keeps the passenger temperature.
 
 ## Energy dashboard
 
@@ -396,6 +443,7 @@ Teslemetry delivers data by streaming or polling, depending on the product. The 
 - **Streaming**: the value arrives over the live stream in real time.
 - **Polling**: the value comes from Teslemetry's cached vehicle data.
 - **Both**: the value can arrive by streaming or polling, depending on the vehicle and its configuration.
+- **Local**: the value is polled directly from your Powerwall over your local network. These entities only exist for energy sites paired for [local Powerwall control](#local-powerwall-control).
 - **—** (em dash): the entity does not report data. Buttons send commands, so they have no data source.
 
 ### Vehicle data
@@ -408,13 +456,18 @@ The integration does not wake a sleeping vehicle to fetch data. Updates pause un
 
 ### Energy site data
 
-Energy sites are cloud-polled: live status and site information every 30 seconds, and energy history every 60 seconds.
+Energy site live status, site information, tariffs, and energy history arrive through the Teslemetry data stream. If you've paired a Powerwall for [local control](#local-powerwall-control), Home Assistant also reads its live values directly over your local network every 5 seconds, and its backup reserve and operation mode every 30 seconds. Whenever your Powerwall can't be reached, Home Assistant uses the cloud values instead. Entity availability still follows the Teslemetry data stream.
+
+For an energy site paired for [local Powerwall control](#local-powerwall-control), the local status entities marked **Local**, such as **Grid OK**, are polled from your Powerwall's status every 10 seconds. The solar string entities, such as **PV string A voltage**, are polled from your Powerwall every 30 seconds.
+
+The **Energy delivered** sensor of each Wall Connector is the energy it delivered on the current day, in the site's time zone. Teslemetry streams it while a Wall Connector at the site is charging, and once more after charging stops. A charging session counts on the day it started, so a session that continues past midnight adds to the previous day.
 
 ## Known limitations
 
 -   **Vehicle Sleep:** The integration will not actively wake a vehicle to fetch data. However, sending commands (such as locking, unlocking, or climate control) will wake the vehicle.
 -   **Rate Limits:** While Teslemetry handles upstream rate limiting with Tesla, excessive polling or command usage from aggressive automations may encounter temporary API limits.
 -   **Virtual Key:** See [Prerequisites](#prerequisites) for when a virtual key is needed. To set one up, follow the instructions on the [Teslemetry Console](https://teslemetry.com/console).
+-   **Charge on solar assumed state:** Tesla's API doesn't currently report charge on solar's status back from the vehicle, so the **Charge on solar** switch and its lower limit number show the state of the last command you sent rather than confirmed feedback from the vehicle.
 
 ## Troubleshooting
 
@@ -425,6 +478,14 @@ If your Teslemetry authentication token becomes invalid or expires, Home Assista
 ### Timeouts
 
 Timeouts can occur due to connection issues between Home Assistant, Teslemetry, Tesla, or the vehicle itself (e.g., the vehicle is in an area with poor cellular reception). These are often temporary. If timeouts persist, please contact `support@teslemetry.com`.
+
+### Streaming allowance exceeded
+
+Each Teslemetry plan includes a streaming allowance for each vehicle. If the streaming configuration Home Assistant requests for a vehicle is over that allowance, Teslemetry refuses it, and Home Assistant raises a repair issue that names the vehicle. The streaming values in the refused configuration do not update. To fix it, do at least one of the following, then reload the integration:
+
+- Disable the entities of that vehicle you do not need, so that Home Assistant stops requesting their fields.
+- On the **Fields** page for the vehicle in the [Teslemetry Console](https://teslemetry.com/console), remove fields or raise their **Minimum Interval Seconds**. Home Assistant requests a removed field again while its entity is enabled.
+- Move the vehicle to a higher Teslemetry plan.
 
 ## Examples
 
@@ -442,7 +503,7 @@ Timeouts can occur due to connection issues between Home Assistant, Teslemetry, 
 automation:
   - alias: "Charge Tesla from Solar"
     trigger:
-      - platform: numeric_state
+      - trigger: numeric_state
         entity_id: sensor.home_solar_power
         above: 3000
     actions:
@@ -462,7 +523,7 @@ automation:
 automation:
   - alias: "Precondition for Work"
     trigger:
-      - platform: calendar
+      - trigger: calendar
         event: start
         offset: "-00:15:00"
         entity_id: calendar.work
@@ -521,15 +582,17 @@ blueprint:
           filter:
             - domain: cover
 trigger:
-  - platform: numeric_state
+  - trigger: numeric_state
     entity_id:
       - !input distance_to_arrival_entity
     below: !input distance_to_arrival
     above: 0
 condition:
-  - condition: zone
-    entity_id: !input route_entity
-    zone: !input route_zone
+  - condition: zone.in_zone
+    target:
+      entity_id: !input route_entity
+    options:
+      zone: !input route_zone
 actions:
   - action: cover.open_cover
     target:
