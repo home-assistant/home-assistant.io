@@ -1,7 +1,7 @@
 After you have installed Home Assistant on your {{ include.device }}, follow these steps to open it from the Home Assistant Installer:
 
 1. Open the Home Assistant Installer.
-   - If you closed it, start it again, as described in [Getting the Home Assistant Installer on your computer](#getting-the-home-assistant-installer-on-your-computer).
+   - If you closed it, start it again, as described in [Getting the Home Assistant Installer on your computer](#step-1-getting-the-home-assistant-installer-on-your-computer).
 2. Select **Open Home Assistant**.
    - The installer shows this button when your {{ include.device }} is ready.
 

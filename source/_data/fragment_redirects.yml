@@ -316,13 +316,13 @@
   updating-the-home-assistant-installer-on-linux: /installation/installer/#updating-the-home-assistant-installer
   troubleshooting: /installation/troubleshooting/
 "/installation/raspberrypi/":
-  writing-home-assistant-to-your-sd-card: /installation/raspberrypi/#writing-home-assistant-os-to-your-sd-card
-  other-ways-to-install-home-assistant: /installation/raspberrypi/#installing-the-home-assistant-operating-system-with-the-home-assistant-installer
-  writing-home-assistant-with-raspberry-pi-imager: /installation/raspberrypi/#writing-home-assistant-os-to-your-sd-card
-  write-the-image-to-your-sd-card: /installation/raspberrypi/#writing-home-assistant-os-to-your-sd-card
-  install-home-assistant-operating-system: /installation/raspberrypi/#writing-home-assistant-os-to-your-sd-card
+  writing-home-assistant-to-your-sd-card: /installation/raspberrypi/#step-2-writing-home-assistant-os-to-your-sd-card
+  other-ways-to-install-home-assistant: /installation/raspberrypi/#installing-home-assistant-operating-system
+  writing-home-assistant-with-raspberry-pi-imager: /installation/raspberrypi/#step-3-writing-home-assistant-os-to-your-sd-card
+  write-the-image-to-your-sd-card: /installation/raspberrypi/#step-3-writing-home-assistant-os-to-your-sd-card
+  install-home-assistant-operating-system: /installation/raspberrypi/#step-3-writing-home-assistant-os-to-your-sd-card
   installing-home-assistant-operating-system: /installation/raspberrypi/#writing-home-assistant-os-to-your-sd-card
-  install-home-assistant-container: /installation/raspberrypi/#installing-home-assistant-container
+  install-home-assistant-container: /installation/raspberrypi-other/
   start-up-your-raspberry-pi: /installation/raspberrypi/#starting-up-your-raspberry-pi
   access-home-assistant: /installation/raspberrypi/#accessing-home-assistant
   downloading-the-home-assistant-image: /installation/raspberrypi/#writing-home-assistant-os-to-your-sd-card
