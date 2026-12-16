@@ -23,13 +23,12 @@ Prerequisites:
 These steps are for Macs with Apple silicon.
 If your Mac has an Intel processor, you can use it to install Home Assistant on another device with the [Home Assistant Installer](/installation/installer/), for example on a [Raspberry Pi](/installation/raspberrypi/), a [mini PC](/installation/generic-x86-64/), or a [Proxmox server](/installation/proxmox/).
 
-### Download and decompress the appropriate image
+### Download the appropriate image
 
-Download the image for Macs with Apple silicon:
-
-- [UTM (Apple silicon chip)][qcow2_aarch64]
+- [UTM][qcow2_aarch64] (.qcow2.xz)
 
 After downloading the image, decompress it to a `.qcow2` file.
+For example, double-click the file in Finder.
 
 ### Create and configure the virtual machine
 
