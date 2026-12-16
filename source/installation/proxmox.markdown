@@ -94,6 +94,9 @@ To set up Home Assistant OS on Proxmox, follow these steps:
    ![The Configure virtual machine screen. The display name is home-assistant, the node is pve, the storage is local, the network bridge is vmbr0, the VM ID is 100, and the sliders are set to 4 CPU cores, 4 GB of memory, and a 32 GB disk.](/images/installation/proxmox/02-configure.png)
 
    - If your network uses <abbr title="virtual local area networks">VLANs</abbr>, open **Advanced**, then enter the **VLAN tag (optional)**. The network bridge must be VLAN-aware.
+
+     ![The Advanced section of the Configure virtual machine screen with the VLAN tag (optional) field.](/images/installation/proxmox/02c-advanced-vlan.png)
+
 6. If the installer shows **Import storage required** below **Network bridge**, select **Enable Import...**. Then check the name of the storage and select **Enable Import**.
 
    ![The Configure virtual machine screen with Import storage required below Network bridge. The Enable Import button is highlighted, and the Next button is unavailable.](/images/installation/proxmox/02a-import-storage-required.png)
@@ -164,6 +167,9 @@ To make sure the installer is connected to your own server, compare the certific
 2. Under **Certificates**, select the certificate, then select **View Certificate**.
    - If the list has `pveproxy-ssl.pem`, select that certificate. Otherwise, select `pve-ssl.pem`.
 3. Compare the fingerprint in Proxmox with the **Certificate fingerprint (SHA-256)** in the installer.
+
+   ![The Connect to Proxmox VE screen with the Trust this Proxmox server? dialog. It shows the certificate fingerprint and the Cancel and Trust and connect buttons.](/images/installation/proxmox/01a-trust-server.png)
+
    - If the fingerprints match, select **Trust and connect**.
    - If the fingerprints don't match, or you didn't expect the question, select **Cancel**.
 
