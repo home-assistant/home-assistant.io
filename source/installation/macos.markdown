@@ -73,38 +73,9 @@ The following steps use the UTM wizard to create the virtual machine and import 
 2. In **Network Mode**, select **Bridged (Advanced)**.
 3. In **Bridged Interface**, select the network adapter you use for internet access. Home Assistant uses this adapter to communicate with other devices on your network.
    - If your Mac has a wired connection, select your Ethernet adapter. A wired connection is the most reliable choice for a bridged network.
-   - If your Mac only uses Wi-Fi, select your Wi-Fi adapter. On most Macs, this is `en0`. Bridging over Wi-Fi works on many networks, but not on all of them. If the virtual machine doesn't get an address on your network, [use a shared network instead](#use-a-shared-network-if-bridging-doesnt-work).
+   - If your Mac only uses Wi-Fi, select your Wi-Fi adapter. On most Macs, this is `en0`. Bridging over Wi-Fi works on many networks, but not on all of them. If Home Assistant doesn't open after the first start, refer to [Home Assistant doesn't open at homeassistant.local](#symptom-home-assistant-doesnt-open-at-homeassistantlocal).
    - Don't select a <abbr title="virtual private network">VPN</abbr> adapter or **Thunderbolt Bridge**. The virtual machine can't connect to your network through them.
 4. Select **Save**.
-
-#### Use a shared network if bridging doesn't work
-
-Bridging over Wi-Fi doesn't work on every network.
-If it doesn't work on yours, the virtual machine doesn't get an address, and you can't open Home Assistant.
-
-You know that bridging doesn't work on your network if, after the first start, both of the following are true:
-
-- `http://homeassistant.local` doesn't open in the browser of your Mac, even after 20 minutes.
-- In UTM, the details of the virtual machine show no **Guest IP**, or an address outside your home network.
-
-In that case, use a shared network. With a shared network, the virtual machine shares the network connection of your Mac and always gets an address.
-
-A shared network has the following limitations:
-
-- Only your Mac can open Home Assistant. Your phone, the Home Assistant Companion app, and other computers on your network can't reach it.
-- Home Assistant can't discover devices on your home network. Discovery uses network broadcasts, which don't pass through the shared network. You can still add devices by their address, if their integration allows it.
-- Devices that need to connect to Home Assistant themselves, like ESPHome devices or HomeKit accessories, might not work.
-
-To use a shared network:
-
-1. In UTM, stop the virtual machine.
-2. Select the virtual machine, then select **Edit** {% icon "mdi:tune-variant" %} on the toolbar.
-3. Go to the **Network** section.
-4. In **Network Mode**, select **Shared Network**.
-5. Select **Save**, then start the virtual machine.
-6. In the details of the virtual machine, check the address under **Guest IP**, for example `192.168.64.2`.
-7. In the browser of your Mac, go to `http://` followed by that address.
-   - `http://homeassistant.local` might not work with a shared network.
 
 #### Increase the disk size (optional)
 
@@ -130,3 +101,44 @@ With the Home Assistant Operating System installed and accessible, you can conti
 {% include getting-started/next_step.html step="Onboarding" link="/getting-started/onboarding/" %}
 
 [qcow2_aarch64]: {{release_url}}/{{site.data.version_data.hassos['ova']}}/haos_generic-aarch64-{{site.data.version_data.hassos['ova']}}.qcow2.xz
+
+## Troubleshooting
+
+{% details "Home Assistant doesn't open at homeassistant.local" %}
+
+### Symptom: Home Assistant doesn't open at homeassistant.local
+
+You started the virtual machine for the first time, and both of the following are true:
+
+- `http://homeassistant.local` doesn't open in the browser of your Mac, even after 20 minutes.
+- In UTM, the details of the virtual machine show no **Guest IP**, or an address outside your home network.
+
+#### Description
+
+The virtual machine uses a bridged network to get an address on your home network.
+Bridging over Wi-Fi doesn't work on every network.
+If it doesn't work on yours, the virtual machine doesn't get an address, and you can't open Home Assistant.
+
+#### Resolution
+
+Use a shared network.
+With a shared network, the virtual machine shares the network connection of your Mac and always gets an address.
+
+A shared network has the following limitations:
+
+- Only your Mac can open Home Assistant. Your phone, the Home Assistant Companion app, and other computers on your network can't reach it.
+- Home Assistant can't discover devices on your home network. Discovery uses network broadcasts, which don't pass through the shared network. You can still add devices by their address, if their integration allows it.
+- Devices that need to connect to Home Assistant themselves, like ESPHome devices or HomeKit accessories, might not work.
+
+To use a shared network:
+
+1. In UTM, stop the virtual machine.
+2. Select the virtual machine, then select **Edit** {% icon "mdi:tune-variant" %} on the toolbar.
+3. Go to the **Network** section.
+4. In **Network Mode**, select **Shared Network**.
+5. Select **Save**, then start the virtual machine.
+6. In the details of the virtual machine, check the address under **Guest IP**, for example `192.168.64.2`.
+7. In the browser of your Mac, go to `http://` followed by that address.
+   - `http://homeassistant.local` might not work with a shared network.
+
+{% enddetails %}
