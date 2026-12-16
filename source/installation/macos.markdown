@@ -77,6 +77,8 @@ The following steps use the UTM wizard to create the virtual machine and import 
    - Don't select a <abbr title="virtual private network">VPN</abbr> adapter or **Thunderbolt Bridge**. The virtual machine can't connect to your network through them.
 4. Select **Save**.
 
+{% details "Increase the disk size (optional)" %}
+
 #### Increase the disk size (optional)
 
 The disk of the virtual machine is 32 GB.
@@ -86,6 +88,8 @@ If you plan to keep camera recordings or many backups, give the disk more space 
 2. Under **Drives**, select the drive that you imported.
 3. Select **Resize…**, enter the new size, and confirm with **Resize**.
 4. Select **Save**.
+
+{% enddetails %}
 
 ### Start up your virtual machine
 
