@@ -126,7 +126,7 @@ You do not need to install or configure another operating system on your Raspber
    - Allow about 20 minutes, depending on your internet connection. On its first start, Home Assistant OS downloads the latest version of Home Assistant.
    - If Home Assistant can't be reached after a few minutes, refer to [Home Assistant doesn't open after the Raspberry Pi starts](#symptom-home-assistant-doesnt-open-after-the-raspberry-pi-starts).
 
-   ![The You're all set! screen.](/images/installation/raspberrypi/11-done.png)
+   ![The You're all set! screen with the Open Home Assistant button.](/images/installation/raspberrypi/11-done.png)
 
 ### Accessing Home Assistant
 
