@@ -383,7 +383,7 @@ Follow these steps after [Method 2: Writing Home Assistant OS to the drive of yo
 
 5. Continue with [Accessing Home Assistant](#accessing-home-assistant).
 
-### Step 5: Accessing Home Assistant
+### Step 5: Opening Home Assistant
 
 {% include installation/accessing_home_assistant.md device="mini PC" %}
 
