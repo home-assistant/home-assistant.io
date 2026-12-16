@@ -10,11 +10,11 @@ Included section for this page is located under source/_includes/installation
 {% assign board = "Raspberry Pi" %}
 {% assign installation_media = "SD card" %}
 
-To install Home Assistant on your Raspberry Pi, you write the {% term "Home Assistant Operating System" %} to an SD card with the [Home Assistant Installer](/installation/installer/). Then you start your Raspberry Pi from that SD card.
-This is how you install the Home Assistant Operating System on a Raspberry Pi.
+You can use the [Home Assistant Installer](/installation/installer/) to install {% term "Home Assistant Operating System" %} on your Raspberry Pi.
 
-To run Home Assistant next to other software instead, use [Home Assistant Container](#installing-home-assistant-container).
-Home Assistant Container doesn't support apps.
+The {% term "Home Assistant Operating System" %} is the recommended way to install Home Assistant.
+You can also install Home Assistant with the {% term "Home Assistant Container" %} method.
+To check the limitations and installation instructions, refer to [Home Assistant Container on Raspberry Pi](/installation/raspberrypi-other/).
 
 ## Suggested hardware
 
@@ -22,35 +22,32 @@ To install Home Assistant on a Raspberry Pi, you need the following hardware:
 
 <div class="hardware-list">
 
-- ![](/images/installation/hardware/raspberry-pi-5.svg)[Raspberry Pi 5](https://www.amazon.com/dp/B0CRSPKPNG) or [Raspberry Pi 4](https://www.amazon.com/dp/B07TC2BK1X) (make sure to choose a model with at least 2&nbsp;GB of RAM).
+- ![](/images/installation/hardware/raspberry-pi-5.svg)[Raspberry Pi 5](https://www.amazon.com/dp/B0CRSPKPNG) or [Raspberry Pi 4](https://www.amazon.com/dp/B07TC2BK1X).
+  - Make sure to choose a model with at least 2&nbsp;GB of RAM.
 - ![](/images/installation/hardware/power-supply.svg)[Power supply](https://www.amazon.com/dp/B07TYQRXTK) for your Raspberry Pi.
 - ![](/images/installation/hardware/sd-card.svg)[Micro SD Card](https://www.amazon.com/dp/B07G3GMRYF).
   - Ideally get one that is [Application Class 2](https://www.sdcard.org/developers/overview/application/index.html). Check for the label **A2** on the card. Application Class 2 cards perform better especially on small read and write operations and are better suited to host applications.
   - Make sure to use a card that provides at least 32&nbsp;GB.
-- ![](/images/installation/hardware/card-reader.svg)SD Card reader. This is already part of most laptops, but you can purchase a [standalone USB adapter](https://www.amazon.com/dp/B0B9QZ4W4Y) if you don't have one. Any brand works.
-- ![](/images/installation/hardware/ethernet-cable.svg)[Ethernet cable](https://www.amazon.com/dp/B00N2VISLW). An Ethernet connection is more reliable and highly recommended. Home Assistant can also work with Wi-Fi, which you can set up in the Home Assistant Installer.
+- ![](/images/installation/hardware/card-reader.svg)SD Card reader. 
+  - This is already part of most laptops, but you can purchase a [standalone USB adapter](https://www.amazon.com/dp/B0B9QZ4W4Y) if you don't have one. Any brand works.
+- ![](/images/installation/hardware/ethernet-cable.svg)[Ethernet cable](https://www.amazon.com/dp/B00N2VISLW).
+  - An Ethernet connection is more reliable and highly recommended. Home Assistant can also work with Wi-Fi, which you can set up in the Home Assistant Installer.
 
 </div>
 
 {% note %}
-Remember to ensure you're using an [appropriate power supply](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#power-supply) with your Raspberry Pi. Mobile chargers may not be suitable, since some are designed to only provide the full power with that manufacturer's handsets. USB ports on your computer also will not supply enough power and must not be used.
+Use an [appropriate power supply](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#power-supply) with your Raspberry Pi. Mobile chargers might not be suitable, since some are designed to only provide the full power with that manufacturer's handsets. USB ports on your computer will not supply enough power and must not be used.
 {% endnote %}
 
-## Installing the Home Assistant Operating System with the Home Assistant Installer
+## Installing Home Assistant OS
 
 Follow these sections in order. At the end, Home Assistant runs on your Raspberry Pi, and you can open it in your browser.
 
-### Getting the Home Assistant Installer on your computer
+### Step 1: Getting the Home Assistant Installer on your computer
 
 {% include installation/getting_installer.md device="Raspberry Pi" %}
 
-### Writing Home Assistant OS to your SD card
-
-Prerequisites:
-
-- The hardware listed under [Suggested hardware](#suggested-hardware).
-- The Home Assistant Installer, started on your computer. For the steps, refer to [Getting the Home Assistant Installer on your computer](#getting-the-home-assistant-installer-on-your-computer).
-- The password of an administrator account on your computer. The installer needs it to write the drive.
+### Step 2: Writing Home Assistant OS to your SD card
 
 To write Home Assistant OS to your SD card with the Home Assistant Installer:
 
@@ -108,9 +105,9 @@ To write Home Assistant OS to your SD card with the Home Assistant Installer:
 
 {% include installation/drive_write_prompts.md %}
 
-### Starting up your Raspberry Pi
+### Step 3: Starting up your Raspberry Pi
 
-You do not need to install or configure another operating system on your Raspberry Pi first.
+To start your Raspberry Pi:
 
 1. Insert the SD card into your Raspberry Pi.
 2. Connect one end of an Ethernet cable to your Raspberry Pi and the other end to your router or a network switch. Use the same network as your computer, and make sure that network has internet access.
@@ -127,19 +124,9 @@ You do not need to install or configure another operating system on your Raspber
 
    ![The You're all set! screen with the Open Home Assistant button.](/images/installation/raspberrypi/11-done.png)
 
-### Accessing Home Assistant
+### Step 4: Opening Home Assistant
 
 {% include installation/accessing_home_assistant.md device="Raspberry Pi" %}
-
-### Removing the Home Assistant Installer
-
-{% include installation/removing_installer.md %}
-
-## Installing Home Assistant Container
-
-The {% term "Home Assistant Operating System" %} is the recommended way to install Home Assistant.
-You can also install Home Assistant with the {% term "Home Assistant Container" %} method.
-To check the limitations and installation instructions, refer to [Home Assistant Container on Raspberry Pi](/installation/raspberrypi-other/).
 
 ## Troubleshooting
 
