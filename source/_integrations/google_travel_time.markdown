@@ -1,41 +1,35 @@
 ---
-title: Google Maps Travel Time
 description: Instructions on how to add Google Maps travel time to Home Assistant.
-ha_category:
-  - Transport
-ha_iot_class: Cloud Polling
 ha_release: 0.19
-ha_config_flow: true
 ha_domain: google_travel_time
-ha_platforms:
-  - sensor
-ha_codeowners:
-  - '@eifinger'
-ha_integration_type: integration
 ---
 
-The `google_travel_time` sensor provides travel time from the [Google Distance Matrix API](https://developers.google.com/maps/documentation/distance-matrix/).
+The **Google Maps Travel Time** {% term integration %} provides travel time from the [Google Maps Routes API](https://developers.google.com/maps/documentation/routes/overview).
 
 ## Setup
 
-You need to register for an API key by following the instructions [here](https://github.com/googlemaps/google-maps-services-python#api-keys). You only need to turn on the Distance Matrix API.
+You need to register for an API key by following the instructions [here](https://developers.google.com/maps/documentation/routes/get-api-key-v2). You only need to turn on the Routes API.
 
-[Google now requires billing](https://mapsplatform.googleblog.com/2018/05/introducing-google-maps-platform.html) to be enabled (and a valid credit card loaded) to access Google Maps APIs. The Distance Matrix API is billed at US$10 per 1000 requests, however, a US$200 per month credit is applied (20,000 requests). The sensor will update the travel time every 5 minutes, making approximately 288 calls per day. Note that at this rate, more than 2 sensors will likely exceed the free credit amount. While this call frequency can not be decreased, you may have a use case which requires the data to be updated more often, to do this you may update on-demand (see automation example below).
+Google requires billing to be enabled (and a valid credit card loaded) to access Google Maps APIs.
 
-A quota can be set against the API to avoid exceeding the free credit amount. Set the 'Elements per day' to a limit of 645 or less. Details on how to configure a quota can be found [here](https://developers.google.com/maps/documentation/distance-matrix/usage-and-billing#set-caps)
+By default, the integration requests traffic-aware routing, which triggers use of the Compute Routes Pro SKU (5,000 free requests per month). The sensor will update the travel time every 10 minutes, making approximately 144 calls per day. Note that at this rate, using more than 1 sensor will exceed the free credit limit. As the update frequency cannot be decreased, if you require more frequent data updates, consider triggering on-demand updates (see the automation example below).
 
-**Starting March 2025** Google will change the pricing scheme from the US$200 per month credit to 10,000 free requests. You should adjust your limit to 322 or less. You can find more information on the pricing changes in the [Google developer documentation](https://developers.google.com/maps/billing-and-pricing/faq#pricing-sheet).
+The integration also supports routing without considering live traffic. These requests are billed as Compute Routes Essentials, which provides 10,000 free requests per month. To use this for a sensor, go to {% my integrations title="**Settings** > **Devices & services**" %}, select the **Google Maps Travel Time** integration, select **Configure**, and set **Travel routing preference** to **Traffic-unaware**. For action calls, set **Travel routing preference** in the [Get travel times](/actions/google_travel_time.get_travel_times/) action.
+
+A quota can be set against the API to limit costs. Set the 'quota per day' to a limit of 161 or less to avoid exceeding the free credit for Pro, or 322 if using only Essentials. Details on how to configure a quota can be found [here](https://developers.google.com/maps/documentation/routes/report-monitor#quotas).
 
 {% include integrations/config_flow.md %}
 
 Notes:
 
 - Origin and Destination can be the address or the GPS coordinates of the location (GPS coordinates have to be separated by a comma). You can also enter an entity ID that provides this information in its state, an entity ID with latitude and longitude attributes, or zone friendly name (case sensitive).
+- When selecting a **Travel routing preference** of **Traffic-aware** or **Traffic-unaware**, the **Traffic model** must not be specified.
 
+{% include integrations/actions.md %}
 
 ## Dynamic Configuration
 
-Tracking can be setup to track entities of type `device_tracker`, `zone`, `sensor` and `person`. If an entity is placed in the Origin or Destination then every 5 minutes when the platform updates it will use the latest location of that entity.
+Tracking can be set up to track entities of type `device_tracker`, `zone`, `sensor` and `person`. If an entity is placed in the Origin or Destination then every 5 minutes when the platform updates it will use the latest location of that entity.
 
 ### Examples
 

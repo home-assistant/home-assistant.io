@@ -1,34 +1,23 @@
 ---
-title: Google Generative AI
-description: Instructions on how to integrate Google Generative AI as a conversation agent
-ha_category:
-  - Voice
+description: Instructions on how to integrate Google Gemini as a conversation agent
 ha_release: 2023.6
-ha_iot_class: Cloud Polling
-ha_config_flow: true
-ha_codeowners:
-  - '@tronikos'
 ha_domain: google_generative_ai_conversation
-ha_integration_type: service
-ha_platforms:
-  - conversation
-  - diagnostics
 related:
   - docs: /voice_control/voice_remote_expose_devices/
-    title: Exposing entities to Assist
+    title: Exposing entities to voice assistants
   - docs: /voice_control/assist_create_open_ai_personality/
     title: Create an AI personality
   - url: https://aistudio.google.com/app/apikey
-    title: Google Generative AI API key
+    title: Google Gemini API key
   - url: https://ai.google.dev/
-    title: Google Generative AI
+    title: Google AI
 ---
 
-The Google Generative AI integration adds a conversation agent powered by [Google Generative AI](https://ai.google.dev/) in Home Assistant. It can optionally be allowed to control Home Assistant.
+The **Google Gemini** {% term integration %} adds a conversation agent, speech-to-text, and text-to-speech entities powered by [Google Gemini](https://ai.google.dev/) to Home Assistant. The conversation agent can optionally be allowed to control Home Assistant.
 
-Controlling Home Assistant is done by providing the AI access to the Assist API of Home Assistant. You can control what devices and entities it can access from the {% my voice_assistants title="exposed entities page" %}. The AI is able to provide you information about your devices and control them.
+Controlling Home Assistant is done by providing the AI access to the **Device control** set of tools. You can control what devices and entities it can access from the {% my voice_assistants title="exposed entities page" %}. The AI can provide you information about your devices and control them.
 
-This integration does not integrate with [sentence triggers](/docs/automation/trigger/#sentence-trigger).
+When you talk to a Google Gemini conversation agent through an {% term assistant %}, Home Assistant first checks your [sentence triggers](/triggers/conversation/). If one of them matches, the sentence trigger answers, and the conversation agent doesn't get the sentence. Sentence triggers don't run when you call the conversation agent directly, for example with the `conversation.process` action. They also don't run when you answer a follow-up question from the conversation agent.
 
 This integration requires an API key to use, [which you can generate here](https://aistudio.google.com/app/apikey), and to be in one of the [available regions](https://ai.google.dev/gemini-api/docs/available-regions).
 
@@ -36,7 +25,7 @@ This integration requires an API key to use, [which you can generate here](https
 
 ## Generate an API Key
 
-The Google Generative AI API key is used to authenticate requests to the Google Generative AI API. To generate an API key take the following steps:
+The API key is used to authenticate requests to the Google Gemini API. To generate an API key take the following steps:
 
 - Visit the [API Keys page](https://aistudio.google.com/app/apikey) to retrieve the API key you'll use to configure the integration.
 
@@ -47,9 +36,9 @@ Comparison of the plans is available [at this pricing page](https://ai.google.de
 
 {% configuration_basic %}
 Instructions:
-  description: Instructions for the AI on how it should respond to your requests. It is written using [Home Assistant Templating](/docs/configuration/templating/).
-Control Home Assistant:
-  description: If the model is allowed to interact with Home Assistant. It can only control or provide information about entities that are [exposed](/voice_control/voice_remote_expose_devices/) to it.
+  description: Instructions for the AI on how it should respond to your requests. It is written using [Home Assistant Templating](/docs/templating/).
+AI tools:
+  description: "**Device control** only accesses the entities you [expose](/voice_control/voice_remote_expose_devices/) to voice assistants. **Home Assistant** accesses everything and only works for administrators, not voice assistant devices."
 Recommended settings:
   description: If enabled, the recommended model and settings are chosen.
 {% endconfiguration_basic %}
@@ -60,79 +49,129 @@ If you choose to not use the recommended settings, you can configure the followi
 Model:
   description: Model used to generate response.
 Temperature:
-  description: Creativity allowed in the responses. Higher values produce a more random and varied response. A temperature of zero will be deterministic.
+  description: Creativity allowed in the responses for models that support custom sampling. Higher values produce a more random and varied response.
 Top P:
-  description: Probability threshold for top-p sampling.
+  description: Probability threshold for top-p sampling. This setting applies only to models that support custom sampling.
 Top K:
-  description: Number of top-scored tokens to consider during generation.
+  description: Number of top-scored tokens to consider during generation. This setting applies only to models that support custom sampling.
 Maximum Tokens to Return in Response:
   description: The maximum number of words or "tokens" that the AI model should generate.
+Thinking budget:
+  description: The token budget for internal reasoning before the model generates a response (Gemini 2.5 models only). Set this to `-1` to let the model decide automatically, `0` to disable reasoning (not available for Gemini 2.5 Pro), or a positive number for a custom budget.
+Thinking level:
+  description: The level of internal reasoning for Gemini 3 and later text models, including the latest text aliases. You can select **Minimal**, **Auto**, **Low**, **Medium**, or **High**. **Minimal** is unavailable on Pro models, the latest text aliases, and Gemini 3.6 and later models, except Gemini 3.6 Flash (not Flash-Lite). If your selected level is unsupported, the integration uses the model default and keeps your saved choice. For example, Gemini 3.8 uses the model default when you select **Minimal**. Gemini 2.5 models use the thinking budget instead.
 Safety settings:
   description: Thresholds for different [harmful categories](https://ai.google.dev/gemini-api/docs/safety-settings).
+Enable Google Search tool:
+  description: Enables the model to [query Google Search](https://ai.google.dev/gemini-api/docs/grounding). This can only be enabled when nothing is selected in **AI tools**. See below for a workaround to use it with **Device control**.
 {% endconfiguration_basic %}
+
+Temperature, top-p, and top-k apply to Gemini models with numeric versions before 3.6, except Gemini 3.5 Flash-Lite and Gemini 3.5 Transcribe. They also apply to Gemini Robotics-ER 1.6 and non-Gemini models. For other Gemini models, including the latest text aliases, the integration omits these settings from requests and uses the model defaults. Your saved values remain available when you switch back to a model that supports custom sampling. An unrecognized older Gemini model may use its defaults instead of your saved values.
+
+For text-to-speech, the same model-specific behavior applies to temperature. Thinking settings apply to supported text models. Switching models keeps your saved settings, while selecting the recommended settings resets the configurable options.
+
+## Google Search
+
+Due to an API limitation we cannot have the [Google Search tool](https://ai.google.dev/gemini-api/docs/grounding) together with other tools. Request fails with `400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'Tool use with function calling is unsupported', 'status': 'INVALID_ARGUMENT'}}`.
+But you can do the following workaround that exposes a script to voice assistants. The script calls a Google Gemini Conversation that only has the Google Search tool enabled.
+
+{% details "Workaround for Google Search tool" %}
+
+1. Go to {% my integrations title="**Settings** > **Devices & services**" %}, and select **Google Gemini**.
+2. Select **Add conversation agent**.
+3. Under **AI tools**, clear **Device control** and any other selected sets of AI tools.
+4. Clear **Recommended model settings**.
+   - Result: More options appear.
+5. Select **Enable Google Search tool**.
+6. Increase **Maximum tokens to return in response**.
+7. Select **Submit**.
+8. Go to {% my scripts title="**Settings** > **Automations & scenes** > **Scripts**" %}, and select **Create script** > **Create new script**.
+9. Select **Menu** {% icon "mdi:dots-vertical" %} > **Edit in YAML**, and enter the following. Change `conversation.google_generative_ai_2` to the entity ID of the conversation agent you added in step 2:
+
+    ```yaml
+    sequence:
+      - action: conversation.process
+        metadata: {}
+        data:
+          agent_id: conversation.google_generative_ai_2
+          text: "{{ query }}"
+        response_variable: result
+      - variables:
+          result:
+            response: "{{ result.response.speech.plain.speech }}"
+      - stop: ""
+        response_variable: result
+    alias: "Assist: Search Google"
+    description: >-
+      Uses Google Search to answer questions that are completely unrelated to
+      the smart home, and focus on current events or information in real time,
+      such as the current president, last night's game results, or release
+      dates.
+    fields:
+      query:
+        selector:
+          text: null
+        name: Query
+        description: The query to search Google for
+        required: true
+    ```
+
+10. Select **Save**.
+11. Select **Menu** {% icon "mdi:dots-vertical" %} > **Settings** > **Voice assistants**.
+12. Under **Expose**, turn on **Assist**.
+
+{% enddetails %}
+
+## Using Google Gemini text-to-speech in automations
+
+The **Google Gemini** integration adds a text-to-speech entity. To play a spoken message from an automation or script, use the [**Speak**](/actions/tts.speak/) action and select your Google Gemini text-to-speech entity as the target.
+
+To speak a message from an automation or a script:
+
+1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
+2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
+3. If you are setting up a new automation, add a trigger in the **When** section. Scripts do not need a trigger. They run when something else calls them.
+4. In the **Then do** section, select **Add action**.
+5. Select what you want to control. Under **By target**, select your Google Gemini text-to-speech entity.
+6. From the actions shown for that target, select **Speak**. To choose a Gemini voice, set `voice` in **Options**. For supported options, see [Google Gemini text-to-speech action options](#google-gemini-text-to-speech-action-options).
+7. Select the **Media player entity** to play the message on, set the **Message**, and set any other options you want to use.
+8. Select **Save**.
+
+{% details "Example YAML configuration" %}
+
+```yaml
+action: tts.speak
+target:
+  entity_id: tts.google_ai_tts
+data:
+  media_player_entity_id: media_player.living_room
+  message: "Say cheerfully: Have a wonderful day!"
+  options:
+    voice: achernar
+```
+
+{% enddetails %}
+
+### Google Gemini text-to-speech action options
+
+{% configuration %}
+voice:
+  description: "The voice name to use for the generated speech. The default is `zephyr`. For available voices, see the [Google AI speech generation documentation](https://ai.google.dev/gemini-api/docs/speech-generation#voices)."
+  required: false
+  type: string
+{% endconfiguration %}
+
+Google Gemini detects the input language automatically. For supported languages, see the [Google AI speech generation documentation](https://ai.google.dev/gemini-api/docs/speech-generation#languages).
 
 ## Talking to Super Mario
 
-You can use this integration to [talk to Super Mario and, if you want, have him control devices in your home](/voice_control/assist_create_open_ai_personality/).
+You can use Google Gemini to follow the [Super Mario voice assistant tutorial](/voice_control/assist_create_open_ai_personality/) and let him control devices in your home.
 
-The tutorial is using OpenAI, but this could also be done with the Google Generative AI integration.
-
-## Actions
-
-### Generate content
-
-{% tip %}
-This action isn't tied to any integration entry, so it won't use the model, prompt, or any of the other settings in your options. If you only want to pass text, you should use the `conversation.process` action.
-{% endtip %}
-
-Allows you to ask Gemini Pro or Gemini Pro Vision to generate content from a prompt consisting of text and optionally attachments (images, PDFs, etc.).
-This action populates [response data](/docs/scripts/perform-actions#use-templates-to-handle-response-data) with the generated content.
-
-| Data attribute | Optional | Description                                     | Example             |
-| ---------------------- | -------- | ----------------------------------------------- | ------------------- |
-| `prompt`               | no       | The prompt for generating the content.          | Describe this image |
-| `filenames`            | yes      | File names for attachments to include in the prompt. | /tmp/image.jpg      |
-
-{% raw %}
-
-```yaml
-action: google_generative_ai_conversation.generate_content
-data:
-  prompt: >-
-    Very briefly describe what you see in this image from my doorbell camera.
-    Your message needs to be short to fit in a phone notification. Don't
-    describe stationary objects or buildings.
-  filenames: /tmp/doorbell_snapshot.jpg
-response_variable: generated_content
-```
-
-{% endraw %}
-
-The response data field `text` will contain the generated content.
-
-Another example with multiple images:
-
-{% raw %}
-
-```yaml
-action: google_generative_ai_conversation.generate_content
-data:
-  prompt: >-
-    Briefly describe what happened in the following sequence of images
-    from my driveway camera.
-  filenames:
-    - /tmp/driveway_snapshot1.jpg
-    - /tmp/driveway_snapshot2.jpg
-    - /tmp/driveway_snapshot3.jpg
-    - /tmp/driveway_snapshot4.jpg
-response_variable: generated_content
-```
-
-{% endraw %}
+The tutorial uses OpenAI, but you can follow the same approach with the Google Gemini integration.
 
 ## Video tutorial
 
-This video tutorial explains how Google Generative AI can be set up, how you can send an AI-generated message to your smart speaker when you arrive home, and how you can analyze an image taken from your doorbell camera as soon as someone rings the doorbell.
+This video tutorial explains how Google Gemini can be set up, how you can send an AI-generated message to your smart speaker when you arrive home, and how you can analyze an image taken from your doorbell camera as soon as someone rings the doorbell.
 
 <lite-youtube videoid="ivoYNd2vMR0" videotitle="AI in Home Assistant - A Complete Guide!" posterquality="maxresdefault"></lite-youtube>
 
@@ -147,3 +186,7 @@ logger:
     homeassistant.components.conversation.chat_log: debug
     homeassistant.components.google_generative_ai_conversation: debug
 ```
+
+## Removing the integration
+
+{% include integrations/remove_device_service.md %}

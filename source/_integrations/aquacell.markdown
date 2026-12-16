@@ -1,17 +1,7 @@
 ---
-title: AquaCell
 description: Instructions on how to integrate AquaCell with Home Assistant.
-ha_category:
-  - Sensor
 ha_release: 2024.7
-ha_iot_class: Cloud Polling
-ha_config_flow: true
-ha_codeowners:
-  - '@Jordi1990'
 ha_domain: aquacell
-ha_platforms:
-  - sensor
-ha_integration_type: device
 ---
 
 AquaCell is a water-softening device made by [Culligan](https://culliganinternational.com). The [AquaCell](https://www.aquacell-waterontharder.nl/) {% term integration %} allows you to monitor your AquaCell device in Home Assistant.
@@ -27,6 +17,10 @@ These models are also recognizable by the required curved salt blocks.
 - [AquaCell](https://www.aquacell-waterontharder.nl/aquacell)
 - [HarveyArc Water Softener](https://www.harveywatersofteners.co.uk/products/water-softeners/harveyarc-water-softener)
 - [TwinTec Cobalt](https://www.twintec.com/our-products/tt-cobalt/)
+
+The Mijn AquaCell app can be found on the [Apple App Store](https://apps.apple.com/app/id1632415201) or on [Google Play](https://play.google.com/store/apps/details?id=com.aquacell.sws).
+
+The myHarvey app can be found on the [Apple App Store](https://apps.apple.com/app/id1551338436) or on [Google Play](https://play.google.com/store/apps/details?id=com.harvey.sws).
 
 ## Prerequisites
 
@@ -53,6 +47,7 @@ This integration provides {% term sensors %} for the following information from 
 - Time remaining until 0% salt level is reached.
 - i-Lid battery level.
 - Wi-Fi signal strength.
+- Last update time. The time the softener last reported data to the cloud.
 
 ## Use cases
 
@@ -79,7 +74,9 @@ automation:
         below: 10
 
     actions:
-      - action: notify.mobile_app_your_device
+      - action: notify.send_message
+        target:
+          entity_id: notify.my_device
         data:
           title: "Softener is almost out of salt"
           message: > 
@@ -98,7 +95,7 @@ There are no known limitations for this integration.
 
 There are no commonly known issues with this integration.
 
-## Remove integration
+## Removing the integration
 
 This integration follows standard integration removal, no extra steps are required.
 

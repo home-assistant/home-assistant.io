@@ -2,23 +2,21 @@
 type: card
 title: "Tile card"
 sidebar_label: Tile
-description: "The tile card gives you a quick overview of your entity. The card allows you to toggle the entity, show the more-info dialog, or custom actions."
+description: "The tile card gives you a quick overview of an entity. The card allows you to toggle the entity, show the more-info dialog, or custom actions."
 related:
   - docs: /dashboards/actions/
     title: Card actions
+  - docs: /dashboards/content/
+    title: Card content
   - docs:  /dashboards/features/
     title: Card features
   - docs: /dashboards/cards/
     title: Dashboard cards
 ---
 
-The tile card gives you a quick overview of your {% term entity %}. The card allows you to add tap actions, and features to control the entity. You can also select the {% term entity %} to open the more info dialog. A badge is shown for some {% term entities %} like the [climate](/integrations/climate) or [person](/integrations/person) {% term entities %}.
+The tile card gives you a quick overview of an {% term entity %}. The card allows you to add tap actions, and features to control the entity. You can also select the {% term entity %} to open the **More info** dialog. A badge is shown for some {% term entities %} like the [climate](/integrations/climate) or [person](/integrations/person) {% term entities %}.
 
-<p class='img'>
-  <img src='/images/dashboards/tile_card_tap_action.webp' alt='Screenshot of tile cards'>
-  The circular background behind an icon indicates that there is a tap action.
-  The "Downstairs" and "Upstairs" climate entities have a badge and a feature that is bottom-aligned.
-</p>
+{% include dashboard/demo.html demo="tile_sections" caption='The circular background behind an icon indicates that there is a tap action. The "Downstairs" and "Upstairs" climate entities have a badge and a feature that is bottom-aligned.' %}
 
 {% include dashboard/edit_dashboard.md %}
 
@@ -31,10 +29,16 @@ entity:
   required: true
   description: Entity ID.
   type: string
-name:
+primary:
   required: false
-  description: Overwrites the entity name.
-  type: string
+  description: Content of the first line. Can be a string or a list of content parts. By default, it shows the name of the entity. Set it to `false` to hide the line. See [Card content](/dashboards/content/).
+  type: [string, list, boolean]
+  default: The name of the entity.
+secondary:
+  required: false
+  description: Content of the second line. Can be a string or a list of content parts. Set it to `false` to hide the line. See [Card content](/dashboards/content/).
+  type: [string, list, boolean]
+  default: Depends on the entity type.
 icon:
   required: false
   description: Overwrites the entity icon.
@@ -54,16 +58,16 @@ vertical:
   description: Displays the icon above the name and state.
   type: boolean
   default: false
-hide_state:
-  required: false
-  description: Hide the entity state.
-  type: boolean
-  default: false
-state_content:
+time_format:
   required: false
   description: >
-    Content to display for the state. Can be `state`, `last_changed`, `last_updated`, or any attribute of the entity. Can be either a string with a single item, or a list of string items. Default depends on the entity domain.
-  type: [string, list]
+    Controls how timestamp and date values in `primary` and `secondary` are formatted.
+    For timestamps, valid values are `relative`, `total`, `date`, `time`, and `datetime`.
+    For sensors with device class `date`, date entities, and **Date and/or time** helpers that only have a date, valid values are `relative` and `date`. Other values show the date.
+    If not set, these entities show the date in the date format from your profile.
+    A relative date, such as "tomorrow", counts calendar days in the time zone from your profile.
+    Can also be defined as a map with a `type` key and an optional `style` key (`long` or `short`).
+  type: [string, map]
 tap_action:
   required: false
   description: Action taken on card tap. See [action documentation](/dashboards/actions/#tap-action). By default, it will show the "more-info" dialog.
@@ -94,7 +98,7 @@ features:
   type: list
 features_position:
   required: false
-  description: Position of the features on the tile card. Can be `bottom` or `inline`. Only the first feature will be displayed when the option is set to `inline`. `inline` is not compatible with the `vertical` option.
+  description: Position of the features on the tile card. Can be `bottom` or `inline`. When set to `inline`, the first feature is displayed next to the name and any remaining features are displayed below it, two per row. A feature that is alone on a row takes the full width. `inline` is not compatible with the `vertical` option.
   type: string
   default: bottom
 
@@ -104,10 +108,14 @@ features_position:
 
 Alternatively, the card can be configured using YAML:
 
+{% include dashboard/demo.html demo="tile_cover" caption="The tile card." %}
+
 ```yaml
 type: tile
 entity: cover.kitchen_window
 ```
+
+{% include dashboard/demo.html demo="tile_icon_color" caption="The tile card with its own icon and color." %}
 
 ```yaml
 type: tile
@@ -122,21 +130,29 @@ entity: person.anne_therese
 show_entity_picture: true
 ```
 
+{% include dashboard/demo.html demo="tile_vertical" caption="A vertical tile card without the state." %}
+
 ```yaml
 type: tile
 entity: person.anne_therese
 vertical: true
-hide_state: true
+secondary: false
 ```
+
+{% include dashboard/demo.html demo="tile_state_content" caption="The tile card showing the state, brightness, and when it last changed." %}
 
 ```yaml
 type: tile
 entity: light.living_room
-state_content: 
-  - state
-  - brightness
-  - last-changed
+secondary:
+  - type: state
+  - type: attribute
+    attribute: brightness
+  - type: state
+    state: last_changed
 ```
+
+{% include dashboard/demo.html demo="tile_vacuum_commands" caption="The tile card with the vacuum commands feature." %}
 
 ```yaml
 type: tile
@@ -150,6 +166,4 @@ features:
 
 ## Available colors
 
-You want to colorize the tile card? Choose one of the following colors: `primary`, `accent`, `disabled`, `red`, `pink`, `purple`, `deep-purple`, `indigo`, `blue`, `light-blue`, `cyan`, `teal`, `green`, `light-green`, `lime`, `yellow`, `amber`, `orange`, `deep-orange`, `brown`, `grey`, `blue-grey`, `black` and `white`.
-
-
+The following colors are available to colorize the tile card: `primary`, `accent`, `disabled`, `red`, `pink`, `purple`, `deep-purple`, `indigo`, `blue`, `light-blue`, `cyan`, `teal`, `green`, `light-green`, `lime`, `yellow`, `amber`, `orange`, `deep-orange`, `brown`, `grey`, `blue-grey`, `black`, `white`, or any hex color code (for example, `#93c47d`).

@@ -8,18 +8,17 @@ related:
     title: Themes
   - docs: /dashboards/cards/
     title: Dashboard cards
+  - docs: /dashboards/naming/
+    title: Card naming
 ---
 
 The humidifier card lets you control and monitor humidifiers, dehumidifiers, and hygrostat devices.
 
-<p class='img'>
-  <img src='/images/dashboards/humidifier_card.png' alt='Screenshot of the humidifier card'>
-  Screenshot of the humidifier card.
-</p>
-
-{% include dashboard/edit_dashboard.md %}
+{% include dashboard/demo.html demo="humidifier_top" caption="The humidifier card." %}
 
 All options for this card can be configured via the user interface.
+
+{% include dashboard/edit_dashboard.md %}
 
 ## YAML configuration
 
@@ -36,8 +35,8 @@ entity:
   type: string
 name:
   required: false
-  description: Name of entity.
-  type: string
+  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [naming documentation](/dashboards/naming/).
+  type: [string, map, list]
   default: Entity name
 theme:
   required: false

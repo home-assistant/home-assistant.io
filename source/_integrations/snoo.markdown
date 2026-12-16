@@ -1,26 +1,7 @@
 ---
-title: Happiest Baby Snoo
 description: Instructions on how to integrate Snoo into Home Assistant
-ha_category:
-  - Binary Sensor
-  - Event
-  - Sensor
-  - Select
-  - Switch
-ha_iot_class: Cloud Push
 ha_release: 2025.3
-ha_config_flow: true
-ha_codeowners:
-  - '@Lash-L'
 ha_domain: snoo
-ha_platforms:
-  - binary_sensor
-  - event
-  - sensor
-  - select
-  - switch
-ha_integration_type: integration
-ha_quality_scale: bronze
 ---
 
 The [Snoo](https://www.happiestbaby.com/products/snoo-smart-bassinet) is a smart bassinet made by [Happiest Baby](https://www.happiestbaby.com/) that helps get your baby to sleep and helps keep them asleep.
@@ -30,6 +11,13 @@ The [Snoo](https://www.happiestbaby.com/products/snoo-smart-bassinet) is a smart
 This integration follows standard integration installation. No extra steps are required.
 
 {% include integrations/config_flow.md %}
+
+{% configuration_basic %}
+Username:
+  description: "The username or email address of your Snoo account."
+Password:
+  description: "The password of your Snoo account."
+{% endconfiguration_basic %}
 
 ## Binary Sensors
 
@@ -80,11 +68,12 @@ This describes how long until the Snoo will change levels or it is Unknown if it
 This allows you to set the soothing level of your Snoo.
 
 1. Baseline - This is the basic state the snoo starts with. It has not detected the need to do any further soothing.
-2. Level 1 - This is the lowest level of soothing.
-3. Level 2
-4. Level 3
-5. Level 4
-6. Stop - The snoo is no longer running.
+2. Weaning baseline - Same as baseline but does not include motion.
+3. Level 1 - This is the lowest level of soothing.
+4. Level 2
+5. Level 3
+6. Level 4
+7. Stop - The snoo is no longer running.
 
 ## Switch
 
@@ -95,6 +84,16 @@ Keep SNOO’s rhythms locked on your baby’s favorite level (Baseline, Level 1,
 ### Sleepytime sounds
 
 Allows you to turn on SNOO’s soothing sounds before you put your baby in SNOO or after you took your baby out of SNOO for a diaper change or feeding.
+
+## Button
+
+### Start
+
+Starts sleepytime sounds and motion for the SNOO. This adheres to settings such as car ride or weaning mode.
+
+## Data updates
+
+The integration subscribes to updates from your SNOO through the Happiest Baby cloud. It asks for the SNOO's status once when it starts, and after that the SNOO pushes changes as they happen.
 
 ## Removing the integration
 

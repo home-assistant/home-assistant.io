@@ -1,200 +1,160 @@
 ---
-title: Music Assistant
 description: Instructions on how to integrate Music Assistant into Home Assistant.
-ha_category:
-  - Media player
+featured: true
 ha_release: 2024.12
-ha_iot_class: Local Push
-ha_config_flow: true
-ha_codeowners:
-  - '@music-assistant'
 ha_domain: music_assistant
-ha_platforms:
-  - media_player
-ha_zeroconf: true
-ha_integration_type: integration
 ---
 
-The **Music Assistant** (MA) {% term integration %} allows you to connect Home Assistant to a [Music Assistant Server](https://music-assistant.io/). Once configured, all [MA Players](https://music-assistant.io/player-support/) show up as Home Assistant [media player entities](/integrations/media_player/).  Media players will allow you to control media playback and see the currently playing item.
+The **Music Assistant** (MA) {% term integration %} allows you to connect Home Assistant to a [Music Assistant Server](https://www.music-assistant.io/). Once configured, all [MA Players](https://www.music-assistant.io/player-support/) show up as Home Assistant [media player entities](/integrations/media_player/).  Media players will allow you to control media playback and see the currently playing item.
+
+## Prerequisites
+
+This integration connects to a Music Assistant server.
+
+- If you run {% term "Home Assistant Operating System" %}, you don't need to prepare anything. Home Assistant can install and start the official Music Assistant app for you during setup.
+- For other installation types, or if you want to run the Music Assistant server somewhere else, make sure you have a running Music Assistant server first. Instructions are available in the [Music Assistant documentation](https://www.music-assistant.io/installation/).
+
+{% include integrations/config_flow.md %}
+
+### Setting up with the Music Assistant app
+
+If you run {% term "Home Assistant Operating System" %}, the setup asks whether you want to use the official Music Assistant app.
+
+1. Keep **Use the official Music Assistant app** selected and select **Submit**.
+   - If the app is not installed yet, Home Assistant installs it. This can take several minutes.
+   - If the app is not running, Home Assistant starts it.
+2. If this is a new Music Assistant installation, Music Assistant opens in a new browser tab. Finish its initial setup there.
+   - Home Assistant continues automatically once the Music Assistant setup is done.
+
+If you already run Music Assistant in another way, for example in a different app, in your own container, or on another machine, clear the **Use the official Music Assistant app** checkbox. You can then enter the URL of your Music Assistant server manually.
+
+### Manual configuration
+
+Under normal circumstances, Home Assistant automatically discovers your running Music Assistant server. If there is something special about the Home Assistant or Music Assistant setup (for example, the Music Assistant server is running as a remote Docker container) or discovery is not working, you can manually specify the URL to your Music Assistant server.
+
+## Supported functionality
 
 There is currently support for the following Home Assistant Platforms:
 
-- [Media player](#media-player)
+- [Media player](#media-player-entities)
+- [Dashboard displays](#dashboards)
+- [Button](#favorite-current-song-button)
+- [Switch](#queue-settings)
+- [Number](#playback-speed)
 
-All of the Home Assistant [Media Player Control Actions](https://www.home-assistant.io/integrations/media_player/#media-control-actions) are supported.
+Depending on the player provider, additional platforms are supported: [Number, Select, Sensor, Switch, Text](#player-options).
 
-The `media_content_id` payload for `media_player.play_media` can be any of the following:
+
+Music Assistant player entities support all of the Home Assistant [media player control actions](/integrations/media_player/#media-control-actions). Dashboard display entities support only media playback, media browsing, and turning off.
+
+If using `media_player.play_media`, then note the `media_content_id` payload can be any of the following:
 
 - The name of a track, artist, or album. For example, `Queen`.
 - A track or album combined with the artist's name. For example, `Queen - Innuendo`.
 - A streaming provider URI. For example, `spotify://artist/12345`.
+- A streaming provider URL. For example, `https://open.spotify.com/track/31cWPvM99ZHxMl3mdgiw4I`.
 
-The `media_content_id` payload for `media_player.browse_media` must be a URI of the form `library://artist/1`, `library://album/20`, or `spotify://album/5zj4Ej0FrlJQaSo0d6cttH`. The type of item that the URI refers to must be an album or artist.
+The `media_player.play_media` action runs as the Home Assistant user who made the request if their username matches a Music Assistant user. This affects the playlog entry and any provider filtering configured for that user. The `media_player.play_media` action doesn't let you choose the user, so if you call it from a script or automation and want the request attributed to a specific user, use the Music Assistant [Play media](/actions/music_assistant.play_media/) action instead and set its **Username** field.
 
-These URIs can be obtained from, for example, the output of the `get_library` or `search` actions described below or the `media_player.browse_media` action from Home Assistant. 
+If using `media_player.browse_media`, then the `media_content_id` payload must be a URI of the form `library://artist/1`, `library://album/20`, or `spotify://album/5zj4Ej0FrlJQaSo0d6cttH`. The type of item that the URI refers to must be an album or artist.
 
-{% include integrations/config_flow.md %}
+These URIs can, for example, be obtained from the output of the [Get library items](/actions/music_assistant.get_library/) or [Search Music Assistant](/actions/music_assistant.search/) actions, or the `media_player.browse_media` action from Home Assistant.
 
-### Manual configuration
+Streaming provider URLs can be obtained from the web interface of the provider.
 
-Under normal circumstances, Home Assistant automatically discovers your running Music Assistant Server. If there is something special about the Home Assistant or MA setup (for example, the MA server is running as a remote Docker container) or discovery is not working, you can manually specify the URL to your Music Assistant server. If the Music Assistant Server is not installed, then follow these [installation instructions](https://music-assistant.io/installation/).
+### Media player entities
 
-## Media player entities
+The Music Assistant integration creates media player entities for all players and groups available in MA, including those imported from Home Assistant. This is needed to provide the full functionality Music Assistant has to offer. This full functionality includes transfer of the playing queue of music from one player to another, automatic pausing of playback during announcements, and richer options for selecting the media for playback. These entities will display media information, playback progress, and playback controls.
 
-The Music Assistant integration creates media player entities for all players available in MA, including those imported from Home Assistant. This is needed to provide the full functionality Music Assistant has to offer. These entities will display media information, playback progress, and playback controls.
+### Dashboards
 
-## Actions
+Music Assistant can show dashboards, such as a party queue or a "Now playing" screen, on display devices like a Chromecast running the Music Assistant receiver, a Fully Kiosk browser, or an Apple TV. Each display becomes its own Home Assistant device (a "Dashboard display") with a single media player entity, using the `tv` device class. A display gets its entity while its provider is running, and the entity becomes `unavailable` whenever the display disconnects. A browser tab open on the Music Assistant web interface is not a display device.
 
-### Action `music_assistant.play_media`
+To show a dashboard from an automation or script, perform the `media_player.play_media` action on the display entity. The easiest way to set it up is to add the action in the editor and use **Pick media** to browse to the dashboard you want. Home Assistant then fills in the media content ID and type for you.
 
-Play media on a Music Assistant player with more fine-grained control options.
+The media content type is always `dashboard`. The media content ID is `party`, `music_quiz`, or `now_playing/<player id>` for the "Now playing" screen of a specific Music Assistant player. For example:
 
-- **Data attribute**: `media_id`
-  - **Optional**: No.
-  - **Description**: URI or name of the item to be played. Specify a list if it is desired to play/enqueue multiple items.
-  - **Example**: `spotify://playlist/aabbccddeeff`
-- **Data attribute**: `media_type`
-  - **Optional**: Yes.
-  - **Description**: The type of content to play. Select from artist, album, track, playlist or radio. Will be auto-determined if omitted.
-  - **Example**: `playlist`
-- **Data attribute**: `artist`
-  - **Optional**: Yes.
-  - **Description**: When specifying a track or album by name in the Media ID field, you can optionally restrict results by this artist name.
-  - **Example**: `Queen`
-- **Data attribute**: `album`
-  - **Optional**: Yes.
-  - **Description**: When specifying a track by name in the Media ID field, you can optionally restrict results by this album name.
-  - **Example**: `News of the world`
-- **Data attribute**: `enqueue`
-  - **Optional**: Yes.
-  - **Description**: If the content should be played now or be added to the queue. Options are:
-    - play: Play now
-    - replace: Replace the existing queue and play now
-    - next: Add to the current queue after the currently playing item
-    - replace_next: Replace the current queue after the currently playing item
-    - add: Add to the end of the queue
-  - **Example**: `replace`
-- **Data attribute**: `radio_mode`
-  - **Optional**: Yes.
-  - **Description**: Enable radio mode to auto-generate a playlist based on the selection.
-  - **Example**: `true`
+```yaml
+action: media_player.play_media
+target:
+  entity_id: media_player.kitchen_display
+data:
+  media_content_type: dashboard
+  media_content_id: now_playing/<player id>
+```
 
-### Action `music_assistant.play_announcement`
+You can also pick a dashboard from the entity's media browser. It lists the dashboards the display supports, with a "Now playing" folder to pick which Music Assistant player to show.
 
-Play announcement on a Music Assistant player with more fine-grained control options.
+To hide the dashboard again, call `media_player.turn_off`. This is safe to call even when nothing is shown, or when the display has disconnected.
 
-- **Data attribute**: `url`
-  - **Optional**: No.
-  - **Description**: URL to the notification sound.
-  - **Example**: `https://someremotesite.com/doorbell.mp3`
-- **Data attribute**: `use_pre_announce`
-  - **Optional**: Yes.
-  - **Description**: Use pre-announcement sound. Omit to use the player default.
-  - **Example**: `true`
-- **Data attribute**: `announce_volume`
-  - **Optional**: Yes.
-  - **Description**: Use a forced volume level for the announcement. Omit to use the player default.
-  - **Example**: `75`
+While a dashboard is shown, the entity's state is `playing`, with the dashboard's name and artwork as the media title and image. It returns to `idle` when nothing is shown, and becomes `unavailable` if the display disconnects.
 
-### Action `music_assistant.transfer_queue`
+Showing an unknown or unsupported dashboard, or using `now_playing` without a player, returns a clear error message.
 
-Transfer the player's queue to another player.
+The Music Assistant actions, such as **Play media**, **Play announcement**, **Move queue**, and **Get queue**, only work with speaker entities. To show a dashboard, use the standard `media_player.play_media` action described above.
 
-- **Data attribute**: `source_player`
-  - **Optional**: Yes.
-  - **Description**: The source media player which has the queue to be transferred. When omitted, the first playing player will be used.
-  - **Example**: `media_player.kitchen_speaker`
-- **Data attribute**: `auto_play`
-  - **Optional**: Yes.
-  - **Description**: Start playing the queue on the target player. Omit to use the default behavior.
-  - **Example**: `true`
+This feature requires Music Assistant server version 2.10 or later.
 
-### Action `music_assistant.search`
+### Favorite current song button
 
-Perform a global search on the Music Assistant library and all providers.
+The Music Assistant integration creates a button entity for each player to favorite the current song. Pressing this button (manually or by automation) adds the current song to your Music Assistant favorites. This works for songs stored locally as well as for tracks from streaming providers. It also works with remote content such as Spotify Connect, AirPlay, or a radio station, as long as the external source provides an artist and title combination (and optionally the album). 
 
-- **Data attribute**: `config_entry_id`
-  - **Optional**: No.
-  - **Description**: The Music Assistant instance that the search will be performed upon. Allows for multiple servers to be running.
-  - **Example**: `Music Assistant`
-- **Data attribute**: `name`
-  - **Optional**: No.
-  - **Description**: The name/title to search for.
-  - **Example**: `We Are The Champions`
-- **Data attribute**: `media_type`
-  - **Optional**: Yes.
-  - **Description**: The type(s) of content to search for. Select from artist, album, track, radio, or playlist. All types if omitted.
-  - **Example**: `playlist`
-- **Data attribute**: `artist`
-  - **Optional**: Yes.
-  - **Description**: When specifying a track or album in the name field, you can optionally restrict results by this artist name.
-  - **Example**: `Queen`
-- **Data attribute**: `album`
-  - **Optional**: Yes.
-  - **Description**: When specifying a track in the name field, you can optionally restrict results by this album name.
-  - **Example**: `News of the world`
-- **Data attribute**: `limit`
-  - **Optional**: Yes.
-  - **Description**: Maximum number of items to return (per media type).
-  - **Example**: `10`
-- **Data attribute**: `library_only`
-  - **Optional**: Yes.
-  - **Description**: Only include results that are in the library.
-  - **Example**: `true`
-  
-### Action `music_assistant.get_library`
+### Queue settings
 
-Perform a local search on the Music Assistant library.
+The Music Assistant integration creates two switch entities for the queue of each player:
 
-- **Data attribute**: `config_entry_id`
-  - **Optional**: No.
-  - **Description**: The Music Assistant instance that the search will be performed upon. Allows for multiple servers to be running.
-  - **Example**: `Music Assistant`
-- **Data attribute**: `media_type`
-  - **Optional**: No.
-  - **Description**: The type of content to search for. Select from artist, album, track, radio, or playlist.
-  - **Example**: `artist`
-- **Data attribute**: `favorite`
-  - **Optional**: Yes.
-  - **Description**: When selected, only items marked as favorites will be returned.
-  - **Example**: `false`
-- **Data attribute**: `limit`
-  - **Optional**: Yes.
-  - **Description**: Maximum number of items to return.
-  - **Example**: `25`
-- **Data attribute**: `offset`
-  - **Optional**: Yes.
-  - **Description**: From what point in the list should results be returned.
-  - **Example**: `10`
-- **Data attribute**: `search`
-  - **Optional**: Yes.
-  - **Description**: A string that will further filter the results.
-  - **Example**: `Home`
-- **Data attribute**: `order_by`
-  - **Optional**: Yes.
-  - **Description**: Sort the list by this field. View available sorting options in the Developer Tools > Actions > music_assistant.get_library action.
-  - **Example**: `year`
-- **Data attribute**: `album_artists_only`
-  - **Optional**: Yes.
-  - **Description**: When `artist` is the `media_type` then this option will restrict the result to album artists only.
-  - **Example**: `true`
-- **Data attribute**: `album_type`
-  - **Optional**: Yes.
-  - **Description**: When `album` is the `media_type` then this option will restrict the result according to the selection of either album, single, compilation, EP or unknown.
-  - **Example**: `album`
+- **Crossfade**: Fades the end of each track into the start of the next one.
+- **Autoplay**: Keeps playing similar music when the queue runs out. Autoplay can't be turned on while repeat is on.
 
-### Action `music_assistant.get_queue`
+The switches belong to the player's own queue. While a player plays along with another player, change them on that other player.
 
-Get the queue details of a Music Assistant player queue.
+These entities require Music Assistant server version 2.11 or later.
 
-- **Data attribute**: `entity_id`
-  - **Optional**: No.
-  - **Description**: The entity_id of the player holding the queue to be retrieved.
-  - **Example**: `media_player.kitchen_speaker`
+### Playback speed
+
+The Music Assistant integration creates a **Playback speed** number entity for each player. It sets the speed of the current item in the player's queue, from half speed (0.5) to three times the normal speed (3.0). This works for audiobooks and podcast episodes, also while they are paused. For any other item, such as music, and while the queue is empty, the entity is unavailable.
+
+While a player plays along with another player, the entity sets the speed in the queue of that other player.
+
+The **Playback speed** entity is disabled by default. To use it, [enable the entity](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) first. It requires Music Assistant server version 2.11 or later.
+
+### Player options
+
+If a player provider supports player options, the Music Assistant integration exposes additional entities. For example, you may have a number entity to adjust the media player's bass or treble value. Refer to the [Player documentation](https://www.music-assistant.io/player-support/) to see whether your player supports this.
+
+{% include integrations/actions.md %}
 
 ## Notes
 
 - Any Home Assistant players added to Music Assistant will appear duplicated as the MA version of the player is created. The original HA player can be hidden if desired.
+
+## Supported devices
+
+This integration requires Music Assistant server version 2.4 or later. The integration can connect to Music Assistant servers hosted as an app or in a separate Docker container.
+
+Music Assistant supports a [wide range of devices](https://www.music-assistant.io/player-support/) both natively and through the [Home Assistant provider](https://www.music-assistant.io/player-support/home-assistant/). The Home Assistant provider, when installed, allows any Home Assistant media player to appear as a player in Music Assistant and thereby benefit from the advanced playback functionality that Music Assistant provides. As a general note, if there is a native Music Assistant provider then devices should be added via that method instead of using the Home Assistant media player. Any limitations associated with the providers are described on the related Player Provider page in the [Music Assistant documentation](https://www.music-assistant.io/).
+
+## Known limitations
+
+The data returned by the `get_queue` action will be partially limited if the item is not in the library (For example, if an item was selected for playback directly from Spotify). Metadata such as favorite status, explicit status, last played, played count, and disc art URL are only available for items that are in the MA library.
+
+Radio mode is only available with certain music providers, and an error will be shown if attempting to enable radio mode on an item that isn't linked to one of those providers. Review the [Music Assistant documentation](https://www.music-assistant.io/music-providers/#summary) to identify which providers support this functionality.
+
+## Troubleshooting
+
+### Can’t find the MA actions
+
+#### Symptom: No Music Assistant actions are shown in the editor
+
+When trying to set up a script or automation via the GUI, no MA actions can be found.
+
+##### Description
+
+This means the app may have been installed, but the integration has not.
+
+##### Resolution
+
+Go to the [Configuration section](/integrations/music_assistant/#configuration) and install the integration.
 
 ## Removing the integration
 
@@ -202,4 +162,4 @@ This integration follows standard integration removal.
 
 {% include integrations/remove_device_service.md %}
 
-After deleting the integration, go to the {% my supervisor_addon title="**Settings** > **Add-ons**" addon="music_assistant" %} and remove the **Music Assistant** add-on from there as well (if installed).
+After deleting the integration, go to the {% my supervisor_addon title="**Settings** > **Apps**" addon="music_assistant" %} and remove the **Music Assistant** app from there as well (if installed).
