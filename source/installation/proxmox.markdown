@@ -75,7 +75,13 @@ Prerequisites:
 To set up Home Assistant OS on Proxmox, follow these steps:
 
 1. In the Home Assistant Installer, select **Let's go**.
+
+   ![The welcome screen of the Home Assistant Installer.](/images/installation/proxmox/welcome.png)
+
 2. On the **What would you like to install on?** screen, select **Proxmox server**.
+
+   ![The What would you like to install on? screen with the Proxmox server option.](/images/installation/proxmox/path-selection.png)
+
 3. On the **Connect to Proxmox VE** screen, enter the **Server URL**, **Username**, and **Password**.
    - If your account uses two-factor authentication, also enter the **Authenticator app code (optional)**.
 
@@ -84,13 +90,28 @@ To set up Home Assistant OS on Proxmox, follow these steps:
 4. Select **Next**.
    - If the installer asks **Trust this Proxmox server?**, check that the server is your own Proxmox server, then select **Trust and connect**. For details, refer to [Checking the certificate of your Proxmox server](#checking-the-certificate-of-your-proxmox-server).
 5. On the **Configure virtual machine** screen, select the **Node**, the **Storage** for the virtual machine disk, and the **Network bridge**.
+
+   ![The Configure virtual machine screen. The display name is home-assistant, the node is pve, the storage is local, the network bridge is vmbr0, the VM ID is 100, and the sliders are set to 4 CPU cores, 4 GB of memory, and a 32 GB disk.](/images/installation/proxmox/02-configure.png)
+
    - If your network uses <abbr title="virtual local area networks">VLANs</abbr>, open **Advanced**, then enter the **VLAN tag (optional)**. The network bridge must be VLAN-aware.
+
+     ![The Advanced section of the Configure virtual machine screen with the VLAN tag (optional) field.](/images/installation/proxmox/02c-advanced-vlan.png)
+
 6. If the installer shows **Import storage required** below **Network bridge**, select **Enable Import...**. Then check the name of the storage and select **Enable Import**.
+
+   ![The Configure virtual machine screen with Import storage required below Network bridge. The Enable Import button is highlighted, and the Next button is unavailable.](/images/installation/proxmox/02a-import-storage-required.png)
+
+   ![The Enable Import on storage? dialog with the Not now and Enable Import buttons.](/images/installation/proxmox/02b-enable-import-dialog.png)
+
+   - Until a storage has the import content type, **Next** isn't available.
    - The import content type applies to your entire Proxmox cluster and stays enabled after the installation. To disable it later, refer to [Disabling the import content type on a storage](#disabling-the-import-content-type-on-a-storage).
    - Result: The installer adds the import content type to that storage. The other content types of the storage don't change.
 7. On the same screen, check the **Display name**, **VM ID**, **CPU cores**, **Memory**, and **Disk size** of the virtual machine, then select **Next**.
    - The defaults suit most homes. For what each setting means, refer to [Virtual machine settings](#virtual-machine-settings).
 8. On the **Ready to install** screen, check your settings, then select **Install**.
+
+   ![The Ready to install screen of the Home Assistant Installer. It lists the Proxmox node, the storage, the network bridge, the virtual machine settings, and the Home Assistant OS version.](/images/installation/proxmox/03-confirm.png)
+
    - The installer downloads the Home Assistant Operating System and uploads the image to your Proxmox server. Then it creates and starts the virtual machine and waits while Home Assistant installs. Allow up to 20 minutes, depending on your internet connection.
    - If you close the installer during the last step, the virtual machine keeps running and Home Assistant finishes installing on its own.
    - If the installer shows an error, follow what it says. For example, "The virtual machine did not report an IPv4 address within 5 minutes" means that you check in Proxmox that the virtual machine is running and connected to your network.
@@ -98,11 +119,16 @@ To set up Home Assistant OS on Proxmox, follow these steps:
 
    ![The Home Assistant Installer at step 1 of 6, downloading Home Assistant OS. A progress bar shows 0 of 419.4 MB.](/images/installation/proxmox/04-progress.png)
 
+   ![The You're all set! screen. It says that Home Assistant is running on Proxmox, lists two next steps, and warns that the installer enabled the import content type on the local storage.](/images/installation/proxmox/05-success.png)
+
 ### Accessing Home Assistant
 
 When the installer shows **You're all set!**, open Home Assistant from there:
 
 1. On the **You're all set!** screen, select the address of Home Assistant.
+
+   ![The top of the You're all set! screen. Under Next steps, it says to open 192.168.1.150 in your browser.](/images/installation/proxmox/06-access-address.png)
+
    - If you closed the installer, enter `http://homeassistant.local` in your browser instead. If that doesn't open, use the IP address of the virtual machine. It shows in the Proxmox web interface, on the **Summary** of the virtual machine.
    - Result: Home Assistant opens in your browser.
 
@@ -144,6 +170,9 @@ To make sure the installer is connected to your own server, compare the certific
 2. Under **Certificates**, select the certificate, then select **View Certificate**.
    - If the list has `pveproxy-ssl.pem`, select that certificate. Otherwise, select `pve-ssl.pem`.
 3. Compare the fingerprint in Proxmox with the **Certificate fingerprint (SHA-256)** in the installer.
+
+   ![The Connect to Proxmox VE screen with the Trust this Proxmox server? dialog. It shows the certificate fingerprint and the Cancel and Trust and connect buttons.](/images/installation/proxmox/01a-trust-server.png)
+
    - If the fingerprints match, select **Trust and connect**.
    - If the fingerprints don't match, or you didn't expect the question, select **Cancel**.
 
