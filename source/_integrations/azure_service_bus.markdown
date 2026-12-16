@@ -67,7 +67,20 @@ If you plan to send all state changes from one or more entities within Home Assi
 
 The notification service will translate the data given to a JSON object on the service bus. The `message` field will always be set, but the fields `target` and `title` are optional and are only included in the service bus message if set. Any input given in the `data` section, will be flattened to the root of the JSON object and follow the structure given. All input given in the data section will be included in the message.
 
-For an example of how the data of an action translates to a message on the service bus, see the [Azure Service Bus automation examples](#azure-service-bus-automation-examples).
+For example, the [automation that sends a message at sunset](#automation-send-a-message-to-the-service-bus-at-sunset) results in the following message, which can be retrieved from a queue or topic subscription:
+
+```json
+{
+  "message": "Sun is going down",
+  "title": "Good evening",
+  "sun_direction": "Down",
+  "custom_field": 123,
+  "custom_object": {
+    "trigger_more": true,
+    "explain": "It's starting to get dark"
+  }
+}
+```
 
 ## Azure Service Bus automation examples
 
@@ -108,18 +121,3 @@ automation: |
 {% endexample %}
 
 {% enddetails %}
-
-The message that can be retrieved from a queue or topic subscription:
-
-```json
-{
-  "message": "Sun is going down",
-  "title": "Good evening",
-  "sun_direction": "Down",
-  "custom_field": 123,
-  "custom_object": {
-    "trigger_more": true,
-    "explain": "It's starting to get dark"
-  }
-}
-```

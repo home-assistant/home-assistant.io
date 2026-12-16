@@ -296,6 +296,8 @@ Announce motion on the Alexa device you used last. This example needs the ["Last
 
 {% details "YAML example for replying on the last Alexa device used" %}
 
+Replace `binary_sensor.motion` with the entity ID of your motion sensor.
+
 {% example %}
 automation: |
   alias: "Notify using the last Alexa device"

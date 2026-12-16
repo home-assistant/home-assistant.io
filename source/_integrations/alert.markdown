@@ -298,17 +298,19 @@ Alerts keep reminding you until a problem is solved. With the alert actions, you
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: acknowledge an alert from a phone notification
+### Automation: Acknowledge an alert from a phone notification
 
 Your alert sends a notification with an **Acknowledge** button to your phone. When you select the button, this automation acknowledges the alert, so you don't get more reminders.
 
 - **Trigger**: Manual event received
   - **Event type**: `mobile_app_notification_action`
   - **Event data**: `action: ACKNOWLEDGE_GARAGE`
-- **Action**: Alert: Turn off
-  - **Target**: Garage door alert
+- **Action**: Turn off
+  - **Target**: Garage door (`alert.garage_door`)
 
 {% details "YAML example for acknowledging an alert from a phone notification" %}
+
+Replace `alert.garage_door` with the entity ID of your alert.
 
 {% example %}
 automation: |
@@ -338,6 +340,8 @@ When you select the **Acknowledge** button in the Telegram message of the [Teleg
 
 {% details "YAML example for stopping alerts from a Telegram button" %}
 
+Replace `alert.garage_door` with the entity ID of your alert.
+
 {% example %}
 automation: |
   alias: "Telegram callback to stop alerts for garage door"
@@ -354,17 +358,19 @@ automation: |
 
 {% enddetails %}
 
-### Automation: turn the alert back on when you leave
+### Automation: Turn the alert back on when you leave
 
 You acknowledged the garage door alert while you were home. When you leave, you want reminders again if the door is still open.
 
 - **Trigger**: Zone left
-  - **Target**: You
+  - **Target**: You (`person.you`)
   - **Zone**: Home
-- **Action**: Alert: Turn on
-  - **Target**: Garage door alert
+- **Action**: Turn on
+  - **Target**: Garage door (`alert.garage_door`)
 
 {% details "YAML example for turning an alert back on when you leave" %}
+
+Replace the entity IDs with the ones of your person and alert.
 
 {% example %}
 automation: |

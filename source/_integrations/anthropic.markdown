@@ -193,12 +193,13 @@ This automation turns Claude into a Telegram chatbot using the [Telegram bot int
 
 {% details "YAML example for a Claude Telegram chatbot" %}
 
+Replace the entity IDs with the ones of your Telegram bot event entity and Claude conversation agent.
+
 {% example %}
 automation: |
   alias: "Claude Telegram chatbot"
   triggers:
     - trigger: state
-      # Replace with your Telegram bot event entity
       entity_id: event.bot_update_event
   conditions:
     - >
@@ -206,7 +207,6 @@ automation: |
   actions:
     - action: conversation.process
       data:
-        # Replace with your Claude conversation entity
         agent_id: conversation.claude_conversation
         conversation_id: "telegram_{{ trigger.to_state.attributes.chat_id }}"
         text: "{{ trigger.to_state.attributes.text }}"

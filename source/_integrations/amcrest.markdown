@@ -362,6 +362,8 @@ This {% term automation %} detects when someone presses the doorbell call button
 
 {% details "YAML example for a doorbell press" %}
 
+Replace `light.living_room` with the entity ID of the light you want to flash.
+
 <!-- textlint-disable terminology -->
 {% example %}
 automation: |

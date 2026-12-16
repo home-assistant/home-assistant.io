@@ -196,6 +196,8 @@ Clear the search text whenever the on-screen keyboard is activated.
 
 {% details "YAML example for clearing the search text" %}
 
+Replace `YOUR_CONFIG_ENTRY_ID` with the ID of your Apple TV (see [Keyboard](#keyboard)).
+
 {% example %}
 automation: |
   alias: "Always start with clear Apple TV search text"
@@ -225,6 +227,8 @@ Type a search query when the on-screen keyboard appears.
   - **Text**: `Severance`
 
 {% details "YAML example for typing a search query" %}
+
+Replace `YOUR_CONFIG_ENTRY_ID` with the ID of your Apple TV (see [Keyboard](#keyboard)).
 
 {% example %}
 automation: |
