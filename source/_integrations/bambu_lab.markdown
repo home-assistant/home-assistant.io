@@ -72,11 +72,11 @@ The **Bambu Lab** integration adds your printer as a device, with the following 
 ### Binary sensors
 
 - **Door**
-  - **Description**: Whether the door of the printer is open.
+  - **Description**: Whether the door of the printer is open. This is a diagnostic entity.
   - **Available for printers**: Printers with a door sensor.
-  - **Remarks**: The X1 Carbon and X1E only report their door with recent firmware. With older firmware, Home Assistant doesn't add this sensor.
+  - **Remarks**: The X1 Carbon and X1E only report their door with recent firmware. With older firmware, Home Assistant doesn't add this sensor. If you update the firmware after you add the printer, reload the integration to get the sensor.
 - **Top cover**
-  - **Description**: Whether the top cover of the printer is open.
+  - **Description**: Whether the top cover of the printer is open. This is a diagnostic entity.
   - **Available for printers**: Printers with a top cover sensor.
 
 ### Buttons
