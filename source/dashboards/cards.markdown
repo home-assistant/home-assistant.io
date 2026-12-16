@@ -82,15 +82,17 @@ This method is useful, for example, if you are on the page of a device and want 
 
 You can choose to show or hide certain cards or [badges](/dashboards/badges/) based on different conditions. You can use conditions about the person viewing the dashboard and their device, such as **User**, **Screen**, **Location**, and **Time**. You can also use the same conditions as in automations, such as **Entity state**, **Template**, **Sun**, **Zone**, and **Device**. The [available conditions](/dashboards/conditional/#conditions-options) are the same as the ones for the conditional card.
 
-1. On the **Visibility** tab, select **Add condition**.
-   - Troubleshooting: Don't see a **Visibility** tab?
-     - It is not available inside nested cards: vertical stack, horizontal stack, and grid card
+1. Go to the visibility settings and select **Add condition**.
+   - On the tile card and the entity badge, they are on the **Extras** tab, under **Visibility**.
+   - On the other cards and badges, they are on the **Visibility** tab.
+   - Troubleshooting: Don't see the visibility settings?
+     - They are not available inside nested cards: vertical stack, horizontal stack, and grid card.
 2. Select the type of condition, and enter the parameters.
    - If you define multiple conditions, the card or badge is only shown when all conditions are met.
    - If you did not define any conditions, the card or badge is always shown to all users.
 3. To change the order of the conditions, drag a condition by its handle {% icon "mdi:drag-horizontal-variant" %}.
 4. Check the result before you save.
-   - At the top of the tab, **Current visibility** shows whether the card or badge would be shown right now.
+   - At the top of the visibility settings, **Current visibility** shows whether the card or badge would be shown right now.
    - Each condition shows whether it passes right now, for example **Condition passes** or **Condition did not pass**.
 5. Select **Save**.
 
