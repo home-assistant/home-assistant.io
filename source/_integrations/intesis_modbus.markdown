@@ -279,19 +279,6 @@ The gateway identified itself as a model for a brand that the integration doesn'
 
 There is no workaround. Refer to the list of [supported devices](#supported-devices).
 
-### Symptom: "The gateway found is not the model this entry was set up as"
-
-When reconfiguring a gateway, the form shows this message.
-
-#### Description
-
-The gateway that answers with the new settings is made for another air conditioner brand than the one the entry was set up for. The devices and entities of an entry belong to its gateway model, so an entry can't switch to another model.
-
-#### Resolution
-
-1. To keep the same gateway, make sure the connection and the **Modbus unit ID** are those of that gateway, then submit the form again.
-2. To use the other gateway, remove the integration entry and add the gateway again.
-
 ### Symptom: "The device at this unit ID did not identify itself as a supported Intesis gateway"
 
 When trying to set up the integration, the form shows this message.
@@ -304,6 +291,23 @@ A device answered at this unit ID, but it isn't a supported gateway. This happen
 
 1. Make sure the **Modbus unit ID** is the address of the gateway, then submit the form again.
 2. Check that your gateway is in the list of [supported devices](#supported-devices).
+
+{% enddetails %}
+
+{% details "Can't reconfigure the gateway" %}
+
+### Symptom: "The gateway found is not the model this entry was set up as"
+
+When reconfiguring a gateway, the form shows this message.
+
+#### Description
+
+The gateway that answers with the new settings is made for another air conditioner brand than the one the entry was set up for. The devices and entities of an entry belong to its gateway model, so an entry can't switch to another model.
+
+#### Resolution
+
+1. To keep the same gateway, make sure the connection and the **Modbus unit ID** are those of that gateway, then submit the form again.
+2. To use the other gateway, remove the integration entry and add the gateway again.
 
 {% enddetails %}
 
