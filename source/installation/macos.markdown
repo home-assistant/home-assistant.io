@@ -96,10 +96,6 @@ With the Home Assistant Operating System installed and accessible, you can conti
 The virtual machine keeps running after you close the installer.
 To stop or start it later, open UTM.
 
-## Removing the Home Assistant Installer
-
-{% include installation/removing_installer.md %}
-
 ## Virtual machine settings
 
 The installer creates the virtual machine with the following settings:
