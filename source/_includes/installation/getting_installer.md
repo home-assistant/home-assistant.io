@@ -1,3 +1,11 @@
+{% comment %}
+The macOS steps are shared with the macOS installation page. Inside the tabbed block, every line needs 4 spaces of indentation, so the steps are indented after including them.
+{% endcomment -%}
+{% capture macos_steps %}{% include installation/getting_installer_macos.md %}{% endcapture -%}
+{% capture newline %}
+{% endcapture -%}
+{% capture indented_newline %}
+    {% endcapture -%}
 The Home Assistant Installer runs on your computer, not on the {{ include.device }}.
 It's available for Windows, macOS, and Linux.
 It looks up the latest version of the {% term "Home Assistant Operating System" %}, downloads it from GitHub, and verifies its signature, so your computer needs an internet connection.
@@ -37,20 +45,7 @@ It looks up the latest version of the {% term "Home Assistant Operating System" 
 
     - A Mac with macOS 14.5 or newer. The same installer works on Macs with Apple silicon and on Macs with an Intel processor.
 
-    To download, install, and start the Home Assistant Installer:
-
-    1. Go to the [releases of the Home Assistant Installer](https://github.com/home-assistant/installer/releases).
-    2. Under **Assets** of the newest release, download the file that ends in `_universal.dmg`.
-    3. Double-click the downloaded `.dmg` file.
-       - Result: A window opens showing the `Home Assistant Installer.app` file and a shortcut to the **Applications** folder.
-    4. In that window, drag the `Home Assistant Installer.app` file onto the **Applications** folder shortcut.
-       - Don't start the installer from this window. The installer can only update itself when it's in the **Applications** folder.
-    5. In the **Finder** sidebar, select the eject button next to **Home Assistant Installer**.
-       - Result: The disk image is closed. You can delete the `.dmg` file.
-    6. In the **Finder**, open the **Applications** folder and double-click the `Home Assistant Installer.app` file.
-       - On macOS 15 or later, the first time you start the installer, macOS asks whether it may find devices on your local network. Select **Allow**. The installer needs this to find your new Home Assistant.
-       - If you selected **Don't Allow**, go to **System Settings** > **Privacy & Security** > **Local Network** and turn on **Home Assistant Installer**.
-       - Result: The installer opens on its welcome screen. Below **Let's go**, it lists the Home Assistant systems it finds on your network. You don't need to select one of them.
+    {{ macos_steps | strip | replace: newline, indented_newline }}
 
 - title: Linux
   content: |
