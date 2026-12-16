@@ -321,11 +321,11 @@
   writing-home-assistant-with-raspberry-pi-imager: /installation/raspberrypi/#step-3-writing-home-assistant-os-to-your-sd-card
   write-the-image-to-your-sd-card: /installation/raspberrypi/#step-3-writing-home-assistant-os-to-your-sd-card
   install-home-assistant-operating-system: /installation/raspberrypi/#step-3-writing-home-assistant-os-to-your-sd-card
-  installing-home-assistant-operating-system: /installation/raspberrypi/#writing-home-assistant-os-to-your-sd-card
+  installing-home-assistant-operating-system: /installation/raspberrypi/#step-3-writing-home-assistant-os-to-your-sd-card
   install-home-assistant-container: /installation/raspberrypi-other/
-  start-up-your-raspberry-pi: /installation/raspberrypi/#starting-up-your-raspberry-pi
-  access-home-assistant: /installation/raspberrypi/#accessing-home-assistant
-  downloading-the-home-assistant-image: /installation/raspberrypi/#writing-home-assistant-os-to-your-sd-card
+  start-up-your-raspberry-pi: /installation/raspberrypi/#step-4-starting-up-your-raspberry-pi
+  access-home-assistant: /installation/raspberrypi/#step-5-opening-home-assistant
+  downloading-the-home-assistant-image: /installation/raspberrypi/#step-3-writing-home-assistant-os-to-your-sd-card
 "/installation/odroid/":
   enabling-spi-boot-mode: /installation/odroid/#connecting-an-odroid-n2-without-an-adapter
   enabling-usb-drive-mode: /installation/odroid/#connecting-an-odroid-n2-without-an-adapter
