@@ -50,14 +50,29 @@ Travel time:
   description: The estimated time, in seconds, for the cover to fully open or close. Enter a value between 1 and 120 seconds. The default is 25 seconds.
 {% endconfiguration_basic %}
 
-## Examples
+## Comelit SimpleHome automation examples
+
+Use your Comelit alarm and covers to secure your home when you leave. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
 
 ### Automation: Activate the alarm when you leave home
 
-```yaml
-automation:
-- alias: "Arm alarm away"
-  id: "arm_alarm_away"
+Arm the alarm when everyone has left home.
+
+- **Trigger**: Zone occupancy cleared
+  - **Zone**: Home (`zone.home`)
+- **Action**: Arm alarm away
+  - **Target**: Home (`alarm_control_panel.home`)
+  - **Code**: `12345`
+
+{% details "YAML example for activating the alarm when you leave" %}
+
+Replace `alarm_control_panel.home` with the entity ID of your alarm, and `12345` with your alarm code.
+
+{% example %}
+automation: |
+  alias: "Arm alarm away"
   triggers:
     - trigger: zone.occupancy_cleared
       options:
@@ -68,27 +83,40 @@ automation:
         entity_id: alarm_control_panel.home
       data:
         code: "12345"
-```
+{% endexample %}
+
+{% enddetails %}
 
 ### Automation: Close the covers at sunset if you are not at home
 
-```yaml
-automation:
-- alias: Close covers at sunset
-  id: "covers_close_sunset"
-  trigger:
-   - trigger: sun.sunset
-  condition:
-    conditions:
-      - alias: "condition alias (not home)"
-        condition: zone.occupancy_is_not_detected
-        options:
-          zone: zone.home
+At sunset, close all covers if nobody is at home.
+
+- **Trigger**: Sunset
+- **Condition**: Zone occupancy is not detected
+  - **Zone**: Home (`zone.home`)
+- **Action**: Close cover
+  - **Target**: Group home covers (`cover.group_home_covers`)
+
+{% details "YAML example for closing the covers at sunset" %}
+
+Replace `cover.group_home_covers` with the entity ID of your covers.
+
+{% example %}
+automation: |
+  alias: "Close covers at sunset"
+  triggers:
+    - trigger: sun.sunset
+  conditions:
+    - condition: zone.occupancy_is_not_detected
+      options:
+        zone: zone.home
   actions:
-    entity_id:
-      - cover.group_home_covers
-    action: cover.close_cover
-```
+    - action: cover.close_cover
+      target:
+        entity_id: cover.group_home_covers
+{% endexample %}
+
+{% enddetails %}
 
 ## Data updates
 
