@@ -146,7 +146,7 @@ Home Assistant only adds the buttons if the printer accepts commands. A printer 
 
 ### AMS units
 
-Home Assistant adds each AMS that is connected to the printer as a device of its own. The device gets the name that the Bambu Lab apps show for the AMS, like **AMS-A**, **AMS-B**, or **HT-A**, and has the following sensors.
+Home Assistant adds each AMS that is connected to the printer and provides at least one of these sensors as a device of its own. The device gets the name that the Bambu Lab apps show for the AMS, like **AMS-A**, **AMS-B**, or **HT-A**, and has the following sensors.
 
 - **Humidity**
   - **Description**: The humidity inside the AMS, in percent.
