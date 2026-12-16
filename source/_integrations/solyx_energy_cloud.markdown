@@ -1,20 +1,7 @@
 ---
-title: Solyx Energy Cloud
-description: Instructions on how to monitor and control your Solyx Energy Nymo devices in Home Assistant.
+description: Instructions on how to monitor your Solyx Energy Nymo devices in Home Assistant.
 ha_release: 2026.11
-ha_categories:
-  - energy.meters_monitoring
-  - energy.solar_batteries
-ha_platforms:
-  - select
-  - sensor
-ha_iot_class: Cloud Polling
-ha_quality_scale: bronze
-ha_config_flow: true
-ha_codeowners:
-  - '@MartinaeyNL'
 ha_domain: solyx_energy_cloud
-ha_integration_type: hub
 related:
   - url: https://www.solyxenergy.nl
     title: Solyx Energy website

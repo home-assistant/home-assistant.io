@@ -1,6 +1,6 @@
 {
   "domain": "collection_image",
-  "name": "Collection image",
+  "name": "Image Collection",
   "integration_type": "helper",
   "codeowners": [
     "@karwosts"
