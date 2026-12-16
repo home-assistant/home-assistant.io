@@ -302,7 +302,7 @@ When reconfiguring a gateway, the form shows this message.
 
 #### Description
 
-The gateway that answers with the new settings is made for another air conditioner brand than the one the entry was set up for. The devices and entities of an entry belong to its gateway model, so an entry can't switch to another model.
+The gateway that answers with the new settings is another model than the one the entry was set up for, for example a gateway made for another air conditioner brand. The devices and entities of an entry belong to its gateway model, so an entry can't switch to another model.
 
 #### Resolution
 
