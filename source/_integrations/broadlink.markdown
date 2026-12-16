@@ -137,7 +137,10 @@ script:
           command_type: rf
 ```
 
-When the LED blinks for the first time, press and hold the button to sweep the frequency. Then wait for the LED to blink again and press the button a second time to capture the code.
+How you press the button depends on the **RF learning frequency** setting of your RM4 pro, on its device page:
+
+- **433.92 MHz** or **315 MHz**: the Broadlink listens on that frequency straight away. When the LED blinks, press the button once. Most RF remotes use one of these two frequencies, often printed on the back of the remote or in its manual.
+- **Sweep** (the default, and the only option on other models): the Broadlink searches for the frequency first. When the LED blinks for the first time, press and hold the button until the search finds it. Then wait for the LED to blink again and press the button a second time to capture the code. Some remotes stop sending while the button is held, so the search can take several tries. If you know the frequency, choosing it is easier.
 
 The codes will be stored in the same way as the IR codes. You don't need to specify `command_type` to send them because this information is stored in the first byte of the code.
 
@@ -377,7 +380,9 @@ script:
 
 ## Select
 
-The `select` {% term entities %} allow you to control the weekday of your Broadlink devices. These entities are created automatically when you configure supported devices.
+The `select` {% term entities %} allow you to control the weekday of your Broadlink thermostats. These entities are created automatically when you configure supported devices.
+
+An RM4 pro also gets an **RF learning frequency** select. It sets the frequency the remote listens on when it learns an RF code: **Sweep** (the default) searches for it while you hold the button, and **433.92 MHz** or **315 MHz** listen there straight away, so one press is enough. See [Learning RF codes](#learning-rf-codes).
 
 ## Sensor
 
