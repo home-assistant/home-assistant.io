@@ -60,11 +60,13 @@ Every 5 minutes, get the Flume notifications and send the most recent usage aler
   - **Response variable**: `notifications`
 - **Action**: If-then
   - **If**: Template, which checks if there is a usage alert
-  - **Then**: Send a notification with all, with the title and message of the most recent usage alert, using the templates from the YAML example
+  - **Then**: Send a notification message
+    - **Target**: My Device (`notify.my_device`)
+    - **Message** and **Title**: The message and title of the most recent usage alert, using the templates from the YAML example
 
 {% details "YAML example for a usage alert notification" %}
 
-Replace `YOUR_CONFIG_ENTRY_ID` with the config entry ID of your Flume integration.
+Replace `YOUR_CONFIG_ENTRY_ID` with the config entry ID of your Flume integration, and `notify.my_device` with your notification device.
 
 {% example %}
 automation: |
@@ -82,7 +84,9 @@ automation: |
           {{ notifications.notifications
              | selectattr('type', 'equalto', 1) | list | length > 0 }}
       then:
-        - action: notify.all
+        - action: notify.send_message
+          target:
+            entity_id: notify.my_device
           data:
             message: >
               {%- set usage_alert = notifications.notifications
