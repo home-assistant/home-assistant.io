@@ -59,7 +59,7 @@ Insteon switches and dimmers (such as SwitchLinc and KeypadLinc), KeypadLinc sec
 Each event includes a `direction` attribute (`up` or `down`). What it tells you depends on the type of button:
 
 - On paddles and on/off button pairs, such as SwitchLinc dimmers or 1-button and 4-button Mini Remotes, `direction` is the side that was pressed.
-- On single buttons, such as KeypadLinc buttons or the buttons on an 8-button Mini Remote, `direction` is the command the button sent, `up` for on and `down` for off. In toggle mode, this alternates with each press.
+- On single buttons, such as KeypadLinc buttons or the buttons on an 8-button Mini Remote, `direction` is the command the button sent: `up` for on or fade up, and `down` for off or fade down. In toggle mode, this alternates with each press.
 
 Primary load buttons and the first button of a remote are enabled by default. KeypadLinc secondary buttons and the other buttons of a remote are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) to avoid creating unused entities. To use them, enable the entity from the device page.
 
