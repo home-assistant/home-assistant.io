@@ -943,7 +943,7 @@ The card needs grid consumption in your energy configuration. Without it, the ca
 For each day, the card takes the 3 hours in which your home used the least energy and averages them. The standby power is the middle value (median) of those days. A few nights in which the car charges or the heat pump runs don't change the result this way.
 
 - The card needs at least 3 full days of statistics.
-- If the selected period is shorter than 7 days, the card uses the 30 days up to the end of that period. The card shows which days were used.
+- If the selected period is shorter than 7 days, the card uses the 30 full days up to the end of that period. Today is left out as long as it is not over. The card shows which days were used.
 - The cost per year is the energy per year multiplied by your average grid import price in those days. The cost is hidden if you don't track the cost of your grid consumption.
 - Anything that is on all day counts as standby. This includes a server that runs all day or a heat pump during a cold spell.
 
