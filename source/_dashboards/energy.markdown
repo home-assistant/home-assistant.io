@@ -921,6 +921,57 @@ The grid energy balance card shows your net grid energy as an equation: imported
 type: energy-grid-balance
 ```
 
+## Standby power
+
+<p class='img'>
+  <img src='/images/dashboards/energy/standby-power.png' alt='Screenshot of the standby power card'>
+  Screenshot of the Standby power card.
+</p>
+
+The standby power card shows the power your home uses when nothing is happening, such as at night or when nobody is home. It shows:
+
+- The standby power in W.
+- The energy and the cost this adds up to per year.
+- The share of your home's consumption that is standby.
+- The difference with the compared period, if you compare periods in the [energy date picker](#energy-date-picker).
+- The power your [individual devices](/docs/energy/individual-devices/) use in the quiet hours. The part that none of your devices account for is shown as **Untracked**.
+
+The card needs grid consumption in your energy configuration. Without it, the card is not shown.
+
+### How the standby power is calculated
+
+For each day, the card takes the 3 hours in which your home used the least energy and averages them. The standby power is the middle value (median) of those days. A few nights in which the car charges or the heat pump runs don't change the result this way.
+
+- The card needs at least 3 full days of statistics.
+- If the selected period is shorter than 7 days, the card uses the 30 days up to the end of that period. The card shows which days were used.
+- The cost per year is the energy per year multiplied by your average grid import price in those days. The cost is hidden if you don't track the cost of your grid consumption.
+- Anything that is on all day counts as standby. This includes a server that runs all day or a heat pump during a cold spell.
+
+### YAML configuration
+
+The following YAML options are available:
+
+{% configuration %}
+type:
+  required: true
+  description: "`energy-standby-power`"
+  type: string
+collection_key:
+  required: false
+  description: "Collection key to use for the card. This links the card to a specific energy dashboard collection. If not provided, defaults to the current dashboard page URL."
+  type: string
+title:
+  required: false
+  description: The title of the card.
+  type: string
+{% endconfiguration %}
+
+### Example
+
+```yaml
+type: energy-standby-power
+```
+
 ## Solar consumed gauge
 
 <p class='img'>
