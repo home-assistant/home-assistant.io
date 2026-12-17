@@ -149,7 +149,7 @@ Home Assistant only adds the buttons if the printer accepts commands. A printer 
 
 ### AMS units
 
-Home Assistant adds each AMS that is connected to the printer and provides at least one of these sensors as a device of its own. The device gets the name that the Bambu Lab apps show for the AMS, like **AMS-A**, **AMS-B**, or **HT-A**, and has the following sensors.
+Home Assistant adds each AMS that is connected to the printer and provides at least one of these entities as a device of its own. The device gets the name that the Bambu Lab apps show for the AMS, like **AMS-A**, **AMS-B**, or **HT-A**, and has the following entities.
 
 - **Humidity**
   - **Description**: The humidity inside the AMS, in percent.
@@ -157,10 +157,17 @@ Home Assistant adds each AMS that is connected to the printer and provides at le
 - **Temperature**
   - **Description**: The temperature inside the AMS.
   - **Available for**: AMS units that measure the temperature, like the AMS 2 Pro and the AMS HT.
+- **Drying**
+  - **Description**: Whether the AMS is drying its filament.
+  - **Available for**: AMS units that can dry filament, like the AMS 2 Pro and the AMS HT.
+- **Drying finish**
+  - **Description**: The date and time the AMS is expected to finish drying its filament.
+  - **Available for**: AMS units that can dry filament, like the AMS 2 Pro and the AMS HT.
+  - **Remarks**: Calculated from the remaining time the printer reports. Only has a value while the AMS is drying. To keep the value steady, it only changes when the estimate moves by two minutes or more.
 
-An AMS without these sensors, like the AMS Lite, doesn't get a device yet.
+An AMS without these entities, like the AMS Lite, doesn't get a device yet.
 
-Some printers only report the humidity and the temperature of an AMS with recent firmware. With older firmware, Home Assistant doesn't add these sensors. If you update the firmware or connect an AMS after you add the printer, reload the integration to get them.
+Some printers only report the humidity, the temperature, and the drying of an AMS with recent firmware. With older firmware, Home Assistant doesn't add these entities. If you update the firmware or connect an AMS after you add the printer, reload the integration to get them.
 
 ## Bambu Lab automation examples
 
