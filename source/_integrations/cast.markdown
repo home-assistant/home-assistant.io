@@ -78,8 +78,8 @@ action: |
 
 ### Camera casting behavior
 
-- While a camera plays, the state of the media player is `playing`.
-  You can pause and resume it: pausing freezes the picture, resuming shows the live picture again, and a paused camera closes the app on the Cast device after 20 minutes.
+- While a camera streams, the state of the media player is `playing`, or `paused` after you pause it.
+  Pausing freezes the picture, resuming shows the live picture again, and a paused camera closes the app on the Cast device after 20 minutes.
   To stop the stream, use the stop button of the media player or the [**Stop media**](/actions/media_player.media_stop/) action.
   This closes the app on the Cast device.
 - Home Assistant falls back to HLS if the Cast device or the camera can't use WebRTC, or if the stream fails to start.
