@@ -66,7 +66,7 @@ On the power station:
 
 - **Total battery SoC**: The charge level across all battery packs, the built-in one included.
 - **Battery status**: Whether the batteries are idle, charging, or discharging.
-- **Time to full charge**, **Time to empty**: The device's own estimates. Time to full charge is only shown while the batteries charge, and time to empty while they discharge; the device does not update them otherwise.
+- **Time to full charge**, **Time to empty**: The device's own estimates. Time to full charge is only shown while the batteries charge, and time to empty while they discharge. The device does not update them otherwise.
 - **AC output power**, **AC output voltage**, **AC output current**, **Total AC output energy**: What the device is feeding to AC loads.
 - **PV 1 input voltage**, **PV 1 input current**, **PV 1 input power**, and the same for **PV 2** to **PV 4**: Each of the four solar inputs (MPPT trackers). An input with no panel connected reads 0.
 - **PV AC power**, **PV AC energy**, **Total PV input power**, **Total PV input energy**: Combined solar production.
