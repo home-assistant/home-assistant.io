@@ -1,7 +1,7 @@
 ---
 title: "Khadas VIM3"
 description: "Install the Home Assistant Operating System on a Khadas VIM3 with the Home Assistant Installer"
-installation_type: khadas-vim3
+installation_type: khadas
 ---
 
 You can use the [Home Assistant Installer](/installation/installer/) to install {% term "Home Assistant Operating System" %} on your Khadas VIM3.
@@ -52,7 +52,7 @@ To write Home Assistant OS to your SD card with the Home Assistant Installer:
 
 4. On the **Select your device** screen, select **Khadas VIM3**.
 
-   ![The Select your device screen with Khadas VIM3 selected.](/images/installation/khadas-vim3/03-device.png)
+   ![The Select your device screen with Khadas VIM3 selected.](/images/installation/khadas/03-device.png)
 
 5. Under **Select your drive**, select your SD card.
    - On Windows, the installer first says that writing to a drive needs administrator access. Select **Restart as administrator**, then select **Yes** in the Windows prompt. The installer opens again on this step, with your choices kept.
@@ -67,7 +67,7 @@ To write Home Assistant OS to your SD card with the Home Assistant Installer:
 
 6. On the **Ready to install** screen, check your selections, then select **Install**.
 
-   ![The Ready to install screen.](/images/installation/khadas-vim3/06-confirm.png)
+   ![The Ready to install screen.](/images/installation/khadas/06-confirm.png)
 
 7. In the **Erase drive and install?** dialog, select **Erase and install**.
 
@@ -80,7 +80,7 @@ To write Home Assistant OS to your SD card with the Home Assistant Installer:
 
 8. Keep the installer open and continue with [Starting up your Khadas VIM3](#step-4-starting-up-your-khadas-vim3).
 
-   ![The Almost there! screen.](/images/installation/khadas-vim3/09-success.png)
+   ![The Almost there! screen.](/images/installation/khadas/09-success.png)
 
 ### Step 4: Starting up your Khadas VIM3
 
