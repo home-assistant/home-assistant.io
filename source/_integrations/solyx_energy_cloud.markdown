@@ -14,7 +14,7 @@ related:
 ---
 
 The **Solyx Energy Cloud** {% term integration %} is used to integrate with Nymo Connect devices from [Solyx Energy](https://www.solyxenergy.nl).
-The Nymo controls an electric boiler with exactly the amount of solar energy that would otherwise be fed back into the grid.
+The Nymo Connect controls an electric boiler with exactly the amount of solar energy that would otherwise be fed back into the grid.
 It allows households to store their surplus solar power and minimize feed-in, without huge investments.
 
 ## Supported devices
