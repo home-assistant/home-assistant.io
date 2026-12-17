@@ -36,7 +36,7 @@ For instructions on getting the Home Assistant Installer, select your system und
 The Home Assistant Installer guides you through setting up the {% term "Home Assistant Operating System" %} on the following hardware or virtual machines:
 
 - **Raspberry Pi & other boards**: Single board computers, like a [Raspberry Pi](/installation/raspberrypi/) or an [ODROID](/installation/odroid/).
-- **Mini PC or other computer**: A small computer, like an [Intel NUC](/installation/generic-x86-64/), or a PC that you no longer use.
+- **Mini PC or other computer**: A small computer, like an [Intel NUC](/installation/mini-pc/), or a PC that you no longer use.
 - **Home Assistant hardware**: Reinstall Home Assistant on [Home Assistant Green](https://support.nabucasa.com/hc/categories/24638797677853), [Yellow](https://support.nabucasa.com/hc/categories/24734575925149), or Blue.
 - **Proxmox server**: A virtual machine on your [Proxmox](/installation/proxmox/) virtualization server.
 - **Virtual machine**: A virtual machine in the free UTM app, on a Mac with Apple silicon.

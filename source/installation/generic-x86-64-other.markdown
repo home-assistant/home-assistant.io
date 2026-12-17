@@ -3,8 +3,8 @@ title: "Home Assistant Container on a generic x86-64"
 description: "Instructions to install Home Assistant Container on a generic x86-64 using Docker."
 installation_type: generic-x86-64-other
 related:
-  - docs: /installation/generic-x86-64/
-    title: Installing the Home Assistant OS on a generic x86-64
+  - docs: /installation/mini-pc/
+    title: Installing Home Assistant OS on a mini PC
 ---
 
 {% comment %}

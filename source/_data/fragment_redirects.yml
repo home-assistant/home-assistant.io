@@ -355,44 +355,44 @@
   starting-up-your-odroid: /installation/odroid/#step-5-starting-up-your-odroid
   accessing-home-assistant: /installation/odroid/#step-6-opening-home-assistant
   removing-the-home-assistant-installer: /installation/installer/#removing-the-home-assistant-installer
-"/installation/generic-x86-64/":
-  creating-a-usb-installer: /installation/generic-x86-64/#step-3-installing-home-assistant-os-with-one-of-three-methods
-  installing-home-assistant-os-from-the-usb-installer: /installation/generic-x86-64/#step-3-installing-home-assistant-os-with-one-of-three-methods
-  writing-home-assistant-os-to-the-drive: /installation/generic-x86-64/#step-3-installing-home-assistant-os-with-one-of-three-methods
-  saving-the-iso-file: /installation/generic-x86-64/#step-3-installing-home-assistant-os-with-one-of-three-methods
-  installing-home-assistant-os-from-the-iso-file: /installation/generic-x86-64/#step-3-installing-home-assistant-os-with-one-of-three-methods
-  installing-home-assistant-from-the-usb-installer: /installation/generic-x86-64/#step-3-installing-home-assistant-os-with-one-of-three-methods
-  writing-home-assistant-to-the-drive: /installation/generic-x86-64/#step-3-installing-home-assistant-os-with-one-of-three-methods
-  installing-home-assistant-from-the-iso-file: /installation/generic-x86-64/#step-3-installing-home-assistant-os-with-one-of-three-methods
-  other-ways-to-install-home-assistant: /installation/generic-x86-64/#installing-home-assistant-operating-system
-  installing-home-assistant: /installation/generic-x86-64/#installing-home-assistant-operating-system
-  method-1-installing-with-a-usb-installer: /installation/generic-x86-64/#step-3-installing-home-assistant-os-with-one-of-three-methods
-  method-2-writing-the-drive-of-your-mini-pc: /installation/generic-x86-64/#step-3-installing-home-assistant-os-with-one-of-three-methods
-  method-3-installing-with-an-iso-file: /installation/generic-x86-64/#step-3-installing-home-assistant-os-with-one-of-three-methods
-  installing-from-ubuntu-on-a-usb-flash-drive: /installation/generic-x86-64/#installing-home-assistant-operating-system
-  writing-the-image-with-balenaetcher: /installation/generic-x86-64/#installing-home-assistant-operating-system
-  install-home-assistant-operating-system: /installation/generic-x86-64/#installing-home-assistant-operating-system
-  configure-the-bios-on-your-x86-64-hardware: /installation/generic-x86-64/#preparing-your-mini-pc
-  write-haos-onto-your-x86-64-hardware: /installation/generic-x86-64/#installing-home-assistant-operating-system
-  method-1-installing-haos-via-ubuntu-booting-from-a-usb-flash-drive: /installation/generic-x86-64/#installing-home-assistant-operating-system
-  required-material: /installation/generic-x86-64/#installing-home-assistant-operating-system
-  to-install-haos-via-ubuntu-from-a-usb-flash-drive: /installation/generic-x86-64/#installing-home-assistant-operating-system
-  method-2-installing-haos-directly-from-a-boot-medium: /installation/generic-x86-64/#installing-home-assistant-operating-system
-  required-material-1: /installation/generic-x86-64/#installing-home-assistant-operating-system
-  write-the-image-to-your-boot-medium: /installation/generic-x86-64/#installing-home-assistant-operating-system
-  start-up-your-generic-x86-64: /installation/generic-x86-64/#step-3-installing-home-assistant-os-with-one-of-three-methods
-  other-ways-to-install-the-home-assistant-operating-system: /installation/generic-x86-64/#installing-home-assistant-operating-system
-  method-1-installing-home-assistant-os-from-ubuntu-on-a-usb-flash-drive: /installation/generic-x86-64/#installing-home-assistant-operating-system
-  method-2-writing-home-assistant-os-with-balenaetcher: /installation/generic-x86-64/#installing-home-assistant-operating-system
-  installing-the-home-assistant-operating-system-with-the-home-assistant-installer: /installation/generic-x86-64/#installing-home-assistant-operating-system
-  getting-the-home-assistant-installer-on-your-computer: /installation/generic-x86-64/#step-1-getting-the-home-assistant-installer-on-your-computer
-  allowing-the-home-assistant-installer-to-write-to-the-drive: /installation/generic-x86-64/#step-2-allowing-the-home-assistant-installer-to-write-to-the-drive
-  installing-home-assistant-os-with-one-of-three-methods: /installation/generic-x86-64/#step-3-installing-home-assistant-os-with-one-of-three-methods
-  method-1-installing-home-assistant-os-from-a-usb-installer: /installation/generic-x86-64/#step-3-installing-home-assistant-os-with-one-of-three-methods
-  method-2-writing-home-assistant-os-to-the-drive-of-your-mini-pc: /installation/generic-x86-64/#step-3-installing-home-assistant-os-with-one-of-three-methods
-  method-3-installing-home-assistant-os-from-an-iso-file: /installation/generic-x86-64/#step-3-installing-home-assistant-os-with-one-of-three-methods
-  starting-up-your-mini-pc: /installation/generic-x86-64/#step-3-installing-home-assistant-os-with-one-of-three-methods
-  accessing-home-assistant: /installation/generic-x86-64/#step-4-opening-home-assistant
+"/installation/mini-pc/":
+  creating-a-usb-installer: /installation/mini-pc/#step-3-installing-home-assistant-os-with-one-of-three-methods
+  installing-home-assistant-os-from-the-usb-installer: /installation/mini-pc/#step-3-installing-home-assistant-os-with-one-of-three-methods
+  writing-home-assistant-os-to-the-drive: /installation/mini-pc/#step-3-installing-home-assistant-os-with-one-of-three-methods
+  saving-the-iso-file: /installation/mini-pc/#step-3-installing-home-assistant-os-with-one-of-three-methods
+  installing-home-assistant-os-from-the-iso-file: /installation/mini-pc/#step-3-installing-home-assistant-os-with-one-of-three-methods
+  installing-home-assistant-from-the-usb-installer: /installation/mini-pc/#step-3-installing-home-assistant-os-with-one-of-three-methods
+  writing-home-assistant-to-the-drive: /installation/mini-pc/#step-3-installing-home-assistant-os-with-one-of-three-methods
+  installing-home-assistant-from-the-iso-file: /installation/mini-pc/#step-3-installing-home-assistant-os-with-one-of-three-methods
+  other-ways-to-install-home-assistant: /installation/mini-pc/#installing-home-assistant-operating-system
+  installing-home-assistant: /installation/mini-pc/#installing-home-assistant-operating-system
+  method-1-installing-with-a-usb-installer: /installation/mini-pc/#step-3-installing-home-assistant-os-with-one-of-three-methods
+  method-2-writing-the-drive-of-your-mini-pc: /installation/mini-pc/#step-3-installing-home-assistant-os-with-one-of-three-methods
+  method-3-installing-with-an-iso-file: /installation/mini-pc/#step-3-installing-home-assistant-os-with-one-of-three-methods
+  installing-from-ubuntu-on-a-usb-flash-drive: /installation/mini-pc/#installing-home-assistant-operating-system
+  writing-the-image-with-balenaetcher: /installation/mini-pc/#installing-home-assistant-operating-system
+  install-home-assistant-operating-system: /installation/mini-pc/#installing-home-assistant-operating-system
+  configure-the-bios-on-your-x86-64-hardware: /installation/mini-pc/#preparing-your-mini-pc
+  write-haos-onto-your-x86-64-hardware: /installation/mini-pc/#installing-home-assistant-operating-system
+  method-1-installing-haos-via-ubuntu-booting-from-a-usb-flash-drive: /installation/mini-pc/#installing-home-assistant-operating-system
+  required-material: /installation/mini-pc/#installing-home-assistant-operating-system
+  to-install-haos-via-ubuntu-from-a-usb-flash-drive: /installation/mini-pc/#installing-home-assistant-operating-system
+  method-2-installing-haos-directly-from-a-boot-medium: /installation/mini-pc/#installing-home-assistant-operating-system
+  required-material-1: /installation/mini-pc/#installing-home-assistant-operating-system
+  write-the-image-to-your-boot-medium: /installation/mini-pc/#installing-home-assistant-operating-system
+  start-up-your-generic-x86-64: /installation/mini-pc/#step-3-installing-home-assistant-os-with-one-of-three-methods
+  other-ways-to-install-the-home-assistant-operating-system: /installation/mini-pc/#installing-home-assistant-operating-system
+  method-1-installing-home-assistant-os-from-ubuntu-on-a-usb-flash-drive: /installation/mini-pc/#installing-home-assistant-operating-system
+  method-2-writing-home-assistant-os-with-balenaetcher: /installation/mini-pc/#installing-home-assistant-operating-system
+  installing-the-home-assistant-operating-system-with-the-home-assistant-installer: /installation/mini-pc/#installing-home-assistant-operating-system
+  getting-the-home-assistant-installer-on-your-computer: /installation/mini-pc/#step-1-getting-the-home-assistant-installer-on-your-computer
+  allowing-the-home-assistant-installer-to-write-to-the-drive: /installation/mini-pc/#step-2-allowing-the-home-assistant-installer-to-write-to-the-drive
+  installing-home-assistant-os-with-one-of-three-methods: /installation/mini-pc/#step-3-installing-home-assistant-os-with-one-of-three-methods
+  method-1-installing-home-assistant-os-from-a-usb-installer: /installation/mini-pc/#step-3-installing-home-assistant-os-with-one-of-three-methods
+  method-2-writing-home-assistant-os-to-the-drive-of-your-mini-pc: /installation/mini-pc/#step-3-installing-home-assistant-os-with-one-of-three-methods
+  method-3-installing-home-assistant-os-from-an-iso-file: /installation/mini-pc/#step-3-installing-home-assistant-os-with-one-of-three-methods
+  starting-up-your-mini-pc: /installation/mini-pc/#step-3-installing-home-assistant-os-with-one-of-three-methods
+  accessing-home-assistant: /installation/mini-pc/#step-4-opening-home-assistant
   removing-the-home-assistant-installer: /installation/installer/#removing-the-home-assistant-installer
 "/installation/macos/":
   install-home-assistant-operating-system: /installation/macos/#installing-home-assistant-operating-system

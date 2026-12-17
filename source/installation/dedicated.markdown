@@ -19,7 +19,7 @@ Select your device to open its installation guide.
 
 - ![](/images/installation/hardware/raspberry-pi-5.svg)[Raspberry Pi](/installation/raspberrypi/): A Raspberry Pi 5 or 4 with at least 2&nbsp;GB of RAM.
 - ![](/images/installation/hardware/odroid.svg)[ODROID](/installation/odroid/): An ODROID board, like the ODROID-N2+, ODROID-M1, or ODROID-C4.
-- ![](/images/installation/hardware/mini-pc.svg)[Mini PC or other computer](/installation/generic-x86-64/): A computer with a 64-bit Intel or AMD processor, like an Intel NUC or a PC that you no longer use.
+- ![](/images/installation/hardware/mini-pc.svg)[Mini PC or other computer](/installation/mini-pc/): A computer with a 64-bit Intel or AMD processor, like an Intel NUC or a PC that you no longer use.
 
 </div>
 

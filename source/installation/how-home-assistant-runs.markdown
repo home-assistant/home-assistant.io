@@ -55,7 +55,7 @@ You can run Home Assistant on the following systems. Each link leads to the inst
 - [Home Assistant Yellow](/installation/yellow/).
 - A [Raspberry Pi](/installation/raspberrypi/) 4 or 5 with at least 2&nbsp;GB of RAM, and an SD card of at least 32&nbsp;GB.
 - An [ODROID](/installation/odroid/) board, like the ODROID-N2+ or the ODROID-M1.
-- A [mini PC or other computer](/installation/generic-x86-64/) with a 64-bit Intel or AMD processor that can start in UEFI mode.
+- A [mini PC or other computer](/installation/mini-pc/) with a 64-bit Intel or AMD processor that can start in UEFI mode.
   - Most computers made in the last 10 years can do this. The installation guide shows how to turn on UEFI mode.
 - A virtual machine with at least 2&nbsp;GB of RAM and 2 virtual processors.
   - For most homes, 4&nbsp;GB of RAM and 4 virtual processors work better.
