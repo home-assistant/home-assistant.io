@@ -9,13 +9,13 @@ related_actions:
   - camera.play_stream
 ---
 
-Use this action to show a live camera on a Chromecast or a TV with Chromecast built in or Google TV.
+Use this action to show a live camera on a Cast device.
 For example, put your front door camera on the living room TV.
 The camera streams over <abbr title="Web Real-Time Communication">WebRTC</abbr> and plays almost in real time.
 
 You pick the Cast device and the camera.
 Unlike casting a camera from the media browser, this action never plays the camera over <abbr title="HTTP Live Streaming">HLS</abbr>.
-If the Cast device or the camera can't use WebRTC, or the stream doesn't start within 15 seconds, the action fails with an error.
+It fails with an error instead.
 For the requirements and how casting a camera works, refer to [Casting a camera](/integrations/cast/#casting-a-camera).
 
 {% include actions/ui_header.md %}
@@ -71,10 +71,9 @@ camera_entity_id:
 
 ## Good to know
 
-- The action can fail with these errors:
+- Common errors:
   - "`camera.front_door` can't be streamed over WebRTC to this Google Cast device."
     The Cast device or the camera can't use WebRTC.
-    The message starts with the entity ID of your camera.
   - "The Google Cast device did not show the camera stream in time."
     The stream didn't start within 15 seconds.
   - "The camera stream could not be shown on the Google Cast device."
