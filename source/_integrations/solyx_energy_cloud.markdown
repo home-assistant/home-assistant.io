@@ -172,7 +172,7 @@ The integration retrieves new values from the Solyx Energy cloud once per minute
 
 1. Wait a minute and check again.
 2. Make sure Home Assistant is connected to the internet.
-3. If the values stay the same for a longer period, the credentials may have been rejected. Follow the steps under "the integration stopped working" above.
+3. If the values stay the same for a longer period, the credentials might have been rejected. Follow the steps under "the integration stopped working" above.
 
 {% enddetails %}
 
