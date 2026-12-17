@@ -32,7 +32,7 @@ Home Assistant Cast requires your Home Assistant installation to be accessible v
 
 Home Assistant can show a live camera on a Chromecast or a TV with Chromecast built in or Google TV, for example your front door camera on the living room TV.
 Since Home Assistant 2027.1, Home Assistant streams the camera over <abbr title="Web Real-Time Communication">WebRTC</abbr>, so the picture plays about 1 second behind live.
-Before that, cameras played over <abbr title="HTTP Live Streaming">HLS</abbr>, which plays 5 to 10 seconds behind live.
+Before that, cameras played over <abbr title="HTTP Live Streaming">HLS</abbr>, which plays more than 10 seconds behind live.
 Camera audio plays too, but you can't talk through the camera.
 Unlike [Home Assistant Cast](#home-assistant-cast), casting a camera doesn't need an external URL.
 
@@ -456,11 +456,11 @@ When running the [Home Assistant Container](/installation/linux#install-home-ass
 
 ## Troubleshooting camera casting
 
-{% details "A camera I cast plays 5 to 10 seconds behind live" %}
+{% details "A camera I cast plays more than 10 seconds behind live" %}
 
-### Symptom: A camera I cast plays 5 to 10 seconds behind live
+### Symptom: A camera I cast plays more than 10 seconds behind live
 
-When you cast a camera, the picture is 5 to 10 seconds behind live. The first cast can also take longer than usual to appear.
+When you cast a camera, the picture is more than 10 seconds behind live. The first cast can also take longer than usual to appear.
 
 #### Description
 
