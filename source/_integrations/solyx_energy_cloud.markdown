@@ -34,7 +34,7 @@ The following devices are not supported by the integration:
 
 1. Open the app store on your Android or iOS device, and install the **Solyx Energy** app.
 2. Create an account, and log into the app.
-3. Press **Add new device**, and follow the instructions to set up your Nymo if you have not done so yet.
+3. Select **Add new device**, and follow the instructions to set up your Nymo Connect if you have not done so yet.
 4. Go to the home screen and select the Nymo you have added. Go to the **Settings** tab.
 5. Scroll down to the **External control** section, and flip the switch to enable it.
 6. Make sure **Cloud control** is selected, as this integration needs an internet connection to work.
