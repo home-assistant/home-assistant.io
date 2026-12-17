@@ -9,7 +9,7 @@ The Home Assistant Installer creates the virtual machine for you in UTM, a free 
 
 A virtual machine on your Mac only runs while your Mac is on and you're signed in.
 This works well for trying Home Assistant.
-For everyday use, a device that only runs Home Assistant, like [Home Assistant Green](/installation/green/) or a [Raspberry Pi](/installation/raspberrypi/), works better.
+For everyday use, a device that only runs Home Assistant, like [Home Assistant Green](/installation/ready-to-use/) or a [Raspberry Pi](/installation/raspberrypi/), works better.
 
 ## Installing Home Assistant Operating System
 
@@ -23,7 +23,7 @@ At the end, Home Assistant runs in a virtual machine in UTM, and you can open it
 
 You don't need to install UTM first. The installer checks for it and helps you get it.
 
-If your Mac has an Intel processor, you can use it to install Home Assistant on another device with the Home Assistant Installer, for example on a [Raspberry Pi](/installation/raspberrypi/), a [mini PC](/installation/generic-x86-64/), or a [Proxmox server](/installation/proxmox/).
+If your Mac has an Intel processor, you can use it to install Home Assistant on another device with the Home Assistant Installer, for example on a [Raspberry Pi](/installation/raspberrypi/), a [mini PC](/installation/mini-pc/), or a [Proxmox server](/installation/proxmox/).
 
 ### Step 1: Getting the Home Assistant Installer on your Mac
 

@@ -32,7 +32,17 @@ You can run Home Assistant OS in one of the following ways:
 
 Home Assistant isn't an app that you install on Windows or macOS like other software. To use your Windows or Mac computer, you run Home Assistant OS in a virtual machine on it.
 
-There is also {% term "Home Assistant Container" %}, which runs next to other software on your own Linux system. It doesn't support apps. For the differences, refer to [About installation types](/installation/#about-installation-types).
+
+## Installation types
+
+Home Assistant has two installation types:
+
+- {% term "Home Assistant Operating System" %}: A complete operating system that runs Home Assistant on a device or in a virtual machine. It includes {% term apps %} and one-click updates. This is the recommended installation type.
+- {% term "Home Assistant Container" %}: Home Assistant in a container, for example with Docker, on a system that you manage yourself. You update the container yourself, and it doesn't support {% term apps %}.
+  - Some features, like Thread and Z-Wave, are set up with apps on Home Assistant OS. With Home Assistant Container, you need to set them up yourself.
+
+Both installation types support [automations](/docs/automation/), [dashboards](/dashboards/), [integrations](/integrations/), [blueprints](/docs/blueprint/), and [backups](/common-tasks/general/backups/).
+Only Home Assistant OS supports [apps](/docs/apps-and-integrations/#apps) and one-click updates.
 
 ## Systems you can run Home Assistant on
 
@@ -44,7 +54,7 @@ You can run Home Assistant on the following systems. Each link leads to the inst
 - [Home Assistant Yellow](/installation/yellow/).
 - A [Raspberry Pi](/installation/raspberrypi/) 4 or 5 with at least 2&nbsp;GB of RAM, and an SD card of at least 32&nbsp;GB.
 - An [ODROID](/installation/odroid/) board, like the ODROID-N2+ or the ODROID-M1.
-- A [mini PC or other computer](/installation/generic-x86-64/) with a 64-bit Intel or AMD processor that can start in UEFI mode.
+- A [mini PC or other computer](/installation/mini-pc/) with a 64-bit Intel or AMD processor that can start in UEFI mode.
   - Most computers made in the last 10 years can do this. The installation guide shows how to turn on UEFI mode.
 - A virtual machine with at least 2&nbsp;GB of RAM and 2 virtual processors.
   - For most homes, 4&nbsp;GB of RAM and 4 virtual processors work better.

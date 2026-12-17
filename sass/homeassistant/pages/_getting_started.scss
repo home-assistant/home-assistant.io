@@ -132,6 +132,10 @@
                   display: none;
                 }
 
+                iconify-icon:not(.external-link) {
+                  margin-left: 8px;
+                }
+
                 svg {
                   fill: $link-color;
                   height: 24px;
@@ -147,6 +151,10 @@
                   }
                 }
               }
+            }
+
+            p.more {
+              margin-top: 12px;
             }
           }
         }

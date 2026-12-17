@@ -9,7 +9,7 @@ The VirtualBox tab comes from source/_includes/installation/vm/virtualbox.md.
 
 On a Windows computer, Home Assistant runs in a virtual machine. Your computer keeps running Windows, and the {% term "Home Assistant Operating System" %} runs in a virtual machine next to it.
 
-If you want to use the computer only for Home Assistant, install the Home Assistant Operating System directly on it instead. For the steps, refer to [Generic x86-64](/installation/generic-x86-64/).
+If you want to use the computer only for Home Assistant, install the Home Assistant Operating System directly on it instead. For the steps, refer to [Mini PC](/installation/mini-pc/).
 
 ## Install Home Assistant Operating System
 
