@@ -146,6 +146,14 @@ Home Assistant only adds the buttons if the printer accepts commands. A printer 
 - **Chamber temperature**
   - **Description**: The temperature inside the chamber of the printer.
   - **Available for printers**: Printers that measure the temperature of their chamber. The A1, A1 mini, A2L, P1P, and P1S do not have this sensor.
+- **External spool**
+  - **Description**: The filament on the external spool of the printer: its name, or its type when the printer has no name for it. The color of the filament is an attribute of the sensor, as `#RRGGBBAA`.
+  - **Available for printers**: Printers with one nozzle, except the ones that change tools, like the H3C and the P3C.
+  - **Remarks**: Shows **Empty** when no filament is set for the external spool.
+- **Left external spool** and **Right external spool**
+  - **Description**: The filament on the external spool of the left and the right nozzle, with its color as an attribute.
+  - **Available for printers**: Printers with two nozzles, like the H2C, H2D, and X2D.
+  - **Remarks**: Shows **Empty** when no filament is set for the external spool.
 
 ### AMS units
 
