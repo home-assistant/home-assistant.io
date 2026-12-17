@@ -74,7 +74,12 @@ The [**Show camera via Google Cast**](/actions/cast.show_camera/) action also st
 - While a camera streams, the state of the media player is `playing`. To stop the stream, use the stop button of the media player or the [**Stop media**](/actions/media_player.media_stop/) action. This closes the app on the Cast device. Turning off the media player also ends the stream.
 - Casting another camera to the same device replaces the stream.
 - If the Cast device or the camera can't use WebRTC, Home Assistant plays the camera over HLS instead, without waiting. This needs a camera that can stream over HLS.
-- If the WebRTC stream fails to start, or doesn't start within 15 seconds, Home Assistant plays the camera over HLS as well. For the next 10 minutes, cameras that you cast to that device go straight to HLS. This way, a network that blocks the connection delays one cast, not every cast. After 10 minutes, after a restart, or after the [**Show camera via Google Cast**](/actions/cast.show_camera/) action succeeds for that device, Home Assistant tries WebRTC again. For help, refer to [Troubleshooting camera casting](#troubleshooting-camera-casting).
+- If the WebRTC stream fails to start, Home Assistant plays the camera over HLS as well.
+  If the camera refuses the stream, only that cast plays over HLS, and the next cast tries WebRTC again.
+  If the Cast device can't connect to the WebRTC source of the camera, or doesn't respond within 15 seconds, cameras that you cast to that device go straight to HLS for the next 10 minutes.
+  This way, a network that blocks the connection delays one cast, not every cast.
+  After 10 minutes, after a restart, or after the [**Show camera via Google Cast**](/actions/cast.show_camera/) action succeeds for that device, Home Assistant tries WebRTC again.
+  For help, refer to [Troubleshooting camera casting](#troubleshooting-camera-casting).
 - If the WebRTC stream drops after it started, Home Assistant doesn't switch to HLS. Cast the camera again.
 - The [**Play camera stream**](/actions/camera.play_stream/) action still plays the camera over HLS.
 
@@ -464,7 +469,10 @@ When you cast a camera, the picture is more than 10 seconds behind live. The fir
 
 #### Description
 
-Home Assistant tries to stream the camera over WebRTC first. If the stream fails to start, for example because the Cast device can't connect to the WebRTC source of the camera, Home Assistant plays the camera over HLS instead and skips WebRTC for 10 minutes. For details, refer to [Camera casting behavior](#camera-casting-behavior).
+Home Assistant tries to stream the camera over WebRTC first.
+If the stream fails to start, Home Assistant plays the camera over HLS instead.
+If the Cast device can't connect to the WebRTC source of the camera, Home Assistant also skips WebRTC for the next 10 minutes.
+For details, refer to [Camera casting behavior](#camera-casting-behavior).
 
 The same happens if the Cast device or the camera can't use WebRTC. In that case, the camera appears without a wait.
 
