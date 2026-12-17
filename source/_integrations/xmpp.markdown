@@ -39,7 +39,7 @@ XMPP resource:
     description: "The identifier for this client connection. This is used to distinguish between multiple connections from the same XMPP account."
 {% endconfiguration_basic %}
 
-## Automation examples
+## XMPP automation examples
 
 You can send text messages and images as well as other files through XMPP.
 
@@ -69,7 +69,7 @@ To send files and images, your XMPP server must support [XEP_0363](https://xmpp.
 {% note %}
 Be aware that images are uploaded onto the XMPP server of your provider. They reside there un-encrypted and could be accessed by the server admins. Usually images are deleted after a few days.<br>
 <br>
-Home Assistant supports TLS encryption to ensure transport encryption. TLS is enforced by default. You can disable it  with the [`tls`](#tls) flag -- which is not recommended.
+Home Assistant supports TLS encryption. Disable the **Use TLS** option only if needed.
 {% endnote %}
 
 Number 2 sends only an image, retrieved from the URL. The TLS connection to get the image is also not verified (use with caution).
