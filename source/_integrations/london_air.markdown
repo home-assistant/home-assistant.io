@@ -15,7 +15,7 @@ Locations:
   description: "The London boroughs to track. All boroughs are selected by default."
 {% endconfiguration_basic %}
 
-## Reconfiguration
+## Reconfiguring the integration
 
 To change the London boroughs you track later, you can reconfigure the integration without removing and adding it again:
 
