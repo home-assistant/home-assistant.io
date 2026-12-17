@@ -150,7 +150,7 @@ The readings most people need are enabled by default. Per-phase detail, the reac
 The **Battery priority** and **Grid charging** switches change the self-use settings that the SofarCloud app shows. They're only shown for inverters with battery storage that support them.
 
 - The inverter keeps these settings as one of its time-of-use rules, and shows one rule at a time. Opening the **Time-of-Use** page in the SofarCloud app switches it to another rule. Until it switches back, these entities are unknown. Selecting **Read** in the app's **Self-use** view, or changing one of them from Home Assistant, brings them back.
-- Each change is stored in the inverter's permanent memory. A change to a value that's already set isn't written again, but use these entities for settings you change now and then, rather than in automations that run often.
+- Each change is stored in the inverter's permanent memory. A change to a value that's already set isn't written again. Use these entities for settings you change now and then, rather than in automations that run often.
 
 {% include integrations/actions.md %}
 
