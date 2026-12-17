@@ -138,11 +138,11 @@ Home Assistant only adds the buttons if the printer accepts commands. A printer 
   - **Available for printers**: Printers with two nozzles, like the H2C, H2D, and X2D.
   - **Remarks**: Has no value while the printer switches between its nozzles.
 - **Loaded filament**
-  - **Description**: The filament that is loaded in the nozzle: its name, or its type when the printer has no name for it. The color of the filament is an attribute of the sensor, as `#RRGGBBAA`.
+  - **Description**: The filament that is loaded in the nozzle: its name, or its type when the printer has no name for it.
   - **Available for printers**: Printers with one nozzle.
   - **Remarks**: Shows **None** while no filament is loaded. It follows the filament whether it comes from an AMS or from an external spool.
 - **Left loaded filament** and **Right loaded filament**
-  - **Description**: The filament that is loaded in the left and the right nozzle, with its color as an attribute.
+  - **Description**: The filament that is loaded in the left and the right nozzle.
   - **Available for printers**: Printers with two nozzles, like the H2C, H2D, and X2D.
   - **Remarks**: Each sensor shows **None** while no filament is loaded in its nozzle.
 - **Loaded filament type**
