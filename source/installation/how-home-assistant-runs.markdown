@@ -32,7 +32,6 @@ You can run Home Assistant OS in one of the following ways:
 
 Home Assistant isn't an app that you install on Windows or macOS like other software. To use your Windows or Mac computer, you run Home Assistant OS in a virtual machine on it.
 
-There is also {% term "Home Assistant Container" %}, which runs next to other software on your own Linux system. It doesn't support apps. For the differences, refer to [Installation types](#installation-types).
 
 ## Installation types
 
