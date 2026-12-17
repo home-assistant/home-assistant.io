@@ -77,7 +77,7 @@ camera_entity_id:
     The message starts with the entity ID of your camera.
   - "The Google Cast device did not show the camera stream in time."
     The stream didn't start within 15 seconds.
-  - "The Google Cast device could not show the camera stream."
+  - "The camera stream could not be shown on the Google Cast device."
     The stream failed to start.
 - The action finishes when the camera appears on the device, and later steps in an automation or script wait for it.
 - If the stream doesn't start, refer to [Troubleshooting](/integrations/cast/#troubleshooting).
