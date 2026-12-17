@@ -66,7 +66,7 @@ On the power station:
 
 - **Total battery SoC**: The charge level across all battery packs, the built-in one included.
 - **Battery status**: Whether the batteries are idle, charging, or discharging.
-- **Time to full charge**, **Time to empty**: The device's own estimates. Time to full charge is only shown while the batteries charge, and time to empty while they discharge; the device does not update them otherwise.
+- **Time to full charge**, **Time to empty**: The device's own estimates. Time to full charge is only shown while the batteries charge, and time to empty while they discharge. The device does not update them otherwise.
 - **AC output power**, **AC output voltage**, **AC output current**, **Total AC output energy**: What the device is feeding to AC loads.
 - **PV 1 input voltage**, **PV 1 input current**, **PV 1 input power**, and the same for **PV 2** to **PV 4**: Each of the four solar inputs (MPPT trackers). An input with no panel connected reads 0.
 - **PV AC power**, **PV AC energy**, **Total PV input power**, **Total PV input energy**: Combined solar production.
@@ -88,9 +88,9 @@ The charge and discharge limits are configuration entities. The controls are rea
 
 ### Expansion packs
 
-Each BC260 expansion pack is added as a device of its own, **Expansion pack 1** to **Expansion pack 5**, under the power station. It has the same sensors as the **Built-in battery** device: voltage, current, SoC, SoH, cycle count, cell and temperature sensor counts, and charged and discharged energy. A pack is added as soon as it answers, including one attached later. A pack is numbered after the slot it was first seen in and keeps that name, and its entities follow it by its serial number, even if it moves to another slot. Its device page shows the pack's model and firmware version once it reports them.
+Each BC260 expansion pack is added as a device of its own, **Expansion pack 1** to **Expansion pack 5**, under the power station. It has the same sensors as the **Built-in battery** device: voltage, current, SoC, SoH, cycle count, cell and temperature sensor counts, and charged and discharged energy. A pack is added as soon as it answers, including one attached later. A pack is numbered after its slot. Its entities follow it by its serial number, even if it moves to another slot; the number in its name is updated the next time the integration is reloaded. Its device page shows the pack's firmware version once the pack reports it.
 
-A pack that is no longer attached is not removed by itself, because it may only be silent for a while. Delete it from its device page. If it answers again later, it is added back.
+A pack that is no longer attached is removed, once all the packs the power station counts report their data. If you attach it again later, it is added back.
 
 ## Data updates
 

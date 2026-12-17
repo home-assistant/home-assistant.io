@@ -10,10 +10,7 @@ related:
 
 The date card shows the current date in a variety of formats, sizes, and time zones. It pairs well with the [Clock card](/dashboards/clock/) on dashboards used as a daily overview or wall-mounted display.
 
-<p class='img'>
-<img src='/images/dashboards/date_card_large.png' alt='Screenshot of the date card'>
-Screenshot of the date card
-</p>
+{% include dashboard/demo.html demo="date_large" caption="A large date card with a title." %}
 
 All options for this card can be configured via the user interface.
 

@@ -73,6 +73,14 @@ This integration supports the following actions (see [Climate](/integrations/cli
 
 For the stoves that support it, this integration provides a Silent button to trigger the silent mode.
 
+## Cover
+
+For stoves that support it, this integration provides a cover entity to open and close the motorized door.
+
+## Light
+
+For stoves that support it, this integration provides a Light entity to turn the stove's light on and off.
+
 ## Numbers
 
 When the appliance supports it, the Palazzetti integration offers control over the following elements:
@@ -174,9 +182,8 @@ The Palazzetti integration {% term polling polls %} the device for new data ever
 
 ## Known limitations
 
-This integration does **not** yet support the following features and sensors:
-
-- Light and Door entities on stove models equipped with them.
+- **Target temperature step**: The target temperature is always set in `1 °C` increments, following the standard Palazzetti Connection Box API. Even when using a third-party bridge such as WPalaControl on stove models that accept `0.2 °C` increments, fractional temperature steps are not supported because this capability is not discoverable through the API.
+- **Built-in schedules and timers**: Configuring or managing the stove's internal heating schedules and timers is not supported; use Home Assistant automations instead.
 
 ## Troubleshooting
 

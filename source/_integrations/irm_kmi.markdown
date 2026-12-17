@@ -9,7 +9,7 @@ related:
 
 The **Royal Meteorological Institute of Belgium** {% term integration %} integrates the weather data from [IRM KMI (meteo.be)](https://www.meteo.be) with Home Assistant.
 
-Although the provider is Belgian, the data is available for Belgium 🇧🇪, Luxembourg 🇱🇺, and The Netherlands 🇳🇱. 
+Although the provider is Belgian, the data is available for Belgium 🇧🇪, Luxembourg 🇱🇺, and the Netherlands 🇳🇱. 
 
 The data provided by this integration is retrieved from their [mobile application](https://www.meteo.be/en/info/faq/products-services/the-rmi-weather-app). 
 
@@ -26,6 +26,10 @@ Location:
 {% configuration_basic %}
 Language:
     description: "Override the Home Assistant language for forecast texts and warnings. Defaults to **Follow Home Assistant server language**. If that language is not English, French, Dutch, or German, English is used."
+Radar style:
+    description: "Colors of the rain radar: **Standard**, **High contrast**, **Yellow and red**, or **Satellite**. Defaults to **Standard**."
+Dark mode radar:
+    description: "Draw the radar on a dark background. The Dutch radar is only available on a light background. Disabled by default."
 {% endconfiguration_basic %}
 
 ## Supported features
@@ -234,9 +238,9 @@ automation: |
 
 2. The trends for 14 days are not shown.
 
-3. The provider only has data for Belgium, Luxembourg and The Netherlands. 
+3. The provider only has data for Belgium, Luxembourg, and the Netherlands. 
 
-4. Not every location gets a pollen forecast. For locations in The Netherlands, all pollen sensors report `none`.
+4. Not every location gets a pollen forecast. For locations in the Netherlands, all pollen sensors report `none`.
 
 ## Data updates
 
@@ -244,7 +248,7 @@ The integration {% term polling polls %} weather data every 7 minutes by default
 
 When a poll cannot reach the API, the weather entity keeps showing the data from the last poll that succeeded. Once that poll is more than 17.5 minutes old, the next failed poll makes the entity unavailable, until a poll succeeds again.
 
-The pollen levels are downloaded separately. If only that download fails, the other entities keep updating and the pollen sensors keep their last level for the same 17.5 minutes, then become unavailable until a download succeeds again. Right after Home Assistant starts, there is no earlier level to keep, and they are unavailable at once. The log shows "Could not get pollen data from the API" when the problem starts and "Pollen data is available again" when it is over.
+The pollen levels are downloaded separately. If only that download fails, the other entities keep updating and the pollen sensors become unavailable until a download succeeds again.
 
 ## Removing the integration
 
