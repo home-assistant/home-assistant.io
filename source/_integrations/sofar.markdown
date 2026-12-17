@@ -111,7 +111,7 @@ The inverter's power limits, its passive-mode setpoints, and its battery dischar
 ### Events
 
 - **Fault**: Reports each fault the inverter records in its own fault log, by name, such as **Grid overvoltage** or **AC output hardware overcurrent**. You can use it to start an automation. Each fault shows its **Category**, its **Fault ID**, which is the fault code listed in your inverter's manual, and **Occurred at**, the time the inverter recorded it. It doesn't report when a fault clears. Only shown for inverters that keep a fault log.
-  - The fault log is more detailed than the alarm history in the SofarCloud app. It also records brief faults that the inverter clears by itself, so you may see faults here that the app doesn't show.
+  - The fault log is more detailed than the alarm history in the SofarCloud app. It also records brief faults that the inverter clears by itself, so you might see faults here that the app doesn't show.
   - Recent faults the inverter recorded while Home Assistant couldn't reach it are reported once the connection is back. Faults that were already in the log when you added the integration aren't reported.
   - **Occurred at** uses the inverter's own clock. If the time looks wrong, select the **RTC sync** button to correct the clock.
 
