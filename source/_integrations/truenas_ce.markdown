@@ -51,6 +51,8 @@ Host:
   description: "The hostname or IP address of your TrueNAS system, without `https://` or a path. For example, `192.168.1.100`. If TrueNAS uses a non-default HTTPS port, add it after a colon. For example, `192.168.1.100:8443`."
 API key:
   description: "The API key you created in the prerequisites."
+Username:
+  description: "The TrueNAS user the API key belongs to. Leave blank to let the integration look it up. TrueNAS 27 and later may require it."
 Verify SSL certificate:
   description: "Whether to verify the SSL certificate of your TrueNAS system. This is turned off by default because TrueNAS comes with a self-signed certificate. Turn it on if your system uses a certificate that Home Assistant can verify."
 {% endconfiguration_basic %}
@@ -172,7 +174,7 @@ If a poll fails, all sensors become unavailable until a later poll succeeds. To 
 
 - The integration only reads the system health and the network traffic. It doesn't report pools, disks, datasets, apps, or virtual machines, and it can't control your system.
 - Home Assistant doesn't discover TrueNAS on your network, so you add it by entering the host.
-- You can't change the host of an existing entry. To change it, delete the entry and add the integration again. You can only enter a new API key when TrueNAS rejects the current one.
+- You can't change the host, the API key, or the username of an existing entry. To change one of them, delete the entry and add the integration again.
 - Authentication gateways in front of TrueNAS are not supported. Cloudflare Access, Authelia, HTTP basic authentication, and similar services intercept the WebSocket connection before it reaches TrueNAS, so the API key never gets to TrueNAS. Use a local IP address or a VPN instead, or a reverse proxy that only terminates TLS and forwards the WebSocket connection unchanged.
 
 ## Troubleshooting
@@ -181,17 +183,18 @@ If a poll fails, all sensors become unavailable until a later poll succeeds. To 
 
 ### Symptom: "Invalid authentication"
 
-When you add the integration, the form shows this error. If TrueNAS rejects the key of an integration that was already set up, its sensors become unavailable, the integration stops polling, and Home Assistant asks you to reauthenticate.
+When you add the integration, the form shows this error. If TrueNAS rejects the key of an integration that was already set up, its sensors become unavailable, and they recover once TrueNAS accepts the key again. If TrueNAS rejects the key when Home Assistant starts or the integration is reloaded, the integration shows a setup error instead and doesn't retry on its own.
 
 #### Description
 
-TrueNAS rejected the API key. This doesn't always mean the key is wrong. TrueNAS also rejects a valid key if **TrueNAS Access** is turned off for its user.
+TrueNAS rejected the API key or the username. This doesn't always mean the key is wrong. TrueNAS also rejects a valid key if **TrueNAS Access** is turned off for its user.
 
 #### Resolution
 
 1. In TrueNAS, go to **Credentials** > **Users**, and check that **TrueNAS Access** is turned on for the user of the key.
 2. Check that the API key still exists and hasn't expired. If it has, create a new one.
-3. In Home Assistant, go to {% my integrations title="**Settings** > **Devices & services**" %}, open the TrueNAS CE entry that asks you to reauthenticate, and enter the API key. If the key itself was fine, enter the same key again.
+3. If you entered a username, check that it's the user the key belongs to.
+4. If you're adding the integration, submit the form again with the corrected values. If the integration was already set up and the key and username are still valid, reload it. If you need a different key or username, delete the entry in {% my integrations title="**Settings** > **Devices & services**" %} and add the integration again.
 
 {% enddetails %}
 
