@@ -1,20 +1,7 @@
 ---
-title: Seafile
 description: Instructions on how to integrate a Seafile server into Home Assistant.
-ha_categories:
-  - computers_network.nas_servers
 ha_release: '2026.11'
-ha_iot_class: Local Polling
-ha_config_flow: true
-ha_codeowners:
-  - '@erwindouna'
 ha_domain: seafile
-ha_platforms:
-  - backup
-  - button
-  - sensor
-ha_integration_type: service
-ha_quality_scale: bronze
 ---
 
 The **Seafile** {% term integration %} connects Home Assistant to your [Seafile](https://www.seafile.com/) server.

@@ -1,23 +1,7 @@
 ---
-title: aerosmart
 description: Instructions on how to integrate an aerosmart ventilation and heat-pump system with Home Assistant.
 ha_release: 2026.11
-ha_categories:
-  - climate.fans_ventilation
-  - climate.heat_pumps_air_conditioning
-ha_iot_class: Local Polling
-ha_config_flow: true
-ha_codeowners:
-  - '@kayloehmann'
 ha_domain: aerosmart
-ha_platforms:
-  - binary_sensor
-  - number
-  - select
-  - sensor
-  - switch
-ha_integration_type: device
-ha_quality_scale: bronze
 ---
 
 The **aerosmart** {% term integration %} lets you monitor and control a combined aerosmart ventilation and heat-pump installation. Home Assistant connects locally through a Modbus TCP gateway or a directly connected serial Modbus RTU port, without a cloud service.
