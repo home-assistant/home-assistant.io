@@ -43,6 +43,7 @@ You can install the latest Tasmota release from the update entity of a device. T
 
 - The device needs access to `ota.tasmota.com`.
 - Before the update starts, the OTA URL of the device is reset to the default of its firmware. If the update fails, the previous OTA URL is restored.
+- Some devices first install a minimal or safeboot image and download the new release in a second step. If that step fails, the device keeps running the intermediate image and the OTA URL of the release. Select **Install** again to finish the update.
 - You can't install updates on devices that use deep sleep. Use the Tasmota web interface of the device instead.
 - The update doesn't start if other devices would receive the update command too. This is the case if several devices share an MQTT topic, or if a device uses the default group topic `tasmotas` as its topic.
 - The update fails if the device reports an error, restarts with the same version, or doesn't report a new version within 10 minutes.
