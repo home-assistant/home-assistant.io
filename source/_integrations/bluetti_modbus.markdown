@@ -88,7 +88,7 @@ The charge and discharge limits are configuration entities. The controls are rea
 
 ### Expansion packs
 
-Each BC260 expansion pack is added as a device of its own, **Expansion pack 1** to **Expansion pack 5**, under the power station. It has the same sensors as the **Built-in battery** device: voltage, current, SoC, SoH, cycle count, cell and temperature sensor counts, and charged and discharged energy. A pack is added as soon as it answers, including one attached later. A pack is numbered after its slot. Its entities follow it by its serial number, even if it moves to another slot; the number in its name is updated the next time the integration is reloaded. Its device page shows the pack's firmware version once the pack reports it.
+Each BC260 expansion pack is added as a device of its own, **Expansion pack 1** to **Expansion pack 5**, under the power station. It has the same sensors as the **Built-in battery** device: voltage, current, SoC, SoH, cycle count, cell and temperature sensor counts, and charged and discharged energy. A pack is added as soon as it reports data, including one attached later. A pack is numbered after its slot. Its entities follow it by its serial number, even if it moves to another slot; the number in its name is updated the next time the integration is reloaded. Its device page shows the pack's firmware version.
 
 A pack that is no longer attached is removed, once all the packs the power station counts report their data. If another pack stays silent, delete the detached one from its device page instead. If you attach it again later, it is added back.
 
@@ -110,7 +110,7 @@ The expansion packs are read with each poll. A pack that does not answer only ma
 
 ### Battery packs
 
-- A BC260 expansion pack that the power station knows but that reports nothing answers with its serial number only. Its entities stay unavailable until it reports again. BLUETTI has confirmed this as a firmware issue.
+- A BC260 expansion pack that the power station knows but that reports nothing answers with its serial number only. It is not added until it reports data, and if it was added before, its entities are unavailable until it reports again. BLUETTI has confirmed this as a firmware issue.
 
 ### Phase measurements
 
