@@ -4,7 +4,7 @@ ha_release: 2026.11
 ha_domain: grandstream_home
 ---
 
-The **Grandstream Home** {% term integration %} allows you to integrate [Grandstream](https://www.grandstream.com/) devices with Home Assistant for monitoring. This integration supports door access control systems (GDS372x, GSC356X).
+The **Grandstream Home** {% term integration %} allows you to integrate [Grandstream](https://www.grandstream.com/) devices with Home Assistant for monitoring. This integration supports door access control systems (GDS372x, GDS373x, GSC356x).
 
 ## Supported devices
 
@@ -15,7 +15,8 @@ This integration supports the following Grandstream device types:
 Door access control devices with SIP calling capabilities.
 
 - GDS372x series devices
-- GSC356X series devices
+- GDS373x series devices
+- GSC356x series devices
 
 ## Prerequisites
 
@@ -51,25 +52,117 @@ Verify SSL certificate:
 
 ## Supported functionality
 
-### Sensors
+The Grandstream Home integration provides the following:
 
-The integration provides the following sensor entity:
+- **Sensor** – one `device status` entity reflecting the current SIP/intercom state of the device
+- **Device triggers** – door access events, security alarms, button presses, and digital input state changes for use in automations (see [Triggers](#triggers))
 
-#### GDS/GSC devices
+### Sensor: device status
 
-- **Device status** - Overall device status showing:
-  - `available` - Device is idle with an available account
-  - `busy` - Device is currently on a call
-  - `ringing` - Device is ringing
-  - `preview` - Device is in call preview state
-  - `no_available_account` - No account is available on the device
-  - `offline` - Device is not reachable
+The `device status` sensor reflects the current SIP call state of a GDS or GSC device:
+
+- `available` – idle with an available registered account
+- `busy` – currently in a call
+- `ringing` – incoming call is ringing
+- `preview` – call preview state
+- `no_available_account` – no SIP account is registered
+- `offline` – device is not reachable from Home Assistant
+
+## Triggers
+
+The Grandstream Home integration provides device triggers for use in automations. The available triggers depend on the device model and its capabilities. The trigger type is the value to use for `type` when writing the automation in YAML.
+
+### Door access
+
+Fires when the door is opened. Each trigger reflects the unlock method reported by the device.
+
+| Trigger type | Unlock method |
+| --- | --- |
+| `door_opened_any` | Any door opened |
+| `door_opened_rfid` | RFID card |
+| `door_opened_pin` | PIN |
+| `door_opened_common_password` | Common password |
+| `door_opened_personal_password` | Personal password |
+| `door_opened_card_password` | Card password |
+| `door_opened_temp_password` | Temporary password |
+| `door_opened_qrcode` | QR code |
+| `door_opened_guest_qrcode` | Guest QR code |
+| `door_opened_ble` | Bluetooth |
+| `door_opened_nfc` | NFC |
+| `door_opened_touch_pass` | Touch password |
+| `door_opened_face` | Facial recognition |
+| `door_opened_face_password` | Face and password |
+| `door_opened_face_card` | Face and card |
+| `door_opened_password_face` | Password and face |
+| `door_opened_card_face` | Card and face |
+| `door_opened_sip` | SIP call |
+| `door_opened_indoor_unit` | Indoor unit |
+| `door_opened_indoor_unit_remote` | Indoor unit remote release |
+| `door_opened_remote` | Remote command from the app |
+| `door_opened_http` | Remote command from the web interface |
+| `door_opened_forced` | Forced opening |
+| `door_opened_third_party` | Third-party release |
+
+### Alarms and security events
+
+Fires for security and status alerts reported by the device.
+
+| Trigger type | Alarm |
+| --- | --- |
+| `personnel_intrusion` | Personnel intrusion |
+| `hostage` | Hostage or duress |
+| `tamper` | Tamper |
+| `keypad_error` | Keypad input error |
+| `non_scheduled_access` | Non-scheduled access |
+| `unauthorized_rfid` | Unauthorized RFID card |
+| `abnormal_sound` | Abnormal sound |
+| `high_temperature` | High temperature |
+| `power_insufficient` | Insufficient power |
+| `sd_card_unavailable` | SD card unavailable |
+| `sd_card_formatted` | SD card formatted |
+| `remote_unlock_wrong_password` | Remote unlock with a wrong password |
+| `safe_room_alarm` | Safe room alarm |
+| `door_close_timeout` | Door close timeout |
+| `admin_auth_failure` | Admin authentication failure |
+
+Not every alarm is available on every model. The RFID, face recognition, password, duress, safe room, and admin authentication alarms need hardware that only some models have, and the power alarm is reported by the GSC cameras.
+
+### Buttons and keys
+
+Fires when a physical key on the device is pressed. Which keys are present depends on the model.
+
+| Trigger type | Key | Models |
+| --- | --- | --- |
+| `doorbell_pressed` | Doorbell key | GDS3725, GDS3726, GDS3727, GDS3730, GDS3732 |
+| `call_key_pressed` | Call key | GSC3560, GSC3565 |
+| `admin_key_pressed` | Admin key | GDS3725, GDS3730, GDS3732 |
+| `quick_key_1_pressed` to `quick_key_4_pressed` | Quick keys 1–4 | GDS3726Q |
+
+### Digital inputs
+
+GDS door controllers expose up to three configurable digital inputs (DI 1–3). Each input can be set to one of four wiring modes, and a dedicated trigger is provided for every input and mode combination.
+
+| Wiring mode | Trigger type for DI 1 |
+| --- | --- |
+| Alarm | `di_1_alarm` |
+| Open signal | `di_1_open_signal` |
+| Door sensor | `di_1_door_sensor` |
+| Doorbell | `di_1_doorbell` |
+
+The same modes apply to the other inputs, for example `di_2_alarm` and `di_3_doorbell`. The third input is only available on models with three digital inputs.
+
+Each DI trigger additionally provides a **state** option to select when the automation should run:
+
+- **Active** – fires when the DI transitions to active
+- **Inactive** – fires when the DI returns to inactive
+- **Any state change** – fires on either transition
 
 ## Known limitations
 
-- Only sensors are supported in the initial release.
+- Event notifications (triggers) are delivered via a local-only webhook; the device must be able to reach the Home Assistant instance on the local network.
 - Device discovery requires mDNS/Zeroconf to be enabled on your network.
-- Some older device firmware versions may have limited functionality.
+- Some older device firmware versions may have limited functionality or not support all trigger types.
+- The offered triggers follow the capability profile of the detected model. A model that is not in the profile list is treated as a generic door station, which offers more triggers than the model may actually report.
 
 ## Troubleshooting
 
