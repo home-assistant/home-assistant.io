@@ -66,10 +66,9 @@ camera_entity_id:
 - The action shows an error in these cases:
   - "`camera.front_door` can't be streamed over WebRTC to this Google Cast device." The Cast device or the camera can't use WebRTC. The message starts with the entity ID of your camera.
   - "The Google Cast device did not show the camera stream in time." The stream didn't start within 15 seconds.
-  - "The Google Cast device could not show the camera stream." The connection failed.
-- If the stream doesn't start, check that the Cast device can reach the WebRTC source of the camera over UDP. For help, refer to [Troubleshooting camera casting](/integrations/cast/#troubleshooting-camera-casting).
-- While the camera streams, the state of the media player is `playing`. To stop the stream, use the [**Stop media**](/actions/media_player.media_stop/) action. This closes the app on the Cast device.
-- If you run this action for another camera, it replaces the stream on that device.
+  - "The Google Cast device could not show the camera stream." The stream failed to start.
+- If the stream doesn't start, refer to [Troubleshooting camera casting](/integrations/cast/#troubleshooting-camera-casting).
+- For what happens while the camera streams, and how to stop it, refer to [Camera casting behavior](/integrations/cast/#camera-casting-behavior).
 
 {% include actions/try_it.md %}
 
