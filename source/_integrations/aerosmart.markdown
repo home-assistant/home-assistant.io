@@ -69,9 +69,11 @@ You can control the following settings from the aerosmart device page, dashboard
 - Room temperature setpoint from 14 to 26 °C.
 - Domestic hot water temperature setpoint from 20 to 55 °C.
 - Ventilation mode: manual level 0, 1, 2, or 3; automatic; or party.
-- Heating boost (**HEIZUNG+**) on or off, with a duration from 30 to 240 minutes and a temperature increase from 0.3 to 2 K.
-- Bathroom boost (**BAD+**) on or off.
-- Party duration from 60 to 240 minutes.
+  - Party duration: how long party ventilation runs, 60 to 240 minutes.
+- Heating boost: turn the **HEIZUNG+** function of the controller on or off.
+  - Heating boost duration: 30 to 240 minutes.
+  - Heating boost temperature increase: 0.3 to 2 K.
+- Bathroom boost: turn the **BAD+** function of the controller on or off.
 
 Home Assistant reads the value back from the controller after each change. If the controller does not confirm the requested value, Home Assistant reports an error and does not show the change as accepted.
 
