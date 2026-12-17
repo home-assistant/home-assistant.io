@@ -4,7 +4,7 @@ ha_release: 2026.11
 ha_domain: grandstream_home
 ---
 
-The **Grandstream Home** {% term integration %} allows you to integrate [Grandstream](https://www.grandstream.com/) devices with Home Assistant for monitoring. This integration supports door access control systems (GDS372x, GDS373x, GSC356x).
+The **Grandstream Home** {% term integration %} allows you to integrate [Grandstream](https://www.grandstream.com/) devices with Home Assistant for monitoring. This integration supports door access control systems (GDS372x, GDS373x, GSC356X).
 
 ## Supported devices
 
@@ -16,7 +16,7 @@ Door access control devices with SIP calling capabilities.
 
 - GDS372x series devices
 - GDS373x series devices
-- GSC356x series devices
+- GSC356X series devices
 
 ## Prerequisites
 
@@ -55,7 +55,7 @@ Verify SSL certificate:
 The Grandstream Home integration provides the following:
 
 - **Sensor** – one `device status` entity reflecting the current SIP/intercom state of the device
-- **Device triggers** – door access events, security alarms, button presses, and digital input state changes for use in automations (see [Triggers](#triggers))
+- **Event** – four event entities reporting the door access, alarm, key press and digital input notifications of the device (see [Events](#events))
 
 ### Sensor: device status
 
@@ -68,46 +68,65 @@ The `device status` sensor reflects the current SIP call state of a GDS or GSC d
 - `no_available_account` – no SIP account is registered
 - `offline` – device is not reachable from Home Assistant
 
-## Triggers
+## Events
 
-The Grandstream Home integration provides device triggers for use in automations. The available triggers depend on the device model and its capabilities. The trigger type is the value to use for `type` when writing the automation in YAML.
+The Grandstream Home integration provides four event entities that report the notifications of the device. Every event entity has an event type for each notification it can report. The available event types depend on the capabilities of the device, so a device only offers the events it can report.
+
+An automation uses an event entity with an event trigger. The following example turns on a light when the door is opened with an RFID card:
+
+```yaml
+automation:
+  - alias: "Turn on the hallway light when the door is opened"
+    triggers:
+      - trigger: event
+        event_type: rfid
+        event_data:
+          entity_id: event.gds3710_door_access
+    actions:
+      - action: light.turn_on
+        target:
+          entity_id: light.hallway
+```
 
 ### Door access
 
-Fires when the door is opened. Each trigger reflects the unlock method reported by the device.
+The `Door access` event entity reports the way a door was opened.
 
-| Trigger type | Unlock method |
+| Event type | Unlock method |
 | --- | --- |
-| `door_opened_any` | Any door opened |
-| `door_opened_rfid` | RFID card |
-| `door_opened_pin` | PIN |
-| `door_opened_common_password` | Common password |
-| `door_opened_personal_password` | Personal password |
-| `door_opened_card_password` | Card password |
-| `door_opened_temp_password` | Temporary password |
-| `door_opened_qrcode` | QR code |
-| `door_opened_guest_qrcode` | Guest QR code |
-| `door_opened_ble` | Bluetooth |
-| `door_opened_nfc` | NFC |
-| `door_opened_touch_pass` | Touch password |
-| `door_opened_face` | Facial recognition |
-| `door_opened_face_password` | Face and password |
-| `door_opened_face_card` | Face and card |
-| `door_opened_password_face` | Password and face |
-| `door_opened_card_face` | Card and face |
-| `door_opened_sip` | SIP call |
-| `door_opened_indoor_unit` | Indoor unit |
-| `door_opened_indoor_unit_remote` | Indoor unit remote release |
-| `door_opened_remote` | Remote command from the app |
-| `door_opened_http` | Remote command from the web interface |
-| `door_opened_forced` | Forced opening |
-| `door_opened_third_party` | Third-party release |
+| `rfid` | RFID card |
+| `pin` | PIN |
+| `common_password` | Common password |
+| `personal_password` | Personal password |
+| `card_password` | Card password |
+| `temp_password` | Temporary password |
+| `qrcode` | QR code |
+| `guest_qrcode` | Guest QR code |
+| `ble` | Bluetooth |
+| `nfc` | NFC |
+| `touch_pass` | Touch password |
+| `face` | Facial recognition |
+| `password_face` | Password and face |
+| `card_face` | Card and face |
+| `face_password` | Face and password |
+| `face_card` | Face and card |
+| `sip` | SIP call |
+| `indoor_unit` | Indoor unit |
+| `indoor_unit_remote` | Indoor unit remote release |
+| `remote` | Remote command from the app |
+| `http` | Remote command from the web interface |
+| `forced` | Forced opening |
+| `third_party` | Third-party release |
+
+The event entity provides the `access_user_name` and `access_user_id` attributes with the name and the id of the user that opened the door.
+
+The RFID, QR code, Bluetooth, NFC, password and facial recognition event types need hardware that only some models have.
 
 ### Alarms and security events
 
-Fires for security and status alerts reported by the device.
+The `Alarm` event entity reports the security and status alerts of the device.
 
-| Trigger type | Alarm |
+| Event type | Alarm |
 | --- | --- |
 | `personnel_intrusion` | Personnel intrusion |
 | `hostage` | Hostage or duress |
@@ -125,47 +144,47 @@ Fires for security and status alerts reported by the device.
 | `door_close_timeout` | Door close timeout |
 | `admin_auth_failure` | Admin authentication failure |
 
+The event entity provides the `message` attribute with the message of the alarm.
+
 Not every alarm is available on every model. The RFID, face recognition, password, duress, safe room, and admin authentication alarms need hardware that only some models have, and the power alarm is reported by the GSC cameras.
 
-### Buttons and keys
+### Key presses
 
-Fires when a physical key on the device is pressed. Which keys are present depends on the model.
+The `Key press` event entity reports the keys that are pressed on the device. Which keys are present depends on the model.
 
-| Trigger type | Key | Models |
-| --- | --- | --- |
-| `doorbell_pressed` | Doorbell key | GDS3725, GDS3726, GDS3727, GDS3730, GDS3732 |
-| `call_key_pressed` | Call key | GSC3560, GSC3565 |
-| `admin_key_pressed` | Admin key | GDS3725, GDS3730, GDS3732 |
-| `quick_key_1_pressed` | Quick key 1 | GDS3726Q |
-| `quick_key_2_pressed` | Quick key 2 | GDS3726Q |
-| `quick_key_3_pressed` | Quick key 3 | GDS3726Q |
-| `quick_key_4_pressed` | Quick key 4 | GDS3726Q |
+| Event type | Key |
+| --- | --- |
+| `doorbell` | Doorbell key |
+| `call_key` | Call key |
+| `admin_key` | Admin key |
+| `quick_key_1` | Quick key 1 |
+| `quick_key_2` | Quick key 2 |
+| `quick_key_3` | Quick key 3 |
+| `quick_key_4` | Quick key 4 |
+
+A GDS door station reports the doorbell key, and a GSC camera reports the call key. The event entity provides the `quick_key_id` attribute with the number of the quick key that was pressed.
 
 ### Digital inputs
 
-GDS door controllers expose up to three configurable digital inputs (DI 1–3). Each input can be set to one of four wiring modes, and a dedicated trigger is provided for every input and mode combination.
+GDS door controllers expose up to three configurable digital inputs (DI 1–3). Each input can be set to one of four wiring modes, and the event entity has an event type for every input, mode and state.
 
-| Wiring mode | Trigger type for DI 1 |
+| Wiring mode | Event type for DI 1 |
 | --- | --- |
-| Alarm | `di_1_alarm` |
-| Open signal | `di_1_open_signal` |
-| Door sensor | `di_1_door_sensor` |
-| Doorbell | `di_1_doorbell` |
+| Alarm | `di_1_alarm_active`, `di_1_alarm_inactive` |
+| Open signal | `di_1_open_signal_active`, `di_1_open_signal_inactive` |
+| Door sensor | `di_1_door_sensor_active`, `di_1_door_sensor_inactive` |
+| Doorbell | `di_1_doorbell_active`, `di_1_doorbell_inactive` |
 
-The same modes apply to the other inputs, for example `di_2_alarm` and `di_3_doorbell`. The third input is only available on models with three digital inputs.
+The same event types exist for the other inputs, for example `di_2_alarm_active`. The third input is only available on models with three digital inputs.
 
-Each DI trigger additionally provides a **state** option to select when the automation should run:
-
-- **Active** – fires when the DI transitions to active
-- **Inactive** – fires when the DI returns to inactive
-- **Any state change** – fires on either transition
+The event entity provides the `port`, `mode` and `active` attributes with the number of the input, its wiring mode and its state.
 
 ## Known limitations
 
-- Event notifications (triggers) are delivered via a local-only webhook; the device must be able to reach the Home Assistant instance on the local network.
+- Event notifications are delivered via a local-only webhook; the device must be able to reach the Home Assistant instance on the local network. Home Assistant needs an internal URL for this, otherwise the device never receives the notification URL.
 - Device discovery requires mDNS/Zeroconf to be enabled on your network.
-- Some older device firmware versions may have limited functionality or not support all trigger types.
-- The offered triggers follow the capability profile of the detected model. A model that is not in the profile list is treated as a generic door station, which offers more triggers than the model may actually report.
+- Some older device firmware versions may have limited functionality or not support all event types.
+- The offered event types follow the capability profile of the detected model. A model that is not in the profile list is treated as a generic door station, which offers more event types than the model may actually report.
 
 ## Troubleshooting
 
