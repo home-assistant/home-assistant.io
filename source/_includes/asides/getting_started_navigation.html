@@ -8,14 +8,13 @@
     <ul class="divided sidebar-menu">
       <li>{% active_link /installation/ Installation %}
         {% if root == 'installation' %}
-                {% assign dedicated_pages = "dedicated,installer,raspberrypi,odroid,mini-pc" | split: "," %}
+        {% assign dedicated_pages = "dedicated,raspberrypi,odroid,mini-pc" | split: "," %}
         {% assign shared_pages = "shared,proxmox,macos,windows,linux,alternative,raspberrypi-other,generic-x86-64-other" | split: "," %}
         <ul>
           <li>{% active_link /installation/ready-to-use/ Ready to use %}</li>
           <li>{% active_link /installation/dedicated/ On a dedicated device %}
             {% if dedicated_pages contains doc %}
             <ul>
-              <li>{% active_link /installation/installer/ Home Assistant Installer %}</li>
               <li>{% active_link /installation/raspberrypi/ Raspberry Pi %}</li>
               <li>{% active_link /installation/odroid/ ODROID %}</li>
               <li>{% active_link /installation/mini-pc/ Mini PC %}</li>
@@ -34,6 +33,7 @@
             {% endif %}
           </li>
           <li>{% active_link /installation/how-home-assistant-runs/ How Home Assistant runs %}</li>
+          <li>{% active_link /installation/installer/ Home Assistant Installer %}</li>
           <li>{% active_link /installation/troubleshooting/ Troubleshooting %}</li>
         </ul>
         {% endif %}
