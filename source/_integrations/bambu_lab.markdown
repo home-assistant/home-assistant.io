@@ -30,6 +30,7 @@ The integration works with Bambu Lab 3D printers that are connected to your loca
 - P1P
 - P1S
 - P2S
+- P3C
 - X1 Carbon
 - X1E
 - X2D
@@ -172,7 +173,7 @@ Home Assistant adds the rack of the printer as a device of its own. A printer th
   - **Available for printers**: Printers with a hotend rack, like the H2C.
   - **Remarks**: Shows **None** while no hotend of the rack is on the toolhead.
 - **Active tool**
-  - **Description**: The tool the printer prints with.
+  - **Description**: The tool of the rack that is on the toolhead.
   - **Options**: One for each tool, like Tool 1, and None
   - **Available for printers**: Printers that change tools, like the H3C and the P3C.
   - **Remarks**: Shows **None** while all tools are parked.
@@ -183,7 +184,7 @@ Home Assistant adds the rack of the printer as a device of its own. A printer th
 - **Tool 1**, **Tool 2**, and so on
   - **Description**: The tool that belongs in a slot of the rack: the flow and the diameter of its nozzle, like **Standard 0.4 mm**, or **Cutter** or **Pen** for a tool that doesn't print.
   - **Available for printers**: Printers that change tools, like the H3C and the P3C.
-  - **Remarks**: Shows **Empty** when no tool belongs in the slot. A slot keeps showing its tool while the printer prints with it.
+  - **Remarks**: Shows **Empty** when no tool belongs in the slot. A slot keeps showing its tool while that tool is on the toolhead.
 
 ## Bambu Lab automation examples
 
