@@ -7,6 +7,10 @@ The Home Assistant Installer is an app for your computer that allows you to inst
 
 For example, the installer can write the {% term "Home Assistant Operating System" %} to the SD card of a Raspberry Pi. It downloads the latest version, checks its signature, and checks what it wrote to the drive. When it's done, the installer finds your new Home Assistant on the network, and you can open it from there.
 
+The installer starts by asking where you want to run Home Assistant, and then guides you through the steps for your choice.
+
+![The Home Assistant Installer asks what you would like to install on: Home Assistant hardware, Raspberry Pi & other boards, Mini PC or other computer, Proxmox server, Virtual machine, or Other options](/images/installation/installer/path-selection.png)
+
 ## Getting the Home Assistant Installer on your computer
 
 {% include installation/getting_installer.md device="system that runs Home Assistant" %}
