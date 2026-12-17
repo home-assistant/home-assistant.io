@@ -20,7 +20,7 @@ Locations:
 To change the London boroughs you track later, you can reconfigure the integration without removing and adding it again:
 
 1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select **London Air**.
-2. Select the three dots {% icon "mdi:dots-vertical" %} menu next to the entry, then select **Reconfigure**.
+2. Select **Menu** {% icon "mdi:dots-vertical" %} next to the entry, then select **Reconfigure**.
 3. Select the London boroughs to track. Your current selection is preselected.
 4. Select **Submit**.
 
