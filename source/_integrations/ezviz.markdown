@@ -22,7 +22,7 @@ The local RTSP server on your camera needs to be enabled. To do that:
 - Select your camera.
 - Select the gear-like icon in the top-right corner > **Local Server Settings** > **enable RTSP**.
 
-Once a camera has been set up with its verification code, you can also turn its local RTSP server on or off from Home Assistant with the **Local RTSP** switch of the camera. This is useful for cameras that turn RTSP off after a power cut.
+If your camera turns RTSP off after a power cut, you can turn it back on from Home Assistant with the [Local RTSP switch](#local-rtsp-switch).
 
 {% include integrations/config_flow.md %}
 
@@ -93,9 +93,11 @@ For battery powered cameras, you can use this entity to select the battery work 
 
 ### Local RTSP switch
 
-Cameras set up with their verification code get a **Local RTSP** configuration switch. It shows whether the camera's local RTSP server is enabled and lets you turn it on or off. Home Assistant talks to the camera directly on your local network (port 8000), so the camera must be reachable from Home Assistant. If the camera does not answer locally, the switch is shown as unavailable.
+Cameras that you set up with their verification code get a **Local RTSP** switch. The switch shows whether the camera's local RTSP server is on and lets you turn it on or off. Cameras set up without a verification code do not get this switch.
 
-After a change, the camera restarts its local services, which can take up to a minute. Wait for it before changing the switch again.
+Home Assistant communicates with the camera directly over your local network (port 8000), without using the EZVIZ cloud. The camera must be reachable from Home Assistant. If the camera does not respond, or Home Assistant does not know its IP address, the switch becomes unavailable.
+
+After you change the switch, the camera restarts its local services. This can take up to a minute, so wait before you change the switch again. Home Assistant checks the state of the switch every 5 minutes.
 
 ### Light entity
 
