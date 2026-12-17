@@ -165,7 +165,7 @@ Home Assistant adds each AMS that is connected to the printer as a device of its
   - **Available for**: AMS units that can dry filament, like the AMS 2 Pro and the AMS HT.
   - **Remarks**: Calculated from the remaining time the printer reports. Only has a value while the AMS is drying. To keep the value steady, it only changes when the estimate moves by two minutes or more.
 - **Slot 1** to **Slot 4**
-  - **Description**: The filament in a slot of the AMS: its name, or its type when the printer has no name for it. The color of the filament is an attribute of the sensor.
+  - **Description**: The filament in a slot of the AMS: its name, or its type when the printer has no name for it.
   - **Available for**: all
   - **Remarks**: Shows **Empty** when the slot has no spool. Has no value when the printer knows nothing about the spool in the slot. An AMS with one slot, like the AMS HT, has one **Slot** sensor.
 - **Slot 1 remaining** to **Slot 4 remaining**
