@@ -39,6 +39,21 @@ XMPP resource:
     description: "The identifier for this client connection. This is used to distinguish between multiple connections from the same XMPP account."
 {% endconfiguration_basic %}
 
+## Adding recipients
+
+During setup, your own XMPP address is automatically added as a recipient, allowing you to send notifications to yourself.
+
+To add more recipients, choose one of the following options:
+
+- **{% icon "mdi:plus" %} Add chat** to send notifications as direct messages to another XMPP user.
+- **{% icon "mdi:plus" %} Add groupchat** to send notifications to an XMPP chat room.
+
+{% note %}
+
+Legacy notifiers support either a single groupchat or one or more chat recipients, but cannot combine both.
+
+{% endnote %}
+
 ## XMPP automation examples
 
 You can send text messages and images as well as other files through XMPP.
