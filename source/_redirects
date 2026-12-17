@@ -812,6 +812,7 @@ layout: null
 /installation/x86 /installation/mini-pc/ 301
 /installation/x86-64 /installation/mini-pc/ 301
 /installation/generic-x86-64 /installation/mini-pc/ 301
+/installation/green /installation/ready-to-use/ 301
 /installation/raspberry-pi /installation/raspberrypi/ 301
 /installation/proxmox /installation/ 301
 /installation/virtual-machine /installation/ 301

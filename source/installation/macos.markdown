@@ -9,7 +9,7 @@ The Home Assistant Installer creates the virtual machine for you in UTM, a free 
 
 A virtual machine on your Mac only runs while your Mac is on and you're signed in.
 This works well for trying Home Assistant.
-For everyday use, a device that only runs Home Assistant, like [Home Assistant Green](/installation/green/) or a [Raspberry Pi](/installation/raspberrypi/), works better.
+For everyday use, a device that only runs Home Assistant, like [Home Assistant Green](/installation/ready-to-use/) or a [Raspberry Pi](/installation/raspberrypi/), works better.
 
 ## Installing Home Assistant Operating System
 

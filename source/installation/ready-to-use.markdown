@@ -3,8 +3,11 @@ title: "Ready to use"
 description: "Home Assistant Green comes with Home Assistant already installed. Set it up, or reinstall Home Assistant on your Home Assistant hardware."
 ---
 
-Home Assistant Green comes with Home Assistant already installed.
+Home Assistant Green is a plug-and-play smart home hub.
+It comes with Home Assistant already installed.
 You connect it to power and your network, then open Home Assistant in your browser.
+
+![Home Assistant Green.](/images/installation/green.jpg)
 
 ## Setting up Home Assistant Green
 

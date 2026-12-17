@@ -8,17 +8,10 @@
     <ul class="divided sidebar-menu">
       <li>{% active_link /installation/ Installation %}
         {% if root == 'installation' %}
-        {% assign ready_pages = "ready-to-use,green,yellow" | split: "," %}
-        {% assign dedicated_pages = "dedicated,installer,raspberrypi,odroid,mini-pc" | split: "," %}
+                {% assign dedicated_pages = "dedicated,installer,raspberrypi,odroid,mini-pc" | split: "," %}
         {% assign shared_pages = "shared,proxmox,macos,windows,linux,alternative,raspberrypi-other" | split: "," %}
         <ul>
-          <li>{% active_link /installation/ready-to-use/ Ready to use %}
-            {% if ready_pages contains doc %}
-            <ul>
-              <li>{% active_link /installation/green/ Home Assistant Green %}</li>
-            </ul>
-            {% endif %}
-          </li>
+          <li>{% active_link /installation/ready-to-use/ Ready to use %}</li>
           <li>{% active_link /installation/dedicated/ On a dedicated device %}
             {% if dedicated_pages contains doc %}
             <ul>
