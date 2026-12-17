@@ -155,7 +155,7 @@ Home Assistant adds each AMS that is connected to the printer as a device of its
   - **Description**: The temperature inside the AMS.
   - **Available for**: AMS units that measure the temperature, like the AMS 2 Pro and the AMS HT.
 - **Slot 1** to **Slot 4**
-  - **Description**: The filament in a slot of the AMS: its name, or its type when the printer has no name for it. The type and the color of the filament are attributes of the sensor.
+  - **Description**: The filament in a slot of the AMS: its name, or its type when the printer has no name for it. The color of the filament is an attribute of the sensor.
   - **Available for**: all
   - **Remarks**: Shows **Empty** when the slot has no spool. Has no value when the printer knows nothing about the spool in the slot. An AMS with one slot, like the AMS HT, has one **Slot** sensor.
 - **Slot 1 remaining** to **Slot 4 remaining**
