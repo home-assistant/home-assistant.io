@@ -8,7 +8,7 @@
     <ul class="divided sidebar-menu">
       <li>{% active_link /installation/ Installation %}
         {% if root == 'installation' %}
-        {% assign dedicated_pages = "dedicated,raspberrypi,odroid,mini-pc" | split: "," %}
+        {% assign dedicated_pages = "dedicated,raspberrypi,odroid,khadas-vim3,mini-pc" | split: "," %}
         {% assign shared_pages = "shared,proxmox,macos,windows,linux,alternative,raspberrypi-other,generic-x86-64-other" | split: "," %}
         <ul>
           <li>{% active_link /installation/ready-to-use/ Ready to use %}</li>
@@ -17,6 +17,7 @@
             <ul>
               <li>{% active_link /installation/raspberrypi/ Raspberry Pi %}</li>
               <li>{% active_link /installation/odroid/ ODROID %}</li>
+              <li>{% active_link /installation/khadas-vim3/ Khadas VIM3 %}</li>
               <li>{% active_link /installation/mini-pc/ Mini PC %}</li>
             </ul>
             {% endif %}
