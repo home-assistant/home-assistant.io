@@ -22,32 +22,35 @@ With uHoo, you can confidently make better decisions about your indoor air and s
 ## Supported devices
 
 - [uHoo Smart Air Monitor](https://getuhoo.com/home/smart-air-monitor)
-- [uHoo Caeli Air Monitor](https://getuhoo.com/home/caeli)
+- [uHoo Caeli](https://getuhoo.com/home/caeli)
 
 ## Prerequisites
 
-To use this integration, your uHoo devices must be on one of these uHoo plans:
+Home Assistant only supports the devices below, and you won't be able to add the integration otherwise.
 
-- uHoo Premium
-- uHoo Stacked
-- uHoo Command
+For owners of uHoo Smart Air Monitor
+- Your account should be on uHoo Premium, otherwise upgrade it via in-app purchase.
+- You should create the API key using the [uHoo Premium web dashboard](https://premium.getuhoo.com/login)
 
-Home Assistant only shows the devices that are covered by one of these plans.
-If none of your devices are covered, you can't add the integration.
+For owners of uHoo Caeli
+- Your Caeli should be on either Stacked or Command plan.
+- You should create the API key using the [uHoo Member web dashboard](https://member.getuhoo.com/login)
 
-Each plan has its own web dashboard, where you create the API key that Home Assistant uses:
+To sign up for a uHoo account, follow these steps:
+1. Donwload and install the **uHoo** app from the [App Store](https://apps.apple.com/app/id1084953997) or [Google Play](https://play.google.com/store/apps/details?id=com.uhooair).
+2. Tap **Sign up** in the top left corner of the login screen and complete the details, then you will receive an email from no-reply@getuhoo.com to activate your account.
+3. Tap the link inside the email to activate your account.
 
-- **uHoo Premium**: [premium.getuhoo.com](https://premium.getuhoo.com/login)
-- **uHoo Stacked** or **uHoo Command**: [member.getuhoo.com](https://member.getuhoo.com/login)
+To register your uHoo Smart Air Monitor or uHoo Caeli, follow these steps:
+1. Login the **uHoo** app.
+2. If this is your first uHoo device, tap **Setup My First uHoo**. Otherwise, open the side menu and tap **Add New uHoo** or **⨁** next to **Devices & Homes**. 
+3. Follow the on-screen instructions to register your device.
 
-To get your API key, follow these steps:
+To create your API key, follow these steps:
 
-1. Download the **uHoo** app from the [App Store](https://apps.apple.com/app/id1084953997) or [Google Play](https://play.google.com/store/apps/details?id=com.uhooair).
-2. Sign up for a uHoo account.
-3. Register at least one device to your account.
-4. Upgrade your account to uHoo Premium, or add your devices to a uHoo Stacked or uHoo Command plan.
-5. Sign in to the web dashboard for your plan and select the **Account** icon in the bottom-left corner.
-6. Go to the **API Key** section and enter your account password to create an API key.
+1. Login the web dashboard.
+2. Click the **Account** icon in the bottom-left corner.
+3. Scroll down to the **API Key** section and enter your account password to create the API key.
 
 {% include integrations/config_flow.md %}
 
@@ -77,32 +80,12 @@ To get your API key, follow these steps:
 
 ## Known limitations
 
-- Only devices on a uHoo Premium, uHoo Stacked, or uHoo Command plan are available in Home Assistant.
-  If you use uHoo Stacked or uHoo Command, devices that aren't part of that plan don't appear in Home Assistant, or their sensors show as unavailable.
-- When a uHoo device is turned off, its sensors show as unavailable in Home Assistant until the device is turned back on.
+- Only uHoo Smart Air Monitors on uHoo Premium are supported.
+- Only uHoo Caelis on Stacked or Command plan are supported.
+- All other devices will not appear in Home Assistant, or their sensors will be shown as unavailable.
+- When a uHoo device is turned off, its sensors will be shown as unavailable in Home Assistant until the device is turned back on.
 
 ## Troubleshooting
-
-{% details "I can't sign in to the uHoo web dashboard" %}
-
-### Symptom: Your uHoo account details aren't accepted
-
-When you try to sign in to the uHoo web dashboard to create an API key, the sign-in fails.
-
-#### Description
-
-uHoo has a separate web dashboard for each plan.
-You can only sign in to the dashboard that matches your plan.
-
-#### Resolution
-
-1. Use the web dashboard for your plan:
-   - **uHoo Premium**: [premium.getuhoo.com](https://premium.getuhoo.com/login)
-   - **uHoo Stacked** or **uHoo Command**: [member.getuhoo.com](https://member.getuhoo.com/login)
-2. If you still can't sign in, open the uHoo app and check which plan your account and devices are on.
-3. For further help, contact uHoo support at [support@getuhoo.com](mailto:support@getuhoo.com).
-
-{% enddetails %}
 
 {% details "I can't add the integration" %}
 
@@ -112,13 +95,14 @@ When you enter your API key, Home Assistant can't connect to your uHoo account.
 
 #### Description
 
-This happens when the API key isn't valid, or when none of your devices are on a uHoo Premium, uHoo Stacked, or uHoo Command plan.
+This happens when the API key is invalid, when your uHoo Smart Air Monitor is not on uHoo Premium, or when your uHoo Caeli is not on Stacked or Command plan.
 
 #### Resolution
 
-1. In the uHoo app, make sure at least one of your devices is on a uHoo Premium, uHoo Stacked, or uHoo Command plan.
-2. Make sure you copied the full API key from the web dashboard for your plan.
-3. If the problem continues, create a new API key and try again.
+1. If you own a uHoo Smart Air Monitor, make sure your account is on uHoo Premium.
+2. If you own a uHoo Caeli, make sure it is on Stacked or Command PLAN.
+3. Make sure you copied the full API key from the web dashboard.
+4. If the problem continues, create a new API key and try again.
 
 {% enddetails %}
 
@@ -130,14 +114,14 @@ Some devices that you see in the uHoo app don't appear in Home Assistant, or the
 
 #### Description
 
-Home Assistant only shows devices that are covered by your uHoo plan.
-If you use uHoo Stacked or uHoo Command, devices that aren't part of that plan don't appear, or their sensors show as unavailable.
+Home Assistant only shows devices that are covered by your uHoo plan. Please refer to the **Prerequisites** section above.
+
 Sensors also show as unavailable while a device is turned off.
 
 #### Resolution
 
 1. Make sure the devices are turned on.
-2. In the uHoo app, check that the missing devices are part of your uHoo Stacked or uHoo Command plan.
+2. Make sure your account and/or device(s) are on the correct plan.
 3. Make sure the devices are visible in the uHoo app.
 4. Make sure you created the API key with the same account that the devices are registered to.
 
