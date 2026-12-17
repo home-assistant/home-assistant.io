@@ -50,6 +50,10 @@ The following sensor types are supported:
 - Day/night mode
 - Inputs and Supervised Inputs
 
+## Button
+
+Each device, except Axis Companion devices, has a **Restart** button that reboots it. Restarting requires the user Home Assistant uses for the device to have administrator privileges; with a viewer or operator user, pressing the button shows an error. The device is unavailable while it restarts.
+
 ## Camera
 
 The Axis camera platform is configurable through integration options. Available options (device dependent) are to select what stream profile to use and what video source to show.
