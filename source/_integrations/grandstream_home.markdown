@@ -136,7 +136,10 @@ Fires when a physical key on the device is pressed. Which keys are present depen
 | `doorbell_pressed` | Doorbell key | GDS3725, GDS3726, GDS3727, GDS3730, GDS3732 |
 | `call_key_pressed` | Call key | GSC3560, GSC3565 |
 | `admin_key_pressed` | Admin key | GDS3725, GDS3730, GDS3732 |
-| `quick_key_1_pressed` to `quick_key_4_pressed` | Quick keys 1–4 | GDS3726Q |
+| `quick_key_1_pressed` | Quick key 1 | GDS3726Q |
+| `quick_key_2_pressed` | Quick key 2 | GDS3726Q |
+| `quick_key_3_pressed` | Quick key 3 | GDS3726Q |
+| `quick_key_4_pressed` | Quick key 4 | GDS3726Q |
 
 ### Digital inputs
 
