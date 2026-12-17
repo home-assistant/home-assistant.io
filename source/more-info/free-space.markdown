@@ -31,14 +31,14 @@ Follow these steps to check the available free disk space.
 
    ![Screenshot of the "Move datadisk" feature](/images/screenshots/storage_view_free-diskspace.png)
 
-The **Disk metrics** and **Additional storage** cards are only shown on installations with the Supervisor, such as {% term "Home Assistant Operating System" %}. On other installation types, such as {% term "Home Assistant Container" %}, the **Storage** page shows only the **Database** card. To check the free disk space there, use the tools of your operating system.
+The **Disk metrics** and **Additional storage** cards are only shown on installations with the Supervisor, such as {% term "Home Assistant Operating System" %}. On other installation types, such as {% term "Home Assistant Container" %}, **Storage** shows only the **Database** card in Home Assistant 2026.12 and later. To check the free disk space there, use the tools of your operating system.
 
 ## Cleaning the database
 
 The Home Assistant database can become very large. Follow these steps to reduce the size of the database.
 
 1. To see what uses the most space in the database, go to {% my storage title="**Settings** > **System** > **Storage**" %}.
-   - The **Database** card is available on all installation types.
+   - The **Database** card is available on all installation types starting with Home Assistant 2026.12. If you use an earlier version, skip this step.
    - On the **Database** card, select **Calculate**. This can take a while on a large database.
    - The card shows the size of the database, its tables, and which entities and statistics use the most space. Sizes are estimates, especially on MariaDB and MySQL.
    - To find a specific entity, use **Search entities**. To change the settings of an entity, select it in the list.
