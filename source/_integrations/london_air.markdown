@@ -15,6 +15,17 @@ Locations:
   description: "The London boroughs to track. All boroughs are selected by default."
 {% endconfiguration_basic %}
 
+## Reconfiguration
+
+To change the London boroughs you track later, you can reconfigure the integration without removing and adding it again:
+
+1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select **London Air**.
+2. Select the three dots {% icon "mdi:dots-vertical" %} menu next to the entry, then select **Reconfigure**.
+3. Select the London boroughs to track. Your current selection is preselected.
+4. Select **Submit**.
+
+If you remove a borough, Home Assistant removes the sensors for that borough.
+
 ## Data updates
 
 The **London Air** integration polls the data feed every 30 minutes. The feed is updated hourly, but the timing can vary.
