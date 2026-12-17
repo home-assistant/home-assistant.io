@@ -22,7 +22,7 @@ as one of these entity types:
 - A [todo](/integrations/todo) entity which tracks the number of active items
 on the to-do list.
 
-The WebDAV entities are updated roughly every 15 minutes.
+Home Assistant checks for [updates](#data-updates) roughly every 15 minutes.
 
 {% include integrations/config_flow.md %}
 
@@ -201,6 +201,29 @@ The todo entity is the number of incomplete items on the to-do list. See the
 actions that can be used in automations.
 
 Items are listed by the position Nextcloud Tasks and Tasks.org save when you sort by hand, otherwise by the time they were created. Moving an item in the [to-do list card](/dashboards/todo-list/) saves its new position on the server, where these apps pick it up.
+
+## Data updates
+
+Home Assistant checks each CalDAV calendar for changes every 15 minutes by default.
+If you added the calendar through the UI and the server supports change tracking, Home Assistant can skip downloading events again when nothing has changed.
+It still refreshes events periodically and after you create an event in Home Assistant.
+If the server doesn't support change tracking, or you set up the calendar in YAML, Home Assistant searches for events on each check.
+
+### Checking an iCloud calendar more often
+
+If you need to see changes sooner, try checking one iCloud calendar every minute.
+This interval is a starting point, not a recommendation from Apple.
+An open dashboard can request events again on each manual update, even if nothing changed.
+
+1. Go to {% my automations title="**Settings** > **Automations & scenes**" %} and select **Create automation** > **Create new automation**.
+2. Under **When**, select **Add trigger** and choose [**Time pattern**](/triggers/time_pattern/).
+   Enter `/1` in **Minutes** and leave **Hours** and **Seconds** empty.
+3. Under **Then do**, select **Add action** and choose [**Update entity**](/actions/homeassistant.update_entity/) (`homeassistant.update_entity`).
+   Select a single calendar entity from the CalDAV integration, not the [iCloud integration](/integrations/icloud/).
+4. Save the automation and check its traces to confirm it runs once a minute.
+
+If iCloud limits requests or the calendar becomes unavailable, turn off the automation to return to the default schedule.
+This automation doesn't change how often your other calendars or to-do lists update.
 
 ## Troubleshooting
 
