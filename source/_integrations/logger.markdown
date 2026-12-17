@@ -136,7 +136,7 @@ logger:
 A filter only applies to the exact namespace you configure. To find the namespace of a message, look at the part between square brackets in the log entry:
 
 ```txt
-2026-12-16 03:00:12 ERROR (MainThread) [homeassistant.components.mqtt.client] Unable to connect to the MQTT broker: Server unavailable
+2026-12-16 ERROR [homeassistant.components.mqtt.client]
 ```
 
 Here the namespace is `homeassistant.components.mqtt.client`, not `homeassistant.components.mqtt`.
