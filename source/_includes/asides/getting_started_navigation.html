@@ -9,7 +9,7 @@
       <li>{% active_link /installation/ Installation %}
         {% if root == 'installation' %}
                 {% assign dedicated_pages = "dedicated,installer,raspberrypi,odroid,mini-pc" | split: "," %}
-        {% assign shared_pages = "shared,proxmox,macos,windows,linux,alternative,raspberrypi-other" | split: "," %}
+        {% assign shared_pages = "shared,proxmox,macos,windows,linux,alternative,raspberrypi-other,generic-x86-64-other" | split: "," %}
         <ul>
           <li>{% active_link /installation/ready-to-use/ Ready to use %}</li>
           <li>{% active_link /installation/dedicated/ On a dedicated device %}
