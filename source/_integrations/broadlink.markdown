@@ -147,6 +147,8 @@ On an `RM4 pro` or `RM4C pro`, choose where the device listens before you start,
 - **Custom**: the same, on the frequency set in **Custom RF learning frequency**. Use it for remotes on other frequencies, such as 310 MHz. One `RM4 pro` was measured receiving between 305 and 335 MHz and between 433.42 and 438 MHz, and the setting accepts only those frequencies.
 - **Sweep** (the default): the device searches for the frequency first. When the LED blinks for the first time, press and hold the button until the search finds it. Then wait for the LED to blink again and press the button a second time to capture the code. Some remotes stop sending while the button is held, so the search can take several tries. If you know the frequency, choosing it is easier.
 
+A learned code is sent on the frequency it was learned on. If you set the frequency yourself, set it as close to your remote's frequency as you can.
+
 Other models with RF always sweep, as described for **Sweep** above.
 
 Remotes with a rolling code, such as most garage door openers and some blinds, send a different code on every press. A learned code from one of those will not work again.
