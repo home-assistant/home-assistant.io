@@ -12,7 +12,7 @@ The **Sofar** integration brings your inverter's own measurements into Home Assi
 
 - Putting your solar production on the [Energy dashboard](/docs/energy/). Feed the inverter's own production, import, export, and battery energy totals into Home Assistant's Energy dashboard, measured at the inverter rather than estimated.
 - Running appliances on surplus solar. Start the dishwasher or washing machine once the inverter reports more production than the house is using, and raise or lower a car charger's rate as production rises and falls.
-- Automating around the battery. Use the battery's state of charge to decide when to run heavy loads, when to hold charge back for the evening, and when to warn that the reserve is nearly gone.
+- Automating around the battery. Use the battery's state of charge to decide when to run heavy loads, when to hold charge back for the evening, and when to warn that the reserve is nearly gone. On a hybrid inverter, you can also turn on charging from the grid when electricity is cheap.
 - Noticing problems the same day they happen. The fault binary sensors, the fault event, and the system state sensor turn a silent underperforming string or a tripped inverter into a notification, instead of something you find weeks later in the monthly yield.
 - Keeping an eye on the hardware. Inverter, heatsink, and module temperatures, plus battery state of health and charge cycles, show how the installation is aging.
 - Stopping and resuming the inverter remotely. Put the inverter into its waiting state for grid work or an export ban, then bring it back, without going to the unit.
@@ -141,7 +141,16 @@ The readings most people need are enabled by default. Per-phase detail, the reac
 
 ### Switches
 
-The integration adds one switch, named after the inverter itself, that stops and resumes its operation remotely. Turning it off puts the inverter into its waiting state rather than cutting power to it.
+- **Inverter**: Named after the inverter itself, this switch stops and resumes its operation remotely. Turning it off puts the inverter into its waiting state rather than cutting power to it.
+- **Battery priority**: The **Battery Priority** setting from the self-use settings in the SofarCloud app. See [Self-use settings](#self-use-settings).
+- **Grid charging**: The **Charging From Grid** setting from the self-use settings in the SofarCloud app. While it's on, the inverter charges the battery from the grid at the charging power set in the app. See [Self-use settings](#self-use-settings). Disabled by default.
+
+### Self-use settings
+
+The **Battery priority** and **Grid charging** switches change the self-use settings that the SofarCloud app shows. They're only shown for inverters with battery storage that support them.
+
+- The inverter keeps these settings as one of its time-of-use rules, and shows one rule at a time. Opening the **Time-of-Use** page in the SofarCloud app switches it to another rule. Until it switches back, these entities are unknown. Selecting **Read** in the app's **Self-use** view, or changing one of them from Home Assistant, brings them back.
+- Each change is stored in the inverter's permanent memory. A change to a value that's already set isn't written again. Use these entities for settings you change now and then, rather than in automations that run often.
 
 {% include integrations/actions.md %}
 
