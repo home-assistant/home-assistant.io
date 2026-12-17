@@ -85,7 +85,7 @@ The **Solyx Energy Cloud** integration provides the following entities.
 ### Selects
 
 - **Operating mode**
-  - **Description**: Controls how the Nymo heats the boiler.
+  - **Description**: Controls how the Nymo Connect heats the boiler.
   - **Options**:
     - **Normal**: Uses surplus solar energy and pauses heating when there is none.
     - **Direct**: Always heats the boiler.
