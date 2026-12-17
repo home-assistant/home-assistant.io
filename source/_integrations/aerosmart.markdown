@@ -83,7 +83,7 @@ Sensors report information such as:
 
 - Supply, extract, outdoor, room, heat-pump, and hot-water temperatures.
 - Active fan level, supply and extract fan speeds, and airflow values.
-- Heat-pump status, pressure inputs, and remaining time in the current state.
+- Heat-pump status. The **Heat pump status end** diagnostic estimates when the current status will finish and is disabled by default.
 - Filter operating hours, service life, and volume values.
 - Operating-hour counters and controller information.
 
