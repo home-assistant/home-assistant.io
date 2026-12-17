@@ -144,6 +144,21 @@ Home Assistant only adds the buttons if the printer accepts commands. A printer 
   - **Description**: The temperature inside the chamber of the printer.
   - **Available for printers**: Printers that measure the temperature of their chamber. The A1, A1 mini, A2L, P1P, and P1S do not have this sensor.
 
+### AMS units
+
+Home Assistant adds each AMS that is connected to the printer and provides at least one of these sensors as a device of its own. The device gets the name that the Bambu Lab apps show for the AMS, like **AMS-A**, **AMS-B**, or **HT-A**, and has the following sensors.
+
+- **Humidity**
+  - **Description**: The humidity inside the AMS, in percent.
+  - **Available for**: AMS units that measure the humidity, like the AMS 2 Pro and the AMS HT.
+- **Temperature**
+  - **Description**: The temperature inside the AMS.
+  - **Available for**: AMS units that measure the temperature, like the AMS 2 Pro and the AMS HT.
+
+An AMS without these sensors, like the AMS Lite, doesn't get a device yet.
+
+Some printers only report the humidity and the temperature of an AMS with recent firmware. With older firmware, Home Assistant doesn't add these sensors. If you update the firmware or connect an AMS after you add the printer, reload the integration to get them.
+
 ## Bambu Lab automation examples
 
 Because the printer tells Home Assistant right away when its status changes, you can act on it the moment something happens. Here are a few ideas to get you started.
