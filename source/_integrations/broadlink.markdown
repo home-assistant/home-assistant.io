@@ -67,7 +67,7 @@ The `number` {% term entities %} set the setpoint limits of a Broadlink thermost
 
 You can set each limit from 5 °C to 99 °C, in steps of 1 °C. The minimum setpoint must not be higher than the maximum setpoint. Home Assistant creates these entities automatically when you configure a thermostat.
 
-An RM4 pro also gets an **RF learning custom frequency** number, in MHz. It is the frequency used for learning RF codes when **RF learning frequency** is set to **Custom**. See [Learning RF codes](#learning-rf-codes).
+The `RM4 pro` and `RM4C pro` also have a **Custom RF learning frequency** number, in MHz. It is the frequency used for learning RF codes when **RF learning frequency** is set to **Custom**. See [Learning RF codes](#learning-rf-codes).
 
 ## Radio frequency
 
@@ -123,7 +123,7 @@ After this, you can call `remote.send_command` with the same data to send the co
 
 #### Learning RF codes
 
-Learning RF codes takes place in two steps. First call `remote.learn_command` with the `command_type: rf` option:
+To learn an RF code, call `remote.learn_command` with the `command_type: rf` option:
 
 ```yaml
 # Example configuration.yaml entry
@@ -139,11 +139,17 @@ script:
           command_type: rf
 ```
 
-How you press the button depends on the **RF learning frequency** setting of your RM4 pro, on its device page:
+What happens next depends on the model.
 
-- **433.92 MHz** or **315 MHz**: the Broadlink listens on that frequency straight away. When the LED blinks, press the button once. Most RF remotes use one of these two frequencies, often printed on the back of the remote or in its manual.
-- **Custom**: the same, on the frequency set in **RF learning custom frequency**. Use it for remotes on other frequencies, such as 310 MHz or 433.42 MHz. The RM4 pro can learn between 305 and 335 MHz and between 431 and 438 MHz.
-- **Sweep** (the default, and the only option on other models): the Broadlink searches for the frequency first. When the LED blinks for the first time, press and hold the button until the search finds it. Then wait for the LED to blink again and press the button a second time to capture the code. Some remotes stop sending while the button is held, so the search can take several tries. If you know the frequency, choosing it is easier.
+On an `RM4 pro` or `RM4C pro`, choose where the device listens before you start, with the **RF learning frequency** setting on the device page:
+
+- **433.92 MHz** or **315 MHz**: the device listens on that frequency right away. When the LED blinks, press the button once. Most RF remotes use one of these two frequencies. It is often printed on the back of the remote or in its manual.
+- **Custom**: the same, on the frequency set in **Custom RF learning frequency**. Use it for remotes on other frequencies, such as 310 MHz. One `RM4 pro` was measured receiving between 305 and 335 MHz and between 433.42 and 438 MHz, and the setting accepts only those frequencies.
+- **Sweep** (the default): the device searches for the frequency first. When the LED blinks for the first time, press and hold the button until the search finds it. Then wait for the LED to blink again and press the button a second time to capture the code. Some remotes stop sending while the button is held, so the search can take several tries. If you know the frequency, choosing it is easier.
+
+Other models with RF always sweep, as described for **Sweep** above.
+
+Remotes with a rolling code, such as most garage door openers and some blinds, send a different code on every press. A learned code from one of those will not work again.
 
 The codes will be stored in the same way as the IR codes. You don't need to specify `command_type` to send them because this information is stored in the first byte of the code.
 
@@ -385,7 +391,7 @@ script:
 
 The `select` {% term entities %} allow you to control the weekday of your Broadlink thermostats. These entities are created automatically when you configure supported devices.
 
-An RM4 pro also gets an **RF learning frequency** select. It sets the frequency the remote listens on when it learns an RF code: **Sweep** (the default) searches for it while you hold the button, and **433.92 MHz**, **315 MHz** or **Custom** listen there straight away, so one press is enough. **Custom** uses the **RF learning custom frequency** number entity. See [Learning RF codes](#learning-rf-codes).
+The `RM4 pro` and `RM4C pro` also have an **RF learning frequency** select. It sets where the device listens when it learns an RF code: **Sweep** (the default) searches for the frequency while you hold the button, and **433.92 MHz**, **315 MHz**, or **Custom** listen on a set frequency, so one press is enough. **Custom** uses the **Custom RF learning frequency** number. See [Learning RF codes](#learning-rf-codes).
 
 ## Sensor
 
