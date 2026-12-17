@@ -26,7 +26,7 @@ Port:
   description: "The port of the XMPP server. The default is 5222."
 Use TLS:
   description: "Enable TLS to encrypt the connection to the XMPP server."
-Verify SSL certificate
+Verify SSL certificate:
   description: "Whether to verify the SSL certificate of the server. Disable if the server uses a self-signed or otherwise invalid certificate.
 {% endconfiguration %}
 
