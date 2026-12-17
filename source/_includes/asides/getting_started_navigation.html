@@ -8,14 +8,14 @@
     <ul class="divided sidebar-menu">
       <li>{% active_link /installation/ Installation %}
         {% if root == 'installation' %}
-        {% assign buy_pages = "green,yellow" | split: "," %}
+        {% assign ready_pages = "ready-to-use,green,yellow" | split: "," %}
         {% assign dedicated_pages = "dedicated,installer,raspberrypi,odroid,generic-x86-64" | split: "," %}
         {% assign shared_pages = "shared,proxmox,macos,windows,linux,alternative,raspberrypi-other" | split: "," %}
         <ul>
-          <li>{% active_link /installation/green/ Buy Home Assistant Green %}
-            {% if buy_pages contains doc %}
+          <li>{% active_link /installation/ready-to-use/ Ready to use %}
+            {% if ready_pages contains doc %}
             <ul>
-              <li>{% active_link /installation/yellow/ Home Assistant Yellow %}</li>
+              <li>{% active_link /installation/green/ Home Assistant Green %}</li>
             </ul>
             {% endif %}
           </li>
