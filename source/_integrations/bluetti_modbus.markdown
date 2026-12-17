@@ -114,7 +114,7 @@ Use your solar production while it is high. This automation turns on a water hea
 
 {% details "YAML example for running a water heater on solar power" %}
 
-Replace `switch.water_heater` with the entity ID of your own switch, and adjust the power levels to your solar panels and your water heater.
+Replace `sensor.balco_260_total_pv_input_power` and `switch.water_heater` with the entity IDs of your own sensor and switch, and adjust the power levels to your solar panels and your water heater.
 
 {% example %}
 automation: |
@@ -160,7 +160,7 @@ Know when the grid goes down. This automation sends a notification when the inve
 
 {% details "YAML example for getting a notification when the power station goes off-grid" %}
 
-Replace `notify.my_phone` with the entity ID of your own notification target.
+Replace `sensor.balco_260_inverter_status` and `notify.my_phone` with the entity IDs of your own sensor and notification target.
 
 {% example %}
 automation: |
