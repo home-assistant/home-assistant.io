@@ -146,7 +146,7 @@ Home Assistant only adds the buttons if the printer accepts commands. A printer 
 
 ### AMS units
 
-Home Assistant adds each AMS that is connected to the printer and provides at least one of these sensors as a device of its own. The device gets the name that the Bambu Lab apps show for the AMS, like **AMS-A**, **AMS-B**, or **HT-A**, and has the following sensors.
+Home Assistant adds each AMS that is connected to the printer as a device of its own. The device gets the name that the Bambu Lab apps show for the AMS, like **AMS-A**, **AMS-B**, or **HT-A**, and has the following sensors.
 
 - **Humidity**
   - **Description**: The humidity inside the AMS, in percent.
@@ -154,8 +154,14 @@ Home Assistant adds each AMS that is connected to the printer and provides at le
 - **Temperature**
   - **Description**: The temperature inside the AMS.
   - **Available for**: AMS units that measure the temperature, like the AMS 2 Pro and the AMS HT.
-
-An AMS without these sensors, like the AMS Lite, doesn't get a device yet.
+- **Slot 1** to **Slot 4**
+  - **Description**: The filament in a slot of the AMS: its name, or its type when the printer has no name for it. The type and the color of the filament are attributes of the sensor.
+  - **Available for**: all
+  - **Remarks**: Shows **Empty** when the slot has no spool. Has no value when the printer knows nothing about the spool in the slot. An AMS with one slot, like the AMS HT, has one **Slot** sensor.
+- **Slot 1 remaining** to **Slot 4 remaining**
+  - **Description**: How much filament is left on the spool in a slot of the AMS, in percent. This is a diagnostic entity.
+  - **Available for**: all
+  - **Remarks**: Only has a value for a Bambu Lab spool with a tag that the printer read. An AMS with one slot, like the AMS HT, has one **Slot remaining** sensor.
 
 Some printers only report the humidity and the temperature of an AMS with recent firmware. With older firmware, Home Assistant doesn't add these sensors. If you update the firmware or connect an AMS after you add the printer, reload the integration to get them.
 
