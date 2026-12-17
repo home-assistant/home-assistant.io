@@ -1,5 +1,5 @@
 ---
-title: "Host Home Assistant on your own system"
+title: "Shared with other things"
 description: "Run Home Assistant next to your other software, in a virtual machine on Proxmox, macOS, Windows, or Linux, or in a container with Docker."
 ---
 

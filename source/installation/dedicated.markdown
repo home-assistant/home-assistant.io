@@ -1,14 +1,15 @@
 ---
-title: "Build your own Home Assistant device"
-description: "Set up a Raspberry Pi, an ODROID, or a mini PC as a device that only runs Home Assistant, with the Home Assistant Installer."
+title: "On a dedicated device"
+description: "Install Home Assistant on a device that only runs Home Assistant, like a Raspberry Pi, an ODROID, or a mini PC, with the Home Assistant Installer."
 ---
 
-You can turn a small computer into a device that only runs Home Assistant.
+You can install Home Assistant on a device that only runs Home Assistant.
 The [Home Assistant Installer](/installation/installer/) is an app for your Windows, macOS, or Linux computer.
 It installs the {% term "Home Assistant Operating System" %} on your device and finds Home Assistant on your network when it's ready.
 
 The installer erases the drive of the device.
 Choose a device that you don't need for anything else.
+To keep using a computer for other things, run Home Assistant [shared with other things](/installation/shared/) instead.
 
 ## Supported devices
 
