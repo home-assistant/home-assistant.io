@@ -14,7 +14,7 @@ To install Home Assistant on a Khadas VIM3, you need the following hardware:
 
 <div class="hardware-list">
 
-- ![](/images/installation/hardware/odroid.svg)[Khadas VIM3](https://www.khadas.com/vim3), the Basic or the Pro model.
+- ![](/images/installation/hardware/khadas-vim3.svg)[Khadas VIM3](https://www.khadas.com/vim3), the Basic or the Pro model.
   - The Khadas VIM3L is a different board. Home Assistant OS doesn't support it.
 - ![](/images/installation/hardware/power-supply.svg)A USB-C power supply for your Khadas VIM3.
 - ![](/images/installation/hardware/sd-card.svg)A micro SD card with at least 32&nbsp;GB.
