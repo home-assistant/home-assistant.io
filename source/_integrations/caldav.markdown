@@ -204,26 +204,32 @@ Items are listed by the position Nextcloud Tasks and Tasks.org save when you sor
 
 ## Data updates
 
-Home Assistant checks each CalDAV calendar for changes every 15 minutes by default.
+Home Assistant checks each CalDAV calendar entity for changes every 15 minutes by default.
+Dashboards that display the same calendar share that schedule, but each dashboard can also request events for the dates it displays.
 If you added the calendar through the UI and the server supports change tracking, Home Assistant can skip downloading events again when nothing has changed.
 It still refreshes events periodically and after you create an event in Home Assistant.
 If the server doesn't support change tracking, or you set up the calendar in YAML, Home Assistant searches for events on each check.
 
-### Checking an iCloud calendar more often
+### Checking a calendar more often
 
-If you need to see changes sooner, try checking one iCloud calendar every minute.
-This interval is a starting point, not a recommendation from Apple.
-An open dashboard can request events again on each manual update, even if nothing changed.
+If you need to see changes sooner, you can use an automation to request updates for a specific calendar.
+This example checks one calendar every 5 minutes without changing the schedule for other calendars or to-do lists.
+More frequent checks increase requests to your provider, especially if an open dashboard reloads events on each update.
 
 1. Go to {% my automations title="**Settings** > **Automations & scenes**" %} and select **Create automation** > **Create new automation**.
 2. Under **When**, select **Add trigger** and choose [**Time pattern**](/triggers/time_pattern/).
-   Enter `/1` in **Minutes** and leave **Hours** and **Seconds** empty.
+   Enter `/5` in **Minutes** and leave **Hours** and **Seconds** empty.
 3. Under **Then do**, select **Add action** and choose [**Update entity**](/actions/homeassistant.update_entity/) (`homeassistant.update_entity`).
-   Select a single calendar entity from the CalDAV integration, not the [iCloud integration](/integrations/icloud/).
-4. Save the automation and check its traces to confirm it runs once a minute.
+   Select the calendar entity from the CalDAV integration that you want to update.
+4. Save the automation and check its traces to confirm it runs every 5 minutes.
 
-If iCloud limits requests or the calendar becomes unavailable, turn off the automation to return to the default schedule.
-This automation doesn't change how often your other calendars or to-do lists update.
+If your provider limits requests or the calendar becomes unavailable, turn off the automation to return to the default schedule.
+
+{% note %}
+For an iCloud calendar added through CalDAV, you can try `/1` to check one calendar every minute.
+This is an example, not a recommended interval from Apple.
+It doesn't apply to calendars added through the separate [iCloud integration](/integrations/icloud/).
+{% endnote %}
 
 ## Troubleshooting
 
