@@ -9,9 +9,9 @@ related_actions:
   - camera.play_stream
 ---
 
-Use this action to show a live camera on a Cast device with a screen, like a Chromecast or a TV with Google TV. For example, put your front door camera on the living room TV. The camera streams over WebRTC and plays about 1 second behind live.
+Use this action to show a live camera on a Chromecast or a TV with Chromecast built in or Google TV. For example, put your front door camera on the living room TV. The camera streams over <abbr title="Web Real-Time Communication">WebRTC</abbr> and plays about 1 second behind live.
 
-You pick the Cast device and the camera. Unlike casting a camera from the media browser, this action never plays the camera over HLS. If the Cast device or the camera can't use WebRTC, or the stream doesn't start within 15 seconds, the action fails with an error. For the requirements and how casting a camera works, refer to [Casting a camera](/integrations/cast/#casting-a-camera).
+You pick the Cast device and the camera. Unlike casting a camera from the media browser, this action never plays the camera over <abbr title="HTTP Live Streaming">HLS</abbr>. If the Cast device or the camera can't use WebRTC, or the stream doesn't start within 15 seconds, the action fails with an error. For the requirements and how casting a camera works, refer to [Casting a camera](/integrations/cast/#casting-a-camera).
 
 {% include actions/ui_header.md %}
 
@@ -63,10 +63,11 @@ camera_entity_id:
 ## Good to know
 
 - Speakers, like the Google Nest Mini or Google Home, and speaker groups aren't supported.
-- The action shows an error in these cases:
+- The action can show these errors, among others:
   - "`camera.front_door` can't be streamed over WebRTC to this Google Cast device." The Cast device or the camera can't use WebRTC. The message starts with the entity ID of your camera.
   - "The Google Cast device did not show the camera stream in time." The stream didn't start within 15 seconds.
   - "The Google Cast device could not show the camera stream." The stream failed to start.
+- The action finishes when the camera appears on the device. This can take up to 15 seconds, and later steps in an automation or script wait for it.
 - If the stream doesn't start, refer to [Troubleshooting camera casting](/integrations/cast/#troubleshooting-camera-casting).
 - For what happens while the camera streams, and how to stop it, refer to [Camera casting behavior](/integrations/cast/#camera-casting-behavior).
 
