@@ -10,32 +10,32 @@ The Container section comes from source/_includes/installation/container.md.
 
 This page describes other ways to run Home Assistant:
 
-- [Home Assistant Operating System in a virtual machine](#install-home-assistant-operating-system): You run the {% term "Home Assistant Operating System" %} in a virtual machine on a hypervisor you already use. For example, VMware ESXi.
+- [Home Assistant Operating System in a virtual machine](#installing-home-assistant-operating-system): You run the {% term "Home Assistant Operating System" %} in a virtual machine on a hypervisor you already use. For example, VMware ESXi.
   - On Proxmox, the Home Assistant Installer creates the virtual machine for you. For the steps, refer to [Proxmox](/installation/proxmox/).
 - [Home Assistant Container on a NAS](#install-home-assistant-container): With {% term "Home Assistant Container" %}, Home Assistant runs in a container on your Synology or QNAP NAS. The Container installation type doesn't support {% term apps %}.
 
 If you are not familiar with virtual machines, use [Home Assistant Green](/green/) instead. It comes with Home Assistant already installed.
 You can also install the Home Assistant Operating System directly on a [Raspberry Pi](/installation/raspberrypi) or an [ODROID](/installation/odroid).
 
-## Install Home Assistant Operating System
+## Installing Home Assistant Operating System
 
 {% assign release_url = "https://github.com/home-assistant/operating-system/releases/download" %}
 
-Prerequisites:
+### Prerequisites
 
 - A hypervisor. For example, VMware ESXi.
   - If you use Proxmox, follow the steps for [Proxmox](/installation/proxmox/).
   - If you use VirtualBox or KVM on your computer, follow the steps for [Windows](/installation/windows/) or [Linux](/installation/linux/).
   - If you use UTM on a Mac, follow the steps for [macOS](/installation/macos/).
 
-### Download the appropriate image
+### Step 1: Downloading the Home Assistant OS image
 
 - [KVM-based hypervisors][qcow2] (.qcow2)
 - [VMware ESXi/vSphere][Virtual Appliance] (.ova)
 
 After downloading the image, extract it if necessary. For example, if it comes in a ZIP file, unzip it.
 
-### Create and configure the virtual machine
+### Step 2: Creating the virtual machine
 
 When creating the virtual machine, assign memory and CPU resources based on your expected workload. You can increase these resources later if your workload grows.
 
@@ -71,7 +71,7 @@ To create the virtual machine, follow the instructions for the hypervisor you us
 
 {% endtabbed_block %}
 
-### Start up your virtual machine
+### Step 3: Starting up your virtual machine
 
 1. Start the virtual machine.
    - Result: The Home Assistant Operating System starts. This can take a few minutes.

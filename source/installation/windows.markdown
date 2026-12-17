@@ -11,15 +11,15 @@ On a Windows computer, Home Assistant runs in a virtual machine. Your computer k
 
 If you want to use the computer only for Home Assistant, install the Home Assistant Operating System directly on it instead. For the steps, refer to [Mini PC](/installation/mini-pc/).
 
-## Install Home Assistant Operating System
+## Installing Home Assistant Operating System
 
 {% assign release_url = "https://github.com/home-assistant/operating-system/releases/download" %}
 
-Prerequisites:
+### Prerequisites
 
 - A supported hypervisor on your Windows computer: VirtualBox, VMware Workstation, or Hyper-V.
 
-### Download the appropriate image
+### Step 1: Downloading the Home Assistant OS image
 
 - [VirtualBox][vdi] (.vdi)
 - [VMware Workstation][vmdk] (.vmdk)
@@ -27,7 +27,7 @@ Prerequisites:
 
 After downloading the image, unzip the image before continuing.
 
-### Create and configure the virtual machine
+### Step 2: Creating the virtual machine
 
 When creating the virtual machine, assign memory and CPU resources based on your expected workload. You can increase these resources later if your workload grows.
 
@@ -89,7 +89,7 @@ To create the virtual machine, follow the instructions for the hypervisor you us
 
 {% endtabbed_block %}
 
-### Start up your virtual machine
+### Step 3: Starting up your virtual machine
 
 1. Start the virtual machine.
    - Result: The Home Assistant Operating System starts. This can take a few minutes.

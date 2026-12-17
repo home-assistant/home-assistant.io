@@ -404,6 +404,20 @@
   start-up-your-virtual-machine: /installation/macos/#step-3-opening-home-assistant
 "/installation/linux/":
   no-access-to-the-frontend: /installation/linux/#symptom-home-assistant-doesnt-open-on-other-devices
+  install-home-assistant-operating-system: /installation/linux/#installing-home-assistant-operating-system
+  download-the-appropriate-image: /installation/linux/#step-1-downloading-the-home-assistant-os-image
+  create-and-configure-the-virtual-machine: /installation/linux/#step-2-creating-the-virtual-machine
+  start-up-your-virtual-machine: /installation/linux/#step-3-starting-up-your-virtual-machine
+"/installation/windows/":
+  install-home-assistant-operating-system: /installation/windows/#installing-home-assistant-operating-system
+  download-the-appropriate-image: /installation/windows/#step-1-downloading-the-home-assistant-os-image
+  create-and-configure-the-virtual-machine: /installation/windows/#step-2-creating-the-virtual-machine
+  start-up-your-virtual-machine: /installation/windows/#step-3-starting-up-your-virtual-machine
+"/installation/alternative/":
+  install-home-assistant-operating-system: /installation/alternative/#installing-home-assistant-operating-system
+  download-the-appropriate-image: /installation/alternative/#step-1-downloading-the-home-assistant-os-image
+  create-and-configure-the-virtual-machine: /installation/alternative/#step-2-creating-the-virtual-machine
+  start-up-your-virtual-machine: /installation/alternative/#step-3-starting-up-your-virtual-machine
 # Blog post headings renamed from Home Assistant Cloud to Home Assistant Link.
 "/blog/2018/09/17/thinking-big/":
   is-home-assistant-cloud-open-source: /blog/2018/09/17/thinking-big/#is-home-assistant-link-open-source
