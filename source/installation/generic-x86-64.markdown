@@ -21,25 +21,7 @@ Home Assistant Container doesn't support apps.
 In this guide, *mini PC* means the x86-64 computer that will run Home Assistant.
 *Your computer* means the computer where you run the Home Assistant Installer.
 
-## Installing Home Assistant Operating System
-
-Follow these sections in order. At the end, Home Assistant runs on your mini PC, and you can open it in your browser.
-
-### Prerequisites
-
-<div class="hardware-list">
-
-- ![](/images/installation/hardware/mini-pc.svg)A mini PC with an Intel or AMD processor that supports 64-bit and UEFI boot.
-  - Most computers made in the last 10 years support UEFI boot.
-- ![](/images/installation/hardware/ssd.svg)A drive in the mini PC for Home Assistant, with at least 32&nbsp;GB. For example, an SSD or NVMe drive.
-  - The drive must support 512-byte logical sectors (512n or 512e). Most drives support this. Some NVMe SSDs and hard drives only use native 4K sectors (4Kn). Home Assistant OS can't start from these drives.
-- ![](/images/installation/hardware/ethernet-cable.svg)An Ethernet cable that connects the mini PC to your network.
-  - The network needs internet access, because Home Assistant downloads its latest version on the first start.
-  - With [Method 2](#step-3-installing-home-assistant-os-with-one-of-three-methods), you can use Wi-Fi instead, if your mini PC has Wi-Fi.
-
-</div>
-
-### Step 1: Preparing your mini PC
+## Preparing your mini PC
 
 Before you install the Home Assistant Operating System, connect the mini PC and change a few settings in its BIOS.
 The BIOS is the settings menu of the mini PC. It opens before any operating system starts.
@@ -88,7 +70,7 @@ Method 2.
    - Use the save key shown at the bottom of the screen, often <kbd>F10</kbd>, or choose **Save changes and exit** in the **Exit** menu. Confirm with <kbd>Enter</kbd>.
    - Result: The mini PC restarts. Power it off before it starts an operating system, or let it start and shut it down.
 
-### Step 2: Changing the boot order of your mini PC
+### Changing the boot order of your mini PC
 
 The boot order decides which drive or USB stick the mini PC starts from. The mini PC tries the devices from the top of the list down.
 You might need to change the boot order in these cases:
@@ -110,15 +92,33 @@ To change the boot order, follow these steps:
 5. Save your changes and exit.
    - Result: The next time the mini PC starts, it starts from the device at the top of the list.
 
-### Step 3: Getting the Home Assistant Installer on your computer
+## Installing Home Assistant Operating System
+
+Follow these sections in order. At the end, Home Assistant runs on your mini PC, and you can open it in your browser.
+
+### Prerequisites
+
+<div class="hardware-list">
+
+- ![](/images/installation/hardware/mini-pc.svg)A mini PC with an Intel or AMD processor that supports 64-bit and UEFI boot.
+  - Most computers made in the last 10 years support UEFI boot.
+- ![](/images/installation/hardware/ssd.svg)A drive in the mini PC for Home Assistant, with at least 32&nbsp;GB. For example, an SSD or NVMe drive.
+  - The drive must support 512-byte logical sectors (512n or 512e). Most drives support this. Some NVMe SSDs and hard drives only use native 4K sectors (4Kn). Home Assistant OS can't start from these drives.
+- ![](/images/installation/hardware/ethernet-cable.svg)An Ethernet cable that connects the mini PC to your network.
+  - The network needs internet access, because Home Assistant downloads its latest version on the first start.
+  - With [Method 2](#step-3-installing-home-assistant-os-with-one-of-three-methods), you can use Wi-Fi instead, if your mini PC has Wi-Fi.
+
+</div>
+
+### Step 1: Getting the Home Assistant Installer on your computer
 
 {% include installation/getting_installer.md device="mini PC" %}
 
-### Step 4: Allowing the Home Assistant Installer to write to the drive
+### Step 2: Allowing the Home Assistant Installer to write to the drive
 
 {% include installation/drive_write_prompts.md %}
 
-### Step 5: Installing Home Assistant OS with one of three methods
+### Step 3: Installing Home Assistant OS with one of three methods
 
 With the Home Assistant Installer, you can install the {% term "Home Assistant Operating System" %} on your mini PC in three ways.
 Choose one of the following methods, and follow only the steps of that method.
@@ -375,7 +375,7 @@ To install Home Assistant OS from an ISO file, follow these steps:
 
 {% enddetails %}
 
-### Step 6: Opening Home Assistant
+### Step 4: Opening Home Assistant
 
 {% include installation/accessing_home_assistant.md device="mini PC" %}
 
