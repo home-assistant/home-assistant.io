@@ -96,7 +96,7 @@ The integration reads the serial number again and only accepts the new settings 
 
 The **Sofar** integration provides the following entities.
 
-The inverter's power limits, its passive-mode setpoints, and its battery cut-offs each span several registers that it only accepts written together, so they are actions rather than entities. All of them require an administrator.
+The inverter's power limits, its passive-mode setpoints, and its battery discharge and charge cut-offs each span several registers that it only accepts written together, so they are actions rather than entities. The one exception is the battery priority cut-off state of charge, which is a single value and is available as a [number](#numbers). All of them require an administrator.
 
 ### Binary sensors
 
@@ -111,9 +111,15 @@ The inverter's power limits, its passive-mode setpoints, and its battery cut-off
 ### Events
 
 - **Fault**: Reports each fault the inverter records in its own fault log, by name, such as **Grid overvoltage** or **AC output hardware overcurrent**. You can use it to start an automation. Each fault shows its **Category**, its **Fault ID**, which is the fault code listed in your inverter's manual, and **Occurred at**, the time the inverter recorded it. It doesn't report when a fault clears. Only shown for inverters that keep a fault log.
-  - The fault log is more detailed than the alarm history in the Sofar app. It also records brief faults that the inverter clears by itself, so you may see faults here that the app doesn't show.
+  - The fault log is more detailed than the alarm history in the SofarCloud app. It also records brief faults that the inverter clears by itself, so you might see faults here that the app doesn't show.
   - Recent faults the inverter recorded while Home Assistant couldn't reach it are reported once the connection is back. Faults that were already in the log when you added the integration aren't reported.
   - **Occurred at** uses the inverter's own clock. If the time looks wrong, select the **RTC sync** button to correct the clock.
+
+### Numbers
+
+- **Battery priority cut-off state of charge**: The **Battery Priority Cut-off SOC** from the self-use settings in the SofarCloud app, from 10 to 100%. Only shown for inverters with battery storage that support it. Disabled by default.
+  - The inverter stores this setting in one of its time-of-use rules and exposes only one rule at a time. Opening the **Time-of-Use** page in the SofarCloud app makes the inverter show a different rule. While that rule is shown, the state of this number is unknown. To restore the value, select **Read** in the app's **Self-use** view, or set a new value from Home Assistant.
+  - Each change is written to the inverter's flash memory, which wears out with frequent writes. A value that's already set isn't written again. Only change it when something actually changes, and don't set it from automations that run often.
 
 ### Selects
 
