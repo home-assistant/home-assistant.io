@@ -72,20 +72,87 @@ The `device status` sensor reflects the current SIP call state of a GDS or GSC d
 
 The Grandstream Home integration provides four event entities that report the notifications of the device. Every event entity has an event type for each notification it can report. The available event types depend on the capabilities of the device, so a device only offers the events it can report.
 
-An automation uses an event entity with an event trigger. The following example turns on a light when the door is opened with an RFID card:
+An event entity holds the time of its last notification as its state, and the type of that notification in the `event_type` state attribute. The details of the notification, such as who opened the door, are state attributes as well.
+
+### Setting up an automation for a notification
+
+The state of an event entity changes with every notification, so an automation watches the entity with a state trigger, and selects the notification it reacts to with a condition on the `event_type` attribute:
+
+1. Go to {% my automations title="**Settings** > **Automations & scenes**" %} and create an automation.
+2. In the **When** section, select **Add trigger** and choose **State changed**, then select the event entity, for example `event.gds3732_door_access`.
+3. Leave the states of the trigger empty, so every notification triggers the automation, and exclude `unavailable` as the previous state (the `not_from` option in YAML), so the automation does not run when the device comes back online.
+4. In the **Then do** section, select **Add condition** and choose **State**, select the same entity, enter `event_type` as the attribute, and enter one of the event types of this page as the state, for example `rfid`.
+5. Add the actions of your automation.
+
+Selecting the event type with an attribute of the trigger instead would miss notifications, because a state trigger that watches an attribute only fires when the value of that attribute changes. Two door openings by card in a row would trigger once.
+
+### Automation examples
+
+The following example reports who opened the door with an RFID card. The attributes of the notification are available through the trigger:
 
 ```yaml
 automation:
-  - alias: "Turn on the hallway light when the door is opened"
+  - alias: "Announce who opened the door"
     triggers:
-      - trigger: event
-        event_type: rfid
-        event_data:
-          entity_id: event.gds3710_door_access
+      - trigger: state
+        entity_id: event.gds3732_door_access
+        not_from:
+          - "unavailable"
+    conditions:
+      - condition: state
+        entity_id: event.gds3732_door_access
+        attribute: event_type
+        state: "rfid"
+    actions:
+      - action: notify.mobile_app_your_phone
+        data:
+          message: >-
+            {{ trigger.to_state.attributes.access_user_name | default("Someone") }}
+            opened the door
+```
+
+The keys of a device are reported by the `Key press` event entity. A GDS door station reports the doorbell key:
+
+```yaml
+automation:
+  - alias: "Flash the porch light when the doorbell is pressed"
+    triggers:
+      - trigger: state
+        entity_id: event.gds3732_key_press
+        not_from:
+          - "unavailable"
+    conditions:
+      - condition: state
+        entity_id: event.gds3732_key_press
+        attribute: event_type
+        state: "doorbell"
     actions:
       - action: light.turn_on
         target:
-          entity_id: light.hallway
+          entity_id: light.porch
+```
+
+The following example reports that the gate wired to digital input 1 opened. Replace `di_1_door_sensor_active` with `di_1_door_sensor_inactive` for the closing notification, or read the `active` attribute of the notification instead:
+
+```yaml
+automation:
+  - alias: "Notify when the gate opens"
+    triggers:
+      - trigger: state
+        entity_id: event.gds3732_digital_input
+        not_from:
+          - "unavailable"
+    conditions:
+      - condition: state
+        entity_id: event.gds3732_digital_input
+        attribute: event_type
+        state: "di_1_door_sensor_active"
+    actions:
+      - action: persistent_notification.create
+        data:
+          message: >-
+            Digital input {{ trigger.to_state.attributes.port }} is
+            {{ "active" if trigger.to_state.attributes.active else "inactive" }}
 ```
 
 ### Door access
