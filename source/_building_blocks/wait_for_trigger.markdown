@@ -148,6 +148,7 @@ The `wait` variable is also available in the **On complete** and **On timeout** 
 - A restart of Home Assistant stops automations and scripts that are waiting. They don't continue after the restart.
 - The triggers can use the [trigger variables](/docs/automation/trigger/#trigger-variables), [variables](/building-blocks/variables/), and [script variables](/integrations/script/#variables) that are defined before the wait.
 - The **Triggered by** condition only lists the triggers of the automation itself, not the triggers of the wait. To check which trigger ended the wait, use `wait.trigger.id`, as shown in [Using this building block in YAML](#using-this-building-block-in-yaml).
+- A `wait_for_trigger` action with no enabled triggers completes instantly and does not run either the `on_complete` or `on_timeout` action branch.
 
 ## Examples
 
