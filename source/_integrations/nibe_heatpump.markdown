@@ -116,7 +116,7 @@ If your heat pump gets a new IP address or hostname, you can change the Modbus c
 To change the Modbus connection:
 
 1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select **Nibe Heat Pump**.
-2. Next to the entry, select the three dots menu ({% icon "mdi:dots-vertical" %}), then select **Reconfigure**.
+2. Next to the entry, select **Menu** ({% icon "mdi:dots-vertical" %}), then select **Reconfigure**.
 3. Enter the new **Modbus URL** and, if needed, the **Modbus unit identifier**, then select **Submit**.
 
 Home Assistant checks the connection before it saves the change. It doesn't check that the new address reaches the same heat pump, so make sure it does. The model of the heat pump can't be changed this way.
