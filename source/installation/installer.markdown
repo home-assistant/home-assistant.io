@@ -7,6 +7,14 @@ The Home Assistant Installer is an app for your computer that allows you to inst
 
 For example, the installer can write the {% term "Home Assistant Operating System" %} to the SD card of a Raspberry Pi. It downloads the latest version, checks its signature, and checks what it wrote to the drive. When it's done, the installer finds your new Home Assistant on the network, and you can open it from there.
 
+The installer starts by asking where you want to run Home Assistant, and then guides you through the steps for your choice.
+
+![The Home Assistant Installer asks what you would like to install on: Home Assistant hardware, Raspberry Pi & other boards, Mini PC or other computer, Proxmox server, Virtual machine, or Other options](/images/installation/installer/path-selection.png)
+
+## Getting the Home Assistant Installer on your computer
+
+{% include installation/getting_installer.md device="system that runs Home Assistant" %}
+
 ## How the Home Assistant Installer works
 
 Installing Home Assistant with the Home Assistant Installer requires two main components:
@@ -29,7 +37,7 @@ The installation with the Home Assistant Installer has the following stages:
 3. Optionally, remove the installer from your computer.
 
 The installation guide of your system has the steps for each stage.
-For instructions on getting the Home Assistant Installer, select your system under [Supported hardware and virtual machines](#supported-hardware-and-virtual-machines).
+For instructions on getting the Home Assistant Installer, refer to [Getting the Home Assistant Installer on your computer](#getting-the-home-assistant-installer-on-your-computer).
 
 ## Supported hardware and virtual machines
 
@@ -74,7 +82,7 @@ What happens during the update depends on your computer:
 
 {% endtabbed_block %}
 
-If the update can't be installed, download the new version the same way as the first time. For the steps, refer to **Getting the Home Assistant Installer on your computer** in the installation guide of your system. For example, [Raspberry Pi](/installation/raspberrypi/#step-1-getting-the-home-assistant-installer-on-your-computer) or [Proxmox](/installation/proxmox/#step-2-getting-the-home-assistant-installer-on-your-computer).
+If the update can't be installed, download the new version the same way as the first time. For the steps, refer to [Getting the Home Assistant Installer on your computer](#getting-the-home-assistant-installer-on-your-computer).
 
 ## Removing the Home Assistant Installer
 
