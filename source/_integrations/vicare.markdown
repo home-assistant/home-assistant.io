@@ -118,6 +118,10 @@ Devices that report the modulation of their internal pump have the following sen
 
 Not every device reports both. Some gas boilers only report the target.
 
+### Device errors
+
+Devices that report error messages have a **Problem** binary sensor that is on while an error is active, such as F.380, "Flame loss immediately after flame formation", on a gas boiler. Some devices do not report their current errors directly. For these, the integration reads the newest errors of the gateway from the Viessmann event history. An error counts as active while it is among them and has not cleared.
+
 {% include integrations/actions.md %}
 
 ## Viessmann ViCare automation examples
@@ -314,6 +318,8 @@ automation: |
 
 The integration {% term polling polls %} the Viessmann cloud every 60 seconds. Devices behind the same gateway share one request. With more than one gateway, the interval grows with the number of gateways, so that the total stays within the API limit: every 120 seconds with two gateways, every 180 seconds with three.
 
+A gateway with a device whose errors come from the event history polls every 66 seconds instead, and every tenth poll also reads the history, so new errors show up within about 11 minutes. With more than one gateway, its interval grows the same way: every 132 seconds with two gateways, every 198 seconds with three.
+
 Viessmann allows 1,450 API calls in 24 hours for each API client. Polling uses most of them, and every command you send from Home Assistant counts as well. When the limit is reached, Viessmann blocks further requests until the 24-hour window ends, and the entities become unavailable in the meantime. The ViCare app uses its own client and does not count toward the limit of Home Assistant.
 
 {% important %}
@@ -323,6 +329,7 @@ Use your API client only for one Home Assistant installation. Two installations 
 ## Known limitations
 
 - Values are as fresh as the last poll. A change made in the ViCare app or at the device shows up in Home Assistant with the next poll.
+- Errors read from the event history show up with the next read of the history, about 11 minutes later with one gateway. An error whose raise is no longer among the newest errors of the gateway no longer counts as active. If the event history cannot be read for about 33 minutes, the **Problem** sensor becomes unavailable until the next successful read.
 - The water heater entity sets the target temperature only. Switching hot water on or off goes through the operating mode selects.
 - The Viessmann API does not provide the names of the rooms of a ViCare room control.
 
