@@ -38,9 +38,9 @@ out the ID is advised.
 For TX 29 DTH-IT sensors, you can also read the ID from the display and calculate it as follows: `hex2dec(ID_on_display) / 4`.
 
 {% include integrations/config_flow.md %}
-If you previously configured this integration in {% term "`configuration.yaml`" %}, Home Assistant imports the configuration automatically when it starts and creates a repair issue. YAML configuration is deprecated and will be removed in Home Assistant 2027.4.0. After the import, remove the LaCrosse sensor configuration from {% term "`configuration.yaml`" %} and restart Home Assistant.
+If you previously configured this integration in {% term "`configuration.yaml`" %}, Home Assistant imports the configuration automatically when it starts and creates a repair issue. YAML configuration is deprecated and will be removed in Home Assistant 2027.7.0. After the import, remove the LaCrosse sensor configuration from {% term "`configuration.yaml`" %} and restart Home Assistant.
 
-### Required manual input
+### Configuring the receiver
 
 You can configure the LaCrosse receiver before adding sensors.
 If your receiver is connected via USB, select it from **Serial device**. If autodetection does not find it, manually enter the correct path. The default **Baud rate** of 57600 works for most sensors, but you can change it.
@@ -73,20 +73,27 @@ Toggle interval:
 
 ### Adding a sensor
 
-Once the receiver is configured, select **Add sensor** to add one or more sensors. Enter the sensor ID manually in **Sensor ID**, then select one of the nine options from the **type** dropdown. The selected type determines which entities Home Assistant creates, such as temperature, humidity, and battery status. Battery status is shown as **ok** or **low**, not as a percentage.
+After adding the receiver, open the receiver options and select **Add sensor**.
+Enter the sensor ID under **Sensor ID**.
+You can also enter a name under **Name**.
+Home Assistant creates the temperature, humidity, and battery entities for every sensor. You can disable entities not supported by your sensor.
+Battery status is shown as **ok** or **low**, not as a percentage.
 
 {% configuration_basic %}
  Sensor ID:
    description: "The ID of the sensor being added. If the sensor has a display, calculate the ID with: `hex2dec(ID_on_display) / 4`."
- type:
-   description: Select the type of sensor being added.
- name:
+ Name:
    description: The name of the sensor.
 {% endconfiguration_basic %}
 
 ## Reconfiguration and device replacement
 
-You can reconfigure the integration to add or remove LaCrosse sensors, update their IDs after a power cycle, or change the entities exposed by each LaCrosse sensor.
+To add a sensor or update its ID after a power cycle or battery change, open the receiver options:
+
+- Select **Add sensor** to add another physical sensor.
+- Select **Update sensor ID** to choose a sensor and enter its new ID.
+
+To remove a sensor, remove its device from the integration.
 
 ## Supported functionality
 
