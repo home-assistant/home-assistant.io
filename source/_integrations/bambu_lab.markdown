@@ -149,7 +149,7 @@ Home Assistant only adds the buttons if the printer accepts commands. A printer 
 
 ### External spool
 
-Home Assistant adds the external spool of the printer as a device of its own, named **External spool**. A printer with two nozzles, like the H2C, H2D, and X2D, has one for each nozzle: **Left external spool** and **Right external spool**. A printer that changes tools, like the H3C and the P3C, has no external spool. The device has the following entities.
+Home Assistant adds the external spool of the printer as a device of its own. A printer with two nozzles, like the H2C, H2D, and X2D, has a **Left external spool** and a **Right external spool**. A printer that changes tools, like the H3C and the P3C, has none. The device has the following entities.
 
 - **External spool**
   - **Description**: The filament on the external spool: its name, or its type when the printer has no name for it.
