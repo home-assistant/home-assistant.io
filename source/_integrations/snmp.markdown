@@ -35,7 +35,7 @@ The setup flow asks for the following information, in this order:
       - Optional: **Privacy key** and **Privacy protocol**, such as DES or AES. A privacy key requires an authentication key.
       - Optional: **Context name**. You only need it if several SNMP v3 devices share the same host and port.
    
-5. **Base OID**: The OID of the table column that holds the MAC addresses of the connected devices. The setup flow asks for the Base OID directly after the credentials.
+5. **Base OID**: The table column that lists the MAC addresses of the connected devices. For details, refer to [Base OID](#base-oid).
 
 
 ### Base OID
