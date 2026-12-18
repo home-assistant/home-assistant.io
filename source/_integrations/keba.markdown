@@ -30,7 +30,7 @@ Home Assistant talks to the charging station from UDP port 7090, so one charging
 
 ## Migrating from YAML configuration
 
-If you previously set up this integration with a `keba:` entry in {% term "`configuration.yaml`" %}, that entry is imported automatically the first time Home Assistant starts after the update, with all its settings. The entities keep their entity IDs, history and statistics. A repair issue is created to remind you that the `keba:` YAML configuration is deprecated.
+If you previously set up this integration with a `keba:` entry in {% term "`configuration.yaml`" %}, that entry is imported automatically the first time Home Assistant starts after the update, with its RFID tag and failsafe settings. The `refresh_interval` setting is no longer used: the data of the charging station is fetched every 5 seconds, which was the default. The entities keep their entity IDs, history and statistics. A repair issue is created to remind you that the `keba:` YAML configuration is deprecated.
 
 After the import, remove the `keba:` entry from {% term "`configuration.yaml`" %} and restart Home Assistant.
 
