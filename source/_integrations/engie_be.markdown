@@ -88,7 +88,7 @@ When an address has more than one meter with slot sensors, the last four digits 
 
 Next to the supplier schedule, ENGIE also publishes the network operator's schedule for the meter. When that schedule has more than one rate period, the meter gets a **Network offtake slot** sensor, and a **Network injection slot** sensor when the meter has an injection schedule with more than one rate period. These sensors work the same way as the supplier slot sensors: they show the rate period that is active now and switch exactly when the rate period changes.
 
-The network slot sensors are named independently from the supplier ones. When an address has more than one meter with a network slot sensor, the last four digits of the meter's EAN are added to the network sensor names, and the supplier sensor names stay unchanged. A network schedule with a single rate period gets no slot sensor, and addresses on a dynamic tariff get none either.
+The network slot sensors are named independently from the supplier ones. When an address has more than one meter with a network slot sensor, the last four digits of the meter's EAN are added to the network sensor names, and the supplier sensor names stay unchanged. A network schedule with a single rate period gets no slot sensor, and addresses on a dynamic tariff get none either. If no slot covers the current time or ENGIE returns an unknown slot code, the sensor reports `unknown`.
 
 #### Dynamic tariff (EPEX) prices
 
