@@ -117,6 +117,36 @@ Each device can define Home Assistant Actions based on its ESPHome YAML configur
 
 ESPHome can retrieve the state of Home Assistant entities using the [Native API](https://esphome.io/components/api/) with [User-Defined Actions](https://esphome.io/components/api/#user-defined-actions).
 
+### Choosing the entities a device asks for
+
+An ESPHome device can ask you to pick Home Assistant {% term entities %} in its [setup wizard](https://esphome.io/components/api/#wizard), for example the door sensor of a gate.
+Home Assistant stores your choice and sends it to the device every time the device connects, and again when you change it.
+The device doesn't keep the choice when it restarts.
+
+Prerequisites:
+
+- Home Assistant 2027.1 or later.
+- An ESPHome device that runs ESPHome 2026.10 or later and asks for entities in its wizard.
+
+To choose the entities:
+
+1. Go to {% my devices title="**Settings** > **Devices & services** > **Devices**" %} and select the device.
+2. In the **Set up your ESPHome device** banner, select **Set up**.
+   - If you already selected **Later**, select **Set up** on the reminder instead.
+3. Select **Choose entities**.
+4. For each input the device asks for, pick an entity.
+   - The picker only lists entities that the device accepts.
+   - Some inputs accept several entities.
+   - Result: Home Assistant saves each choice right away and sends it to the device.
+
+Once every input has an entity, the **Choose entities** row is marked as completed.
+
+To change a choice, select **Set up** on the device page again, open **Choose entities**, and pick another entity.
+If you clear a choice, Home Assistant removes it right away.
+The device ignores an empty choice, so it keeps using the old entity until it restarts.
+
+If Home Assistant refuses a choice, for example because you picked more entities than the device accepts, the dialog shows the reason.
+
 ### Home Assistant actions
 
 ESPHome devices can call any [Home Assistant Action](https://esphome.io/components/api/#homeassistantaction-action). This feature is not enabled by default for newly added devices but can be enabled through the options flow on a per-device basis.
