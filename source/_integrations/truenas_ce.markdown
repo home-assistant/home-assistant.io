@@ -41,7 +41,7 @@ Home Assistant needs to reach TrueNAS over the network and needs an API key. To 
 1. Sign in to the TrueNAS web interface.
 2. Go to **Credentials** > **Users**, and either use an existing user or create a dedicated one, for example `HomeAssistant`.
 3. Make sure **TrueNAS Access** is turned on for that user. An API key of a user without TrueNAS access is rejected, even though the key itself is valid.
-4. Give the user a role that can read the system information. An API key has the privileges of its user. The integration only reads data, and the **Full Admin** role is the simplest way to make sure it can read everything it needs.
+4. Give the user a role that can read the system information, network interfaces, and reporting statistics. An API key has the privileges of its user. The integration only reads data, and the **Full Admin** role is the simplest way to make sure it can read everything it needs.
 5. Create an API key for that user, and copy it. You need it during setup.
 
 {% include integrations/config_flow.md %}
@@ -200,18 +200,18 @@ TrueNAS rejected the API key or the username. This doesn't always mean the key i
 
 {% details "Setup reports missing permissions" %}
 
-### Symptom: "The API key's user lacks the permissions to read the system information"
+### Symptom: "The API key's user lacks permission to read the system information, network interfaces, or reporting statistics"
 
 When you add the integration, the form shows this error. An integration that was already set up reports the same problem, and its sensors are unavailable.
 
 #### Description
 
-TrueNAS accepted the API key, but the role of its user doesn't allow reading the system information.
+TrueNAS accepted the API key, but the role of its user doesn't allow reading the system information, network interfaces, or reporting statistics.
 
 #### Resolution
 
 1. In TrueNAS, go to **Credentials** > **Users**.
-2. Give the user of the key a role that can read the system information, such as **Full Admin**.
+2. Give the user of the key a role that can read all three, such as **Full Admin**.
 3. Reload the integration.
 
 {% enddetails %}
