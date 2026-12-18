@@ -88,6 +88,12 @@ Grouping puts related items together under a shared heading. Unlike filtering, i
 
 3. To sort the items, select **Sort by** and choose a column. You can also select a column header to sort by that column. Select it again to reverse the order.
 
+### Opening an integration from a group heading
+
+When you group devices or entities by **Integration**, the heading of each group with a single integration has a three dots {% icon "mdi:dots-vertical" %} menu.
+To go to the integration's page, open the menu and select **Open integration**.
+On the devices page, the **No integration** group and groups that list more than one integration don't have this menu.
+
 ## Customizing columns
 
 You can choose which columns a table shows, and in which order.
