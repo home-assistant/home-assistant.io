@@ -144,6 +144,8 @@ Every module that supports programs will have a select entity in Home Assistant.
 
 Every module that supports thermostat functionality will be represented as a climate entity in Home Assistant. You can set the target temperature, the mode (heat/cool) and the preset mode (away/comfort/eco/home).
 
+If you connect over USB or directly over TCP/IP, Home Assistant reads the target temperature limits from supported thermostats. The limits follow the current heating or cooling mode. Home Assistant uses its default range of 7–35 °C for Velbus Manager connections or when the thermostat’s limits are unavailable.
+
 ### Cover
 
 Every blind module will be represented as a cover entity in Home Assistant. You can open and close the blind and if the module supports it, you can set the position of the blind.
