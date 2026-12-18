@@ -2,56 +2,41 @@
 description: Instructions for integrating bluetooth low-energy tracking within Home Assistant.
 ha_release: 0.27
 ha_domain: bluetooth_le_tracker
-related:
-  - docs: /docs/configuration/
-    title: Configuration file
+
 ---
 
-This {% term integration %} discovers new devices on boot and in regular intervals and tracks Bluetooth low-energy devices periodically based on interval_seconds value. It is not required to pair the devices with each other.
+The **Bluetooth LE Tracker** {% term integration %} tracks the presence of Bluetooth low energy (BLE) devices using advertisements received by Home Assistant. You do not need to pair the devices with Home Assistant.
 
-Devices discovered are stored with 'BLE_' as the prefix for device mac addresses in `known_devices.yaml`.
+Each configured device provides a device tracker entity and an optional battery sensor entity. Home Assistant sets the tracker to home while the device is advertising and away after its advertisement becomes stale.
 
-## Setup
 
 This {% term integration %} requires the [Bluetooth](/integrations/bluetooth) integration to be enabled and functional.
 
-## Configuration
+{% include integrations/config_flow.md %}
 
-To use the Bluetooth tracker in your installation, add the following to your {% term "`configuration.yaml`" %} file.
-{% include integrations/restart_ha_after_config_inclusion.md %}
+{% configuration_basic %} Track new devices: description: "Automatically add new BLE devices to Home Assistant. A device is only added after Home Assistant has seen it in five discovery checks. This reduces accidental additions and can still produce multiple entities when a device changes its Bluetooth address." {% endconfiguration_basic %}
 
-```yaml
-# Example configuration.yaml entry
-device_tracker:
-  - platform: bluetooth_le_tracker
-```
+{% include integrations/option_flow.md %}
 
-{% configuration %}
-track_new_devices:
-  description: If new discovered devices are tracked by default.
-  required: false
-  default: false
-  type: boolean
-track_battery:
-  description: Whether the integration should try to read the battery status for tracked devices.
-  required: false
-  default: false
-  type: boolean
-track_battery_interval:
-  description: "Minimum interval between battery status checks for tracked devices. The battery status is checked at most once per interval. Ignored if `track_battery` is `false`. Accepts a time period, for example, `\"01:00:00\"` for one hour, or a mapping nested under `track_battery_interval`, for example `track_battery_interval:` followed by `days: 1` on the next indented line."
-  required: false
-  default: "24:00:00"
-  type: time
-interval_seconds:
-  description: Seconds between each scan for new devices.
-  required: false
-  default: 12
-  type: integer
-{% endconfiguration %}
+{% configuration_basic %} Track battery: description: "Battery tracking is configured separately for each device. When enabled, the integration creates a battery sensor entity, which reads the standard Bluetooth Battery Level characteristic (`0x2A19`).
+If the device advertises the Bluetooth Battery Service, Home Assistant offers you to enable the **Track battery** option during setup. This option is skipped if the Battery Service is not advertised, but can be enabled manually in the device's options.
+If the device does not provide a valid Battery Level characteristic, the sensor becomes unavailable." {% endconfiguration_basic %}
 
-As some BT LE devices change their MAC address regularly, a new device is only discovered when it has been seen 5 times.
-Some BTLE devices, such as fitness trackers, are only visible to the devices that they are paired with. In this case, the BTLE tracker won't see this device.
+## Limitations
 
-Enabling the battery tracking might slightly decrease the duration of the battery, but since this is only done at most once a day, this shouldn't be noticeable. Not all devices offer battery status information; if the information is not available, the integration will only try once at startup.
+- Some BLE devices, such as fitness trackers, only advertise while paired with another device. The tracker cannot discover these devices.
+- Devices that randomize their Bluetooth address may appear as new devices.
+- Presence depends on the Bluetooth adapters and proxies that Home Assistant can receive advertisements from.
 
-For additional configuration variables check the [Device tracker page](/integrations/device_tracker/).
+## Migrating from YAML
+
+The `bluetooth_le_tracker` device tracker platform in {% term "`configuration.yaml`" %} is deprecated and will be removed in Home Assistant 2027.5. Existing devices and settings are not migrated automatically.
+
+Before migrating, record the Bluetooth addresses and entity IDs from `known_devices.yaml`, as well as the `track_new_devices`, `interval_seconds`, `track_battery`, and `track_battery_interval` settings from your configuration.
+
+1. Remove the `bluetooth_le_tracker` platform from the `device_tracker` section of `configuration.yaml`. While it remains configured, it continues adding devices to `known_devices.yaml`.
+2. Remove the migrated device entries from `known_devices.yaml`, then restart Home Assistant. The legacy entity IDs remain in use until the restart.
+3. Set up Bluetooth LE Tracker from the UI, configure the scanner options, and add each device.
+4. If needed, change the new device tracker entity IDs to the IDs from `known_devices.yaml`.
+
+When migrating battery tracking, configure it on each device. Battery level is now provided by a separate sensor instead of as an attribute of the device tracker.
