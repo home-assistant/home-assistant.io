@@ -2237,6 +2237,7 @@ source/_actions/telegram_bot.edit_message.markdown @hanwg
 source/_actions/telegram_bot.edit_message_media.markdown @hanwg
 source/_actions/telegram_bot.edit_replymarkup.markdown @hanwg
 source/_actions/telegram_bot.leave_chat.markdown @hanwg
+source/_actions/telegram_bot.remove_message_reaction.markdown @hanwg
 source/_actions/telegram_bot.send_animation.markdown @hanwg
 source/_actions/telegram_bot.send_chat_action.markdown @hanwg
 source/_actions/telegram_bot.send_document.markdown @hanwg
