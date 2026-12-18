@@ -68,7 +68,7 @@ config_entry_id:
 chat_id:
   description: "The pre-authorized chat ID where the message lives. Defaults to the bot's first allowed chat."
   required: false
-  type: integer
+  type: [integer, list]
 {% endoptions_yaml %}
 
 {% include actions/try_it.md %}
