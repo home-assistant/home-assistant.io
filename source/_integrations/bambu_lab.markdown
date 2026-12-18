@@ -169,7 +169,7 @@ Home Assistant adds the rack of the printer as a device of its own. A printer th
 
 - **Mounted hotend**
   - **Description**: The hotend of the rack that is on the toolhead.
-  - **Options**: One for each slot of the rack, like Hotend 1, and None
+  - **Options**: One for each slot of the rack, like **Hotend 1**, and **None**
   - **Available for printers**: Printers with a hotend rack, like the H2C.
   - **Remarks**: Shows **None** while no hotend of the rack is on the toolhead.
 - **Active tool**
