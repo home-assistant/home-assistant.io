@@ -54,6 +54,7 @@ You can run Home Assistant on the following systems. Each link leads to the inst
 - [Home Assistant Yellow](/installation/yellow/).
 - A [Raspberry Pi](/installation/raspberrypi/) 4 or 5 with at least 2&nbsp;GB of RAM, and an SD card of at least 32&nbsp;GB.
 - An [ODROID](/installation/odroid/) board, like the ODROID-N2+ or the ODROID-M1.
+- A [Khadas VIM3](/installation/khadas/) board.
 - A [mini PC or other computer](/installation/mini-pc/) with a 64-bit Intel or AMD processor that can start in UEFI mode.
   - Most computers made in the last 10 years can do this. The installation guide shows how to turn on UEFI mode.
 - A virtual machine with at least 2&nbsp;GB of RAM and 2 virtual processors.
@@ -66,7 +67,7 @@ You can run Home Assistant on the following systems. Each link leads to the inst
 How you install Home Assistant depends on the system. For most systems, you use the Home Assistant OS image. An image is a single file that contains the complete operating system.
 
 - Home Assistant Green comes with Home Assistant already installed. You connect power and your network.
-- For a Raspberry Pi, an ODROID, or a mini PC, you write the Home Assistant OS image to its drive with the [Home Assistant Installer](/installation/installer/). The installation guide of your system has the steps.
+- For a Raspberry Pi, an ODROID, a Khadas VIM3, or a mini PC, you write the Home Assistant OS image to its drive with the [Home Assistant Installer](/installation/installer/). The installation guide of your system has the steps.
 - For a virtual machine, you download the Home Assistant OS image for your virtualization software, and create a virtual machine with it.
 
 When the installation is finished, open `homeassistant.local` in a browser on a device on the same network for Home Assistant OS. For Home Assistant Container, open `http://YOUR_HOST:8123`, where `YOUR_HOST` is the host name or IP address of the computer running the container. Then, [create your account and set up Home Assistant](/getting-started/onboarding/).
