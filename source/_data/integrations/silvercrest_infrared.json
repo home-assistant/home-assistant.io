@@ -7,7 +7,7 @@
   ],
   "config_flow": true,
   "iot_class": "assumed_state",
-  "quality_scale": "silver",
+  "quality_scale": "platinum",
   "categories": [
     "climate.fans_ventilation"
   ],

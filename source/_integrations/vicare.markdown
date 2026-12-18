@@ -49,6 +49,10 @@ The integration creates entities for the data points your device reports, so the
 
 ### Heating
 
+Each heating circuit appears as a separate device with its entities, so you can assign it to its own area.
+The device is named after the circuit in the ViCare app.
+If the circuit has no name, the device is named **Heating circuit** followed by the circuit number that Viessmann assigns, for example **Heating circuit 1**.
+
 Each heating circuit has a **Heating** climate entity. It shows the room temperature if the device measures one, and the supply temperature otherwise.
 
 The HVAC modes of the climate entity map to the Viessmann operation modes:
@@ -64,7 +68,7 @@ The `climate.set_temperature` action changes the temperature of the active progr
 
 Devices that support extended heating also have an **Extended heating** switch per heating circuit, which keeps the last scheduled heating program active past its scheduled end time.
 
-The holiday programs appear as **Holiday** and **Holiday at home** binary sensors, with sensors for their start and end dates.
+The holiday programs appear as **Holiday** and **Holiday at home** binary sensors, with sensors for their start and end dates. The [Schedule holiday](/actions/vicare.schedule_holiday/) action schedules one, and the [Cancel holiday](/actions/vicare.cancel_holiday/) action cancels it.
 
 ### Hot water
 
@@ -100,6 +104,8 @@ Heat pumps that report the heat they produce have the following sensors:
 - **DHW heat production today**: the heat produced for domestic hot water today
 
 Heat pumps that report their current power consumption have a **Power consumption** sensor that shows the electrical power the heat pump draws right now. Viessmann updates the daily consumption values only about once a day, so this sensor is the one to use for live consumption.
+
+Devices that report their PV strings, such as the Vitocharge VX3, have a **PV string _name_ power** sensor for each enabled PV string. The sensor is named after the string as configured on the device, for example, **PV string A power**. If a string has no name, its number is used instead, for example **PV string 0 power**. Comparing the strings can show a string that is failing or shaded. A **PV string _name_ voltage** sensor for each string is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
 
 Gas boilers that report their target temperature have a **Boiler target temperature** sensor that shows the temperature the boiler currently heats its water to.
 

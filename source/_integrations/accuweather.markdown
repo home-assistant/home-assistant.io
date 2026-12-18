@@ -52,6 +52,10 @@ The **AccuWeather** integration provides the following entities for each configu
 - **Apparent temperature**
   - **Description**: The perceived outdoor temperature, taking wind and humidity into account.
   - **Remarks**: Disabled by default.
+- **Atmospheric pressure**
+  - **Description**: The atmospheric pressure.
+  - **Unit**: hPa
+  - **Remarks**: Disabled by default.
 - **Cloud ceiling**
   - **Description**: The height of the cloud base.
   - **Unit**: m
@@ -71,10 +75,6 @@ The **AccuWeather** integration provides the following entities for each configu
   - **Unit**: mm/h
   - **Attributes**:
     - **Type**: The type of precipitation: `rain`, `snow`, `ice`, or `mixed`. The value is empty when there is no precipitation.
-- **Pressure**
-  - **Description**: The atmospheric pressure.
-  - **Unit**: hPa
-  - **Remarks**: Disabled by default.
 - **Pressure tendency**
   - **Description**: The direction in which the atmospheric pressure is changing.
   - **Options**: Falling, Rising, Steady
