@@ -57,6 +57,8 @@ The Grandstream Home integration provides the following:
 - **Sensor** – one `device status` entity reflecting the current SIP/intercom state of the device
 - **Event** – four event entities reporting the door access, alarm, key press and digital input notifications of the device (see [Events](#events))
 
+The `device status` sensor is polled every 10 seconds. The event entities are not polled: the device pushes every notification to a webhook on your Home Assistant instance as it happens, so an event entity updates without waiting for the next poll.
+
 ### Sensor: device status
 
 The `device status` sensor reflects the current SIP call state of a GDS or GSC device:
@@ -76,15 +78,13 @@ An event entity holds the time of its last notification as its state, and the ty
 
 ### Setting up an automation for a notification
 
-The state of an event entity changes with every notification, so an automation watches the entity with a state trigger, and selects the notification it reacts to with a condition on the `event_type` attribute:
+Use the **Received something** trigger to react to a notification, and select the event types the automation should react to in that same trigger:
 
 1. Go to {% my automations title="**Settings** > **Automations & scenes**" %} and create an automation.
-2. In the **When** section, select **Add trigger** and choose **State changed**, then select the event entity, for example `event.gds3732_door_access`.
-3. Leave the states of the trigger empty, so every notification triggers the automation, and exclude `unavailable` as the previous state (the `not_from` option in YAML), so the automation does not run when the device comes back online.
-4. In the **Then do** section, select **Add condition** and choose **State**, select the same entity, enter `event_type` as the attribute, and enter one of the event types of this page as the state, for example `rfid`.
-5. Add the actions of your automation.
+2. In the **When** section, select **Add trigger** and choose **Received something**. Select the event entity, for example `event.gds3732_door_access`, and under **Event type** one or more of the event types of this page.
+3. Add the actions of your automation.
 
-Selecting the event type with an attribute of the trigger instead would miss notifications, because a state trigger that watches an attribute only fires when the value of that attribute changes. Two door openings by card in a row would trigger once.
+The trigger runs once for every notification, even when the device reports the same event type twice in a row. The attributes of the notification are available through `trigger.to_state`.
 
 ### Automation examples
 
@@ -94,15 +94,12 @@ The following example reports who opened the door with an RFID card. The attribu
 automation:
   - alias: "Announce who opened the door"
     triggers:
-      - trigger: state
-        entity_id: event.gds3732_door_access
-        not_from:
-          - "unavailable"
-    conditions:
-      - condition: state
-        entity_id: event.gds3732_door_access
-        attribute: event_type
-        state: "rfid"
+      - trigger: event.received
+        target:
+          entity_id: event.gds3732_door_access
+        options:
+          event_type:
+            - rfid
     actions:
       - action: notify.mobile_app_your_phone
         data:
@@ -117,15 +114,12 @@ The keys of a device are reported by the `Key press` event entity. A GDS door st
 automation:
   - alias: "Flash the porch light when the doorbell is pressed"
     triggers:
-      - trigger: state
-        entity_id: event.gds3732_key_press
-        not_from:
-          - "unavailable"
-    conditions:
-      - condition: state
-        entity_id: event.gds3732_key_press
-        attribute: event_type
-        state: "doorbell"
+      - trigger: event.received
+        target:
+          entity_id: event.gds3732_key_press
+        options:
+          event_type:
+            - doorbell
     actions:
       - action: light.turn_on
         target:
@@ -138,15 +132,12 @@ The following example reports that the gate wired to digital input 1 opened. Rep
 automation:
   - alias: "Notify when the gate opens"
     triggers:
-      - trigger: state
-        entity_id: event.gds3732_digital_input
-        not_from:
-          - "unavailable"
-    conditions:
-      - condition: state
-        entity_id: event.gds3732_digital_input
-        attribute: event_type
-        state: "di_1_door_sensor_active"
+      - trigger: event.received
+        target:
+          entity_id: event.gds3732_digital_input
+        options:
+          event_type:
+            - di_1_door_sensor_active
     actions:
       - action: persistent_notification.create
         data:
