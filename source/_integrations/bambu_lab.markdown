@@ -174,7 +174,7 @@ Home Assistant adds the rack of the printer as a device of its own. A printer th
   - **Remarks**: Shows **None** while no hotend of the rack is on the toolhead.
 - **Active tool**
   - **Description**: The tool of the rack that is on the toolhead.
-  - **Options**: One for each tool, like Tool 1, and None
+  - **Options**: One for each tool, like **Tool 1**, and **None**
   - **Available for printers**: Printers that change tools, like the H3C and the P3C.
   - **Remarks**: Shows **None** while all tools are parked.
 - **Hotend 1**, **Hotend 2**, and so on
