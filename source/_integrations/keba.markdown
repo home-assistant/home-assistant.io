@@ -23,14 +23,14 @@ The setup dialog asks for the following information:
 
 {% configuration_basic %}
 Host:
-  description: The hostname or IP address of the charging station. Give the charging station a static IP address or a DHCP reservation in your router.
+  description: "The hostname or IP address of the charging station. Give the charging station a static IP address or a DHCP reservation in your router."
 {% endconfiguration_basic %}
 
 Home Assistant talks to the charging station from UDP port 7090, so one charging station can be set up, and no other program on the same machine can use that port.
 
 ## Migrating from YAML configuration
 
-If you previously set up this integration with a `keba:` entry in {% term "`configuration.yaml`" %}, that entry is imported automatically the first time Home Assistant starts after the update, with its RFID tag and failsafe settings. The `refresh_interval` setting is no longer used: the data of the charging station is fetched every 5 seconds, which was the default. The entities keep their entity IDs, history and statistics. A repair issue is created to remind you that the `keba:` YAML configuration is deprecated.
+If you previously set up this integration with a `keba:` entry in {% term "`configuration.yaml`" %}, that entry is imported automatically the first time Home Assistant starts after the update, with its RFID tag and failsafe settings. The `refresh_interval` setting is no longer used. See [Data updates](#data-updates). The entities keep their entity IDs, history and statistics. A repair issue is created to remind you that the `keba:` YAML configuration is deprecated.
 
 After the import, remove the `keba:` entry from {% term "`configuration.yaml`" %} and restart Home Assistant.
 
@@ -82,6 +82,16 @@ data:
   max_time: 10
 ```
 
+## Data updates
+
+The integration {% term polling polls %} the charging station every 5 seconds.
+After an action that changes the charging station, like **Authorize** or **Set energy**, it polls every 2 seconds for a short time, so the new state shows up sooner.
+
+## Known limitations
+
+- While the charging station is switched off or cannot be reached, Home Assistant keeps trying to set it up, and each attempt writes the error `Connection lost.` from `keba_kecontact` to the log. Reloading the integration writes that line once as well. It can be ignored.
+- One charging station can be set up.
+
 ## Removing the integration
 
 This integration follows standard integration removal.
@@ -89,11 +99,6 @@ This integration follows standard integration removal.
 {% include integrations/remove_device_service.md %}
 
 If your {% term "`configuration.yaml`" %} still has a `keba:` entry, the charging station is imported again at the next restart. Remove that entry as well.
-
-## Known limitations
-
-- While the charging station is switched off or cannot be reached, Home Assistant keeps trying to set it up, and each attempt writes the error `Connection lost.` from `keba_kecontact` to the log. Reloading the integration writes that line once as well. It can be ignored.
-- One charging station can be set up.
 
 ## Disclaimer
 
