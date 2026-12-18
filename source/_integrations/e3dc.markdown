@@ -1,21 +1,7 @@
 ---
-title: E3/DC
 description: Instructions on how to integrate an E3/DC home power station with Home Assistant over Modbus TCP.
-ha_categories:
-  - energy.solar_batteries
 ha_release: "2026.12"
-ha_iot_class: Local Polling
-ha_codeowners:
-  - '@AlCalzone'
 ha_domain: e3dc
-ha_config_flow: true
-ha_integration_type: device
-ha_platforms:
-  - binary_sensor
-  - diagnostics
-  - sensor
-ha_quality_scale: bronze
-ha_zeroconf: true
 ---
 
 The **E3/DC** {% term integration %} connects Home Assistant to an E3/DC home power station from HagerEnergy over Modbus TCP. It reads the power flows between solar, battery, house, grid and wallboxes.

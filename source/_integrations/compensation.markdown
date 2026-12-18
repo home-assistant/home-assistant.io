@@ -2,10 +2,6 @@
 description: Instructions on how to integrate compensation sensors into Home Assistant.
 ha_release: '2021.5'
 ha_domain: compensation
-ha_platforms:
-  - sensor
-ha_integration_type: helper
-ha_quality_scale: legacy
 ---
 
 The **Compensation** helper adjusts a sensor reading using the reference values you provide. It stores the corrected value in a separate sensor entity with the attributes `entity_id` and `coefficients`. A single polynomial, linear by default, is fit to all data points provided.
