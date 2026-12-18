@@ -48,7 +48,7 @@ Home Assistant needs to reach TrueNAS over the network and needs an API key. To 
 
 {% configuration_basic %}
 Host:
-  description: "The hostname or IP address of your TrueNAS system, without `https://` or a path. For example, `192.168.1.100`. If TrueNAS uses a non-default HTTPS port, add it after a colon. For example, `192.168.1.100:8443`."
+  description: "The hostname or IP address of your TrueNAS system, without `https://` or a path. For example, `192.168.1.100`. If TrueNAS uses a non-default HTTPS port, add it after a colon. For example, `192.168.1.100:8443`. A custom port works with a hostname or an IPv4 address, but not with an IPv6 address."
 API key:
   description: "The API key you created in the prerequisites."
 Username:
