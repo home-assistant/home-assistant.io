@@ -54,6 +54,9 @@ Avoid roads needing a vignette / subscription?:
 Avoid ferries?:
   description: Avoid ferries. Defaults to off.
   required: false
+Avoid highways?:
+  description: Avoid highways. Defaults to off.
+  required: false
 Streets to include:
   description: One or more exact street names that must be part of the selected route. The match is case-sensitive and must include spaces and special characters.
   required: false
@@ -139,6 +142,12 @@ avoid_subscription_roads:
 avoid_ferries:
   description: >
     Avoid ferries.
+  required: false
+  type: boolean
+  default: false
+avoid_highways:
+  description: >
+    Avoid highways.
   required: false
   type: boolean
   default: false
