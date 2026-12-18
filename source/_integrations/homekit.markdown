@@ -170,6 +170,22 @@ homekit:
               description: The `entity_id` of a `sensor` entity to use as the humidity sensor of the humidifier/dehumidifier accessory.
               required: false
               type: string
+            linked_water_level_sensor:
+              description: The `entity_id` of a `sensor` entity to use as the water level of the humidifier/dehumidifier accessory. The sensor has to report a number from 0 to 100 (percent). Values outside that range are clamped. In the Home app the water level shows up in the accessory settings.
+              required: false
+              type: string
+            linked_child_lock_switch:
+              description: The `entity_id` of a `switch` or `input_boolean` entity to use as the child lock (lock physical controls) of the humidifier/dehumidifier accessory.
+              required: false
+              type: string
+            linked_swing_mode_switch:
+              description: The `entity_id` of a `switch` or `input_boolean` entity to use as the swing mode of the humidifier/dehumidifier accessory.
+              required: false
+              type: string
+            linked_fan_speed_number:
+              description: The `entity_id` of a `number` or `input_number` entity to use as the fan speed of the humidifier/dehumidifier accessory. The range of the number is split into equal steps, so 1, 2 and 3 show up as 33%, 67% and 100%. If the number starts at 0, the value 0 means stopped, so a 0-100 number maps 1:1.
+              required: false
+              type: string
             linked_pm25_sensor:
               description: The `entity_id` of a `sensor` entity to use as the PM2.5 sensor of the air purifier accessory. When set, the `fan` accessory will default its `type` to `air_purifier`.
               required: false
