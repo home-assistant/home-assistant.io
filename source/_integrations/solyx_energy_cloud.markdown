@@ -1,5 +1,5 @@
 ---
-description: Instructions on how to monitor your Solyx Energy Nymo Connect devices in Home Assistant.
+description: Instructions on how to monitor and control your Solyx Energy Nymo Connect devices in Home Assistant.
 ha_release: 2026.11
 ha_domain: solyx_energy_cloud
 related:
