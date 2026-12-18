@@ -80,6 +80,20 @@ The **eGauge** integration provides the following entities:
 
 The **eGauge** integration {% term polling polls %} the device every 30 seconds.
 
+## Options
+
+Some installations report a power register backwards, for example a current transformer that was clamped in the wrong direction, or a register that is configured to report generation as a negative number. You can flip the sign of individual power registers. Go to {% my integrations title="**Settings** > **Devices & services**" %}, select **eGauge**, and then select the cogwheel {% icon "mdi:cog-outline" %}.
+
+The dialog reads the register list from the device and offers every power register the device reports, including any added since the integration was set up. Select the registers whose sign you want to flip, and then select **Submit**. The integration reloads, so the change applies without a restart, and a newly added register gets its sensors.
+
+The power sensor of a selected register reports the opposite sign. Its energy comes from a separate sensor, **Inverted energy**, which counts the energy the register has used since you flipped it, starting from 0. While the register is flipped, its original **Energy** sensor shows as unavailable; its name, area, and recorded statistics stay as they were, and it comes back when you stop flipping the register. If you flip the register again later, **Inverted energy** counts on from where it stopped. Voltage and current sensors keep reporting the values that the device sends.
+
+If you use the register in the [Energy dashboard](/docs/energy/), select its **Inverted energy** sensor there once after flipping it. Statistics that Home Assistant already recorded are not changed.
+
+Select only the registers that report the value back to front. A flipped register that reads positive values counts its energy downwards.
+
+If you stop flipping a register whose own counter went down while it was flipped, its original **Energy** sensor returns with the lower reading: its statistics subtract a drop of up to 10%, and count a larger drop as a meter reset, which adds the whole reading once.
+
 ## Known limitations
 
 - The integration currently only supports a subset of register types. See [Sensor](#sensors) for this list of supported types.
