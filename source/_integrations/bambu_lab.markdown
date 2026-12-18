@@ -30,6 +30,7 @@ The integration works with Bambu Lab 3D printers that are connected to your loca
 - P1P
 - P1S
 - P2S
+- P3C
 - X1 Carbon
 - X1E
 - X2D
