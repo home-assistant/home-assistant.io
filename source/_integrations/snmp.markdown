@@ -44,7 +44,15 @@ The setup flow asks for the following information, in this order:
 1. **Host**: The IP address or hostname of the SNMP device.
 2. **Port**: The SNMP port. The default is `161`.
 3. **SNMP version**: Choose `1`, `2c`, or `3`.
-4. **Credentials**: For SNMP v1 or v2c, enter the community string. Most devices use `public` with read-only permission, which is sufficient for most purposes. For SNMP v3, enter the user name. Optionally, enter an authentication key and protocol, and a privacy key and protocol. A privacy key requires an authentication key.
+4. **Credentials**: 
+    - For SNMP v1 and v2c:
+      - **Community string**: Most devices use `public`, with read-only access, which is enough for this integration.
+    - For SNMP v3:
+      - **Username**
+      - Optional: **Authentication key** and **Authentication protocol**, such as MD5 or SHA.
+      - Optional: **Privacy key** and **Privacy protocol**, such as DES or AES. A privacy key requires an authentication key.
+      - Optional: **Context name**. You only need it if several SNMP v3 devices share the same host and port.
+   
 5. **Base OID**: The OID of the table column that holds the MAC addresses of the connected devices. The setup flow asks for the Base OID directly after the credentials.
 
 ### SNMP v1 and v2c configuration
