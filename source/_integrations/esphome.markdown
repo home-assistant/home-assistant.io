@@ -127,25 +127,25 @@ The device doesn't keep the choice when it restarts.
 Prerequisites:
 
 - You run Home Assistant 2027.1 or later.
-- Your ESPHome device runs ESPHome 2026.10 or later and asks for entities in its setup wizard.
+- Your ESPHome device runs ESPHome 2026.10 or later and asks for entities.
 
 To choose the entities:
 
 1. Go to {% my devices title="**Settings** > **Devices & services** > **Devices**" %} and select the device.
-2. Select **Set up** on the setup banner or the setup card of the device page.
-   A dialog titled **Set up your ESPHome device** opens with a checklist.
-3. In the checklist, select **Choose entities**.
-   The row expands and shows an entity picker for each input the device asks for.
+2. Select **Set up** on the device page to open a dialog titled **Set up your ESPHome device** with a checklist.
+   The button is on a banner, or on a card if you selected **Later**.
+3. Open **Choose entities** if it's closed.
+   The row shows an entity picker for each input the device asks for.
 4. For each input, choose an entity.
-   - The picker only lists entities that the device accepts.
-   - Some inputs accept several entities.
+   - The picker lists the entities that match what the device asks for.
    - If Home Assistant refuses a choice, for example because the entity IDs together are too long for the device, the dialog shows the reason.
 
-Once every input has an entity, the **Choose entities** row shows a **Completed** badge.
+You can leave an input empty, but the **Choose entities** row only gets a check mark once every input has an entity.
 
 To change a choice, open **Choose entities** again and choose another entity.
 If you clear an input, Home Assistant can't tell the device to forget the choice, so the device keeps using the old entity until it restarts.
-If you rename or remove a chosen entity, Home Assistant keeps the old entity ID and doesn't tell you, so choose the entity again.
+If you change the entity ID of a chosen entity or delete it, Home Assistant keeps the old entity ID and doesn't tell you.
+Choose the right entity in the picker.
 
 ### Home Assistant actions
 
