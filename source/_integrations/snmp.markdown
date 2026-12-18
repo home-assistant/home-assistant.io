@@ -6,24 +6,6 @@ ha_domain: snmp
 
 Many routers, Wi-Fi access points, printers, and other network-connected devices support the [Simple Network Management Protocol (SNMP)](https://en.wikipedia.org/wiki/Simple_Network_Management_Protocol). This is a standardized method for monitoring/managing network-connected devices. SNMP uses a tree-like hierarchy where each node is an object. Many of these objects contain continuously updated lists of metrics like network interfaces throughput, disk activity, active devices on the network, toner levels, and such.
 
-The following sections describe how to configure and use the integration:
-
-- [Adding the integration](#adding-the-integration)
-  - [SNMP v1 and v2c configuration](#snmp-v1-and-v2c-configuration)
-  - [SNMP v3 configuration](#snmp-v3-configuration)
-  - [Base OID](#base-oid)
-  - [Finding the Base OID](#finding-the-base-oid)
-  - [Changing the tracked table](#changing-the-tracked-table)
-  - [Tracked devices and entities](#tracked-devices-and-entities)
-  - [Polling](#polling)
-- [YAML configuration](#yaml-configuration)
-  - [Device tracker (deprecated)](#device-tracker-deprecated)
-  - [Sensor](#sensor)
-    - [Finding OIDs](#finding-oids)
-    - [Examples](#examples)
-      - [Printer uptime minutes](#printer-uptime-minutes)
-  - [Switch](#switch)
-- [Removing the integration](#removing-the-integration)
 
 {% important %}
 This device tracker needs SNMP to be enabled on the target network device. It could be that you need to install SNMP support manually on your router, switch, server, or any other device that you will be trying to extract information from.
