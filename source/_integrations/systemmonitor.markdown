@@ -1,113 +1,354 @@
 ---
-description: Instructions on how to monitor the Home Assistant host.
+description: Monitor disk, memory, network, processor, and process usage of the system that runs Home Assistant.
 ha_release: pre 0.7
 ha_domain: systemmonitor
 ---
 
-The **System monitor** {% term integration %} allows you to monitor disk usage, memory usage, network usage, CPU usage, and running processes on which Home Assistant is running.
+The **System monitor** {% term integration %} shows how the system that runs Home Assistant is doing.
+It provides sensors for disk usage, memory and swap usage, network traffic, processor load and temperature, fan speeds, battery level, and whether selected processes are running.
+
+Use it to keep an eye on the health of your Home Assistant system.
+For example, get a notification when the disk is almost full, track the processor temperature over time, or get an alert when a program you rely on stops running.
+
+## Supported systems
+
+The integration works on every system that Home Assistant runs on, including Home Assistant OS, Home Assistant Container, and Home Assistant Core.
+
+Which sensors are available depends on the operating system and the hardware:
+
+- Disk, memory, swap, network, processor use, load, and uptime sensors are available on all systems.
+- Processor temperature and fan speed sensors are only available when the operating system reports them, which is mainly the case on Linux.
+- Battery sensors are only available on systems with a battery, like a laptop.
+- Pressure stall information sensors only show values on Linux systems that provide this information. On other systems, they show **Unknown**.
 
 {% include integrations/config_flow.md %}
 
-## Sensors
+The setup form has no fields. Select **Submit** to add the integration.
+You can add the integration only once.
 
-{% note %}
+{% include integrations/option_flow.md %}
 
-All entities are disabled by default, you need to [enable the entities](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) that you wish to use.
+{% configuration_basic %}
+Processes to add as sensor(s):
+  description: "The processes you want to monitor. Select a running process from the list, or enter the name of a process that is not running right now. You can add more than one process. For each process, the integration adds a **Process** binary sensor and an **Open file descriptors** sensor. When you remove a process from the list, its **Process** binary sensor is removed. If you enabled its **Open file descriptors** sensor, remove that entity yourself."
+{% endconfiguration_basic %}
 
-All sensors are also marked as diagnostic and won't be automatically added to automatic dashboards.
+## Supported functionality
 
-{% endnote %}
+The integration adds a **System Monitor** service to Home Assistant, with the entities below.
 
-### Disks
+All entities are diagnostic entities, so they are not added to automatically generated dashboards.
+All sensors and the **Charging** binary sensor are disabled by default. Only the **Process** binary sensors are enabled.
+[Enable the entities](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) you want to use.
 
-One sensor per discovered disk/mount point will be created
+Some entities are created once for each disk, network interface, fan, or process.
+Their name includes the name of that item, for example **Disk usage /** or **Network in eth0**.
 
-- **Disk free**: Amount of free space on the disk
-- **Disk use**: Amount of used space on the disk
-- **Disk usage (%)**: Percentage of disk space used
+### Binary sensors
 
-### Network
+- **Process**
+  - **Description**: Shows **Running** when a process with this name is running, and **Not running** when it is not.
+  - **Remarks**: Created for each process you add in the [options](#options). Enabled by default.
+- **Charging**
+  - **Description**: Shows whether the system is plugged in to power (on) or running on battery (off).
+  - **Remarks**: Only available on systems with a battery. Disabled by default.
 
-One sensor per discovered network interface will be created
+### Sensors
 
-- **IPv4 address**: The IPv4 address assigned to the network interface
-- **IPv6 address**: The IPv6 address assigned to the network interface
-- **Network in**: Total data received on the network interface (MiB)
-- **Network out**: Total data sent from the network interface (MiB)
-- **Packets in**: Number of packets received on the network interface
-- **Packets out**: Number of packets sent from the network interface
-- **Network throughput in**: Current inbound network speed (MB/s)
-- **Network throughput out**: Current outbound network speed (MB/s)
+#### Disks
 
-### Pressure Stall Information (PSI)
+The integration creates these sensors for each disk it finds, using the mount point as the name, like `/` or `/media`.
 
-PSI can tell you if your system is limited by CPU, memory or IO.
-Unlike memory utilization, PSI can actually tell you if your system doesn't have enough memory.
+- **Disk free**
+  - **Description**: Free space on the disk, in GiB.
+- **Disk use**
+  - **Description**: Used space on the disk, in GiB.
+- **Disk usage**
+  - **Description**: Used space on the disk, as a percentage.
 
-The `some` line indicates the share of time in which at least some tasks are stalled on a given resource.
-The `full` line indicates the share of time in which all non-idle tasks are stalled on a given resource simultaneously.
-In this state, actual CPU cycles are wasted, and a workload that spends extended time in this state is considered to be thrashing.
-This has a severe impact on performance, and it’s useful to distinguish this situation from a state where some tasks are stalled, but the CPU is still doing productive work.
-As such, time spent in this subset of the stall state is tracked separately and exported in the `full` averages.
+#### Network
 
-- Memory Pressure Some/Full 10s, 60s, 300s Average in %
-- Memory Pressure Some/Full Total in accumulated us
-- IO Pressure Some/Full 10s, 60s, 300s Average in %
-- IO Pressure Some/Full Total in accumulated us
-- CPU Pressure Some 10s, 60s, 300s Average in %
-- CPU Pressure Some Total in accumulated us
+The integration creates these sensors for each network interface it finds, like `eth0` or `wlan0`.
 
-- https://docs.kernel.org/accounting/psi.html
-- https://facebookmicrosites.github.io/psi/docs/overview
+- **IPv4 address**
+  - **Description**: The IPv4 address of the network interface.
+- **IPv6 address**
+  - **Description**: The IPv6 address of the network interface.
+  - **Remarks**: Link-local and loopback addresses are skipped.
+- **Network in**
+  - **Description**: Total data received on the network interface since the system started, in MiB.
+- **Network out**
+  - **Description**: Total data sent from the network interface since the system started, in MiB.
+- **Packets in**
+  - **Description**: Number of packets received on the network interface since the system started.
+- **Packets out**
+  - **Description**: Number of packets sent from the network interface since the system started.
+- **Network throughput in**
+  - **Description**: Current download speed of the network interface, in MB/s.
+  - **Remarks**: Calculated from the difference between two updates, so it shows a value from the second update onward. If no data was received between two updates, it shows **Unknown**.
+- **Network throughput out**
+  - **Description**: Current upload speed of the network interface, in MB/s.
+  - **Remarks**: Calculated from the difference between two updates, so it shows a value from the second update onward. If no data was sent between two updates, it shows **Unknown**.
 
-### Other
+#### Memory and swap
 
-- **Battery**: Percentage of battery remaining
-- **Battery empty**: Expected time when the battery is empty if not plugged in
-- **Charging**: Battery is charging (binary sensor)
-- **Fan speed**: Built-in fan speeds
-- **Load (1 min)**: System load average over the last 1 minute
-- **Load (5 min)**: System load average over the last 5 minutes
-- **Load (15 min)**: System load average over the last 15 minutes
-- **Memory free**: Amount of available system memory
-- **Memory use**: Amount of system memory used
-- **Memory usage (%)**: Percentage of system memory used
-- **Processor use**: Percentage of CPU usage
-- **Processor temperature**: Current temperature of the processor
-- **Swap free**: Amount of available swap memory
-- **Swap use**: Amount of used swap memory
-- **Swap usage (%)**: Percentage of swap memory used
-- **Uptime**: The date and time when the system was last started
+- **Memory free**
+  - **Description**: Available memory, in MiB.
+- **Memory use**
+  - **Description**: Used memory, in MiB.
+- **Memory usage**
+  - **Description**: Used memory, as a percentage.
+- **Swap free**
+  - **Description**: Free swap space, in MiB.
+- **Swap use**
+  - **Description**: Used swap space, in MiB.
+- **Swap usage**
+  - **Description**: Used swap space, as a percentage.
 
-## Add `process` binary sensor
+#### Processor and system
 
-The `process` binary sensor needs to be configured by the config entry options. Go to **{% my integrations title="Settings > Devices & services" %}**, select the **System Monitor** integration and select **Configure**.
+- **Processor use**
+  - **Description**: Processor usage, as a whole-number percentage.
+- **Processor temperature**
+  - **Description**: Current temperature of the processor.
+  - **Remarks**: Only created when the temperature can be read when the integration starts. Shown in the temperature unit of your Home Assistant system.
+- **Load (1 min)**, **Load (5 min)**, and **Load (15 min)**
+  - **Description**: The average system load over the last 1, 5, and 15 minutes.
+- **Fan speed**
+  - **Description**: Speed of a fan, in revolutions per minute (RPM).
+  - **Remarks**: Created for each fan the operating system reports, with the fan name at the start, like **cpu_fan fan speed**.
+- **Uptime**
+  - **Description**: The date and time when the system was last started.
+- **Open file descriptors**
+  - **Description**: The number of files and connections the process has open. If several processes have the same name, this is the total for all of them.
+  - **Remarks**: Created for each process you add in the [options](#options). Disabled by default.
 
-You can select from the pre-populated list (current running processes) or manually enter the process name, to which a binary sensor will be created per selected `process`.
+#### Battery
 
-## Disk usage
+These sensors are only available on systems with a battery.
 
-{% note %}
+- **Battery**
+  - **Description**: Remaining battery level, as a percentage.
+- **Battery empty**
+  - **Description**: The expected date and time when the battery is empty.
+  - **Remarks**: Unavailable while the system is plugged in, or when the time cannot be estimated.
 
-The disk usage sensors do not support monitoring folder/directory sizes. Instead, it is only targeting "disks" (more specifically mount points on Linux).
+#### Pressure stall information
 
-{% endnote %}
+Pressure stall information (PSI) shows how much time tasks spend waiting for the processor, memory, or disk input and output (IO).
+It tells you whether your system is held back by one of these resources.
+For example, memory usage alone does not tell you if your system has too little memory, but memory pressure does.
 
-**Example output from the Linux `df -H` command**
+- The `some` values show the share of time in which at least one task was waiting for the resource.
+- The `full` values show the share of time in which all active tasks were waiting at the same time. In this state, the processor does no useful work, so high `full` values have a large impact on performance.
 
-```bash
+The averages are percentages over the last 10, 60, and 300 seconds.
+The totals are the accumulated waiting time in microseconds.
+To learn more, refer to the [Linux kernel documentation on PSI](https://docs.kernel.org/accounting/psi.html).
 
-$ df -H
-Filesystem      Size  Used Avail Use% Mounted on
-/dev/root        29G   12G   16G  42% /
-devtmpfs        805M     0  805M   0% /dev
-tmpfs           934M     0  934M   0% /dev/shm
-/dev/mmcblk0p1  253M   54M  199M  22% /boot
+- **CPU pressure some 10s average**, **CPU pressure some 60s average**, and **CPU pressure some 300s average**
+  - **Description**: Share of time in which at least one task waited for the processor.
+- **CPU pressure some total**
+  - **Description**: Total time in which at least one task waited for the processor.
+- **Memory pressure some 10s average**, **Memory pressure some 60s average**, and **Memory pressure some 300s average**
+  - **Description**: Share of time in which at least one task waited for memory.
+- **Memory pressure some total**
+  - **Description**: Total time in which at least one task waited for memory.
+- **Memory pressure full 10s average**, **Memory pressure full 60s average**, and **Memory pressure full 300s average**
+  - **Description**: Share of time in which all active tasks waited for memory.
+- **Memory pressure full total**
+  - **Description**: Total time in which all active tasks waited for memory.
+- **IO pressure some 10s average**, **IO pressure some 60s average**, and **IO pressure some 300s average**
+  - **Description**: Share of time in which at least one task waited for disk input and output.
+- **IO pressure some total**
+  - **Description**: Total time in which at least one task waited for disk input and output.
+- **IO pressure full 10s average**, **IO pressure full 60s average**, and **IO pressure full 300s average**
+  - **Description**: Share of time in which all active tasks waited for disk input and output.
+- **IO pressure full total**
+  - **Description**: Total time in which all active tasks waited for disk input and output.
 
-```
+{% include integrations/triggers.md %}
 
-## Processor temperature
+{% include integrations/conditions.md %}
 
-- If no hardware sensor data is available (e.g., because the integration runs in a virtualized environment), the sensor entity will not be created.
-- The unit of measurement (Celsius vs. Fahrenheit) will be chosen based on the system configuration.
-- Only the very first processor related hardware sensor is read, that is, no individual core temperatures are available (even if the hardware sensor provides that level of detail).
+{% include integrations/actions.md %}
+
+## System monitor automation examples
+
+Get notified when your Home Assistant system needs attention.
+Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+Make sure the entities you use in the automation are enabled.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Get notified when the disk is almost full
+
+When the disk is full, Home Assistant can no longer save history or create backups.
+Send a notification to your phone when more than 90% of the disk is in use, so you have time to free up space.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: System Monitor Disk usage / (`sensor.system_monitor_disk_usage`)
+  - **Above**: `90`
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Message**: The Home Assistant disk is more than 90% full.
+
+{% details "YAML example for a disk almost full notification" %}
+
+Replace `notify.my_device` with the entity ID of your notification device.
+
+{% example %}
+automation: |
+  alias: "Notify when the disk is almost full"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.system_monitor_disk_usage
+      above: 90
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: "The Home Assistant disk is more than 90% full."
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Get notified when a process stops running
+
+If a program on your system is important to you, get a notification when it stops.
+This example uses a **Process** binary sensor for a process named `mosquitto`.
+Add the process you want to monitor in the [options](#options) first.
+
+- **Trigger**: State changed
+  - **Entity**: System Monitor Process mosquitto (`binary_sensor.system_monitor_process_mosquitto`)
+  - **To**: Not running
+  - **For at least**: 5 minutes
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Message**: The mosquitto process stopped running.
+
+{% details "YAML example for a process stopped notification" %}
+
+Replace `binary_sensor.system_monitor_process_mosquitto` with the entity ID of your **Process** binary sensor, and `notify.my_device` with the entity ID of your notification device.
+
+{% example %}
+automation: |
+  alias: "Notify when a process stops running"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.system_monitor_process_mosquitto
+      to: "off"
+      for:
+        minutes: 5
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: "The mosquitto process stopped running."
+{% endexample %}
+
+{% enddetails %}
+
+## Data updates
+
+The integration {% term polling polls %} the system every 15 seconds.
+To keep the load on your system low, it only collects the data for entities that are enabled.
+
+## Known limitations
+
+- The integration only monitors the system that Home Assistant runs on. To monitor other computers, use an integration like [Glances](/integrations/glances/) or [SNMP](/integrations/snmp/).
+- If Home Assistant runs in a container, the integration sees the system from inside that container. Disks, network interfaces, and processes can differ from what you see on the host. For example, on Home Assistant OS, the processes of apps run in their own containers and are usually not visible.
+- The disk sensors monitor disks (mount points), not the size of folders. To monitor the size of a folder, use the [Folder](/integrations/folder/) integration.
+- Some disks and network interfaces are skipped: memory-based and virtual file systems like `tmpfs` and `proc`, empty disks, disks the integration can't read, and Docker virtual network interfaces (`veth`).
+- The integration looks for disks, network interfaces, fans, and the processor temperature when it starts. To pick up new hardware, reload the integration or restart Home Assistant.
+- The **Processor temperature** sensor reads only the first matching processor temperature sensor. Temperatures for individual processor cores are not available.
+- The **Process** binary sensor matches the process name exactly as the operating system reports it. If several processes have the same name, the binary sensor is on when at least one of them is running.
+
+## Troubleshooting
+
+{% details "The integration has no sensors, or the sensors are not on my dashboard" %}
+
+### Symptom: The System Monitor service shows no or only a few entities
+
+After adding the integration, you don't see the sensors you expected on your dashboard, or they are listed as disabled.
+
+#### Description
+
+Most entities of this integration are disabled by default. All entities are diagnostic entities, which are not added to automatically generated dashboards.
+
+#### Resolution
+
+1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select **System monitor**.
+2. Select the **System Monitor** service, and then select the entities that are not shown.
+3. [Enable the entities](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) you want to use.
+4. Add the entities to a dashboard yourself, for example with a tile card.
+
+{% enddetails %}
+
+{% details "The Processor temperature sensor is missing" %}
+
+### Symptom: There is no Processor temperature entity
+
+The **System Monitor** service has no **Processor temperature** entity, not even a disabled one.
+
+#### Description
+
+The integration only creates this sensor if it can read the processor temperature when it starts.
+This is usually not possible when Home Assistant runs in a virtual machine.
+It also fails when the operating system doesn't report the temperature of your processor, or reports it under a sensor name the integration doesn't recognize.
+
+#### Resolution
+
+1. Restart Home Assistant, in case the temperature could not be read when the integration started.
+2. To see which temperature sensors your system reports, download the {% term diagnostics %} of the integration: go to {% my integrations title="**Settings** > **Devices & services**" %}, select **System monitor**, select the three dots {% icon "mdi:dots-vertical" %} menu, and then select **Download diagnostics**. If the list of temperatures is empty, the operating system doesn't report them.
+
+If Home Assistant runs in a virtual machine, there is no fix within Home Assistant. On some systems, you can read the temperature from the host instead, for example with the [Glances](/integrations/glances/) integration.
+
+{% enddetails %}
+
+{% details "A disk or network interface is missing" %}
+
+### Symptom: There is no sensor for a disk or network interface I expect
+
+The integration did not create sensors for a disk or network interface that exists on your system.
+
+#### Description
+
+The integration skips memory-based and virtual file systems, empty disks, disks it can't read, and Docker virtual network interfaces.
+It looks for disks and network interfaces when it starts. Enabled network sensors for an interface that is temporarily gone come back automatically when the interface returns.
+If Home Assistant runs in a container, it only sees the disks and network interfaces that are available inside that container.
+
+#### Resolution
+
+1. Check if the disk or network interface is visible from inside the container that runs Home Assistant.
+2. If you connected the disk or network interface after Home Assistant started, reload the integration. Go to {% my integrations title="**Settings** > **Devices & services**" %}, select **System monitor**, select the three dots {% icon "mdi:dots-vertical" %} menu, and then select **Reload**.
+
+{% enddetails %}
+
+{% details "A Process binary sensor shows Not running while the process is running" %}
+
+### Symptom: The process runs, but its binary sensor shows Not running
+
+You added a process in the options, and you know the process is running, but its **Process** binary sensor shows **Not running**.
+
+#### Description
+
+The name must match the process name exactly as the operating system reports it, including uppercase and lowercase letters.
+The process must also be visible to Home Assistant. Processes that run in other containers, like apps on Home Assistant OS, are usually not visible.
+
+#### Resolution
+
+1. Open the [options](#options) of the integration.
+2. Open the list of processes and check whether your process is listed. The list shows all processes that Home Assistant can see.
+3. If the process is in the list, select it there instead of entering the name yourself, and then select **Submit**.
+4. If the process is not in the list, Home Assistant cannot see it, and the integration can't monitor it.
+
+{% enddetails %}
+
+## Removing the integration
+
+This integration follows standard integration removal. Removing the integration also removes all its entities.
+
+{% include integrations/remove_device_service.md %}
