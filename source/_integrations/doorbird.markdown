@@ -31,7 +31,7 @@ To set up a new account for Home Assistant, open the DoorBird App by selecting *
 When Home Assistant discovers your DoorBird device at a new IP address, it updates the address automatically. If the device is not discovered, for example because it is on a different network, you can update the address yourself:
 
 1. Go to {% my integration domain="doorbird" title="**Settings** > **Devices & services** > **DoorBird**" %}.
-2. Next to the device, select the three dots {% icon "mdi:dots-vertical" %} menu, then select **Reconfigure**.
+2. Next to the device, select **Menu** {% icon "mdi:dots-vertical" %}, then select **Reconfigure**.
 3. Enter the new hostname or IP address and select **Submit**.
 
 The new address must belong to the same DoorBird device. Otherwise, the reconfiguration is aborted.
