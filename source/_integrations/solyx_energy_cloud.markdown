@@ -38,15 +38,15 @@ The following devices are not supported by the integration:
 4. Go to the home screen and select the Nymo you have added. Go to the **Settings** tab.
 5. Scroll down to the **External control** section, and flip the switch to enable it.
 6. Make sure **Cloud control** is selected, as this integration needs an internet connection to work.
-7. Copy the Client ID and Client Secret, and use them when adding the integration in Home Assistant.
+7. Copy the **Client ID** and **Client Secret**, and use them when adding the integration in Home Assistant.
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Client ID:
-    description: "The Client ID of your Solyx Energy account. You can find it under the **Settings tab** of a device in the Solyx Energy app."
+    description: "The Client ID of your Solyx Energy account. You can find it in the **External control** section of the **Settings tab** of a device in the Solyx Energy app."
 Client Secret:
-    description: "The Client Secret of your Solyx Energy account. You can find it under the **Settings tab** of a device in the Solyx Energy app."
+    description: "The Client Secret of your Solyx Energy account. You can find it in the **External control** section of the **Settings tab** of a device in the Solyx Energy app."
 {% endconfiguration_basic %}
 
 ## Supported functionality
@@ -146,9 +146,8 @@ The entities become unavailable and the **Solyx Energy Cloud** integration asks 
 
 #### Description
 
-The Client Secret stored in Home Assistant no longer matches the one in the
-Solyx Energy app, for example because the connection was reset or a new secret
-was generated.
+The Client Secret stored in Home Assistant no longer matches the one in the Solyx Energy app.
+This can happen, for example, when the connection was reset or a new secret was generated.
 
 #### Resolution
 
