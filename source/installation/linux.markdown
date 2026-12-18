@@ -24,6 +24,10 @@ If you want to use the computer only for Home Assistant, install the Home Assist
 
 ### Step 1: Downloading the Home Assistant OS image
 
+### Step 1: Downloading the Home Assistant OS image
+
+Download the appropriate image for your hypervisor:
+
 - [VirtualBox][vdi] (.vdi)
 - [KVM][qcow2] (.qcow2)
 

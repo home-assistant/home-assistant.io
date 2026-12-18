@@ -30,6 +30,8 @@ You can also install the Home Assistant Operating System directly on a [Raspberr
 
 ### Step 1: Downloading the Home Assistant OS image
 
+Download the appropriate image for your hypervisor:
+
 - [KVM-based hypervisors][qcow2] (.qcow2)
 - [VMware ESXi/vSphere][Virtual Appliance] (.ova)
 
