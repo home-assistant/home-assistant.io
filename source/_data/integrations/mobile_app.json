@@ -15,6 +15,7 @@
     "binary_sensor",
     "device_tracker",
     "diagnostics",
+    "media_player",
     "notify",
     "sensor"
   ]
