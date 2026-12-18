@@ -14,7 +14,7 @@ The integration has been tested with [NuHeat Signature](https://www.nuheat.com/p
 
 - A NuHeat account with your thermostats already connected and working in the NuHeat app.
 - An internet connection for Home Assistant and your thermostats.
-- An OAuth provider for NuHeat. Choose either managed account linking or your own Application Credentials.
+- An OAuth provider for NuHeat. We recommend Home Assistant Cloud account linking when available. You can also use your own Application Credentials.
 
 ### OAuth options
 
@@ -27,14 +27,17 @@ Follow the sign-in steps to authorize access to your NuHeat account. Home Assist
 
 ### Reconnecting an existing NuHeat integration
 
-If you previously used the username and password integration, reconnect it through the authorization flow:
+Chemelex retired the API that used your NuHeat username and password. If you previously used that API, reconnect your existing NuHeat entry. If you select **Add integration** and sign in to an account that contains a previously configured thermostat, Home Assistant stops setup and asks you to reconnect the existing entry.
 
 1. [Create a Home Assistant backup](/common-tasks/general/#backups).
-2. Go to **Settings** > **Devices & services** and open the NuHeat entry that requires attention.
-3. Follow the reconnection prompt. In **Reconnect NuHeat**, confirm that you want to continue.
-4. Sign in to the NuHeat account that contains your existing thermostat and authorize access.
+2. Go to **Settings** > **Devices & services** and find your existing NuHeat entry.
+3. If the entry is disabled, enable it before reconnecting.
+4. Follow the reconnection prompt. In **Reconnect NuHeat**, confirm that you want to continue.
+5. Sign in to the NuHeat account that contains your existing thermostat and authorize access.
 
-Home Assistant removes the stored username and password during the upgrade. When you reconnect, it checks that the account contains the existing thermostat. Matching legacy thermostat entries are consolidated into an account entry while preserving their entity and device identities and registry customizations.
+Home Assistant removes the stored username and password during the upgrade. When you reconnect, it checks that the account contains the existing thermostat. Home Assistant merges the thermostat entries for that account into one entry and removes the redundant entries. Your device and entity IDs and registry customizations are preserved.
+
+Home Assistant now reports **Chemelex / NuHeat** as the device manufacturer and no longer reports **nVent Signature** as the model.
 
 ## Supported functionality
 
