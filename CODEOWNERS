@@ -38,7 +38,7 @@ source/_integrations/airos.markdown @CoMPaTech
 source/_integrations/airpatrol.markdown @antondalgren
 source/_integrations/airq.markdown @Sibgatulin @dl2080
 source/_integrations/airthings.markdown @danielhiversen @LaStrada
-source/_integrations/airthings_ble.markdown @vincegio @LaStrada
+source/_integrations/airthings_ble.markdown @LaStrada
 source/_integrations/airtouch4.markdown @samsinnamon
 source/_integrations/airtouch5.markdown @danzel
 source/_integrations/airvisual.markdown @bachya
@@ -2414,6 +2414,8 @@ source/_actions/yeelight.set_mode.markdown @shenxn @starkillerOG @alexyao2015
 source/_actions/yeelight.set_music_mode.markdown @shenxn @starkillerOG @alexyao2015
 source/_actions/yeelight.start_flow.markdown @shenxn @starkillerOG @alexyao2015
 source/_actions/yolink.play_on_speaker_hub.markdown @matrixd2
+source/_actions/yoto.clear_sleep_timer.markdown @cdnninja @piitaya
+source/_actions/yoto.set_sleep_timer.markdown @cdnninja @piitaya
 source/_actions/zha.clear_lock_user_code.markdown @dmulcahey @adminiuga @puddly @TheJulianJES
 source/_actions/zha.disable_lock_user_code.markdown @dmulcahey @adminiuga @puddly @TheJulianJES
 source/_actions/zha.enable_lock_user_code.markdown @dmulcahey @adminiuga @puddly @TheJulianJES

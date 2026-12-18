@@ -19,6 +19,7 @@
     "diagnostics",
     "number",
     "select",
-    "sensor"
+    "sensor",
+    "switch"
   ]
 }
