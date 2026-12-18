@@ -172,6 +172,10 @@ Home Assistant adds each AMS that is connected to the printer as a device of its
   - **Description**: How much filament is left on the spool in a slot of the AMS, in percent. This is a diagnostic entity.
   - **Available for**: all
   - **Remarks**: Only has a value for a Bambu Lab spool with a tag that the printer read. An AMS with one slot, like the AMS HT, has one **Slot remaining** sensor.
+- **Slot 1 loaded** to **Slot 4 loaded**
+  - **Description**: Whether the filament in a slot of the AMS is loaded in the printer. This is a diagnostic entity, and it is disabled by default.
+  - **Available for**: all
+  - **Remarks**: An AMS with one slot, like the AMS HT, has one **Slot loaded** binary sensor.
 
 Some printers only report the humidity, the temperature, and the drying of an AMS with recent firmware. With older firmware, Home Assistant doesn't add these entities. If you update the firmware or connect an AMS after you add the printer, reload the integration to get them.
 
