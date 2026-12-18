@@ -166,7 +166,7 @@ Battery-powered devices also provide a diagnostic **Battery level** sensor (**OK
 
 Room Climate Control devices provide diagnostic sensors for the next scheduled change: **Next setpoint temperature** (the target temperature), **Next setpoint change** (when it applies), and **Next operation mode** (**Auto** or **Manual**).
 
-A Smart Plug or Smart Plug Compact in Mini-PV mode also provides an **Energy yield** sensor and a **Power yield** sensor (the production as a positive value, 0 W while the plug is consuming).
+A Smart Plug or Smart Plug Compact in Mini-PV mode also provides an **Energy yield** sensor.
 
 In addition, a single **Open doors and windows** sensor is added for the whole home, not tied to a specific device. Its state is the total number of currently open doors, windows, and other openings, with the name of each open item listed in the `open_doors`, `open_windows`, and `open_others` state attributes.
 
