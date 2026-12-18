@@ -175,6 +175,12 @@ It also doesn't report changes made on the towel dryer itself.
 - While a boost that Home Assistant doesn't know about is running, changing the preset from Home Assistant can fail.
 - If you select another preset during a boost that Home Assistant started, the boost ends and the new preset is applied after a few seconds.
 
+### Daikin devices linked through DaikinCloud
+
+Daikin heat pumps and air conditioners that are linked to your gateway through DaikinCloud are only available through the cloud API. Each room zone becomes a climate entity, with the on/off state, the HVAC modes the unit allows, and the target temperature within the limits configured on the unit. Air conditioners that support it also get a **Boost** preset (**Powerful** in the Daikin app).
+
+Settings that DaikinCloud doesn't share with Overkiz, such as the fan speed, the swing mode, and the leaving water temperature of a heat pump, aren't available.
+
 ### Troubleshooting connection issues with the local API
 
 If your entities frequently become unavailable for short periods, this usually indicates connection problems between Home Assistant and your gateway. To improve reliability, try connecting to your gateway using its IP address instead of the `gateway-xxxx-xxxx-xxx.local` hostname.
