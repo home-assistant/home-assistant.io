@@ -21,6 +21,7 @@ The integration supports devices connected to a Bosch Smart Home Controller, inc
 - Shutter Controls
 - Micromodule Shutter Controls and Micromodule Blinds
 - Light Control micromodule dimmers
+- Light/Shutter Control II, light channels
 - Bosch Smart Home cameras (selected controls only)
 
 The entities available for a device depend on the capabilities reported by the controller.
@@ -100,6 +101,7 @@ Shutter Control and Micromodule Shutter Control devices support opening, closing
 ### Light
 
 - A Light Control micromodule dimmer gets a light entity that supports turning on and off and setting the brightness.
+- Each light channel of a Light/Shutter Control II gets a light entity that supports turning on and off.
 - A Motion Detector II gets an **Orientation light** entity that supports turning on and off and setting the brightness.
 
 ### Number
