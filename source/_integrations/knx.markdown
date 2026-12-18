@@ -2200,6 +2200,56 @@ The optional `state_address` can be used to inform Home Assistant about state ch
 
 {% enddetails %}
 
+### Lock
+
+The KNX lock platform is used as an interface to switching actuators.
+
+Lock entities can be created from the frontend in the KNX panel or via YAML.
+
+Locks restore their last known state after Home Assistant is restarted. Locks that have a `state_address` configured request their current state from the KNX bus according to their state updater configuration. Until the bus responds or the state is restored, the state is unknown if no previous state exists.
+
+{% details "Configuration of KNX lock entities via YAML" %}
+
+```yaml
+knx:
+  lock:
+    - name: "Front door"
+      address: "1/1/6"
+```
+
+See also the [common entity configuration options](#common-entity-configuration-options).
+
+{% configuration %}
+address:
+description: KNX group address for locking/unlocking the lock. _DPT 1_
+required: true
+type: [string, list]
+state*address:
+description: Separate KNX group address for retrieving the lock state. \_DPT 1*
+required: false
+type: [string, list]
+invert:
+description: Invert the telegrams payload before processing or sending.
+required: false
+type: boolean
+default: false
+respond_to_read:
+description: If `true`, the entity will respond to GroupValueRead telegrams received on the configured `address` by sending a GroupValueResponse to the same `address`. This is typically used when Home Assistant acts as the state provider for the KNX bus. In such cases, only `address` is configured, and `state_address` is not set. Read-requests to passive or state addresses don't trigger responses.
+required: false
+type: boolean
+default: false
+sync_state:
+description: >
+Actively read the value from the bus. The maximum time interval (`<minutes>`) is 1440. The following values are valid: - `true` equivalent to "expire 60" (default) - `every <minutes>` to update it regularly every \<minutes\> - `expire <minutes>` to read the state from the KNX bus when no telegram was received for \<minutes\> - `<minutes>` equivalent to "expire \<minutes\>" - `init` to just initialize the state on startup - `false` is not supported for this platform. Don't configure state addresses if you don't want values to be read from the bus.
+required: false
+type: [boolean, string, integer]
+default: true
+{% endconfiguration %}
+
+The optional `state_address` can be used to inform Home Assistant about state changes not triggered by a telegram to the `address` e.g., if you configure a timer on a channel. If a KNX message is seen on the bus addressed to the given state address, this will overwrite the state of the lock object.
+
+{% enddetails %}
+
 ### Text
 
 The KNX text platform allows you to send text values to the KNX bus and update its state from received telegrams. It can optionally respond to read requests from the KNX bus.

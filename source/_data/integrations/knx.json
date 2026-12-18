@@ -32,6 +32,7 @@
     "select",
     "sensor",
     "switch",
+    "lock",
     "text",
     "time",
     "weather"
