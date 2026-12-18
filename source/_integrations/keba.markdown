@@ -23,33 +23,31 @@ The setup dialog asks for the following information:
 
 {% configuration_basic %}
 Host:
-  description: The hostname or IP address of the charging station. Give the charging station a static IP address or a DHCP reservation in your router.
+  description: "The hostname or IP address of the charging station. Give the charging station a static IP address or a DHCP reservation in your router."
 {% endconfiguration_basic %}
 
 Home Assistant talks to the charging station from UDP port 7090, so one charging station can be set up, and no other program on the same machine can use that port.
 
-## Configuration options
-
-The integration provides the following configuration options:
+{% include integrations/option_flow.md %}
 
 {% configuration_basic %}
 RFID tag:
-  description: The tag the **Authorize** and **Deauthorize** actions and the lock use. 1 to 16 hexadecimal characters. The default is `00845500`.
+  description: "The RFID tag that the **Authorize** and **Deauthorize** actions and the lock send to the charging station. It has 1 to 16 hexadecimal characters. The default is `00845500`."
 Enable failsafe mode:
-  description: Sets the failsafe mode each time the charging station is set up. While this is off, the failsafe mode of the charging station is switched off at each setup.
+  description: "Sets the failsafe mode each time the charging station is set up. While this is off (the default), the failsafe mode of the charging station is switched off at each setup."
 Failsafe timeout:
-  description: The time in seconds without a **Set current** action after which the charging station falls back to the fallback current. Between 10 and 600 seconds. Make sure to call the **Set current** action regularly within this time.
+  description: "The time in seconds without a **Set current** action after which the charging station falls back to the fallback current. Between 10 and 600 seconds. The default is 30 seconds. Make sure to call the **Set current** action regularly within this time."
 Failsafe fallback current:
-  description: The current in A the charging station falls back to after the timeout. Between 6 A and 63 A, or 0 to stop charging.
+  description: "The current in A the charging station falls back to after the timeout. A whole number between 6 and 63, or 0 to stop charging. The default is 6 A."
 Keep failsafe mode after the charging station restarts:
-  description: Stores the failsafe settings in the charging station, so they survive a restart of it.
+  description: "Stores the failsafe settings in the charging station, so they survive a restart of it. This is off by default."
 {% endconfiguration_basic %}
 
 Saving the options reloads the integration, which applies the failsafe settings.
 
 ## Migrating from YAML configuration
 
-If you previously set up this integration with a `keba:` entry in {% term "`configuration.yaml`" %}, that entry is imported automatically the first time Home Assistant starts after the update, with its RFID tag and failsafe settings. The `refresh_interval` setting is no longer used: the data of the charging station is fetched every 5 seconds, which was the default. The entities keep their entity IDs, history and statistics. A repair issue is created to remind you that the `keba:` YAML configuration is deprecated.
+If you previously set up this integration with a `keba:` entry in {% term "`configuration.yaml`" %}, that entry is imported automatically the first time Home Assistant starts after the update, with its RFID tag and failsafe settings. The `refresh_interval` setting is no longer used. See [Data updates](#data-updates). The entities keep their entity IDs, history and statistics. A repair issue is created to remind you that the `keba:` YAML configuration is deprecated.
 
 After the import, remove the `keba:` entry from {% term "`configuration.yaml`" %} and restart Home Assistant.
 
@@ -101,6 +99,16 @@ data:
   max_time: 10
 ```
 
+## Data updates
+
+The integration {% term polling polls %} the charging station every 5 seconds.
+After an action that changes the charging station, like **Authorize** or **Set energy**, it polls every 2 seconds for a short time, so the new state shows up sooner.
+
+## Known limitations
+
+- While the charging station is switched off or cannot be reached, Home Assistant keeps trying to set it up, and each attempt writes the error `Connection lost.` from `keba_kecontact` to the log. Reloading the integration writes that line once as well. It can be ignored.
+- One charging station can be set up.
+
 ## Removing the integration
 
 This integration follows standard integration removal.
@@ -108,11 +116,6 @@ This integration follows standard integration removal.
 {% include integrations/remove_device_service.md %}
 
 If your {% term "`configuration.yaml`" %} still has a `keba:` entry, the charging station is imported again at the next restart. Remove that entry as well.
-
-## Known limitations
-
-- While the charging station is switched off or cannot be reached, Home Assistant keeps trying to set it up, and each attempt writes the error `Connection lost.` from `keba_kecontact` to the log. Reloading the integration writes that line once as well. It can be ignored.
-- One charging station can be set up.
 
 ## Disclaimer
 
