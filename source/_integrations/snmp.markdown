@@ -55,20 +55,6 @@ The setup flow asks for the following information, in this order:
    
 5. **Base OID**: The OID of the table column that holds the MAC addresses of the connected devices. The setup flow asks for the Base OID directly after the credentials.
 
-### SNMP v1 and v2c configuration
-
-- **Community**: The SNMP community which is set for the device. Most devices have a default community set to `public` with read-only permission (which is sufficient for most purposes).
-
-### SNMP v3 configuration
-
-If you choose version 3, you will also need to provide:
-
-- **Username**
-- **Authentication key** and **protocol** (such as MD5 or SHA)
-- **Privacy key** and **protocol** (such as DES or AES)
-- **Context name** (optional)
-
-A privacy key requires an authentication key, and a key requires its protocol. Those combinations are checked before the credentials are tried. Two SNMPv3 devices on the same host and port can only be told apart by their context name, so the context is part of the device's identity.
 
 ### Base OID
 
