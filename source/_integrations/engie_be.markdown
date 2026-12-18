@@ -1,14 +1,14 @@
 ---
-description: Instructions on how to integrate ENGIE Belgium energy prices and capacity tariff peaks into Home Assistant.
+description: Instructions on how to integrate ENGIE Belgium energy prices, capacity tariff peaks, and Smart Charge into Home Assistant.
 ha_release: 2026.11
 ha_domain: engie_be
 ---
 
 The **ENGIE Belgium** {% term integration %} integrates the [ENGIE Belgium](https://www.engie.be) API with Home Assistant.
 
-The integration makes it possible to retrieve the electricity and gas prices from your ENGIE Belgium contracts, to gain insight into your rate and to adjust your consumption accordingly. It creates one set of price sensors per address (business agreement) on your account, plus sensors for the capacity tariff peaks of each address. An address on a dynamic tariff gets sensors for the Belgian EPEX day-ahead wholesale prices.
+The integration makes it possible to retrieve the electricity and gas prices from your ENGIE Belgium contracts, to gain insight into your rate and to adjust your consumption accordingly. It creates one set of price sensors per address (business agreement) on your account, plus sensors for the capacity tariff peaks of each address. An address on a dynamic tariff gets sensors for the Belgian EPEX day-ahead wholesale prices. For your electric vehicles that use ENGIE Smart Charge, it also lets you see and change the departure time of the current charging session.
 
-Use case: Follow the current electricity and gas prices for each meter on a dashboard and see them change whenever your tariff is revised. Use the price sensors in automations that estimate the cost of running appliances. On a dynamic tariff, run flexible appliances, such as a dishwasher or a tumble dryer, during the cheap hours of the EPEX day-ahead prices. Compare the offtake and injection prices to decide when it pays to use your solar production yourself instead of sending it back to the grid.
+Use case: Follow the current electricity and gas prices for each meter on a dashboard and see them change whenever your tariff is revised. Use the price sensors in automations that estimate the cost of running appliances. On a dynamic tariff, run flexible appliances, such as a dishwasher or a tumble dryer, during the cheap hours of the EPEX day-ahead prices. Compare the offtake and injection prices to decide when it pays to use your solar production yourself instead of sending it back to the grid. Change the departure time of your electric vehicle from a dashboard or an automation, for example to give it more time to charge when the prices are low.
 
 ## Prerequisites
 
@@ -121,6 +121,16 @@ ENGIE publishes peaks after the fact, so these sensors tell you that a peak has 
 
 Addresses on a dynamic tariff get the **EPEX tomorrow prices available** binary sensor. It turns on once the hourly and the quarter-hourly prices for tomorrow are both published.
 
+### Date and time
+
+Each active electric vehicle listed in the ENGIE Smart App gets its own device. Vehicles that support ENGIE Smart Charge get a **Smart Charge departure time** entity on that device. The entity shows the departure time of the current Smart Charge session. You can change it on a dashboard or in an automation, like you would in the ENGIE Smart App. The target battery level and the direct charging setting of the session stay as they are.
+
+ENGIE only accepts a departure time up to 7 days ahead. If you set a later time, Home Assistant shows an error and sends nothing to ENGIE.
+
+The **Smart Charge departure time** entity is unavailable while the vehicle has no active Smart Charge session, including as soon as the vehicle reports being unplugged. It becomes available again when a new session starts.
+
+When ENGIE no longer lists a vehicle, Home Assistant removes its device on the next check. You can also remove the device yourself once ENGIE no longer lists the vehicle. While the vehicle is still listed, or while the vehicles cannot be checked, Home Assistant refuses the removal.
+
 ## ENGIE Belgium automation examples
 
 Here are a few ideas to get you started.
@@ -169,6 +179,8 @@ For an address on a dynamic tariff, the integration also fetches the EPEX day-ah
 
 The capacity tariff peak sensors are polled once an hour as well, so they pick up a newly published peak on the next poll.
 
+The integration checks your vehicles and the settings of their current session every 15 minutes. When you change a departure time in Home Assistant, the entity updates right away.
+
 If the session is revoked, the integration can no longer reach the API and its sensors become unavailable. The usual cause is signing in to the same ENGIE account somewhere else, so a dedicated user (see [Prerequisites](#prerequisites)) avoids it. Home Assistant will ask you to sign in again.
 
 Your password is only used to sign in, and it is never stored. The integration keeps only the tokens ENGIE hands back, and refreshes them when needed.
@@ -177,6 +189,9 @@ Your password is only used to sign in, and it is never stored. The integration k
 
 - Price sensors appear only while a price period covers the current day. During a gap between contract periods, they become unavailable until a new price period starts.
 - If Home Assistant restarts at the exact moment the sign-in tokens are being renewed, the integration can lose the session and its sensors stay unavailable until you sign in again.
+- The departure time can be set up to 7 days ahead.
+- The **Smart Charge departure time** entity is only created for vehicles that support Smart Charge, and it is unavailable between sessions and while the vehicle is unplugged.
+- You can only change the departure time of the current session. To change the target battery level or the weekly charging schedule, use the ENGIE Smart App.
 
 ## Troubleshooting
 
@@ -241,6 +256,38 @@ Early in the month, ENGIE has not yet published a peak for the current month, so
 #### Resolution
 
 Nothing needs fixing. The sensors switch to the new peak on their own once ENGIE publishes it. To check which peak you are seeing, look at the **Capacity tariff monthly peak start** sensor, which shows when that peak started.
+
+{% enddetails %}
+
+{% details "The Smart Charge departure time entity is missing or unavailable" %}
+
+### Symptom: The Smart Charge departure time entity is missing or unavailable
+
+A vehicle has no **Smart Charge departure time** entity, or the entity is unavailable.
+
+#### Description
+
+The entity is only created for vehicles that support ENGIE Smart Charge. It is unavailable while the vehicle has no active Smart Charge session. ENGIE keeps the settings of a finished session after you unplug, so the entity also becomes unavailable as soon as the vehicle reports being unplugged.
+
+#### Resolution
+
+Check in the ENGIE Smart App that the vehicle supports Smart Charge. Plug in the vehicle and start a Smart Charge session. The entity becomes available again within 15 minutes.
+
+{% enddetails %}
+
+{% details "Changing the departure time fails" %}
+
+### Symptom: Changing the departure time fails
+
+Home Assistant shows an error when you change the departure time of a vehicle.
+
+#### Description
+
+ENGIE only accepts a departure time up to 7 days ahead. The change also fails when ENGIE is unreachable, when the Smart Charge session has ended, or when the sign-in has expired.
+
+#### Resolution
+
+Make sure the time is no more than 7 days from now. If it is, check the Home Assistant logs, and sign in again when Home Assistant asks you to.
 
 {% enddetails %}
 
