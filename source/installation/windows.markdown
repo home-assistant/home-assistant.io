@@ -46,6 +46,9 @@ To create the virtual machine, follow the instructions for the hypervisor you us
 
 - title: VMware Workstation
   content: |
+
+    #### Create the virtual machine
+
     1. Start VMware Workstation and select **Create a New Virtual Machine**.
        - Note: the exact name and location of the settings below depend on the VMware version. This procedure is based on version 17.
     2. Select **I will install the operating system later**, then select **Linux** > **Other Linux 5.x kernel 64-bit**.
@@ -64,18 +67,18 @@ To create the virtual machine, follow the instructions for the hypervisor you us
          - The exact names of these adapters depend on your hardware.
     10. At the end of the wizard, select **Finish**.
 
-      ## Edit the VM settings
+    #### Edit the VM settings
 
-      11. In Windows Explorer, go to the storage location of your newly created VM, for example under `C:\home-assistant`.
-      12. Delete the `home-assistant.vmdk` file.
-      13. In the `Downloads` folder, find the `haos_ova-xx.x.vmdk` file.
-         - If you haven't unzipped the archive, unzip it.
-         - Within the folder, find the `.vmdk` file and rename it to `home-assistant.vmdk`.
-         - Paste the file (not the unzipped folder) into the `C:\home-assistant` folder.
-      14. Locate the **Advanced** settings under the **Options** tab and change the **Firmware type** to **UEFI**.
-      15. Now continue with the next step to start your VM.
-         - If you see a message about side channel mitigations, select **OK**.
-         - If you see a message stating that the `.vmdk` file could not be found, in step 13, you likely pasted the folder, not the file. Repeat step 13.
+    1. In Windows Explorer, go to the storage location of your newly created VM, for example under `C:\home-assistant`.
+    2. Delete the `home-assistant.vmdk` file.
+    3. In the `Downloads` folder, find the `haos_ova-xx.x.vmdk` file.
+       - If you haven't unzipped the archive, unzip it.
+       - Within the folder, find the `.vmdk` file and rename it to `home-assistant.vmdk`.
+       - Paste the file (not the unzipped folder) into the `C:\home-assistant` folder.
+    4. Locate the **Advanced** settings under the **Options** tab and change the **Firmware type** to **UEFI**.
+    5. Now continue with the next step to start your VM.
+       - If you see a message about side channel mitigations, select **OK**.
+       - If you see a message stating that the `.vmdk` file could not be found, in step 3, you likely pasted the folder, not the file. Repeat step 3.
 
 - title: Hyper-V
   content: |
