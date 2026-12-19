@@ -58,7 +58,7 @@ Password:
 Uses an SSL certificate:
     description: Whether to use SSL encryption for connecting to your FRITZ!Box router.
 Enable network device tracking:
-    description: Whether to enable or disable the network device tracking feature. When disabled, all network device related entities (_Parental control switches, Device tracker and WoL buttons_) will also be removed or not created.
+    description: Whether to enable or disable the network device tracking feature. When disabled, all network device related entities (_Parental control switches, Internet profile selects, Device tracker and WoL buttons_) will also be removed or not created.
 {% endconfiguration_basic %}
 
 {% include integrations/option_flow.md %}
@@ -69,7 +69,7 @@ Consider home:
 Enable old discovery method:
     description: Required in scenarios such as networks without mesh support (_FritzOS <= 6.x_) or mixed brands network devices or LAN switches.
 Enable network device tracking:
-    description: Whether to enable or disable the network device tracking feature. When disabled, all network device related entities (_Parental control switches, Device tracker and WoL buttons_) will also be removed or not created.
+    description: Whether to enable or disable the network device tracking feature. When disabled, all network device related entities (_Parental control switches, Internet profile selects, Device tracker and WoL buttons_) will also be removed or not created.
 Allow non-admin users to get mesh info:
     description: Whether non-admin users can use the [get mesh info](/actions/fritz.get_mesh_info/) action. Administrators can always use it. The mesh info lists all devices on your network, including their IP and MAC addresses, so only turn this on if you trust all users of your Home Assistant.
 {% endconfiguration_basic %}
@@ -82,6 +82,7 @@ The FRITZ!Box Tools integration provides the following main features:
 - **{% term "Binary sensor" %}** - connectivity status.
 - **{% term Image %}** - QR code for Guest Wi-Fi.
 - **{% term Button %}** - reboot, reconnect, firmware update.
+- **Select** - per-device internet access profiles.
 - **{% term Sensor %}** - external IP address, uptime, CPU temperature, network monitors, and link sensors.
 - **{% term Switch %}** - call deflection, port forward, parental control and Wi-Fi networks.
 - **{% term Update %}** - firmware status of the device.
@@ -95,12 +96,16 @@ This integration fetches the data every 30 seconds from the FRITZ!Box router.
 ## Additional information
 
 {% note %}
-Network devices removed from the FRITZ!Box's list of known devices are also removed from Home Assistant, including their [device tracker](#device-tracker) and [parental control switch](#parental-control-switches) entities. In the home network, this only happens when you remove a device manually in the FRITZ!Box. In the guest network, the FRITZ!Box removes devices as soon as they disconnect. To keep a guest device, customize it in the FRITZ!Box under **Home Network** > **Network** > **Network Connections**, for example, by giving it a custom name.
+Network devices removed from the FRITZ!Box's list of known devices are also removed from Home Assistant, including their [device tracker](#device-tracker), [parental control switch](#parental-control-switches), and [internet profile select](#internet-profile-selects) entities. In the home network, this only happens when you remove a device manually in the FRITZ!Box. In the guest network, the FRITZ!Box removes devices as soon as they disconnect. To keep a guest device, customize it in the FRITZ!Box under **Home Network** > **Network** > **Network Connections**, for example, by giving it a custom name.
 {% endnote %}
 
 ### Parental control switches
 
 Parental control {% term switches %} can be used to enable and disable internet access of individual devices. You can also find the current blocking state of the individual devices in the UI of the FRITZ!Box under **Internet** > **Filters** > **Parental Controls** > **Device Block**.
+
+### Internet profile selects
+
+Internet profile select entities can be used to view and change the FRITZ!Box parental-control access profile assigned to each tracked network device (such as **Standard**, **Guest**, **Unrestricted**, or custom profiles configured in the FRITZ!Box under **Internet** > **Filters** > **Access Profiles**).
 
 ### Device tracker
 
@@ -192,6 +197,12 @@ automation:
           message: "Password: ..."
 
 ```
+
+## Known limitations
+
+- **Internet profile selection requires FRITZ!OS with REST API support**: Reading and changing per-device access profiles uses the FRITZ!Box web interface REST API (available on FRITZ!OS 8.0 and newer). On older FRITZ!OS versions, Mesh Repeaters, or when network device tracking is disabled, the **Internet profile** select entity is not created.
+- **Profile options for regular vs. guest Wi-Fi devices**: Regular network devices cannot be assigned the **Guest** profile, and guest Wi-Fi devices cannot be assigned the **Standard** profile. Both can switch to **Unrestricted** and custom profiles.
+- **Internet blocking is separate from access profiles**: Blocking or unblocking a device's internet access is controlled by the separate [parental control switch](#parental-control-switches) entity rather than the **Internet profile** select entity.
 
 ## Troubleshooting
 
