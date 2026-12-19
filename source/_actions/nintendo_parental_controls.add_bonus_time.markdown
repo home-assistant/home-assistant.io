@@ -20,7 +20,7 @@ To add bonus time from an automation or a script:
 3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
 4. In the **Then do** section, select **Add action**.
 5. From the search box, search for and select **Nintendo Switch parental controls: Add bonus time**.
-6. Choose the **Device**, then enter the **Bonus time**.
+6. Choose the **Device**, then enter the **Bonus time**, or turn on **Unlimited** instead.
 7. Select **Save**.
 
 ### Options in the UI
@@ -29,7 +29,9 @@ To add bonus time from an automation or a script:
 Device:
   description: The Nintendo Switch to add bonus time to.
 Bonus time:
-  description: The amount of bonus time to add, in minutes, from 5 to 30.
+  description: The amount of bonus time to add, in minutes, from 5 to 60. Leave it out when using **Unlimited**.
+Unlimited:
+  description: Allow unlimited play for the rest of the day instead of a number of minutes.
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
@@ -56,9 +58,16 @@ device_id:
   type: string
 bonus_time:
   description: >
-    The amount of bonus time to add, in minutes, from 5 to 30.
-  required: true
+    The amount of bonus time to add, in minutes, from 5 to 60. Give either
+    `bonus_time` or `unlimited`, not both.
+  required: false
   type: integer
+unlimited:
+  description: >
+    Allow unlimited play for the rest of the day instead of a number of
+    minutes.
+  required: false
+  type: boolean
 {% endoptions_yaml %}
 
 {% include actions/try_it.md %}
