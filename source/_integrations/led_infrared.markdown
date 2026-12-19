@@ -36,7 +36,17 @@ This integration supports many branded and unbranded LED bulbs, lamps, and LED s
 
 {% details "21-key remote" %}
 
-![21-key remote](/images/integrations/led_infrared/21-key.png)
+Two different 21-key remotes are supported.
+They send the same codes, but the keys have different functions.
+During setup, Home Assistant finds out which one your light uses.
+
+The 21-key remote with **Auto**, **S+**, and **M+** keys:
+
+![21-key remote with Auto, S+, and M+ keys](/images/integrations/led_infrared/21-key.png)
+
+The 21-key remote with **Flash**, **Strobe**, **Fade**, and **Smooth** keys, used by, for example, submersible LED lights and RGB puck lights:
+
+![21-key remote with Flash, Strobe, Fade, and Smooth keys](/images/integrations/led_infrared/21-key-2.png)
 
 {% enddetails %}
 
@@ -68,6 +78,11 @@ For example, you can use an ESPHome device with an IR LED pointed at your lights
 
 Select the device type that matches your remote control, then select an infrared emitter.
 
+Some remotes that look the same send different codes, such as the two 21-key remotes.
+For these, Home Assistant tests the light: it turns the light off, on, and off again.
+If the light turned on and then off again, confirm the test.
+If it did not, try the next code set.
+
 {% configuration_basic %}
 Device type:
   description: The type of remote control used for the LED light bulb, lamp, or controller.
@@ -89,16 +104,17 @@ A light entity is created when an infrared emitter is configured.
   - **Description**: Represents the LED device and allows it to be controlled using infrared (IR) commands.
   - **Supported features**: Turn on and turn off. Selecting effects is also supported if the configured IR remote has effects.
   - **Available effects**: Depend on the capabilities of the configured IR remote. The 6-key remote has no effects.
+  - **Remarks**: For the 21-key remote with **Flash**, **Strobe**, **Fade**, and **Smooth** keys, only **Flash**, **Smooth**, and the colors are available as effects. **Strobe** and **Fade** are left out, because the light hardly reacts to the remote while they run.
 
 ### Buttons
 
 - **Brightness up**
   - **Description**: Increases the brightness of the light by one step.
-  - **Available for**: 10-key remote, 13-key remote, 21-key remote, 24-key remote, 40-key remote, 44-key remote
+  - **Available for**: 10-key remote, 13-key remote, 21-key remote with **Auto**, **S+**, and **M+** keys, 24-key remote, 40-key remote, 44-key remote
 
 - **Brightness down**
   - **Description**: Decreases the brightness of the light by one step.
-  - **Available for**: 10-key remote, 13-key remote, 21-key remote, 24-key remote, 40-key remote, 44-key remote
+  - **Available for**: 10-key remote, 13-key remote, 21-key remote with **Auto**, **S+**, and **M+** keys, 24-key remote, 40-key remote, 44-key remote
 
 - **Timer**
   - **Description**: Enables the timer, turning the light on for 6 hours and off for 18 hours in a repeating 24-hour cycle.
@@ -191,18 +207,20 @@ A light entity is created when an infrared emitter is configured.
 - **Speed up**
   - **Description**: Increases the playback speed of the active effect.
   - **Available for**: 21-key remote
+  - **Remarks**: For the 21-key remote with **Flash**, **Strobe**, **Fade**, and **Smooth** keys, this button is only available while the light runs the **Flash** or **Smooth** effect. It sends the brightness up key, which speeds up these effects but dims a steady color.
 
 - **Speed down**
   - **Description**: Decreases the playback speed of the active effect.
   - **Available for**: 21-key remote
+  - **Remarks**: For the 21-key remote with **Flash**, **Strobe**, **Fade**, and **Smooth** keys, this button is only available while the light runs the **Flash** or **Smooth** effect. It sends the brightness down key, which slows down these effects but dims a steady color.
 
 - **Mode up**
   - **Description**: Switches to the next effect.
-  - **Available for**: 21-key remote
+  - **Available for**: 21-key remote with **Auto**, **S+**, and **M+** keys
 
 - **Mode down**
   - **Description**: Switches to the previous effect.
-  - **Available for**: 21-key remote
+  - **Available for**: 21-key remote with **Auto**, **S+**, and **M+** keys
 
 ### Events
 
@@ -242,7 +260,8 @@ automation: |
 
 ## Known limitations
 
-The integration uses assumed state, meaning Home Assistant cannot read the actual state of the light (for example, whether it is on or off, or what the current brightness is).
+- The integration uses assumed state, meaning Home Assistant cannot read the actual state of the light (for example, whether it is on or off, or what the current brightness is).
+- Lights that use the 21-key remote with **Flash**, **Strobe**, **Fade**, and **Smooth** keys hardly react to infrared commands while they run **Strobe** or **Fade**, or after they are dimmed. Home Assistant does not offer these functions, but they can still be selected with the remote. The **Speed up** and **Speed down** buttons are only available during **Flash** and **Smooth**, because outside these effects the same keys dim the light.
 
 ## Troubleshooting
 
@@ -251,6 +270,25 @@ If your LED Infrared setup is not working as expected, first make sure the infra
 Some remotes can use overlapping infrared codes with other devices, which may cause the same code to be interpreted for different functions. If you notice unexpected behavior, try isolating the remote or checking whether another infrared device is using similar codes.
 
 For additional troubleshooting steps and guidance, see the [infrared troubleshooting](/connectivity/infrared/#troubleshooting) section.
+
+{% details "The light hardly reacts after Strobe, Fade, or dimming" %}
+
+### Symptom: The light hardly reacts after Strobe, Fade, or dimming
+
+A light that uses the 21-key remote with **Flash**, **Strobe**, **Fade**, and **Smooth** keys stops reacting to Home Assistant and its remote, or only reacts now and then.
+This happens after **Strobe**, **Fade**, or one of the brightness keys was pressed on the remote.
+
+#### Description
+
+While the light runs **Strobe** or **Fade**, or after it is dimmed, it only catches infrared commands occasionally.
+Home Assistant does not offer these functions for this remote, but they can still be selected with the remote itself.
+
+#### Resolution
+
+1. Press **Off** on the remote, or turn off the light in Home Assistant, several times until the light turns off.
+2. If that does not help, disconnect the light from its power or remove its batteries for a moment.
+
+{% enddetails %}
 
 If you need to report an issue, enable [debug logging](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics), then reload the integration. Reproduce the issue, disable debug logging, and attach the automatically downloaded debug log to your report.
 
