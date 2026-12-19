@@ -22,22 +22,7 @@ For example, set the body of the IFTTT webhook to:
 { "action": "call_service", "service": "light.turn_on", "entity_id": "light.living_room" }
 ```
 
-You then need to consume that incoming information with the following automation:
-
-```yaml
-automation:
-- alias: "The optional automation alias"
-  triggers:
-    - trigger: event
-      event_type: ifttt_webhook_received
-      event_data:
-        action: call_service  # the same action 'name' you used in the Body section of the IFTTT recipe
-  actions:
-    - action: '{{ trigger.event.data.service }}'
-      target:
-        entity_id: '{{ trigger.event.data.entity_id }}'
-    
-```
+You then need to consume that incoming information with an automation, like the [automation that performs the action from an IFTTT webhook](#automation-performing-the-action-from-an-ifttt-webhook).
 
 ## Sending events to IFTTT
 
@@ -115,58 +100,61 @@ You need to set up a unique trigger for each event you sent to IFTTT.
 Add the *Then That* action. The below example sends a notification to the IFTTT mobile app and adds `value1` to the message:
 ![Example notification "then that" action.](/images/integrations/ifttt/setup_then_that.png)
 
-```yaml
-# Example configuration.yaml Automation entry
-automation:
-  alias: "Startup Notification"
-  triggers:
-    - trigger: homeassistant
-      event: start
-  actions:
-    - action: ifttt.trigger
-      data: {"event":"TestHA_Trigger", "value1":"Hello World!"}
-```
+To send the event from Home Assistant, use the [automation that tells IFTTT when Home Assistant starts](#automation-telling-ifttt-when-home-assistant-starts), with the event name of your applet.
 
-IFTTT can also be used in scripts and with templates. Here is the above automation broken into an automation and script using variables and templates.
+IFTTT can also be used in scripts and with templates. The following script sends the `TestHA_Trigger` event to IFTTT with the values it gets from the automation or script that runs it. For an example, see the [automation that sends the startup status through a script](#automation-sending-the-startup-status-through-a-script).
 
 ```yaml
-# Example configuration.yaml Automation entry
-automation:
-  alias: "Startup Notification"
-  triggers:
-    - trigger: homeassistant
-      event: start
-  actions:
-    - action: script.ifttt_notify
-      data:
-        value1: "HA Status:"
-        value2: "{{ trigger.event.data.entity_id.split('_')[1] }} is "
-        value3: "{{ trigger.event.data.to_state.state }}"
-```
-
-```yaml
-#Example Script to send TestHA_Trigger to IFTTT but with some other data (homeassistant UP).
+# Example script to send TestHA_Trigger to IFTTT with other data
 ifttt_notify:
   sequence:
     - action: ifttt.trigger
-      data: {"event":"TestHA_Trigger", "value1":"{{ value1 }}", "value2":"{{ value2 }}", "value3":"{{ value3 }}"}
+      data:
+        event: "TestHA_Trigger"
+        value1: "{{ value1 }}"
+        value2: "{{ value2 }}"
+        value3: "{{ value3 }}"
 ```
 
 {% include integrations/actions.md %}
 
 ## IFTTT automation examples
 
-With the IFTTT trigger action, anything that happens in Home Assistant can start an IFTTT applet.
+With the IFTTT **Trigger** action, anything that happens in Home Assistant can start an IFTTT applet. With the webhook event, an IFTTT applet can start an action in Home Assistant. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: tell IFTTT when Home Assistant starts
+### Automation: Performing the action from an IFTTT webhook
+
+Perform the action that an IFTTT applet sends in its webhook body, on the entity from that body. The `action` value in the event data must match the `action` you set in the body of the IFTTT webhook (see [Receiving events from IFTTT](#receiving-events-from-ifttt)). Because templates choose the action and the entity, the automation editor cannot show these as separate steps. Paste the YAML example to create this automation.
+
+{% details "YAML example for performing the action from an IFTTT webhook" %}
+
+Replace `call_service` with the `action` value from the body of your IFTTT webhook.
+
+{% example %}
+automation: |
+  alias: "Perform the action from an IFTTT webhook"
+  triggers:
+    - trigger: event
+      event_type: ifttt_webhook_received
+      event_data:
+        action: call_service
+  actions:
+    - action: "{{ trigger.event.data.service }}"
+      target:
+        entity_id: "{{ trigger.event.data.entity_id }}"
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Telling IFTTT when Home Assistant starts
 
 Send an event to IFTTT every time Home Assistant starts. In IFTTT, an applet with the **Webhooks** trigger for the `home_assistant_started` event can then send you a notification.
 
 - **Trigger**: Home Assistant
   - **Event**: Start
-- **Action**: IFTTT: Trigger
+- **Action**: Trigger
   - **Event**: `home_assistant_started`
   - **Value 1**: `Home Assistant is up and running`
 
@@ -187,18 +175,20 @@ automation: |
 
 {% enddetails %}
 
-### Automation: tell IFTTT when the front door opens
+### Automation: Telling IFTTT when the front door opens
 
 Send an event to IFTTT when the front door opens, for example to log it in a spreadsheet with an IFTTT applet.
 
 - **Trigger**: State changed
   - **Entity**: Front door (`binary_sensor.front_door`)
   - **To**: Open
-- **Action**: IFTTT: Trigger
+- **Action**: Trigger
   - **Event**: `front_door_opened`
   - **Value 1**: `Front door`
 
 {% details "YAML example for telling IFTTT when the front door opens" %}
+
+Replace the entity ID with the one of your door sensor.
 
 {% example %}
 automation: |
@@ -212,6 +202,30 @@ automation: |
       data:
         event: front_door_opened
         value1: "Front door"
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Sending the startup status through a script
+
+Run the `ifttt_notify` script from [Setting up an applet](#setting-up-an-applet) when Home Assistant starts, and pass it the text to send to IFTTT. Because the script gets these values as variables, the automation editor cannot show them as separate steps. Paste the YAML example to create this automation.
+
+{% details "YAML example for sending the startup status through a script" %}
+
+Replace the values of `value1`, `value2`, and `value3` with the text you want to send to IFTTT.
+
+{% example %}
+automation: |
+  alias: "Send the startup status to IFTTT"
+  triggers:
+    - trigger: homeassistant
+      event: start
+  actions:
+    - action: script.ifttt_notify
+      data:
+        value1: "Home Assistant status:"
+        value2: "Home Assistant is"
+        value3: "up"
 {% endexample %}
 
 {% enddetails %}

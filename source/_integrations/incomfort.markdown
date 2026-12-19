@@ -72,6 +72,47 @@ Note that **all** sensors are [disabled by default](/docs/configuration/customiz
   - Boiler Hot water tap: Indicates if the hot water tap is running.
   - Boiler Pump: Indicate the pump is running for cental heating.
 
+Other properties are available via each device's attributes.
+
+## Intergas gateway automation examples
+
+Use the diagnostic sensors of your boiler to get warned about problems. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Sending an alert when the pressure is low
+
+Send an alert when the CV pressure drops below 1 bar. The **Boiler Pressure** sensor is disabled by default, so enable it first.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Boiler Pressure (`sensor.boiler_pressure`)
+  - **Below**: `1.0`
+- **Action**: Send a notification with pushbullet_notifier
+  - **Title**: `Warning: low CH pressure`
+  - **Message**: The name and pressure of the sensor, using the template from the YAML example
+
+{% details "YAML example for an alert when the pressure is low" %}
+
+Replace the entity ID with the one of your boiler pressure sensor, and `notify.pushbullet_notifier` with your notification action.
+
+{% example %}
+automation: |
+  alias: "Low CV pressure alert"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.boiler_pressure
+      below: 1.0
+  actions:
+    - action: notify.pushbullet_notifier
+      data:
+        title: "Warning: low CH pressure"
+        message: >
+          {{ trigger.to_state.attributes.friendly_name }}
+          is low, {{ trigger.to_state.state }} bar.
+{% endexample %}
+
+{% enddetails %}
+
 ## Troubleshooting
 
 In case setting up an older gateway type fails, then try to leave `username` and `password` fields empty.
@@ -85,24 +126,3 @@ The Intergas gateway will fetch state data from the gateway every 30 seconds. Wh
 This integration follows standard integration removal, no extra steps are required.
 
 {% include integrations/remove_device_service.md %}
-
-## Automation
-
-To send an alert if the CV pressure is too low or too high, consider the following example:
-
-```yaml
-- alias: "Low CV Pressure Alert"
-  triggers:
-    - trigger: numeric_state
-      entity_id: sensor.boiler_pressure
-      below: 1.0
-  actions:
-    - action: notify.pushbullet_notifier
-      data:
-        title: "Warning: Low CH Pressure"
-        message: >-
-          {{ trigger.to_state.attributes.friendly_name }}
-          is low, {{ trigger.to_state.state }} bar.
-```
-
-Other properties are available via each device's attributes.
