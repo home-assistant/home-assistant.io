@@ -119,13 +119,15 @@ For each installed repository, the Marketplace creates an [update entity](/integ
 
 The Marketplace checks the catalog for new versions every 6 hours. If it cannot reach the catalog or GitHub for a repository that you added from a link, the affected update entities are unavailable until the Marketplace can reach it again. Installed content keeps working in the meantime.
 
+To check a repository for new versions on your own schedule, use the `homeassistant.update_entity` action on its update entity, for example from an automation. This does the same as **Refresh information** on the repository page. Each check sends requests to GitHub, so without a [GitHub connection](#connecting-github), keep the number of checks low.
+
 After you update an integration, restart Home Assistant to apply the update. A repair reminds you and can restart Home Assistant for you.
 
 By default, the Marketplace offers stable releases only. To also get pre-releases of a repository, enable its **Pre-release** switch. You can find it on the repository's Marketplace device page, under {% my integration domain="marketplace" title="**Settings** > **Devices & services** > **Marketplace**" %}. The **Pre-release** entity is disabled by default. Enable the entity, then turn on the switch.
 
 ## Marketplace automation examples
 
-Marketplace update entities can help you stay informed about available updates. Here is an example to get you started.
+Marketplace update entities can help you stay informed about available updates. Here are some examples to get you started.
 
 {% include docs/paste_yaml_tip.md %}
 
@@ -158,6 +160,32 @@ automation: |
         message: >-
           Version {{ state_attr(trigger.entity_id, 'latest_version') }} of
           {{ state_attr(trigger.entity_id, 'friendly_name') }} is available.
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: check for updates on your own schedule
+
+This automation checks a repository for new versions every night, instead of waiting for the next automatic check. Replace `update.card_mod` with the update entity ID for the repository. To check several repositories, add their update entities.
+
+- **Trigger**: Time
+  - **At time**: 05:00:00
+- **Action**: Update entity
+  - **Entities**: Marketplace repository update (`update.card_mod`)
+
+{% details "YAML example for a scheduled Marketplace update check" %}
+
+{% example %}
+automation: |
+  alias: "Marketplace nightly update check"
+  description: "Check a repository for new versions every night"
+  triggers:
+    - trigger: time
+      at: "05:00:00"
+  actions:
+    - action: homeassistant.update_entity
+      target:
+        entity_id: update.card_mod
 {% endexample %}
 
 {% enddetails %}
