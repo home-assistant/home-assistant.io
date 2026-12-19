@@ -80,10 +80,10 @@ green:
       ship_to: Europe
       url: https://shop.everythingsmart.io/products/home-assistant-green
       logo: /images/distributors/est.webp
-    - name: eWeLink device store
+    - name: eWeLink Store
       ship_from: Hungary
       ship_to: Europe
-      url: https://ewelinkstore.com/product/home-assistant-green-hub/
+      url: https://www.ewelinkstore.com/home-assistant-green-smart-home-hub
       logo: /images/distributors/ewelink.png
     - name: HAshop
       ship_from: Netherlands
@@ -393,6 +393,11 @@ voice-pe:
       ship_to: Europe
       url: https://www.kjell.com/se/produkter/smarta-hem/smarta-hogtalare/nabu-casa-home-assistant-voice-preview-edition-p88436
       logo: /images/distributors/kjell-company.webp
+    - name: eWeLink Store
+      ship_from: Hungary
+      ship_to: Europe
+      url: https://www.ewelinkstore.com/home-assistant-voice-preview-edition
+      logo: /images/distributors/ewelink.png
     - name: OkosOtthon Bolt
       ship_from: Hungary
       ship_to: Europe
@@ -511,6 +516,11 @@ zwa-2:
       ship_to: Europe
       url: https://www.hashop.nl/Home-Assistant-Connect-ZWA-2
       logo: /images/distributors/ha-shop.webp
+    - name: eWeLink Store
+      ship_from: Hungary
+      ship_to: Europe
+      url: https://www.ewelinkstore.com/home-assistant-connect-zwa-2-adapter-antenna
+      logo: /images/distributors/ewelink.png
     - name: MarketCom
       ship_from: Hungary
       ship_to: Europe
@@ -678,10 +688,10 @@ zbt-2:
       ship_to: Europe
       url: https://www.seeedstudio.com/Home-Assistant-Connect-ZBT-2-p-6573.html
       logo: /images/distributors/seeed-studio.webp
-    - name: Ewelinks
+    - name: eWeLink Store
       ship_from: Hungary
       ship_to: Europe
-      url: https://ewelinkstore.com/product/home-assistant-connect-zbt-2-zigbee-thread-adapter
+      url: https://www.ewelinkstore.com/home-assistant-connect-zbt-2-adapter-antenna
       logo: /images/distributors/ewelink.png
     - name: Okosotthon
       ship_from: Hungary
@@ -911,10 +921,10 @@ aux-2:
       ship_to: Europe
       url: https://nettop.gr/index.php/smart-home/home-assistant/home-assistant-connect-aux-2.html
       logo: /images/distributors/nettop.webp
-    - name: Ewelinks
+    - name: eWeLink Store
       ship_from: Hungary
       ship_to: Europe
-      url: https://ewelinkstore.com/product/nabu-casa-home-assistant-connect-aux-2/
+      url: https://www.ewelinkstore.com/nabu-casa-home-assistant-connect-aux-2
       logo: /images/distributors/ewelink.png
     - name: Okosotthon
       ship_from: Hungary
