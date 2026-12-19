@@ -46,33 +46,7 @@ Depending on your thermostat's capabilities, you can use [climate actions](/inte
 
 The integration does not support editing the thermostat's stored schedule or managing your Honeywell account. Manage those settings outside Home Assistant. You can use Home Assistant automations to change the thermostat settings at specific times.
 
-Due to the instability of the Honeywell total connect system, actions within automations should repeat until success similar to the following example:
-
-```yaml
-alias: "No one home"
-description: "Everyone has left home"
-triggers:
-  - trigger: numeric_state
-    entity_id: zone.home
-    for:
-      minutes: 10
-    below: 1
-actions:
-  - repeat:
-      sequence:
-        - action: climate.set_temperature
-          target:
-            entity_id: climate.stat
-          data:
-            temperature: 64
-        - delay:
-            minutes: 1
-      until:
-        - condition: state
-          entity_id: climate.stat
-          attribute: temperature
-          state: 64
-```
+Due to the instability of the Honeywell total connect system, actions within automations should repeat until they succeed. For an example, see the [automation that lowers the temperature when everyone leaves](#automation-lowering-the-temperature-when-everyone-leaves).
 
 ## Sensor
 
@@ -110,25 +84,99 @@ If the discovered device supports humidity control, the integration will add a h
 
 For more details, see the [humidifier](/integrations/humidifier) integration documentation.
 
-### Configuration Example
-
-```yaml
-# Example configuration.yaml entry
-automation:
-  - alias: "Maintain Comfortable Humidity"
-    trigger:
-      - trigger: numeric_state
-        entity_id: sensor.indoor_humidity
-        below: 30 # Trigger when humidity drops below 30%
-    actions:
-      - action: humidifier.turn_on
-        target:
-          entity_id: humidifier.living_room
-      - action: humidifier.set_humidity
-        target:
-          entity_id: humidifier.living_room
-        data:
-          humidity: 35 # Set target humidity to 35% (recommended for comfort)
-```
-
 {% include integrations/actions.md %}
+
+## Honeywell Total Connect Comfort (US) automation examples
+
+Use your Honeywell thermostat and humidifier entities to adjust your home's climate automatically. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Lowering the temperature when everyone leaves
+
+Set the thermostat to 64 °F when nobody has been home for 10 minutes. Because the Honeywell service is not always reliable, the action repeats every minute until the thermostat reports the new temperature.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Home (`zone.home`)
+  - **Below**: `1`
+  - **For at least**: 10 minutes
+- **Action**: Repeat
+  - **Type**: Until
+  - **Action**: Set thermostat target temperature
+    - **Target**: Your thermostat (`climate.stat`)
+    - **Target temperature**: `64`
+  - **Action**: Delay
+    - **Duration**: 1 minute
+  - **Until**: State
+    - **Entity**: Your thermostat (`climate.stat`)
+    - **Attribute**: Target temperature
+    - **State**: `64`
+
+{% details "YAML example for lowering the temperature when everyone leaves" %}
+
+Replace the entity ID with the one of your thermostat.
+
+{% example %}
+automation: |
+  alias: "Lower the temperature when everyone leaves"
+  triggers:
+    - trigger: numeric_state
+      entity_id: zone.home
+      below: 1
+      for:
+        minutes: 10
+  actions:
+    - repeat:
+        sequence:
+          - action: climate.set_temperature
+            target:
+              entity_id: climate.stat
+            data:
+              temperature: 64
+          - delay:
+              minutes: 1
+        until:
+          - condition: state
+            entity_id: climate.stat
+            attribute: temperature
+            state: 64
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Keeping the humidity comfortable
+
+Turn on the humidifier and set it to 35% when the indoor humidity drops below 30%. A humidity of 35% is a comfortable level for most homes.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Indoor humidity (`sensor.indoor_humidity`)
+  - **Below**: `30`
+- **Action**: Turn on humidifier
+  - **Target**: Living room (`humidifier.living_room`)
+- **Action**: Set humidifier target humidity
+  - **Target**: Living room (`humidifier.living_room`)
+  - **Humidity**: `35`
+
+{% details "YAML example for keeping the humidity comfortable" %}
+
+Replace the entity IDs with the ones of your humidity sensor and humidifier.
+
+{% example %}
+automation: |
+  alias: "Keep the humidity comfortable"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.indoor_humidity
+      below: 30
+  actions:
+    - action: humidifier.turn_on
+      target:
+        entity_id: humidifier.living_room
+    - action: humidifier.set_humidity
+      target:
+        entity_id: humidifier.living_room
+      data:
+        humidity: 35
+{% endexample %}
+
+{% enddetails %}

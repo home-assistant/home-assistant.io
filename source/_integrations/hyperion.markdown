@@ -91,13 +91,30 @@ Further entities to control Hyperion functionality:
 - `switch.[instance]_component_all`: refers to the entire Hyperion instance state that
   controls the toggle on the Hyperion server `Dashboard` page.
 
-## Examples
+## Hyperion automation examples
 
-To start Hyperion with an effect, use the following automation:
+Use the Hyperion light and switch entities to start effects and capture sources together with your other devices. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
-```yaml
-automation:
-- alias: "Turn Hyperion effect on when light goes on"
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Starting an effect when the light turns on
+
+Start Hyperion with an effect when you turn on the Hyperion light.
+
+- **Trigger**: State changed
+  - **Entity**: Hyperion (`light.hyperion`)
+  - **To**: On
+- **Action**: Turn on light
+  - **Target**: Hyperion (`light.hyperion`)
+  - **Effect**: `Full color mood blobs`
+
+{% details "YAML example for starting an effect when the light turns on" %}
+
+Replace the entity ID with the one of your Hyperion light.
+
+{% example %}
+automation: |
+  alias: "Start a Hyperion effect when the light turns on"
   triggers:
     - trigger: state
       entity_id: light.hyperion
@@ -108,34 +125,62 @@ automation:
         entity_id: light.hyperion
       data:
         effect: "Full color mood blobs"
-```
+{% endexample %}
 
-To have the lights playing an effect when pausing, idle or turn off a media player like Plex you can use this example:
+{% enddetails %}
 
-```yaml
-- alias: "Set hyperion effect after playback"
+### Automation: Playing an effect when playback stops
+
+Play an effect on the lights when a media player like Plex pauses, becomes idle, or turns off.
+
+- **Trigger**: State changed
+  - **Entity**: Plex (`media_player.plex`)
+  - **To**: Off, Paused, Idle
+- **Action**: Turn on light
+  - **Target**: Hyperion (`light.hyperion`)
+  - **Effect**: `Full color mood blobs`
+
+{% details "YAML example for playing an effect when playback stops" %}
+
+Replace the entity IDs with the ones of your media player and Hyperion light.
+
+{% example %}
+automation: |
+  alias: "Play a Hyperion effect after playback"
   triggers:
     - trigger: state
       entity_id: media_player.plex
-      to: "off"
-    - trigger: state
-      entity_id: media_player.plex.plex
-      to: "paused"
-    - trigger: state
-      entity_id: media_player.plex.plex
-      to: "idle"
+      to:
+        - "off"
+        - "paused"
+        - "idle"
   actions:
     - action: light.turn_on
       target:
         entity_id: light.hyperion
       data:
         effect: "Full color mood blobs"
-```
+{% endexample %}
 
-To capture the screen on a USB capture device, when playing something on a media_player, you can use this example:
+{% enddetails %}
 
-```yaml
-- alias: "Set hyperion when playback starts"
+### Automation: Capturing the screen when playback starts
+
+Turn on USB capture when a media player starts playing. The USB capture switch is disabled by default. To enable it, see [Entities for higher extensibility and interoperability](#entities-for-higher-extensibility-and-interoperability).
+
+- **Trigger**: State changed
+  - **Entity**: Plex (`media_player.plex`)
+  - **To**: Playing
+- **Action**: Turn on switch
+  - **Target**: Hyperion Component USB capture (`switch.hyperion_component_usb_capture`)
+
+{% details "YAML example for capturing the screen when playback starts" %}
+
+Replace the entity IDs with the ones of your media player and the USB capture switch of your Hyperion instance. In this example, the instance is named `hyperion`, so `switch.[instance]_component_usb_capture` becomes `switch.hyperion_component_usb_capture`.
+
+{% example %}
+automation: |
+  alias: "Start Hyperion USB capture when playback starts"
   triggers:
     - trigger: state
       entity_id: media_player.plex
@@ -143,25 +188,45 @@ To capture the screen on a USB capture device, when playing something on a media
   actions:
     - action: switch.turn_on
       target:
-        entity_id: switch.[instance]_component_usb_capture
-```
+        entity_id: switch.hyperion_component_usb_capture
+{% endexample %}
 
-To toggle the LED device together with the light entity to turn light output on or off for all sources. In this example both entities are turned on together, create another automation with the values reversed for turning both off:
+{% enddetails %}
 
-```yaml
-- alias: "Turn LED device on when Hyperion light is activated"
+### Automation: Turning on the LED device with the light
+
+Turn on the LED device together with the Hyperion light, so that light output is on for all sources. To turn both off together, create another automation with the values reversed. The LED device switch is disabled by default. To enable it, see [Entities for higher extensibility and interoperability](#entities-for-higher-extensibility-and-interoperability).
+
+- **Trigger**: State changed
+  - **Entity**: Hyperion (`light.hyperion`)
+  - **From**: Off
+  - **To**: On
+- **Condition**: State
+  - **Entity**: Hyperion Component LED device (`switch.hyperion_component_led_device`)
+  - **State**: Off
+- **Action**: Turn on switch
+  - **Target**: Hyperion Component LED device (`switch.hyperion_component_led_device`)
+
+{% details "YAML example for turning on the LED device with the light" %}
+
+Replace the entity IDs with the ones of your Hyperion light and the LED device switch of your Hyperion instance. In this example, the instance is named `hyperion`, so `switch.[instance]_component_led_device` becomes `switch.hyperion_component_led_device`.
+
+{% example %}
+automation: |
+  alias: "Turn on the Hyperion LED device with the light"
   triggers:
     - trigger: state
-      entity_id:
-        - light.hyperion
+      entity_id: light.hyperion
       from: "off"
       to: "on"
   conditions:
     - condition: state
-      entity_id: switch.[instance]_component_led_device
+      entity_id: switch.hyperion_component_led_device
       state: "off"
   actions:
     - action: switch.turn_on
       target:
-        entity_id: switch.[instance]_component_led_device
-```
+        entity_id: switch.hyperion_component_led_device
+{% endexample %}
+
+{% enddetails %}
