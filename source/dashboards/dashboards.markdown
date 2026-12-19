@@ -229,6 +229,52 @@ You can set a background image for a whole dashboard. The background is shown be
 
 The **Background** tab is not available for [YAML dashboards](#adding-yaml-dashboards) and for dashboards that are still generated automatically. To set a background for a generated dashboard, [take control](#editing-a-new-dashboard) of it first.
 
+## Changing the size of dashboard tabs
+
+If the [view tabs](/dashboards/views/) on a wall tablet are hard to read or select, you can make the tabs wider and taller.
+The icons, labels, and line under the selected tab grow with them.
+The setting applies to everyone who opens this dashboard.
+You can keep the standard size on your other dashboards.
+
+1. Open the dashboard and select **Edit dashboard** {% icon "mdi:pencil" %} in the top right.
+   - On a narrow screen, look for this option under **Menu** {% icon "mdi:dots-vertical" %}.
+2. Next to the dashboard title, select **Edit title** {% icon "mdi:pencil" %} > **Navigation**.
+3. Under **Tab size**, select **Small** (the standard size), **Medium**, or **Large**.
+   - Check **Tab preview** to see how many tabs fit on your screen. You can scroll to reach the other tabs.
+4. To keep more room for cards, choose **Small** or **Medium** and turn on **Enlarge the tab bar when touched**.
+   - Selecting a tab opens the view immediately. The bar expands over the cards for three seconds without moving them.
+5. If your finger covers the tab you select, use **Upon Touching a Tab** to briefly show the view name and icon in the center of the screen.
+   - Choose **Never**, show the confirmation for tabs with only an icon, or show it for all tabs.
+   - Adjust **Background opacity** and select **Preview** to try it.
+
+   ![Navigation settings with Medium tabs, a tab preview, and confirmation for all tabs](/images/dashboards/dashboard-navigation.png)
+
+6. Select **Full-size preview** to try the tabs on your dashboard. Select **Exit preview** to return to the settings.
+7. Select **Update**, then **Done**.
+
+To undo your changes before saving, select **Cancel**.
+To restore the standard settings, select **Reset to defaults**, then **Update** and **Done**.
+
+### Dashboard navigation options in YAML
+
+For a [YAML dashboard](#adding-yaml-dashboards), select **Preview navigation** in the dashboard menu to try the settings without saving them.
+To keep the settings, add `navigation` alongside `views` in the dashboard file.
+
+```yaml
+navigation:
+  size: medium
+  expand_on_tap: true
+  show_tab_confirmation: all
+```
+
+All navigation options are optional.
+
+- `size` sets the tab size to `small` (default), `medium`, or `large`.
+- `expand_on_tap` temporarily enlarges small or medium tabs when set to `true`. The default is `false`.
+- `show_tab_confirmation` accepts `false` (default) for no confirmation, `true` for tabs with only an icon, or `all` for every tab.
+- `confirmation_opacity` sets the opacity of the confirmation background from `0.1` to `1`. The default is `0.85`.
+- `confirmation_scale` adjusts the size of the confirmation from `0.5` to `2` times its normal size. The default is `1`. This option is available only in YAML.
+
 ## Duplicating a dashboard
 
 To start a new dashboard from one that you already have, duplicate it. The copy has all the views and cards of the original. You can duplicate the dashboards that you created in the UI, and the [Map dashboard](#map-dashboard). You can't duplicate the built-in dashboards or [YAML dashboards](#adding-yaml-dashboards).
