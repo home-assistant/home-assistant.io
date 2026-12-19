@@ -41,6 +41,13 @@ Location:
 
 To add another location later, select **Add location** on the Foreca Weather entry under **Settings** > **Devices & services**. One API key covers as many locations as its request limit allows.
 
+To change a location afterward, go to {% my integrations title="**Settings** > **Devices & services**" %}, select **Foreca Weather**, and then select the cogwheel {% icon "mdi:cog-outline" %} next to the location.
+
+{% configuration_basic %}
+Observation station:
+    description: "The weather station the observation sensors read. **Nearest station**, the default, lets Foreca pick a station close to the location with recent and complete measurements. The list also offers the stations reporting near the location, up to six, with their distance and direction when Foreca reports them."
+{% endconfiguration_basic %}
+
 ## Supported functionality
 
 ### Weather
@@ -85,7 +92,7 @@ Each location also gets four sensors for the current conditions:
 
 These sensors come from the same requests as the weather entity, so they add nothing to your request count.
 
-Each location also gets the latest measurements from the nearest weather station:
+Each location also gets the latest measurements from the nearest weather station, or from the station you chose for it:
 
 - **Observation station**: the name of the station the measurements come from. This is a diagnostic entity.
 - **Distance to observation station**: how far the station is from the location, in kilometers or miles, depending on your unit system. This is a diagnostic entity.
@@ -101,6 +108,7 @@ Each location also gets the latest measurements from the nearest weather station
 The precipitation total sensors have a **Last reset** attribute that shows when each period started. The periods a station reports vary. A total shows as unknown when the station does not report that period, or when the period ended more than its length plus one hour before the station's latest measurements.
 
 Where no station reports nearby, the observation sensors show as **Unknown**.
+If you chose a station and it stops reporting, its observation sensors show as unavailable until it reports again. The integration does not switch to another station on its own.
 
 Each location also gets the US EPA air quality index for the current hour:
 
@@ -111,7 +119,7 @@ Each location also gets the US EPA air quality index for the current hour:
 
 ## Data updates
 
-The integration {% term polling polls %} the Foreca Weather API every 30 minutes. Each update uses six requests per location: three for the forecast and current conditions, two for the weather station sensors, and one for the air quality sensors. That's around 290 requests per day for one location, which stays well inside the Freemium plan's daily limit of 2,000 requests. Each location you add polls separately, so that limit allows around 6 locations.
+The integration {% term polling polls %} the Foreca Weather API every 30 minutes. Each update uses six requests per location: three for the forecast and current conditions, two for the weather station sensors, and one for the air quality sensors. That's around 290 requests per day for one location, which stays well inside the Freemium plan's daily limit of 2,000 requests. Each location you add polls separately, so that limit allows around 6 locations. Choosing an observation station does not change the request count of an update. Opening a location's settings to choose one uses one request.
 Because the integration polls continuously, a Freemium key used this way does not go idle.
 
 You can save requests by disabling sensors:
@@ -152,11 +160,11 @@ The `foreca.get_3_hour_forecast`, `foreca.get_minute_forecast`, `foreca.get_15_m
 
 #### Description
 
-The integration marks entities as unavailable when the API cannot be reached or the daily request limit is exceeded. If only a weather station request or the air quality request fails, only the sensors that use it are unavailable, and the rest keep updating.
+The integration marks entities as unavailable when the API cannot be reached or the daily request limit is exceeded. If only a weather station request or the air quality request fails, only the sensors that use it are unavailable, and the rest keep updating. The observation sensors are also unavailable when the station you chose for the location is not reporting.
 
 #### Resolution
 
-Check your remaining requests on the **My API** page.
+Check your remaining requests on the **My API** page. If only the observation sensors are unavailable, choose another observation station or **Nearest station** for the location.
 
 {% enddetails %}
 
