@@ -69,7 +69,7 @@ all_day: true
 start_time: 2024-07-26 00:00:00
 end_time: 2024-07-27 00:00:00
 location: 
-description: Pickup types: Light Bulbs (quantity: 1), Hand Tools (quantity: 1), Batteries (quantity: 1), Threads (quantity: 1), Plastic Film (quantity: 1)
+description: "Pickup types: Light Bulbs (quantity: 1), Hand Tools (quantity: 1), Batteries (quantity: 1), Threads (quantity: 1), Plastic Film (quantity: 1)"
 friendly_name: Ridwell
 ```
 

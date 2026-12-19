@@ -48,7 +48,7 @@ automation:
       - action: persistent_notification.create
         data:
           title: "Call from"
-          message: "{{ state_attr('sensor.phone_modem', 'cid_time').strftime("%I:%M %p") }} {{ state_attr('sensor.phone_modem', 'cid_name') }}  {{ state_attr('sensor.phone_modem', 'cid_number') }} "
+          message: "{{ state_attr('sensor.phone_modem', 'cid_time').strftime('%I:%M %p') }} {{ state_attr('sensor.phone_modem', 'cid_name') }}  {{ state_attr('sensor.phone_modem', 'cid_number') }} "
 
   - alias: "Say CallerID"
     triggers:
