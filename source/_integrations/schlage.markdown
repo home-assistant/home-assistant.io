@@ -40,7 +40,9 @@ The following devices are not supported by the integration:
 
 ### Schlage Sense
 
-You need a [Bluetooth adapter](/integrations/bluetooth/) or a Bluetooth proxy that supports active connections within range of the lock. Have the Bluetooth address and six-digit programming code ready. If another controller already manages the lock, keep it connected. Home Assistant cannot transfer that pairing.
+You need a [Bluetooth adapter](/integrations/bluetooth/) or a Bluetooth proxy that supports active connections within range of the lock. Home Assistant cannot transfer a pairing from another controller.
+
+Have the lock's Bluetooth address and [six-digit programming code](https://www.schlage.com/content/dam/sch-us/documents/pdf/installation-manuals/Schlage-Sense-User-Guide-P516-991.pdf#page=4) ready.
 
 ### Schlage Home account
 
