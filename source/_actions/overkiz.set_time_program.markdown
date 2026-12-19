@@ -79,8 +79,8 @@ schedule:
 
 - A period must end after it starts, and the periods of one day can't overlap. The latest end time is `23:59`.
 - Times are stored in hours and minutes. Seconds are ignored.
-- The change takes a few seconds to reach the heating system. Until the heating system has reported the change, another change of the same program returns an error. Wait until the first change is done, or put all days in one action.
-- Days that are not given are taken from what the heating system last reported. If it hasn't reported the program yet, the action returns an error. Give all seven days, or try again later.
+- The change takes a few seconds to reach the heating system. Until Home Assistant has received the changed program, another change of the same program returns an error. Wait until the first change is done, or put all days in one action.
+- Days that are not given are taken from the program as Home Assistant last received it. If it hasn't received the program yet, the action returns an error. Give all seven days, or try again later.
 - To choose which program a zone follows, use the time program select entities of that zone.
 
 {% include actions/try_it.md %}
@@ -89,12 +89,12 @@ schedule:
 
 ### Automation: longer comfort periods during the school holidays
 
-When the children are at home all day, you can keep their rooms at the comfort temperature during the day, and go back to the normal program afterwards.
+This example uses a toggle {% term helper %} named **School holidays**, which you need to create separately. When the children are at home all day, turn it on to keep their rooms at the comfort temperature during the day.
 
 - **Trigger**: State changed
-  - **Entity**: School holidays
+  - **Entity**: School holidays (`input_boolean.school_holidays`)
   - **To**: On
-- **Action**: Overkiz: Set time program
+- **Action**: Set time program
   - **Target**: Zone control
   - **Program**: `2`
   - **Schedule**: one comfort period from 08:00 to 21:00 on Monday to Friday
@@ -129,6 +129,63 @@ automation: |
               end: "21:00"
           friday:
             - start: "08:00"
+              end: "21:00"
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: back to the normal periods after the school holidays
+
+This example uses the same toggle {% term helper %} named **School holidays**, which you need to create separately. When you turn it off, program 2 gets its morning and evening periods back.
+
+- **Trigger**: State changed
+  - **Entity**: School holidays (`input_boolean.school_holidays`)
+  - **To**: Off
+- **Action**: Set time program
+  - **Target**: Zone control
+  - **Program**: `2`
+  - **Schedule**: comfort periods from 06:30 to 08:00 and from 16:30 to 21:00 on Monday to Friday
+
+{% details "YAML example for the normal program" %}
+
+{% example %}
+automation: |
+  alias: "Normal comfort periods after the school holidays"
+  triggers:
+    - trigger: state
+      entity_id: input_boolean.school_holidays
+      to: "off"
+  actions:
+    - action: overkiz.set_time_program
+      target:
+        entity_id: climate.zone_control
+      data:
+        program: 2
+        schedule:
+          monday:
+            - start: "06:30"
+              end: "08:00"
+            - start: "16:30"
+              end: "21:00"
+          tuesday:
+            - start: "06:30"
+              end: "08:00"
+            - start: "16:30"
+              end: "21:00"
+          wednesday:
+            - start: "06:30"
+              end: "08:00"
+            - start: "16:30"
+              end: "21:00"
+          thursday:
+            - start: "06:30"
+              end: "08:00"
+            - start: "16:30"
+              end: "21:00"
+          friday:
+            - start: "06:30"
+              end: "08:00"
+            - start: "16:30"
               end: "21:00"
 {% endexample %}
 

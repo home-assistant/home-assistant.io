@@ -25,7 +25,8 @@ To get the time programs from an automation or a script:
 4. In the **Then do** section, select **Add action**.
 5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the zone control.
 6. From the actions shown for that target, under **Overkiz**, select **Get time programs**.
-7. Select **Save**.
+7. In the **Response variable** field, enter a name to store the data in, such as `programs`.
+8. Select **Save**.
 
 ### Options in the UI
 
@@ -82,7 +83,7 @@ climate.zone_control:
           end: "18:00"
 ```
 
-The example is shortened: the response always has all four programs and all seven days.
+The example is shortened: the response always has all four programs, and a program normally has all seven days. A program that the heating system hasn't reported to Home Assistant yet has no days.
 
 ## Good to know
 
@@ -90,6 +91,99 @@ The example is shortened: the response always has all four programs and all seve
 - To see which program a zone follows, use the time program select entities of that zone.
 
 {% include actions/try_it.md %}
+
+{% include actions/more_examples.md %}
+
+### Automation: send today's comfort periods in the morning
+
+Get a message every morning with the comfort periods that program 1 has for today.
+
+- **Trigger**: Time: 07:00
+- **Action**: Get time programs
+  - **Target**: Zone control
+  - **Response variable**: `programs`
+- **Action**: Define variables
+  - `day`: the name of today's day of the week
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Message**: the comfort periods of program 1 for today
+
+{% details "YAML example for a morning message with the comfort periods" %}
+
+{% example %}
+automation: |
+  alias: "Morning message with today's comfort periods"
+  triggers:
+    - trigger: time
+      at: "07:00:00"
+  actions:
+    - action: overkiz.get_time_programs
+      target:
+        entity_id: climate.zone_control
+      response_variable: programs
+    - variables:
+        day: >
+          {{ ['monday', 'tuesday', 'wednesday', 'thursday', 'friday',
+              'saturday', 'sunday'][now().weekday()] }}
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: |
+          Comfort periods today:
+          {% for period in programs['climate.zone_control'].time_programs['1'][day] -%}
+          {{ period.start }} to {{ period.end }}
+          {% else -%}
+          none
+          {% endfor %}
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: reminder when tomorrow has no comfort period
+
+If you removed the comfort periods of a day and forgot about it, the rooms stay at the eco temperature all day. This automation checks program 1 every evening and sends a message when tomorrow has no comfort period.
+
+- **Trigger**: Time: 20:00
+- **Action**: Get time programs
+  - **Target**: Zone control
+  - **Response variable**: `programs`
+- **Action**: Define variables
+  - `tomorrow`: the name of tomorrow's day of the week
+- **Condition**: Program 1 has no comfort period tomorrow
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Message**: `Time program 1 has no comfort period tomorrow.`
+
+{% details "YAML example for a reminder about a day without comfort periods" %}
+
+{% example %}
+automation: |
+  alias: "Reminder when tomorrow has no comfort period"
+  triggers:
+    - trigger: time
+      at: "20:00:00"
+  actions:
+    - action: overkiz.get_time_programs
+      target:
+        entity_id: climate.zone_control
+      response_variable: programs
+    - variables:
+        tomorrow: >
+          {{ ['tuesday', 'wednesday', 'thursday', 'friday', 'saturday',
+              'sunday', 'monday'][now().weekday()] }}
+    - condition: template
+      value_template: >
+        {{ programs['climate.zone_control'].time_programs['1'][tomorrow]
+           | length == 0 }}
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: "Time program 1 has no comfort period tomorrow."
+{% endexample %}
+
+{% enddetails %}
 
 {% include actions/stuck.md %}
 
