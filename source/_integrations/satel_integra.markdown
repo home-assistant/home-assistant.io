@@ -74,7 +74,7 @@ If discovery didn't find a resource or you add resources to the panel after setu
 
 On the {% my integration domain="satel_integra" title="**Satel Integra**" %} integration page, select **Add partition**, **Add zone**, **Add output**, or **Add switchable output** and follow the on-screen instructions. You can look up the partition, zone, or output number in DLOADX.
 
-For details about the available entities, see [Supported functionality](#supported-functionality).
+Result: Each partition has its own alarm panel. Each zone has a main binary sensor for its violation state, plus **Tamper**, **Bypass**, **Alarm**, **Alarm memory**, **Tamper alarm**, and **Tamper alarm memory** binary sensors that are disabled by default. Each output has a binary sensor, and each switchable output has a switch. Each zone with temperature sensor support enabled also gets a sensor.
 
 Having configured the zones and the outputs, you can use them for automation, such as to react on the movement in your bedroom.
 For example:
