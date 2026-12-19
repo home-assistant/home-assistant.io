@@ -119,7 +119,7 @@ The field `number_of_pollutants` states how many pollutants are monitored (of th
 To access the first pollutant in the list for site zero, use `state_attr('sensor.merton', 'data')[0].pollutants[0]`.
 Each entry in `pollutants` is a dictionary with fields for the pollutant `code`, `description`, `index`, `quality`, and a `summary`.
 
-The examples use `sensor.merton` and `sensor.westminster` as placeholders. Replace them with the entity IDs of your own borough sensors.
+The examples use `sensor.merton` and `sensor.westminster` as placeholders. Replace them with the {% term "entity IDs" %} of your own borough sensors.
 
 [Template sensors](/integrations/template) can then be added to display these attributes, for example:
 
