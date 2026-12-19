@@ -114,13 +114,12 @@ The Text-to-speech (TTS) subentries have the following configuration options:
 
 {% configuration_basic %}
 Instructions:
-  description: Instructions for the AI on how it should read your text. You can prompt the model to control aspects of speech, including accent, emotional range, intonation, impressions, speed of speech, tone, whispering, and more. Templates are not supported here.
+  description: Describe in plain text how you want the voice to sound. For example, you can ask it to speak calmly or to whisper.
+Model:
+  description: The Realtime model with audio output support to use for TTS. Leave this field empty to use the default.
 Speed:
-  description: Additionally adjust the speed of the generated speech. Accepts values between 0.25 and 4.0, where 1.0 is the default speed.
-
+  description: Set the speaking speed from 0.25 to 1.5 times normal speed. The default is 1.0.
 {% endconfiguration_basic %}
-
-Text-to-speech always uses the `gpt-4o-mini-tts` model.
 
 The AI task evaluation subentries have the following configuration options:
 
