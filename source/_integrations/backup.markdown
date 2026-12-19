@@ -13,7 +13,7 @@ related:
     title: Backup emergency kit
 ---
 
-The **Backup** {% term integration %} creates and restores backups across all [installation types](/installation/#about-installation-types).
+The **Backup** {% term integration %} creates and restores backups across all [installation types](/installation/how-home-assistant-runs/#installation-types).
 
 To learn how to create and restore a backup, refer to the backup section under [common tasks](/common-tasks/general/backups/).
 
