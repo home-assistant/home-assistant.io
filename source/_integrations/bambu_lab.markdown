@@ -141,6 +141,22 @@ Home Assistant only adds the buttons if the printer accepts commands. A printer 
   - **Options**: Left, Right
   - **Available for printers**: Printers with two nozzles, like the H2C, H2D, and X2D.
   - **Remarks**: Has no value while the printer switches between its nozzles.
+- **Loaded filament**
+  - **Description**: The filament that is loaded in the nozzle: its name, or its type when the printer has no name for it.
+  - **Available for printers**: Printers with one nozzle.
+  - **Remarks**: Shows **None** while no filament is loaded.
+- **Left loaded filament** and **Right loaded filament**
+  - **Description**: The filament that is loaded in the left and the right nozzle.
+  - **Available for printers**: Printers with two nozzles, like the H2C, H2D, and X2D.
+  - **Remarks**: Each sensor shows **None** while no filament is loaded in its nozzle.
+- **Loaded filament type**
+  - **Description**: The type of the filament that is loaded in the nozzle, like PLA or PETG. This is a diagnostic entity.
+  - **Available for printers**: Printers with one nozzle.
+  - **Remarks**: Shows **None** while no filament is loaded.
+- **Left loaded filament type** and **Right loaded filament type**
+  - **Description**: The type of the filament that is loaded in the left and the right nozzle. These are diagnostic entities.
+  - **Available for printers**: Printers with two nozzles, like the H2C, H2D, and X2D.
+  - **Remarks**: Each sensor shows **None** while no filament is loaded in its nozzle.
 - **Bed temperature**
   - **Description**: The temperature of the bed.
   - **Available for printers**: all
