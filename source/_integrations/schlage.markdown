@@ -55,8 +55,11 @@ For a WiFi lock, select **Schlage Home account** and enter your account details.
 
 1. Select **Schlage Sense via Bluetooth**.
 2. Enter the lock's Bluetooth address.
-3. Keep the door open. Press the outside Schlage button, enter the programming code, then press **0**.
-4. Enter the programming code in Home Assistant. Check that the reported state matches the bolt before closing the door.
+3. Enter the six-digit programming code in Home Assistant. Wait to submit it.
+4. With the door open, press the outside Schlage button and enter the same code on the keypad.
+5. When the orange light flashes, press **0**.
+6. As soon as the light turns solid orange, select **Submit** in Home Assistant.
+7. Check that the reported state matches the bolt before closing the door.
 
 If setup closes after pairing, enter the same Bluetooth address to resume. If Home Assistant cannot verify ownership after an interruption, it stops setup to protect the existing pairing.
 
