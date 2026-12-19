@@ -26,6 +26,71 @@ The best supported are the inverters of ET/EH families, where the sensors `Meter
 
 For the other inverter families, if such sensors are not directly available by the inverter, they can be calculated from existing sensors. [Template Sensor](/integrations/template/) can be used to separate buy and sell power values and [Riemann Sum](/integrations/integration/) can be used to convert these instant power (W) values into cumulative energy values (Wh), which then can be used within the energy dashboard.
 
+## Fast charging
+
+Fast charging (called _Immediate charge to battery_ in the SolarGo app) charges the battery right away, also from the grid, until a target state of charge is reached. This is useful, for example, to charge the battery when grid energy is cheap.
+
+The integration provides these entities for fast charging:
+
+- **Fast charging**: A switch that starts (on) and stops (off) fast charging.
+- **Fast charging target SoC**: The battery state of charge (in %) at which fast charging stops.
+- **Fast charging power**: The power used for fast charging (in % of the inverter's rated power). This entity is not available on all inverters that support fast charging.
+
+These entities are only available on inverters that support fast charging, such as the ET family with ARM firmware version 19 or newer.
+
+{% note %}
+Fast charging can draw a lot of power from the grid. Start with a lower fast charging power to check how your installation behaves.
+{% endnote %}
+
+## GoodWe automation examples
+
+The following example shows how to use the integration in Home Assistant automations. Use it as a starting point for your own automations, and replace the entity IDs with those of your own inverter.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Charge the battery at night
+
+Charge the battery from the grid while energy is cheap. This automation starts fast charging every night at 02:00, at half of the inverter's rated power, and the inverter stops charging when the battery reaches 90%.
+
+- **Trigger**: Time: 02:00
+- **Action**: Set number value
+  - **Target**: Fast charging target SoC
+  - **Value**: `90`
+- **Action**: Set number value
+  - **Target**: Fast charging power
+  - **Value**: `50`
+- **Action**: Turn on switch
+  - **Target**: Fast charging
+
+If your inverter does not have the **Fast charging power** entity, leave out the action that sets it.
+
+{% details "YAML example for charging the battery at night" %}
+
+{% example %}
+automation: |
+  alias: "Charge the battery at night"
+  triggers:
+    - trigger: time
+      at: "02:00:00"
+  actions:
+    - action: number.set_value
+      target:
+        entity_id: number.goodwe_fast_charging_target_soc
+      data:
+        value: 90
+    # Leave out this action if your inverter does not have this entity
+    - action: number.set_value
+      target:
+        entity_id: number.goodwe_fast_charging_power
+      data:
+        value: 50
+    - action: switch.turn_on
+      target:
+        entity_id: switch.goodwe_fast_charging
+{% endexample %}
+
+{% enddetails %}
+
 ## Inverter polling interval
 
 The integration will poll the inverter for new values every 10 seconds. If you wish to receive fresh inverter data less (or more) frequently, you can disable the automatic refresh in the integration's system options (Enable polling for updates) and create your own automation with your desired polling frequency.
