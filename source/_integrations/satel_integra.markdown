@@ -49,18 +49,12 @@ Integration encryption key:
     for the ETHM-1 Plus module. Leave empty if not using an encrypted connection.
 {% endconfiguration_basic %}
 
-### Choose what to scan
+### Automatic discovery
 
-During initial setup, Home Assistant checks the connection and then asks what to scan. All three options are on by default. Select **Continue** to start the scan. To skip discovery, turn off all three options before selecting **Continue**.
+During initial setup, Home Assistant checks the connection and then scans for configured partitions, zones assigned to a partition, and configured outputs.
 
-{% configuration_basic %}
-Partitions:
-  description: Find partitions configured on the alarm panel.
-Zones:
-  description: Find zones assigned to a partition. Discovered zones use a generic binary sensor, with temperature sensing turned off.
-Outputs:
-  description: Find configured outputs. Home Assistant adds **MONO Switch**, **BI Switch**, **Shutter Up**, and **Shutter Down** outputs as switches. Other outputs are added as read-only binary sensors.
-{% endconfiguration_basic %}
+- Discovered zones use a generic binary sensor, with temperature sensing turned off.
+- Home Assistant adds **MONO Switch**, **BI Switch**, **Shutter Up**, and **Shutter Down** outputs as switches. Other outputs are added as read-only binary sensors.
 
 Home Assistant shows scan progress and, when the scan succeeds, adds all results as subentries. It uses the names reported by the panel when available. If the scan fails or finds nothing, the **Continue without discovery results** step lets you finish setup without adding any resources from the scan.
 
@@ -73,7 +67,7 @@ Code:
 
 ## Configuring partitions, zones, and outputs
 
-If you skipped discovery or add resources to the panel after setup, add them to Home Assistant manually. Reconfiguring the integration does not rescan the panel.
+If discovery didn't find a resource or you add resources to the panel after setup, add them to Home Assistant manually. Reconfiguring the integration does not rescan the panel.
 
 ### Adding resources manually
 
