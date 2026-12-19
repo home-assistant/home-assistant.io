@@ -44,7 +44,7 @@ You need a [Bluetooth adapter](/integrations/bluetooth/) or a Bluetooth proxy th
 
 Have the lock's Bluetooth address and [six-digit programming code](https://www.schlage.com/content/dam/sch-us/documents/pdf/installation-manuals/Schlage-Sense-User-Guide-P516-991.pdf#page=4) ready.
 
-### Schlage Home account
+### Schlage Home account (WiFi locks only)
 
 1. Install the **Schlage Home** app on your phone and create a Schlage account.
 2. Add your locks to your account in the app.

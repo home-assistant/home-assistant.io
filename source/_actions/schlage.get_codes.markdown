@@ -13,7 +13,7 @@ Use this action to retrieve all PIN codes stored on a Schlage lock. For example,
 
 This action returns its result as [response data](/docs/automation/action/#action-response-data) and does not change anything on the lock.
 
-Schlage Sense masks each PIN as `****`. Use the entry name and identifier to distinguish codes. The `disabled` and `restricted` fields indicate whether access is disabled or subject to restrictions.
+Schlage Sense masks each PIN as `****`. Use the entry name and identifier to distinguish codes.
 
 {% include actions/ui_header.md %}
 
@@ -61,8 +61,18 @@ The action returns the result for each targeted lock, keyed by entity ID. For ea
 - **code**: The PIN value, masked on Sense.
 - **access_code_id**: A unique access code identifier.
 - **schedule**: Sense returns `null` for all entries. On WiFi locks, `null` indicates a permanent PIN.
+- **disabled** (Sense only): Whether the PIN is disabled.
+- **restricted** (Sense only): Whether the PIN has access restrictions.
 
 ```yaml
+lock.side_door:
+  aabbccddeeff00112233445566778899:
+    name: Example Person
+    code: "****"
+    access_code_id: "aabbccddeeff00112233445566778899"
+    schedule: null
+    disabled: false
+    restricted: false
 lock.front_door:
   93ab517c-0000-0000-0000-000000000000:
     name: Example Person
