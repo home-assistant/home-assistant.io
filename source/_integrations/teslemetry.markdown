@@ -91,6 +91,8 @@ To pair your Powerwall or Backup Gateway:
 5. On the **Connect to your Powerwall system** step, confirm the local network address that Home Assistant discovered, or edit it if needed, and enter your Powerwall's Wi-Fi password in the **Password** field. Only the last 5 characters are needed - find them on the QR label behind the front cover of your Powerwall 3, or behind the Backup Gateway door on Powerwall 2.
    If your site has a Backup Gateway 1, Home Assistant asks for its full gateway password instead.
 
+Home Assistant can also discover your Powerwall on your local network. When a loaded Teslemetry account has an energy site with a Powerwall that isn't set up for local control yet, and Home Assistant finds that site's Powerwall 3 or Backup Gateway on your network, it shows it as discovered in {% my integrations title="**Settings** > **Devices & services**" %}. Select **Add** and confirm to continue at the **Approve the local access key** step. A Powerwall that doesn't belong to one of your loaded Teslemetry accounts is never offered. If you don't want local control for it, select **Ignore** and it won't be offered again.
+
 Once paired, Home Assistant stores your Powerwall's address and password and sends energy commands to it directly, falling back to the cloud automatically whenever your Powerwall can't be reached.
 
 If the saved address later reaches a different Powerwall system, for example, after your router gives that address to another device, Home Assistant first tries to find your Powerwall at its new address and saves that address automatically.
