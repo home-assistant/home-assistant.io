@@ -69,7 +69,7 @@ The **Tractive** integration provides the following entities for each pet regist
   - **Options**: Elevated, Normal
 - **Scratch status**
   - **Description**: Status of your pet's scratching compared to its usual level, as shown in the Tractive app.
-  - **Options**: Infrequent, Normal
+  - **Options**: Infrequent, Normal, Occasional
 - **Status**
   - **Description**: Current status of the tracker.
   - **Options**: Inaccurate position, Not reporting, Operational, System shutdown user, System startup
