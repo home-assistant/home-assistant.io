@@ -1,5 +1,5 @@
 ---
-title: "Set timer"
+title: "Set sleep timer"
 action: sonos.set_sleep_timer
 domain: sonos
 description: "Sets a sleep timer that gradually fades out a Sonos speaker."
