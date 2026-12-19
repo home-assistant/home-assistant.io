@@ -163,7 +163,7 @@ The following options are available:
 - **Smart solar** ({% term state %}: `smart_solar`): The charger will charge the electric vehicle with the overproduction of solar energy, but will also use grid power if the solar production is not sufficient.
 - **Pure solar** ({% term state %}: `pure_solar`): The charger will only charge the electric vehicle with the overproduction of solar energy.
 - **Custom solar** ({% term state %}: `custom_solar`): The charger will charge the electric vehicle on solar energy, following the start threshold and grid power target you set yourself in **Custom solar start threshold** and **Custom solar grid target**.
-- **Scheduled** ({% term state %}: `scheduled`): The charger will charge the electric vehicle according to the schedule configured on the charger.
+- **Scheduled** ({% term state %}: `scheduled`): The charger will charge the electric vehicle according to the local charging schedule.
 
 {% note %}
 **Custom solar** is only offered by chargers running firmware 1.10 or later, and only when the charger has a power meter configured. The settings it runs on are the **Custom solar** entities described in [numbers](#numbers) and [switches](#switches).
@@ -181,6 +181,7 @@ by adding the **Lifetime energy** sensor to the energy dashboard configuration
 as a device.
 {% endtip %}
 
+- **Charging schedule**: The next scheduled change to the local charging schedule, shown as a timestamp. Its `monday` through `sunday` attributes contain the charging slots for each day, with a `start_time` and a `current_limit` in amperes. A limit of `0` means no charging. Only available on chargers that allow scheduled charging.
 - **Current**: The present current (in amperes) the charger is consuming to charge your electric vehicle. This is a combined value for all your phases. Additionally, three phase-specific sensors are available if your charging is using multiple phases:
   - **Current Phase 1**\*\*: The current (in amperes) the charger is consuming on phase 1.
   - **Current Phase 2**\*\*: The current (in amperes) the charger is consuming on phase 2.
@@ -270,7 +271,7 @@ The integration uses three different polling frequencies:
   with the latest insights into your electric vehicle's charging status.
 - **Every 5 minutes**: Checks for configuration changes to the charger,
   affecting all configuration entities such as smart charging mode and
-  current limit.
+  current limit, and refreshes the local charging schedule.
 - **Every 2 hours**: Checks for updates to the charger itself, ensuring
   you're aware of any available updates for your Peblar charger.
 
