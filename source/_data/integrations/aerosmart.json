@@ -19,6 +19,7 @@
     "binary_sensor",
     "number",
     "select",
-    "sensor"
+    "sensor",
+    "switch"
   ]
 }
