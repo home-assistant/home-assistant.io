@@ -5,7 +5,7 @@ ha_domain: london_air
 ---
 
 The **London Air** {% term integration %} queries the [London air quality data feed](https://api.erg.ic.ac.uk/AirQuality/Hourly/MonitoringIndex/GroupName=London/Json) provided by Imperial College London.
-A sensor is added for each London borough you select.
+A {% term sensor %} is added for each London borough you select.
 The state of each sensor is the overall air quality in that borough.
 Use it to keep an eye on how the air quality in your borough changes over time.
 
@@ -31,12 +31,12 @@ The **London Air** integration provides the following {% term entities %}.
 ### Sensors
 
 - **Air quality**
-  - **Description**: The overall air quality band for a London borough: `Low`, `Moderate`, `High`, or `Very High`. One {% term sensor %} is created for each selected borough.
+  - **Description**: The overall air quality band for a London borough: `Low`, `Moderate`, `High`, or `Very High`. One sensor is created for each selected borough.
   - **Remarks**: The sensor state is `unknown` when the borough has no reporting monitoring sites. Per-pollutant details are available in the [Sensor attributes](#sensor-attributes) section.
 
 ## London Air automation examples
 
-The air quality sensors can be used in automations to keep you informed about the air in your borough.
+The air quality sensors can be used in {% term automations %} to keep you informed about the air in your borough.
 Here are a few ideas to get you started.
 The examples use `sensor.merton` as a placeholder. Replace it with the entity ID of your own borough sensor.
 
@@ -44,7 +44,7 @@ The examples use `sensor.merton` as a placeholder. Replace it with the entity ID
 
 ### Automation: Notify when the air quality is poor
 
-This {% term automation %} sends a notification when the air quality in a borough reaches `High` or worse.
+This automation sends a notification when the air quality in a borough reaches `High` or worse.
 
 - **Trigger**: Template
   - **Value template**: The template from the YAML example
