@@ -73,6 +73,7 @@ end:
 - Dates are stored in hours and minutes. Seconds are ignored.
 - The zone control has one absence. Planning a new one replaces the previous one.
 - The absence temperature is a setting of the zone control. This action doesn't change it.
+- A change takes a few seconds to reach the heating system. Until Home Assistant has received the new dates, another change or a cancellation returns an error. Try again a few seconds later.
 - To end an absence early, use the [Cancel absence](/actions/overkiz.cancel_absence/) action.
 
 {% include actions/try_it.md %}
@@ -81,12 +82,12 @@ end:
 
 ### Automation: start an absence when you leave for more than a day
 
-When you turn on a helper that marks a longer absence, the heating goes to the absence temperature for the next seven days.
+This example uses a toggle {% term helper %} named **Away**, which you need to create separately. When you turn it on, the heating goes to the absence temperature for the next seven days.
 
 - **Trigger**: State changed
-  - **Entity**: Away
+  - **Entity**: Away (`input_boolean.away`)
   - **To**: On
-- **Action**: Overkiz: Set absence
+- **Action**: Set absence
   - **Target**: Zone control
   - **End**: seven days from now
 
@@ -105,6 +106,39 @@ automation: |
         entity_id: climate.zone_control
       data:
         end: "{{ now() + timedelta(days=7) }}"
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: plan the absence from a calendar event
+
+If you keep your trips in a calendar, the heating can follow them. When an event with *holiday* in its title starts, this automation plans an absence that lasts until the end of that event.
+
+- **Trigger**: Calendar event started
+  - **Entity**: Family calendar
+- **Condition**: The title of the event contains *holiday*
+- **Action**: Set absence
+  - **Target**: Zone control
+  - **End**: the end of the calendar event
+
+{% details "YAML example for an absence from a calendar event" %}
+
+{% example %}
+automation: |
+  alias: "Heating absence during calendar holidays"
+  triggers:
+    - trigger: calendar
+      entity_id: calendar.family
+      event: start
+  conditions:
+    - condition: template
+      value_template: "{{ 'holiday' in trigger.calendar_event.summary | lower }}"
+  actions:
+    - action: overkiz.set_absence
+      target:
+        entity_id: climate.zone_control
+      data:
+        end: "{{ trigger.calendar_event.end }}"
 {% endexample %}
 
 {% enddetails %}

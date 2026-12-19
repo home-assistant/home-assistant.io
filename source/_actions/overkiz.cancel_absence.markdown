@@ -41,23 +41,57 @@ action: |
 
 {% include actions/targets.md domain="climate" %}
 
+## Good to know
+
+- If no absence is planned or running, the action changes nothing.
+- An absence that you just planned or changed takes a few seconds to reach the heating system. Until Home Assistant has received the new dates, this action returns an error. Try again a few seconds later.
+
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: end the absence when someone comes home
+### Automation: end the absence when the first person comes home
 
-- **Trigger**: State changed
-  - **Entity**: Away
-  - **To**: Off
-- **Action**: Overkiz: Cancel absence
+When you come back earlier than planned, the heating goes back to its time programs as soon as the first person is home.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Home (`zone.home`)
+  - **Above**: `0`
+- **Action**: Cancel absence
   - **Target**: Zone control
 
-{% details "YAML example for ending the absence" %}
+{% details "YAML example for ending the absence when someone comes home" %}
 
 {% example %}
 automation: |
-  alias: "End the heating absence when back home"
+  alias: "End the heating absence when someone is home"
+  triggers:
+    - trigger: numeric_state
+      entity_id: zone.home
+      above: 0
+  actions:
+    - action: overkiz.cancel_absence
+      target:
+        entity_id: climate.zone_control
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: end the absence with a toggle
+
+This example uses a toggle {% term helper %} named **Away**, which you need to create separately. You can use the same helper to start the absence with the [Set absence](/actions/overkiz.set_absence/) action. When you turn it off, the absence ends.
+
+- **Trigger**: State changed
+  - **Entity**: Away (`input_boolean.away`)
+  - **To**: Off
+- **Action**: Cancel absence
+  - **Target**: Zone control
+
+{% details "YAML example for ending the absence with a toggle" %}
+
+{% example %}
+automation: |
+  alias: "End the heating absence when Away is turned off"
   triggers:
     - trigger: state
       entity_id: input_boolean.away
