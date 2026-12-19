@@ -7,13 +7,14 @@ ha_domain: london_air
 The **London Air** {% term integration %} queries the [London air quality data feed](https://api.erg.ic.ac.uk/AirQuality/Hourly/MonitoringIndex/GroupName=London/Json) provided by Imperial College London.
 A sensor is added for each London borough you select.
 The state of each sensor is the overall air quality in that borough.
+Use it to keep an eye on how the air quality in your borough changes over time.
 
 ## Use cases
 
 With the **London Air** integration, you can:
 
 - Track how the air quality in your borough changes over time.
-- Get a notification when the air quality turns poor.
+- Get a {% term notification %} when the air quality turns poor.
 - Show the current air quality for your borough on a dashboard.
 
 {% include integrations/config_flow.md %}
@@ -23,42 +24,27 @@ Locations:
   description: "The London boroughs to track. All boroughs are selected by default."
 {% endconfiguration_basic %}
 
-## Reconfiguring the integration
-
-To change the London boroughs you track later, you can reconfigure the integration without removing and adding it again:
-
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select **London Air**.
-2. Select **Menu** {% icon "mdi:dots-vertical" %} next to the entry, then select **Reconfigure**.
-3. Select the London boroughs to track. Your current selection is preselected.
-4. Select **Submit**.
-
-If you remove a borough, Home Assistant removes the sensors for that borough.
-
-## Data updates
-
-The **London Air** integration {% term polling polls %} the data feed every 30 minutes.
-The feed is updated hourly, but the timing can vary.
-
 ## Supported functionality
 
-The **London Air** integration provides the following entities.
+The **London Air** integration provides the following {% term entities %}.
 
 ### Sensors
 
 - **Air quality**
-  - **Description**: The overall air quality band for a London borough, such as `Low`, `Moderate`, `High`, `Very High`, or `Severe`. One sensor is created for each selected borough.
+  - **Description**: The overall air quality band for a London borough: `Low`, `Moderate`, `High`, or `Very High`. One {% term sensor %} is created for each selected borough.
   - **Remarks**: The sensor state is `unknown` when the borough has no reporting monitoring sites. Per-pollutant details are available in the [Sensor attributes](#sensor-attributes) section.
 
 ## London Air automation examples
 
 The air quality sensors can be used in automations to keep you informed about the air in your borough.
 Here are a few ideas to get you started.
+The examples use `sensor.merton` as a placeholder. Replace it with the entity ID of your own borough sensor.
 
 {% include docs/paste_yaml_tip.md %}
 
 ### Automation: Notify when the air quality is poor
 
-This automation sends a notification when the air quality in a borough reaches `High` or worse.
+This {% term automation %} sends a notification when the air quality in a borough reaches `High` or worse.
 
 - **Trigger**: Template
   - **Value template**: The template from the YAML example
@@ -73,14 +59,14 @@ automation: |
   triggers:
     - trigger: template
       value_template: >-
-        {{ states('sensor.merton_air_quality') in ['High', 'Very High', 'Severe'] }}
+        {{ states('sensor.merton') in ['High', 'Very High'] }}
   actions:
     - action: notify.send_message
       target:
         entity_id: notify.my_device
       data:
         message: >
-          The air quality in Merton is {{ states('sensor.merton_air_quality') }}.
+          The air quality in Merton is {{ states('sensor.merton') }}.
 {% endexample %}
 
 {% enddetails %}
@@ -107,10 +93,15 @@ automation: |
         entity_id: notify.my_device
       data:
         message: >
-          The air quality in Merton is {{ states('sensor.merton_air_quality') }}.
+          The air quality in Merton is {{ states('sensor.merton') }}.
 {% endexample %}
 
 {% enddetails %}
+
+## Data updates
+
+The **London Air** integration {% term polling polls %} the data feed every 30 minutes.
+The feed is updated hourly, but the timing can vary.
 
 ## Sensor attributes
 
@@ -125,8 +116,10 @@ To explore the data, use the {% my tools_template title="**Settings** > **Tools*
 If a sensor has four sites, access the fourth site by indexing the list using `data[3]`.
 Each site is a dictionary with entries for the `latitude` and `longitude` of that site, a `pollutants_status`, `site_code`, `site_name`, and `site_type`.
 The field `number_of_pollutants` states how many pollutants are monitored (of the possible six), and the field `pollutants` returns a list with data for each pollutant.
-To access the first pollutant in the list for site zero, use `attributes.data[0].pollutants[0]`.
+To access the first pollutant in the list for site zero, use `state_attr('sensor.merton', 'data')[0].pollutants[0]`.
 Each entry in `pollutants` is a dictionary with fields for the pollutant `code`, `description`, `index`, `quality`, and a `summary`.
+
+The examples use `sensor.merton` and `sensor.westminster` as placeholders. Replace them with the entity IDs of your own borough sensors.
 
 [Template sensors](/integrations/template) can then be added to display these attributes, for example:
 
@@ -135,16 +128,16 @@ Each entry in `pollutants` is a dictionary with fields for the pollutant `code`,
 template:
   - sensor:
     - name: "Updated"
-      state: "{{ state_attr('sensor.merton_air_quality', 'updated') }}"
+      state: "{{ state_attr('sensor.merton', 'updated') }}"
     - name: "Merton PM10"
       state: >
-        {{ state_attr('sensor.merton_air_quality', 'data')[0].pollutants
+        {{ state_attr('sensor.merton', 'data')[0].pollutants
            | selectattr('code', 'eq', 'PM10')
            | map(attribute='summary')
            | first }}
     - name: "Westminster NO2"
       state: >
-        {{ state_attr('sensor.westminster_air_quality', 'data')[0].pollutants
+        {{ state_attr('sensor.westminster', 'data')[0].pollutants
            | selectattr('code', 'eq', 'NO2')
            | map(attribute='summary')
            | first }}
@@ -152,18 +145,27 @@ template:
 
 ## Known limitations
 
+### Coverage
+
 - The integration only covers London boroughs.
 - Not all boroughs have data available, and which ones do may change over time. Sensors for boroughs without data are `unknown`.
-- The data feed is updated hourly and the integration polls every 30 minutes, so the data can be up to an hour old.
+
+### Data freshness
+
+- The data feed is updated hourly and the integration polls every 30 minutes, so the displayed value can be up to an hour and a half behind the latest data.
+- If a poll fails, the integration keeps the previous data until the next successful poll.
+
+### Granularity
+
 - Each sensor reports one overall air quality band per borough. Per-pollutant details are only available in the sensor attributes.
 
 ## Troubleshooting
 
-{% details "Cannot connect during setup" %}
+{% details "Setup fails with 'Failed to connect'" %}
 
-### Symptom: "Cannot connect to the service"
+### Symptom: "Failed to connect"
 
-When you set up the integration, the form shows the message "Cannot connect to the service".
+When you set up the integration, the setup dialog shows the message "Failed to connect".
 
 #### Description
 
@@ -188,11 +190,12 @@ A sensor for a selected borough shows the state `unknown`.
 
 This is expected.
 Not all boroughs have reporting monitoring sites, and which ones do may change over time.
+When a borough has no usable sites, the `sites` attribute is `0` and the `updated` attribute is unavailable.
 
 #### Resolution
 
-- Check the `updated` attribute to see when the data was last published.
-- If a borough consistently has no data, you can remove it from the integration using the reconfigure flow.
+- Check the `sites` attribute: `0` means the borough has no reporting monitoring sites.
+- If a borough consistently has no data, you can remove the integration and set it up again without that borough.
 
 {% enddetails %}
 
