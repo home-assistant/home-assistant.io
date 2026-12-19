@@ -107,7 +107,7 @@ WiFi locks provide the following entities.
 
 ## Schlage automation examples
 
-Here are a few ideas to get you started.
+These examples require a Schlage WiFi lock.
 
 {% include docs/paste_yaml_tip.md %}
 

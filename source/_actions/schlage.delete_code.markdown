@@ -10,7 +10,7 @@ related_actions:
 
 Use this action to delete a PIN code from a Schlage lock, for example to revoke access for a guest who no longer needs it.
 
-For Schlage Sense, enter the exact name, including capitalization. You cannot delete a restricted entry or the last active unrestricted code.
+On Schlage Sense, you cannot delete a restricted entry or the last active unrestricted code.
 
 {% include actions/ui_header.md %}
 
@@ -29,7 +29,7 @@ To delete a PIN code from an automation or a script:
 
 {% options_ui %}
 PIN name:
-  description: The name of the PIN code to delete. Match capitalization exactly on Sense. WiFi locks ignore capitalization.
+  description: The name of the PIN code to delete. The name is matched regardless of capitalization.
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
@@ -49,7 +49,7 @@ action: |
 
 {% options_yaml %}
 name:
-  description: The name of the PIN code to delete. Match capitalization exactly on Sense. WiFi locks ignore capitalization.
+  description: The name of the PIN code to delete. The name is matched regardless of capitalization.
   required: true
   type: string
 {% endoptions_yaml %}

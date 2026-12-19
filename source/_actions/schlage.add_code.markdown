@@ -10,7 +10,7 @@ related_actions:
 
 Use this action to add a new PIN code to a Schlage lock, for example to give a guest or family member their own code. On WiFi locks, you can create a permanent PIN or a temporary PIN that is only active during a specific time window.
 
-For Schlage Sense, enter exactly four digits and a unique name of up to 32 bytes. Leave both times empty. Sense rejects temporary codes and does not send notifications when a PIN is used.
+For Schlage Sense, use four digits and a unique name of up to 32 bytes without leading or trailing spaces. Leave both times empty. Sense doesn't send PIN notifications.
 
 {% include actions/ui_header.md %}
 
