@@ -38,6 +38,13 @@ The {% term integration %} can report the state of occupancy sensors that have b
 
 {% include integrations/config_flow.md %}
 
+{% configuration_basic %}
+IP address:
+  description: "The IP address of the WiZ device. Leave it empty to select one of the devices discovered on your network."
+Signing key:
+  description: "Only needed for devices with newer firmware that reject commands that are not signed. See [Signing key for newer firmware](#signing-key-for-newer-firmware)."
+{% endconfiguration_basic %}
+
 ## Connect WiZ devices to your network
 
 To connect a WiZ device to your Wi-Fi network, please follow the instructions in the [WiZ app](https://www.wizconnected.com/en-us/explore-wiz/app) (available for iOS and Android).
@@ -54,6 +61,25 @@ Steps to enable:
 2. Click on the settings menu in the upper-left corner.
 3. Scroll down to the security settings.
 4. Enable the switch **Allow local communication**.
+
+### Signing key for newer firmware
+
+Devices with newer firmware only accept commands that are signed with the signing key of your WiZ home. Without the key, Home Assistant still shows the state of the device, but turning it on or off, or changing its settings, fails with the error **Error while communicating with the WiZ device**.
+
+To get the signing key:
+
+1. In the WiZ app, export the local integration of your home. The app gives you a link to a file. The link is only valid for 15 minutes.
+2. Open the link and copy the value of `udp_signing_key` from the file.
+
+All devices of the same WiZ home share the same signing key.
+
+To add the signing key to a device that is already set up:
+
+1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select **WiZ**.
+2. Next to the device, select the three dots {% icon "mdi:dots-vertical" %} menu, then select **Reconfigure**.
+3. Paste the key in **Signing key** and select **Submit**.
+
+You can also enter the key when you add a device. To remove the key, clear the field in **Reconfigure**.
 
 ### Occupancy sensors
 
