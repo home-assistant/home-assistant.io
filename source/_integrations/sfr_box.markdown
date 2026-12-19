@@ -41,15 +41,6 @@ Username:
 Password:
   description: "Optional. The password for accessing your SFR Box's web interface. The default is the Wi-Fi security key found on the device label."
 {% endconfiguration_basic %}
-## Supported functionality
-
-{% note %}
-The VoIP call history is updated every 60 seconds. If multiple calls happened during that time frame, they will all trigger one after the other once the call history is refreshed.
-{% endnote %}
-
-{% note %}
-If a VoIP call happens while Home Assistant is down, no event will fire, even after it has restarted.
-{% endnote %}
 
 ## Supported functionality
 
