@@ -50,9 +50,10 @@ Many ToGrill compatible devices exist from many different vendors. Only a subset
 
 **Temperature**: The current temperature of the given temperature probe
 **Battery**: The current battery level of the device.
-**Estimated done**: The estimated time when the given probe reaches its target temperature. It is unknown when no target temperature is set, or when there is not yet enough temperature history to make an estimate. The estimate only updates when it changes by more than a minute.
+**Estimated done**: The estimated time when the given probe reaches its target temperature. It is unknown when no target temperature is set, or while the probe is still collecting temperature history. Once the target is reached, it shows when that happened. The estimate only updates when it changes by more than a minute.
 **Cook phase**: The current phase of the cook for the given probe:
 
+- `collecting` - The probe has too little temperature history for an estimate yet.
 - `steady` - The temperature is not changing, such as a probe not inserted into anything.
 - `cooling` - The temperature is falling, such as a probe removed from the food.
 - `warming_up` - The temperature is rising faster and faster, such as just after the food is put on the grill.
