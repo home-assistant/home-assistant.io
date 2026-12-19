@@ -1,5 +1,5 @@
 ---
-title: "Clear timer"
+title: "Clear sleep timer"
 action: sonos.clear_sleep_timer
 domain: sonos
 description: "Clears the sleep timer on a Sonos speaker."
