@@ -84,6 +84,12 @@ When the meter has an injection schedule with more than one rate period, it also
 
 When an address has more than one meter with slot sensors, the last four digits of the meter's EAN are added to the names, so you can tell the meters apart. Addresses on a dynamic tariff get no slot sensors.
 
+#### Network time-of-use slots
+
+Next to the supplier schedule, ENGIE also publishes the network operator's schedule for the meter. When that schedule has more than one rate period, the meter gets a **Network offtake slot** sensor. When the meter has an injection schedule with more than one rate period, it also gets a **Network injection slot** sensor. These sensors work the same way as the supplier slot sensors.
+
+The network slot sensors are named independently from the supplier ones. When an address has more than one meter with a network slot sensor, the last four digits of the meter's EAN are added to the network sensor names, and the supplier sensor names stay unchanged. A network schedule with a single rate period gets no slot sensor, and addresses on a dynamic tariff get none either. If no slot covers the current time or ENGIE returns an unknown slot code, the sensor reports `unknown`.
+
 #### Dynamic tariff (EPEX) prices
 
 A dynamic tariff has no fixed or variable electricity prices: the EPEX day-ahead auction sets the price of every hour and quarter hour of the coming day. A dynamic address gets the sensors below instead of the prices above. Meters on a fixed or variable rate, like gas, keep their price sensors.
