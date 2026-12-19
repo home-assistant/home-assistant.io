@@ -154,7 +154,7 @@ The following entities are available for device configuration:
 | Battery min home consumption | W    | Number | Min. home consumption power for battery |
 | Battery min Soc              | %    | Number | Min. SoC of battery |
 | Battery dynamic SoC          |      | Select | Dynamic SoC |
-| Battery smart control        |      | Switch | Enable smart battery control |
+| Battery usage                |      | Select | Battery charging and usage mode |
 | Battery strategy             |      | Switch | Battery strategy |
 | Shadow management            |      | Switch | PV string shadow management |
 
@@ -176,7 +176,7 @@ Turning this sensor off maps to the "Automatically economical" mode. Consequentl
 
 #### Battery smart control
 
-The battery smart control sensor appears as a select field labeled "Battery usage" with three options:
+The battery smart control sensor appears as the **Battery usage** select field with three options:
 
 - **No optimization** (`none`): the battery is loaded immediately when there is PV energy spare.
 - **Smart battery control** (`smart_battery_control`): the battery loading optimizes grid feed-in and battery loading. This setting is recommended when the grid feed-in is limited to, for example, 70% of the Plenticore Plus peak power.
