@@ -13,13 +13,32 @@ There is currently support for the following device types within Home Assistant:
 - [Media player](#configuration)
 - [Notifications](#notifications)
 
+## Prerequisites
+
+1. In Kodi, go to **Settings** > **Services** > **Control**.
+2. Turn on **Allow remote control via HTTP**.
+   Home Assistant sends its requests to the web server of Kodi.
+   Note the **Port**, and if **Require authentication** is on, also the **Username** and **Password**.
+3. Turn on **Allow remote control from applications on this system**, and if Home Assistant runs on another device, also **Allow remote control from applications on other systems**.
+   With these, Kodi tells Home Assistant right away when something changes, over a WebSocket connection.
+   Without them, Home Assistant checks Kodi for changes every 10 seconds.
+
 {% include integrations/config_flow.md %}
 
-If you previously had Kodi configured through {% term "`configuration.yaml`" %}, it's advisable to remove it, and configure from the UI.
-If you do not remove it, your configuration will be imported with the following limitations:
-- Your turn on/off actions will not be imported. This functionality is now available through device triggers.
-- You may have duplicate entities.
-- Kodi must be on when Home Assistant is loading for the first time for the configuration to be imported.
+{% configuration_basic %}
+Host:
+  description: "The hostname or IP address of the device running Kodi. For example, `192.168.1.100` or `kodi.local`."
+Port:
+  description: "The port of the Kodi web server, as shown under **Settings** > **Services** > **Control** in Kodi. The default is `8080`."
+Uses an SSL certificate:
+  description: "Turn on if you reach Kodi over HTTPS."
+Username:
+  description: "The username of the Kodi web server. Home Assistant asks for it only if Kodi requires authentication. The default username in Kodi is `kodi`."
+Password:
+  description: "The password of the Kodi web server. Home Assistant asks for it only if Kodi requires authentication."
+WebSocket port:
+  description: "Home Assistant asks for it only if it can't connect to Kodi on port `9090`, the Kodi default. Enter the port if you changed it in the `advancedsettings.xml` file of Kodi. Leave it empty if you don't use the WebSocket connection. Home Assistant then checks Kodi for changes every 10 seconds."
+{% endconfiguration_basic %}
 
 {% include integrations/actions.md %}
 ## Automation examples
@@ -399,3 +418,9 @@ actions:
             target:
               entity_id: media_player.receiver
 ```
+
+## Removing the integration
+
+This integration follows standard integration removal. No extra steps are required.
+
+{% include integrations/remove_device_service.md %}
