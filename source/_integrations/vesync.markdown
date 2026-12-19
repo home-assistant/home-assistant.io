@@ -16,6 +16,7 @@ The following platforms are supported:
 - **humidifier**
 - **light**
 - **number**
+- **select**
 - **sensor**
 - **switch**
 - **update**
@@ -203,6 +204,25 @@ On dual-basket air fryers, you get a separate set of these sensors for each bask
 | `resume_cooking`        | Resumes paused cooking with the remaining time. Same air fryers as pause               |
 
 On dual-basket air fryers, each button is available once per basket, such as **Basket 1 pause cooking**. It only acts on that basket.
+
+### Sending a cook to the air fryer
+
+To prepare a cook from Home Assistant, choose the cooking mode, temperature, and time, then send them to the air fryer. The air fryer shows the cook and starts when you press its start button.
+
+| Entity                  | Description                                                                            |
+| ----------------------- | -------------------------------------------------------------------------------------- |
+| `cook_mode`             | Select for the cooking mode, such as Air fry, Bake, or Roast. The list depends on the air fryer |
+| `cook_temp`             | Number for the cooking temperature, within the limits of the selected cooking mode     |
+| `cook_time`             | Number for the cooking time in minutes, within the limits of the selected cooking mode |
+| `send_cook`             | Button that sends the cooking mode, temperature, and time to the air fryer             |
+
+Choosing a cooking mode sets the temperature and time to the defaults of that mode, as in the VeSync app. The values are kept in Home Assistant until you send them; changing them does not change the running cook. You can only send a cook while the basket is idle or has finished its cook. If the basket is cooking, paused, pulled out, or already waiting for the start button, stop the cook or put the basket back in first.
+
+On dual-basket air fryers, these entities are available once per basket, such as **Basket 2 cooking mode** and **Basket 2 send to fryer**.
+
+#### Starting from Home Assistant
+
+The `start_cook` button (**Start cooking**) starts the selected cook right away, without pressing the start button on the air fryer. It is disabled by default. To use it, [enable the entity](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) from the device page of the air fryer. Only enable it if you are sure the air fryer is ready and safe to run when no one is near it, for example with food in the basket and nothing on or around the appliance. The VeSync app in some regions also only lets you start on the appliance itself.
 
 
 ## Extracting attribute data
