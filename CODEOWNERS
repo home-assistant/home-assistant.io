@@ -191,6 +191,7 @@ source/_integrations/centriconnect.markdown @gresrun
 source/_integrations/cert_expiry.markdown @jjlawren
 source/_integrations/certikin_neopool.markdown @svasek
 source/_integrations/chacon_dio.markdown @cnico
+source/_integrations/chargeprices_dk.markdown @MTrab
 source/_integrations/chef_iq.markdown @Invader444
 source/_integrations/chess_com.markdown @joostlek
 source/_integrations/chirpstack.markdown @balloob
