@@ -28,6 +28,68 @@ Home Assistant has its own Cast application to show the Home Assistant UI on any
 Home Assistant Cast requires your Home Assistant installation to be accessible via `https://`. If you're using Home Assistant Link, you don't need to do anything. Otherwise you must make sure that you have configured the `external_url` in your [configuration](/integrations/homeassistant/#homeassistant-configuration-variables).
 {% endimportant %}
 
+## Casting a camera
+
+Home Assistant can show a live camera on a Cast device, for example your front door camera on the living room TV.
+Since 2027.1, the camera streams over <abbr title="Web Real-Time Communication">WebRTC</abbr>.
+The picture plays almost in real time, about as fast as watching the camera over WebRTC in a browser.
+If WebRTC isn't possible, Home Assistant plays the camera over <abbr title="HTTP Live Streaming">HLS</abbr> instead, which plays several seconds behind live or more.
+Camera audio plays too.
+Over WebRTC, the Cast device never connects to the URL of your Home Assistant.
+Unlike [Home Assistant Cast](#home-assistant-cast), this doesn't need an external URL.
+
+Prerequisites:
+
+- A Chromecast, or a TV with Chromecast built in.
+  Speakers, like the Google Nest Mini or Google Home, and speaker groups can't show a camera.
+- A Cast device with internet access.
+  It loads the Home Assistant Cast receiver, an app from Nabu Casa that shows the camera, over the internet.
+- A camera that Home Assistant can stream using WebRTC.
+  This is the case if the integration of the camera supports WebRTC, or if the [`go2rtc`](/integrations/go2rtc/) integration is set up and the camera provides a video stream, like <abbr title="real-time streaming protocol">RTSP</abbr>.
+- A network that lets the Cast device connect to the server that provides the WebRTC stream of the camera, such as go2rtc.
+  If the Cast device is on a different subnet than that server, make sure your firewall allows this connection.
+
+To cast a camera from the media browser:
+
+1. Go to {% my media_browser title="**Media**" %}, and select your Cast device in the list of players.
+   For the steps, refer to [Browsing your media](/integrations/media_source/#browsing-your-media).
+2. Select **Camera**, and then select the camera you want to cast.
+   - Result: The camera appears on the device after a few seconds.
+     If the device is already showing a camera, it appears after about 1 second.
+
+If your camera isn't listed under **Camera**, or you want an error instead of HLS playback, use the [**Show camera via Google Cast**](/actions/cast.show_camera/) action.
+
+### Casting a camera from an automation or script
+
+In an automation or a script, use the [**Play specified media**](/actions/media_player.play_media/) action.
+Under **Media**, select **Pick media**, and then select **Camera** and the camera you want to cast.
+
+In YAML, refer to a camera with its media source ID, `media-source://camera/<camera entity ID>`:
+
+{% example %}
+action: |
+  action: media_player.play_media
+  target:
+    entity_id: media_player.living_room_tv
+  data:
+    media_content_type: "application/vnd.apple.mpegurl"
+    media_content_id: "media-source://camera/camera.front_door"
+{% endexample %}
+
+### Camera casting behavior
+
+- While a camera streams, the state of the media player is `playing`, or `paused` after you pause it.
+  Pausing freezes the picture, resuming shows the live picture again, and a paused camera closes the app on the Cast device after 20 minutes.
+  To stop the stream, use the stop button of the media player or the [**Stop media**](/actions/media_player.media_stop/) action.
+  This closes the app on the Cast device.
+- Home Assistant falls back to HLS if the Cast device or the camera can't use WebRTC, or if the stream fails to start.
+  This needs a camera that can stream over HLS.
+  If the stream drops after it started, Home Assistant doesn't switch to HLS, so cast the camera again.
+- If the Cast device can't connect to the WebRTC stream of the camera, or doesn't show a picture within 15 seconds, cameras that you cast to that device go straight to HLS for the next 10 minutes.
+  After 10 minutes, after a restart, or after the [**Show camera via Google Cast**](/actions/cast.show_camera/) action succeeds for that device, Home Assistant tries WebRTC again.
+  For help, refer to [Troubleshooting](#troubleshooting).
+- The [**Play camera stream**](/actions/camera.play_stream/) action still plays the camera over HLS.
+
 {% include integrations/actions.md %}
 
 ## Playing media
@@ -386,20 +448,52 @@ Optional:
           }'
 ```
 
-## Troubleshooting automatic discovery
+## Troubleshooting
+
+{% details "The picture of a camera I cast is far behind live" %}
+
+### Symptom: The picture of a camera I cast is far behind live
+
+The first cast can also take longer than usual to appear.
+
+#### Description
+
+Home Assistant plays the camera over HLS when it can't stream it over WebRTC.
+For details, refer to [Camera casting behavior](#camera-casting-behavior).
+
+#### Resolution
+
+1. Open the camera in Home Assistant, and check that its live stream plays.
+   If it doesn't, fix the camera first.
+2. Check that the Cast device has internet access, for example that no DNS filtering or isolated VLAN blocks it.
+   The device loads the Home Assistant Cast receiver from `cast.home-assistant.io`.
+3. As for any WebRTC camera, check that the Cast device can connect to the server that provides the WebRTC stream of the camera, such as go2rtc, and that your firewall allows this connection.
+   For the ports of the go2rtc server that Home Assistant manages, refer to [go2rtc](/integrations/go2rtc/).
+   If you run go2rtc yourself, for example in a Docker container, it can announce an address that the Cast device can't reach.
+   In that case, add the address of your server as a WebRTC candidate, as described in [Configuration filters](https://github.com/AlexxIT/go2rtc/blob/master/internal/webrtc/README.md#configuration-filters) in the go2rtc documentation.
+4. In {% my tools_actions title="**Settings** > **Tools** > **Actions**" %}, run the [**Show camera via Google Cast**](/actions/cast.show_camera/) action for the camera and the Cast device.
+   It shows an error instead of playing the camera over HLS.
+   When it succeeds, casting from the media browser uses WebRTC again.
+   If it fails with an error that the camera can't be streamed over WebRTC to the Cast device, check the requirements in [Casting a camera](#casting-a-camera).
+
+{% enddetails %}
+
+<a id="troubleshooting-automatic-discovery"></a>
+
+### Automatic discovery
 
 mDNS relies on UDP multicast, which may fail for various reasons. If none of the tips in this section helps, the recommended solution is to ensure all cast devices have static IPs assigned to them and configure a list of known hosts.
 
-### Zeroconf configuration
+#### Zeroconf configuration
 
 The Google Cast integration relies on the [Zeroconf integration](/integrations/zeroconf) for mDNS discovery. The Zeroconf integration has some configuration options which impact mDNS routing.
 
-### Cast devices and Home Assistant on different subnets
+#### Cast devices and Home Assistant on different subnets
 
 Cast devices can only be automatically discovered if they are on the same subnet as Home Assistant because mDNS packets are not routed across subnets.
 Automatic discovery in setups with cast devices on a different subnet than Home Assistant is not recommended and not supported.
 If it is not possible, it's necessary to either enable mDNS forwarding between the subnets or to configure a list of known hosts.
 
-### Home Assistant Container
+#### Home Assistant Container
 
 When running the [Home Assistant Container](/installation/linux#install-home-assistant-container) in Docker, make sure it is running with host network mode. Running without it is not supported by the Home Assistant project, and will cause this integration to be unable to discover to your Cast devices.
