@@ -180,6 +180,11 @@ actions:
 
 The Palazzetti integration {% term polling polls %} the device for new data every 60 seconds.
 
+## Known limitations
+
+- **Target temperature step**: The target temperature is always set in `1 °C` increments, following the standard Palazzetti Connection Box API. Even when using a third-party bridge such as WPalaControl on stove models that accept `0.2 °C` increments, fractional temperature steps are not supported because this capability is not discoverable through the API.
+- **Built-in schedules and timers**: Configuring or managing the stove's internal heating schedules and timers is not supported; use Home Assistant automations instead.
+
 ## Troubleshooting
 
 {% details "On and off switch does not always work" %}

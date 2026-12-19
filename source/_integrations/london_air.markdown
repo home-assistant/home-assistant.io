@@ -15,6 +15,17 @@ Locations:
   description: "The London boroughs to track. All boroughs are selected by default."
 {% endconfiguration_basic %}
 
+## Reconfiguring the integration
+
+To change the London boroughs you track later, you can reconfigure the integration without removing and adding it again:
+
+1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select **London Air**.
+2. Select **Menu** {% icon "mdi:dots-vertical" %} next to the entry, then select **Reconfigure**.
+3. Select the London boroughs to track. Your current selection is preselected.
+4. Select **Submit**.
+
+If you remove a borough, Home Assistant removes the sensors for that borough.
+
 ## Data updates
 
 The **London Air** integration polls the data feed every 30 minutes. The feed is updated hourly, but the timing can vary.
@@ -28,16 +39,16 @@ To explore the data available within the `data` attribute of a sensor, use the {
 template:
   - sensor:
     - name: "Updated"
-      state: "{{ state_attr('sensor.merton', 'updated') }}"
+      state: "{{ state_attr('sensor.merton_air_quality', 'updated') }}"
     - name: "Merton PM10"
       state: >
-        {{ state_attr('sensor.merton', 'data')[0].pollutants
+        {{ state_attr('sensor.merton_air_quality', 'data')[0].pollutants
            | selectattr('code', 'eq', 'PM10')
            | map(attribute='summary')
            | first }}
     - name: "Westminster NO2"
       state: >
-        {{ state_attr('sensor.westminster', 'data')[0].pollutants
+        {{ state_attr('sensor.westminster_air_quality', 'data')[0].pollutants
            | selectattr('code', 'eq', 'NO2')
            | map(attribute='summary')
            | first }}
