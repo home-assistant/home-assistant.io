@@ -54,23 +54,24 @@ Below is an overview of these entities and their function.
 
 This integration provides {% term sensors %} for the following information from Paperless-ngx:
 
-| Sensor                   | Description                                                                    |
-|--------------------------|--------------------------------------------------------------------------------|
-| **Correspondents**       | Indicates the total number of defined correspondents.                          |
-| **Document types**       | Indicates the total number of defined document types.                          |
-| **Documents in inbox**   | Indicates the number of documents currently in the inbox.                      |
-| **Tags**                 | Indicates the total number of defined tags                                     |
-| **Total characters**     | Indicates the total number of characters extracted from all documents.         |
-| **Total documents**      | Indicates the total number of documents stored.                                |
-| **Total storage**        | Indicates the total disk space used by Paperless-ngx.                          |
-| **Available storage**    | Indicates the remaining available disk space for Paperless-ngx.                |
-| **Status database**      | Indicates whether the database is reachable and functioning correctly.         |
-| **Status index**         | Indicates whether the document indexing service is operational.                |
-| **Status classifier**    | Indicates whether the document classifier service is running properly.         |
-| **Status Celery**        | Indicates whether the Celery task queue is active and processing tasks.        |
-| **Status Redis**         | Indicates whether the Redis service used for task queuing is available.        |
-| **Status sanity**        | Indicates the sanity of the Paperless-ngx documents.                           |
-| **Software**             | Indicates whether a new Paperless-ngx update ist available.                    |
+| Sensor                         | Description                                                                    |
+|--------------------------------|--------------------------------------------------------------------------------|
+| **Correspondents**             | Indicates the total number of defined correspondents.                          |
+| **Document types**             | Indicates the total number of defined document types.                          |
+| **Documents in inbox**         | Indicates the number of documents currently in the inbox.                      |
+| **Next archive serial number** | Indicates the next archive serial number that will be assigned to a document.  |
+| **Tags**                       | Indicates the total number of defined tags                                     |
+| **Total characters**           | Indicates the total number of characters extracted from all documents.         |
+| **Total documents**            | Indicates the total number of documents stored.                                |
+| **Total storage**              | Indicates the total disk space used by Paperless-ngx.                          |
+| **Available storage**          | Indicates the remaining available disk space for Paperless-ngx.                |
+| **Status database**            | Indicates whether the database is reachable and functioning correctly.         |
+| **Status index**               | Indicates whether the document indexing service is operational.                |
+| **Status classifier**          | Indicates whether the document classifier service is running properly.         |
+| **Status Celery**              | Indicates whether the Celery task queue is active and processing tasks.        |
+| **Status Redis**               | Indicates whether the Redis service used for task queuing is available.        |
+| **Status sanity**              | Indicates the sanity of the Paperless-ngx documents.                           |
+| **Software**                   | Indicates whether a new Paperless-ngx update ist available.                    |
 
 ## Example automations
 
@@ -106,6 +107,7 @@ actions:
 This integration retrieves data using a pull-based mechanism.
 
 - **Statistic sensors** are pulled every **120 seconds**  
+- **Next archive serial number sensor** is pulled every **60 seconds**
 - **Diagnostic sensors** are pulled every **300 seconds**  
 - **Update checks** to detect new Paperless-ngx versions are performed **every 24 hours**
 

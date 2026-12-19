@@ -49,7 +49,7 @@ trace:
   type: map
   keys:
     stored_traces:
-      description: "The number of traces which will be stored. See [Number of debug traces stored](#number-of-debug-traces-stored)."
+      description: "The number of traces stored for each way a run can end, such as finished, stopped early, or ended with an error. See [Number of debug traces stored](#number-of-debug-traces-stored)."
       type: integer
       default: 5
       required: false
@@ -240,7 +240,11 @@ automation:
 
 ### Number of debug traces stored
 
-When using {% term YAML %} you can configure the number of debugging traces stored for an automation. This is controlled with the `stored_traces` option under `trace`. Set `stored_traces` to the number of traces you wish to store for the particular automation. If not specified the default value of 5 will be used.
+When using {% term YAML %} you can configure the number of debugging traces stored for an automation. This is controlled with the `stored_traces` option under `trace`.
+Home Assistant groups the traces of an automation by how each run ended, such as finished, stopped early, did not run because a condition wasn't met, or ended with an error.
+Set `stored_traces` to the number of traces you want to keep in each group for the particular automation, so the total number of stored traces can be higher.
+If not specified, the default value of 5 is used.
+For a list of the groups, refer to [How many traces are kept](/docs/automation/testing/#how-many-traces-are-kept).
 
 ```yaml
 automation:
