@@ -363,7 +363,7 @@ Home Assistant supports Matter electric vehicle chargers that implement the Ener
 - **Min charge current** and **Max charge current** (sensors): The charge current limits currently applied by the charger.
 - **User max charge current** (sensor): The maximum charge current set by the user.
 - **State of charge** (sensor): The battery level of the vehicle, if the charger can read it.
-- **Session duration** (sensor): How long the current or last charging session has lasted.
+- **Session duration** (sensor): How long the current or last charging session has lasted. This entity is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
 - **Session energy charged** (sensor): The energy delivered to the vehicle during the current or last charging session. It resets at the start of each session.
 - **Mode** (select): The operating mode of the charger, such as manual or time-of-use, as offered by the device.
 
