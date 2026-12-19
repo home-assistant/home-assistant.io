@@ -70,6 +70,9 @@ Entity names come from myUplink, for example "Room temperature (BT50)".
 
 ### Selects
 
+- **Smart home mode**
+  - **Description**: The system's smart home mode: Default, Normal, Away, Vacation, or Home.
+  - **Remarks**: There is one for each myUplink system that reports a smart home mode, on its first device. What each mode does depends on the model. On some heat pumps, Vacation lowers the heating, while on others the mode changes without a visible effect. After you change the mode, myUplink can take up to 30 minutes to report it. Until then, the select shows the mode you chose.
 - Data points with a list of options that you can change.
 
 ### Sensors
