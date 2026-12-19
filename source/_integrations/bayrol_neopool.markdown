@@ -22,4 +22,6 @@ ha_platforms:
 ha_iot_class: Local Polling
 ---
 
+Before you start, check your Bayrol controller's manual. The controller must use the NeoPool / Sugar Valley platform and expose the standard NeoPool Modbus registers.
+
 {% include integrations/supported_brand.md %}
