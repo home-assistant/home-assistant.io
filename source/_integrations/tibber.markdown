@@ -10,7 +10,6 @@ If you have a [Tibber Pulse](https://tibber.com/no/store/produkt/pulse) or [Watt
 There is currently support for the following device types within Home Assistant:
 
 - [Binary sensor](#binary-sensor)
-- [Notifications](#notifications)
 - [Sensor](#sensor)
 
 ## Setup
@@ -30,23 +29,6 @@ Go to [developer.tibber.com/settings/accesstoken](https://developer.tibber.com/s
 6. Go to {% my application_credentials title="**Settings** > **Devices & services** > **Application credentials**" %}, add Tibber credentials, and paste your client ID and client secret.
 
 {% include integrations/config_flow.md %}
-
-## Notifications
-
-Tibber can send a notification by calling the [`notify.send_message` action](/integrations/notify/). It will send a notification to all devices registered in the Tibber account.
-
-To use notifications, please see the [getting started with automation page](/getting-started/automation/).
-
-### Send message
-
-```yaml
-actions:
-  - action: notify.send_message
-    data:
-      entity_id: notify.tibber
-      title: "Your title"
-      message: "This is a message for you!"
-```
 
 ## Sensor
 
