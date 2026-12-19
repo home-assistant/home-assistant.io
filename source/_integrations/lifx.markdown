@@ -10,7 +10,7 @@ The **LIFX** {% term integration %} controls [LIFX](https://www.lifx.com) lights
 
 - Keep your lights responding when your internet connection is down, because Home Assistant talks to them directly over your local network instead of through the LIFX cloud.
 - Use a light as a notification. Pulse the living room lights when the doorbell rings or the washing machine finishes, which reaches people that a spoken announcement does not.
-- Wake up to a sunrise, or wind down to a sunset, by scheduling the Sky effect on any LIFX light that runs it.
+- Wake up to a sunrise, or wind down to a sunset, by scheduling the Sunrise or Sunset effect on any LIFX light that runs it.
 - Light a room softly at night with only the uplight of a LIFX Ceiling or the backlight of a LIFX Mirror. Switch on the other component when you need more light.
 - Paint a theme onto a group of lights, so each light shows one of its colors. On a light with many zones, such as a Beam or a Tile, the theme spreads across the zones.
 - Run an HEV cycle on a LIFX Clean light overnight, for example from 2 AM to 4 AM, while nobody is using the room.
@@ -35,7 +35,7 @@ Multizone and matrix lights support extra effects, and spread a painted theme ac
 - **Multizone**: Beam, Indoor/Outdoor Neon Flex, Lightstrip, Permanent Outdoor, String, and Z.
 - **Matrix**: Candle Color, Ceiling, Luna, Mirror, Path, Spot, Tile, and Tube.
 
-Matrix lights running firmware 4 or later also run the Sky effect. This includes the LIFX Ceiling, Luna, Mirror, E26 Candle, and E26 Tube, but not matrix lights still on firmware 3, such as the E12 Candle. For details on what each group can do, refer to [Light effects](#light-effects) and [Themes](#themes).
+Matrix lights running firmware 4 or later also run the Clouds, Sunrise, and Sunset effects. This includes the LIFX Ceiling, Luna, Mirror, E26 Candle, and E26 Tube, but not matrix lights still on firmware 3, such as the E12 Candle. For details on what each group can do, refer to [Light effects](#light-effects) and [Themes](#themes).
 
 ## Unsupported devices
 
@@ -78,16 +78,18 @@ The **LIFX** integration provides the following entities.
 - **Uplight** and **Downlight**
   - **Description**: Control the two components of a LIFX Ceiling. The uplight shines onto the ceiling, and the downlight lights the room.
   - **Available for**: LIFX Ceiling lights
-  - **Remarks**: Disabled by default. Refer to [Ceiling and Mirror components](#ceiling-and-mirror-components).
+  - **Remarks**: Hidden by default. Refer to [Ceiling and Mirror components](#ceiling-and-mirror-components).
 
 - **Front** and **Back**
   - **Description**: Control the two components of a LIFX Mirror. The front light is a ring around the mirror glass that faces into the room. The backlight glows onto the wall behind the mirror.
   - **Available for**: LIFX Mirror lights
-  - **Remarks**: Disabled by default. Refer to [Ceiling and Mirror components](#ceiling-and-mirror-components).
+  - **Remarks**: Hidden by default. Refer to [Ceiling and Mirror components](#ceiling-and-mirror-components).
 
 #### Ceiling and Mirror components
 
-By default, the LIFX Ceiling and LIFX Mirror each show as a single light. Each also has two components that you can enable and control separately. The main light entity always controls the whole light. Enabling or disabling one component's light entity does the same to the other. Home Assistant needs to know the state of each component when it controls the other, for example to decide whether turning one off should power off the whole light. Disabling the main light entity also disables its components, and enabling a component also enables the main light entity.
+By default, the LIFX Ceiling and LIFX Mirror each show as a single light. Each also has two components with their own light entities, which are [hidden](/docs/configuration/customizing-entities/#hidden-entities) by default. A hidden component still works when an automation, script, or action selects its entity. Actions that target an area, a device, or a label skip hidden entities, so they only control the main light entity. To see a component on your dashboards and in the dialog of the main light entity, [show its entity](/docs/configuration/customizing-entities/#hiding-an-entity).
+
+The main light entity always controls the whole light. Disabling one component's light entity also disables the other, and enabling one enables the other. Home Assistant needs to know the state of each component when it controls the other, for example to decide whether turning one off should power off the whole light. Disabling the main light entity also disables its components, and enabling a component also enables the main light entity.
 
 - Turning off one component leaves the other as is. If one component is off and the other is turned off, the main light entity will be powered off instead.
 - Home Assistant tries to turn a component back on with the color and brightness it had when it was turned off, even after a restart. This is not always possible. If the color was changed in the LIFX app in the meantime, the component turns on with the new color. If Home Assistant does not know the brightness, it uses the brightness of the other component. If that is not possible, it sets the component to 80% brightness.
@@ -106,19 +108,26 @@ By default, the LIFX Ceiling and LIFX Mirror each show as a single light. Each a
 
 Both buttons are configuration entities.
 
-### Selects
+### Numbers
 
 - **Infrared brightness**
-  - **Description**: Sets how bright the infrared LEDs run when the visible brightness is low.
-  - **Options**: `Disabled`, `25%`, `50%` or `100%`
+  - **Description**: Sets how bright the infrared LEDs run when the visible brightness is low, from 0% (off) to 100%.
   - **Available for**: LIFX Nightvision lights
-  - **Remarks**: Configuration entity. In an automation or a script, change it with the [**Select option**](/actions/select.select_option/) action.
+  - **Remarks**: Configuration entity. In an automation or a script, change it with the [**Set number value**](/actions/number.set_value/) action.
+
+### Selects
+
+- **Mood**
+  - **Description**: Applies one of the LIFX app's Moods to the light, the way the app does.
+  - **Options**: any of the [available themes](#themes), shown as category and name
+  - **Available for**: multizone and matrix lights
+  - **Remarks**: Configuration entity. It shows the Mood Home Assistant applied, from this select or the [**Set mood**](/actions/lifx.set_mood/) action, for as long as the light still shows it. Any change to the light, including its brightness, sets it to unknown, and so does starting or stopping an effect. It also stays unknown when a Mood is applied while the Move effect runs, even though Move carries on with that Mood. It is also unknown after Home Assistant restarts, and does not follow Moods picked in the LIFX app.
 
 - **Theme**
   - **Description**: Paints one of the built-in themes across the light.
-  - **Options**: any of the [available themes](#themes)
+  - **Options**: any of the [available themes](#themes), shown as category and name. The list also keeps the [renamed themes](#themes), which paint the theme they became.
   - **Available for**: multizone and matrix lights
-  - **Remarks**: Configuration entity. It shows the last theme applied from Home Assistant, not what the light is currently showing, so it does not change when you pick a theme in the LIFX app.
+  - **Remarks**: Configuration entity. It shows the theme Home Assistant painted, from this select, the [**Paint theme**](/actions/lifx.paint_theme/) action, or the Morph effect, for as long as the light still shows it. It goes unknown in the same cases as **Mood**, and while the Move effect runs, even when Move was started with a theme. Applying a Mood sets it to unknown, and painting a theme sets **Mood** to unknown.
 
 ### Sensors
 
@@ -143,10 +152,10 @@ Which effects a light offers depends on its type:
 - White lights: Pulse and Stop.
 - Color lights: Color loop, Pulse, and Stop.
 - Multizone lights, such as the LIFX Z, Beam, and Neon Flex: Color loop, Move, Pulse, and Stop.
-- Matrix lights, such as the LIFX Ceiling, Tile, Candle, Path, and Tube: Color loop, Flame, Morph, Pulse, and Stop, plus Sky on lights running firmware 4 or later.
+- Matrix lights, such as the LIFX Ceiling, Tile, Candle, Path, and Tube: Color loop, Flame, Morph, Pulse, and Stop, plus [Clouds](/actions/lifx.effect_clouds/), [Sunrise](/actions/lifx.effect_sunrise/), and [Sunset](/actions/lifx.effect_sunset/) on lights running firmware 4 or later.
 - LIFX Mirror: everything a matrix light offers, plus [Color sweep](/actions/lifx.effect_colorsweep/). The LIFX app offers this effect as **Makeup Check**, the default action of the Mirror's **FX** button.
 
-The LIFX smartphone app splits the Sky effect into three separate effects, **Clouds**, **Sunrise**, and **Sunset**. In Home Assistant, they are one action with a **Sky type** option.
+The Clouds, Sunrise, and Sunset effects match the effects of the same names in the LIFX smartphone app, including their default settings.
 
 To start an effect with its default settings, use the **Effect** option of the [**Turn on light**](/actions/light.turn_on/) action:
 
@@ -178,6 +187,8 @@ The integration includes 369 predefined themes. Every category except Library ma
 Themes can be painted onto any LIFX light with the [**Paint theme**](/actions/lifx.paint_theme/) action. A multizone or matrix light spreads the theme across its zones, and a light with a single zone takes one color from the theme at random.
 
 You can also set a theme when you start the [**Move effect**](/actions/lifx.effect_move/) or [**Morph effect**](/actions/lifx.effect_morph/). To apply a theme by hand from the device page, use the **Theme** select entity, which multizone and matrix lights have.
+
+The same themes double as the LIFX app's Moods. The [**Set mood**](/actions/lifx.set_mood/) action and the **Mood** select apply one the way the LIFX app does, while **Paint theme** keeps Home Assistant's own arrangement. Every theme dropdown shows each theme as its category and name, such as **Moods > Dream**.
 
 The following themes are available:
 
@@ -226,7 +237,7 @@ Pulse the living room lights a few times so you notice the doorbell even if the 
 - **Trigger**: State changed
   - **Entity**: Doorbell sensor
   - **To**: On
-- **Action**: LIFX: Pulse effect
+- **Action**: Pulse effect
   - **Target**: Living room (`light.living_room`)
   - **Mode**: Breathe
   - **Color name**: `white`
@@ -236,17 +247,16 @@ Use the blueprint to pick the sensor, the lights, and the flash color without wr
 
 {% blueprint_example blueprint="lifx/pulse_on_state_change.yaml" %}
 
-### Automation: Show a sky scene on the ceiling light in the evening
+### Automation: Play a sunset on the ceiling light in the evening
 
-Start the Sky effect on a LIFX Ceiling light at sunset, using the slow sunset scene. To return the light to normal control later, use the [**Stop effect**](/actions/lifx.effect_stop/) action.
+Play the Sunset effect on a LIFX Ceiling light when the sun sets. The sunset plays once across 30 minutes, then turns the light off. To end it early, use the [**Stop effect**](/actions/lifx.effect_stop/) action.
 
 - **Trigger**: Sunset
-- **Action**: LIFX: Sky effect
+- **Action**: Sunset effect
   - **Target**: Bedroom ceiling (`light.bedroom_ceiling`)
-  - **Sky type**: Sunset
-  - **Speed**: `120` seconds
+  - **Duration**: `1800` seconds
 
-Use the blueprint to choose the lights, the sky type, the speed, and how long after sunset the effect starts.
+Use the blueprint to choose the lights, how long the sunset takes, whether the lights turn off at the end, and how long after sunset the effect starts.
 
 {% blueprint_example blueprint="lifx/sky_effect_at_sunset.yaml" %}
 
@@ -256,7 +266,7 @@ Start a two-hour HEV cycle on a LIFX Clean light at 2 AM every night. The exampl
 
 - **Trigger**: Time
   - **At**: `02:00`
-- **Action**: LIFX: Set HEV cycle state
+- **Action**: Set HEV cycle state
   - **Target**: Bathroom (`light.bathroom`)
   - **Enable**: On
   - **Duration**: `7200` seconds
@@ -279,9 +289,9 @@ Home Assistant also searches for LIFX lights every 15 minutes, which finds new l
 
 Older versions of the integration could add every LIFX light under one shared **LIFX** entry. That entry is removed when you upgrade, because it does not hold the address of any light. Each light is then discovered again and offered as its own entry, so add them from {% my integrations title="**Settings** > **Devices & services**" %}.
 
-### Sky effect
+### Clouds, Sunrise, and Sunset effects
 
-The Sky effect needs a matrix light running firmware 4 or later. It is not offered on matrix lights still on firmware 3, such as the E12 Candle.
+The Clouds, Sunrise, and Sunset effects need a matrix light running firmware 4 or later. They are not offered on matrix lights still on firmware 3, such as the E12 Candle.
 
 ### Effects on Ceiling and Mirror components
 

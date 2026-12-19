@@ -106,6 +106,10 @@ end_datetime:
 
 {% include actions/targets.md domain="lock" %}
 
+## Good to know
+
+- Only administrators can run this action. Automations can still run it, but a script started by a non-admin user can't.
+
 {% include actions/try_it.md %}
 
 {% include actions/stuck.md %}
