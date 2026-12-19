@@ -244,6 +244,24 @@ Having multiple <abbr title="Thread border routers">TBRs</abbr> from different v
 
 A new Home Assistant border router can join an existing Thread network from another vendor. For the steps, refer to [Case 2: Creating a Home Assistant border router when there is an existing network](#case-2-creating-a-home-assistant-border-router-when-there-is-an-existing-network).
 
+#### Merging a network into the preferred network
+
+If Home Assistant manages a border router on another Thread network, you can move that whole network onto your preferred network, together with all of its devices. Home Assistant manages the border routers you added with the [OpenThread Border Router](/integrations/otbr/) integration, and {% term Matter %} border routers that support changing the Thread network they run.
+
+1. Go to {% my config_thread title="**Settings** > **Connectivity** > **Thread**" %}.
+2. On the card of the network you want to move, select **Merge with preferred network**.
+3. Read the confirmation, then select **Merge**.
+
+About 5 minutes later, every device on that network switches to the preferred network at the same time. Thread stays up during the move, and you don't need to commission any device again. The **Add to preferred network** option of a single border router is different: it moves only that border router and leaves its devices behind.
+
+Before you merge, keep the following in mind:
+
+- Border routers from other vendors on the merged network move too, but their apps may keep the old network's credentials.
+- A sleepy device that doesn't wake up during the whole delay can be left behind on the old network.
+- Only another merge can undo a merge.
+
+The **Merge with preferred network** button is only shown when you have a preferred network and Home Assistant manages a border router on the other network. After the merge, the old network can stay listed with its credentials. If you no longer need them, you can remove them.
+
 ## Troubleshooting
 
 This section helps you resolve common issues with Thread networks and device commissioning.
