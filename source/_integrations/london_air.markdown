@@ -38,7 +38,7 @@ The **London Air** integration provides the following {% term entities %}.
 
 The air quality sensors can be used in {% term automations %} to keep you informed about the air in your borough.
 Here are a few ideas to get you started.
-The examples use `sensor.merton` as a placeholder. Replace it with the entity ID of your own borough sensor.
+The examples use `sensor.merton` as a placeholder. Replace it with the {% term "entity ID" %} of your own borough sensor, which you can find in {% my tools_states title="**Settings** > **Tools** > **States**" %}.
 
 {% include docs/paste_yaml_tip.md %}
 
