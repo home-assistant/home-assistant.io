@@ -46,6 +46,7 @@ To create the virtual machine, follow the instructions for the hypervisor you us
 {% tabbed_block %}
 
 {% include installation/vm/unraid.md %}
+{% include installation/vm/truenas.md %}
 
 - title: VMware ESXi/vSphere
   content: |
