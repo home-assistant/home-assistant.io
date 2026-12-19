@@ -16,13 +16,18 @@ You can configure either feature individually or both at the same time for the s
 
 ## Site sensors (API key)
 
-To get sensors for your installation, you need your installation's site ID and an API key. You can get these by logging in to your [SolarEdge web portal](https://monitoring.solaredge.com/). Note: if your portal is not in English, the labels will be different.
+To get sensors for your installation, you need your installation's site ID and an API key from the [SolarEdge web portal](https://monitoring.solaredge.com/). Note: if your portal is not in English, the labels will be different.
 
-1. Go to **Admin** > **Site Access** > **Access Control** > **API Access**.
-2. Select **Generate key**.
-3. Select **Save**.
+1. Find your **Site ID** in the browser URL after signing in (for example, `1234` from `https://monitoring.solaredge.com/solaredge-web/p/site/1234/`), or under **Admin** > **Site Details** if visible.
+2. Go to **Admin** > **Site Access** > **Access Control** > **API Access**.
+3. Select **Generate key**.
+4. Select **Save**.
 
-Access to **API Access** depends on the permissions assigned to your SolarEdge account. If **Admin** is not available, contact your installer or SolarEdge site administrator to obtain access or the API key.
+Access to **Admin** and **API Access** depends on the permissions assigned to your SolarEdge account, and many homeowner accounts do not show this option by default. If **Admin** or **API Access** is not available, contact your installer or SolarEdge site administrator to obtain administrator access or an API key.
+
+{% note %}
+This integration requires a Monitoring V1 API key from `monitoring.solaredge.com`. The SolarEdge Developer Platform (`developer.solaredge.com`) uses OAuth 2.0 client credentials and is not supported by this integration.
+{% endnote %}
 
 Sensor data is updated every 15 minutes to stay within the daily rate limit of 300 requests per day.
 
