@@ -189,18 +189,18 @@ Use one of these methods if your Matter device was added to Apple Home or Google
 
 ### To share a device from another Matter controller (like Apple or Google Home)
 
-To allow Home Assistant to control the Matter device that has already been added to another Matter controller, like Google Home, follow these steps:
+Follow these steps to add a Matter device that is already set up in Apple Home or Google Home to Home Assistant.
 
 1. Open the Home Assistant app on your phone.
 2. Go to {% my config_matter title="**Settings** > **Connectivity** > **Matter**" %}.
 3. Select the **Add device** button.
-4. In the dialog, select **Yes. It’s already in use.**, then select which controller it is already connected to. For example, **Google Home**.
+4. In the dialog, select **Yes. It’s already in use.**, then select the platform where the device is already set up: **Apple Home** or **Google Home**.
 5. Follow the instructions given in the dialog.
    - Troubleshooting: If Home Assistant fails to add the device, check if you have the Matter integration installed and the latest version of the Companion app.
 6. Once the device has been added, the **Device added** dialog opens. Optionally, enter a name and select an area for the device.
    - Select **Finish**, or **Skip and finish** if you didn't change anything.
    - You are now redirected to the device page within Home Assistant.
-   - You can now control your device from within Home Assistant, as well as from Google Home.
+   - You can now control the device from both Home Assistant and the platform it was already connected to.
 
 ### Using a Matter bridge
 
