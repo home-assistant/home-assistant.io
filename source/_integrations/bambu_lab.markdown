@@ -112,6 +112,9 @@ Home Assistant only adds the buttons if the printer accepts commands. A printer 
   - **Description**: What the printer is doing.
   - **Options**: Idle, Initializing, Slicing, Preparing, Printing, Paused, Finished, Failed
   - **Available for printers**: all
+- **Current stage**
+  - **Description**: The step of the print job the printer is at, like **Heating hotend**, **Leveling bed**, or **Changing filament**. When a print pauses, it tells why, like **Paused: filament runout**.
+  - **Available for printers**: all
 - **Job name**
   - **Description**: The name of the print job, as the printer shows it.
   - **Available for printers**: all
