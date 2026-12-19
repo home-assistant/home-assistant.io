@@ -95,7 +95,7 @@ The integration {% term polling polls %} Nintendo's servers every 60 seconds.
 
 - The integration currently does not provide all the functionality found in the mobile app. Future updates will see this extended.
 - A cloud connection is required as it is not possible to make a local connection to your Switch.
-- The range used for bonus time is set by Nintendo and therefore cannot be changed.
+- Bonus time can be 5 to 60 minutes, or unlimited for the rest of the day. Nintendo sets these options, so other amounts can't be used.
 - When changing the PIN, Nintendo will send you an email automatically. This cannot be disabled in the integration. The email does not contain the PIN itself.
 
 ## Troubleshooting
