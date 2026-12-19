@@ -56,12 +56,41 @@ input_select:
 
 ## Updating sensors on-demand using Automation
 
-You can also use the `homeassistant.update_entity` action to update the sensor on-demand. For example, if you want to update `sensor.morning_commute` every 2 minutes on weekday mornings, you can use the following automation:
+You can also use the `homeassistant.update_entity` action to update the sensor on-demand. For example, to update `sensor.morning_commute` every 2 minutes on weekday mornings, see the [HERE Travel Time automation examples](#here-travel-time-automation-examples).
 
-```yaml
-automation:
-- alias: "Commute - Update morning commute sensor"
-  initial_state: "on"
+For more detailed steps on how to define a custom polling interval, follow the procedure below.
+
+### Defining a custom polling interval
+
+{% include common-tasks/define_custom_polling.md %}
+
+## HERE Travel Time automation examples
+
+Use an automation to update your travel time sensors only when you need them. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Update the morning commute sensor
+
+Update `sensor.morning_commute` every 2 minutes between 08:00 and 11:00 on weekdays. Turn off the default polling first, as described in [Defining a custom polling interval](#defining-a-custom-polling-interval).
+
+- **Trigger**: Time pattern
+  - **Minutes**: `/2`
+- **Condition**: Time
+  - **After**: `08:00`
+  - **Before**: `11:00`
+- **Condition**: Time
+  - **Weekdays**: Monday, Tuesday, Wednesday, Thursday, and Friday
+- **Action**: Update entity
+  - **Entities to update**: Morning commute (`sensor.morning_commute`)
+
+{% details "YAML example for updating the morning commute sensor" %}
+
+Replace the entity ID with the one of your travel time sensor.
+
+{% example %}
+automation: |
+  alias: "Commute - Update morning commute sensor"
   triggers:
     - trigger: time_pattern
       minutes: "/2"
@@ -80,10 +109,6 @@ automation:
     - action: homeassistant.update_entity
       target:
         entity_id: sensor.morning_commute
-```
+{% endexample %}
 
-For more detailed steps on how to define a custom polling interval, follow the procedure below.
-
-### Defining a custom polling interval
-
-{% include common-tasks/define_custom_polling.md %}
+{% enddetails %}

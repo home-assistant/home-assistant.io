@@ -140,7 +140,7 @@ data:
 
 {% include integrations/actions.md %}
 
-### Examples
+### Showing the current activity
 
 Template sensors can be utilized to display current activity in the frontend.
 
@@ -155,30 +155,70 @@ template:
         {{ state_attr('remote.bedroom', 'current_activity') }}
 ```
 
-The example below shows how to control an `input_boolean` switch using the Harmony remote's current activity. The switch will turn on when the remote's state changes and the Kodi activity is started and off when the remote's state changes and the current activity is "PowerOff".
+## Logitech Harmony Hub automation examples
 
-```yaml
-automation:
-  - alias: "Watch TV started from harmony hub"
-    triggers:
-      - trigger: state
-        entity_id: remote.family_room
-    conditions:
-      - condition: template
-        value_template: '{{ trigger.to_state.attributes.current_activity == "Kodi" }}'
-    actions:
-      - action: input_boolean.turn_on
-        target:
-          entity_id: input_boolean.notify
-  - alias: "PowerOff started from harmony hub"
-    triggers:
-      - trigger: state
-        entity_id: remote.family_room
-    conditions:
-      - condition: template
-        value_template: '{{ trigger.to_state.attributes.current_activity == "PowerOff" }}'
-    actions:
-      - action: input_boolean.turn_off
-        target:
-          entity_id: input_boolean.notify
-```
+Use the current activity of your Harmony remote to control other entities. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Turn on an input boolean when Kodi starts
+
+Turn on the input boolean when the remote's state changes and the Kodi activity is started.
+
+- **Trigger**: State changed
+  - **Entity**: Family room (`remote.family_room`)
+- **Condition**: Template
+  - **Value template**: The template from the YAML example, which only continues when the current activity is `Kodi`
+- **Action**: Turn on input boolean
+  - **Target**: Notify (`input_boolean.notify`)
+
+{% details "YAML example for turning on an input boolean when Kodi starts" %}
+
+Replace the entity IDs with the ones of your Harmony remote and input boolean.
+
+{% example %}
+automation: |
+  alias: "Watch TV started from Harmony Hub"
+  triggers:
+    - trigger: state
+      entity_id: remote.family_room
+  conditions:
+    - "{{ trigger.to_state.attributes.current_activity == 'Kodi' }}"
+  actions:
+    - action: input_boolean.turn_on
+      target:
+        entity_id: input_boolean.notify
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Turn off an input boolean on PowerOff
+
+Turn off the input boolean when the remote's state changes and the current activity is "PowerOff".
+
+- **Trigger**: State changed
+  - **Entity**: Family room (`remote.family_room`)
+- **Condition**: Template
+  - **Value template**: The template from the YAML example, which only continues when the current activity is `PowerOff`
+- **Action**: Turn off input boolean
+  - **Target**: Notify (`input_boolean.notify`)
+
+{% details "YAML example for turning off an input boolean on PowerOff" %}
+
+Replace the entity IDs with the ones of your Harmony remote and input boolean.
+
+{% example %}
+automation: |
+  alias: "PowerOff started from Harmony Hub"
+  triggers:
+    - trigger: state
+      entity_id: remote.family_room
+  conditions:
+    - "{{ trigger.to_state.attributes.current_activity == 'PowerOff' }}"
+  actions:
+    - action: input_boolean.turn_off
+      target:
+        entity_id: input_boolean.notify
+{% endexample %}
+
+{% enddetails %}
