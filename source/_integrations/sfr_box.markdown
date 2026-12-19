@@ -8,7 +8,6 @@ The **SFR Box** {% term integration %} connects your **SFR** broadband router to
 
 For example, you can get notified when your internet connection comes back after an outage, keep track of DSL line quality over time, or restart the box automatically when the connection stays down.
 
-
 ## Supported devices
 
 The integration uses the local API of the box. This API is known to be available on the following models:
@@ -43,17 +42,6 @@ Password:
   description: "Optional. The password for accessing your SFR Box's web interface. The default is the Wi-Fi security key found on the device label."
 {% endconfiguration_basic %}
 ## Supported functionality
-
-### Events
-
-- **VoIP call history**: Triggers for every new call entry in the call history
-  - **Event types**: incoming, outgoing, missed
-  - **Event attributes**:
-    - `type`: The type of call (voip)
-    - `direction`: The direction of the call (incoming or outgoing)
-    - `number`: The phone number associated with the call
-    - `length`: The duration of the call in seconds (-1 for missed calls)
-    - `date`: Unix timestamp of when the call occurred
 
 {% note %}
 The VoIP call history is updated every 60 seconds. If multiple calls happened during that time frame, they will all trigger one after the other once the call history is refreshed.
@@ -141,7 +129,7 @@ Some entities depend on the type of internet line, which the integration detects
   - **Description**: How the box connects to the internet, such as **ADSL (PPP)** or **FTTH (Routed)**
   - **Remarks**: This entity is disabled by default
 
-### Sensors
+### Events
 
 - **VoIP call history**
   - **Description**: An event that fires for every phone call: incoming, outgoing or missed
@@ -149,6 +137,13 @@ Some entities depend on the type of internet line, which the integration detects
     - The call history setting must be ON for this event to work
     - The call entry is only visible once the call has ended, or stopped ringing, for a missed one
     - The call entries are only checked every minute. If multiple calls happened during that time, each of them will fire an event
+  - **Event types**: incoming, outgoing, missed
+  - **Event attributes**:
+    - `type`: The type of call (voip)
+    - `direction`: The direction of the call (incoming or outgoing)
+    - `number`: The phone number associated with the call
+    - `length`: The duration of the call in seconds (-1 for missed calls)
+    - `date`: Unix timestamp of when the call occurred
 
 ## SFR Box automation examples
 
