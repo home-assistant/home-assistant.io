@@ -22,7 +22,11 @@ The local RTSP server on your camera needs to be enabled. To do that:
 - Select your camera.
 - Select the gear-like icon in the top-right corner > **Local Server Settings** > **enable RTSP**.
 
+If your camera turns RTSP off after a power cut, you can turn it back on from Home Assistant with the [Local RTSP switch](#local-rtsp-switch).
+
 {% include integrations/config_flow.md %}
+
+If two-step verification is enabled on your EZVIZ account, EZVIZ sends you a verification code during setup. Enter this code in the **Verification code** field to finish the setup.
 
 Your cameras will now show under integration options as "discovered devices". Please complete the setup for each camera to see the video stream within Home Assistant.
 
@@ -87,6 +91,14 @@ For battery powered cameras, you can use this entity to select the battery work 
 | Super power saving     | Sleep mode is on. Active live view can wake up the camera.                                           |
 | Custom                 | The camera will use the schedules registered in the app.                                            |
 
+### Local RTSP switch
+
+Cameras that you set up with their verification code get a **Local RTSP** switch. The switch shows whether the camera's local RTSP server is on and lets you turn it on or off. Cameras set up without a verification code do not get this switch.
+
+Home Assistant communicates with the camera directly over your local network (port 8000), without using the EZVIZ cloud. The camera must be reachable from Home Assistant. If the camera does not respond, or Home Assistant does not know its IP address, the switch becomes unavailable.
+
+After you change the switch, the camera restarts its local services. This can take up to a minute, so wait before you change the switch again. Home Assistant checks the state of the switch every 5 minutes.
+
 ### Light entity
 
 A light entity will be added to cameras + light combos. You can turn it on/off and set the brightness.
@@ -95,8 +107,21 @@ A light entity will be added to cameras + light combos. You can turn it on/off a
 
 The image entity represents the last detected event from a camera and visually represents the event within Home Assistant.
 
+### Motion event entity
+
+Each camera has a motion event entity. It fires every time the camera reports a new alarm, so you can use it to trigger automations on a detection. Doorbell rings and unlocks, which EZVIZ doorbells and intercoms also report as alarms, do not fire it.
+
+The event carries the alarm in its attributes:
+
+- `alarm_time`: the time of the alarm as reported by EZVIZ, for example `2026-11-17 12:00:20`.
+- `alarm_type_code`: the alarm code reported by EZVIZ, for example `10079`.
+- `alarm_type_name`: the alarm name reported by EZVIZ, for example `Smart Detection Alarm`.
+
+The integration reads the last alarm when it polls the EZVIZ API, every 30 seconds. An event can therefore arrive up to about 30 seconds after the detection, and if the camera reports more than one alarm between two polls, only the latest one fires an event. The alarm that is already present when Home Assistant starts is not fired as a new event.
+
 {% include integrations/actions.md %}
 
 ## Troubleshooting
 
-- `authentication failed`: The authentication requires an EZVIZ account with two-step verification disabled. Google, Facebook, TikTok, or other Oauth-based accounts will not work.
+- `authentication failed`: Google, Facebook, TikTok, or other OAuth-based accounts will not work. Use an EZVIZ account that signs in with a username and password.
+- `The verification code is invalid or has expired`: Enter the latest code that EZVIZ sent you. If the code still does not work, start the setup again to receive a new code.

@@ -11,9 +11,13 @@
   "categories": [
     "media_entertainment.gaming"
   ],
+  "connectivity": [
+    "cloud"
+  ],
   "platforms": [
     "binary_sensor",
     "diagnostics",
+    "event",
     "image",
     "media_player",
     "remote",
