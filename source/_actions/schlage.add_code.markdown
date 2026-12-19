@@ -8,7 +8,9 @@ related_actions:
   - schlage.get_codes
 ---
 
-Use this action to add a new PIN code to a Schlage lock, for example to give a guest or family member their own code. You can create a permanent PIN or a temporary PIN that is only active during a specific time window.
+Use this action to add a new PIN code to a Schlage lock, for example to give a guest or family member their own code. On WiFi locks, you can create a permanent PIN or a temporary PIN that is only active during a specific time window.
+
+For Schlage Sense, use four digits and a unique, printable name of up to 32 bytes without leading or trailing spaces. Leave both times empty and turn off **Notify when PIN is used**.
 
 {% include actions/ui_header.md %}
 
@@ -21,7 +23,7 @@ To add a PIN code from an automation or a script:
 5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the Schlage lock.
 6. From the actions shown for that target, under **Schlage**, select **Add PIN code**.
 7. Enter the **PIN name** and the **PIN code**.
-8. To create a temporary PIN, enter a **Start time** and **End time**. Leave both empty for a permanent PIN.
+8. On WiFi locks, to create a temporary PIN, enter a **Start time** and **End time**. Leave both empty for a permanent PIN.
 9. Select **Save**.
 
 ### Options in the UI
@@ -30,19 +32,19 @@ To add a PIN code from an automation or a script:
 PIN name:
   description: The name of the PIN code. Must be unique to the lock, regardless of capitalization.
 PIN code:
-  description: The PIN code to add. Must be unique to the lock and be between 4 and 8 digits long.
+  description: The PIN code to add. Use a unique PIN with 4 digits for Sense or 4 to 8 digits for WiFi locks.
 Notify when PIN is used:
-  description: Whether the native Schlage notification should be sent when this PIN is used. On by default.
+  description: On by default for WiFi locks. Turn off for Sense.
   required: false
 Start time:
-  description: When this PIN becomes active. Providing a start time makes the PIN temporary; both a start and an end time are required.
+  description: WiFi only. When this PIN becomes active. Providing a start time makes the PIN temporary; both a start and an end time are required.
   required: false
 End time:
-  description: When this PIN stops working. Required together with the start time; leaving both empty creates a permanent PIN.
+  description: WiFi only. When this PIN stops working. Required together with the start time; leaving both empty creates a permanent PIN.
   required: false
 {% endoptions_ui %}
 
-### Temporary vs. permanent PINs
+### Temporary and permanent PINs on WiFi locks
 
 When you add a PIN without a start or end time, it becomes a permanent PIN that works until you delete it. If you provide both a start time and an end time, the PIN becomes a temporary PIN that is only active during that window.
 
@@ -64,7 +66,7 @@ action: |
     code: "3333"
 {% endexample %}
 
-To add a temporary PIN in YAML:
+To add a temporary PIN on a WiFi lock in YAML:
 
 {% example %}
 action: |
@@ -86,20 +88,20 @@ name:
   required: true
   type: string
 code:
-  description: The PIN code to add. Must be unique to the lock and be between 4 and 8 digits long.
+  description: The PIN code to add. Use a unique PIN with 4 digits for Sense or 4 to 8 digits for WiFi locks.
   required: true
   type: string
 notify_on_use:
-  description: Whether the native Schlage notification should be sent when this PIN is used.
+  description: Send a notification when the PIN is used. For Sense, omit this option or set it to `false`.
   required: false
   type: boolean
-  default: true
+  default: "`true` for WiFi locks, `false` for Sense"
 start_datetime:
-  description: When this PIN becomes active. Providing a start time makes the PIN temporary; both a start and an end time are required.
+  description: WiFi only. When this PIN becomes active. Providing a start time makes the PIN temporary; both a start and an end time are required.
   required: false
   type: datetime
 end_datetime:
-  description: When this PIN stops working. Required together with the start time; leaving both empty creates a permanent PIN.
+  description: WiFi only. When this PIN stops working. Required together with the start time; leaving both empty creates a permanent PIN.
   required: false
   type: datetime
 {% endoptions_yaml %}

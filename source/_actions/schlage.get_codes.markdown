@@ -13,6 +13,8 @@ Use this action to retrieve all PIN codes stored on a Schlage lock. For example,
 
 This action returns its result as [response data](/docs/automation/action/#action-response-data) and does not change anything on the lock.
 
+Schlage Sense masks each PIN as `****`. Use the entry name and identifier to distinguish codes.
+
 {% include actions/ui_header.md %}
 
 To get the PIN codes from an automation or a script:
@@ -56,11 +58,21 @@ This action has no additional YAML options beyond the target.
 The action returns the result for each targeted lock, keyed by entity ID. For each lock, it returns a mapping of the stored codes, keyed by a unique code identifier. Each code has the following fields:
 
 - **name**: The name of the PIN code.
-- **code**: The PIN value.
+- **code**: The PIN value, masked on Sense.
 - **access_code_id**: A unique access code identifier.
-- **schedule**: The schedule for this PIN, or `null` for permanent PINs.
+- **schedule**: Sense returns `null` for all entries. On WiFi locks, `null` indicates a permanent PIN.
+- **disabled** (Sense only): Whether the PIN is disabled.
+- **restricted** (Sense only): Whether the PIN has access restrictions.
 
 ```yaml
+lock.side_door:
+  aabbccddeeff00112233445566778899:
+    name: Example Person
+    code: "****"
+    access_code_id: "aabbccddeeff00112233445566778899"
+    schedule: null
+    disabled: false
+    restricted: false
 lock.front_door:
   93ab517c-0000-0000-0000-000000000000:
     name: Example Person
@@ -79,7 +91,7 @@ lock.front_door:
 
 ### Schedule formats
 
-The `schedule` field describes when a PIN is active. It is `null` for permanent PINs, or one of the following shapes:
+On WiFi locks, the `schedule` field describes when a PIN is active. It is `null` for permanent PINs, or one of the following shapes:
 
 **Temporary**: set via the `start_datetime` and `end_datetime` fields:
 

@@ -10,6 +10,8 @@ related_actions:
 
 Use this action to delete a PIN code from a Schlage lock, for example to revoke access for a guest who no longer needs it.
 
+On Schlage Sense, you cannot delete a restricted entry or the last active unrestricted code.
+
 {% include actions/ui_header.md %}
 
 To delete a PIN code from an automation or a script:
