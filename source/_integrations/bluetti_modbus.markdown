@@ -86,11 +86,19 @@ The device page links to the power station's own web interface. The serial numbe
 
 The charge and discharge limits are configuration entities. The controls are read every 60 seconds, so a change made in the BLUETTI app shows up within a minute. They are unavailable while the power station cannot be read.
 
+### Expansion packs
+
+Each BC260 expansion pack is added as a device of its own, **Expansion pack 1** to **Expansion pack 5**, under the power station. It has the same sensors as the **Built-in battery** device: voltage, current, SoC, SoH, cycle count, cell and temperature sensor counts, and charged and discharged energy. A pack is added as soon as it reports data, including one attached later. A pack is numbered after its slot. Its entities follow it by its serial number, even if it moves to another slot; the number in its name is updated the next time the integration is reloaded. Its device page shows the pack's firmware version.
+
+A pack that is no longer attached is removed, once all the packs the power station counts report their data. If another pack stays silent, delete the detached one from its device page instead. If you attach it again later, it is added back.
+
 ## Data updates
 
 The **BLUETTI Modbus** integration {% term polling polls %} the device every 15 seconds. This device's Modbus TCP interface has been found to become unresponsive when polled more often, so the interval is not configurable.
 
 Home Assistant keeps one Modbus connection per address and shares it between the integrations that use it. If the device does not answer a poll, its {% term entity entities %} become unavailable. Home Assistant does not keep showing the last known reading as if it were current.
+
+The expansion packs are read with each poll. A pack that does not answer only makes its own entities unavailable.
 
 ## Known limitations
 
@@ -102,7 +110,7 @@ Home Assistant keeps one Modbus connection per address and shares it between the
 
 ### Battery packs
 
-- BC260 expansion packs do not have entities of their own yet. They are counted in the battery pack summary: the total SoC and SoH, the pack count, the battery status, and the time to full or empty.
+- A BC260 expansion pack that the power station knows but that reports nothing answers with its serial number only. It is not added until it reports data, and if it was added before, its entities are unavailable until it reports again. BLUETTI has confirmed this as a firmware issue.
 
 ### Phase measurements
 
