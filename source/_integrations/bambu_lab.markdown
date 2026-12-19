@@ -172,6 +172,9 @@ Home Assistant adds each AMS that is connected to the printer as a device of its
   - **Description**: How much filament is left on the spool in a slot of the AMS, in percent. This is a diagnostic entity.
   - **Available for**: all
   - **Remarks**: Only has a value for a Bambu Lab spool with a tag that the printer read.
+- **Slot 1 loaded** to **Slot 4 loaded**
+  - **Description**: Whether the filament in a slot of the AMS is loaded in the printer. This is a diagnostic entity, and it is disabled by default.
+  - **Available for**: all
 
 On an AMS with one slot, like the AMS HT, the slot entities have no number.
 
