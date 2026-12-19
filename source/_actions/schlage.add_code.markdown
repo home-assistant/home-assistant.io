@@ -92,9 +92,10 @@ code:
   required: true
   type: string
 notify_on_use:
-  description: For Sense, omit this option or set it to `false`. For WiFi locks, it defaults to `true`.
+  description: Send a notification when the PIN is used. For Sense, omit this option or set it to `false`.
   required: false
   type: boolean
+  default: "`true` for WiFi locks, `false` for Sense"
 start_datetime:
   description: WiFi only. When this PIN becomes active. Providing a start time makes the PIN temporary; both a start and an end time are required.
   required: false
