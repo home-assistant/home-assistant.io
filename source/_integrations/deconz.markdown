@@ -109,130 +109,236 @@ To simplify using remote control devices in automations deCONZ integration expos
 
 If you have a Zigbee remote that is not yet supported, you can request support for it by creating an issue on the Home Assistant Core GitHub repository. This requires the device model (can be acquired from debug logs) together with a mapping of action and button event, for example, Hue dimmer remote model `RWL021`, Short press turn on 1000.
 
-## Examples
+## deCONZ automation examples
 
-### YAML
+Use the events of your deCONZ remotes and the deCONZ actions to control your lights. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
-#### Step up and step down input number with wireless dimmer
+{% include docs/paste_yaml_tip.md %}
 
+### Automation: Toggle a lamp from a wireless dimmer
 
-```yaml
-automation:
-  - alias: "'Toggle lamp from dimmer'"
-    initial_state: "on"
-    triggers:
-      - trigger: event
-        event_type: deconz_event
-        event_data:
-          id: remote_control_1
-          event: 1002
-    actions:
-      - action: light.toggle
-        target:
-          entity_id: light.lamp
+Toggle the lamp when you press the on button of the dimmer.
 
-  - alias: "Increase brightness of lamp from dimmer"
-    initial_state: "on"
-    triggers:
-      - trigger: event
-        event_type: deconz_event
-        event_data:
-          id: remote_control_1
-          event: 2002
-    actions:
-      - action: light.turn_on
-        target:
-          entity_id: light.lamp
+- **Trigger**: Manual event received
+  - **Event type**: `deconz_event`
+  - **Event data**: `id: remote_control_1` and `event: 1002`
+- **Action**: Toggle light
+  - **Target**: Lamp (`light.lamp`)
+
+{% details "YAML example for toggling a lamp from a dimmer" %}
+
+Replace `remote_control_1` with the ID of your remote, and `light.lamp` with the entity ID of your light.
+
+{% example %}
+automation: |
+  alias: "Toggle lamp from dimmer"
+  triggers:
+    - trigger: event
+      event_type: deconz_event
+      event_data:
+        id: remote_control_1
+        event: 1002
+  actions:
+    - action: light.toggle
+      target:
+        entity_id: light.lamp
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Increase the brightness of a lamp from a wireless dimmer
+
+Make the lamp brighter when you press the dim up button of the dimmer.
+
+- **Trigger**: Manual event received
+  - **Event type**: `deconz_event`
+  - **Event data**: `id: remote_control_1` and `event: 2002`
+- **Action**: Turn on light
+  - **Target**: Lamp (`light.lamp`)
+  - **Brightness value**: The new brightness, using the template from the YAML example
+
+{% details "YAML example for increasing the brightness from a dimmer" %}
+
+Replace `remote_control_1` with the ID of your remote, and `light.lamp` with the entity ID of your light.
+
+{% example %}
+automation: |
+  alias: "Increase brightness of lamp from dimmer"
+  triggers:
+    - trigger: event
+      event_type: deconz_event
+      event_data:
+        id: remote_control_1
+        event: 2002
+  actions:
+    - action: light.turn_on
+      target:
+        entity_id: light.lamp
+      data:
+        brightness: >
+          {% set bri = state_attr('light.lamp', 'brightness') | int(0) %}
+          {{ [bri + 30, 249] | min }}
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Decrease the brightness of a lamp from a wireless dimmer
+
+Make the lamp dimmer when you press the dim down button of the dimmer.
+
+- **Trigger**: Manual event received
+  - **Event type**: `deconz_event`
+  - **Event data**: `id: remote_control_1` and `event: 3002`
+- **Action**: Turn on light
+  - **Target**: Lamp (`light.lamp`)
+  - **Brightness value**: The new brightness, using the template from the YAML example
+
+{% details "YAML example for decreasing the brightness from a dimmer" %}
+
+Replace `remote_control_1` with the ID of your remote, and `light.lamp` with the entity ID of your light.
+
+{% example %}
+automation: |
+  alias: "Decrease brightness of lamp from dimmer"
+  triggers:
+    - trigger: event
+      event_type: deconz_event
+      event_data:
+        id: remote_control_1
+        event: 3002
+  actions:
+    - action: light.turn_on
+      target:
+        entity_id: light.lamp
+      data:
+        brightness: >
+          {% set bri = state_attr('light.lamp', 'brightness') | int(0) %}
+          {{ [bri - 30, 0] | max }}
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Turn on a lamp when you turn a cube clockwise
+
+Turn on the lamp when you turn the cube clockwise.
+
+- **Trigger**: Manual event received
+  - **Event type**: `deconz_event`
+  - **Event data**: `id: remote_control_1` and `gesture: 7`
+- **Action**: Turn on light
+  - **Target**: Lamp (`light.lamp`)
+
+{% details "YAML example for turning on a lamp with a cube" %}
+
+Replace `remote_control_1` with the ID of your cube, and `light.lamp` with the entity ID of your light.
+
+{% example %}
+automation: |
+  alias: "Turn lamp on when turning cube clockwise"
+  triggers:
+    - trigger: event
+      event_type: deconz_event
+      event_data:
+        id: remote_control_1
+        gesture: 7
+  actions:
+    - action: light.turn_on
+      target:
+        entity_id: light.lamp
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Change the color with the Müller Licht tint remote control
+
+Change the color of a light when you turn the color wheel of the Müller Licht tint remote control. The automation runs in restart mode, so only the latest color change is applied.
+
+- **Trigger**: Manual event received
+  - **Event type**: `deconz_event`
+  - **Event data**: `id: tint_remote_1` and `event: 6002`
+- **Action**: Turn on light
+  - **Target**: Example color light 1 (`light.example_color_light_1`)
+  - **XY-color**: The color from the remote, using the templates from the YAML example
+- **Mode**: Restart
+
+{% details "YAML example for changing the color with the tint remote" %}
+
+Replace `tint_remote_1` with the ID of your remote, and `light.example_color_light_1` with the entity ID of your light.
+
+{% example %}
+automation: |
+  alias: "React to color wheel changes"
+  triggers:
+    - trigger: event
+      event_type: deconz_event
+      event_data:
+        id: tint_remote_1
+        event: 6002
+  actions:
+    - action: light.turn_on
+      target:
+        entity_id: light.example_color_light_1
+      data:
+        xy_color:
+          - "{{ trigger.event.data.xy.0 }}"
+          - "{{ trigger.event.data.xy.1 }}"
+  mode: restart
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Flash a Philips Hue bulb when the doorbell detects motion
+
+Flash a Philips Hue bulb in red for 15 seconds with the `deconz.configure` action when the doorbell detects motion.
+
+This needs `on: true` to change the color while the bulb is off. With `on: true`, the bulb stays on after flashing. The previous color is not saved or restored. To flash a light group, replace `/state` with `/action` and select the light group as the entity.
+
+- **Trigger**: State changed
+  - **Entity**: Doorbell motion (`binary_sensor.doorbell_motion`)
+  - **To**: Detected
+- **Action**: Configure
+  - **Entity**: Hue lamp (`light.hue_lamp`)
+  - **Path**: `/state`
+  - **Configuration payload**: The payload from the YAML example, which turns the bulb on and makes it breathe in red
+- **Action**: Delay
+  - **Duration**: 15 seconds
+- **Action**: Configure
+  - **Entity**: Hue lamp (`light.hue_lamp`)
+  - **Path**: `/state`
+  - **Configuration payload**: `"on": false`
+
+{% details "YAML example for flashing a Hue bulb" %}
+
+Replace the entity IDs with the ones of your doorbell motion sensor and Hue bulb.
+
+{% example %}
+automation: |
+  alias: "Flash Hue bulb with doorbell motion"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.doorbell_motion
+      to: "on"
+  actions:
+    - action: deconz.configure
+      data:
+        entity: light.hue_lamp
+        field: "/state"
         data:
-          brightness: >
-            {% set bri = state_attr('light.lamp', 'brightness') | int %}
-            {{ [bri+30, 249] | min }}
-
-  - alias: "Decrease brightness of lamp from dimmer"
-    initial_state: "on"
-    triggers:
-      - trigger: event
-        event_type: deconz_event
-        event_data:
-          id: remote_control_1
-          event: 3002
-    actions:
-      - action: light.turn_on
-        target:
-          entity_id: light.lamp
+          "on": true
+          hue: 65535
+          sat: 255
+          bri: 255
+          alert: "breathe"
+    - delay: "00:00:15"
+    - action: deconz.configure
+      data:
+        entity: light.hue_lamp
+        field: "/state"
         data:
-          brightness: >
-            {% set bri = state_attr('light.lamp', 'brightness') | int %}
-            {{ [bri-30, 0] | max }}
+          "on": false
+{% endexample %}
 
-  - alias: 'Turn lamp on when turning cube clockwise'
-    initial_state: "on"
-    triggers:
-      - trigger: event
-        event_type: deconz_event
-        event_data:
-          id: remote_control_1
-          gesture: 7
-    actions:
-      - action: light.turn_on
-        target:
-          entity_id: light.lamp
-```
-
-
-#### Changing color through the Müller Licht tint remote control
-
-
-```yaml
-automation:
-  - alias: "React to color wheel changes"
-    triggers:
-      - trigger: event
-        event_type: deconz_event
-        event_data:
-          id: tint_remote_1
-          event: 6002
-    actions:
-      - action: light.turn_on
-        data:
-          xy_color:
-            - '{{ trigger.event.data.xy.0 }}'
-            - '{{ trigger.event.data.xy.1 }}'
-          entity_id: light.example_color_light_1
-    mode: restart
-```
-
-
-#### Colored Flashing - RGB Philips Hue bulb using deconz.configure
-
-Note: Requires `on: true` to change color while the Philips Hue bulb is off. If `on: true` is specified, the bulb remains on after flashing is complete. The previous color is not saved or restored. To color flash light groups, replace `/state` with `/action` and specify the light group as the entity.
-
-```yaml
-automation:
-  - alias: "Flash Hue Bulb with Doorbell Motion"
-    triggers:
-      - trigger: state
-        entity_id: binary_sensor.doorbell_motion
-        to: "on"
-    actions:
-      - action: deconz.configure
-        data:
-          entity: light.hue_lamp
-          field: /state
-          data:
-            'on': true
-            hue: 65535
-            sat: 255
-            bri: 255
-            alert: "breathe"
-      - delay: 00:00:15
-      - action: deconz.configure
-        data:
-          entity: light.hue_lamp
-          field: "/state"
-          data:
-            'on': false
-```
+{% enddetails %}
 
 ## Platforms
 

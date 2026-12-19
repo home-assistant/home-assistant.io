@@ -205,15 +205,35 @@ image_processing:
       - entity_id: camera.backyard
 ```
 
-```yaml
-# Example advanced automations.yaml entry
-- alias: "Doods scanning"
+## DOODS automation examples
+
+Use the `image_processing.scan` action to process an image only when you need it. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Scan the camera image when the driveway sensor changes
+
+Scan the image of the driveway camera when the state of the driveway sensor changes.
+
+- **Trigger**: State changed
+  - **Entity**: Driveway (`binary_sensor.driveway`)
+- **Action**: Scan
+  - **Target**: DOODS camera driveway (`image_processing.doods_camera_driveway`)
+
+{% details "YAML example for scanning on a sensor change" %}
+
+Replace the entity IDs with the ones of your sensor and DOODS image processing entity.
+
+{% example %}
+automation: |
+  alias: "DOODS scanning"
   triggers:
-     - trigger: state
-       entity_id:
-         - binary_sensor.driveway
+    - trigger: state
+      entity_id: binary_sensor.driveway
   actions:
     - action: image_processing.scan
       target:
         entity_id: image_processing.doods_camera_driveway
-```
+{% endexample %}
+
+{% enddetails %}
