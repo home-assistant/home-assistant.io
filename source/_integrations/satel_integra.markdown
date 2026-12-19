@@ -53,8 +53,9 @@ Integration encryption key:
 
 During initial setup, Home Assistant checks the connection and then scans for configured partitions, zones assigned to a partition, and configured outputs.
 
-- Discovered zones use a generic binary sensor, with temperature sensing turned off.
-- Home Assistant adds **MONO Switch**, **BI Switch**, **Shutter Up**, and **Shutter Down** outputs as switches. Other outputs are added as read-only binary sensors.
+- **Partitions** are added as alarm control panel entities.
+- **Zones** are added as generic binary sensors, with temperature sensing turned off.
+- **Outputs** are added as switches for the **MONO Switch**, **BI Switch**, **Shutter Up**, and **Shutter Down** functions. Other outputs are added as read-only binary sensors.
 
 Home Assistant shows scan progress and, when the scan succeeds, adds all results as subentries. It uses the names reported by the panel when available. If the scan fails or finds nothing, the **Continue without discovery results** step lets you finish setup without adding any resources from the scan.
 
@@ -87,7 +88,7 @@ To update the host, port, or integration encryption key instead, select **Change
 
 On the {% my integration domain="satel_integra" title="**Satel Integra**" %} integration page, select **Add partition**, **Add zone**, **Add output**, or **Add switchable output** and follow the on-screen instructions. You can look up the partition, zone, or output number in DLOADX.
 
-Result: Each partition has its own alarm panel. Each zone has a main binary sensor for its violation state, plus **Tamper**, **Bypass**, **Alarm**, **Alarm memory**, **Tamper alarm**, and **Tamper alarm memory** binary sensors that are disabled by default. Each output has a binary sensor, and each switchable output has a switch. Each zone with temperature sensor support enabled also gets a sensor.
+For details about the available entities, see [Supported functionality](#supported-functionality).
 
 Having configured the zones and the outputs, you can use them for automation, such as to react on the movement in your bedroom.
 For example:
