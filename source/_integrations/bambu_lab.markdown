@@ -149,7 +149,7 @@ Home Assistant only adds the buttons if the printer accepts commands. A printer 
 
 ### AMS units
 
-Home Assistant adds each AMS that is connected to the printer and provides at least one of these entities as a device of its own. The device gets the name that the Bambu Lab apps show for the AMS, like **AMS-A**, **AMS-B**, or **HT-A**, and has the following entities.
+Home Assistant adds each AMS that is connected to the printer as a device of its own. The device gets the name that the Bambu Lab apps show for the AMS, like **AMS-A**, **AMS-B**, or **HT-A**, and has the following entities.
 
 - **Humidity**
   - **Description**: The humidity inside the AMS, in percent.
@@ -164,8 +164,16 @@ Home Assistant adds each AMS that is connected to the printer and provides at le
   - **Description**: The date and time the AMS is expected to finish drying its filament.
   - **Available for**: AMS units that can dry filament, like the AMS 2 Pro and the AMS HT.
   - **Remarks**: Calculated from the remaining time the printer reports. Only has a value while the AMS is drying. To keep the value steady, it only changes when the estimate moves by two minutes or more.
+- **Slot 1** to **Slot 4**
+  - **Description**: The filament in a slot of the AMS: its name, or its type when the printer has no name for it.
+  - **Available for**: all
+  - **Remarks**: Shows **Empty** when the slot has no spool. Has no value when the printer knows nothing about the spool in the slot.
+- **Slot 1 remaining** to **Slot 4 remaining**
+  - **Description**: How much filament is left on the spool in a slot of the AMS, in percent. This is a diagnostic entity.
+  - **Available for**: all
+  - **Remarks**: Only has a value for a Bambu Lab spool with a tag that the printer read.
 
-An AMS without these entities, like the AMS Lite, doesn't get a device yet.
+On an AMS with one slot, like the AMS HT, the slot entities have no number.
 
 Some printers only report the humidity, the temperature, and the drying of an AMS with recent firmware. With older firmware, Home Assistant doesn't add these entities. If you update the firmware or connect an AMS after you add the printer, reload the integration to get them.
 
