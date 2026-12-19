@@ -58,6 +58,8 @@ For a WiFi lock, select **Schlage Home account** and enter your account details.
 3. Keep the door open. Press the outside Schlage button, enter the programming code, then press **0**.
 4. Enter the programming code in Home Assistant. Check that the reported state matches the bolt before closing the door.
 
+If setup closes after pairing, enter the same Bluetooth address to resume. If Home Assistant cannot verify ownership after an interruption, it stops setup to protect the existing pairing.
+
 {% configuration_basic %}
 Username:
   description: "The email address of your Schlage account."
@@ -107,7 +109,7 @@ WiFi locks provide the following entities.
 
 ## Schlage automation examples
 
-These examples require a Schlage WiFi lock.
+The jam notification works with Sense and WiFi locks. The keypad notification requires a WiFi lock.
 
 {% include docs/paste_yaml_tip.md %}
 
