@@ -9,6 +9,7 @@ const post = {
 
 export default {
   title: "Card",
+  width: "24rem",
   description:
     "Link card with a title, a line of detail and an optional image: a row " +
     "with a 16:9 thumbnail, or stacked with the image on top; cropped to fit or " +

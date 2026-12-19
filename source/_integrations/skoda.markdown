@@ -1,25 +1,7 @@
 ---
-title: Škoda
 description: Instructions on setting up Škoda within Home Assistant.
 ha_release: '2026.11'
-ha_iot_class: Cloud Polling
-ha_codeowners:
-  - '@TomVSB'
-  - '@DavidMagyarics'
-  - '@dvx76'
 ha_domain: skoda
-ha_integration_type: device
-ha_config_flow: true
-ha_categories:
-  - vehicles_transport.cars_evs
-ha_platforms:
-  - binary_sensor
-  - climate
-  - device_tracker
-  - number
-  - sensor
-  - switch
-ha_quality_scale: bronze
 related:
   - url: https://public.api.connect.skoda-auto.cz/docs
     title: Škoda public API documentation

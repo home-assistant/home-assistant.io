@@ -62,6 +62,8 @@ import screenshotUrl from "../assets/demo-phone-screenshot.png?url";
 </div>
 
 <script>
+  import { track } from "../lib/analytics";
+
   // Load the demo on the first interaction rather than with the page.
   // A hidden frame (small screens show the screenshot) is skipped but
   // stays pending, so it still loads once a later interaction, such as
@@ -93,8 +95,7 @@ import screenshotUrl from "../assets/demo-phone-screenshot.png?url";
           if (document.activeElement !== frame) return;
           removeEventListener("blur", onBlur);
           phone?.classList.add("is-used");
-          const plausible = (window as { plausible?: Function }).plausible;
-          if (typeof plausible === "function") plausible("Demo interaction");
+          track("Demo interaction");
         });
       };
       addEventListener("blur", onBlur);

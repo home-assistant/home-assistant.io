@@ -3,12 +3,12 @@
 // Figma file "Connect AUX-2" (page "V01", frame "Desktop", node
 // 2002:26211). Copy follows "Connect AUX-2 - Website copy.docx".
 //
-// Not served at /connect/aux-2/ yet: like every Astro page outside
-// served-routes.json, it is only published under /astro-preview/.
+// Served at /connect/aux-2/ (listed in served-routes.json).
 //
-// TODO: the product photos are placeholders exported from the Figma
-// file (src/assets/connect/aux-2/), cropped to the area each Figma
-// frame shows. Replace them with the final photos before launch.
+// TODO: some product photos are placeholders exported from the Figma
+// file (src/assets/connect/aux-2/: best-spot, board, board-logos),
+// cropped to the area each Figma frame shows. Replace them with the
+// final photos.
 import { Image } from "astro:assets";
 import ArtDirectedImage from "../../../components/ArtDirectedImage.astro";
 import Site from "../../../layouts/Site.astro";
@@ -19,7 +19,7 @@ import ConnectNav from "../../../components/connect/aux-2/ConnectNav.astro";
 import ConnectHero from "../../../components/connect/aux-2/ConnectHero.astro";
 import ConnectSectionHeader from "../../../components/connect/aux-2/ConnectSectionHeader.astro";
 import ConnectFeatureCard from "../../../components/connect/aux-2/ConnectFeatureCard.astro";
-import ConnectLabel from "../../../components/connect/aux-2/ConnectLabel.astro";
+import Label from "../../../components/Label.astro";
 import ConnectHotspots from "../../../components/connect/aux-2/ConnectHotspots.astro";
 import { desk } from "../../../lib/breakpoints";
 import musicAssistantDesktop from "../../../assets/connect/aux-2/music-assistant-desktop.webp";
@@ -53,7 +53,7 @@ import ConnectPrice from "../../../components/connect/aux-2/ConnectPrice.astro";
 import ConnectCollaboration from "../../../components/connect/aux-2/ConnectCollaboration.astro";
 import ConnectSpecs from "../../../components/connect/aux-2/ConnectSpecs.astro";
 import ConnectDrawing from "../../../components/connect/aux-2/ConnectDrawing.astro";
-import ConnectFaq from "../../../components/connect/aux-2/ConnectFaq.astro";
+import Faq from "../../../components/Faq.astro";
 import { specs, faq, linesDrawing } from "./_content";
 import heroImage from "../../../assets/connect/aux-2/hero.webp";
 import heroMobileImage from "../../../assets/connect/aux-2/hero-mobile.webp";
@@ -253,7 +253,7 @@ const diagram = [
           ports={ports}
           open={ports.findIndex((port) => port.label === "Audio port")}
         >
-          <ConnectLabel>The smart home multi-tool</ConnectLabel>
+          <Label variant="connect">The smart home multi-tool</Label>
           <h2 class="heading">Connect everything</h2>
           <p class="lead multi-tool-lead">
             Stream audio, control legacy devices over RS-232 serial, add
@@ -366,7 +366,7 @@ const diagram = [
          2310:3424). -->
     <section class="coverage content" id="coverage">
       <div class="coverage-text">
-        <ConnectLabel>Connect anywhere</ConnectLabel>
+        <Label variant="connect">Connect anywhere</Label>
         <h2 class="heading">Best spot in the house</h2>
         <p class="lead">
           Move your Z-Wave network wherever the signal is strongest.*
@@ -428,9 +428,10 @@ const diagram = [
         </div>
       </div>
       <!-- Figma frame "Powerful options" (desktop node 2198:82299): the
-           heading over a card for each option, the photo beside them.
-           The mobile frame still has the older single card with a list;
-           phones stack the heading, cards and photo. -->
+           heading over a card for each option, the drawing beside them
+           (Figma has a photo of the back there). The mobile frame still
+           has the older single card with a list; phones stack the
+           heading, cards and drawing. -->
       <div class="powerful">
         <div class="powerful-text">
           <h2 class="heading">Powerful options</h2>
@@ -482,7 +483,7 @@ const diagram = [
     />
 
     <!-- Figma frame "FAQ" (desktop node 2002:36189). -->
-    <ConnectFaq items={faq} />
+    <Faq items={faq} />
     </NoBreak>
   </main>
 
@@ -619,7 +620,7 @@ const diagram = [
     margin: 0;
     padding-block: var(--space-small);
 
-    :global(.connect-label) + & {
+    :global(.label) + & {
       margin-top: var(--space-large);
     }
   }
