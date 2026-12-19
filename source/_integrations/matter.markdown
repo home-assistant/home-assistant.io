@@ -194,7 +194,7 @@ Follow these steps to add a Matter device that is already set up in Apple Home o
 1. Open the Home Assistant app on your phone.
 2. Go to {% my config_matter title="**Settings** > **Connectivity** > **Matter**" %}.
 3. Select the **Add device** button.
-4. In the dialog, select **Yes. It’s already in use.**, then select the platform where the device is already set up: Apple Home or Google Home.
+4. In the dialog, select **Yes. It’s already in use.**, then select the platform where the device is already set up: **Apple Home** or **Google Home**.
 5. Follow the instructions given in the dialog.
    - Troubleshooting: If Home Assistant fails to add the device, check if you have the Matter integration installed and the latest version of the Companion app.
 6. Once the device has been added, the **Device added** dialog opens. Optionally, enter a name and select an area for the device.
