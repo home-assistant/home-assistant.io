@@ -1,14 +1,7 @@
 ---
-title: RESTful Command
 description: Instructions on how to integrate REST commands into Home Assistant.
-ha_category:
-  - Automation
 ha_release: 0.36
-ha_iot_class: Local Push
 ha_domain: rest_command
-ha_integration_type: integration
-ha_codeowners:
-  - '@jpbede'
 ---
 
 This {% term integration %} can expose regular REST commands as actions. Actions can be called from a [script] or in [automation].
@@ -88,6 +81,8 @@ service_name:
       default: false
 {% endconfiguration %}
 
+{% include integrations/actions.md %}
+
 ## Examples
 
 ### Basic example which uses PUT method and payload encoded as form data
@@ -127,11 +122,9 @@ rest_command:
 ### Using REST command Response in automations
 
 REST commands provide an action response in a dictionary containing `status` (containing the HTTP response code), `content` containing the response body as text or JSON and `headers` containing the response headers.
-This response can be accessed in automations using [`response_variable`](/docs/scripts/perform-actions#use-templates-to-handle-response-data).
+This response can be accessed in automations using [`response_variable`](/docs/automation/action/#action-response-data).
 
 The following example shows how the REST command response may be used in automations. In this case, checking the [Traefik API](https://doc.traefik.io/traefik/operations/api/) for errors.
-
-{% raw %}
 
 ```yaml
 # Create a ToDo notification based on file contents
@@ -156,12 +149,16 @@ automation:
               got_errors: "{{ router_errors|length > 0 }}"
           - if: "{{ got_errors }}"
             then:
-              - action: notify.mobile_app_iphone
+              - action: notify.send_message
+                target:
+                  entity_id: notify.my_device
                 data:
                   title: "Traefik errors"
                   message: "{{ router_errors }}"
         else:
-          - action: notify.mobile_app_iphone
+          - action: notify.send_message
+            target:
+              entity_id: notify.my_device
             data:
               title: "Could not reach Traefik"
               message: "HTTP code: {{ traefik_response['returncode'] }}"
@@ -172,15 +169,11 @@ rest_command:
     method: GET
 ```
 
-{% endraw %}
-
 ### Using templates to change the payload based on entities
 
 The commands can be dynamic, using templates to insert values of other entities. Actions support variables for doing things with templates.
 
-In this example, uses [templates](/docs/configuration/templating/) for dynamic parameters.
-
-{% raw %}
+This example uses [templates](/docs/templating/) for dynamic parameters.
 
 ```yaml
 # Example configuration.yaml entry
@@ -197,11 +190,9 @@ rest_command:
     verify_ssl: true
 ```
 
-{% endraw %}
-
 ### How to test your new REST command
 
-Call the new action from [developer tools](/docs/tools/dev-tools/) in the sidebar with some `data` like:
+Call the new action from [Tools](/docs/tools/dev-tools/) in the sidebar with some `data` like:
 
 ```json
 {
@@ -216,10 +207,11 @@ Call the new action from [developer tools](/docs/tools/dev-tools/) in the sideba
 automation:
 - alias: "Arrive at Work"
   triggers:
-    - trigger: zone
-      entity_id: device_tracker.my_device
-      zone: zone.work
-      event: enter
+    - trigger: zone.entered
+      target:
+        entity_id: device_tracker.my_device
+      options:
+        zone: zone.work
   actions:
     - action: rest_command.my_request
       data:

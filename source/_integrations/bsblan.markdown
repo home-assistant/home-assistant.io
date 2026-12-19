@@ -1,29 +1,10 @@
 ---
-title: BSB-LAN
 description: Instructions on how to integrate BSBLan device into Home Assistant.
-ha_category:
-  - Button
-  - Climate
-  - Sensor
-  - Water heater
 ha_release: '0.110'
-ha_iot_class: Local Polling
-ha_config_flow: true
-ha_codeowners:
-  - '@liudger'
 ha_domain: bsblan
-ha_platforms:
-  - button
-  - climate
-  - diagnostics
-  - sensor
-  - water_heater
-ha_integration_type: device
-ha_zeroconf: true
-ha_quality_scale: silver
 ---
 
-The **BSB-Lan** {% term integration %} integrates [BSBLan](https://github.com/fredlcore/BSB-LAN) devices into Home Assistant.
+The **BSB-LAN** {% term integration %} integrates [BSB-LAN](https://github.com/fredlcore/BSB-LAN) devices into Home Assistant.
 
 BSBLan is a device that is made by `Frederik Holst` and with the help of many other contributors. The board v3 is designed for an Arduino Due with an Ethernet-Shield for web-based controlling of heating systems such as `Elco Thision`, `Brötje` and similar systems. Also available is an ESP32 version of the board.
 
@@ -33,107 +14,91 @@ It can interface with the heating system over Boiler-System-Bus, Local Process B
 
 For authentication, HTTP authentication using a username and password or using a passkey is supported. Use either one.
 
+If your heating system exposes more than one heating circuit, Home Assistant discovers the available circuits automatically during setup. The integration creates one main BSB-LAN device for shared entities, and adds each detected heating circuit as its own device, connected through the main BSB-LAN device, so you can control each zone independently.
+
+If your heating system changes later, for example after you enable an extra circuit in the controller, run the integration's reconfigure flow to let Home Assistant discover the updated circuit list.
+
 ## Supported functionality
 
-Depending on your system, the following entities are available:
+Depending on your system and the available heating circuits, the following entities are available:
 
 - Button
 - Climate
 - Diagnostics
+- Number
 - Sensor
 - Water heater
 
+### Device structure
+
+The integration groups entities by device in Home Assistant:
+
+- The main BSB-LAN device contains shared entities, like the **Sync time** button and the outside temperature sensor.
+- Each detected heating circuit appears as its own device, connected through the main BSB-LAN device, with its climate entity and temperature sensor.
+- If your system supports domestic hot water, it can also appear as its own device, connected through the main BSB-LAN device.
+
 ### Buttons
 
-- **Sync time**: Synchronizes the BSB-Lan device time with the current Home Assistant time. Use it when your device's time drifts or doesn't match Home Assistant's time.
+- **Sync time**: Synchronizes the BSB-LAN device time with the current Home Assistant time. Use it when your device's time drifts or doesn't match Home Assistant's time.
 
-The **Sync time** button appears under the **Configuration** section of the device page, not on your dashboards by default. You can also trigger the same synchronization programmatically using the `bsblan.sync_time` action, for example, in a daily automation.
+The **Sync time** button appears under the **Configuration** section of the device page, not on your dashboards by default. You can also trigger the same synchronization programmatically using the `bsblan.sync_time` action, such as in a daily automation.
+
+### Climate
+
+- Home Assistant creates one climate entity for each detected heating circuit.
+- These appear in Home Assistant as **Heating circuit 1** and **Heating circuit 2**, depending on what your system exposes.
+- Each heating circuit has its own device, connected through the main BSB-LAN device.
+
+The target temperature is the setpoint the controller uses right now. The mode and preset set which setpoint that is:
+
+- **Auto**: The heating circuit follows its time program. The preset shows whether the comfort or reduced level is in effect.
+- **Heat** with the **Comfort** preset: The heating circuit heats to the comfort setpoint until you change the mode or preset.
+- **Heat** with the **Eco** preset: The heating circuit heats to the reduced setpoint until you change the mode or preset.
+- **Off**: The heating circuit only heats to protect against frost. Selecting a preset switches it to **Heat**.
+
+In **Auto** mode, selecting a preset overrides the time program until its next switch point.
+
+In **Heat** mode, changing the target temperature changes the comfort setpoint, or the reduced setpoint when the **Eco** preset is active. In **Auto** and **Off** modes, the controller decides the setpoint, so changing the target temperature has no effect. To change the temperatures that **Auto** mode uses, change the [comfort and reduced temperatures](#numbers) of the heating circuit.
+
+Presets aren't available for controllers connected over PPS.
+
+### Water heater
+
+- If your heating system exposes domestic hot water controls, Home Assistant creates a water heater entity for it.
+- The water heater entity has its own device, connected through the main BSB-LAN device.
+- The target temperature is the hot water setpoint the controller uses right now, the nominal or the reduced one depending on its release program. Changing it changes that setpoint.
+- When the water heater is off, the target temperature shows the frost protection setpoint, and changing it does nothing.
+
+### Numbers
+
+Home Assistant creates number entities for the setpoints of each heating circuit and of the domestic hot water. They appear under the **Configuration** section of the heating circuit or domestic hot water device page.
+
+- **Comfort temperature** and **Reduced temperature**: the setpoints a heating circuit uses during the comfort and reduced periods of its time program.
+- **Nominal temperature** and **Reduced temperature**: the setpoints of the domestic hot water.
+
+You can change a setpoint at any time, even when the controller is not using it right now. The reduced setpoint can't be higher than the comfort or nominal one, so Home Assistant refuses a change that would break this order.
+
+A number entity only appears if your controller exposes that setpoint.
 
 ### Sensors
 
 The following sensors are available, depending on your heating system:
 
-- Inside temperature
+- Temperature, one for each heating circuit
 - Outside temperature
 - Total Energy (disabled by default)
 
-To use the **Total Energy** sensor, [enable the entity](/common-tasks/general/#enabling-or-disabling-entities) in Home Assistant.
+To use the **Total Energy** sensor, [enable the entity](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) in Home Assistant.
 
 {% note %}
 The **Total Energy** sensor is not real-time. It updates in 1 kWh steps, so the value changes only after another 1 kWh has been used.
 {% endnote %}
 
-
-## Actions
-
-The integration provides the following actions.
-
-### Action: Set hot water schedule
-
-The `bsblan.set_hot_water_schedule` action allows you to set the hot water heating schedule for your BSB-Lan device. Each day of the week can have one or more time slots when hot water heating should be active.
-
-- **Target**: `device_id`
-  - **Description**: The BSB-Lan device to configure.
-  - **Required**: Yes
-- **Data attributes**:
-  - **`monday_slots`**: List of time slots for Monday. Each slot contains `start_time` and `end_time`.
-    - **Optional**: Yes
-  - **`tuesday_slots`**: List of time slots for Tuesday. Each slot contains `start_time` and `end_time`.
-    - **Optional**: Yes
-  - **`wednesday_slots`**: List of time slots for Wednesday. Each slot contains `start_time` and `end_time`.
-    - **Optional**: Yes
-  - **`thursday_slots`**: List of time slots for Thursday. Each slot contains `start_time` and `end_time`.
-    - **Optional**: Yes
-  - **`friday_slots`**: List of time slots for Friday. Each slot contains `start_time` and `end_time`.
-    - **Optional**: Yes
-  - **`saturday_slots`**: List of time slots for Saturday. Each slot contains `start_time` and `end_time`.
-    - **Optional**: Yes
-  - **`sunday_slots`**: List of time slots for Sunday. Each slot contains `start_time` and `end_time`.
-    - **Optional**: Yes
-  - **`standard_values_slots`**: List of standard/default time slots. Each slot contains `start_time` and `end_time`.
-    - **Optional**: Yes
-
-Time slots are defined using time pickers for easy configuration without manual formatting. You only need to specify the days you want to configure.
-
-### Action `bsblan.sync_time`
-
-Synchronize Home Assistant time to the BSB-Lan device. Only updates if device time differs from Home Assistant time.
-
-- **Target**: `device_id`
-  - **Description**: The BSB-LAN device to sync time for.
-  - **Required**: Yes
-
-#### Examples
-
-Sync time for all BSB-Lan devices:
-
-```yaml
-action: bsblan.sync_time
-```
-
-Sync time for a specific device:
-
-```yaml
-action: bsblan.sync_time
-target:
-  device_id: "your_device_id"
-```
-
-Use in an automation to sync time daily:
-
-```yaml
-automation:
-  - alias: "Sync BSB-Lan time daily"
-    triggers:
-      - trigger: time
-        at: "03:00:00"
-    actions:
-      - action: bsblan.sync_time
-```
+{% include integrations/actions.md %}
 
 ## Examples
 
-The following examples show how to use the BSB-Lan integration actions in Home Assistant automations.
+The following examples show how to use the BSB-LAN integration actions in Home Assistant automations.
 
 ### Setting a weekday and weekend schedule
 
@@ -181,7 +146,6 @@ data:
 
 This example automatically adjusts the hot water schedule based on the season.
 
-{% raw %}
 
 ```yaml
 automation:
@@ -270,7 +234,6 @@ automation:
               end_time: "21:00:00"
 ```
 
-{% endraw %}
 
 For more documentation of the BSBLan device, check the [manual](https://docs.bsb-lan.de).
 
@@ -278,4 +241,8 @@ To see a more detailed listing of the reported systems which are successfully us
 
 [Supported heating systems](https://docs.bsb-lan.de/supported_heating_systems.html)
 
-The integration is tested with the stable firmware version `5.0.16-20250525002819`. A newer firmware version may not work because the API could have changed. For autodiscovery, use the latest release: [release 5.0](https://github.com/fredlcore/BSB-LAN/releases/tag/v5.0).
+The integration is tested with the stable firmware version `5.0.16-20250525002819`. A newer firmware version may not work because the API could have changed. For autodiscovery, use the latest release: [release 5.0](https://github.com/fredlcore/bsb-lan/releases/tag/v5.0).
+
+## Data updates
+
+The integration {% term polling polls %} the BSB-LAN device every 12 seconds for state and sensor values, and every 5 minutes for the domestic hot water settings. Each schedule is read at startup and again after Home Assistant writes that schedule.

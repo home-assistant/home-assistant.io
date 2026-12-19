@@ -20,12 +20,9 @@ related:
 
 The to-do list card allows you to add, edit, check-off, and clear items from your to-do list.
 
-<p class='img'>
-<img src='/images/dashboards/todo-list_card_shopping-list.png' alt='Screenshot of the to-do list card'>
-Screenshot of the to-do list card.
-</p>
+{% include dashboard/demo.html demo="todo_list_top" caption="The to-do list card." %}
 
-## Adding a to-do list card
+## Adding the to-do list card to a dashboard
 
 1. [Add the card using the **Add card** button](/dashboards/cards/#adding-cards-to-your-dashboard).
    - In the **By card** dialog, select the **To-do list** card.
@@ -141,6 +138,7 @@ due_date_period:
   calendar:
     period: day
     offset: 6
+```
 
 ## Examples
 

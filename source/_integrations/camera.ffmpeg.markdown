@@ -1,8 +1,6 @@
 ---
 title: "FFmpeg Camera"
 description: "Instructions on how to integrate a video feed via FFmpeg as a camera within Home Assistant."
-ha_category:
-  - Camera
 ha_release: 0.26
 ha_iot_class: Local Polling
 ha_domain: ffmpeg
@@ -31,7 +29,7 @@ name:
   required: false
   type: string
 extra_arguments:
-  description: Extra options to pass to `ffmpeg`, e.g., image quality or video filter options.
+  description: Extra options to pass to `ffmpeg`, such as image quality or video filter options.
   required: false
   type: string
   default: "-pred 1"

@@ -1,24 +1,7 @@
 ---
-title: ToGrill
 description: Control and monitor your ToGrill compatible BBQ thermometers.
-ha_iot_class: Local Push
-ha_config_flow: true
 ha_release: '2025.9'
-ha_category:
-  - Event
-  - Number
-  - Sensor
 ha_domain: togrill
-ha_bluetooth: true
-ha_platforms:
-  - event
-  - number
-  - select
-  - sensor
-ha_integration_type: device
-ha_codeowners:
-  - '@elupus'
-ha_quality_scale: bronze
 ---
 
 The **ToGrill** {% term integration %} allows you to connect your ToGrill compatible Bluetooth grill thermometer.
@@ -44,6 +27,7 @@ Many ToGrill compatible devices exist from many different vendors. Only a subset
 | Device                           | Model  |
 |----------------------------------|--------|
 | Rubicson - BBQ probe thermometer | Pro-05 |
+| MostEssential - BBQ thermometer  | AT-02  |
 
 ## Events
 
@@ -66,6 +50,22 @@ Many ToGrill compatible devices exist from many different vendors. Only a subset
 
 **Temperature**: The current temperature of the given temperature probe
 **Battery**: The current battery level of the device.
+**Estimated done**: The estimated time when the given probe reaches its target temperature. It is unknown when no target temperature is set, or while the probe is still collecting temperature history. Once the target is reached, it shows when that happened. The estimate only updates when it changes by more than a minute.
+**Cook phase**: The current phase of the cook for the given probe:
+
+- `collecting` - The probe has too little temperature history for an estimate yet.
+- `steady` - The temperature is not changing, such as a probe not inserted into anything.
+- `cooling` - The temperature is falling, such as a probe removed from the food.
+- `warming_up` - The temperature is rising faster and faster, such as just after the food is put on the grill.
+- `heating` - The temperature is rising at a steady or slowing rate towards the target.
+- `stall` - The temperature has stopped rising well below the target.
+- `done` - The target temperature has been reached.
+
+{% tip %}
+
+The estimate assumes a steady cooking temperature. Opening the lid, changing the heat, or moving the probe makes it less accurate until it has collected a few minutes of new temperature readings.
+
+{% endtip %}
 
 ## Select
 
@@ -77,6 +77,7 @@ Many ToGrill compatible devices exist from many different vendors. Only a subset
 **Target temperature**: The target temperature of the given temperature probe. Set value to 0 to disable target alarm.
 **Minimum temperature**: The minimum temperature the grill probe is allowed to reach. Set value to 0 to disable target alarm.
 **Maximum temperature**: The maximum temperature the grill probe is allowed to reach. Set value to 0 to disable target alarm.
+**Timer**: A countdown timer, in minutes, for the given probe. The device sounds an alarm when it reaches zero. Set value to 0 to stop the timer.
 **Alarm interval**: The interval in minutes between successive alarms.
 
 {% tip %}
@@ -84,6 +85,10 @@ Many ToGrill compatible devices exist from many different vendors. Only a subset
 **Target temperature** and the **Minimum temperature** / **Maximum temperature** are exclusive, and will disable the other setting when set on same probe.
 
 {% endtip %}
+
+## Buttons
+
+**Silence alarm**: Acknowledges an active alarm, silencing the device's buzzer for both temperature and timer alarms. The alarm targets themselves are not changed.
 
 ## Removing the integration
 

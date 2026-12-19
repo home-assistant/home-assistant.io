@@ -1,29 +1,7 @@
 ---
-title: EZVIZ
 description: Integrate EZVIZ camera within Home Assistant.
 ha_release: 0.107
-ha_category:
-  - Camera
-  - Update
-ha_iot_class: Cloud Polling
 ha_domain: ezviz
-ha_codeowners:
-  - '@RenierM26'
-ha_config_flow: true
-ha_platforms:
-  - alarm_control_panel
-  - binary_sensor
-  - button
-  - camera
-  - image
-  - light
-  - number
-  - select
-  - sensor
-  - siren
-  - switch
-  - update
-ha_integration_type: integration
 related:
   - docs: /dashboards/picture-glance/#creating-a-card-to-control-the-camera
     title: Controlling the camera from the dashboard
@@ -32,7 +10,7 @@ related:
 The **EZVIZ** integration uses the ezvizlife.com API to interact with the devices.
 It also exposes an RTSP stream, by using the local camera IPs (so the device hosting Home Assistant has to be able to access the local IP of the cameras).
 
-As there is no official documentation for the API, the integration retrieves data from the API used in the EZVIZ mobile app, [hosted here](https://apiieu.ezvizlife.com).
+The integration retrieves data from the API used in the EZVIZ mobile app, [hosted here](https://apiieu.ezvizlife.com).
 
 The password for each camera is usually written near the QR code. This could be underneath the device or in the user manual. It is usually referred to as the camera "verification code".
 
@@ -44,7 +22,11 @@ The local RTSP server on your camera needs to be enabled. To do that:
 - Select your camera.
 - Select the gear-like icon in the top-right corner > **Local Server Settings** > **enable RTSP**.
 
+If your camera turns RTSP off after a power cut, you can turn it back on from Home Assistant with the [Local RTSP switch](#local-rtsp-switch).
+
 {% include integrations/config_flow.md %}
+
+If two-step verification is enabled on your EZVIZ account, EZVIZ sends you a verification code during setup. Enter this code in the **Verification code** field to finish the setup.
 
 Your cameras will now show under integration options as "discovered devices". Please complete the setup for each camera to see the video stream within Home Assistant.
 
@@ -58,7 +40,7 @@ You can also change the camera options should you need to access a high or low r
 
 - Example: If you set the **Request Timeout** to 30 seconds (default option), Home Assistant will wait up to 30 seconds for a response from the EZVIZ API before timing out.
 
-- Please note this only works on the main EZVIZ cloud entity.
+- This only works on the main EZVIZ cloud entity.
 
 `Arguments passed to ffmpeg for cameras`:
 
@@ -70,67 +52,7 @@ You can also change the camera options should you need to access a high or low r
 
 - Cameras typically default to the main stream if this is invalid or not specified.
 
-- Please note this only works on the camera entities.
-
-### Action `ezviz.alarm_sound`
-
-If your EZVIZ camera supports warning sounds, you can use this action to set the intensity.
-
-| Data attribute | Description                                                                                          |
-| ---------------------- | ---------------------------------------------------------------------------------------------------- |
-| `entity_id`            | String or list of strings that point at `entity_id`s of cameras. Use `entity_id: all` to target all. |
-| `level`                | Set the sound level to 0 for Soft, 1 for Intensive or 2 to disable                                   |
-
-### Action `ezviz.ptz`
-
-If your EZVIZ camera supports <abbr title="pan, tilt, and zoom">PTZ</abbr>, you will be able to pan or tilt your camera.
-
-| Data attribute | Description                                                                                          |
-| ---------------------- | ---------------------------------------------------------------------------------------------------- |
-| `entity_id`            | String or list of strings that point at `entity_id`s of cameras. Use `entity_id: all` to target all. |
-| `direction`            | Direction of the movement. Allowed values: `up`, `down`, `left`, `right`                             |
-| `speed`                | (Optional) Speed to in which to move the camera. Allowed values: int from 1 to 9. Default: 5         |
-
-### Action `ezviz.set_alarm_detection_sensibility`
-
-If your EZVIZ camera supports motion detection, you will be able to set the sensitivity level using this action.
-
-| Data attribute | Description                                                                                          |
-| ---------------------- | ---------------------------------------------------------------------------------------------------- |
-| `entity_id`            | String or list of strings that point at `entity_id`s of cameras. Use `entity_id: all` to target all. |
-| `level`                | Sensibility level (1-6) for type 0 (Normal camera) or (1-100) for type 3 (PIR sensor camera).        |
-| `type_value`           | Type of detection. Options : 0 - Camera or 3 - PIR Sensor Camera.                                    |
-
-### Action `ezviz.sound_alarm`
-
-If your EZVIZ camera has a built-in siren, you can use this action to make a noise.
-
-| Data attribute | Description                                                                                          |
-| ---------------------- | ---------------------------------------------------------------------------------------------------- |
-| `entity_id`            | String or list of strings that point at `entity_id`s of cameras. Use `entity_id: all` to target all. |
-| `enable`               | Sound the alarm by setting this to 1 or stop the siren by setting this to 0.                         |
-
-### Action `ezviz.wake_device`
-
-If you have "sleep" mode enabled on your camera, you can use this action to wake it. Especially useful for battery cameras.
-
-| Data attribute | Description                                                                                          |
-| ---------------------- | ---------------------------------------------------------------------------------------------------- |
-| `entity_id`            | String or list of strings that point at `entity_id`s of cameras. Use `entity_id: all` to target all. |
-
-To enable/disable motion detection, use the Home Assistant built in actions. 
-
-### Action `camera.enable_motion_detection`
-
-| Data attribute | Description                                                                                          |
-| ---------------------- | ---------------------------------------------------------------------------------------------------- |
-| `entity_id`            | String or list of strings that point at `entity_id`s of cameras. Use `entity_id: all` to target all. |
-
-### Action `camera.disable_motion_detection`
-
-| Data attribute | Description                                                                                          |
-| ---------------------- | ---------------------------------------------------------------------------------------------------- |
-| `entity_id`            | String or list of strings that point at `entity_id`s of cameras. Use `entity_id: all` to target all. |
+- This only works on the camera entities.
 
 ### Alarm control panel entity
 
@@ -169,6 +91,14 @@ For battery powered cameras, you can use this entity to select the battery work 
 | Super power saving     | Sleep mode is on. Active live view can wake up the camera.                                           |
 | Custom                 | The camera will use the schedules registered in the app.                                            |
 
+### Local RTSP switch
+
+Cameras that you set up with their verification code get a **Local RTSP** switch. The switch shows whether the camera's local RTSP server is on and lets you turn it on or off. Cameras set up without a verification code do not get this switch.
+
+Home Assistant communicates with the camera directly over your local network (port 8000), without using the EZVIZ cloud. The camera must be reachable from Home Assistant. If the camera does not respond, or Home Assistant does not know its IP address, the switch becomes unavailable.
+
+After you change the switch, the camera restarts its local services. This can take up to a minute, so wait before you change the switch again. Home Assistant checks the state of the switch every 5 minutes.
+
 ### Light entity
 
 A light entity will be added to cameras + light combos. You can turn it on/off and set the brightness.
@@ -177,6 +107,21 @@ A light entity will be added to cameras + light combos. You can turn it on/off a
 
 The image entity represents the last detected event from a camera and visually represents the event within Home Assistant.
 
+### Motion event entity
+
+Each camera has a motion event entity. It fires every time the camera reports a new alarm, so you can use it to trigger automations on a detection. Doorbell rings and unlocks, which EZVIZ doorbells and intercoms also report as alarms, do not fire it.
+
+The event carries the alarm in its attributes:
+
+- `alarm_time`: the time of the alarm as reported by EZVIZ, for example `2026-11-17 12:00:20`.
+- `alarm_type_code`: the alarm code reported by EZVIZ, for example `10079`.
+- `alarm_type_name`: the alarm name reported by EZVIZ, for example `Smart Detection Alarm`.
+
+The integration reads the last alarm when it polls the EZVIZ API, every 30 seconds. An event can therefore arrive up to about 30 seconds after the detection, and if the camera reports more than one alarm between two polls, only the latest one fires an event. The alarm that is already present when Home Assistant starts is not fired as a new event.
+
+{% include integrations/actions.md %}
+
 ## Troubleshooting
 
-- `authentication failed`: The authentication requires an EZVIZ account with two-step verification disabled. Google, Facebook, TikTok, or other Oauth-based accounts will not work.
+- `authentication failed`: Google, Facebook, TikTok, or other OAuth-based accounts will not work. Use an EZVIZ account that signs in with a username and password.
+- `The verification code is invalid or has expired`: Enter the latest code that EZVIZ sent you. If the code still does not work, start the setup again to receive a new code.

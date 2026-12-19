@@ -99,6 +99,8 @@ tap_action:
 
 Open an external URL with a custom label and icon:
 
+{% include dashboard/demo.html demo="shortcut_url" caption="A shortcut to a website, with its own label and icon." %}
+
 ```yaml
 type: shortcut
 label: "Home Assistant docs"
@@ -110,6 +112,8 @@ tap_action:
 
 Launch the voice assistant:
 
+{% include dashboard/demo.html demo="shortcut_assist" caption="A shortcut to the voice assistant." %}
+
 ```yaml
 type: shortcut
 tap_action:
@@ -117,6 +121,8 @@ tap_action:
 ```
 
 Perform an action, with a custom color and a description:
+
+{% include dashboard/demo.html demo="shortcut_action" caption="A shortcut that performs an action, with its own color and a description." %}
 
 ```yaml
 type: shortcut
@@ -129,6 +135,8 @@ tap_action:
 ```
 
 Vertical layout:
+
+{% include dashboard/demo.html demo="shortcut_vertical" caption="A vertical shortcut." %}
 
 ```yaml
 type: shortcut

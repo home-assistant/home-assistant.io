@@ -1,33 +1,21 @@
 ---
-title: Home Assistant Cloud
-description: Enable the Home Assistant Cloud integration.
+description: Enable the Home Assistant Link integration.
+ha_categories:
+  - ai_voice.speech
+  - other_ecosystems
 ha_release: '0.60'
-ha_category:
-  - Backup
-  - Speech-to-text
-  - Text-to-speech
-  - Voice
-ha_iot_class: Cloud Push
-ha_codeowners:
-  - '@home-assistant/cloud'
 ha_domain: cloud
-ha_platforms:
-  - binary_sensor
-  - conversation
-  - stt
-  - tts
-ha_integration_type: system
 related:
   - url: https://support.nabucasa.com/hc/categories/24734619902749
-    title: Home Assistant Cloud user documentation
+    title: Home Assistant Link user documentation
   - docs: /voice_control/voice_remote_cloud_assistant/
-    title: Setting up a voice Assistant with Home Assistant Cloud
+    title: Setting up a voice Assistant with Home Assistant Link
 ---
 
-The Home Assistant Cloud allows you to quickly integrate your local Home Assistant with various cloud services, such as the following:
+The Home Assistant Link allows you to quickly integrate your local Home Assistant with various cloud services, such as the following:
 
 - [Amazon Alexa](https://support.nabucasa.com/hc/articles/25619363899677)
-- [Google Assistant](https://support.nabucasa.com/hc/articles/25619376817053)
+- [Google Home](https://support.nabucasa.com/hc/articles/25619376817053)
 - [Secure remote access](https://support.nabucasa.com/hc/sections/26496346499997)
 - [Speech-to-text](https://support.nabucasa.com/hc/articles/29718084245149)
 - [Text-to-speech](https://support.nabucasa.com/hc/articles/25619386304541)
@@ -40,7 +28,7 @@ The Home Assistant Cloud allows you to quickly integrate your local Home Assista
 This {% term integration %} is by default enabled, unless you've disabled or removed the [`default_config:`](/integrations/default_config/) line from your configuration. If that is the case, the following example shows you how to enable this integration manually:
 
 ```yaml
-# Example configuration.yaml entry to enable the cloud component
+# Example configuration.yaml entry to enable the Home Assistant Link integration
 cloud:
 ```
 
@@ -51,3 +39,63 @@ Once activated, go to the configuration panel in Home Assistant, create an accou
 ```yaml
 config:
 ```
+
+{% include integrations/actions.md %}
+
+## Home Assistant Link automation examples
+
+With the remote access actions, you decide when your Home Assistant is reachable from outside your home.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: turn on remote access when you leave home
+
+Only open up remote access when you actually need it. This automation turns it on when you leave home.
+
+- **Trigger**: Zone left
+  - **Target**: You
+  - **Zone**: Home
+- **Action**: Home Assistant Link: Enable Home Assistant Link remote access
+
+{% details "YAML example for turning on remote access when you leave" %}
+
+{% example %}
+automation: |
+  alias: "Turn on remote access when I leave"
+  triggers:
+    - trigger: zone.left
+      target:
+        entity_id: person.you
+      options:
+        zone: zone.home
+  actions:
+    - action: cloud.remote_connect
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: turn off remote access when you get home
+
+When you're home, you reach Home Assistant on your local network. This automation turns remote access off when you arrive.
+
+- **Trigger**: Zone entered
+  - **Target**: You
+  - **Zone**: Home
+- **Action**: Home Assistant Link: Disable Home Assistant Link remote access
+
+{% details "YAML example for turning off remote access when you get home" %}
+
+{% example %}
+automation: |
+  alias: "Turn off remote access when I get home"
+  triggers:
+    - trigger: zone.entered
+      target:
+        entity_id: person.you
+      options:
+        zone: zone.home
+  actions:
+    - action: cloud.remote_disconnect
+{% endexample %}
+
+{% enddetails %}

@@ -1,26 +1,7 @@
 ---
-title: Volvo
 description: Instructions on setting up Volvo within Home Assistant.
 ha_release: 2025.8
-ha_iot_class: Cloud Polling
-ha_codeowners:
-  - '@thomasddn'
 ha_domain: volvo
-ha_integration_type: device
-ha_config_flow: true
-ha_category:
-  - Binary sensor
-  - Button
-  - Lock
-  - Sensor
-ha_platforms:
-  - binary_sensor
-  - button
-  - device_tracker
-  - diagnostics
-  - lock
-  - sensor
-ha_quality_scale: platinum
 related:
   - url: https://developer.volvocars.com/
     title: Volvo developer portal
@@ -65,7 +46,7 @@ To avoid hitting request limits, **create one API application per vehicle** you 
 {% note %}
 Home Assistant will use account linking provided by Nabu Casa for authenticating with Volvo. This service is **provided for free**, does not require a Nabu Casa subscription, and is the preferred way of using this integration.
 
-Read the "**Using custom application credentials**"-section if you have the [cloud integration](/integrations/cloud) disabled.
+Read the "Using custom application credentials" section if you have the [Home Assistant Link integration](/integrations/cloud/) disabled.
 {% endnote %}
 
 {% details "Using custom application credentials" icon="mdi:account-key" %}
@@ -162,7 +143,7 @@ The **Volvo** integration provides the following entities.
 - **Lock reduced guard**: Locks the vehicle with reduced guard.
 
 {% important %}
-Volvo removed the **Honk** and **Flash** buttons from the official app because they can drain the vehicle's 12&nbsp;V battery.
+The **Honk** and **Flash** controls have caused 12&nbsp;V battery drain issues in the past.
 Use them with care!
 {% endimportant %}
 
@@ -228,31 +209,16 @@ Go to Volvo's developer portal to view [the list of supported models](https://de
 - **Trip automatic average fuel consumption**: Average fuel consumption on the automatic trip meter.
 - **Trip manual average fuel consumption**: Average fuel consumption on the manual trip meter.
 
-## Actions
-
-### Get image URL
-
-The action `get_image_url` retrieves the URL of your vehicle-specific images.
-Get all URLs at once, or select one or more angles.
-
-{% configuration_basic %}
-Entry:
-  description: "The entry ID to retrieve the vehicle images for."
-Images:
-  description: "The image angles to retrieve. Leave empty to get all images."
-{% endconfiguration_basic %}
+{% include integrations/actions.md %}
 
 ## Examples
 
-### Notify if doors are left open
+### Automation: Notify if doors are left open
 
-Send a notification to your mobile phone if at least one door is open for 5 minutes.
-
-{% raw %}
+This example sends a notification when one of the selected doors or the tailgate remains open for five minutes.
 
 ```yaml
-alias: Notify me if doors are left open for 5 minutes
-description: ""
+alias: "Notify if Volvo doors are left open"
 triggers:
   - trigger: state
     entity_id:
@@ -263,21 +229,14 @@ triggers:
       - binary_sensor.volvo_YOUR_MODEL_tailgate
     to: "on"
     for:
-      hours: 0
       minutes: 5
-      seconds: 0
-conditions: []
 actions:
-  - data:
-      data:
-        url: /lovelace/volvo
-      title: 🚘 Volvo
-      message: You've left some doors open. Don't give thiefs a chance!
-    action: notify.mobile_app_phone_john_doe
-mode: single
+  - action: notify.send_message
+    target:
+      entity_id: notify.my_device
+    data:
+      message: "A Volvo door or the tailgate has been left open for five minutes."
 ```
-
-{% endraw %}
 
 ### Estimated charging finish time
 
@@ -286,7 +245,8 @@ The Volvo API only provides an estimated charging time (in minutes). To calculat
 {% raw %}
 
 ```jinja2
-{% set charging_time = states('sensor.volvo_YOUR_MODEL_estimated_charging_time') | int(0) %}
+{% set charging_time =
+  states('sensor.volvo_YOUR_MODEL_estimated_charging_time') | int(0) %}
 {% if charging_time > 0 -%}
   {% set new_time = now() + timedelta(minutes=charging_time) %}
   {{ new_time }}
@@ -322,16 +282,15 @@ The official Volvo app has access to a more feature-rich API. As a result, this 
 - Some models will report `fault` if there is no power from the charger (for example, because the charger was paused) while being connected.
 - This field is poorly documented in the API, and therefore, we need to learn the possible values along the way. If an unknown value is detected, the entity will become `unavailable` and a warning will be logged. Please [open a ticket](https://github.com/home-assistant/core/issues/new?template=bug_report.yml) - if no one else has - with the value mentioned in the log.
 
-### Recharge API
+### API availability
 
 #### Symptoms
 
-The **Volvo** {% term integration %} does not show recharge entities, or they are unavailable.
-This happens because sometimes the Volvo recharge API does not respond properly.
+Entities from the **Volvo** {% term integration %} can become unavailable when one or more Volvo API endpoints do not respond properly.
 
 #### Resolution
 
-The integration will automatically re-enable the recharge entities once the API becomes available again.
+The integration will automatically re-enable affected entities once the API becomes available again.
 
 ## Removing the integration
 

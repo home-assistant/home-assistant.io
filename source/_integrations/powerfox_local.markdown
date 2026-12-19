@@ -1,21 +1,7 @@
 ---
-title: Powerfox Local
 description: Instructions on how to integrate a Powerfox device locally with Home Assistant.
-ha_category:
-  - Energy
-  - Sensor
 ha_release: 2026.3
-ha_iot_class: Local Polling
-ha_config_flow: true
-ha_codeowners:
-  - '@klaasnicolaas'
 ha_domain: powerfox_local
-ha_platforms:
-  - diagnostics
-  - sensor
-ha_integration_type: device
-ha_quality_scale: platinum
-ha_zeroconf: true
 ---
 
 The **Powerfox Local** {% term integration %} allows you to gather data from your [Poweropti](https://shop.powerfox.energy/collections/frontpage) device directly over your local network, without relying on the Powerfox cloud API.
@@ -69,8 +55,6 @@ This integration does not provide additional actions.
 Use this automation to keep an eye on sudden peaks in your electricity usage. When the Poweropti sensor reports more than 4 kW for two minutes, Home Assistant sends a notification so you can react quickly (for example by switching off large loads).
 
 {% details "Example YAML automation" %}
-{% raw %}
-
 ```yaml
 alias: "Powerfox high usage alert"
 description: "Notify me when the Poweropti meter reports sustained high power draw."
@@ -81,13 +65,13 @@ triggers:
     for:
       minutes: 2
 actions:
-  - action: notify.mobile_app_phone
+  - action: notify.send_message
+    target:
+      entity_id: notify.my_device
     data:
       title: "High consumption detected"
       message: "Poweropti currently reports {{ states('sensor.poweropti_power') }} W."
 ```
-
-{% endraw %}
 {% enddetails %}
 
 Replace the threshold value and the `notify` target with the entities that exist in your installation.

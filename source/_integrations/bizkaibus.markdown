@@ -1,21 +1,10 @@
 ---
-title: Bizkaibus
 description: Instructions on how to integrate timetable data for traveling on Bizkaibus within Home Assistant.
-ha_category:
-  - Sensor
-  - Transport
-ha_iot_class: Cloud Polling
 ha_release: 0.93
-ha_codeowners:
-  - '@UgaitzEtxebarria'
 ha_domain: bizkaibus
-ha_platforms:
-  - sensor
-ha_integration_type: integration
 related:
   - docs: /docs/configuration/
     title: Configuration file
-ha_quality_scale: legacy
 ---
 
 The **Bizkaibus** {% term integration %} will give you the time until the next bus in the selected stop.
@@ -41,7 +30,7 @@ stopid:
   required: true
   type: string
 route:
-  description: The ID of the bus route to get information for. This is the same as the bus number, e.g., `A3641`.
+  description: The ID of the bus route to get information for. This is the same as the bus number, for example, `A3641`.
   required: true
   type: string
 name:
