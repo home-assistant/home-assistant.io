@@ -152,7 +152,7 @@ template:
 
 ### Data freshness
 
-- The data feed is updated hourly and the integration polls every 30 minutes, so the displayed value can be up to an hour and a half behind the latest data.
+- The data feed is updated hourly and the integration polls every 30 minutes.
 - If a poll fails, the integration keeps the previous data until the next successful poll.
 
 ### Granularity
