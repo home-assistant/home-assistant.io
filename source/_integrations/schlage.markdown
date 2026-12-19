@@ -57,7 +57,7 @@ For a WiFi lock, select **Schlage Home account** and enter your account details.
 
 For an unpaired Sense, select **Schlage Sense via Bluetooth**, enter the lock's Bluetooth address, and follow the pairing instructions on screen. Check that the reported state matches the bolt before closing the door.
 
-If setup closes after pairing, enter the same Bluetooth address to resume. If Home Assistant cannot verify ownership after an interruption, it stops setup to protect the existing pairing.
+If setup closes after pairing, enter the same Bluetooth address to resume. Only confirm a new pairing if you have factory reset the lock.
 
 {% configuration_basic %}
 Username:
@@ -68,13 +68,11 @@ Password:
 
 ## Reconfiguration
 
-If the email address or password of your Schlage account changes, you don't need to remove the integration:
+Use **Reconfigure** to pair a factory-reset Sense again or update your Schlage Home sign-in details.
 
 1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select **Schlage**.
 2. Next to the entry, select the three dots {% icon "mdi:dots-vertical" %} menu, then select **Reconfigure**.
-3. Enter the email address and password of the same Schlage account.
-
-You can't switch to a different Schlage account this way.
+3. For Sense, confirm the factory reset and follow the pairing instructions. For WiFi locks, enter the email address and password of the same Schlage account.
 
 ## Supported functionality
 
