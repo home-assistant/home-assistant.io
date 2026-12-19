@@ -62,6 +62,12 @@ The action returns the capabilities of the lock. The response includes the follo
 - `max_pin_length`: The maximum allowed PIN length.
 - `min_rfid_length`: The minimum allowed RFID length.
 - `max_rfid_length`: The maximum allowed RFID length.
+- `supports_week_day_schedules`: Whether the lock supports week day access schedules. See [Set week day schedule](/actions/matter.set_week_day_schedule/).
+- `max_week_day_schedules_per_user`: The maximum number of week day schedules each user can have.
+- `supports_year_day_schedules`: Whether the lock supports year day access schedules. See [Set year day schedule](/actions/matter.set_year_day_schedule/).
+- `max_year_day_schedules_per_user`: The maximum number of year day schedules each user can have.
+- `supports_holiday_schedules`: Whether the lock supports holiday schedules. See [Set holiday schedule](/actions/matter.set_holiday_schedule/).
+- `max_holiday_schedules`: The maximum number of holiday schedules the lock can hold.
 
 Fields that the lock does not report are returned without a value.
 
