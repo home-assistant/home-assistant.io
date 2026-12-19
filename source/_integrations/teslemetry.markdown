@@ -194,6 +194,8 @@ Only vehicle controls send commands over Bluetooth. While a paired vehicle that 
 |Button|Honk horn|Yes|—|Yes|
 |Button|Keyless driving|Yes|—|Yes|
 |Button|Play fart|Yes|—|Yes|
+|Button|Start battery preconditioning|Yes|—|Yes|
+|Button|Stop battery preconditioning|Yes|—|Yes|
 |Button|Wake|Yes|—|Yes|
 |Climate|Cabin overheat protection|Yes|Both|Yes|
 |Climate|Climate|Yes|Both|Yes|
