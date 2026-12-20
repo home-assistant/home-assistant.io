@@ -56,3 +56,15 @@ This hierarchical view helps you understand which devices are consuming energy, 
 {% important %}
 To set up a hierarchy, you must first add all related entities as individual devices in the energy dashboard. Only devices that are already listed under individual devices can be selected as "upstream device" for other devices.
 {% endimportant %}
+
+## Tracking electricity use by floor
+
+You can assign one meter per floor. The meter stays in its original area.
+
+1. Under **Individual electrical devices**, edit the meter that measures the whole floor.
+2. Clear **Upstream device** before assigning a floor.
+3. Select **Metered floor** and choose the floor.
+
+Add a power sensor to the meter to also show the floor total in the live power flow.
+
+The dashboard counts devices on that floor toward the meter’s total unless they already have an upstream device.
