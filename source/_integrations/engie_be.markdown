@@ -129,7 +129,7 @@ ENGIE publishes peaks after the fact, so these sensors tell you that a peak has 
 
 [Happy Hours](https://www.engie.be/nl/happyhours/) are windows during which ENGIE offers free renewable electricity because of a surplus of solar or wind energy. During these windows you pay only network costs, taxes and levies. ENGIE announces Happy Hours a day in advance by email and in the ENGIE Smart App. They have no fixed schedule and usually fall between March and September.
 
-When the Happy Hours service is enabled on your account, each address gets the following diagnostic timestamp sensors:
+When the Happy Hours service is enabled for an address, that address gets the following diagnostic timestamp sensors:
 
 - **Happy Hours next start**: start of the current or next upcoming Happy Hours window
 - **Happy Hours next end**: end of the current or next upcoming Happy Hours window
