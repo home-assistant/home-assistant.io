@@ -61,7 +61,9 @@ To set up file access on the Home Assistant Operating System, follow these steps
 
 Once you have located the config folder, you can edit your `configuration.yaml` file. How you edit the file depends on the editor you set up in step 1:
 
-- **If you are using the File editor app**: Open the app, navigate to the `/config` folder in the file browser on the left, and select the `configuration.yaml` file to open it in the editor.
+- **If you are using the File editor app**: Open the app and select `configuration.yaml` in the file browser on the left.
+  The app opens your configuration directory as `/homeassistant`, which is the same directory that Home Assistant uses as `/config`.
+  You do not need to move the file into a subfolder named `config`.
 - **If you are using the Studio Code Server app**: Open the app, use the file explorer on the left to navigate to the `configuration.yaml` file, and select it to open in the editor.
 - **If you are using Samba to access files**: Navigate to the shared folder on your computer, locate the `configuration.yaml` file, and open it with your favorite text editor like [Notepad++](https://notepad-plus-plus.org/) or [Visual Studio Code](https://code.visualstudio.com/).
 

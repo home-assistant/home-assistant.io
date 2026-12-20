@@ -34,43 +34,75 @@ Some parking garages don't have long-term parking spaces, in which case the 2 sp
 
 Each parking garage also has a binary sensor, which indicates whether there are problems in the data provision from the API. When it indicates `ok` everything is fine. If the state changes to `problem`, the upstream data might not be up to date or reliable and will remain in this state until new data is coming in.
 
-## Examples
+## Garages Amsterdam automation examples
+
+Use the parking garage sensors to know when a garage is filling up or its data is unreliable. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
 
 ### Automation: Act when parking availability is low
 
-This example sends a notification when fewer than 25 short-term parking spaces are available.
+Send a notification when fewer than 25 short-term parking spaces are available.
 
-```yaml
-alias: "Parking garage availability is low"
-triggers:
-  - trigger: numeric_state
-    entity_id: sensor.garage_free_space_short
-    below: 25
-actions:
-  - action: notify.send_message
-    target:
-      entity_id: notify.my_device
-    data:
-      message: "Fewer than 25 short-term parking spaces are available."
-```
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Short parking free space (`sensor.garage_free_space_short`)
+  - **Below**: `25`
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Message**: `Fewer than 25 short-term parking spaces are available.`
+
+{% details "YAML example for a low parking availability notification" %}
+
+Replace the entity IDs with the ones of your garage sensor and notification device.
+
+{% example %}
+automation: |
+  alias: "Parking garage availability is low"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.garage_free_space_short
+      below: 25
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: "Fewer than 25 short-term parking spaces are available."
+{% endexample %}
+
+{% enddetails %}
 
 ### Automation: Act when garage data has a problem
 
-This example sends a notification when the garage data problem sensor turns on.
+Send a notification when the garage data problem sensor turns on.
 
-```yaml
-alias: "Parking garage data problem"
-triggers:
-  - trigger: state
-    entity_id: binary_sensor.garage_data_problem
-    to: "on"
-actions:
-  - action: notify.send_message
-    target:
-      entity_id: notify.my_device
-    data:
-      message: "The parking garage data may be outdated or unreliable."
-```
+- **Trigger**: State changed
+  - **Entity**: State (`binary_sensor.garage_data_problem`)
+  - **To**: Problem
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Message**: `The parking garage data may be outdated or unreliable.`
+
+{% details "YAML example for a garage data problem notification" %}
+
+Replace the entity IDs with the ones of your garage binary sensor and notification device.
+
+{% example %}
+automation: |
+  alias: "Parking garage data problem"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.garage_data_problem
+      to: "on"
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: "The parking garage data may be outdated or unreliable."
+{% endexample %}
+
+{% enddetails %}
 
 ## Removing the integration
 
