@@ -10,8 +10,12 @@
   "categories": [
     "security_safety.locks_access"
   ],
+  "connectivity": [
+    "bluetooth"
+  ],
   "platforms": [
     "binary_sensor",
+    "event",
     "lock",
     "sensor"
   ],
