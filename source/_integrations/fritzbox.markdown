@@ -9,6 +9,7 @@ The **FRITZ!SmartHome** {% term integration %} for Home Assistant allows you to 
 #### Tested devices
 
 - FRITZ!Box routers
+  - FRITZ!Box 4050
   - [FRITZ!Box 5590 Fiber][fritzbox_5590_fiber]
   - FRITZ!Box 6490 Cable
   - FRITZ!Box 6591 Cable
