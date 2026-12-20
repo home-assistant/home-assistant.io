@@ -98,26 +98,45 @@ Common use cases include:
 
 {% include integrations/actions.md %}
 
-## Example
+## myUplink automation examples
 
-Automation that will send a notification to a smartphone when the hot water reserve is getting low. In this example a temperature below 42°C in the middle of the water tank will trigger the notification. Note that actual entity name varies between models of heat pumps. You will have to adapt the yaml code to your own installation.
+Use the myUplink sensors to get notified about your heat pump. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
-```yaml
-automation:
-  - alias: "Notify on low hot water reserve"
-    triggers:
-      - trigger: numeric_state
-        entity_id:
-          - sensor.your_pump_hot_water_charging_bt6
-        below: 42
-    actions:
-      - action: notify.send_message
-        target:
-          entity_id: notify.my_device
-        data:
-          message: "Hot water reserve is getting low."
-          title: "Water heater"
-```
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Notifying on low hot water reserve
+
+Send a notification to your phone when the hot water reserve is getting low. In this example, a temperature below 42°C in the middle of the water tank triggers the notification.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Your heat pump hot water sensor (`sensor.your_pump_hot_water_charging_bt6`)
+  - **Below**: `42`
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: `Water heater`
+  - **Message**: `Hot water reserve is getting low.`
+
+{% details "YAML example for a notification on low hot water reserve" %}
+
+Replace the entity IDs with the ones of your hot water temperature sensor and notification device. The name of this sensor differs between heat pump models.
+
+{% example %}
+automation: |
+  alias: "Notify on low hot water reserve"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.your_pump_hot_water_charging_bt6
+      below: 42
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: "Hot water reserve is getting low."
+        title: "Water heater"
+{% endexample %}
+
+{% enddetails %}
 
 ## Data updates
 

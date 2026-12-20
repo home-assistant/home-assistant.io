@@ -71,43 +71,83 @@ listen:
       default: "s3:ObjectCreated:*"
 {% endconfiguration %}
 
-## Automations
+{% include integrations/actions.md %}
 
-Automations can be triggered on new files created on the Minio server using the `data_template`.
+## Minio automation examples
 
-```yaml
-#Automatically upload new local files
-automation:
-- alias: "Upload camera snapshot"
+Use the Minio actions and bucket notifications to move files between Home Assistant and your Minio server. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Uploading new local files
+
+Upload new files from a folder watched by the [Folder watcher](/integrations/folder_watcher/) integration to a Minio bucket, sorted by date, and remove the local file afterwards. The `shell_command.remove_file` action is a [shell command](/integrations/shell_command/) you define yourself. It gets the path of the new file as `file`, which you can only set in YAML mode.
+
+- **Trigger**: Manual event received
+  - **Event type**: `folder_watcher`
+  - **Event data**: `event_type: created`
+- **Action**: Delay
+  - **Duration**: 1 second
+- **Action**: Put
+  - **Bucket**: `camera-image-object-detection`
+  - **File path** and **Key**: The templates from the YAML example
+- **Action**: Delay
+  - **Duration**: 1 second
+- **Action**: remove_file
+
+{% details "YAML example for uploading new local files" %}
+
+Replace `camera-image-object-detection` with the name of your bucket, and `shell_command.remove_file` with the shell command that removes a file on your system.
+
+{% example %}
+automation: |
+  alias: "Upload camera snapshot"
   triggers:
     - trigger: event
       event_type: folder_watcher
       event_data:
         event_type: created
   actions:
-    - delay: "00:00:01"
+    - delay:
+        seconds: 1
     - action: minio.put
       data:
         file_path: "{{ trigger.event.data.path }}"
         bucket: "camera-image-object-detection"
-        key: "input/{{ now().year }}/{{ (now().month | string).zfill(2) }}/{{ (now().day | string).zfill(2) }}/{{ trigger.event.data.file }}"
-    - delay: "00:00:01"
+        key: >
+          input/{{ now().strftime('%Y/%m/%d') }}/{{ trigger.event.data.file }}
+    - delay:
+        seconds: 1
     - action: shell_command.remove_file
       data:
         file: "{{ trigger.event.data.path }}"
+{% endexample %}
 
-- alias: "Download new Minio file"
+{% enddetails %}
+
+### Automation: Downloading new Minio files
+
+Download new files from Minio to the `/tmp` folder when the integration receives a bucket notification.
+
+- **Trigger**: Manual event received
+  - **Event type**: `minio`
+- **Action**: Get
+  - **Bucket**, **Key**, and **File path**: The templates from the YAML example
+
+{% details "YAML example for downloading new Minio files" %}
+
+{% example %}
+automation: |
+  alias: "Download new Minio file"
   triggers:
     - trigger: event
       event_type: minio
-
-  conditions: []
   actions:
     - action: minio.get
       data:
-        bucket: "{{trigger.event.data.bucket}}"
-        key: "{{trigger.event.data.key}}"
+        bucket: "{{ trigger.event.data.bucket }}"
+        key: "{{ trigger.event.data.key }}"
         file_path: "/tmp/{{ trigger.event.data.file_name }}"
-```
+{% endexample %}
 
-{% include integrations/actions.md %}
+{% enddetails %}
