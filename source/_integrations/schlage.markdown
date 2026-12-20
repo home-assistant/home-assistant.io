@@ -79,6 +79,7 @@ The **Schlage** integration provides the following entities for each lock.
 ### Sensors
 
 - **Battery**: The remaining battery level of the lock, as a percentage.
+- **Battery voltage**: The voltage of the lock's batteries, measured while the motor is idle. Useful with rechargeable batteries, for which the battery percentage is not accurate. This entity is disabled by default.
 
 ### Switches
 
