@@ -162,7 +162,8 @@ automation: |
         entity_id: media_player.kitchen_speaker
       data:
         limit: 100
-        offset: "{{ queue_info['media_player.kitchen_speaker'].current_index + 1 }}"
+        offset: >
+          {{ queue_info['media_player.kitchen_speaker'].current_index + 1 }}
       response_variable: upcoming
     - action: music_assistant.move_queue_item
       target:
