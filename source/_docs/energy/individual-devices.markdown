@@ -61,9 +61,12 @@ To set up a hierarchy, you must first add all related entities as individual dev
 
 You can assign one meter per floor. The meter stays in its original area.
 
-1. Under **Individual electrical devices**, edit the meter that measures the whole floor.
-2. Clear **Upstream device** before assigning a floor.
-3. Select **Metered floor** and choose the floor.
+1. Go to {% my config_energy title="**Settings** > **Dashboards** > **Energy**" %}.
+2. Open the **Electricity** tab.
+3. Under **Individual electrical devices**, edit the meter that measures the whole floor.
+4. Clear **Upstream device** before assigning a floor.
+5. Select **Metered floor** and choose the floor.
+6. Select **Save**.
 
 Add a power sensor to the meter to also show the floor total in the live power flow.
 
