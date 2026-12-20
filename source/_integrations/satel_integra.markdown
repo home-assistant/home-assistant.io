@@ -65,20 +65,7 @@ To create the respective entities, select the **Add partition**, **Add zone**, *
 
 Result: Each partition will have its own alarm panel. Each zone will have a main binary sensor for its violation state, plus **Tamper** and **Bypass** binary sensors that are disabled by default. Each output will have a binary sensor, and a switch will be created for each switchable output. Sensors will be created for each zone that has temperature sensor support enabled.
 
-Having configured the zones and the outputs, you can use them for automation, such as to react on the movement in your bedroom.
-For example:
-
-```yaml
-  alias: "Flick the input switch when movement in bedroom detected"
-  triggers:
-    - trigger: state
-      entity_id: "binary_sensor.bedroom"
-      to: "on"
-  actions:
-    - action: input_boolean.turn_on
-      target:
-        entity_id: input_boolean.movement_detected
-```
+Having configured the zones and the outputs, you can use them in automations, such as to react to movement in your bedroom. For an example, see the [Satel Integra automation examples](#satel-integra-automation-examples).
 
 ## Supported functionality
 
@@ -130,6 +117,41 @@ The individual trouble sensors are disabled by default. See [Enabling and disabl
 - **Telephone line no signal trouble**: Whether there is no signal detected on the telephone line.
 - **Telephone line voltage or auxiliary processor trouble**: Whether there is a telephone line voltage fault or an auxiliary processor fault, depending on the panel model.
 - **Monitoring station {number} trouble**: Whether there is a trouble communicating with the specified monitoring station (stations 1–2).
+
+{% enddetails %}
+
+## Satel Integra automation examples
+
+Use your alarm zones and outputs to react to what happens in your home. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Turning on a helper when there is movement in the bedroom
+
+Turn on a toggle {% term helper %} when the bedroom zone detects movement. This example uses a zone with the **Motion** zone type. The **Movement detected** toggle is a helper that you create separately under {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %}.
+
+- **Trigger**: State changed
+  - **Entity**: Bedroom (`binary_sensor.bedroom`)
+  - **To**: Detected
+- **Action**: Turn on input boolean
+  - **Target**: Movement detected (`input_boolean.movement_detected`)
+
+{% details "YAML example for turning on a helper when there is movement in the bedroom" %}
+
+Replace the entity IDs with the ones of your zone and toggle helper.
+
+{% example %}
+automation: |
+  alias: "Flick the input switch when movement in bedroom detected"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.bedroom
+      to: "on"
+  actions:
+    - action: input_boolean.turn_on
+      target:
+        entity_id: input_boolean.movement_detected
+{% endexample %}
 
 {% enddetails %}
 

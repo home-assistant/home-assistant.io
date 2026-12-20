@@ -280,21 +280,35 @@ So, for example, to trigger an action when somebody presses the doorbell, you wo
       Sound: 9
 ```
 
-*A more complete example with scene activation:*
+For a complete automation that uses this trigger, see the [automation that activates a scene with a doorbell button](#automation-activating-a-scene-with-a-doorbell-button).
 
-```yaml
-light:
-  platform: demo
+{% include integrations/actions.md %}
 
-scene:
-  name: WelcomeScene
-  entities:
-    light.bed_light: on
-    light.ceiling_lights: off
+## RFXCOM RFXtrx automation examples
 
-automation:
-  - alias: "Use doorbell button to trigger scene"
-    triggers:
+Use the events of your RFXtrx devices to control your home. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Activating a scene with a doorbell button
+
+Activate a scene when someone presses the Byron doorbell button from the [Events](#events) example.
+
+- **Trigger**: Manual event received
+  - **Event type**: `rfxtrx_event`
+  - **Event data**: `packet_type: 22`, `sub_type: 0`, `id_string: "00:90"`, and `values` with `Sound: 9`
+- **Action**: Activate scene
+  - **Target**: Welcome scene (`scene.welcomescene`)
+
+{% details "YAML example for activating a scene with a doorbell button" %}
+
+Replace the event data with the values of your device, and the entity ID with the one of your scene.
+
+<!-- textlint-disable terminology -->
+{% example %}
+automation: |
+  alias: "Use doorbell button to trigger scene"
+  triggers:
     - trigger: event
       event_type: rfxtrx_event
       event_data:
@@ -303,13 +317,14 @@ automation:
         id_string: "00:90"
         values:
           Sound: 9
-    actions:
-      - action: scene.turn_on
-        target:
-          entity_id: scene.welcomescene
-```
+  actions:
+    - action: scene.turn_on
+      target:
+        entity_id: scene.welcomescene
+{% endexample %}
+<!-- textlint-enable terminology -->
 
-{% include integrations/actions.md %}
+{% enddetails %}
 
 ## Generate codes
 

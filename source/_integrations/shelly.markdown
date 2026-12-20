@@ -360,35 +360,7 @@ The simplest way to create automations is to use the Home Assistant automation e
 3. In the Trigger dropdown menu, select `Button double clicked`.
 4. Set any conditions and actions to complete your automation.
 
-You can also create automations using YAML, for example:
-
-```yaml
-- alias: "Toggle living room light"
-  triggers:
-    - trigger: event
-      event_type: shelly.click
-      event_data:
-        device: shellyswitch25-AABBCC
-        channel: 1
-        click_type: single
-  actions:
-    - action: light.toggle
-      target:
-        entity_id: light.living_room
-
-- alias: "Toggle living room lamp"
-  triggers:
-    - trigger: event
-      event_type: shelly.click
-      event_data:
-        device: shellyswitch25-AABBCC
-        channel: 2
-        click_type: long
-  actions:
-    - action: light.toggle
-      target:
-        entity_id: light.lamp_living_room
-```
+For examples in YAML, see the [Shelly automation examples](#shelly-automation-examples).
 
 ### Possible values for `click_type`
 
@@ -455,6 +427,76 @@ Trigger reboot of device.
   - triggers the reboot
 
 {% include integrations/actions.md %}
+
+## Shelly automation examples
+
+Use the `shelly.click` events to control your home with the switches and buttons connected to your Shelly devices. To find the event data of your device, see [Listening for events](#listening-for-events). Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Toggling a light with a single press
+
+Toggle the living room light when you press the switch on the first channel once.
+
+- **Trigger**: Manual event received
+  - **Event type**: `shelly.click`
+  - **Event data**: `device: shellyswitch25-AABBCC`, `channel: 1`, and `click_type: single`
+- **Action**: Toggle light
+  - **Target**: Living room light (`light.living_room`)
+
+{% details "YAML example for toggling a light with a single press" %}
+
+Replace `shellyswitch25-AABBCC` with the name of your Shelly device from the event data, and the entity ID with the one of your light.
+
+{% example %}
+automation: |
+  alias: "Toggle living room light"
+  triggers:
+    - trigger: event
+      event_type: shelly.click
+      event_data:
+        device: shellyswitch25-AABBCC
+        channel: 1
+        click_type: single
+  actions:
+    - action: light.toggle
+      target:
+        entity_id: light.living_room
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Toggling a lamp with a long press
+
+Toggle the living room lamp when you press and hold the switch on the second channel.
+
+- **Trigger**: Manual event received
+  - **Event type**: `shelly.click`
+  - **Event data**: `device: shellyswitch25-AABBCC`, `channel: 2`, and `click_type: long`
+- **Action**: Toggle light
+  - **Target**: Living room lamp (`light.lamp_living_room`)
+
+{% details "YAML example for toggling a lamp with a long press" %}
+
+Replace `shellyswitch25-AABBCC` with the name of your Shelly device from the event data, and the entity ID with the one of your light.
+
+{% example %}
+automation: |
+  alias: "Toggle living room lamp"
+  triggers:
+    - trigger: event
+      event_type: shelly.click
+      event_data:
+        device: shellyswitch25-AABBCC
+        channel: 2
+        click_type: long
+  actions:
+    - action: light.toggle
+      target:
+        entity_id: light.lamp_living_room
+{% endexample %}
+
+{% enddetails %}
 
 ## Shelly Camera
 
