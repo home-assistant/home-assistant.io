@@ -5,7 +5,7 @@ domain: music_assistant
 description: "Removes an item from the active queue of a Music Assistant player."
 related_actions:
   - music_assistant.get_queue
-  - music_assistant.transfer_queue
+  - music_assistant.play_queue_item
 ---
 
 Use this action to remove an item from the active queue of a Music Assistant player.
@@ -64,10 +64,108 @@ username:
 
 ## Good to know
 
-- The item that is playing or about to play can't be removed. The action then has no effect.
+- An item that was already played, is playing, or is lined up to play next can't be removed. The action then fails.
 - Running the action as a specific Music Assistant user requires Music Assistant server version 2.11 or later.
 
 {% include actions/try_it.md %}
+
+{% include actions/more_examples.md %}
+
+### Script: remove the last item of the queue
+
+Remove the item at the end of the queue, for example to undo a track you added from a dashboard by mistake.
+
+- **Action**: Get playerQueue details
+  - **Target**: Kitchen speaker
+  - **Response variable**: `queue_info`
+- **Action**: Get playerQueue details
+  - **Target**: Kitchen speaker
+  - **Limit**: 1
+  - **Offset**: the number of items in the queue minus one
+  - **Response variable**: `last_item`
+- **Action**: Remove queue item
+  - **Target**: Kitchen speaker
+  - **Queue item ID**: `{{ last_item['media_player.kitchen_speaker'].queue_items[0].queue_item_id }}`
+
+{% details "YAML example for removing the last item" %}
+
+{% example %}
+script: |
+  alias: "Remove the last kitchen queue item"
+  sequence:
+    - action: music_assistant.get_queue
+      target:
+        entity_id: media_player.kitchen_speaker
+      response_variable: queue_info
+    - action: music_assistant.get_queue
+      target:
+        entity_id: media_player.kitchen_speaker
+      data:
+        limit: 1
+        offset: "{{ queue_info['media_player.kitchen_speaker'].items - 1 }}"
+      response_variable: last_item
+    - action: music_assistant.remove_queue_item
+      target:
+        entity_id: media_player.kitchen_speaker
+      data:
+        queue_item_id: >
+          {{ last_item['media_player.kitchen_speaker']
+             .queue_items[0].queue_item_id }}
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: remove a track from the queue by voice
+
+Ask your voice assistant to take a track out of the upcoming items of the queue.
+
+- **Trigger**: Sentence
+  - **Sentence**: `remove {track} from the queue`
+- **Action**: Get playerQueue details
+  - **Target**: Kitchen speaker
+  - **Response variable**: `queue_info`
+- **Action**: Get playerQueue details
+  - **Target**: Kitchen speaker
+  - **Limit**: 100
+  - **Offset**: the index of the current item plus one
+  - **Response variable**: `upcoming`
+- **Action**: Remove queue item
+  - **Target**: Kitchen speaker
+  - **Queue item ID**: the ID of the first item in `upcoming` whose name contains the spoken track
+
+{% details "YAML example for removing a track by voice" %}
+
+{% example %}
+automation: |
+  alias: "Remove a track from the kitchen queue by voice"
+  triggers:
+    - trigger: conversation
+      command: "remove {track} from the queue"
+  actions:
+    - action: music_assistant.get_queue
+      target:
+        entity_id: media_player.kitchen_speaker
+      response_variable: queue_info
+    - action: music_assistant.get_queue
+      target:
+        entity_id: media_player.kitchen_speaker
+      data:
+        limit: 100
+        offset: >
+          {{ queue_info['media_player.kitchen_speaker'].current_index + 1 }}
+      response_variable: upcoming
+    - action: music_assistant.remove_queue_item
+      target:
+        entity_id: media_player.kitchen_speaker
+      data:
+        queue_item_id: >
+          {{ (upcoming['media_player.kitchen_speaker'].queue_items
+              | selectattr('name', 'search', trigger.slots.track,
+                           ignorecase=True)
+              | first).queue_item_id }}
+{% endexample %}
+
+{% enddetails %}
 
 {% include actions/stuck.md %}
 
