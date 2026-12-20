@@ -22,7 +22,7 @@ To paint a theme from an automation or a script:
 2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
 3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
 4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **LIFX: Paint theme**.
+5. From the search box, search for and select **Paint theme**.
 6. Select what you want to control. Under **By target** (see [Targets](#targets)), pick the area your LIFX lights are in (like your living room or bedroom). You can also select a floor, a device, a specific entity, or a label.
 7. Pick a value in **Theme**, or fill in **Palette** with your own colors. Use **Transition** to control how long the change takes.
 8. Select **Save**.
@@ -97,7 +97,8 @@ The [Themes](/integrations/lifx/#themes) section of the LIFX integration page li
 - Each palette color is a list of four numbers in the order hue, saturation, brightness, Kelvin. A palette needs at least 2 and at most 16 colors. A saturation or brightness of 1 or less is read as a fraction, so `0.5` and `50` both mean 50%, and `1` means 100%, not 1%.
 - Painting a theme is not an animation, so there is nothing to stop afterwards. To clear a running firmware effect first, use the [Stop effect](/actions/lifx.effect_stop/) action.
 - Every paint arranges the colors at random, even when you paint the same theme again. If you repaint a theme over and over with a long transition, the light drifts slowly from one arrangement to the next and looks animated. The action returns as soon as the colors are sent, so wait for the transition to finish before painting again. For an example, refer to [slowly drift through a theme](#automation-slowly-drift-through-a-theme-in-the-evening).
-- The same themes are also available on the [Move effect](/actions/lifx.effect_move/) and the [Morph effect](/actions/lifx.effect_morph/), and from the theme selector on the device page.
+- On multizone and matrix lights, the **Theme** select shows a theme painted by this action, for as long as the light still shows it. A custom palette leaves it unknown.
+- The same themes are also available on the [Move effect](/actions/lifx.effect_move/) and the [Morph effect](/actions/lifx.effect_morph/), and from the theme selector on the device page. To lay a theme out the way the LIFX app does, use the [Set mood](/actions/lifx.set_mood/) action.
 
 {% include actions/try_it.md %}
 
@@ -108,7 +109,7 @@ The [Themes](/integrations/lifx/#themes) section of the LIFX integration page li
 When the sun sets, ease the living room lights into the `warming` theme over ten seconds so the room shifts to an evening mood on its own.
 
 - **Trigger**: Sunset
-- **Action**: LIFX: Paint theme
+- **Action**: Paint theme
   - **Target**: Living room (`light.living_room`)
   - **Theme**: Warming
   - **Transition**: `10` seconds
@@ -134,7 +135,7 @@ When a person arrives home, paint your own two-color palette across the hallway 
 - **Trigger**: Zone entered
   - **Target**: Me
   - **Zone**: Home
-- **Action**: LIFX: Paint theme
+- **Action**: Paint theme
   - **Target**: Hallway (`light.hallway`)
   - **Palette**: `[[30, 70, 80, 3000], [200, 60, 60, 4000]]`
   - **Transition**: `3` seconds

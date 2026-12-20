@@ -14,10 +14,19 @@
     "buttons_remotes",
     "plugs_switches"
   ],
+  "connectivity": [
+    "infrared",
+    "network",
+    "rf"
+  ],
   "platforms": [
+    "binary_sensor",
     "climate",
+    "diagnostics",
+    "fan",
     "infrared",
     "light",
+    "number",
     "radio_frequency",
     "remote",
     "select",

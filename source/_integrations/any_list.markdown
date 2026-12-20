@@ -56,6 +56,26 @@ AnyList does not provide a public API. Changes to the AnyList service may tempor
 
 An internet connection is required because all data is synchronized through AnyList's cloud service.
 
+## Troubleshooting
+
+{% details "Can't sign in to AnyList" %}
+
+### Symptom: "Invalid authentication" or a request to sign in again
+
+Home Assistant shows "Invalid authentication" while setting up AnyList, or asks you to sign in again after the integration was previously working.
+
+#### Description
+
+The sign-in credentials were not accepted, or the saved authentication is no longer valid.
+
+#### Resolution
+
+1. Check that you can sign in to the [AnyList website](https://www.anylist.com/) using your current email address and password.
+2. If setup failed, enter those credentials again in Home Assistant.
+3. If Home Assistant asks you to sign in again, enter your AnyList password in the reauthentication prompt. If you changed your email address in AnyList, replace the prefilled email address with the new one. Use the same AnyList account you originally connected.
+
+{% enddetails %}
+
 ## Removing the integration
 
 This integration can be removed by following these steps:
