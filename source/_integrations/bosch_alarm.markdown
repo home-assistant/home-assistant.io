@@ -106,7 +106,7 @@ A **Bypassed** switch is added for each point that can be bypassed. Turning it o
 ### Update
 
 The integration creates an update entity for the panel, and for network modules if the firmware update catalog have version information for them.
-The integration will only notify about firmware updates, it does not apply them.
+The integration only notifies you about firmware updates; it does not apply them.
 The firmware update catalog is refreshed every 24h.
 
 {% include integrations/actions.md %}
