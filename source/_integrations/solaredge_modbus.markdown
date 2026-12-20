@@ -134,7 +134,10 @@ The above configuration can also be adjusted later via {% my integrations title=
 
 ## Supported functionality
 
-Your inverter is added as a device, with any energy meter or battery wired to it as a device of its own beneath it. Home Assistant reads the serial numbers during setup and uses those to recognize the hardware, so moving an inverter to another address does not create a second device, and replacing a meter does not hand the new one the old one's history.
+Your inverter is added as a device, with any energy meter or battery wired to it as a device of its own beneath it.
+Home Assistant reads the serial numbers during setup and uses those to recognize the hardware, so moving an inverter to another address does not create a second device, and replacing a meter does not hand the new one the old one's history.
+Two meters can report the same serial number, as an inverter's built-in production meter and an import/export meter do.
+The second is then also told apart by the slot it is wired to.
 
 ### Inverter sensors
 
@@ -156,7 +159,11 @@ The following sensors are added, but disabled. They are useful for troubleshooti
 
 ### Meter sensors
 
-An energy meter measures what passes through it, which is what the inverter cannot see: what your home takes from the grid, and what it sends back. Every meter attached to the inverter gets a device named after its place on it, **Meter 1** through **Meter 3**, with its own sensors.
+An energy meter measures what passes through it, which is what the inverter cannot see: what your home takes from the grid, and what it sends back.
+Every meter attached to the inverter gets a device of its own, with its own sensors.
+It is named for where the installer set it to measure: **Production meter**, **Consumption meter**, or **Import/export meter**, and any other place as the inverter reports it, such as **Site Production meter**.
+A meter that reports no place, or that shares its place with another meter, is named for its slot instead, **Meter 1** through **Meter 3**.
+So is a meter that was already set up before Home Assistant named meters this way, so updating renames nothing.
 
 - **Power**: What the meter measures right now.
 - **Energy imported** and **Energy exported**: The totals since the meter was installed. These are the sensors for the grid on the [Energy dashboard](#energy-dashboard).
