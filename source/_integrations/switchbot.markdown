@@ -216,6 +216,20 @@ Features:
 Attributes:
 - `Switch mode`: Specifies the mode of the device. If `true`, the device is in Pull/Retract mode for toggle switches otherwise the device is in momentary switch mode.
 
+##### Reverse on/off directions
+
+The **Reverse on/off directions** configuration switch changes the direction the Bot uses for on and off commands.
+The setting is stored on the Bot itself, rather than only changing how Home Assistant displays its state.
+
+This entity is disabled by default.
+To use it, [enable the entity](/common-tasks/general/#enabling-or-disabling-entities) for your Bot.
+Turn it on to enable reversed directions, or off to restore normal directions.
+Choose the setting that matches how your Bot is attached to the physical switch.
+
+Changing this setting uses local Bluetooth and does not require the SwitchBot app, a hub, or a device reset.
+The Bot's current operating mode and strength are preserved.
+The configuration switch is unavailable while the Bot is in momentary/press mode.
+
 #### Plug Mini
 
 Features:
@@ -964,6 +978,11 @@ Features:
 
 SwitchBot devices use a [​​local push](/blog/2016/02/12/classifying-the-internet-of-things/#classifiers)​​ strategy to maintain real-time status updates. When devices detect state changes, they actively push updates to Home Assistant for immediate synchronization. For user-initiated actions through Home Assistant (for example, when turning a device on/off), the integration performs an additional proactive status fetch to ensure instant confirmation of the new state.
 The integration connects locally to the devices without going via the SwitchBot Cloud.
+
+The Bot's **Reverse on/off directions** setting is not included in its regular Bluetooth advertisements.
+When the configuration entity is enabled, Home Assistant reads the setting after startup and refreshes it weekly.
+Changes made through this entity are read back after the command.
+Changes made outside Home Assistant may not appear until the next refresh.
 
 ## Known limitations
 
