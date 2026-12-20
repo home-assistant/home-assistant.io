@@ -178,6 +178,7 @@ The OasisMist 4.5L has a minimum light brightness of 40%, so its night light can
 | `water_lacks`           | Indicates whether the device needs a water refill                                  | false     |
 | `water_tank_lifted`     | Water tank is lifted                                                               | false     |
 | `sync_chambers`         | On dual-basket air fryers, indicates whether both baskets use the same settings   | true      |
+| `ambient_light`         | On purifiers with light detection, on when the room is lit and off when it is dark. Unknown while light detection is off or when the reading is unrecognized. (Vital 200S, EverestAir) | true      |
 
 ## Air Fryers
 
