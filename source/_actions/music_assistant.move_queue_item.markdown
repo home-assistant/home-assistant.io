@@ -5,10 +5,10 @@ domain: music_assistant
 description: "Moves an item in the active queue of a Music Assistant player."
 related_actions:
   - music_assistant.get_queue
-  - music_assistant.transfer_queue
+  - music_assistant.play_queue_item
 ---
 
-Use this action to move an item up or down in the active queue of a Music Assistant player, or to play it next.
+Use this action to move an item up or down in the active queue of a Music Assistant player, or to the front of the items that are still to come.
 
 {% include actions/ui_header.md %}
 
@@ -29,7 +29,7 @@ To use this action from an automation or a script:
 Queue item ID:
   description: The ID of the queue item. You can get it from the `queue_items` returned by the [Get queue details](/actions/music_assistant.get_queue/) action when you set its **Limit**.
 Shift:
-  description: The number of positions to move the item. A negative number moves it up, a positive number moves it down, and `0` moves it to play next.
+  description: The number of positions to move the item. A negative number moves it up, a positive number moves it down, and `0` moves it to the front of the upcoming items.
 Username:
   description: Run the action as this Music Assistant user. When omitted, the action runs as the Home Assistant user who started it, if that user is linked to a Music Assistant user. If there is no linked user, the action runs as the default account.
 {% endoptions_ui %}
@@ -58,7 +58,7 @@ queue_item_id:
   required: true
   type: string
 shift:
-  description: The number of positions to move the item. A negative number moves it up, a positive number moves it down, and `0` moves it to play next.
+  description: The number of positions to move the item. A negative number moves it up, a positive number moves it down, and `0` moves it to the front of the upcoming items.
   required: true
   type: integer
 username:
@@ -71,10 +71,112 @@ username:
 
 ## Good to know
 
-- An item that is playing or about to play can't be moved. The action then fails.
+- An item that was already played, is playing, or is lined up to play next can't be moved. The action then fails.
+- A move that would put the item before such an item, or past the end of the queue, does nothing.
 - Running the action as a specific Music Assistant user requires Music Assistant server version 2.11 or later.
 
 {% include actions/try_it.md %}
+
+{% include actions/more_examples.md %}
+
+### Script: play the last item of the queue next
+
+Move the item at the end of the queue to the front of the upcoming items, for example right after you added a track from a dashboard.
+
+- **Action**: Get playerQueue details
+  - **Target**: Kitchen speaker
+  - **Response variable**: `queue_info`
+- **Action**: Get playerQueue details
+  - **Target**: Kitchen speaker
+  - **Limit**: 1
+  - **Offset**: the number of items in the queue minus one
+  - **Response variable**: `last_item`
+- **Action**: Move queue item
+  - **Target**: Kitchen speaker
+  - **Queue item ID**: `{{ last_item['media_player.kitchen_speaker'].queue_items[0].queue_item_id }}`
+  - **Shift**: 0
+
+{% details "YAML example for playing the last item next" %}
+
+{% example %}
+script: |
+  alias: "Play the last kitchen queue item next"
+  sequence:
+    - action: music_assistant.get_queue
+      target:
+        entity_id: media_player.kitchen_speaker
+      response_variable: queue_info
+    - action: music_assistant.get_queue
+      target:
+        entity_id: media_player.kitchen_speaker
+      data:
+        limit: 1
+        offset: "{{ queue_info['media_player.kitchen_speaker'].items - 1 }}"
+      response_variable: last_item
+    - action: music_assistant.move_queue_item
+      target:
+        entity_id: media_player.kitchen_speaker
+      data:
+        queue_item_id: >
+          {{ last_item['media_player.kitchen_speaker']
+             .queue_items[0].queue_item_id }}
+        shift: 0
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: play a track from the queue next by voice
+
+Ask your voice assistant to play a track that is further down the queue right after the current one.
+
+- **Trigger**: Sentence
+  - **Sentence**: `play {track} next`
+- **Action**: Get playerQueue details
+  - **Target**: Kitchen speaker
+  - **Response variable**: `queue_info`
+- **Action**: Get playerQueue details
+  - **Target**: Kitchen speaker
+  - **Limit**: 100
+  - **Offset**: the index of the current item plus one
+  - **Response variable**: `upcoming`
+- **Action**: Move queue item
+  - **Target**: Kitchen speaker
+  - **Queue item ID**: the ID of the first item in `upcoming` whose name contains the spoken track
+  - **Shift**: 0
+
+{% details "YAML example for playing a track next by voice" %}
+
+{% example %}
+automation: |
+  alias: "Play a track from the kitchen queue next by voice"
+  triggers:
+    - trigger: conversation
+      command: "play {track} next"
+  actions:
+    - action: music_assistant.get_queue
+      target:
+        entity_id: media_player.kitchen_speaker
+      response_variable: queue_info
+    - action: music_assistant.get_queue
+      target:
+        entity_id: media_player.kitchen_speaker
+      data:
+        limit: 100
+        offset: "{{ queue_info['media_player.kitchen_speaker'].current_index + 1 }}"
+      response_variable: upcoming
+    - action: music_assistant.move_queue_item
+      target:
+        entity_id: media_player.kitchen_speaker
+      data:
+        queue_item_id: >
+          {{ (upcoming['media_player.kitchen_speaker'].queue_items
+              | selectattr('name', 'search', trigger.slots.track,
+                           ignorecase=True)
+              | first).queue_item_id }}
+        shift: 0
+{% endexample %}
+
+{% enddetails %}
 
 {% include actions/stuck.md %}
 
