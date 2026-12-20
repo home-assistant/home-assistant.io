@@ -183,55 +183,88 @@ repeat:
   default: 1
 {% endconfiguration %}
 
+## LaMetric automation examples
+
+Use the LaMetric notify action to show messages with a sound, icon, and priority. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Notifying on arrival
+
+Send a notification to the LaMetric device when someone arrives at school, with a custom sound, icon, and priority. With `cycles` set to `0`, the notification stays on screen until it is dismissed.
+
+- **Trigger**: State changed
+  - **Entity**: Tom mobile (`device_tracker.tom_mobile`)
+  - **From**: Away
+  - **To**: School
+- **Action**: Send a notification with my_lametric
+  - **Message**: `Tom has arrived at school!`
+  - **Data**: `sound: notification`, `icon: "51"`, `cycles: 0`, `priority: critical`, and `icon_type: info`
+
+{% details "YAML example for a notification on arrival" %}
+
+Replace the entity ID with the one of your device tracker, `school` with the zone you want, and `notify.my_lametric` with the notify action of your LaMetric device (see [Legacy notify action](#legacy-notify-action)).
+
+{% example %}
+automation: |
+  alias: "Send notification on arrival at school"
+  triggers:
+    - trigger: state
+      entity_id: device_tracker.tom_mobile
+      from: "not_home"
+      to: "school"
+  actions:
+    - action: notify.my_lametric
+      data:
+        message: "Tom has arrived at school!"
+        data:
+          sound: "notification"
+          icon: "51"
+          cycles: 0
+          priority: "critical"
+          icon_type: "info"
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Showing a doorbell notification with sound
+
+Play a sound and show a message on the LaMetric device when the doorbell is pressed.
+
+- **Trigger**: State changed
+  - **Entity**: Doorbell (`binary_sensor.doorbell`)
+  - **To**: On
+- **Action**: Send a notification with my_lametric
+  - **Message**: `Ding dong!`
+  - **Data**: `sound: knock-knock`, `icon: a13710`, `priority: critical`, and `icon_type: alert`
+
+{% details "YAML example for a doorbell notification with sound" %}
+
+Replace the entity ID with the one of your doorbell, and `notify.my_lametric` with the notify action of your LaMetric device (see [Legacy notify action](#legacy-notify-action)).
+
+{% example %}
+automation: |
+  alias: "Doorbell notification"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.doorbell
+      to: "on"
+  actions:
+    - action: notify.my_lametric
+      data:
+        message: "Ding dong!"
+        data:
+          sound: "knock-knock"
+          icon: "a13710"
+          priority: critical
+          icon_type: alert
+{% endexample %}
+
+{% enddetails %}
+
 ## Data updates
 
 The integration polls the LaMetric device every 30 seconds over the local network for the latest state.
-
-## Examples
-
-### Notify on arrival
-
-Send a notification to the LaMetric device when someone arrives at school, with a custom sound, icon, and priority:
-
-```yaml
-alias: "Send notification on arrival at school"
-triggers:
-  - trigger: state
-    entity_id: device_tracker.tom_mobile
-    from: "not_home"
-    to: "school"
-actions:
-  - action: notify.my_lametric
-    data:
-      message: "Tom has arrived at school!"
-      data:
-        sound: "notification"
-        icon: "51"
-        cycles: 0
-        priority: "critical"
-        icon_type: "info"
-```
-
-### Doorbell notification with sound
-
-Play a sound and show a message on the LaMetric device when the doorbell is pressed:
-
-```yaml
-alias: "Doorbell notification"
-triggers:
-  - trigger: state
-    entity_id: binary_sensor.doorbell
-    to: "on"
-actions:
-  - action: notify.my_lametric
-    data:
-      message: "Ding dong!"
-      data:
-        sound: "knock-knock"
-        icon: "a13710"
-        priority: critical
-        icon_type: alert
-```
 
 ## Notification sounds
 
