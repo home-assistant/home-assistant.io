@@ -28,20 +28,7 @@ For the other inverter families, if such sensors are not directly available by t
 
 ## Inverter polling interval
 
-The integration will poll the inverter for new values every 10 seconds. If you wish to receive fresh inverter data less (or more) frequently, you can disable the automatic refresh in the integration's system options (Enable polling for updates) and create your own automation with your desired polling frequency.
-
-```yaml
-- alias: "Goodwe inverter data polling"
-  triggers:
-    - trigger: time_pattern
-      hours: "*"
-      minutes: "*"
-      seconds: "/30"
-  actions:
-    - action: homeassistant.update_entity
-      target:
-        entity_id: sensor.ppv
-```
+The integration will poll the inverter for new values every 10 seconds. If you wish to receive fresh inverter data less (or more) frequently, you can disable the automatic refresh in the integration's system options (Enable polling for updates) and create your own automation with your desired polling frequency. For an example, see the [GoodWe Inverter automation examples](#goodwe-inverter-automation-examples).
 
 {% note %}
 It has been observed in some rare situations that frequent polling conflicts with updates to the Goodwe SEMS cloud portal and do not receive any updates anymore. Reducing polling frequency to 30 seconds or 1 minute seems to help in such cases.
@@ -52,3 +39,36 @@ For more detailed steps on how to define a custom polling interval, follow the p
 ### Defining a custom polling interval
 
 {% include common-tasks/define_custom_polling.md %}
+
+## GoodWe Inverter automation examples
+
+Use an automation to poll your inverter at your own interval. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Poll the inverter every 30 seconds
+
+Update the inverter data every 30 seconds. Turn off the default polling first, as described in [Defining a custom polling interval](#defining-a-custom-polling-interval).
+
+- **Trigger**: Time pattern
+  - **Seconds**: `/30`
+- **Action**: Update entity
+  - **Entities to update**: Your inverter's PV power sensor (`sensor.ppv`)
+
+{% details "YAML example for polling the inverter" %}
+
+Replace the entity ID with the one of a sensor of your inverter.
+
+{% example %}
+automation: |
+  alias: "GoodWe inverter data polling"
+  triggers:
+    - trigger: time_pattern
+      seconds: "/30"
+  actions:
+    - action: homeassistant.update_entity
+      target:
+        entity_id: sensor.ppv
+{% endexample %}
+
+{% enddetails %}

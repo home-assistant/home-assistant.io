@@ -51,10 +51,10 @@ Example Automation:
 
 ```yaml
 - action: notify.entity_id
-      data:
-        message: "This is the message"
-        data:
-          priority: Normal
+  data:
+    message: "This is the message"
+    data:
+      priority: Normal
 ```
 
 Message delivery `priority` in the nested `data` section is optional (default value: Normal).

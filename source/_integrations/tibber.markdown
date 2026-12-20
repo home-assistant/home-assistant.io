@@ -127,7 +127,7 @@ The electricity price can be used to make automations. The sensor has a `max_pri
       minutes: 1
   conditions:
     - condition: template
-      value_template: '{{ float(states('sensor.electricity_price_hamretunet_10')) > 0.9 * float(state_attr('sensor.electricity_price_hamretunet_10', 'max_price')) }}'
+      value_template: "{{ float(states('sensor.electricity_price_hamretunet_10')) > 0.9 * float(state_attr('sensor.electricity_price_hamretunet_10', 'max_price')) }}"
   actions:
    - action: notify.pushbullet
      data:

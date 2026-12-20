@@ -432,7 +432,7 @@ mqtt:
       position_template: "{{ value.y }}"
       tilt_command_topic: "living-room-cover/tilt"
       tilt_status_topic: "living-room-cover/tilt-state"
-      tilt_status_template: "{{ value_json["PWM"]["PWM1"] }}"
+      tilt_status_template: "{{ value_json['PWM']['PWM1'] }}"
       tilt_min: 0
       tilt_max: 180
       tilt_start_angle: -90
@@ -595,7 +595,7 @@ mqtt:
             "tilt_position": {{ new_tilt_position }}
           }
         {% endif %}
-    tilt_command_template: >-
+      tilt_command_template: >-
         {% set position = state_attr(entity_id, "current_position") %}
         {% set tilt = state_attr(entity_id, "current_tilt_position") %}
         {% set movement = (tilt_position - tilt) / 100 * tilt_max %}

@@ -50,7 +50,9 @@ module Jekyll
       [
         '  <div class="template-example-input">',
         "    <span class=\"template-example-label\">#{label}</span>",
-        "    <pre class=\"language-#{language}\"><code class=\"language-#{language}\">#{CGI.escapeHTML(input_content)}</code></pre>",
+        '',
+        "<pre class=\"language-#{language}\"><code class=\"language-#{language}\">#{CGI.escapeHTML(input_content)}</code></pre>",
+        '',
         '  </div>'
       ]
     end
@@ -61,7 +63,9 @@ module Jekyll
       [
         '  <div class="template-example-output">',
         "    <span class=\"template-example-label\">#{label}</span>",
-        "    <pre><code>#{CGI.escapeHTML(output_content)}</code></pre>",
+        '',
+        "<pre><code>#{CGI.escapeHTML(output_content)}</code></pre>",
+        '',
         '  </div>'
       ]
     end
