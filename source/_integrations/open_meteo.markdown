@@ -46,73 +46,114 @@ You can show the forecast on a dashboard with the weather card, or read it in an
 - Get a warning the evening before a frosty night, to cover your plants or put a cover on the car's windshield.
 - Close the awning or sunscreens ahead of a windy day.
 
-## Examples
+## Open-Meteo automation examples
 
-The examples below use the daily forecast of the Home zone, `weather.home`, read with the [`weather.get_forecasts`](/integrations/weather/#action-weatherget_forecasts) action. The first day in the forecast is today, the second one is tomorrow.
+Use the Open-Meteo forecast to get a reminder about the weather tomorrow.
+The examples use the daily forecast of the Home zone, `weather.home`, read with the [`weather.get_forecasts`](/integrations/weather/#action-weatherget_forecasts) action. The first day in the forecast is today, the second one is tomorrow.
+Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
-### Notify when rain is expected tomorrow
+{% include docs/paste_yaml_tip.md %}
 
-Every evening at 20:00, this automation checks the forecast for tomorrow, and sends a notification when rain is expected.
+### Automation: Notifying when rain is expected tomorrow
 
-{% raw %}
+Every evening at 20:00, check the forecast for tomorrow, and send a notification when rain is expected.
 
-```yaml
-automation:
-  - alias: "Rain expected tomorrow"
-    triggers:
-      - trigger: time
-        at: "20:00:00"
-    actions:
-      - action: weather.get_forecasts
-        target:
-          entity_id: weather.home
-        data:
-          type: daily
-        response_variable: forecast
-      - variables:
-          tomorrow: "{{ forecast['weather.home'].forecast[1] }}"
-      - condition: template
-        value_template: "{{ tomorrow.precipitation | float(0) > 0 }}"
-      - action: notify.notify
-        data:
-          message: >
-            Rain is expected tomorrow: {{ tomorrow.precipitation }}
-            {{ state_attr('weather.home', 'precipitation_unit') }}.
-```
+- **Trigger**: Time
+  - **At time**: `20:00`
+- **Action**: Get weather forecasts
+  - **Target**: Home (`weather.home`)
+  - **Forecast type**: Daily
+  - **Response variable**: `forecast`
+- **Action**: Define variables
+  - **Variables**: `tomorrow`, the forecast for tomorrow, using the template from the YAML example
+- **Action**: Condition
+  - **Condition**: Template
+  - **Value template**: The template from the YAML example, which only continues when rain is expected tomorrow
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Message**: The expected rain, using the template from the YAML example
 
-{% endraw %}
+{% details "YAML example for a notification when rain is expected tomorrow" %}
 
-### Warn about frost tomorrow
+Replace the entity IDs with the ones of your weather entity and notification device.
 
-Every evening at 18:00, this automation sends a notification when the low for tomorrow is below freezing, so you have time to cover your plants. It compares the low with 0, for temperatures in °C; use 32 instead when your Home Assistant uses °F.
+{% example %}
+automation: |
+  alias: "Rain expected tomorrow"
+  triggers:
+    - trigger: time
+      at: "20:00:00"
+  actions:
+    - action: weather.get_forecasts
+      target:
+        entity_id: weather.home
+      data:
+        type: daily
+      response_variable: forecast
+    - variables:
+        tomorrow: "{{ forecast['weather.home'].forecast[1] }}"
+    - condition: "{{ tomorrow.precipitation | float(0) > 0 }}"
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: >
+          Rain is expected tomorrow: {{ tomorrow.precipitation }}
+          {{ state_attr('weather.home', 'precipitation_unit') }}.
+{% endexample %}
 
-{% raw %}
+{% enddetails %}
 
-```yaml
-automation:
-  - alias: "Frost expected tomorrow"
-    triggers:
-      - trigger: time
-        at: "18:00:00"
-    actions:
-      - action: weather.get_forecasts
-        target:
-          entity_id: weather.home
-        data:
-          type: daily
-        response_variable: forecast
-      - variables:
-          tomorrow: "{{ forecast['weather.home'].forecast[1] }}"
-      - condition: template
-        value_template: "{{ tomorrow.templow | float(99) < 0 }}"
-      - action: notify.notify
-        data:
-          message: >
-            Frost is expected tomorrow, down to {{ tomorrow.templow }}
-            {{ state_attr('weather.home', 'temperature_unit') }}. Cover your plants!
-```
+### Automation: Warning about frost tomorrow
 
-{% endraw %}
+Every evening at 18:00, send a notification when the low for tomorrow is below freezing, so you have time to cover your plants. The example compares the low with 0, for temperatures in °C. Use 32 instead when your Home Assistant uses °F.
+
+- **Trigger**: Time
+  - **At time**: `18:00`
+- **Action**: Get weather forecasts
+  - **Target**: Home (`weather.home`)
+  - **Forecast type**: Daily
+  - **Response variable**: `forecast`
+- **Action**: Define variables
+  - **Variables**: `tomorrow`, the forecast for tomorrow, using the template from the YAML example
+- **Action**: Condition
+  - **Condition**: Template
+  - **Value template**: The template from the YAML example, which only continues when the low for tomorrow is below 0
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Message**: The expected low, using the template from the YAML example
+
+{% details "YAML example for a frost warning" %}
+
+Replace the entity IDs with the ones of your weather entity and notification device.
+
+{% example %}
+automation: |
+  alias: "Frost expected tomorrow"
+  triggers:
+    - trigger: time
+      at: "18:00:00"
+  actions:
+    - action: weather.get_forecasts
+      target:
+        entity_id: weather.home
+      data:
+        type: daily
+      response_variable: forecast
+    - variables:
+        tomorrow: "{{ forecast['weather.home'].forecast[1] }}"
+    - condition: "{{ tomorrow.templow | float(99) < 0 }}"
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: >
+          Frost is expected tomorrow, down to {{ tomorrow.templow }}
+          {{ state_attr('weather.home', 'temperature_unit') }}.
+          Cover your plants!
+{% endexample %}
+
+{% enddetails %}
 
 ## Data updates
 

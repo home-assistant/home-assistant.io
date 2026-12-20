@@ -68,136 +68,197 @@ There are sensors for:
 
 {% include integrations/actions.md %}
 
-## Use cases
+## Seerr automation examples
 
-The integration can be used to build automations to help and notify you of new media requests and issues.
+Use the Seerr event entity and sensors to get notified about new media requests and issues. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
-## Example automations
+{% include docs/paste_yaml_tip.md %}
 
-{% details "Send me a push notification on a new request" %}
+### Automation: Notifying about a new request
 
-```yaml
-alias: "Overseerr push notification"
-description: "Send me a push notification on a new media request"
-triggers:
-  - trigger: state
-    entity_id:
-      - event.overseerr_last_media_event
-    not_from:
-      - unknown
-      - unavailable
-conditions:
-  - condition: template
-    value_template: >-
-      {{ state_attr('event.overseerr_last_media_event', 'event_type') ==
-      'pending' }}
-actions:
-  - action: notify.send_message
-    target:
-      entity_id: notify.my_device
-    metadata: {}
-    data:
-      message: >-
-        {{ state_attr('event.overseerr_last_media_event', 'subject') }} has been
-        requested
-```
+Send a push notification when someone requests new media.
+
+- **Trigger**: State changed
+  - **Entity**: Seerr Last media event (`event.seerr_last_media_event`)
+  - **From**: Is not Unknown and Unavailable
+- **Condition**: State
+  - **Entity**: Seerr Last media event (`event.seerr_last_media_event`)
+  - **Attribute**: Event type
+  - **State**: Pending
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Message**: The requested media, using the template from the YAML example
+
+{% details "YAML example for a notification about a new request" %}
+
+Replace the entity IDs with the ones of your Seerr event entity and notification device.
+
+{% example %}
+automation: |
+  alias: "Seerr push notification"
+  triggers:
+    - trigger: state
+      entity_id: event.seerr_last_media_event
+      not_from:
+        - "unknown"
+        - "unavailable"
+  conditions:
+    - condition: state
+      entity_id: event.seerr_last_media_event
+      attribute: event_type
+      state: "pending"
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: >
+          {{ state_attr('event.seerr_last_media_event', 'subject') }}
+          has been requested.
+{% endexample %}
+
 {% enddetails %}
 
-{% details "Send notification when open issues exceed threshold" %}
+### Automation: Notifying when open issues exceed a threshold
 
-```yaml
-alias: "Notify when too many open issues"
-description: "Alert when open issues in Overseerr exceed 10"
-triggers:
-  - trigger: numeric_state
-    entity_id:
-      - sensor.overseerr_open_issues
-    above: 10
-actions:
-  - action: notify.send_message
-    target:
-      entity_id: notify.my_device
-    data:
-      message: >-
-        Warning: {{ states('sensor.overseerr_open_issues') }} open issues in Overseerr!
-      title: "High Issue Count"
-```
+Send a notification when there are more than 10 open issues in Seerr.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Seerr Open issues (`sensor.seerr_open_issues`)
+  - **Above**: `10`
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: `High issue count`
+  - **Message**: The number of open issues, using the template from the YAML example
+
+{% details "YAML example for a notification when open issues exceed a threshold" %}
+
+Replace the entity IDs with the ones of your Seerr open issues sensor and notification device.
+
+{% example %}
+automation: |
+  alias: "Notify when too many open issues"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.seerr_open_issues
+      above: 10
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        title: "High issue count"
+        message: >
+          Warning: {{ states('sensor.seerr_open_issues') }}
+          open issues in Seerr!
+{% endexample %}
+
 {% enddetails %}
 
-{% details "Track audio issues trend with statistics sensor" %}
+### Automation: Alerting when video issues spike
+
+Send a notification when there are more than 5 video issues.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Seerr Video issues (`sensor.seerr_video_issues`)
+  - **Above**: `5`
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: `Video quality alert`
+  - **Message**: The number of video issues, using the template from the YAML example
+
+{% details "YAML example for an alert when video issues spike" %}
+
+Replace the entity IDs with the ones of your Seerr video issues sensor and notification device.
+
+{% example %}
+automation: |
+  alias: "Video issues spike alert"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.seerr_video_issues
+      above: 5
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        title: "Video quality alert"
+        message: >
+          Video issues are elevated:
+          {{ states('sensor.seerr_video_issues') }} issues detected.
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Sending a daily issue report
+
+Every morning at 09:00, send a report of all issue types when there are any issues.
+
+- **Trigger**: Time
+  - **At time**: `09:00`
+- **Condition**: Numeric state
+  - **Entity**: Seerr Total issues (`sensor.seerr_total_issues`)
+  - **Above**: `0`
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: `Seerr daily report`
+  - **Message**: The number of issues of each type, using the template from the YAML example
+
+{% details "YAML example for a daily issue report" %}
+
+Replace the entity IDs with the ones of your Seerr issue sensors and notification device.
+
+{% example %}
+automation: |
+  alias: "Daily Seerr issue summary"
+  triggers:
+    - trigger: time
+      at: "09:00:00"
+  conditions:
+    - condition: numeric_state
+      entity_id: sensor.seerr_total_issues
+      above: 0
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        title: "Seerr daily report"
+        message: |
+          Total issues: {{ states('sensor.seerr_total_issues') }}
+          Open: {{ states('sensor.seerr_open_issues') }}
+          Closed: {{ states('sensor.seerr_closed_issues') }}
+          Video: {{ states('sensor.seerr_video_issues') }}
+          Audio: {{ states('sensor.seerr_audio_issues') }}
+          Subtitle: {{ states('sensor.seerr_subtitle_issues') }}
+{% endexample %}
+
+{% enddetails %}
+
+## Tracking Seerr issues
+
+### Tracking the audio issues trend with a statistics sensor
 
 ```yaml
-alias: "Monitor audio issue trends"
-description: "Create a statistics sensor to track audio issue trends over time"
 sensor:
   - platform: statistics
-    name: "Audio Issues Statistics"
-    entity_id: sensor.overseerr_audio_issues
+    name: "Audio issues statistics"
+    entity_id: sensor.seerr_audio_issues
     state_characteristic: mean
     max_age:
       days: 7
     sampling_size: 100
 ```
-{% enddetails %}
 
-{% details "Alert when video issues spike" %}
-
-```yaml
-alias: "Video issues spike alert"
-description: "Notify when video issues increase significantly"
-triggers:
-  - trigger: numeric_state
-    entity_id:
-      - sensor.overseerr_video_issues
-    above: 5
-actions:
-  - action: notify.send_message
-    target:
-      entity_id: notify.my_device
-    data:
-      message: >-
-        Video issues are elevated: {{ states('sensor.overseerr_video_issues') }} issues detected
-      title: "Video Quality Alert"
-```
-{% enddetails %}
-
-{% details "Daily issue report" %}
-
-```yaml
-alias: "Daily Overseerr issue summary"
-description: "Send a daily report of all issue types"
-triggers:
-  - trigger: time
-    at: "09:00:00"
-conditions:
-  - condition: numeric_state
-    entity_id: sensor.overseerr_total_issues
-    above: 0
-actions:
-  - action: notify.send_message
-    target:
-      entity_id: notify.my_device
-    data:
-      title: "Overseerr Daily Report"
-      message: >-
-        Total Issues: {{ states('sensor.overseerr_total_issues') }}
-        Open: {{ states('sensor.overseerr_open_issues') }}
-        Closed: {{ states('sensor.overseerr_closed_issues') }}
-        Video: {{ states('sensor.overseerr_video_issues') }}
-        Audio: {{ states('sensor.overseerr_audio_issues') }}
-        Subtitle: {{ states('sensor.overseerr_subtitle_issues') }}
-```
-{% enddetails %}
-
-{% details "Create dashboard badge for subtitle issues" %}
+### Showing subtitle issues on a dashboard
 
 ```yaml
 type: entity
-entity: sensor.overseerr_subtitle_issues
-name: Subtitle Issues
+entity: sensor.seerr_subtitle_issues
+name: Subtitle issues
 icon: mdi:subtitles
 ```
-{% enddetails %}
 
 ## Data updates
 

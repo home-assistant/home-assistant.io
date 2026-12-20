@@ -32,29 +32,6 @@ You will need to create a token for your PTDevices account if you haven't done s
 
 {% include integrations/config_flow.md %}
 
-## Examples
-
-### Send a push notification when Low on water
-
-```yaml
-alias: "PTDevice - Low Level Notification"
-description: "Notify when the level drops below a set level"
-mode: single
-triggers:
-  - trigger: numeric_state
-    entity_id:
-      - sensor.TARGET_PTDEVICE_level_percent
-    below: 15
-conditions: []
-actions:
-  - action: notify.TARGET_MOBILE_DEVICE
-    data:
-      message: "Your PTDevice has dropped below 15%, its time to order water."
-      title: "Your PTDevice is below 15%"
-```
-
-Replace TARGET_PTDEVICE and TARGET_MOBILE_DEVICE with your actual devices.
-
 ## Supported functionality
 
 The PTDevices integration provides the following entities.
@@ -111,6 +88,46 @@ Some sensors are [disabled by default](/docs/configuration/customizing-entities/
   - **Available for models**: PTLevel Long Range Wireless Only
   - **Remarks**: Disabled by default.
   - **Unit**: dBm
+
+## PTDevices automation examples
+
+Use the PTDevices sensors to get notified about the level in your tank. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Notifying when the water level is low
+
+Send a push notification when the level in your tank drops below 15%.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Your PTDevice Level percent (`sensor.my_ptdevice_level_percent`)
+  - **Below**: `15`
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: `Your PTDevice is below 15%`
+  - **Message**: `Your PTDevice has dropped below 15%, it's time to order water.`
+
+{% details "YAML example for a low water level notification" %}
+
+Replace the entity IDs with the ones of your PTDevices level sensor and notification device.
+
+{% example %}
+automation: |
+  alias: "PTDevice low level notification"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.my_ptdevice_level_percent
+      below: 15
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        title: "Your PTDevice is below 15%"
+        message: "Your PTDevice has dropped below 15%, it's time to order water."
+{% endexample %}
+
+{% enddetails %}
 
 ## Data updates
 

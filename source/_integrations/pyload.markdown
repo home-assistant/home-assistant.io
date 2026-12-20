@@ -71,62 +71,87 @@ Password [Deprecated]:
 - **Pause/Resume Queue**: Pauses or resumes the download queue. When paused, active downloads will continue, but new downloads in the queue will not start.
 - **Auto-reconnect**: If configured, enables pyLoad to automatically reconnect the internet connection.
 
-## Automations
+## pyLoad automation examples
 
-Get started with these example {% term automations %}.
+Use the pyLoad entities to control your downloads automatically. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
-### Pause downloads when disk space is low
+{% include docs/paste_yaml_tip.md %}
 
-This automation will pause new downloads when your available disk space falls below 5 GB.
+### Automation: Pausing downloads when disk space is low
 
-{% details "Example YAML configuration" %}
+Pause new downloads when your available disk space falls below 5 GiB (about 5.4 GB).
 
-```yaml
-alias: "Monitor pyLoad download queue"
-description: "Pause new downloads when the disk space is low."
-triggers:
-  - trigger: numeric_state
-    entity_id: sensor.pyload_free_space
-    below: 5000000000  # Trigger when free space drops below 5 GB (in bytes)
-actions:
-  - action: switch.turn_off
-    target:
-      entity_id: switch.pyload_pause_resume_queue
-  - action: notify.persistent_notification
-    data:
-      message: "Free space is low, pausing pyLoad queue."
-mode: single
-```
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: pyLoad Free space (`sensor.pyload_free_space`)
+  - **Below**: `5`
+- **Action**: Turn off switch
+  - **Target**: pyLoad Pause/Resume queue (`switch.pyload_pause_resume_queue`)
+- **Action**: Send a persistent notification
+  - **Message**: `Free space is low, pausing pyLoad queue.`
+
+{% details "YAML example for pausing downloads when disk space is low" %}
+
+Replace the entity IDs with the ones of your pyLoad free space sensor and pause/resume queue switch. The free space sensor shows its value in GiB by default. If you changed its unit, change the threshold to match.
+
+{% example %}
+automation: |
+  alias: "Pause pyLoad queue when disk space is low"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.pyload_free_space
+      below: 5
+  actions:
+    - action: switch.turn_off
+      target:
+        entity_id: switch.pyload_pause_resume_queue
+    - action: notify.persistent_notification
+      data:
+        message: "Free space is low, pausing pyLoad queue."
+{% endexample %}
 
 {% enddetails %}
 
-### Halt pyLoad downloads when watching Netflix
+### Automation: Halting downloads when watching Netflix
 
-This automation halts all active pyLoad downloads when watching Netflix on your media player.
+Halt all active pyLoad downloads when Netflix starts playing on your media player.
 
-{% details "Example YAML configuration" %}
+- **Trigger**: State changed
+  - **Entity**: Your media player (`media_player.android_tv`)
+  - **To**: Playing
+- **Condition**: State
+  - **Entity**: Your media player (`media_player.android_tv`)
+  - **Attribute**: App ID
+  - **State**: `com.netflix.ninja`
+- **Action**: Press button
+  - **Target**: pyLoad Abort all running downloads (`button.pyload_abort_all_running_downloads`)
+- **Action**: Send a persistent notification
+  - **Message**: `pyLoad downloads have been halted because Netflix streaming started.`
 
-```yaml
-alias: "Halt pyLoad downloads when watching Netflix"
-description: "Halt all pyLoad downloads when Netflix streaming starts on the media player."
-triggers:
-- trigger: state
-  entity_id: media_player.android_tv
-  to: playing
-conditions:
-- condition: state
-  entity_id: media_player.android_tv
-  attribute: app_id
-  state: com.netflix.ninja
-actions:
-- action: button.press
-  target:
-    entity_id: button.pyload_abort_all_running_downloads
-- action: notify.persistent_notification
-  data:
-    message: "pyLoad downloads have been halted because Netflix streaming started."
-mode: single
-```
+{% details "YAML example for halting downloads when watching Netflix" %}
+
+Replace the entity IDs with the ones of your media player and pyLoad abort button.
+
+{% example %}
+automation: |
+  alias: "Halt pyLoad downloads when watching Netflix"
+  triggers:
+    - trigger: state
+      entity_id: media_player.android_tv
+      to: "playing"
+  conditions:
+    - condition: state
+      entity_id: media_player.android_tv
+      attribute: app_id
+      state: "com.netflix.ninja"
+  actions:
+    - action: button.press
+      target:
+        entity_id: button.pyload_abort_all_running_downloads
+    - action: notify.persistent_notification
+      data:
+        message: >
+          pyLoad downloads have been halted because Netflix streaming started.
+{% endexample %}
 
 {% enddetails %}
 

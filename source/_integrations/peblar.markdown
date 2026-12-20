@@ -280,96 +280,137 @@ instantly.
 
 {% include integrations/actions.md %}
 
-## Examples
+## Peblar automation examples
 
-The following examples show how to use the Peblar integration in Home
-Assistant automations. These examples are just a starting point, and you can
-use them as inspiration to create your own automations.
+Use the Peblar entities to get notified about your charger. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
-Feel free to contribute more examples to this documentation ❤️. Have you created a useful automation with your Peblar charger? Consider contributing it to help other users get the most from their integration!
+{% include docs/paste_yaml_tip.md %}
 
-### Notify when a software update is available
+### Automation: Notifying when a software update is available
 
-The following example sends a notification to your mobile device when a software update becomes available for your Peblar charger.
+Send a notification to your mobile device when a software update becomes available for your Peblar charger.
 
-```yaml
-automation:
-  - alias: "Peblar software update available"
-    triggers:
-      - trigger: state
-        entity_id: update.peblar_firmware
-        from: "off"
-        to: "on"
+- **Trigger**: State changed
+  - **Entity**: Peblar EV Charger Firmware (`update.peblar_ev_charger_firmware`)
+  - **From**: Up-to-date
+  - **To**: Update available
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: `Peblar charger update available!`
+  - **Message**: `There is a software update available for your Peblar charger. Log in to the charger's local web interface to install the update.`
 
-    actions:
-      - action: notify.send_message
-        target:
-          entity_id: notify.my_device
-        data:
-          title: "Peblar charger update available!"
-          message: >
-            There is a software update available for your Peblar charger.
-            Please log in to the charger's local web interface to install
-            the update.
-```
+{% details "YAML example for a software update notification" %}
 
-### Automation: notify who started charging
+Replace the entity IDs with the ones of your Peblar firmware update entity and notification device.
 
-The following example sends a notification naming the person whose card started the charging session. The card names come from the charger's own authorization list.
+{% example %}
+automation: |
+  alias: "Peblar software update available"
+  triggers:
+    - trigger: state
+      entity_id: update.peblar_ev_charger_firmware
+      from: "off"
+      to: "on"
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        title: "Peblar charger update available!"
+        message: >
+          There is a software update available for your Peblar charger.
+          Log in to the charger's local web interface to install
+          the update.
+{% endexample %}
 
-```yaml
-automation:
-  - alias: "Peblar charging session started"
-    triggers:
-      - trigger: event.received
-        target:
-          entity_id: event.peblar_ev_charger_session_authorization
-        options:
-          event_type:
-            - session_authorized
+{% enddetails %}
 
-    actions:
-      - action: notify.send_message
-        target:
-          entity_id: notify.my_device
-        data:
-          title: "Charging started"
-          message: >
-            {{ state_attr('event.peblar_ev_charger_session_authorization', 'token') }}
-            started charging.
-```
+### Automation: Notifying who started charging
 
-### Notify when an issue is detected
+Send a notification naming the person whose card started the charging session. The card names come from the charger's own authorization list.
 
-The following example automation will send out a notification when the charger
-detects an error or raises a warning.
+- **Trigger**: Event received
+  - **Target**: Peblar EV Charger Session authorization (`event.peblar_ev_charger_session_authorization`)
+  - **Event type**: Session authorized
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: `Charging started`
+  - **Message**: The name of the card, using the template from the YAML example
 
-```yaml
-automation:
-  - alias: "Peblar issue detected"
-    triggers:
-      - trigger: state
-        entity_id:
-          - binary_sensor.peblar_active_error
-          - binary_sensor.peblar_active_warning
-        from: "off"
-        to: "on"
-      - trigger: state
-        entity_id: sensor.peblar_state
-        to:
-          - "error"
-          - "fault"
+{% details "YAML example for a notification about who started charging" %}
 
-    actions:
-      - action: notify.send_message
-        target:
-          entity_id: notify.my_device
-        data:
-          title: "Peblar charger issue detected!"
-          message: >
-            An issue with your Peblar charger has been detected.
-            Please check the charger's local web interface for more information.
-```
+Replace the entity IDs with the ones of your Peblar session authorization event entity and notification device.
+
+{% example %}
+automation: |
+  alias: "Peblar charging session started"
+  triggers:
+    - trigger: event.received
+      target:
+        entity_id: event.peblar_ev_charger_session_authorization
+      options:
+        event_type:
+          - session_authorized
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        title: "Charging started"
+        message: >
+          {{ state_attr('event.peblar_ev_charger_session_authorization',
+             'token') }} started charging.
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Notifying when an issue is detected
+
+Send a notification when the charger detects an error or raises a warning.
+
+- **Trigger**: State changed
+  - **Entity**: Peblar EV Charger Active errors (`binary_sensor.peblar_ev_charger_active_errors`) and Peblar EV Charger Active warnings (`binary_sensor.peblar_ev_charger_active_warnings`)
+  - **From**: OK
+  - **To**: Problem
+- **Trigger**: State changed
+  - **Entity**: Peblar EV Charger State (`sensor.peblar_ev_charger_state`)
+  - **To**: Error and Fault
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: `Peblar charger issue detected!`
+  - **Message**: `An issue with your Peblar charger has been detected. Check the charger's local web interface for more information.`
+
+{% details "YAML example for a notification when an issue is detected" %}
+
+Replace the entity IDs with the ones of your Peblar entities and notification device.
+
+{% example %}
+automation: |
+  alias: "Peblar issue detected"
+  triggers:
+    - trigger: state
+      entity_id:
+        - binary_sensor.peblar_ev_charger_active_errors
+        - binary_sensor.peblar_ev_charger_active_warnings
+      from: "off"
+      to: "on"
+    - trigger: state
+      entity_id: sensor.peblar_ev_charger_state
+      to:
+        - "error"
+        - "fault"
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        title: "Peblar charger issue detected!"
+        message: >
+          An issue with your Peblar charger has been detected.
+          Check the charger's local web interface for more information.
+{% endexample %}
+
+{% enddetails %}
 
 ## How this integration talks to your charger
 

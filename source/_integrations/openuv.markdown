@@ -78,41 +78,76 @@ configured via the config entry options within the UI. Two parameters are given:
 - `Ending UV index for the protection window`: the UV index that, when passed, indicates
   protection is no longer required
 
-## Examples of Updating Data
+## OpenUV automation examples
 
-Update the UV index data every 20 minutes while the sun is at least 10 degrees above the
-horizon:
+OpenUV does not update its data automatically, so use these examples to request new data with the **Update entity** action. You can import the last example as a blueprint, or create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
-```yaml
-automation:
-  - alias: "Update OpenUV"
-    triggers:
-      - trigger: time_pattern
-        minutes: "/20"
-    conditions:
-      - condition: numeric_state
-        entity_id: sun.sun
-        value_template: "{{ state.attributes.elevation }}"
-        above: 10
-    actions:
-      - action: homeassistant.update_entity
-        target:
-          entity_id: sensor.LATITUDE_LONGITUDE_current_uv_index
-```
+{% include docs/paste_yaml_tip.md %}
 
-Update the protection window once a day at 12:00pm:
+### Automation: Updating the UV index during the day
 
-```yaml
-automation:
-  - alias: "Update OpenUV"
-    triggers:
-      - trigger: time
-        at: "12:00:00"
-    actions:
-      - action: homeassistant.update_entity
-        target:
-          entity_id: binary_sensor.LATITUDE_LONGITUDE_protection_window
-```
+Update the UV index data every 20 minutes while the sun is at least 10 degrees above the horizon.
+
+- **Trigger**: Time pattern
+  - **Minutes**: `/20`
+- **Condition**: Numeric state
+  - **Entity**: Sun (`sun.sun`)
+  - **Attribute**: Elevation
+  - **Above**: `10`
+- **Action**: Update entity
+  - **Entities to update**: OpenUV Current UV index (`sensor.openuv_current_uv_index`)
+
+{% details "YAML example for updating the UV index during the day" %}
+
+Replace the entity ID with the one of your OpenUV current UV index sensor.
+
+{% example %}
+automation: |
+  alias: "Update OpenUV"
+  triggers:
+    - trigger: time_pattern
+      minutes: "/20"
+  conditions:
+    - condition: numeric_state
+      entity_id: sun.sun
+      attribute: elevation
+      above: 10
+  actions:
+    - action: homeassistant.update_entity
+      target:
+        entity_id: sensor.openuv_current_uv_index
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Updating the protection window once a day
+
+Update the protection window once a day at 12:00.
+
+- **Trigger**: Time
+  - **At time**: `12:00`
+- **Action**: Update entity
+  - **Entities to update**: OpenUV Protection window (`binary_sensor.openuv_protection_window`)
+
+{% details "YAML example for updating the protection window once a day" %}
+
+Replace the entity ID with the one of your OpenUV protection window binary sensor.
+
+{% example %}
+automation: |
+  alias: "Update OpenUV protection window"
+  triggers:
+    - trigger: time
+      at: "12:00:00"
+  actions:
+    - action: homeassistant.update_entity
+      target:
+        entity_id: binary_sensor.openuv_protection_window
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Updating the data during daylight hours
 
 For a reusable schedule that limits updates to daylight hours, use the following blueprint. It supports refresh intervals of 15, 30, 45, or 60 minutes and allows one final refresh shortly after sunset.
 
