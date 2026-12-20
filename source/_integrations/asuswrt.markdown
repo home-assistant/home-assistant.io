@@ -10,6 +10,7 @@ There is currently support for the following device types within Home Assistant:
 
 - **Presence Detection** - The ASUSWRT platform offers presence detection by looking at connected devices to a ASUSWRT based router.
 - **Sensor** - The ASUSWRT sensors platform allows you to get information from your ASUS router within Home Assistant.
+- **Switch** - The ASUSWRT switch platform lets you turn the LEDs of your ASUS router on and off.
 
 {% include integrations/config_flow.md %}
 
@@ -39,6 +40,10 @@ If the integration is configured to use the http(s) protocol, also the following
 - Uptime sensor (HH:MM:SS)
 
 By default, the integration will create **enabled** Device Tracker entities for devices that HA already knows about via some other integration. The ASUSWRT integration will create **disabled** device_tracker entities for other devices on the network, and the user can enable them manually in the Home Assistant GUI: go to Settings > Devices & services > Entities. Filter on Integrations = ASUSWRT. Filter on Status = Disabled. Now you should see the disabled device_tracker entities and you can enable them one at a time as desired.
+
+### Switch
+
+If the integration is configured to use the http(s) protocol and the router supports LED control, an **LED** switch is created and associated to the router device. Use it to turn the router LEDs on and off.
 
 {% include integrations/option_flow.md %}
 {% configuration_basic %}
