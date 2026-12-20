@@ -56,6 +56,8 @@ The presets of the **Vallox** fan {% term entity %} are the ventilation modes of
 
 The unit doesn't report which modes it supports, so the fan always lists all six presets.
 
+To activate **Boost**, **Fireplace / Custom**, or **Extra** for a set time or without a time limit, use the [Set preset mode with duration](/actions/vallox.set_preset_mode_with_duration/) action.
+
 {% include integrations/actions.md %}
 
 ## Data updates
