@@ -42,6 +42,7 @@ There is currently support for the following Home Assistant Platforms:
 - [Switch](#queue-settings)
 - [Number](#playback-speed)
 - [Select](#dsp-preset)
+- [Sensor](#sleep-timer)
 
 Depending on the player provider, additional platforms are supported: [Number, Select, Sensor, Switch, Text](#player-options).
 
@@ -124,6 +125,19 @@ The **Playback speed** entity is disabled by default. To use it, [enable the ent
 The Music Assistant integration creates a **DSP preset** select entity for each player, except for group players, which use the DSP settings of each of their members. It lists the DSP presets you saved in Music Assistant and shows the preset of the player's DSP settings, also while its DSP is off. When you change the player's DSP settings in Music Assistant so they no longer match the preset, it shows no preset. Selecting a preset applies it to the player and turns its DSP on. The entity is unavailable while you have no DSP presets.
 
 The **DSP preset** entity is disabled by default. To use it, [enable the entity](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) first. It requires Music Assistant server version 2.11 or later. Changing the preset needs the right to change player settings: it works when Home Assistant uses the Music Assistant app or is set up with a Music Assistant administrator account.
+
+### Sleep timer
+
+The Music Assistant integration creates two sensor entities for the sleep timer of each player:
+
+- **Sleep timer**: When the sleep timer stops playback. It is unknown when no sleep timer is set, and while a timer for the end of the item or chapter waits for paused playback.
+- **Sleep timer mode**: When the sleep timer stops playback: **Off**, **After a duration**, **End of the current item**, or **End of the current chapter**. While a timer for the end of the item or chapter waits for paused playback, the mode still shows that timer.
+
+While a player plays along with another player, the sensors show the sleep timer of that other player.
+
+To set or clear a sleep timer, use the [Set sleep timer](/actions/music_assistant.set_sleep_timer/) and [Clear sleep timer](/actions/music_assistant.clear_sleep_timer/) actions.
+
+Both entities are disabled by default. To use them, [enable the entities](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) first. With a Music Assistant server older than version 2.11, the mode is **After a duration** whenever a sleep timer is set.
 
 ### Player options
 
