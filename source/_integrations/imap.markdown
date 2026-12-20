@@ -266,8 +266,8 @@ template:
       - name: "Previous Day Energy Use"
         unit_of_measurement: "kWh"
         state: >
-        {{ trigger.event.data["text"]
-          | regex_findall_index("\*Yesterday's Energy Use:\* ([0-9]+) kWh") }}
+          {{ trigger.event.data["text"]
+            | regex_findall_index("\*Yesterday's Energy Use:\* ([0-9]+) kWh") }}
       - name: "Previous Day Cost"
         unit_of_measurement: "$"
         state: >

@@ -57,3 +57,5 @@ To rename or delete a category, follow these steps:
 4. Select **Edit category** or **Delete category**.
 
     ![Screenshot showing the edit and delete buttons for categories](/images/organizing/edit-delete-category.png)
+
+If the table is grouped by category, you can also open the three dots {% icon "mdi:dots-vertical" %} menu on a category's heading and select **Edit category** or **Delete category**.

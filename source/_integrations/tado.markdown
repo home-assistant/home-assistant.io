@@ -42,6 +42,13 @@ Consider using a [custom polling interval](#defining-a-custom-polling-interval) 
 
 By default, the integration detects when re-authentication is needed for the new login method and prompts with a re-authenticate action. Follow the steps described under [Connect with Tado](#connect-with-tado).
 
+{% include integrations/option_flow.md %}
+
+{% configuration_basic %}
+Choose fallback mode:
+  description: "When a manual change made from Home Assistant ends and the zone returns to its Smart Schedule: at the next Smart Schedule change (`NEXT_TIME_BLOCK`), never, until you cancel it (`MANUAL`), or as set for the zone in the Tado app (`TADO_DEFAULT`). Defaults to `TADO_DEFAULT`."
+{% endconfiguration_basic %}
+
 ## Unsupported device types
 
 New Tado X devices are not supported by this integration. Tado X uses a different API that Tado does not allow third parties to access, so cloud support cannot be added. To use Tado X devices with Home Assistant, connect them through the [Matter integration](/integrations/matter) instead, which requires a Thread border router.
