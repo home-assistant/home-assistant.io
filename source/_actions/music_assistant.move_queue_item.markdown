@@ -29,7 +29,9 @@ To use this action from an automation or a script:
 Queue item ID:
   description: The ID of the queue item. You can get it from the `queue_items` returned by the [Get queue details](/actions/music_assistant.get_queue/) action when you set its **Limit**.
 Shift:
-  description: The number of positions to move the item. A negative number moves it up, a positive number moves it down, and `0` moves it to the front of the upcoming items.
+  description: The number of positions to move the item. A negative number moves it up, a positive number moves it down, and `0` leaves it in place. Use either **Shift** or **Play next**.
+Play next:
+  description: Move the item to the front of the upcoming items. Use either **Shift** or **Play next**.
 Username:
   description: Run the action as this Music Assistant user. When omitted, the action runs as the Home Assistant user who started it, if that user is linked to a Music Assistant user. If there is no linked user, the action runs as the default account.
 {% endoptions_ui %}
@@ -58,9 +60,13 @@ queue_item_id:
   required: true
   type: string
 shift:
-  description: The number of positions to move the item. A negative number moves it up, a positive number moves it down, and `0` moves it to the front of the upcoming items.
-  required: true
+  description: The number of positions to move the item. A negative number moves it up, a positive number moves it down, and `0` leaves it in place. Use either `shift` or `play_next`.
+  required: false
   type: integer
+play_next:
+  description: Move the item to the front of the upcoming items. Use either `shift` or `play_next`.
+  required: false
+  type: boolean
 username:
   description: Run the action as this Music Assistant user. When omitted, the action runs as the Home Assistant user who started it, if that user is linked to a Music Assistant user. If there is no linked user, the action runs as the default account.
   required: false
@@ -94,7 +100,7 @@ Move the item at the end of the queue to the front of the upcoming items, for ex
 - **Action**: Move queue item
   - **Target**: Kitchen speaker
   - **Queue item ID**: `{{ last_item['media_player.kitchen_speaker'].queue_items[0].queue_item_id }}`
-  - **Shift**: 0
+  - **Play next**: on
 
 {% details "YAML example for playing the last item next" %}
 
@@ -120,7 +126,7 @@ script: |
         queue_item_id: >
           {{ last_item['media_player.kitchen_speaker']
              .queue_items[0].queue_item_id }}
-        shift: 0
+        play_next: true
 {% endexample %}
 
 {% enddetails %}
@@ -142,7 +148,7 @@ Ask your voice assistant to play a track that is further down the queue right af
 - **Action**: Move queue item
   - **Target**: Kitchen speaker
   - **Queue item ID**: the ID of the first item in `upcoming` whose name contains the spoken track
-  - **Shift**: 0
+  - **Play next**: on
 
 {% details "YAML example for playing a track next by voice" %}
 
@@ -174,7 +180,7 @@ automation: |
               | selectattr('name', 'search', trigger.slots.track,
                            ignorecase=True)
               | first).queue_item_id }}
-        shift: 0
+        play_next: true
 {% endexample %}
 
 {% enddetails %}
