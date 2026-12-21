@@ -142,7 +142,10 @@ automation:
         conditions:
           - condition: state
             entity_id: climate.living_room_air_conditioner
-            state: "off"
+            state:
+              - "off"
+              - "unknown"
+              - "unavailable"
       - condition: template
         value_template: "{{ is_number(states('sensor.living_room_temperature')) }}"
     actions:
