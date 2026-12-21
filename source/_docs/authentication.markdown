@@ -37,6 +37,7 @@ On the **Security** page, you can:
 - Turn [multi-factor authentication](/docs/authentication/multi-factor-auth/) on or off for an extra level of security.
 - Manage your **Refresh tokens**. A refresh token is created each time you sign in from a device. Delete one to force that device to sign out.
   - Unused refresh tokens are automatically removed. A refresh token is considered unused if it has not been used to sign in within 90 days. If you need a permanent token, we recommend using a [long-lived access token](https://contributors.home-assistant.io/core/internals/auth-api/#long-lived-access-tokens) instead.
+  - A refresh token listed as **Viewed by**, followed by a name, means that an administrator [viewed Home Assistant as you](/docs/configuration/user-configuration/#viewing-home-assistant-as-another-user).
 - Create [long-lived access tokens](https://contributors.home-assistant.io/core/internals/auth-api/#long-lived-access-tokens) so scripts and apps can securely interact with Home Assistant.
   Each token shows when it was created and, if available, when and from which IP address it was last used.
   This helps you find tokens you no longer need, so you can delete them.
