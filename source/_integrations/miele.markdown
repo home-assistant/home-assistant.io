@@ -4,7 +4,7 @@ ha_release: '2025.5'
 ha_domain: miele
 ---
 
-The **Miele** {% term integration %} allows users to integrate their home appliances using the [official 3rd party API](https://www.miele.com/developer).
+The **Miele** {% term integration %} allows users to integrate their home appliances using the [official 3rd party API](https://developer.miele.com/).
 
 Miele is known as a manufacturer of premium appliances for cooking, laundry care, and floor care.
 
@@ -20,7 +20,7 @@ Note that the feature availability depends on the appliance model.
 
 ## Supported devices
 
-You can find general information about supported devices on the [Miele website](https://www.miele.com/developer/capabilities.html). The integration supports any Miele appliance connected to a Miele user account. Miele WiFiConn@ct appliances can be connected directly via a Wi-Fi router. Miele Zigbee appliances must use the Miele@home Gateway XGW3000.
+You can find general information about supported devices on the [Miele developer portal](https://developer.miele.com/docs/device-capabilities). The integration supports any Miele appliance connected to a Miele user account. Miele WiFiConn@ct appliances can be connected directly via a Wi-Fi router. Miele Zigbee appliances must use the Miele@home Gateway XGW3000.
 
 The appliance must be connected to the Miele CloudService by using the Miele app.
 
@@ -223,7 +223,7 @@ When the configuration entry is loaded or after a streaming error (for example a
 
 Follow these instructions if you are instructed to do so by a developer or by Miele support. It is not needed for normal use of the integration.
 
-- Visit [https://www.miele.com/developer](https://www.miele.com/f/com/en/register_api.aspx) and sign up for a developer account.
+- Go to the [registration page on the Miele developer portal](https://developer.miele.com/get-involved) and sign up for a developer account.
 - Enter an arbitrary name for your connection and the email of your login for the original Miele app.
 - On success, you will get an email with an activation link. Press the **Activate** button. Make note of the client ID and secret - you will need them for the next step.
 You may be prompted to create an [Application - The provided Miele User Account email address must be all lowercase; otherwise, it will result in authentication failures.
@@ -252,7 +252,7 @@ To try to solve the above issues, follow these steps:
    3. Press the cog-wheel to view more information.
 4. If everything is correct and the issue persists, contact Miele support.
    - [Miele service and contact](https://www.miele.com/)
-   - [Miele developer Help & Support](https://www.miele.com/developer)
+   - [Miele developer Help & Support](https://developer.miele.com/docs/frequently-asked-questions)
 
 {% enddetails %}
 
