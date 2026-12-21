@@ -83,10 +83,6 @@ service_name:
 
 {% include integrations/actions.md %}
 
-### Action `rest_command.reload`
-
-The `rest_command.reload` action reloads the RESTful Command configuration from {% term "`configuration.yaml`" %}. When a user calls this action, they must be an administrator. This restriction does not change who can run configured REST commands.
-
 ## Examples
 
 ### Basic example which uses PUT method and payload encoded as form data
