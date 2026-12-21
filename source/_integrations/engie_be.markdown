@@ -1,5 +1,4 @@
 ---
-title: ENGIE Belgium
 description: Instructions on how to integrate ENGIE Belgium energy prices and capacity tariff peaks into Home Assistant.
 ha_release: 2026.11
 ha_domain: engie_be
@@ -41,7 +40,7 @@ The **ENGIE Belgium** integration provides the following entities.
 
 ### Sensors
 
-The integration looks at the contract on each meter and creates the price sensors that fit it. Every address also gets sensors for the capacity tariff peaks.
+The integration looks at the contract on each meter and creates matching price sensors, plus supplier slot sensors when the tariff has more than one rate period. Every address also gets sensors for the capacity tariff peaks.
 
 #### Fixed and variable tariff prices
 
@@ -76,6 +75,14 @@ A tri-rate contract adds a super off-peak sensor on top of the peak and off-peak
 - **Electricity super off-peak injection price**: injection price during super off-peak hours
 
 Injection sensors only appear when your contract includes injection, for example when you have solar panels.
+
+#### Supplier time-of-use slots
+
+On a fixed or variable tariff with more than one rate period, each electricity meter gets a **Supplier offtake slot** sensor. The sensor shows the rate period that is active now: Day, Exclusive night, Off-peak, Peak, Super off-peak, or Total hours. The value switches exactly when the rate period changes, so automations can trigger on the switch.
+
+When the meter has an injection schedule with more than one rate period, it also gets a **Supplier injection slot** sensor.
+
+When an address has more than one meter with slot sensors, the last four digits of the meter's EAN are added to the names, so you can tell the meters apart. Addresses on a dynamic tariff get no slot sensors.
 
 #### Dynamic tariff (EPEX) prices
 
@@ -169,6 +176,8 @@ The integration polls the ENGIE API once an hour. Contracted prices only change 
 For an address on a dynamic tariff, the integration also fetches the EPEX day-ahead prices once an hour. The EPEX sensors refresh on every quarter-hour boundary, so the current and next prices switch on time. If the prices cannot be fetched during startup, the sensors stay unavailable and come back once a retry succeeds.
 
 The capacity tariff peak sensors are polled once an hour as well, so they pick up a newly published peak on the next poll.
+
+The supplier slot schedules are fetched once an hour as well. The slot sensors switch at the exact rate period boundary, so a change never waits for the next fetch.
 
 If the session is revoked, the integration can no longer reach the API and its sensors become unavailable. The usual cause is signing in to the same ENGIE account somewhere else, so a dedicated user (see [Prerequisites](#prerequisites)) avoids it. Home Assistant will ask you to sign in again.
 

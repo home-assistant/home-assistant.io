@@ -1,18 +1,7 @@
 ---
-title: SenseCAP
 description: Monitor SenseCAP sensors over LoRaWAN.
-ha_categories:
-  - sensors
 ha_release: 2026.11
-ha_iot_class: Local Push
-ha_quality_scale: bronze
-ha_config_flow: true
-ha_codeowners:
-  - '@balloob'
 ha_domain: sensecap_lorawan
-ha_platforms:
-  - sensor
-ha_integration_type: hub
 ---
 
 The **SenseCAP** {% term integration %} adds [Seeed Studio SenseCAP](https://www.seeedstudio.com/SenseCAP-c-1825.html) sensors from your [LoRaWAN](/integrations/lorawan/) connections.
