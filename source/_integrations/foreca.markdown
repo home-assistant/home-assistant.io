@@ -4,7 +4,7 @@ ha_release: '2026.11'
 ha_domain: foreca
 ---
 
-The **Foreca** {% term integration %} uses the [Foreca Weather API](https://business.foreca.com/weather-api) to provide weather forecasts for any location worldwide. [Foreca](https://business.foreca.com) is an independent weather company that has produced forecasts for consumer and business services since 1996.
+The **Foreca Weather** {% term integration %} uses the [Foreca Weather API](https://business.foreca.com/weather-api) to provide weather forecasts for any location worldwide. [Foreca](https://business.foreca.com) is an independent weather company that has produced forecasts for consumer and business services since 1996.
 
 You can use this integration free of charge with a [Foreca Weather API Freemium](https://business.foreca.com/weather-api/free-weather-api) subscription, which is strictly for non-commercial use. It also works with [Foreca's premium packages](https://business.foreca.com/weather-api/pricing), which allow commercial use and provide higher request limits and further weather products.
 
@@ -39,7 +39,7 @@ Location:
     description: "The location to retrieve weather data for. Defaults to the home location set in your Home Assistant configuration."
 {% endconfiguration_basic %}
 
-To add another location later, select **Add location** on the Foreca entry under **Settings** > **Devices & services**. One API key covers as many locations as its request limit allows.
+To add another location later, select **Add location** on the Foreca Weather entry under **Settings** > **Devices & services**. One API key covers as many locations as its request limit allows.
 
 ## Supported functionality
 
@@ -76,17 +76,19 @@ The hourly forecast includes:
 
 ### Sensors
 
-Each location also gets three sensors for the current conditions:
+Each location also gets four sensors for the current conditions:
 
 - **Precipitation intensity**: the current rate of precipitation, in mm/h.
 - **Precipitation probability**: the current probability of precipitation, in percent.
 - **Thunderstorm probability**: the current probability of thunder, in percent.
+- **Weather symbol**: Foreca's code for the current weather, such as `d421` for overcast with sleet showers in the daytime. It describes the weather in more detail than the weather entity's condition. For what each code means, see [Foreca's symbol codes](https://developer.foreca.com/resources). [Disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
 
 These sensors come from the same requests as the weather entity, so they add nothing to your request count.
 
 Each location also gets the latest measurements from the nearest weather station:
 
 - **Observation station**: the name of the station the measurements come from. This is a diagnostic entity.
+- **Distance to observation station**: how far the station is from the location, in kilometers or miles, depending on your unit system. This is a diagnostic entity.
 - **Observation time**: when the station took the measurements. This is a diagnostic entity and is disabled by default.
 - **Observed temperature** and **Observed humidity**.
 - **Observed condition**: the weather the station reports, such as sunny, rainy, or snowy. Disabled by default.

@@ -18,6 +18,8 @@
   "platforms": [
     "binary_sensor",
     "number",
-    "sensor"
+    "select",
+    "sensor",
+    "switch"
   ]
 }

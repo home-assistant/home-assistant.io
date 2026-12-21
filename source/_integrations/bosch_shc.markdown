@@ -61,6 +61,8 @@ Outdoor Sirens that report their power supply also get diagnostic **AC/DC error*
 
 A Motion Detector II gets an **Occupancy** binary sensor and a **Tamper** diagnostic binary sensor that turns on when the device was tampered with.
 
+A Shutter Contact II Plus gets a **Vibration** binary sensor that turns on while the contact detects vibration.
+
 A Smoke Detection System gets a **Smoke** binary sensor. It turns on while the system reports a smoke alarm, including a pre-alarm or a muted alarm, and turns off when the alarm ends.
 
 ### Buttons
@@ -70,6 +72,7 @@ A Smoke Detection System gets a **Smoke** binary sensor. It turns on while the s
 - An Outdoor Siren gets a **Test alarm** button that fires a short alarm at the configured sound level.
 - A Smart Plug or Smart Plug Compact gets a **Reset consumption value** button that resets the accumulated energy consumption.
 - A Micromodule Dimmer with a dimmer configuration gets **Preview max brightness** and **Preview min brightness** configuration buttons that flash the connected load at that brightness, to help with calibration. They are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
+- A Motion Detector II that supports it gets **Start function test** and **Stop function test** buttons that start and stop the detector's walk test.
 
 ### Climate
 
@@ -113,6 +116,7 @@ The number platform lets you fine-tune numeric device settings:
 - A Thermostat II or Room Thermostat II that supports display configuration gets a **Display brightness** value (0 to 100 %) and a **Display on-time** value (0 to 3600 seconds), controlling how bright the display is and how long it stays on after a button press.
 - A Micromodule Dimmer that supports calibration gets a **Minimum brightness** and a **Maximum brightness** value (0 to 100 %), setting the lowest and highest brightness the dimmer outputs.
 - A Heating circuit gets an **Eco temperature** and a **Comfort temperature** value, setting the temperatures used by the eco and comfort levels within the range the controller allows.
+- An Outdoor Siren gets configuration values for the **Siren alarm duration** and **Flashing light alarm duration** (1 to 15 minutes), and the **Siren alarm delay** and **Flashing light alarm delay** (0 to 180 seconds).
 
 ### Select
 
@@ -151,7 +155,7 @@ The sensor platform allows you to monitor the states of your temperature, humidi
 
 Outdoor Sirens that support it also provide diagnostic **Siren battery**, **Siren power source** (**Battery**, **Solar**, **12 V**, **230 V**, or **Unknown**), and **Siren solar charging** (**Bad**, **Medium**, **Good**, or **Unknown**) sensors.
 
-Smart Plug Compact devices also provide a communication quality sensor. Thermostats provide diagnostic valve position and valve motor status sensors; the legacy raw valve position sensor is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) because the valve entity provides the position directly.
+Smart Plug Compact, Micromodule Shutter Control, Micromodule Blinds, and Shutter Contact II devices also provide a communication quality sensor. Thermostats provide diagnostic valve position and valve motor status sensors; the legacy raw valve position sensor is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) because the valve entity provides the position directly.
 
 Room Thermostat II devices provide a humidity sensor if the device supports it and a **Floor temperature** sensor if a floor sensor is connected.
 

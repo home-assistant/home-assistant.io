@@ -73,6 +73,16 @@ A standard Linux application for running the Nibe Gateway software is also avail
 - [Documentation from OpenHAB](https://www.openhab.org/addons/bindings/nibeheatpump/#raspberry-pi-or-other-linux-unix-based-boards)
 - [Source code in OpenHAB Contrib](https://github.com/openhab/openhab-addons/tree/main/bundles/org.openhab.binding.nibeheatpump/contrib/NibeGW/RasPi)
 
+#### Creating a LOG.SET file
+
+When you use the NibeGW connection method, the pump sends the registers listed in a `LOG.SET` file without being asked. Home Assistant polls all other registers. To create a `LOG.SET` file for the entities you have enabled:
+
+1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and then select **Nibe Heat Pump**.
+2. Select **Configure** and download `LOG.SET`.
+3. Copy the file to a USB stick and load it from the USB menu on the pump.
+
+The pump only sends the first 20 registers in the file. A 32-bit register counts as two. Home Assistant places read-only registers first and polls the remaining registers.
+
 ### Modbus Connection
 
 Home Assistant support connecting to Nibe heat pumps over Modbus over either TCP or RCU like connections. When connecting to the pump inside a Home Assistant, the Modbus connection string must be specified.
@@ -98,6 +108,20 @@ If your system is equipped with a MODBUS40 accessory, this can be used to contro
 {% note %}
 Support for RCU-based communication is currently untested.
 {% endnote %}
+
+## Reconfiguring the integration
+
+If your heat pump gets a new IP address or hostname, you can change the Modbus connection without removing and re-adding the integration. Your entities and their history stay the same.
+
+To change the Modbus connection:
+
+1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select **Nibe Heat Pump**.
+2. Next to the entry, select **Menu** ({% icon "mdi:dots-vertical" %}), then select **Reconfigure**.
+3. Enter the new **Modbus URL** and, if needed, the **Modbus unit identifier**, then select **Submit**.
+
+Home Assistant checks the connection before it saves the change. It doesn't check that the new address reaches the same heat pump, so make sure it does. The model of the heat pump can't be changed this way.
+
+A connection through NibeGW can't be reconfigured. To change it, remove the integration and add it again.
 
 ## Supported functionality
 

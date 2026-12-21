@@ -320,6 +320,50 @@ For reading all messages sent on the topic `homeassistant` to a broker running o
 mosquitto_sub -h 127.0.0.1 -v -t "homeassistant/#"
 ```
 
+## MQTT map
+
+The MQTT map shows how your MQTT devices and entities are set up, where their configuration comes from, and which topics they use. It helps to find out why an MQTT item does not work as expected, for example, when an entity listens to the wrong topic or was set up by an unexpected source.
+
+To open the map, go to {% my config_mqtt title="**Settings** > **Devices & services** > **MQTT** > **Configure**" %} and select **Show map** in the **My network** card.
+
+The broker is at the root of the map. Below the broker are the sources that set up MQTT items:
+
+- **YAML**: items from your YAML configuration.
+- **Added in the UI**: devices added as an MQTT subentry in the UI.
+- **Other discovered**: discovered items without [origin](#discovery-messages) information.
+- One node for each discovery origin, for example, a bridge that sends the discovery messages for its devices.
+
+Each source links to its devices. Child devices and devices that set `via_device` are shown below their parent device. A device links to its entities, device triggers, and tags, and these link to the topics they subscribe or publish to. Entities and tag scanners without a device are grouped under **No linked device**.
+
+### Using the map
+
+- Select a node to focus on it. Everything that is not linked to it fades.
+- Entities, device triggers, and tags are hidden in the legend by default. When you focus on a device, its entities, device triggers, and tags are shown. When you focus on an entity, device trigger, or tag, only that item is shown with its topics.
+- Use the bar under the focused node to show its configuration with **Show configuration**, the more-info dialog of an entity with **Show more info**, or the page of a device with **Go to device**.
+- Use the search field to find nodes, **Filters** next to it to show only some sources, and the legend to show or hide types of nodes.
+- Use **Tree view** to switch between the graph and a tree from left to right.
+
+### Configuration of an item
+
+The configuration panel shows the configuration of the selected item for each source that sets it up. What it shows depends on the item:
+
+- An entity from [single component discovery](#single-component-discovery-payload) shows its discovery payload as JSON, with the discovery topic and the origin. You can switch it to YAML.
+- An entity from YAML, a subentry, or device discovery shows its configuration as YAML, under the `mqtt` key and its platform key. An entity from YAML can only be matched to its configuration when it has a `unique_id`.
+- A discovered device trigger or tag shows its discovery payload, with the discovery topic and the origin.
+- A device from [device discovery](#device-discovery-payload) shows its device discovery payload with the discovery topic. The payload is built again from all its components, so it can differ from the payload the device sent: abbreviations and `~` are expanded, and the shared options are part of each component.
+- A device that was discovered with its entities shows the device part of their configuration as YAML.
+- For a device from YAML, the panel refers to the YAML configuration of its entities. For a device from a subentry, select **Reconfigure device** to change it in the UI.
+
+### Messages of a topic
+
+Select a topic to see its messages. The panel first shows the last 10 messages that Home Assistant kept for the topic, then new messages while it is open. You can format a JSON payload and see which values changed since the previous message.
+
+A device trigger only receives messages while an automation uses it.
+
+{% important %}
+The configuration and payloads are shown as they are, without redaction. They can contain sensitive information, such as passwords or tokens. Be careful when you share a screenshot or a copied configuration or payload.
+{% endimportant %}
+
 ## Naming of MQTT Entities
 
 For every configured MQTT entity Home Assistant automatically assigns a unique `entity_id`. If the `unique_id` option is configured, you can change the `entity_id` after creation, and the changes are stored in the Entity Registry. The `entity_id` is generated when an item is loaded the first time.
@@ -474,7 +518,7 @@ In the example below, each switch is linked to a child device of the power strip
 }
 ```
 
-A component can be moved between the device and its child devices, or between child devices, by moving it to another `components` mapping with the same component ID. To remove a component of a child device, send the component with only its `platform` option, as for the other components.
+A component can be moved between the device and its child devices, or between child devices, by moving it to another `components` mapping with the same component ID. To remove a component of a child device, omit it from the device discovery payload, as for the other components. To remove a child device, omit it from `child_devices`. Its components are removed with it, unless they were moved to another device in the same payload. See [removing components with device discovery](#removing-components-with-device-discovery).
 
 ### Device configuration with single component discovery
 
@@ -719,88 +763,59 @@ To see what each abbreviation stands for, refer to the [list of supported abbrev
 
 The component IDs under the `components` (`cmps`) key, including those of the child devices, are used as part of the discovery identification and must be unique within the payload. A `platform` (`p`) config option is required for each component config that is added to identify the component platform. Also required is a `unique_id` for entity-based components.
 
-To remove the components, publish an empty (retained) string payload to the discovery topic. This will remove all components of the device, including disabled entities, and clear the published discovery payload. It will also remove the device entry if there are no further references to it. Removing the device in Home Assistant also clears the published device discovery payload.
-
-Removing a child device in Home Assistant only removes the child device and its entities, and the parent device when it has no other components or child devices left. The published device discovery payload is not cleared, so the child device and its components are added again when a new device discovery payload is received. To prevent this, remove the child device from the device discovery payload.
-
-An empty config can be published as an update to remove a single component from the device discovery. Note that adding the `platform` (`p`) option is still required.
-
-```json
-{
-  "dev": {
-    "ids": "ea334450945afc",
-    "name": "Kitchen",
-    "mf": "Bla electronics",
-    "mdl": "xya",
-    "sw": "1.0",
-    "sn": "ea334450945afc",
-    "hw": "1.0rev2"
-  },
-  "o": {
-    "name":"bla2mqtt",
-    "sw": "2.1",
-    "url": "https://bla2mqtt.example.com/support"
-  },
-  "cmps": {
-    "some_unique_component_id1": {
-      "p": "sensor",
-      "device_class":"temperature",
-      "unit_of_measurement":"°C",
-      "value_template":"{% raw %}{{ value_json.temperature}}{% endraw %}",
-      "unique_id":"temp01ae_t"
-    },
-    "some_unique_id2": {
-      "p": "sensor"
-    }
-  },
-  "state_topic":"sensorBedroom/state",
-  "qos": 2
-}
-```
-
-This will explicitly remove the humidity sensor and its entry.
-
-After removing a component, you should send another update with the removed component omitted from the configuration. This ensures that Home Assistant has the most up-to-date device configuration. For example:
-
-```json
-{
-  "dev": {
-    "ids": "ea334450945afc",
-    "name": "Kitchen",
-    "mf": "Bla electronics",
-    "mdl": "xya",
-    "sw": "1.0",
-    "sn": "ea334450945afc",
-    "hw": "1.0rev2"
-  },
-  "o": {
-    "name":"bla2mqtt",
-    "sw": "2.1",
-    "url": "https://bla2mqtt.example.com/support"
-  },
-  "cmps": {
-    "some_unique_component_id1": {
-      "p": "sensor",
-      "device_class":"temperature",
-      "unit_of_measurement":"°C",
-      "value_template":"{% raw %}{{ value_json.temperature}}{% endraw %}",
-      "unique_id":"temp01ae_t"
-    }
-  },
-  "state_topic":"sensorBedroom/state",
-  "qos": 2
-}
-```
-
-To remove a single component that was discovered through device discovery, use its device discovery topic. An empty payload published to its old single component discovery topic, for example after a [migration to device discovery](#migration-from-single-component-to-device-discovery), does not remove it.
-
-When an entity that was discovered through device discovery is removed from Home Assistant, the device discovery payload is not cleared, as that would remove all components of the device. The entity will be added again when a device discovery payload is received that still contains the component. To prevent this, disable the entity instead, or remove the component from the device discovery payload as described above.
-
 <div class='note warning'>
 
 A component config part in a device discovery payload must have the `platform` (`p`) option set with the name of the `component` and also must have at least one component specific config option. Entity components must have set the `unique_id` option and have a `device` context. The component IDs must be unique across the device and its child devices.
 
 </div>
+
+##### Removing components with device discovery
+
+To remove the components, publish an empty (retained) string payload to the discovery topic. This will remove all components of the device, including disabled entities, and clear the published discovery payload. It will also remove the device entry if there are no further references to it. Removing the device in Home Assistant also clears the published device discovery payload.
+
+A device discovery payload describes the desired state of the device. When an update omits a component or a child device that was discovered before, Home Assistant removes it, including disabled entities. The device, and the child devices that are still in the payload, keep their device ID. To remove the humidity sensor from the example above, publish the payload without it:
+
+```json
+{
+  "dev": {
+    "ids": "ea334450945afc",
+    "name": "Kitchen",
+    "mf": "Bla electronics",
+    "mdl": "xya",
+    "sw": "1.0",
+    "sn": "ea334450945afc",
+    "hw": "1.0rev2"
+  },
+  "o": {
+    "name":"bla2mqtt",
+    "sw": "2.1",
+    "url": "https://bla2mqtt.example.com/support"
+  },
+  "cmps": {
+    "some_unique_component_id1": {
+      "p": "sensor",
+      "device_class":"temperature",
+      "unit_of_measurement":"°C",
+      "value_template":"{% raw %}{{ value_json.temperature}}{% endraw %}",
+      "unique_id":"temp01ae_t"
+    }
+  },
+  "state_topic":"sensorBedroom/state",
+  "qos": 2
+}
+```
+
+{% warning %}
+Components omitted from a device discovery payload are removed by comparing the payload with the configuration Home Assistant already knows. If a payload with omitted components is published while Home Assistant is stopped or restarting, the removed components are not cleaned up and their entities remain in the entity registry. Remove them manually.
+{% endwarning %}
+
+A child device is removed when it is omitted from `child_devices`, or listed without components. When a payload has no components left, the device is removed as well, if there are no further references to it.
+
+To remove a single component that was discovered through device discovery, use its device discovery topic. An empty payload published to its old single component discovery topic, for example after a [migration to device discovery](#migration-from-single-component-to-device-discovery), does not remove it.
+
+When an entity that was discovered through device discovery is removed from Home Assistant, the device discovery payload is not cleared, as that would remove all components of the device. The entity will be added again when a device discovery payload is received that still contains the component. To prevent this, disable the entity instead, or remove the component from the device discovery payload as described above.
+
+Removing a child device in Home Assistant only removes the child device and its entities, and the parent device when it has no other components or child devices left. The published device discovery payload is not cleared, so the child device and its components are added again when a new device discovery payload is received. To prevent this, remove the child device from the device discovery payload.
 
 ##### Migration from single component to device discovery
 
@@ -1029,6 +1044,7 @@ support_url:
     'bri_tpl':             'brightness_template',
     'bri_val_tpl':         'brightness_value_template',
     'cdevs':               'child_devices',
+    'clsd_tilt_pos':       'closed_tilt_positions',
     'clr_temp_cmd_tpl':    'color_temp_command_template',
     'clr_temp_cmd_t':      'color_temp_command_topic',
     'clr_temp_k':           'color_temp_kelvin',
@@ -1120,6 +1136,7 @@ support_url:
     'o':                   'origin',
     'off_dly':             'off_delay',
     'on_cmd_type':         'on_command_type',
+    'open_tilt_pos':       'open_tilt_position',
     'ops':                 'options',
     'opt':                 'optimistic',
     'osc_cmd_t':           'oscillation_command_topic',
@@ -1248,15 +1265,15 @@ support_url:
     'temp_stat_t':         'temperature_state_topic',
     'temp_stat_tpl':       'temperature_state_template',
     'temp_unit':           'temperature_unit',
-    'tilt_clsd_val':       'tilt_closed_value',
     'tilt_cmd_t':          'tilt_command_topic',
     'tilt_cmd_tpl':        'tilt_command_template',
+    'tilt_end_ang':        'tilt_end_angle',
     'tilt_max':            'tilt_max',
     'tilt_min':            'tilt_min',
-    'tilt_opnd_val':       'tilt_opened_value',
     'tilt_opt':            'tilt_optimistic',
     'tilt_status_t':       'tilt_status_topic',
     'tilt_status_tpl':     'tilt_status_template',
+    'tilt_strt_ang':       'tilt_start_angle',
     'tit':                 'title',
     'trns':                'transition',
     'tz':                  'timezone',

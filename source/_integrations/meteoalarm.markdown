@@ -15,7 +15,7 @@ You need the name of your region as MeteoAlarm uses it, or its EMMA_ID code:
 - Open [MeteoAlarm](https://meteoalarm.org) and find your region on the map. Its name is shown when you select it.
 - Alternatively, look up the region's EMMA_ID code, such as `ES098` for Sierra Sur de Sevilla, with the [MeteoAlarm EMMA_ID region explorer](https://saratoga-weather.org/meteoalarm-map/).
 
-A code is the safest choice: some names appear in more than one region, and the name is matched as a regular expression. In Spain, for example, land and coastal regions often have similar names, such as "Ceuta" and "Costa - Ceuta", so the name "Ceuta" also matches the coastal region.
+A code is the safest choice, because some regions have similar names. A name matches a whole region name, ignoring case, so "Ceuta" doesn't match "Costa - Ceuta".
 
 {% include integrations/config_flow.md %}
 
@@ -152,6 +152,26 @@ Earlier versions of this integration were set up in YAML. When Home Assistant st
 3. Alternatively, remove the YAML configuration and add the integration in the UI.
 
 After a successful import, remove the `meteoalarm` binary sensor from your {% term "`configuration.yaml`" %} file and restart Home Assistant.
+
+{% enddetails %}
+
+{% details "The region may be only part of an area name" %}
+
+### Symptom: A repair issue says the MeteoAlarm region may be only part of an area name
+
+Home Assistant shows the repair issue "MeteoAlarm region ... may be only part of an area name".
+
+#### Description
+
+A region's name matches only a whole area name in MeteoAlarm's feed. Earlier versions also matched part of one, so an entry for "Rogaland" got the warnings for "Coast and fjords in Rogaland". Until you fix the repair, such an entry still gets the warnings for the areas whose names contain it. From Home Assistant 2027.7, it only gets warnings for an area with exactly its name.
+
+#### Resolution
+
+1. Select the repair issue. It lists the areas whose names contain your region's name, from the warnings seen so far.
+2. Select the area you mean. The entry now uses that area, and its sensor keeps its entity ID. To keep your region's name as it is, select that name instead.
+3. To get warnings for more than one of the areas, add the others as new regions.
+
+If the repair says the area is already configured, another entry already uses that area. Remove one of the two entries, then select the repair issue again.
 
 {% enddetails %}
 

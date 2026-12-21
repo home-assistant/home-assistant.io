@@ -80,7 +80,7 @@ the configuration section below.
 
 ## Data updates
 
-The integration {% term polling polls %} the VeSync cloud every 60 seconds. The weekly, monthly, and yearly energy use of outlets is fetched every 6 hours.
+The integration {% term polling polls %} the VeSync cloud every 60 seconds. The weekly, monthly, and yearly energy use of outlets is fetched every 6 hours. Firmware updates are checked when the integration starts and then once every 24 hours. New devices added to your VeSync account are picked up once an hour and added to Home Assistant automatically.
 
 ## Removing the integration
 
@@ -155,6 +155,7 @@ The OasisMist 4.5L has a minimum light brightness of 40%, so its night light can
 | ----------------------- | ---------------------------------------------------------------------------------- | --------- |
 | `humidity`              | Current humidity (in %)                                                            | 35        |
 | `temperature`           | Current temperature (Superior6000S)                                                | 68        |
+| `drying_end_time`       | When the current wick drying cycle will finish; unknown when not drying. Only available on humidifiers that support drying mode. | 2026-11-16 12:27:44 |
 
 | Number                  | Description                                                                        | Example   |
 | ----------------------- | ---------------------------------------------------------------------------------- | --------- |
@@ -168,7 +169,7 @@ The OasisMist 4.5L has a minimum light brightness of 40%, so its night light can
 | ----------------------- | ---------------------------------------------------------------------------------- | --------- |
 | `display`               | Display On or Off                                                                  | On        |
 | `auto_off_config`       | Auto turn off when humidity target exceeded, resume when below target              | On        |
-| `drying_mode_power_off` | Enable drying mode while power is off (Superior6000S)                              | On        |
+| `drying_mode_power_off` | Enable drying mode while power is off. Only available on humidifiers that support drying mode. | On        |
 
 
 ## Binary Sensors
@@ -177,6 +178,7 @@ The OasisMist 4.5L has a minimum light brightness of 40%, so its night light can
 | ----------------------- | ---------------------------------------------------------------------------------- | --------- |
 | `water_lacks`           | Indicates whether the device needs a water refill                                  | false     |
 | `water_tank_lifted`     | Water tank is lifted                                                               | false     |
+| `drying`                | The humidifier is drying its wick. Only available on humidifiers that support drying mode. | true      |
 | `sync_chambers`         | On dual-basket air fryers, indicates whether both baskets use the same settings   | true      |
 
 ## Air Fryers

@@ -9,7 +9,7 @@
   ],
   "config_flow": true,
   "iot_class": "cloud_polling",
-  "quality_scale": "bronze",
+  "quality_scale": "silver",
   "categories": [
     "weather_alerts.public_warnings"
   ],
@@ -17,6 +17,7 @@
     "cloud"
   ],
   "platforms": [
-    "binary_sensor"
+    "binary_sensor",
+    "diagnostics"
   ]
 }

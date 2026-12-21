@@ -45,6 +45,31 @@ The Lunatone integration provides the following entities.
   - **Description**: Shows whether a DALI scan is running.
   - **Available for devices**: All
 
+#### Buttons
+
+- **DALI scan: Cancel**
+  - **Description**: Cancels the DALI scan if it is running.
+  - **Available for devices**: All
+
+- **DALI scan: Read current devices**
+  - **Description**: Starts reading out the current devices on the DALI bus.
+  - **Available for devices**: All
+  - **Remarks**: Disabled by default.
+  
+
+- **DALI scan: Start new installation**
+  - **Description**: Starts a DALI scan and clears all DALI addresses before the scan begins.
+  - **Available for devices**: All
+  - **Remarks**: Disabled by default.
+
+{% caution %}
+Use the **DALI scan: Start new installation** option with care. This action deletes all addresses on the DALI bus and may affect connected devices.
+{% endcaution %}
+
+- **DALI scan: Start system extension**
+  - **Description**: Starts a DALI scan to find new devices and assign addresses.
+  - **Available for devices**: All
+
 #### Lights
 
 - **Brightness**

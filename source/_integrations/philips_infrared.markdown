@@ -1,18 +1,7 @@
 ---
-title: Philips Infrared
 description: Integration to control Philips TVs using an infrared emitter.
-ha_categories:
-  - media_entertainment.tv_streaming
 ha_release: 2026.11
-ha_iot_class: Assumed State
-ha_codeowners:
-  - '@javitonino'
 ha_domain: philips_infrared
-ha_config_flow: true
-ha_platforms:
-  - media_player
-ha_integration_type: device
-ha_quality_scale: bronze
 ---
 
 The **Philips Infrared** {% term integration %} lets you control a Philips TV from Home Assistant using any infrared emitter previously configured in Home Assistant. It is a good fit for Philips TVs that aren't connected to your network, or when you prefer to control the TV the same way its remote does.
@@ -47,6 +36,17 @@ Infrared emitter:
 {% endconfiguration_basic %}
 
 To control more than one Philips TV, add the integration again for each TV and select a different infrared emitter each time.
+
+## Reconfiguring the integration
+
+If you replace your infrared emitter, you can switch the TV to the new one without removing and re-adding the integration.
+
+1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
+2. Find the **Philips Infrared** integration and select it.
+3. Next to the TV, select the three dots {% icon "mdi:dots-vertical" %} menu and choose **Reconfigure**.
+4. Select the infrared emitter you want to use, then select **Submit**.
+
+Each infrared emitter can be used for one Philips TV, so you can't select an emitter that another Philips TV already uses.
 
 ## Supported functionality
 
@@ -95,7 +95,6 @@ automation: |
 - Philips TVs have a single power toggle command, so turning the TV on and turning it off both send the same command. If Home Assistant shows the TV as on while it's already off, a turn off command turns it on, and the other way around. Keep this in mind when you use these actions in automations.
 - Mute also toggles. Each mute command switches the sound on or off, regardless of whether you select mute or unmute.
 - Volume control is step-based only. There is no way to set an absolute volume level.
-- You can't change the infrared emitter after setup. To use a different emitter, remove the TV from the integration and add it again.
 
 ## Troubleshooting
 

@@ -49,6 +49,16 @@ Password:
   description: "The password of your Schlage account."
 {% endconfiguration_basic %}
 
+## Reconfiguration
+
+If the email address or password of your Schlage account changes, you don't need to remove the integration:
+
+1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select **Schlage**.
+2. Next to the entry, select the three dots {% icon "mdi:dots-vertical" %} menu, then select **Reconfigure**.
+3. Enter the email address and password of the same Schlage account.
+
+You can't switch to a different Schlage account this way.
+
 ## Supported functionality
 
 The **Schlage** integration provides the following entities for each lock.
@@ -116,7 +126,9 @@ automation: |
 
 When someone enters too many incorrect codes, the lock disables its keypad. Find out right away, because it could mean that someone is trying to get in.
 
-- **Trigger**: State: Keypad disabled changes to on
+- **Trigger**: State changed
+  - **Entity**: Front door Keypad disabled (`binary_sensor.front_door_keypad_disabled`)
+  - **To**: On
 - **Action**: Send a notification message
   - **Target**: My Device (`notify.my_device`)
 

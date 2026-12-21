@@ -23,6 +23,7 @@
     "binary_sensor",
     "climate",
     "diagnostics",
+    "fan",
     "infrared",
     "light",
     "number",

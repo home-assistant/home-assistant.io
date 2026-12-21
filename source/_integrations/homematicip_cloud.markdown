@@ -40,7 +40,7 @@ Groups you set up in the Homematic IP app appear as well: heating groups as clim
 - Wall-mounted garage door controller (`HmIP-WGC`)
 - Full Flush Lock Controller door opener (`HmIP-FLC`)
 - Full Flush Door Controller door opener (`HmIP-FDC`)
-- Identify, which makes the device signal its location, on devices that support it
+- Identify, which makes the device signal its location, on devices that support it. Not available while Home Assistant has the restricted user role in the Homematic IP app. After changing the role, reload the integration.
 
 ### Climate
 
@@ -62,6 +62,7 @@ Floor heating actuators are operated through the climate group (`HMIP-FAL230-C6`
 ### Events
 
 - Button presses of remote controls, wall-mounted buttons, and other devices with push-buttons (`HmIP-RC8`, `HmIP-MOD-RC8`, `HmIP-WRC2`, `HmIPW-WRC2`, `HmIP-WRC6`, `HmIP-WRC6-230`, `HmIPW-WRC6`, `HmIP-WRCC2`, `HmIP-WRCR`, `HmIP-BRC2`, `HmIP-KRC4`, `HmIP-KRCA`, `HmIP-KRC-K`, `HmIP-DBB`, `HmIP-WGC`, `HmIP-WGS`, `HmIP-SMI55`, `ELV-SH-CRC`), see [Button events](#button-events)
+- Button presses of contact interfaces and wired input modules with inputs set to push-button mode in the Homematic IP app (`HmIP-FCI1`, `HmIP-FCI6`, `HmIPW-DRI16`, `HmIPW-DRI32`), see [Button events](#button-events)
 - Doorbell events for devices that expose a `DOOR_BELL_INPUT` channel, like `HmIP-DSD-PCB` and `HmIP-DBB`
 
 ### Fans
@@ -376,6 +377,19 @@ Support for a device lands in the library first and reaches Home Assistant with 
 ### Home Assistant cannot control a lock or door opener
 
 Allow Home Assistant to control the device under **Access Control** in the Homematic IP app. For the `HmIP-DLD`, also make sure that no PIN is set.
+
+### Create a debug log
+
+A debug log helps when you report a problem. If the integration is already set up, [enable debug logging](/docs/configuration/troubleshooting/#enabling-debug-logging) on its page.
+
+If the problem happens during setup, there is no integration page yet. Before you start the setup, use the [Actions tab](/docs/tools/dev-tools/#actions-tab) in **Settings** > **Tools** to call the [`logger.set_level`](/actions/logger.set_level/) action, and download the log from {% my logs title="**Settings** > **System** > **Logs**" %} afterwards. The log level returns to normal after the next restart of Home Assistant.
+
+```yaml
+action: logger.set_level
+data:
+  homeassistant.components.homematicip_cloud: debug
+  homematicip: debug
+```
 
 ### All entities are unavailable
 

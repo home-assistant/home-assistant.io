@@ -22,5 +22,8 @@
     "sensor",
     "switch",
     "valve"
+  ],
+  "discovery": [
+    "dhcp"
   ]
 }
