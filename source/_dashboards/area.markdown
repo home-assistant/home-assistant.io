@@ -94,9 +94,9 @@ tap_action:
   default: none
 image_tap_action:
   required: false
-  description: Action taken on image tap (only available when `display_type` is `icon`, `picture` or `camera`). When not configured, image taps use the card's `tap_action`. See [action documentation](/dashboards/actions/#tap-action).
+  description: Action taken on image tap (only available when `display_type` is `icon`, `picture` or `camera`). See [action documentation](/dashboards/actions/#tap-action).
   type: map
-  default: "`more-info` for camera display type, `none` otherwise"
+  default: "`more-info` for the area's camera with the `camera` display type, the card's `tap_action` otherwise"
 alert_classes:
   required: false
   type: list
