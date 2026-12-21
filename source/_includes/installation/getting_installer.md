@@ -21,18 +21,17 @@ It looks up the latest version of the {% term "Home Assistant Operating System" 
 
     To download, install, and start the Home Assistant Installer:
 
-    1. Go to the [releases of the Home Assistant Installer](https://github.com/home-assistant/installer/releases).
-    2. Under **Assets** of the newest release, download the file that ends in `_x64-setup.exe`.
-    3. Double-click the downloaded `.exe` file.
+    1. [Download the Home Assistant Installer for Windows](/installer/download/windows).
+    2. Double-click the downloaded `.exe` file.
        - Result: The setup of the Home Assistant Installer opens on its welcome screen. The setup adds the installer for your user account only, so it doesn't ask for an administrator password.
-    4. Select **Next**.
-    5. Keep the suggested folder and select **Install**.
+    3. Select **Next**.
+    4. Keep the suggested folder and select **Install**.
        - If your computer doesn't have Microsoft Edge WebView2 yet, the setup downloads and installs it first.
-    6. When the setup shows **Installation Complete**, select **Next**.
-    7. On the last screen, select **Finish**.
+    5. When the setup shows **Installation Complete**, select **Next**.
+    6. On the last screen, select **Finish**.
        - To add a shortcut to your desktop, select **Create desktop shortcut** first.
        - Result: The Home Assistant Installer is in your **Start** menu.
-    8. Open the **Start** menu and select **Home Assistant Installer**.
+    7. Open the **Start** menu and select **Home Assistant Installer**.
        - Result: The installer opens on its welcome screen. Below **Let's go**, it lists the Home Assistant systems it finds on your network. You don't need to select one of them.
 
 - title: macOS
@@ -54,16 +53,15 @@ It looks up the latest version of the {% term "Home Assistant Operating System" 
       - Debian 12 or newer
       - A maintained Fedora release
 
-    On Linux, the installer comes as an AppImage: a single file that you can start without installing it. The releases page also has `.deb` and `.rpm` packages, but these steps use the AppImage.
+    On Linux, the installer comes as an AppImage: a single file that you can start without installing it. The installer is also available as a [`.deb` package](/installer/download/linux-deb) and an [`.rpm` package](/installer/download/linux-rpm), but these steps use the AppImage.
 
     To download and start the Home Assistant Installer:
 
-    1. Go to the [releases of the Home Assistant Installer](https://github.com/home-assistant/installer/releases).
-    2. Under **Assets** of the newest release, download the file that ends in `_amd64.AppImage`.
-    3. Allow the file to run as a program.
+    1. [Download the Home Assistant Installer for Linux](/installer/download/linux).
+    2. Allow the file to run as a program.
        - In the **Files** app of Ubuntu, right-click the file, select **Properties**, and turn on **Executable as Program**.
        - Or open a terminal and enter `chmod +x ~/Downloads/Home.Assistant.Installer_*_amd64.AppImage`.
-    4. Double-click the `.AppImage` file.
+    3. Double-click the `.AppImage` file.
        - Or open a terminal and enter `~/Downloads/Home.Assistant.Installer_*_amd64.AppImage`.
        - Result: The installer opens on its welcome screen. Below **Let's go**, it lists the Home Assistant systems it finds on your network. You don't need to select one of them.
 

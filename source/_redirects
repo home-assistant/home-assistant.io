@@ -25,6 +25,14 @@ layout: null
 /latest-release-notes/ {{ release_notes | where: "categories", "Core" | map: 'url' | first }}{{ site.patch_version_notes }} 302!
 /latest-ios-release-notes/ {{ release_notes | where: "categories", "iOS" | map: 'url' | first }} 302!
 
+# Download the latest Home Assistant Installer, looked up when the site is built
+{% assign installer_downloads = site.data.installer_data.downloads %}
+/installer/download/windows {{ installer_downloads.windows.url }} 302!
+/installer/download/macos {{ installer_downloads.macos.url }} 302!
+/installer/download/linux {{ installer_downloads.linux.url }} 302!
+/installer/download/linux-deb {{ installer_downloads.linux_deb.url }} 302!
+/installer/download/linux-rpm {{ installer_downloads.linux_rpm.url }} 302!
+
 # Matter workshop June 2022
 /skyconnect-interest https://docs.google.com/forms/d/e/1FAIpQLScEjHSBJszUZfgO3MIDO51IHr3Oeohcs8BLpRIjY1liJ58IpA/viewform?usp=sf_link
 /matter-june-22 https://docs.google.com/document/d/1MldgA337wHTEx-vPkoxlCqKHrhVm5QIcHV32iLsv_2k/edit?usp=sharing

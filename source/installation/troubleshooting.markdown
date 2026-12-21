@@ -19,7 +19,7 @@ SmartScreen warns about apps that it doesn't know well yet. This can happen with
 
 #### Resolution
 
-1. Check that you downloaded the setup from the [releases of the Home Assistant Installer](https://github.com/home-assistant/installer/releases).
+1. Check that you downloaded the setup with the [download link for Windows](/installer/download/windows) or from the [releases of the Home Assistant Installer](https://github.com/home-assistant/installer/releases).
 2. Select **More info**.
 3. Check that the publisher is the Open Home Foundation.
 4. Select **Run anyway**.
