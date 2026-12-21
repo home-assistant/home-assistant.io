@@ -23,7 +23,7 @@ For anyone who didn’t want to deal with all that, the only real alternative wa
 
 Now there’s another choice. Say hi to the **Home Assistant Installer**! 👋 Tell it what you want to run Home Assistant on, and it handles the rest.
 
-![The Home Assistant Installer welcome screen. It shows the Home Assistant logo, the text “This installer sets up Home Assistant on your hardware, step by step,” and a Let’s go button. A language menu set to English is in the top corner.](/images/blog/2026-12-home-assistant-installer/image3.webp)
+![The Home Assistant Installer welcome screen. It shows the Home Assistant logo, the text “This installer sets up Home Assistant on your hardware, step by step,” and a Let’s go button.](/images/blog/2026-12-home-assistant-installer/image3.webp)
 
 *Don’t want to read about it? [Download the Home Assistant Installer](/installer/) and give it a spin.*
 
@@ -31,12 +31,19 @@ Now there’s another choice. Say hi to the **Home Assistant Installer**! 👋 T
 
 ## Table of contents
 
+- [Table of contents](#table-of-contents)
 - [Why the first step matters](#why-the-first-step-matters)
 - [From a couch prototype to 1.0](#from-a-couch-prototype-to-10)
 - [Meet the Home Assistant Installer](#meet-the-home-assistant-installer)
+  - [Raspberry Pi and other boards](#raspberry-pi-and-other-boards)
+  - [Mini PCs](#mini-pcs)
+  - [Proxmox](#proxmox)
+  - [Test drive on your Mac](#test-drive-on-your-mac)
+  - [Or skip installing altogether](#or-skip-installing-altogether)
 - [Get it for your computer](#get-it-for-your-computer)
 - [This holiday season, be the one who installs it](#this-holiday-season-be-the-one-who-installs-it)
 - [What’s next](#whats-next)
+- [A smooth start for everyone](#a-smooth-start-for-everyone)
 
 ## Why the first step matters
 
@@ -62,7 +69,7 @@ Quite a lot, it turned out. Getting from a holiday prototype to something you ca
 
 It’s the official way to install Home Assistant on your own hardware, built and maintained by the same people who build Home Assistant itself. So it stays up to date with every new board and release.
 
-Open it, and it speaks your language and shows any Home Assistant already running on your network. You don’t have to trawl through your router for an IP address any more. Select **Let’s go**, and choose what you want to install Home Assistant on.
+Open it, and it speaks your language and shows any Home Assistant already running on your network. You don’t have to trawl through your router for an IP address anymore. Select **Let’s go**, and choose what you want to install Home Assistant on.
 
 ![The Installer asks “What would you like to install on?” and offers six choices: Home Assistant hardware (Green, Yellow, or Blue), Raspberry Pi and other boards, Mini PC or other computer, Proxmox server, Virtual machine (try Home Assistant on this Mac in the free UTM app), and Other options such as Docker.](/images/blog/2026-12-home-assistant-installer/image1.webp)
 
@@ -86,7 +93,7 @@ Pick your board (Raspberry Pi, ODROID, and more), select your SD card, and hit i
 
 A lot of you love giving an old mini PC, a thin client, or an unused laptop a second life. Every device that ends up running a home, instead of lurking in a drawer or ending up in a landfill, is less e-waste. Reviving an older device used to mean taking it apart; now the Installer removes this step by letting you install it directly onto a USB stick. Plug it into your mini PC, turn it on to launch the Installer, and follow the steps on screen.
 
-No screwdriver, no enclosure, and once the USB stick is inserted to your mini PC, it doesn’t even need an internet connection. And it will keep the language from the device it was created on: insert the created USB stick on a computer set to German, and the Installer on the mini PC will be in German too. Prefer the old way? You can still write directly to a drive, or create an ISO if you have a use for those.
+No screwdriver, no enclosure, and once the USB stick is inserted into your mini PC, it doesn’t even need an internet connection. And it will keep the language from the device it was created on: insert the created USB stick on a computer set to German, and the Installer on the mini PC will be in German too. Prefer the old way? You can still write directly to a drive, or create an ISO if you have a use for those.
 
 ![The “How will you install?” screen for a mini PC, with three options: Create a USB installer, marked as recommended and needing a USB stick of 4 GB or more; Write the mini PC’s drive here, by connecting its SSD or NVMe drive with a USB adapter; and Save an ISO file to write with another tool.](/images/blog/2026-12-home-assistant-installer/image8.webp)
 
@@ -104,7 +111,7 @@ If you’re curious but not ready to buy hardware, the Installer can set up Home
 
 ### Or skip installing altogether
 
-Like I said above, if you’d like to skip the install altogether, the easiest start is still to use a [Home Assistant Green](/green). It comes with Home Assistant already on it: plug in, and you’re ready to go. It’s made by one of Open Home Foundations’ commercial partners <a href="https://nabucasa.com" target="_blank" rel="noopener">Nabu Casa</a>, which means buying one supports the development of Home Assistant.
+Like I said above, if you’d like to skip the install altogether, the easiest start is still to use a [Home Assistant Green](/green). It comes with Home Assistant already on it: plug in, and you’re ready to go. It’s made by one of Open Home Foundation’s commercial partners <a href="https://nabucasa.com" target="_blank" rel="noopener">Nabu Casa</a>, which means buying one supports the development of Home Assistant.
 
 ![A Home Assistant Green: a small, flat box with a frosted see-through cover and a black base, with two cables plugged into the back.](/images/blog/2026-12-home-assistant-installer/image2.webp)
 
@@ -126,7 +133,7 @@ As for privacy, the Installer doesn’t send error reports or diagnostics anywhe
 
 ## This holiday season, be the one who installs it
 
-The holidays are coming🎄 Chances are, you’ll be visiting someone who’s curious about that smart home thing you keep talking about. Maybe they even have an old laptop or mini PC collecting dust somewhere.
+The holidays are coming 🎄 Chances are, you’ll be visiting someone who’s curious about that smart home thing you keep talking about. Maybe they even have an old laptop or mini PC collecting dust somewhere.
 
 So why not arrive prepared? Load up a USB installer stick, bring it along, and help them take their first step. Their first experience with Home Assistant will be a lot smoother than yours probably was.
 
