@@ -12,7 +12,7 @@ There is currently support for the following device types within Home Assistant:
 
 ## Prerequisites
 
-First, you will need to obtain your thermostat's numeric serial number or ID by logging into [MyNuHeat.com](https://mynuheat.com/) and selecting your thermostat(s).
+First, you will need to obtain your thermostat's numeric serial number or ID. You can find it in the MyNuHeat app, or on the thermostat itself under **Settings** > **Thermostat Info**.
 
 {% include integrations/config_flow.md %}
 
