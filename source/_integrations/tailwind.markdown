@@ -66,67 +66,118 @@ The integration creates a cover entity for each garage door connected to your Ta
   - **Description**: Controls the brightness of the status LED on the Tailwind device (0 to 100%).
   - **Entity category**: Configuration
 
-## Examples
+## Tailwind automation examples
 
-### Notify when the garage door is left open
+Use your Tailwind garage door together with the rest of your home. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
-Send a mobile notification when the garage door has been open for more than 10 minutes:
+{% include docs/paste_yaml_tip.md %}
 
-```yaml
-alias: "Notify when garage door left open"
-triggers:
-  - trigger: state
-    entity_id: cover.garage_door
-    to: "open"
-    for:
-      minutes: 10
-actions:
-  - action: notify.send_message
-    target:
-      entity_id: notify.my_device
-    data:
-      title: "Garage door"
-      message: "The garage door has been open for 10 minutes."
-```
+### Automation: Notifying when the garage door is left open
 
-### Close the garage door at bedtime if left open
+Send a notification when the garage door has been open for 10 minutes.
 
-Automatically close the garage door when you activate your bedtime scene, but only if it is currently open:
+- **Trigger**: State changed
+  - **Entity**: Garage door (`cover.garage_door`)
+  - **To**: Open
+  - **For at least**: 10 minutes
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: `Garage door`
+  - **Message**: `The garage door has been open for 10 minutes.`
 
-```yaml
-alias: "Close garage door at bedtime"
-triggers:
-  - trigger: state
-    entity_id: scene.bedtime
-conditions:
-  - condition: state
-    entity_id: cover.garage_door
-    state: "open"
-actions:
-  - action: cover.close_cover
-    target:
+{% details "YAML example for a notification when the garage door is left open" %}
+
+Replace the entity IDs with the ones of your garage door and notification device.
+
+{% example %}
+automation: |
+  alias: "Notify when garage door left open"
+  triggers:
+    - trigger: state
       entity_id: cover.garage_door
-```
+      to: "open"
+      for:
+        minutes: 10
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        title: "Garage door"
+        message: "The garage door has been open for 10 minutes."
+{% endexample %}
 
-### Close the garage door when everyone leaves home
+{% enddetails %}
 
-Close the garage door automatically when nobody is home:
+### Automation: Closing the garage door at bedtime
 
-```yaml
-alias: "Close garage door when leaving home"
-triggers:
-  - trigger: state
-    entity_id: zone.home
-    to: "0"
-conditions:
-  - condition: state
-    entity_id: cover.garage_door
-    state: "open"
-actions:
-  - action: cover.close_cover
-    target:
+Close the garage door when you activate your bedtime scene, but only if it is open.
+
+- **Trigger**: State changed
+  - **Entity**: Bedtime (`scene.bedtime`)
+- **Condition**: State
+  - **Entity**: Garage door (`cover.garage_door`)
+  - **State**: Open
+- **Action**: Close cover
+  - **Target**: Garage door (`cover.garage_door`)
+
+{% details "YAML example for closing the garage door at bedtime" %}
+
+Replace the entity IDs with the ones of your bedtime scene and garage door.
+
+{% example %}
+automation: |
+  alias: "Close garage door at bedtime"
+  triggers:
+    - trigger: state
+      entity_id: scene.bedtime
+  conditions:
+    - condition: state
       entity_id: cover.garage_door
-```
+      state: "open"
+  actions:
+    - action: cover.close_cover
+      target:
+        entity_id: cover.garage_door
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Closing the garage door when everyone leaves home
+
+Close the garage door when nobody is home anymore, if it is open.
+
+- **Trigger**: State changed
+  - **Entity**: Home (`zone.home`)
+  - **To**: `0`
+- **Condition**: State
+  - **Entity**: Garage door (`cover.garage_door`)
+  - **State**: Open
+- **Action**: Close cover
+  - **Target**: Garage door (`cover.garage_door`)
+
+{% details "YAML example for closing the garage door when everyone leaves home" %}
+
+Replace the entity ID with the one of your garage door.
+
+{% example %}
+automation: |
+  alias: "Close garage door when leaving home"
+  triggers:
+    - trigger: state
+      entity_id: zone.home
+      to: "0"
+  conditions:
+    - condition: state
+      entity_id: cover.garage_door
+      state: "open"
+  actions:
+    - action: cover.close_cover
+      target:
+        entity_id: cover.garage_door
+{% endexample %}
+
+{% enddetails %}
 
 ## Data updates
 
