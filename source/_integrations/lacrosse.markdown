@@ -113,9 +113,17 @@ To resolve ID conflicts, restart one of the sensors to force it to select a new 
 
 ## Troubleshooting
 
-### Sensors are not receiving data
+{% details "Sensors are not receiving data" %}
 
-If your configured LaCrosse sensors are not receiving data, verify the following:
+### Symptom: "LaCrosse sensors are not receiving data"
+
+The configured LaCrosse sensor readings show **unknown**.
+
+#### Description
+
+The configured LaCrosse sensor does not receive any updates and permanently stays in state **unknown**
+
+#### Resolution
 
 - Ensure the LaCrosse receiver is properly connected to your Home Assistant system.
 - Confirm the correct receiver device path is configured (usually `/dev/ttyUSB0` on Linux).
@@ -123,17 +131,23 @@ If your configured LaCrosse sensors are not receiving data, verify the following
 - Verify the baud rate setting matches your LaCrosse receiver's requirements (default is 57600).
 - Try scanning for available sensor IDs using the `pylacrosse` command-line tool before configuring the integration.
 
-### Sensors show offline
+{% enddetails %}
 
-If sensors appear offline in Home Assistant, they may not be transmitting data. Verify:
+{% details "ID conflicts between sensors" %}
 
-- The sensor has fresh batteries and is powered on.
-- The sensor is within range of the LaCrosse receiver.
-- No interference is affecting the wireless signal.
+### Symptom: "ID conflicts between sensors"
 
-### ID conflicts between sensors
+Sensor readings jump between values
 
-If you have multiple sensors with the same ID, restart one of them to force it to select a new ID. See [known limitations](#known-limitations) for more information.
+#### Description
+
+A sensor can choose an ID of an already sending LaCrosse sensor, thus the integration will receive readings from both sensor and updates the same entity with both reading. 
+
+#### Resolution
+
+- If you have multiple sensors with the same ID, restart one of them to force it to select a new ID. See [known limitations](#known-limitations) for more information.
+
+{% enddetails %}
 
 ## Removing the integration
 
