@@ -179,9 +179,9 @@ Claude Code connects to MCP servers over HTTPS only. Use the MCP server URL of y
 
 1. Install [GitHub Copilot](https://docs.github.com/de/copilot/get-started/quickstart-copilot-app) and log in.
 2. Go to "Customize" and click on "+ Add" -> "MCP Server..."
-3. Choose "home-assistant" as name and "HTTP" as type
-4. Add the url ```<your_mcp_server_url>``` in the URL box
-5. Got to "Installed" (top left corner) in your "Customize" view and click on "Sign in" at your home-assistant MCP Server. 
+3. Choose ```home-assistant``` as name and "HTTP" as type
+4. Add the URL ```<your_mcp_server_url>``` in the URL box
+5. Got to "Installed" (top left corner) in your "Customize" view and click on "Sign in" at your ```home-assistant``` MCP Server. 
 
 ## Supported functionality
 
