@@ -32,12 +32,12 @@ For each tracked [device](/integrations/device_tracker/) or [person](/integratio
 For each tracked device or person, a sensor is created showing the direction of travel to or from the monitored zone. Possible states are:
 
 - `arrived`: the device or person is inside the monitored zone.
-- `away_from`: the device or person is moving and getting further from the monitored zone.
+- `away_from`: the device or person is moving and getting further from the monitored zone. A device or person that leaves the monitored zone is reported as `away_from` right away, without waiting for its speed to be established. If it then stops reporting its position, this state does not last more than 10 minutes.
 - `stationary`: the device or person is not moving, see the **Minimum speed** above.
 - `towards`: the device or person is moving and getting closer to the monitored zone.
 - `unknown`: there is not enough data yet, for example when fewer than two positions have been reported, or when no direction could be determined yet.
 
-The direction of travel is derived from the positions reported during the last 10 minutes. The integration keeps the latest position of each minute, so the result does not depend on how often the device or person reports its position. The last known position is also kept, however old it is, so that a movement is detected as soon as the next position is reported after a long silence. It compares the direction in which the device or person has moved over at least the last 50 m with the direction of the monitored zone. When the movement is roughly perpendicular to the direction of the zone, for example when going around it, the last direction is kept.
+The direction of travel is derived from the positions reported during the last 10 minutes, whether the position changed or was reported again unchanged. For a person, this includes the unchanged reports of the device tracker the person currently comes from. The integration keeps the latest position of each minute, so the result does not depend on how often the device or person reports its position. The last known position is also kept, however old it is, so that a movement is detected as soon as the next position is reported after a long silence. It compares the distance to the monitored zone with the distance from a position at least 50 m and 30 seconds earlier. The device or person is moving `towards` or `away_from` the zone when this distance changed by more than half of the distance traveled in between. When it changed by less, for example when going around the zone, the last direction is kept.
 
 {% important %}
 To calculate the distance, the direction of travel and the speed for a tracked device or person, they must specify a geo-location.
@@ -51,7 +51,7 @@ The direction of travel needs a few positions to be determined. For a reliable r
 
 For each tracked device or person, a sensor is created showing its average speed over the last 10 minutes, in meters per second (m/s) or in miles per hour (mph) depending on your [Home Assistant Unit System](/docs/configuration/basic) selection. It is computed from the distance traveled between the positions reported during that period.
 
-The state is `unknown` until a second position has been reported. When the recent positions stay within the small area described above, the speed is set to 0. Until there are enough recent positions for this check (about 3 minutes), a device or person moving slower than the minimum speed is reported as `stationary` by the direction of travel sensor while its speed is still nonzero. When it stops reporting its position while moving, the speed goes down gradually, and is back to 0 at most 10 minutes after the last reported position.
+The state is `unknown` until a second position has been reported, and while the device or person reports no coordinates. When the recent positions stay within the small area described above, the speed is set to 0. Until there are enough recent positions for this check (about 3 minutes), a device or person moving slower than the minimum speed is reported as `stationary` by the direction of travel sensor while its speed is still nonzero. When it stops reporting its position while moving, the speed goes down gradually, and is back to 0 at most 10 minutes after the last reported position. After a long silence, the speed is the average over the whole silence. A movement is still detected when its distance is at least the minimum speed multiplied by 10 minutes (300 m by default), and is not when it is smaller, as the position of a GPS drifts over the hours.
 
 ### Nearest device
 
