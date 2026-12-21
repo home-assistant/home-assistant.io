@@ -107,28 +107,35 @@ const docs = "/installation/installer/";
           </h2>
           <ul class="platforms">
             {
-              platforms.map((platform) => (
-                <li class:list={["platform", `platform--${platform.id}`]}>
-                  <span class="platform-icon">
-                    <Icon name={platform.icon} />
-                  </span>
-                  <span class="platform-text">
-                    <span class="platform-name">{platform.name}</span>
-                    <span class="platform-requirement">{platform.requirement}</span>
-                  </span>
-                  <span class="platform-links">
-                    {platform.downloads.map(({ key, label }, index) =>
-                      index === 0 ? (
-                        <Button href={installer.downloads[key].url} outline icon="download" data-download={key}>
-                          {label.replace("Download for ", "")}
-                        </Button>
-                      ) : (
-                        <a class="platform-alternative" href={installer.downloads[key].url} data-download={key}>{label}</a>
-                      ),
-                    )}
-                  </span>
-                </li>
-              ))
+              platforms.map((platform) => {
+                const [main, ...alternatives] = platform.downloads;
+                return (
+                  <li class:list={["platform", `platform--${platform.id}`]}>
+                    <span class="platform-icon">
+                      <Icon name={platform.icon} />
+                    </span>
+                    <span class="platform-text">
+                      <span class="platform-name">{platform.name}</span>
+                      <span class="platform-requirement">{platform.requirement}</span>
+                    </span>
+                    <span class="platform-links">
+                      <Button href={installer.downloads[main.key].url} outline icon="download" data-download={main.key}>
+                        {main.label.replace("Download for ", "")}
+                      </Button>
+                      {alternatives.length > 0 && (
+                        <span class="platform-alternatives">
+                          {alternatives.map(({ key, label }, index) => (
+                            <>
+                              {index > 0 && " · "}
+                              <a class="platform-alternative" href={installer.downloads[key].url} data-download={key}>{label}</a>
+                            </>
+                          ))}
+                        </span>
+                      )}
+                    </span>
+                  </li>
+                );
+              })
             }
           </ul>
           {versionLine && <p class="platforms-meta">{versionLine}</p>}
@@ -545,17 +552,19 @@ const docs = "/installation/installer/";
     font-size: var(--font-size-small);
   }
 
-  /* On phones the links sit under the name, lined up with it. */
+  /* On phones the links sit under the name, lined up with it. Packages sit
+     under the download button they belong to. */
   .platform-links {
-    align-items: center;
+    align-items: flex-start;
     display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-small) var(--space-large);
+    flex-direction: column;
+    gap: var(--space-xsmall);
     grid-column: 2;
   }
 
-  .platform-alternative {
-    font-size: var(--font-size-medium);
+  .platform-alternatives {
+    color: var(--color-ink-muted);
+    font-size: var(--font-size-small);
   }
 
   .platforms-meta {
@@ -570,8 +579,8 @@ const docs = "/installation/installer/";
     }
 
     .platform-links {
+      align-items: flex-end;
       grid-column: auto;
-      justify-content: flex-end;
     }
   }
 
