@@ -23,7 +23,7 @@ For anyone who didn’t want to deal with all that, the only real alternative wa
 
 Now there’s another choice. Say hi to the **Home Assistant Installer**! 👋 Tell it what you want to run Home Assistant on, and it handles the rest.
 
-![The Home Assistant Installer welcome screen. It shows the Home Assistant logo, the text “This installer sets up Home Assistant on your hardware, step by step,” and a Let’s go button.](/images/blog/2026-12-home-assistant-installer/image3.webp)
+![A screenshot of the Home Assistant Installer welcome screen, with a Let’s go button to get started.](/images/blog/2026-12-home-assistant-installer/image3.webp)
 
 *Don’t want to read about it? [Download the Home Assistant Installer](/installer/) and give it a spin.*
 
@@ -57,7 +57,7 @@ The more people who can get started, the more homes become private, local, and t
 
 Back in 2020, I loved how easy Raspberry Pi made it to install their own operating system: download one app, pick your board, pick the software, flash, done. I thought: we should have that too. So I built a prototype for Home Assistant, based on a fork of the Raspberry Pi Imager. It worked, but it never made it onto the agenda.
 
-![The 2020 Home Assistant Imager prototype. A light blue window with three buttons in a row: the target device, set to ODROID N2; the SD card or eMMC to write to, set to a generic USB flash disk; and a Create button.](/images/blog/2026-12-home-assistant-installer/image4.webp)
+![A screenshot of the 2020 Home Assistant Imager prototype, with buttons to pick a device, pick an SD card, and start the install.](/images/blog/2026-12-home-assistant-installer/image4.webp)
 
 *The Home Assistant Imager prototype, May 2020.*
 
@@ -71,7 +71,7 @@ It’s the official way to install Home Assistant on your own hardware, built an
 
 Open it, and it speaks your language and shows any Home Assistant already running on your network. You don’t have to trawl through your router for an IP address anymore. Select **Let’s go**, and choose what you want to install Home Assistant on.
 
-![The Installer asks “What would you like to install on?” and offers six choices: Home Assistant hardware (Green, Yellow, or Blue), Raspberry Pi and other boards, Mini PC or other computer, Proxmox server, Virtual machine (try Home Assistant on this Mac in the free UTM app), and Other options such as Docker.](/images/blog/2026-12-home-assistant-installer/image1.webp)
+![A screenshot of the Installer asking what you’d like to install on, with choices for Home Assistant hardware, Raspberry Pi and other boards, a mini PC, a Proxmox server, a virtual machine, and other options.](/images/blog/2026-12-home-assistant-installer/image1.webp)
 
 Wherever you install, the Installer:
 
@@ -81,13 +81,13 @@ Wherever you install, the Installer:
 
 And while it works, you’ll have some company. Keep an eye on the little character on the left 👀
 
-![Step 3 of 5 of the install: “Writing Home Assistant to your drive,” with a progress bar at 41 percent and less than a minute remaining. On the left, the Installer’s character, a blue house with a face, looks on with a curious expression.](/images/blog/2026-12-home-assistant-installer/image6.webp)
+![A screenshot of the Installer writing Home Assistant to a drive, with a progress bar and the Installer’s house-shaped character watching.](/images/blog/2026-12-home-assistant-installer/image6.webp)
 
 ### Raspberry Pi and other boards
 
 Pick your board (Raspberry Pi, ODROID, and more), select your SD card, and hit install. If you want to use Wi-Fi, you can enter your network details right there – although I’d still recommend a cable. The Installer tells you when to move the card over, then waits for your board to come online.
 
-![The “Almost there!” screen after Home Assistant OS is written to the SD card. The next steps are to insert the storage into the Raspberry Pi 5, then connect an Ethernet cable and power. A link opens the Raspberry Pi 5 installation guide. The house character is smiling.](/images/blog/2026-12-home-assistant-installer/image5.webp)
+![A screenshot of the Installer’s Almost there screen, with the next steps for starting a Raspberry Pi 5.](/images/blog/2026-12-home-assistant-installer/image5.webp)
 
 ### Mini PCs
 
@@ -95,25 +95,25 @@ A lot of you love giving an old mini PC, a thin client, or an unused laptop a se
 
 No screwdriver, no enclosure, and once the USB stick is inserted into your mini PC, it doesn’t even need an internet connection. And it will keep the language from the device it was created on: insert the created USB stick on a computer set to German, and the Installer on the mini PC will be in German too. Prefer the old way? You can still write directly to a drive, or create an ISO if you have a use for those.
 
-![The “How will you install?” screen for a mini PC, with three options: Create a USB installer, marked as recommended and needing a USB stick of 4 GB or more; Write the mini PC’s drive here, by connecting its SSD or NVMe drive with a USB adapter; and Save an ISO file to write with another tool.](/images/blog/2026-12-home-assistant-installer/image8.webp)
+![A screenshot showing three ways to install on a mini PC: create a USB installer, write the mini PC’s drive directly, or save an ISO file.](/images/blog/2026-12-home-assistant-installer/image8.webp)
 
 ### Proxmox
 
 Connect to your Proxmox server from the app and pick the node, storage, network, how many cores, and how much memory to give it. The Installer creates the virtual machine, uploads Home Assistant, starts it, and tells you where to find it. You don’t need helper scripts, or to copy any commands without knowing what they do.
 
-![The Configure VM step for a Proxmox server. Drop-down menus set the storage location and network bridge, a field sets the VM ID, and sliders set the CPU cores to 4, the memory to 12 GB, and the disk size to 64 GB.](/images/blog/2026-12-home-assistant-installer/image9.webp)
+![A screenshot of the Configure VM step for a Proxmox server, where you choose the storage, network, CPU cores, memory, and disk size for the new virtual machine.](/images/blog/2026-12-home-assistant-installer/image9.webp)
 
 ### Test drive on your Mac
 
 If you’re curious but not ready to buy hardware, the Installer can set up Home Assistant in a UTM virtual machine on a Mac with Apple silicon in minutes. It’s a great way to find out if Home Assistant is for you. I also use it almost every day for quick test instances. For your actual smart home, though, we still recommend dedicated hardware that’s always on, like a Home Assistant Green, Raspberry Pi, or mini PC.
 
-![The “You’re all set!” screen after Home Assistant starts in UTM on a Mac. The next steps are to open Home Assistant’s address in your browser and create your user account. Below is a QR code and store buttons to get the Home Assistant Companion app.](/images/blog/2026-12-home-assistant-installer/image7.webp)
+![A screenshot of the Installer’s You’re all set screen after setting up Home Assistant in UTM on a Mac, with the next steps for opening Home Assistant.](/images/blog/2026-12-home-assistant-installer/image7.webp)
 
 ### Or skip installing altogether
 
 Like I said above, if you’d like to skip the install altogether, the easiest start is still to use a [Home Assistant Green](/green). It comes with Home Assistant already on it: plug in, and you’re ready to go. It’s made by one of Open Home Foundation’s commercial partners <a href="https://nabucasa.com" target="_blank" rel="noopener">Nabu Casa</a>, which means buying one supports the development of Home Assistant.
 
-![A Home Assistant Green: a small, flat box with a frosted see-through cover and a black base, with two cables plugged into the back.](/images/blog/2026-12-home-assistant-installer/image2.webp)
+![A photo of a Home Assistant Green, a small box with a frosted see-through cover.](/images/blog/2026-12-home-assistant-installer/image2.webp)
 
 And if you ever need or want to reinstall a Home Assistant Green, Yellow, or even a Blue you already own, the Home Assistant Installer helps you do that too.
 
