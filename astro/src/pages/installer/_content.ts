@@ -1,7 +1,9 @@
 // Copy and data of the Home Assistant Installer download page
-// (src/pages/installer/). The requirements and the systems follow the
-// installer's documentation: source/_includes/installation/getting_installer.md
-// and source/installation/installer.markdown. Keep them in step.
+// (src/pages/installer/). The requirements follow the installer's
+// documentation (source/_includes/installation/getting_installer.md), and
+// the systems follow the installation guides in source/installation/. Keep
+// them in step. This page is the overview of the installer; the docs page,
+// /installation/installer/, only covers getting, updating, and removing it.
 import type { IconName } from "../../lib/icons";
 
 export type PlatformId = "windows" | "macos" | "linux";
@@ -86,7 +88,7 @@ export const systems: System[] = [
     image: "/images/installation/macos.svg",
   },
   {
-    title: "Home Assistant Green or Yellow",
+    title: "Home Assistant Green, Yellow, or Blue",
     text: "Reinstall Home Assistant on your Home Assistant hardware.",
     href: "/installation/ready-to-use/",
     image: "/images/installation/green.svg",

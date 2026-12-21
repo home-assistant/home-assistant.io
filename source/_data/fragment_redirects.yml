@@ -317,6 +317,8 @@
 "/installation/installer/":
   updating-the-home-assistant-installer-on-windows: /installation/installer/#updating-the-home-assistant-installer
   updating-the-home-assistant-installer-on-linux: /installation/installer/#updating-the-home-assistant-installer
+  how-the-home-assistant-installer-works: /installer/#how-title
+  supported-hardware-and-virtual-machines: /installer/#systems-title
   troubleshooting: /installation/troubleshooting/
 "/installation/raspberrypi/":
   writing-home-assistant-to-your-sd-card: /installation/raspberrypi/#step-3-writing-home-assistant-os-to-your-sd-card
