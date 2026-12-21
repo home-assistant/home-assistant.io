@@ -87,15 +87,9 @@ A console that is a member of a UniFi fabric cannot have local users: its **Admi
 3. Select **Create New API Key**, enter a name like "Home Assistant" and copy the key. It is shown only once.
 4. When you add the {% term integration %}, select **API key only (limited feature set)** and enter the key.
 
-With an API key, the {% term integration %} uses only the UniFi Network Integration API, which provides these entities:
-
-| Platform | Entities |
-| --- | --- |
-| Presence detection | Network clients and UniFi devices |
-| Sensor | Device state and client uptime |
-| Button | Restart UniFi device |
-
-The other entities on this page, the actions, and the SSID filter need a local user. The Integration API has no push connection, so Home Assistant {% term polling polls %} it every 10 seconds. It also lists connected clients only, so the {% term integration %} remembers the clients it has seen: their trackers show as away after a restart, and a client not seen for 30 days is removed together with its device.
+With an API key, the {% term integration %} provides a device state sensor for each UniFi device, together with its model and firmware version.
+The other entities on this page, the actions, and the SSID filter need a local user.
+Home Assistant {% term polling polls %} the UniFi Network Integration API every 10 seconds for device state updates.
 
 If the key is revoked, Home Assistant asks for a new one. To move an existing entry to a key, remove it and add the {% term integration %} again: the two modes identify a site differently.
 
