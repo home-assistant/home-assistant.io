@@ -26,6 +26,7 @@ import Button from "../../components/Button.astro";
 import BuyDialog from "../../components/BuyDialog.astro";
 import Icon from "../../components/Icon.astro";
 import Label from "../../components/Label.astro";
+import NoBreak from "../../components/NoBreak.astro";
 import { loadInstaller } from "../../lib/installer.mjs";
 import { platforms, steps, systems } from "./_content";
 
@@ -48,6 +49,10 @@ const docs = "/installation/installer/";
 
 <Site title={title} description={description} image="/images/installation/installer/path-selection.png">
   <main class="installer">
+    <!-- "Home Assistant" never breaks across lines anywhere on the page,
+         and neither does "Home Assistant Green". The longer name goes
+         first, because the phrases are joined in order. -->
+    <NoBreak phrases={["Home Assistant Green", "Home Assistant"]}>
     <section class="hero" aria-labelledby="installer-title">
       <div class="hero-text">
         <Label>Home Assistant Installer</Label>
@@ -233,6 +238,7 @@ const docs = "/installation/installer/";
         <li><a href="https://github.com/home-assistant/installer">Source code on GitHub</a></li>
       </ul>
     </section>
+    </NoBreak>
   </main>
 
   <BuyDialog product="green" />
@@ -337,10 +343,13 @@ const docs = "/installation/installer/";
     max-width: 40rem;
   }
 
+  /* Lined up with the text column at both ends: the screenshot at the
+     top, the Green card at the bottom. */
   .hero-side {
-    align-self: center;
-    display: grid;
+    display: flex;
+    flex-direction: column;
     gap: var(--space-xlarge);
+    justify-content: space-between;
   }
 
   /* On phones the Green card comes straight after the download, above the
@@ -437,12 +446,21 @@ const docs = "/installation/installer/";
     display: none;
   }
 
+  /* The main download is a size up from the Button's own. Its icon
+     circle grows with it, so it keeps the same even inset (0.5rem) on
+     the top, bottom and right as a regular button. */
   .detected {
     margin-bottom: var(--space-xxlarge);
 
     :global(.button) {
       font-size: var(--font-size-large);
       min-height: 3rem;
+    }
+
+    :global(.button > .icon) {
+      font-size: var(--font-size-large);
+      height: 2rem;
+      width: 2rem;
     }
   }
 
