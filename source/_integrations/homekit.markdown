@@ -409,6 +409,27 @@ There is no prebuffer, so the first seconds of a motion event are missing from t
 
 Recordings are sent to the home hub over a random TCP port, which changes on every start. Docker port mapping cannot forward it, so use host networking. See also [Firewall](#firewall).
 
+### Advanced FFmpeg input options
+
+FFmpeg's default input options are chosen to detect stream information correctly across a wide range of cameras. For MPEG-TS inputs, this detection can take about 5 seconds, delaying live view and the start of HomeKit Secure Video recordings.
+
+If you already know the stream properties, you can adjust these options to shorten FFmpeg's probing phase. These are troubleshooting options; use them only when the values match your camera. If you do not know the stream parameters, leave the defaults.
+
+To enable them, go to **Settings** > **Devices & services**, select **Configure** on your HomeKit entry, and select **Configure advanced FFmpeg input options per camera**. Each camera then gets an **Advanced FFmpeg options** page with these fields:
+
+- **Scan all PMTs**: `auto`, `enabled`, or `disabled`.
+- **FPS probe size**: the number of frames FFmpeg probes to detect the frame rate. `-1` keeps FFmpeg's automatic default; `0` disables frame rate probing.
+- **Analyze duration**: accepts `ms` or `s`, for example `1000ms` or `1s`. A plain number is in microseconds.
+- **Probe size**: accepts `B`, `K`, `M`, `KiB`, and `MiB`, for example `128KiB` or `5M`. A plain number is in bytes.
+
+The options are added before `-i` and apply to both live view and HomeKit Secure Video recordings. The defaults match FFmpeg, so enabling the feature without changing any value keeps the current FFmpeg behavior. Turning the option off and saving removes the advanced settings from all cameras.
+
+For example, for a single-program MPEG-TS stream with H.264 video at 1280x720 and 15 fps, AAC audio, and a 4-second GOP, you can use **Scan all PMTs** `disabled`, **FPS probe size** `4`, **Analyze duration** `1000ms`, and **Probe size** `128KiB`. Adjust these values for your camera; values that do not match the stream can prevent FFmpeg from finding all streams or codec parameters. This example is equivalent to:
+
+```text
+-scan_all_pmts 0 -fpsprobesize 4 -analyzeduration 1000000 -probesize 131072
+```
+
 ## Configure Filter
 
 By default, all entities except [hidden entities](/docs/configuration/customizing-entities/#hidden-entities) and categorized entities (config, diagnostic, and system entities) are included. To limit which entities are being exposed to `HomeKit`, you can use the `filter` parameter. Keep in mind only [supported integrations](#supported-integrations) can be added.
