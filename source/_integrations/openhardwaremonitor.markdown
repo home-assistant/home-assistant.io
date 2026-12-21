@@ -8,7 +8,7 @@ The **Open Hardware Monitor** {% term integration %} uses your [Open Hardware Mo
 
 ## Setup
 
-OpenHardwareMonitor must be running on the host, with "Remote web server" active. You also need to open inbound port (TCP 8085) on the host.
+Open Hardware Monitor must be running on the host, with "Remote web server" active. You also need to open inbound port (TCP 8085) on the host.
 
 To open port (on Windows):
 
