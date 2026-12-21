@@ -41,6 +41,8 @@ task :generate do
   abort("Generating alerts data failed") unless success
   success = system "rake version_data"
   abort("Generating version data failed") unless success
+  success = system "rake installer_data"
+  abort("Looking up the Home Assistant Installer failed") unless success
   success = system "rake language_scores_data"
   abort("Generating language scores data failed") unless success
   success = system "rake codeowners_data"
@@ -135,6 +137,7 @@ task :preview, :listen do |t, args|
   system sass_compile
   system "rake analytics_data"
   system "rake version_data"
+  system "rake installer_data"
   system "rake language_scores_data"
   system "rake codeowners_data"
   system "rake alerts_data"
@@ -186,6 +189,86 @@ task :version_data do
 
   File.open("#{source_dir}/_data/version_data.json", "w") do |file|
     file.write(JSON.generate(remote_data))
+  end
+end
+
+desc "Look up the latest Home Assistant Installer release on GitHub"
+task :installer_data do
+  output_file = "#{source_dir}/_data/installer_data.json"
+  releases_page = "https://github.com/home-assistant/installer/releases"
+  download_prefix = "#{releases_page}/download/"
+
+  # The file of each download, found by the end of its asset name. The
+  # names carry the version, like Home.Assistant.Installer_1.0.0_x64-setup.exe,
+  # so they change with every release.
+  asset_suffixes = {
+    'windows' => '_x64-setup.exe',
+    'macos' => '_universal.dmg',
+    'linux' => '_amd64.AppImage',
+    'linux_deb' => '_amd64.deb',
+    'linux_rpm' => '.x86_64.rpm',
+  }
+
+  begin
+    uri = URI('https://api.github.com/repos/home-assistant/installer/releases')
+    uri.query = URI.encode_www_form(per_page: 20)
+    token = ENV['GITHUB_TOKEN'].to_s
+    response = nil
+    # Use the token when there is one. A token GitHub does not accept is
+    # not worth failing over, because the releases are public.
+    [token, ''].uniq.each do |bearer|
+      request = Net::HTTP::Get.new(uri)
+      request['Accept'] = 'application/vnd.github+json'
+      request['Authorization'] = "Bearer #{bearer}" unless bearer.empty?
+      response = Net::HTTP.start(uri.host, uri.port, use_ssl: true, open_timeout: 10, read_timeout: 20) do |http|
+        http.request(request)
+      end
+      break unless %w[401 403].include?(response.code)
+    end
+    raise "GitHub answered #{response.code}" unless response.is_a?(Net::HTTPSuccess)
+
+    # Prefer the newest stable release. Until there is one, the newest
+    # pre-release is the version to download, so the links switch to
+    # stable releases by themselves once the first one is out.
+    releases = JSON.parse(response.body).reject { |release| release['draft'] }
+    release = releases.find { |candidate| !candidate['prerelease'] } || releases.first
+    raise "no published release" if release.nil?
+
+    downloads = asset_suffixes.to_h do |platform, suffix|
+      asset = release['assets'].find { |candidate| candidate['name'].end_with?(suffix) }
+      raise "release #{release['tag_name']} has no #{suffix} file" if asset.nil?
+
+      # The URL ends up in _redirects, so only accept a download from
+      # the installer's own releases.
+      url = asset['browser_download_url'].to_s
+      raise "unexpected download URL #{url}" unless url.start_with?(download_prefix)
+
+      [platform, { 'url' => url, 'name' => asset['name'], 'size' => asset['size'] }]
+    end
+
+    installer = {
+      'version' => release['tag_name'],
+      'prerelease' => release['prerelease'],
+      'published_at' => release['published_at'],
+      'release_url' => release['html_url'],
+      'downloads' => downloads,
+    }
+    puts "## Found Home Assistant Installer #{installer['version']}"
+  rescue StandardError => e
+    # Never fail the build over the installer: every download then points
+    # at the releases page, where people can still pick the file.
+    warn "## Looking up the Home Assistant Installer failed, linking to the releases page. #{e}"
+    installer = {
+      'version' => nil,
+      'prerelease' => nil,
+      'published_at' => nil,
+      'release_url' => releases_page,
+      'downloads' => asset_suffixes.keys.to_h { |platform| [platform, { 'url' => releases_page }] },
+    }
+  end
+
+  File.open(output_file, "w") do |file|
+    file.write(JSON.generate(installer))
   end
 end
 
