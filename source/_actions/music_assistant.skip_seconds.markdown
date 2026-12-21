@@ -75,7 +75,7 @@ username:
 
 ### Automation: recap after a long pause
 
-Go back 10 seconds when an audiobook resumes after a pause of more than 5 minutes, so you hear the last sentence again.
+Go back 10 seconds when playback resumes after a pause of more than 5 minutes, so you hear the last sentence again. This is useful for audiobooks and podcasts.
 
 - **Trigger**: State
   - **Entity**: Kitchen speaker
@@ -116,9 +116,9 @@ automation: |
 Ask your voice assistant to skip forward or back by a number of seconds, for example "skip back 30 seconds".
 
 - **Trigger**: Sentence
-  - **Sentence**: `skip forward {seconds} seconds`
+  - **Sentence**: `skip forward {1..600:seconds} seconds`
 - **Trigger**: Sentence
-  - **Sentence**: `skip back {seconds} seconds`
+  - **Sentence**: `skip back {1..600:seconds} seconds`
 - **Action**: Skip seconds
   - **Target**: Kitchen speaker
   - **Seconds**: the spoken number, negative for "back"
@@ -130,10 +130,10 @@ automation: |
   alias: "Skip on the kitchen speaker by voice"
   triggers:
     - trigger: conversation
-      command: "skip forward {seconds} seconds"
+      command: "skip forward {1..600:seconds} seconds"
       id: forward
     - trigger: conversation
-      command: "skip back {seconds} seconds"
+      command: "skip back {1..600:seconds} seconds"
       id: back
   actions:
     - action: music_assistant.skip_seconds
