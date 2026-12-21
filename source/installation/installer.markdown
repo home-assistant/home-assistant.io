@@ -9,6 +9,8 @@ For example, the installer can write the {% term "Home Assistant Operating Syste
 
 The installer starts by asking where you want to run Home Assistant, and then guides you through the steps for your choice.
 
+To get it on your computer, go to the [Home Assistant Installer download page](/installer/).
+
 ![The Home Assistant Installer asks what you would like to install on: Home Assistant hardware, Raspberry Pi & other boards, Mini PC or other computer, Proxmox server, Virtual machine, or Other options](/images/installation/installer/path-selection.png)
 
 ## Getting the Home Assistant Installer on your computer
