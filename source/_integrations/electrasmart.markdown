@@ -65,6 +65,12 @@ These entities report the maintenance and sensor health flags of the air conditi
 
 The two sensor fault binary sensors are diagnostic entities, so they are grouped under Diagnostics on the device page. The filter reminder is not one of them: it is a regular entity, and you can use it in an automation to clean the filter when the air conditioner asks for it.
 
+### Switches
+
+The Sleep option is an independent switch rather than a preset, because an air conditioner can be in sleep and Shabat mode at the same time. Units that do not report the flag do not get the switch.
+
+- **Sleep**: turns the Sleep option on or off, which lets the air conditioner adjust the temperature while you sleep.
+
 ## Data updates
 
 The integration {% term polling polls %} the Electra cloud every 30 seconds and uses the settings that are reported there. The air conditioner only reports to the cloud when its network module wakes up, so a change made with the remote control or in the Electra Smart app can take a moment to appear in Home Assistant.
