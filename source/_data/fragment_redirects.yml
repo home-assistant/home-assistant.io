@@ -356,6 +356,13 @@
   accessing-home-assistant: /installation/odroid/#step-6-opening-home-assistant
   removing-the-home-assistant-installer: /installation/installer/#removing-the-home-assistant-installer
 "/installation/mini-pc/":
+  install-home-assistant-container: /installation/generic-x86-64-other/#install-home-assistant-container
+  platform-installation: /installation/generic-x86-64-other/#platform-installation
+  restart-home-assistant: /installation/generic-x86-64-other/#restart-home-assistant
+  allow-time-for-a-clean-shutdown: /installation/generic-x86-64-other/#allow-time-for-a-clean-shutdown
+  docker-compose: /installation/generic-x86-64-other/#docker-compose
+  exposing-devices: /installation/generic-x86-64-other/#exposing-devices
+  optimizations: /installation/generic-x86-64-other/#optimizations
   creating-a-usb-installer: /installation/mini-pc/#step-3-installing-home-assistant-os-with-one-of-three-methods
   installing-home-assistant-os-from-the-usb-installer: /installation/mini-pc/#step-3-installing-home-assistant-os-with-one-of-three-methods
   writing-home-assistant-os-to-the-drive: /installation/mini-pc/#step-3-installing-home-assistant-os-with-one-of-three-methods
