@@ -61,8 +61,8 @@
   enable-duplicate-log-file: /common-tasks/os/logs/#writing-the-home-assistant-log-to-a-file
   installing-and-using-the-samba-app: /common-tasks/os/#installing-and-using-the-samba-share-app
   installing-and-using-the-visual-studio-code-vsc-app: /common-tasks/os/#installing-and-using-the-studio-code-server-app
-  flashing-an-odroid-m1s: /installation/odroid/#flashing-an-odroid-m1s
-  flashing-an-odroid-n2: /installation/odroid/#flashing-an-odroid-n2
+  flashing-an-odroid-m1s: /installation/odroid/#booting-an-odroid-m1s-into-mass-storage-mode
+  flashing-an-odroid-n2: /installation/odroid/#connecting-an-odroid-n2-without-an-adapter
   snapshots: /common-tasks/general/backups/
   backups: /common-tasks/general/backups/
   installing-a-third-party-app-repository: /common-tasks/os/apps/#adding-an-app-repository
@@ -280,6 +280,13 @@
 # the browser keeps the anchor.
 "/installation/":
   snapshots: /common-tasks/general/backups/
+  about-installation-types: /installation/how-home-assistant-runs/#installation-types
+  about-installation-methods: /installation/how-home-assistant-runs/#installation-types
+  compare-installation-methods: /installation/how-home-assistant-runs/#installation-types
+"/installation/troubleshooting/":
+  cant-access-home-assistant-in-my-browser: /installation/troubleshooting/#symptom-cant-access-home-assistant-in-your-browser
+  error-installing-home-assistant: /installation/troubleshooting/#symptom-error-installing-home-assistant
+  stuck-at-preparing-home-assistant: /installation/troubleshooting/#symptom-stuck-at-preparing-home-assistant
 "/docs/configuration/troubleshooting/":
   disable-debug-logging-and-download-logs: /docs/configuration/troubleshooting/#disabling-debug-logging-and-downloading-the-log
   download-diagnostics: /docs/configuration/troubleshooting/#downloading-diagnostics
@@ -307,8 +314,117 @@
 "/voice_control/assist_create_open_ai_personality/":
   creating-a-voice-assistant-personality-with-an-llm-based-conversation-agent: /voice_control/assist_create_open_ai_personality/#creating-an-assistant-with-an-ai-personality
   prerequisites: /voice_control/assist_create_open_ai_personality/#creating-an-assistant-with-an-ai-personality
+"/installation/installer/":
+  updating-the-home-assistant-installer-on-windows: /installation/installer/#updating-the-home-assistant-installer
+  updating-the-home-assistant-installer-on-linux: /installation/installer/#updating-the-home-assistant-installer
+  troubleshooting: /installation/troubleshooting/
+"/installation/raspberrypi/":
+  writing-home-assistant-to-your-sd-card: /installation/raspberrypi/#step-3-writing-home-assistant-os-to-your-sd-card
+  other-ways-to-install-home-assistant: /installation/raspberrypi/#installing-home-assistant-operating-system
+  writing-home-assistant-with-raspberry-pi-imager: /installation/raspberrypi/#step-3-writing-home-assistant-os-to-your-sd-card
+  write-the-image-to-your-sd-card: /installation/raspberrypi/#step-3-writing-home-assistant-os-to-your-sd-card
+  install-home-assistant-operating-system: /installation/raspberrypi/#step-3-writing-home-assistant-os-to-your-sd-card
+  install-home-assistant-container: /installation/raspberrypi-other/
+  start-up-your-raspberry-pi: /installation/raspberrypi/#step-4-starting-up-your-raspberry-pi
+  access-home-assistant: /installation/raspberrypi/#step-5-opening-home-assistant
+  downloading-the-home-assistant-image: /installation/raspberrypi/#step-3-writing-home-assistant-os-to-your-sd-card
+"/installation/odroid/":
+  enabling-spi-boot-mode: /installation/odroid/#connecting-an-odroid-n2-without-an-adapter
+  enabling-usb-drive-mode: /installation/odroid/#connecting-an-odroid-n2-without-an-adapter
+  writing-home-assistant-to-your-boot-medium: /installation/odroid/#step-4-writing-home-assistant-os-to-your-boot-medium
+  other-ways-to-install-home-assistant: /installation/odroid/#installing-home-assistant-operating-system
+  writing-home-assistant-with-balenaetcher: /installation/odroid/#step-4-writing-home-assistant-os-to-your-boot-medium
+  write-the-image-to-your-boot-medium: /installation/odroid/#step-4-writing-home-assistant-os-to-your-boot-medium
+  install-home-assistant-operating-system: /installation/odroid/#step-4-writing-home-assistant-os-to-your-boot-medium
+  flashing-an-odroid-n2: /installation/odroid/#connecting-an-odroid-n2-without-an-adapter
+  flashing-an-odroid-m1s: /installation/odroid/#booting-an-odroid-m1s-into-mass-storage-mode
+  booting-into-mass-storage-mode: /installation/odroid/#booting-an-odroid-m1s-into-mass-storage-mode
+  restoring-the-hardkernel-bootloader: /installation/odroid/#restoring-the-hardkernel-bootloader-on-an-odroid-m1s
+  start-up-your-odroid: /installation/odroid/#step-5-starting-up-your-odroid
+  boot-into-mass-storage-mode: /installation/odroid/#booting-an-odroid-m1s-into-mass-storage-mode
+  what-you-will-need: /installation/odroid/#connecting-an-odroid-n2-without-an-adapter
+  what-you-will-need-1: /installation/odroid/#booting-an-odroid-m1s-into-mass-storage-mode
+  flashing-home-assistant: /installation/odroid/#step-4-writing-home-assistant-os-to-your-boot-medium
+  flashing-home-assistant-m1s: /installation/odroid/#step-4-writing-home-assistant-os-to-your-boot-medium
+  hk-recovery: /installation/odroid/#restoring-the-hardkernel-bootloader-on-an-odroid-m1s
+  installing-the-home-assistant-operating-system-with-the-home-assistant-installer: /installation/odroid/#installing-home-assistant-operating-system
+  getting-the-home-assistant-installer-on-your-computer: /installation/odroid/#step-1-getting-the-home-assistant-installer-on-your-computer
+  connecting-the-boot-medium-to-your-computer: /installation/odroid/#step-3-connecting-the-boot-medium-to-your-computer
+  allowing-the-home-assistant-installer-to-write-to-the-drive: /installation/odroid/#step-2-allowing-the-home-assistant-installer-to-write-to-the-boot-medium
+  writing-home-assistant-os-to-your-boot-medium: /installation/odroid/#step-4-writing-home-assistant-os-to-your-boot-medium
+  starting-up-your-odroid: /installation/odroid/#step-5-starting-up-your-odroid
+  accessing-home-assistant: /installation/odroid/#step-6-opening-home-assistant
+  removing-the-home-assistant-installer: /installation/installer/#removing-the-home-assistant-installer
+"/installation/mini-pc/":
+  install-home-assistant-container: /installation/generic-x86-64-other/#install-home-assistant-container
+  platform-installation: /installation/generic-x86-64-other/#platform-installation
+  restart-home-assistant: /installation/generic-x86-64-other/#restart-home-assistant
+  allow-time-for-a-clean-shutdown: /installation/generic-x86-64-other/#allow-time-for-a-clean-shutdown
+  docker-compose: /installation/generic-x86-64-other/#docker-compose
+  exposing-devices: /installation/generic-x86-64-other/#exposing-devices
+  optimizations: /installation/generic-x86-64-other/#optimizations
+  creating-a-usb-installer: /installation/mini-pc/#step-3-installing-home-assistant-os-with-one-of-three-methods
+  installing-home-assistant-os-from-the-usb-installer: /installation/mini-pc/#step-3-installing-home-assistant-os-with-one-of-three-methods
+  writing-home-assistant-os-to-the-drive: /installation/mini-pc/#step-3-installing-home-assistant-os-with-one-of-three-methods
+  saving-the-iso-file: /installation/mini-pc/#step-3-installing-home-assistant-os-with-one-of-three-methods
+  installing-home-assistant-os-from-the-iso-file: /installation/mini-pc/#step-3-installing-home-assistant-os-with-one-of-three-methods
+  installing-home-assistant-from-the-usb-installer: /installation/mini-pc/#step-3-installing-home-assistant-os-with-one-of-three-methods
+  writing-home-assistant-to-the-drive: /installation/mini-pc/#step-3-installing-home-assistant-os-with-one-of-three-methods
+  installing-home-assistant-from-the-iso-file: /installation/mini-pc/#step-3-installing-home-assistant-os-with-one-of-three-methods
+  other-ways-to-install-home-assistant: /installation/mini-pc/#installing-home-assistant-operating-system
+  installing-home-assistant: /installation/mini-pc/#installing-home-assistant-operating-system
+  method-1-installing-with-a-usb-installer: /installation/mini-pc/#step-3-installing-home-assistant-os-with-one-of-three-methods
+  method-2-writing-the-drive-of-your-mini-pc: /installation/mini-pc/#step-3-installing-home-assistant-os-with-one-of-three-methods
+  method-3-installing-with-an-iso-file: /installation/mini-pc/#step-3-installing-home-assistant-os-with-one-of-three-methods
+  installing-from-ubuntu-on-a-usb-flash-drive: /installation/mini-pc/#installing-home-assistant-operating-system
+  writing-the-image-with-balenaetcher: /installation/mini-pc/#installing-home-assistant-operating-system
+  install-home-assistant-operating-system: /installation/mini-pc/#installing-home-assistant-operating-system
+  configure-the-bios-on-your-x86-64-hardware: /installation/mini-pc/#preparing-your-mini-pc
+  write-haos-onto-your-x86-64-hardware: /installation/mini-pc/#installing-home-assistant-operating-system
+  method-1-installing-haos-via-ubuntu-booting-from-a-usb-flash-drive: /installation/mini-pc/#installing-home-assistant-operating-system
+  required-material: /installation/mini-pc/#installing-home-assistant-operating-system
+  to-install-haos-via-ubuntu-from-a-usb-flash-drive: /installation/mini-pc/#installing-home-assistant-operating-system
+  method-2-installing-haos-directly-from-a-boot-medium: /installation/mini-pc/#installing-home-assistant-operating-system
+  required-material-1: /installation/mini-pc/#installing-home-assistant-operating-system
+  write-the-image-to-your-boot-medium: /installation/mini-pc/#installing-home-assistant-operating-system
+  start-up-your-generic-x86-64: /installation/mini-pc/#step-3-installing-home-assistant-os-with-one-of-three-methods
+  other-ways-to-install-the-home-assistant-operating-system: /installation/mini-pc/#installing-home-assistant-operating-system
+  method-1-installing-home-assistant-os-from-ubuntu-on-a-usb-flash-drive: /installation/mini-pc/#installing-home-assistant-operating-system
+  method-2-writing-home-assistant-os-with-balenaetcher: /installation/mini-pc/#installing-home-assistant-operating-system
+  installing-the-home-assistant-operating-system-with-the-home-assistant-installer: /installation/mini-pc/#installing-home-assistant-operating-system
+  getting-the-home-assistant-installer-on-your-computer: /installation/mini-pc/#step-1-getting-the-home-assistant-installer-on-your-computer
+  allowing-the-home-assistant-installer-to-write-to-the-drive: /installation/mini-pc/#step-2-allowing-the-home-assistant-installer-to-write-to-the-drive
+  installing-home-assistant-os-with-one-of-three-methods: /installation/mini-pc/#step-3-installing-home-assistant-os-with-one-of-three-methods
+  method-1-installing-home-assistant-os-from-a-usb-installer: /installation/mini-pc/#step-3-installing-home-assistant-os-with-one-of-three-methods
+  method-2-writing-home-assistant-os-to-the-drive-of-your-mini-pc: /installation/mini-pc/#step-3-installing-home-assistant-os-with-one-of-three-methods
+  method-3-installing-home-assistant-os-from-an-iso-file: /installation/mini-pc/#step-3-installing-home-assistant-os-with-one-of-three-methods
+  starting-up-your-mini-pc: /installation/mini-pc/#step-3-installing-home-assistant-os-with-one-of-three-methods
+  accessing-home-assistant: /installation/mini-pc/#step-4-opening-home-assistant
+  removing-the-home-assistant-installer: /installation/installer/#removing-the-home-assistant-installer
+"/installation/macos/":
+  install-home-assistant-operating-system: /installation/macos/#installing-home-assistant-operating-system
+  download-the-appropriate-image: /installation/macos/#step-2-setting-up-home-assistant-os-in-utm
+  download-and-decompress-the-appropriate-image: /installation/macos/#step-2-setting-up-home-assistant-os-in-utm
+  create-and-configure-the-virtual-machine: /installation/macos/#step-2-setting-up-home-assistant-os-in-utm
+  create-the-virtual-machine: /installation/macos/#step-2-setting-up-home-assistant-os-in-utm
+  configure-network: /installation/macos/#virtual-machine-settings
+  start-up-your-virtual-machine: /installation/macos/#step-3-opening-home-assistant
 "/installation/linux/":
   no-access-to-the-frontend: /installation/linux/#symptom-home-assistant-doesnt-open-on-other-devices
+  install-home-assistant-operating-system: /installation/linux/#installing-home-assistant-operating-system
+  download-the-appropriate-image: /installation/linux/#step-1-downloading-the-home-assistant-os-image
+  create-and-configure-the-virtual-machine: /installation/linux/#step-2-creating-the-virtual-machine
+  start-up-your-virtual-machine: /installation/linux/#step-3-starting-up-your-virtual-machine
+"/installation/windows/":
+  install-home-assistant-operating-system: /installation/windows/#installing-home-assistant-operating-system
+  download-the-appropriate-image: /installation/windows/#step-1-downloading-the-home-assistant-os-image
+  create-and-configure-the-virtual-machine: /installation/windows/#step-2-creating-the-virtual-machine
+  start-up-your-virtual-machine: /installation/windows/#step-3-starting-up-your-virtual-machine
+"/installation/alternative/":
+  install-home-assistant-operating-system: /installation/alternative/#installing-home-assistant-operating-system
+  download-the-appropriate-image: /installation/alternative/#step-1-downloading-the-home-assistant-os-image
+  create-and-configure-the-virtual-machine: /installation/alternative/#step-2-creating-the-virtual-machine
+  start-up-your-virtual-machine: /installation/alternative/#step-3-starting-up-your-virtual-machine
 # Blog post headings renamed from Home Assistant Cloud to Home Assistant Link.
 "/blog/2018/09/17/thinking-big/":
   is-home-assistant-cloud-open-source: /blog/2018/09/17/thinking-big/#is-home-assistant-link-open-source
@@ -376,3 +492,11 @@
   adding-zone-presence-detection-with-a-mobile-phone: /getting-started/presence-detection/#step-1-share-the-location-of-your-phone
   to-add-zone-presence-detection-with-a-mobile-phone: /getting-started/presence-detection/#step-1-share-the-location-of-your-phone
   adding-presence-detection-for-other-persons-in-your-home: /getting-started/presence-detection/#next-steps
+"/installation/proxmox/":
+  setting-up-home-assistant-on-proxmox: /installation/proxmox/#step-3-setting-up-home-assistant-os-on-proxmox
+  installing-the-home-assistant-operating-system-with-the-home-assistant-installer: /installation/proxmox/#installing-home-assistant-operating-system
+  preparing-your-proxmox-ve-server: /installation/proxmox/#step-1-preparing-your-proxmox-ve-server
+  getting-the-home-assistant-installer-on-your-computer: /installation/proxmox/#step-2-getting-the-home-assistant-installer-on-your-computer
+  setting-up-home-assistant-os-on-proxmox: /installation/proxmox/#step-3-setting-up-home-assistant-os-on-proxmox
+  accessing-home-assistant: /installation/proxmox/#step-4-opening-home-assistant
+  removing-the-home-assistant-installer: /installation/installer/#removing-the-home-assistant-installer

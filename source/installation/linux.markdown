@@ -9,27 +9,29 @@ The tabs for each hypervisor come from source/_includes/installation/vm/, and th
 
 This page describes two ways to run Home Assistant on a computer that runs Linux:
 
-- [Home Assistant Operating System in a virtual machine](#install-home-assistant-operating-system): Your computer keeps running Linux, and the {% term "Home Assistant Operating System" %} runs in a virtual machine next to it.
+- [Home Assistant Operating System in a virtual machine](#installing-home-assistant-operating-system): Your computer keeps running Linux, and the {% term "Home Assistant Operating System" %} runs in a virtual machine next to it.
 - [Home Assistant Container](#install-home-assistant-container): With {% term "Home Assistant Container" %}, Home Assistant runs in a container on your Linux system. For example, you can use Docker. The Container installation type doesn't support {% term apps %}.
 
-If you want to use the computer only for Home Assistant, install the Home Assistant Operating System directly on it instead. For the steps, refer to [Generic x86-64](/installation/generic-x86-64/).
+If you want to use the computer only for Home Assistant, install the Home Assistant Operating System directly on it instead. For the steps, refer to [Mini PC](/installation/mini-pc/).
 
-## Install Home Assistant Operating System
+## Installing Home Assistant Operating System
 
 {% assign release_url = "https://github.com/home-assistant/operating-system/releases/download" %}
 
-Prerequisites:
+### Prerequisites
 
 - A hypervisor on your Linux computer. For example, VirtualBox or KVM.
 
-### Download the appropriate image
+### Step 1: Downloading the Home Assistant OS image
+
+Download the appropriate image for your hypervisor:
 
 - [VirtualBox][vdi] (.vdi)
 - [KVM][qcow2] (.qcow2)
 
 After downloading the image, extract it if necessary. For example, if it comes in a ZIP file, unzip it.
 
-### Create and configure the virtual machine
+### Step 2: Creating the virtual machine
 
 When creating the virtual machine, assign memory and CPU resources based on your expected workload. You can increase these resources later if your workload grows.
 
@@ -48,7 +50,7 @@ To create the virtual machine, follow the instructions for the hypervisor you us
 
 {% endtabbed_block %}
 
-### Start up your virtual machine
+### Step 3: Starting up your virtual machine
 
 1. Start the virtual machine.
    - Result: The Home Assistant Operating System starts. This can take a few minutes.
