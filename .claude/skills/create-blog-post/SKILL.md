@@ -307,7 +307,7 @@ How the banner works:
 
 - The whole banner is one link to the post. On phones, it shows the full message over several lines rather than cutting it short.
 - Only one banner is shown at a time. If several posts have `sitewide_banner`, the post with the newest publish date wins. Live updates don't change which post that is.
-- The banner is set when the site is built. It appears or changes with the next deploy after the post is merged. A banner with `until` is hidden from midnight UTC after that day: visitors' browsers hide it on time, and builds after that day leave it out, so no deploy is needed to take it down.
+- The banner is set when the site is built. It appears or changes with the next deploy after the post is merged. A banner with `until` is left out of every build after that day, so it disappears with the first deploy after that day. The site deploys whenever a change is merged, which usually happens within hours. If the banner must be gone at a set time, trigger a deploy then.
 - Removing the banner is a separate step from resolving the event. After a security incident is resolved, people still need to update, so keep the banner up until most people have. Then remove `sitewide_banner` or set `until`.
 - Each click on the banner sends a **Site Banner** event to Plausible, with a `link` property set to the post's URL. This shows how much each banner is used.
 - The code is in `plugins/sitewide_banner.rb` and `source/_includes/site/alert_banner.html`, with styles in `sass/homeassistant/_overrides.scss` (`.alert-banner`). ESPHome and Music Assistant use the same banner design on their own sites.

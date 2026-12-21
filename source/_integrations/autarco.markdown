@@ -61,45 +61,80 @@ If you have a battery connected to your system, you can monitor the battery stat
 - Charged energy this month (kWh)
 - Charged energy total (kWh)
 
-## Examples
+## Autarco automation examples
+
+Use the Autarco sensors to get notified about your solar system. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
 
 ### Automation: Act when solar production is high
 
-This example sends a notification when solar power production remains above 2 kW for two minutes.
+Send a notification when solar power production remains above 2 kW for two minutes.
 
-```yaml
-alias: "Autarco high solar production"
-triggers:
-  - trigger: numeric_state
-    entity_id: sensor.autarco_power_production
-    above: 2000
-    for:
-      minutes: 2
-actions:
-  - action: notify.send_message
-    target:
-      entity_id: notify.my_device
-    data:
-      message: "Autarco solar production has remained above 2 kW for two minutes."
-```
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Autarco Power production (`sensor.autarco_power_production`)
+  - **Above**: `2000`
+  - **For at least**: 2 minutes
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Message**: Autarco solar production has remained above 2 kW for two minutes.
+
+{% details "YAML example for high solar production" %}
+
+Replace the entity IDs with the ones of your Autarco system and notification device.
+
+{% example %}
+automation: |
+  alias: "Autarco high solar production"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.autarco_power_production
+      above: 2000
+      for:
+        minutes: 2
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: >
+          Autarco solar production has remained above 2 kW
+          for two minutes.
+{% endexample %}
+
+{% enddetails %}
 
 ### Automation: Act when battery charge is low
 
-This example sends a notification when the battery state of charge drops below 20%.
+Send a notification when the battery state of charge drops below 20%.
 
-```yaml
-alias: "Autarco low battery charge"
-triggers:
-  - trigger: numeric_state
-    entity_id: sensor.autarco_battery_state_of_charge
-    below: 20
-actions:
-  - action: notify.send_message
-    target:
-      entity_id: notify.my_device
-    data:
-      message: "The Autarco battery state of charge is below 20%."
-```
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Autarco Battery state of charge (`sensor.autarco_battery_state_of_charge`)
+  - **Below**: `20`
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Message**: The Autarco battery state of charge is below 20%.
+
+{% details "YAML example for a low battery notification" %}
+
+Replace the entity IDs with the ones of your Autarco system and notification device.
+
+{% example %}
+automation: |
+  alias: "Autarco low battery charge"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.autarco_battery_state_of_charge
+      below: 20
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: "The Autarco battery state of charge is below 20%."
+{% endexample %}
+
+{% enddetails %}
 
 ## Known limitations
 

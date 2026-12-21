@@ -42,23 +42,43 @@ The following attributes are provided:
 - **longitude**: Longitude coordinate of the vehicle.
 - **gps_accuracy**: Estimated accuracy of the GPS signal in meters.
 
-## Examples
+## Autoskope automation examples
 
-### Notify when the vehicle arrives home
+Use the Autoskope device tracker to get notified about your vehicle. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
-```yaml
-alias: "Notify when vehicle arrives home"
-triggers:
-  - trigger: state
-    entity_id: device_tracker.my_vehicle
-    to: "home"
-actions:
-  - action: notify.send_message
-    target:
-      entity_id: notify.my_device
-    data:
-      message: "The vehicle has arrived home."
-```
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Notify when the vehicle arrives home
+
+Send a notification when your vehicle arrives home.
+
+- **Trigger**: State changed
+  - **Entity**: My vehicle (`device_tracker.my_vehicle`)
+  - **To**: Home
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Message**: The vehicle has arrived home.
+
+{% details "YAML example for a vehicle arrival notification" %}
+
+Replace the entity IDs with the ones of your vehicle and notification device.
+
+{% example %}
+automation: |
+  alias: "Notify when vehicle arrives home"
+  triggers:
+    - trigger: state
+      entity_id: device_tracker.my_vehicle
+      to: "home"
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: "The vehicle has arrived home."
+{% endexample %}
+
+{% enddetails %}
 
 ## Data updates
 

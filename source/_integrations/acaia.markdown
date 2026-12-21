@@ -58,37 +58,50 @@ If you have successfully tested this integration with another Acaia model, pleas
 This integration can be used in combination with integrations for smart coffee machines, such as the [La Marzocco integration](/integrations/lamarzocco/) integration.
 It could also be used to display the weight on secondary displays when brewing on a Pyxis or Lunar where you cannot see the display.
 
-## Automations
+## Acaia automation examples
 
-Get started with these automation examples.
+Use the Acaia entities to automate your coffee routine. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
-### Tare & start timer when brew starts
+{% include docs/paste_yaml_tip.md %}
 
-{% details "Example YAML configuration" %}
+### Automation: Tare and start the timer when a brew starts
 
+When a brew starts on your machine, tare the scale, reset the timer, and start the timer on the scale.
 
-```yaml
-alias: "Start timer on scale"
-description: "When a brew starts on the machine, the following actions are started: tare, reset the timer, and start the timer on the scale."
-triggers:
-  - trigger: state
-    entity_id:
-      - binary_sensor.lm001234_brewing_active
-    to: "on"
-    from: "off"
-actions:
-  - action: button.press
-    target:
-      entity_id: button.lunar_tare
-  - action: button.press
-    target:
-      entity_id:
-        - button.lunar_reset_timer
-  - action: button.press
-    target:
-      entity_id:
-        - button.lunar_start_stop_timer
-```
+- **Trigger**: State changed
+  - **Entity**: LM001234 Brewing active (`binary_sensor.lm001234_brewing_active`)
+  - **From**: Off
+  - **To**: On
+- **Action**: Press button
+  - **Target**: Lunar Tare (`button.lunar_tare`)
+- **Action**: Press button
+  - **Target**: Lunar Reset timer (`button.lunar_reset_timer`)
+- **Action**: Press button
+  - **Target**: Lunar Start/stop timer (`button.lunar_start_stop_timer`)
+
+{% details "YAML example for starting the timer when a brew starts" %}
+
+Replace the entity IDs with the ones of your Acaia scale and coffee machine.
+
+{% example %}
+automation: |
+  alias: "Start timer on scale"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.lm001234_brewing_active
+      from: "off"
+      to: "on"
+  actions:
+    - action: button.press
+      target:
+        entity_id: button.lunar_tare
+    - action: button.press
+      target:
+        entity_id: button.lunar_reset_timer
+    - action: button.press
+      target:
+        entity_id: button.lunar_start_stop_timer
+{% endexample %}
 
 {% enddetails %}
 

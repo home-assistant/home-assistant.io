@@ -24,9 +24,9 @@ require "date"
 #
 # If several posts have a banner, only the newest one is shown. The banner is
 # set when the site is built, so a change goes live with the next deploy. A
-# banner with `until` is left out of builds after that day, and visitors'
-# browsers also hide it from midnight UTC after that day, so it disappears
-# on time even if the site isn't deployed again.
+# banner with `until` is left out of builds after that day, so it disappears
+# with the first deploy after that day. It is not hidden in the browser, so
+# the banner never shows and then vanishes as a page loads.
 module Jekyll
   module SitewideBanner
     TYPES = %w[security].freeze
@@ -58,7 +58,6 @@ module Jekyll
         "url" => post.url,
         "title" => (banner["title"] || post.data["title"]).to_s,
         "message" => banner["message"].to_s,
-        "until" => banner["until"] ? Date.parse(banner["until"].to_s).iso8601 : "",
       }
     end
   end

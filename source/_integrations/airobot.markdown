@@ -152,11 +152,13 @@ The integration provides switch entities for controlling thermostat features:
 - **Child lock**: Enable or disable the child lock feature on the thermostat. When enabled, the physical buttons on the thermostat are locked to prevent accidental or unauthorized changes to settings.
 - **Actuator exercise disabled**: Enable or disable the actuator exercise function. To prevent valve sticking, the actuator exercise periodically switches off the valve for 8 minutes at least every 96 hours. This entity is disabled by default.
 
-## Examples
+## Airobot automation examples
 
-Examples of automations you can create using the Airobot integration.
+Use the Airobot sensors to get alerts about your indoor climate. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
-### Air quality alert
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Air quality alert
 
 Send a notification when the air quality exceeds a specified threshold.
 
@@ -164,39 +166,44 @@ Send a notification when the air quality exceeds a specified threshold.
 {% my blueprint_import badge blueprint_url="https://community.home-assistant.io/t/air-quality-alert-notification-airobot/994072" %}
 <!-- markdownlint-enable MD034 -->
 
-{% details "Example YAML configuration" %}
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Airobot Air quality (`sensor.airobot_air_quality`)
+  - **Above**: `1000`
+- **Condition**: Template
+  - **Value template**: The template from the YAML example, which only continues when the value is rising
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: Poor air quality
+  - **Message**: The area name, current air quality value, and threshold, using the template from the YAML example
 
+{% details "YAML example for an air quality alert" %}
 
-```yaml
-alias: "Airobot Air Quality Alert"
-description: >-
-  Sends a notification when the Airobot air quality sensor exceeds
-  a threshold.
+Replace the entity IDs with the ones of your Airobot thermostat and notification device.
 
-triggers:
-  - trigger: numeric_state
-    entity_id: sensor.airobot_air_quality
-    above: 1000
-
-conditions:
-  - >-
-    {{
-      trigger.from_state.state | float(0)
-      < trigger.to_state.state | float(0)
-    }}
-
-actions:
-  - action: notify.send_message
-    target:
-      entity_id: notify.my_device
-    data:
-      title: "Poor Air Quality"
-      message: >-
-        Air quality in {{ area_name(trigger.entity_id) }} is
-        {{ trigger.to_state.state }} (threshold: {{ trigger.above | int }})
-
-```
-
+{% example %}
+automation: |
+  alias: "Airobot air quality alert"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.airobot_air_quality
+      above: 1000
+  conditions:
+    - >
+      {{
+        trigger.from_state.state | float(0)
+        < trigger.to_state.state | float(0)
+      }}
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        title: "Poor air quality"
+        message: >
+          Air quality in {{ area_name(trigger.entity_id) }} is
+          {{ trigger.to_state.state }}
+          (threshold: {{ trigger.above | int }})
+{% endexample %}
 
 {% enddetails %}
 
