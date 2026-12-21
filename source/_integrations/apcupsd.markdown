@@ -116,6 +116,10 @@ Some sensors are [disabled by default](/docs/configuration/customizing-entities/
   - **Description**: The maximum power in Watts that the UPS is designed to supply.
   - **Available for machines**: all
 
+- **Output power**
+  - **Description**: The estimated power the UPS supplies to connected devices, in watts (W).
+  - **Available for machines**: UPS models that report both load percentage (`LOADPCT`) and nominal output power (`NOMPOWER`).
+
 - **Transfer Count**
   - **Description**: The number of transfers to batteries since apcupsd startup.
   - **Available for machines**: all

@@ -1,18 +1,7 @@
 ---
-title: Intesis Modbus
 description: Instructions on how to integrate air conditioners connected to an Intesis Modbus gateway into Home Assistant.
 ha_release: 2026.12
 ha_domain: intesis_modbus
-ha_categories:
-  - climate.heat_pumps_air_conditioning
-ha_iot_class: Local Polling
-ha_codeowners:
-  - '@TimoPtr'
-ha_config_flow: true
-ha_integration_type: device
-ha_platforms:
-  - climate
-ha_quality_scale: platinum
 related:
   - url: https://www.intesis.com
     title: Intesis
@@ -38,15 +27,27 @@ Use case: Turn the air conditioner on and off, and change its mode, target tempe
 
 ## Supported devices
 
-The following devices are known to be supported by the integration:
+The integration supports the Intesis Modbus RTU gateways for a single indoor unit of the following air conditioner brands:
 
-- Intesis INMBSMHI001R000, the Modbus RTU gateway for a single Mitsubishi Heavy Industries indoor unit
+- Mitsubishi Heavy Industries: INMBSMHI001R000
+- Daikin: INMBSDAI001R000
+- Hisense: INMBSHIS001R000
+- Hitachi: INMBSHIT001R000
+- LG: INMBSLGE001R000
+- Mitsubishi Electric: INMBSMIT001I000
+- Panasonic: INMBSPAN001R000
+- Samsung: INMBSSAM001R000
+- Toshiba: INMBSTOS001R000
+
+{% caution %}
+Only the gateway for Mitsubishi Heavy Industries has been tested with a real air conditioner. Support for the other brands is based on the manuals of their gateways and has not been tested on real hardware so far. If something doesn't work as expected with one of these gateways, [report an issue](https://github.com/home-assistant/core/issues).
+{% endcaution %}
 
 ## Unsupported devices
 
 The following devices are not supported by the integration:
 
-- Intesis Modbus gateways for other air conditioner brands (INMBSDAI001R000, INMBSPAN001R000, INMBSTOS001R000, INMBSLGE001R000, INMBSHIT001R000, and INMBSSAM001R000). The integration recognizes them during setup and stops with a message naming the brand.
+- Intesis Modbus gateways for air conditioner brands that are not in the list of supported devices, such as Fujitsu. The integration recognizes them during setup and stops with a message naming the brand.
 - Intesis Modbus gateways for multiple indoor units, such as INMBSMHI048O000 and INMBSMHI128O000
 - Intesis gateways that use the IntesisHome cloud. Use the [IntesisHome](/integrations/intesishome/) integration for those.
 
@@ -90,7 +91,7 @@ To change these settings later, for example to switch from a serial adapter to a
 
 ## Supported functionality
 
-The **Intesis Modbus** integration provides the following entities.
+The **Intesis Modbus** integration provides the following entities. Which ones you get depends on the brand your gateway is made for: Home Assistant only creates the entities the gateway supports. An entity that is not available for every brand lists the brands it is available for.
 
 ### Binary sensors
 
@@ -98,6 +99,7 @@ The **Intesis Modbus** integration provides the following entities.
   - **Description**: Whether the air conditioner reports an alarm condition.
 - **Window**
   - **Description**: Whether the gateway considers a window open. The gateway uses this for its open window function, which turns the air conditioner off when a window stays open for longer than a timeout set on the gateway.
+  - **Availability**: Hisense, Hitachi, LG, Mitsubishi Heavy Industries, and Panasonic.
 
 ### Buttons
 
@@ -105,18 +107,20 @@ The **Intesis Modbus** integration provides the following entities.
   - **Description**: Removes the external temperature reference that you sent to the air conditioner, so it regulates using its own sensor again.
 - **Reset error**
   - **Description**: Clears the error that the air conditioner reports. The **Error** and **Error code** sensors update after the next poll.
+  - **Availability**: Hisense, Hitachi, and Mitsubishi Heavy Industries.
 - **Restart**
   - **Description**: Restarts the gateway. The gateway needs about two minutes to start up again. Until then, you can't control the air conditioner from Home Assistant.
   - **Remarks**: This button is disabled by default.
+  - **Availability**: Hisense, Hitachi, LG, Mitsubishi Heavy Industries, Panasonic, and Samsung.
 
 ### Climate
 
 - **Air conditioner**
   - **Description**: Controls the indoor unit connected to the gateway. You can turn it on and off and set the mode, the target temperature, the fan speed, and the swing mode. It also shows the current temperature measured by the unit.
   - **Modes**: Heat/cool, heat, dry, fan only, and cool. Heat/cool is the automatic mode of the unit, which heats or cools as needed to reach the target temperature.
-  - **Fan speeds**: Auto, low, medium, and high. Units with four fan speeds also offer powerful.
-  - **Swing modes**: Swing and positions 1 to 4. Only available if you selected **Unit has a swing vane** during setup.
-  - **Remarks**: The target temperature is limited to the range the unit reports, typically 16&nbsp;°C to 30&nbsp;°C. Home Assistant always works in degrees Celsius with the gateway, whatever temperature format the gateway uses, and shows temperatures in the unit of your Home Assistant settings.
+  - **Fan speeds**: Depend on the brand. Most gateways offer auto, low, medium, and high, and some add powerful. Mitsubishi Electric gateways offer two medium speeds, and LG gateways offer speeds 1 to 7.
+  - **Swing modes**: Depend on the brand. Most gateways offer swing and a number of fixed positions, and some add auto. LG gateways also offer no swing and swirl. Only available if you selected **Unit has a swing vane** during setup.
+  - **Remarks**: The target temperature is limited to the range of the unit, typically 16&nbsp;°C to 30&nbsp;°C, depending on the brand. Home Assistant always works in degrees Celsius with the gateway, whatever temperature format the gateway uses, and shows temperatures in the unit of your Home Assistant settings.
 
 ### Numbers
 
@@ -131,8 +135,10 @@ The **Intesis Modbus** integration provides the following entities.
 
 - **Outdoor intake temperature**
   - **Description**: The temperature of the air the outdoor unit takes in.
+  - **Availability**: Mitsubishi Heavy Industries.
 - **Return path temperature**
   - **Description**: The temperature of the air that returns to the indoor unit.
+  - **Availability**: Hisense, Hitachi, Mitsubishi Heavy Industries, Panasonic, and Samsung.
 - **Error**
   - **Description**: Whether the gateway reports a problem. The value is *No error*, *Initialising* while the gateway starts up, *Communication error with the unit* when the gateway can't reach the air conditioner, or *Unit error* when the air conditioner reports an error.
 - **Error code**
@@ -143,14 +149,17 @@ The **Intesis Modbus** integration provides the following entities.
 - **Undervoltage time**
   - **Description**: The number of hours the gateway counted with a supply voltage that was too low.
   - **Remarks**: This sensor is disabled by default.
+  - **Availability**: Daikin and Mitsubishi Heavy Industries.
 - **Applied setpoint**
   - **Description**: The target temperature the air conditioner applies. It can differ from the target temperature of the climate entity when an external temperature reference is in use.
 - **Input reference temperature**
   - **Description**: The temperature the air conditioner regulates on when it gets one from an external sensor. It has no value while the air conditioner uses its own sensor.
   - **Remarks**: This sensor is disabled by default.
+  - **Availability**: LG, Mitsubishi Heavy Industries, and Panasonic.
 - **Control lock**
   - **Description**: What the remote controller of the air conditioner is allowed to do. The value is *Remote unlocked*, *On/off locked*, *All locked*, or *Remote only*.
   - **Remarks**: This sensor is disabled by default.
+  - **Availability**: Mitsubishi Heavy Industries.
 
 ### Switches
 
@@ -164,6 +173,7 @@ The **Intesis Modbus** integration provides the following entities.
 - **Bus master**
   - **Description**: Makes the gateway the master on the control bus of the air conditioner. Exactly one device on that bus has to be the master.
   - **Remarks**: This switch is disabled by default. Only change it if you know how the remote controller of the air conditioner is set.
+  - **Availability**: Hisense, Hitachi, LG, Mitsubishi Heavy Industries, and Samsung.
 
 ## Intesis Modbus automation examples
 
@@ -263,7 +273,7 @@ Setup stops with a message that names another air conditioner brand.
 
 #### Description
 
-The gateway identified itself as a model for a brand that the integration doesn't support yet.
+The gateway identified itself as a model for a brand that the integration doesn't support yet, such as Fujitsu.
 
 #### Resolution
 
@@ -281,6 +291,23 @@ A device answered at this unit ID, but it isn't a supported gateway. This happen
 
 1. Make sure the **Modbus unit ID** is the address of the gateway, then submit the form again.
 2. Check that your gateway is in the list of [supported devices](#supported-devices).
+
+{% enddetails %}
+
+{% details "Can't reconfigure the gateway" %}
+
+### Symptom: "The gateway found is not the model this entry was set up as"
+
+When reconfiguring a gateway, the form shows this message.
+
+#### Description
+
+The gateway that answers with the new settings is another model than the one the entry was set up for, for example a gateway made for another air conditioner brand. The devices and entities of an entry belong to its gateway model, so an entry can't switch to another model.
+
+#### Resolution
+
+1. To keep the same gateway, make sure the connection and the **Modbus unit ID** are those of that gateway, then submit the form again.
+2. To use the other gateway, remove the integration entry and add the gateway again.
 
 {% enddetails %}
 

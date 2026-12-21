@@ -1,18 +1,7 @@
 ---
-title: Google Wifi
 description: Monitor the network status and firmware of a Google Wifi or OnHub router.
 ha_release: '0.50'
-ha_categories:
-  - computers_network.routers_network
-ha_iot_class: Local Polling
-ha_config_flow: true
-ha_codeowners:
-  - "@EReaso"
 ha_domain: google_wifi
-ha_integration_type: device
-ha_platforms:
-  - sensor
-ha_quality_scale: legacy
 ---
 
 The **Google Wifi** {% term integration %} lets you monitor the status of a [Google Wifi or OnHub router](https://support.google.com/googlenest/). It creates sensors for the router's connection status, IP address, firmware versions, and restart information.

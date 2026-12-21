@@ -350,6 +350,38 @@ The lines between devices show how they connect, and how well they can reach eac
 
 A connection without any recent signal is not drawn. A device that has no known route to Home Assistant is shown without a connection.
 
+## Electric vehicle chargers (EVSE)
+
+Home Assistant supports Matter electric vehicle chargers that implement the Energy EVSE cluster. Depending on the features the charger supports, the following entities are created:
+
+- **Enable charging** (switch): Turns charging on or off. Charging is enabled up to the circuit capacity of the charger.
+- **Charging status** (binary sensor): On when the vehicle is charging.
+- **Plug state** (binary sensor): On when a vehicle is plugged in.
+- **Charger supply state** (binary sensor): On when the charger is allowed to supply energy to the vehicle.
+- **Fault state** (sensor): The current fault of the charger, or **OK** when there is none.
+- **Circuit capacity** (sensor): The maximum current the circuit the charger is installed on can deliver.
+- **Min charge current** and **Max charge current** (sensors): The charge current limits currently applied by the charger.
+- **User max charge current** (sensor): The maximum charge current set by the user.
+- **State of charge** (sensor): The battery level of the vehicle, if the charger can read it.
+- **Session duration** (sensor): How long the current or last charging session has lasted. This entity is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
+- **Session energy charged** (sensor): The energy delivered to the vehicle during the current or last charging session. It resets at the start of each session.
+- **Mode** (select): The operating mode of the charger, such as manual or time-of-use, as offered by the device.
+
+### Bidirectional charging (V2X)
+
+Some chargers can also discharge the vehicle, to power the home (vehicle-to-home, V2H) or to export to the grid (vehicle-to-grid, V2G). When the charger supports this, the following entities are also created:
+
+- **Enable discharging** (switch): Allows or stops discharging the vehicle. Discharging is allowed up to the circuit capacity of the charger.
+- **Discharging status** (binary sensor): On when the vehicle is discharging.
+- **Max discharge current** (sensor): The discharge current limit currently applied by the charger.
+- **Session energy discharged** (sensor): The energy taken from the vehicle during the current or last session. It resets at the start of each session.
+
+{% note %}
+Matter has no command to stop only one direction. Turning off **Enable charging** or **Enable discharging** stops both charging and discharging. Turn the other switch back on to resume it.
+{% endnote %}
+
+Whether the vehicle actually discharges also depends on the vehicle, the charger settings, and your installation.
+
 ## Matter OTA device updates
 
 The Matter protocol supports OTA (Over-the-Air) software updates. But the OTA software update is an optional feature for Matter devices, so not all Matter devices implement it. Home Assistant creates an update entity for every Matter device which does support Matter updates.
