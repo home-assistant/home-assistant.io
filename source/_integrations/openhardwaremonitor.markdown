@@ -2,16 +2,13 @@
 description: Instructions on how to integrate Open Hardware Monitor within Home Assistant.
 ha_release: 0.48
 ha_domain: openhardwaremonitor
-related:
-  - docs: /docs/configuration/
-    title: Configuration file
 ---
 
 The **Open Hardware Monitor** {% term integration %} uses your [Open Hardware Monitor](https://openhardwaremonitor.org/) installation as a source for sensors that will display system information.
 
 ## Setup
 
-OpenHardwareMonitor must be running on the host, with "Remote web server" active. You also need to open inbound port (TCP 8085) on the host..
+OpenHardwareMonitor must be running on the host, with "Remote web server" active. You also need to open inbound port (TCP 8085) on the host.
 
 To open port (on Windows):
 
@@ -31,25 +28,11 @@ sudo firewall-cmd --permanent --add-port=8085/tcp
 sudo firewall-cmd --reload
 ```
 
-## Configuration
+{% include integrations/config_flow.md %}
 
-To add Open Hardware Monitor to your installation, add the following to your {% term "`configuration.yaml`" %} file.
-{% include integrations/restart_ha_after_config_inclusion.md %}
-
-```yaml
-# Example configuration.yaml entry
-sensor:
-  - platform: openhardwaremonitor
-    host: IP_ADDRESS
-```
-
-{% configuration %}
-  host:
-    description: The IP address or hostname of the system where Open Hardware Monitor is running.
-    required: true
-    type: string
-  port:
-    description: The port of your Open Hardware Monitor API. Defaults to 8085.
-    required: false
-    type: integer
-{% endconfiguration %}
+{% configuration_basic %}
+Host:
+  description: The hostname or IP address of your Open Hardware Monitor instance.
+Port:
+  description: The port Open Hardware Monitor is listening on. Defaults to `8085`.
+{% endconfiguration_basic %}
