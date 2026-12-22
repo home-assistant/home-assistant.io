@@ -174,7 +174,7 @@ When the cloud API reports that a contact state is supported for a device, the i
 When the cloud API reports that a plug supports a countdown timer, the integration exposes a **Countdown timer** number entity under **Configuration**.
 
 - Set the value in minutes (0–1440). `0` clears the timer.
-- Remaining time counts down on this Home Assistant between cloud status polls.
+- The displayed value reflects the countdown reported by the cloud on each poll, and updates immediately when you set a new value.
 
 ### Sensors
 
