@@ -2,82 +2,61 @@
 description: Instructions on how to add XMPP notifications to Home Assistant.
 ha_release: pre 0.7
 ha_domain: xmpp
-related:
-  - docs: /docs/configuration/
-    title: Configuration file
 ---
 
 The **XMPP** {% term integration %} allows you to deliver notifications from Home Assistant to an [XMPP](https://xmpp.org/) account.
 
-## Configuration
+## Prerequisites
 
-To enable XMPP notifications in your installation, add the following to your {% term "`configuration.yaml`" %} file.
-{% include integrations/restart_ha_after_config_inclusion.md %}
+To set up the **XMPP** integration, you need your XMPP address (also known as Jabber ID or JID) and password. The integration does not support account registration.
 
-```yaml
-# Example configuration.yaml entry
-notify:
-  - name: NOTIFIER_NAME  # e.g.,  jabber
-    platform: xmpp
-    sender: YOUR_JID
-    password: YOUR_JABBER_ACCOUNT_PASSWORD
-    recipient:
-      - YOUR_RECIPIENT 1
-      - YOUR_RECIPIENT 2
-```
+If automatic server discovery is unavailable, you also need the XMPP server's hostname or IP address and port.
 
-{% configuration %}
-name:
-  description: "Setting the optional parameter `name` allows multiple notifiers to be created. The default value is `notify`. The notifier will bind to the `notify.NOTIFIER_NAME` action."
-  required: false
-  type: string
-  default: notify
-sender:
-  description: "The Jabber ID (JID) that will act as origin of the messages. Add your JID including the domain, e.g.,  your_name@jabber.org."
-  required: true
-  type: string
-resource:
-  description: "Resource part of JID, e.g., your_name@jabber.org/`HA-cabin`."
-  required: false
-  type: string
-  default: "`home-assistant`"
-password:
-  description: The password for your given Jabber account.
-  required: true
-  type: string
-recipient:
-  description: Default Jabber IDs (JID) that will receive the notification. This can be a JID or a list of JIDs for multiple recipients.<br>This is where you want to send your Jabber notifications by default (when not specifying target in the action). Any JID(s) specified in the action’s target field will override this recipient content.
-  required: true
-  type: [string, list]
-tls:
-  description: Force TLS.
-  required: false
-  type: boolean
-  default: true
-verify:
-  description: Allow disabling SSL certificate validity check, e.g., self-signed certificate.
-  required: false
-  type: boolean
-  default: true
-room:
-  description: "Room's name (e.g., example@conference.jabber.org). If set, send a message to chatroom instead of the recipient."
-  required: false
-  type: string
-title:
-  description: Default message title. To make it empty, set it to `""`.
-  required: false
-  type: string
-  default: "Home Assistant"
+{% include integrations/config_flow.md %}
+
+{% configuration_basic %}
+
+XMPP address:
+  description: "The XMPP address (Jabber ID or JID) of the account used to send messages. Include the domain, for example, `your_name@example.org`."
+Password:
+  description: "The password for your XMPP account."
+Host (optional):
+  description: "The hostname or IP address of the XMPP server."
+Port:
+  description: "The port of the XMPP server. The default is 5222."
+Use TLS:
+  description: "Enable TLS to encrypt the connection to the XMPP server."
+Verify SSL certificate:
+  description: "Whether to verify the SSL certificate of the server. Disable if the server uses a self-signed or otherwise invalid certificate.
 {% endconfiguration %}
 
+## Configuration options
+
+The integration provides the following configuration options:
+
+{% configuration_basic %}
+XMPP resource:
+    description: "The identifier for this client connection. This is used to distinguish between multiple connections from the same XMPP account."
+{% endconfiguration_basic %}
+
+## Adding recipients
+
+During setup, your own XMPP address is automatically added as a recipient, allowing you to send notifications to yourself.
+
+To add more recipients, choose one of the following options:
+
+- **{% icon "mdi:plus" %} Add chat** to send notifications as direct messages to another XMPP user.
+- **{% icon "mdi:plus" %} Add groupchat** to send notifications to an XMPP chat room.
+
 {% note %}
-Pre Home Assistant 0.81 `sleekxmpp` was used to connect to XMPP servers. `sleekxmpp` as of version 1.3.2, does not support > TLS v1. If you are running your own XMPP server (e.g., Prosody, ejabberd) make sure to allow using TLS v1.
-Home Assistant after 0.81 uses `slixmpp`, which also supports TLS v1.1 and TLS v1.2.
+
+Legacy notifiers support either a single groupchat or one or more chat recipients, but cannot combine both.
+
 {% endnote %}
 
-All Jabber IDs (JID) must include the domain. Make sure that the password matches the account provided as sender.
+## XMPP automation examples
 
-You can send text messages and images as well as other files through Jabber.
+You can send text messages and images as well as other files through XMPP.
 
 ### XMPP text message
 
@@ -97,15 +76,15 @@ it will be set to the component's `title` configuration variable. To keep it emp
         message: "My funny or witty message"
 ```
 
-### Jabber image message
+### XMPP image message
 
-You can send images or files from locally stored files or remote web locations via Jabber's HTTP Upload feature.
+You can send images or files from locally stored files or remote web locations via XMPP's HTTP Upload feature.
 To send files and images, your XMPP server must support [XEP_0363](https://xmpp.org/extensions/xep-0363.html).
 
 {% note %}
-Be aware that images are uploaded onto the Jabber server of your provider. They reside there un-encrypted and could be accessed by the server admins. Usually images are deleted after a few days.<br>
+Be aware that images are uploaded onto the XMPP server of your provider. They reside there un-encrypted and could be accessed by the server admins. Usually images are deleted after a few days.<br>
 <br>
-Home Assistant supports TLS encryption to ensure transport encryption. TLS is enforced by default. You can disable it  with the [`tls`](#tls) flag -- which is not recommended.
+Home Assistant supports TLS encryption. Disable the **Use TLS** option only if needed.
 {% endnote %}
 
 Number 2 sends only an image, retrieved from the URL. The TLS connection to get the image is also not verified (use with caution).
@@ -139,7 +118,7 @@ Number 3 sends an image from a local path.
           path: "/home/homeassistant/super_view.jpg"
 ```
 
-### Jabber file message
+### XMPP file message
 
 
 Number 4 sends a text-file, retrieved from GitHub, renamed to `Hass_Cheatsheet.txt` to be viewable on a mobile Android device, as most don't offer any application to view `.md` files. Optionally you can add a timeout for the HTTP upload in seconds.
