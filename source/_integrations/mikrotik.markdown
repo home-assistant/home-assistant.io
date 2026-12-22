@@ -123,6 +123,7 @@ The integration creates sensor entities when the connected device exposes that i
 - CPU usage
 - Device temperature
 - Device power voltage
+- Fan 1 speed (<abbr title="revolutions per minute">RPM</abbr>)
 
 ### Buttons
 
@@ -149,7 +150,7 @@ The integration creates switch entities when the connected device exposes that i
 The integration creates the following update entities:
 
 - **RouterOS**: Updates OS firmware.
-- **RouterBOARD**: Updates BOARD firmware.
+- **RouterBOARD**: Updates RouterBOARD firmware and automatically restarts the device to activate the new firmware. Network connectivity through the device will be temporarily interrupted during the restart.
 
 ## MikroTik automation examples
 

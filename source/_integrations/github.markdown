@@ -14,6 +14,10 @@ When you have authorized the integration, you select repositories you want to mo
 
 The integration works by subscribing to events on the repository to provide a push-like experience for the entities, which means that when a new issue is created or when someone open up a pull request with some fixes or when that new release you have been waiting for just got released this integration will help you get the information as soon as it happens.
 
+## Reauthentication
+
+If the authorization is revoked or no longer valid, Home Assistant asks you to reauthenticate. Go to {% my integrations title="**Settings** > **Devices & services**" %}, select **Reconfigure** on the GitHub integration and authorize it again on GitHub.
+
 ## Remove authorization
 
 After you have removed the integration from {% my integrations title="**Settings** > **Devices & services**" %}, you need to manually revoke OAuth app authorization.

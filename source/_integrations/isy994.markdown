@@ -54,9 +54,14 @@ Integer and State Variables from the ISY are imported as `number` entities. You 
 
 ### Button events
 
-Insteon switches and dimmers (such as SwitchLinc and KeypadLinc) and KeypadLinc secondary buttons are exposed as `event` entities with the device class `button`. Each entity represents a physical button and fires when the ISY reports a control event for that button. The supported event types are `press_end`, `multi_press_end`, `long_press_start`, and `long_press_end`. A `direction` attribute (`up` or `down`) tells you which side of the paddle triggered the event, and events for double-taps include a `multi_press_count` attribute.
+Insteon switches and dimmers (such as SwitchLinc and KeypadLinc), KeypadLinc secondary buttons, and RemoteLinc 2 and Mini Remote buttons are exposed as `event` entities with the device class `button`. Each entity represents a physical button and fires when the ISY reports a control event for that button. The supported event types are `single_press`, `multi_press`, `long_press_start`, and `long_press_end`. Double-tap events also include a `press_count` attribute.
 
-Primary load buttons are enabled by default. KeypadLinc secondary buttons are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) to avoid creating unused entities. To use them, enable the entity from the device page.
+Each event includes a `direction` attribute (`up` or `down`). What it tells you depends on the type of button:
+
+- On paddles and on/off button pairs, such as SwitchLinc dimmers or 1-button and 4-button Mini Remotes, `direction` is the side that was pressed.
+- On single buttons, such as KeypadLinc buttons or the buttons on an 8-button Mini Remote, `direction` is the command the button sent: `up` for on or fade up, and `down` for off or fade down. In toggle mode, this alternates with each press.
+
+Primary load buttons and the first button of a remote are enabled by default. KeypadLinc secondary buttons and the other buttons of a remote are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) to avoid creating unused entities. To use them, enable the entity from the device page.
 
 You can use these entities directly as triggers in automations without needing to write event listeners. For details on automating on event entities and matching specific event types, see the [Event entity documentation](/integrations/event/).
 

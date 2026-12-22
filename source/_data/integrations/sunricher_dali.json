@@ -11,10 +11,14 @@
   "categories": [
     "lighting.lighting_systems"
   ],
+  "connectivity": [
+    "dali"
+  ],
   "platforms": [
     "binary_sensor",
     "button",
     "diagnostics",
+    "event",
     "light",
     "scene",
     "sensor"

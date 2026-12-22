@@ -78,25 +78,31 @@ Each device adds a set of sensors to Home Assistant.
     - Power fed to the grid (if positive) or consumed from the grid (if negative)
     - Power load as a generator (if positive) or consumer (if negative)
     - Battery charging power (if positive) or discharging power (if negative)
+    - Separate sensors for each direction of the grid, load, and battery power, such as grid import and grid export
+    - The meter mode of the system
     - Whether the battery is in standby, on Gen24 devices with a battery
+    - The battery mode of each inverter that reports one, for example to tell a battery calibration from unexpected grid charging. [Disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
     - Whether the system is currently supplying backup power during a grid outage, on Gen24, Tauro, and Verto devices with backup power configured
     - Photovoltaic production
     - Current relative self-consumption of produced energy
     - Current relative autonomy
 
+    The energy sensors, the power sensors that use positive and negative values, and `Power load generated` are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity). The inverters' energy sensors and the separate power sensors for each direction are preferred.
+
 - Inverter
 
-  The energy produced on the current day, year (not for Gen24 devices), and total produced energy, power, current, voltage, frequency, and status for an individual inverter.
+  The energy produced on the current day, year (not for Gen24 devices), and total produced energy, power, current, voltage, frequency, status, and error message for an individual inverter.
+  The AC voltage, the frequency, the numeric status and error codes, and the state and color of the status LED are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
   Updated every minute.
 
 - Meter
 
-  Detailed information about power, current, and voltage, if supported, split among the phases.
+  Detailed information about energy, power, current, voltage, frequency, and power factor, and the location the meter is installed in. Power, current, voltage, and power factor are also split among the phases, if supported.
   Updated every minute.
 
 - Ohmpilot
 
-  Detailed information about energy, power, and temperature of your Ohmpilots.
+  Detailed information about energy, power, temperature, and state of your Ohmpilots.
   Updated every minute.
 
 - Storage
@@ -137,10 +143,12 @@ These entities are added per inverter and updated every minute:
 Modbus is the only interface that lets Home Assistant change settings on the inverter; the Solar API is read-only. These setpoints are added as `number` entities, and appear under **Configuration** on the inverter's device page:
 
 - `AC power limit`: caps the power the inverter puts out on AC, as a percentage of its nominal power output. This is _not_ a feed-in limit. Everything the inverter delivers counts against it, whether it is used in the house or exported to the grid.
-- `Battery charge power limit` and `Battery discharge power limit`: cap how fast the battery may charge or discharge, as a percentage of its maximum rate.
+- `Battery charge power limit` and `Battery discharge power limit`: cap how fast the battery may charge or discharge, as a percentage of its maximum rate. A negative value reverses the direction and forces the battery, see [Forcing the battery to charge or discharge](#forcing-the-battery-to-charge-or-discharge).
 - `Battery minimum reserve`: the state of charge the battery is not discharged below.
 
 The `AC power limit`, `Battery charge power limit`, and `Battery discharge power limit` setpoints each have a `switch` that turns the limit on and off: `AC power limiting`, `Battery charge power limiting`, and `Battery discharge power limiting`. `Battery grid charging` is a separate switch that allows or prevents charging the battery from the grid.
+
+The `AC power limit reference` and `Battery power limit reference` sensors show the power in watts that `100 %` stands for: the inverter's nominal power output for the `AC power limit`, and the battery's maximum charge rate for both battery limits.
 
 {% warning %}
 **Dynamic power reduction** is what implements an export cap agreed with your grid operator, because it measures at the grid connection point. The `AC power limit` cannot do that, as it only knows the inverter's own output. If Modbus outranks **Dynamic power reduction**, holding the `AC power limit` on at `100 %` overrides that cap, which may put the installation outside what the grid operator allows.
@@ -203,6 +211,55 @@ automation:
 ```
 
 `Battery charge power limiting` has to be on for this to take effect. Discharging is limited by its own setpoint, so the battery still supplies the house while charging is held at `0 %`. If Home Assistant stops running, the inverter keeps the last setpoint and switch state until you change them again, unless **Revert the power and battery limits if Home Assistant stops** is on. See [Falling back to the inverter's own settings](#falling-back-to-the-inverters-own-settings).
+
+#### Forcing the battery to charge or discharge
+
+The battery limits range from `-100 %` to `100 %`, and a negative value reverses the direction: it sets a _minimum_ rate in the opposite direction instead of a maximum. A `Battery discharge power limit` of `-100 %` makes the battery **charge** at its full rate, and a `Battery charge power limit` of `-50 %` makes it **discharge** at least at half its rate, more if the house needs it and the discharge limit allows. This is how Fronius documents forcing the battery, and what other tools writing these registers set.
+
+- The limit only takes effect while its switch is on: `Battery discharge power limiting` for forced charging, `Battery charge power limiting` for forced discharging.
+- With `Battery grid charging` on, a negative discharge limit charges at least at that rate, from the grid or photovoltaic power if available. With it off, forced charging can only use photovoltaic power. The inverter also has to allow grid charging in its own settings, on a GEN24 under **Device configuration** > **Components** > **Battery**: it only charges from the grid when both are on. Depending on your model and firmware version, this setting may require the technician login, so your installer might have to enable it.
+- With both limits on, the charge limit plus the discharge limit must not be below `0 %`. The inverter refuses anything else, including both limits negative at once, and Home Assistant rejects such a change with an error before sending it. With a `Battery charge power limit` of `40 %` on, for example, a discharge limit of `-100 %` is refused, while `-40 %` will force a charge at `40 %`.
+- Forcing replaces the value of the limit it uses. If that limit was set to something else before, set it back yourself afterwards.
+
+To charge the battery from the grid during a cheap night tariff, with grid charging allowed on the inverter (see above) and `Battery charge power limiting` off or at `100 %`:
+
+```yaml
+automation:
+  - alias: "Charge the battery from the grid at night"
+    triggers:
+      - trigger: time
+        at: "02:00:00"
+    actions:
+      - action: number.set_value
+        target:
+          entity_id: number.gen24_battery_discharge_power_limit
+        data:
+          value: -100
+      - action: switch.turn_on
+        target:
+          entity_id:
+            - switch.gen24_battery_discharge_power_limiting
+            - switch.gen24_battery_grid_charging
+  - alias: "Stop charging the battery from the grid in the morning"
+    triggers:
+      - trigger: time
+        at: "06:00:00"
+    actions:
+      - action: number.set_value
+        target:
+          entity_id: number.gen24_battery_discharge_power_limit
+        data:
+          value: 100
+      - action: switch.turn_off
+        target:
+          entity_id:
+            - switch.gen24_battery_discharge_power_limiting
+            - switch.gen24_battery_grid_charging
+```
+
+With a lower charge limit on, the `-100 %` is refused, as the two limits would add up to less than `0 %`. That includes the charge ceiling example above, which holds the charge limit at `0 %`, so the two examples can't be combined unchanged: either turn `Battery charge power limiting` off for the night, or force with no more than the charge limit, for example `-40 %` at a charge limit of `40 %`.
+
+Unless **Revert the power and battery limits if Home Assistant stops** is on, a forced charge stays on the inverter if Home Assistant stops running, so the battery keeps charging from the grid until the limit is changed again. See [Falling back to the inverter's own settings](#falling-back-to-the-inverters-own-settings).
 
 ## Energy dashboard
 
