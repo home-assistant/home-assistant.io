@@ -102,7 +102,8 @@ script: |
         entity_id: media_player.kitchen_speaker
       data:
         limit: 1
-        offset: "{{ queue_info['media_player.kitchen_speaker'].items - 1 }}"
+        offset: >
+          {{ queue_info['media_player.kitchen_speaker']['items'] - 1 }}
       response_variable: last_item
     - action: music_assistant.remove_queue_item
       target:
@@ -117,21 +118,27 @@ script: |
 
 ### Automation: remove a track from the queue by voice
 
-Ask your voice assistant to take a track out of the upcoming items of the queue.
+Ask your voice assistant to take a track out of the upcoming items of the queue. The automation stops when the queue has no current item or no upcoming track matches.
 
 - **Trigger**: Sentence
   - **Sentence**: `remove {track} from the queue`
 - **Action**: Get playerQueue details
   - **Target**: Kitchen speaker
   - **Response variable**: `queue_info`
+- **Condition**: Template
+  - **Value template**: the queue has a current item
 - **Action**: Get playerQueue details
   - **Target**: Kitchen speaker
   - **Limit**: 100
   - **Offset**: the index of the current item plus one
   - **Response variable**: `upcoming`
+- **Action**: Define variables
+  - **Variables**: `track_item`, the first item in `upcoming` whose name contains the spoken track
+- **Condition**: Template
+  - **Value template**: a track matched
 - **Action**: Remove queue item
   - **Target**: Kitchen speaker
-  - **Queue item ID**: the ID of the first item in `upcoming` whose name contains the spoken track
+  - **Queue item ID**: `{{ track_item.queue_item_id }}`
 
 {% details "YAML example for removing a track by voice" %}
 
@@ -146,6 +153,10 @@ automation: |
       target:
         entity_id: media_player.kitchen_speaker
       response_variable: queue_info
+    - condition: template
+      value_template: >
+        {{ queue_info['media_player.kitchen_speaker'].current_index
+           is not none }}
     - action: music_assistant.get_queue
       target:
         entity_id: media_player.kitchen_speaker
@@ -154,15 +165,19 @@ automation: |
         offset: >
           {{ queue_info['media_player.kitchen_speaker'].current_index + 1 }}
       response_variable: upcoming
+    - variables:
+        track_item: >
+          {{ upcoming['media_player.kitchen_speaker'].queue_items
+             | selectattr('name', 'search', trigger.slots.track,
+                          ignorecase=True)
+             | first | default(none) }}
+    - condition: template
+      value_template: "{{ track_item is not none }}"
     - action: music_assistant.remove_queue_item
       target:
         entity_id: media_player.kitchen_speaker
       data:
-        queue_item_id: >
-          {{ (upcoming['media_player.kitchen_speaker'].queue_items
-              | selectattr('name', 'search', trigger.slots.track,
-                           ignorecase=True)
-              | first).queue_item_id }}
+        queue_item_id: "{{ track_item.queue_item_id }}"
 {% endexample %}
 
 {% enddetails %}
