@@ -3,7 +3,7 @@ title: "Send message"
 action: kodi.send_message
 domain: kodi
 description: "Shows a notification on a Kodi device. Optionally set the icon and how long the notification is shown."
-since: "2026.12"
+since: 2027.1
 related_actions:
   - notify.send_message
 ---
@@ -37,7 +37,7 @@ Icon:
   description: Icon of the notification. Select **Info**, **Warning**, or **Error**, or enter an image that the Kodi device can open, as a URL or as a path on the Kodi device. Defaults to **Info**.
   required: false
 Display time:
-  description: How long the notification is shown, in milliseconds. At least 1500. Defaults to 10000.
+  description: How long the notification is shown, in milliseconds (1500-600000). Defaults to 10000.
   required: false
 {% endoptions_ui %}
 
@@ -51,8 +51,8 @@ action: |
   target:
     entity_id: notify.kodi
   data:
-    title: "Reminder"
-    message: "Have you considered frogs?"
+    title: "Front door"
+    message: "The front door was opened."
 {% endexample %}
 
 ### Options in YAML
