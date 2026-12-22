@@ -28,6 +28,17 @@ Since Philips Dynalite has virtually no auto-discover capabilities, once it is a
 
 There are global setup parameters and advanced parameters that should normally be left as is. The most important part is defining the areas. Each area normally corresponds to a room or function. They have to be added manually via the UI and match the setup of the existing dynalite installation.
 
+## Changing the gateway's address
+
+If the IP address or port of your Dynalite gateway changes, or you replace it with another gateway on the same Dynalite network, you can update the address without removing the integration.
+Your areas, presets, and entities are kept.
+
+1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select the **Philips Dynalite** integration card.
+2. Next to the gateway, select the three dots {% icon "mdi:dots-vertical" %} menu, then select **Reconfigure**.
+3. Enter the new host and port, then select **Submit**.
+
+If your automations or scripts use the gateway's `host`, in a `dynalite_preset` or `dynalite_packet` event trigger or in a Dynalite action, update them to the new address.
+
 ## Initial configuration and discovery
 
 Maybe the most difficult thing about a Dynalite system is finding out the areas and channel mapping. If you have them or have access to the Dynalite software and your configuration files, this could be easy,
