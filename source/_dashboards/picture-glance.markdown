@@ -175,7 +175,7 @@ If your camera supports <abbr title="pan, tilt, and zoom">PTZ</abbr> (can be mov
 1. Select your camera entity.
     - **Image path** and **Image entity** are not required.
     ![Select camera entity](/images/dashboards/picture_glance_card_select_camera_entity.png)
-2. If you want something to happen when you tap the card itself, define a tap action.
+2. If you want something to happen when you tap the card itself, choose it under **On tap**.
    - Here, we toggle a light.
    ![Select camera entity](/images/dashboards/picture_glance_card_define_tap_action.png)
 3. Select the entities to move the camera left, right, up, or down.
