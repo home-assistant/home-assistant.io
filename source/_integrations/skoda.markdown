@@ -111,7 +111,7 @@ The vehicle applies a new value with a short delay. After you change it, the num
 ### Diagnostic sensors
 
 - **Registration plate**: The vehicle's registration plate, if set in MyŠkoda.
-- **Last vehicle status report**: When the vehicle captured the reported state of its lock, doors, windows, and lights.
+- **Last vehicle status report**: When the vehicle captured its reported status, such as the state of its lock, doors, windows, and trunk.
 - **Last charging report**: When the vehicle captured the reported charging data, for vehicles that support charging. Disabled by default.
 - **Last air conditioning report**: When the vehicle captured the reported air conditioning data, for vehicles that support remote climate control. Disabled by default.
 
@@ -153,30 +153,11 @@ actions:
       message: "Charging was interrupted."
 ```
 
-### Getting notified when the vehicle stops reporting
-
-Send a notification if the vehicle has not reported its status for more than 3 days. Choose a period that suits how often you use the vehicle.
-
-```yaml
-alias: Notify me if the vehicle stops reporting
-triggers:
-  - trigger: template
-    value_template: >
-      {{ has_value('sensor.your_vehicle_last_vehicle_status_report')
-         and now() - as_datetime(states('sensor.your_vehicle_last_vehicle_status_report'))
-         > timedelta(days=3) }}
-actions:
-  - action: notify.mobile_app_phone_john_doe
-    data:
-      title: 🚘 Škoda
-      message: "The vehicle has not reported its status for more than 3 days."
-```
-
 ## Data updates
 
 The **Škoda** integration {% term polling polls %} the current vehicle status every 5 minutes.
 
-The data can be older than the last update, because it is the data the vehicle last reported. The **Last vehicle status report**, **Last charging report**, and **Last air conditioning report** sensors show when the vehicle captured it. These sensors do not reflect commands: after you send one, an entity can show the requested value before the vehicle reports it.
+The data can be older than the last update, because it is the data the vehicle last reported. The **Last vehicle status report**, **Last charging report**, and **Last air conditioning report** sensors show when the vehicle captured it. If the vehicle does not report a valid time, the sensor shows as unknown. These sensors do not reflect commands: after you send one, an entity can show the requested value before the vehicle reports it.
 
 The Škoda public API enforces a rate limit per Vehicle Identification Number (VIN). If the limit is reached, the integration waits before attempting to retrieve data again.
 
