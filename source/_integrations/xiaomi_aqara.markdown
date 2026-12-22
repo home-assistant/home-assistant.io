@@ -221,128 +221,7 @@ List of supported binary sensors, including the following properties (if availab
   - Event key: `movement_type`
   - Event values: `vibrate`, `tilt`, `free_fall`
 
-#### Automation examples for binary sensors
-
-##### Motion
-
-```yaml
-- alias: "If there is motion and it's dark turn on the gateway light"
-  triggers:
-    - trigger: state
-      entity_id: binary_sensor.motion_sensor_158d000xxxxxc2
-      from: "off"
-      to: "on"
-  conditions:
-    - condition: numeric_state
-      entity_id: sensor.illumination_34ce00xxxx11
-      below: 300
-  actions:
-    - action: light.turn_on
-      target:
-        entity_id: light.gateway_light_34ce00xxxx11
-      data:
-        brightness: 5
-    - action: automation.turn_on
-      target:
-        entity_id: automation.MOTION_OFF
-- alias: "If there no motion for 5 minutes turn off the gateway light"
-  triggers:
-    - trigger: state
-      entity_id: binary_sensor.motion_sensor_158d000xxxxxc2
-      from: "on"
-      to: "off"
-      for:
-        minutes: 5
-  actions:
-    - action: light.turn_off
-      target:
-        entity_id: light.gateway_light_34ce00xxxx11
-    - action: automation.turn_off
-      target:
-        entity_id: automation.Motion_off
-```
-
-##### Door and/or indow binary sensors
-
-```yaml
-- alias: "If the window is open turn off the radiator"
-  triggers:
-    - trigger: state
-      entity_id: binary_sensor.door_window_sensor_158d000xxxxxc2
-      from: "off"
-      to: "on"
-  actions:
-    - action: climate.set_hvac_mode
-      target:
-        entity_id: climate.livingroom
-      data:
-        hvac_mode: "off"
-- alias: "If the window is closed for 5 minutes turn on the radiator again"
-  triggers:
-    - trigger: state
-      entity_id: binary_sensor.door_window_sensor_158d000xxxxxc2
-      from: "on"
-      to: "off"
-      for:
-        minutes: 5
-  actions:
-    - action: climate.set_hvac_mode
-      target:
-        entity_id: climate.livingroom
-      data:
-        hvac_mode: "auto"
-- alias: "Notify if door is opened when away"
-  triggers:
-    - trigger: state
-      entity_id: binary_sensor.door_window_sensor_15xxxxxxc9xx6b
-      from: "off"
-      to: "on"
-  conditions:
-    - condition: zone.occupancy_is_not_detected
-      options:
-        zone: zone.home
-  actions:
-    - action: notify.notify_person
-      data:
-        message: "The door has been opened"
-```
-
-#### Smoke
-
-```yaml
-- alias: "Send notification on fire alarm"
-  triggers:
-    - trigger: state
-      entity_id: binary_sensor.smoke_sensor_158d0001574899
-      from: "off"
-      to: "on"
-  actions:
-    - action: notify.html5
-      data:
-        title: "Fire alarm!"
-        message: "Fire/Smoke detected!"
-    - action: xiaomi_aqara.play_ringtone
-      data:
-        gw_mac: xxxxxxxxxxxx
-        ringtone_id: 2
-        ringtone_vol: 100
-```
-
-#### Gas
-
-```yaml
-- alias: "Send notification on gas alarm"
-  triggers:
-    - trigger: state
-      entity_id: binary_sensor.natgas_sensor_158dxxxxxxxxxx
-      from: "off"
-      to: "on"
-  actions:
-    - action: notify.html5
-      data:
-        title: "Gas alarm!"
-        message: "Gas with a density of {{ state_attr('binary_sensor.natgas_sensor_158dxxxxxxxxxx', 'density') }} detected."
-```
+For automations that use these binary sensors, see the [Xiaomi Gateway (Aqara) automation examples](#xiaomi-gateway-aqara-automation-examples).
 
 #### Xiaomi Wireless Button
 
@@ -353,208 +232,13 @@ There are 3 versions of the Xiaomi Wireless button:
 
 For the Aqara versions, the delay between two clicks to generate a double-click must be larger than with the round button. Clicking too quickly generates a single-click event.
 
-```yaml
-- alias: "Toggle dining light on single press"
-  triggers:
-    - trigger: event
-      event_type: xiaomi_aqara.click
-      event_data:
-        entity_id: binary_sensor.switch_158d000xxxxxc2
-        click_type: single
-  actions:
-    - action: switch.toggle
-      target:
-        entity_id: switch.wall_switch_left_158d000xxxxx01
-- alias: "Toggle couch light on double click"
-  triggers:
-    - trigger: event
-      event_type: xiaomi_aqara.click
-      event_data:
-        entity_id: binary_sensor.switch_158d000xxxxxc2
-        click_type: double
-  actions:
-    - action: switch.toggle
-      target:
-        entity_id: switch.wall_switch_right_158d000xxxxx01
-- alias: "Let a dog bark on long press"
-  triggers:
-    - trigger: event
-      event_type: xiaomi_aqara.click
-      event_data:
-        entity_id: binary_sensor.switch_158d000xxxxxc2
-        click_type: long_click_press
-  actions:
-    - action: xiaomi_aqara.play_ringtone
-      data:
-        gw_mac: xxxxxxxxxxxx
-        ringtone_id: 8
-        ringtone_vol: 8
-```
-
-##### Xiaomi Cube
+#### Xiaomi Cube
 
 Available events are `flip90`, `flip180`, `move`, `tap_twice`, `shake_air`, `swing`, `alert`, `free_fall` and `rotate`. The integration stores the last action as the attribute `last_action`.
 
-```yaml
-- alias: "Cube event flip90"
-  triggers:
-    - trigger: event
-      event_type: xiaomi_aqara.cube_action
-      event_data:
-        entity_id: binary_sensor.cube_15xxxxxxxxxxxx
-        action_type: flip90
-  actions:
-    - action: light.turn_on
-      target:
-        entity_id: light.gateway_light_28xxxxxxxxxx
-      data:
-        color_name: "springgreen"
-- alias: "Cube event flip180"
-  triggers:
-    - trigger: event
-      event_type: xiaomi_aqara.cube_action
-      event_data:
-        entity_id: binary_sensor.cube_15xxxxxxxxxxxx
-        action_type: flip180
-  actions:
-    - action: light.turn_on
-      target:
-        entity_id: light.gateway_light_28xxxxxxxxxx
-      data:
-        color_name: "darkviolet"
-- alias: "Cube event move"
-  triggers:
-    - trigger: event
-      event_type: xiaomi_aqara.cube_action
-      event_data:
-        entity_id: binary_sensor.cube_15xxxxxxxxxxxx
-        action_type: move
-  actions:
-    - action: light.turn_on
-      target:
-        entity_id: light.gateway_light_28xxxxxxxxxx
-      data:
-        color_name: "gold"
-- alias: "Cube event tap_twice"
-  triggers:
-    - trigger: event
-      event_type: xiaomi_aqara.cube_action
-      event_data:
-        entity_id: binary_sensor.cube_15xxxxxxxxxxxx
-        action_type: tap_twice
-  actions:
-    - action: light.turn_on
-      target:
-        entity_id: light.gateway_light_28xxxxxxxxxx
-      data:
-        color_name: "deepskyblue"
-- alias: "Cube event shake_air"
-  triggers:
-    - trigger: event
-      event_type: xiaomi_aqara.cube_action
-      event_data:
-        entity_id: binary_sensor.cube_15xxxxxxxxxxxx
-        action_type: shake_air
-  actions:
-    - action: light.turn_on
-      target:
-        entity_id: light.gateway_light_28xxxxxxxxxx
-      data:
-        color_name: "blue"
-```
-
-##### Aqara Wireless Switch
+#### Aqara Wireless Switch
 
 The Aqara Wireless Switch is available as single-key and double-key version. Each key behaves like the Wireless Button limited to the click event `single`. The double key version adds a third device called `binary_sensor.wall_switch_both_158xxxxxxxxx12` which reports a click event called `both` if both keys are pressed.
-
-```yaml
-- alias: "Decrease brightness of the gateway light"
-  triggers:
-    - trigger: event
-      event_type: xiaomi_aqara.click
-      event_data:
-        entity_id: binary_sensor.wall_switch_left_158xxxxxxxxx12
-        click_type: single
-  actions:
-    - action: light.turn_on
-      target:
-        entity_id: light.gateway_light_34xxxxxxxx13
-      data:
-        brightness: >-
-          {% if state_attr('light.gateway_light_34xxxxxxxx13', 'brightness') %}
-            {% if state_attr('light.gateway_light_34xxxxxxxx13', 'brightness') - 60 >= 10 %}
-              {{state_attr('light.gateway_light_34xxxxxxxx13', 'brightness') - 60}}
-            {% else %}
-              {{state_attr('light.gateway_light_34xxxxxxxx13', 'brightness')}}
-            {% endif %}
-          {% else %}
-            10
-          {% endif %}
-
-- alias: "Increase brightness of the gateway light"
-  triggers:
-    - trigger: event
-      event_type: xiaomi_aqara.click
-      event_data:
-        entity_id: binary_sensor.wall_switch_right_158xxxxxxxxx12
-        click_type: single
-  actions:
-    - action: light.turn_on
-      target:
-        entity_id: light.gateway_light_34xxxxxxxx13
-      data:
-        brightness: >-
-          {% if state_attr('light.gateway_light_34xxxxxxxx13', 'brightness') %}
-            {% if state_attr('light.gateway_light_34xxxxxxxx13', 'brightness') + 60 <= 255 %}
-              {{state_attr('light.gateway_light_34xxxxxxxx13', 'brightness') + 60}}
-            {% else %}
-              {{state_attr('light.gateway_light_34xxxxxxxx13', 'brightness')}}
-            {% endif %}
-          {% else %}
-            10
-          {% endif %}
-
-- alias: "Turn off the gateway light"
-  triggers:
-    - trigger: event
-      event_type: xiaomi_aqara.click
-      event_data:
-        entity_id: binary_sensor.wall_switch_both_158xxxxxxxxx12
-        click_type: both
-  actions:
-    - action: light.turn_off
-      target:
-        entity_id: light.gateway_light_34xxxxxxxx13
-```
-
-#### Vibration sensor
-
-This automation toggles the living room lamp on vibration/tilt.
-
-```yaml
-- alias: "Turn on Living Room Lamp on vibration"
-  triggers:
-    - trigger: event
-      event_type: xiaomi_aqara.movement
-      event_data:
-        entity_id: binary_sensor.vibration_xxxx000000
-        movement_type: vibrate
-  actions:
-    - action: light.toggle
-      target:
-        entity_id: light.living_room_lamp
-- alias: "Turn on Living Room Lamp on tilt"
-  triggers:
-    - trigger: event
-      event_type: xiaomi_aqara.movement
-      event_data:
-        entity_id: binary_sensor.vibration_xxxx000000
-        movement_type: tilt
-  actions:
-    - action: light.toggle
-      target:
-        entity_id: light.living_room_lamp
-```
 
 ### Sensors
 
@@ -579,59 +263,713 @@ The switch entity allows you to get data from your [Xiaomi aqara](https://www.mi
 
 {% include integrations/actions.md %}
 
-## Examples
+## Xiaomi Gateway (Aqara) automation examples
 
-### Long press on smart button 1st generation
+Use the events and states of your Xiaomi sensors and buttons to control your home. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
-This example plays the sound of a dog barking when the button is held down and stops the sound when the button is pressed once. Only works for the round button of the 1st generation.
+{% include docs/paste_yaml_tip.md %}
 
-*Note: The sound will stop playing automatically when it has ended.*
+### Automation: Turning on the gateway light when there is motion in the dark
 
-```yaml
-- alias: "Let a dog bark on long press"
+Turn on the gateway light at a low brightness when there is motion and it's dark. The automation also turns on the [automation that turns off the gateway light when there is no motion](#automation-turning-off-the-gateway-light-when-there-is-no-motion).
+
+- **Trigger**: State changed
+  - **Entity**: Your motion sensor (`binary_sensor.motion_sensor_158d000xxxxxc2`)
+  - **From**: Clear
+  - **To**: Detected
+- **Condition**: Numeric state
+  - **Entity**: Your gateway illumination sensor (`sensor.illumination_34ce00xxxx11`)
+  - **Below**: `300`
+- **Action**: Turn on light
+  - **Target**: Your gateway light (`light.gateway_light_34ce00xxxx11`)
+  - **Brightness value**: `5`
+- **Action**: Turn on automation
+  - **Target**: Gateway light off after no motion (`automation.gateway_light_off_after_no_motion`)
+
+{% details "YAML example for turning on the gateway light when there is motion in the dark" %}
+
+Replace the entity IDs with the ones of your motion sensor, gateway illumination sensor, and gateway light.
+
+{% example %}
+automation: |
+  alias: "Gateway light on with motion in the dark"
   triggers:
-    - trigger: event
-      event_type: xiaomi_aqara.click
-      event_data:
-        entity_id: binary_sensor.switch_158d000xxxxxc2
-        click_type: long_click_press
+    - trigger: state
+      entity_id: binary_sensor.motion_sensor_158d000xxxxxc2
+      from: "off"
+      to: "on"
+  conditions:
+    - condition: numeric_state
+      entity_id: sensor.illumination_34ce00xxxx11
+      below: 300
   actions:
+    - action: light.turn_on
+      target:
+        entity_id: light.gateway_light_34ce00xxxx11
+      data:
+        brightness: 5
+    - action: automation.turn_on
+      target:
+        entity_id: automation.gateway_light_off_after_no_motion
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Turning off the gateway light when there is no motion
+
+Turn off the gateway light when there has been no motion for 5 minutes. The automation then turns itself off, so it only runs again after the [automation that turns on the gateway light when there is motion in the dark](#automation-turning-on-the-gateway-light-when-there-is-motion-in-the-dark) has turned it back on.
+
+- **Trigger**: State changed
+  - **Entity**: Your motion sensor (`binary_sensor.motion_sensor_158d000xxxxxc2`)
+  - **From**: Detected
+  - **To**: Clear
+  - **For at least**: 5 minutes
+- **Action**: Turn off light
+  - **Target**: Your gateway light (`light.gateway_light_34ce00xxxx11`)
+- **Action**: Turn off automation
+  - **Target**: Gateway light off after no motion (`automation.gateway_light_off_after_no_motion`)
+
+{% details "YAML example for turning off the gateway light when there is no motion" %}
+
+Replace the entity IDs with the ones of your motion sensor and gateway light. Save this automation with the name **Gateway light off after no motion**, so its entity ID matches the one in both automations.
+
+{% example %}
+automation: |
+  alias: "Gateway light off after no motion"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.motion_sensor_158d000xxxxxc2
+      from: "on"
+      to: "off"
+      for:
+        minutes: 5
+  actions:
+    - action: light.turn_off
+      target:
+        entity_id: light.gateway_light_34ce00xxxx11
+    - action: automation.turn_off
+      target:
+        entity_id: automation.gateway_light_off_after_no_motion
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Turning off the radiator when a window opens
+
+Turn off the radiator when the window opens.
+
+- **Trigger**: State changed
+  - **Entity**: Your window sensor (`binary_sensor.door_window_sensor_158d000xxxxxc2`)
+  - **From**: Closed
+  - **To**: Open
+- **Action**: Set thermostat HVAC mode
+  - **Target**: Living room (`climate.livingroom`)
+  - **HVAC mode**: Off
+
+{% details "YAML example for turning off the radiator when a window opens" %}
+
+Replace the entity IDs with the ones of your window sensor and thermostat.
+
+{% example %}
+automation: |
+  alias: "If the window is open turn off the radiator"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.door_window_sensor_158d000xxxxxc2
+      from: "off"
+      to: "on"
+  actions:
+    - action: climate.set_hvac_mode
+      target:
+        entity_id: climate.livingroom
+      data:
+        hvac_mode: "off"
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Turning the radiator on again when the window is closed
+
+Set the radiator back to auto mode when the window has been closed for 5 minutes.
+
+- **Trigger**: State changed
+  - **Entity**: Your window sensor (`binary_sensor.door_window_sensor_158d000xxxxxc2`)
+  - **From**: Open
+  - **To**: Closed
+  - **For at least**: 5 minutes
+- **Action**: Set thermostat HVAC mode
+  - **Target**: Living room (`climate.livingroom`)
+  - **HVAC mode**: Auto
+
+{% details "YAML example for turning the radiator on again when the window is closed" %}
+
+Replace the entity IDs with the ones of your window sensor and thermostat.
+
+{% example %}
+automation: |
+  alias: "If the window is closed for 5 minutes turn on the radiator again"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.door_window_sensor_158d000xxxxxc2
+      from: "on"
+      to: "off"
+      for:
+        minutes: 5
+  actions:
+    - action: climate.set_hvac_mode
+      target:
+        entity_id: climate.livingroom
+      data:
+        hvac_mode: "auto"
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Notifying when the door opens while you are away
+
+Send a notification when the door opens while nobody is home.
+
+- **Trigger**: State changed
+  - **Entity**: Your door sensor (`binary_sensor.door_window_sensor_15xxxxxxc9xx6b`)
+  - **From**: Closed
+  - **To**: Open
+- **Condition**: Zone occupancy is not detected
+  - **Zone**: Home (`zone.home`)
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Message**: `The door has been opened.`
+
+{% details "YAML example for a notification when the door opens while you are away" %}
+
+Replace the entity IDs with the ones of your door sensor and notification device.
+
+{% example %}
+automation: |
+  alias: "Notify if door is opened when away"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.door_window_sensor_15xxxxxxc9xx6b
+      from: "off"
+      to: "on"
+  conditions:
+    - condition: zone.occupancy_is_not_detected
+      options:
+        zone: zone.home
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: "The door has been opened."
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Notifying and sounding the gateway when smoke is detected
+
+Send a notification and play a ringtone on the gateway when the smoke sensor detects smoke.
+
+- **Trigger**: State changed
+  - **Entity**: Your smoke sensor (`binary_sensor.smoke_sensor_158d0001574899`)
+  - **From**: Clear
+  - **To**: Detected
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: `Fire alarm!`
+  - **Message**: `Fire/Smoke detected!`
+- **Action**: Play ringtone
+  - **Gateway MAC**: `xxxxxxxxxxxx`
+  - **Ringtone ID**: `2`
+  - **Ringtone volume**: `100`
+
+{% details "YAML example for a notification and a ringtone when smoke is detected" %}
+
+Replace the entity IDs with the ones of your smoke sensor and notification device. Replace `xxxxxxxxxxxx` with the MAC address of your gateway, without colons, like `34ce00880088`.
+
+{% example %}
+automation: |
+  alias: "Send notification on fire alarm"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.smoke_sensor_158d0001574899
+      from: "off"
+      to: "on"
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        title: "Fire alarm!"
+        message: "Fire/Smoke detected!"
     - action: xiaomi_aqara.play_ringtone
       data:
-        gw_mac: xxxxxxxxxxxx
-        ringtone_id: 8
-        ringtone_vol: 8
+        gw_mac: "xxxxxxxxxxxx"
+        ringtone_id: 2
+        ringtone_vol: 100
+{% endexample %}
 
-- alias: "Stop barking immediately on single click"
+{% enddetails %}
+
+### Automation: Notifying when gas is detected
+
+Send a notification with the gas density when the gas sensor detects gas.
+
+- **Trigger**: State changed
+  - **Entity**: Your gas sensor (`binary_sensor.natgas_sensor_158dxxxxxxxxxx`)
+  - **From**: Clear
+  - **To**: Detected
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: `Gas alarm!`
+  - **Message**: The gas density, using the template from the YAML example
+
+{% details "YAML example for a notification when gas is detected" %}
+
+Replace the entity IDs with the ones of your gas sensor and notification device.
+
+{% example %}
+automation: |
+  alias: "Send notification on gas alarm"
   triggers:
-    - trigger: event
-      event_type: xiaomi_aqara.click
-      event_data:
-        entity_id: binary_sensor.switch_158d000xxxxxc2
-        click_type: single
+    - trigger: state
+      entity_id: binary_sensor.natgas_sensor_158dxxxxxxxxxx
+      from: "off"
+      to: "on"
   actions:
-    - action: xiaomi_aqara.stop_ringtone
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
       data:
-        gw_mac: xxxxxxxxxxxx
-```
+        title: "Gas alarm!"
+        message: >
+          Gas with a density of
+          {{ trigger.to_state.attributes.Density }} detected.
+{% endexample %}
 
-### Double click on smart button
+{% enddetails %}
 
-This example toggles the living room lamp on a double click of the button.
+### Automation: Toggling the dining light with a single press of a wireless button
 
-```yaml
-- alias: "Double Click to toggle living room lamp"
+Toggle the dining light, connected to the left channel of a wall switch, when you press the wireless button once.
+
+- **Trigger**: Manual event received
+  - **Event type**: `xiaomi_aqara.click`
+  - **Event data**: `entity_id: binary_sensor.switch_158d000xxxxxc2` and `click_type: single`
+- **Action**: Toggle switch
+  - **Target**: Your wall switch left channel (`switch.wall_switch_left_158d000xxxxx01`)
+
+{% details "YAML example for toggling the dining light with a single press of a wireless button" %}
+
+Replace the entity IDs with the ones of your wireless button and wall switch.
+
+{% example %}
+automation: |
+  alias: "Toggle dining light on single press"
   triggers:
     - trigger: event
       event_type: xiaomi_aqara.click
       event_data:
         entity_id: binary_sensor.switch_158d000xxxxxc2
-        click_type: double
+        click_type: "single"
+  actions:
+    - action: switch.toggle
+      target:
+        entity_id: switch.wall_switch_left_158d000xxxxx01
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Toggling the couch light with a double press of a wireless button
+
+Toggle the couch light, connected to the right channel of a wall switch, when you press the wireless button twice.
+
+- **Trigger**: Manual event received
+  - **Event type**: `xiaomi_aqara.click`
+  - **Event data**: `entity_id: binary_sensor.switch_158d000xxxxxc2` and `click_type: double`
+- **Action**: Toggle switch
+  - **Target**: Your wall switch right channel (`switch.wall_switch_right_158d000xxxxx01`)
+
+{% details "YAML example for toggling the couch light with a double press of a wireless button" %}
+
+Replace the entity IDs with the ones of your wireless button and wall switch.
+
+{% example %}
+automation: |
+  alias: "Toggle couch light on double click"
+  triggers:
+    - trigger: event
+      event_type: xiaomi_aqara.click
+      event_data:
+        entity_id: binary_sensor.switch_158d000xxxxxc2
+        click_type: "double"
+  actions:
+    - action: switch.toggle
+      target:
+        entity_id: switch.wall_switch_right_158d000xxxxx01
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Changing the color of the gateway light with the cube
+
+Give the gateway light a different color for each cube action: flip it 90 or 180 degrees, move it, tap it twice, or shake it. Each trigger has a trigger ID with the name of the cube action, and each option of the **Choose** action sets the color for one of them.
+
+- **Trigger**: Manual event received
+  - **Event type**: `xiaomi_aqara.cube_action`
+  - **Event data**: `entity_id: binary_sensor.cube_15xxxxxxxxxxxx` and `action_type: flip90`
+  - **Trigger ID**: `flip90`
+- **Trigger**: Manual event received
+  - **Event type**: `xiaomi_aqara.cube_action`
+  - **Event data**: `entity_id: binary_sensor.cube_15xxxxxxxxxxxx` and `action_type: flip180`
+  - **Trigger ID**: `flip180`
+- **Trigger**: Manual event received
+  - **Event type**: `xiaomi_aqara.cube_action`
+  - **Event data**: `entity_id: binary_sensor.cube_15xxxxxxxxxxxx` and `action_type: move`
+  - **Trigger ID**: `move`
+- **Trigger**: Manual event received
+  - **Event type**: `xiaomi_aqara.cube_action`
+  - **Event data**: `entity_id: binary_sensor.cube_15xxxxxxxxxxxx` and `action_type: tap_twice`
+  - **Trigger ID**: `tap_twice`
+- **Trigger**: Manual event received
+  - **Event type**: `xiaomi_aqara.cube_action`
+  - **Event data**: `entity_id: binary_sensor.cube_15xxxxxxxxxxxx` and `action_type: shake_air`
+  - **Trigger ID**: `shake_air`
+- **Action**: Choose
+  - **Option 1**: Triggered by `flip90`, then Turn on light, with the target Your gateway light (`light.gateway_light_28xxxxxxxxxx`) and **Color name** `springgreen`
+  - **Option 2**: Triggered by `flip180`, then Turn on light, with the target Your gateway light (`light.gateway_light_28xxxxxxxxxx`) and **Color name** `darkviolet`
+  - **Option 3**: Triggered by `move`, then Turn on light, with the target Your gateway light (`light.gateway_light_28xxxxxxxxxx`) and **Color name** `gold`
+  - **Option 4**: Triggered by `tap_twice`, then Turn on light, with the target Your gateway light (`light.gateway_light_28xxxxxxxxxx`) and **Color name** `deepskyblue`
+  - **Option 5**: Triggered by `shake_air`, then Turn on light, with the target Your gateway light (`light.gateway_light_28xxxxxxxxxx`) and **Color name** `blue`
+
+{% details "YAML example for changing the color of the gateway light with the cube" %}
+
+Replace the entity IDs with the ones of your cube and gateway light.
+
+{% example %}
+automation: |
+  alias: "Change the gateway light color with the cube"
+  triggers:
+    - trigger: event
+      event_type: xiaomi_aqara.cube_action
+      event_data:
+        entity_id: binary_sensor.cube_15xxxxxxxxxxxx
+        action_type: "flip90"
+      id: "flip90"
+    - trigger: event
+      event_type: xiaomi_aqara.cube_action
+      event_data:
+        entity_id: binary_sensor.cube_15xxxxxxxxxxxx
+        action_type: "flip180"
+      id: "flip180"
+    - trigger: event
+      event_type: xiaomi_aqara.cube_action
+      event_data:
+        entity_id: binary_sensor.cube_15xxxxxxxxxxxx
+        action_type: "move"
+      id: "move"
+    - trigger: event
+      event_type: xiaomi_aqara.cube_action
+      event_data:
+        entity_id: binary_sensor.cube_15xxxxxxxxxxxx
+        action_type: "tap_twice"
+      id: "tap_twice"
+    - trigger: event
+      event_type: xiaomi_aqara.cube_action
+      event_data:
+        entity_id: binary_sensor.cube_15xxxxxxxxxxxx
+        action_type: "shake_air"
+      id: "shake_air"
+  actions:
+    - choose:
+        - conditions:
+            - condition: trigger
+              id: "flip90"
+          sequence:
+            - action: light.turn_on
+              target:
+                entity_id: light.gateway_light_28xxxxxxxxxx
+              data:
+                color_name: "springgreen"
+        - conditions:
+            - condition: trigger
+              id: "flip180"
+          sequence:
+            - action: light.turn_on
+              target:
+                entity_id: light.gateway_light_28xxxxxxxxxx
+              data:
+                color_name: "darkviolet"
+        - conditions:
+            - condition: trigger
+              id: "move"
+          sequence:
+            - action: light.turn_on
+              target:
+                entity_id: light.gateway_light_28xxxxxxxxxx
+              data:
+                color_name: "gold"
+        - conditions:
+            - condition: trigger
+              id: "tap_twice"
+          sequence:
+            - action: light.turn_on
+              target:
+                entity_id: light.gateway_light_28xxxxxxxxxx
+              data:
+                color_name: "deepskyblue"
+        - conditions:
+            - condition: trigger
+              id: "shake_air"
+          sequence:
+            - action: light.turn_on
+              target:
+                entity_id: light.gateway_light_28xxxxxxxxxx
+              data:
+                color_name: "blue"
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Decreasing the brightness of the gateway light with the left key
+
+Lower the brightness of the gateway light by 60, unless that would take it below 10, when you press the left key of a double-key Aqara Wireless Switch. If the light is off, it turns on at a brightness of 10.
+
+- **Trigger**: Manual event received
+  - **Event type**: `xiaomi_aqara.click`
+  - **Event data**: `entity_id: binary_sensor.wall_switch_left_158xxxxxxxxx12` and `click_type: single`
+- **Action**: Turn on light
+  - **Target**: Your gateway light (`light.gateway_light_34xxxxxxxx13`)
+  - **Brightness value**: The new brightness, using the template from the YAML example
+
+{% details "YAML example for decreasing the brightness of the gateway light with the left key" %}
+
+Replace the entity IDs with the ones of your wireless switch key and gateway light.
+
+{% example %}
+automation: |
+  alias: "Decrease brightness of the gateway light"
+  triggers:
+    - trigger: event
+      event_type: xiaomi_aqara.click
+      event_data:
+        entity_id: binary_sensor.wall_switch_left_158xxxxxxxxx12
+        click_type: "single"
+  actions:
+    - action: light.turn_on
+      target:
+        entity_id: light.gateway_light_34xxxxxxxx13
+      data:
+        brightness: >
+          {% set b = state_attr('light.gateway_light_34xxxxxxxx13',
+                                'brightness') %}
+          {{ (b - 60 if b - 60 >= 10 else b) if b else 10 }}
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Increasing the brightness of the gateway light with the right key
+
+Raise the brightness of the gateway light by 60, unless that would take it above the maximum of 255, when you press the right key of a double-key Aqara Wireless Switch. If the light is off, it turns on at a brightness of 10.
+
+- **Trigger**: Manual event received
+  - **Event type**: `xiaomi_aqara.click`
+  - **Event data**: `entity_id: binary_sensor.wall_switch_right_158xxxxxxxxx12` and `click_type: single`
+- **Action**: Turn on light
+  - **Target**: Your gateway light (`light.gateway_light_34xxxxxxxx13`)
+  - **Brightness value**: The new brightness, using the template from the YAML example
+
+{% details "YAML example for increasing the brightness of the gateway light with the right key" %}
+
+Replace the entity IDs with the ones of your wireless switch key and gateway light.
+
+{% example %}
+automation: |
+  alias: "Increase brightness of the gateway light"
+  triggers:
+    - trigger: event
+      event_type: xiaomi_aqara.click
+      event_data:
+        entity_id: binary_sensor.wall_switch_right_158xxxxxxxxx12
+        click_type: "single"
+  actions:
+    - action: light.turn_on
+      target:
+        entity_id: light.gateway_light_34xxxxxxxx13
+      data:
+        brightness: >
+          {% set b = state_attr('light.gateway_light_34xxxxxxxx13',
+                                'brightness') %}
+          {{ (b + 60 if b + 60 <= 255 else b) if b else 10 }}
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Turning off the gateway light with both keys
+
+Turn off the gateway light when you press both keys of a double-key Aqara Wireless Switch at the same time.
+
+- **Trigger**: Manual event received
+  - **Event type**: `xiaomi_aqara.click`
+  - **Event data**: `entity_id: binary_sensor.wall_switch_both_158xxxxxxxxx12` and `click_type: both`
+- **Action**: Turn off light
+  - **Target**: Your gateway light (`light.gateway_light_34xxxxxxxx13`)
+
+{% details "YAML example for turning off the gateway light with both keys" %}
+
+Replace the entity IDs with the ones of your wireless switch and gateway light.
+
+{% example %}
+automation: |
+  alias: "Turn off the gateway light"
+  triggers:
+    - trigger: event
+      event_type: xiaomi_aqara.click
+      event_data:
+        entity_id: binary_sensor.wall_switch_both_158xxxxxxxxx12
+        click_type: "both"
+  actions:
+    - action: light.turn_off
+      target:
+        entity_id: light.gateway_light_34xxxxxxxx13
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Toggling a lamp on vibration or tilt
+
+Toggle the living room lamp when the vibration sensor reports a vibration or a tilt.
+
+- **Trigger**: Manual event received
+  - **Event type**: `xiaomi_aqara.movement`
+  - **Event data**: `entity_id: binary_sensor.vibration_xxxx000000` and `movement_type: vibrate`
+- **Trigger**: Manual event received
+  - **Event type**: `xiaomi_aqara.movement`
+  - **Event data**: `entity_id: binary_sensor.vibration_xxxx000000` and `movement_type: tilt`
+- **Action**: Toggle light
+  - **Target**: Living room lamp (`light.living_room_lamp`)
+
+{% details "YAML example for toggling a lamp on vibration or tilt" %}
+
+Replace the entity IDs with the ones of your vibration sensor and lamp.
+
+{% example %}
+automation: |
+  alias: "Toggle living room lamp on vibration or tilt"
+  triggers:
+    - trigger: event
+      event_type: xiaomi_aqara.movement
+      event_data:
+        entity_id: binary_sensor.vibration_xxxx000000
+        movement_type: "vibrate"
+    - trigger: event
+      event_type: xiaomi_aqara.movement
+      event_data:
+        entity_id: binary_sensor.vibration_xxxx000000
+        movement_type: "tilt"
   actions:
     - action: light.toggle
       target:
         entity_id: light.living_room_lamp
-```
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Letting a dog bark on a long press
+
+Play the sound of a dog barking on the gateway when you hold down the button. This only works for the round button of the 1st generation. The sound stops automatically when it has ended, or when you press the button once, with the [automation that stops the barking](#automation-stopping-the-barking-with-a-single-press).
+
+- **Trigger**: Manual event received
+  - **Event type**: `xiaomi_aqara.click`
+  - **Event data**: `entity_id: binary_sensor.switch_158d000xxxxxc2` and `click_type: long_click_press`
+- **Action**: Play ringtone
+  - **Gateway MAC**: `xxxxxxxxxxxx`
+  - **Ringtone ID**: `8`
+  - **Ringtone volume**: `8`
+
+{% details "YAML example for letting a dog bark on a long press" %}
+
+Replace the entity ID with the one of your wireless button. Replace `xxxxxxxxxxxx` with the MAC address of your gateway, without colons, like `34ce00880088`.
+
+{% example %}
+automation: |
+  alias: "Let a dog bark on long press"
+  triggers:
+    - trigger: event
+      event_type: xiaomi_aqara.click
+      event_data:
+        entity_id: binary_sensor.switch_158d000xxxxxc2
+        click_type: "long_click_press"
+  actions:
+    - action: xiaomi_aqara.play_ringtone
+      data:
+        gw_mac: "xxxxxxxxxxxx"
+        ringtone_id: 8
+        ringtone_vol: 8
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Stopping the barking with a single press
+
+Stop the ringtone on the gateway when you press the button once.
+
+- **Trigger**: Manual event received
+  - **Event type**: `xiaomi_aqara.click`
+  - **Event data**: `entity_id: binary_sensor.switch_158d000xxxxxc2` and `click_type: single`
+- **Action**: Stop ringtone
+  - **Gateway MAC**: `xxxxxxxxxxxx`
+
+{% details "YAML example for stopping the barking with a single press" %}
+
+Replace the entity ID with the one of your wireless button. Replace `xxxxxxxxxxxx` with the MAC address of your gateway, without colons, like `34ce00880088`.
+
+{% example %}
+automation: |
+  alias: "Stop barking immediately on single click"
+  triggers:
+    - trigger: event
+      event_type: xiaomi_aqara.click
+      event_data:
+        entity_id: binary_sensor.switch_158d000xxxxxc2
+        click_type: "single"
+  actions:
+    - action: xiaomi_aqara.stop_ringtone
+      data:
+        gw_mac: "xxxxxxxxxxxx"
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Toggling a lamp with a double press
+
+Toggle the living room lamp when you press the button twice.
+
+- **Trigger**: Manual event received
+  - **Event type**: `xiaomi_aqara.click`
+  - **Event data**: `entity_id: binary_sensor.switch_158d000xxxxxc2` and `click_type: double`
+- **Action**: Toggle light
+  - **Target**: Living room lamp (`light.living_room_lamp`)
+
+{% details "YAML example for toggling a lamp with a double press" %}
+
+Replace the entity IDs with the ones of your wireless button and lamp.
+
+{% example %}
+automation: |
+  alias: "Double click to toggle living room lamp"
+  triggers:
+    - trigger: event
+      event_type: xiaomi_aqara.click
+      event_data:
+        entity_id: binary_sensor.switch_158d000xxxxxc2
+        click_type: "double"
+  actions:
+    - action: light.toggle
+      target:
+        entity_id: light.living_room_lamp
+{% endexample %}
+
+{% enddetails %}
 
 ## Troubleshooting
 
