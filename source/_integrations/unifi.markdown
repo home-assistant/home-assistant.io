@@ -258,7 +258,7 @@ Get entities reporting the result of the latest speed test that your UniFi gatew
 - **Speedtest upload**: The upload speed in megabits per second (Mbit/s).
 - **Speedtest ping**: The latency in milliseconds (ms).
 
-The sensors show the same result as UniFi Network. Home Assistant doesn't start a speed test itself. The values change when the gateway completes a new test, for example, one you start in UniFi Network. While a test is running, the sensors keep the last completed result.
+The sensors show the same result as UniFi Network. Home Assistant doesn't start a speed test itself. The values change when the gateway completes a new test, for example, one you start in UniFi Network. While a test is running, the sensors keep the last completed result, or show `unknown` until the first completed result is available.
 
 The sensors report one result for the gateway. If your gateway has more than one WAN, the results are not shown per WAN. These sensors are disabled by default. To use them, [enable](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) the ones you need.
 
