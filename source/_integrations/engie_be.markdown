@@ -86,7 +86,7 @@ Each meter gets its own device under the address device, named after the energy 
 
 #### Network time-of-use slots
 
-Next to the supplier schedule, ENGIE also publishes the schedule of your regional network operator, for example Fluvius in Flanders, Sibelga in Brussels, or ORES in Wallonia. When that schedule has more than one rate period, the meter gets a **Network offtake slot** sensor. When the meter has an injection schedule with more than one rate period, it also gets a **Network injection slot** sensor. These sensors work the same way as the supplier slot sensors.
+Next to the supplier schedule, ENGIE also publishes the schedule of your regional network operator, like Fluvius in Flanders, Sibelga in Brussels, or ORES in Wallonia. When the network offtake schedule has more than one rate period, the meter gets a **Network offtake slot** sensor. When the network injection schedule has more than one rate period, it also gets a **Network injection slot** sensor. These sensors work the same way as the supplier slot sensors.
 
 A network schedule with a single rate period gets no slot sensor, and addresses on a dynamic tariff get none either. If no slot covers the current time or ENGIE returns an unknown slot code, the sensor reports `unknown`.
 
