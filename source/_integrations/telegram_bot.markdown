@@ -404,7 +404,7 @@ actions:
 The `telegram_sent` event is triggered when the bot sends a message of any type.
 
 {% tip %}
-The `message_id` attribute can be used with the edit, delete and `set_message_reaction` actions to interact with a previously sent message.
+The `message_id` attribute can be used with the edit, delete, `set_message_reaction`, and `remove_message_reaction` actions to interact with a previously sent message.
 {% endtip %}
 
 Example event attributes:
