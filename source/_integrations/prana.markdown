@@ -107,7 +107,7 @@ Air quality and environmental sensors:
   - **Description**: Temperature of the exhaust air after it has passed through the heat exchanger.
   - **Unit**: °C
 
-On Prana Neo, the following sensors replace **Inside temperature** and **Outside temperature 2**:
+Prana Neo does not have the **Inside temperature** and **Outside temperature 2** sensors. It provides the following sensors instead:
 
 - **Supply temperature**
   - **Description**: Temperature of the air supplied to the room.
