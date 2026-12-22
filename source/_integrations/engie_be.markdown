@@ -82,7 +82,13 @@ On a fixed or variable tariff with more than one rate period, each electricity m
 
 When the meter has an injection schedule with more than one rate period, it also gets a **Supplier injection slot** sensor.
 
-When an address has more than one meter with slot sensors, the last four digits of the meter's EAN are added to the names, so you can tell the meters apart. Addresses on a dynamic tariff get no slot sensors.
+Each meter gets its own device under the address device, named after the energy type and the last four digits of the meter's EAN, like `Electricity (EAN …0002)`. The meter's slot sensors sit on that device, so you can tell the meters apart. Addresses on a dynamic tariff get no slot sensors.
+
+#### Network time-of-use slots
+
+Next to the supplier schedule, ENGIE also publishes the schedule of your regional network operator, for example Fluvius in Flanders, Sibelga in Brussels, or ORES in Wallonia. When that schedule has more than one rate period, the meter gets a **Network offtake slot** sensor. When the meter has an injection schedule with more than one rate period, it also gets a **Network injection slot** sensor. These sensors work the same way as the supplier slot sensors.
+
+A network schedule with a single rate period gets no slot sensor, and addresses on a dynamic tariff get none either. If no slot covers the current time or ENGIE returns an unknown slot code, the sensor reports `unknown`.
 
 #### Dynamic tariff (EPEX) prices
 
