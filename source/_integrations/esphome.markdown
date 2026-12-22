@@ -120,7 +120,8 @@ ESPHome can retrieve the state of Home Assistant entities using the [Native API]
 ### Choosing the entities a device asks for
 
 An ESPHome device can ask you to choose Home Assistant {% term entities %}, for example the door sensor of a gate.
-The device asks in its [setup wizard](https://esphome.io/components/api/#wizard), which you see as the **Choose entities** row in the setup checklist of the device.
+The device asks in its [setup wizard](https://esphome.io/components/api/#wizard).
+You see each page of the wizard as a row in the setup checklist of the device.
 Home Assistant stores your choice and sends it to the device every time the device connects, and again when you change it.
 The device doesn't keep the choice when it restarts.
 
@@ -134,17 +135,18 @@ To choose the entities:
 1. Go to {% my devices title="**Settings** > **Devices & services** > **Devices**" %} and select the device.
 2. Select **Set up** on the device page to open a dialog titled **Set up your ESPHome device** with a checklist.
    The button is on a banner, or on a card if you selected **Later**.
-3. Open **Choose entities** if it's closed.
-   The row shows an entity picker for each input the device asks for.
-   It also shows the device's own entities next to those inputs, such as a switch you can use right there.
-   If the device has nothing for you to choose, the row shows only its own entities.
+3. Open the row of the page that asks for entities if it's closed.
+   The row has the title of the page, or **Device settings** if the page has none, and **Choose entities** on its second line.
+   It shows an entity picker for each input of that page.
+   It also shows the device's own entities of that page next to those inputs, such as a switch you can use right there.
+   A page with only the device's own entities has no picker and no check mark.
 4. For each input, choose an entity.
    - The picker lists the entities that match what the device asks for.
    - If Home Assistant refuses a choice, for example because the entity IDs together are too long for the device, the dialog shows the reason.
 
-You can leave an input empty, but the **Choose entities** row only gets a check mark once every input has an entity.
+You can leave an input empty, but a row only gets a check mark once every input of its page has an entity.
 
-To change a choice, open **Choose entities** again and choose another entity.
+To change a choice, open the row of the page again and choose another entity.
 If you clear an input, Home Assistant can't tell the device to forget the choice, so the device keeps using the old entity until it restarts.
 If you change the entity ID of a chosen entity or delete it, Home Assistant keeps the old entity ID and doesn't tell you.
 Choose the right entity in the picker.
