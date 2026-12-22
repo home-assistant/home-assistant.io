@@ -250,6 +250,18 @@ Get entities reporting receiving and transmitting bandwidth per port. These sens
 
 Get entities reporting the link negotiation speed for network device ports. These sensors show the connection speed in megabits per second (Mbit/s) at which each port negotiated its link. Entities are disabled by default.
 
+### Speedtest sensors
+
+Get entities reporting the result of the latest speed test that your UniFi gateway ran. The gateway device gets three sensors:
+
+- **Speedtest download**: The download speed in megabits per second (Mbit/s).
+- **Speedtest upload**: The upload speed in megabits per second (Mbit/s).
+- **Speedtest ping**: The latency in milliseconds (ms).
+
+The sensors show the same result as UniFi Network. Home Assistant doesn't start a speed test itself. The values change when the gateway completes a new test, for example, one you start in UniFi Network. While a test is running, the sensors keep the last completed result.
+
+The sensors report one result for the gateway. If your gateway has more than one WAN, the results are not shown per WAN. These sensors are disabled by default. To use them, [enable](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) the ones you need.
+
 ### Firewall policy schedule status sensor
 
 Get entities reporting whether a Zone-Based Firewall Policy is in effect right now. A sensor appears for each policy you created; predefined policies are skipped. The sensor has one of these states:
