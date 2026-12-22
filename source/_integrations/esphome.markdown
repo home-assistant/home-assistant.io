@@ -137,6 +137,7 @@ To choose the entities:
 3. Open **Choose entities** if it's closed.
    The row shows an entity picker for each input the device asks for.
    It also shows the device's own entities next to those inputs, such as a switch you can use right there.
+   If the device has nothing for you to choose, the row shows only its own entities.
 4. For each input, choose an entity.
    - The picker lists the entities that match what the device asks for.
    - If Home Assistant refuses a choice, for example because the entity IDs together are too long for the device, the dialog shows the reason.
