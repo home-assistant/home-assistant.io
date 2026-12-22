@@ -27,6 +27,8 @@ The **Starlink** {% term integration %} allows you to integrate your [Starlink](
 - Download - Total number of bytes downloaded through user terminal
 - Power - Last measured power, in W
 - Energy - Energy consumption, in kWh
+- Connection state - What Starlink is doing, for example Connected, Searching, Obstructed or Thermal shutdown. This gives more detail than the Connected binary sensor. Diagnostic sensor.
+- GPS satellites - The number of GPS satellites Dishy can see. Diagnostic sensor.
 
 ### Binary sensors
 
@@ -43,6 +45,9 @@ The **Starlink** {% term integration %} allows you to integrate your [Starlink](
 - Motors stuck - Whether Dishy is unable to move
 - Slow ethernet - Whether the Ethernet link is at max (gigabit) speed
 - Thermal throttle - Whether Starlink has reduced performance to avoid overheating
+- Thermal shutdown - Whether Starlink has shut down to avoid overheating
+- Power supply thermal throttle - Whether the power supply has reduced performance to avoid overheating
+- Signal lower than predicted - Whether the signal is weaker than Starlink expects for Dishy's location
 - Unexpected location - Whether Starlink has detected operation outside of its designated area
 
 ### Buttons
