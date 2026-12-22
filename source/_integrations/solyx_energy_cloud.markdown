@@ -146,7 +146,7 @@ The entities become unavailable and the **Solyx Energy Cloud** integration asks 
 
 #### Description
 
-The Client Secret stored in Home Assistant no longer matches the one in the Solyx Energy app.
+The **Client Secret** stored in Home Assistant no longer matches the one in the Solyx Energy app.
 This can happen, for example, when the connection was reset or a new secret was generated.
 
 #### Resolution
