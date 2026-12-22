@@ -7,7 +7,7 @@
   ],
   "config_flow": true,
   "iot_class": "cloud_polling",
-  "quality_scale": "gold",
+  "quality_scale": "platinum",
   "categories": [
     "security_safety.cameras",
     "security_safety.alarm_systems",
@@ -22,6 +22,7 @@
     "button",
     "camera",
     "diagnostics",
+    "light",
     "select",
     "sensor",
     "siren",

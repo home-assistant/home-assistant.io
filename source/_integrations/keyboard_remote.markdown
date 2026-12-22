@@ -16,7 +16,7 @@ Before setting up the integration, make sure you meet the following requirements
 
 - Your Home Assistant instance runs on a Linux-based system (Home Assistant OS, or Home Assistant Container on Linux).
 - The input device you want to use is connected to your system and recognized by Linux. For Bluetooth devices, pair them first using your operating system's Bluetooth settings.
-- The Home Assistant process has read and write access to the device files under `/dev/input/`. On [Home Assistant Operating System](#running-on-home-assistant-operating-system) this is handled for you. For [Home Assistant Container](#running-in-a-container) you have to pass the devices in yourself.
+- The Home Assistant process has read access to the device files under `/dev/input/`. Write access is not needed, even for exclusive access. On [Home Assistant Operating System](#running-on-home-assistant-operating-system) this is handled for you. For [Home Assistant Container](#running-in-a-container) you have to pass the devices in yourself.
 
 {% include integrations/config_flow.md %}
 
@@ -205,10 +205,10 @@ USB devices without a serial number, such as two keyboards of the same model, sh
 
 ### Permission denied errors
 
-If the integration fails to access the device, the Home Assistant process may not have read and write permissions on the input device file. You can grant permissions with:
+If the integration fails to access the device, the Home Assistant process may not have read permission on the input device file. You can grant it with:
 
 ```bash
-sudo setfacl -m u:HASS_USER:rw /dev/input/event*
+sudo setfacl -m u:HASS_USER:r /dev/input/event*
 ```
 
 Replace `HASS_USER` with the user that runs Home Assistant.
@@ -216,7 +216,7 @@ Replace `HASS_USER` with the user that runs Home Assistant.
 To make this permanent, create a udev rule that applies permissions for all event input devices. Add a file `/etc/udev/rules.d/99-userdev-input.rules` with the following content:
 
 ```bash
-KERNEL=="event*", SUBSYSTEM=="input", RUN+="/usr/bin/setfacl -m u:HASS_USER:rw $env{DEVNAME}"
+KERNEL=="event*", SUBSYSTEM=="input", RUN+="/usr/bin/setfacl -m u:HASS_USER:r $env{DEVNAME}"
 ```
 
 You can verify the current permissions with:
@@ -246,8 +246,8 @@ services:
       - /dev/input:/dev/input/ # This is needed to read input events.
     restart: unless-stopped
     device_cgroup_rules:
-      # Allow creation of /dev/input/* with mknod
-      - 'c 13:* rmw'
+      # Allow reading /dev/input/*, and creating it with mknod
+      - 'c 13:* rm'
     devices:
       # Since input IDs may change, pass them all in
       - "/dev/input/"

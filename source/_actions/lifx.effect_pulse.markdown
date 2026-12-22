@@ -9,7 +9,7 @@ related_actions:
   - lifx.set_state
 ---
 
-The **LIFX: Pulse effect** action runs a flash effect on LIFX lights by changing to a color and back. It's a good way to get someone's attention, for example to flash the hallway light when the doorbell rings or when a door is left open.
+The **Pulse effect** action runs a flash effect on LIFX lights by changing to a color and back. It's a good way to get someone's attention, for example to flash the hallway light when the doorbell rings or when a door is left open.
 
 This is a software effect, which means Home Assistant drives each color change over your network. It works on every LIFX light, including white-only models. When the effect finishes, each light returns to the color and power state it had before the effect started.
 
@@ -21,7 +21,7 @@ To run the pulse effect from an automation or a script:
 2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
 3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
 4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **LIFX: Pulse effect**.
+5. From the search box, search for and select **Pulse effect**.
 6. Select what you want to control. Under **By target** (see [Targets](#targets)), pick the area your LIFX lights are in (like your living room or bedroom). You can also select a floor, a device, a specific entity, or a label.
 7. Select **Mode** to choose how the color changes, then pick the flash color with one of **Color name**, **RGB color**, **Hue/Sat color**, **XY-color**, or **Color temperature**.
 8. _Optional_: set **Cycles** to flash more than once, and **Period** to make each flash faster or slower.
@@ -152,7 +152,7 @@ power_on:
 - The pulse effect works on every LIFX light, including white-only models such as the LIFX White and Mini White.
 - If you don't set a color, each light flashes using its own current color, so the flash is only visible when you change the brightness or the mode.
 - Because this is a software effect, Home Assistant sends each color change over your network. Very short periods across many lights can look less even than a firmware effect such as [Move effect](/actions/lifx.effect_move/).
-- Starting a pulse effect replaces a software effect that's already running on the same light, such as [Color loop effect](/actions/lifx.effect_colorloop/). It doesn't clear a firmware effect such as Move, Flame, Morph, or Sky, so run [Stop effect](/actions/lifx.effect_stop/) first if one of those is running.
+- Starting a pulse effect replaces a software effect that's already running on the same light, such as [Color loop effect](/actions/lifx.effect_colorloop/). It doesn't clear a firmware effect (Move, Flame, Morph, Clouds, Sunrise, or Sunset), so run [Stop effect](/actions/lifx.effect_stop/) first if one of those is running.
 - To end the effect before it finishes all its cycles, use [Stop effect](/actions/lifx.effect_stop/).
 - You can also start this effect with its default options from the regular [`light.turn_on`](/actions/light.turn_on/) action by setting its effect to `effect_pulse`. Use this dedicated action when you want to control the color, mode, period, or number of cycles.
 
@@ -168,7 +168,7 @@ When the front door opens, flash the hallway light blue twice so you notice it f
   - **Entity**: Front door sensor
   - **From**: Closed
   - **To**: Open
-- **Action**: LIFX: Pulse effect
+- **Action**: Pulse effect
   - **Target**: Hallway light (`light.hallway`)
   - **Color name**: `blue`
   - **Mode**: Breathe
@@ -200,7 +200,7 @@ When the washing machine power drops below 5 W, flash the office light green and
   - **Entity**: Washing machine power
   - **Below**: `5`
   - **For at least**: `00:02:00`
-- **Action**: LIFX: Pulse effect
+- **Action**: Pulse effect
   - **Target**: Office light (`light.office`)
   - **Color name**: `green`
   - **Mode**: Breathe

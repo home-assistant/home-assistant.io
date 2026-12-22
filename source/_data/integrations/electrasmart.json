@@ -15,7 +15,9 @@
     "cloud"
   ],
   "platforms": [
-    "climate"
+    "binary_sensor",
+    "climate",
+    "sensor"
   ],
   "discovery": [
     "dhcp"
