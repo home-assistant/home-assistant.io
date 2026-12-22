@@ -25,7 +25,7 @@ center the following binary sensors will be added to Home Assistant:
 
 ```text
 binary_sensor.front_porch_motion
-binary_sensor.front_port_line_crossing
+binary_sensor.front_porch_line_crossing
 ```
 
 When used with a NVR device the sensors will be appended with the channel number
