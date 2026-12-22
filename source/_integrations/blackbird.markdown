@@ -24,6 +24,7 @@ media_player:
       3:
         name: BluRay
 ```
+
 ### Example configuration for models without IR routing
 
 ```yaml
@@ -50,7 +51,7 @@ host:
   required: exclusive
   type: string
 ir_control:
-  description: Does the device support IR commands.  Set to `false` for Blackbird matrix switches without IR routing, such as the Monoprice 24180. Defaults to `true` for compatibility with existing models.
+  description: Whether the device supports IR commands.  Set to `false` for Blackbird matrix switches without IR routing, such as the Monoprice 24180. Defaults to `true` for compatibility with existing models.
   required: false
   type: boolean
   default: true
