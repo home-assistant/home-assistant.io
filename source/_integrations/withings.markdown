@@ -62,6 +62,27 @@ Withings will validate (with HTTP HEAD) these requirements each time you save yo
 
 {% include integrations/config_flow.md %}
 
+## Available data
+
+The {% term integration %} provides several entities, some of which are dynamically enabled if data is available.
+
+During setup, Home Assistant looks for measurements from the last 14 days to discover new sensors, such as weight and temperature.
+If you take a new measurement or add one in the Withings app, the corresponding sensor appears when the data syncs.
+
+Once you have a weight sensor, you can use [Backfill weight statistics](/actions/withings.backfill_weight_statistics/) to import weigh-ins older than 14 days into its long-term statistics.
+
+Sleep sensors are only created if the {% term integration %} can find sleep data for you within the last day.
+
+Workout {% term calendar %} and the workout and activity sensors show if the latest available data point is no older than 14 days.
+
+### Basal metabolic rate
+
+The **Basal metabolic rate** sensor shows your estimated daily energy requirement at rest in kilocalories per day (kcal/day). It is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) and is created only when Withings returns this measurement.
+
+Withings lists basal metabolic rate as requiring its Advanced Biomarkers API plan. See [Withings' available health data](https://developer.withings.com/developer-guide/v3/data-api/all-available-health-data/) for supported devices and API availability.
+
+{% include integrations/actions.md %}
+
 ## Data updates
 
 The {% term integration %} automatically detects if you can use webhooks. This enables the {% term integration %} only to update when there is new data.
@@ -98,24 +119,6 @@ To resolve this:
 3. Select **Save**.
 
 You can keep the **Local Network** URL set to your internal HTTP address. Home Assistant uses the **Internet** URL for webhooks, while integrations that prefer local communication continue to use the **Local Network** URL.
-
-## Available data
-
-The {% term integration %} provides several entities, some of which are dynamically enabled if data is available.
-
-For example, measurement sensors like weight only work when data has been registered in the last 14 days. So if you start using a new device, for example, to measure your temperature or you manually update a value in the app, the sensor automatically appears.
-
-Sleep sensors are only created if the {% term integration %} can find sleep data for you within the last day.
-
-Workout {% term calendar %} and the workout and activity sensors show if the latest available data point is no older than 14 days.
-
-### Basal metabolic rate
-
-The **Basal metabolic rate** sensor shows your estimated daily energy requirement at rest in kilocalories per day (kcal/day). It is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) and is created only when Withings returns this measurement.
-
-Withings lists basal metabolic rate as requiring its Advanced Biomarkers API plan. See [Withings' available health data](https://developer.withings.com/developer-guide/v3/data-api/all-available-health-data/) for supported devices and API availability.
-
-{% include integrations/actions.md %}
 
 ## Removing the integration
 
