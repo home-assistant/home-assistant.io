@@ -68,40 +68,97 @@ The following diagnostic sensors are available:
 - Tamper for Zones and Alarm Panels will be `On` if in a tampered state.
 - Power for Alarm Panels will be `On` if main power is connected or `Off` if running on the backup battery.
 
-## Automation example
+## Total Connect automation examples
 
-```yaml
-automation:
-  - alias: "Alarm: Disarmed Daytime"
-    triggers:
-      - trigger: state
+Use your Total Connect alarm panel to set the scene for the rest of your home. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Activating a scene when the alarm is disarmed during the day
+
+Activate a scene when you disarm the alarm while the sun is up.
+
+- **Trigger**: State changed
+  - **Entity**: Home (`alarm_control_panel.home`)
+  - **To**: Disarmed
+- **Condition**: Sun is up
+- **Action**: Activate scene
+  - **Target**: On disarmed day time (`scene.on_disarmed_day_time`)
+
+{% details "YAML example for activating a scene when the alarm is disarmed during the day" %}
+
+Replace the entity IDs with the ones of your alarm panel and scene.
+
+{% example %}
+automation: |
+  alias: "Alarm: Disarmed daytime"
+  triggers:
+    - trigger: state
+      entity_id: alarm_control_panel.home
+      to: "disarmed"
+  conditions:
+    - condition: sun.is_up
+  actions:
+    - action: scene.turn_on
+      target:
+        entity_id: scene.on_disarmed_day_time
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Activating a scene when the alarm is armed away
+
+Activate a scene when you arm the alarm in away mode.
+
+- **Trigger**: State changed
+  - **Entity**: Home (`alarm_control_panel.home`)
+  - **To**: Armed away
+- **Action**: Activate scene
+  - **Target**: On armed away (`scene.on_armed_away`)
+
+{% details "YAML example for activating a scene when the alarm is armed away" %}
+
+Replace the entity IDs with the ones of your alarm panel and scene.
+
+{% example %}
+automation: |
+  alias: "Alarm: Armed away"
+  triggers:
+    - trigger: state
+      entity_id: alarm_control_panel.home
+      to: "armed_away"
+  actions:
+    - action: scene.turn_on
+      target:
+        entity_id: scene.on_armed_away
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Arming the alarm at sunset
+
+Arm the alarm in home instant mode when the sun sets.
+
+- **Trigger**: Sunset
+- **Action**: Arm home instant
+  - **Target**: Home (`alarm_control_panel.home`)
+
+{% details "YAML example for arming the alarm at sunset" %}
+
+Replace the entity ID with the one of your alarm panel.
+
+{% example %}
+automation: |
+  alias: "Alarm: Arm home instant at sunset"
+  triggers:
+    - trigger: sun.sunset
+  actions:
+    - action: totalconnect.arm_home_instant
+      target:
         entity_id: alarm_control_panel.home
-        to: "disarmed"
-    conditions:
-      - condition: sun.is_up
-    actions:
-      - action: scene.turn_on
-        target:
-          entity_id: scene.on_disarmed_day_time
+{% endexample %}
 
-  - alias: "Alarm: Armed Away"
-    triggers:
-      - trigger: state
-        entity_id: alarm_control_panel.home
-        to: "armed_away"
-    actions:
-      - action: scene.turn_on
-        target:
-          entity_id: scene.on_armed_away
-
-  - alias: "Alarm: Arm Home Instant at Sunset"
-    triggers:
-      - trigger: sun.sunset
-    actions:
-      - action: totalconnect.arm_home_instant
-        target:
-          entity_id: alarm_control_panel.home
-```
+{% enddetails %}
 
 ## Removing the integration
 

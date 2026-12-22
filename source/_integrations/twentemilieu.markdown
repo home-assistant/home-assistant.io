@@ -44,63 +44,91 @@ This integration creates a sensor for the next collection date of each waste typ
 
 Each sensor shows the next scheduled date for its waste type, so you know when to put out which bin.
 
+## Twente Milieu automation examples
+
+Use the Twente Milieu calendar to get reminders about your waste collection. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Notifying the evening before the pickup day
+
+Send a notification to your phone the evening before collection day, so you remember to put out the correct bin. The automation runs 12 hours before the calendar event starts.
+
+- **Trigger**: Calendar
+  - **Event**: Event start
+  - **Offset**: 12 hours before
+  - **Entity**: Twente Milieu (`calendar.twente_milieu`)
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: `Garbage day!`
+  - **Message**: The waste type, using the template from the YAML example
+
+{% details "YAML example for a notification the evening before the pickup day" %}
+
+Replace the entity IDs with the ones of your Twente Milieu calendar and notification device.
+
+{% example %}
+automation: |
+  alias: "Reminder to put out the bin"
+  triggers:
+    - trigger: calendar
+      event: start
+      entity_id: calendar.twente_milieu
+      offset: "-12:00:00"
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        title: "Garbage day!"
+        message: >
+          Reminder: Tomorrow is {{ trigger.calendar_event.summary }} pickup
+          day. Don't forget to put out the bin!
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Notifying in the evening to bring in the empty bin
+
+Send a notification to remind you to bring the empty bin back in after collection. The automation runs 4 hours before the calendar event ends, in the evening of the pickup day.
+
+- **Trigger**: Calendar
+  - **Event**: Event end
+  - **Offset**: 4 hours before
+  - **Entity**: Twente Milieu (`calendar.twente_milieu`)
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: `Bring in the bin!`
+  - **Message**: `Reminder: The waste has been collected today. Don't forget to bring in your empty bin!`
+
+{% details "YAML example for a notification to bring in the empty bin" %}
+
+Replace the entity IDs with the ones of your Twente Milieu calendar and notification device.
+
+{% example %}
+automation: |
+  alias: "Reminder to bring in the bin"
+  triggers:
+    - trigger: calendar
+      event: end
+      entity_id: calendar.twente_milieu
+      offset: "-4:00:00"
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        title: "Bring in the bin!"
+        message: >
+          Reminder: The waste has been collected today. Don't forget to
+          bring in your empty bin!
+{% endexample %}
+
+{% enddetails %}
+
 ## Data updates
 
 The integration updates its information by {% term polling %} the Twente Milieu service every hour. This ensures your waste collection schedule in Home Assistant stays current.
-
-## Examples
-
-Below are practical examples of how you can use the Twente Milieu integration in your automations.
-
-### Send notification the evening before the garbage pickup day
-
-This example sends a notification to your mobile device the evening before collection day, ensuring you remember to put out the correct bin.
-
-```yaml
-automation:
-  - alias: "Reminder to put out the bin"
-    triggers:
-      - trigger: calendar
-        event: start
-        entity_id: calendar.twente_milieu
-        # Fire 12 hours before the calendar event starts,
-        # so you get notified the evening before the pickup day.
-        offset: "-12:00:00"
-    actions:
-      - action: notify.send_message
-        target:
-          entity_id: notify.my_device
-        data:
-          title: "Garbage day!"
-          message: >
-            Reminder: Tomorrow is {{ trigger.calendar_event.summary }} pickup
-            day. Don't forget to put out the bin!
-```
-
-### Send notification at the end of day to bring in the empty bin
-
-This example sends a notification to remind you to bring the empty bin back in after collection.
-
-```yaml
-automation:
-  - alias: "Reminder to bring in the bin"
-    triggers:
-      - trigger: calendar
-        event: end
-        entity_id: calendar.twente_milieu
-        # Fire 4 hours before the calendar event ends,
-        # so you get notified in the evening of the pickup day.
-        offset: "-4:00:00"
-    actions:
-      - action: notify.send_message
-        target:
-          entity_id: notify.my_device
-        data:
-          title: "Bring in the bin!"
-          message: >
-            Reminder: The waste has been collected today. Don't forget to
-            bring in your empty bin!
-```
 
 ## Known limitations
 

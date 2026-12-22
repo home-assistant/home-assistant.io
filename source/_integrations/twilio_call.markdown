@@ -37,17 +37,37 @@ name:
 
 Twilio is a notification platform and thus can be controlled by calling the notify action [as described here](/integrations/notify/). It will send a notification to all E.164 phone numbers in the notification **target**. See the notes above regarding the `from_number` configuration variable for information about formatting phone numbers.
 
-```yaml
-# Example automation notification entry
-automation:
-  - alias: "The sun has set"
-    triggers:
-      - trigger: sun.sunset
-    actions:
-      - action: notify.twilio_call
-        data:
-          message: "The sun has set"
-          target:
-            - "+14151234567"
-            - "+15105555555"
-```
+## Twilio Call automation examples
+
+Use the Twilio Call notifier to call phone numbers from your automations. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Calling when the sun sets
+
+Call two phone numbers when the sun sets. The message is read out by a text-to-speech service.
+
+- **Trigger**: Sunset
+- **Action**: Send a notification with twilio_call
+  - **Message**: `The sun has set`
+  - **Target**: `+14151234567` and `+15105555555`
+
+{% details "YAML example for calling when the sun sets" %}
+
+Replace `twilio_call` with the name of your notifier, and the phone numbers with the ones to call.
+
+{% example %}
+automation: |
+  alias: "The sun has set"
+  triggers:
+    - trigger: sun.sunset
+  actions:
+    - action: notify.twilio_call
+      data:
+        message: "The sun has set"
+        target:
+          - "+14151234567"
+          - "+15105555555"
+{% endexample %}
+
+{% enddetails %}

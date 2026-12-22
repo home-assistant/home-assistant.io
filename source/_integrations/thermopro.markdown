@@ -29,17 +29,35 @@ These {% term actions %} allow one to set the time on supported devices (TP358, 
 Sets the date & time on target devices to the system time in 24-hour notation.
 The device is capable of showing 12-hour notation (AM/PM) but setting this is currently not implemented.
 
-For example, the following automation sets the datetime of the thermometer each day.
+## ThermoPro automation examples
 
-```yaml
-mode: single
-triggers:
-  - trigger: time
-    at: "03:03:03"
-conditions: []
-actions:
-  - action: button.press
-    target:
-      entity_id: button.tp_358_xxxx_your_device_set_date_time
-    data: {}
-```
+Use the ThermoPro buttons to keep the clock of your thermometer right. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Setting the date and time every day
+
+Set the date and time of the thermometer every day at 03:03:03.
+
+- **Trigger**: Time
+  - **At time**: `03:03:03`
+- **Action**: Press button
+  - **Target**: Your thermometer Set date & time (`button.tp_358_xxxx_your_device_set_date_time`)
+
+{% details "YAML example for setting the date and time every day" %}
+
+Replace the entity ID with the one of the **Set date & time** button of your thermometer.
+
+{% example %}
+automation: |
+  alias: "Set the thermometer date and time"
+  triggers:
+    - trigger: time
+      at: "03:03:03"
+  actions:
+    - action: button.press
+      target:
+        entity_id: button.tp_358_xxxx_your_device_set_date_time
+{% endexample %}
+
+{% enddetails %}
