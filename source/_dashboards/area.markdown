@@ -44,9 +44,9 @@ You can add buttons to the area card that will allow you to control different de
    - Assign the area of the card to a group of devices by following the steps in [Assigning an area to multiple items](/docs/organizing/areas/#assigning-an-area-to-multiple-items).
 2. Go to your dashboard and, in the top-right corner, select the {% icon "mdi:pencil" %} button.
 3. In the area card that you have previously created, select **Edit**.
-4. Expand the **Features** section and select **Add feature** > **Area controls**.
+4. On the **Essentials** tab, under **Features**, select **Add feature** > **Area controls**.
 5. You can also:
-   - Define the **Features position** by selecting **Bottom** or **Inline**.
+   - Define the position of the buttons. On the **Appearance** tab, under **Structure** > **Features position**, select **Bottom** or **Inline**.
    - Customize controls to add a button for each device or entity, for example.
      1. Select the {% icon "mdi:pencil" %} button next to **Area controls**.
      2. Turn on **Customize controls**.
