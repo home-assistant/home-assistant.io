@@ -31,6 +31,19 @@ Organization:
   description: "The Meraki organization to add. This step is only shown when the API key has access to several organizations. To add more than one organization, add the integration again for each."
 {% endconfiguration_basic %}
 
+{% include integrations/option_flow.md %}
+
+{% configuration_basic %}
+Networks:
+  description: "Only clients in these networks get a tracker. Leave empty to track the clients of all networks."
+VLANs:
+  description: "Only clients in these VLANs get a tracker. Enter VLAN IDs from 1 to 4094, for example `10` and `20`. Leave empty to track clients in all VLANs. When VLANs are set, clients without a VLAN are not tracked."
+{% endconfiguration_basic %}
+
+When you choose both networks and VLANs, a client gets a tracker only if it is in one of the chosen networks and in one of the chosen VLANs.
+
+When you choose networks or VLANs, the trackers of clients outside them are removed, together with their devices. This happens for clients seen in the last hour right away, and for other clients once they connect again.
+
 ## Supported functionality
 
 ### Device trackers
@@ -97,6 +110,8 @@ The API key was revoked, or its administrator lost access to the organization. C
 This integration follows standard integration removal.
 
 {% include integrations/remove_device_service.md %}
+
+Only the devices of clients that are not tracked at the moment can be removed: clients outside the chosen networks and VLANs, or clients not seen in the last hour. A removed client gets a tracker again when it connects again, if it is in the chosen networks and VLANs.
 
 The CMX presence detection described below is set up in YAML and is removed by removing its configuration from your {% term "`configuration.yaml`" %} file.
 
