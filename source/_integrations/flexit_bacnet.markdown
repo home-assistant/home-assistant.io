@@ -92,11 +92,30 @@ The integration adds entities for setting remaining time in minutes for:
 
  - Fireplace mode runtime (in minutes)
 
+The integration adds configuration entities for the humidity control:
+
+- _Home humidity setpoint_, _Away humidity setpoint_, and _High humidity setpoint_: the extract air humidity above which the unit ventilates more in the respective mode.
+- _Humidity rise switch-on point_ and _Humidity rise switch-off point_: how fast the humidity has to rise to start the extra ventilation, and how fast it has to fall to stop it.
+- _Humidity rise switch-on delay_ (disabled by default).
+- _Dehumidification switch-off delay_ and _Dehumidification maximum runtime_ (in minutes).
+
+The integration adds configuration entities for free cooling:
+
+- _Free cooling extract air setpoint_
+- _Free cooling outside air limit_
+- _Free cooling start difference_ and _Free cooling stop difference_
+
+The humidity control and free cooling entities are only added when the unit reports a value for them. The ranges are the same as in the installer menu of the Flexit GO app, except for _Humidity rise switch-on delay_, which the app does not show.
+
 ### Switch
 
-The integration adds the following switch:
+The integration adds the following switches:
 
 - _Electric heater_ that controls the heating element in the unit.
+- _Dehumidification by humidity setpoint_ that turns on more ventilation when the extract air humidity is above the setpoint.
+- _Free cooling_ that allows the unit to cool the house with cool outside air.
+
+The dehumidification and free cooling switches are only added when the unit reports a value for them.
 
 ### A note about shutting down the device
  
