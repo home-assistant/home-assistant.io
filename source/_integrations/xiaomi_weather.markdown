@@ -1,5 +1,5 @@
 ---
-description: Get current weather and forecasts for mainland China cities with Xiaomi Weather in Home Assistant.
+description: Get current weather, forecasts, and air quality for cities in mainland China with Xiaomi Weather.
 ha_release: 2026.11
 ha_domain: xiaomi_weather
 related:
@@ -55,6 +55,12 @@ Missing measurements are omitted, but other available measurements for the same 
 
 Use the standard [**Get weather forecasts**](/actions/weather.get_forecasts/) action to retrieve daily, hourly, or twice-daily forecasts.
 
+### Air quality sensors
+
+For each city, you can track the air quality index (AQI) and six pollutant concentrations. The carbon monoxide sensor uses mg/m³. The PM2.5, PM10, nitrogen dioxide, ozone, and sulfur dioxide sensors use µg/m³.
+
+The concentration sensors use observations from the China National Environmental Monitoring Centre. If Xiaomi doesn't identify this source, those sensors become unavailable. You can still use the AQI sensor when Xiaomi provides the index.
+
 ## Xiaomi Weather automation examples
 
 You can use the current weather conditions to create reminders in Home Assistant.
@@ -108,7 +114,7 @@ The integration retrieves weather data every 15 minutes. Forecast requests use t
 
 - Only mainland China cities are supported.
 - City names and regions returned during setup may appear in Chinese.
-- Air quality, weather alerts, and precipitation amounts are not provided by this integration.
+- Weather alerts and precipitation amounts are unavailable.
 - The integration uses an undocumented Xiaomi Weather service. Changes to that service may affect availability.
 
 ## Troubleshooting
