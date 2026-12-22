@@ -37,7 +37,7 @@ Your areas, presets, and entities are kept.
 2. Next to the gateway, select the three dots {% icon "mdi:dots-vertical" %} menu, then select **Reconfigure**.
 3. Enter the new host and port, then select **Submit**.
 
-If your automations or scripts use the gateway's `host`, in a `dynalite_preset` or `dynalite_packet` event trigger or in a Dynalite action, update them to the new address.
+If the gateway's host changed, also update any automations and scripts that set the `host` field in a `dynalite_preset` or `dynalite_packet` event trigger, or in a Dynalite action. If only the port changed, you don't need to update them.
 
 ## Initial configuration and discovery
 
