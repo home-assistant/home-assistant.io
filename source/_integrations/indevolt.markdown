@@ -112,6 +112,7 @@ The following button entity allows triggering device actions directly from Home 
 - Main battery serial number
 - Main battery cycle count
 - Main battery SOC (%)
+- Main battery <abbr title="State of Health">SOH</abbr> (%)
 - Main battery temperature (°C)
 - Main battery MOS temperature (°C)
 - Main battery voltage (V)
@@ -119,6 +120,7 @@ The following button entity allows triggering device actions directly from Home 
 - Battery pack 1-5 serial number
 - Battery pack 1-5 cycle count
 - Battery pack 1-5 SOC (%)
+- Battery pack 1-5 <abbr title="State of Health">SOH</abbr> (%)
 - Battery pack 1-5 temperature (°C)
 - Battery pack 1-5 MOS temperature (°C)
 - Battery pack 1-5 voltage (V)

@@ -3,11 +3,11 @@
   "name": "Airthings BLE",
   "integration_type": "device",
   "codeowners": [
-    "@vincegio",
     "@LaStrada"
   ],
   "config_flow": true,
   "iot_class": "local_polling",
+  "quality_scale": "silver",
   "categories": [
     "sensors.air_quality"
   ],
