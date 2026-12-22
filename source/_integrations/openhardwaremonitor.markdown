@@ -36,3 +36,9 @@ Host:
 Port:
   description: The port Open Hardware Monitor is listening on. Defaults to `8085`.
 {% endconfiguration_basic %}
+
+## Removing the integration
+
+This integration follows standard integration removal.
+
+{% include integrations/remove_device_service.md %}
