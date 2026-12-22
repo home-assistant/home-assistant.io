@@ -103,6 +103,8 @@ A statistics sensor presents the following attributes for context about its inte
 | `buffer_usage_ratio` | Only when `sampling_size` is defined. Ratio (0.0-1.0) of the configured buffer size used by the stored source sensor measurements. A low number can indicate an unwanted mismatch between the configured limits and the source sensor behavior. The value 1.0 represents a full buffer, value 0 stands for an empty one.
 | `source_value_valid` | True/false indication whether the source sensor supplies valid values to the statistics sensor (judged by the last value received).
 
+The ratio attributes are updated together with the sensor state or one of its other attributes. When only the ratios would change, for example while a constant source sensor keeps filling the buffer, the previous ratios are kept, so no new database row is added for each sample. They catch up with the next change of the state or of another attribute.
+
 ## YAML configuration
 
 Define a statistics sensor by adding lines similar to the following examples to your `configuration.yaml`:
