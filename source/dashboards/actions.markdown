@@ -55,9 +55,10 @@ Actions can be enabled on the following cards:
    - The **Add action** dialog lists only the actions you can perform from a dashboard.
    - If the card has an entity, it's already selected on the **By target** tab.
    - To use an action you copied in an automation or script, select **Paste action**.
-3. Select the action, and then fill in its fields.
-   - Your changes apply right away.
-4. Close the dialog.
+3. Select the action.
+   - The **Add action** dialog closes, and a dialog to edit the action opens.
+4. In the edit dialog, fill in the action's fields, and then close the edit dialog.
+   - Your changes apply right away, so the edit dialog has no **Save** button.
    - The action shows below the interaction, with its targets.
    - To change the action, select it.
    - To run, replace, copy, or delete the action, use its three dots {% icon "mdi:dots-vertical" %} menu.
