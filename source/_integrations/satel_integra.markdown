@@ -11,7 +11,7 @@ There is currently support for the following device types within Home Assistant:
 - Binary sensor: Reports on zone or output statuses, and on the alarm panel's service mode and system troubles
 - Switch: allows for setting states of selected outputs
 - Alarm control panel: represents the zones (in Polish: "strefa"). Reports its status, and can be used to arm/disarm the partition
-- Sensor: Reports zone temperatures for zones that have temperature support 
+- Sensor: Reports zone temperatures for zones that have temperature support, and the offset of the panel clock
 
 The module communicates via Satel's open TCP protocol published on their website. It subscribes for new events coming from alarm system and reacts to them immediately.
 
@@ -136,6 +136,15 @@ The individual trouble sensors are disabled by default. See [Enabling and disabl
 - **Monitoring station {number} trouble**: Whether there is a trouble communicating with the specified monitoring station (stations 1–2).
 
 {% enddetails %}
+
+### Sensors
+
+- **Temperature**: The temperature of a zone that has temperature sensor support enabled.
+- **Clock offset**: How many seconds the panel clock is ahead of Home Assistant; a negative value means the panel clock is behind. The integration reads the panel clock every hour. Use it to notice when the panel clock drifts, for example because its time server is not working.
+
+{% tip %}
+The **Clock offset** sensor is disabled by default. See [Enabling and disabling entities](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) to enable it.
+{% endtip %}
 
 ## Removing the integration
 
