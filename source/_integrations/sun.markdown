@@ -131,6 +131,7 @@ The sensors are also available as attributes on the `sun.sun` entity for backwar
 The integration also provides diagnostic sensors that show the observer: the position on Earth that the sun entity and sensors are calculated for.
 Use them to check that a change of your home location or elevation is used in the calculations.
 These sensors are disabled by default and are not available as attributes on the `sun.sun` entity.
+To use them, refer to [Disabling or enabling an entity](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
 
 - **Observer latitude**
   - **Description**: The latitude used for the calculations.
