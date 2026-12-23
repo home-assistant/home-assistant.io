@@ -10,8 +10,8 @@ export default {
   // Full-width component: render it edge to edge in the component browser.
   wide: true,
   description:
-    "Logo, version badge, main navigation, search mount point, GitHub star " +
-    "count and the \u201cGet started\u201d call to action. Collapses into a menu panel below 1140px.",
+    "Logo, version badge, main navigation, GitHub star count, search " +
+    "mount point and the \u201cGet started\u201d call to action. Collapses into a menu panel below 1140px.",
   variants: [
     {
       name: "default",

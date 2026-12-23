@@ -55,14 +55,14 @@
       <li><a {% if root == 'integrations' %}class="active"{% endif %} href="/integrations/">Integrations</a></li>
       <li><a {% if root == 'blog' %}class="active"{% endif %} href="/blog/">Blog</a></li>
       <li><a {% if root == 'help' %}class="active"{% endif %} href="/help/">Need help?</a></li>
-      <li class="nav-search">
-        <div class="docsearch" id="docsearch"></div>
-      </li>
       <li class="nav-github">
         {%- comment -%} The count comes from `rake github_data`. Without it,
         the icon stands alone. {%- endcomment %}
         {%- assign stars = site.data.github_data.stars_label %}
         <a href="https://github.com/home-assistant/core" aria-label="Home Assistant on GitHub{% if stars %}, {{ stars }} stars{% endif %}">{% icon "simple-icons:github" %}{% if stars %} {{ stars }}{% endif %}</a>
+      </li>
+      <li class="nav-search">
+        <div class="docsearch" id="docsearch"></div>
       </li>
       <li class="nav-cta">
         {%- comment -%} The Astro Button component's markup: a pill with a

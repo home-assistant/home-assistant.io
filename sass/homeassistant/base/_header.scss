@@ -299,8 +299,9 @@
     order: -1;
   }
 
-  /* Right beside the search in the panel. The negative margin makes the
-     link as tall as the call to action, so the two line up. */
+  /* Between the call to action and the search in the panel. The
+     negative margin makes the link as tall as the call to action, so
+     the two line up. */
   .menu .nav-github a:not(.nav-button) {
     margin: calc(var(--space-xsmall) * -1) 0;
   }

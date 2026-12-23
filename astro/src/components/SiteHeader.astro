@@ -1,7 +1,7 @@
 ---
 // Site header: logo, version badge, main navigation with its
-// dropdowns, the search mount point, the GitHub link with its star
-// count and the "Get started" call to action.
+// dropdowns, the GitHub link with its star count, the search mount
+// point and the "Get started" call to action.
 //
 // Ports the structure and layout of the Jekyll header in
 // `source/_includes/site/header.html` (placed by
@@ -191,11 +191,6 @@ const versionTitle =
           ))
         }
 
-        <li class="nav-search">
-          {/* Filled in by @docsearch/js, which the page loads. */}
-          <div class="docsearch" id="docsearch"></div>
-        </li>
-
         <li class="nav-github">
           {/* Without a star count, the icon stands alone. */}
           <a
@@ -205,6 +200,11 @@ const versionTitle =
             <Icon name="github" />
             {stars}
           </a>
+        </li>
+
+        <li class="nav-search">
+          {/* Filled in by @docsearch/js, which the page loads. */}
+          <div class="docsearch" id="docsearch"></div>
         </li>
 
         <li class="nav-cta">
@@ -513,8 +513,9 @@ const versionTitle =
     order: -1;
   }
 
-  /* Right beside the search in the panel. The negative margin makes the
-     link as tall as the call to action, so the two line up. */
+  /* Between the call to action and the search in the panel. The
+     negative margin makes the link as tall as the call to action, so
+     the two line up. */
   .menu .nav-github a:not(.button) {
     margin: calc(var(--space-xsmall) * -1) 0;
   }
