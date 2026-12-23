@@ -4,12 +4,13 @@ ha_release: "2026.12"
 ha_domain: e3dc
 ---
 
-The **E3/DC** {% term integration %} connects Home Assistant to an E3/DC home power station from HagerEnergy over Modbus TCP. It reads the power flows between solar, battery, house, grid and wallboxes.
+The **E3/DC** {% term integration %} connects Home Assistant to an E3/DC home power station from HagerEnergy over Modbus TCP. It reads the power flows between solar, battery, house, grid and wallboxes, and it controls E3/DC wallboxes.
 
 ## Use cases
 
 - Seeing where your power goes. Solar production, battery charging and discharging, house consumption and grid import and export are all live sensors.
 - Running appliances on surplus solar. Start a heavy load once the solar power exceeds what the house uses.
+- Charging the car from the sun. Switch an E3/DC wallbox to solar mode, or pause charging, from an automation.
 - Knowing when the house runs on backup power. The emergency power sensor shows when the power station supplies the house during a grid failure.
 - Noticing when backup power is not ready. The **Emergency power ready** binary sensor shows whether the power station can switch to emergency power. How long it can then supply the house depends on the battery's charge, which the **Battery** sensor shows.
 
@@ -101,7 +102,15 @@ Each E3/DC wallbox the power station reaches gets its own device, connected thro
 - **Charging**: a vehicle is charging.
 - **Type 2 plug**: the Type 2 plug is plugged in. The Multi Connect I, Multi Connect II, and efy report it only while the plug is also connected to a vehicle.
 
-Wallboxes appear as soon as the power station reports them, and their sensors become unavailable when it no longer reaches them. If the E3/DC app shows a wallbox that Home Assistant doesn't, check that the IP address in the power station's wallbox settings is the wallbox's current address.
+Each wallbox also has these switches:
+
+- **Allow charging**: turn it off to stop charging. Turn it on again to let the wallbox charge.
+- **Solar mode**: charge from solar power only. While it's off, the wallbox uses hybrid mode, which can also draw power from the grid. With too little solar power, charging slows down and can stop.
+- **Single-phase charging**: charge on one phase instead of three. A change interrupts charging briefly.
+
+The efy has a **Phases** setting on the power station's screen, with the options **1**, **3** and **Auto**. **Single-phase charging** only keeps its state if this setting is **1** or **3**. With **Auto**, the power station chooses the number of phases itself and can change the switch back.
+
+Wallboxes appear as soon as the power station reports them, and their entities become unavailable when it no longer reaches them. If the E3/DC app shows a wallbox that Home Assistant doesn't, check that the IP address in the power station's wallbox settings is the wallbox's current address.
 
 ### Power meters and inverters
 
