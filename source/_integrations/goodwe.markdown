@@ -28,18 +28,18 @@ For the other inverter families, if such sensors are not directly available by t
 
 ## Fast charging
 
-Fast charging (called _Immediate charge to battery_ in the SolarGo app) charges the battery right away, also from the grid, until a target state of charge is reached. This is useful, for example, to charge the battery when grid energy is cheap.
+Fast charging (called **Immediate charge to battery** in the SolarGo app) charges the battery right away, also from the grid, until a target state of charge is reached. This is useful, for example, to charge the battery when grid energy is cheap.
 
-The integration provides these entities for fast charging:
+You can find the following fast charging entities on the device page, under **Configuration**:
 
 - **Fast charging**: A switch that starts (on) and stops (off) fast charging.
-- **Fast charging target SoC**: The battery state of charge (in %) at which fast charging stops.
-- **Fast charging power**: The power used for fast charging (in % of the inverter's rated power). This entity is not available on all inverters that support fast charging.
+- **Fast charging target SoC**: The battery state of charge (SoC), in %, at which fast charging stops. The value must be higher than the battery's current state of charge, or the inverter rejects it.
+- **Fast charging power**: The power used for fast charging (in % of the inverter's rated power).
 
-These entities are only available on inverters that support fast charging, such as the ET family with ARM firmware version 19 or newer.
+These entities are available on ET, EH, BT, BH, ES, EM, and BP inverters with ARM firmware 19 or newer. The **Fast charging power** entity is only available on ET, EH, BT, and BH inverters.
 
 {% note %}
-Fast charging can draw a lot of power from the grid. Start with a lower fast charging power to check how your installation behaves.
+Fast charging can draw a lot of power from the grid. If your inverter has the **Fast charging power** entity, start with a lower value to check how your installation behaves.
 {% endnote %}
 
 ## GoodWe automation examples
@@ -63,6 +63,8 @@ Charge the battery from the grid while energy is cheap. This automation starts f
   - **Target**: Fast charging
 
 If your inverter does not have the **Fast charging power** entity, leave out the action that sets it.
+
+If the battery is already at 90% or higher when the automation runs, the inverter rejects the target and fast charging doesn't start.
 
 {% details "YAML example for charging the battery at night" %}
 
