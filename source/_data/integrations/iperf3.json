@@ -1,13 +1,17 @@
 {
   "domain": "iperf3",
   "name": "Iperf3",
+  "integration_type": "service",
   "codeowners": [
     "@rohankapoorcom"
   ],
+  "config_flow": true,
   "iot_class": "local_polling",
-  "quality_scale": "legacy",
   "categories": [
     "computers_network.monitoring"
+  ],
+  "connectivity": [
+    "network"
   ],
   "platforms": [
     "sensor"

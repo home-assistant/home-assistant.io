@@ -33,11 +33,11 @@ Color:
   description: The color of the icon and background accent. Accepts a [color token](#available-colors) or a hex color code. Defaults to the primary color of your theme.
 Vertical:
   description: Displays the icon above the label instead of next to it.
-Tap action:
+On tap:
   description: The action taken when the card is tapped. For more information, see the [action documentation](/dashboards/actions/#tap-action).
-Hold action:
+On hold:
   description: The action taken when the card is tapped and held. For more information, see the [action documentation](/dashboards/actions/#hold-action).
-Double tap action:
+On double tap:
   description: The action taken when the card is double-tapped. For more information, see the [action documentation](/dashboards/actions/#double-tap-action).
 {% endconfiguration_basic %}
 
@@ -99,6 +99,8 @@ tap_action:
 
 Open an external URL with a custom label and icon:
 
+{% include dashboard/demo.html demo="shortcut_url" caption="A shortcut to a website, with its own label and icon." %}
+
 ```yaml
 type: shortcut
 label: "Home Assistant docs"
@@ -110,6 +112,8 @@ tap_action:
 
 Launch the voice assistant:
 
+{% include dashboard/demo.html demo="shortcut_assist" caption="A shortcut to the voice assistant." %}
+
 ```yaml
 type: shortcut
 tap_action:
@@ -117,6 +121,8 @@ tap_action:
 ```
 
 Perform an action, with a custom color and a description:
+
+{% include dashboard/demo.html demo="shortcut_action" caption="A shortcut that performs an action, with its own color and a description." %}
 
 ```yaml
 type: shortcut
@@ -129,6 +135,8 @@ tap_action:
 ```
 
 Vertical layout:
+
+{% include dashboard/demo.html demo="shortcut_vertical" caption="A vertical shortcut." %}
 
 ```yaml
 type: shortcut
