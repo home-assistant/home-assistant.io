@@ -133,3 +133,24 @@ The following is an example implementation of an automation:
 A `device` automation can also be used through the automation editor. Look for the `Wemo button was pressed for 2 seconds` trigger for the dimmer or light switch device.
 
 Note: Due to the way that long press events are received by Home Assistant, modifying any of the Rules through the WeMo app can cause long press events to stop working until Home Assistant is restarted. Home Assistant modifies the local device's rules database to enable long press event support. This local modification is not synchronized with the cloud service. Any rule changes from the cloud service (via the app) will likely overwrite the local changes made by Home Assistant.
+
+## Troubleshooting
+
+### Long press events do not fire
+
+The device is set up and its on/off state updates in Home Assistant, but holding the button for two seconds does not produce a `wemo_subscription_event` or a device trigger.
+
+A long press reaches Home Assistant in two steps. Home Assistant adds a rule to the device that targets a virtual WeMo device, and the device then finds that virtual device on the network and sends it a request when the button is held. Both steps fail silently, so check the following:
+
+1. Home Assistant must receive multicast traffic from your local network.
+
+   - The device finds the virtual device with an SSDP search, a multicast message on UDP port 1900. Home Assistant answers these searches with the address of the virtual device.
+   - If Home Assistant runs in a container with bridge networking (the Docker default), multicast traffic from the network does not reach it, and the device never finds the virtual device. Use host networking for the Home Assistant container.
+   - The device must also be able to reach the Home Assistant callback port (8989 by default, see above). This is the same port that is used for local push updates.
+
+2. The clock on the device must be set.
+
+   - A device whose clock is not set may not run the rules in its rules database. This includes the long press rule and any schedules created in the Wemo app.
+   - Without the Wemo cloud service, a device that loses power can restart with its clock set to the year 2000 and does not correct it on its own. Long press events can then stop working while on/off control and state updates keep working.
+   - The device reports its clock in the `Date` header of its HTTP responses. To check it, run `curl -sI http://IP_ADDRESS:49153/setup.xml` (some devices use port 49152 or 49154).
+   - To set the clock, use the Wemo app if you still have it, or the `sync_time` function in [pywemo](https://github.com/pywemo/pywemo), the library this integration uses (in releases that include it). You may need to set it again after a power outage.
