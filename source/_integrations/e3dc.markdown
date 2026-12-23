@@ -110,6 +110,8 @@ Each wallbox also has these switches:
 
 The efy has a **Phases** setting on the power station's screen, with the options **1**, **3** and **Auto**. **Single-phase charging** only keeps its state if this setting is **1** or **3**. With **Auto**, the power station chooses the number of phases itself and can change the switch back.
 
+The switches have only been tested with the efy so far. Other wallbox models may behave differently.
+
 Wallboxes appear as soon as the power station reports them, and their entities become unavailable when it no longer reaches them. If the E3/DC app shows a wallbox that Home Assistant doesn't, check that the IP address in the power station's wallbox settings is the wallbox's current address.
 
 ### Power meters and inverters
