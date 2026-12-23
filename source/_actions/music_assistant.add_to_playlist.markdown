@@ -32,7 +32,7 @@ Music Assistant instance:
 Playlist:
   description: The URI of a playlist in the Music Assistant library, such as `library://playlist/12`. You can get it from the [Get library items](/actions/music_assistant.get_library/) action.
 Media URI:
-  description: The URI or URIs of the items to add, for example from the [Search Music Assistant](/actions/music_assistant.search/) action.
+  description: The URI or URIs of the items to add, for example from the [Search Music Assistant](/actions/music_assistant.search/) action. An album or playlist adds its tracks. Artists and podcasts are skipped.
 Username:
   description: Edit the playlist as this Music Assistant user. Only playlists this user may edit can be changed. When omitted, the playlist is edited as the Home Assistant user who started the action, if that user is linked to a Music Assistant user. If there is no linked user, the action runs as the default account.
 {% endoptions_ui %}
@@ -63,7 +63,7 @@ playlist:
   required: true
   type: string
 media_id:
-  description: The URI or URIs of the items to add.
+  description: The URI or URIs of the items to add. An album or playlist adds its tracks. Artists and podcasts are skipped.
   required: true
   type: [string, list]
 username:
@@ -72,10 +72,34 @@ username:
   type: string
 {% endoptions_yaml %}
 
-This example adds the item that is playing on the kitchen speaker to a playlist, using the [Get queue details](/actions/music_assistant.get_queue/) action to find it:
+## Good to know
+
+- Only playlists in the Music Assistant library can be changed. A playlist from a streaming provider must be added to the library first.
+- Items the playlist can't hold are skipped. For example, a playlist of a streaming provider only takes tracks that are available on that provider.
+- Music Assistant adds the items in the background, so it can take a moment before they show up in the playlist. Errors while adding them are not reported back to Home Assistant.
+- Editing a playlist as a specific Music Assistant user requires Music Assistant server version 2.11 or later.
+
+{% include actions/try_it.md %}
+
+{% include actions/more_examples.md %}
+
+### Script: save the song that is playing
+
+Like the song that is playing in the kitchen? Start this script from a dashboard button to add it to your favorite playlist.
+
+- **Action**: Get playerQueue details
+  - **Target**: Kitchen speaker
+  - **Response variable**: `queue_info`
+- **Action**: Add to playlist
+  - **Music Assistant instance**: your Music Assistant instance
+  - **Playlist**: `library://playlist/12`
+  - **Media URI**: `{{ queue_info['media_player.kitchen_speaker'].current_item.media_item.uri }}`
+
+{% details "YAML example for saving the song that is playing" %}
 
 {% example %}
 script: |
+  alias: "Save the song playing in the kitchen"
   sequence:
     - action: music_assistant.get_queue
       target:
@@ -90,11 +114,46 @@ script: |
              .current_item.media_item.uri }}
 {% endexample %}
 
-## Good to know
+{% enddetails %}
 
-- Only playlists in the Music Assistant library can be changed. A playlist from a streaming provider must be added to the library first.
-- Music Assistant adds the items in the background, so it can take a moment before they show up in the playlist. Errors while adding them, such as an item that can't be part of a playlist, are not reported back to Home Assistant.
-- Editing a playlist as a specific Music Assistant user requires Music Assistant server version 2.11 or later.
+### Automation: save the song by voice
+
+Ask your voice assistant to keep the song that is playing, without picking up your phone.
+
+- **Trigger**: Sentence
+  - **Sentence**: `save this song`
+- **Action**: Get playerQueue details
+  - **Target**: Kitchen speaker
+  - **Response variable**: `queue_info`
+- **Action**: Add to playlist
+  - **Music Assistant instance**: your Music Assistant instance
+  - **Playlist**: `library://playlist/12`
+  - **Media URI**: `{{ queue_info['media_player.kitchen_speaker'].current_item.media_item.uri }}`
+
+{% details "YAML example for saving the song by voice" %}
+
+{% example %}
+automation: |
+  alias: "Save the kitchen song by voice"
+  triggers:
+    - trigger: conversation
+      command: "save this song"
+  actions:
+    - action: music_assistant.get_queue
+      target:
+        entity_id: media_player.kitchen_speaker
+      response_variable: queue_info
+    - action: music_assistant.add_to_playlist
+      data:
+        config_entry_id: 01JEXNDHT21V0BHJXM7A5SZANV
+        playlist: "library://playlist/12"
+        media_id: >-
+          {{ queue_info['media_player.kitchen_speaker']
+             .current_item.media_item.uri }}
+    - set_conversation_response: "Saved to your playlist."
+{% endexample %}
+
+{% enddetails %}
 
 {% include actions/stuck.md %}
 
