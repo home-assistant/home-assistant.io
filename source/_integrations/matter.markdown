@@ -379,6 +379,34 @@ Home Assistant Matter updates currently don't work for Thread devices on a Threa
 
 You have a device that takes button presses as inputs (such as a Tuo Smart Button, VTM31SN dimmer by Inovelli, or the Matter Pushbutton Module by Innovation Matters) and now want to trigger an automation based on that button press. To learn how to create an automation triggered by a button press, refer to this [tutorial](/integrations/event/#automating-on-a-button-press).
 
+## Naming device endpoints with labels
+
+Some Matter devices have several parts of the same kind, called endpoints. For example, a wall switch with several buttons, or a power strip with several outlets. To tell them apart, Home Assistant adds a suffix in parentheses to the names of their entities. The suffix is the first of these that the endpoint has:
+
+- The **Label** entry of the user label that is stored on the device.
+- For some manufacturers, a label that was set at the factory.
+- The endpoint number.
+
+For example, a switch whose first button has the label `Lights` has a **Button (Lights)** entity.
+
+The user label is stored on the device. It stays when you add the device again, and other Matter controllers see the same label.
+
+### Changing the label of an endpoint
+
+For each endpoint that supports user labels, Home Assistant adds a **Label** entity under **Configuration** on the device page.
+
+1. Go to {% my devices title="**Settings** > **Devices & services** > **Devices**" %} and select your Matter device.
+2. Under **Configuration**, select the **Label** entity of the endpoint, for example **Label (1)**.
+3. Enter the new label and press **Enter**.
+   - A label can have up to 16 characters.
+   - To remove the label, clear the field.
+
+The names of the endpoint's entities change to the new label. This also happens when the label is changed from another Matter controller. An entity that you renamed in Home Assistant keeps your name, and entity IDs don't change.
+
+{% tip %}
+If a label that came with the device is wrong, you can correct it here. Consider also reporting it to the manufacturer so they can fix it in a firmware update.
+{% endtip %}
+
 ## Experiment with Matter using a ESP32 dev board
 
 You do not yet have any Matter-compatible hardware but you do like to try it out or maybe create your own DIY Matter device? We have [prepared a page for you](https://nabucasa.github.io/matter-example-apps/) where you can easily flash Matter firmware to a supported ESP32 development board. We recommend the M5 Stamp C3 device running the Lighting app.
