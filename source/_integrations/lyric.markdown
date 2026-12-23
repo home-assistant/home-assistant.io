@@ -4,7 +4,13 @@ ha_release: 2021.3
 ha_domain: lyric
 ---
 
-The **Honeywell Lyric** {% term integration %} integrates the Lyric thermostat platform into Home Assistant.
+The **Honeywell Lyric** {% term integration %} connects your [Honeywell Home](https://www.honeywellhome.com/) smart thermostats to Home Assistant.
+
+It works with the thermostats you control with the Resideo app (formerly the Honeywell Home app): the Round and the T-Series, such as the T5, T6, T9, and T10.
+Resideo makes these thermostats and sells them under the Honeywell Home name. Lyric is the name it uses for the online service they connect to.
+
+With this integration, you can change the temperature and mode of your thermostat from Home Assistant, follow its temperature and humidity readings, and use it in automations.
+For example, you can keep the current temperature for a few more hours when you stay up late.
 
 ## Setup
 
@@ -94,3 +100,14 @@ An extra set of sensors is created for each room sensor accessory paired with a 
 - **Emergency heat**
   - **Description**: Turns emergency heat on or off. While it's on, the thermostat's climate entity shows its mode as **Heat**. Turning it off sets the thermostat back to **Heat**.
   - **Available for**: Thermostats that offer emergency heat as a mode, usually ones controlling a heat pump with backup heat.
+
+{% include integrations/actions.md %}
+
+## Removing the integration
+
+This integration follows standard integration removal.
+
+{% include integrations/remove_device_service.md %}
+
+Removing the integration doesn't remove the app you created on the Honeywell developer site.
+It stays in your developer account, under **My Apps** on the [developer site](https://developer.honeywellhome.com). You can leave it there, and use its **Consumer Key** and **Consumer Secret** again if you set up the integration later.
