@@ -73,6 +73,8 @@ The **Škoda** integration provides the following entities. The available entiti
 - **Air conditioning**: Whether the air conditioning is running.
 - **Auxiliary heating**: Whether the auxiliary heating is running, for equipped vehicles.
 - **Moving**: Whether the vehicle is moving, for vehicles that report their parking position.
+- **Front window heating** and **Rear window heating**: Whether the electric window heating is running. Not created if the vehicle reports that it doesn't have it.
+- **Battery care mode**: Whether battery care is turned on, for vehicles that support charging. Not created if the vehicle doesn't report it.
 
 ### Climate
 
@@ -158,7 +160,7 @@ The Škoda public API enforces a rate limit per Vehicle Identification Number (V
 
 ## Known limitations
 
-- The integration can start and stop charging, active ventilation, and the air conditioning, and change the charge limit and the target cabin temperature. It cannot control auxiliary heating, schedule charging, or lock or unlock the vehicle.
+- The integration can start and stop charging, active ventilation, and the air conditioning, and change the charge limit and the target cabin temperature. It cannot schedule charging, lock or unlock the vehicle, or control auxiliary heating, window heating, or battery care.
 - Available sensors depend on the vehicle's model, powertrain, equipment, and the validity of Škoda Connect licenses.
 
 ## Troubleshooting
