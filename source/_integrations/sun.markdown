@@ -126,6 +126,19 @@ The sensors are also available as attributes on the `sun.sun` entity for backwar
 | Elevation     | Solar elevation. This is the angle between the sun and the horizon. Negative values mean the sun is below the horizon. |
 | Azimuth       | Solar azimuth. The angle is shown clockwise from north.                                                                |
 
+### Observer sensors
+
+The integration also provides diagnostic sensors that show the observer: the position on Earth that the sun entity and sensors are calculated for.
+Use them to check that a change of your home location or elevation is used in the calculations.
+These sensors are disabled by default and are not available as attributes on the `sun.sun` entity.
+
+- **Observer latitude**
+  - **Description**: The latitude used for the calculations.
+- **Observer longitude**
+  - **Description**: The longitude used for the calculations.
+- **Observer elevation**
+  - **Description**: The elevation above sea level used for the calculations.
+
 ## Binary sensors
 
 The binary sensors are also available as attributes on the `sun.sun` entity for backward compatibility.
