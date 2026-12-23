@@ -88,6 +88,16 @@ Grouping puts related items together under a shared heading. Unlike filtering, i
 
 3. To sort the items, select **Sort by** and choose a column. You can also select a column header to sort by that column. Select it again to reverse the order.
 
+### Using the menu on a group heading
+
+Some group headings have a three dots {% icon "mdi:dots-vertical" %} menu with actions for their group:
+
+- When you group devices or entities by **Integration**, select **Open integration** in the menu to go to the integration's page.
+  Only groups with a single integration have this menu.
+  On the devices page, the **No integration** group and groups that list more than one integration don't have it.
+- When you group a table by **Area**, select **Edit area** in the menu to [change the area's details](/docs/organizing/areas/#editing-an-area), or **Open area** to go to the area's page.
+  The **Ungrouped** group, which holds the items without an area, doesn't have this menu.
+
 ## Customizing columns
 
 You can choose which columns a table shows, and in which order.

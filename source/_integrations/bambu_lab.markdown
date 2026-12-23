@@ -30,6 +30,7 @@ The integration works with Bambu Lab 3D printers that are connected to your loca
 - P1P
 - P1S
 - P2S
+- P3C
 - X1 Carbon
 - X1E
 - X2D
@@ -112,6 +113,9 @@ Home Assistant only adds the buttons if the printer accepts commands. A printer 
   - **Description**: What the printer is doing.
   - **Options**: Idle, Initializing, Slicing, Preparing, Printing, Paused, Finished, Failed
   - **Available for printers**: all
+- **Job name**
+  - **Description**: The name of the print job, as the printer shows it.
+  - **Available for printers**: all
 - **Print progress**
   - **Description**: How far along the current print is, in percent.
   - **Available for printers**: all
@@ -137,12 +141,83 @@ Home Assistant only adds the buttons if the printer accepts commands. A printer 
   - **Options**: Left, Right
   - **Available for printers**: Printers with two nozzles, like the H2C, H2D, and X2D.
   - **Remarks**: Has no value while the printer switches between its nozzles.
+- **Loaded filament**
+  - **Description**: The filament that is loaded in the nozzle: its name, or its type when the printer has no name for it.
+  - **Available for printers**: Printers with one nozzle.
+  - **Remarks**: Shows **None** while no filament is loaded.
+- **Left loaded filament** and **Right loaded filament**
+  - **Description**: The filament that is loaded in the left and the right nozzle.
+  - **Available for printers**: Printers with two nozzles, like the H2C, H2D, and X2D.
+  - **Remarks**: Each sensor shows **None** while no filament is loaded in its nozzle.
+- **Loaded filament type**
+  - **Description**: The type of the filament that is loaded in the nozzle, like PLA or PETG. This is a diagnostic entity.
+  - **Available for printers**: Printers with one nozzle.
+  - **Remarks**: Shows **None** while no filament is loaded.
+- **Left loaded filament type** and **Right loaded filament type**
+  - **Description**: The type of the filament that is loaded in the left and the right nozzle. These are diagnostic entities.
+  - **Available for printers**: Printers with two nozzles, like the H2C, H2D, and X2D.
+  - **Remarks**: Each sensor shows **None** while no filament is loaded in its nozzle.
 - **Bed temperature**
   - **Description**: The temperature of the bed.
   - **Available for printers**: all
 - **Chamber temperature**
   - **Description**: The temperature inside the chamber of the printer.
   - **Available for printers**: Printers that measure the temperature of their chamber. The A1, A1 mini, A2L, P1P, and P1S do not have this sensor.
+
+### AMS units
+
+Home Assistant adds each AMS that is connected to the printer as a device of its own. The device gets the name that the Bambu Lab apps show for the AMS, like **AMS-A**, **AMS-B**, or **HT-A**, and has the following entities.
+
+- **Humidity**
+  - **Description**: The humidity inside the AMS, in percent.
+  - **Available for**: AMS units that measure the humidity, like the AMS 2 Pro and the AMS HT.
+- **Temperature**
+  - **Description**: The temperature inside the AMS.
+  - **Available for**: AMS units that measure the temperature, like the AMS 2 Pro and the AMS HT.
+- **Drying**
+  - **Description**: Whether the AMS is drying its filament.
+  - **Available for**: AMS units that can dry filament, like the AMS 2 Pro and the AMS HT.
+- **Drying finish**
+  - **Description**: The date and time the AMS is expected to finish drying its filament.
+  - **Available for**: AMS units that can dry filament, like the AMS 2 Pro and the AMS HT.
+  - **Remarks**: Calculated from the remaining time the printer reports. Only has a value while the AMS is drying. To keep the value steady, it only changes when the estimate moves by two minutes or more.
+- **Slot 1** to **Slot 4**
+  - **Description**: The filament in a slot of the AMS: its name, or its type when the printer has no name for it.
+  - **Available for**: all
+  - **Remarks**: Shows **Empty** when the slot has no spool. Has no value when the printer knows nothing about the spool in the slot.
+- **Slot 1 remaining** to **Slot 4 remaining**
+  - **Description**: How much filament is left on the spool in a slot of the AMS, in percent. This is a diagnostic entity.
+  - **Available for**: all
+  - **Remarks**: Only has a value for a Bambu Lab spool with a tag that the printer read.
+
+On an AMS with one slot, like the AMS HT, the slot entities have no number.
+
+Some printers only report the humidity, the temperature, and the drying of an AMS with recent firmware. With older firmware, Home Assistant doesn't add these entities. If you update the firmware or connect an AMS after you add the printer, reload the integration to get them.
+
+### Hotend rack and tool rack
+
+Home Assistant adds the rack of the printer as a device of its own. A printer that swaps hotends, like the H2C, has a **Hotend rack**. A printer that changes tools, like the H3C and the P3C, has a **Tool rack**. The device has the following sensors.
+
+- **Mounted hotend**
+  - **Description**: The hotend of the rack that is on the toolhead.
+  - **Options**: One for each slot of the rack, like **Hotend 1**, and **None**
+  - **Available for printers**: Printers with a hotend rack, like the H2C.
+  - **Remarks**: Shows **None** while no hotend of the rack is on the toolhead.
+- **Active tool**
+  - **Description**: The tool of the rack that is on the toolhead.
+  - **Options**: One for each tool, like **Tool 1**, and **None**
+  - **Available for printers**: Printers that change tools, like the H3C and the P3C.
+  - **Remarks**: Shows **None** while all tools are parked.
+- **Hotend 1**, **Hotend 2**, and so on
+  - **Description**: The hotend that belongs in a slot of the rack: the flow and the diameter of its nozzle, like **Standard 0.4 mm** or **High flow 0.6 mm**.
+  - **Available for printers**: Printers with a hotend rack, like the H2C.
+  - **Remarks**: Shows **Empty** when no hotend belongs in the slot.
+- **Tool 1**, **Tool 2**, and so on
+  - **Description**: The tool that belongs in a slot of the rack: the flow and the diameter of its nozzle, like **Standard 0.4 mm**, or **Cutter** or **Pen** for a tool that doesn't print.
+  - **Available for printers**: Printers that change tools, like the H3C and the P3C.
+  - **Remarks**: Shows **Empty** when no tool belongs in the slot.
+
+A slot keeps showing its hotend or its tool while it is on the toolhead.
 
 ## Bambu Lab automation examples
 
