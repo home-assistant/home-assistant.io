@@ -413,12 +413,6 @@
       margin-left: var(--space-small);
       order: 0;
     }
-
-    /* Last in the bar: its padding hangs over the edge, so the count
-       itself lines up with the content below. */
-    .menu .nav-github {
-      margin-right: calc(var(--space-medium) * -1);
-    }
   }
 
   /* Just above the desk breakpoint the bar has only a few pixels to
@@ -429,10 +423,6 @@
     .menu > li > a:not(.nav-button),
     .docsearch .DocSearch-Button {
       padding-inline: var(--space-small);
-    }
-
-    .menu .nav-github {
-      margin-right: calc(var(--space-small) * -1);
     }
   }
 }

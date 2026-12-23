@@ -1,7 +1,7 @@
 ---
 // Site header: logo, version badge, main navigation with its
-// dropdowns, the search mount point, the "Get started" call to action
-// and the GitHub link with its star count.
+// dropdowns, the search mount point, the GitHub link with its star
+// count and the "Get started" call to action.
 //
 // Ports the structure and layout of the Jekyll header in
 // `source/_includes/site/header.html` (placed by
@@ -196,6 +196,17 @@ const versionTitle =
           <div class="docsearch" id="docsearch"></div>
         </li>
 
+        <li class="nav-github">
+          {/* Without a star count, the icon stands alone. */}
+          <a
+            href="https://github.com/home-assistant/core"
+            aria-label={`Home Assistant on GitHub${stars ? `, ${stars} stars` : ""}`}
+          >
+            <Icon name="github" />
+            {stars}
+          </a>
+        </li>
+
         <li class="nav-cta">
           {/* The secondary scheme in its on-dark colors over the
               homepage hero, where the primary cyan would blend into the
@@ -208,17 +219,6 @@ const versionTitle =
           >
             Get started
           </Button>
-        </li>
-
-        <li class="nav-github">
-          {/* Without a star count, the icon stands alone. */}
-          <a
-            href="https://github.com/home-assistant/core"
-            aria-label={`Home Assistant on GitHub${stars ? `, ${stars} stars` : ""}`}
-          >
-            <Icon name="github" />
-            {stars}
-          </a>
         </li>
       </ul>
     </nav>
@@ -627,12 +627,6 @@ const versionTitle =
     .nav-cta {
       margin-left: var(--space-small);
     }
-
-    /* Last in the bar: its padding hangs over the edge, so the count
-       itself lines up with the content below. */
-    .menu .nav-github {
-      margin-right: calc(var(--space-medium) * -1);
-    }
   }
 
   /* Just above the desk breakpoint the bar has only a few pixels to
@@ -643,10 +637,6 @@ const versionTitle =
     .menu > li > a:not(.button),
     .docsearch :global(.DocSearch-Button) {
       padding-inline: var(--space-small);
-    }
-
-    .menu .nav-github {
-      margin-right: calc(var(--space-small) * -1);
     }
   }
 </style>
