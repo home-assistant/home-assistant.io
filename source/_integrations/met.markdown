@@ -44,6 +44,7 @@ Forecasts additionally include precipitation and precipitation probability.
 The integration also provides diagnostic sensors for each configured location.
 Use them to check which location the current forecast is for, for example, after your home location has changed.
 These sensors are disabled by default.
+To use them, refer to [Disabling or enabling an entity](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
 
 - **Forecast latitude**
   - **Description**: The latitude that Met.no returned the current forecast for. Coordinates are rounded to 4 decimals, so this can differ slightly from the location you configured.
