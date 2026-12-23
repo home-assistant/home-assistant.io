@@ -23,6 +23,8 @@ The integration supports Imou cameras, gateways, plugs, color bulbs, and sensors
 
 Which entities appear depends on the device. For example, pan and tilt buttons are created only when the device supports them, and a battery sensor appears only when the device reports a battery level.
 
+Multi-channel devices (such as dual-lens cameras and NVRs) and accessories paired to a gateway are grouped under their parent device in Home Assistant.
+
 Add or remove devices in the Imou Open Platform or the Imou app. Home Assistant picks up the change on the next refresh. See [Data updates](#data-updates).
 
 ## Prerequisites
