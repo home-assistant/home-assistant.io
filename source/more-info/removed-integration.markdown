@@ -12,6 +12,7 @@ Possible reasons for the removal:
 - It's no longer working.
 - It does not comply with the rules described in our [ADR's][architecture-repo].
 - It does not follow our [design guidelines][dev-docs] for integrations.
+- We received a legal request to remove it, such as a DMCA takedown notice.
 
 For alternative integrations have a look at the list of our [integrations here][integrations].
 
