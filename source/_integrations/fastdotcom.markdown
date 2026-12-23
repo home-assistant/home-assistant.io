@@ -17,6 +17,7 @@ The integration provides the following sensors:
 - **Download**: The download speed in Mbit/s.
 - **Upload**: The upload speed in Mbit/s.
 - **Unloaded ping**: The latency in milliseconds while the connection is idle.
+- **Loaded ping**: The latency in milliseconds while the download test is running.
 
 ## Notes
 
