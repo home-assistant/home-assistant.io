@@ -28,7 +28,7 @@ mobile_app:
 
 ## Native audio playback on iOS
 
-The iOS Companion app can expose an opt-in `media_player` entity for native audio playback. Enable **Prefer Native Player** and **Allow Home Assistant Playback Control** in the Companion app. When the app is connected to Home Assistant, this entity lets Home Assistant play media sources and audio URLs on the iPhone or iPad.
+The iOS Companion app can play audio natively when **Prefer Native Player** is enabled in the app. To also expose a `media_player` entity that Home Assistant can use to control playback on the iPhone or iPad, enable **Allow Home Assistant Playback Control**.
 
 For setup instructions and media compatibility limitations, see the [Companion documentation](https://companion.home-assistant.io/docs/integrations/ios-native-audio).
 
