@@ -74,7 +74,7 @@ The **Škoda** integration provides the following entities. The available entiti
 - **Auxiliary heating**: Whether the auxiliary heating is running, for equipped vehicles.
 - **Moving**: Whether the vehicle is moving, for vehicles that report their parking position.
 - **Front window heating** and **Rear window heating**: Whether the electric window heating is running. Not created if the vehicle reports that it doesn't have it.
-- **Battery care mode**: Whether battery care is turned on, for vehicles that support charging. Not created if the vehicle doesn't report it.
+- **Battery care mode**: Whether battery care is turned on, for vehicles that support charging. Not created if the vehicle reports its charging settings without it.
 
 ### Climate
 
