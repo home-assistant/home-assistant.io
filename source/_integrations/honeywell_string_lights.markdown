@@ -28,7 +28,7 @@ If you replace your RF transmitter, you can switch the lights to the new one wit
 3. Next to the lights, select the three dots {% icon "mdi:dots-vertical" %} menu and choose **Reconfigure**.
 4. Select the RF transmitter you want to use, then select **Submit**.
 
-As during setup, an RF transmitter can only be used for one set of Honeywell String Lights.
+The same rule as during setup applies: an RF transmitter can only be used for one set of Honeywell String Lights.
 
 ## Assumed state
 
