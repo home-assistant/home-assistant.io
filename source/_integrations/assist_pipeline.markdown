@@ -62,6 +62,8 @@ Prerequisites:
 Home Assistant saves the recordings in temporary storage.
 It deletes them when Home Assistant restarts, after one day, and when they take up more than 50 MB. It deletes the oldest recordings first.
 
+If something other than a folder is in the way, such as a link or a file, Home Assistant doesn't record and shows a repair in **Settings** > **System** > **Repairs**. If you select **Submit**, Home Assistant deletes it and creates the folder again.
+
 When you're done, [turn off debug recording](#turning-off-debug-recording).
 
 ### Turning off debug recording
@@ -104,7 +106,7 @@ Prerequisites:
    - `01_stt-*.wav`: the audio that was sent to speech-to-text.
    - `00_wake-*.wav`: the wake word audio.
 
-Home Assistant never deletes the recordings in your own folder. You need to remove them yourself.
+Home Assistant doesn't delete the recordings in your own folder unless you set `max_size_mb` or `max_age`.
 When you're done, remove the `debug_recording` section, restart Home Assistant, and delete the folder with the recordings.
 
 ### Debug recording options
@@ -127,11 +129,11 @@ debug_recording:
       required: false
       type: string
     max_size_mb:
-      description: The maximum size of all recordings in megabytes. When the recordings take up more, Home Assistant deletes the oldest ones. The default is 50. You can't use this option together with `dir`, because Home Assistant doesn't delete anything in your own folder.
+      description: The maximum size of all recordings in megabytes. When the recordings take up more, Home Assistant deletes the oldest ones. By default, this is 50 for temporary storage and not limited for a folder you set with `dir`.
       required: false
       type: integer
     max_age:
-      description: How long Home Assistant keeps a recording. The default is 1 day. You can't use this option together with `dir`, because Home Assistant doesn't delete anything in your own folder.
+      description: How long Home Assistant keeps a recording. By default, this is 1 day for temporary storage and not limited for a folder you set with `dir`.
       required: false
       type: time
 {% endconfiguration %}
