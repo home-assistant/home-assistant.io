@@ -40,7 +40,9 @@ There is currently support for the following Home Assistant Platforms:
 - [Dashboard displays](#dashboards)
 - [Button](#favorite-current-song-button)
 - [Switch](#queue-settings)
+- [Switch](#dsp)
 - [Number](#playback-speed)
+- [Select](#dsp-preset)
 - [Sensor](#sleep-timer)
 
 Depending on the player provider, additional platforms are supported: [Number, Select, Sensor, Switch, Text](#player-options).
@@ -111,6 +113,12 @@ The switches belong to the player's own queue. While a player plays along with a
 
 These entities require Music Assistant server version 2.11 or later.
 
+### DSP
+
+The Music Assistant integration creates a **DSP** switch entity for each player, except for group players, which use the DSP settings of each of their members. It turns the DSP of the player on or off. Turning it off keeps the DSP settings, including the selected DSP preset, so turning it back on restores them.
+
+The **DSP** entity is disabled by default. To use it, [enable the entity](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) first. It requires Music Assistant server version 2.11 or later. Switching the DSP needs the right to change player settings: it works when Home Assistant uses the Music Assistant app or is set up with a Music Assistant administrator account.
+
 ### Playback speed
 
 The Music Assistant integration creates a **Playback speed** number entity for each player. It sets the speed of the current item in the player's queue, from half speed (0.5) to three times the normal speed (3.0). This works for audiobooks and podcast episodes, also while they are paused. For any other item, such as music, and while the queue is empty, the entity is unavailable.
@@ -118,6 +126,12 @@ The Music Assistant integration creates a **Playback speed** number entity for e
 While a player plays along with another player, the entity sets the speed in the queue of that other player.
 
 The **Playback speed** entity is disabled by default. To use it, [enable the entity](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) first. It requires Music Assistant server version 2.11 or later.
+
+### DSP preset
+
+The Music Assistant integration creates a **DSP preset** select entity for each player, except for group players, which use the DSP settings of each of their members. It lists the DSP presets you saved in Music Assistant and shows the preset of the player's DSP settings, also while its DSP is off. When you change the player's DSP settings in Music Assistant so they no longer match the preset, it shows no preset. Selecting a preset applies it to the player and turns its DSP on. The entity is unavailable while you have no DSP presets.
+
+The **DSP preset** entity is disabled by default. To use it, [enable the entity](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) first. It requires Music Assistant server version 2.11 or later. Changing the preset needs the right to change player settings: it works when Home Assistant uses the Music Assistant app or is set up with a Music Assistant administrator account.
 
 ### Sleep timer
 
