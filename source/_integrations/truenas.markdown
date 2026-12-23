@@ -1,5 +1,5 @@
 ---
-title: TrueNAS CE
+title: TrueNAS
 description: Instructions on how to monitor a TrueNAS Community Edition system with Home Assistant.
 ha_categories:
   - computers_network.nas_servers
@@ -7,7 +7,7 @@ ha_release: "2026.12"
 ha_iot_class: Local Polling
 ha_codeowners:
   - '@kayl-codes'
-ha_domain: truenas_ce
+ha_domain: truenas
 ha_config_flow: true
 ha_integration_type: device
 ha_platforms:
@@ -15,7 +15,7 @@ ha_platforms:
 ha_quality_scale: bronze
 ---
 
-The **TrueNAS CE** {% term integration %} lets you monitor a [TrueNAS](https://www.truenas.com/) Community Edition system from Home Assistant. It reads the system health and the network traffic of your NAS over the TrueNAS API.
+The **TrueNAS** {% term integration %} lets you monitor a [TrueNAS](https://www.truenas.com/) Community Edition system from Home Assistant. It reads the system health and the network traffic of your NAS over the TrueNAS API.
 
 Common use cases include:
 
@@ -94,7 +94,7 @@ The integration adds these sensors for every interface whose link is up. If an i
 
 Memory sizes are shown in GiB and network traffic in MB/s by default. You can change the unit in the settings of each sensor.
 
-## TrueNAS CE automation examples
+## TrueNAS automation examples
 
 These examples assume your TrueNAS system has the hostname `truenas`. The entity IDs start with the hostname of your system, so adjust them if yours is different.
 
