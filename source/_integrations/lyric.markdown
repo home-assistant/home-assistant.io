@@ -94,3 +94,10 @@ An extra set of sensors is created for each room sensor accessory paired with a 
 - **Emergency heat**
   - **Description**: Turns emergency heat on or off. While it's on, the thermostat's climate entity shows its mode as **Heat**. Turning it off sets the thermostat back to **Heat**.
   - **Available for**: Thermostats that offer emergency heat as a mode, usually ones controlling a heat pump with backup heat.
+
+## Times
+
+- **Hold until**
+  - **Description**: The time when the thermostat goes back to its schedule. Set a time to keep the current target temperature until then. If that time has already passed today, the hold lasts until the same time tomorrow. While the thermostat isn't holding until a set time, the state is unknown.
+  - **Available for**: T-Series thermostats, such as the T6 and T9. The Lyric Round doesn't support holds.
+  - **Remarks**: The time has to match the steps your thermostat works in, usually 10 or 15 minutes. Home Assistant sends the hour as soon as you move on to the minutes, so make sure you enter the full time. To end the hold early, set the preset of the thermostat to **NoHold**.
