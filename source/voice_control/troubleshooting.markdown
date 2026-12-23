@@ -150,7 +150,7 @@ Speech-to-text can only understand what the microphone picks up. Background nois
 2. Listen to what Home Assistant received from the device.
    - For the steps, refer to [Recording voice commands for debugging](/integrations/assist_pipeline/#recording-voice-commands-for-debugging).
    - If your voice is clear in the recording, but speech-to-text still gets it wrong, the problem is in speech-to-text, not in the device.
-3. When you're done, [turn off debug recording](/integrations/assist_pipeline/#turning-off-debug-recording), and delete the recordings.
+3. When you're done, [turn off debug recording](/integrations/assist_pipeline/#turning-off-debug-recording).
 
 {% enddetails %}
 
