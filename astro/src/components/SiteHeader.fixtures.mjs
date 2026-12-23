@@ -10,8 +10,8 @@ export default {
   // Full-width component: render it edge to edge in the component browser.
   wide: true,
   description:
-    "Logo, version badge, main navigation, search mount point and the " +
-    "\u201cGet started\u201d call to action. Collapses into a menu panel below 1140px.",
+    "Logo, version badge, main navigation, search mount point, the " +
+    "\u201cGet started\u201d call to action and the GitHub star count. Collapses into a menu panel below 1140px.",
   variants: [
     {
       name: "default",
@@ -20,6 +20,7 @@ export default {
         version: "2026.9.2",
         versionUrl: "/blog/2026/09/02/release-20269/",
         releasedOn: "2026-09-11",
+        stars: "93k",
       },
       liquid: "{% include site/header.html %}",
     },
@@ -30,6 +31,7 @@ export default {
         version: "2026.9.2",
         versionUrl: "/blog/2026/09/02/release-20269/",
         releasedOn: "2026-09-11",
+        stars: "93k",
       },
     },
     {
@@ -39,6 +41,7 @@ export default {
         version: "2026.9.2",
         versionUrl: "/blog/2026/09/02/release-20269/",
         releasedOn: "2026-09-11",
+        stars: "93k",
       },
     },
     {
@@ -50,10 +53,11 @@ export default {
         version: "2026.9.2",
         versionUrl: "/blog/2026/09/02/release-20269/",
         releasedOn: "2026-09-11",
+        stars: "93k",
       },
     },
     {
-      name: "without a version badge",
+      name: "without a version badge or star count",
       props: { pathname: "/blog/" },
     },
   ],

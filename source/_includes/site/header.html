@@ -63,6 +63,12 @@
         label and an arrow circle. {%- endcomment %}
         <a class="nav-button" href="/installation/"><span class="label">Get started</span><span class="icon" aria-hidden="true"></span></a>
       </li>
+      <li class="nav-github">
+        {%- comment -%} The count comes from `rake github_data`. Without it,
+        the icon stands alone. {%- endcomment %}
+        {%- assign stars = site.data.github_data.stars_label %}
+        <a href="https://github.com/home-assistant/core" aria-label="Home Assistant on GitHub{% if stars %}, {{ stars }} stars{% endif %}">{% icon "simple-icons:github" %}{% if stars %} {{ stars }}{% endif %}</a>
+      </li>
     </ul>
   </nav>
 </div>

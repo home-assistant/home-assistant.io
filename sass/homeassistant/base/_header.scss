@@ -284,7 +284,7 @@
      desktop-bar DOM order. */
 
   /* Scoped under .menu to outrank the panel's full-width items. */
-  .menu :is(.nav-cta, .nav-search) {
+  .menu :is(.nav-cta, .nav-search, .nav-github) {
     width: auto;
   }
 
@@ -294,8 +294,15 @@
     order: -2;
   }
 
-  .nav-search {
+  .nav-search,
+  .nav-github {
     order: -1;
+  }
+
+  /* Right beside the search in the panel. The negative margin makes the
+     link as tall as the call to action, so the two line up. */
+  .menu .nav-github a:not(.nav-button) {
+    margin: calc(var(--space-xsmall) * -1) 0;
   }
 
   /* DocSearch renders its button into the empty container; reduce it to
@@ -397,13 +404,20 @@
 
     /* In the bar they follow the navigation instead of leading it. */
     .nav-cta,
-    .nav-search {
+    .nav-search,
+    .nav-github {
       order: 0;
     }
 
     .menu .nav-cta {
       margin-left: var(--space-small);
       order: 0;
+    }
+
+    /* Last in the bar: its padding hangs over the edge, so the count
+       itself lines up with the content below. */
+    .menu .nav-github {
+      margin-right: calc(var(--space-medium) * -1);
     }
   }
 
@@ -415,6 +429,10 @@
     .menu > li > a:not(.nav-button),
     .docsearch .DocSearch-Button {
       padding-inline: var(--space-small);
+    }
+
+    .menu .nav-github {
+      margin-right: calc(var(--space-small) * -1);
     }
   }
 }

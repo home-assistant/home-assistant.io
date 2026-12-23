@@ -1,6 +1,6 @@
 // Site-wide data shared with the Jekyll build: settings from the
 // repository's _config.yml, the latest release (for the header's
-// version badge).
+// version badge) and the GitHub star count.
 //
 // _config.yml is read with a deliberately small reader instead of a
 // YAML package (see the ground rules in astro/README.md): it supports
@@ -67,6 +67,19 @@ export const release = {
   releasedOn: setting("date_released"),
   url: latestReleasePost(),
 };
+
+// The star count of Home Assistant Core as the header shows it ("93k").
+// `rake github_data` writes the file; without it there is no count.
+function readGithubStars() {
+  try {
+    const file = path.join(root, "source/_data/github_data.json");
+    return JSON.parse(fs.readFileSync(file, "utf8")).stars_label;
+  } catch {
+    return undefined;
+  }
+}
+
+export const githubStars = readGithubStars();
 
 // Deploy details from Netlify's build environment, as Jekyll's
 // `site.netlify` (plugins/environment_variables.rb), with the same

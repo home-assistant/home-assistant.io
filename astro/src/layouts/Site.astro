@@ -15,7 +15,7 @@ import SiteHead from "../components/SiteHead.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import DocSearch from "../components/DocSearch.astro";
-import { release } from "../lib/site.mjs";
+import { githubStars, release } from "../lib/site.mjs";
 import "../styles/tokens.scss";
 
 // `image` is the page's social sharing picture (Jekyll's `og_image`).
@@ -45,6 +45,7 @@ const { title, description, image, noindex, stickyHeader = true } =
         version={release.version}
         versionUrl={release.url}
         releasedOn={release.releasedOn}
+        stars={githubStars}
       />
     </div>
 

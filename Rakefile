@@ -43,6 +43,8 @@ task :generate do
   abort("Generating version data failed") unless success
   success = system "rake installer_data"
   abort("Looking up the Home Assistant Installer failed") unless success
+  success = system "rake github_data"
+  abort("Generating GitHub data failed") unless success
   success = system "rake language_scores_data"
   abort("Generating language scores data failed") unless success
   success = system "rake codeowners_data"
@@ -138,6 +140,7 @@ task :preview, :listen do |t, args|
   system "rake analytics_data"
   system "rake version_data"
   system "rake installer_data"
+  system "rake github_data"
   system "rake language_scores_data"
   system "rake codeowners_data"
   system "rake alerts_data"
@@ -269,6 +272,40 @@ task :installer_data do
 
   File.open(output_file, "w") do |file|
     file.write(JSON.generate(installer))
+  end
+end
+
+desc "Look up the star count of Home Assistant Core on GitHub, for the site header"
+task :github_data do
+  output_file = "#{source_dir}/_data/github_data.json"
+  begin
+    uri = URI('https://api.github.com/repos/home-assistant/core')
+    token = ENV['GITHUB_TOKEN'].to_s
+    response = nil
+    # Use the token when there is one. A token GitHub does not accept is
+    # not worth failing over, because the star count is public.
+    [token, ''].uniq.each do |bearer|
+      request = Net::HTTP::Get.new(uri)
+      request['Accept'] = 'application/vnd.github+json'
+      request['Authorization'] = "Bearer #{bearer}" unless bearer.empty?
+      response = Net::HTTP.start(uri.host, uri.port, use_ssl: true, open_timeout: 10, read_timeout: 20) do |http|
+        http.request(request)
+      end
+      break unless %w[401 403].include?(response.code)
+    end
+    raise "GitHub answered #{response.code}" unless response.is_a?(Net::HTTPSuccess)
+
+    stars = JSON.parse(response.body)['stargazers_count']
+    raise "no usable star count" unless stars.is_a?(Integer) && stars >= 1000
+
+    # Both headers show the label as is. It rounds down, so 93,900 stars
+    # read "93k" and the header never claims more than there are.
+    File.write(output_file, JSON.generate('stars' => stars, 'stars_label' => "#{stars / 1000}k"))
+    puts "## Home Assistant Core has #{stars} stars on GitHub"
+  rescue StandardError => e
+    # Never fail the build over the star count. Without the file, the header
+    # shows the GitHub icon on its own.
+    warn "## Looking up the GitHub star count failed, keeping existing file if any. #{e}"
   end
 end
 

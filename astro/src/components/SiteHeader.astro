@@ -1,7 +1,7 @@
 ---
 // Site header: logo, version badge, main navigation with its
-// dropdowns, the search mount point and the "Get started" call to
-// action.
+// dropdowns, the search mount point, the "Get started" call to action
+// and the GitHub link with its star count.
 //
 // Ports the structure and layout of the Jekyll header in
 // `source/_includes/site/header.html` (placed by
@@ -54,6 +54,7 @@ const {
   version,
   versionUrl,
   releasedOn,
+  stars,
 } = Astro.props;
 
 // Jekyll marks an item active by comparing the first path segment.
@@ -207,6 +208,17 @@ const versionTitle =
           >
             Get started
           </Button>
+        </li>
+
+        <li class="nav-github">
+          {/* Without a star count, the icon stands alone. */}
+          <a
+            href="https://github.com/home-assistant/core"
+            aria-label={`Home Assistant on GitHub${stars ? `, ${stars} stars` : ""}`}
+          >
+            <Icon name="github" />
+            {stars}
+          </a>
         </li>
       </ul>
     </nav>
@@ -487,7 +499,7 @@ const versionTitle =
      desktop-bar DOM order — same as the live site. */
 
   /* Scoped under .menu to outrank the panel's full-width items. */
-  .menu :is(.nav-cta, .nav-search) {
+  .menu :is(.nav-cta, .nav-search, .nav-github) {
     width: auto;
   }
 
@@ -496,8 +508,15 @@ const versionTitle =
     order: -2;
   }
 
-  .nav-search {
+  .nav-search,
+  .nav-github {
     order: -1;
+  }
+
+  /* Right beside the search in the panel. The negative margin makes the
+     link as tall as the call to action, so the two line up. */
+  .menu .nav-github a:not(.button) {
+    margin: calc(var(--space-xsmall) * -1) 0;
   }
 
   /* DocSearch renders its button into the empty container; reduce it to
@@ -600,12 +619,19 @@ const versionTitle =
 
     /* In the bar they follow the navigation instead of leading it. */
     .nav-cta,
-    .nav-search {
+    .nav-search,
+    .nav-github {
       order: 0;
     }
 
     .nav-cta {
       margin-left: var(--space-small);
+    }
+
+    /* Last in the bar: its padding hangs over the edge, so the count
+       itself lines up with the content below. */
+    .menu .nav-github {
+      margin-right: calc(var(--space-medium) * -1);
     }
   }
 
@@ -617,6 +643,10 @@ const versionTitle =
     .menu > li > a:not(.button),
     .docsearch :global(.DocSearch-Button) {
       padding-inline: var(--space-small);
+    }
+
+    .menu .nav-github {
+      margin-right: calc(var(--space-small) * -1);
     }
   }
 </style>
