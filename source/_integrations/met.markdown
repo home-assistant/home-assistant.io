@@ -39,6 +39,21 @@ The entity exposes the following current-weather attributes:
 
 Forecasts additionally include precipitation and precipitation probability.
 
+### Diagnostic sensors
+
+The integration also provides diagnostic sensors for each configured location.
+Use them to check which location the current forecast is for, for example, after your home location has changed.
+These sensors are disabled by default.
+
+- **Forecast latitude**
+  - **Description**: The latitude that Met.no returned the current forecast for. Coordinates are rounded to 4 decimals, so this can differ slightly from the location you configured.
+- **Forecast longitude**
+  - **Description**: The longitude that Met.no returned the current forecast for, rounded in the same way.
+- **Last forecast retrieval**
+  - **Description**: The date and time when the current forecast was last retrieved from Met.no. The integration can reuse a retrieved forecast for 3 hours or longer, so this does not change with every update.
+
+If retrieving a forecast fails, these sensors become unavailable together with the weather entity.
+
 ## Data updates
 
 The integration {% term polling polls %} weather data every 55 to 65 minutes. The polling interval is randomized to spread load across the Met.no API.
