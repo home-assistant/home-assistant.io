@@ -35,7 +35,7 @@ Listen addresses:
   description: The IP addresses Home Assistant binds to. Leave this empty to listen on all interfaces.
   required: false
 SSL certificate path:
-  description: The absolute path to the TLS certificate, for example `/ssl/fullchain.pem`. Home Assistant checks the certificate and key files every hour and loads a renewed certificate without a restart.
+  description: The absolute path to the TLS certificate, for example `/ssl/fullchain.pem`. Home Assistant checks the certificate, key, and peer certificate files every hour. When they change, it loads them without a restart once they are the same at two checks in a row, so a renewed certificate is used within two hours. If the renewed certificate cannot be used, for example because it has expired or is not valid yet, Home Assistant keeps using the current one and tries again at the next check.
   required: false
 SSL key path:
   description: The absolute path to the TLS private key, for example `/ssl/privkey.pem`.
