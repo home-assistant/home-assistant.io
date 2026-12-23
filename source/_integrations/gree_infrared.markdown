@@ -37,7 +37,7 @@ Infrared receiver:
 Supported modes:
   description: "The operating modes your air conditioner supports. Select at least one of **Cool**, **Heat**, **Dry**, **Fan only**, and **Auto**. Check your remote or the manual of your unit to see which modes it has. Not all Gree models support heat. Selecting a mode your unit does not have breaks nothing. Your air conditioner simply does not respond to it."
 Remote model:
-  description: "The remote profile to use. **Generic Gree** matches existing setups. **YAP1F / YAP1FB** matches Cooper&Hunter units with a YAP1F or YAP1FB remote and enables extra options. Choose the profile during setup. To change it later, select **Reconfigure** for the device."
+  description: "The remote profile to use. **Generic Gree** matches existing setups. **YAP1F / YAP1FB** matches Cooper&Hunter units with a YAP1F or YAP1FB remote. Choose the profile during setup. To change it later, select **Reconfigure** for the device."
 {% endconfiguration_basic %}
 
 ## Reconfiguring the integration
@@ -53,36 +53,23 @@ The same rules as during setup apply: an infrared emitter and at least one suppo
 
 ## Supported functionality
 
-A climate entity, switches, and selects are created for each Gree air conditioner device you set up.
+A climate entity and three switch entities are created for each Gree air conditioner device you set up.
 
 - **Gree AC**
   - **Description**: Represents the Gree air conditioner and allows you to control it using infrared commands.
-  - **Supported features**: Turn on, turn off, set HVAC mode, set target temperature, set fan mode, and set vertical and horizontal swing.
+  - **Supported features**: Turn on, turn off, set HVAC mode, set target temperature, and set fan mode.
+- **Turbo**
+  - **Description**: Enables or disables turbo mode, which runs the unit at maximum output.
+- **Panel light**
+  - **Description**: Turns the front panel light on or off. Shown under **Configuration** on the device page.
+- **Xtra fan**
+  - **Description**: Enables or disables extra fan mode to help remove moisture from the coils. Gree remotes label this button **X-Fan** or **Blow**. Shown under **Configuration** on the device page.
+
+The switches are named to match the [Gree](/integrations/gree/) integration, which controls the same features over Wi-Fi.
 
 ### Remote models
 
-Select the remote profile during setup. **Generic Gree** matches existing setups. **YAP1F / YAP1FB** matches Cooper&Hunter units with a YAP1F or YAP1FB remote and enables extra options. The YAP1FB remote is the same as the YAP1F, but its screen has a backlight; both use the same profile. If you use an infrared receiver with a YAP1F or YAP1FB remote, select **YAP1F / YAP1FB**. With **Generic Gree** selected, the receiver ignores signals from these remotes.
-
-### Switches
-
-Switches send a full new command each time. When the air conditioner is off, toggling an available switch sends the frame with the off state rather than turning the unit on. They use assumed state: there is no feedback from the unit.
-
-- **Turbo**: Both profiles. Enables or disables turbo mode, which runs the unit at maximum output.
-- **Panel light**: Both profiles. Turns the front panel light on or off. Shown under **Configuration** on the device page.
-- **Xtra fan**: Both profiles. Enables or disables extra fan mode to help remove moisture from the coils. Gree remotes label this button **X-Fan** or **Blow**. Shown under **Configuration** on the device page.
-- **Health ionizer**: Both profiles. Enables or disables the health ionizer. Shown under **Configuration** on the device page.
-- **Sleep**: Both profiles. Not available in Auto, Fan only, or Off. Changing the mode or turning off clears it.
-
-The common switches are named to match the [Gree](/integrations/gree/) integration, which controls the same features over Wi-Fi.
-
-### Selects
-
-Selects also send a full new command each time and use assumed state.
-
-- **Fresh air**: Both profiles. Off, Level 1, Level 2. Shown under **Configuration** on the device page.
-- **Vertical vane position**: YAP1F only. **Auto** follows the climate entity's swing setting. Fixed positions (`0`, `2`, `3`, `4`, `5`, `6`) park the vane there and turn off vertical swing; sweeping positions (`1`, `7`, `9`, `11`) keep vertical swing on.
-- **Horizontal vane position**: YAP1F only. Off, Auto, Maximum left, Left, Middle, Right, Maximum right, Wide fixed, Wide sweep.
-- **Unit display scale**: YAP1F only. Celsius or Fahrenheit display on the unit (from 60 °F to 86 °F). Shown under **Configuration** on the device page.
+Select the remote profile during setup. **Generic Gree** matches existing setups. **YAP1F / YAP1FB** matches Cooper&Hunter units with a YAP1F or YAP1FB remote. The YAP1FB remote is the same as the YAP1F, but its screen has a backlight; both use the same profile. If you use an infrared receiver with a YAP1F or YAP1FB remote, select **YAP1F / YAP1FB**. With **Generic Gree** selected, the receiver ignores full signals from these remotes.
 
 ### Supported modes
 
@@ -107,7 +94,7 @@ Supported range: 16 °C to 30 °C in 1 °C steps.
 
 ### Physical remote state tracking
 
-If you also have an infrared receiver entity (from an IR blaster that can also listen), you can optionally select it during setup. When selected, the integration decodes signals from the physical Gree air conditioner remote and updates the entities to match, so the mode, fan speed, target temperature, swing settings, switches, and selects stay in sync.
+If you also have an infrared receiver entity (from an IR blaster that can also listen), you can optionally select it during setup. When selected, the integration decodes signals from the physical Gree air conditioner remote and updates the entities to match, so the mode, fan speed, target temperature, and the turbo, panel light, and extra fan switches stay in sync.
 
 ## Gree Infrared automation examples
 
@@ -181,7 +168,7 @@ automation: |
 - Even with physical remote state tracking enabled, the receiver reports what the remote sent, not what the unit is actually doing, so the two can still drift apart, for example if something blocks the line of sight.
 - Changing the target temperature or the fan speed while the air conditioner is off is remembered rather than sent. It is applied with the next command that turns the unit on.
 - With physical remote state tracking, commands from the remote for a mode you did not select during setup are ignored, so the entity does not switch to a mode it cannot control.
-- Every Gree command carries the whole state of the unit, so operating one entity also resends the others. Turning a switch on or off resends the current mode, target temperature, and fan speed, and changing the climate entity resends the active switch and select settings.
+- Every Gree command carries the whole state of the unit, so operating one entity also resends the others. Turning a switch on or off resends the current mode, target temperature, and fan speed, and changing the climate entity resends the turbo, panel light, and extra fan settings.
 - Toggling a switch while the air conditioner is off does not turn the unit on. The frame that is sent carries the switch you changed along with the off state.
 - A disabled entity does not remember its part of that state across a restart. If you disable the climate entity, toggling a switch sends the off state with the default mode, target temperature, and fan speed, which can turn a running unit off. With physical remote state tracking, this lasts until the receiver picks up the next command from the remote. Keep the climate entity enabled if you use the switches.
 
