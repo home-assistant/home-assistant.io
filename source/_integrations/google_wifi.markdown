@@ -59,6 +59,6 @@ The integration provides status sensors only. It does not provide controls for c
 
 This integration follows standard integration removal. There is nothing to remove on the router.
 
-{% include integrations/remove_device_service.md %}
+If the `google_wifi` sensor platform is still in your {% term "`configuration.yaml`" %} file, remove it before you remove the integration. Otherwise, Home Assistant imports that entry when it starts and adds the integration again. See [Moving from YAML](#moving-from-yaml).
 
-If the `google_wifi` sensor platform is still in your {% term "`configuration.yaml`" %} file, remove it before you restart Home Assistant. Home Assistant imports that entry when it starts and adds the integration again. See [Moving from YAML](#moving-from-yaml).
+{% include integrations/remove_device_service.md %}
