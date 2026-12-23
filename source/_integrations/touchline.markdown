@@ -58,6 +58,15 @@ Each thermostat is added as a {% term climate %} {% term entity %}, which can:
 
 The only HVAC mode is **Heat**.
 
+### Sensor
+
+The controller device has an **Error** sensor that shows the error the controller reports:
+
+- **No error**
+- **High limit dew point**
+- **High limit supply water**
+- **RF communication interrupted**: The controller has lost contact with a thermostat, for example because its batteries are empty. The controller does not report which thermostat it is.
+
 ### Adding and removing thermostats
 
 A thermostat that you pair with the controller is added to Home Assistant automatically within a minute. When you remove a thermostat from the controller, its entity becomes unavailable. To remove it from Home Assistant, go to its device page and select **Delete** from the {% icon "mdi:dots-vertical" %} menu. A thermostat that the controller still reports cannot be deleted.
