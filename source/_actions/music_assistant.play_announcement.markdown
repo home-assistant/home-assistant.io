@@ -19,7 +19,7 @@ To play an announcement from an automation or a script:
 3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
 4. In the **Then do** section, select **Add action**.
 5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the Music Assistant media player you want to play the announcement on.
-6. From the actions shown for that target, select **Play announcement**.
+6. From the actions shown for that target, under **Music Assistant**, select **Play announcement**.
 7. Fill in the options you want to use.
 8. Select **Save**.
 
@@ -30,6 +30,10 @@ Message:
   description: The text to announce. Set a text-to-speech entity as well, and leave the URL empty.
 Text-to-speech entity:
   description: The text-to-speech entity that speaks the message. Required when you set a message.
+Language:
+  description: The language to speak the message in, using the format required by the text-to-speech entity. Only used with a message.
+Options:
+  description: Additional settings specific to the text-to-speech entity, such as voice or audio format. Only used with a message.
 URL:
   description: The URL to the notification sound. Set this instead of a message.
 Use pre-announce:
@@ -65,6 +69,19 @@ action: |
     tts_entity_id: tts.piper
 {% endexample %}
 
+To speak the message in a language other than the default of the text-to-speech entity, set the language as well:
+
+{% example %}
+action: |
+  action: music_assistant.play_announcement
+  target:
+    entity_id: media_player.kitchen_speaker
+  data:
+    message: Het eten is klaar!
+    tts_entity_id: tts.piper
+    language: nl_NL
+{% endexample %}
+
 ### Options in YAML
 
 {% options_yaml %}
@@ -76,6 +93,14 @@ tts_entity_id:
   description: The text-to-speech entity that speaks the message. Required when `message` is set.
   required: false
   type: string
+language:
+  description: The language to speak the message in, using the format required by the text-to-speech entity. Only allowed together with `message`.
+  required: false
+  type: string
+options:
+  description: Additional settings specific to the text-to-speech entity, such as voice or audio format. Only allowed together with `message`.
+  required: false
+  type: map
 url:
   description: The URL to the notification sound. Set a `message` or a `url`, never both.
   required: false

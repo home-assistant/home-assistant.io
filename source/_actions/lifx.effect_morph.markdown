@@ -5,7 +5,7 @@ domain: lifx
 description: "Start the firmware-based Morph effect on a matrix LIFX light, such as the LIFX Tile or Candle."
 related_actions:
   - lifx.effect_flame
-  - lifx.effect_sky
+  - lifx.effect_colorsweep
   - lifx.paint_theme
   - lifx.effect_stop
 ---
@@ -98,7 +98,8 @@ The [Themes](/integrations/lifx/#themes) section of the LIFX integration page li
 - Each palette color is a list of four numbers in the order hue, saturation, brightness, Kelvin. A palette needs at least 2 and at most 16 colors. A saturation or brightness of 1 or less is read as a fraction, so `0.5` and `50` both mean 50%, and `1` means 100%, not 1%.
 - **Power on** is on by default, so a light that is off is turned on before the effect starts.
 - To stop the animation, use [Stop effect](/actions/lifx.effect_stop/).
-- You can also start this effect with default options by calling [Turn on a light](/actions/light.turn_on/) with the effect set to `effect_morph`.
+- While Morph runs with a theme, the light's **Theme** select shows that theme. It goes unknown when Morph stops.
+- You can also start this effect with default options by calling [Turn on light](/actions/light.turn_on/) with the effect set to `effect_morph`.
 
 {% include actions/try_it.md %}
 
@@ -111,13 +112,14 @@ Start a slow, warm Morph effect on the bedroom tiles at sunrise using your own p
 - **Trigger**: Sunrise
 - **Action**: Morph effect
   - **Target**: Bedroom tiles (`light.bedroom_tiles`)
+  - **Speed**: `20` seconds
+  - **Palette**: `[[40, 80, 60, 3500], [25, 90, 45, 2700], [55, 60, 70, 4000]]`
 
 {% example %}
 automation: |
   alias: "Sunrise morph in the bedroom"
   triggers:
-    - trigger: sun
-      event: sunrise
+    - trigger: sun.sunrise
   actions:
     - action: lifx.effect_morph
       target:
@@ -134,7 +136,9 @@ automation: |
 
 When someone rings the doorbell, run a fast, colorful Morph effect on the hallway tiles for 30 seconds, then stop it.
 
-- **Trigger**: Doorbell is pressed
+- **Trigger**: State changed
+  - **Entity**: Doorbell sensor
+  - **To**: On
 - **Action**: Morph effect
   - **Target**: Hallway tiles (`light.hallway_tiles`)
 - **Action**: Stop effect

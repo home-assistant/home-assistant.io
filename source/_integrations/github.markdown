@@ -1,19 +1,7 @@
 ---
-title: GitHub
 description: Instructions on how to integrate the GitHub integration into Home Assistant.
-ha_category:
-  - Sensor
-ha_config_flow: true
 ha_release: 0.88
-ha_iot_class: Cloud Polling
 ha_domain: github
-ha_platforms:
-  - diagnostics
-  - sensor
-ha_codeowners:
-  - '@timmo001'
-  - '@ludeeus'
-ha_integration_type: service
 ---
 
 The **GitHub** {% term integration %} allows you to monitor your favorite [GitHub](https://github.com/) public repositories.
@@ -25,6 +13,10 @@ When you set up this integration, you will first be guided to allow the integrat
 When you have authorized the integration, you select repositories you want to monitor, the list contains repositories you have created and [starred](https://github.com/stars) on GitHub with your account.
 
 The integration works by subscribing to events on the repository to provide a push-like experience for the entities, which means that when a new issue is created or when someone open up a pull request with some fixes or when that new release you have been waiting for just got released this integration will help you get the information as soon as it happens.
+
+## Reauthentication
+
+If the authorization is revoked or no longer valid, Home Assistant asks you to reauthenticate. Go to {% my integrations title="**Settings** > **Devices & services**" %}, select **Reconfigure** on the GitHub integration and authorize it again on GitHub.
 
 ## Remove authorization
 
@@ -123,7 +115,7 @@ In addition to the entities for each tracked repository, the integration provide
 - **Public gists**: Shows the number of public gists on your account
 - **Public repositories**: Shows the number of public repositories on your account
 
-To use one of these sensors, go to {% my entities title="**Settings** > **Devices & services** > **Entities**" %} and select the entity. Select the cogwheel {% icon "mdi:cog-outline" %} and [enable it](https://www.home-assistant.io/common-tasks/general/#to-enable-or-disable-a-single-entity).
+To use one of these sensors, go to {% my entities title="**Settings** > **Devices & services** > **Entities**" %} and select the entity. Select the cogwheel {% icon "mdi:cog-outline" %} and [enable it](https://www.home-assistant.io/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
 
 ## Automation
 

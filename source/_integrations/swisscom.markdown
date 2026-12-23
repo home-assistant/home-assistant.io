@@ -1,15 +1,7 @@
 ---
-title: Swisscom Internet-Box
 description: Instructions on how to integrate the Swisscom Internet-Box into Home Assistant.
-ha_category:
-  - Presence detection
 ha_release: 0.32
 ha_domain: swisscom
-ha_iot_class: Local Polling
-ha_config_flow: true
-ha_platforms:
-  - device_tracker
-ha_integration_type: hub
 related:
   - docs: /integrations/device_tracker/
     title: Device tracker
@@ -47,16 +39,6 @@ Username:
 Password:
   description: "The administrator password for your Internet-Box. This is the password you use to sign in to the router's web interface."
 {% endconfiguration_basic %}
-
-## Migrating from YAML configuration
-
-If you previously configured the Swisscom Internet-Box through `configuration.yaml`:
-
-1. Set up the integration through the UI to provide your administrator credentials.
-2. Remove the `device_tracker` Swisscom entry from your `configuration.yaml` file.
-3. Restart Home Assistant.
-
-A repair issue in {% my integrations title="**Settings** > **Devices & services**" %} will guide you through the same steps.
 
 ## Supported functionality
 

@@ -5,8 +5,7 @@ domain: lifx
 description: "Start the firmware-based Flame effect on a matrix LIFX light, such as the LIFX Tile or Candle."
 related_actions:
   - lifx.effect_morph
-  - lifx.effect_sky
-  - lifx.paint_theme
+  - lifx.effect_colorsweep
   - lifx.effect_stop
 ---
 
@@ -77,7 +76,7 @@ power_on:
 - The Flame effect uses its own built-in colors, so it has no theme or palette option. If you want to choose the colors yourself, use [Morph effect](/actions/lifx.effect_morph/) instead.
 - **Power on** is on by default, so a light that is off is turned on before the effect starts.
 - To stop the animation, use [Stop effect](/actions/lifx.effect_stop/).
-- You can also start this effect with default options by calling [Turn on a light](/actions/light.turn_on/) with the effect set to `effect_flame`.
+- You can also start this effect with default options by calling [Turn on light](/actions/light.turn_on/) with the effect set to `effect_flame`.
 
 {% include actions/try_it.md %}
 
@@ -90,13 +89,13 @@ Start a gentle flame on the mantel candle every evening as the sun goes down.
 - **Trigger**: Sunset
 - **Action**: Flame effect
   - **Target**: Mantel candle (`light.mantel_candle`)
+  - **Speed**: `6` seconds
 
 {% example %}
 automation: |
   alias: "Light the mantel candle at sunset"
   triggers:
-    - trigger: sun
-      event: sunset
+    - trigger: sun.sunset
   actions:
     - action: lifx.effect_flame
       target:
@@ -109,8 +108,10 @@ automation: |
 
 When the front door opens after sunset, run a lively flame on the entryway tiles for one minute, then stop it.
 
-- **Trigger**: Front door opens
-- **Condition**: The sun is below the horizon
+- **Trigger**: State changed
+  - **Entity**: Front door sensor
+  - **To**: Open
+- **Condition**: Sun is set
 - **Action**: Flame effect
   - **Target**: Entryway tiles (`light.entryway_tiles`)
 - **Action**: Stop effect
@@ -124,8 +125,7 @@ automation: |
       entity_id: binary_sensor.front_door
       to: "on"
   conditions:
-    - condition: sun
-      after: sunset
+    - condition: sun.is_set
   actions:
     - action: lifx.effect_flame
       target:

@@ -1,0 +1,10 @@
+{
+  "domain": "qrcode",
+  "name": "QR Code",
+  "integration_type": "system",
+  "iot_class": "calculated",
+  "quality_scale": "legacy",
+  "platforms": [
+    "image_processing"
+  ]
+}

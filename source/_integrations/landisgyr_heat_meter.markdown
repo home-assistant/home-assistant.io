@@ -1,18 +1,7 @@
 ---
-title: Landis+Gyr Heat Meter
 description: Instructions on how to integrate your Landis+Gyr Heat Meter device into Home Assistant.
-ha_category:
-  - Energy
-  - Sensor
-ha_iot_class: Local Polling
-ha_config_flow: true
 ha_release: 2022.9
 ha_domain: landisgyr_heat_meter
-ha_codeowners:
-  - '@vpathuis'
-ha_platforms:
-  - sensor
-ha_integration_type: device
 ---
 
 The **Landis+Gyr Heat Meter** {% term integration %} for Home Assistant allows you to read the meter values from Ultraheat devices by Landis & Gyr. These devices are commonly used for district heating. The integration has been tested with the Landis & Gyr Ultraheat 50, UH50 (type LUGCUH50) and T550 (type LGUHT550). Other models could work. The T330 is not yet supported.
@@ -60,7 +49,9 @@ Further data that is read from the device is added as diagnostic entities:
 
 ## Energy dashboard
 
-Either heat usage or volume usage can be used as "Gas" on the energy dashboard. If your device reports GJ, enter the price per GJ. If your device reports MWh, enter the price per MWh. In both cases, the energy dashboard converts usage to kWh.
+To track your heat usage on the Energy dashboard, add the heat usage sensor as a [heat source](/docs/energy/heat/).
+The Energy dashboard converts GJ and MWh to kWh.
+A static price is entered per kWh. A price entity can use any energy unit, such as EUR/GJ or EUR/MWh.
 
 ## Polling the device
 

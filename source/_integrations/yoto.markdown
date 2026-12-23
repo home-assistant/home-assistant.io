@@ -1,33 +1,7 @@
 ---
-title: Yoto
 description: Instructions on how to integrate Yoto players with Home Assistant.
-ha_category:
-  - Binary Sensor
-  - Media Player
-  - Number
-  - Select
-  - Sensor
-  - Switch
-  - Time
-ha_iot_class: Cloud Push
 ha_release: 2026.6
-ha_quality_scale: platinum
-ha_config_flow: true
-ha_codeowners:
-  - '@cdnninja'
-  - '@piitaya'
 ha_domain: yoto
-ha_platforms:
-  - binary_sensor
-  - diagnostics
-  - media_player
-  - number
-  - select
-  - sensor
-  - switch
-  - time
-ha_integration_type: hub
-ha_dhcp: true
 ---
 
 The **Yoto** {% term integration %} lets you control your [Yoto](https://yotoplay.com) audio players from Home Assistant. You can play and pause cards, change the volume, skip tracks, seek within a track, see what is currently playing, and browse your card library to start a specific card, chapter, or track. You can also monitor each player's battery level, what content source it is playing from, and its current day or night mode.
@@ -135,6 +109,9 @@ Each Yoto player also provides several sensors:
 - **Battery**: the player's battery charge.
 - **Content source**: what the player is playing from, such as a physical card, the app, or streaming content.
 - **Day mode**: the player's current mode (day or night).
+- **Sleep timer**: when the running sleep timer stops playback. Shows **Unknown** when no timer is running.
+
+{% include integrations/actions.md %}
 
 ## Examples
 
@@ -157,6 +134,36 @@ automation:
         data:
           media_content_type: "music"
           media_content_id: "yoto://card/abc123"
+```
+
+### Stop playback after 30 minutes in the evening
+
+When a player starts playing in the evening, this automation sets a sleep timer so the story stops on its own after 30 minutes.
+
+- **Trigger**: Entity state: Yoto player changes to **Playing**
+- **Condition**: Time: after 19:00
+- **Action**: Yoto set sleep timer
+  - **Target**: Yoto player
+  - **Mode**: Duration
+  - **Duration**: `00:30:00`
+
+```yaml
+automation:
+  - alias: "Yoto sleep timer in the evening"
+    triggers:
+      - trigger: state
+        entity_id: media_player.yoto_player
+        to: "playing"
+    conditions:
+      - condition: time
+        after: "19:00:00"
+    actions:
+      - action: yoto.set_sleep_timer
+        target:
+          entity_id: media_player.yoto_player
+        data:
+          duration:
+            minutes: 30
 ```
 
 ### Set a later wake-up time on weekends

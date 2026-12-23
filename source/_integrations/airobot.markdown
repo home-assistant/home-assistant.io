@@ -1,16 +1,7 @@
 ---
-title: Airobot
 description: Instructions on how to integrate Airobot smart thermostats and ventilation units into Home Assistant.
 ha_release: 2025.12
-ha_iot_class: Local Polling
-ha_codeowners:
-  - '@mettolen'
-  - '@dmednis'
 ha_domain: airobot
-ha_integration_type: device
-ha_dhcp: true
-ha_config_flow: true
-ha_quality_scale: platinum
 related:
   - url: https://airobothome.com/
     title: Airobot
@@ -18,16 +9,6 @@ related:
     title: Airobot Heat Control Products
   - url: https://airobothome.com/ventilation-products/
     title: Airobot Ventilation Products
-ha_category:
-  - Climate
-  - Sensor
-ha_platforms:
-  - button
-  - climate
-  - diagnostics
-  - number
-  - sensor
-  - switch
 ---
 
 The **Airobot** {% term integration %} allows you to control and monitor [Airobot](https://airobothome.com/) smart thermostats for intelligent floor heating control via the local REST API. The thermostat uses adaptive learning with a <abbr title="Time Proportional Integral">TPI</abbr> algorithm to maintain stable temperatures and optimize energy efficiency. Optional built-in carbon dioxide and humidity sensors monitor indoor air quality for a healthier living environment.
@@ -163,7 +144,7 @@ The integration provides the following sensor entities to monitor your thermosta
 
 #### Diagnostic sensors
 
-The following diagnostic sensors are disabled by default. You can enable them in the entity settings if needed.
+The following diagnostic sensors are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity). You can enable them in the entity settings if needed.
 
 - **Device uptime**
   - **Description**: The timestamp when the thermostat was last restarted.

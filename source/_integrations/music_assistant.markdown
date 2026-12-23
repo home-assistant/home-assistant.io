@@ -1,35 +1,32 @@
 ---
-title: Music Assistant
 description: Instructions on how to integrate Music Assistant into Home Assistant.
 featured: true
-ha_category:
-  - Media player
 ha_release: 2024.12
-ha_iot_class: Local Push
-ha_config_flow: true
-ha_codeowners:
-  - '@music-assistant'
-  - '@arturpragacz'
 ha_domain: music_assistant
-ha_platforms:
-  - button
-  - media_player
-  - number
-  - select
-  - switch
-  - text
-ha_zeroconf: true
-ha_integration_type: service
-ha_quality_scale: bronze
 ---
 
 The **Music Assistant** (MA) {% term integration %} allows you to connect Home Assistant to a [Music Assistant Server](https://www.music-assistant.io/). Once configured, all [MA Players](https://www.music-assistant.io/player-support/) show up as Home Assistant [media player entities](/integrations/media_player/).  Media players will allow you to control media playback and see the currently playing item.
 
 ## Prerequisites
 
-Before installing this integration, ensure you have a running Music Assistant server. Instructions for installing the Music Assistant server are available in the [Music Assistant documentation](https://www.music-assistant.io/installation/)
+This integration connects to a Music Assistant server.
+
+- If you run {% term "Home Assistant Operating System" %}, you don't need to prepare anything. Home Assistant can install and start the official Music Assistant app for you during setup.
+- For other installation types, or if you want to run the Music Assistant server somewhere else, make sure you have a running Music Assistant server first. Instructions are available in the [Music Assistant documentation](https://www.music-assistant.io/installation/).
 
 {% include integrations/config_flow.md %}
+
+### Setting up with the Music Assistant app
+
+If you run {% term "Home Assistant Operating System" %}, the setup asks whether you want to use the official Music Assistant app.
+
+1. Keep **Use the official Music Assistant app** selected and select **Submit**.
+   - If the app is not installed yet, Home Assistant installs it. This can take several minutes.
+   - If the app is not running, Home Assistant starts it.
+2. If this is a new Music Assistant installation, Music Assistant opens in a new browser tab. Finish its initial setup there.
+   - Home Assistant continues automatically once the Music Assistant setup is done.
+
+If you already run Music Assistant in another way, for example in a different app, in your own container, or on another machine, clear the **Use the official Music Assistant app** checkbox. You can then enter the URL of your Music Assistant server manually.
 
 ### Manual configuration
 
@@ -42,6 +39,11 @@ There is currently support for the following Home Assistant Platforms:
 - [Media player](#media-player-entities)
 - [Dashboard displays](#dashboards)
 - [Button](#favorite-current-song-button)
+- [Switch](#queue-settings)
+- [Switch](#dsp)
+- [Number](#playback-speed)
+- [Select](#dsp-preset)
+- [Sensor](#sleep-timer)
 
 Depending on the player provider, additional platforms are supported: [Number, Select, Sensor, Switch, Text](#player-options).
 
@@ -92,13 +94,57 @@ While a dashboard is shown, the entity's state is `playing`, with the dashboard'
 
 Showing an unknown or unsupported dashboard, or using `now_playing` without a player, returns a clear error message.
 
-The Music Assistant actions, such as **Play media**, **Play announcement**, **Transfer queue**, and **Get queue**, only work with speaker entities. To show a dashboard, use the standard `media_player.play_media` action described above.
+The Music Assistant actions, such as **Play media**, **Play announcement**, **Move queue**, and **Get queue**, only work with speaker entities. To show a dashboard, use the standard `media_player.play_media` action described above.
 
 This feature requires Music Assistant server version 2.10 or later.
 
 ### Favorite current song button
 
 The Music Assistant integration creates a button entity for each player to favorite the current song. Pressing this button (manually or by automation) adds the current song to your Music Assistant favorites. This works for songs stored locally as well as for tracks from streaming providers. It also works with remote content such as Spotify Connect, AirPlay, or a radio station, as long as the external source provides an artist and title combination (and optionally the album). 
+
+### Queue settings
+
+The Music Assistant integration creates two switch entities for the queue of each player:
+
+- **Crossfade**: Fades the end of each track into the start of the next one.
+- **Autoplay**: Keeps playing similar music when the queue runs out. Autoplay can't be turned on while repeat is on.
+
+The switches belong to the player's own queue. While a player plays along with another player, change them on that other player.
+
+These entities require Music Assistant server version 2.11 or later.
+
+### DSP
+
+The Music Assistant integration creates a **DSP** switch entity for each player, except for group players, which use the DSP settings of each of their members. It turns the DSP of the player on or off. Turning it off keeps the DSP settings, including the selected DSP preset, so turning it back on restores them.
+
+The **DSP** entity is disabled by default. To use it, [enable the entity](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) first. It requires Music Assistant server version 2.11 or later. Switching the DSP needs the right to change player settings: it works when Home Assistant uses the Music Assistant app or is set up with a Music Assistant administrator account.
+
+### Playback speed
+
+The Music Assistant integration creates a **Playback speed** number entity for each player. It sets the speed of the current item in the player's queue, from half speed (0.5) to three times the normal speed (3.0). This works for audiobooks and podcast episodes, also while they are paused. For any other item, such as music, and while the queue is empty, the entity is unavailable.
+
+While a player plays along with another player, the entity sets the speed in the queue of that other player.
+
+The **Playback speed** entity is disabled by default. To use it, [enable the entity](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) first. It requires Music Assistant server version 2.11 or later.
+
+### DSP preset
+
+The Music Assistant integration creates a **DSP preset** select entity for each player, except for group players, which use the DSP settings of each of their members. It lists the DSP presets you saved in Music Assistant and shows the preset of the player's DSP settings, also while its DSP is off. When you change the player's DSP settings in Music Assistant so they no longer match the preset, it shows no preset. Selecting a preset applies it to the player and turns its DSP on. The entity is unavailable while you have no DSP presets.
+
+The **DSP preset** entity is disabled by default. To use it, [enable the entity](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) first. It requires Music Assistant server version 2.11 or later. Changing the preset needs the right to change player settings: it works when Home Assistant uses the Music Assistant app or is set up with a Music Assistant administrator account.
+
+### Sleep timer
+
+The Music Assistant integration creates two sensor entities for the sleep timer of each player:
+
+- **Sleep timer**: When the sleep timer stops playback. It is unknown when no sleep timer is set, and while a timer for the end of the item or chapter waits for paused playback.
+- **Sleep timer mode**: When the sleep timer stops playback: **Off**, **After a duration**, **End of the current item**, or **End of the current chapter**. While a timer for the end of the item or chapter waits for paused playback, the mode still shows that timer.
+
+While a player plays along with another player, the sensors show the sleep timer of that other player.
+
+To set or clear a sleep timer, use the [Set sleep timer](/actions/music_assistant.set_sleep_timer/) and [Clear sleep timer](/actions/music_assistant.clear_sleep_timer/) actions.
+
+Both entities are disabled by default. To use them, [enable the entities](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) first. With a Music Assistant server older than version 2.11, the mode is **After a duration** whenever a sleep timer is set.
 
 ### Player options
 
