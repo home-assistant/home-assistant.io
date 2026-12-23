@@ -106,6 +106,26 @@ for:
 - Some media players only report their source list while they are powered on. If the device is off when you build the automation, the **Source** dropdown may be empty. Turn the device on to pick a source, or type it in.
 - Media players that are off, `unavailable`, `unknown`, or not reporting a source are left out of the check. A media player doesn't report a source while it's off. With **Any**, they can't make the condition pass. With **All**, they don't make it fail. If none of the targeted media players report a source, **Any** fails and **All** passes. To also require that a media player is on, combine this condition with [Media player is on](/conditions/media_player.is_on/).
 
+{% details "How do I find out what's playing?" %}
+
+The source tells you which input is selected, such as **HDMI 1**.
+To see what your player reports, go to {% my tools_states title="**Settings** > **Tools** > **States**" %}, find your media player, and look for the `media_title` attribute.
+
+In an automation, you can save the title in a variable with the following action.
+Replace `media_player.living_room` with your player's entity ID.
+
+{% example %}
+action: |
+  variables:
+    now_playing: "{{ state_attr('media_player.living_room', 'media_title') }}"
+{% endexample %}
+
+Use `now_playing` in a template in a later action, such as a notification message.
+If the player doesn't report a title, [`state_attr`](/template-functions/state_attr/) returns `None`.
+Some players keep the title when paused, so use [Media player is playing](/conditions/media_player.is_playing/) if you only want the automation to run during playback.
+
+{% enddetails %}
+
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
