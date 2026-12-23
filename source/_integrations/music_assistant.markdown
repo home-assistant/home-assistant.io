@@ -40,6 +40,7 @@ There is currently support for the following Home Assistant Platforms:
 - [Dashboard displays](#dashboards)
 - [Button](#favorite-current-song-button)
 - [Switch](#queue-settings)
+- [Switch](#dsp)
 - [Number](#playback-speed)
 - [Select](#dsp-preset)
 - [Sensor](#sleep-timer)
@@ -111,6 +112,12 @@ The Music Assistant integration creates two switch entities for the queue of eac
 The switches belong to the player's own queue. While a player plays along with another player, change them on that other player.
 
 These entities require Music Assistant server version 2.11 or later.
+
+### DSP
+
+The Music Assistant integration creates a **DSP** switch entity for each player, except for group players, which use the DSP settings of each of their members. It turns the DSP of the player on or off. Turning it off keeps the DSP settings, including the selected DSP preset, so turning it back on restores them.
+
+The **DSP** entity is disabled by default. To use it, [enable the entity](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) first. It requires Music Assistant server version 2.11 or later. Switching the DSP needs the right to change player settings: it works when Home Assistant uses the Music Assistant app or is set up with a Music Assistant administrator account.
 
 ### Playback speed
 
