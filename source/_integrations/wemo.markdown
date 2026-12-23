@@ -150,7 +150,7 @@ A long press reaches Home Assistant in two steps. Home Assistant adds a rule to 
 
 2. The clock on the device must be set.
 
-   - A device whose clock is not set may not run the rules in its rules database. This includes the long press rule and any schedules created in the Wemo app.
-   - Without the Wemo cloud service, a device that loses power can restart with its clock set to the year 2000 and does not correct it on its own. Long press events can then stop working while on/off control and state updates keep working.
+   - A device whose clock is not set may not run the rules in its rules database. This includes the long press rule and any schedules created in the WeMo app.
+   - Without the WeMo cloud service, a device that loses power can restart with its clock set to the year 2000 and does not correct it on its own. Long press events can then stop working while on/off control and state updates keep working.
    - The device reports its clock in the `Date` header of its HTTP responses. To check it, run `curl -sI http://IP_ADDRESS:49153/setup.xml` (some devices use port 49152 or 49154).
-   - To set the clock, use the Wemo app if you still have it, or the `sync_time` function in [pywemo](https://github.com/pywemo/pywemo), the library this integration uses (in releases that include it). You may need to set it again after a power outage.
+   - To set the clock, use the WeMo app if you still have it, or the `sync_time` function in [pywemo](https://github.com/pywemo/pywemo), the library this integration uses (in releases that include it). You may need to set it again after a power outage.
