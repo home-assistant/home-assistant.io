@@ -40,9 +40,22 @@ After initial setup, the thermostat does not require internet connectivity to fu
 
 ### Ventilation unit
 
-1. Connect the unit to your local network over Wi-Fi or Ethernet. For a wired connection, connect an Ethernet cable to the RJ45 port on the unit's enclosure, typically near the power cable input. If there is no RJ45 port on the enclosure, connect the cable to the **LAN** socket on the controller board inside the unit.
-2. On the unit's control panel, go to **Menu** > **Settings** > **Other** > **Modbus TCP** and set it to **ON**. Modbus TCP is disabled by default. The unit reboots.
-3. Note the unit's IP address. You can find it in your router's list of connected devices.
+Modbus TCP is off by default and requires an Ethernet connection to the ventilation unit.
+It does not work over Wi-Fi.
+
+1. Connect the unit to your local network with an Ethernet cable.
+   Use the RJ45 port near the power cable input or, if there is no port on the enclosure, the **LAN** socket on the controller board.
+2. Stand near the unit and open the Airobot mobile app (version 3.18 or later).
+   Connect to the unit over Bluetooth in the app.
+3. In the unit's settings, select **Modbus TCP** and turn it on.
+4. Choose an unused IP address on your Ethernet network and confirm it as the unit's fixed IP address.
+   To avoid address conflicts, reserve the address for the unit in your router or choose one outside the range your router assigns automatically.
+5. Note the IP address and select **Save and restart**.
+   Wait for the unit to restart before adding it to Home Assistant.
+
+If the app doesn't show **Modbus TCP**, go to **Menu** > **Settings** > **Other** > **Modbus TCP** on the unit's control panel and select **ON**.
+The unit restarts and uses the address assigned by your router as its fixed IP address.
+You can find this address in your router's list of connected devices.
 
 If your unit has no control panel, Airobot customer support can activate Modbus TCP remotely while the unit is connected to the internet.
 
@@ -65,7 +78,7 @@ Ventilation unit:
 
 {% configuration_basic %}
 Host:
-    description: "The hostname or IP address of your Airobot ventilation unit. Modbus TCP must be enabled on the unit."
+    description: "The hostname of your ventilation unit or the fixed IP address you noted when enabling Modbus TCP."
 {% endconfiguration_basic %}
 
 ## Reconfiguration
@@ -303,7 +316,9 @@ Ventilation units are also polled every 30 seconds, over Modbus TCP. The connect
 
 ### Ventilation unit
 
-- **Modbus TCP only**: Ventilation units are supported over Modbus TCP. Modbus RTU (serial) and the Airobot cloud service are not supported.
+- **Modbus TCP over Ethernet only**: The Airobot app uses Bluetooth for setup, not for the Home Assistant connection.
+  On units with software version 548 or later, Wi-Fi can back up the Airobot cloud connection, but Modbus TCP still requires Ethernet.
+  The integration does not support Modbus RTU (serial) or the Airobot cloud service.
 - **One Modbus client**: The unit handles one active Modbus TCP connection at a time. While Home Assistant is connected, other Modbus clients, such as a building management system, a diagnostic tool, or a Modbus hub configured in YAML, may get no response.
 - **Identification**: The integration identifies a ventilation unit by its MAC address, which it reads from registers that Airobot's Modbus specification does not document. If your unit's firmware does not provide them, a manually added unit is tracked by its IP address, and reconfiguration cannot check that the unit at the new address is the same unit. A unit added through DHCP discovery uses the MAC address from discovery instead.
 
@@ -391,14 +406,16 @@ The integration loses connection to the thermostat, causing the entity to become
 
 Home Assistant cannot reach the unit's Modbus TCP interface on port 502.
 
-1. **Check that Modbus TCP is enabled**:
-   - On the unit's control panel, go to **Menu** > **Settings** > **Other** > **Modbus TCP** and make sure it is **ON**.
+1. **Check the Ethernet connection**:
+   - Make sure the Ethernet cable is connected at both ends.
+     Modbus TCP does not work over Wi-Fi, even if the unit appears online in the Airobot app.
 
-2. **Check the network connection**:
-   - Make sure the unit is connected to your network. If it uses Wi-Fi, check the signal strength at the unit; a wired Ethernet connection is more reliable.
+2. **Check that Modbus TCP is enabled**:
+   - Check **Modbus TCP** in the Airobot app over Bluetooth or on the unit's control panel.
+     If it's off, [enable Modbus TCP](#ventilation-unit) and wait for the unit to restart.
 
 3. **Check the IP address**:
-   - Check your router's list of connected devices and make sure the unit's IP address matches the one you entered.
+   - Make sure the address you entered in Home Assistant matches the unit's fixed Ethernet IP address, not its Wi-Fi address.
 
 4. **Check port 502**:
    - From a computer on the same network, check that the port is open, for example with `nc -zv <unit-ip> 502`.
