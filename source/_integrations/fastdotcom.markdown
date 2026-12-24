@@ -10,7 +10,9 @@ By default, a speed test will be run every hour. The user can manually run a spe
 
 {% include integrations/config_flow.md %}
 
-## Sensors
+## Supported functionality
+
+### Sensors
 
 The integration provides the following sensors:
 
