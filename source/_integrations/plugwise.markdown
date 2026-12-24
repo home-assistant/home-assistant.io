@@ -12,7 +12,7 @@ This integration connects Home Assistant to one or more Plugwise gateways on you
 
 The following Plugwise gateways are known to be supported by the integration:
 
-- **Adam or Adam HA**: A [zone control system](https://www.plugwise.com/zone-control) with on/off and OpenTherm heating and cooling support. Runs firmware v3.x or v2.3. Adam HA comes with a Zigbee stick and runs its own Zigbee network, separate from any Zigbee network you use in Home Assistant. Over this network, Adam controls these devices:
+- **Adam or Adam HA**: A [zone control system](https://www.plugwise.com/zone-control) with on/off and OpenTherm heating and cooling support. Runs firmware v3.x. Adam HA comes with a Zigbee stick and runs its own Zigbee network, separate from any Zigbee network you use in Home Assistant. Over this network, Adam controls these devices:
   - Zone thermostats: Lisa, Emma, or Jip
   - Valve controllers: Floor or Tom, which can also work as a zone thermostat
   - Underfloor heating controller: Koen, which always comes with a Plug that does the switching
@@ -20,7 +20,7 @@ The following Plugwise gateways are known to be supported by the integration:
 
   You can also use an Anna as a zone thermostat with Adam. You set it up through Adam, not as a separate gateway (see [Anna connected to Adam](#anna-connected-to-adam)).
 - **Adam SA**: The stand-alone version of Adam, without a Zigbee stick. It makes your regular OpenTherm thermostat smart. You can add a Zigbee stick later to use it for zone control.
-- **Anna**: A [smart thermostat](https://www.plugwise.com/product/anna/) with on/off and OpenTherm heating and cooling support. Runs firmware v4.x, v3.x, or v1.x.
+- **Anna**: A [smart thermostat](https://www.plugwise.com/product/anna/) with on/off and OpenTherm heating and cooling support. Runs firmware v4.x or v1.x.
 - **Anna P1**: An Anna [combined with a P1 energy monitor](https://www.plugwise.com/product/anna-p1/). It can use surplus solar power, for example to run your heat pump.
 - **P1 (DSMR)**: A [P1](https://www.plugwise.com/smile-p1) smart meter monitor for the single-phase or multi-phase grid connection of your home, including gas usage. Runs firmware v4.x, v3.x, or v2.x.
 - **Stretch** (no longer sold): A gateway for legacy power switches, such as Circles and Stealths. Runs firmware v3.x or v2.x.
@@ -236,15 +236,15 @@ The last schedule that was active is determined the same way long-tapping the to
 
 ## Gateway modes
 
-The Adam Gateway supports multiple operational modes that provide flexibility in managing your heating and cooling systems, allowing you to tailor your system's behavior to your needs.
+The Adam gateway supports multiple operational modes that provide flexibility in managing your heating and cooling systems, allowing you to tailor your system's behavior to your needs.
 
-- Normal Mode
+- **Normal**
   - **Description**: This is the default operational mode, operating based on the active schedules and presets configured. Ideal for day-to-day operations, ensuring optimal comfort and energy efficiency.
   - **Remarks**: Smart thermostats and zone controls continue their self-regulating behavior, including pre-heating or cooling based on their forecasted requirements.
-- Pause Mode
+- **Pause**
   - **Description**: Pause mode temporarily halts the heating or cooling operations, disabling all schedules and temperature control.
   - **Remarks**: Useful for scenarios where no climate control is needed, such as extended periods when doors or windows are open for ventilation or maintenance work is ongoing. The system remains idle until switched back to Normal mode or another operational state.
-- Vacation Mode
+- **Vacation**
   - **Description**: Vacation mode optimizes the system for prolonged absence, reducing energy consumption while maintaining basic functionality. Heating or cooling is set to a minimal level to prevent freezing (in winter) or excessive heat (in summer).
   - **Remarks**: Ideal for extended trips or holidays when the house will be unoccupied. Active schedules are overridden until the mode is switched back to Normal.
 
