@@ -52,6 +52,44 @@ The Samsung Smart TV integration provides the following entities and functionali
 
 {% include integrations/triggers.md %}
 
+## Samsung Smart TV automation examples
+
+Use the **Device is requested to turn on** trigger to decide how your TV turns on. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Turning on the TV with Wake on LAN
+
+Turn on the TV with a magic packet when you turn on the TV from Home Assistant. This example uses the [Wake on LAN](/integrations/wake_on_lan/) integration, so set that up first.
+
+- **Trigger**: Device
+  - **Device**: Your Samsung TV
+  - **Trigger**: Device is requested to turn on
+- **Action**: Send magic packet
+  - **MAC address**: `aa:bb:cc:dd:ee:ff`
+
+{% details "YAML example for turning on the TV with Wake on LAN" %}
+
+Replace `YOUR_TV_DEVICE_ID` with the device ID of your TV, and `aa:bb:cc:dd:ee:ff` with the MAC address of your TV. To find the device ID, go to {% my devices title="**Settings** > **Devices & services** > **Devices**" %} and select your TV: the device ID is the last part of the page address.
+
+<!-- textlint-disable terminology -->
+{% example %}
+automation: |
+  alias: "Turn on living room TV with Wake on LAN"
+  triggers:
+    - trigger: device
+      device_id: YOUR_TV_DEVICE_ID
+      domain: samsungtv
+      type: samsungtv.turn_on
+  actions:
+    - action: wake_on_lan.send_magic_packet
+      data:
+        mac: "aa:bb:cc:dd:ee:ff"
+{% endexample %}
+<!-- textlint-enable terminology -->
+
+{% enddetails %}
+
 ## Data updates
 
 The integration polls every TV every 10 seconds to check if it is on. Depending on the model, it uses the local REST API, the WebSocket connection, or the legacy remote connection.
@@ -62,22 +100,7 @@ If the TV supports UPnP, volume level and mute state are pushed to Home Assistan
 If the integration knows the MAC address of the TV from discovery, it will attempt to wake it using wake on LAN when calling turn on. Wake on LAN must be enabled on the TV for this to work. If the TV is connected to a smart strip or requires a more complex turn-on process, a `turn_on` action can be provided that will take precedence over the built-in wake on LAN functionality.
 
 You can create an automation from the user interface, from the device create a new automation and select the  **Device is requested to turn on** automation.
-Automations can also be created using an automation action:
-
-```yaml
-# Example configuration.yaml entry
-wake_on_lan: # enables `wake_on_lan` integration
-
-automation:
-  - alias: "Turn On Living Room TV with WakeOnLan"
-    triggers:
-      - trigger: samsungtv.turn_on
-        entity_id: media_player.samsung_smart_tv
-    actions:
-      - action: wake_on_lan.send_magic_packet
-        data:
-          mac: aa:bb:cc:dd:ee:ff
-```
+For an example that uses Wake on LAN, see the [automation that turns on the TV with Wake on LAN](#automation-turning-on-the-tv-with-wake-on-lan).
 
 Any other [actions](/docs/automation/action/) to power on the device can be configured.
 

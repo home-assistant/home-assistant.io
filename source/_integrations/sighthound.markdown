@@ -66,38 +66,69 @@ To verify the integration, check if a new entity is appeared as `image_processin
 
 ## Process an Image
 
-When you want to process an image, you have to call `image_processing.scan` action and listen to the `sighthound.person_detected` and/or `sighthound.vehicle_detected` events.
+When you want to process an image, you have to call `image_processing.scan` action and listen to the `sighthound.person_detected` event.
 
-An example using two automations:
+## Sighthound automation examples
 
-- The first automation is triggered, when a motion is detected. It calls the `image_processing.scan` action to send the camera image to the sighthound server for processing.
+Use two automations to detect people in your camera image: one to send the image to Sighthound, and one to react to the result. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
-- The second automation is triggered by a `sighthound.vehicle_detected` event. It sends a notification to a phone.
+{% include docs/paste_yaml_tip.md %}
 
-```yaml
-# Example automations.yaml entry
-- alias: "Entrance motion image processing"
-  description: "Send a camera image to sighthound, when motion is detected at the entrance"
+### Automation: Processing the camera image when motion is detected
+
+Send the camera image to the Sighthound server for processing when motion is detected at the entrance.
+
+- **Trigger**: State changed
+  - **Entity**: My motion sensor (`binary_sensor.my_motion_sensor`)
+  - **To**: Detected
+- **Action**: Scan
+  - **Target**: sighthound_my_cam (`image_processing.sighthound_my_cam`)
+
+{% details "YAML example for processing the camera image when motion is detected" %}
+
+Replace the entity IDs with the ones of your motion sensor and Sighthound image processing entity.
+
+{% example %}
+automation: |
+  alias: "Entrance motion image processing"
   triggers:
-    - trigger: device
-      type: motion
-      device_id: YOUR_DEVICE_ID
+    - trigger: state
       entity_id: binary_sensor.my_motion_sensor
-      domain: binary_sensor
+      to: "on"
   actions:
     - action: image_processing.scan
       target:
         entity_id: image_processing.sighthound_my_cam
+{% endexample %}
 
-- alias: "Arriving vehicle notification"
-  description: "Send a notification to a phone, when a vehicle is detected at the entrance"
+{% enddetails %}
+
+### Automation: Notifying when a person is detected
+
+Send a notification to your phone when Sighthound detects a person in the camera image.
+
+- **Trigger**: Manual event received
+  - **Event type**: `sighthound.person_detected`
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Message**: `Someone is at the entrance.`
+
+{% details "YAML example for a notification when a person is detected" %}
+
+Replace the entity ID with the one of your notification device.
+
+{% example %}
+automation: |
+  alias: "Person at the entrance notification"
   triggers:
     - trigger: event
-      event_type: sighthound.vehicle_detected
+      event_type: sighthound.person_detected
   actions:
     - action: notify.send_message
       target:
         entity_id: notify.my_device
       data:
-        message: "Somebody has just arrived by car."
-```
+        message: "Someone is at the entrance."
+{% endexample %}
+
+{% enddetails %}

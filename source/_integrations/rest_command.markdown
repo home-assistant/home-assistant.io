@@ -83,7 +83,7 @@ service_name:
 
 {% include integrations/actions.md %}
 
-## Examples
+## Creating REST commands
 
 ### Basic example which uses PUT method and payload encoded as form data
 
@@ -201,11 +201,29 @@ Call the new action from [Tools](/docs/tools/dev-tools/) in the sidebar with som
 }
 ```
 
-### Using a REST command as an action in an automation
+## RESTful Command automation examples
 
-```yaml
-automation:
-- alias: "Arrive at Work"
+Use your REST commands as actions in automations. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Setting your Slack status when you arrive at work
+
+Set your Slack status with the `my_request` command from [Using templates to change the payload based on entities](#using-templates-to-change-the-payload-based-on-entities) when you arrive at work.
+The command gets the `status` and `emoji` values as variables, which you can only set in YAML mode.
+
+- **Trigger**: Zone entered
+  - **Target**: My device (`device_tracker.my_device`)
+  - **Zone**: Work (`zone.work`)
+- **Action**: my_request
+
+{% details "YAML example for setting your Slack status when you arrive at work" %}
+
+Replace the entity IDs with the ones of your device tracker and work zone, and `rest_command.my_request` with your REST command.
+
+{% example %}
+automation: |
+  alias: "Arrive at work"
   triggers:
     - trigger: zone.entered
       target:
@@ -215,6 +233,8 @@ automation:
   actions:
     - action: rest_command.my_request
       data:
-        status: "At Work"
+        status: "At work"
         emoji: ":calendar:"
-```
+{% endexample %}
+
+{% enddetails %}

@@ -217,57 +217,63 @@ Monitor the alarm binary sensors regularly. Any active alarm sensor indicates a 
 
 {% include integrations/actions.md %}
 
-## Examples
+## Saunum automation examples
 
-Examples of automations you can create using the Saunum integration.
+Use the Saunum entities to get your sauna ready for you. You can import this example as a blueprint, or create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
-### Sauna ready notification with light
+{% include docs/paste_yaml_tip.md %}
 
-Send a notification and turn on the sauna light when the target temperature is reached.
+### Automation: Notifying when the sauna is ready
+
+Send a notification and turn on the sauna light when the sauna reaches its target temperature.
 
 <!-- markdownlint-disable MD034 -->
 {% my blueprint_import badge blueprint_url="https://community.home-assistant.io/t/sauna-ready-notification-with-light-saunum/986784" %}
 <!-- markdownlint-enable MD034 -->
 
-{% details "Example YAML configuration" %}
+- **Trigger**: State changed
+  - **Entity**: Saunum Leil (`climate.saunum_leil`)
+  - **From**: Off
+  - **To**: Heat
+- **Action**: Wait for a template
+  - **Wait template**: The template from the YAML example, which waits until the sauna reaches its target temperature
+- **Action**: Turn on light
+  - **Target**: Saunum Leil Light (`light.saunum_leil_light`)
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: `Sauna is ready`
+  - **Message**: The target temperature, using the template from the YAML example
+- **Mode**: Restart
 
-```yaml
-alias: "Sauna ready notification with light"
-description: >-
-  Sends a notification and turns on the sauna light when the target
-  temperature is reached.
+{% details "YAML example for a notification when the sauna is ready" %}
 
-mode: restart
+Replace the entity IDs with the ones of your Saunum sauna, its light, and your notification device.
 
-variables:
-  notification_title: "Sauna is Ready!"
-  notification_message: "Your sauna has reached {target_temperature}°C. Enjoy!"
-
-triggers:
-  - trigger: state
-    entity_id: climate.saunum_leil
-    to: heat
-    from: "off"
-
-actions:
-  - wait_template: >-
-      {% set current = state_attr('climate.saunum_leil', 'current_temperature') | float(0) %}
-      {% set target = state_attr('climate.saunum_leil', 'temperature') | float(0) %}
-      {{ current >= target }}
-    continue_on_timeout: false
-  - action: light.turn_on
-    target:
-      entity_id: light.saunum_leil
-  - action: notify.send_message
-    target:
-      entity_id: notify.my_device
-    data:
-      title: "{{ notification_title }}"
-      message: >-
-        {% set target_temperature = state_attr('climate.saunum_leil', 'temperature') | int %}
-        {{ notification_message.replace('{target_temperature}', target_temperature | string) }}
-
-```
+{% example %}
+automation: |
+  alias: "Sauna ready notification with light"
+  mode: restart
+  triggers:
+    - trigger: state
+      entity_id: climate.saunum_leil
+      from: "off"
+      to: "heat"
+  actions:
+    - wait_template: >
+        {{ state_attr('climate.saunum_leil', 'current_temperature') | float(0)
+           >= state_attr('climate.saunum_leil', 'temperature') | float(0) }}
+    - action: light.turn_on
+      target:
+        entity_id: light.saunum_leil_light
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        title: "Sauna is ready"
+        message: >
+          Your sauna has reached
+          {{ state_attr('climate.saunum_leil', 'temperature') | int }}°C. Enjoy!
+{% endexample %}
 
 {% enddetails %}
 
