@@ -219,16 +219,17 @@ Attributes:
 ##### Reverse on/off directions
 
 The **Reverse on/off directions** configuration switch changes the direction the Bot uses for on and off commands.
-The setting is stored on the Bot itself, rather than only changing how Home Assistant displays its state.
+The setting is saved on the Bot itself. It doesn't just change how Home Assistant shows the state.
 
 This entity is disabled by default.
 To use it, [enable the entity](/common-tasks/general/#enabling-or-disabling-entities) for your Bot.
 Turn it on to enable reversed directions, or off to restore normal directions.
-Choose the setting that matches how your Bot is attached to the physical switch.
+If the Bot moves your switch the wrong way for on/off, turn this setting on.
+Turn it off to go back to the default direction.
 
 Changing this setting uses local Bluetooth and does not require the SwitchBot app, a hub, or a device reset.
 The Bot's current operating mode and strength are preserved.
-The configuration switch is unavailable while the Bot is in momentary/press mode.
+This setting is only available when the Bot is in switch mode (Pull/Retract mode). In momentary switch mode, the entity is unavailable.
 
 #### Plug Mini
 
@@ -980,9 +981,9 @@ SwitchBot devices use a [​​local push](/blog/2016/02/12/classifying-the-inte
 The integration connects locally to the devices without going via the SwitchBot Cloud.
 
 The Bot's **Reverse on/off directions** setting is not included in its regular Bluetooth advertisements.
-When the configuration entity is enabled, Home Assistant reads the setting after startup and refreshes it weekly.
-Changes made through this entity are read back after the command.
-Changes made outside Home Assistant may not appear until the next refresh.
+When the entity is enabled, Home Assistant reads the setting after startup and then once a week.
+When you change the setting from Home Assistant, the new value shows right away.
+If you change it elsewhere, like in the SwitchBot app, the new value may not appear until the next weekly update.
 
 ## Known limitations
 
