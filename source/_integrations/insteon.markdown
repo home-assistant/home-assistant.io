@@ -189,6 +189,14 @@ Editing a device's All-Link Database can cause the device to become unresponsive
 - **Missing modem links**: Read every device's link database and list the devices Home Assistant cannot control, and the buttons whose use is not reported to Home Assistant.
 - **Import device scenes**: Find scenes created outside Home Assistant and [import them into the scene editor](#importing-existing-device-scenes).
 
+## Device configuration entities
+
+Some device properties are also available as entities. This lets you change them from a dashboard, an automation, or a script, without opening the Insteon configuration panel. The entities are listed in the **Configuration** section of the device page and are disabled by default. Enable the ones you want to use, then restart Home Assistant.
+
+- **LED**: A switch that turns the LED of the device on or off. Available for devices with an LED that can be turned off.
+
+Changing an entity writes the new value to the device, the same way as **Write to device** on the [**Properties** tab](#device-properties) of the Insteon configuration panel. An entity shows the value that was last read from the device. If the state is unknown, use **Read device properties** on the **Properties** tab to read the properties of the device.
+
 ## Events and Mini-Remotes
 
 Mini-Remote devices do not appear as Home Assistant entities, they generate events. The following events are available:
