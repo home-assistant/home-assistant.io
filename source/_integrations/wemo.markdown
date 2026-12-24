@@ -147,7 +147,7 @@ The device is set up and its on/off state updates in Home Assistant, but holding
 A long press reaches Home Assistant in two steps. Home Assistant adds a rule to the device that targets a virtual WeMo device. When the button is held, the device finds that virtual device on the network and sends it a request. Both steps can fail silently:
 
 - The device finds the virtual device with an SSDP search, a multicast message on UDP port 1900, which Home Assistant answers. If Home Assistant runs in a container with bridge networking (the Docker default), multicast traffic from the network does not reach it, and the device never finds the virtual device.
-- A device whose clock is not set may not run the rules in its rules database, including the long press rule and any schedules. Without the WeMo cloud service, a device that loses power can restart with its clock set to the year 2000 and does not correct it on its own. On/off control and state updates keep working.
+- A device whose clock is not set may not run the rules in its rules database, including the long press rule and any schedules. Devices can set their clock on their own after losing power, but the clock can also stay at the year 2000. On/off control and state updates keep working.
 
 #### Resolution
 
@@ -172,6 +172,6 @@ A long press reaches Home Assistant in two steps. Home Assistant adds a rule to 
    The device answers `<status>success</status>` when it changed its clock, and `<status>failure</status>` when its clock and time zone already matched the values sent, which is not an error.
 5. Hold the button again for two seconds. The device may need a few minutes to find the virtual device after Home Assistant restarts.
 
-The clock is lost again after a power outage, so you may need to repeat step 4.
+If long press events stop again later, check the clock again.
 
 {% enddetails %}
