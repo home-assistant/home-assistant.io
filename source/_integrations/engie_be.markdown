@@ -40,7 +40,7 @@ The **ENGIE Belgium** integration provides the following entities.
 
 ### Sensors
 
-The integration looks at the contract on each meter and creates matching price sensors, plus supplier slot sensors when the tariff has more than one rate period. Every address also gets sensors for the capacity tariff peaks.
+The integration looks at the contract on each meter and creates matching price sensors, plus slot sensors for the supplier and network schedules when they have more than one rate period. Every address also gets sensors for the capacity tariff peaks.
 
 #### Fixed and variable tariff prices
 
