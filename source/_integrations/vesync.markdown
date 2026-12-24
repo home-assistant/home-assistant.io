@@ -199,7 +199,7 @@ The `preheat_set_time` sensor is only available on air fryers that support prehe
 
 On dual-basket air fryers, you get a separate set of these sensors for each basket. The sensor names include the basket number, such as **Basket 1 cooking status** and **Basket 2 cooking status**. This way, you can follow each basket on its own. On single-basket air fryers, the sensor names do not include a basket number.
 
-The **Active basket** sensor covers the whole air fryer. It shows **Basket 1**, **Basket 2**, **Both baskets**, or **GrandZone**. GrandZone is the single large basket you get on the Twinfry when you remove the divider. While GrandZone is cooking, its status, temperature, and time are shown by the **Basket 1** sensors.
+Unlike the other sensors in this table, the **Active basket** sensor covers the whole air fryer. While cooking, it shows **Basket 1**, **Basket 2**, **Both baskets**, or **GrandZone**; when idle, its state is unknown. GrandZone is the single large basket you get on the Twinfry when you remove the divider. While GrandZone is cooking, its status, temperature, and time are shown by the **Basket 1** sensors.
 
 | Button                  | Description                                                                            |
 | ----------------------- | -------------------------------------------------------------------------------------- |
