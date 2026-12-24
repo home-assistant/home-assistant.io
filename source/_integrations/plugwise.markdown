@@ -6,14 +6,32 @@ ha_domain: plugwise
 
 [Plugwise](https://www.plugwise.com) provides smart home devices that allow you to monitor and control your climate, energy (including gas) consumption, and energy production. The energy information can be used for the [energy dashboard](/home-energy-management).
 
-This integration supports one or multiple Plugwise Gateways connected to your network. You can connect to these gateways using your browser, the Plugwise App, or Home Assistant. There are 4 [supported](#supported-devices) types of gateways:
+This integration connects Home Assistant to one or more Plugwise gateways on your local network. For the gateways it works with, see [Supported devices](#supported-devices).
 
-- Full zonecontrol using the [Adam](https://www.plugwise.com/zone-control/) using [additional devices](#adam) such as zone thermostats, smart valves and smart-plugs.
-- A stand-alone smart thermostat called [Anna](https://www.plugwise.com/product/anna/).
-- For power and gas-usage monitoring there is a device simply called the [P1](https://www.plugwise.com/smile-p1).
-- Although no longer sold, there also is support for Stretch, a gateway to create network connectivity for their older power products.
+## Supported devices
 
-## Pre-requisites
+The following Plugwise gateways are known to be supported by the integration:
+
+- **Adam or Adam HA**: A [zone control system](https://www.plugwise.com/zone-control) with on/off and OpenTherm heating and cooling support. Runs firmware v3.x or v2.3. Adam HA comes with a Zigbee stick and runs its own Zigbee network, separate from any Zigbee network you use in Home Assistant. Over this network, Adam controls these devices:
+  - Zone thermostats: Lisa, Emma, or Jip
+  - Valve controllers: Floor or Tom, which can also work as a zone thermostat
+  - Underfloor heating controller: Koen, which always comes with a Plug that does the switching
+  - Smart plugs: Plug or Aqara Smart Plug
+
+  You can also use an Anna as a zone thermostat with Adam. You set it up through Adam, not as a separate gateway (see [Anna connected to Adam](#anna-connected-to-adam)).
+- **Adam SA**: The stand-alone version of Adam, without a Zigbee stick. It makes your regular OpenTherm thermostat smart. You can add a Zigbee stick later to use it for zone control.
+- **Anna**: A [smart thermostat](https://www.plugwise.com/product/anna/) with on/off and OpenTherm heating and cooling support. Runs firmware v4.x, v3.x, or v1.x.
+- **Anna P1**: An Anna [combined with a P1 energy monitor](https://www.plugwise.com/product/anna-p1/). It can use surplus solar power, for example to run your heat pump.
+- **P1 (DSMR)**: A [P1](https://www.plugwise.com/smile-p1) smart meter monitor for the single-phase or multi-phase grid connection of your home, including gas usage. Runs firmware v4.x, v3.x, or v2.x.
+- **Stretch** (no longer sold): A gateway for legacy power switches, such as Circles and Stealths. Runs firmware v3.x or v2.x.
+
+## Unsupported devices
+
+The following devices are not supported by the integration:
+
+- **Stick**: The USB stick that Plugwise formerly sold as the controller for its power products. You can still use these power products, such as Circles and Stealths, with a Stretch or an Adam.
+
+## Prerequisites
 
 Plugwise gateways on your network are automatically discovered and displayed on the integrations dashboard. Each gateway requires its unique 8-character ID, found on a sticker at the bottom, as its password. Repeat this process for each gateway.
 
@@ -28,7 +46,7 @@ Password:
   description: "Each gateway requires its unique 8-character ID, found on a sticker at the bottom, as its password."
 {% endconfiguration_basic %}
 
-### Schedule Management
+### Managing schedules
 
 1. **Initial Setup**: First, use the Plugwise app or the local web interface to create a schedule, and then activate it for one or more thermostats.
 2. **Changing schedules**: Use the **Thermostat schedule** select entity (see [Selects](#selects)):
@@ -194,7 +212,7 @@ The additional actions will change Adam's **regulation mode** (the HVAC system m
 Available action: `select.select_option`
 
 {% tip %}
-The available schedules depend on the [schedules](#schedule-management) you have configured.
+The available schedules depend on the [schedules](#managing-schedules) you have configured.
 {% endtip %}
 
 ### HVAC modes
@@ -216,7 +234,7 @@ If you have an Anna with Elga:
 The last schedule that was active is determined the same way long-tapping the top of an Anna works.
 {% endnote %}
 
-## Gateway Modes
+## Gateway modes
 
 The Adam Gateway supports multiple operational modes that provide flexibility in managing your heating and cooling systems, allowing you to tailor your system's behavior to your needs.
 
@@ -357,52 +375,6 @@ automation: |
 
 {% enddetails %}
 
-## Supported devices
-
-### Adam
-
-A complete zone control system also known as [Adam HA](https://www.plugwise.com/zone-control), supporting:
-
-- On/Off, OpenTherm heating and cooling support.
-- Running firmwares v3.x or v2.3.
-- Additional devices:
-  - Zone thermostats such as Anna, Emma, Lisa or Jip (see warning below on Anna connected to Adam),
-  - Valve controllers called Floor or Tom, can also function as a zone thermostat
-  - An under-floor heating controller Koen (note: a Koen always comes with a Plug, which is the active part),
-  - Smart switches, either Plug or Aqara Smart Plug.
-
-{% note %}
-You can also use the Adam SA (Stand-alone, no Zigbee stick present) to make your regular OpenTherm thermostat smart.
-{% endnote %}
-
-### Anna
-
-A [smart thermostat](https://www.plugwise.com/product/anna/), supporting:
-
-- On/Off, OpenTherm heating and cooling support.
-- Running firmware v4.x, v3.x or v1.x.
-
-### P1 (DSMR)
-
-A [P1](https://www.plugwise.com/smile-p1) smart meter monitor for the single- or multi-phase grid power connection to your home including gas usage monitoring. Running firmware v4.x, v3.x or v2.x.
-
-#### Anna P1
-
-A smart thermostat [combined](https://www.plugwise.com/product/anna-p1/) with an energy monitor can transform the way you manage energy. If your solar setup generates surplus energy and you're charged for it, this combination ensures that excess solar power is redirected efficiently. Powering your heat pump for instance to make the most of renewable energy. Do you have a setup like this? We’d love to hear your experience!
-
-### Stretch (end-of-sale)
-
-For controlling and monitoring legacy power switches, such as the Circles or Stealths, with v3.x or v2.x Stretch firmware.
-
-### Unsupported devices
-
-#### Stick
-
-Plugwise formerly sold power-based products comprised of a USB stick, as the controller, and smart plugs (amongst a few other items). This integration does not support the USB-stick. Reuse of the these products, such as Circles and Stealths using a Stretch or an Adam is supported. Work for USB support is in development by the community, but not ready to become a formal Home Assistant integration just yet.
-
- - v3.x
- - v2.x
-
 ## Troubleshooting
 
 ### Accessing the local device
@@ -444,7 +416,7 @@ For each gateway, there will be a reboot button available in your integration.
 
 ## Known limitations
 
-### Schedule configuration and pre-requisites
+### Schedule configuration and prerequisites
 
 Creation, modification or deleting of climate schedules is not supported through this integration. We recommend using the Plugwise App or visit the local device to configure schedules. See [accessing the local device](#accessing-the-local-device) above on how to access the local device from Home Assistant.
 
