@@ -2,6 +2,7 @@
 title: "Create playlist"
 action: music_assistant.create_playlist
 domain: music_assistant
+response: optional
 description: "Creates a new playlist in Music Assistant."
 related_actions:
   - music_assistant.get_library
@@ -76,11 +77,78 @@ username:
 
 ## Response data
 
+{% include actions/response.md %}
+
 The action returns the new playlist with its `name`, `uri`, and `media_type`. You can pass the `uri` to other actions, such as [Play media](/actions/music_assistant.play_media/).
 
 ## Good to know
 
 - Creating a playlist as a specific Music Assistant user requires Music Assistant server version 2.11 or later.
+
+{% include actions/try_it.md %}
+
+{% include actions/more_examples.md %}
+
+### Script: create a playlist for tonight's party
+
+Start this script from a dashboard button to create an empty playlist with today's date in its name, ready to be filled by you and your guests.
+
+- **Action**: Create playlist
+  - **Music Assistant instance**: your Music Assistant instance
+  - **Playlist name**: `Party {{ now().date() }}`
+
+{% details "YAML example for creating a party playlist" %}
+
+{% example %}
+script: |
+  alias: "Create a party playlist"
+  sequence:
+    - action: music_assistant.create_playlist
+      data:
+        config_entry_id: 01JEXNDHT21V0BHJXM7A5SZANV
+        name: "Party {{ now().date() }}"
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: start a new playlist every month
+
+Keep a musical diary. On the first day of every month, this automation creates a new playlist named after the year and month, and tells you about it.
+
+- **Trigger**: Time
+  - **At**: `00:00:00`
+- **Condition**: Template
+  - **Value template**: `{{ now().day == 1 }}`
+- **Action**: Create playlist
+  - **Music Assistant instance**: your Music Assistant instance
+  - **Playlist name**: `Diary {{ now().strftime('%Y-%m') }}`
+  - **Response variable**: `new_playlist`
+- **Action**: Create persistent notification
+  - **Message**: `Created {{ new_playlist.name }} ({{ new_playlist.uri }})`
+
+{% details "YAML example for starting a new playlist every month" %}
+
+{% example %}
+automation: |
+  alias: "Start a new playlist every month"
+  triggers:
+    - trigger: time
+      at: "00:00:00"
+  conditions:
+    - condition: template
+      value_template: "{{ now().day == 1 }}"
+  actions:
+    - action: music_assistant.create_playlist
+      data:
+        config_entry_id: 01JEXNDHT21V0BHJXM7A5SZANV
+        name: "Diary {{ now().strftime('%Y-%m') }}"
+      response_variable: new_playlist
+    - action: persistent_notification.create
+      data:
+        message: "Created {{ new_playlist.name }} ({{ new_playlist.uri }})"
+{% endexample %}
+
+{% enddetails %}
 
 {% include actions/stuck.md %}
 
