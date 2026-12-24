@@ -70,10 +70,11 @@ The market republishes the spot price roughly every five minutes, and the integr
 ## Known limitations
 ### Price availability
 
-The sensors do not guess. When they do not have a value they can stand behind, they report `unavailable`, and your automations should handle that.
+The sensors do not guess. When they do not have a value they can stand behind, they report `unavailable` or `unknown`, and your automations should handle that.
 
-- Both prices are unavailable when the most recent published price is stale, or carries no value. A price more than about fifteen minutes old must never be what tells a battery to charge.
+- Both prices are unavailable when the most recent published price is stale. A price more than about fifteen minutes old must never be what tells a battery to charge.
 - Both prices are unavailable while the ecosmart API cannot be reached, and they recover on the next successful poll.
+- Both prices are unknown when the most recent published price carries no value.
 
 ### Energy dashboard costs
 
@@ -82,7 +83,7 @@ The spot price is in cents per kWh, and it is the wholesale price only. Don't us
 The sell price is in dollars per kWh, so the dashboard reads it correctly. To track what your exported power earns:
 
 1. Go to {% my config_energy title="**Settings** > **Dashboards** > **Energy**" %}, and add or edit your grid connection.
-2. Under **Energy exported to grid**, select the sensor that measures the power you export.
+2. Under **Energy exported to grid**, select the energy sensor that measures what you export.
 3. Set **Export compensation** to **Use an entity with current rate**.
 4. Select the **Sell price** sensor.
 
