@@ -195,6 +195,7 @@ Some devices also get an additional, device-specific switch. These are configura
 - Smart Plug or Smart Plug Compact that supports energy-saving mode: **Energy-saving mode**
 - Twinguard that supports this feature: **Heartbeat**, which enables or disables its nightly self-test notification
 - Micromodule Relay that supports switch configuration: **Swap inputs** and **Swap outputs**
+- Smart Plug or Smart Plug Compact that supports this feature: **RCD warning**, which controls whether the Bosch Smart Home app warns that the residual current device (RCD) may trip when you switch off a plug connected to a mini PV system
 
 ### Update
 
