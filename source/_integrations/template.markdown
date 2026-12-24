@@ -184,7 +184,7 @@ unique_id:
   required: false
   type: string
 variables:
-  description: Key-value pairs of variable definitions which can be referenced and used in the templates below. Mostly used by blueprints. With state-based template entities, variables are only resolved when the configuration is loaded or reloaded. Trigger-based template entities resolve variables between triggers and actions.
+  description: Key-value pairs of variable definitions which can be referenced and used in the templates below. Mostly used by blueprints. With state-based template entities, variables are only resolved when the configuration is loaded or reloaded. Trigger-based template entities resolve variables between triggers and actions. Because these variables apply to every entity in the block, they can't use [`this`](#template-and-action-variables). To use `this`, define the variables on the entity instead.
   required: false
   type: map
   keys:
@@ -247,7 +247,7 @@ template:
     required: false
     type: string
   variables:
-    description: Key-value pairs of variable definitions which can be referenced and used in the templates below. Mostly used by blueprints. With state-based template entities, variables are only resolved when the configuration is loaded or reloaded. Trigger-based template entities resolve variables between triggers and actions.
+    description: Key-value pairs of variable definitions which can be referenced and used in the templates below. Mostly used by blueprints. With state-based template entities, variables are only resolved when the configuration is loaded or reloaded. Trigger-based template entities resolve variables between triggers and actions. With trigger-based template entities, these variables can use [`this`](#template-and-action-variables) to refer to the entity's current state. With state-based template entities, `this` isn't available in these variables.
     required: false
     type: map
     keys:
@@ -4216,6 +4216,10 @@ curl --header "Content-Type: application/json" \
 ## Template and action variables
 
 State-based and trigger-based template entities have the special template variable `this` available in their templates and actions. The `this` variable is the current [state object](/docs/configuration/state_object) of the entity and aids [self-referencing](#self-referencing) of an entity's state and attributes in templates and actions. Trigger-based entities also provide [the trigger data](/docs/automation/trigger-data/).
+
+Trigger-based entities can also use `this` in the `variables` of an entity.
+State-based entities can't use `this` in their `variables`.
+`this` also isn't available in `variables` defined for a whole block of trigger-based entities, because those variables aren't tied to a single entity.
 
 {% note %}
 Self-referencing using `this` provides the state and attributes for the entity before rendering the templates to calculate a new state. In other words, it contains the previous state.
