@@ -108,6 +108,49 @@ A paired energy site also gets the voltage and current of each solar string conn
 Removing the Teslemetry integration doesn't revoke the access key from your Powerwall system, so other apps or integrations using the same key keep working.
 {% endnote %}
 
+### Load power with solar your Powerwall doesn't measure
+
+While Home Assistant reads your Powerwall over your local network, the **Load power** sensor doesn't count solar that your Powerwall doesn't measure, such as solar from a separate SMA or SunPower inverter.
+**Load power** then reads lower than your home's actual usage, and it goes below 0 when that solar produces more than your home uses.
+The cloud values don't go below 0, so you only see negative values from a [paired energy site](#setting-up-local-control).
+
+Some services, such as PVOutput, reject negative usage values.
+For those, you can create a sensor that stays at 0 or above.
+
+#### Keeping load power at 0 or above
+
+This creates a [template sensor](/integrations/template/) that shows your **Load power** value, or 0 while that value is negative.
+
+1. Go to {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %} and select **Create helper**.
+2. Select **Template**, then select **Sensor**.
+3. In **Name**, enter a name for the new sensor, such as `Home load power for PVOutput`.
+4. In **State**, enter the following template. Replace `sensor.home_load_power` with the entity ID of your **Load power** sensor.
+
+   {% raw %}
+
+   ```jinja
+   {{ [states('sensor.home_load_power') | float, 0] | max }}
+   ```
+
+   {% endraw %}
+
+5. In **Unit of measurement**, select the unit your **Load power** sensor shows, such as **kW**.
+6. In **Device class**, select **Power**, and in **State class**, select **Measurement**.
+7. Open **Additional options**. In **Availability**, enter the following template with the same entity ID. The new sensor is then unavailable while **Load power** has no value.
+
+   {% raw %}
+
+   ```jinja
+   {{ has_value('sensor.home_load_power') }}
+   ```
+
+   {% endraw %}
+
+8. Select **Submit**, then select **Finish**.
+
+Use the new sensor wherever a negative value isn't accepted.
+The new sensor doesn't add the unmeasured solar back, so it shows 0, not your actual usage, while **Load power** is negative.
+
 ## Entities
 
 These are the entities available in the Teslemetry integration. Not all entities are enabled by default, and not all values are always available.
@@ -435,6 +478,7 @@ The Tesla Fleet API only provides power data for Powerwall and Solar products. T
 Energy flows can be calculated from `Battery power` and `Grid power` sensors using a [Template Sensor](/integrations/template/) to separate the positive and negative values into positive import and export values.
 The `Load power`, `Solar power`, and the templated sensors can then use a [Riemann Sum](/integrations/integration/) to convert their instant power (kW) values into cumulative energy values (kWh),
 which then can be used within the energy dashboard.
+If your **Load power** sensor can go negative, use a sensor that [keeps load power at 0 or above](#keeping-load-power-at-0-or-above) instead.
 
 ## Data updates
 
