@@ -61,12 +61,17 @@ When the integration loads, Home Assistant adds a sensor for each air quality me
 If Xiaomi starts reporting a new measurement later, reload the integration to add its sensor.
 
 The air quality index (AQI) sensor works with any data source.
-Xiaomi doesn't specify units for pollutant concentrations, so Home Assistant uses only concentration readings from the China National Environmental Monitoring Centre.
-The carbon monoxide sensor uses mg/m³.
-The PM2.5, PM10, nitrogen dioxide, ozone, and sulfur dioxide sensors use µg/m³.
+
+Xiaomi doesn't specify units for pollutant concentrations.
+We used sample readings to determine the units for each source in the table.
+Home Assistant uses only these sources for pollutant concentrations.
+
+| Data source | Carbon monoxide | PM2.5, PM10, nitrogen dioxide, ozone, and sulfur dioxide |
+| --- | --- | --- |
+| China National Environmental Monitoring Centre (中国环境监测总站) | mg/m³ | µg/m³ |
 
 If an update succeeds but a reading is missing, the corresponding sensor shows **Unknown**.
-Concentration sensors also show **Unknown** if Xiaomi no longer identifies the monitoring center as the source.
+Concentration sensors also show **Unknown** if the source is missing or isn't listed in the table.
 If the weather request fails, the sensors become **Unavailable**.
 
 ## Xiaomi Weather automation examples
