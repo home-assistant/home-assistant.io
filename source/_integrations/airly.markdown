@@ -59,7 +59,7 @@ The **Airly** integration provides the following entities. Which entities are cr
   - **Description**: Shows the sulfur dioxide concentration in micrograms per cubic meter. The `limit` and `percent` attributes show the recommended limit and the measured value as a percentage of that limit.
 - **Humidity**
   - **Description**: Shows the relative humidity in percent.
-- **Pressure**
+- **Atmospheric pressure**
   - **Description**: Shows the atmospheric pressure in hectopascals.
 - **Temperature**
   - **Description**: Shows the air temperature in degrees Celsius.

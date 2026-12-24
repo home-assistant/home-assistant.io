@@ -155,6 +155,26 @@ After a successful import, remove the `meteoalarm` binary sensor from your {% te
 
 {% enddetails %}
 
+{% details "The region may be only part of an area name" %}
+
+### Symptom: A repair issue says the MeteoAlarm region may be only part of an area name
+
+Home Assistant shows the repair issue "MeteoAlarm region ... may be only part of an area name".
+
+#### Description
+
+A region's name matches only a whole area name in MeteoAlarm's feed. Earlier versions also matched part of one, so an entry for "Rogaland" got the warnings for "Coast and fjords in Rogaland". Until you fix the repair, such an entry still gets the warnings for the areas whose names contain it. From Home Assistant 2027.7, it only gets warnings for an area with exactly its name.
+
+#### Resolution
+
+1. Select the repair issue. It lists the areas whose names contain your region's name, from the warnings seen so far.
+2. Select the area you mean. The entry now uses that area, and its sensor keeps its entity ID. To keep your region's name as it is, select that name instead.
+3. To get warnings for more than one of the areas, add the others as new regions.
+
+If the repair says the area is already configured, another entry already uses that area. Remove one of the two entries, then select the repair issue again.
+
+{% enddetails %}
+
 {% details "The sensor never turns on" %}
 
 ### Symptom: MeteoAlarm shows a warning for your region, but the sensor stays off

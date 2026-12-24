@@ -44,9 +44,9 @@ You can add buttons to the area card that will allow you to control different de
    - Assign the area of the card to a group of devices by following the steps in [Assigning an area to multiple items](/docs/organizing/areas/#assigning-an-area-to-multiple-items).
 2. Go to your dashboard and, in the top-right corner, select the {% icon "mdi:pencil" %} button.
 3. In the area card that you have previously created, select **Edit**.
-4. Expand the **Features** section and select **Add feature** > **Area controls**.
+4. On the **Essentials** tab, under **Features**, select **Add feature** > **Area controls**.
 5. You can also:
-   - Define the **Features position** by selecting **Bottom** or **Inline**.
+   - Define the position of the buttons. On the **Appearance** tab, under **Structure** > **Features position**, select **Bottom** or **Inline**.
    - Customize controls to add a button for each device or entity, for example.
      1. Select the {% icon "mdi:pencil" %} button next to **Area controls**.
      2. Turn on **Customize controls**.
@@ -94,9 +94,9 @@ tap_action:
   default: none
 image_tap_action:
   required: false
-  description: Action taken on image tap (only available when `display_type` is `icon`, `picture` or `camera`). When not configured, image taps use the card's `tap_action`. See [action documentation](/dashboards/actions/#tap-action).
+  description: Action taken on image tap (only available when `display_type` is `icon`, `picture` or `camera`). See [action documentation](/dashboards/actions/#tap-action).
   type: map
-  default: "`more-info` for camera display type, `none` otherwise"
+  default: "`more-info` for the area's camera with the `camera` display type, the card's `tap_action` otherwise"
 alert_classes:
   required: false
   type: list

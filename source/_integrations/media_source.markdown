@@ -52,7 +52,7 @@ The media browser shows your own media, such as the files in your `/media` folde
 
 1. In the sidebar, go to {% my media_browser title="**Media**" %}.
 2. In the bottom-right corner, open the list of players, and select where you want to open your media. What the media browser lists depends on the player:
-   - To see all your media, and to view or play it in your browser, select **Web browser**.
+   - To browse all your media and play it on the device you're using, select **This device**.
    - To play media on a media player, such as a Sonos speaker, select that player. The media browser then only lists what that player can play, such as audio files and the player's favorites.
    - If a player is missing from the list or grayed out, refer to [Troubleshooting](#troubleshooting).
 3. Select a media source, such as **My media**, and open a folder to browse its files.
@@ -96,7 +96,8 @@ You want to open your media on a media player, such as a speaker, but the player
 
 #### Description
 
-The list of players shows **Web browser** first. After that, it only shows media players that let Home Assistant browse their media. Whether a player supports this depends on its integration. The list also leaves out players whose entity is hidden or disabled.
+The list of players shows **This device** first.
+After that, it only shows media players that let Home Assistant browse their media. Whether a player supports this depends on its integration. The list also leaves out players whose entity is hidden or disabled.
 
 #### Resolution
 

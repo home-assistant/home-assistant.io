@@ -1,21 +1,7 @@
 ---
-title: E3/DC
 description: Instructions on how to integrate an E3/DC home power station with Home Assistant over Modbus TCP.
-ha_categories:
-  - energy.solar_batteries
 ha_release: "2026.12"
-ha_iot_class: Local Polling
-ha_codeowners:
-  - '@AlCalzone'
 ha_domain: e3dc
-ha_config_flow: true
-ha_integration_type: device
-ha_platforms:
-  - binary_sensor
-  - diagnostics
-  - sensor
-ha_quality_scale: bronze
-ha_zeroconf: true
 ---
 
 The **E3/DC** {% term integration %} connects Home Assistant to an E3/DC home power station from HagerEnergy over Modbus TCP. It reads the power flows between solar, battery, house, grid and wallboxes.
@@ -89,7 +75,7 @@ These sensors depend on the installed hardware:
 - **Grid power L1**, **Grid power L2** and **Grid power L3**, the power per phase at the grid connection point, if a power meter measures it. They are disabled by default.
 - **Emergency power**, if the power station supports emergency power. It shows whether emergency power is active, inactive or not available. On the S10 E and S10 E PRO, **Motor switch off** means the emergency power motor switch is not in its on position.
 
-These sensors appear as soon as the power station reports the hardware. The integration only checks for a wallbox when it starts, so reload it after you add one.
+These sensors appear as soon as the power station reports the hardware.
 
 These sensors depend on the firmware:
 
@@ -108,6 +94,15 @@ The power station device has these binary sensors:
 - **Feed-in limited**: output is throttled because the maximum feed-in was reached.
 - **Charging lockout period** and **Discharging lockout period**: a lockout time from **Smart Charge** is active. Disabled by default.
 
+### Wallboxes
+
+Each E3/DC wallbox the power station reaches gets its own device, connected through the power station. The devices are numbered by their slot in the power station's wallbox setup, starting with **Wallbox 1**. Each wallbox has these binary sensors:
+
+- **Charging**: a vehicle is charging.
+- **Type 2 plug**: the Type 2 plug is plugged in. The Multi Connect I, Multi Connect II, and efy report it only while the plug is also connected to a vehicle.
+
+Wallboxes appear as soon as the power station reports them, and their sensors become unavailable when it no longer reaches them. If the E3/DC app shows a wallbox that Home Assistant doesn't, check that the IP address in the power station's wallbox settings is the wallbox's current address.
+
 ### Power meters and inverters
 
 Each configured power meter gets its own device, connected through the power station. The meter at the grid connection point is the exception: the power station's grid sensors cover it. Each power meter device has these sensors:
@@ -122,6 +117,19 @@ The power station's own inverter gets its own device, **Inverter 1**, as a part 
 - The apparent power, reactive power, voltage and current per phase, the frequency, and the voltage and current of each DC tracker. They are disabled by default.
 
 Power meters appear as soon as the power station reports them, including ones you add later. An additional inverter that you connect later appears within 10 minutes.
+
+If the power station no longer reports a power meter or an additional inverter, its sensors become unavailable.
+An additional inverter also stops reporting while it sleeps, for example, at night. Its sensors come back when it wakes up.
+
+### Deleting devices
+
+If you removed a power meter, an additional inverter, or a wallbox for good, you can delete its device:
+
+1. Go to {% my devices title="**Settings** > **Devices & services** > **Devices**" %} and select the device.
+2. Select the three-dot {% icon "mdi:dots-vertical" %} menu, and then select **Delete**.
+
+You can only delete the device while the power station doesn't report the part. You can't delete the power station device or **Inverter 1**.
+If the power station reports the part again later, its device comes back.
 
 ## Data updates
 
