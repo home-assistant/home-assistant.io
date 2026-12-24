@@ -21,7 +21,7 @@ Verify SSL:
 {% include integrations/option_flow.md %}
 
 {% configuration_basic %}
-Bluetooth scanner mode:
+Bluetooth scanning mode:
   description: "Pick how the Shelly scans for Bluetooth devices. <br> **Auto** is recommended for most setups. The Shelly listens passively and only briefly switches to active scanning when needed, saving around 95% of the scan related battery drain on your Bluetooth devices while still discovering devices and updates quickly. <br> **Active** continuously asks devices for full information. Updates are the fastest, but it uses more battery on the devices around you. <br> **Passive** only listens; never asks devices for extra information. Uses the least battery on your devices, but some details may be missing because some integrations need active scanning to work. <br> **Disabled** turns the Shelly Bluetooth scanner off."
 {% endconfiguration_basic %}
 
@@ -90,7 +90,7 @@ The following disabled by default entities {% term polling poll %} data from the
 
 ## Bluetooth Support
 
-Shelly Gen 2 and newer devices (excluding battery-powered models) can act as Bluetooth proxies, forwarding advertisement data. You can enable either active or passive listening through the device’s options flow.
+Shelly Gen 2 and newer devices (excluding battery-powered models) can act as Bluetooth proxies, forwarding advertisement data. To turn this on, set **Bluetooth scanning mode** to **Auto**, **Active**, or **Passive** in the integration options.
 
 {% tip %}
 Shelly devices do **not** support proxying active (GATT) connections.
