@@ -55,14 +55,36 @@ Code:
 Home Assistant then toggles the light on and off so you can confirm the code. Select **Finish** if the light reacted, or **Retry** to try another code.
 
 
-## Examples
+## Novy Cooker Hood automation examples
 
-### Set the extractor speed to 50% when the hob is in use
+Use the Novy Cooker Hood fan to let the hood follow your cooking. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Setting the extractor speed to 50% when the hob is in use
 
 Use a hob smart plug to turn the extractor on at 50% when cooking starts and off a few minutes after it ends.
 
-```yaml
-- alias: "Hood follows the hob"
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Your hob power sensor (`sensor.hob_power`)
+  - **Above**: `50`
+  - **Trigger ID**: `hob_on`
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Your hob power sensor (`sensor.hob_power`)
+  - **Below**: `10`
+  - **For at least**: 5 minutes
+  - **Trigger ID**: `hob_off`
+- **Action**: Choose
+  - **Option 1**: Triggered by `hob_on`, then Turn on fan, with the target Novy Cooker Hood (`fan.novy_cooker_hood`) and **Percentage** `50`
+  - **Option 2**: Triggered by `hob_off`, then Turn off fan, with the target Novy Cooker Hood (`fan.novy_cooker_hood`)
+
+{% details "YAML example for setting the extractor speed when the hob is in use" %}
+
+Replace `sensor.hob_power` with your hob's activity entity, and adjust the thresholds for your appliance. Replace the fan entity ID with the one of your hood.
+
+{% example %}
+automation: |
+  alias: "Hood follows the hob"
   triggers:
     - trigger: numeric_state
       entity_id: sensor.hob_power
@@ -92,9 +114,9 @@ Use a hob smart plug to turn the extractor on at 50% when cooking starts and off
             - action: fan.turn_off
               target:
                 entity_id: fan.novy_cooker_hood
-```
+{% endexample %}
 
-Replace `sensor.hob_power` with your hob's activity entity, and adjust the thresholds for your appliance.
+{% enddetails %}
 
 ## Data updates
 
