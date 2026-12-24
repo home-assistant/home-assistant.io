@@ -220,51 +220,6 @@ Generation 2+ devices with a physical input provide an **Input lock** switch. Wh
 
 The switch is created for every switch or cover channel that supports it. This entity is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity). Changes made in the Shelly app or web interface are reflected in Home Assistant as well.
 
-## Media player entities
-
-Wall Display devices with firmware 2.2 or newer can function as media players. The integration creates media player entities for them.
-
-The Wall Display media player can play the following audio formats:
-
-- Local audio files uploaded to the Wall Display media library
-- Internet radio stations added to your favorites
-
-These audio files and your favorite radio stations are visible in the Home Assistant media browser.
-
-### Play media using the `media_player.play_media` action
-
-This action will start playing your favorite radio station with ID `2`:
-
-```yaml
-action: media_player.play_media
-data:
-  media:
-    media_content_id: 2
-    media_content_type: radio
-target:
-  entity_id: media_player.shelly_wall_display
-```
-
-This action will start playing your audio file with ID `15`:
-
-```yaml
-action: media_player.play_media
-data:
-  media:
-    media_content_id: 15
-    media_content_type: audio
-target:
-  entity_id: media_player.shelly_wall_display
-```
-
-## Wall Display brightness
-
-Wall Display devices with firmware 2.6.2 or newer provide entities to control the screen brightness:
-
-- **Auto display brightness** switch: When on, the device adjusts the brightness to the ambient light.
-- **Display brightness** (0–100%): The screen brightness when auto brightness is off. This entity is unavailable while auto brightness is on, because the device then sets the brightness itself.
-- **Minimum auto display brightness** (1–50%): The lowest brightness that auto brightness uses. This entity is only available when the device reports support for it.
-
 ## Event entities
 
 ### Event entities (generation 1)
@@ -474,6 +429,14 @@ The integration also creates two binary sensors:
 - Safety switch lock state. When locked, the device can't be controlled remotely.
 - Output state.
 
+## Shelly Gas with Valve add-on
+
+If you have the Valve add-on connected to Shelly Gas, the integration will create two entities for the valve. The `valve` entity allows you to control the valve, the `sensor` entity shows exact states of the valve.
+
+## Shelly LinkedGo ST1820
+
+Shelly LinkedGo ST1820 / Starlight ST1820 powered by Shelly devices will create controls for temperature, anti freeze, child lock and sensors for temperature, humidity and the relay state controlling the floor heating valve.
+
 ## Shelly Thermostatic Radiator Valve (TRV)
 
 Shelly TRV generates 2 entities that can be used to control the device behavior: `climate` and `number`.
@@ -483,9 +446,52 @@ The first will allow specifying a temperature, the second instead of a percentag
  will be disabled.
 As soon as you change the temperature, it gets enabled again.
 
-## Shelly Gas with Valve add-on
+## Shelly Wall Display
 
-If you have the Valve add-on connected to Shelly Gas, the integration will create two entities for the valve. The `valve` entity allows you to control the valve, the `sensor` entity shows exact states of the valve.
+### Media player entities
+
+Wall Display devices with firmware 2.2 or newer can function as media players. The integration creates media player entities for them.
+
+The Wall Display media player can play the following audio formats:
+
+- Local audio files uploaded to the Wall Display media library
+- Internet radio stations added to your favorites
+
+These audio files and your favorite radio stations are visible in the Home Assistant media browser.
+
+#### Play media using the `media_player.play_media` action
+
+This action will start playing your favorite radio station with ID `2`:
+
+```yaml
+action: media_player.play_media
+data:
+  media:
+    media_content_id: 2
+    media_content_type: radio
+target:
+  entity_id: media_player.shelly_wall_display
+```
+
+This action will start playing your audio file with ID `15`:
+
+```yaml
+action: media_player.play_media
+data:
+  media:
+    media_content_id: 15
+    media_content_type: audio
+target:
+  entity_id: media_player.shelly_wall_display
+```
+
+### Brightness
+
+Wall Display devices with firmware 2.6.2 or newer provide entities to control the screen brightness:
+
+- **Auto display brightness** switch: When on, the device adjusts the brightness to the ambient light.
+- **Display brightness** (0–100%): The screen brightness when auto brightness is off. This entity is unavailable while auto brightness is on, because the device then sets the brightness itself.
+- **Minimum auto display brightness** (1–50%): The lowest brightness that auto brightness uses. This entity is only available when the device reports support for it.
 
 ## CoAP port (generation 1)
 
