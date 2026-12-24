@@ -182,9 +182,9 @@ Home Assistant adds the rack of the printer as a device of its own. A printer th
   - **Available for printers**: Printers with a hotend rack, like the H2C.
   - **Remarks**: Shows **Empty** when no hotend belongs in the slot.
 - **Hotend 1 filament**, **Hotend 2 filament**, and so on
-  - **Description**: The filament that was last in the hotend of a slot of the rack: its name, or its type when the printer has no name for it.
+  - **Description**: The filament that was last in the hotend in this slot of the rack: its name, or its type when the printer has no name for it. This is a diagnostic entity.
   - **Available for printers**: Printers with a hotend rack, like the H2C.
-  - **Remarks**: Shows **None** when the hotend has no filament, or when no hotend belongs in the slot.
+  - **Remarks**: Shows **None** when the hotend has no filament or the slot has no hotend.
 - **Tool 1**, **Tool 2**, and so on
   - **Description**: The tool that belongs in a slot of the rack: the flow and the diameter of its nozzle, like **Standard 0.4 mm**, or **Cutter** or **Pen** for a tool that doesn't print.
   - **Available for printers**: Printers that change tools, like the H3C and the P3C.
