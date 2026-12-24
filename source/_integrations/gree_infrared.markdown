@@ -36,11 +36,13 @@ Infrared receiver:
   description: "The infrared receiver entity to use for receiving commands from your Gree remote. This must be an entity provided by a hardware integration (such as ESPHome) that has already been set up with an IR receiver. It is optional and keeps the entities in sync with the physical remote."
 Supported modes:
   description: "The operating modes your air conditioner supports. Select at least one of **Cool**, **Heat**, **Dry**, **Fan only**, and **Auto**. Check your remote or the manual of your unit to see which modes it has. Not all Gree models support heat. Selecting a mode your unit does not have breaks nothing. Your air conditioner simply does not respond to it."
+Remote model:
+  description: "The remote profile to use. **Generic Gree** matches existing setups. **YAP1F / YAP1FB** matches Cooper&Hunter units with a YAP1F or YAP1FB remote. Choose the profile during setup. To change it later, select **Reconfigure** for the device."
 {% endconfiguration_basic %}
 
 ## Reconfiguring the integration
 
-If you replace your infrared emitter, add a receiver later, or want to change the modes of your air conditioner, you can update the device without removing and re-adding the integration.
+If you replace your infrared emitter, add a receiver later, switch the remote model, or want to change the modes of your air conditioner, you can update the device without removing and re-adding the integration.
 
 1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
 2. Find the **Gree Infrared** integration and select it.
@@ -64,6 +66,10 @@ A climate entity and three switch entities are created for each Gree air conditi
   - **Description**: Enables or disables extra fan mode to help remove moisture from the coils. Gree remotes label this button **X-Fan** or **Blow**. Shown under **Configuration** on the device page.
 
 The switches are named to match the [Gree](/integrations/gree/) integration, which controls the same features over Wi-Fi.
+
+### Remote models
+
+Select the remote profile during setup. **Generic Gree** matches existing setups. **YAP1F / YAP1FB** matches Cooper&Hunter units with a YAP1F or YAP1FB remote. The YAP1FB remote is the same as the YAP1F, but its screen has a backlight; both use the same profile. If you use an infrared receiver with a YAP1F or YAP1FB remote, select **YAP1F / YAP1FB**. With **Generic Gree** selected, the receiver ignores full signals from these remotes.
 
 ### Supported modes
 
@@ -174,7 +180,7 @@ If you use an ESPHome `remote_receiver` as your infrared receiver and the climat
 
 The Gree protocol sends each command as two IR frames separated by a gap of about 20.1 ms. The ESPHome `remote_receiver` component defaults to an `idle` timeout of 10 ms, which treats that gap as the end of a transmission and breaks the command into two separate signals.
 
-To fix this, in your existing ESPHome `remote_receiver` configuration, set `idle` to about `25ms` so both frames are captured as a single signal:
+To fix this, in your existing ESPHome `remote_receiver` configuration, set `idle` to about `25ms` so both frames are captured as a single signal (`55ms` if you use a **YAP1F / YAP1FB** remote, which sends four frames separated by a ~40 ms gap):
 
 ```yaml
 remote_receiver:
