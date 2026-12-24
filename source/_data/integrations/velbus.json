@@ -8,9 +8,13 @@
   ],
   "config_flow": true,
   "iot_class": "local_push",
-  "quality_scale": "silver",
+  "quality_scale": "platinum",
   "categories": [
     "hubs_protocols.building_automation"
+  ],
+  "connectivity": [
+    "network",
+    "serial"
   ],
   "platforms": [
     "binary_sensor",

@@ -69,7 +69,14 @@ You can set each limit from 5 °C to 99 °C, in steps of 1 °C. The minimum setp
 
 ## Radio frequency
 
-The `radio_frequency` {% term entity %} allows other integrations to send RF commands through your Broadlink device. It is created automatically for `RM pro` and `RM4 pro` devices, which include an RF transmitter. The supported bands are 433 MHz (433.05–434.79 MHz) and 315 MHz (314.95–315.25 MHz).
+The `radio_frequency` {% term entity %} allows other integrations to send RF commands through your Broadlink device. It is created automatically for devices that include an RF transmitter: `RM pro`, `RM pro+`, `RM plus`, `RM4 pro` and `RM4C pro`.
+
+The frequencies you can send on depend on the model:
+
+- `RM4 pro` and `RM4C pro`: 305 to 335 MHz and 431 to 438 MHz. The device sends on the exact frequency the command asks for.
+- `RM pro`, `RM pro+` and `RM plus`: 314.95 to 315.25 MHz and 433.05 to 434.79 MHz. The command selects the band, and the device sends on its own frequency within that band.
+
+The `RM4 pro` ranges were measured on one `RM4 pro`. They are the frequencies the device can tune to, not the ones that are allowed everywhere. Which frequencies you may transmit on depends on the rules where you live, and following them is up to you.
 
 This entity is intended for use by device-specific integrations that control RF appliances, such as range hoods, garage doors, or smart blinds. When you set up such an integration, you can select your Broadlink RF entity as the transmitter. Refer to the [Radio Frequency](/integrations/radio_frequency/) integration for more information.
 

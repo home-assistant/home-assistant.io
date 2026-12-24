@@ -27,6 +27,8 @@ For the notification, press "Allow", then "OK".
 
 To prevent excessive battery drainage, a dynamic interval is used for each individual device instead of a fixed interval for all devices linked to one account. The dynamic interval is based on the current zone of a device, the distance towards home and the battery level of the device.
 
+If you remove a device from your Apple Account, or Apple otherwise stops listing it, Home Assistant removes the device and all of its entities automatically the next time the account updates. If the device is listed again later, it returns with the area, name, labels and entity settings it had before.
+
 ## Two-factor authentication
 
 Use your regular Apple Account password when setting up the integration. If Apple requires two-factor authentication, Home Assistant asks you to enter the six-digit verification code displayed on one of your trusted Apple devices or sent to your trusted phone number.
@@ -95,6 +97,18 @@ The iCloud integration adds the following sensors for each device on your Apple 
 - **Last wiped**: When the device was last erased.
 
 The location sensors are only added for devices that report a location, and the lock, Lost Mode, and erase sensors only for devices that support those features. The **Floor**, **Last locked**, **Last lost**, and **Last wiped** entities are disabled by default.
+
+#### iCloud storage
+
+The integration also adds sensors for your Apple Account's iCloud storage:
+
+- **Total storage**: The total storage capacity available to your account.
+- **Used storage**: The amount of storage currently used.
+- **Available storage**: The remaining storage capacity.
+- **Storage usage**: The percentage of storage currently used.
+- **Storage by category**: The storage used by photos, backups, documents, mail, messages, and any other categories Apple reports.
+
+Storage sensors appear on your account device and update every hour. Category sensors are added when Apple first reports that category. If a category is missing from a later response, its value becomes unknown. If Apple does not return the required total and used storage values, or storage cannot be retrieved, all storage sensors become unavailable until the next successful update.
 
 ### To-do list
 
