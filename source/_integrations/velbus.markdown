@@ -195,60 +195,7 @@ vlp:
 
 {% include integrations/actions.md %}
 
-## Examples
-
-### Linking a Velbus button to another entity
-
-The Velbus {% term integration %} allows you to link a Velbus button (such as a button of a [VMBGPOD](https://www.velbus.eu/products/view/?id=416302&lang=en) module) to a controllable {% term entity %} of Home Assistant.
-The actual linking can be realized by two automation rules. One rule to control the device using the push button and a second rule to update the LED state of the push button as soon as the {% term entity %} state changes.
-
-```yaml
-# Control light living from Velbus push_button_10
-- alias: "Control light living using Velbus push_button_10"
-  triggers:
-    - trigger: state
-      entity_id: binary_sensor.push_button_10
-      to: "on"
-  actions:
-    - action: light.toggle
-      entity_id: light.living
-      
-
-# Keep status LED push_button_10 in sync to status light living
-- alias: "Update LED state of push_button_10"
-  triggers:
-    - trigger: state
-      entity_id: light.living
-      to: "on"
-    - trigger: state
-      entity_id: light.living
-      to: "off"
-  conditions:
-    - condition: or
-      conditions:
-        - condition: and
-          conditions:
-          - condition: state
-            entity_id: light.led_push_button_10
-            state: "on"
-          - condition: state
-            entity_id: light.living
-            state: "off"
-        - condition: and
-          conditions:
-            - condition: state
-              entity_id: light.led_push_button_10
-              state: "off"
-            - condition: state
-              entity_id: light.living
-              state: "on"
-  actions:
-    - action: light.toggle
-      entity_id: light.led_push_button_10
-      
-```
-
-### VMB7IN and the Energy dashboard
+## Using a VMB7IN counter in the Energy dashboard
 
 The VMB7IN sensor can be integrated with Home Assistant's Energy dashboard to track your utility consumption.
 
@@ -266,6 +213,100 @@ The `device_class` attribute can have 2 values:
 
 - gas: if the counter represents a gas meter
 - water: if the counter represents a water meter
+
+## Velbus automation examples
+
+Link a Velbus button, such as a button of a [VMBGPOD](https://www.velbus.eu/products/view/?id=416302&lang=en) module, to a controllable {% term entity %} of Home Assistant.
+This takes two automations: one to control the entity with the push button, and one to update the LED of the push button as soon as the state of the entity changes.
+Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Controlling a light with a Velbus push button
+
+Toggle the living room light when you press push button 10.
+
+- **Trigger**: State changed
+  - **Entity**: Push button 10 (`binary_sensor.push_button_10`)
+  - **To**: On
+- **Action**: Toggle light
+  - **Target**: Living (`light.living`)
+
+{% details "YAML example for controlling a light with a Velbus push button" %}
+
+Replace the entity IDs with the ones of your Velbus push button and light.
+
+{% example %}
+automation: |
+  alias: "Control light living using Velbus push_button_10"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.push_button_10
+      to: "on"
+  actions:
+    - action: light.toggle
+      target:
+        entity_id: light.living
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Keeping the LED of a push button in sync with a light
+
+Turn the LED of push button 10 on or off when the living room light turns on or off. The conditions make sure the LED only toggles when its state is different from the state of the light.
+
+- **Trigger**: State changed
+  - **Entity**: Living (`light.living`)
+  - **To**: On
+- **Trigger**: State changed
+  - **Entity**: Living (`light.living`)
+  - **To**: Off
+- **Condition**: Or
+  - **Condition 1**: And, with two State conditions: LED push button 10 (`light.led_push_button_10`) is On, and Living (`light.living`) is Off
+  - **Condition 2**: And, with two State conditions: LED push button 10 (`light.led_push_button_10`) is Off, and Living (`light.living`) is On
+- **Action**: Toggle light
+  - **Target**: LED push button 10 (`light.led_push_button_10`)
+
+{% details "YAML example for keeping the LED of a push button in sync with a light" %}
+
+Replace the entity IDs with the ones of your light and the LED of your Velbus push button.
+
+{% example %}
+automation: |
+  alias: "Update LED state of push_button_10"
+  triggers:
+    - trigger: state
+      entity_id: light.living
+      to: "on"
+    - trigger: state
+      entity_id: light.living
+      to: "off"
+  conditions:
+    - condition: or
+      conditions:
+        - condition: and
+          conditions:
+            - condition: state
+              entity_id: light.led_push_button_10
+              state: "on"
+            - condition: state
+              entity_id: light.living
+              state: "off"
+        - condition: and
+          conditions:
+            - condition: state
+              entity_id: light.led_push_button_10
+              state: "off"
+            - condition: state
+              entity_id: light.living
+              state: "on"
+  actions:
+    - action: light.toggle
+      target:
+        entity_id: light.led_push_button_10
+{% endexample %}
+
+{% enddetails %}
 
 ## Data updates
 

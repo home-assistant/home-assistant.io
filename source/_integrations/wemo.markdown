@@ -112,24 +112,43 @@ For WeMo Light Switches and Dimmers, pressing the button on the device for two s
 either by using an `event` trigger or a `device` trigger. For an `event` trigger the `event_type` will be `wemo_subscription_event`. The event data will have a `type` parameter
 set to the value `LongPress` and a `name` parameter indicating the dimmer or light switch that was triggered.
 
-The following is an example implementation of an automation:
+A `device` automation can also be used through the automation editor. Look for the `Wemo button was pressed for 2 seconds` trigger for the dimmer or light switch device.
 
-```yaml
-# Example automation
-- id: long_press_living_room
+Note: Due to the way that long press events are received by Home Assistant, modifying any of the Rules through the WeMo app can cause long press events to stop working until Home Assistant is restarted. Home Assistant modifies the local device's rules database to enable long press event support. This local modification is not synchronized with the cloud service. Any rule changes from the cloud service (via the app) will likely overwrite the local changes made by Home Assistant.
+
+## Belkin WeMo automation examples
+
+Use the long press of your WeMo light switches and dimmers to control other devices. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Toggling an amplifier with a long press
+
+Toggle the amplifier when you press the button of the **Living Room** light switch for two seconds.
+
+- **Trigger**: Manual event received
+  - **Event type**: `wemo_subscription_event`
+  - **Event data**: `type: LongPress` and `name: Living Room`
+- **Action**: Toggle media player
+  - **Target**: Amplifier (`media_player.amplifier`)
+
+{% details "YAML example for toggling an amplifier with a long press" %}
+
+Replace `Living Room` with the name of your WeMo dimmer or light switch, and the entity ID with the one of your media player.
+
+{% example %}
+automation: |
   alias: "Toggle amplifier power"
   triggers:
-  - trigger: event
-    event_type: wemo_subscription_event
-    event_data:
-      type: LongPress
-      name: Living Room
+    - trigger: event
+      event_type: wemo_subscription_event
+      event_data:
+        type: "LongPress"
+        name: "Living Room"
   actions:
     - action: media_player.toggle
       target:
         entity_id: media_player.amplifier
-```
+{% endexample %}
 
-A `device` automation can also be used through the automation editor. Look for the `Wemo button was pressed for 2 seconds` trigger for the dimmer or light switch device.
-
-Note: Due to the way that long press events are received by Home Assistant, modifying any of the Rules through the WeMo app can cause long press events to stop working until Home Assistant is restarted. Home Assistant modifies the local device's rules database to enable long press event support. This local modification is not synchronized with the cloud service. Any rule changes from the cloud service (via the app) will likely overwrite the local changes made by Home Assistant.
+{% enddetails %}

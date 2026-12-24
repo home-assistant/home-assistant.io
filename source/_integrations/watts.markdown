@@ -108,40 +108,61 @@ This integration enables you to:
 - **Design sophisticated heating programs**: Go beyond basic schedules by creating personalized heating programs that adapt to your lifestyle, seasonal changes, and specific room requirements.
 - **Monitor and analyze heating patterns**: Track energy consumption, temperature trends, and system performance over time to identify optimization opportunities.
 
-## Example automations
+{% include integrations/actions.md %}
 
-{% details "Lower temperature when nobody is home" %}
+## Watts Vision + automation examples
 
-```yaml
-alias: "Eco mode when away"
-description: "Set all thermostats to eco mode when house is empty"
-triggers:
-  - trigger: zone.occupancy_cleared
-    options:
-      zone: zone.home
-      for: "00:10:00"
-actions:
-  - action: climate.set_hvac_mode
-    target:
-      entity_id: 
-        - climate.living_room
-        - climate.bedroom
-        - climate.office
-    data:
-      hvac_mode: "heat"
-  - action: climate.set_temperature
-    target:
-      entity_id: 
-        - climate.living_room
-        - climate.bedroom
-        - climate.office
-    data:
-      temperature: 18
-```
+Use your Watts thermostats together with the rest of your home. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Lowering the temperature when nobody is home
+
+Set your thermostats to heat mode with a target temperature of 18 °C when nobody has been home for 10 minutes.
+
+- **Trigger**: Zone occupancy cleared
+  - **Zone**: Home (`zone.home`)
+  - **For at least**: 10 minutes
+- **Action**: Set thermostat HVAC mode
+  - **Target**: Living room (`climate.living_room`), Bedroom (`climate.bedroom`), and Office (`climate.office`)
+  - **HVAC mode**: Heat
+- **Action**: Set thermostat target temperature
+  - **Target**: Living room (`climate.living_room`), Bedroom (`climate.bedroom`), and Office (`climate.office`)
+  - **Target temperature**: `18`
+
+{% details "YAML example for lowering the temperature when nobody is home" %}
+
+Replace the entity IDs with the ones of your Watts thermostats.
+
+{% example %}
+automation: |
+  alias: "Eco mode when away"
+  triggers:
+    - trigger: zone.occupancy_cleared
+      options:
+        zone: zone.home
+        for:
+          minutes: 10
+  actions:
+    - action: climate.set_hvac_mode
+      target:
+        entity_id:
+          - climate.living_room
+          - climate.bedroom
+          - climate.office
+      data:
+        hvac_mode: "heat"
+    - action: climate.set_temperature
+      target:
+        entity_id:
+          - climate.living_room
+          - climate.bedroom
+          - climate.office
+      data:
+        temperature: 18
+{% endexample %}
 
 {% enddetails %}
-
-{% include integrations/actions.md %}
 
 ## Known limitations
 

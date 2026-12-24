@@ -174,31 +174,7 @@ Assuming your energy provider tariffs are time based according to:
 - *peak*: from 9h00 to 21h00
 - *offpeak*: from 21h00 to 9h00 next day
 
-a time based automation can be used:
-
-```yaml
-automation:
-  triggers:
-    - trigger: time
-      at: "09:00:00"
-      variables:
-        tariff: "peak"
-    - trigger: time
-      at: "21:00:00"
-      variables:
-        tariff: "offpeak"
-  actions:
-    - action: select.select_option
-      target:
-        entity_id: select.daily_energy
-      data:
-        option: "{{ tariff }}"
-    - action: select.select_option
-      target:
-        entity_id: select.monthly_energy
-      data:
-        option: "{{ tariff }}"
-```
+you can switch the tariff at these times with the [automation that switches the tariff at fixed times](#automation-switching-the-tariff-at-fixed-times).
 
 Assuming your utility provider cycle is offset from the last day of the month
 
@@ -285,3 +261,50 @@ template:
 {% caution %}
 Don't add a sensor like `Daily Energy Total` above to the Energy dashboard. Because the two underlying utility meter sensors may not reset at the exact same moment, summing them can briefly record a false value in your long-term statistics that requires manual correction. Add each utility meter sensor to the dashboard separately instead. See the [Energy dashboard FAQ](/docs/energy/faq/#why-is-my-energy-dashboard-showing-inflated-totals) for details.
 {% endcaution %}
+
+## Utility Meter automation examples
+
+Use the tariff select entities of your utility meters to follow the tariffs of your energy provider. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Switching the tariff at fixed times
+
+Switch the `daily_energy` and `monthly_energy` utility meters from the [Advanced configuration](#advanced-configuration) to the `peak` tariff at 09:00 and to the `offpeak` tariff at 21:00.
+Each trigger has a trigger ID with the name of the tariff, and the action selects the tariff with that name.
+
+- **Trigger**: Time
+  - **At time**: `09:00`
+  - **Trigger ID**: `peak`
+- **Trigger**: Time
+  - **At time**: `21:00`
+  - **Trigger ID**: `offpeak`
+- **Action**: Select option
+  - **Target**: Daily Energy (`select.daily_energy`) and Monthly Energy (`select.monthly_energy`)
+  - **Option**: The trigger ID, using the template from the YAML example
+
+{% details "YAML example for switching the tariff at fixed times" %}
+
+Replace the entity IDs with the ones of your utility meter select entities, and the times and trigger IDs with the times and names of your tariffs.
+
+{% example %}
+automation: |
+  alias: "Switch utility meter tariffs"
+  triggers:
+    - trigger: time
+      at: "09:00:00"
+      id: "peak"
+    - trigger: time
+      at: "21:00:00"
+      id: "offpeak"
+  actions:
+    - action: select.select_option
+      target:
+        entity_id:
+          - select.daily_energy
+          - select.monthly_energy
+      data:
+        option: "{{ trigger.id }}"
+{% endexample %}
+
+{% enddetails %}

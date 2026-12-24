@@ -91,53 +91,66 @@ The following sensors are created with the diagnostic entity category and are [d
 
 The integration adds an update entity that reports the firmware version installed on your WattWächter device and whether a newer version is available. When an update is offered, you can review the release notes and install it directly from Home Assistant. The device downloads and applies the firmware itself.
 
-## Data updates
-
-The integration {% term polling polls %} your WattWächter device locally every 2 minutes (120 seconds). Each poll fetches the meter data, system information, and the firmware update status.
-
 ## Actions
 
 This integration does not provide additional actions.
 
-## Examples
-
-### Add your energy data to the Energy dashboard
+## Adding your energy data to the Energy dashboard
 
 The WattWächter integration provides energy sensors that can be used in the Energy dashboard. To add your data, follow the steps in the [Energy dashboard documentation](/home-energy-management).
 
 Use the **Total consumption** sensor for grid consumption and the **Total feed-in** sensor for energy returned to the grid. For a WattWächter Gas, add the **Gas consumption** sensor as gas consumption. For a WattWächter Wasser, add the **Water consumption** sensor as water consumption.
 
-### Get notified on high power consumption
+## WattWächter automation examples
 
-Run an action, such as sending a notification, when your power consumption stays above a threshold for a set duration:
+Use the WattWächter power sensors to keep an eye on your energy use. You can import this example as a blueprint, or create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Notifying when the power consumption is high
+
+Send a notification when your power consumption stays above 4 kW for 5 minutes. In the blueprint, you can choose your own threshold, duration, and action.
 
 {% my blueprint_import badge blueprint_url="https://www.home-assistant.io/blueprints/integrations/wattwaechter_high_power_alert.yaml" %}
 
-{% details "Example YAML automation" %}
-{% raw %}
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Your WattWächter Active power (`sensor.wattwaechter_plus_active_power`)
+  - **Above**: `4000`
+  - **For at least**: 5 minutes
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: `High power consumption`
+  - **Message**: The current power consumption, using the template from the YAML example
 
-```yaml
-alias: "High power consumption alert"
-description: "Notify when power consumption exceeds 4 kW for 5 minutes."
-triggers:
-  - trigger: numeric_state
-    entity_id: sensor.<your_wattwaechter_device_name>_active_power
-    above: 4000
-    for:
-      minutes: 5
-actions:
-  - action: notify.mobile_app_phone
-    data:
-      title: "High power consumption"
-      message: >-
-        WattWächter reports
-        {{ states('sensor.wattwaechter_plus_active_power') }} W.
-```
+{% details "YAML example for a notification when the power consumption is high" %}
 
-{% endraw %}
+Replace the entity IDs with the ones of your WattWächter Active power sensor and notification device, and the threshold and duration with values that fit your home.
+
+{% example %}
+automation: |
+  alias: "High power consumption alert"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.wattwaechter_plus_active_power
+      above: 4000
+      for:
+        minutes: 5
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        title: "High power consumption"
+        message: >
+          WattWächter reports
+          {{ states('sensor.wattwaechter_plus_active_power') }} W.
+{% endexample %}
+
 {% enddetails %}
 
-Replace the threshold and `notify` target with the values appropriate for your setup.
+## Data updates
+
+The integration {% term polling polls %} your WattWächter device locally every 2 minutes (120 seconds). Each poll fetches the meter data, system information, and the firmware update status.
 
 ## Known limitations
 
