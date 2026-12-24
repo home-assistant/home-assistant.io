@@ -111,6 +111,9 @@ The vehicle applies a new value with a short delay. After you change it, the num
 ### Diagnostic sensors
 
 - **Registration plate**: The vehicle's registration plate, if set in MyŠkoda.
+- **Last vehicle status report**: When the vehicle captured its reported status, such as the state of its lock, doors, windows, and trunk.
+- **Last charging report**: When the vehicle captured the reported charging data, for vehicles that support charging. Disabled by default.
+- **Last air conditioning report**: When the vehicle captured the reported air conditioning data, for vehicles that support remote climate control. Disabled by default.
 
 ### Switches
 
@@ -153,6 +156,8 @@ actions:
 ## Data updates
 
 The **Škoda** integration {% term polling polls %} the current vehicle status every 5 minutes.
+
+The data can be older than the last update, because it is the data the vehicle last reported. The **Last vehicle status report**, **Last charging report**, and **Last air conditioning report** sensors show when the vehicle captured it. If the vehicle does not report a valid time, the sensor shows as unknown. These sensors do not reflect commands: after you send one, an entity can show the requested value before the vehicle reports it.
 
 The Škoda public API enforces a rate limit per Vehicle Identification Number (VIN). If the limit is reached, the integration waits before attempting to retrieve data again.
 
