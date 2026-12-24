@@ -52,7 +52,7 @@ Host:
 API key:
   description: "The API key you created in the prerequisites."
 Username:
-  description: "The TrueNAS user the API key belongs to. Leave blank to let the integration look it up. TrueNAS 27 and later may require it."
+  description: "The TrueNAS user the API key belongs to."
 Verify SSL certificate:
   description: "Whether to verify the SSL certificate of your TrueNAS system. This is turned off by default because TrueNAS comes with a self-signed certificate. Turn it on if your system uses a certificate that Home Assistant can verify."
 {% endconfiguration_basic %}
@@ -193,7 +193,7 @@ TrueNAS rejected the API key or the username. This doesn't always mean the key i
 
 1. In TrueNAS, go to **Credentials** > **Users**, and check that **TrueNAS Access** is turned on for the user of the key.
 2. Check that the API key still exists and hasn't expired. If it has, create a new one.
-3. If you entered a username, check that it's the user the key belongs to.
+3. Check that the username is the user the key belongs to.
 4. If you're adding the integration, submit the form again with the corrected values. If the integration was already set up and the key and username are still valid, reload it. If you need a different key or username, delete the entry in {% my integrations title="**Settings** > **Devices & services**" %} and add the integration again.
 
 {% enddetails %}
