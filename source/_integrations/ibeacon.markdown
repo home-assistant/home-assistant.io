@@ -74,28 +74,54 @@ To get the Estimated distance sensor to work, in most cases, it has to be calibr
 - [SwiftFinder](https://www.amazon.com/dp/B089MD5NP7) (Requires being paired to a phone first before it starts transmitting once a minute, otherwise it stays asleep)
 - [Teltonika EYE Teltonika EYE Sensor](https://teltonika-gps.com/products/accessories/sensors-beacons/eye) (Additional sensors such as accelerometer, temperature, and humidity are not compatible)
 
-## Example automation
+## iBeacon Tracker automation examples
 
-```yaml
-alias: "The black trash can has left the building"
-triggers:
-  - trigger: state
-    entity_id: sensor.black_trash_bin_estimated_distance
-    to: "unavailable"
-    for:
-      hours: 0
-      minutes: 5
-      seconds: 0
-  - trigger: numeric_state
-    entity_id: sensor.black_trash_bin_estimated_distance
-    for:
-      hours: 0
-      minutes: 5
-      seconds: 0
-    above: 20
-actions:
-  - action: notify.notify
-    data:
-      message: "The black trash can has left the building"
-      title: "The black trash can has left the building"
-```
+Use the estimated distance sensor of a beacon to know when a tagged item moves away. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Notifying when the trash can leaves
+
+Send a notification when the beacon on the black trash can has been out of range or more than 20 meters away for 5 minutes.
+
+- **Trigger**: State changed
+  - **Entity**: Black trash bin Estimated distance (`sensor.black_trash_bin_estimated_distance`)
+  - **To**: Unavailable
+  - **For at least**: 5 minutes
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Black trash bin Estimated distance (`sensor.black_trash_bin_estimated_distance`)
+  - **Above**: `20`
+  - **For at least**: 5 minutes
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: `The black trash can has left the building`
+  - **Message**: `The black trash can has left the building`
+
+{% details "YAML example for notifying when the trash can leaves" %}
+
+Replace the entity IDs with the ones of your beacon distance sensor and notification device.
+
+{% example %}
+automation: |
+  alias: "The black trash can has left the building"
+  triggers:
+    - trigger: state
+      entity_id: sensor.black_trash_bin_estimated_distance
+      to: "unavailable"
+      for:
+        minutes: 5
+    - trigger: numeric_state
+      entity_id: sensor.black_trash_bin_estimated_distance
+      above: 20
+      for:
+        minutes: 5
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        title: "The black trash can has left the building"
+        message: "The black trash can has left the building"
+{% endexample %}
+
+{% enddetails %}
