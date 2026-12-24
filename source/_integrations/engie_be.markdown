@@ -48,7 +48,7 @@ Prices are in EUR/kWh, shown with six decimals. The gas price per m³ is in EUR/
 
 These sensors show the supplier energy price only. They do not include network and distribution costs, energy taxes and levies, green energy contributions, or other charges on your bill, so your total cost per kWh is higher than the value shown. The default sensors include VAT, and each one has an excluding-VAT version that is turned off by default. You can turn it on from the entity settings if you need the price before VAT.
 
-Entity IDs are derived from the device name, which is the full address, so a meter at an address like Main Street 1, 1000 Brussels ends up with IDs like `sensor.main_street_1_1000_brussels_electricity_offtake_price`. When an address has two meters of the same energy type, the last four digits of the meter's EAN are added so the two stay apart.
+Each meter gets its own device under the address device, named after the energy type and the last four digits of the meter's EAN, like **Electricity (EAN …0002)**. The price and slot sensors of a meter are on that device, so you can tell the meters apart.
 
 Gas is always billed at a single rate:
 
