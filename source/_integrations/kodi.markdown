@@ -22,41 +22,121 @@ If you do not remove it, your configuration will be imported with the following 
 - Kodi must be on when Home Assistant is loading for the first time for the configuration to be imported.
 
 {% include integrations/actions.md %}
-## Automation examples
 
-### Turning Kodi on/off (media player action)
+## Kodi automation examples
 
-You can customize your turn on and off actions through automations. Simply use the relevant Kodi device triggers and your automation will be called to perform the `turn_on` or `turn_off` sequence; see the [Kodi turn on/off samples](#turning-kodi-onoff-examples) section for scripts that can be used.
+Use the Kodi device triggers and keypress events to control Kodi and other devices. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
-These automations can be configured through the UI (see [device trigger](/triggers/device/) for automations).  If you prefer YAML, you'll need to get the device ID from the UI automation editor. Automations would be of the form:
+{% include docs/paste_yaml_tip.md %}
 
-```yaml
-automation:
-  - alias: "Kodi: turn on"
-    triggers:
-      - trigger: device
-        device_id: !secret kodi_device_id
-        domain: kodi
-        entity_id: media_player.kodi
-        type: turn_on
-    actions:
-      - action: script.kodi_turn_on
+### Automation: Running a script when Kodi is turned on
 
-  - alias: "Kodi: turn off"
-    triggers:
-      - trigger: device
-        device_id: !secret kodi_device_id
-        domain: kodi
-        entity_id: media_player.kodi
-        type: turn_off
-    actions:
-      - action: script.kodi_turn_off
-```
+Customize what turning on Kodi does: when you turn on Kodi from Home Assistant, the Kodi device trigger starts this automation, which runs your turn-on script. This example uses the [Wake on LAN script](#turning-on-kodi-with-wake-on-lan).
 
+- **Trigger**: Device
+  - **Device**: Your Kodi
+  - **Trigger**: Kodi turned on
+- **Action**: Your turn-on script (`script.turn_on_kodi_with_wol`)
+
+{% details "YAML example for running a script when Kodi is turned on" %}
+
+Replace `YOUR_KODI_DEVICE_ID` with the device ID of your Kodi, and the entity IDs with the ones of your Kodi media player and turn-on script. To find the device ID, go to {% my devices title="**Settings** > **Devices & services** > **Devices**" %} and select your Kodi: the device ID is the last part of the page address.
+
+<!-- textlint-disable terminology -->
+{% example %}
+automation: |
+  alias: "Kodi: turn on"
+  triggers:
+    - trigger: device
+      device_id: YOUR_KODI_DEVICE_ID
+      domain: kodi
+      entity_id: media_player.kodi
+      type: turn_on
+  actions:
+    - action: script.turn_on_kodi_with_wol
+{% endexample %}
+<!-- textlint-enable terminology -->
+
+{% enddetails %}
+
+### Automation: Running a script when Kodi is turned off
+
+Customize what turning off Kodi does: when you turn off Kodi from Home Assistant, the Kodi device trigger starts this automation, which runs your turn-off script. This example uses the **Quit** script from [Turn off Kodi with API calls](#turn-off-kodi-with-api-calls); the other methods there work the same way.
+
+- **Trigger**: Device
+  - **Device**: Your Kodi
+  - **Trigger**: Kodi turned off
+- **Action**: Your turn-off script (`script.kodi_quit`)
+
+{% details "YAML example for running a script when Kodi is turned off" %}
+
+Replace `YOUR_KODI_DEVICE_ID` with the device ID of your Kodi, and the entity IDs with the ones of your Kodi media player and turn-off script. To find the device ID, go to {% my devices title="**Settings** > **Devices & services** > **Devices**" %} and select your Kodi: the device ID is the last part of the page address.
+
+<!-- textlint-disable terminology -->
+{% example %}
+automation: |
+  alias: "Kodi: turn off"
+  triggers:
+    - trigger: device
+      device_id: YOUR_KODI_DEVICE_ID
+      domain: kodi
+      entity_id: media_player.kodi
+      type: turn_off
+  actions:
+    - action: script.kodi_quit
+{% endexample %}
+<!-- textlint-enable terminology -->
+
+{% enddetails %}
+
+### Automation: Changing the receiver volume with Kodi keypresses
+
+Turn the volume of a receiver up or down when you press the volume keys on the keyboard or remote of your Kodi. This needs a Kodi keymap that sends the keypresses to Home Assistant, as described in [Keypress events](#keypress-events).
+
+- **Trigger**: Manual event received
+  - **Event type**: `kodi_keypress`
+  - **Event data**: `entity_id: media_player.kodi_livingroom`
+- **Action**: Choose
+  - **Option 1**: Template, which checks if the key is `volume_up`, then Turn up media player volume, with the target Receiver (`media_player.receiver`)
+  - **Option 2**: Template, which checks if the key is `volume_down`, then Turn down media player volume, with the target Receiver (`media_player.receiver`)
+- **Mode**: Parallel
+
+{% details "YAML example for changing the receiver volume with Kodi keypresses" %}
+
+Replace the entity IDs with the ones of your Kodi media player and receiver.
+
+{% example %}
+automation: |
+  alias: "Kodi keypress"
+  mode: parallel
+  triggers:
+    - trigger: event
+      event_type: kodi_keypress
+      event_data:
+        entity_id: media_player.kodi_livingroom
+  actions:
+    - choose:
+        - conditions:
+            - "{{ trigger.event.data.data.key == 'volume_up' }}"
+          sequence:
+            - action: media_player.volume_up
+              target:
+                entity_id: media_player.receiver
+        - conditions:
+            - "{{ trigger.event.data.data.key == 'volume_down' }}"
+          sequence:
+            - action: media_player.volume_down
+              target:
+                entity_id: media_player.receiver
+{% endexample %}
+
+{% enddetails %}
+
+## Controlling Kodi with scripts
 
 ### Turning Kodi on/off examples
 
-The following scripts can be used in automations for turning on/off your Kodi instance; see [Turning on/off](#turning-onoff).  You could also simply use these sequences directly in the automations without creating scripts.
+The following scripts can be used in automations for turning on/off your Kodi instance; see the [Kodi automation examples](#kodi-automation-examples).  You can also use these sequences directly in the automations without creating scripts.
 
 #### Turning on Kodi with Wake on LAN
 
@@ -371,31 +451,4 @@ data:
     key: volume_up
 ```
 
-A example of a automation to turn up/down the volume of a receiver using the event:
-
-```yaml
-alias: Kodi keypress
-mode: parallel
-max: 10
-triggers:
-  - trigger: event
-    event_type: kodi_keypress
-    event_data:
-      entity_id: media_player.kodi_livingroom
-actions:
-  - choose:
-      - conditions:
-          - condition: template
-            value_template: "{{trigger.event.data.data.key=='volume_up'}}"
-        sequence:
-          - action: media_player.volume_up
-            target:
-              entity_id: media_player.receiver
-      - conditions:
-          - condition: template
-            value_template: "{{trigger.event.data.data.key=='volume_down'}}"
-        sequence:
-          - action: media_player.volume_down
-            target:
-              entity_id: media_player.receiver
-```
+To turn the volume of a receiver up or down with these events, see the [automation that changes the receiver volume with Kodi keypresses](#automation-changing-the-receiver-volume-with-kodi-keypresses).

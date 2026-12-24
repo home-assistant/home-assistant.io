@@ -64,50 +64,83 @@ The integration creates sensor entities based on the data that the selected Sens
 
 Each sensor includes the Sensor.Community sensor ID as an attribute. When the **Show on map** option is enabled, the sensor's latitude and longitude are also added as attributes so the entity appears on the map dashboard.
 
+## Sensor.Community automation examples
+
+Use the Sensor.Community sensors to act on the air quality outside. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Warning when PM2.5 levels are unhealthy
+
+Send a notification when the PM2.5 concentration stays above 35 µg/m³ for 15 minutes. You can adjust this example threshold to match the air quality guidance or standard you want to follow.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Sensor 12345 PM2.5 (`sensor.sensor_12345_pm2_5`)
+  - **Above**: `35`
+  - **For at least**: 15 minutes
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: `Air quality`
+  - **Message**: The PM2.5 level, using the template from the YAML example
+
+{% details "YAML example for an unhealthy air quality alert" %}
+
+Replace the entity IDs with the ones of your Sensor.Community sensor and notification device.
+
+{% example %}
+automation: |
+  alias: "Unhealthy air quality alert"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.sensor_12345_pm2_5
+      above: 35
+      for:
+        minutes: 15
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        title: "Air quality"
+        message: >
+          PM2.5 is currently {{ states('sensor.sensor_12345_pm2_5') }} µg/m³.
+          Consider closing windows.
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Turning on an air purifier based on outdoor air quality
+
+Turn on an indoor air purifier when outdoor particulate matter rises above a threshold.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Sensor 12345 PM10 (`sensor.sensor_12345_pm10`)
+  - **Above**: `50`
+- **Action**: Turn on switch
+  - **Target**: Living room air purifier (`switch.living_room_air_purifier`)
+
+{% details "YAML example for turning on an air purifier" %}
+
+Replace the entity IDs with the ones of your Sensor.Community sensor and air purifier.
+
+{% example %}
+automation: |
+  alias: "Air purifier on high PM"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.sensor_12345_pm10
+      above: 50
+  actions:
+    - action: switch.turn_on
+      target:
+        entity_id: switch.living_room_air_purifier
+{% endexample %}
+
+{% enddetails %}
+
 ## Data updates
 
 The integration polls the Sensor.Community API every 10 minutes over the internet for new readings. This matches how often most Sensor.Community stations upload new data.
-
-## Examples
-
-### Warn when PM2.5 levels are unhealthy
-
-Send a notification when the PM2.5 concentration exceeds 35 µg/m³. You can adjust this example threshold to match the air quality guidance or standard you want to follow:
-
-```yaml
-alias: "Unhealthy air quality alert"
-triggers:
-  - trigger: numeric_state
-    entity_id: sensor.sensor_12345_pm25
-    above: 35
-    for:
-      minutes: 15
-actions:
-  - action: notify.send_message
-    target:
-      entity_id: notify.my_device
-    data:
-      title: "Air quality"
-      message: >
-        PM2.5 is currently {{ states('sensor.sensor_12345_pm25') }} µg/m³.
-        Consider closing windows.
-```
-
-### Turn on an air purifier based on outdoor air quality
-
-Automatically turn on an indoor air purifier when outdoor particulate matter rises above a threshold:
-
-```yaml
-alias: "Air purifier on high PM"
-triggers:
-  - trigger: numeric_state
-    entity_id: sensor.sensor_12345_pm10
-    above: 50
-actions:
-  - action: switch.turn_on
-    target:
-      entity_id: switch.living_room_air_purifier
-```
 
 ## Known limitations
 

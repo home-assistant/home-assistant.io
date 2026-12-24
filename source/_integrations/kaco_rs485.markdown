@@ -50,7 +50,7 @@ Each inverter on the bus becomes its own device, named for the model it reports 
 - **AC power**: The power the inverter is currently feeding into the grid.
 - **DC power**: The power coming in from the solar panels.
 - **Temperature**: The inverter's internal temperature.
-- **Daily yield**: Energy produced since midnight, in watt-hours. This is the one to add to the [Energy dashboard](/docs/energy/); see [Add production to the Energy dashboard](#add-production-to-the-energy-dashboard) below.
+- **Daily yield**: Energy produced since midnight, in watt-hours. This is the one to add to the [Energy dashboard](/docs/energy/); see [Adding production to the Energy dashboard](#adding-production-to-the-energy-dashboard).
 - **Total yield**: The inverter's lifetime energy counter, in kilowatt-hours.
 - **Daily peak power**: The highest AC power reached today.
 - **Total operating hours**: How long the inverter has been running over its lifetime.
@@ -66,45 +66,53 @@ The following sensors are [disabled by default](/docs/configuration/customizing-
 
 - **Fault**: On while the inverter reports one of its fault conditions, such as a grid failure or an overtemperature shutdown. Normal operating states like waiting or night shutdown leave it off.
 
-## Examples
-
-### Get notified when an inverter trips
-
-To create this automation in the UI:
-
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %} and select **Create automation** > **Create new automation**.
-2. Add a state trigger for your inverter's **Fault** binary sensor changing to `on`, which indicates a fault.
-3. Add a notification action, select your notification destination, and enter a message. See [notification actions](/integrations/notify/#list-of-actions) for the available options.
-4. Save the automation.
-
-If you manage automations in YAML, you can optionally add the following example to `configuration.yaml`. Replace both inverter entity IDs and `notify.my_device` with your own.
-
-{% raw %}
-
-```yaml
-automation:
-  - alias: "Notify when a KACO inverter trips"
-    triggers:
-      - trigger: state
-        entity_id: binary_sensor.kaco_powador_6400xi_1_fault
-        to: "on"
-    actions:
-      - action: notify.send_message
-        target:
-          entity_id: notify.my_device
-        data:
-          message: "{{ trigger.to_state.name }}: {{ state_translated('sensor.kaco_powador_6400xi_1_status') }}"
-```
-
-{% endraw %}
-
-### Add production to the Energy dashboard
+## Adding production to the Energy dashboard
 
 Add each inverter's **Daily yield** as a solar production source, following [integrating your solar panels](/docs/energy/solar-panels/).
 
 Use **Daily yield** rather than **Total yield**. Both are energy counters read from the inverter itself, so neither needs a Riemann sum, but their resolution differs by a factor of a thousand. Daily yield is reported in watt-hours. Total yield is reported in whole kilowatt-hours with no decimals, so on a 6400xi it advances about once per hour of good sun, which quantizes the dashboard's hourly bars to 1 kWh and flattens the morning ramp.
 
 Total yield does survive Home Assistant being down, where a daily counter loses any day Home Assistant missed. If that matters more to you than intraday resolution, use Total yield instead.
+
+## KACO RS485 automation examples
+
+Use the KACO RS485 sensors to keep an eye on your inverters. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Getting notified when an inverter trips
+
+Send a notification with the inverter status when the **Fault** binary sensor turns on. For the other notification options, see the [notification actions](/integrations/notify/#list-of-actions).
+
+- **Trigger**: State changed
+  - **Entity**: KACO Powador 6400xi (1) Fault (`binary_sensor.kaco_powador_6400xi_1_fault`)
+  - **To**: On
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Message**: The inverter name and status, using the template from the YAML example
+
+{% details "YAML example for an inverter fault notification" %}
+
+Replace the entity IDs with the ones of your inverter and notification device.
+
+{% example %}
+automation: |
+  alias: "Notify when a KACO inverter trips"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.kaco_powador_6400xi_1_fault
+      to: "on"
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: >
+          {{ trigger.to_state.name }}:
+          {{ state_translated('sensor.kaco_powador_6400xi_1_status') }}
+{% endexample %}
+
+{% enddetails %}
 
 ## Data updates
 
