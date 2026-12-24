@@ -13,7 +13,7 @@ importers:
         version: 0.21.0
       astro:
         specifier: 7.5.2
-        version: 7.5.2(sass@1.109.0)(yaml@2.9.1)
+        version: 7.5.2(sass@2.3.0)(yaml@2.9.1)
       gsap:
         specifier: 3.15.1
         version: 3.15.1
@@ -22,8 +22,8 @@ importers:
         version: 0.187.0
     devDependencies:
       sass:
-        specifier: ^1.104.1
-        version: 1.109.0
+        specifier: ^2.0.0
+        version: 2.3.0
 
 packages:
 
@@ -1234,8 +1234,8 @@ packages:
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
 
-  sass@1.109.0:
-    resolution: {integrity: sha512-tjCm9Z8mutJQqosjpjrupwdUNo47XyH7l4oqvURS/Gyz1WlBeEV+Jo0ZOyhlIZrmFi+2Zz196Sa/bkX8l1lPRw==}
+  sass@2.3.0:
+    resolution: {integrity: sha512-IGnEzj6u5vQjN/ns19Dafwesz8MuO3t4wXB4GkGKSP033LvGbO6k4ttG+0NUZnLsQCsvd6/S4+1pWL8sZguTtA==}
     engines: {node: '>=20.19.0'}
     hasBin: true
 
@@ -1582,7 +1582,7 @@ snapshots:
       is-docker: 4.0.0
       package-manager-detector: 1.10.0
 
-  '@astrojs/vite-plugin-astro@0.1.6(vite@8.4.4(sass@1.109.0)(yaml@2.9.1))':
+  '@astrojs/vite-plugin-astro@0.1.6(vite@8.4.4(sass@2.3.0)(yaml@2.9.1))':
     dependencies:
       '@astrojs/compiler-rs': 0.6.0
       '@astrojs/internal-helpers': 0.14.0
@@ -1592,7 +1592,7 @@ snapshots:
       magic-string: 1.5.1
       rolldown: 1.4.0
       smol-toml: 1.9.1
-      vite: 8.4.4(sass@1.109.0)(yaml@2.9.1)
+      vite: 8.4.4(sass@2.3.0)(yaml@2.9.1)
       zod: 4.6.7
     transitivePeerDependencies:
       - '@typescript-eslint/types'
@@ -2069,14 +2069,14 @@ snapshots:
 
   aria-query@5.3.2: {}
 
-  astro@7.5.2(sass@1.109.0)(yaml@2.9.1):
+  astro@7.5.2(sass@2.3.0)(yaml@2.9.1):
     dependencies:
       '@astrojs/compiler-rs': 0.6.0
       '@astrojs/internal-helpers': 0.14.0
       '@astrojs/markdown-satteri': 0.5.0
       '@astrojs/runtime': 0.1.4
       '@astrojs/telemetry': 3.4.2
-      '@astrojs/vite-plugin-astro': 0.1.6(vite@8.4.4(sass@1.109.0)(yaml@2.9.1))
+      '@astrojs/vite-plugin-astro': 0.1.6(vite@8.4.4(sass@2.3.0)(yaml@2.9.1))
       '@capsizecss/unpack': 4.0.1
       '@clack/prompts': 1.9.0
       '@oslojs/encoding': 1.1.0
@@ -2119,8 +2119,8 @@ snapshots:
       unifont: 1.1.0
       unstorage: 1.17.6
       verkit: 0.5.0
-      vite: 8.4.4(sass@1.109.0)(yaml@2.9.1)
-      vitefu: 1.1.4(vite@8.4.4(sass@1.109.0)(yaml@2.9.1))
+      vite: 8.4.4(sass@2.3.0)(yaml@2.9.1)
+      vitefu: 1.1.4(vite@8.4.4(sass@2.3.0)(yaml@2.9.1))
       xxhash-wasm: 1.1.0
       zod: 4.6.7
     optionalDependencies:
@@ -2586,7 +2586,7 @@ snapshots:
       '@rolldown/binding-win32-arm64-msvc': 1.5.1
       '@rolldown/binding-win32-x64-msvc': 1.5.1
 
-  sass@1.109.0:
+  sass@2.3.0:
     dependencies:
       chokidar: 5.0.0
       immutable: 5.2.1
@@ -2777,7 +2777,7 @@ snapshots:
       '@types/unist': 3.0.3
       vfile-message: 4.0.4
 
-  vite@8.4.4(sass@1.109.0)(yaml@2.9.1):
+  vite@8.4.4(sass@2.3.0)(yaml@2.9.1):
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
@@ -2787,12 +2787,12 @@ snapshots:
     optionalDependencies:
       fsevents: 2.3.3
       napi-windows-process-start-time: 0.1.0
-      sass: 1.109.0
+      sass: 2.3.0
       yaml: 2.9.1
 
-  vitefu@1.1.4(vite@8.4.4(sass@1.109.0)(yaml@2.9.1)):
+  vitefu@1.1.4(vite@8.4.4(sass@2.3.0)(yaml@2.9.1)):
     optionalDependencies:
-      vite: 8.4.4(sass@1.109.0)(yaml@2.9.1)
+      vite: 8.4.4(sass@2.3.0)(yaml@2.9.1)
 
   xxhash-wasm@1.1.0: {}
 
