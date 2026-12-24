@@ -66,28 +66,29 @@ Home Assistant fires the `camera_view_requested` event when someone requests a
 view of a camera. You can use it in automations, for example to get a
 notification when the babysitter opens the nursery camera.
 
-Someone is viewing a camera when Home Assistant gives them an image or a live
-stream of it. This includes a dashboard card that shows the camera and the
-previews in the **Media** panel. The event is not fired again when the same
-user requests the same kind of view of the camera again within 6 minutes, so a
-card that refreshes its image fires it once. Still images and live streams are
+A view is requested when someone asks Home Assistant for an image or a live
+stream of a camera. This includes a dashboard card that shows the camera and
+the previews in the **Media** panel. The event reports the request, not that
+the image or stream was shown. It is not fired again when the same user
+requests the same kind of view of the camera again within 6 minutes, so a card
+that refreshes its image fires it once. Still images and live streams are
 tracked separately.
 
 | Field       | Description                                            |
 | ----------- | ------------------------------------------------------ |
-| `entity_id` | The entity ID of the camera being viewed.              |
+| `entity_id` | The entity ID of the camera.                           |
 | `view`      | `stream` for a live stream, `image` for a still image. |
 
-The user who is viewing the camera is available as `context.user_id` of the
-event. It is empty when Home Assistant does not know who is viewing.
+The user who requested the view is available as `context.user_id` of the
+event. It is empty when Home Assistant does not know who requested it.
 
 ### Examples
 
-Send a notification when a specific user starts viewing the nursery camera. To
-find the ID of a user, go to **Settings** > **People** > **Users** and select
-the user. Leave out `context` to be notified about every view, also those
-without a known user. Add `view: stream` to `event_data` to be notified about
-live streams only.
+Send a notification when a specific user requests a view of the nursery
+camera. To find the ID of a user, go to **Settings** > **People** > **Users**
+and select the user. Leave out `context` to be notified about every request,
+also those without a known user. Add `view: stream` to `event_data` to be
+notified about live streams only.
 
 ```yaml
 automation:
@@ -103,10 +104,10 @@ automation:
     actions:
       - action: notify.mobile_app_my_phone
         data:
-          message: "The nanny started viewing the nursery camera."
+          message: "The nanny opened the nursery camera."
 ```
 
-Add an entry to **Activity** when someone starts viewing a camera, with the
+Add an entry to **Activity** when a view of a camera is requested, with the
 name of the person that belongs to the user.
 
 {% raw %}
@@ -118,15 +119,18 @@ automation:
     triggers:
       - trigger: event
         event_type: camera_view_requested
+    variables:
+      camera: "{{ trigger.event.data.entity_id }}"
+      user_id: "{{ trigger.event.context.user_id }}"
     actions:
       - action: logbook.log
         data:
-          name: "{{ state_attr(trigger.event.data.entity_id, 'friendly_name') }}"
-          entity_id: "{{ trigger.event.data.entity_id }}"
+          name: "{{ state_attr(camera, 'friendly_name') }}"
+          entity_id: "{{ camera }}"
           message: >-
-            started being viewed by
+            view requested by
             {{ states.person
-            | selectattr('attributes.user_id', 'eq', trigger.event.context.user_id)
+            | selectattr('attributes.user_id', 'eq', user_id)
             | map(attribute='name') | first | default('someone unknown') }}
 ```
 
@@ -151,7 +155,6 @@ automation:
 - The event reports that a view was requested. In rare cases nothing was shown,
   for example when the camera could not deliver its stream.
 - No event is fired when someone stops viewing.
-
 
 ## Test if it works
 
