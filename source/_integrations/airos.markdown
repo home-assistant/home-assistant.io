@@ -101,7 +101,7 @@ Performance in <abbr title="decibels">dB</abbr> for the device antenna. See [Gai
 
 Firmware updates are supported for devices running firmware v8. A link to the release notes is provided, and we strongly recommend reviewing them to avoid unforeseen consequences. Starting an update from Home Assistant will download the available firmware and begin installation on the device.
 
-Once a day, Home Assistant asks the device whether new firmware is available, and the device checks Ubiquiti's firmware server itself. If the device cannot reach that server, for example because it has no internet access, the update entity is unavailable.
+Once a day, Home Assistant asks the device whether new firmware is available. The device then checks Ubiquiti's firmware server. If the device can't reach that server, for example because it has no internet access, the update entity is unavailable. The device's other entities keep working.
 
 {% important %}
 Updating firmware will interrupt connectivity. Always review the release notes to confirm compatibility and follow any upgrade order that Ubiquiti recommends for your local and remote devices.
