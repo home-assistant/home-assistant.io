@@ -181,8 +181,8 @@ For more details about the sensor values, see Kaleidescape's [Control Protocol R
 
 This automation activates a lighting scene when the **Media location** sensor changes from `content` to another value, such as `credits` or `intermission`.
 
-- **Trigger**: Entity: State
-  - **Target**: Kaleidescape Theater Media location (`sensor.kaleidescape_theater_media_location`)
+- **Trigger**: State changed
+  - **Entity**: Kaleidescape Theater Media location (`sensor.kaleidescape_theater_media_location`)
   - **From**: content
 - **Action**: Activate scene
   - **Target**: Theater lights (`scene.theater_lights`)

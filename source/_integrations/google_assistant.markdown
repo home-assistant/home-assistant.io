@@ -375,7 +375,7 @@ When you add or remove devices in your YAML configuration, use the [`google_assi
 
 - **Trigger**: Home Assistant
   - **Event**: Start
-- **Action**: Google Home: Request sync
+- **Action**: Request sync
   - **Agent user ID**: Your Home Assistant user ID
 
 {% details "YAML example for syncing with Google after a restart" %}
@@ -401,7 +401,7 @@ When a new entity is added to Home Assistant, ask Google to sync, so a new devic
 - **Trigger**: Manual event received
   - **Event type**: `entity_registry_updated`
   - **Event data**: `action: create`
-- **Action**: Google Home: Request sync
+- **Action**: Request sync
   - **Agent user ID**: Your Home Assistant user ID
 
 {% details "YAML example for syncing with Google when an entity is added" %}

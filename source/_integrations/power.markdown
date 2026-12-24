@@ -62,7 +62,8 @@ automation: |
 
 At 02:00, turn on the water heater boost switch only if the current household power use is below 2500 W.
 
-- **Trigger**: Time: 02:00
+- **Trigger**: Time
+  - **At time**: 02:00
 - **Condition**: Power value (below 2500 W)
   - **Target**: Main power sensor
 - **Action**: Turn on switch

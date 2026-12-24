@@ -135,8 +135,8 @@ You can use the SMHI sensors in automations, for example to get a warning before
 
 This automation sends a notification to your phone when the probability of thunder rises above 50%.
 
-- **Trigger**: Entity: Numeric state
-  - **Target**: Home Thunder probability (`sensor.home_thunder_probability`)
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Home Thunder probability (`sensor.home_thunder_probability`)
   - **Above**: 50
 - **Action**: Send a notification message
   - **Target**: My Device (`notify.my_device`)
@@ -165,8 +165,8 @@ automation: |
 
 This automation sends a notification to your phone when the fire risk becomes high, very high, or extremely high. It uses the **FWI index** sensor, which is disabled by default. Enable it before you create the automation.
 
-- **Trigger**: Entity: State
-  - **Target**: Home FWI index (`sensor.home_fwi_index`)
+- **Trigger**: State changed
+  - **Entity**: Home FWI index (`sensor.home_fwi_index`)
   - **To**: High risk, Very high risk, Extremely high risk
 - **Action**: Send a notification message
   - **Target**: My Device (`notify.my_device`)

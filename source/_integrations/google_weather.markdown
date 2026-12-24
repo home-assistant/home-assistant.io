@@ -31,7 +31,7 @@ The forecast data becomes most useful when something acts on it. Here are a coup
 Check the precipitation nowcast every 15 minutes, and send a notification when precipitation is expected to begin within the next half hour. It stays quiet while precipitation is already falling, so you only hear about it before it starts. Because it checks every 15 minutes and looks 30 minutes ahead, it usually notifies you twice about the same rain: a first heads-up, then a second one closer to the start. At this cadence the automation adds about 2,900 calls per month, which fits alongside one configured location but not two.
 
 - **Trigger**: Time pattern, every 15 minutes
-- **Action**: Google Weather: Get minute forecast
+- **Action**: Get minute forecast
   - **Target**: Home (`weather.home`)
   - **Response variable**: `nowcast`
 - **Condition**: Template, no precipitation is falling now and the next precipitation starts within 30 minutes
@@ -43,7 +43,7 @@ Check the precipitation nowcast every 15 minutes, and send a notification when p
 Before the evening watering run, check the nowcast and only turn the sprinklers on when less than 1 mm of rain is expected over the next 6 hours.
 
 - **Trigger**: Time, 19:00:00
-- **Action**: Google Weather: Get minute forecast
+- **Action**: Get minute forecast
   - **Target**: Home (`weather.home`)
   - **Response variable**: `nowcast`
 - **Condition**: Template, less than 1 mm of rain expected in total

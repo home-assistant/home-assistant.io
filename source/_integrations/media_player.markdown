@@ -82,7 +82,8 @@ automation: |
 
 At bedtime, check whether the bedroom speaker is still playing, and send a notification if it is.
 
-- **Trigger**: Time: 23:00
+- **Trigger**: Time
+  - **At time**: 23:00
 - **Condition**: Media player is playing
   - **Target**: Bedroom speaker
 - **Action**: Send a notification message

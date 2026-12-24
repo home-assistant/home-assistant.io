@@ -215,7 +215,7 @@ Start the air conditioning at 19°C at 7:30 on weekdays, so the cabin is comfort
 - **Trigger**: Time
   - **At time**: `07:30:00`
   - **Days of the week**: Monday, Tuesday, Wednesday, Thursday, and Friday
-- **Action**: Renault: Start A/C
+- **Action**: Start A/C
   - **Vehicle**: `abcde1234567890abcde1234567890ab`
   - **Temperature**: `19`°C
 

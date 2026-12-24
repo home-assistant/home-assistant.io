@@ -197,7 +197,8 @@ automation: |
 
 Get the next five departures from your stop as a notification on your phone every morning, so you know when to leave the house.
 
-- **Trigger**: Time: at 07:00
+- **Trigger**: Time
+  - **At time**: 07:00
 - **Action**: Fetch departures
   - **Instance**: Your stationboard
   - **Limit**: 5
