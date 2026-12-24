@@ -380,54 +380,7 @@ Four URLs for proxy API endpoints:
 
 The easiest way to find the `nvr_id`, `camera_id`, `start`, and `end` times is by viewing one of the videos from UniFi Protect in the Media browser. If you open the video in a new browser tab, you will see all these values in the URL. The `start` time is close to the last_changed timestamp of the event when the sensor started detecting motion. The `end` time is close to the last_changed timestamp of the event when the sensor stopped detecting motion. Similarly, to see the `event_id` of the image, go to {% my tools_states title="**Settings** > **Tools** > **States**" %} and find the event when the sensor started detecting motion.
 
-### Example notification automation with thumbnail
-
-This example sends a notification with a camera thumbnail when motion is detected. The short delay ensures that the thumbnail is available before the notification is sent.
-
-```yaml
-alias: "Motion detection with image"
-description: "Sends a notification with camera snapshot when motion is detected."
-triggers:
-  - entity_id: binary_sensor.g4_instant_motion # Replace with your camera entity
-    trigger: state
-    from: off
-    to: on
-actions:
-  - delay:
-      seconds: 2
-  - data:
-      message: "Motion detected"
-      data:
-        image: >-
-          {% raw %}/api/unifiprotect/thumbnail/{{ config_entry_id(trigger.entity_id) }}/{{ trigger.to_state.attributes.event_id }}{% endraw %}
-    action: notify.mobile_app_your_device # Replace with your notification target
-```
-
-### Example notification automation with video
-
-```yaml
-alias: "Security: Camera Motion Notification"
-description: "Sends a notification with video upon motion detection."
-triggers:
-  - entity_id:
-      - binary_sensor.g5_bullet_motion # Replace with your camera entity
-    trigger: state
-    from: "on"
-    to: "off"
-actions:
-  - data:
-      message: "Motion detected at Camera XXX"
-      data:
-        image: >-
-          {% raw %}/api/unifiprotect/thumbnail/{{ config_entry_id(trigger.entity_id) }}/{{ trigger.from_state.attributes.event_id }}{% endraw %}
-        video: >-
-          {% raw %}/api/unifiprotect/video/{{ config_entry_id(trigger.entity_id) }}/{{ trigger.from_state.attributes.event_id }}{% endraw %}
-    action: notify.mobile_app_your_device # Replace with your notification target
-mode: single
-max_exceeded: silent
-```
-
-Waiting for the motion sensor to change from `on` to `off` before sending the notification is essential. Waiting ensures that the event has ended and the video is accessible; otherwise, you may get an error instead of the video link.
+For examples, see the [automation that sends a notification with a thumbnail](#automation-sending-a-notification-with-a-thumbnail-when-motion-is-detected) and the [automation that sends a notification with a video](#automation-sending-a-notification-with-a-video-after-motion-ends).
 
 {% note %}
 The iOS Companion App does not support video attachments via local URLs. Images work with relative paths, but for video attachments you need to use an externally accessible URL or a different delivery method.
@@ -445,26 +398,9 @@ The UniFi Protect integration provides support for various event types triggered
   - **event_id**: A unique ID that identifies the doorbell event.
 - **Description**: This event is triggered when someone rings the doorbell. To start an automation on a ring, use the [Event received](/triggers/event.received/) trigger with the `ring` event type. It only reacts to actual rings, not to the entity becoming available again after a restart. The `event_id` attribute can be used to fetch related media, such as a thumbnail of the event. For instance, you can use `event.g4_doorbell_pro_poe_doorbell` to get the thumbnail image when a ring occurs.
 
-#### Example G4 Doorbell Ring Triggered Automation
-
-```yaml
-alias: G4 Doorbell Ring Triggered Automation
-description: Automation that triggers when the G4 Doorbell Pro rings
-triggers:
-  - trigger: event.received
-    target:
-      entity_id: event.g4_doorbell_pro_poe_doorbell # Replace with your doorbell entity
-    options:
-      event_type:
-        - ring
-actions:
-  - data:
-      message: Someone is at the door!
-      title: Doorbell Notification
-    action: notify.mobile_app_your_device # Replace with your notification target
-```
-
 The Event received trigger only reacts to actual `ring` events. It does not fire during startup or power-cycle state restoration, when the entity may temporarily transition through the `unavailable` state (such as during a UniFi Protect restart).
+
+For an example, see the [automation that notifies you when someone rings the doorbell](#automation-notifying-when-someone-rings-the-doorbell).
 
 ### NFC Card Scanned Event
 
@@ -475,35 +411,7 @@ The Event received trigger only reacts to actual `ring` events. It does not fire
   - **nfc_id**: The ID of the scanned NFC card.
 - **Description**: This event is triggered when an NFC card is scanned at a compatible device (for example, a smart doorbell). It contains information such as the `nfc_id` of the scanned card.
 
-#### Example G4 Doorbell NFC Scanned Automation
-
-```yaml
-alias: G4 Doorbell NFC Scanned Automation
-description: >-
-  Automation that triggers when a specific NFC card is scanned on the G4
-  Doorbell Pro
-triggers:
-  - event_type: state_changed
-    event_data:
-      entity_id: event.g4_doorbell_pro_poe_nfc  # Replace with your doorbell entity
-    trigger: event
-conditions:
-  - condition: template
-    value_template: >
-      {% raw %}{{ 
-         not trigger.event.data.old_state.attributes.get('restored', false) and
-         not trigger.event.data.old_state.state == 'unavailable' and
-         trigger.event.data.new_state is not none and
-         trigger.event.data.new_state.attributes.event_type == 'scanned' and
-         trigger.event.data.new_state.attributes.nfc_id in ['ABCDEF1234', 'OTHER_ALLOWED_ID']
-       }}{% endraw %}
-actions:
-  - data:
-      message: >-
-        {% raw %}The NFC card with ID {{ trigger.event.data.new_state.attributes.nfc_id }} has been scanned at the doorbell.{% endraw %}
-      title: NFC Scan Notification
-    action: notify.mobile_app_your_device # Replace with your notification target
-```
+For an example, see the [automation that notifies you when a known NFC card is scanned](#automation-notifying-when-a-known-nfc-card-is-scanned).
 
 You can obtain the `nfc_id` using the [Action unifiprotect.get_user_keyring_info](#action-get-user-keyring-info).
 
@@ -522,35 +430,7 @@ When processing NFC scans, always validate the scanned ID. Unknown NFC cards als
 
 You can obtain the `ulp_id` using the [Action unifiprotect.get_user_keyring_info](#action-get-user-keyring-info).
 
-#### Example G4 Doorbell Fingerprint Identified Automation
-
-```yaml
-alias: G4 Doorbell Fingerprint Identified Automation
-description: Automation that triggers when a fingerprint is successfully identified on the G4 Doorbell Pro
-trigger:
-  - trigger: event
-    event_type: state_changed
-    event_data:
-      entity_id: event.g4_doorbell_pro_poe_fingerprint # Replace with your doorbell entity
-condition:
-  - condition: template
-    value_template: >
-      {% raw %}{{ 
-         not trigger.event.data.old_state.attributes.get('restored', false) and
-         not trigger.event.data.old_state.state == 'unavailable' and
-         trigger.event.data.new_state is not none and
-         trigger.event.data.new_state.attributes.event_type == 'identified' and
-         (trigger.event.data.new_state.attributes.ulp_id|default('')) != '' and
-         trigger.event.data.new_state.attributes.ulp_id in ['ALLOWED_ID1', 'ALLOWED_ID2']
-       }}{% endraw %}
-actions:
-  - action: notify.send_message
-    target:
-      entity_id: notify.my_device
-    data:
-      {% raw %}message: "Fingerprint identified with ID: {{ trigger.event.data.new_state.attributes.ulp_id }}"{% endraw %}
-      title: "Fingerprint Scan Notification"
-```
+For an example, see the [automation that notifies you when a known fingerprint is identified](#automation-notifying-when-a-known-fingerprint-is-identified).
 
 {% warning %}
 Similar to NFC, an event is triggered when a fingerprint is recognized and not recognized. However, unlike NFC, at the time of implementation, no fingerprint ID is included in the event if the fingerprint is unknown. When the device becomes unavailable and becomes available again in Home Assistant, repeated event processing can occur. The state change is not an issue with the integration but should be considered, mainly if the device is used for actions such as unlocking doors.
@@ -593,68 +473,7 @@ The vehicle detection event uses a delayed firing mechanism to optimize data qua
 - Vehicle detection must be enabled on the camera
 - License Plate Recognition is optional
 
-#### Example Vehicle Detection Automation
-
-```yaml
-alias: Vehicle Detected at Driveway
-description: Automation that triggers when any vehicle is detected
-triggers:
-  - event_type: state_changed
-    event_data:
-      entity_id: event.driveway_camera_vehicle # Replace with your camera entity
-    trigger: event
-conditions:
-  - condition: template
-    value_template: >
-      {% raw %}{{ 
-         trigger.event.data.old_state is not none and
-         not trigger.event.data.old_state.attributes.get('restored', false) and
-         trigger.event.data.old_state.state != 'unavailable' and
-         trigger.event.data.new_state is not none and
-         trigger.event.data.new_state.attributes.event_type == 'detected'
-       }}{% endraw %}
-actions:
-  - data:
-      message: >-
-        {% raw %}Vehicle detected{% if trigger.event.data.new_state.attributes.confidence is defined %} with {{ trigger.event.data.new_state.attributes.confidence }}% confidence{% endif %}.
-        {% if trigger.event.data.new_state.attributes.license_plate is defined %}
-        License plate: {{ trigger.event.data.new_state.attributes.license_plate }}
-        {% endif %}{% endraw %}
-      title: Vehicle Detection
-    action: notify.mobile_app_your_device # Replace with your notification target
-```
-
-#### Example Specific License Plate Automation
-
-```yaml
-alias: Garage Door Open for Known Vehicle
-description: Opens garage door when a specific license plate is detected
-triggers:
-  - event_type: state_changed
-    event_data:
-      entity_id: event.driveway_camera_vehicle # Replace with your camera entity
-    trigger: event
-conditions:
-  - condition: template
-    value_template: >
-      {% raw %}{{ 
-         trigger.event.data.old_state is not none and
-         not trigger.event.data.old_state.attributes.get('restored', false) and
-         trigger.event.data.old_state.state != 'unavailable' and
-         trigger.event.data.new_state is not none and
-         trigger.event.data.new_state.attributes.event_type == 'detected' and
-         trigger.event.data.new_state.attributes.license_plate in ['ABC123', 'XYZ789']
-       }}{% endraw %}
-actions:
-  - action: cover.open_cover
-    target:
-      entity_id: cover.garage_door
-  - data:
-      message: >-
-        {% raw %}Garage door opened for vehicle {{ trigger.event.data.new_state.attributes.license_plate }}.{% endraw %}
-      title: Garage Door Notification
-    action: notify.mobile_app_your_device # Replace with your notification target
-```
+For examples, see the [automation that notifies you when a vehicle is detected](#automation-notifying-when-a-vehicle-is-detected) and the [automation that opens the garage door for a known vehicle](#automation-opening-the-garage-door-for-a-known-vehicle).
 
 {% note %}
 Vehicle detection events are fired even if no license plate is detected. The `license_plate` attribute will only be present when License Plate Recognition successfully identifies a plate. The 3-second delay ensures that if LPR data is available, it will be included in the event.
@@ -692,33 +511,7 @@ Line-crossing event data does not identify which configured line was crossed or 
 The Smart detection event reports _which_ type was detected, not the richer recognized metadata behind it. The UniFi Protect public API does not currently expose details such as the recognized license plate text, vehicle color and type, or detection confidence on this event. For the recognized license plate and vehicle attributes, use the dedicated [Vehicle Detection Event](#vehicle-detection-event), which still sources that data from the private API.
 {% endnote %}
 
-#### Example Smart Detection Automation
-
-{% example %}
-automation: |
-  alias: "Person detected notification"
-  description: "Automation that triggers when a person is detected"
-  triggers:
-    - trigger: event
-      event_type: state_changed
-      event_data:
-        entity_id: event.driveway_camera_smart_detection # Replace with your camera entity
-  conditions:
-    - condition: template
-      value_template: >
-        {{
-          trigger.event.data.old_state is not none and
-          not trigger.event.data.old_state.attributes.get('restored', false) and
-          trigger.event.data.old_state.state != 'unavailable' and
-          trigger.event.data.new_state is not none and
-          trigger.event.data.new_state.attributes.event_type == 'person'
-        }}
-  actions:
-    - action: notify.mobile_app_your_device # Replace with your notification target
-      data:
-        message: "A person was detected."
-        title: "Smart detection"
-{% endexample %}
+For an example, see the [automation that notifies you when a person is detected](#automation-notifying-when-a-person-is-detected).
 
 ### Sound Detection Event
 
@@ -741,31 +534,7 @@ automation: |
 A key fob does not report which buttons it physically has, so every fob exposes the full list of button types above. Only the buttons your fob actually has can fire.
 {% endnote %}
 
-#### Example Key Fob Panic Button Automation
-
-```yaml
-alias: Key Fob Panic Button Automation
-description: Automation that triggers when the panic button on a key fob is pressed
-triggers:
-  - trigger: state
-    entity_id:
-      - event.front_door_fob_button # Replace with your key fob entity
-    not_from:
-      - unavailable
-conditions:
-  - condition: state
-    entity_id: event.front_door_fob_button # Replace with your key fob entity
-    attribute: event_type
-    state: "panic"
-actions:
-  - action: notify.mobile_app_your_device # Replace with your notification target
-    data:
-      message: Panic button pressed on the key fob!
-      title: Key Fob Alert
-mode: single
-```
-
-The `not_from` option keeps the automation from running during startup or power-cycle state restoration, when the entity temporarily transitions out of the `unavailable` state.
+For an example, see the [automation that notifies you when the panic button is pressed](#automation-notifying-when-the-panic-button-is-pressed).
 
 ### Alarm Hub Input Event
 
@@ -784,50 +553,7 @@ The type of an input can change in UniFi Protect, so every input exposes the ful
 
 To react to an Alarm Hub event in an automation, use the [**Event received**](/triggers/event.received/) trigger and select the event types you want.
 
-#### Example Alarm Hub Entry Automation
-
-```yaml
-alias: "Alarm Hub front door opened"
-description: "Send a notification when the front door contact opens"
-triggers:
-  - trigger: event.received
-    target:
-      # Replace with your Alarm Hub input entity
-      entity_id: event.alarm_hub_front_door
-    options:
-      event_type: entry_opened
-actions:
-  # Replace with your notification target
-  - action: notify.mobile_app_your_device
-    data:
-      message: "The front door was opened."
-```
-
-#### Example Alarm Hub Motion Light Automation
-
-A motion input reports motion, but not when the motion ends. With `mode: restart`, each motion event starts the delay again, so the light turns off 2 minutes after the last motion event.
-
-```yaml
-alias: "Alarm Hub hallway light"
-description: "Turn on the hallway light when the motion detector triggers"
-triggers:
-  - trigger: event.received
-    target:
-      # Replace with your Alarm Hub input entity
-      entity_id: event.alarm_hub_hallway
-    options:
-      event_type: motion
-actions:
-  - action: light.turn_on
-    target:
-      entity_id: light.hallway
-  - delay:
-      minutes: 2
-  - action: light.turn_off
-    target:
-      entity_id: light.hallway
-mode: restart
-```
+For examples, see the [automation that notifies you when the front door opens](#automation-notifying-when-the-front-door-opens) and the [automation that turns on the hallway light on motion](#automation-turning-on-the-hallway-light-on-motion).
 
 #### Example Alarm Hub Door State
 
@@ -881,27 +607,7 @@ The UP Sense also gets these entities, because UniFi Protect reports smoke suppo
 The detector sounds its own alarm, whether or not Home Assistant is running. Use this event for additional actions, such as turning on lights or sending notifications. Home Assistant only receives alarms while it is connected to UniFi Protect. An alarm that starts during an outage can be reported late, when the alarm ends, or not at all. If Home Assistant restarts while an alarm is sounding, the event can fire again when the alarm ends.
 {% endimportant %}
 
-#### Example Smoke Alarm Automation
-
-```yaml
-alias: Smoke Alarm Lights
-description: Turn on all lights when a smoke detector reports an alarm
-triggers:
-  - trigger: state
-    # Replace with your smoke detector entity
-    entity_id: event.kitchen_smoke_detector_alarm
-    not_from:
-      - unavailable
-    not_to:
-      - unavailable
-      - unknown
-actions:
-  - action: light.turn_on
-    target:
-      entity_id: all
-    data:
-      brightness_pct: 100
-```
+For an example, see the [automation that turns on all lights on a smoke alarm](#automation-turning-on-all-lights-on-a-smoke-alarm).
 
 ### Smoke Detector Maintenance Event
 
@@ -912,6 +618,477 @@ actions:
 - **Description**: This event is triggered when a UniFi Protect smoke detector reports a self-test, a low battery, that it needs cleaning, a smoke or carbon monoxide sensor fault, or that it has reached the end of its service life.
 
 Each is a one-time notification, not a state. Check the UniFi Protect app for the current state of a detector.
+
+## UniFi Protect automation examples
+
+Use the UniFi Protect sensors and event entities to react to what your cameras, doorbells, and sensors detect. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Sending a notification with a thumbnail when motion is detected
+
+Send a notification with a camera thumbnail when motion is detected. The short delay makes sure that the thumbnail is available before the notification is sent. The thumbnail comes from one of the [proxy views](#views).
+
+- **Trigger**: State changed
+  - **Entity**: G4 Instant Motion (`binary_sensor.g4_instant_motion`)
+  - **From**: Clear
+  - **To**: Detected
+- **Action**: Wait for time to pass (delay)
+  - **Duration**: 2 seconds
+- **Action**: Send a notification via mobile_app_your_device
+  - **Message**: `Motion detected`
+  - **Data**: `image` with the thumbnail address, using the template from the YAML example
+
+{% details "YAML example for sending a notification with a thumbnail when motion is detected" %}
+
+Replace the entity ID with the one of your camera's motion sensor, and `notify.mobile_app_your_device` with the notification action of your phone.
+
+{% example %}
+automation: |
+  alias: "Motion detection with image"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.g4_instant_motion
+      from: "off"
+      to: "on"
+  actions:
+    - delay:
+        seconds: 2
+    - action: notify.mobile_app_your_device
+      data:
+        message: "Motion detected"
+        data:
+          image: >
+            /api/unifiprotect/thumbnail/{{ config_entry_id(trigger.entity_id)
+            }}/{{ trigger.to_state.attributes.event_id }}
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Sending a notification with a video after motion ends
+
+Send a notification with a thumbnail and a video when motion is no longer detected. Waiting for the motion sensor to change from `on` to `off` before sending the notification is essential. Waiting makes sure that the event has ended and the video is accessible. Otherwise, you may get an error instead of the video link. The thumbnail and video come from the [proxy views](#views).
+
+- **Trigger**: State changed
+  - **Entity**: G5 Bullet Motion (`binary_sensor.g5_bullet_motion`)
+  - **From**: Detected
+  - **To**: Clear
+- **Action**: Send a notification via mobile_app_your_device
+  - **Message**: `Motion detected at the G5 Bullet`
+  - **Data**: `image` and `video` with the thumbnail and video addresses, using the templates from the YAML example
+
+{% details "YAML example for sending a notification with a video after motion ends" %}
+
+Replace the entity ID with the one of your camera's motion sensor, and `notify.mobile_app_your_device` with the notification action of your phone.
+
+{% example %}
+automation: |
+  alias: "Security: Camera motion notification"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.g5_bullet_motion
+      from: "on"
+      to: "off"
+  actions:
+    - action: notify.mobile_app_your_device
+      data:
+        message: "Motion detected at the G5 Bullet"
+        data:
+          image: >
+            /api/unifiprotect/thumbnail/{{ config_entry_id(trigger.entity_id)
+            }}/{{ trigger.from_state.attributes.event_id }}
+          video: >
+            /api/unifiprotect/video/{{ config_entry_id(trigger.entity_id)
+            }}/{{ trigger.from_state.attributes.event_id }}
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Notifying when someone rings the doorbell
+
+Send a notification when someone rings the G4 Doorbell Pro.
+
+- **Trigger**: Event received
+  - **Target**: G4 Doorbell Pro PoE Doorbell (`event.g4_doorbell_pro_poe_doorbell`)
+  - **Event type**: Ring
+- **Action**: Send a notification via mobile_app_your_device
+  - **Title**: `Doorbell notification`
+  - **Message**: `Someone is at the door!`
+
+{% details "YAML example for a notification when someone rings the doorbell" %}
+
+Replace the entity ID with the one of your doorbell, and `notify.mobile_app_your_device` with the notification action of your phone.
+
+{% example %}
+automation: |
+  alias: "G4 Doorbell ring triggered automation"
+  triggers:
+    - trigger: event.received
+      target:
+        entity_id: event.g4_doorbell_pro_poe_doorbell
+      options:
+        event_type:
+          - ring
+  actions:
+    - action: notify.mobile_app_your_device
+      data:
+        title: "Doorbell notification"
+        message: "Someone is at the door!"
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Notifying when a known NFC card is scanned
+
+Send a notification when one of your NFC cards is scanned at the G4 Doorbell Pro. Read the [warning about NFC scans](#nfc-card-scanned-event) before you use this for actions such as unlocking doors.
+
+- **Trigger**: Event received
+  - **Target**: G4 Doorbell Pro PoE NFC (`event.g4_doorbell_pro_poe_nfc`)
+  - **Event type**: Scanned
+- **Condition**: Template
+  - **Value template**: The template from the YAML example, which only continues when the card ID is one of your cards
+- **Action**: Send a notification via mobile_app_your_device
+  - **Title**: `NFC scan notification`
+  - **Message**: The ID of the card, using the template from the YAML example
+
+{% details "YAML example for a notification when a known NFC card is scanned" %}
+
+Replace the entity ID with the one of your doorbell, `ABCDEF1234` and `OTHER_ALLOWED_ID` with the IDs of your cards, and `notify.mobile_app_your_device` with the notification action of your phone. To find the card IDs, use the [Get user keyring info](/actions/unifiprotect.get_user_keyring_info/) action.
+
+{% example %}
+automation: |
+  alias: "G4 Doorbell NFC scanned automation"
+  triggers:
+    - trigger: event.received
+      target:
+        entity_id: event.g4_doorbell_pro_poe_nfc
+      options:
+        event_type:
+          - scanned
+  conditions:
+    - >
+      {{ trigger.to_state.attributes.nfc_id
+         in ['ABCDEF1234', 'OTHER_ALLOWED_ID'] }}
+  actions:
+    - action: notify.mobile_app_your_device
+      data:
+        title: "NFC scan notification"
+        message: >
+          The NFC card with ID {{ trigger.to_state.attributes.nfc_id }} has
+          been scanned at the doorbell.
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Notifying when a known fingerprint is identified
+
+Send a notification when the G4 Doorbell Pro identifies one of your fingerprints. Read the [warning about fingerprint events](#fingerprint-identified-event) before you use this for actions such as unlocking doors.
+
+- **Trigger**: Event received
+  - **Target**: G4 Doorbell Pro PoE Fingerprint (`event.g4_doorbell_pro_poe_fingerprint`)
+  - **Event type**: Identified
+- **Condition**: Template
+  - **Value template**: The template from the YAML example, which only continues when the ID is one of your fingerprint IDs
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: `Fingerprint scan notification`
+  - **Message**: The ID of the person, using the template from the YAML example
+
+{% details "YAML example for a notification when a known fingerprint is identified" %}
+
+Replace the entity IDs with the ones of your doorbell and notification device, and `ALLOWED_ID1` and `ALLOWED_ID2` with the IDs of your users. To find the IDs, use the [Get user keyring info](/actions/unifiprotect.get_user_keyring_info/) action.
+
+{% example %}
+automation: |
+  alias: "G4 Doorbell fingerprint identified automation"
+  triggers:
+    - trigger: event.received
+      target:
+        entity_id: event.g4_doorbell_pro_poe_fingerprint
+      options:
+        event_type:
+          - identified
+  conditions:
+    - >
+      {{ trigger.to_state.attributes.ulp_id
+         in ['ALLOWED_ID1', 'ALLOWED_ID2'] }}
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        title: "Fingerprint scan notification"
+        message: >
+          Fingerprint identified with ID:
+          {{ trigger.to_state.attributes.ulp_id }}
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Notifying when a vehicle is detected
+
+Send a notification when the driveway camera detects a vehicle. The message includes the detection confidence and the license plate when they are available.
+
+- **Trigger**: Event received
+  - **Target**: Driveway camera Vehicle (`event.driveway_camera_vehicle`)
+  - **Event type**: Detected
+- **Action**: Send a notification via mobile_app_your_device
+  - **Title**: `Vehicle detection`
+  - **Message**: The confidence and license plate, using the template from the YAML example
+
+{% details "YAML example for a notification when a vehicle is detected" %}
+
+Replace the entity ID with the one of your camera's vehicle event entity, and `notify.mobile_app_your_device` with the notification action of your phone.
+
+{% example %}
+automation: |
+  alias: "Vehicle detected at driveway"
+  triggers:
+    - trigger: event.received
+      target:
+        entity_id: event.driveway_camera_vehicle
+      options:
+        event_type:
+          - detected
+  actions:
+    - action: notify.mobile_app_your_device
+      data:
+        title: "Vehicle detection"
+        message: >
+          {% set a = trigger.to_state.attributes %}
+          Vehicle detected{% if a.confidence is defined %} with
+          {{ a.confidence }}% confidence{% endif %}.
+          {% if a.license_plate is defined %}License plate:
+          {{ a.license_plate }}{% endif %}
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Opening the garage door for a known vehicle
+
+Open the garage door and send a notification when the driveway camera detects one of your license plates. Read the [warning about License Plate Recognition](#vehicle-detection-event) before you use this automation.
+
+- **Trigger**: Event received
+  - **Target**: Driveway camera Vehicle (`event.driveway_camera_vehicle`)
+  - **Event type**: Detected
+- **Condition**: Template
+  - **Value template**: The template from the YAML example, which only continues when the license plate is one of yours
+- **Action**: Open cover
+  - **Target**: Garage door (`cover.garage_door`)
+- **Action**: Send a notification via mobile_app_your_device
+  - **Title**: `Garage door notification`
+  - **Message**: The license plate, using the template from the YAML example
+
+{% details "YAML example for opening the garage door for a known vehicle" %}
+
+Replace the entity IDs with the ones of your camera's vehicle event entity and garage door, `ABC123` and `XYZ789` with your license plates, and `notify.mobile_app_your_device` with the notification action of your phone.
+
+{% example %}
+automation: |
+  alias: "Garage door open for known vehicle"
+  triggers:
+    - trigger: event.received
+      target:
+        entity_id: event.driveway_camera_vehicle
+      options:
+        event_type:
+          - detected
+  conditions:
+    - >
+      {{ trigger.to_state.attributes.license_plate
+         in ['ABC123', 'XYZ789'] }}
+  actions:
+    - action: cover.open_cover
+      target:
+        entity_id: cover.garage_door
+    - action: notify.mobile_app_your_device
+      data:
+        title: "Garage door notification"
+        message: >
+          Garage door opened for vehicle
+          {{ trigger.to_state.attributes.license_plate }}.
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Notifying when a person is detected
+
+Send a notification when the driveway camera detects a person.
+
+- **Trigger**: Event received
+  - **Target**: Driveway camera Smart detection (`event.driveway_camera_smart_detection`)
+  - **Event type**: Person
+- **Action**: Send a notification via mobile_app_your_device
+  - **Title**: `Smart detection`
+  - **Message**: `A person was detected.`
+
+{% details "YAML example for a notification when a person is detected" %}
+
+Replace the entity ID with the one of your camera's smart detection event entity, and `notify.mobile_app_your_device` with the notification action of your phone.
+
+{% example %}
+automation: |
+  alias: "Person detected notification"
+  triggers:
+    - trigger: event.received
+      target:
+        entity_id: event.driveway_camera_smart_detection
+      options:
+        event_type:
+          - person
+  actions:
+    - action: notify.mobile_app_your_device
+      data:
+        title: "Smart detection"
+        message: "A person was detected."
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Notifying when the panic button is pressed
+
+Send a notification when someone presses the panic button on a key fob.
+
+- **Trigger**: Event received
+  - **Target**: Front door fob Button (`event.front_door_fob_button`)
+  - **Event type**: Panic
+- **Action**: Send a notification via mobile_app_your_device
+  - **Title**: `Key fob alert`
+  - **Message**: `Panic button pressed on the key fob!`
+
+{% details "YAML example for a notification when the panic button is pressed" %}
+
+Replace the entity ID with the one of your key fob, and `notify.mobile_app_your_device` with the notification action of your phone.
+
+{% example %}
+automation: |
+  alias: "Key fob panic button automation"
+  triggers:
+    - trigger: event.received
+      target:
+        entity_id: event.front_door_fob_button
+      options:
+        event_type:
+          - panic
+  actions:
+    - action: notify.mobile_app_your_device
+      data:
+        title: "Key fob alert"
+        message: "Panic button pressed on the key fob!"
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Notifying when the front door opens
+
+Send a notification when the front door contact of your Alarm Hub opens.
+
+- **Trigger**: Event received
+  - **Target**: Alarm Hub Front door (`event.alarm_hub_front_door`)
+  - **Event type**: Entry opened
+- **Action**: Send a notification via mobile_app_your_device
+  - **Message**: `The front door was opened.`
+
+{% details "YAML example for a notification when the front door opens" %}
+
+Replace the entity ID with the one of your Alarm Hub input, and `notify.mobile_app_your_device` with the notification action of your phone.
+
+{% example %}
+automation: |
+  alias: "Alarm Hub front door opened"
+  triggers:
+    - trigger: event.received
+      target:
+        entity_id: event.alarm_hub_front_door
+      options:
+        event_type:
+          - entry_opened
+  actions:
+    - action: notify.mobile_app_your_device
+      data:
+        message: "The front door was opened."
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Turning on the hallway light on motion
+
+Turn on the hallway light when the motion detector of your Alarm Hub triggers. A motion input reports motion, but not when the motion ends. In **Restart** mode, each motion event starts the delay again, so the light turns off 2 minutes after the last motion event.
+
+- **Trigger**: Event received
+  - **Target**: Alarm Hub Hallway (`event.alarm_hub_hallway`)
+  - **Event type**: Motion
+- **Action**: Turn on light
+  - **Target**: Hallway (`light.hallway`)
+- **Action**: Wait for time to pass (delay)
+  - **Duration**: 2 minutes
+- **Action**: Turn off light
+  - **Target**: Hallway (`light.hallway`)
+- **Mode**: Restart
+
+{% details "YAML example for turning on the hallway light on motion" %}
+
+Replace the entity IDs with the ones of your Alarm Hub input and light.
+
+{% example %}
+automation: |
+  alias: "Alarm Hub hallway light"
+  mode: restart
+  triggers:
+    - trigger: event.received
+      target:
+        entity_id: event.alarm_hub_hallway
+      options:
+        event_type:
+          - motion
+  actions:
+    - action: light.turn_on
+      target:
+        entity_id: light.hallway
+    - delay:
+        minutes: 2
+    - action: light.turn_off
+      target:
+        entity_id: light.hallway
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Turning on all lights on a smoke alarm
+
+Turn on all lights at full brightness when a smoke detector reports a smoke or carbon monoxide alarm. The automation editor cannot select all lights, so the YAML example uses `entity_id: all`.
+
+- **Trigger**: Event received
+  - **Target**: Kitchen smoke detector Alarm (`event.kitchen_smoke_detector_alarm`)
+  - **Event type**: Smoke and Carbon monoxide
+- **Action**: Turn on light
+  - **Target**: All lights
+  - **Brightness**: `100`
+
+{% details "YAML example for turning on all lights on a smoke alarm" %}
+
+Replace the entity ID with the one of your smoke detector.
+
+{% example %}
+automation: |
+  alias: "Smoke alarm lights"
+  triggers:
+    - trigger: event.received
+      target:
+        entity_id: event.kitchen_smoke_detector_alarm
+      options:
+        event_type:
+          - smoke
+          - co
+  actions:
+    - action: light.turn_on
+      target:
+        entity_id: all
+      data:
+        brightness_pct: 100
+{% endexample %}
+
+{% enddetails %}
 
 ## Troubleshooting
 

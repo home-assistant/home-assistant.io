@@ -334,121 +334,203 @@ Alternatively, energy flows can be calculated from `Battery power` and `Grid pow
 The `Load power`, `Solar power`, and the templated sensors can then use a [Riemann Sum](/integrations/integration/) to convert their instant power (kW) values into cumulative energy values (kWh),
 which then can be used within the energy dashboard.
 
-## Examples
+## Tessie automation examples
 
-Here are some common automation examples using the Tessie integration:
+Use the Tessie entities to control your Tesla vehicle together with the rest of your home. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
-### Precondition vehicle before departure
+{% include docs/paste_yaml_tip.md %}
 
-This automation preconditions your Tesla 15 minutes before a scheduled departure time:
+### Automation: Preconditioning the vehicle before departure
 
-```yaml
-automation:
-  - alias: "Precondition Tesla before work"
-    triggers:
-      - trigger: time
-        at: "07:45:00"
-    conditions:
-      - condition: time
-        weekday:
-          - mon
-          - tue
-          - wed
-          - thu
-          - fri
-    actions:
-      - action: climate.turn_on
-        target:
-          entity_id: climate.my_tesla
-        data:
-          temperature: 21
-```
+Precondition your Tesla to 21 degrees on weekdays at 07:45, 15 minutes before a scheduled departure time.
 
-### Start charging during off-peak hours
+- **Trigger**: Time
+  - **At time**: `07:45`
+- **Condition**: Time
+  - **Days of the week**: Monday, Tuesday, Wednesday, Thursday, and Friday
+- **Action**: Set thermostat target temperature
+  - **Target**: My Tesla Climate (`climate.my_tesla_climate`)
+  - **Target temperature**: `21`
+  - **HVAC mode**: Heat/Cool
 
-This automation starts charging when electricity rates are lowest:
+{% details "YAML example for preconditioning the vehicle before departure" %}
 
-```yaml
-automation:
-  - alias: "Charge Tesla during off-peak hours"
-    triggers:
-      - trigger: time
-        at: "23:00:00"
-    conditions:
-      - condition: numeric_state
-        entity_id: sensor.my_tesla_battery_level
-        below: 80
-      - condition: state
-        entity_id: binary_sensor.my_tesla_battery_charging
-        state: "off"
-    actions:
-      - action: switch.turn_on
-        target:
-          entity_id: switch.my_tesla_charge
-```
+Replace the entity ID with the one of your vehicle's climate.
 
-### Automation: Stop charging when battery reaches target
+{% example %}
+automation: |
+  alias: "Precondition Tesla before work"
+  triggers:
+    - trigger: time
+      at: "07:45:00"
+  conditions:
+    - condition: time
+      weekday:
+        - mon
+        - tue
+        - wed
+        - thu
+        - fri
+  actions:
+    - action: climate.set_temperature
+      target:
+        entity_id: climate.my_tesla_climate
+      data:
+        temperature: 21
+        hvac_mode: heat_cool
+{% endexample %}
 
-This automation stops charging when the desired charge level is reached:
+{% enddetails %}
 
-```yaml
-automation:
-  - alias: "Stop Tesla charging at 80%"
-    triggers:
-      - trigger: numeric_state
-        entity_id: sensor.my_tesla_battery_level
-        above: 79
-    conditions:
-      - condition: state
-        entity_id: binary_sensor.my_tesla_battery_charging
-        state: "on"
-    actions:
-      - action: switch.turn_off
-        target:
-          entity_id: switch.my_tesla_charge
-```
+### Automation: Starting to charge during off-peak hours
 
-### Open garage door when arriving home
+Start charging at 23:00, when electricity rates are lowest, if the battery is below 80% and the vehicle is not charging yet.
 
-This automation opens your garage door when your Tesla arrives home:
+- **Trigger**: Time
+  - **At time**: `23:00`
+- **Condition**: Numeric state
+  - **Entity**: My Tesla Battery level (`sensor.my_tesla_battery_level`)
+  - **Below**: `80`
+- **Condition**: State
+  - **Entity**: My Tesla Charging (`binary_sensor.my_tesla_charging`)
+  - **State**: Not charging
+- **Action**: Turn on switch
+  - **Target**: My Tesla Charge (`switch.my_tesla_charge`)
 
-```yaml
-automation:
-  - alias: "Open garage when Tesla arrives"
-    triggers:
-      - trigger: zone.entered
-        target:
-          entity_id: device_tracker.my_tesla_location
-        options:
-          zone: zone.home
-    actions:
-      - action: cover.open_cover
-        target:
-          entity_id: cover.garage_door
-```
+{% details "YAML example for starting to charge during off-peak hours" %}
 
-### Automation: Notify when charging is complete
+Replace the entity IDs with the ones of your vehicle.
 
-This example sends a notification when the vehicle stops charging after reaching at least 80% state of charge.
+{% example %}
+automation: |
+  alias: "Charge Tesla during off-peak hours"
+  triggers:
+    - trigger: time
+      at: "23:00:00"
+  conditions:
+    - condition: numeric_state
+      entity_id: sensor.my_tesla_battery_level
+      below: 80
+    - condition: state
+      entity_id: binary_sensor.my_tesla_charging
+      state: "off"
+  actions:
+    - action: switch.turn_on
+      target:
+        entity_id: switch.my_tesla_charge
+{% endexample %}
 
-```yaml
-alias: "Notify when Tessie charging is complete"
-triggers:
-  - trigger: state
-    entity_id: binary_sensor.my_tesla_battery_charging
-    from: "on"
-    to: "off"
-conditions:
-  - condition: numeric_state
-    entity_id: sensor.my_tesla_battery_level
-    above: 79
-actions:
-  - action: notify.send_message
-    target:
-      entity_id: notify.my_device
-    data:
-      message: "Tesla charging is complete at {{ states('sensor.my_tesla_battery_level') }}%."
-```
+{% enddetails %}
+
+### Automation: Stopping charging when the battery reaches the target
+
+Stop charging when the battery level rises above 79%.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: My Tesla Battery level (`sensor.my_tesla_battery_level`)
+  - **Above**: `79`
+- **Condition**: State
+  - **Entity**: My Tesla Charging (`binary_sensor.my_tesla_charging`)
+  - **State**: Charging
+- **Action**: Turn off switch
+  - **Target**: My Tesla Charge (`switch.my_tesla_charge`)
+
+{% details "YAML example for stopping charging when the battery reaches the target" %}
+
+Replace the entity IDs with the ones of your vehicle.
+
+{% example %}
+automation: |
+  alias: "Stop Tesla charging at 80%"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.my_tesla_battery_level
+      above: 79
+  conditions:
+    - condition: state
+      entity_id: binary_sensor.my_tesla_charging
+      state: "on"
+  actions:
+    - action: switch.turn_off
+      target:
+        entity_id: switch.my_tesla_charge
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Opening the garage door when arriving home
+
+Open your garage door when your Tesla arrives home.
+
+- **Trigger**: Zone entered
+  - **Target**: My Tesla Location (`device_tracker.my_tesla_location`)
+  - **Zone**: Home (`zone.home`)
+- **Action**: Open cover
+  - **Target**: Garage door (`cover.garage_door`)
+
+{% details "YAML example for opening the garage door when arriving home" %}
+
+Replace the entity IDs with the ones of your vehicle's location and your garage door.
+
+{% example %}
+automation: |
+  alias: "Open garage when Tesla arrives"
+  triggers:
+    - trigger: zone.entered
+      target:
+        entity_id: device_tracker.my_tesla_location
+      options:
+        zone: zone.home
+  actions:
+    - action: cover.open_cover
+      target:
+        entity_id: cover.garage_door
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Notifying when charging is complete
+
+Send a notification when the vehicle stops charging after reaching at least 80% state of charge.
+
+- **Trigger**: State changed
+  - **Entity**: My Tesla Charging (`binary_sensor.my_tesla_charging`)
+  - **From**: Charging
+  - **To**: Not charging
+- **Condition**: Numeric state
+  - **Entity**: My Tesla Battery level (`sensor.my_tesla_battery_level`)
+  - **Above**: `79`
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Message**: The battery level, using the template from the YAML example
+
+{% details "YAML example for a notification when charging is complete" %}
+
+Replace the entity IDs with the ones of your vehicle and notification device.
+
+{% example %}
+automation: |
+  alias: "Notify when Tessie charging is complete"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.my_tesla_charging
+      from: "on"
+      to: "off"
+  conditions:
+    - condition: numeric_state
+      entity_id: sensor.my_tesla_battery_level
+      above: 79
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: >
+          Tesla charging is complete at
+          {{ states('sensor.my_tesla_battery_level') }}%.
+{% endexample %}
+
+{% enddetails %}
 
 ## Troubleshooting
 
