@@ -20,6 +20,6 @@
     "three": "0.187.0"
   },
   "devDependencies": {
-    "sass": "^1.104.1"
+    "sass": "^2.0.0"
   }
 }
