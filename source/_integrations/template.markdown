@@ -982,7 +982,16 @@ Device:
 Availability:
   description: A template that gets the available state of the entity. You find this option under **Additional options**.
 Supported speeds:
-  description: The speeds the cover supports. If set, the actions on open, close, and set position receive the requested speed in the variable `speed`, which is `none` if no speed or a speed not in this list was requested. You find this option under **Position**.
+Actions on set position:
+  description: The action or actions run when a position is set.
+Supported speeds:
+  description: The speeds the cover supports, like `normal` and `fast`. Add each speed as a separate item. If you add speeds, the actions on open, close, and set position receive the requested speed in the variable `speed`. If no speed was requested, or the speed isn't in this list, `speed` is `none`. You find this option under **Position**.
+Device class:
+  description: The [device class](/integrations/cover/#device-class) used to pick the cover's state wording and icon.
+Device:
+  description: An existing device to attach this helper to.
+Availability:
+  description: A template that gets the available state of the entity. You find this option under **Additional options**.
 {% endconfiguration_basic %}
 
 ### Options in YAML
