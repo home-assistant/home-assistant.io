@@ -951,15 +951,33 @@ Actions on close:
 Actions on stop:
   description: The action or actions run when the cover stops.
 Position:
-  description: A template that gets the position of the cover.
+  description: A template that gets the position of the cover. Valid values are numbers between `0` (closed) and `100` (open). You find this option under **Position**.
 Actions on set position:
-  description: The action or actions run when a position is set.
+  description: The action or actions run when a position is set. The variable `position` contains the requested position. You need either **Actions on open** or **Actions on set position**. You find this option under **Position**.
+Supported speeds:
+  description: The speeds the cover supports, for example `normal` and `fast`. If set, the actions on open, close, and set position receive the requested speed in the variable `speed`. The variable is `none` if no speed or a speed not in this list was requested. You find this option under **Position**.
+Tilt position:
+  description: A template that gets the tilt position of the cover. Valid values are numbers between `0` and `100`. Requires **Actions on set tilt position**. You find this option under **Tilt**.
+Actions on set tilt position:
+  description: The action or actions run when the tilt position is set, or when the slats are opened or closed. The variable `tilt` contains the requested tilt position. When the slats are opened or closed, `tilt` contains the open or closed tilt position. You find this option under **Tilt**.
+Optimistic tilt:
+  description: Updates the tilt position right away when the set tilt position action runs, even when a tilt position template is set. Without a tilt position template, the tilt position always updates right away. For details, refer to [Cover optimistic mode](#cover-optimistic-mode). You find this option under **Tilt**.
+Open tilt position:
+  description: A template that gets the tilt position where the slats are open. Valid values are numbers between `0` and `100`. Requires **Actions on set tilt position**. For details, refer to [Cover tilt positions](#cover-tilt-positions). You find this option under **Tilt**.
+Closed tilt positions:
+  description: A template that gets the tilt positions where the slats are closed. Valid values are `[0]`, `[100]`, or `[0, 100]`. Requires **Actions on set tilt position**. For details, refer to [Cover tilt positions](#cover-tilt-positions). You find this option under **Tilt**.
+Tilt start angle:
+  description: A template that gets the angle of the slats at tilt position `0`. Valid values are numbers between `-90` and `90` degrees. Set it together with **Tilt end angle** and **Actions on set tilt position**. You find this option under **Tilt**.
+Tilt end angle:
+  description: A template that gets the angle of the slats at tilt position `100`. Valid values are numbers between `-90` and `90` degrees, different from the tilt start angle. Set it together with **Tilt start angle** and **Actions on set tilt position**. You find this option under **Tilt**.
 Device class:
-  description: The [device class](/integrations/cover/#device-class) used to pick the cover's state wording and icon.
+  description: The [device class](/integrations/cover/#device-class) used to pick the cover's state wording and icon. You can only set this option when you create the helper.
 Device:
   description: An existing device to attach this helper to.
 Availability:
   description: A template that gets the available state of the entity. You find this option under **Additional options**.
+Optimistic:
+  description: Defines whether the cover updates its position right away when an action runs, without waiting for its templates. Select **Always** or **Never**. If you leave it empty, the cover works in optimistic mode when it has no state and no position template. For details, refer to [Cover optimistic mode](#cover-optimistic-mode). You find this option under **Additional options**.
 {% endconfiguration_basic %}
 
 ### Options in YAML
@@ -1110,13 +1128,22 @@ template:
               entity_id: cover.living_room_shutter_motor
 ```
 
-### Cover Optimistic Mode
+### Cover optimistic mode
 
-In optimistic mode, the cover position state is maintained internally. This mode is automatically enabled if neither `state` or `position` are specified. Note that this is unlikely to be very reliable without some feedback mechanism, since there is otherwise no way to know if the cover is moving properly. The cover can be forced into optimistic mode by using the `optimistic` attribute. There is an equivalent mode for `tilt_position` that is enabled when `tilt` is not specified or when the `tilt_optimistic` attribute is used.
+In optimistic mode, the cover updates its position right away when an action runs, instead of waiting for its templates to report the new position.
+The cover uses optimistic mode automatically when it has neither a state nor a position template.
+Without a template that reports the real position, Home Assistant can't tell whether the cover actually moved, so the shown position might not match the cover.
+
+To always use optimistic mode, set **Optimistic** to **Always** in the UI, or set `optimistic: true` in YAML.
+To never use it, select **Never**, or set `optimistic: false`.
+
+Tilt has its own optimistic mode.
+It's used automatically when the cover has no tilt position template.
+To use it while a tilt position template is set, turn on **Optimistic tilt** in the UI, or set `tilt_optimistic: true` in YAML.
 
 ### Cover tilt positions
 
-By default, the slats of a template cover are closed at tilt position `0` and open at `100`. Some covers work differently. For example, the slats of many venetian blinds are open in the middle and closed at both ends. To describe this, use the `open_tilt_position` and `closed_tilt_positions` options. If you know the angles of the slats, use `tilt_start_angle` and `tilt_end_angle` instead. For more background, refer to [Tilt positions](/integrations/cover/#tilt-positions).
+By default, the slats of a template cover are closed at tilt position `0` and open at `100`. Some covers work differently. For example, the slats of many venetian blinds are open in the middle and closed at both ends. To describe this, use the **Open tilt position** and **Closed tilt positions** options (`open_tilt_position` and `closed_tilt_positions` in YAML). If you know the angles of the slats, use **Tilt start angle** and **Tilt end angle** (`tilt_start_angle` and `tilt_end_angle`) instead. For more background, refer to [Tilt positions](/integrations/cover/#tilt-positions).
 
 These options change how the cover handles tilt actions:
 
