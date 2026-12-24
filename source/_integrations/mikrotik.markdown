@@ -54,7 +54,9 @@ Password:
 Port:
   description: "The port the RouterOS API listens on. The default is `8728`. If you use SSL, the default `api-ssl` port is `8729`."
 Verify SSL certificate:
-  description: "When enabled, the SSL certificate presented by the router is verified. Disable this if you use a self-signed certificate."
+  description: "When enabled, the certificate presented by the router is validated, including that it matches the Host. When disabled, the integration connects to the plaintext API and sends the password unencrypted."
+CA certificate:
+  description: "Optional path to a CA certificate bundle to trust in addition to Home Assistant's default trust store. Relative paths are resolved from the configuration directory. Requires Verify SSL certificate to be enabled. The certificate must still match Host; IP hosts require an IP subject alternative name."
 {% endconfiguration_basic %}
 
 ## Configuration options
@@ -72,20 +74,41 @@ Consider home interval:
 
 ## Use a certificate
 
-To use SSL to connect to the API (via `api-ssl` instead of `api` service) further configuration is required at RouterOS side. You have to upload or generate a certificate and configure `api-ssl` service to use it. Here is an example of a self-signed certificate:
+To use SSL, enable the `api-ssl` service on RouterOS and select its certificate. Home Assistant
+validates the certificate chain and checks that the certificate covers the **Host** you configured.
+A DNS name and an IP address are separate checks: when **Host** is an IP address, the certificate must
+contain an IP subject alternative name for it.
+
+The following example creates a local certificate authority, issues a certificate that covers both the
+router's IP address and a DNS name, and selects it for `api-ssl`:
 
 ```bash
-/certificate add common-name="Self signed demo certificate for API" days-valid=3650 name="Self signed demo certificate for API" key-usage=digital-signature,key-encipherment,tls-server,key-cert-sign,crl-sign
-/certificate sign "Self signed demo certificate for API"
-/ip service set api-ssl certificate="Self signed demo certificate for API"
+/certificate add name=local-ca common-name=local-ca key-usage=key-cert-sign,crl-sign
+/certificate sign local-ca
+/certificate add name=api-cert common-name=api key-usage=tls-server subject-alt-name=IP:192.168.1.1,DNS:router.lan
+/certificate sign api-cert ca=local-ca
+/ip service set api-ssl certificate=api-cert
 /ip service enable api-ssl
+/certificate export-certificate local-ca export-passphrase=""
 ```
 
-If everything is working fine you can disable the pure `api` service in RouterOS:
+The exported `local-ca.crt` is the trust anchor. A certificate from a public certificate authority
+needs no extra step. For a self-signed certificate or a private certificate authority, either:
+
+- Set **CA certificate** in the integration to the bundle's path, relative to the Home Assistant
+  configuration directory or absolute. This option requires **Verify SSL certificate**.
+- Or set `REQUESTS_CA_BUNDLE` in the Home Assistant environment to a bundle that includes the CA;
+  the integration uses Home Assistant's client SSL context and honors it.
+
+When everything works, you can disable the plaintext `api` service:
 
 ```bash
 /ip service disable api
 ```
+
+Turning off **Verify SSL certificate** does not give you unverified TLS. It connects to the plaintext
+API instead, so the password and all data are sent unencrypted. It is not a workaround for a
+certificate that does not match.
 
 ## The user privileges in RouterOS
 
@@ -223,6 +246,20 @@ The **MikroTik** {% term integration %} {% term polling polls %} the router's Ro
 #### Resolution
 
 The integration tracks wired devices from the router's DHCP lease table, which it uses automatically when the wireless registration table returns no devices, and always when **Force scanning using DHCP** is enabled. If a wired device that has a DHCP lease still shows as `not_home` while it's connected, enable the **Force scanning using DHCP** [configuration option](#configuration-options) so the lease table is always scanned, and optionally enable **Enable ARP ping** so the integration verifies that the device is still reachable instead of trusting the lease. A wired device without a DHCP lease, such as one with a manually configured static IP address, can't be tracked.
+
+### Setup fails with a certificate error
+
+#### Resolution
+
+The integration reports that the router certificate could not be verified when the chain or the
+hostname check fails.
+
+1. Make sure **Host** matches a DNS name or IP address in the certificate. For an IP address, add an
+   IP subject alternative name to the router certificate, for example
+   `subject-alt-name=IP:192.168.1.1`.
+2. When the certificate is self-signed or issued by a private certificate authority, trust that CA as
+   described under [Use a certificate](#use-a-certificate).
+3. Do not disable **Verify SSL certificate** to work around this: that switches to the plaintext API.
 
 ### Setup fails with a connection or authentication error
 
