@@ -489,7 +489,7 @@ If you have the Valve add-on connected to Shelly Gas, the integration will creat
 
 ## Shelly LinkedGo ST1820
 
-Shelly LinkedGo ST1820 / Starlight ST1820 powered by Shelly devices create a climate entity for temperature control, **Frost protection** and **Child lock** switches, and sensors for temperature, humidity, and the relay status of the floor-heating valve.
+Shelly LinkedGo ST1820 / Starlight ST1820 powered by Shelly devices create a climate entity for temperature control, **Frost protection** and **Child lock** switches, and sensors for temperature, humidity, and the relay status of the floor-heating valve ([disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)).
 
 ## CoAP port (generation 1)
 
