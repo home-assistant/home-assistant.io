@@ -132,10 +132,18 @@ Home Assistant only adds the buttons if the printer accepts commands. A printer 
 - **Nozzle temperature**
   - **Description**: The temperature of the nozzle.
   - **Available for printers**: Printers with one nozzle.
+- **Nozzle target temperature**
+  - **Description**: The temperature that the printer heats the nozzle to. This is a diagnostic entity.
+  - **Available for printers**: Printers with one nozzle.
+  - **Remarks**: Shows 0 °C while the printer does not heat the nozzle.
 - **Left nozzle temperature** and **Right nozzle temperature**
   - **Description**: The temperature of the left and the right nozzle.
   - **Available for printers**: Printers with two nozzles, like the H2C, H2D, and X2D.
   - **Remarks**: Each sensor follows the nozzle on its side of the toolhead, not the nozzle that is printing.
+- **Left nozzle target temperature** and **Right nozzle target temperature**
+  - **Description**: The temperature that the printer heats the left and the right nozzle to. These are diagnostic entities.
+  - **Available for printers**: Printers with two nozzles, like the H2C, H2D, and X2D.
+  - **Remarks**: Each sensor shows 0 °C while the printer does not heat its nozzle.
 - **Active nozzle**
   - **Description**: The nozzle that is printing.
   - **Options**: Left, Right
@@ -160,6 +168,10 @@ Home Assistant only adds the buttons if the printer accepts commands. A printer 
 - **Bed temperature**
   - **Description**: The temperature of the bed.
   - **Available for printers**: all
+- **Bed target temperature**
+  - **Description**: The temperature that the printer heats the bed to. This is a diagnostic entity.
+  - **Available for printers**: all
+  - **Remarks**: Shows 0 °C while the printer does not heat the bed.
 - **Chamber temperature**
   - **Description**: The temperature inside the chamber of the printer.
   - **Available for printers**: Printers that measure the temperature of their chamber. The A1, A1 mini, A2L, P1P, and P1S do not have this sensor.
