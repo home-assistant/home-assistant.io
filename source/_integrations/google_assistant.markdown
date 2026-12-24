@@ -241,7 +241,7 @@ To apply changes to this configuration without restarting Home Assistant, use th
 Currently, the following domains are available to be used with Google Home, listed with their default types:
 
 - alarm_control_panel (arm/disarm)
-- binary_sensor (entities with device class: `carbon_monoxide`, `door`, `garage_door`, `lock`, `moisture`, `opening`, `smoke`, `window`)
+- binary_sensor (entities with device class: `carbon_monoxide`, `door`, `garage_door`, `lock`, `moisture`, `motion`, `occupancy`, `opening`, `smoke`, `window`)
 - button (scene)
 - camera (streaming, requires compatible camera)
 - climate (on/off, temperature setting, hvac_mode)

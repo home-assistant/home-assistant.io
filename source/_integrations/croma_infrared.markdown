@@ -1,19 +1,7 @@
 ---
-title: Croma Infrared
 description: Integration to control Croma TVs using an infrared emitter.
-ha_categories:
-  - media_entertainment.tv_streaming
 ha_release: '2026.12'
-ha_iot_class: Assumed State
-ha_codeowners:
-  - '@Dr-Blank'
 ha_domain: croma_infrared
-ha_config_flow: true
-ha_platforms:
-  - button
-  - media_player
-ha_integration_type: device
-ha_quality_scale: bronze
 ---
 
 The **Croma Infrared** {% term integration %} lets you control a Croma Google TV using any infrared emitter previously configured in Home Assistant. Croma TVs are sold in India by Croma, the Tata Group electronics retailer.

@@ -385,7 +385,7 @@ conditions:
 
 ### Not
 
-Specify that at least one of the conditions must not be met.
+Specify that none of the conditions may be met.
 
 ```yaml
 condition: not

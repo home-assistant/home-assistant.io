@@ -1,23 +1,7 @@
 ---
-title: Bosch Smart Camera
 description: Instructions on how to integrate Bosch cameras into Home Assistant.
-ha_categories:
-  - security_safety.cameras
 ha_release: 2026.11
-ha_iot_class: Cloud Polling
-ha_config_flow: true
 ha_domain: bosch_smart_camera
-ha_codeowners:
-  - "@mosandlt"
-ha_platforms:
-  - button
-  - camera
-  - light
-  - sensor
-  - switch
-  - update
-ha_integration_type: hub
-ha_quality_scale: bronze
 ---
 
 The **Bosch Smart Camera** {% term integration %} connects your Bosch SingleKey ID account to Home Assistant. Each camera of the account is added as a camera entity that shows the latest available event image.
@@ -58,6 +42,10 @@ The **Wi-Fi signal strength** sensor shows how well a camera is connected to you
 The camera entity can show a live stream in dashboards and in the more-info dialog. Home Assistant opens a stream session when you start watching. The camera manages stream sessions of up to 60 minutes. Home Assistant renews the session automatically while you are watching, or while **Preload stream** is enabled for the camera. Otherwise, the session stays open until the camera ends it.
 
 Home Assistant must be able to reach the camera in your local network to show the stream.
+
+### Speaker level
+
+The **Speaker level** number sets the speaker volume of a camera, from 0 to 100 percent. It is only added for cameras that have a speaker and is shown with the configuration entities of the device.
 
 ### Motion detection
 

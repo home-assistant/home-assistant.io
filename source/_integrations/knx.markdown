@@ -508,8 +508,12 @@ The tools are organized in groups. If a tool cannot run, it reports the reason b
 #### ETS project
 
 `get_project_info`, `list_group_addresses`, `describe_group_address`, `list_devices`, `list_communication_objects`, `list_functions`, `describe_function`, and `get_topology` answer questions about your installation: group addresses and their names, devices and their communication objects, functional blocks, and the area and line topology.
+`list_group_addresses` and `describe_group_address` also show the KNX entities that use a group address, and the Home Assistant entities whose state or attribute is exposed to it.
 `list_channels`, `describe_channel`, and `find_similar_channels` look at the channels of a device, such as one output of a switch actuator.
 They show which communication objects and group addresses belong to a channel, and find channels of the same kind across your installation.
+`list_spaces` and `describe_space` look at the building structure of your project, such as buildings, floors, and rooms.
+They show which devices and functions are placed in a space, and which spaces enclose it.
+These spaces are not Home Assistant {% term areas %}.
 All of these tools require a project file uploaded in the KNX panel.
 
 #### Data point types
@@ -519,6 +523,24 @@ All of these tools require a project file uploaded in the KNX panel.
 #### Live bus access
 
 `get_connection_status`, `read_group_value`, `send_group_value_read`, and `send_group_value_write` report the connection state and read from or write to group addresses on the bus. `send_group_value_write` sends a telegram to your installation, just like the group monitor does.
+
+#### Group address usage
+
+`list_group_address_usage` and `describe_entity_group_addresses` connect group addresses to your entities.
+With them, an agent can tell which entity a telegram on the bus belongs to, and whether a group address is already in use.
+
+`list_group_address_usage` lists group addresses together with the KNX entities that use them, and the Home Assistant entities whose state or attribute is [exposed](#exposing-entity-states-entity-attributes-or-time-to-knx-bus) to them.
+It covers entities and exposures configured in the KNX panel and in YAML.
+By default, it lists every group address in use.
+An agent can also ask for specific group addresses, including ones that nothing uses yet.
+Exposures that [serve the current time](#serve-current-time) or date are not included.
+This tool works without a project file.
+With a project file, each group address also carries its name.
+
+`describe_entity_group_addresses` shows, for one KNX entity, which devices and channels of your ETS project its group addresses are linked to.
+This helps an agent notice a group address that belongs to a different channel than the rest of the entity, which can point to a configuration mistake.
+It is not always a mistake, because entities such as climate can use several devices.
+This tool requires a project file uploaded in the KNX panel.
 
 #### Entities and devices
 
@@ -694,6 +716,12 @@ send_on_init:
 {% enddetails %}
 
 ## Entity platforms
+
+For lights, switches, and covers, **Activity** shows the KNX individual address of the device whose telegram changed the entity's state. If you have imported an ETS project, the device name is also shown.
+
+Status feedback can retain the user, automation, or KNX command that caused the change. When feedback cannot be associated with a recent action, **Activity** identifies the actuator instead. For covers, this association can last through the estimated travel time. Position feedback received within that time can adjust the expected end, and a confirmed end position shortens the remaining time to at most one second.
+
+**Activity** shows state changes, such as a light turning on or a cover stopping. Updates that only change brightness, color, cover position, or tilt do not create additional entries. See the [Activity limitations](#activity-limitations) when using this information in automations.
 
 ### Common entity configuration options
 
@@ -1248,6 +1276,14 @@ Cover entities restore their last known position and tilt angle after Home Assis
 
 A restored position is reported as an assumed state until the cover receives a position from the KNX bus or is moved.
 
+On some covers, like many venetian blinds, the slats are open somewhere between the two ends.
+For these covers, set **Open tilt position** in the **Tilt** section to the tilt position at which the slats are horizontal, for example 50%.
+Opening the tilt then moves the slats to this position, and Home Assistant treats them as closed at both 0% and 100%.
+Closing the tilt moves the slats to the end that doesn't take them through the open position.
+The value is a tilt position in Home Assistant: unless **Invert angle** is enabled, 100% in Home Assistant is 0% in KNX.
+This setting applies to covers with a tilt angle group address.
+See [tilt positions](/integrations/cover/#tilt-positions) for details.
+
 Cover entities can be created from the frontend in the KNX panel or via YAML.
 
 {% details "Configuration of KNX cover entities via YAML" %}
@@ -1274,6 +1310,7 @@ knx:
       angle_state_address: "3/1/6"
       travelling_time_down: 40
       travelling_time_up: 40
+      open_tilt_position: 50
 ```
 
 See also the [common entity configuration options](#common-entity-configuration-options).
@@ -1332,6 +1369,11 @@ invert_angle:
   required: false
   default: false
   type: boolean
+open_tilt_position:
+  description: The tilt position where the slats are open, from 0 to 100. This is the tilt position in Home Assistant. When `invert_angle` is `false` (the default), a tilt position of 100 is sent as 0% to the KNX bus. The slats are closed at 0 if they are open at 100, closed at 100 if they are open at 0, and closed at both 0 and 100 for any value in between. See [tilt positions](/integrations/cover/#tilt-positions).
+  required: false
+  default: 100
+  type: integer
 device_class:
   description: Sets the [class of the device](/integrations/cover/#device-class), changing the device state and icon that is displayed on the frontend.
   required: false
@@ -2590,9 +2632,19 @@ The following table lists the supported numeric Data Point Types (DPT). You can 
 
 - The [KNX tools for AI conversation agents](#knx-tools-for-ai-conversation-agents) return at most 1000 entries per call. An agent can page through the rest, but a question that would need the entire project or the full telegram history in a single answer may not be answered completely.
 
-- The KNX tools work on raw KNX data: group addresses, individual addresses, and <abbr title="data point types">DPTs</abbr>. They do not know about the Home Assistant {% term entities %} you created from those group addresses. To let an agent control those entities as well, keep **Device control** selected alongside **KNX**.
+- The KNX tools work on raw KNX data: group addresses, individual addresses, and <abbr title="data point types">DPTs</abbr>. They can tell which Home Assistant {% term entities %} use a group address or are exposed to it, but they cannot control those entities. To let an agent control them as well, keep **Device control** selected alongside **KNX**.
 
 - USB bus interfaces are not directly supported by the underlying [`xknx` library](https://github.com/XKNX/xknx). However, you could try to run a software KNX router such as `Calimero` or `knxd` alongside Home Assistant to serve as a USB to IP bridge. For best reliability, using a certified KNX IP interface or router is recommended.
+
+### Activity limitations
+
+The following limitations affect which source appears in **Activity**.
+
+- A repeated command with the same value may not produce a device update, so it may leave the previous source unchanged.
+- A group address configured for both commands and status is treated as a command address. Feedback on that address can therefore replace a previous user or automation source.
+- Without a known cover position, Home Assistant cannot retain the source for an estimated full travel. Feedback after the association expires identifies the actuator.
+- For commands sent to a central group address, add that address as a passive address on each affected entity. Home Assistant does not infer the source from another entity.
+- Commands sent while Home Assistant is disconnected from KNX cannot be observed. A source retained across reconnection is still based on the last observed command.
 
 ## Troubleshooting / Common issues
 

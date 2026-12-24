@@ -138,6 +138,7 @@ due_date_period:
   calendar:
     period: day
     offset: 6
+```
 
 ## Examples
 

@@ -63,6 +63,8 @@ A Motion Detector II gets an **Occupancy** binary sensor and a **Tamper** diagno
 
 A Shutter Contact II Plus gets a **Vibration** binary sensor that turns on while the contact detects vibration.
 
+A Shutter Control, Micromodule Shutter Control, or Micromodule Blinds gets a **Calibration required** diagnostic binary sensor. It turns on while the device doesn't know its fully open and fully closed positions yet. To fix this, calibrate the device in the Bosch Smart Home app.
+
 A Smoke Detection System gets a **Smoke** binary sensor. It turns on while the system reports a smoke alarm, including a pre-alarm or a muted alarm, and turns off when the alarm ends.
 
 ### Buttons
@@ -73,6 +75,7 @@ A Smoke Detection System gets a **Smoke** binary sensor. It turns on while the s
 - A Smart Plug or Smart Plug Compact gets a **Reset consumption value** button that resets the accumulated energy consumption.
 - A Micromodule Dimmer with a dimmer configuration gets **Preview max brightness** and **Preview min brightness** configuration buttons that flash the connected load at that brightness, to help with calibration. They are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
 - A Motion Detector II that supports it gets **Start function test** and **Stop function test** buttons that start and stop the detector's walk test.
+- The water alarm system gets a **Mute alarm** button that mutes a triggered water alarm.
 
 ### Climate
 
@@ -155,11 +158,15 @@ The sensor platform allows you to monitor the states of your temperature, humidi
 
 Outdoor Sirens that support it also provide diagnostic **Siren battery**, **Siren power source** (**Battery**, **Solar**, **12 V**, **230 V**, or **Unknown**), and **Siren solar charging** (**Bad**, **Medium**, **Good**, or **Unknown**) sensors.
 
-Smart Plug Compact devices also provide a communication quality sensor. Thermostats provide diagnostic valve position and valve motor status sensors; the legacy raw valve position sensor is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) because the valve entity provides the position directly.
+Smart Plug Compact, Micromodule Shutter Control, Micromodule Blinds, and Shutter Contact II devices also provide a communication quality sensor. Thermostats provide diagnostic valve position and valve motor status sensors; the legacy raw valve position sensor is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) because the valve entity provides the position directly.
 
 Room Thermostat II devices provide a humidity sensor if the device supports it and a **Floor temperature** sensor if a floor sensor is connected.
 
 Battery-powered devices also provide a diagnostic **Battery level** sensor (**OK**, **Low**, or **Critically low**; unknown if the device reports nothing). It is disabled by default because the **Battery** binary sensor already reports when the battery is low; [enable it](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) if you need the finer levels.
+
+Room Climate Control devices provide diagnostic sensors for the next scheduled change: **Next setpoint temperature** (the target temperature), **Next setpoint change** (when it applies), and **Next operation mode** (**Auto** or **Manual**).
+
+A Smart Plug or Smart Plug Compact in Mini-PV mode also provides an **Energy yield** sensor.
 
 In addition, a single **Open doors and windows** sensor is added for the whole home, not tied to a specific device. Its state is the total number of currently open doors, windows, and other openings, with the name of each open item listed in the `open_doors`, `open_windows`, and `open_others` state attributes.
 
@@ -190,6 +197,7 @@ Some devices also get an additional, device-specific switch. These are configura
 - Smart Plug or Smart Plug Compact that supports energy-saving mode: **Energy-saving mode**
 - Twinguard that supports this feature: **Heartbeat**, which enables or disables its nightly self-test notification
 - Micromodule Relay that supports switch configuration: **Swap inputs** and **Swap outputs**
+- Smart Plug or Smart Plug Compact that supports this feature: **RCD warning**, which controls whether the Bosch Smart Home app warns that the residual current device (RCD) may trip when you switch off a plug connected to a mini PV system
 
 ### Update
 

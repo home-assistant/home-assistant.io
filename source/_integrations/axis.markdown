@@ -49,6 +49,7 @@ The following sensor types are supported:
 - Sound detection
 - Day/night mode
 - Inputs and Supervised Inputs
+- Air quality alarms, vaping or smoking, and sensor masking on air quality sensors such as the Axis D6310
 
 ## Camera
 
@@ -72,9 +73,28 @@ The Axis I8116-E Intercom is supported with a **Doorbell** event entity. This ev
 
 Control brightness and state of IR LED lights connected to device.
 
+## Sensor
+
+Air quality sensors, such as the Axis D6310, report these values:
+
+- Temperature
+- Humidity
+- Carbon dioxide (CO2)
+- Particulate matter (PM1, PM2.5, PM4, and PM10)
+- Air quality index (AQI)
+- VOC index
+- NOx index
+- Heat index
+- Humidex
+
+A sensor is only created for the values the device reports.
+
 ## Switch
 
 The following controllable port types are supported:
 
 - Output
 - Relay
+- Virtual input
+
+Devices that support virtual inputs get a **Virtual input** switch for each of them. These switches are disabled by default; enable the ones you need. Turning a virtual input on or off can trigger action rules on the device, for example to start a recording or set an output port. A virtual input stays on until it is turned off.
