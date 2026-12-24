@@ -146,7 +146,7 @@ actions:
 
 You can use the Signal Messenger REST API as a Home Assistant trigger. In this example, we will make a simple chatbot. If you write anything to your Signal account linked to Signal Messenger REST API, the automation gets triggered, with the condition that the number (attribute source) is correct, to take action by sending a Signal notification back with a "Message received!".
 
-To accomplish this, make sure the addon's `mode` parameter is set to `native` or `normal`, and edit the configuration of Home Assistant, adding a [RESTful resource](/integrations/rest/) as follows:
+To accomplish this, make sure the `mode` parameter of the Signal Messenger REST API is set to `native` or `normal`, and edit the configuration of Home Assistant, adding a [RESTful resource](/integrations/rest/) as follows:
 
 ```yaml
 - resource: "http://127.0.0.1:8080/v1/receive/<number>"
@@ -154,15 +154,17 @@ To accomplish this, make sure the addon's `mode` parameter is set to `native` or
     Content-Type: application/json
   sensor:
     - name: "Signal message received"
-      value_template: "{{ value_json[0].envelope.dataMessage.message }}" #this will fetch the message
+      # Fetches the text of the message
+      value_template: "{{ value_json[0].envelope.dataMessage.message }}"
       json_attributes_path: $[0].envelope
       json_attributes:
-        - source #using attributes you can get additional information, in this case, the phone number.
+        # Adds the phone number of the sender as an attribute
+        - source
   ```
 
 Then create an automation that uses this sensor, like the [automation that replies to Signal messages](#automation-replying-to-signal-messages).
 
-**NOTE** If the addon's `mode` parameter is set to `json-rpc`, then you can use [signal-api-receiver](https://github.com/kalbasit/signal-api-receiver) in the configuration of Home Assistant to receive from Signal as follows:
+If the `mode` parameter of the Signal Messenger REST API is set to `json-rpc`, then you can use [signal-api-receiver](https://github.com/kalbasit/signal-api-receiver) in the configuration of Home Assistant to receive from Signal as follows:
 
 ```yaml
 - resource: "http://127.0.0.1:8105/receive/pop"
