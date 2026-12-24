@@ -12,17 +12,20 @@ This integration connects Home Assistant to one or more Plugwise gateways on you
 
 The following Plugwise gateways are known to be supported by the integration:
 
-- **Adam or Adam HA**: A [zone control system](https://www.plugwise.com/zone-control) with on/off and OpenTherm heating and cooling support. Runs firmware v3.x. Adam HA comes with a Zigbee stick and runs its own Zigbee network, separate from any Zigbee network you use in Home Assistant. Over this network, Adam controls these devices:
+- **Adam**: A [zone control system](https://www.plugwise.com/zone-control) with on/off and OpenTherm heating and cooling support. Runs firmware v3.x. Adam comes in two versions:
+  - **Adam SA**: The stand-alone version, without a Zigbee stick. It makes your regular OpenTherm thermostat smart. You can add a Zigbee stick later to use it for zone control.
+  - **Adam HA**: Comes with a Zigbee stick, for zone control.
+
+  Adam HA runs its own Zigbee network, separate from any Zigbee network you use in Home Assistant. Over this network, Adam HA controls these devices:
   - Zone thermostats: Lisa, Emma, or Jip
   - Valve controllers: Floor or Tom, which can also work as a zone thermostat
   - Underfloor heating controller: Koen, which always comes with a Plug that does the switching
   - Smart plugs: Plug or Aqara Smart Plug
 
-  You can also use an Anna as a zone thermostat with Adam. You set it up through Adam, not as a separate gateway (see [Anna connected to Adam](#anna-connected-to-adam)).
-- **Adam SA**: The stand-alone version of Adam, without a Zigbee stick. It makes your regular OpenTherm thermostat smart. You can add a Zigbee stick later to use it for zone control.
+  You can also use an Anna as a zone thermostat with Adam HA. You set it up through Adam, not as a separate gateway (see [Anna connected to Adam](#anna-connected-to-adam)).
 - **Anna**: A [smart thermostat](https://www.plugwise.com/product/anna/) with on/off and OpenTherm heating and cooling support. Runs firmware v4.x or v1.x.
 - **Anna P1**: An Anna [combined with a P1 energy monitor](https://www.plugwise.com/product/anna-p1/). It can use surplus solar power, for example to run your heat pump.
-- **P1 (DSMR)**: A [P1](https://www.plugwise.com/smile-p1) smart meter monitor for the single-phase or multi-phase grid connection of your home, including gas usage. Runs firmware v4.x, v3.x, or v2.x.
+- **P1 (DSMR)**: A [P1](https://www.plugwise.com/smile-p1) smart meter monitor for the single-phase or multi-phase grid connection of your home, including gas usage. Runs firmware v4.x or v2.x.
 - **Stretch** (no longer sold): A gateway for legacy power switches, such as Circles and Stealths. Runs firmware v3.x or v2.x.
 
 ## Unsupported devices
