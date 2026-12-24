@@ -57,9 +57,17 @@ Use the standard [**Get weather forecasts**](/actions/weather.get_forecasts/) ac
 
 ### Air quality sensors
 
-For each city, you can track the air quality index (AQI) and six pollutant concentrations. The carbon monoxide sensor uses mg/m³. The PM2.5, PM10, nitrogen dioxide, ozone, and sulfur dioxide sensors use µg/m³.
+When the integration loads, Home Assistant adds a sensor for each air quality measurement available for your city.
+If Xiaomi starts reporting a new measurement later, reload the integration to add its sensor.
 
-The concentration sensors use observations from the China National Environmental Monitoring Centre. If Xiaomi doesn't identify this source, those sensors become unavailable. You can still use the AQI sensor when Xiaomi provides the index.
+The air quality index (AQI) sensor works with any data source.
+Xiaomi doesn't specify units for pollutant concentrations, so Home Assistant uses only concentration readings from the China National Environmental Monitoring Centre.
+The carbon monoxide sensor uses mg/m³.
+The PM2.5, PM10, nitrogen dioxide, ozone, and sulfur dioxide sensors use µg/m³.
+
+If an update succeeds but a reading is missing, the corresponding sensor shows **Unknown**.
+Concentration sensors also show **Unknown** if Xiaomi no longer identifies the monitoring center as the source.
+If the weather request fails, the sensors become **Unavailable**.
 
 ## Xiaomi Weather automation examples
 
