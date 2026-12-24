@@ -53,18 +53,18 @@ When **Bound mode** is active, the Supply and Extract fans operate in sync. Adju
 All fan entities support speed control (0-100%) and the following presets:
 
   - **Night**: Sets the device to silent, minimum speed operation.
-  - **Boost**: Sets the device to maximum speed.
+  - **Boost**: Sets the device to maximum speed. Not available on Prana Neo.
 
 #### Switches
 
-- **Auto**
+- **Auto** (**Auto turbo** on Prana Neo)
   - **Description**: Enable automatic control based on sensor readings.
-- **Auto+**
+- **Auto plus** (**Auto comfort** on Prana Neo)
   - **Description**: Enhanced automatic mode with quieter operation limits.
 - **Winter**
   - **Description**: Winter mode to prevent icing and manage defrosting.
 - **Heater**
-  - **Description**: Turn on the mini-heating element (if equipped).
+  - **Description**: Turn on the mini-heating element (if equipped). Not available on Prana Neo.
 - **Bound**
   - **Description**: Synchronizes supply and extract fans. When enabled, you control the Bound fan. When disabled, you control Supply and Extract fans separately.
 
@@ -105,6 +105,15 @@ Air quality and environmental sensors:
   - **Unit**: °C
 - **Outside temperature 2**
   - **Description**: Temperature of the exhaust air after it has passed through the heat exchanger.
+  - **Unit**: °C
+
+Prana Neo does not have the **Inside temperature** and **Outside temperature 2** sensors. It provides the following sensors instead:
+
+- **Supply temperature**
+  - **Description**: Temperature of the air supplied to the room.
+  - **Unit**: °C
+- **Extract temperature**
+  - **Description**: Temperature of the air extracted from the room.
   - **Unit**: °C
 
 {% note %}
