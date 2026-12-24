@@ -27,6 +27,13 @@ To use Bond controlled devices in your installation, add your Bond hub host and 
 
 {% include integrations/config_flow.md %}
 
+{% configuration_basic %}
+Host:
+  description: "The IP address of your Bond hub. Home Assistant doesn't ask for it when it discovers the hub on your network."
+Access token:
+  description: "The local access token of your Bond hub. If Home Assistant discovers the hub shortly after the hub is powered on, it reads the token from the hub and doesn't ask for it."
+{% endconfiguration_basic %}
+
 ## Requirements
 
 This integration supports Bond bridges with firmware v2.10.x and up.
@@ -39,3 +46,9 @@ Firmware version 2.10.8 or newer is required for push updates. The integration
 will fallback to polling for 2.10.x versions lower than .8
 
 {% include integrations/actions.md %}
+
+## Removing the integration
+
+This integration follows standard integration removal. No extra steps are required.
+
+{% include integrations/remove_device_service.md %}
