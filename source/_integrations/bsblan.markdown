@@ -96,11 +96,7 @@ The **Total Energy** sensor is not real-time. It updates in 1 kWh steps, so the 
 
 {% include integrations/actions.md %}
 
-## Examples
-
-The following examples show how to use the BSB-LAN integration actions in Home Assistant automations.
-
-### Setting a weekday and weekend schedule
+## Setting a weekday and weekend schedule
 
 This example sets different schedules for weekdays and weekends. Each day can have multiple time slots.
 
@@ -142,99 +138,6 @@ data:
       end_time: "22:00:00"
 ```
 
-### Seasonal schedule automation
-
-This example automatically adjusts the hot water schedule based on the season.
-
-
-```yaml
-automation:
-  - alias: "Set hot water schedule - winter"
-    triggers:
-      - trigger: state
-        entity_id: sensor.season
-        to: winter
-    actions:
-      - action: bsblan.set_hot_water_schedule
-        target:
-          device_id: "{{ device_id('water_heater.bsblan_hot_water') }}"
-        data:
-          monday_slots:
-            - start_time: "05:00:00"
-              end_time: "08:30:00"
-            - start_time: "16:00:00"
-              end_time: "23:00:00"
-          tuesday_slots:
-            - start_time: "05:00:00"
-              end_time: "08:30:00"
-            - start_time: "16:00:00"
-              end_time: "23:00:00"
-          wednesday_slots:
-            - start_time: "05:00:00"
-              end_time: "08:30:00"
-            - start_time: "16:00:00"
-              end_time: "23:00:00"
-          thursday_slots:
-            - start_time: "05:00:00"
-              end_time: "08:30:00"
-            - start_time: "16:00:00"
-              end_time: "23:00:00"
-          friday_slots:
-            - start_time: "05:00:00"
-              end_time: "08:30:00"
-            - start_time: "16:00:00"
-              end_time: "23:00:00"
-          saturday_slots:
-            - start_time: "07:00:00"
-              end_time: "23:00:00"
-          sunday_slots:
-            - start_time: "07:00:00"
-              end_time: "23:00:00"
-
-  - alias: "Set hot water schedule - summer"
-    triggers:
-      - trigger: state
-        entity_id: sensor.season
-        to: summer
-    actions:
-      - action: bsblan.set_hot_water_schedule
-        target:
-          device_id: "{{ device_id('water_heater.bsblan_hot_water') }}"
-        data:
-          monday_slots:
-            - start_time: "06:00:00"
-              end_time: "07:00:00"
-            - start_time: "18:00:00"
-              end_time: "20:00:00"
-          tuesday_slots:
-            - start_time: "06:00:00"
-              end_time: "07:00:00"
-            - start_time: "18:00:00"
-              end_time: "20:00:00"
-          wednesday_slots:
-            - start_time: "06:00:00"
-              end_time: "07:00:00"
-            - start_time: "18:00:00"
-              end_time: "20:00:00"
-          thursday_slots:
-            - start_time: "06:00:00"
-              end_time: "07:00:00"
-            - start_time: "18:00:00"
-              end_time: "20:00:00"
-          friday_slots:
-            - start_time: "06:00:00"
-              end_time: "07:00:00"
-            - start_time: "18:00:00"
-              end_time: "20:00:00"
-          saturday_slots:
-            - start_time: "08:00:00"
-              end_time: "21:00:00"
-          sunday_slots:
-            - start_time: "08:00:00"
-              end_time: "21:00:00"
-```
-
-
 For more documentation of the BSBLan device, check the [manual](https://docs.bsb-lan.de).
 
 To see a more detailed listing of the reported systems which are successfully used with BSB-LAN, please follow the corresponding link:
@@ -242,6 +145,136 @@ To see a more detailed listing of the reported systems which are successfully us
 [Supported heating systems](https://docs.bsb-lan.de/supported_heating_systems.html)
 
 The integration is tested with the stable firmware version `5.0.16-20250525002819`. A newer firmware version may not work because the API could have changed. For autodiscovery, use the latest release: [release 5.0](https://github.com/fredlcore/bsb-lan/releases/tag/v5.0).
+
+## BSB-LAN automation examples
+
+Use the BSB-LAN actions to adjust your heating system to the season. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Set the winter hot water schedule
+
+When the season changes to winter, set the hot water schedule for the winter months.
+
+- **Trigger**: State changed
+  - **Entity**: Season (`sensor.season`)
+  - **To**: Winter
+- **Action**: Set hot water schedule
+  - **Device**: Your BSB-LAN device, using the template from the YAML example
+  - **Monday time slots** to **Sunday time slots**: The time slots from the YAML example
+
+{% details "YAML example for the winter hot water schedule" %}
+
+Replace `water_heater.bsblan_hot_water` with the entity ID of your BSB-LAN water heater.
+
+{% example %}
+automation: |
+  alias: "Set hot water schedule - winter"
+  triggers:
+    - trigger: state
+      entity_id: sensor.season
+      to: "winter"
+  actions:
+    - action: bsblan.set_hot_water_schedule
+      target:
+        device_id: "{{ device_id('water_heater.bsblan_hot_water') }}"
+      data:
+        monday_slots:
+          - start_time: "05:00:00"
+            end_time: "08:30:00"
+          - start_time: "16:00:00"
+            end_time: "23:00:00"
+        tuesday_slots:
+          - start_time: "05:00:00"
+            end_time: "08:30:00"
+          - start_time: "16:00:00"
+            end_time: "23:00:00"
+        wednesday_slots:
+          - start_time: "05:00:00"
+            end_time: "08:30:00"
+          - start_time: "16:00:00"
+            end_time: "23:00:00"
+        thursday_slots:
+          - start_time: "05:00:00"
+            end_time: "08:30:00"
+          - start_time: "16:00:00"
+            end_time: "23:00:00"
+        friday_slots:
+          - start_time: "05:00:00"
+            end_time: "08:30:00"
+          - start_time: "16:00:00"
+            end_time: "23:00:00"
+        saturday_slots:
+          - start_time: "07:00:00"
+            end_time: "23:00:00"
+        sunday_slots:
+          - start_time: "07:00:00"
+            end_time: "23:00:00"
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Set the summer hot water schedule
+
+When the season changes to summer, set the hot water schedule for the summer months.
+
+- **Trigger**: State changed
+  - **Entity**: Season (`sensor.season`)
+  - **To**: Summer
+- **Action**: Set hot water schedule
+  - **Device**: Your BSB-LAN device, using the template from the YAML example
+  - **Monday time slots** to **Sunday time slots**: The time slots from the YAML example
+
+{% details "YAML example for the summer hot water schedule" %}
+
+Replace `water_heater.bsblan_hot_water` with the entity ID of your BSB-LAN water heater.
+
+{% example %}
+automation: |
+  alias: "Set hot water schedule - summer"
+  triggers:
+    - trigger: state
+      entity_id: sensor.season
+      to: "summer"
+  actions:
+    - action: bsblan.set_hot_water_schedule
+      target:
+        device_id: "{{ device_id('water_heater.bsblan_hot_water') }}"
+      data:
+        monday_slots:
+          - start_time: "06:00:00"
+            end_time: "07:00:00"
+          - start_time: "18:00:00"
+            end_time: "20:00:00"
+        tuesday_slots:
+          - start_time: "06:00:00"
+            end_time: "07:00:00"
+          - start_time: "18:00:00"
+            end_time: "20:00:00"
+        wednesday_slots:
+          - start_time: "06:00:00"
+            end_time: "07:00:00"
+          - start_time: "18:00:00"
+            end_time: "20:00:00"
+        thursday_slots:
+          - start_time: "06:00:00"
+            end_time: "07:00:00"
+          - start_time: "18:00:00"
+            end_time: "20:00:00"
+        friday_slots:
+          - start_time: "06:00:00"
+            end_time: "07:00:00"
+          - start_time: "18:00:00"
+            end_time: "20:00:00"
+        saturday_slots:
+          - start_time: "08:00:00"
+            end_time: "21:00:00"
+        sunday_slots:
+          - start_time: "08:00:00"
+            end_time: "21:00:00"
+{% endexample %}
+
+{% enddetails %}
 
 ## Data updates
 

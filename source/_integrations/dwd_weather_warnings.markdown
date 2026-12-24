@@ -39,57 +39,79 @@ Device tracker entity:
 In the attribute name `x` is the counter of the warning starting from `1`.
 {% endnote %}
 
-### Some example automations
+## Deutscher Wetterdienst (DWD) Weather Warnings automation examples
 
-The following example reads out the headline and its description of the DWD warnings above 2 to your local media player.
+Use the warning level sensors to hear about severe weather in time. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
-```yaml
-alias: DWD-Warning at level 3
-description: DWD-Warnings at level 3
-triggers:
-  - entity_id: sensor.<your_city>_current_warning_level
-    above: 2
-    trigger: numeric_state
-conditions:
-  - condition: state
-    entity_id: sensor.<your_city>_current_warning_level
-    state: "3"
-  - condition: time
-    after: "06:20:00"
-  - condition: time
-    before: "22:00:00"
-actions:
-  - data:
-      volume_level: 0.14
-    target:
-      device_id: <your_device_id>
-    action: media_player.volume_set
-  - target:
-      entity_id: media_player.<your_mediaplayer>
-    data:
-      message: >
-        Warning! There are {{
-        state_attr('sensor.<your_city>_current_warning_level',
-        'warning_count') }} weather-warnings from DWD.·  {%
-        for i in range(0,
-        (state_attr('sensor.<your_city>_current_warning_level',
-        'warning_count')|int) + 1 | int ) %}
-          {% set headline = state_attr('sensor.<your_city>_current_warning_level', 'warning_' ~ i ~ '_headline') %}
-          {% set description = state_attr('sensor.<your_city>_current_warning_level', 'warning_' ~ i ~ '_description') %}
-          {% set instruction = state_attr('sensor.stadt_osnabruck_current_warning_level', 'warning_' ~ i ~ '_instruction') %}
-          {% if headline and description %} 
-            Warning {{ i }}:
-          {% if headline %} {{ headline }} {% endif %}
-          {% if description %} {{ description }} {% endif %}
-          {% if instruction %} {{ instruction }} {% endif %}
-          {% endif %}
-        {% endfor %}
-    action: tts.google_translate_say
-    enabled: true
-mode: single
-```
+{% include docs/paste_yaml_tip.md %}
 
-Substitute `<your_city>`, your `<your_device_id>` and `<your_mediaplayer>` with your entity-names.
+### Automation: Read out level 3 warnings on a media player
+
+When the current warning level reaches 3 during the day, set the volume of your media player and read out the headline, description, and instructions of each DWD warning.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Berlin Current warning level (`sensor.berlin_current_warning_level`)
+  - **Above**: `2`
+- **Condition**: State
+  - **Entity**: Berlin Current warning level (`sensor.berlin_current_warning_level`)
+  - **State**: `3`
+- **Condition**: Time
+  - **After**: `06:20`
+  - **Before**: `22:00`
+- **Action**: Set media player volume
+  - **Target**: Living room (`media_player.living_room`)
+  - **Level**: `0.14`
+- **Action**: Speak
+  - **Target**: Google Translate German (`tts.google_translate_de_de`)
+  - **Media player entity**: Living room (`media_player.living_room`)
+  - **Message**: The warnings, using the template from the YAML example
+
+{% details "YAML example for reading out weather warnings" %}
+
+Replace the entity IDs with the ones of your DWD warning level sensor, media player, and text-to-speech entity.
+
+{% example %}
+automation: |
+  alias: "DWD warning at level 3"
+  description: "Read out DWD warnings at level 3"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.berlin_current_warning_level
+      above: 2
+  conditions:
+    - condition: state
+      entity_id: sensor.berlin_current_warning_level
+      state: "3"
+    - condition: time
+      after: "06:20:00"
+      before: "22:00:00"
+  actions:
+    - action: media_player.volume_set
+      target:
+        entity_id: media_player.living_room
+      data:
+        volume_level: 0.14
+    - action: tts.speak
+      target:
+        entity_id: tts.google_translate_de_de
+      data:
+        media_player_entity_id: media_player.living_room
+        message: >
+          {% set s = 'sensor.berlin_current_warning_level' %}
+          {% set count = state_attr(s, 'warning_count') | int(0) %}
+          Warning! There are {{ count }} weather warnings from DWD.
+          {% for i in range(1, count + 1) %}
+            {% set headline = state_attr(s, 'warning_' ~ i ~ '_headline') %}
+            {% set desc = state_attr(s, 'warning_' ~ i ~ '_description') %}
+            {% set instr = state_attr(s, 'warning_' ~ i ~ '_instruction') %}
+            {% if headline and desc %}
+              Warning {{ i }}: {{ headline }}. {{ desc }}
+              {% if instr %} {{ instr }} {% endif %}
+            {% endif %}
+          {% endfor %}
+{% endexample %}
+
+{% enddetails %}
 
 ## Removing the integration
 
