@@ -133,3 +133,45 @@ The following is an example implementation of an automation:
 A `device` automation can also be used through the automation editor. Look for the `Wemo button was pressed for 2 seconds` trigger for the dimmer or light switch device.
 
 Note: Due to the way that long press events are received by Home Assistant, modifying any of the Rules through the WeMo app can cause long press events to stop working until Home Assistant is restarted. Home Assistant modifies the local device's rules database to enable long press event support. This local modification is not synchronized with the cloud service. Any rule changes from the cloud service (via the app) will likely overwrite the local changes made by Home Assistant.
+
+## Troubleshooting
+
+{% details "Long press events do not fire" %}
+
+### Symptom: Holding the button does not trigger anything in Home Assistant
+
+The device is set up and its on/off state updates in Home Assistant, but holding the button for two seconds does not produce a `wemo_subscription_event` or a device trigger. Nothing appears in the logs.
+
+#### Description
+
+A long press reaches Home Assistant in two steps. Home Assistant adds a rule to the device that targets a virtual WeMo device. When the button is held, the device finds that virtual device on the network and sends it a request. Both steps can fail silently:
+
+- The device finds the virtual device with an SSDP search, a multicast message on UDP port 1900, which Home Assistant answers. If Home Assistant runs in a container with bridge networking (the Docker default), multicast traffic from the network does not reach it, and the device never finds the virtual device.
+- A device whose clock is not set may not run the rules in its rules database, including the long press rule and any schedules. Devices can set their clock on their own after losing power, but the clock can also stay at the year 2000. On/off control and state updates keep working.
+
+#### Resolution
+
+1. If Home Assistant runs in a container, use host networking for it.
+2. Make sure the device can reach the Home Assistant callback port (8989 by default, see above). This is the same port that is used for local push updates.
+3. Check the clock of the device. The device reports it in the `Date` header of its HTTP responses:
+
+   ```bash
+   curl -sI http://IP_ADDRESS:49153/setup.xml | grep -i '^date'
+   ```
+
+   Some devices use port 49152 or 49154 instead of 49153.
+4. If the date is wrong, set the clock with the `TimeSync` action of the device. Replace `IP_ADDRESS`, and set `TimeZone` to your offset from UTC in hours, daylight saving time included (for example, `-5` for Eastern Standard Time or `-4` for Eastern Daylight Time). Set `dst` to `1` while daylight saving time is in effect, and to `0` otherwise.
+
+   ```bash
+   curl -s http://IP_ADDRESS:49153/upnp/control/timesync1 \
+     -H 'Content-Type: text/xml; charset="utf-8"' \
+     -H 'SOAPACTION: "urn:Belkin:service:timesync:1#TimeSync"' \
+     --data "<?xml version=\"1.0\" encoding=\"utf-8\"?><s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\" s:encodingStyle=\"http://schemas.xmlsoap.org/soap/encoding/\"><s:Body><u:TimeSync xmlns:u=\"urn:Belkin:service:timesync:1\"><UTC>$(date +%s)</UTC><TimeZone>-5</TimeZone><dst>0</dst><DstSupported>1</DstSupported></u:TimeSync></s:Body></s:Envelope>"
+   ```
+
+   The device answers `<status>success</status>` when it changed its clock, and `<status>failure</status>` when its clock and time zone already matched the values sent, which is not an error.
+5. Hold the button again for two seconds. The device may need a few minutes to find the virtual device after Home Assistant restarts.
+
+If long press events stop again later, check the clock again.
+
+{% enddetails %}
