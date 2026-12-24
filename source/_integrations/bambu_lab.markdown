@@ -219,6 +219,35 @@ Home Assistant adds the rack of the printer as a device of its own. A printer th
 
 A slot keeps showing its hotend or its tool while it is on the toolhead.
 
+### Hotend rack and tool rack
+
+Home Assistant adds the rack of the printer as a device of its own. A printer that swaps hotends, like the H2C, has a **Hotend rack**. A printer that changes tools, like the H3C and the P3C, has a **Tool rack**. The device has the following sensors.
+
+- **Mounted hotend**
+  - **Description**: The hotend of the rack that is on the toolhead.
+  - **Options**: One for each slot of the rack, like Hotend 1, and None
+  - **Available for printers**: Printers with a hotend rack, like the H2C.
+  - **Remarks**: Shows **None** while no hotend of the rack is on the toolhead.
+- **Active tool**
+  - **Description**: The tool of the rack that is on the toolhead.
+  - **Options**: One for each tool, like Tool 1, and None
+  - **Available for printers**: Printers that change tools, like the H3C and the P3C.
+  - **Remarks**: Shows **None** while all tools are parked.
+- **Hotend 1**, **Hotend 2**, and so on
+  - **Description**: The hotend that belongs in a slot of the rack: the flow and the diameter of its nozzle, like **Standard 0.4 mm** or **High flow 0.6 mm**.
+  - **Available for printers**: Printers with a hotend rack, like the H2C.
+  - **Remarks**: Shows **Empty** when no hotend belongs in the slot.
+- **Hotend 1 filament**, **Hotend 2 filament**, and so on
+  - **Description**: The filament that was last in the hotend in this slot of the rack: its name, or its type when the printer has no name for it. This is a diagnostic entity.
+  - **Available for printers**: Printers with a hotend rack, like the H2C.
+  - **Remarks**: Shows **None** when the hotend has no filament or the slot has no hotend.
+- **Tool 1**, **Tool 2**, and so on
+  - **Description**: The tool that belongs in a slot of the rack: the flow and the diameter of its nozzle, like **Standard 0.4 mm**, or **Cutter** or **Pen** for a tool that doesn't print.
+  - **Available for printers**: Printers that change tools, like the H3C and the P3C.
+  - **Remarks**: Shows **Empty** when no tool belongs in the slot.
+
+A slot keeps showing its hotend or its tool while it is on the toolhead.
+
 ## Bambu Lab automation examples
 
 Because the printer tells Home Assistant right away when its status changes, you can act on it the moment something happens. Here are a few ideas to get you started.
