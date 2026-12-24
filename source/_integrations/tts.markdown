@@ -49,7 +49,7 @@ Available preferred audio settings, all optional, are:
 - `preferred_sample_channels`: Set the number of audio channels. When not supported by the target entity platform, the value is a number among ones supported by the `-ac` parameter of FFmpeg tool.
 - `preferred_sample_bytes`: Set the audio bit sampling. When not supported by the target entity platform, can only be set to `2` to use 16-bit audio sampling (any other value is ignored).
 - `preferred_bitrate`: Set the audio bitrate in kbps as a number, for example `48`. This setting applies to MP3 output only. By default, Home Assistant encodes MP3 audio at a variable bitrate. If you set this option, Home Assistant encodes the audio at a constant bitrate, which some hardware decoders require.
-- `preferred_gain`: Set a gain in dB as a number to make the audio louder or quieter, for example `3`. A limiter keeps louder audio from clipping. Speech played with the `speak` action on ESPHome media players is made 6 dB louder by default. Set this option to `0` to play it at its original level.
+- `preferred_gain`: Set a gain in dB as a number to make the audio louder or quieter, for example `3`. A limiter keeps louder audio from clipping. Assist satellites play replies and announcements with a message 6 dB louder by default. The `speak` action does the same on ESPHome media players. Set this option to `0` in that action to play the speech at its original level.
 
 Example to produce an MP3 audio at 22050Hz:
 
