@@ -37,20 +37,7 @@ name:
 With Facebook notify action, you can send your notifications to your Facebook messenger with help of your Facebook page. You have to create a [Facebook Page and App](https://developers.facebook.com/docs/messenger-platform/getting-started/quick-start) for this action. You can control it by calling the notify action [as described here](/integrations/notify/). It will send a message on messenger to user specified by **target** on behalf of your page. See the [quick start](https://developers.facebook.com/docs/messenger-platform/getting-started/quick-start) guide for more information.
 The phone number used in **target** should be registered with Facebook messenger. Phone number of the recipient should be in +1(212)555-2368 format. If your app is not approved by Facebook then the recipient should by either admin, developer or tester for your Facebook app. [More information](https://developers.facebook.com/docs/messenger-platform/reference/send-api#phone_number) about the phone number.
 
-```yaml
-# Example automation notification entry
-automation:
-  - alias: "Evening Greeting"
-    triggers:
-      - trigger: sun.sunset
-    actions:
-      - action: notify.facebook
-        data:
-          message: "Good Evening"
-          target:
-            - '+919413017584'
-            - '+919784516314'
-```
+For an automation that sends a message, see the [Facebook Messenger automation examples](#facebook-messenger-automation-examples).
 
 You can also send messages to users that do not have stored their phone number on Facebook, but this requires a bit more work. The Messenger platform uses page-specific user IDs instead of a global user ID. You will need to enable a webhook for the "messages" event in Facebook's developer console. Once a user writes a message to a page, that webhook will then receive the user's page specific ID as part of the webhook's payload. Below is a simple PHP script that reacts to the message "get my id" and sends a reply containing the user's ID: 
 
@@ -119,3 +106,38 @@ script:
                 title: Blue
                 payload: DEVELOPER_DEFINED_PAYLOAD_FOR_PICKING_BLUE
 ```
+
+## Facebook Messenger automation examples
+
+Use the Facebook notify action to send messages from your automations. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Send a greeting at sunset
+
+Send a Messenger message to two phone numbers when the sun sets.
+
+- **Trigger**: Sunset
+- **Action**: Send a notification with facebook
+  - **Message**: `Good evening`
+  - **Target**: `+919413017584` and `+919784516314`
+
+{% details "YAML example for a greeting at sunset" %}
+
+Replace the phone numbers with the ones of your recipients.
+
+{% example %}
+automation: |
+  alias: "Evening greeting"
+  triggers:
+    - trigger: sun.sunset
+  actions:
+    - action: notify.facebook
+      data:
+        message: "Good evening"
+        target:
+          - "+919413017584"
+          - "+919784516314"
+{% endexample %}
+
+{% enddetails %}

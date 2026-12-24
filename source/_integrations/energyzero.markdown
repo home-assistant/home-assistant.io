@@ -97,42 +97,73 @@ For the dynamic gas prices, only entities are created that display the
 
 {% include integrations/actions.md %}
 
-## Examples
+## EnergyZero automation examples
+
+Use the EnergyZero price sensors to act when electricity is cheap. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
 
 ### Automation: Run an action when the electricity price is low
 
-This example runs an action when the current electricity price drops below €0.10/kWh.
+Run an action, such as a notification, when the current electricity price drops below €0.10/kWh.
 
-```yaml
-alias: "EnergyZero low electricity price"
-triggers:
-  - trigger: numeric_state
-    entity_id: sensor.energyzero_today_energy_current_hour_price
-    below: 0.10
-actions:
-  - action: notify.send_message
-    target:
-      entity_id: notify.my_device
-    data:
-      message: "The current electricity price is below €0.10/kWh."
-```
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Current hour market price (`sensor.energyzero_today_energy_current_hour_price`)
+  - **Below**: `0.10`
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Message**: `The current electricity price is below €0.10/kWh.`
+
+{% details "YAML example for a low electricity price notification" %}
+
+Replace the entity IDs with the ones of your EnergyZero price sensor and notification device.
+
+{% example %}
+automation: |
+  alias: "EnergyZero low electricity price"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.energyzero_today_energy_current_hour_price
+      below: 0.10
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: "The current electricity price is below €0.10/kWh."
+{% endexample %}
+
+{% enddetails %}
 
 ### Automation: Run an action at the lowest price time
 
-This example runs an action when the lowest electricity price time for today is reached.
+Run an action, such as a notification, when today's lowest electricity price time is reached.
 
-```yaml
-alias: "EnergyZero lowest electricity price time"
-triggers:
-  - trigger: time
-    at: sensor.energyzero_today_energy_lowest_price_time
-actions:
-  - action: notify.send_message
-    target:
-      entity_id: notify.my_device
-    data:
-      message: "The lowest electricity price time for today has started."
-```
+- **Trigger**: Time
+  - **At time**: Lowest market price time (`sensor.energyzero_today_energy_lowest_price_time`)
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Message**: `The lowest electricity price time for today has started.`
+
+{% details "YAML example for an action at the lowest price time" %}
+
+Replace the entity IDs with the ones of your EnergyZero lowest price time sensor and notification device.
+
+{% example %}
+automation: |
+  alias: "EnergyZero lowest electricity price time"
+  triggers:
+    - trigger: time
+      at: sensor.energyzero_today_energy_lowest_price_time
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: "The lowest electricity price time for today has started."
+{% endexample %}
+
+{% enddetails %}
 
 ## Templates
 
