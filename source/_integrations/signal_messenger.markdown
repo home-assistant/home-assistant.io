@@ -160,21 +160,7 @@ To accomplish this, make sure the addon's `mode` parameter is set to `native` or
         - source #using attributes you can get additional information, in this case, the phone number.
   ```
 
-You can create an automation as follows:
-
-```yaml
-...
-triggers:
-  - trigger: state
-    entity_id:
-      - sensor.signal_message_received
-    attribute: source
-    to: "<yournumber>"
-actions:
-  - action: notify.signal
-    data:
-      message: "Message received!"
-```
+Then create an automation that uses this sensor, like the [automation that replies to Signal messages](#automation-replying-to-signal-messages).
 
 **NOTE** If the addon's `mode` parameter is set to `json-rpc`, then you can use [signal-api-receiver](https://github.com/kalbasit/signal-api-receiver) in the configuration of Home Assistant to receive from Signal as follows:
 
@@ -192,3 +178,40 @@ actions:
         - sourceDevice
         - timestamp
 ```
+
+## Signal Messenger automation examples
+
+Use the Signal Messenger notifier and the messages you receive to chat with Home Assistant. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Replying to Signal messages
+
+Send a "Message received!" reply when you send a message from your phone number to the Signal account linked to the Signal Messenger REST API. This example uses the **Signal message received** sensor from [Sending messages to Signal to trigger events](#sending-messages-to-signal-to-trigger-events).
+
+- **Trigger**: State changed
+  - **Entity**: Signal message received (`sensor.signal_message_received`)
+  - **Attribute**: Source
+  - **To**: `YOUR_PHONE_NUMBER`
+- **Action**: Send a notification with signal
+  - **Message**: `Message received!`
+
+{% details "YAML example for replying to Signal messages" %}
+
+Replace `YOUR_PHONE_NUMBER` with your phone number, including the country code, and `notify.signal` with the action of your Signal Messenger notifier.
+
+{% example %}
+automation: |
+  alias: "Reply to Signal messages"
+  triggers:
+    - trigger: state
+      entity_id: sensor.signal_message_received
+      attribute: source
+      to: "YOUR_PHONE_NUMBER"
+  actions:
+    - action: notify.signal
+      data:
+        message: "Message received!"
+{% endexample %}
+
+{% enddetails %}

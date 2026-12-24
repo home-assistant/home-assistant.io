@@ -156,42 +156,60 @@ This will result in a sensor with a state. For example, `SolarEdge 1.1.13 (94.7%
 
 Because this SQL sensor will unnecessarily be updating every 30 seconds, in the [SQL integration entries page](https://my.home-assistant.io/redirect/integration/?domain=sql), select 3 dots, **System options**, uncheck **Enable polling for changes**, and select **UPDATE**.
 
-Finally, create an automation that updates the sensors and notifies you. Example:
+Finally, create an automation that updates the sensors and notifies you, like the [automation that notifies you about low production modules](#automation-notifying-about-low-production-modules).
 
-{% note %}
-Update the SQL sensor entity IDs to match your setup.
-{% endnote %}
+## SolarEdge automation examples
 
-```yaml
-alias: "Notify: Low solar production modules"
-triggers:
-  - trigger: time
-    at: "11:00:00"
-conditions: []
-actions:
-  - action: homeassistant.update_entity
-    data:
-      entity_id:
-        - sensor.solaredge_low_production_modules_east
-        - sensor.solaredge_low_production_modules_west
-  - if:
-      - condition: template
-        value_template: |-
-          {{ states('sensor.solaredge_low_production_modules_east') != '' or
-             states('sensor.solaredge_low_production_modules_west') != '' }}
-    then:
-      - action: persistent_notification.create
-        data:
-          message: >-
-            East: {{ states('sensor.solaredge_low_production_modules_east') |
-            default('N/A') }}
+Use the module statistics to find solar modules that produce less than the others. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
-            West: {{ states('sensor.solaredge_low_production_modules_west') |
-            default('N/A') }}
-          title: Low production detected on solar modules
-          notification_id: solaredge_modules_low_production_alert
-mode: single
-```
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Notifying about low production modules
+
+Update the SQL sensors from [SQL sensor for low production](#sql-sensor-for-low-production) every day at 11:00, and create a notification if they list any modules.
+
+- **Trigger**: Time
+  - **At time**: `11:00`
+- **Action**: Update entity
+  - **Entities to update**: SolarEdge low production modules (East) (`sensor.solaredge_low_production_modules_east`) and SolarEdge low production modules (West) (`sensor.solaredge_low_production_modules_west`)
+- **Action**: If-then
+  - **If**: Template, with the template from the YAML example, which checks if one of the sensors lists any modules
+  - **Then**: Create persistent notification, with the **Message** using the template from the YAML example, the **Title** `Low production detected on solar modules`, and the **Notification ID** `solaredge_modules_low_production_alert`
+
+{% details "YAML example for notifying about low production modules" %}
+
+Replace the entity IDs with the ones of your SQL sensors.
+
+{% example %}
+automation: |
+  alias: "Notify: Low solar production modules"
+  triggers:
+    - trigger: time
+      at: "11:00:00"
+  actions:
+    - action: homeassistant.update_entity
+      data:
+        entity_id:
+          - sensor.solaredge_low_production_modules_east
+          - sensor.solaredge_low_production_modules_west
+    - if:
+        - >
+          {{ states('sensor.solaredge_low_production_modules_east') != ''
+             or states('sensor.solaredge_low_production_modules_west') != '' }}
+      then:
+        - action: persistent_notification.create
+          data:
+            title: "Low production detected on solar modules"
+            notification_id: solaredge_modules_low_production_alert
+            message: >
+              East: {{ states('sensor.solaredge_low_production_modules_east')
+              | default('N/A') }}
+
+              West: {{ states('sensor.solaredge_low_production_modules_west')
+              | default('N/A') }}
+{% endexample %}
+
+{% enddetails %}
 
 ## Known limitations
 

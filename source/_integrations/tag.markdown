@@ -61,51 +61,6 @@ State shows the time when the card was last scanned in datetime string format. F
 
 {% include integrations/triggers.md %}
 
-## Building an RFID jukebox
-
-One of the most fun applications of tags is to pick music in your living room. To make this super easy, you can use the below automation:
-
-```yaml
-automation:
-- alias: "Handle Tag Scan"
-  # Hide warnings when triggered while in delay.
-  max_exceeded: silent
-  variables:
-    # Map scanner device ID to media player entity ID
-    media_players:
-      0e19cd3cf2b311ea88f469a7512c307d: media_player.spotify_balloob
-    # Map tag ID to content
-    tags:
-      A7-6B-90-5F:
-        media_content_id: spotify:album:0h2knr6qpiAq0tV5ri5JMF
-        media_content_type: album
-      04-B1-C6-62-2F-64-80:
-        media_content_id: spotify:playlist:0OtWh3u6fZrBJTQtVBQWge
-        media_content_type: playlist
-  triggers:
-    - trigger: event
-      event_type: tag_scanned
-  conditions:
-    # Test that we support this device and tag
-    - "{{ trigger.event.data.tag_id in tags }}"
-    - "{{ trigger.event.data.device_id in media_players }}"
-  actions:
-    - variables:
-        media_player_entity_id: "{{ media_players[trigger.event.data.device_id] }}"
-        media_content_id: "{{ tags[trigger.event.data.tag_id].media_content_id }}"
-        media_content_type: "{{ tags[trigger.event.data.tag_id].media_content_type }}"
-    - action: media_player.play_media
-      target:
-        entity_id: "{{ media_player_entity_id }}"
-      data:
-        media_content_id: "{{ media_content_id }}"
-        media_content_type: "{{ media_content_type }}"
-    - delay: 2 # timeout before we allow processing next scan
-```
-
-To find your scanner's device ID, open {% my tools_events title="**Settings** > **Tools** > **Events**" %}, select **Listen to events** and subscribe to `tag_scanned`.
-Then scan a tag on the reader and note down the `device_id` from the `data` section.
-
 ## Printing tags
 
 NFC tags come in many different shapes and formats. [NFC Stickers](https://www.amazon.com/dp/B07N38MMTT) are great to make existing objects scannable, like books or photos. But another fun use case is to get printable NFC cards. The great thing about these cards is that they are very accessible. Kids as young as 1 year old will be able to use it.
@@ -131,3 +86,65 @@ When a tag is scanned, the `tag_scanned` event is fired. This event contains the
 | `tag_id` | Identifier of the tag. Use this to decide what to do.
 | `name` | Name of the tag. The name is not unique. Multiple tags can have the same name.
 | `device_id` | Device registry identifier of the device that scanned the tag. Use this to decide where to do it.
+
+## Tags automation examples
+
+Use your tags to start something in your home with a scan. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Building an RFID jukebox
+
+One of the most fun applications of tags is to pick music in your living room. Play an album or playlist on the media player next to the scanner when you scan a tag. The variables in this automation map each scanner to a media player, and each tag to an album or playlist.
+
+Because templates choose the media player and the media, the automation editor cannot show these as separate steps. Paste the YAML example to create this automation.
+
+{% details "YAML example for an RFID jukebox" %}
+
+Replace `0e19cd3cf2b311ea88f469a7512c307d` with the device ID of your scanner, `media_player.spotify_balloob` with the entity ID of your media player, and the tag IDs and Spotify IDs with your own. To find your scanner's device ID, open {% my tools_events title="**Settings** > **Tools** > **Events**" %}, select **Listen to events** and subscribe to `tag_scanned`.
+Then scan a tag on the reader and note down the `device_id` from the `data` section.
+
+{% example %}
+automation: |
+  alias: "Handle tag scan"
+  # Hide warnings when triggered while in delay
+  max_exceeded: silent
+  variables:
+    # Map scanner device ID to media player entity ID
+    media_players:
+      0e19cd3cf2b311ea88f469a7512c307d: media_player.spotify_balloob
+    # Map tag ID to content
+    tags:
+      A7-6B-90-5F:
+        media_content_id: "spotify:album:0h2knr6qpiAq0tV5ri5JMF"
+        media_content_type: album
+      04-B1-C6-62-2F-64-80:
+        media_content_id: "spotify:playlist:0OtWh3u6fZrBJTQtVBQWge"
+        media_content_type: playlist
+  triggers:
+    - trigger: event
+      event_type: tag_scanned
+  conditions:
+    # Test that we support this device and tag
+    - "{{ trigger.event.data.tag_id in tags }}"
+    - "{{ trigger.event.data.device_id in media_players }}"
+  actions:
+    - variables:
+        media_player_entity_id: >
+          {{ media_players[trigger.event.data.device_id] }}
+        media_content_id: >
+          {{ tags[trigger.event.data.tag_id].media_content_id }}
+        media_content_type: >
+          {{ tags[trigger.event.data.tag_id].media_content_type }}
+    - action: media_player.play_media
+      target:
+        entity_id: "{{ media_player_entity_id }}"
+      data:
+        media_content_id: "{{ media_content_id }}"
+        media_content_type: "{{ media_content_type }}"
+    # Wait before allowing the next scan
+    - delay:
+        seconds: 2
+{% endexample %}
+
+{% enddetails %}

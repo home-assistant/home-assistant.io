@@ -119,9 +119,7 @@ The sensors created depend on your electricity contract type. The integration au
 - **Tomorrow color** (`DEMAIN`)
   - **Description**: The Tempo color for the next day. Disabled by default.
 
-## Examples
-
-### Energy dashboard
+## Adding the index sensors to the energy dashboard
 
 You can add the energy index sensors to the energy dashboard to track your electricity consumption over time:
 
@@ -129,13 +127,34 @@ You can add the energy index sensors to the energy dashboard to track your elect
 2. Under **Electricity grid** > **Consumption**, select **Add consumption**.
 3. Select the appropriate index sensors based on your tariff. For the Tempo tariff, add all six index sensors (blue, white, and red day peak and off-peak).
 
-### Automation: high power alert
+## Teleinfo automation examples
 
-```yaml
-- alias: "High power consumption alert"
+Use the Teleinfo sensors to keep an eye on your power use and your Tempo days. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Notifying about high power use
+
+Send a notification when the apparent power rises above 6000 VA.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Teleinfo 012345678901 Apparent power (`sensor.teleinfo_012345678901_apparent_power`)
+  - **Above**: `6000`
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: `High power usage`
+  - **Message**: `Apparent power is above 6000 VA.`
+
+{% details "YAML example for a notification about high power use" %}
+
+Replace `012345678901` in the entity ID with the number in the name of your Teleinfo device, and `notify.my_device` with your notification device.
+
+{% example %}
+automation: |
+  alias: "High power consumption alert"
   triggers:
     - trigger: numeric_state
-      entity_id: sensor.teleinfo_XXXXXXXXXXXX_apparent_power
+      entity_id: sensor.teleinfo_012345678901_apparent_power
       above: 6000
   actions:
     - action: notify.send_message
@@ -143,13 +162,33 @@ You can add the energy index sensors to the energy dashboard to track your elect
         entity_id: notify.my_device
       data:
         title: "High power usage"
-        message: "Apparent power is above 6000 VA"
-```
+        message: "Apparent power is above 6000 VA."
+{% endexample %}
 
-### Automation: tomorrow's Tempo color
+{% enddetails %}
 
-```yaml
-- alias: "Notify tomorrow's Tempo color"
+### Automation: Notifying about tomorrow's Tempo color
+
+Send a notification with the Tempo color of the next day, every day at 18:00, once the color is known. The **Tomorrow color** sensor is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity), so enable it first.
+
+- **Trigger**: Time
+  - **At time**: `18:00`
+- **Condition**: Not
+  - **Condition**: State
+    - **Entity**: Teleinfo 012345678901 Tomorrow color (`sensor.teleinfo_012345678901_tomorrow_color`)
+    - **State**: Unknown
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: `Tempo color tomorrow`
+  - **Message**: The color, using the template from the YAML example
+
+{% details "YAML example for a notification about tomorrow's Tempo color" %}
+
+Replace `012345678901` in the entity IDs with the number in the name of your Teleinfo device, and `notify.my_device` with your notification device.
+
+{% example %}
+automation: |
+  alias: "Notify tomorrow's Tempo color"
   triggers:
     - trigger: time
       at: "18:00:00"
@@ -157,7 +196,7 @@ You can add the energy index sensors to the energy dashboard to track your elect
     - condition: not
       conditions:
         - condition: state
-          entity_id: sensor.teleinfo_XXXXXXXXXXXX_tomorrow_color
+          entity_id: sensor.teleinfo_012345678901_tomorrow_color
           state: "unknown"
   actions:
     - action: notify.send_message
@@ -165,12 +204,12 @@ You can add the energy index sensors to the energy dashboard to track your elect
         entity_id: notify.my_device
       data:
         title: "Tempo color tomorrow"
-        message: >-
+        message: >
           Tomorrow is a
-          {{ states(
-            'sensor.teleinfo_XXXXXXXXXXXX_tomorrow_color'
-          ) }} day
-```
+          {{ states('sensor.teleinfo_012345678901_tomorrow_color') }} day.
+{% endexample %}
+
+{% enddetails %}
 
 ## Data updates
 
