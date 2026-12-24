@@ -60,6 +60,99 @@ A camera can have the following states. Not all camera integrations support all 
 
 {% include integrations/actions.md %}
 
+## Knowing who views a camera
+
+Home Assistant fires the `camera_view_requested` event when someone requests a
+view of a camera. You can use it in automations, for example to get a
+notification when the babysitter opens the nursery camera.
+
+Someone is viewing a camera when Home Assistant gives them an image or a live
+stream of it. This includes a dashboard card that shows the camera and the
+previews in the **Media** panel. The event is not fired again when the same
+user requests the same kind of view of the camera again within 6 minutes, so a
+card that refreshes its image fires it once. Still images and live streams are
+tracked separately.
+
+| Field       | Description                                            |
+| ----------- | ------------------------------------------------------ |
+| `entity_id` | The entity ID of the camera being viewed.              |
+| `view`      | `stream` for a live stream, `image` for a still image. |
+
+The user who is viewing the camera is available as `context.user_id` of the
+event. It is empty when Home Assistant does not know who is viewing.
+
+### Examples
+
+Send a notification when a specific user starts viewing the nursery camera. To
+find the ID of a user, go to **Settings** > **People** > **Users** and select
+the user. Leave out `context` to be notified about every view, also those
+without a known user. Add `view: stream` to `event_data` to be notified about
+live streams only.
+
+```yaml
+automation:
+  - alias: "Alert when the nanny views the nursery camera"
+    triggers:
+      - trigger: event
+        event_type: camera_view_requested
+        event_data:
+          entity_id: camera.nursery
+        context:
+          user_id:
+            - 0123456789abcdef0123456789abcdef
+    actions:
+      - action: notify.mobile_app_my_phone
+        data:
+          message: "The nanny started viewing the nursery camera."
+```
+
+Add an entry to **Activity** when someone starts viewing a camera, with the
+name of the person that belongs to the user.
+
+{% raw %}
+
+```yaml
+automation:
+  - alias: "Add camera views to Activity"
+    mode: parallel
+    triggers:
+      - trigger: event
+        event_type: camera_view_requested
+    actions:
+      - action: logbook.log
+        data:
+          name: "{{ state_attr(trigger.event.data.entity_id, 'friendly_name') }}"
+          entity_id: "{{ trigger.event.data.entity_id }}"
+          message: >-
+            started being viewed by
+            {{ states.person
+            | selectattr('attributes.user_id', 'eq', trigger.event.context.user_id)
+            | map(attribute='name') | first | default('someone unknown') }}
+```
+
+{% endraw %}
+
+### Limitations
+
+- This is information for automations, not a security barrier. A user with
+  technical skills can view a camera without being named or noticed. If someone
+  should not see a camera, do not give them an account.
+- Home Assistant does not always know who is viewing. The live view of a camera
+  that only provides an MJPEG stream has no user, and neither have streams for
+  voice assistants. Do not rely on the user of a view on a media player.
+- Views without a user count as one viewer. A wall tablet that shows the live
+  view of an MJPEG camera hides other views of that camera without a user.
+- One view can fire the event twice, without a user for the stream and with the
+  user for its preview image.
+- The `camera.snapshot` and `camera.record` actions and the small picture next
+  to the name of a camera are not views.
+- Viewing a camera outside Home Assistant is not tracked. Neither is viewing it
+  through HomeKit Bridge or, for some cameras, through Alexa.
+- The event reports that a view was requested. In rare cases nothing was shown,
+  for example when the camera could not deliver its stream.
+- No event is fired when someone stops viewing.
+
+
 ## Test if it works
 
 A way to test if you have set up your `camera` platform correctly, is to use **Actions** from the **Tools**. Choose your action from the dropdown menu **Action**, enter something like the sample below into the **data** field, and select **Perform action**.
