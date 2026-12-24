@@ -8,10 +8,12 @@ The **Sony Projector** {% term integration %} allows you to turn SDCP-compatible
 
 ## Prerequisites
 
-In the **Advanced Menu** of your projector's web interface, you may need to:
+Before you set up the integration, make sure your projector accepts control over the network:
 
-- Enable or start the **PJ Talk** service.
-- Add the IP address of your Home Assistant server to the **Host Address** field.
+1. Open the web interface of your projector.
+2. Go to **Advanced Menu**.
+3. Make sure the **PJ Talk** service is enabled and started.
+4. If the **Host Address** field is shown, add the IP address of your Home Assistant server.
 
 {% include integrations/config_flow.md %}
 
@@ -26,8 +28,8 @@ The integration adds a device for your projector with the following entity.
 
 ### Switches
 
-- **Power**
-  - **Description**: Turns the projector on or off and shows its current power state. The entity takes the name of the device.
+- **Power switch**
+  - **Description**: Turns the projector on or off and shows whether it is on. The switch has the same name as the projector, for example **Sony Projector**.
 
 ## Data updates
 
@@ -53,7 +55,7 @@ Home Assistant could not get a response from the projector.
 
 #### Resolution
 
-1. Make sure the projector is connected to your network and that the host is correct.
+1. Make sure the projector is connected to your network and that you entered the correct hostname or IP address.
 2. Make sure you have completed the [prerequisites](#prerequisites).
 
 {% enddetails %}
