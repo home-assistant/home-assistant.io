@@ -70,6 +70,7 @@ The **Škoda** integration provides the following entities. The available entiti
 - **Hood**: Whether the hood is open.
 - **Lights**: Whether the lights are on.
 - **Charging cable**: Whether the charging cable is plugged in, for vehicles that support charging.
+- **Charging cable lock**: Whether the charging cable is unlocked, for vehicles that support charging. It can also show as unlocked when no cable is plugged in. Disabled by default.
 - **Air conditioning**: Whether the air conditioning is running.
 - **Auxiliary heating**: Whether the auxiliary heating is running, for equipped vehicles.
 - **Moving**: Whether the vehicle is moving, for vehicles that report their parking position.
