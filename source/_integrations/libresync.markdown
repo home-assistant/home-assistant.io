@@ -118,6 +118,24 @@ If setup reports that the hub does not identify itself, check that nothing block
 
 Check that the hub is powered and connected to the network, and that nothing blocks TCP ports 50006 and 7777 between Home Assistant and the hub. The integration reconnects by itself when the hub comes back.
 
+{% details "The hub has a new IP address" %}
+
+### Symptom: The hub is unavailable after it got a new IP address
+
+The hub's entities show as unavailable, and the hub has a new address in your router's list of connected devices.
+
+#### Description
+
+When Home Assistant discovers the hub on the network, it updates the address automatically. When discovery does not reach the hub, for example across separate networks, you change the address yourself.
+
+#### Resolution
+
+1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select **LibreSync**.
+2. Select the three dots {% icon "mdi:dots-vertical" %} menu next to the hub, and select **Reconfigure**.
+3. Enter the new address in **Host**, and select **Submit**.
+
+{% enddetails %}
+
 ## Removing the integration
 
 This integration follows standard integration removal. No extra steps are required.
