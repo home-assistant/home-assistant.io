@@ -78,43 +78,58 @@ A drive that is in **Drive state** `Exceeded` will be automatically frozen (mean
 
 {% include integrations/actions.md %}
 
-## Automations
+## OneDrive automation examples
 
-Get started with these automation examples.
+Use the OneDrive sensors to keep an eye on the storage of your drive. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
-### Send alert when drive is near storage limit
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Sending an alert when the drive is near its storage limit
 
 Send an alert when the drive usage is close to the storage limit and needs cleanup.
 
-{% details "Example YAML configuration" %}
+- **Trigger**: State changed
+  - **Entity**: My Drive Drive state (`sensor.my_drive_drive_state`)
+  - **From**: Normal
+  - **To**: Nearing limit
+- **Trigger**: State changed
+  - **Entity**: My Drive Drive state (`sensor.my_drive_drive_state`)
+  - **From**: Nearing limit
+  - **To**: Critical
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: `OneDrive is almost full!`
+  - **Message**: The used, total, and remaining storage, using the template from the YAML example
 
-```yaml
-alias: Alert when OneDrive is close to storage limit
-description: Send notification to phone when drive needs cleanup.
-triggers:
-  - trigger: state
-    entity_id:
-      - sensor.my_drive_drive_state
-    from: "normal"
-    to: "nearing"
-  - trigger: state
-    entity_id:
-      - sensor.my_drive_drive_state
-    from: "nearing"
-    to: "critical"
-actions:
-  - action: notify.send_message
-    target:
-      entity_id: notify.my_device
-    data:
-      title: OneDrive is almost full!
-      message: >
-        OneDrive has used up {{ states('sensor.my_drive_used_storage') }} of {{
-        states('sensor.my_drive_total_available') }}GB.  Only {{ states('sensor.my_drive_remaining_storage') }}GB remaining.
-mode: single
-```
+{% details "YAML example for an alert when the drive is near its storage limit" %}
+
+Replace the entity IDs with the ones of your OneDrive sensors and notification device.
+
+{% example %}
+automation: |
+  alias: "Alert when OneDrive is close to storage limit"
+  triggers:
+    - trigger: state
+      entity_id: sensor.my_drive_drive_state
+      from: "normal"
+      to: "nearing"
+    - trigger: state
+      entity_id: sensor.my_drive_drive_state
+      from: "nearing"
+      to: "critical"
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        title: "OneDrive is almost full!"
+        message: >
+          OneDrive has used up {{ states('sensor.my_drive_used_storage') }}
+          of {{ states('sensor.my_drive_total_available_storage') }}GB.
+          Only {{ states('sensor.my_drive_remaining_storage') }}GB remaining.
+{% endexample %}
+
 {% enddetails %}
-
 
 ## Getting application credentials
 

@@ -191,81 +191,156 @@ This integration provides the following entities.
 - **Chlorine dosing method**: Chlorine dosing control method.
   - **Options**: Disabled, Proportional control, On/Off control, Timed dosing
 
-## Examples
+## SEKO PoolDose automation examples
 
-### Monitor ORP levels and send alerts
+Use the PoolDose sensors to keep an eye on the water quality of your pool. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
-This automation monitors your pool's ORP level and sends a notification when it goes outside the recommended range.
+{% include docs/paste_yaml_tip.md %}
 
-```yaml
-automation:
-  - alias: "Pool ORP out of range"
-    triggers:
-      - trigger: numeric_state
-        entity_id: sensor.pool_device_orp
-        below: 650
-        id: "low"
-      - trigger: numeric_state
-        entity_id: sensor.pool_device_orp
-        above: 750
-        id: "high"
-    actions:
-      - action: notify.notify
-        data:
-          title: "Pool ORP alert"
-          message: "ORP level is {{ trigger.id }}: {{ states('sensor.pool_device_orp') }} mV"
-```
+### Automation: Notifying when the ORP level is out of range
 
-### Monitor pH levels and send alerts
+Send a notification when the ORP level of your pool goes outside the recommended range.
 
-This automation monitors your pool's pH level and sends a notification when it goes outside the recommended range.
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Your PoolDose ORP (`sensor.pool_device_orp`)
+  - **Below**: `650`
+  - **Trigger ID**: `low`
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Your PoolDose ORP (`sensor.pool_device_orp`)
+  - **Above**: `750`
+  - **Trigger ID**: `high`
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: `Pool ORP alert`
+  - **Message**: Whether the ORP level is low or high, and the level, using the template from the YAML example
 
-```yaml
-automation:
-  - alias: "Pool pH out of range"
-    triggers:
-      - trigger: numeric_state
-        entity_id: sensor.pool_device_ph
-        below: 6.8
-        id: "low"
-      - trigger: numeric_state
-        entity_id: sensor.pool_device_ph
-        above: 7.6
-        id: "high"
-    actions:
-      - action: notify.notify
-        data:
-          title: "Pool pH alert"
-          message: "pH level is {{ trigger.id }}: {{ states('sensor.pool_device_ph') }}"
-```
+{% details "YAML example for an ORP level notification" %}
 
-### Pause dosing when pH is extreme
+Replace the entity IDs with the ones of your PoolDose sensor and notification device.
 
-This automation pauses the dosing system when the pH level reaches dangerously high or low values, preventing excessive chemical dosing.
+{% example %}
+automation: |
+  alias: "Pool ORP out of range"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.pool_device_orp
+      below: 650
+      id: "low"
+    - trigger: numeric_state
+      entity_id: sensor.pool_device_orp
+      above: 750
+      id: "high"
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        title: "Pool ORP alert"
+        message: >
+          ORP level is {{ trigger.id }}:
+          {{ states('sensor.pool_device_orp') }} mV
+{% endexample %}
 
-```yaml
-automation:
-  - alias: "Pause dosing on extreme pH"
-    triggers:
-      - trigger: numeric_state
-        entity_id: sensor.pool_device_ph
-        below: 6.5
-        id: "too_low"
-      - trigger: numeric_state
-        entity_id: sensor.pool_device_ph
-        above: 8.0
-        id: "too_high"
-    actions:
-      - action: switch.turn_on
-        target:
-          entity_id: switch.pool_device_pause_dosing
-      - action: notify.notify
-        data:
-          title: "Pool dosing paused"
-          message: "Dosing paused - pH is {{ trigger.id }}: {{ states('sensor.pool_device_ph') }}"
-```
+{% enddetails %}
 
-### Pool monitoring dashboard
+### Automation: Notifying when the pH level is out of range
+
+Send a notification when the pH level of your pool goes outside the recommended range.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Your PoolDose pH (`sensor.pool_device_ph`)
+  - **Below**: `6.8`
+  - **Trigger ID**: `low`
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Your PoolDose pH (`sensor.pool_device_ph`)
+  - **Above**: `7.6`
+  - **Trigger ID**: `high`
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: `Pool pH alert`
+  - **Message**: Whether the pH level is low or high, and the level, using the template from the YAML example
+
+{% details "YAML example for a pH level notification" %}
+
+Replace the entity IDs with the ones of your PoolDose sensor and notification device.
+
+{% example %}
+automation: |
+  alias: "Pool pH out of range"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.pool_device_ph
+      below: 6.8
+      id: "low"
+    - trigger: numeric_state
+      entity_id: sensor.pool_device_ph
+      above: 7.6
+      id: "high"
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        title: "Pool pH alert"
+        message: >
+          pH level is {{ trigger.id }}:
+          {{ states('sensor.pool_device_ph') }}
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Pausing dosing when the pH is extreme
+
+Pause the dosing system when the pH level reaches dangerously high or low values, to prevent excessive chemical dosing, and send a notification.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Your PoolDose pH (`sensor.pool_device_ph`)
+  - **Below**: `6.5`
+  - **Trigger ID**: `too_low`
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Your PoolDose pH (`sensor.pool_device_ph`)
+  - **Above**: `8.0`
+  - **Trigger ID**: `too_high`
+- **Action**: Turn on switch
+  - **Target**: Your PoolDose Pause dosing (`switch.pool_device_pause_dosing`)
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: `Pool dosing paused`
+  - **Message**: Whether the pH is too low or too high, and the level, using the template from the YAML example
+
+{% details "YAML example for pausing dosing when the pH is extreme" %}
+
+Replace the entity IDs with the ones of your PoolDose entities and notification device.
+
+{% example %}
+automation: |
+  alias: "Pause dosing on extreme pH"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.pool_device_ph
+      below: 6.5
+      id: "too_low"
+    - trigger: numeric_state
+      entity_id: sensor.pool_device_ph
+      above: 8.0
+      id: "too_high"
+  actions:
+    - action: switch.turn_on
+      target:
+        entity_id: switch.pool_device_pause_dosing
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        title: "Pool dosing paused"
+        message: >
+          Dosing paused - pH is {{ trigger.id }}:
+          {{ states('sensor.pool_device_ph') }}
+{% endexample %}
+
+{% enddetails %}
+
+## Creating a pool monitoring dashboard
 
 This example combines multiple card types to create a comprehensive pool monitoring view.
 

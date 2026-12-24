@@ -234,89 +234,130 @@ The Adam Gateway supports multiple operational modes that provide flexibility in
 For best results, ensure your schedules and presets are appropriately configured for Normal mode and align Vacation mode settings with your energy-saving goals.
 {% endtip %}
 
-## Examples
+## Plugwise automation examples
 
-### Energy-Based Automations
+Use the Plugwise climate and energy entities to automate your heating, cooling, and energy use.
 
 A great example of automating charging your car from the energy data the P1 provides can be found in the [Energy Management System for Car Charging](https://community.home-assistant.io/t/744069) blueprint.
 
-### Climate-Based Automations
-
-When using smart zone controls or thermostats, relying heavily on additional automations may interfere with their ability to accurately predict warm-up or cool-down times. Instead, leverage their preset modes to optimize energy efficiency and reduce environmental impact, as well as your energy bills. Below are some examples to help you get started.
+When using smart zone controls or thermostats, relying heavily on additional automations may interfere with their ability to accurately predict warm-up or cool-down times. Instead, leverage their preset modes to optimize energy efficiency and reduce environmental impact, as well as your energy bills.
 
 For advanced customization and full manual control, consider using a blueprint like [Advanced Heating Control](https://community.home-assistant.io/t/469873). If you choose this route, we recommend disabling your Plugwise schedules to ensure the blueprint takes full control.
 
-#### Presence-based preset mode
+Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
-The example automation below adjusts the active preset to 'away' when no one is home, reducing unnecessary heating or cooling. For instance, if you unexpectedly head to the office on a work-from-home day, the system will conserve energy. The active schedule will later override the 'away' mode, or you can create a complementary automation to activate another preset when someone returns home.
+{% include docs/paste_yaml_tip.md %}
 
-```yaml
-automation:
+### Automation: Setting the climate to away when nobody is home
+
+Change the active preset to away when nobody has been home for 15 minutes, to avoid unnecessary heating or cooling. For instance, if you unexpectedly head to the office on a work-from-home day, the system conserves energy. The active schedule later overrides the away preset, or you can create a complementary automation to activate another preset when someone returns home.
+
+- **Trigger**: Zone occupancy cleared
+  - **Zone**: Home (`zone.home`)
+  - **For at least**: 15 minutes
+- **Condition**: State
+  - **Entity**: Anna (`climate.anna`)
+  - **Attribute**: Preset
+  - **State**: Home
+- **Action**: Set thermostat preset mode
+  - **Target**: Anna (`climate.anna`)
+  - **Preset mode**: Away
+
+{% details "YAML example for setting the climate to away when nobody is home" %}
+
+Replace the entity ID with the one of your Plugwise thermostat.
+
+{% example %}
+automation: |
   alias: "Set climate to away when nobody is home"
   triggers:
-    # When either occupant leaves for more than 15 minutes
-    - trigger: state
-      entity_id:
-        - person.mom
-        - person.dad
-      to: not_home
-      for:
-        minutes: 15
+    - trigger: zone.occupancy_cleared
+      options:
+        zone: zone.home
+        for:
+          minutes: 15
   conditions:
-    # If Anna is using the normal "home" preset
     - condition: state
       entity_id: climate.anna
       attribute: preset_mode
-      state: home
-    # And nobody is home
-    - condition: state
-      entity_id: person.mom
-      entity_id: person.dad
-      state: not_home
+      state: "home"
   actions:
-    # Change Anna to Away
     - action: climate.set_preset_mode
-      data:
-        preset_mode: away
       target:
         entity_id: climate.anna
-```
+      data:
+        preset_mode: "away"
+{% endexample %}
 
-#### Calendar-based Vacation Mode
+{% enddetails %}
 
-The example automations below will change the gateway mode of your Adam to Vacation mode (and back) assuming you have a [calendar](/integrations/calendar) integration with a specific calendar set up for events when nobody is at home.
+### Automation: Switching to vacation mode during a calendar event
 
-```yaml
-automation:
-  - triggers:
+Change the gateway mode of your Adam to vacation mode when an event starts in a [calendar](/integrations/calendar) that you use for the times when nobody is at home.
+
+- **Trigger**: Calendar
+  - **Event**: Event start
+  - **Entity**: Vacancy (`calendar.vacancy`)
+- **Action**: Select option
+  - **Target**: Adam Gateway mode (`select.adam_gateway_mode`)
+  - **Option**: Vacation
+
+{% details "YAML example for switching to vacation mode during a calendar event" %}
+
+Replace the entity IDs with the ones of your calendar and Adam gateway mode.
+
+{% example %}
+automation: |
+  alias: "Set Adam to vacation mode"
+  triggers:
     - trigger: calendar
       event: start
-      # Calendar when your home is vacant
       entity_id: calendar.vacancy
-    actions:
-      # Change Adam operational mode
-      - action: select.select_option
-        data:
-          option: "vacation"
-        target:
-          entity_id: select.adam_gateway_mode
-  - triggers:
+  actions:
+    - action: select.select_option
+      target:
+        entity_id: select.adam_gateway_mode
+      data:
+        option: "vacation"
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Switching back to normal mode before the calendar event ends
+
+Change the gateway mode of your Adam back to normal mode 4 hours before the event in your vacancy calendar ends. This gives the system time to heat or cool your home before you return.
+
+- **Trigger**: Calendar
+  - **Event**: Event end
+  - **Offset**: 4 hours before
+  - **Entity**: Vacancy (`calendar.vacancy`)
+- **Action**: Select option
+  - **Target**: Adam Gateway mode (`select.adam_gateway_mode`)
+  - **Option**: Normal
+
+{% details "YAML example for switching back to normal mode before the calendar event ends" %}
+
+Replace the entity IDs with the ones of your calendar and Adam gateway mode.
+
+{% example %}
+automation: |
+  alias: "Set Adam back to normal mode"
+  triggers:
     - trigger: calendar
       event: end
-      # Calendar when your home is vacant
       entity_id: calendar.vacancy
-      # Offset by some time to allow pre-conditioning
-      offset: -04:00:00
-    actions:
-      # Change Adam operational mode
-      - action: select.select_option
-        data:
-          option: "full"
-        target:
-          entity_id: select.adam_gateway_mode
-```
+      offset: "-04:00:00"
+  actions:
+    - action: select.select_option
+      target:
+        entity_id: select.adam_gateway_mode
+      data:
+        option: "full"
+{% endexample %}
 
-### Supported devices
+{% enddetails %}
+
+## Supported devices
 
 ### Adam
 
