@@ -4239,6 +4239,23 @@ template:
           test: "{{ now() }}"
 ```
 
+With trigger-based template entities, you can also use `this` in the entity's `variables`.
+This example stores the sensor's previous state in a variable and shows it as an attribute.
+
+```yaml
+template:
+  - triggers:
+      - trigger: state
+        entity_id: sensor.source
+    sensor:
+      - name: Example
+        state: "{{ trigger.to_state.state }}"
+        variables:
+          previous: "{{ this.state }}"
+        attributes:
+          previous: "{{ previous }}"
+```
+
 ## Optimistic mode
 
 For template entities that support interactivity, such as `number`, `select`, `switch`, or `light`, you can enable optimistic mode by setting the `optimistic` parameter to `true`. If you don't set `optimistic`, optimistic mode is on automatically when the entity has no template for its state. For most entities, that's the `state` template. For a climate entity, it's `hvac_mode`. A cover is only optimistic automatically when it has neither `state` nor `position`. This affects how the entity's state updates when you interact with it:
