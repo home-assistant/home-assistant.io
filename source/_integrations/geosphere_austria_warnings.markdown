@@ -72,9 +72,9 @@ To get every warning with its full text, impacts, and recommendations, use the [
 
 {% include integrations/actions.md %}
 
-## Automation examples
+## GeoSphere Austria Warnings automation examples
 
-The real power of this integration is to allow the creation of automations based on official weather warnings.
+Use the official weather warnings to get notified and to prepare before a warning starts. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
 {% include docs/paste_yaml_tip.md %}
 

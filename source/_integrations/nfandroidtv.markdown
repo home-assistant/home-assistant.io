@@ -52,24 +52,26 @@ action: |
 
 {% include integrations/actions.md %}
 
-## Automation examples
+## Notifications for Android TV / Fire TV automation examples
 
-These examples show how to use the TV notify entity in automations. Replace the example entity IDs with the ones from your Home Assistant instance.
+Use your TV to show notifications from your home, like a doorbell snapshot. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example. Replace the example entity IDs with the ones from your Home Assistant instance.
+
+{% include docs/paste_yaml_tip.md %}
 
 ### Automation: show a doorbell notification
 
 Show a notification with a camera snapshot on the TV when the doorbell rang.
 
 - **Trigger**: Doorbell rang
-  - **Target**: Front door doorbell
-- **Action**: Send a notification via `nfandroidtv.send_message`
+  - **Target**: Front door doorbell (`event.front_door_doorbell`)
+- **Action**: Send a notification message (Notifications for Android TV / Fire TV)
   - **Target**: Living room TV (`notify.living_room_tv`)
   - **Message**: Someone is at the front door.
   - **Image**: Snapshot from `camera.front_door`
   - **Duration**: 4 seconds
   - **Position**: Bottom left
 
-{% details "Show example YAML" %}
+{% details "YAML example for showing a doorbell notification" %}
 
 {% example %}
 automation: |
