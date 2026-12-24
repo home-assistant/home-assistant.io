@@ -163,7 +163,7 @@ An energy meter measures what passes through it, which is what the inverter cann
 Every meter attached to the inverter gets a device of its own, with its own sensors.
 It is named for where the installer set it to measure: **Production meter**, **Consumption meter**, or **Import/export meter**, and any other place as the inverter reports it, such as **Site Production meter**.
 A meter that reports no place, or that shares its place with another meter, is named for its slot instead, **Meter 1** through **Meter 3**.
-A meter that was already set up keeps the name it had, so updating renames nothing.
+A meter that was already set up keeps the name it had.
 
 - **Power**: What the meter measures right now.
 - **Energy imported** and **Energy exported**: The totals since the meter was installed. These are the sensors for the grid on the [Energy dashboard](#energy-dashboard).
