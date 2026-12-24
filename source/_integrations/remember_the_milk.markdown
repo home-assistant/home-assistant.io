@@ -62,31 +62,63 @@ Removing a list in Home Assistant also deletes it from your Remember The Milk ac
 
 {% include integrations/actions.md %}
 
-## Automation example
+## Remember The Milk automation examples
 
-Here's an example for an automation that creates a new task whenever `sensor.mysensor` is `on` and completes it when the sensor reports `off`. This way it reminds you to switch it off. By using the `entity_id` as ID for the task, you can use the same rule also for multiple sensors.
+These two automations work together: the first one creates a task whenever `sensor.mysensor` is `on`, and the second one completes it when the sensor reports `off`. This way, the task reminds you to switch it off. By using the `entity_id` as ID for the task, you can use the same rule also for multiple sensors. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using each of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Creating a task when a sensor turns on
+
+- **Trigger**: State changed
+  - **Entity**: My sensor (`sensor.mysensor`)
+  - **To**: On
+- **Action**: `remember_the_milk.my_rtm_username_create_task`
+  - **Name**: The template from the YAML example, with the entity ID of the sensor
+  - **ID**: The template from the YAML example, which uses the entity ID of the sensor
+
+{% details "YAML example for creating a task when a sensor turns on" %}
 
 {% example %}
 automation: |
-  alias: "Match fan to ceiling light"
-    - triggers:
-        - trigger: state
-          entity_id: sensor.mysensor
-          to: "on"
-      actions:
-        - action: remember_the_milk.my_rtm_username_create_task
-          data:
-            name: "Please switch off {{ trigger.entity_id }}"
-            id: "{{ trigger.entity_id }}"
-    - triggers:
-        - trigger: state
-          entity_id: sensor.mysensor
-          to: "off"
-      actions:
-        - action: remember_the_milk.my_rtm_username_complete_task
-          data:
-            id: "{{ trigger.entity_id }}"
+  alias: "Create a task when the sensor turns on"
+  triggers:
+    - trigger: state
+      entity_id: sensor.mysensor
+      to: "on"
+  actions:
+    - action: remember_the_milk.my_rtm_username_create_task
+      data:
+        name: "Switch off {{ trigger.entity_id }}"
+        id: "{{ trigger.entity_id }}"
 {% endexample %}
+
+{% enddetails %}
+
+### Automation: Completing the task when the sensor turns off
+
+- **Trigger**: State changed
+  - **Entity**: My sensor (`sensor.mysensor`)
+  - **To**: Off
+- **Action**: `remember_the_milk.my_rtm_username_complete_task`
+  - **ID**: The template from the YAML example, which uses the entity ID of the sensor
+
+{% details "YAML example for completing the task when the sensor turns off" %}
+
+{% example %}
+automation: |
+  alias: "Complete the task when the sensor turns off"
+  triggers:
+    - trigger: state
+      entity_id: sensor.mysensor
+      to: "off"
+  actions:
+    - action: remember_the_milk.my_rtm_username_complete_task
+      data:
+        id: "{{ trigger.entity_id }}"
+{% endexample %}
+
+{% enddetails %}
 
 ## Removing the integration
 

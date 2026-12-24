@@ -172,15 +172,9 @@ When the cloud API reports that a measurement is supported for a device, the int
 
 Battery, storage used, and status sensors are shown under **Diagnostic** on the device page. Other sensors appear under **Sensors**.
 
-## Data updates
+## Imou automation examples
 
-The integration {% term polling polls %} the Imou cloud every 2 minutes. Each poll refreshes the device list and the status of devices already on the account.
-
-- A device you add in the Imou app or Open Platform is added on the next poll, including its entities.
-- A device you remove from the account is removed from Home Assistant, including its entities.
-- A command, such as a switch, button, select, siren, or alarm control panel action, is sent immediately. Measurements such as battery, power, and online status update on the next poll.
-
-## Examples
+Use the camera and sensor entities to get notified when something needs your attention. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
 {% include docs/paste_yaml_tip.md %}
 
@@ -241,6 +235,14 @@ automation: |
 {% endexample %}
 
 {% enddetails %}
+
+## Data updates
+
+The integration {% term polling polls %} the Imou cloud every 2 minutes. Each poll refreshes the device list and the status of devices already on the account.
+
+- A device you add in the Imou app or Open Platform is added on the next poll, including its entities.
+- A device you remove from the account is removed from Home Assistant, including its entities.
+- A command, such as a switch, button, select, siren, or alarm control panel action, is sent immediately. Measurements such as battery, power, and online status update on the next poll.
 
 ## Security and privacy considerations
 

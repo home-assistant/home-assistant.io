@@ -72,7 +72,9 @@ The daily water use sensors can be added to the [energy dashboard](/docs/energy/
 
 {% include integrations/actions.md %}
 
-## Examples
+## Hunter Hydrawise automation examples
+
+Use your zones and controllers to adjust watering to the weather and to keep track of it. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
 {% include docs/paste_yaml_tip.md %}
 
@@ -80,8 +82,12 @@ The daily water use sensors can be added to the [energy dashboard](/docs/energy/
 
 If you have a rain gauge or a weather station in Home Assistant, you can use it to pause the watering schedule of a zone for a day once it starts raining.
 
-- **Trigger**: State of your rain sensor changes to **On**
-- **Action**: Hydrawise: Suspend automatic watering of the zone, until tomorrow
+- **Trigger**: State changed
+  - **Entity**: Rain gauge (`binary_sensor.rain_gauge`)
+  - **To**: On
+- **Action**: Suspend automatic watering
+  - **Target**: Front lawn watering (`binary_sensor.front_lawn_watering`)
+  - **Until**: The template from the YAML example, which sets the same time tomorrow
 
 {% details "YAML example for skipping watering when it rains" %}
 
