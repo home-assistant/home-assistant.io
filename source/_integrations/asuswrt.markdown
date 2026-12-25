@@ -8,6 +8,7 @@ The **ASUSWRT** {% term integration %} can connect Home Assistant to a ASUS rout
 
 There is currently support for the following device types within Home Assistant:
 
+- **Button** - The ASUSWRT button platform lets you restart your ASUS router from Home Assistant.
 - **Presence Detection** - The ASUSWRT platform offers presence detection by looking at connected devices to a ASUSWRT based router.
 - **Sensor** - The ASUSWRT sensors platform allows you to get information from your ASUS router within Home Assistant.
 
@@ -16,6 +17,10 @@ There is currently support for the following device types within Home Assistant:
 {% important %}
 You need to enable telnet on your router if you choose to use `protocol: telnet`.
 {% endimportant %}
+
+### Button
+
+If the integration is configured to use the http(s) protocol, a **Restart** button is created and associated to the router device. Press it to reboot the router. The router is not available while it restarts.
 
 ### Sensors configuration
 
