@@ -97,6 +97,9 @@ Some group headings have a three dots {% icon "mdi:dots-vertical" %} menu with a
   On the devices page, the **No integration** group and groups that list more than one integration don't have it.
 - When you group a table by **Area**, select **Edit area** in the menu to [change the area's details](/docs/organizing/areas/#editing-an-area), or **Open area** to go to the area's page.
   The **Ungrouped** group, which holds the items without an area, doesn't have this menu.
+- On the automations page, when you group by **Category**, **Area**, or **State**, select **Enable all** or **Disable all** in the menu to enable or disable the automations in that group.
+  After you confirm, this changes all automations in the group that match your search and filters, even when the group is collapsed.
+  **Enable all** only shows when at least one of those automations is disabled, and **Disable all** when at least one is enabled.
 
 ## Customizing columns
 
