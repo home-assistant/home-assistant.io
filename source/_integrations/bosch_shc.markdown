@@ -155,6 +155,7 @@ The sensor platform allows you to monitor the states of your temperature, humidi
 - Micromodule Light Control
 - Micromodule Shutter Control
 - Micromodule Blinds
+- Shutter Control, Micromodule Shutter Control, and Micromodule Blinds: **Reference moving time top to bottom** and **Reference moving time bottom to top** diagnostic sensors.
 
 Outdoor Sirens that support it also provide diagnostic **Siren battery**, **Siren power source** (**Battery**, **Solar**, **12 V**, **230 V**, or **Unknown**), and **Siren solar charging** (**Bad**, **Medium**, **Good**, or **Unknown**) sensors.
 
