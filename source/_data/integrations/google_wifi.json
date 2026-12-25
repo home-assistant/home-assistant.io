@@ -1,0 +1,19 @@
+{
+  "domain": "google_wifi",
+  "name": "Google Wifi",
+  "integration_type": "hub",
+  "codeowners": [
+    "@EReaso"
+  ],
+  "config_flow": true,
+  "iot_class": "local_polling",
+  "categories": [
+    "computers_network.routers_network"
+  ],
+  "connectivity": [
+    "network"
+  ],
+  "platforms": [
+    "sensor"
+  ]
+}

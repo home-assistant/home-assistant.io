@@ -1,26 +1,14 @@
 ---
-title: Opower
 description: Instructions on how to integrate Opower within Home Assistant.
-ha_category:
-  - Energy
-  - Sensor
 ha_release: 2023.8
-ha_iot_class: Cloud Polling
-ha_codeowners:
-  - '@tronikos'
 ha_domain: opower
-ha_config_flow: true
-ha_platforms:
-  - diagnostics
-  - sensor
-ha_integration_type: service
-ha_quality_scale: platinum
 ---
 
 The **Opower** {% term integration %} allows you to get energy information from utilities that use [Opower](https://www.oracle.com/utilities/opower-energy-efficiency/).
 
 More than 175 utilities use Opower. Currently only the following utilities are supported by this integration:
 
+- AES Indiana
 - American Electric Power (AEP) subsidiaries
   - AEP Ohio
   - AEP Texas
@@ -31,6 +19,7 @@ More than 175 utilities use Opower. Currently only the following utilities are s
   - Southwestern Electric Power Company (SWEPCO)
 - Burbank Water and Power (BWP)
 - City of Austin Utilities
+- Clark Public Utilities
 - Consolidated Edison (ConEd) and subsidiaries
   - Orange & Rockland Utilities (ORU)
 - Duquesne Light Company (DQE)
@@ -44,15 +33,10 @@ More than 175 utilities use Opower. Currently only the following utilities are s
   - PECO Energy Company (PECO)
   - Potomac Electric Power Company (Pepco)
 - Glendale Water and Power (GWP)
-- National Grid US subsidiaries
-  - National Grid Massachusetts
-  - National Grid NY Long Island
-  - National Grid NY Metro
-  - National Grid NY Upstate
 - Northern Indiana Public Service Company (NIPSCO)
 - Pacific Gas & Electric (PG&E)
-- Portland General Electric (PGE)
 - Puget Sound Energy (PSE)
+- Rhode Island Energy (RIEnergy)
 - Sacramento Municipal Utility District (SMUD)
 - Seattle City Light (SCL)
 - Southern Maryland Electric Cooperative (SMECO)
@@ -103,6 +87,14 @@ You will be asked to re-authenticate via MFA periodically.
 The integration properly supports Multi-Factor Authentication (MFA) for PG&E via either email or phone.
 You will be asked to re-authenticate via MFA every 180 days.
 
+### Southwest Gas
+
+Use your **Energy Savings Portal** (Opower) credentials when you set up the integration. These are different from your Southwest Gas **MyAccount** credentials.
+
+If you do not have an Energy Savings Portal account yet, create one at the [Southwest Gas Energy Savings Portal](https://swg.opower.com/). You will need your utility account number and full name exactly as they appear on your energy bill.
+
+If you see **Invalid authentication**, but you can still sign in to the Southwest Gas **MyAccount** portal, you are likely entering your **MyAccount** credentials instead of your **Energy Savings Portal** credentials.
+
 {% include integrations/config_flow.md %}
 
 ## Sensors
@@ -112,7 +104,7 @@ Depending on your utility, some or all of the usage and cost sensors may not be 
 
 The primary way this integration provides historical energy data to Home Assistant is through **statistics**. These statistics are not exposed as standard sensor entities.
 
-Use these statistics when configuring the Energy dashboard by selecting a **statistic**. You can also view the available statistics in {% my developer_statistics title="**Settings** > **Tools** > **Statistics**"%}.
+Use these statistics when configuring the Energy dashboard by selecting a **statistic**. You can also view the available statistics in {% my tools_statistics title="**Settings** > **Tools** > **Statistics**"%}.
 {% endnote %}
 
 The integration adds the following diagnostic sensors for each account:
@@ -144,9 +136,11 @@ Note the unit for gas is CCF (centum cubic feet). 1 CCF is one hundred cubic fee
 
 ## Energy
 
-Because utilities only release usage/cost data with a 48-hour delay, the integration inserts data into statistic objects.
-You can find the statistics in {% my developer_statistics title="**Settings** > **Tools** > **Statistics**"%} and search for "opower".
-**This delay means that there will be no data in the energy dashboard for today and likely yesterday** (depending on time of day you are checking).
+Because most utilities only release usage/cost data with a 48-hour delay, the integration inserts data into statistic objects.
+You can find the statistics in {% my tools_statistics title="**Settings** > **Tools** > **Statistics**"%} and search for "opower".
+**For most utilities, this delay means that there will be no data in the energy dashboard for today and likely yesterday** (depending on time of day you are checking).
+
+For utilities that provide near-realtime usage data (Consolidated Edison (ConEd), Orange & Rockland Utilities (ORU), and Eversource) on accounts with hourly or sub-hourly meter reads, the integration polls hourly for completed near-realtime usage hours so electricity consumption appears in the energy dashboard within a few hours. Historical usage, forecasts, and cost data still refresh every 12 hours and replace near-realtime estimates once verified reads are published.
 
 At the initial setup, the integration pulls historical monthly usage/cost since the account activation. If the utility provides more granular data, it pulls daily usage/cost for the past 3 years and hourly usage/cost for the past 2 months (note: typically, utilities provide only monthly or daily data for gas).
 After the initial setup, the integration keeps pulling data (twice per day) for the past 30 days to allow for any corrections in the data from the utilities.
@@ -188,16 +182,18 @@ With the above changes your (**{% my config_energy title="Settings > Dashboards 
 
 ## Known limitations
 
-- There is a delay, often for up to a few days, for sensors and statistics to have up-to-date data.
+- For most utilities, there is a delay, often for up to a few days, for sensors and statistics to have up-to-date data. For ConEd, ORU, and Eversource hourly electricity accounts, consumption statistics update hourly with near-realtime usage data while cost and forecast data still follow utility publication delays.
 - For some utilities, there are no usage/cost sensors added by this integration, or they may constantly show a value of `0`. This is expected and fine; you should use the statistics instead.
 - For some utilities, the usage/cost sensors might disappear or become unavailable at the beginning of your bill period.
 - Sensors for typical monthly usage and cost are not populated for accounts younger than a year.
-- Many utilities provide granular usage (for example, daily or hourly) but not cost. They only provide cost for billing periods (for example, month). This results in showing 0 for cost.
+- Many utilities provide granular usage (for example, daily or hourly) but not cost. They only provide cost for billing periods (for example, a month). This has been reported with Consolidated Edison (ConEd) electricity and gas, Puget Sound Energy (PSE) gas, Seattle City Light (SCL), and AEP Ohio. The integration detects this automatically: if your daily or hourly reads have usage but no cost, it uses bill costs instead. This can also happen with other utilities, for example if they report $0 cost for a while. For these utilities, the cost and compensation statistics have one entry on the first day of each billing period, added once the bill is available. Usage statistics are still daily or hourly. Bills corrected by the utility after they were added are not updated. If your utility later starts providing daily or hourly cost, the integration switches back to it, and the cost of part of the last billing period may be counted twice.
+- If you set up the integration before cost per billing period was supported, bill costs are added starting with the first billing period that begins more than a week after you update. To also add your past bills, delete both the cost and the compensation statistics in {% my tools_statistics title="**Settings** > **Tools** > **Statistics**"%}. They are rebuilt from your full bill history on the next update.
 - For some utilities, the account number displayed in Home Assistant might not match the account number on your utility bill or web portal. This is expected behavior. The integration uses an internal identifier from the Opower system (`preferredUtilityAccountId`), which can differ from your public billing account number (`accountName`). It does not mean you are connected to anyone else's account or that you are seeing someone else's statistics.
 
 ## Troubleshooting
 
 - If your usage or cost sensors are completely missing or showing `0`, this may be expected behavior; see **Known limitations** above.
+- If consumption works but cost statistics only change on the first day of each billing period, your utility only provides cost per billing period. This is expected behavior, and you do not need to open an issue.
 - If the account number shown in Home Assistant doesn't match the one on your bill, this is normal and does not mean you are connected to someone else's account; see [Known limitations](#known-limitations) above.
 - Before opening an issue, ensure you can access the energy usage section/dashboard on your utility website and verify that the data is up-to-date there.
 - When configuring the Energy dashboard in Home Assistant, use the statistics as described in **Known limitations** above.
@@ -207,4 +203,4 @@ With the above changes your (**{% my config_energy title="Settings > Dashboards 
 {% include integrations/remove_device_service.md %}
 
 If you remove the integration, the statistics are not automatically deleted.
-You can find and delete the statistics in {% my developer_statistics title="**Settings** > **Tools** > **Statistics**"%} and search for "opower".
+You can find and delete the statistics in {% my tools_statistics title="**Settings** > **Tools** > **Statistics**"%} and search for "opower".

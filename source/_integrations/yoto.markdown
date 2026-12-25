@@ -1,36 +1,10 @@
 ---
-title: Yoto
 description: Instructions on how to integrate Yoto players with Home Assistant.
-ha_category:
-  - Binary Sensor
-  - Media Player
-  - Number
-  - Select
-  - Sensor
-  - Switch
-  - Time
-ha_iot_class: Cloud Push
 ha_release: 2026.6
-ha_quality_scale: platinum
-ha_config_flow: true
-ha_codeowners:
-  - '@cdnninja'
-  - '@piitaya'
 ha_domain: yoto
-ha_platforms:
-  - binary_sensor
-  - diagnostics
-  - media_player
-  - number
-  - select
-  - sensor
-  - switch
-  - time
-ha_integration_type: hub
-ha_dhcp: true
 ---
 
-The **Yoto** {% term integration %} lets you control your [Yoto](https://yotoplay.com) audio players from Home Assistant. You can play and pause cards, change the volume, skip tracks, seek within a track, see what is currently playing, and browse your card library to start a specific card, chapter, or track. You can also monitor each player's battery level, what is loaded in the card slot, and its current day or night mode.
+The **Yoto** {% term integration %} lets you control your [Yoto](https://yotoplay.com) audio players from Home Assistant. You can play and pause cards, change the volume, skip tracks, seek within a track, see what is currently playing, and browse your card library to start a specific card, chapter, or track. You can also monitor each player's battery level, what content source it is playing from, and its current day or night mode.
 
 The integration talks to the official Yoto cloud over OAuth2 and receives playback updates over MQTT, so changes that happen on a player, including when it goes online or offline, show up in Home Assistant almost immediately.
 
@@ -38,7 +12,13 @@ With your players connected, you can fold them into your everyday routines. For 
 
 ## Supported devices
 
-Any Yoto player that is linked to your Yoto family in the Yoto app is supported.
+The following Yoto players are known to be supported:
+
+- Yoto Player (2nd gen)
+- Yoto Player (3rd gen)
+- Yoto Player (4th gen)
+- Yoto Mini
+- Yoto Mini (4th gen)
 
 ## Prerequisites
 
@@ -127,8 +107,11 @@ Each Yoto player also provides several binary sensors:
 Each Yoto player also provides several sensors:
 
 - **Battery**: the player's battery charge.
-- **Card slot**: what is loaded in the player, such as a physical card or streaming content.
+- **Content source**: what the player is playing from, such as a physical card, the app, or streaming content.
 - **Day mode**: the player's current mode (day or night).
+- **Sleep timer**: when the running sleep timer stops playback. Shows **Unknown** when no timer is running.
+
+{% include integrations/actions.md %}
 
 ## Examples
 
@@ -151,6 +134,36 @@ automation:
         data:
           media_content_type: "music"
           media_content_id: "yoto://card/abc123"
+```
+
+### Stop playback after 30 minutes in the evening
+
+When a player starts playing in the evening, this automation sets a sleep timer so the story stops on its own after 30 minutes.
+
+- **Trigger**: Entity state: Yoto player changes to **Playing**
+- **Condition**: Time: after 19:00
+- **Action**: Yoto set sleep timer
+  - **Target**: Yoto player
+  - **Mode**: Duration
+  - **Duration**: `00:30:00`
+
+```yaml
+automation:
+  - alias: "Yoto sleep timer in the evening"
+    triggers:
+      - trigger: state
+        entity_id: media_player.yoto_player
+        to: "playing"
+    conditions:
+      - condition: time
+        after: "19:00:00"
+    actions:
+      - action: yoto.set_sleep_timer
+        target:
+          entity_id: media_player.yoto_player
+        data:
+          duration:
+            minutes: 30
 ```
 
 ### Set a later wake-up time on weekends

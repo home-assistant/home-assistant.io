@@ -1,22 +1,7 @@
 ---
-title: Yale Access Bluetooth
 description: Instructions on how to integrate Yale Access Bluetooth devices into Home Assistant.
-ha_category:
-  - Binary sensor
-  - Lock
-  - Sensor
-ha_bluetooth: true
 ha_release: 2022.9
-ha_iot_class: Local Push
-ha_codeowners:
-  - '@bdraco'
 ha_domain: yalexs_ble
-ha_config_flow: true
-ha_platforms:
-  - binary_sensor
-  - lock
-  - sensor
-ha_integration_type: device
 ---
 
 Integrates [Yale Access](https://www.yalehome.com/us/en/products/smart-technology/yale-access) Bluetooth devices into Home Assistant.
@@ -57,7 +42,7 @@ Some Yale locks support a deadlock function (secure mode) for locking both the i
 
 ## Troubleshooting
 
-Lock operation requires setting up an encrypted connection highly sensitive to latency. It is recommended to use a [High-Performance Bluetooth adapter](/integrations/bluetooth/#known-working-high-performance-adapters) or [ESPHome Bluetooth proxy](/integrations/bluetooth/#remote-adapters-bluetooth-proxies) for stable operation.
+Lock operation requires setting up an encrypted connection highly sensitive to latency. It is recommended to use a [High-Performance Bluetooth adapter](/connectivity/bluetooth/#known-working-high-performance-adapters) or [ESPHome Bluetooth proxy](/connectivity/bluetooth/#remote-adapters-bluetooth-proxies) for stable operation.
 
 ## Push updates
 
@@ -74,6 +59,19 @@ If the lock does not support push updates via advertisements or you want lock op
 ## Door sensors
 
 The lock must be calibrated in the Yale Access App for the door sensors to function correctly. If the door sensor has an unknown state or is not updating, try recalibrating the lock in the app.
+
+## Operation events
+
+The Yale Access Bluetooth integration adds an **Operation** event entity for each lock. This entity is [disabled by default](/common-tasks/general/#enabling-or-disabling-entities). Enable it if you want automations to trigger on lock and door activity.
+
+When the entity is enabled, Home Assistant reads the lock's activity log. Each record Home Assistant reads is removed from the lock, so the Yale app and other apps can no longer read it. This is why the entity is disabled by default. To stop reading activity, disable the entity.
+
+When you enable the entity, and each time Home Assistant starts or the integration reloads, Home Assistant reads and discards any existing activity records without creating events.
+Only new activity after that creates events.
+
+Home Assistant creates an event when it reads an activity record, not when the operation occurred.
+If the lock was offline, Home Assistant may read a record later, so the event can look current.
+Use the `timestamp` attribute to see the time the lock reported in UTC.
 
 ## Obtaining the offline key
 

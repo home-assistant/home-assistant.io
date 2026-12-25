@@ -1,32 +1,7 @@
 ---
-title: Bond
 description: Instructions on setting up Bond Bridge within Home Assistant.
-ha_category:
-  - Button
-  - Cover
-  - Fan
-  - Hub
-  - Light
-  - Switch
-ha_iot_class: Local Push
 ha_release: 0.113
 ha_domain: bond
-ha_codeowners:
-  - '@bdraco'
-  - '@prystupa'
-  - '@joshs85'
-  - '@marciogranzotto'
-ha_config_flow: true
-ha_zeroconf: true
-ha_platforms:
-  - button
-  - cover
-  - diagnostics
-  - fan
-  - light
-  - switch
-ha_integration_type: hub
-ha_dhcp: true
 ---
 
 The **Bond** {% term integration %} allows you to control appliances through your [Bond Bridge](https://bondhome.io/). Duplicates your RF remote control.
@@ -36,6 +11,7 @@ Supported devices (see Requirements section below):
 - Ceiling fans
 - Shades
 - Fireplaces
+- Lights
 
 ## Tested Bond devices
 
@@ -57,6 +33,18 @@ To use Bond controlled devices in your installation, add your Bond hub host and 
 This integration supports Bond bridges with firmware v2.10.x and up.
 Bond bridges with firmware v2.9.x and lower will **not** work correctly. Please
 upgrade your firmware from Bond app before adding this integration.
+
+## Lights
+
+Bond lights support the features their device advertises:
+
+- On/off for every light
+- Brightness for dimmable lights
+- Color temperature for lights that support it
+- Color (hue and saturation) for lights that support the Bond color feature, such as RGB light controllers
+
+Bond does not report whether a light that supports both color and color temperature is showing a color or a white temperature.
+Home Assistant shows the mode it last set, and keeps it across restarts.
 
 ## BPUP support (Push updates)
 

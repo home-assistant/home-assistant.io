@@ -1,18 +1,7 @@
 ---
-title: ElevenLabs
 description: Instructions on how to set up ElevenLabs text-to-speech with Home Assistant.
-ha_category:
-  - Text-to-speech
 ha_release: 2024.8
-ha_iot_class: Cloud Polling
 ha_domain: elevenlabs
-ha_platforms:
-  - stt
-  - tts
-ha_config_flow: true
-ha_integration_type: service
-ha_codeowners:
-  - '@sorgfresser'
 ---
 
 The **ElevenLabs** {% term integrations %} adds support for [ElevenLabs](https://elevenlabs.io/) as text-to-speech to read a text with natural sounding voices and speech-to-text to convert speech into text.
@@ -30,6 +19,11 @@ The **ElevenLabs** {% term integrations %} adds support for [ElevenLabs](https:/
 
 {% include integrations/config_flow.md %}
 
+{% configuration_basic %}
+API key:
+  description: "Your ElevenLabs API key. It needs the permissions listed under [Prerequisites](#prerequisites)."
+{% endconfiguration_basic %}
+
 ### Text-to-speech
 
 For an overview of which languages can be used, check the [complete list of supported languages](https://elevenlabs.io/languages).
@@ -43,6 +37,14 @@ To see the available models and their benefits, check the [models documentation]
 An overview of supported languages is available at [complete list of supported languages](https://elevenlabs.io/docs/capabilities/speech-to-text#supported-languages).
 
 List of models and their capabilities can be determined at [models documentation](https://elevenlabs.io/docs/capabilities/speech-to-text#models).
+
+#### Keyterms
+
+If speech-to-text often mishears certain words, such as names, places, or song titles, add them as **Speech-to-text keyterms** in the integration options. ElevenLabs then recognizes these words more accurately. Keyterms are not available with the Scribe v1 models.
+
+- Each keyterm must be shorter than 50 characters and have at most 5 words.
+- You can add up to 1000 keyterms.
+- ElevenLabs charges 20% more for speech-to-text requests that use keyterms. With more than 100 keyterms, each request is billed for at least 20 seconds. For details, see the [ElevenLabs speech-to-text documentation](https://elevenlabs.io/docs/capabilities/speech-to-text).
 
 ## Using ElevenLabs text-to-speech in automations
 
@@ -73,6 +75,10 @@ Auto-detect language:
   required: false
   type: boolean
   default: false
+Speech-to-text keyterms:
+  description: "Words or short phrases that speech-to-text should recognize more accurately. See [Keyterms](#keyterms)."
+  required: false
+  type: list
 
 {% endconfiguration %}
 

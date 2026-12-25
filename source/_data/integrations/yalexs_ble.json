@@ -1,0 +1,25 @@
+{
+  "domain": "yalexs_ble",
+  "name": "Yale Access Bluetooth",
+  "integration_type": "device",
+  "codeowners": [
+    "@bdraco"
+  ],
+  "config_flow": true,
+  "iot_class": "local_push",
+  "categories": [
+    "security_safety.locks_access"
+  ],
+  "connectivity": [
+    "bluetooth"
+  ],
+  "platforms": [
+    "binary_sensor",
+    "event",
+    "lock",
+    "sensor"
+  ],
+  "discovery": [
+    "bluetooth"
+  ]
+}

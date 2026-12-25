@@ -1,22 +1,7 @@
 ---
-title: Nintendo Switch parental controls
 description: The Nintendo Switch Parental Controls integration allows you to monitor and control screentime for children via the Nintendo Switch Parental Controls service.
 ha_release: 2025.11
-ha_iot_class: Cloud Polling
-ha_codeowners:
-  - '@pantherale0'
 ha_domain: nintendo_parental_controls
-ha_integration_type: service
-ha_platforms:
-  - number
-  - select
-  - sensor
-  - switch
-  - time
-ha_category:
-  - Gaming
-ha_quality_scale: bronze
-ha_config_flow: true
 ---
 
 The **Nintendo Switch Parental Controls** {% term integration %} integrates with the Nintendo Switch Parental Controls service, allowing parents to monitor and control screentime for their children.
@@ -84,6 +69,9 @@ The **Nintendo Switch Parental Controls** integration provides the following ent
   - **Description**: The amount total amount of time remaining for a device.
   - **Unit of measurement**: `minutes`
   - **Device class**: `duration`
+- **Last synced**
+  - **Description**: When the Switch last applied its parental control settings from Nintendo. After you change a limit, bedtime, or bonus time, the Switch has the new setting once this moves past the time of the change. The Switch only syncs while it is online. This is a diagnostic sensor.
+  - **Device class**: `timestamp`
 
 #### Switch
 
@@ -99,6 +87,10 @@ The **Nintendo Switch Parental Controls** integration provides the following ent
 
 {% include integrations/actions.md %}
 
+## Data updates
+
+The integration {% term polling polls %} Nintendo's servers every 60 seconds.
+
 ## Known limitations
 
 - The integration currently does not provide all the functionality found in the mobile app. Future updates will see this extended.
@@ -111,6 +103,10 @@ The **Nintendo Switch Parental Controls** integration provides the following ent
 ### Data is not updating in Home Assistant
 
 Make sure the Switch has access to the internet, without this, usage data is not being sent to Nintendo.
+
+### Entities of one Switch are unavailable
+
+Home Assistant marks a Switch's entities as unavailable when it could not fetch that Switch's data from Nintendo in the last update, instead of showing old values. This usually clears on its own at the next update. If it doesn't, check the Switch in the Nintendo Switch Parental Controls app.
 
 ## Removing the integration
 

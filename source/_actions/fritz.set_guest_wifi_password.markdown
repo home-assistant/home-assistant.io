@@ -5,6 +5,7 @@ domain: fritz
 description: "Sets a new password for the guest Wi-Fi on a FRITZ!Box."
 related_actions:
   - fritz.dial
+  - fritz.get_mesh_info
 ---
 
 Use this action to set a new password for the guest Wi-Fi on your FRITZ!Box. This is handy when you want to rotate the guest password on a schedule, for example to generate a fresh password each week for visitors.
@@ -21,7 +22,7 @@ To set the guest Wi-Fi password from an automation or a script:
 2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
 3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
 4. In the **Then do** section, select **Add action**.
-5. From the list of actions, search for and select **Set guest Wi-Fi password**.
+5. From the list of actions, search for and select **FRITZ!Box Tools: Set guest Wi-Fi password**.
 6. Select the **FRITZ!Box device** to configure, and set any other options you want to use.
 7. Select **Save**.
 
