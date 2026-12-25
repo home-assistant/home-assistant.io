@@ -50,6 +50,14 @@ After adding new devices to your Tuya account through the Smart Life or Tuya Sma
 
 Tuya supports scenes in their app. These allow triggering some of the more complex modes of various devices such as light changing effects. Scenes created in the Tuya app will automatically appear in the Scenes list in Home Assistant the next time the integration updates.
 
+## Infrared air conditioners
+
+Air conditioners that you added in the Smart Life or Tuya Smart app as a remote of a Tuya infrared hub are shown as a climate {% term entity %}.
+
+- The entity shows the state the remote was last used with, including changes made in the app. Changes made with the original remote of the air conditioner are not shown, because the hub does not receive them.
+- Every command sends the full state of the remote, so the air conditioner beeps once for every command. Changing the temperature or the fan speed while the air conditioner is off sends no command and does not beep.
+- Not every combination of mode, temperature, and fan speed exists in the infrared code library of the remote. If you choose a combination that does not exist, the command is rejected and Home Assistant shows an error.
+
 {% include integrations/actions.md %}
 
 ## Troubleshooting
