@@ -89,7 +89,7 @@ To enable the entity:
 
 1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
 2. Select the **Huawei LTE** integration, then select your router.
-3. Under the disabled entities, select **SMS received**.
+3. Show the entities that are not shown, then select **SMS received**.
 4. Open the entity settings, turn on **Enabled**, and select **Update**.
 
 The event has these attributes:
