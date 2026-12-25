@@ -92,6 +92,8 @@ The response contains a `messages` list. Each message has these values:
 
 - A long SMS that the router stores in several parts is listed as one message for each part.
 - The router reuses the IDs of deleted messages. Use an ID soon after you get it.
+- One call returns one page. To get older messages, increase **Page**.
+- If debug logging is enabled for the integration, the logs contain the phone numbers and the text of your messages. Check them before you share them.
 
 {% include actions/try_it.md %}
 
@@ -102,7 +104,7 @@ The response contains a `messages` list. Each message has these values:
 Get a reminder in the evening when messages are waiting on your router.
 
 - **Trigger**: Time: at 18:00
-- **Action**: Huawei LTE: Get SMS list
+- **Action**: Get SMS list
 - **Action**: Send a notification message
   - **Target**: My Device (`notify.my_device`)
 
@@ -131,20 +133,21 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Forwarding the newest message
+### Automation: Forwarding the newest unread message
 
-Send the newest message to your phone when the unread count goes above zero.
+Send the newest unread message to your phone when the unread count goes above zero.
 
 - **Trigger**: Numeric state: SMS unread above 0
-- **Action**: Huawei LTE: Get SMS list
+- **Action**: Get SMS list
+- **Condition**: Template: an unread message is in the list
 - **Action**: Send a notification message
   - **Target**: My Device (`notify.my_device`)
 
-{% details "YAML example for forwarding the newest message" %}
+{% details "YAML example for forwarding the newest unread message" %}
 
 {% example %}
 automation: |
-  alias: "Forward newest SMS"
+  alias: "Forward newest unread SMS"
   triggers:
     - trigger: numeric_state
       entity_id: sensor.e3372_sms_unread
@@ -153,14 +156,18 @@ automation: |
     - action: huawei_lte.get_sms_list
       data:
         config_entry_id: "YOUR_HUAWEI_LTE_CONFIG_ENTRY_ID"
-        count: 1
+        count: 50
       response_variable: inbox
+    - condition: template
+      value_template: >
+        {{ inbox.messages | rejectattr('read') | list | count > 0 }}
     - action: notify.send_message
       target:
         entity_id: notify.my_device
       data:
         message: >
-          {{ inbox.messages[0].phone }}: {{ inbox.messages[0].content }}
+          {% set unread = inbox.messages | rejectattr('read') | first %}
+          {{ unread.phone }}: {{ unread.content }}
 {% endexample %}
 
 {% enddetails %}

@@ -72,6 +72,7 @@ sms_id:
 - The router can report success for an ID that doesn't exist, so a wrong ID might not give an error.
 - The router reuses the IDs of deleted messages. An ID you saved earlier can point to a newer message.
 - A long SMS that the router stores in several parts has one ID for each part.
+- With a list of IDs, the action stops at the first error. Messages handled before the error stay marked as read.
 
 {% include actions/try_it.md %}
 
@@ -82,8 +83,8 @@ sms_id:
 Start each day with an unread count of zero for the newest messages.
 
 - **Trigger**: Time: at 23:00
-- **Action**: Huawei LTE: Get SMS list
-- **Action**: Huawei LTE: Mark SMS as read
+- **Action**: Get SMS list
+- **Action**: Mark SMS as read
 
 {% details "YAML example for marking messages as read every night" %}
 
@@ -111,10 +112,11 @@ automation: |
 ### Automation: Marking messages from one sender as read
 
 Handle routine messages, such as those from your mobile operator, without reading them.
+Replace `YOUR_OPERATOR_SENDER` with the sender exactly as the `phone` value of **Get SMS list** shows it. It can be a phone number or a name.
 
 - **Trigger**: Numeric state: SMS unread above 0
-- **Action**: Huawei LTE: Get SMS list
-- **Action**: Huawei LTE: Mark SMS as read
+- **Action**: Get SMS list
+- **Action**: Mark SMS as read
 
 {% details "YAML example for marking messages from one sender as read" %}
 
@@ -135,7 +137,7 @@ automation: |
       data:
         config_entry_id: "YOUR_HUAWEI_LTE_CONFIG_ENTRY_ID"
         sms_id: >
-          {{ inbox.messages | selectattr('phone', 'eq', 'OPERATOR_NAME')
+          {{ inbox.messages | selectattr('phone', 'eq', 'YOUR_OPERATOR_SENDER')
           | map(attribute='sms_id') | list }}
 {% endexample %}
 

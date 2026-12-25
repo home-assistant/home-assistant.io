@@ -72,6 +72,7 @@ sms_id:
 - The router can report success for an ID that doesn't exist, so a wrong ID might not give an error.
 - The router reuses the IDs of deleted messages. An ID you saved earlier can point to a newer message.
 - A long SMS that the router stores in several parts has one ID for each part.
+- With a list of IDs, the action stops at the first error. Messages handled before the error stay deleted.
 
 {% include actions/try_it.md %}
 
@@ -79,11 +80,11 @@ sms_id:
 
 ### Automation: Deleting read messages every week
 
-Make room in the inbox while keeping the messages you haven't read.
+Make room in the inbox while keeping the messages you haven't read. It only deletes read messages among the 50 newest.
 
 - **Trigger**: Time: at 03:00 on Mondays
-- **Action**: Huawei LTE: Get SMS list
-- **Action**: Huawei LTE: Delete SMS
+- **Action**: Get SMS list
+- **Action**: Delete SMS
 
 {% details "YAML example for deleting read messages every week" %}
 
@@ -114,11 +115,11 @@ automation: |
 
 ### Automation: Deleting messages when the storage is full
 
-Free up space so the router can receive new messages.
+Free up space so the router can receive new messages. It only deletes read messages among the 50 newest.
 
 - **Trigger**: State: SMS storage full turns on
-- **Action**: Huawei LTE: Get SMS list
-- **Action**: Huawei LTE: Delete SMS
+- **Action**: Get SMS list
+- **Action**: Delete SMS
 
 {% details "YAML example for deleting messages when the storage is full" %}
 
