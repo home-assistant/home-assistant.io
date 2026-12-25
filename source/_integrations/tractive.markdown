@@ -63,10 +63,10 @@ The **Tractive** integration provides the following entities for each pet regist
   - **Description**: Time your pet has been resting today.
 - **Resting heart rate status**
   - **Description**: Status of your pet's resting heart rate compared to its baseline, as shown in the Tractive app.
-  - **Options**: Elevated, Normal
+  - **Options**: Elevated, Lower, Normal
 - **Resting respiratory rate status**
   - **Description**: Status of your pet's resting respiratory rate compared to its baseline, as shown in the Tractive app.
-  - **Options**: Elevated, Normal
+  - **Options**: Elevated, Lower, Normal
 - **Scratch status**
   - **Description**: Status of your pet's scratching compared to its usual level, as shown in the Tractive app.
   - **Options**: Infrequent, Normal
