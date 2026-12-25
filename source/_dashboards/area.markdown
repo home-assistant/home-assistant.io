@@ -16,14 +16,11 @@ related:
 
 The area card lets you control and monitor an individual {% term area %}.
 
-<p class='img'>
-  <img src='/images/dashboards/area-cards.png' alt='Screenshot of the area cards'>
-  Screenshot of the area cards.
-</p>
+{% include dashboard/demo.html demo="area_top" caption="Area cards." %}
 
 All options for this card can be configured via the user interface.
 
-As shown in the screenshot of the area cards, they can display values and buttons of entities and devices that you have assigned the area to, such as:
+As the area cards above show, they can display values and buttons of entities and devices that you have assigned the area to, such as:
 
 - Buttons for {% term entities %} such as fan, light, and switch that are in the area of the card.
 - The measured value of a sensor, if the sensor is in the area of the card or if the sensor is assigned to the area in {% my areas title="**Settings** > **Areas, labels & zones**" %}.
@@ -47,9 +44,9 @@ You can add buttons to the area card that will allow you to control different de
    - Assign the area of the card to a group of devices by following the steps in [Assigning an area to multiple items](/docs/organizing/areas/#assigning-an-area-to-multiple-items).
 2. Go to your dashboard and, in the top-right corner, select the {% icon "mdi:pencil" %} button.
 3. In the area card that you have previously created, select **Edit**.
-4. Expand the **Features** section and select **Add feature** > **Area controls**.
+4. On the **Essentials** tab, under **Features**, select **Add feature** > **Area controls**.
 5. You can also:
-   - Define the **Features position** by selecting **Bottom** or **Inline**.
+   - Define the position of the buttons. On the **Appearance** tab, under **Structure** > **Features position**, select **Bottom** or **Inline**.
    - Customize controls to add a button for each device or entity, for example.
      1. Select the {% icon "mdi:pencil" %} button next to **Area controls**.
      2. Turn on **Customize controls**.
@@ -97,19 +94,19 @@ tap_action:
   default: none
 image_tap_action:
   required: false
-  description: Action taken on image tap (only available when `display_type` is `icon`, `picture` or `camera`). When not configured, image taps use the card's `tap_action`. See [action documentation](/dashboards/actions/#tap-action).
+  description: Action taken on image tap (only available when `display_type` is `icon`, `picture` or `camera`). See [action documentation](/dashboards/actions/#tap-action).
   type: map
-  default: "`more-info` for camera display type, `none` otherwise"
+  default: "`more-info` for the area's camera with the `camera` display type, the card's `tap_action` otherwise"
 alert_classes:
   required: false
   type: list
   default: "moisture, motion"
-  description: A list of binary sensor device classes which will populate alert icons in the card when the state is on. If the display type is set to `compact`, only the first alert icon will be displayed.
+  description: A list of [binary sensor device classes](/integrations/binary_sensor/#device-class) which will populate alert icons in the card when the state is on. If the display type is set to `compact`, only the first alert icon will be displayed.
 sensor_classes:
   required: false
   type: list
   default: "temperature, humidity"
-  description: A list of sensor device classes to display for the area. Most classes (such as temperature, humidity, or pressure) show the median value when multiple sensors are present. Sensors representing cumulative measurements (such as power, energy, gas, or water) show the sum instead.
+  description: A list of [sensor device classes](/integrations/sensor/#device-class) to display for the area. Most classes (such as temperature, humidity, or pressure) show the median value when multiple sensors are present. Sensors representing cumulative measurements (such as power, energy, gas, or water) show the sum instead.
 features:
   required: false
   description: Additional widgets to control entities in the area. See [available features](/dashboards/features).

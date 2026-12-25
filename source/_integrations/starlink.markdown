@@ -14,6 +14,10 @@ The **Starlink** {% term integration %} allows you to integrate your [Starlink](
 
 - Ping - The ping that Starlink has measured, in ms
 - Ping drop rate - The percentage of failed ping requests (aka "dropped"). This is the inverse of "Uptime" in the Starlink app.
+- Signal quality - The signal quality reported by Dishy, as a percentage
+- Obstruction - How much of Dishy's view is obstructed, as a percentage
+- Obstruction duration - The average length of a prolonged obstruction, in seconds. This sensor is disabled by default and is unknown if Dishy has not recorded any prolonged obstructions.
+- Obstruction interval - The average time between the start of prolonged obstructions, in minutes. This sensor is disabled by default and is unknown if Dishy has not recorded any prolonged obstructions.
 - Azimuth - The direction Dishy is facing in degrees
 - Elevation - Dishy's current elevation in degrees
 - Last restart - The time Starlink was last turned on
@@ -23,6 +27,8 @@ The **Starlink** {% term integration %} allows you to integrate your [Starlink](
 - Download - Total number of bytes downloaded through user terminal
 - Power - Last measured power, in W
 - Energy - Energy consumption, in kWh
+- Connection state - What Starlink is doing, for example **Connected**, **Searching**, **Obstructed**, or **Thermal shutdown**. This gives more detail than the Connected binary sensor. It is unknown if Starlink reports a state that Home Assistant doesn't recognize. This is a diagnostic sensor.
+- GPS satellites - The number of GPS satellites Dishy can see. This is a diagnostic sensor.
 
 ### Binary sensors
 
@@ -39,6 +45,9 @@ The **Starlink** {% term integration %} allows you to integrate your [Starlink](
 - Motors stuck - Whether Dishy is unable to move
 - Slow ethernet - Whether the Ethernet link is at max (gigabit) speed
 - Thermal throttle - Whether Starlink has reduced performance to avoid overheating
+- Thermal shutdown - Whether Starlink has shut down to avoid overheating
+- Power supply thermal throttle - Whether the power supply has reduced performance to avoid overheating
+- Signal lower than predicted - Whether Dishy's signal is weaker than Starlink predicted.
 - Unexpected location - Whether Starlink has detected operation outside of its designated area
 
 ### Buttons

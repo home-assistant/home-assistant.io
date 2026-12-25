@@ -70,6 +70,8 @@ The following entities will be added, if they are supported by the MusicCast dev
 The following entities will be added, if they are supported by the MusicCast device:
 - Dimmer (configuration, device level)
   - Set the display brightness
+- Speaker Pattern (configuration, device level)
+  - Select one of the speaker setups stored on the device
 - Surround Decoder Type (configuration, zone level)
   - If sound program is set to surround decoder, the decoder type can be selected here
 - Sleep (configuration, zone level)
@@ -104,6 +106,8 @@ The following entities will be added, if they are supported by the MusicCast dev
   - Lets the device play the audio directly without any additional processing
 - Adaptive DRC (configuration, zone level)
   - Adjusts the volume of high and low frequency levels for better sound at low volume
+- Surround AI (configuration, zone level)
+  - Lets the device adjust the surround effect to the content that is playing
 
 ## Troubleshooting
 

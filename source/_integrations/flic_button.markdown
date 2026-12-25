@@ -1,21 +1,7 @@
 ---
-title: Flic
 description: Connect Flic smart buttons to Home Assistant over Bluetooth.
-ha_categories:
-  - buttons_remotes
 ha_release: 2026.11
-ha_iot_class: Local Push
-ha_config_flow: true
 ha_domain: flic_button
-ha_platforms:
-  - event
-  - number
-  - sensor
-ha_integration_type: device
-ha_quality_scale: bronze
-ha_codeowners:
-  - '@50ButtonsEach'
-ha_bluetooth: true
 ---
 
 The **Flic** {% term integration %} allows you to connect [Flic](https://flic.io/) smart buttons to Home Assistant over Bluetooth Low Energy (BLE). Flic buttons are wireless buttons that trigger automations with pushes, double-pushes, holds, swipe gestures, and rotation.
