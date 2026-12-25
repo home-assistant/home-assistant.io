@@ -85,9 +85,9 @@ A paired energy site can also be charged or discharged at a set power for a set 
 
 A paired energy site also gets the voltage and current of each solar string connected to your primary Powerwall 3, such as **PV string A voltage** and **PV string A current**. Like the other **Local** entities, each one is only created when your Powerwall reports its value.
 
-A paired energy site also gets the energy stored in its Powerwalls as **Energy left**, and their total capacity as **Total pack energy**, which is disabled by default.
-Unlike the solar string sensors, both are created for every paired energy site.
-Tesla's cloud doesn't report these values, so the sensors show as unavailable until they're read from your Powerwall, and whenever your Powerwall can't be reached on your local network.
+A paired energy site also gets two diagnostic sensors for its Powerwalls: **Energy left**, the energy stored in them, and **Total pack energy**, their total capacity. **Total pack energy** is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
+Tesla's cloud doesn't report these values, so unlike the other **Local** entities, both are created for every paired energy site.
+They stay unavailable until Home Assistant first reads them from your Powerwall, and whenever your Powerwall can't be reached.
 
 {% note %}
 Removing the Teslemetry integration doesn't revoke the access key from your Powerwall system, so other apps or integrations using the same key keep working.
