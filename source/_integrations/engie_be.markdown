@@ -196,6 +196,22 @@ Your password is only used to sign in, and it is never stored. The integration k
 
 ## Troubleshooting
 
+{% details "Signing in fails with a captcha error" %}
+
+### Symptom: Signing in fails with a captcha error
+
+Setting up, reconfiguring or signing in again fails with an error that ENGIE Belgium asked for a captcha.
+
+#### Description
+
+ENGIE Belgium asks for a captcha when it flags the IP address you sign in from, for example because you use a VPN. Home Assistant cannot solve the captcha, so the sign-in stops.
+
+#### Resolution
+
+If you use a VPN, turn it off. Otherwise, connect Home Assistant to another network. Then sign in again.
+
+{% enddetails %}
+
 {% details "Sensors stopped updating" %}
 
 ### Symptom: The sensors become unavailable and stop updating
