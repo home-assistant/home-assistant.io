@@ -98,9 +98,11 @@ You can expose more than one media directory to the media browser. For example, 
     ```
 
     Replace the placeholder paths with the actual paths to your existing directories, and remove any entries you don't need.
-    Choose a key for each directory. The key is the label that appears as the folder name in the media browser.
+    Choose a key for each directory.
+    The key is used in media links.
+    The folder name in the media browser comes from the directory path.
     Use lowercase letters, numbers, and single underscores between them, such as `home_videos`.
-    For example, if you add `recordings: /mnt/recordings`, the media browser shows a folder called "recordings", pointing to `/mnt/recordings` on disk.
+    For example, if you add `home_videos: /mnt/recordings`, the media browser shows a folder called "recordings", while its media links use the `home_videos` key.
 
     The folders under `media_dirs` replace the default media folder.
     To keep the default `/media` folder and links that use the `local` key, include `local: "/media"` as shown above.
