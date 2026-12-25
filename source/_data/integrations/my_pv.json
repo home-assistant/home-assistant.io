@@ -3,7 +3,7 @@
   "name": "my-PV",
   "integration_type": "device",
   "codeowners": [
-    "@my-pv",
+    "@my-PV",
     "@rrooggiieerr"
   ],
   "config_flow": true,

@@ -3,7 +3,7 @@
   "name": "Sonos",
   "integration_type": "hub",
   "codeowners": [
-    "@peterager",
+    "@PeteRager",
     "@jjlawren"
   ],
   "config_flow": true,

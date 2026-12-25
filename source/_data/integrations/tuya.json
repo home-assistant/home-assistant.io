@@ -3,7 +3,7 @@
   "name": "Tuya",
   "integration_type": "hub",
   "codeowners": [
-    "@Tuya",
+    "@tuya",
     "@zlinoliver"
   ],
   "config_flow": true,

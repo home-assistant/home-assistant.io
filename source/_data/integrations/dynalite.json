@@ -2,7 +2,8 @@
   "domain": "dynalite",
   "name": "Philips Dynalite",
   "codeowners": [
-    "@ziv1234"
+    "@ziv1234",
+    "@sdunster"
   ],
   "config_flow": true,
   "iot_class": "local_push",

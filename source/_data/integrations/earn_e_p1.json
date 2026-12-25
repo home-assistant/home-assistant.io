@@ -18,6 +18,7 @@
     "sensor"
   ],
   "discovery": [
-    "dhcp"
+    "dhcp",
+    "zeroconf"
   ]
 }

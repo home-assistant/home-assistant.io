@@ -21,6 +21,7 @@
     "climate",
     "device_tracker",
     "number",
+    "select",
     "sensor",
     "switch"
   ]

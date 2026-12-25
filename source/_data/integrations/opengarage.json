@@ -3,7 +3,7 @@
   "name": "OpenGarage",
   "integration_type": "device",
   "codeowners": [
-    "@danielhiversen"
+    "@Danielhiversen"
   ],
   "config_flow": true,
   "iot_class": "local_polling",

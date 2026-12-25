@@ -3,7 +3,7 @@
   "name": "PlayStation Network",
   "integration_type": "hub",
   "codeowners": [
-    "@jackjpowell",
+    "@JackJPowell",
     "@tr4nt0r"
   ],
   "config_flow": true,

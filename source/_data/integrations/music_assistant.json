@@ -21,6 +21,7 @@
     "media_player",
     "number",
     "select",
+    "sensor",
     "switch",
     "text"
   ],

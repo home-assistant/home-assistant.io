@@ -2,7 +2,7 @@
   "domain": "atome",
   "name": "Atome Linky",
   "codeowners": [
-    "@baqs"
+    "@BaQs"
   ],
   "iot_class": "cloud_polling",
   "quality_scale": "legacy",
