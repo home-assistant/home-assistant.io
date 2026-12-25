@@ -140,7 +140,7 @@ Such a gateway validates the certificate presented by Home Assistant against its
 
 - The **Server IP / Host Name** entered on the gateway is a hostname covered by the certificate's subject alternative names (not an IP address, unless the certificate includes that IP).
 - The gateway's DNS server resolves that hostname to your Home Assistant instance.
-- The Home Assistant HTTP server uses an SSL profile that accepts TLS 1.2 and the cipher suites these gateways offer. If you selected the **Modern** SSL profile (TLS 1.3 only), switch it to **Intermediate** under {% my network title="**Settings** > **System** > **Network**" %} > **HTTP server**.
+- The Home Assistant HTTP server uses an SSL profile that accepts TLS 1.2 and the cipher suites these gateways offer. If you selected the **Modern v6** SSL profile (TLS 1.3 only), switch it to **Intermediate v6** under {% my network title="**Settings** > **System** > **Network**" %} > **HTTP server**.
 
 ## Removing the integration
 
