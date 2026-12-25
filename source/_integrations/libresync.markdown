@@ -20,7 +20,7 @@ The integration has been tested with:
 
 The same hardware and software are sold under other brands, and are expected to work, but have not been tested: System Audio Stereo Hub, Buchardt Audio Stereo Hub, Econik Stereo Hub, and Triangle Compact Stereo Hub.
 
-The newer hubs built on Libre's LS10 module, such as the Platin Stereo Hub HT (New Generation, model PTX3) and the Platin Surround Hub, are currently not supported, and the integration refuses to add them. On these hubs, port 7777, which carries volume and playback, does not accept the integration's connection.
+The newer hubs built on Libre's LS10 module, such as the Platin Stereo Hub HT (New Generation, model PTX3) and the Platin Surround Hub, are currently not supported, and the integration refuses to add them.
 
 ## Prerequisites
 
@@ -40,11 +40,11 @@ Host:
 
 The hub is represented by a media player entity, which provides:
 
-- Playback state, including whether sound is coming out of a physical input.
+- Playback state, including whether a physical input is carrying sound.
 - Source selection, from the list of inputs the hub reports.
 - Volume control.
 - Play, pause, stop, next track, and previous track, for content streamed to the hub.
-- The title, artist, album, artwork, duration, and position of the current track.
+- Title, artist, album, artwork, duration, and position of the current track.
 
 ## LibreSync automation examples
 
@@ -110,13 +110,42 @@ The hub pushes changes to volume, source, playback state, and track information 
 
 ## Troubleshooting
 
-### The hub cannot be added
+{% details "The hub cannot be added" %}
 
-If setup reports that the hub does not identify itself, check that nothing blocks TCP port 38400 between Home Assistant and the hub. If the port is open, unplug the hub from the mains, plug it back in, wait a minute, and try again. The hub identifies itself through its UPnP service on that port, which can stop responding while the rest of the hub keeps working; restarting the hub brings it back.
+### Symptom: "The hub answers, but its UPnP service on port 38400 does not"
 
-### The hub is unavailable
+When you add the hub, the form says that the hub answers but cannot identify itself.
 
-Check that the hub is powered and connected to the network, and that nothing blocks TCP ports 50006 and 7777 between Home Assistant and the hub. The integration reconnects by itself when the hub comes back.
+#### Description
+
+The hub identifies itself through its UPnP service on TCP port 38400. That service can stop responding while the rest of the hub keeps working, or something on the network can block the port.
+
+#### Resolution
+
+1. Check that nothing blocks TCP port 38400 between Home Assistant and the hub.
+2. Unplug the hub, plug it back in, and wait a minute.
+3. Add the hub again.
+
+{% enddetails %}
+
+{% details "The hub is unavailable" %}
+
+### Symptom: The hub's entities show as unavailable
+
+All the entities of the hub show as unavailable.
+
+#### Description
+
+Home Assistant cannot reach the hub on TCP ports 50006 and 7777, which it uses to control the hub.
+
+#### Resolution
+
+1. Check that the hub is powered and connected to the network.
+2. Check that nothing blocks TCP ports 50006 and 7777 between Home Assistant and the hub.
+
+The integration reconnects automatically when the hub comes back online.
+
+{% enddetails %}
 
 {% details "The hub has a new IP address" %}
 
