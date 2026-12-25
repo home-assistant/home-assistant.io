@@ -77,7 +77,7 @@ On the power station:
 
 The following are added as diagnostic entities on the power station: **Total battery SoH**, **Battery pack count**, **Inverter count**, **PV 1 input type** to **PV 4 input type**, **DC PV input count**.
 
-Some sensors are disabled by default, because few people need them. You can enable them in the entity settings:
+Some sensors are disabled by default, because few people need them. This applies to sensors the integration adds from this release on: the sensors you already have keep their current setting. To use a disabled sensor, enable it in its entity settings:
 
 - On the power station: **Grid frequency**, **Inverter voltage**, **Inverter current**, **Inverter count**, **DC PV input count**, and **PV 1 input type** to **PV 4 input type**.
 - On the **Built-in battery** device: **Cell count** and **Temperature sensor count**.
