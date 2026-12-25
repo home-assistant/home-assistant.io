@@ -113,6 +113,9 @@ Home Assistant only adds the buttons if the printer accepts commands. A printer 
   - **Description**: What the printer is doing.
   - **Options**: Idle, Initializing, Slicing, Preparing, Printing, Paused, Finished, Failed
   - **Available for printers**: all
+- **Current stage**
+  - **Description**: The step the printer is at in the print job, like **Heating hotend**, **Leveling bed**, or **Changing filament**. This gives more detail than **Print status**. When a print pauses, it shows why, like **Paused: filament runout**.
+  - **Available for printers**: all
 - **Job name**
   - **Description**: The name of the print job, as the printer shows it.
   - **Available for printers**: all
@@ -132,10 +135,18 @@ Home Assistant only adds the buttons if the printer accepts commands. A printer 
 - **Nozzle temperature**
   - **Description**: The temperature of the nozzle.
   - **Available for printers**: Printers with one nozzle.
+- **Nozzle target temperature**
+  - **Description**: The temperature that the printer heats the nozzle to. This is a diagnostic entity.
+  - **Available for printers**: Printers with one nozzle.
+  - **Remarks**: Shows 0 °C while the printer does not heat the nozzle.
 - **Left nozzle temperature** and **Right nozzle temperature**
   - **Description**: The temperature of the left and the right nozzle.
   - **Available for printers**: Printers with two nozzles, like the H2C, H2D, and X2D.
   - **Remarks**: Each sensor follows the nozzle on its side of the toolhead, not the nozzle that is printing.
+- **Left nozzle target temperature** and **Right nozzle target temperature**
+  - **Description**: The temperature that the printer heats the left and the right nozzle to. These are diagnostic entities.
+  - **Available for printers**: Printers with two nozzles, like the H2C, H2D, and X2D.
+  - **Remarks**: Each sensor shows 0 °C while the printer does not heat its nozzle.
 - **Active nozzle**
   - **Description**: The nozzle that is printing.
   - **Options**: Left, Right
@@ -160,9 +171,23 @@ Home Assistant only adds the buttons if the printer accepts commands. A printer 
 - **Bed temperature**
   - **Description**: The temperature of the bed.
   - **Available for printers**: all
+- **Bed target temperature**
+  - **Description**: The temperature that the printer heats the bed to. This is a diagnostic entity.
+  - **Available for printers**: all
+  - **Remarks**: Shows 0 °C while the printer does not heat the bed.
 - **Chamber temperature**
   - **Description**: The temperature inside the chamber of the printer.
   - **Available for printers**: Printers that measure the temperature of their chamber. The A1, A1 mini, A2L, P1P, and P1S do not have this sensor.
+
+### External spool
+
+Home Assistant adds the external spool of the printer as a device of its own. A printer with two nozzles, like the H2C, H2D, and X2D, has a **Left external spool** and a **Right external spool**. A printer that changes tools, like the H3C and the P3C, has none. The device has the following entities.
+
+- **External spool**, or **Left external spool** and **Right external spool**
+  - **Description**: The filament on the external spool: its name, or its type when the printer has no name for it.
+  - **Remarks**: The sensor has the same name as its device. Shows **Empty** when no filament is set for the external spool.
+- **Loaded**
+  - **Description**: Whether the filament of the external spool is loaded in the printer. This is a diagnostic entity, and it is disabled by default.
 
 ### AMS units
 
@@ -212,6 +237,35 @@ Home Assistant adds the rack of the printer as a device of its own. A printer th
   - **Description**: The hotend that belongs in a slot of the rack: the flow and the diameter of its nozzle, like **Standard 0.4 mm** or **High flow 0.6 mm**.
   - **Available for printers**: Printers with a hotend rack, like the H2C.
   - **Remarks**: Shows **Empty** when no hotend belongs in the slot.
+- **Tool 1**, **Tool 2**, and so on
+  - **Description**: The tool that belongs in a slot of the rack: the flow and the diameter of its nozzle, like **Standard 0.4 mm**, or **Cutter** or **Pen** for a tool that doesn't print.
+  - **Available for printers**: Printers that change tools, like the H3C and the P3C.
+  - **Remarks**: Shows **Empty** when no tool belongs in the slot.
+
+A slot keeps showing its hotend or its tool while it is on the toolhead.
+
+### Hotend rack and tool rack
+
+Home Assistant adds the rack of the printer as a device of its own. A printer that swaps hotends, like the H2C, has a **Hotend rack**. A printer that changes tools, like the H3C and the P3C, has a **Tool rack**. The device has the following sensors.
+
+- **Mounted hotend**
+  - **Description**: The hotend of the rack that is on the toolhead.
+  - **Options**: One for each slot of the rack, like Hotend 1, and None
+  - **Available for printers**: Printers with a hotend rack, like the H2C.
+  - **Remarks**: Shows **None** while no hotend of the rack is on the toolhead.
+- **Active tool**
+  - **Description**: The tool of the rack that is on the toolhead.
+  - **Options**: One for each tool, like Tool 1, and None
+  - **Available for printers**: Printers that change tools, like the H3C and the P3C.
+  - **Remarks**: Shows **None** while all tools are parked.
+- **Hotend 1**, **Hotend 2**, and so on
+  - **Description**: The hotend that belongs in a slot of the rack: the flow and the diameter of its nozzle, like **Standard 0.4 mm** or **High flow 0.6 mm**.
+  - **Available for printers**: Printers with a hotend rack, like the H2C.
+  - **Remarks**: Shows **Empty** when no hotend belongs in the slot.
+- **Hotend 1 filament**, **Hotend 2 filament**, and so on
+  - **Description**: The filament that was last in the hotend in this slot of the rack: its name, or its type when the printer has no name for it. This is a diagnostic entity.
+  - **Available for printers**: Printers with a hotend rack, like the H2C.
+  - **Remarks**: Shows **None** when the hotend has no filament or the slot has no hotend.
 - **Tool 1**, **Tool 2**, and so on
   - **Description**: The tool that belongs in a slot of the rack: the flow and the diameter of its nozzle, like **Standard 0.4 mm**, or **Cutter** or **Pen** for a tool that doesn't print.
   - **Available for printers**: Printers that change tools, like the H3C and the P3C.
