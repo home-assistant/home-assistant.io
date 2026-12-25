@@ -129,6 +129,29 @@ Model:
   description: The model that evaluates the AI task. The default is `gpt-6-luna`. You can also enter the name of another model.
 {% endconfiguration_basic %}
 
+## Supported functionality
+
+### Sensors
+
+Each conversation agent and each AI task has the following sensors. They count the tokens that OpenAI reports for its requests, so that you can follow your usage in Home Assistant, for example on a statistics card or in an automation.
+
+- **Input tokens**
+  - **Description**: Total number of tokens sent to the model. This includes the tokens that were read from the cache.
+- **Cached input tokens**
+  - **Description**: Number of input tokens that were read from the [prompt cache](https://platform.openai.com/docs/guides/prompt-caching). They are part of **Input tokens**.
+- **Cache write input tokens**
+  - **Description**: Number of input tokens that were written to the prompt cache. They are part of **Input tokens**.
+- **Output tokens**
+  - **Description**: Total number of tokens the model generated. This includes the reasoning tokens.
+- **Reasoning tokens**
+  - **Description**: Number of output tokens the model used for reasoning. They are part of **Output tokens**.
+
+All of these sensors are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity). A sensor counts from the moment you enable it, and keeps its value when Home Assistant restarts. Requests made while the sensor was disabled are not counted.
+
+The sensors count tokens only. They don't calculate costs, because the price depends on the model and the service tier. To see what you are charged, check the [OpenAI portal](https://platform.openai.com/account).
+
+Speech-to-text, text-to-speech, and AI task evaluation don't have these sensors.
+
 ## Talking to Super Mario over the phone
 
 You can use the OpenAI integration to [talk to Super Mario and, if desired, have it control devices](/voice_control/assist_create_open_ai_personality/) in your home.
