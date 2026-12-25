@@ -21,8 +21,12 @@ Verify SSL:
 {% include integrations/option_flow.md %}
 
 {% configuration_basic %}
-Bluetooth scanner mode:
+Bluetooth scanning mode:
   description: "Pick how the Shelly scans for Bluetooth devices. <br> **Auto** is recommended for most setups. The Shelly listens passively and only briefly switches to active scanning when needed, saving around 95% of the scan related battery drain on your Bluetooth devices while still discovering devices and updates quickly. <br> **Active** continuously asks devices for full information. Updates are the fastest, but it uses more battery on the devices around you. <br> **Passive** only listens; never asks devices for extra information. Uses the least battery on your devices, but some details may be missing because some integrations need active scanning to work. <br> **Disabled** turns the Shelly Bluetooth scanner off."
+Only forward these Bluetooth devices:
+  description: "Found under **Additional Bluetooth filter options**. Select up to 32 Bluetooth devices, or enter their addresses in the format `AA:BB:CC:DD:EE:FF`. The Shelly drops advertisements from all other devices. Leave empty to forward all devices."
+Minimum signal strength:
+  description: "Found under **Additional Bluetooth filter options**. The Shelly drops advertisements weaker than this value. Enter a value between -100 and -30 dBm. Values closer to 0 are stronger, so -70 filters out more devices than -90. Leave empty for no limit."
 {% endconfiguration_basic %}
 
 ## Shelly device generations
@@ -86,7 +90,10 @@ The following disabled by default entities {% term polling poll %} data from the
 
 - Device temperature sensor
 - RSSI sensor
+- Wi-Fi BSSID sensor
 - Uptime sensor
+
+The Wi-Fi BSSID sensor shows the MAC address of the access point the device is connected to, which tells you which access point a device uses in a network with more than one. It needs firmware 1.7.0 or later, and it is not created when no Wi-Fi network is enabled on the device. While the device is disconnected from Wi-Fi, its state is unknown.
 
 ## Bluetooth Support
 
@@ -97,6 +104,17 @@ Shelly devices do **not** support proxying active (GATT) connections.
 {% endtip %}
 
 For more details, see [Remote Adapters](/connectivity/bluetooth/#remote-adapters-bluetooth-proxies) in the [Bluetooth integration](/integrations/bluetooth).
+
+### Filtering Bluetooth advertisements
+
+By default, the Shelly forwards every advertisement it receives. On metered or slow connections, or in places with many Bluetooth devices, you can reduce network traffic by filtering them on the Shelly. The filters only apply when **Bluetooth scanning mode** is not set to **Disabled**.
+
+The device list shows only the devices this Shelly currently forwards:
+
+- If Bluetooth scanning was off, turn it on and save first. Then open the options again to see nearby devices.
+- If you already selected devices, only those are listed. To add another one, enter its address, or clear the list, save, and open the options again after a short wait.
+
+Devices that change their Bluetooth address, like phones, can't be filtered reliably by address.
 
 ## Range Extender Support
 
@@ -391,9 +409,13 @@ Not all devices support all input events. You can check on [Shelly API Reference
 
 Shelly device relays are added to Home Assistant by default as `switch` entities. A relay can be added as a `light` entity if **Settings** >> **APPLIANCE TYPE** value in the WebUI of the device is set to `light`.
 
+If the value starts with `socket` or `outlet` (for example, `Socket` or `Outlets`), the `switch` entity gets the outlet device class, so voice assistants don't treat it as a light. The value is not case-sensitive. After changing it, reload the integration.
+
 ## Consumption type (generation 2+)
 
 Shelly device relays are added to Home Assistant by default as `switch` entities. A relay can be added as a `light` entity if **EXTERNAL CONSUMPTION TYPE** value in the WebUI of the device is set to `light`.
+
+If the value starts with `socket` or `outlet` (for example, `Socket` or `Outlets`), the `switch` entity gets the outlet device class, so voice assistants don't treat it as a light. The value is not case-sensitive. After changing it, reload the integration.
 
 ## Light transition
 
@@ -448,7 +470,7 @@ You can browse the recordings and snapshots saved on the camera's storage in the
 
 1. In the sidebar, go to {% my media_browser title="**Media**" %}.
 2. Select **Shelly**, and then select your camera.
-3. Select a video or an image to play or view it. To view it in your browser, select **Web browser** as the player. For more details, refer to [Browsing your media](/integrations/media_source/#browsing-your-media).
+3. Select a video or an image to play or view it. To view it on the device you're using, select **This device** as the player. For more details, refer to [Browsing your media](/integrations/media_source/#browsing-your-media).
 
 Each camera appears as a folder named after the device. A camera is only listed while the device reports its storage (for example, a microSD card) as mounted and ready.
 

@@ -44,8 +44,8 @@
   home-assistant-cloud: /integrations/telegram_bot/#home-assistant-link
 "/integrations/config/":
   home-assistant-cloud: /integrations/config/#home-assistant-link
-"/integrations/link/":
-  home-assistant-cloud-automation-examples: /integrations/link/#home-assistant-link-automation-examples
+"/integrations/cloud/":
+  home-assistant-cloud-automation-examples: /integrations/cloud/#home-assistant-link-automation-examples
 "/triggers/webhook/":
   using-a-webhook-with-home-assistant-cloud: /triggers/webhook/#using-a-webhook-with-home-assistant-link
 "/docs/configuration/remote/":

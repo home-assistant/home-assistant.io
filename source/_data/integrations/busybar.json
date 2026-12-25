@@ -13,6 +13,7 @@
     "sensors"
   ],
   "platforms": [
+    "button",
     "sensor"
   ],
   "discovery": [

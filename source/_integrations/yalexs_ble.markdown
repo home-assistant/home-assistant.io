@@ -60,6 +60,19 @@ If the lock does not support push updates via advertisements or you want lock op
 
 The lock must be calibrated in the Yale Access App for the door sensors to function correctly. If the door sensor has an unknown state or is not updating, try recalibrating the lock in the app.
 
+## Operation events
+
+The Yale Access Bluetooth integration adds an **Operation** event entity for each lock. This entity is [disabled by default](/common-tasks/general/#enabling-or-disabling-entities). Enable it if you want automations to trigger on lock and door activity.
+
+When the entity is enabled, Home Assistant reads the lock's activity log. Each record Home Assistant reads is removed from the lock, so the Yale app and other apps can no longer read it. This is why the entity is disabled by default. To stop reading activity, disable the entity.
+
+When you enable the entity, and each time Home Assistant starts or the integration reloads, Home Assistant reads and discards any existing activity records without creating events.
+Only new activity after that creates events.
+
+Home Assistant creates an event when it reads an activity record, not when the operation occurred.
+If the lock was offline, Home Assistant may read a record later, so the event can look current.
+Use the `timestamp` attribute to see the time the lock reported in UTC.
+
 ## Obtaining the offline key
 
 The offline key and slot number are required to operate the lock. These credentials can be found in multiple places depending on the lock brand and model.

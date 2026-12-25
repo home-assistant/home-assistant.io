@@ -15,6 +15,7 @@ All control and status updates happen locally. During setup, you select one of s
 - Hold a target humidity in a basement or bedroom by running your Midea dehumidifier or humidifier on a schedule, or based on the humidity reported by another sensor.
 - Include Midea fans, lights, and the bathroom master in presence- or time-based automations so a room is ready before you walk in.
 - Track diagnostic data such as filter life, water tank level, and energy use, and get notified when a filter needs cleaning or a tank needs emptying.
+- Get notified when an air conditioner or dehumidifier reports an error, for example when it stops cooling or its water tank is removed.
 
 ## Supported devices
 
@@ -98,7 +99,7 @@ The integration pushes updates to Home Assistant upon changes for all main funct
 
 The **Midea** {% term integration %} provides the following entities:
 
-- Binary sensor: Door, Motion, Full dust, Salt, Tank full, etc.
+- Binary sensor: Door, Motion, Full dust, Problem, Salt, Tank full, etc.
 - Button
 - Climate
 - Fan
@@ -106,7 +107,7 @@ The **Midea** {% term integration %} provides the following entities:
 - Light
 - Number
 - Select
-- Sensor: Various diagnostic sensors.
+- Sensor: Various diagnostic sensors, including an error code sensor for air conditioners and dehumidifiers that shows the raw code the device reports. The error code sensor is disabled by default.
 - Switch
 - Time
 - Water heater
