@@ -59,3 +59,4 @@ The **Rabbit Air** integration provides the following entities.
 ### Sensors
 
 - **Air quality**: Shows the current air quality reported by the device. The sensor can report `lowest`, `low`, `medium`, `high`, or `highest`.
+- **Filter life**: Shows the remaining filter life as a percentage, if the device reports it.
