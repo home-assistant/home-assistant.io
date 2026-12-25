@@ -21,7 +21,8 @@
     "button",
     "diagnostics",
     "sensor",
-    "switch"
+    "switch",
+    "update"
   ],
   "discovery": [
     "dhcp"
