@@ -15,6 +15,8 @@ Some integrations like [Google Calendar](/integrations/google/) will automatical
 1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
 2. On the **Integrations** tab, open the three dots {% icon "mdi:dots-vertical" %} menu in the top right corner and select **Application credentials**.
 
+   ![The three dots menu on the Integrations tab showing Application credentials](/images/integrations/application_credentials/integrations-menu.webp)
+
 ## Manual setup
 
 Some integrations do not support cloud linking. They will prompt you to set up Application Credentials
@@ -26,6 +28,9 @@ when setting up for the first time. You may also manually enter credentials with
 4. Select **Add application credential**.
 5. Under **Integration**, select the integration you want to set up.
 6. Enter a **Name**, the **OAuth client ID**, and the **OAuth client secret**.
+
+   ![The Add application credentials dialog with example values for Spotify](/images/integrations/application_credentials/add-application-credential.webp)
+
 7. Select **Add**.
 8. Return to **Integrations** to set up the integration.
 
