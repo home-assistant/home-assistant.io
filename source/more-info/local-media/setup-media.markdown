@@ -103,7 +103,8 @@ You can expose more than one media directory to the media browser. For example, 
     For example, if you add `recordings: /mnt/recordings`, the media browser shows a folder called "recordings", pointing to `/mnt/recordings` on disk.
 
     The folders under `media_dirs` replace the default media folder.
-    To keep your default `/media` folder and existing media links, include `local: "/media"` as shown in the example above.
+    To keep the default `/media` folder and links that use the `local` key, include `local: "/media"` as shown above.
+    If you already use a different key, keep it to preserve existing media links.
 
 3. Save the file, and [restart Home Assistant](/common-tasks/general/restarting/#restarting-home-assistant) to apply the changes.
    - A quick reload doesn't apply changes to `media_dirs`.
