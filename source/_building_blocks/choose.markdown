@@ -18,9 +18,10 @@ The **Choose** building block has several options, each with its own conditions 
 4. Under **Option 1**, add the conditions under **Conditions**, and the actions under **Actions**.
 5. Optional: To give the option a name, select **Menu** {% icon "mdi:dots-vertical" %} > **Rename**.
 6. Optional: To edit an option in YAML, select **Menu** {% icon "mdi:dots-vertical" %} > **Edit in YAML** on the option.
-7. Optional: To add another option, select **Add option**.
-8. Optional: To add actions that run if no option matches, select **Add default actions**.
-9. Select **Save**.
+7. Optional: To turn off an option without deleting it, select **Menu** {% icon "mdi:dots-vertical" %} > **Disable** on the option. Home Assistant skips the option and checks the next one. To turn it on again, select **Enable**.
+8. Optional: To add another option, select **Add option**.
+9. Optional: To add actions that run if no option matches, select **Add default actions**.
+10. Select **Save**.
 
 ### Options in the UI
 
@@ -96,6 +97,11 @@ choose:
       description: The actions to run if the option is used.
       required: true
       type: list
+    enabled:
+      description: Set to `false` to skip the option without deleting it. Home Assistant doesn't check its conditions and moves on to the next option. You can also use a [template](/docs/templating/), which Home Assistant renders each time the **Choose** runs. If the template can't be rendered, the run stops with an error.
+      required: false
+      type: [boolean, template]
+      default: true
 default:
   description: The actions to run if no option matches.
   required: false
@@ -105,6 +111,7 @@ default:
 ## Good to know
 
 - Only the first option whose conditions are met runs, even if the conditions of later options are also met.
+- A turned-off option is skipped as if its conditions weren't met. If all options are turned off, the default actions run.
 - To check several things that don't depend on each other, use a separate **Choose** for each, one after the other. For an example, refer to [Automation: turn on lights in rooms that are in use](#automation-turn-on-lights-in-rooms-that-are-in-use).
 
 ## Examples
