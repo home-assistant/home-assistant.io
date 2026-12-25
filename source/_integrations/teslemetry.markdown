@@ -104,6 +104,10 @@ The [Dispatch battery power](/actions/teslemetry.dispatch_battery_power/) action
 
 A paired energy site also gets the voltage and current of each solar string connected to your primary Powerwall 3, such as **PV string A voltage** and **PV string A current**. Like the other **Local** entities, each one is only created when your Powerwall reports its value.
 
+A paired energy site also gets two diagnostic sensors for its Powerwalls: **Energy left**, the energy stored in them, and **Total pack energy**, their total capacity. **Total pack energy** is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
+Tesla's cloud doesn't report these values, so unlike the other **Local** entities, both are created for every paired energy site.
+They stay unavailable until Home Assistant first reads them from your Powerwall, and whenever your Powerwall can't be reached.
+
 {% note %}
 Removing the Teslemetry integration doesn't revoke the access key from your Powerwall system, so other apps or integrations using the same key keep working.
 {% endnote %}
@@ -355,6 +359,7 @@ Only vehicle controls send commands over Bluetooth. While a paired vehicle that 
 |Sensor|Consumer imported from generator|No|Polling|
 |Sensor|Consumer imported from grid|No|Polling|
 |Sensor|Consumer imported from solar|No|Polling|
+|Sensor|Energy left|Yes|Local|
 |Sensor|Generator exported|Yes|Polling|
 |Sensor|Generator power|No|Polling|
 |Sensor|Grid exported|Yes|Polling|
@@ -386,6 +391,7 @@ Only vehicle controls send commands over Bluetooth. While a paired vehicle that 
 |Sensor|Solar generated|Yes|Polling|
 |Sensor|Solar power|Yes|Polling|
 |Sensor|Solar RGM power|No|Local|
+|Sensor|Total pack energy|No|Local|
 |Sensor|Version|Yes|Polling|
 |Sensor|VPP backup reserve|Yes|Polling|
 |Switch|Allow charging from grid|Yes|Polling|
