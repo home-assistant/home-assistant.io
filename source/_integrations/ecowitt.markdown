@@ -32,7 +32,7 @@ The following devices have been reported to work with the **Ecowitt** {% term in
   - **Ecowitt mobile app** (requires creating an Ecowitt account)
 
   - **Embedded web interface** by connecting to the device's Wi-Fi hotspot and opening `192.168.4.1` in a browser (no account required)
-- Your Home Assistant instance is accessible via HTTP. Ecowitt devices do not support HTTPS connections. If your instance only accepts HTTPS, refer to [TLS/SSL limitations](#tlsssl-limitations).
+- Your Home Assistant instance is reachable from the gateway. Older Ecowitt gateways can only upload over HTTP; some newer gateways (for example, the GW3000) offer an HTTPS option. See [TLS/SSL limitations](#tlsssl-limitations).
 
 {% include integrations/config_flow.md %}
 
@@ -60,7 +60,8 @@ The integration will display a Server IP / Host Name, Path, and Port. You can in
 1. Select **Weather Services** then scroll down to the **Customized** section.
 2. Under **Customized**, select 🔘 Enable and **Protocol Type Same As** 🔘 Ecowitt.
 3. Enter the Server IP / Host Name, Path, and Port from the integration.
-4. Save your settings.
+4. If the gateway shows a **Protocol** selector (HTTP / HTTPS), select the one that matches your setup. See [TLS/SSL limitations](#tlsssl-limitations).
+5. Save your settings.
 
 ## Supported functionality
 
@@ -129,9 +130,17 @@ The **Ecowitt** {% term integration %} provides the following {% term entities %
 
 ## TLS/SSL limitations
 
-Ecowitt devices do not support TLS/SSL connections (HTTPS). If your Home Assistant instance is configured to use HTTPS only, the Ecowitt integration will not work properly. You must ensure your Home Assistant instance is accessible via HTTP (non-secure) for the Ecowitt devices to successfully send data.
+Most Ecowitt gateways can only upload over plain HTTP.
+If your Home Assistant instance is configured for HTTPS only, those gateways cannot send data unless you also make Home Assistant reachable over HTTP.
+This can typically be done by adjusting your reverse proxy configuration or by using the NGINX app for Home Assistant, which can handle both HTTP and HTTPS traffic simultaneously.
 
-If you're using SSL/TLS for your Home Assistant instance, you'll need to configure your setup to accept both secure (HTTPS) and non-secure (HTTP) connections. This can typically be done by adjusting your reverse proxy configuration or by using the NGINX app for Home Assistant which can handle both HTTP and HTTPS traffic simultaneously.
+Some newer gateways offer an HTTPS option in their Customized upload settings.
+For example, this has been observed on the GW3000 running firmware V1.2.6.
+Such a gateway validates the certificate presented by Home Assistant against its built-in CA bundle, so HTTPS upload works without any HTTP listener when:
+
+- The **Server IP / Host Name** entered on the gateway is a hostname covered by the certificate's subject alternative names (not an IP address, unless the certificate includes that IP).
+- The gateway's DNS server resolves that hostname to your Home Assistant instance.
+- The Home Assistant HTTP server uses an SSL profile that accepts TLS 1.2 and the cipher suites these gateways offer. If you selected the **Modern** SSL profile (TLS 1.3 only), switch it to **Intermediate** under {% my network title="**Settings** > **System** > **Network**" %} > **HTTP server**.
 
 ## Removing the integration
 
