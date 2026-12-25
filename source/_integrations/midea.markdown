@@ -16,6 +16,7 @@ All control and status updates happen locally. During setup, you select one of s
 - Include Midea fans, lights, and the bathroom master in presence- or time-based automations so a room is ready before you walk in.
 - Track diagnostic data such as filter life, water tank level, and energy use, and get notified when a filter needs cleaning or a tank needs emptying.
 - Get notified when an air conditioner or dehumidifier reports an error, for example when it stops cooling or its water tank is removed.
+- Let an air conditioner regulate on a temperature sensor in the room instead of its own sensor at the indoor unit, using **Follow me**.
 
 ## Supported devices
 
@@ -125,6 +126,35 @@ Heating or cooling a room while a window is open wastes energy. Use this bluepri
 Use this blueprint to start cooling with a Midea air conditioner when a temperature sensor rises above a threshold, and stop again once the room has cooled down.
 
 {% blueprint_example blueprint="midea/midea_cool_room_when_too_warm.yaml" %}
+
+### Regulate on a room temperature sensor (Follow me)
+
+An air conditioner measures the temperature at its indoor unit, usually near the ceiling, which can differ a lot from where you sit. With **Follow me**, the unit regulates on a temperature it is sent instead. Setting the **Follow me temperature** number sends a value and turns **Follow me** on. The unit only accepts it while it is on, and goes back to its own sensor about 7 minutes after the last value, so keep sending it while the unit runs. The **Follow me** switch shows whether the unit is using it, and turns it off.
+
+```yaml
+automation:
+  - alias: "Living room AC follows the room sensor"
+    triggers:
+      - trigger: time_pattern
+        minutes: "/1"
+    conditions:
+      - condition: not
+        conditions:
+          - condition: state
+            entity_id: climate.living_room_air_conditioner
+            state:
+              - "off"
+              - "unknown"
+              - "unavailable"
+      - condition: template
+        value_template: "{{ is_number(states('sensor.living_room_temperature')) }}"
+    actions:
+      - action: number.set_value
+        target:
+          entity_id: number.living_room_air_conditioner_follow_me_temperature
+        data:
+          value: "{{ states('sensor.living_room_temperature') }}"
+```
 
 ## Known limitations
 
