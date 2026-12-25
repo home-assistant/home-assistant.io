@@ -82,13 +82,13 @@ In **Continuous** mode, the Twist has no number entities. Its LED ring shows the
 - **Battery voltage**
   - **Description**: The last measured battery voltage, in volts.
   - **Available for**: Flic 2, Flic Duo, and Flic Twist.
-  - **Remarks**: Disabled by default. To enable it, open the device page, select the entity, and turn on **Enabled**.
+  - **Remarks**: [Disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
 
 ## Data updates
 
 Flic buttons push their events to Home Assistant over Bluetooth the moment they happen, so pushes, holds, and rotations are reported immediately. There is no {% term polling %} interval to configure.
 
-Battery sensors use the voltage read when the button connects or reconnects. They do not make additional Bluetooth requests. The last value remains visible while the button is disconnected. After a Home Assistant restart, the sensors remain unknown until a new measurement is available.
+Battery sensors use the voltage read when the button connects or reconnects. They do not make additional Bluetooth requests. While the button is disconnected, the sensors are unavailable. They show a new measurement once the button reconnects.
 
 ## Known limitations
 
