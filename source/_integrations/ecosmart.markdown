@@ -50,12 +50,14 @@ The new key must belong to the same ecosmart account. A key for a different acco
 
 The integration creates one service device for every <abbr title="Installation Control Point">ICP</abbr> the API key can reach. An ICP is the fifteen-character number that identifies a New Zealand electricity connection, and it appears on your bill. If you have several properties, you get one device per property, each named by its ICP and modeled by its grid exit point, which is the substation where the local network draws power off the national grid.
 
-Every device carries one sensor. It reports cents per kWh including <abbr title="goods and services tax">GST</abbr>, the unit New Zealand power bills are written in. This is the wholesale energy price, not the complete retail rate; network losses, lines charges, metering, levies, and the ecosmart service fee are not included. Prices can be negative when the market is oversupplied. That is genuine, and the sensor passes it straight through.
+Every device carries two sensors, both based on the wholesale price at your grid exit point. Prices can be negative when the market is oversupplied. That is genuine, and the sensors pass it straight through.
 
 ### Sensors
 
 - **Spot price**
-  - **Description**: The wholesale price at your grid exit point right now.
+  - **Description**: The wholesale price right now, in cents per kWh including <abbr title="goods and services tax">GST</abbr>, the unit New Zealand power bills are written in. This is the wholesale energy price, not the complete retail rate; network losses, lines charges, metering, levies, and the ecosmart service fee are not included.
+- **Sell price**
+  - **Description**: What each kWh you send to the grid earns right now, in New Zealand dollars per kWh excluding GST. When it is negative, sending power to the grid costs you money. Any credit or charge from your network for exported power is not included.
 
 {% include integrations/actions.md %}
 
@@ -68,14 +70,22 @@ The market republishes the spot price roughly every five minutes, and the integr
 ## Known limitations
 ### Price availability
 
-The sensor does not guess. When it does not have a value it can stand behind, it reports `unavailable`, and your automations should handle that.
+The sensors do not guess. When they do not have a value they can stand behind, they report `unavailable` or `unknown`, and your automations should handle that.
 
-- The spot price is unavailable when the most recent published price is stale, or carries no value. A price more than about fifteen minutes old must never be what tells a battery to charge.
-- The spot price is unavailable while the ecosmart API cannot be reached, and it recovers on the next successful poll.
+- Both prices are unavailable when the most recent published price is stale. A price more than about fifteen minutes old must never be what tells a battery to charge.
+- Both prices are unavailable while the ecosmart API cannot be reached, and they recover on the next successful poll.
+- Both prices are unknown when the most recent published price carries no value.
 
 ### Energy dashboard costs
 
 The spot price is in cents per kWh, and it is the wholesale price only. Don't use it as the electricity price in the [Energy dashboard](/docs/energy/). The dashboard would treat the value as dollars per kWh, so costs would come out 100 times too high, and they would still leave out line charges, losses, and fees.
+
+The sell price is in dollars per kWh, so the dashboard reads it correctly. To track what your exported power earns:
+
+1. Go to {% my config_energy title="**Settings** > **Dashboards** > **Energy**" %}, and add or edit your grid connection.
+2. Under **Energy exported to grid**, select the energy sensor that measures what you export.
+3. Set **Export compensation** to **Use an entity with current rate**.
+4. Select the **Sell price** sensor.
 
 ### Adding or removing a property
 
