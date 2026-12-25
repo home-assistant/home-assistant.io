@@ -1,5 +1,5 @@
 ---
-description: Get current weather and forecasts for mainland China cities with Xiaomi Weather in Home Assistant.
+description: Get current weather, forecasts, and air quality for cities in mainland China with Xiaomi Weather.
 ha_release: 2026.11
 ha_domain: xiaomi_weather
 related:
@@ -55,6 +55,25 @@ Missing measurements are omitted, but other available measurements for the same 
 
 Use the standard [**Get weather forecasts**](/actions/weather.get_forecasts/) action to retrieve daily, hourly, or twice-daily forecasts.
 
+### Air quality sensors
+
+When the integration loads, Home Assistant adds a sensor for each air quality measurement available for your city.
+If Xiaomi starts reporting a new measurement later, reload the integration to add its sensor.
+
+The air quality index (AQI) sensor works with any data source.
+
+Xiaomi doesn't specify units for pollutant concentrations.
+We used sample readings to determine the units for each source in the table.
+Home Assistant uses only these sources for pollutant concentrations.
+
+| Data source | Carbon monoxide | PM2.5, PM10, nitrogen dioxide, ozone, and sulfur dioxide |
+| --- | --- | --- |
+| China National Environmental Monitoring Centre (中国环境监测总站) | mg/m³ | µg/m³ |
+
+If an update succeeds but a reading is missing, the corresponding sensor shows **Unknown**.
+Concentration sensors also show **Unknown** if the source is missing or isn't listed in the table.
+If the weather request fails, the sensors become **Unavailable**.
+
 ## Xiaomi Weather automation examples
 
 You can use the current weather conditions to create reminders in Home Assistant.
@@ -108,7 +127,7 @@ The integration retrieves weather data every 15 minutes. Forecast requests use t
 
 - Only mainland China cities are supported.
 - City names and regions returned during setup may appear in Chinese.
-- Air quality, weather alerts, and precipitation amounts are not provided by this integration.
+- Weather alerts and precipitation amounts are unavailable.
 - The integration uses an undocumented Xiaomi Weather service. Changes to that service may affect availability.
 
 ## Troubleshooting
