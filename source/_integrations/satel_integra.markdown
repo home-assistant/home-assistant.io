@@ -49,6 +49,16 @@ Integration encryption key:
     for the ETHM-1 Plus module. Leave empty if not using an encrypted connection.
 {% endconfiguration_basic %}
 
+### Automatic discovery
+
+During initial setup, Home Assistant checks the connection and then scans for configured partitions, zones assigned to a partition, and configured outputs.
+
+- **Partitions** are added as alarm control panel entities.
+- **Zones** are added as generic binary sensors, with temperature sensing turned off.
+- **Outputs** are added as switches for the **MONO Switch**, **BI Switch**, **Shutter Up**, and **Shutter Down** functions. Other outputs are added as read-only binary sensors.
+
+Home Assistant shows scan progress and, when the scan succeeds, adds all results as subentries. It uses the names reported by the panel when available. If the scan fails or finds nothing, the **Continue without discovery results** step lets you finish setup without adding any resources from the scan.
+
 {% include integrations/option_flow.md %}
 
 {% configuration_basic %}
@@ -58,10 +68,25 @@ Code:
 
 ## Configuring partitions, zones, and outputs
 
-After setting up the connection details, you can configure partitions, zones, and outputs as **Subentries** on the {% my integration domain="satel_integra" title="**Satel Integra**" %} integration page.
+If discovery didn't find a resource or you add resources to the panel after setup, run rediscovery or add the resource manually.
 
-A list of all partition, zone, and output IDs can be acquired by running the DLOADX program and connecting to your alarm.
-To create the respective entities, select the **Add partition**, **Add zone**, **Add output**, or **Add switchable output** buttons. Follow the instructions in the UI to set up the individual entities.
+### Rediscovering resources
+
+Before rediscovering resources, make sure the integration is running and connected to the alarm panel.
+
+1. Open the {% my integration domain="satel_integra" title="**Satel Integra**" %} integration page.
+2. On the integration entry, open the three dots {% icon "mdi:dots-vertical" %} menu and select **Reconfigure**.
+3. Select **Rediscover resources**.
+
+Home Assistant scans for the same resources as during initial setup and adds only those that are not already configured. Existing names and settings are preserved, including whether an output is configured as a switch or a read-only binary sensor. Resources that are no longer found are not removed.
+
+If new resources are added, the integration reloads to make them available. If the scan fails or all resources are already configured, no changes are made.
+
+To update the host, port, or integration encryption key instead, select **Change connection settings** from the **Reconfigure** menu.
+
+### Adding resources manually
+
+On the {% my integration domain="satel_integra" title="**Satel Integra**" %} integration page, select **Add partition**, **Add zone**, **Add output**, or **Add switchable output** and follow the on-screen instructions. You can look up the partition, zone, or output number in DLOADX.
 
 Result: Each partition has its own alarm panel. Each zone has a main binary sensor for its violation state, plus **Tamper**, **Bypass**, **Alarm**, **Alarm memory**, **Tamper alarm**, and **Tamper alarm memory** binary sensors that are disabled by default. Each output has a binary sensor, and each switchable output has a switch. Each zone with temperature sensor support enabled also gets a sensor.
 
@@ -86,7 +111,7 @@ For example:
 
 #### Zone sensors
 
-Each configured zone has a main binary sensor named after the zone. It reports whether the panel detects a zone violation, such as motion or an open door. The sensor uses the type selected when configuring the zone, such as motion or door, to display its state. A zone violation is not the same as a triggered alarm.
+Each configured zone has a main binary sensor named after the zone. It reports whether the panel detects a zone violation, such as motion or an open door. If you select a sensor type when configuring the zone, Home Assistant uses that type to display its state. A zone violation is not the same as a triggered alarm.
 
 Each zone also has the following additional binary sensors:
 
