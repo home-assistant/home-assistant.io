@@ -208,7 +208,7 @@ ENGIE Belgium asks for a captcha when it flags the IP address you sign in from, 
 
 #### Resolution
 
-If you use a VPN, turn it off. Otherwise, connect Home Assistant to another network. Then sign in again.
+Disable the VPN used by Home Assistant, or connect Home Assistant to a different network with a different public IP. Then sign in again.
 
 {% enddetails %}
 
