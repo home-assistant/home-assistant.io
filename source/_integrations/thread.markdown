@@ -198,21 +198,26 @@ If you want to migrate to a Home Assistant Connect ZBT-2, follow the steps in th
 
 ## Sharing Thread network credentials with another border router
 
-Follow these steps if you want to add a border router from another vendor to your Home Assistant Thread network. This uses Thread 1.4 credential sharing (also called ePSKc): the Home Assistant border router generates a temporary, one-time code, which the app of the other border router uses to join the network. You don't have to look up or enter the network key: it is transferred directly between the border routers over an encrypted connection and is never shown.
+Follow these steps if you want to add a border router from another vendor to your Home Assistant Thread network.
+This uses Thread 1.4 credential sharing (also called ePSKc): the Home Assistant border router generates a temporary, one-time code, which the app of the other border router uses to join the network.
+You don't have to look up or enter the network key: it is transferred over an encrypted connection and is never shown.
 
-{% note %}
-While the code is valid, the app that enters it gets administrative access to your Thread network, not just permission to join it. Only share the code with a border router you trust.
-{% endnote %}
+{% warning %}
+The app that uses the code gets administrative access to your Thread network, and it can keep the network credentials after the code has expired.
+Only share the code with a border router you trust.
+{% endwarning %}
 
 ### Prerequisites
 
-- A Home Assistant Thread network with an OpenThread Border Router that supports credential sharing. The share icon is only shown if the **OpenThread Border Router** app of a border router on that network supports credential sharing.
+- A Home Assistant Thread network with an OpenThread Border Router that supports credential sharing.
+  If you use the **OpenThread Border Router** app, you need version 3.3.0 or later.
+  The share icon is only shown if a border router on that network supports credential sharing.
 - A border router whose app supports joining an existing Thread network with a Thread administration passcode (Thread 1.4).
 - The phone running that app is on the same local network as the Home Assistant border router.
 
 ### To share the credentials with another border router
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %}, select the **Thread** integration, then select **Configure**.
+1. Go to {% my config_thread title="**Settings** > **Connectivity** > **Thread**" %}.
 2. In the box of your Home Assistant Thread network, select the {% icon "mdi:qrcode" %} **Share network credentials** icon.
    - **Result**: A dialog opens, showing a QR code, a nine-digit code, and how long the code is still valid.
 3. In the app of the border router you want to add, select the option to join an existing Thread network. Then scan the QR code or enter the nine-digit code.
@@ -269,6 +274,9 @@ You can only set a Thread network as preferred if the credentials are known.
 Having multiple <abbr title="Thread border routers">TBRs</abbr> from different vendors can result in separate networks using different credentials. This prevents devices from roaming between the Thread networks. In theory, it would be better to join all Thread networks into a single network to increase the size of the mesh network. A dense mesh network should lead to better <abbr title="radio frequency">RF</abbr> coverage and better link quality, which lowers transmission latencies, making communication faster.
 
 A new Home Assistant border router can join an existing Thread network from another vendor. For the steps, refer to [Case 2: Creating a Home Assistant border router when there is an existing network](#case-2-creating-a-home-assistant-border-router-when-there-is-an-existing-network).
+
+A border router from another vendor can also join your Home Assistant Thread network.
+For the steps, refer to [Sharing Thread network credentials with another border router](#sharing-thread-network-credentials-with-another-border-router).
 
 ## Troubleshooting
 
