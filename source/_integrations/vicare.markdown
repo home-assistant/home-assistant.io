@@ -90,6 +90,14 @@ Sensors and binary sensors cover temperatures, pressures, energy and gas consump
 
 The rooms of a ViCare room control appear as separate devices named **Room 0**, **Room 1**, and so on, each with a temperature and a humidity sensor and a **Window** and a **Condensation risk** binary sensor. The Viessmann API does not provide the room names, so rename the devices and assign them to areas as needed.
 
+Rooms that report their heating setpoints also have the following diagnostic sensors:
+
+- **Comfort heating temperature**: the target temperature set for the comfort level
+- **Normal heating temperature**: the target temperature set for the normal level
+- **Reduced heating temperature**: the target temperature set for the reduced level
+
+These sensors are read-only. To change the temperatures, use the ViCare app.
+
 Vitoset Aqua water softeners have the following sensors:
 
 - **Salt supply**: the number of days the salt lasts
