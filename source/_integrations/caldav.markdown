@@ -22,7 +22,7 @@ as one of these entity types:
 - A [todo](/integrations/todo) entity which tracks the number of active items
 on the to-do list.
 
-The WebDAV entities are updated roughly every 15 minutes.
+Home Assistant checks for [updates](#data-updates) roughly every 15 minutes.
 
 {% include integrations/config_flow.md %}
 
@@ -201,6 +201,35 @@ The todo entity is the number of incomplete items on the to-do list. See the
 actions that can be used in automations.
 
 Items are listed by the position Nextcloud Tasks and Tasks.org save when you sort by hand, otherwise by the time they were created. Moving an item in the [to-do list card](/dashboards/todo-list/) saves its new position on the server, where these apps pick it up.
+
+## Data updates
+
+Home Assistant checks each CalDAV calendar entity for changes every 15 minutes by default.
+Dashboards that display the same calendar share that schedule, but each dashboard can also request events for the dates it displays.
+If you added the calendar through the UI and the server supports change tracking, Home Assistant can skip downloading events again when nothing has changed.
+It still refreshes events periodically and after you create an event in Home Assistant.
+If the server doesn't support change tracking, or you set up the calendar in YAML, Home Assistant searches for events on each check.
+
+### Checking a calendar more often
+
+If you need to see changes sooner, you can use an automation to request updates for a specific calendar.
+This example checks one calendar every 5 minutes without changing the schedule for other calendars or to-do lists.
+More frequent checks increase requests to your provider, especially if an open dashboard reloads events on each update.
+
+1. Go to {% my automations title="**Settings** > **Automations & scenes**" %} and select **Create automation** > **Create new automation**.
+2. Under **When**, select **Add trigger** and choose [**Time pattern**](/triggers/time_pattern/).
+   Enter `/5` in **Minutes** and leave **Hours** and **Seconds** empty.
+3. Under **Then do**, select **Add action** and choose [**Update entity**](/actions/homeassistant.update_entity/) (`homeassistant.update_entity`).
+   Select the calendar entity from the CalDAV integration that you want to update.
+4. Save the automation and check its traces to confirm it runs every 5 minutes.
+
+If your provider limits requests or the calendar becomes unavailable, turn off the automation to return to the default schedule.
+
+{% note %}
+For an iCloud calendar added through CalDAV, you can try `/1` to check one calendar every minute.
+This is an example, not a recommended interval from Apple.
+It doesn't apply to calendars added through the separate [iCloud integration](/integrations/icloud/).
+{% endnote %}
 
 ## Troubleshooting
 
