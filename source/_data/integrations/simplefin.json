@@ -3,7 +3,7 @@
   "name": "SimpleFin",
   "integration_type": "service",
   "codeowners": [
-    "@scottg489",
+    "@ScottG489",
     "@jeeftor"
   ],
   "config_flow": true,

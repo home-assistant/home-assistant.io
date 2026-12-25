@@ -3,7 +3,7 @@
   "name": "Homevolt",
   "integration_type": "device",
   "codeowners": [
-    "@danielhiversen",
+    "@Danielhiversen",
     "@liudger"
   ],
   "config_flow": true,

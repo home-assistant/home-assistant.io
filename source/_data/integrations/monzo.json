@@ -3,7 +3,7 @@
   "name": "Monzo",
   "integration_type": "service",
   "codeowners": [
-    "@jakemartin-icl"
+    "@JakeMartin-ICL"
   ],
   "config_flow": true,
   "iot_class": "cloud_polling",

@@ -3,7 +3,7 @@
   "name": "Airthings",
   "integration_type": "hub",
   "codeowners": [
-    "@danielhiversen",
+    "@Danielhiversen",
     "@LaStrada"
   ],
   "config_flow": true,

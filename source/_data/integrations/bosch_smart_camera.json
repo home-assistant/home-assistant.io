@@ -19,6 +19,7 @@
     "camera",
     "diagnostics",
     "light",
+    "number",
     "sensor",
     "switch",
     "update"

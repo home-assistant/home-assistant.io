@@ -1,9 +1,11 @@
 {
   "domain": "qrcode",
   "name": "QR Code",
-  "integration_type": "system",
   "iot_class": "calculated",
   "quality_scale": "legacy",
+  "categories": [
+    "ai_voice.image_recognition"
+  ],
   "platforms": [
     "image_processing"
   ]

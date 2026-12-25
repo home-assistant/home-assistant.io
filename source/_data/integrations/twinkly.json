@@ -4,7 +4,7 @@
   "integration_type": "device",
   "codeowners": [
     "@dr1rrb",
-    "@Robbie1221",
+    "@RobBie1221",
     "@Olen"
   ],
   "config_flow": true,

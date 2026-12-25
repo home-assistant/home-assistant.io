@@ -3,7 +3,7 @@
   "name": "Redgtech",
   "integration_type": "service",
   "codeowners": [
-    "@jonhsady",
+    "@Jonhsady",
     "@luan-nvg"
   ],
   "config_flow": true,

@@ -3,8 +3,8 @@
   "name": "Deako",
   "codeowners": [
     "@sebirdman",
-    "@balake",
-    "@deakolights",
+    "@Balake",
+    "@DeakoLights",
     "@iulianmac"
   ],
   "config_flow": true,

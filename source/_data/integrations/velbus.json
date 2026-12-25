@@ -3,7 +3,7 @@
   "name": "Velbus",
   "integration_type": "hub",
   "codeowners": [
-    "@Cereal2nd",
+    "@cereal2nd",
     "@brefra"
   ],
   "config_flow": true,

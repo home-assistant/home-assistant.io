@@ -3,7 +3,7 @@
   "name": "RFXCOM RFXtrx",
   "integration_type": "hub",
   "codeowners": [
-    "@danielhiversen",
+    "@Danielhiversen",
     "@elupus",
     "@RobBie1221"
   ],

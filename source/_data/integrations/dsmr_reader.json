@@ -4,7 +4,7 @@
   "integration_type": "device",
   "codeowners": [
     "@sorted-bits",
-    "@glodenox",
+    "@Glodenox",
     "@erwindouna"
   ],
   "config_flow": true,
