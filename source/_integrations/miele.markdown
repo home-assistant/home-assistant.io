@@ -33,6 +33,21 @@ Endpoints for the new generations are not yet available and will be released in 
 
 Make sure that you have your username, password, and country available for your Miele account.
 
+To choose which appliances to share, use your own [application credentials](/integrations/application_credentials/).
+If you use Home Assistant Link, you can skip this step.
+
+{% details "Getting personal application credentials" %}
+
+If you already have a Miele client ID and client secret, reuse them.
+Registering the same email address again invalidates your existing credentials, including any you use with other applications.
+
+1. On the [Miele developer site](https://developer.miele.com/get-involved), enter an application name and your email address.
+2. Select **Register** and follow the instructions in the email from Miele.
+3. Save your client ID and client secret.
+4. [Add the application credentials](/integrations/application_credentials/#manual-setup) for **Miele** in Home Assistant.
+
+{% enddetails %}
+
 {% details "I have manually disabled My Home Assistant" %}
 
 If you don't have [My Home Assistant](/integrations/my) on your installation,
@@ -48,7 +63,26 @@ Internal examples: `http://192.168.0.2:8123/auth/external/callback`, `http://hom
 
 {% include integrations/config_flow.md %}
 
-The integration configuration may ask for *Client ID* and *Client Secret*. See [Troubleshooting](/integrations/miele/#troubleshooting) below and [Application Credentials](/integrations/application_credentials) for more details.
+If you select your own application credentials during setup, you can choose which appliances to share.
+Home Assistant Link handles sign-in separately and skips this option.
+
+{% configuration_basic %}
+Choose which appliances to share:
+  description: "This option is on by default for new connections. On the Miele sign-in page, select the appliances you want Home Assistant to monitor and control. If appliance selection is unavailable in your country, turn off this option to use the legacy sign-in."
+{% endconfiguration_basic %}
+
+### Changing which appliances you share
+
+Existing connections keep their sign-in method until you change it.
+
+1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select **Miele**.
+2. Next to your entry, select the three dots {% icon "mdi:dots-vertical" %} menu, then select **Reconfigure**.
+3. If prompted, select your personal application credentials.
+4. Turn on **Choose which appliances to share** and submit the form.
+5. Sign in to Miele and select all the appliances you want to share.
+
+If you cancel, Home Assistant keeps your previous connection.
+Appliances you stop sharing can remain in Home Assistant as unavailable devices.
 
 ## Supported functionality
 
@@ -220,16 +254,10 @@ When the configuration entry is loaded or after a streaming error (for example a
 
 ## Troubleshooting
 
-{% details "Manual entry of authentication credentials" %}
+{% details "Home Assistant asks for a client ID and client secret" %}
 
-Follow these instructions if you are instructed to do so by a developer or by Miele support. It is not needed for normal use of the integration.
-
-- Visit [https://www.miele.com/developer](https://www.miele.com/f/com/en/register_api.aspx) and sign up for a developer account.
-- Enter an arbitrary name for your connection and the email of your login for the original Miele app.
-- On success, you will get an email with an activation link. Press the **Activate** button. Make note of the client ID and secret - you will need them for the next step.
-You may be prompted to create an [Application - The provided Miele User Account email address must be all lowercase; otherwise, it will result in authentication failures.
-- The password should not contain any special characters. Even though it works in the Miele app, it may not work with the API.
-- Allow a couple of minutes to get the activation email. All changes in the developer portal take a couple of minutes before the change is implemented. Save your credentials as you will need them later.
+If Home Assistant asks for application credentials, follow the [instructions for personal application credentials](#prerequisites).
+Enter the client ID and client secret you received from Miele.
 
 {% enddetails %}
 
