@@ -126,7 +126,7 @@ The integration will create a climate entity to control the vehicle's climate co
 - Change to one of the three keep modes: Keep, Pet, and Camp
 - Turn on and off
 
-The passenger set temperature is shown as a sensor but cannot be changed by Tessie.
+The **Passenger climate** entity, disabled by default, controls the front passenger temperature. Its **Sync with driver** preset sets the passenger temperature to the driver temperature, and its **Split** preset lets you set a separate passenger temperature. Tesla does not report whether the front temperatures are synced, so the preset shows **Sync with driver** whenever both temperatures are equal. While the passenger temperature is split, changing the **Climate** temperature keeps the passenger temperature.
 
 ### Cover
 
@@ -501,7 +501,7 @@ Energy product data should update regularly without restrictions.
 
 ## Known limitations
 
-- **Passenger temperature control**: The passenger set temperature is shown as a sensor but cannot be changed through Tessie or Home Assistant. Only the driver's temperature can be controlled.
+- **Passenger climate sync state**: Tesla does not report whether the front temperatures are synced, so the **Passenger climate** entity shows the **Sync with driver** preset whenever the driver and passenger temperatures are equal.
 - **Field update frequency**: Some vehicle data fields may not update frequently depending on your Tessie subscription tier and field configuration settings.
 - **No reconfiguration**: The integration cannot be reconfigured through the UI. To change your API token or settings, you must remove and re-add the integration.
 - **Software updates**: Vehicle software updates can only be installed from Home Assistant after they have finished downloading to the vehicle.
