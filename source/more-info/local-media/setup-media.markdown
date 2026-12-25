@@ -76,6 +76,9 @@ You can expose more than one media directory to the media browser. For example, 
 
 ### Prerequisites
 
+- All directories you want to add must already exist and be accessible to Home Assistant.
+- If you use Home Assistant Container, mount the additional directories into the container first.
+  Use the paths inside the container, not the paths on the host.
 - If you want to use media from a network storage, connect the network storage first.
   - Refer to the [instructions on how to connect network storage](/common-tasks/os/#network-storage).
   - Once connected, the media from network storage is automatically added to the local media browser.
@@ -83,19 +86,27 @@ You can expose more than one media directory to the media browser. For example, 
 ### To add additional media directories
 
 1. Open your {% term "`configuration.yaml`" %} file.
-2. Under `homeassistant:`, add a `media_dirs:` entry with one or more directories:
+2. Under `homeassistant:`, add a `media_dirs:` entry with one or more directories.
+   If your configuration already contains a `homeassistant:` section, add `media_dirs:` to that section instead of creating another one.
 
     ```yaml
     homeassistant:
       media_dirs:
-        media: /media
-        recordings: /mnt/recordings
-        photos: /mnt/photos
+        local: "/media"
+        recordings: "/PATH_TO_YOUR_RECORDINGS"
+        photos: "/PATH_TO_YOUR_PHOTOS"
     ```
 
-    Each key is the label that appears as the folder name in the media browser. For example, `recordings` will show up as "recordings" in the media browser, pointing to `/mnt/recordings` on disk.
+    Replace the placeholder paths with the actual paths to your existing directories, and remove any entries you don't need.
+    Choose a key for each directory.
+    The key is used in media links.
+    The folder name in the media browser comes from the directory path.
+    Use lowercase letters, numbers, and single underscores between them, such as `home_videos`.
+    For example, if you add `home_videos: /mnt/recordings`, the media browser shows a folder called "recordings", while its media links use the `home_videos` key.
 
-    The folders under `media_dirs` replace the default media folder. To keep your `/media` folder in the media browser, add it too, like `media: /media` in the example above.
+    The folders under `media_dirs` replace the default media folder.
+    To keep the default `/media` folder and links that use the `local` key, include `local: "/media"` as shown above.
+    If you already use a different key, keep it to preserve existing media links.
 
 3. Save the file, and [restart Home Assistant](/common-tasks/general/restarting/#restarting-home-assistant) to apply the changes.
    - A quick reload doesn't apply changes to `media_dirs`.
