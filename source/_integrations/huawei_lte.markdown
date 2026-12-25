@@ -89,11 +89,12 @@ To enable the entity:
 
 1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
 2. Select the **Huawei LTE** integration, then select your router.
-3. Show the entities that are not shown, then select **SMS received**.
-4. Open the entity settings, turn on **Enabled**, and select **Update**.
+3. Select the link with the number of disabled entities, for example, **+1 disabled entity**. Then select **SMS received**.
+4. Select **Settings** {% icon "mdi:cog-outline" %}, turn on **Enabled**, and select **Update**.
 
 The event has these attributes:
 
+- `event_type`: Always `received`, shown as **Received** in the UI.
 - `sms_id`: The ID of the message on the router.
 - `phone`: The sender of the message.
 - `content`: The text of the message.
@@ -109,6 +110,7 @@ It does keep the latest event, so the entity can be restored after a restart.
 ### Automation: Forwarding incoming SMS messages to your phone
 
 Read the messages your router receives, wherever you are.
+Replace `event.e3372_sms_received` with the entity ID of your router's **SMS received** entity.
 
 - **Trigger**: Event received
   - **Target**: SMS received (`event.e3372_sms_received`)
@@ -134,9 +136,9 @@ automation: |
         entity_id: notify.my_device
       data:
         title: >
-          SMS from {{ state_attr('event.e3372_sms_received', 'phone') }}
+          SMS from {{ trigger.to_state.attributes.phone }}
         message: >
-          {{ state_attr('event.e3372_sms_received', 'content') }}
+          {{ trigger.to_state.attributes.content }}
   mode: queued
 {% endexample %}
 
@@ -148,6 +150,7 @@ automation: |
 - Messages that arrive while Home Assistant isn't running, or before the first check after a start, don't trigger the event.
 - Only the 20 newest messages are read at each check. If more messages arrive between two checks, some don't trigger the event.
 - A long SMS that the router stores in several parts triggers one event for each part.
+- If debug logging is enabled for the integration, the logs contain the phone numbers and the text of your messages. Check them before you share them.
 
 ## Tested devices
 
