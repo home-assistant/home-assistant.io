@@ -85,6 +85,12 @@ The `process` binary sensor needs to be configured by the config entry options. 
 
 You can select from the pre-populated list (current running processes) or manually enter the process name, to which a binary sensor will be created per selected `process`.
 
+## Remove resources imported from YAML
+
+If you imported the integration from a YAML configuration, the options also show a collapsed **Imported YAML resources** section. It lists the resources from your YAML configuration. To remove a resource, deselect it and select **Submit**. You cannot add resources in this section.
+
+When you remove a disk resource and the disk is not mounted, the integration also removes its sensor.
+
 ## Disk usage
 
 {% note %}
