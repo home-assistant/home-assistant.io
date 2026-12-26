@@ -109,7 +109,8 @@ Charging when electricity is cheapest is a common use of this integration. Here 
 
 Start charging every evening when your off-peak tariff begins.
 
-- **Trigger**: Time: 23:00
+- **Trigger**: Time
+  - **At time**: 23:00
 - **Action**: Turn on switch
   - **Target**: Charge switch of the charger (`switch.besen_charge`)
 
@@ -133,7 +134,8 @@ automation: |
 
 Stop charging every afternoon before your peak tariff begins.
 
-- **Trigger**: Time: 17:00
+- **Trigger**: Time
+  - **At time**: 17:00
 - **Action**: Turn off switch
   - **Target**: Charge switch of the charger (`switch.besen_charge`)
 

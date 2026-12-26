@@ -66,11 +66,13 @@ automation: |
 
 If you want a siren to stop after a set time, you can check whether it is still on before turning it off. This automation checks every minute and turns off the patio siren after it has stayed on for 5 minutes.
 
-- **Trigger**: Time pattern: Every minute
+- **Trigger**: Time pattern
+  - **Minutes**: `/1`
 - **Condition**: Siren is on
   - **Target**: Patio siren
   - **For at least**: 00:05:00
 - **Action**: Turn off siren
+  - **Target**: Patio siren
 
 {% details "YAML example for turning off a siren after 5 minutes" %}
 

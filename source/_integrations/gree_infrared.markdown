@@ -98,8 +98,11 @@ The following examples show how to automate a Gree air conditioner. For more ide
 
 ### Automation: Cooling the bedroom before bedtime
 
-- **Trigger**: Time: 21:30
-- **Condition**: Numeric state: **Home** zone is above 0
+- **Trigger**: Time
+  - **At time**: 21:30
+- **Condition**: Numeric state
+  - **Entity**: Home (`zone.home`)
+  - **Above**: 0
 - **Action**: Set thermostat target temperature
   - **Target**: Gree AC (`climate.gree_ac`)
   - **Temperature**: 24

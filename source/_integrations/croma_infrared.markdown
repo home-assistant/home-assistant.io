@@ -66,8 +66,11 @@ Here are a few ideas to get you started.
 
 If the TV is still on late at night, turn it off.
 
-- **Trigger**: Time: 23:30
-- **Condition**: State: Croma TV is on
+- **Trigger**: Time
+  - **At time**: 23:30
+- **Condition**: State
+  - **Entity**: Croma TV (`media_player.croma_tv`)
+  - **State**: On
 - **Action**: Turn off media player
   - **Target**: Croma TV (`media_player.croma_tv`)
 
@@ -95,7 +98,9 @@ automation: |
 
 When someone presses the doorbell, pause what is playing so you don't miss anything.
 
-- **Trigger**: State: Doorbell (`binary_sensor.doorbell`) changes to on
+- **Trigger**: State changed
+  - **Entity**: Doorbell (`binary_sensor.doorbell`)
+  - **To**: On
 - **Action**: Pause media
   - **Target**: Croma TV (`media_player.croma_tv`)
 

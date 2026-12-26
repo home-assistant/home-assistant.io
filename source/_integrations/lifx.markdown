@@ -234,7 +234,7 @@ Pulse the living room lights a few times so you notice the doorbell even if the 
 - **Trigger**: State changed
   - **Entity**: Doorbell sensor
   - **To**: On
-- **Action**: LIFX: Pulse effect
+- **Action**: Pulse effect
   - **Target**: Living room (`light.living_room`)
   - **Mode**: Breathe
   - **Color name**: `white`
@@ -249,7 +249,7 @@ Use the blueprint to pick the sensor, the lights, and the flash color without wr
 Start the Sky effect on a LIFX Ceiling light at sunset, using the slow sunset scene. To return the light to normal control later, use the [**Stop effect**](/actions/lifx.effect_stop/) action.
 
 - **Trigger**: Sunset
-- **Action**: LIFX: Sky effect
+- **Action**: Sky effect
   - **Target**: Bedroom ceiling (`light.bedroom_ceiling`)
   - **Sky type**: Sunset
   - **Speed**: `120` seconds
@@ -263,8 +263,8 @@ Use the blueprint to choose the lights, the sky type, the speed, and how long af
 Start a two-hour HEV cycle on a LIFX Clean light at 2 AM every night. The example runs from 2 AM to 4 AM, when rooms are most likely to be empty. If your schedule is different, adjust the start time. We strongly recommend running each cycle for at least two continuous hours.
 
 - **Trigger**: Time
-  - **At**: `02:00`
-- **Action**: LIFX: Set HEV cycle state
+  - **At time**: `02:00`
+- **Action**: Set HEV cycle state
   - **Target**: Bathroom (`light.bathroom`)
   - **Enable**: On
   - **Duration**: `7200` seconds

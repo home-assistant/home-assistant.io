@@ -119,7 +119,7 @@ Raise the hot water target to 60 °C when you feed more than 2 kW of solar power
 - **Trigger**: Numeric state crossed threshold
   - **Entity**: Your grid power sensor
   - **Below**: `-2000`
-  - **For**: 10 minutes
+  - **For at least**: 10 minutes
 - **Action**: Set water heater target temperature
   - **Target**: The **Domestic hot water** entity of your device
   - **Temperature**: `60`
@@ -151,7 +151,7 @@ Stop heating once it stays warm outside for a day, and keep the hot water runnin
 - **Trigger**: Numeric state crossed threshold
   - **Entity**: The **Outside temperature** sensor of your device
   - **Above**: `18`
-  - **For**: 24 hours
+  - **For at least**: 24 hours
 - **Action**: Select option
   - **Target**: The **Operating mode** select of your heating circuit
   - **Option**: **DHW only**
@@ -180,10 +180,10 @@ automation: |
 
 Get a notification when your heating has been unavailable in Home Assistant for an hour, for example because the gateway lost its connection.
 
-- **Trigger**: State
+- **Trigger**: State changed
   - **Entity**: The **Heating** climate entity of your device
   - **To**: Unavailable
-  - **For**: 1 hour
+  - **For at least**: 1 hour
 - **Action**: Send a notification message
   - **Target**: My Device (`notify.my_device`)
 
@@ -214,17 +214,17 @@ This automation saves the circulation schedule when everyone leaves, turns the p
 - **Trigger**: Numeric state crossed threshold
   - **Entity**: Home
   - **Below**: `1`
-- **Action**: Viessmann ViCare: Get circulation schedule
+- **Action**: Get circulation schedule
   - **Target**: Main water heater
   - **Response variable**: `saved`
-- **Action**: Viessmann ViCare: Set circulation schedule
+- **Action**: Set circulation schedule
   - **Target**: Main water heater
   - **Monday** to **Sunday**: selected, with no slots
 - **Action**: Wait for a trigger
   - **Trigger**: Numeric state crossed threshold
     - **Entity**: Home
     - **Above**: `0`
-- **Action**: Viessmann ViCare: Set circulation schedule
+- **Action**: Set circulation schedule
   - **Target**: Main water heater
   - **Data** (in YAML mode): the saved schedule of the water heater, as shown in the example YAML
 
@@ -271,8 +271,8 @@ This automation turns off the circulation pump on Saturday and Sunday every Frid
 
 - **Trigger**: Time
   - **At time**: `20:00:00`
-  - **Weekdays**: Friday
-- **Action**: Viessmann ViCare: Set circulation schedule
+  - **Days of the week**: Friday
+- **Action**: Set circulation schedule
   - **Target**: Main water heater
   - **Saturday** and **Sunday**: selected, with no slots
 

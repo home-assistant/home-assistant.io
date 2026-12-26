@@ -97,7 +97,7 @@ When you leave home, you want to know about motion on the driveway camera. This 
 - **Trigger**: Zone left
   - **Target**: You
   - **Zone**: Home
-- **Action**: FFmpeg: Start
+- **Action**: Start
   - **Entity**: Driveway motion (`binary_sensor.driveway_motion`)
 
 {% details "YAML example for starting motion analysis when you leave" %}
@@ -126,7 +126,7 @@ When you're home, you don't need motion alerts from the driveway camera. Stoppin
 - **Trigger**: Zone entered
   - **Target**: You
   - **Zone**: Home
-- **Action**: FFmpeg: Stop
+- **Action**: Stop
   - **Entity**: Driveway motion (`binary_sensor.driveway_motion`)
 
 {% details "YAML example for stopping motion analysis when you get home" %}

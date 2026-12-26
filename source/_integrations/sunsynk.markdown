@@ -126,8 +126,18 @@ automation: |
 
 Turn on a water heater when the solar panels produce more than 3 kW for 10 minutes. Turn it off again when solar power drops below 1 kW.
 
-- **Trigger**: Numeric state: Solar power above 3000 for 10 minutes
-- **Action**: Turn on the water heater switch
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Inverter 1234567890 Solar power (`sensor.inverter_1234567890_solar_power`)
+  - **Above**: 3000
+  - **For at least**: 10 minutes
+  - **Trigger ID**: `on`
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Inverter 1234567890 Solar power (`sensor.inverter_1234567890_solar_power`)
+  - **Below**: 1000
+  - **For at least**: 10 minutes
+  - **Trigger ID**: `off`
+- **Action**: Turn on switch or Turn off switch, depending on the trigger ID, using the template from the YAML example
+  - **Target**: Water heater (`switch.water_heater`)
 
 {% details "YAML example for using excess solar power" %}
 

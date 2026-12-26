@@ -97,7 +97,7 @@ If you have created a counter helper to track missed chores, you can send a remi
   - **Target**: Chore reminder counter
 - **Action**: Send a notification message
   - **Target**: My Device (`notify.my_device`)
-- **Action**: Counter: Reset counter
+- **Action**: Reset counter
   - **Target**: Chore reminders counter
 
 {% details "YAML example for a maximum reminder counter" %}
@@ -131,7 +131,7 @@ If you use a counter helper to track short exercise breaks, you can stop increme
 - **Condition**: Counter value
   - **Target**: Exercise break counter
   - **Threshold type**: Below 5
-- **Action**: Counter: Increment counter
+- **Action**: Increment counter
   - **Target**: Exercise breaks counter
 
 {% details "YAML example for capping a daily counter" %}

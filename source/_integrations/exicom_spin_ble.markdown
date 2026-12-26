@@ -76,9 +76,11 @@ The integration talks to the charger locally, so automations that read or contro
 
 If your electricity tariff is cheaper at night, you can leave the vehicle plugged in and start charging when the off-peak period begins.
 
-- **Trigger**: Time: 22:00
-- **Condition**: State: The **Plug** binary sensor is on
+- **Trigger**: Time
+  - **At time**: 22:00
+- **Condition**: State
   - **Entity**: Plug sensor of the charger (`binary_sensor.ev_charger_plug`)
+  - **State**: On
 - **Action**: Turn on switch
   - **Target**: Charging switch of the charger (`switch.ev_charger_charging`)
 
@@ -106,8 +108,9 @@ automation: |
 
 The **Problem** binary sensor turns on when the charger reports an alarm, such as a mains fault. A notification lets you check on the charger before you need the vehicle.
 
-- **Trigger**: State: The **Problem** binary sensor turns on
+- **Trigger**: State changed
   - **Entity**: Problem sensor of the charger (`binary_sensor.ev_charger_problem`)
+  - **To**: On
 - **Action**: Send a notification message
   - **Target**: Your notification entity (`notify.my_device`)
   - **Message**: `The EV charger reports a problem.`
@@ -135,8 +138,10 @@ automation: |
 
 When the charging session closes, a notification tells you how much energy the session delivered.
 
-- **Trigger**: State: The **Charging** switch turns off
+- **Trigger**: State changed
   - **Entity**: Charging switch of the charger (`switch.ev_charger_charging`)
+  - **From**: On
+  - **To**: Off
 - **Action**: Send a notification message with the **Session energy** sensor value
   - **Target**: Your notification entity (`notify.my_device`)
   - **Message**: `Charging finished after {{ states('sensor.ev_charger_session_energy') }} kWh.`

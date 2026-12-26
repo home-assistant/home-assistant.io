@@ -69,7 +69,8 @@ automation: |
 
 If you sometimes forget to lock the door before bed, a gentle reminder can help. This automation runs at night and sends a phone notification if the front door has stayed unlocked for 10 minutes.
 
-- **Trigger**: Time: 22:00
+- **Trigger**: Time
+  - **At time**: 22:00
 - **Condition**: Lock is unlocked
   - **Target**: Front door lock
   - **Condition passes if**: Any

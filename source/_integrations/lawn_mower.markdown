@@ -67,7 +67,9 @@ automation: |
 
 If rain starts while the mower is active, you can stop the run early and send it back to the dock.
 
-- **Trigger**: State changed: Rain sensor turned on
+- **Trigger**: State changed
+  - **Entity**: Rain sensor (`binary_sensor.rain_detected`)
+  - **To**: On
 - **Condition**: Lawn mower is mowing
   - **Target**: Backyard mower
 - **Action**: Return lawn mower to dock

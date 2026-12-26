@@ -65,7 +65,8 @@ Each base station has a switch named after the station. Turn it on to wake the s
 
 Make sure the base stations are asleep at night, even if you forgot to turn them off.
 
-- **Trigger**: Time: 01:00:00
+- **Trigger**: Time
+  - **At time**: 01:00
 - **Action**: Turn off switch
   - **Target**: Your base stations
 

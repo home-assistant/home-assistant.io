@@ -91,7 +91,7 @@ The state of each AnyList to-do list shows the number of incomplete items. This 
 - **Trigger**: Numeric state crossed threshold
   - **Entity**: Groceries list
   - **Above**: `9`
-- **Action**: Persistent Notification: Create persistent notification
+- **Action**: Create persistent notification
   - **Message**: `There are at least 10 items on the grocery list.`
   - **Title**: `Time to go shopping`
 

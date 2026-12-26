@@ -115,7 +115,8 @@ automation: |
 If you prefer to install updates at a quieter time, this automation checks each
 evening whether an update is still available and starts the installation.
 
-- **Trigger**: Time: 21:00
+- **Trigger**: Time
+  - **At time**: 21:00
 - **Condition**: Update is available
   - **Target**: Office router update
 - **Action**: Install update

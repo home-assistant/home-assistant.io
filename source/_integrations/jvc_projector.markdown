@@ -194,8 +194,8 @@ The options of some selects depend on the model.
 
 This automation activates a lighting scene when the **Power** binary sensor turns on.
 
-- **Trigger**: Entity: State
-  - **Target**: JVC Projector Power (`binary_sensor.jvc_projector_power`)
+- **Trigger**: State changed
+  - **Entity**: JVC Projector Power (`binary_sensor.jvc_projector_power`)
   - **To**: On
 - **Action**: Activate scene
   - **Target**: Theater lights (`scene.theater_lights`)
