@@ -107,6 +107,14 @@ Heat pumps that report their current power consumption have a **Power consumptio
 
 Devices that report their PV strings, such as the Vitocharge VX3, have a **PV string _name_ power** sensor for each enabled PV string. The sensor is named after the string as configured on the device, for example, **PV string A power**. If a string has no name, its number is used instead, for example **PV string 0 power**. Comparing the strings can show a string that is failing or shaded. A **PV string _name_ voltage** sensor for each string is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
 
+Fuel cells that report their electricity production and grid exchange have the following sensors:
+
+- **Energy production total**: the electricity the fuel cell has produced in total
+- **Power import from grid** and **Power export to grid**: the power currently drawn from and fed into the grid
+- **Energy import from grid** and **Energy export to grid**: the total energy drawn from and fed into the grid
+
+You can use the energy sensors in the [energy dashboard](/docs/energy/).
+
 Gas boilers that report their target temperature have a **Boiler target temperature** sensor that shows the temperature the boiler currently heats its water to.
 
 Gas boilers that report why their burner stopped have a diagnostic sensor for each stop reason, such as **Normal burner stops**, **Burner stops by flame loss**, and **Burner stops without ignition at start**. Each sensor counts how often the burner has stopped for that reason in total. These sensors are disabled by default, so enable the ones you want to follow.
