@@ -15,6 +15,8 @@ Use this action to create a new preset on a Matter thermostat, or to change the 
 
 Your thermostat must support the Matter Thermostat cluster's presets feature for this action to work.
 
+Only users with administrator rights can run this action.
+
 {% include actions/ui_header.md %}
 
 To set a thermostat preset from an automation or a script:
@@ -38,13 +40,13 @@ Preset scenario:
   description: The scenario for a new preset. Required when adding a preset. See the list of scenarios below.
   required: false
 Name:
-  description: The display name for the preset, up to 64 characters. Required for a `user_defined` preset. Only used for scenarios that support custom names.
+  description: The display name for the preset, up to 64 bytes. Required for a `user_defined` preset. Only accepted for scenarios that the thermostat can name.
   required: false
 Heating setpoint:
-  description: The heating target temperature for the preset, in °C. Leave empty to keep the current value of an existing preset.
+  description: The heating target temperature for the preset, in °C. Required for a new preset on a thermostat that heats, and not accepted on one that doesn't. When editing a preset, leave empty to keep the current value.
   required: false
 Cooling setpoint:
-  description: The cooling target temperature for the preset, in °C. Leave empty to keep the current value of an existing preset.
+  description: The cooling target temperature for the preset, in °C. Required for a new preset on a thermostat that cools, and not accepted on one that doesn't. When editing a preset, leave empty to keep the current value.
   required: false
 {% endoptions_ui %}
 
@@ -97,15 +99,15 @@ preset_scenario:
   required: false
   type: string
 name:
-  description: The display name for the preset, up to 64 characters. Required for a `user_defined` preset.
+  description: The display name for the preset, up to 64 bytes in UTF-8. Required for a `user_defined` preset. Only accepted for scenarios that the thermostat can name.
   required: false
   type: string
 heating_setpoint:
-  description: The heating target temperature for the preset, in °C.
+  description: The heating target temperature for the preset, in °C. Required for a new preset on a thermostat that heats, and not accepted on one that doesn't. When editing a preset, omit this field to keep the current value.
   required: false
   type: float
 cooling_setpoint:
-  description: The cooling target temperature for the preset, in °C.
+  description: The cooling target temperature for the preset, in °C. Required for a new preset on a thermostat that cools, and not accepted on one that doesn't. When editing a preset, omit this field to keep the current value.
   required: false
   type: float
 {% endoptions_yaml %}
@@ -115,6 +117,8 @@ cooling_setpoint:
 ## Good to know
 
 - A new preset needs the setpoints its thermostat uses: a heating setpoint on a thermostat that heats, and a cooling setpoint on one that cools.
+- On a thermostat that can switch between heating and cooling automatically, the cooling setpoint must be above the heating setpoint by at least the minimum difference the thermostat requires.
+- A name can be up to 64 bytes long. Accented letters and emoji take more than one byte, so a name that uses them can hold fewer characters.
 - The thermostat limits how many presets it stores, in total and for each scenario, and the temperatures it accepts. Home Assistant checks these limits before it changes anything and tells you which one was reached.
 - When a thermostat has more than one preset of a scenario, the built-in preset keeps the plain scenario name, such as `home`. The other presets of that scenario show their name in brackets, such as `home (Guests)`. If they have no name, they show a short identifier from the thermostat instead.
 - The action needs a Matter Server version that supports atomic writes. If your Matter Server is too old, update it first.

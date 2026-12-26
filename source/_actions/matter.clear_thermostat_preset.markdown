@@ -12,6 +12,8 @@ Use this action to remove a preset from a Matter thermostat, for example a prese
 
 Your thermostat must support the Matter Thermostat cluster's presets feature for this action to work.
 
+Only users with administrator rights can run this action.
+
 {% include actions/ui_header.md %}
 
 To clear a thermostat preset from an automation or a script:
