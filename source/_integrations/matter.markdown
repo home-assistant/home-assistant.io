@@ -377,9 +377,7 @@ Home Assistant Matter updates currently don't work for Thread devices on a Threa
 
 Some Matter devices with a screen, such as TVs, can show text messages. For each device that supports this, Home Assistant adds a **Messages** notify {% term entity %}. Use it in your automations to show alerts and reminders on a screen you are already looking at.
 
-- To show a message with the default settings, use the [Send a notification message](/actions/notify.send_message/) action. The message has medium priority and is available for 60 seconds.
-- To choose the priority and the duration, use the [Present message](/actions/matter.present_message/) action.
-- To remove messages from the screen, use the [Cancel messages](/actions/matter.cancel_messages/) action.
+To show a message, use the [Send a notification message](/actions/notify.send_message/) action. The message has medium priority and is available for 60 seconds. It can be up to 256 characters long in plain English text. Accented letters, other scripts, and emoji count as more than one character.
 
 Messages can't turn on a device. If your TV is off, a message may expire before you turn it on.
 
