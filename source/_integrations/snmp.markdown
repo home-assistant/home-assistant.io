@@ -33,7 +33,7 @@ The setup flow asks for the following information, in this order:
       - **Username**
       - Optional: **Authentication key** and **Authentication protocol**, such as MD5 or SHA.
       - Optional: **Privacy key** and **Privacy protocol**, such as DES or AES. A privacy key requires an authentication key.
-      - Optional: **Context name**. You only need it if several SNMP v3 devices share the same host and port.
+      - Optional: **Context name**. Enter this if your device requires a specific SNMP v3 context.
    
 5. **Base OID**: The table column that lists the MAC addresses of the connected devices. For details, refer to [Base OID](#base-oid).
 
@@ -82,12 +82,14 @@ The trackers of the previous table are kept. An ARP style table only lists the d
 
 Every MAC address the table reports becomes a device of its own, connected through that MAC address and grouped under the SNMP device. Its tracker entity is named after the MAC address, for example `device_tracker.00_11_22_33_44_55`. For tables indexed by IP address, the entity also carries the `ip` attribute.
 
-Tracked devices are created as entities which are disabled by default.
+Tracked devices are created as entities which are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
 To enable a tracked device:
 
 1. Go to {% my entities title="**Settings** > **Devices & services** > **Entities**" %}.
-2. Select the SNMP device tracker entity.
-3. Select the {% icon "mdi:cog" %} icon and turn on **Enabled**.
+2. In **Filters**, under **Status**, select **Disabled**.
+3. Select the SNMP device tracker entity.
+4. Select the {% icon "mdi:cog" %} icon and turn on **Enabled**.
+5. Select **Update**.
 
 ### Polling
 
@@ -472,7 +474,7 @@ switch:
 
 To stop tracking a table, open the SNMP integration entry, select the three dots {% icon "mdi:dots-vertical" %} next to the device tracker, and select **Delete**.
 
-To stop tracking a single device, open the device and select **Delete**.
+To stop tracking a single device, disable its device tracker entity. Once the device is no longer reported by the watched table, you can remove it from its device page by selecting **Delete**.
 
 The `sensor` and `switch` platforms are configured in YAML and are not part of the config entry. To stop using SNMP altogether, remove those platforms from your `configuration.yaml` file and restart Home Assistant, then delete the integration entry:
 
