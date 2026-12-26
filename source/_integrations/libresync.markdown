@@ -10,7 +10,7 @@ The **LibreSync** {% term integration %} lets you control audio hubs built on th
 
 - Show what the hub is playing, and from which source, on a dashboard.
 - Lower the volume in the evening from an automation.
-- Pause playback when a call comes in.
+- Mute the hub on any source, including the TV, when the phone rings or someone presses the doorbell.
 
 ## Supported devices
 
@@ -42,7 +42,7 @@ The hub is represented by a media player entity, which provides:
 
 - Playback state, including whether sound is coming out of a physical input.
 - Source selection, from the list of inputs the hub reports.
-- Volume control.
+- Volume control and simulated mute (see [Known limitations](#known-limitations)).
 - Play, pause, stop, next track, and previous track, for content streamed to the hub.
 - The title, artist, album, artwork, duration, and position of the current track.
 
@@ -73,26 +73,52 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Pause playback when a call comes in
+### Automation: Mute the hub for phone calls and the doorbell
 
-This example uses the phone state sensor of the Home Assistant Companion app for Android. Pausing works for content streamed to the hub, not for a physical input.
+Muting works on every source, including the TV on a physical input, where pausing does not. This example uses the phone state sensor of the Home Assistant Companion app for Android and a doorbell binary sensor. The hub stays muted until the call ends, for at most 1 hour, or for 1 minute after the doorbell. A hub that was already muted is left alone, and a call that starts during the doorbell minute does not extend it.
 
-- **Trigger**: State: the phone starts ringing
-- **Action**: Media player: pause the hub
+- **Trigger**: State: the phone starts ringing, or the doorbell is pressed
+- **Condition**: State: the hub is not muted
+- **Action**: Media player: mute the hub, wait, and unmute it
 
-{% details "YAML example for pausing playback on an incoming call" %}
+{% details "YAML example for muting the hub for calls and the doorbell" %}
 
 {% example %}
 automation: |
-  alias: "Pause the hub on an incoming call"
+  alias: "Mute the hub for calls and the doorbell"
   triggers:
     - trigger: state
       entity_id: sensor.phone_phone_state
       to: "ringing"
+      id: call
+    - trigger: state
+      entity_id: binary_sensor.doorbell
+      to: "on"
+      id: doorbell
+  conditions:
+    - condition: state
+      entity_id: media_player.stereo_hub
+      attribute: is_volume_muted
+      state: false
   actions:
-    - action: media_player.media_pause
+    - action: media_player.volume_mute
       target:
         entity_id: media_player.stereo_hub
+      data:
+        is_volume_muted: true
+    - if:
+        - condition: trigger
+          id: call
+      then:
+        - wait_template: "{{ is_state('sensor.phone_phone_state', 'idle') }}"
+          timeout: "01:00:00"
+      else:
+        - delay: "00:01:00"
+    - action: media_player.volume_mute
+      target:
+        entity_id: media_player.stereo_hub
+      data:
+        is_volume_muted: false
 {% endexample %}
 
 {% enddetails %}
@@ -104,7 +130,7 @@ The hub pushes changes to volume, source, playback state, and track information 
 ## Known limitations
 
 - **No on/off control.** The hub's power button does not switch it off in the usual sense. It stops playback, and the hub switches itself back on as soon as something starts playing. The media player therefore has no on/off control.
-- **No mute control.** The hub has no mute command that works over the network. If the hub is muted with its remote or the vendor's app, Home Assistant shows it as muted.
+- **Mute is simulated.** The hub has no mute command that works over the network, so muting from Home Assistant sets the volume to zero and unmuting restores the previous volume. If the volume changes while the hub is muted, unmuting keeps the new volume. If the hub is muted with its remote or the vendor's app, Home Assistant shows it as muted but cannot unmute it.
 - Seeking, media browsing, speaker grouping, and multiroom are not supported.
 - EQ, room correction, and EQ presets are not supported.
 
