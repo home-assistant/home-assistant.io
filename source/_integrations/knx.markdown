@@ -474,7 +474,7 @@ Every telegram that matches an address pattern with its destination field will b
 
 ## KNX tools for AI conversation agents
 
-The KNX integration registers an <abbr title="Large Language Model">LLM</abbr> <abbr title="application programming interface">API</abbr> named **KNX**. It gives a conversation agent, and through the [Model Context Protocol](/integrations/mcp_server/) also an external <abbr title="Model Context Protocol">MCP</abbr> client, a set of tools to inspect your KNX installation, to interact with the bus, and to create and manage KNX entities.
+The KNX integration registers an <abbr title="Large Language Model">LLM</abbr> <abbr title="application programming interface">API</abbr> named **KNX**. It gives a conversation agent, and through the [Model Context Protocol](/integrations/mcp_server/) also an external <abbr title="Model Context Protocol">MCP</abbr> client, a set of tools to inspect your KNX installation, to interact with the bus, to create and manage KNX entities, and to send the states and attributes of your Home Assistant entities to the bus.
 
 With these tools, an agent can answer questions such as "Which device sent the last telegram to 1/2/3?", "What is connected to line 1.1?", or "What is the current temperature on 4/0/1?". None of this requires a Home Assistant {% term entity %} for the group address in question. An agent can also set up entities for you, for example "Create lights for all dimming channels in the living room".
 
@@ -484,9 +484,9 @@ With these tools, an agent can answer questions such as "Which device sent the l
 Only administrators can use the KNX tools.
 Requests from other users can't use them.
 The same applies to requests that are not associated with a user, such as requests from voice satellites.
-The tools include ones that write to the bus and ones that create, change, and delete entities and devices.
+The tools include ones that write to the bus and ones that create, change, and delete entities, devices, and entity exposures.
 
-Only enable the KNX API on agents you trust to write to the KNX bus and to add, change, and remove KNX entities and devices in Home Assistant.
+Only enable the KNX API on agents you trust to write to the KNX bus and to add, change, and remove KNX entities, devices, and entity exposures in Home Assistant.
 {% endimportant %}
 
 The KNX API is not used by default. Select it on the {% term integration %} that provides your conversation agent, such as [Anthropic](/integrations/anthropic/), [Google Generative AI](/integrations/google_generative_ai_conversation/), [OpenAI](/integrations/openai_conversation/), or [Ollama](/integrations/ollama/):
@@ -570,6 +570,38 @@ You can edit or delete them there like any other.
 These tools don't send telegrams themselves.
 A new entity requests its state from the bus, like any other KNX entity that has a state address.
 
+#### Entity exposures
+
+These tools set up and manage [entity exposures](#entity-exposures) the same way the KNX panel does.
+An entity exposure sends the state or an attribute of a Home Assistant {% term entity %} to a KNX group address whenever it changes.
+
+`list_exposes` lists the exposed entities with the group addresses they are sent to.
+It shows for each group address whether it is configured in the KNX panel or in YAML.
+It doesn't include time and date exposures.
+`get_expose_config` returns the configuration of one entity: one set of options per group address, and your notes.
+
+`validate_expose` checks a configuration without storing it.
+`update_expose` and `delete_expose` change the exposures of an entity.
+`update_expose` creates the exposures of an entity.
+If the entity already has exposures configured in the KNX panel, it replaces all of them.
+`delete_expose` stops exposing an entity and removes the configuration.
+It doesn't change the entity itself.
+
+A configuration needs at least one group address with its <abbr title="data point type">DPT</abbr>.
+The other options are the same as in the KNX panel: an attribute to send instead of the state, a value template, a default value, a cooldown, periodic sending, sending the value when the exposure starts, and responding to read requests.
+
+These tools can't read, change, or delete exposures configured in YAML.
+`get_expose_config` and `delete_expose` only work with entities that have exposures configured in the KNX panel.
+`validate_expose` and `update_expose` refuse a group address the entity is exposed to in YAML.
+An agent can still add a different group address for that entity.
+The exposures configured in YAML stay as they are.
+The tools don't check whether the entity exists in Home Assistant.
+
+Exposures created by an agent show up in the KNX panel.
+You can edit or delete them there like any other.
+`update_expose` can send telegrams to your installation.
+When sending the value on start is turned on, the current value is sent as soon as the configuration is stored, and again every time the agent updates it.
+
 ### Read-only access for MCP clients
 
 When **Read-only** is turned on in the [Model Context Protocol](/integrations/mcp_server/) integration, its main URL only exposes the tools that don't change anything.
@@ -579,6 +611,7 @@ It leaves out these KNX tools:
 - `send_group_value_write`
 - `create_entity` and `create_device`
 - `update_entity`, `delete_entity`, and `delete_device`
+- `update_expose` and `delete_expose`
 
 The `/api/mcp/knx` URL ignores this option and always exposes all KNX tools.
 
