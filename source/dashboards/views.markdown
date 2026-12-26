@@ -294,7 +294,7 @@ frontend:
 
 ## Subview
 
-A "View" can be marked as "Subview". Subviews won’t show up in the navigation bar on top of the sidebar. Subviews can, for instance, be used to show detailed information; you could link to this subview from a page with a clean look with only basic information (by using [cards that support the `navigate` action](/dashboards/actions)). Think of a view with a few thermostats and a subview with status information on the heating/cooling device.
+A "View" can be marked as "Subview". Subviews won’t show up as tabs in the navigation bar at the top of the dashboard. Subviews can, for instance, be used to show detailed information; you could link to this subview from a page with a clean look with only basic information (by using [cards that support the `navigate` action](/dashboards/actions)). Think of a view with a few thermostats and a subview with status information on the heating/cooling device.
 
 When on the subview, the navigation bar only shows the name of the subview and a back button (no icon is shown).
 By default, clicking on back button will navigate to the previous view but a custom back path (`back_path`) can be set.
