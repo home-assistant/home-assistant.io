@@ -36,7 +36,7 @@ Offline mode:
 
 By default, this integration will receive push updates from the cloud about its general status. If that is not possible it will query the cloud every 15 seconds for an update of general machine information, every 15 minutes for new statistics, every 30 minutes for updated schedules and every 8 hours for a firmware update.
 
-If your host has access to a Bluetooth adapter and your machine is within range, the integration can request updates through Bluetooth. The integration will always try to send commands over Bluetooth first. If the machine is turned on, the Bluetooth connection will be held active to enable real-time updates for the **Brewing active** sensor.
+If your host has access to a Bluetooth adapter and your machine is within range, the integration can request updates through Bluetooth. The integration will always try to send commands over Bluetooth first. If the machine is turned on, the Bluetooth connection will be held active to enable real-time updates for the **Brewing active** sensor. The connection is kept when the machine goes to standby. Use the **Disconnect Bluetooth** button to release it, and **Connect Bluetooth** to connect again.
 
 There is also a "Bluetooth only" mode. This Bluetooth mode starts automatically if internet access is not available, or when you enable the **Offline mode** option.
 In **offline mode**, most entities will become unavailable. Only those marked with <iconify-icon inline title="Bluetooth" icon="material-symbols:bluetooth"></iconify-icon> in the table below ([Available platforms & entities](#available-platforms--entities)) will remain available. While in **offline mode**, Home Assistant requests an update from your machine every 60 seconds.
@@ -51,6 +51,8 @@ In **offline mode**, most entities will become unavailable. Only those marked wi
 | Button name | Description | Available for machines | Controllable through |
 |-------------|-------------| ---------------------- | -------------------- |
 | **Start backflush** | Starts the backflush process on your machine. You got 15 seconds to turn the paddle after activation. | `all` | {% icon "material-symbols:cloud-outline" title="La Marzocco Cloud" %} | 
+| **Connect Bluetooth** | Connects to your machine over Bluetooth right away, after you disconnected it or a connection attempt failed. | `all` | <iconify-icon inline title="Bluetooth" icon="material-symbols:bluetooth"></iconify-icon> |
+| **Disconnect Bluetooth** | Releases the Bluetooth connection. It stays disconnected until you turn the machine on again or press **Connect Bluetooth**. | `all` | <iconify-icon inline title="Bluetooth" icon="material-symbols:bluetooth"></iconify-icon> |
 
 
 ## Numbers
