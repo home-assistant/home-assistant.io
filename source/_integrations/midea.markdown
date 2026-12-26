@@ -112,6 +112,9 @@ The **Midea** {% term integration %} provides the following entities:
 - Time
 - Water heater
 
+On E1 dishwashers, the **Wash progress** sensor shows the current stage of the wash cycle.
+Possible states are **Idle**, **Pre-washing**, **Washing**, **Rinsing**, **Drying**, and **Complete**.
+
 ## Examples
 
 ### Turn off climate control when a window or door opens
