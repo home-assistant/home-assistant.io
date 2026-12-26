@@ -135,6 +135,8 @@ automation: |
 ### Automation: Forwarding the newest unread message
 
 Send the newest unread message to your phone when the unread count goes above zero.
+It runs only when the count goes from zero to above zero.
+Replace `sensor.e3372_sms_unread` with your router's **SMS unread** sensor.
 
 - **Trigger**: Numeric state: SMS unread above 0
 - **Action**: Get SMS list

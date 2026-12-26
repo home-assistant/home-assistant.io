@@ -113,6 +113,9 @@ automation: |
 
 Handle routine messages, such as those from your mobile operator, without reading them.
 Replace `YOUR_OPERATOR_SENDER` with the sender exactly as the `phone` value of **Get SMS list** shows it. It can be a phone number or a name.
+The example checks only the newest 50 messages.
+It runs only when the count goes from zero to above zero.
+Replace `sensor.e3372_sms_unread` with your router's **SMS unread** sensor.
 
 - **Trigger**: Numeric state: SMS unread above 0
 - **Action**: Get SMS list
