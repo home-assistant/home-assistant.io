@@ -150,7 +150,6 @@ automation: |
 - Messages that arrive while Home Assistant isn't running, or before the first check after a start, don't trigger the event.
 - Only the 20 newest messages are read at each check. If more messages arrive between two checks, some don't trigger the event.
 - A long SMS that the router stores in several parts triggers one event for each part.
-- If debug logging is enabled for the integration, the logs contain the phone numbers and the text of your messages. Check them before you share them.
 
 ## Tested devices
 
