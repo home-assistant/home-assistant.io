@@ -397,6 +397,14 @@ Notification of an OTA update for a Matter device
 Home Assistant Matter updates currently don't work for Thread devices on a Thread network with (any) Apple border routers. Instead, you'll typically see a "Target node did not process the update file" error. Apple border routers don't forward the mDNS packets needed to discover the update provider on the Home Assistant end. The Apple Home ecosystem might offer updates from their end as an alternative (for example, for Eve devices).
 {% endnote %}
 
+## Showing messages on a Matter device
+
+Some Matter devices with a screen, such as TVs, can show text messages. For each device that supports this, Home Assistant adds a **Messages** notify {% term entity %}. Use it in your automations to show alerts and reminders on a screen you are already looking at.
+
+To show a message, use the [Send a notification message](/actions/notify.send_message/) action. The message has medium priority and is available for 60 seconds. It can be up to 256 characters long in plain English text. Accented letters, other scripts, and emoji count as more than one character.
+
+Messages can't turn on a device. If your TV is off, a message may expire before you turn it on.
+
 {% include integrations/actions.md %}
 
 ## Automate on a button press
