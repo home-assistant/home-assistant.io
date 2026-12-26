@@ -502,6 +502,10 @@ As soon as you change the temperature, it gets enabled again.
 
 If you have the Valve add-on connected to Shelly Gas, the integration will create two entities for the valve. The `valve` entity allows you to control the valve, the `sensor` entity shows exact states of the valve.
 
+## LinkedGo ST1820 Smart floor heating thermostat
+
+LinkedGo ST1820 powered by Shelly devices create a climate entity for temperature control, **Frost protection** and **Child lock** switches, and sensors for temperature, humidity, and the relay status of the floor-heating valve ([disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)).
+
 ## CoAP port (generation 1)
 
 In some cases, it may be needed to customize the CoAP UDP port (default: `5683`) your Home Assistant instance is listening to.
