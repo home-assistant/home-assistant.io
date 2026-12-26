@@ -120,6 +120,22 @@ Some entities depend on the type of internet line, which the integration detects
   - **Description**: How the box connects to the internet, such as **ADSL (PPP)** or **FTTH (Routed)**
   - **Remarks**: This entity is disabled by default
 
+### Events
+
+- **VoIP call history**
+  - **Description**: An event that fires for every phone call: incoming, outgoing or missed
+  - **Remarks**:
+    - The call history setting must be ON for this event to work
+    - The call entry is only visible once the call has ended, or stopped ringing, for a missed one
+    - The call entries are only checked every minute. If multiple calls happened during that time, each of them will fire an event
+  - **Event types**: incoming, outgoing, missed
+  - **Event attributes**:
+    - `type`: The type of call (voip)
+    - `direction`: The direction of the call (incoming or outgoing)
+    - `number`: The phone number associated with the call
+    - `length`: The duration of the call in seconds (-1 for missed calls)
+    - `date`: Unix timestamp of when the call occurred
+
 ## SFR Box automation examples
 
 The **WAN status** binary sensor and the **Restart** button let you react when your internet connection drops.
