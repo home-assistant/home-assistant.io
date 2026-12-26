@@ -9,6 +9,7 @@ related_actions:
   - adguard.remove_url
   - adguard.enable_url
   - adguard.disable_url
+  - adguard.clear_cache
 ---
 
 The **AdGuard Home: Pause protection** action turns off AdGuard Home protection for a set amount of time. When that time is up, AdGuard Home turns protection back on by itself.
