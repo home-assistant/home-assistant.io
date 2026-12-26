@@ -474,7 +474,7 @@ Every telegram that matches an address pattern with its destination field will b
 
 ## KNX tools for AI conversation agents
 
-The KNX integration registers an <abbr title="Large Language Model">LLM</abbr> <abbr title="application programming interface">API</abbr> named **KNX**. It gives a conversation agent, and through the [Model Context Protocol](/integrations/mcp_server/) also an external <abbr title="Model Context Protocol">MCP</abbr> client, a set of tools to inspect your KNX installation, to interact with the bus, to create and manage KNX entities, and to send the states of your Home Assistant entities to the bus.
+The KNX integration registers an <abbr title="Large Language Model">LLM</abbr> <abbr title="application programming interface">API</abbr> named **KNX**. It gives a conversation agent, and through the [Model Context Protocol](/integrations/mcp_server/) also an external <abbr title="Model Context Protocol">MCP</abbr> client, a set of tools to inspect your KNX installation, to interact with the bus, to create and manage KNX entities, and to send the states and attributes of your Home Assistant entities to the bus.
 
 With these tools, an agent can answer questions such as "Which device sent the last telegram to 1/2/3?", "What is connected to line 1.1?", or "What is the current temperature on 4/0/1?". None of this requires a Home Assistant {% term entity %} for the group address in question. An agent can also set up entities for you, for example "Create lights for all dimming channels in the living room".
 
@@ -580,20 +580,21 @@ It shows for each group address whether it is configured in the KNX panel or in 
 It doesn't include time and date exposures.
 `get_expose_config` returns the configuration of one entity: one set of options per group address, and your notes.
 
-`validate_expose`, `update_expose`, and `delete_expose` change the exposures of an entity.
 `validate_expose` checks a configuration without storing it.
+`update_expose` and `delete_expose` change the exposures of an entity.
 `update_expose` creates the exposures of an entity.
-If the entity has exposures already, it replaces all of them.
+If the entity already has exposures configured in the KNX panel, it replaces all of them.
 `delete_expose` stops exposing an entity and removes the configuration.
 It doesn't change the entity itself.
 
 A configuration needs at least one group address with its <abbr title="data point type">DPT</abbr>.
 The other options are the same as in the KNX panel: an attribute to send instead of the state, a value template, a default value, a cooldown, periodic sending, sending the value when the exposure starts, and responding to read requests.
 
-`get_expose_config`, `update_expose`, and `delete_expose` only work with exposures configured in the KNX panel.
-They can't read, change, or delete exposures configured in YAML.
-`update_expose` also refuses a group address the entity is exposed to in YAML.
-You can still add a different group address for that entity.
+These tools can't read, change, or delete exposures configured in YAML.
+`get_expose_config` and `delete_expose` only work with entities that have exposures configured in the KNX panel.
+`validate_expose` and `update_expose` refuse a group address the entity is exposed to in YAML.
+An agent can still add a different group address for that entity.
+The exposures configured in YAML stay as they are.
 The tools don't check whether the entity exists in Home Assistant.
 
 Exposures created by an agent show up in the KNX panel.
