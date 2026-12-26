@@ -64,6 +64,10 @@ Two camera entities are provided: `live_view` and `last_recording`.
 Downloading and playing Ring video from the `last_recording` camera will require a Ring Protect plan.
 {% endimportant %}
 
+To get a still image from a specific point in the video, use [Get recording frame](/actions/ring.get_recording_frame/).
+The **Last recording** camera provides a `recording_id` attribute that identifies the video.
+Use this text value to preserve every digit of the recording ID.
+
 #### Two-way audio
 
 If your Ring doorbell or camera supports two-way talk in the Ring app, you can talk through it from the live view camera entity in Home Assistant. For the steps, refer to [Talking through a camera](/integrations/camera/#talking-through-a-camera).
@@ -107,6 +111,100 @@ Once you have enabled the [Ring integration](/integrations/ring), you can start 
 
 Once you have enabled the [Ring integration](/integrations/ring), you can start using the number platform.
 Currently, it supports showing and setting the volume of the doorbell/chime ring, intercom voice volume, and intercom microphone volume.
+
+{% include integrations/actions.md %}
+
+## Ring automation examples
+
+Use **Get recording frame** to pick a moment in the latest video from your Ring camera.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Check that a new recording is readable
+
+Get the first frame when the recording ID changes. Home Assistant shows a notification only if it can read the frame.
+
+- **Trigger**: State, when the `recording_id` attribute changes
+  - **Target**: Front door last recording (`camera.front_door_last_recording`)
+- **Condition**: Template, the new recording has an ID
+- **Action**: Get recording frame
+  - **Target**: Front door last recording (`camera.front_door_last_recording`)
+  - **Recording ID**: The ID from the trigger
+  - **Playback position**: `0`
+  - **Response variable**: `frame`
+- **Action**: Create persistent notification
+
+{% details "YAML example for checking a new recording" %}
+
+{% example %}
+automation: |
+  alias: "Check new front door recordings"
+  triggers:
+    - trigger: state
+      entity_id: camera.front_door_last_recording
+      attribute: recording_id
+  conditions:
+    - >
+      {{ trigger.to_state is not none
+         and trigger.to_state.attributes.recording_id is defined }}
+  actions:
+    - action: ring.get_recording_frame
+      target:
+        entity_id: camera.front_door_last_recording
+      data:
+        recording_id: "{{ trigger.to_state.attributes.recording_id }}"
+        offset_ms: 0
+      response_variable: frame
+    - action: persistent_notification.create
+      data:
+        message: "The front door recording is ready to view."
+        notification_id: "front_door_recording"
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Show a still on a local display
+
+When you return home, update an [MQTT image](/integrations/image.mqtt/) with a frame from the last recording.
+Set up the image first with `image_topic` set to `home/entrance/frame` and `image_encoding` set to `b64`.
+Use a private local broker and restrict access to the topic.
+
+- **Trigger**: State, when you arrive home
+  - **Target**: Alex (`person.alex`)
+- **Action**: Get recording frame
+  - **Target**: Front door last recording (`camera.front_door_last_recording`)
+  - **Recording ID**: The camera's current recording ID
+  - **Playback position**: `2500`
+  - **Response variable**: `frame`
+- **Action**: Publish
+  - **Topic**: `home/entrance/frame`
+  - **Payload**: The image from the response
+
+{% details "YAML example for updating an MQTT image" %}
+
+{% example %}
+automation: |
+  alias: "Update the entrance image when Alex comes home"
+  triggers:
+    - trigger: state
+      entity_id: person.alex
+      to: "home"
+  actions:
+    - action: ring.get_recording_frame
+      target:
+        entity_id: camera.front_door_last_recording
+      data:
+        recording_id: >
+          {{ state_attr('camera.front_door_last_recording', 'recording_id') }}
+        offset_ms: 2500
+      response_variable: frame
+    - action: mqtt.publish
+      data:
+        topic: "home/entrance/frame"
+        payload: "{{ frame['camera.front_door_last_recording'].image }}"
+{% endexample %}
+
+{% enddetails %}
 
 ## Data updates
 
