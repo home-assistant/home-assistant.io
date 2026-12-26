@@ -79,7 +79,7 @@ The spot price is in cents per kWh, and it is the wholesale price only. Don't us
 
 ### Adding or removing a property
 
-New properties on your ecosmart account are added when you reload the integration. A property that leaves your account keeps its device in Home Assistant until you remove the integration and add it again.
+A property that joins or leaves your ecosmart account is added or removed automatically on the next update.
 
 ## Troubleshooting
 
