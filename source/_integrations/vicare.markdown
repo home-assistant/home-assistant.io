@@ -330,9 +330,12 @@ Viessmann does not accept the redirect URI that Home Assistant sends for your **
 
 #### Resolution
 
-1. If you used a **Client ID** from an older guide, create your own API client (see [prerequisites](#prerequisites)) and use its **Client ID**.
+1. If you used a **Client ID** from an older guide, create your own API client (see [prerequisites](#prerequisites)). If the integration is already set up, add the new **Client ID** to Home Assistant:
+   1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
+   2. In the top right corner, select the three dots {% icon "mdi:dots-vertical" %} menu and select **Application credentials**.
+   3. Select **Add application credential** and enter the new **Client ID**. You can enter any value as the **Client Secret**.
 2. In the [Viessmann developer portal](https://app.developer.viessmann-climatesolutions.com), set the **Redirect URIs** of your API client to exactly `https://my.home-assistant.io/redirect/oauth` and save. It may take up to an hour to become active.
-3. Add or re-authenticate the integration again.
+3. Add or re-authenticate the integration again. If Home Assistant asks which credentials to use, select the new ones, which are last in the list.
 
 {% enddetails %}
 
