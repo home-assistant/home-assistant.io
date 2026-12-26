@@ -93,7 +93,6 @@ The response contains a `messages` list. Each message has these values:
 - A long SMS that the router stores in several parts is listed as one message for each part.
 - The router reuses the IDs of deleted messages. Use an ID soon after you get it.
 - One call returns one page. To get older messages, increase **Page**.
-- If debug logging is enabled for the integration, the logs contain the phone numbers and the text of your messages. Check them before you share them.
 
 {% include actions/try_it.md %}
 
