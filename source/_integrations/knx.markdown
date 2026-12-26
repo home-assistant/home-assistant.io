@@ -590,7 +590,7 @@ It doesn't change the entity itself.
 A configuration needs at least one group address with its <abbr title="data point type">DPT</abbr>.
 The other options are the same as in the KNX panel: an attribute to send instead of the state, a value template, a default value, a cooldown, periodic sending, sending the value when the exposure starts, and responding to read requests.
 
-All of these tools only work with exposures configured in the KNX panel.
+`get_expose_config`, `update_expose`, and `delete_expose` only work with exposures configured in the KNX panel.
 They can't read, change, or delete exposures configured in YAML.
 `update_expose` also refuses a group address the entity is exposed to in YAML.
 You can still add a different group address for that entity.
