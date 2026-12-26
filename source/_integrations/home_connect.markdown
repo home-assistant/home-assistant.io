@@ -1224,6 +1224,7 @@ Start the dishwasher when the electricity price is `0.10` and the dishwasher doo
 {% details "YAML example for starting a program when electricity is cheap" %}
 
 Replace the entity IDs with the ones of your electricity price sensor and dishwasher door sensor, and `your_device_id` with the device ID of your dishwasher.
+To find the device ID, go to {% my devices title="**Settings** > **Devices & services** > **Devices**" %} and select your dishwasher: the device ID is the last part of the page address.
 
 {% example %}
 automation: |

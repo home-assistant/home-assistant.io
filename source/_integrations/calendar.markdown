@@ -98,7 +98,7 @@ Use calendar triggers to act on the events in your calendar. Create an automatio
 At the start of any event in your personal calendar, create a notification with the title and start time of the event. The automation runs in queued mode, so it handles several events that start at the same time.
 
 - **Trigger**: Calendar
-  - **Event**: Event started
+  - **Event**: Event start
   - **Entity**: Personal (`calendar.personal`)
 - **Action**: Create persistent notification
   - **Message**: The event title and start time, using the template from the YAML example
@@ -131,10 +131,10 @@ automation: |
 Turn the front light on when an event with `Front Lights` in its title starts, and off when it ends.
 
 - **Trigger**: Calendar
-  - **Event**: Event started
+  - **Event**: Event start
   - **Entity**: Device automation (`calendar.device_automation`)
 - **Trigger**: Calendar
-  - **Event**: Event ended
+  - **Event**: Event end
   - **Entity**: Device automation (`calendar.device_automation`)
 - **Condition**: Template
   - **Value template**: The template from the YAML example, which only continues when the event title contains `Front Lights`

@@ -42,7 +42,7 @@ ws_url:
 
 The `spc` alarm control panel platform allows you to control your [Vanderbilt SPC](https://www.spcsupportinfo.com/SPCConnectPro/) alarms.
 
-The `changed_by` attribute enables one to be able to take different actions depending on who armed/disarmed the alarm in [automation](/getting-started/automation/).
+With the `changed_by` attribute, your [automations](/getting-started/automation/) can take different actions depending on who armed or disarmed the alarm.
 
 For an example, see the [automation that notifies you when the alarm status changes](#automation-notifying-when-the-alarm-status-changes).
 

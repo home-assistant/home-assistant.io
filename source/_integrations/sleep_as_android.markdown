@@ -179,11 +179,9 @@ Use the Sleep as Android events to start your day. Create an automation in {% my
 
 Open the bedroom blinds when your Sleep as Android alarm starts ringing, if you are home.
 
-- **Trigger**: State changed
-  - **Entity**: Sleep as Android Alarm clock (`event.sleep_as_android_alarm_clock`)
-  - **Attribute**: Event type
-  - **From**: Is not Unavailable
-  - **To**: Alarm started
+- **Trigger**: Event received
+  - **Target**: Sleep as Android Alarm clock (`event.sleep_as_android_alarm_clock`)
+  - **Event type**: Alarm started
 - **Condition**: State
   - **Entity**: User1 (`person.user1`)
   - **State**: Home
@@ -198,11 +196,12 @@ Replace the entity IDs with the ones of your Sleep as Android alarm clock event,
 automation: |
   alias: "Open window blinds on alarm"
   triggers:
-    - trigger: state
-      entity_id: event.sleep_as_android_alarm_clock
-      attribute: event_type
-      to: "alert_start"
-      not_from: "unavailable"
+    - trigger: event.received
+      target:
+        entity_id: event.sleep_as_android_alarm_clock
+      options:
+        event_type:
+          - alert_start
   conditions:
     - condition: state
       entity_id: person.user1

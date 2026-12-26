@@ -515,7 +515,7 @@ The Roborock cloud allows a certain number of requests to its cloud, until it de
 
 If your vacuum runs out of battery, hibernates or shutsdown, then Home Assistant may contact the cloud API. If you have a script that automatically reloads the integration if it goes unavailable, then you are frequently reloading and that causes rate limits.
 
-Home Assistant actions like [`get vacuum current position`](#action-get-vacuum-current-position) use the cloud API and may trigger a rate limit if used frequently
+Home Assistant actions like [`get vacuum current position`](/actions/roborock.get_vacuum_current_position/) use the cloud API and may trigger a rate limit if used frequently
 
 #### Symptoms
 
