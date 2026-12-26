@@ -111,6 +111,8 @@ Gas boilers that report their target temperature have a **Boiler target temperat
 
 Gas boilers that report why their burner stopped have a diagnostic sensor for each stop reason, such as **Normal burner stops**, **Burner stops by flame loss**, and **Burner stops without ignition at start**. Each sensor counts how often the burner has stopped for that reason in total. These sensors are disabled by default, so enable the ones you want to follow.
 
+Pellet boilers have a **Boiler operating phase** sensor that shows which phase of its firing cycle the boiler is in. A start runs through **Flushing combustion chamber**, **Filling combustion chamber**, **Igniting**, and **Re-igniting** to **Load operation**. The boiler then goes through **Run-on** before it is **Off** again.
+
 Devices that report their internal pump have an **Internal pump** binary sensor that shows whether the pump is running.
 
 Devices that report the modulation of their internal pump have the following sensors:
