@@ -382,6 +382,17 @@ Matter has no command to stop only one direction. Turning off **Enable charging*
 
 Whether the vehicle actually discharges also depends on the vehicle, the charger settings, and your installation.
 
+## Thermostats
+
+Some Matter thermostats can tell whether a room is occupied and use a different target temperature when nobody is there. If your thermostat supports this, you can set these temperatures in Home Assistant. Depending on whether the thermostat can heat, cool, or both, the following entities are created:
+
+- **Unoccupied heating setpoint** (number): The temperature the thermostat heats to when the room is unoccupied.
+- **Unoccupied cooling setpoint** (number): The temperature the thermostat cools to when the room is unoccupied.
+
+The thermostat decides when to use these temperatures. Changing them doesn't change the target temperature of the thermostat's climate entity, which applies when the room is occupied.
+
+The range you can choose from depends on the limits of your thermostat. If the thermostat can switch between heating and cooling automatically, the two temperatures must also stay a minimum distance apart. If you can't set the value you want, change the other temperature first.
+
 ## Matter OTA device updates
 
 The Matter protocol supports OTA (Over-the-Air) software updates. But the OTA software update is an optional feature for Matter devices, so not all Matter devices implement it. Home Assistant creates an update entity for every Matter device which does support Matter updates.
