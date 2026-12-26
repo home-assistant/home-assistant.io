@@ -49,6 +49,8 @@ You need a local user created in your UniFi OS Console. Ubiquiti SSO cloud users
     - Set the second privilege level (**OS Settings**) to **None**.
 5. In the bottom right, select **Create**.
 
+The [Create UniFi backup](/actions/unifi.create_backup/) action creates a console backup, including the console's users, only for an account with the **Super Admin** role. With the privileges above, it creates a UniFi Network backup instead.
+
 There is currently support for the following device types within Home Assistant:
 
 - [Button](#button)
