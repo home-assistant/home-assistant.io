@@ -68,11 +68,26 @@ To avoid this:
 
 Only administrators can use the Home Assistant {% term "AI tools" %}. Home Assistant checks the user account that each request comes from. When you talk to a {% term "conversation agent" %} in {% term Assist %} in Home Assistant or in the {% term "Home Assistant Companion app" %}, the request comes from the user account that is signed in.
 
-A {% term "voice satellite" %} isn't signed in to a user account. For example, [Home Assistant Voice Preview Edition](/voice-pe/) is a voice satellite. Its requests don't belong to any user. If its conversation agent has the **Home Assistant** set selected, every request from the voice satellite fails. This also stops **Device control** on that conversation agent. This means the voice satellite can't turn on a light either. Requests from users who aren't administrators fail the same way.
+A conversation agent only uses the sets of AI tools that the person who talks to it can use.
+It leaves out the other sets.
+For example, a conversation agent has **Device control** and **Home Assistant** selected.
+When a user who isn't an administrator talks to it, it only uses **Device control**.
+That user can turn on a light, but can't ask about your logs.
+If the person can't use any of the selected sets, the request fails.
+
+A {% term "voice satellite" %} isn't signed in to a user account.
+For example, [Home Assistant Voice Preview Edition](/voice-pe/) is a voice satellite.
+Home Assistant can't tell who is speaking to it, so it can't tell if that person is an administrator.
+That's why it handles every request from a voice satellite as a request from someone who isn't an administrator.
+So a voice satellite can't use the Home Assistant AI tools either.
 
 ## Adding the Home Assistant AI tools to your conversation agent
 
-Use this procedure if only administrators use your {% term "conversation agent" %}. Afterwards, you can ask it why an {% term integration %} isn't working, or which errors are in the logs. The conversation agent then no longer works for {% term "voice satellites" %} or for users who aren't administrators. For details, refer to [Who can use the Home Assistant AI tools](#who-can-use-the-home-assistant-ai-tools).
+Use this procedure if you use your {% term "conversation agent" %} to manage Home Assistant.
+Afterwards, you can ask it why an {% term integration %} isn't working, or which errors are in the logs.
+Users who aren't administrators can still use the conversation agent, and so can {% term "voice satellites" %}.
+For them, the conversation agent leaves out the Home Assistant AI tools.
+For details, refer to [Who can use the Home Assistant AI tools](#who-can-use-the-home-assistant-ai-tools).
 
 Prerequisites:
 
@@ -88,13 +103,17 @@ To add the Home Assistant {% term "AI tools" %} to your conversation agent:
    - Don't use the rows below it. They show its devices.
    - Some integrations call this button **Configure**.
 3. Under **AI tools**, select **Home Assistant**.
-   - To keep controlling your devices, leave **Device control** selected.
+   - To keep controlling your devices, leave **Device control** selected. Users who aren't administrators and voice satellites then also keep controlling your devices with it.
 4. Select **Submit**. If the dialog shows more options, select **Submit** again.
    - Result: The conversation agent can use the Home Assistant AI tools the next time you talk to it.
 
 ## Setting up a separate assistant for the Home Assistant AI tools
 
-Use this procedure if {% term "voice satellites" %} or users who aren't administrators use your {% term assistant %}. Your current assistant stays as it is for them. You get a second assistant that you can ask why an {% term integration %} isn't working. For details, refer to [Who can use the Home Assistant AI tools](#who-can-use-the-home-assistant-ai-tools).
+Use this procedure if you use your {% term assistant %} for everyday voice control.
+Your current assistant stays as it is.
+You get a second assistant that you can ask why an {% term integration %} isn't working.
+This keeps the Home Assistant AI tools away from everyday voice commands, so a misunderstood request can't change Home Assistant itself.
+For details, refer to [Sets of AI tools](#sets-of-ai-tools).
 
 Prerequisites:
 
@@ -344,7 +363,8 @@ Your own scripts can also become AI tools:
 
 ### Access to AI tools
 
-- Only administrators can use the Home Assistant {% term "AI tools" %}. Requests without an administrator account fail. For example, requests from a {% term "voice satellite" %} fail, and so do requests from users who aren't administrators. This also stops **Device control** on that {% term "conversation agent" %}, because the agent can't prepare any of its sets of AI tools.
+- A {% term "conversation agent" %} only uses the sets of {% term "AI tools" %} that the person who talks to it can use. Only administrators can use the Home Assistant AI tools. If the person can't use any of the selected sets, the request fails.
+- Home Assistant can't tell who is speaking to a {% term "voice satellite" %}. It handles every request from a voice satellite as a request from someone who isn't an administrator.
 - The **Home Assistant Link** conversation agent of [Home Assistant Link](/integrations/cloud/) can't use the Home Assistant AI tools. It always uses **Device control**.
 
 ### Entity history
@@ -374,22 +394,24 @@ When you talk to a {% term "conversation agent" %}, it doesn't do what you asked
 
 The conversation agent couldn't prepare its sets of {% term "AI tools" %}. This happens in the following situations:
 
-- The conversation agent has the Home Assistant AI tools, and the request doesn't come from an administrator. For example, it comes from a {% term "voice satellite" %}, or from a user who isn't an administrator. In this case, **Device control** doesn't work on this conversation agent either.
+- The person who talks to the conversation agent can't use any of its sets of AI tools. For example, the conversation agent only has the Home Assistant AI tools, and the request comes from a user who isn't an administrator, or from a {% term "voice satellite" %}.
 - A set of AI tools that the conversation agent uses no longer exists. For example, you removed the {% term integration %} that added it.
 
 #### Resolution
 
-The Home Assistant AI tools only work for administrators. You can't make them available to other users or to voice satellites. If a voice satellite or a user who isn't an administrator uses this conversation agent, remove the Home Assistant AI tools from it:
+The Home Assistant AI tools only work for administrators.
+You can't make them available to other users.
+Home Assistant can't tell who is speaking to a voice satellite, so voice satellites can't use them either.
+If a user who isn't an administrator or a voice satellite uses this conversation agent, add **Device control** to it:
 
 1. Go to {% my integrations title="**Settings** > **Devices & services**" %}, and select your AI integration.
 2. In the row of the conversation agent, select **Reconfigure conversation agent** {% icon "mdi:cog-outline" %}.
    - In some integrations, this button is called **Configure**.
-3. Under **AI tools**, clear **Home Assistant**.
-   - To keep controlling your devices with this conversation agent, make sure **Device control** is selected.
+3. Under **AI tools**, select **Device control**.
+   - You can leave **Home Assistant** selected. For users who aren't administrators and for voice satellites, the conversation agent then only uses **Device control**.
+   - To keep the Home Assistant AI tools away from everyday voice commands, clear **Home Assistant** and [set up a separate assistant for them](#setting-up-a-separate-assistant-for-the-home-assistant-ai-tools).
 4. Select **Submit**. If the dialog shows more options, select **Submit** again.
-   - Result: The conversation agent controls your devices again, for everyone who uses it.
-
-To keep using the Home Assistant AI tools yourself, set up a separate assistant for them. For the steps, refer to [Setting up a separate assistant for the Home Assistant AI tools](#setting-up-a-separate-assistant-for-the-home-assistant-ai-tools).
+   - Result: The conversation agent controls your devices, for everyone who uses it.
 
 If you removed the integration that added a set of AI tools, open the settings of the conversation agent, as described in steps 1 and 2 above. Then, select **Submit**. If the dialog shows more options, select **Submit** again. The settings only show the sets of AI tools that still exist, so saving them removes the missing set.
 
