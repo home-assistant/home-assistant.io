@@ -11,6 +11,7 @@ The **LetPot** {% term integration %} allows you to integrate your [LetPot](http
 The following devices are supported by this integration:
 
 - LetPot Air (LPH-AIR)
+- LetPot Elite (LPH-Elite)
 - LetPot Max (LPH-MAX)
 - LetPot Mini (LPH-MINI)
 - LetPot Pro (LPH-PRO)
@@ -40,7 +41,7 @@ The **LetPot** integration provides the following entities.
 ### Binary sensors
 
 - **Pump**: Indicates if the water pump is running (on) or idle (off). Updates may be delayed by the device until another entity updates.
-  - Available for LetPot Air devices, and other device models which report this value.
+  - Available for LetPot Air and LetPot Elite devices, and other device models which report this value.
   - Not available for LetPot Pro devices.
 
 Additionally, binary sensors for possible issues are available:
@@ -50,7 +51,7 @@ Additionally, binary sensors for possible issues are available:
 - **Low water**: Indicates if the water tank is (almost) empty and should be refilled.
   - Available for all devices except LetPot Pro.
 - **Pump error**: Indicates if the water pump detected a flow issue and should be cleaned.
-  - Available for some LetPot Mini and LetPot SE devices which report this value.
+  - Available for LetPot Elite devices, and some LetPot Mini and LetPot SE devices which report this value.
 - **Refill error**: Indicates that the external water tank/input used for refilling in auto mode is not filling up the main water tank. If you see a refill error, check the external water tank/input and the connection to the main water tank.
   - Available for LetPot Max devices.
 
@@ -73,7 +74,7 @@ For LetPot Max devices, the following number is also available:
 Depending on device support, more selects are available:
 
 - **Light brightness**: Set the built-in light brightness to low or high.
-  - Available for LetPot Air devices, and some LetPot SE devices which support changing the brightness.
+  - Available for LetPot Air and LetPot Elite devices, and some LetPot SE devices which support changing the brightness.
 - **Temperature unit on display**: Set the temperature unit for the temperature shown on the device's display.
   - Available for LetPot Max devices, excluding devices with a serial number starting with `LPH63`.
 

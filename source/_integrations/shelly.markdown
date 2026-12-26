@@ -21,8 +21,12 @@ Verify SSL:
 {% include integrations/option_flow.md %}
 
 {% configuration_basic %}
-Bluetooth scanner mode:
+Bluetooth scanning mode:
   description: "Pick how the Shelly scans for Bluetooth devices. <br> **Auto** is recommended for most setups. The Shelly listens passively and only briefly switches to active scanning when needed, saving around 95% of the scan related battery drain on your Bluetooth devices while still discovering devices and updates quickly. <br> **Active** continuously asks devices for full information. Updates are the fastest, but it uses more battery on the devices around you. <br> **Passive** only listens; never asks devices for extra information. Uses the least battery on your devices, but some details may be missing because some integrations need active scanning to work. <br> **Disabled** turns the Shelly Bluetooth scanner off."
+Only forward these Bluetooth devices:
+  description: "Found under **Additional Bluetooth filter options**. Select up to 32 Bluetooth devices, or enter their addresses in the format `AA:BB:CC:DD:EE:FF`. The Shelly drops advertisements from all other devices. Leave empty to forward all devices."
+Minimum signal strength:
+  description: "Found under **Additional Bluetooth filter options**. The Shelly drops advertisements weaker than this value. Enter a value between -100 and -30 dBm. Values closer to 0 are stronger, so -70 filters out more devices than -90. Leave empty for no limit."
 {% endconfiguration_basic %}
 
 ## Shelly device generations
@@ -100,6 +104,17 @@ Shelly devices do **not** support proxying active (GATT) connections.
 {% endtip %}
 
 For more details, see [Remote Adapters](/connectivity/bluetooth/#remote-adapters-bluetooth-proxies) in the [Bluetooth integration](/integrations/bluetooth).
+
+### Filtering Bluetooth advertisements
+
+By default, the Shelly forwards every advertisement it receives. On metered or slow connections, or in places with many Bluetooth devices, you can reduce network traffic by filtering them on the Shelly. The filters only apply when **Bluetooth scanning mode** is not set to **Disabled**.
+
+The device list shows only the devices this Shelly currently forwards:
+
+- If Bluetooth scanning was off, turn it on and save first. Then open the options again to see nearby devices.
+- If you already selected devices, only those are listed. To add another one, enter its address, or clear the list, save, and open the options again after a short wait.
+
+Devices that change their Bluetooth address, like phones, can't be filtered reliably by address.
 
 ## Range Extender Support
 
@@ -486,6 +501,10 @@ As soon as you change the temperature, it gets enabled again.
 ## Shelly Gas with Valve add-on
 
 If you have the Valve add-on connected to Shelly Gas, the integration will create two entities for the valve. The `valve` entity allows you to control the valve, the `sensor` entity shows exact states of the valve.
+
+## LinkedGo ST1820 Smart floor heating thermostat
+
+LinkedGo ST1820 powered by Shelly devices create a climate entity for temperature control, **Frost protection** and **Child lock** switches, and sensors for temperature, humidity, and the relay status of the floor-heating valve ([disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)).
 
 ## CoAP port (generation 1)
 

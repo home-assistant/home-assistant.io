@@ -23,11 +23,11 @@ Features can be enabled on the following cards:
 
 ## Customizing features
 
-1. Edit the card and go to **Features**. On the tile card, **Features** is on the **Essentials** tab.
+1. Edit the card and go to **Features**. On the tile and area cards, **Features** is on the **Essentials** tab.
 2. To add an additional feature to your card, select **Add feature**.
    - **Info**: The available options for a feature depend on the entity and type of feature.
      - For example, not all entities have a [toggle](#toggle) or a [counter-action](#counter-actions).
-3. On tile cards, you can adjust the feature position.
+3. On tile and area cards, you can adjust the feature position.
    - On the **Appearance** tab, under **Structure** > **Features position**, select **Bottom** or **Inline**:
 
    ![Screen recording showing how you can now reorder the HVAC modes on the thermostat shown in a tile card.](/images/dashboards/features/tile-card-feature-position.png)
