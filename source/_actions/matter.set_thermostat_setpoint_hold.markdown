@@ -1,0 +1,82 @@
+---
+title: "Set thermostat setpoint hold"
+action: matter.set_thermostat_setpoint_hold
+domain: matter
+description: "Holds or releases the current target temperature on a Matter thermostat."
+related_actions:
+  - matter.get_thermostat_schedules
+  - matter.set_thermostat_active_schedule
+  - climate.set_temperature
+---
+
+Use this action to keep the current target temperature (the setpoint) when the next scheduled temperature change is due. For example, if you're staying up late, you can hold the daytime temperature for another hour without editing the schedule.
+
+The hold applies to the thermostat's current operating mode. Your thermostat must support setpoint holds. Some thermostats support holds without a time limit but don't let you set a duration.
+
+{% include actions/ui_header.md %}
+
+To hold or release the target temperature from an automation or a script:
+
+1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
+2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
+3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
+4. In the **Then do** section, select **Add action**.
+5. Under **By target** (see [Targets](#targets)), select your thermostat.
+6. Under **Matter**, select **Set thermostat setpoint hold**.
+7. Turn **Enabled** on to hold the current target temperature or off to release it.
+8. If you're starting a hold, you can set a **Duration** in minutes. Leave it empty for a hold without a time limit.
+9. Select **Save**.
+
+### Options in the UI
+
+{% options_ui %}
+Enabled:
+  description: Turn on to hold the current target temperature or off to release the hold.
+Duration:
+  description: How long to hold the temperature, from 1 to 1440 minutes. Only set this when starting a hold.
+  required: false
+{% endoptions_ui %}
+
+{% include actions/yaml_header.md %}
+
+In YAML, refer to this action as `matter.set_thermostat_setpoint_hold`. To hold the current target temperature for one hour:
+
+{% example %}
+action: |
+  action: matter.set_thermostat_setpoint_hold
+  target:
+    entity_id: climate.living_room
+  data:
+    enabled: true
+    duration: 60
+{% endexample %}
+
+To release the hold, omit `duration` and set `enabled` to `false`:
+
+{% example %}
+action: |
+  action: matter.set_thermostat_setpoint_hold
+  target:
+    entity_id: climate.living_room
+  data:
+    enabled: false
+{% endexample %}
+
+### Options in YAML
+
+{% options_yaml %}
+enabled:
+  description: Set to `true` to hold the current target temperature or `false` to release the hold.
+  required: true
+  type: boolean
+duration:
+  description: How long to hold the temperature, from 1 to 1440 minutes. Only valid when `enabled` is `true`. Omit it to hold the temperature without a time limit.
+  required: false
+  type: integer
+{% endoptions_yaml %}
+
+{% include actions/targets.md entity_type="Matter thermostat" example="climate.living_room" %}
+
+{% include actions/stuck.md %}
+
+{% include actions/related.md %}
