@@ -4,9 +4,8 @@ action: lifx.effect_colorsweep
 domain: lifx
 description: "Start the firmware-based Color Sweep effect, which the LIFX app offers as the Makeup Check button action, on a LIFX Mirror."
 related_actions:
-  - lifx.effect_morph
-  - lifx.effect_sky
   - lifx.effect_flame
+  - lifx.effect_morph
   - lifx.effect_stop
 ---
 

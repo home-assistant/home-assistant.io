@@ -38,7 +38,7 @@ source/_integrations/airos.markdown @CoMPaTech
 source/_integrations/airpatrol.markdown @antondalgren
 source/_integrations/airq.markdown @Sibgatulin @dl2080
 source/_integrations/airthings.markdown @danielhiversen @LaStrada
-source/_integrations/airthings_ble.markdown @vincegio @LaStrada
+source/_integrations/airthings_ble.markdown @LaStrada
 source/_integrations/airtouch4.markdown @samsinnamon
 source/_integrations/airtouch5.markdown @danzel
 source/_integrations/airvisual.markdown @bachya
@@ -165,7 +165,6 @@ source/_integrations/bring.markdown @miaucl @tr4nt0r
 source/_integrations/broadlink.markdown @danielhiversen @felipediel @L-I-Am @DAB-LABS
 source/_integrations/brother.markdown @bieniu
 source/_integrations/brottsplatskartan.markdown @gjohansson-ST
-source/_integrations/brunt.markdown @eavanvalkenburg
 source/_integrations/bryant_evolution.markdown @danielsmyers
 source/_integrations/bsblan.markdown @liudger
 source/_integrations/bswitch.markdown @jafar-atili
@@ -291,7 +290,7 @@ source/_integrations/dsmr.markdown @Robbie1221
 source/_integrations/dsmr_reader.markdown @sorted-bits @glodenox @erwindouna
 source/_integrations/duckdns.markdown @tr4nt0r
 source/_integrations/duco.markdown @ronaldvdmeer
-source/_integrations/duotecno.markdown @cereal2nd
+source/_integrations/duotecno.markdown @cereal2nd @coorenskevin
 source/_integrations/duquesne_light.markdown @tronikos
 source/_integrations/dvla.markdown @jampez77
 source/_integrations/dwd_weather_warnings.markdown @runningman84 @stephan192
@@ -337,6 +336,7 @@ source/_integrations/energyid.markdown @JrtPec @Molier
 source/_integrations/energyzero.markdown @klaasnicolaas
 source/_integrations/engie_be.markdown @DaanVervacke
 source/_integrations/enigma2.markdown @autinerd
+source/_integrations/enocean.markdown @henningkerstan
 source/_integrations/enphase_envoy.markdown @bdraco @cgarwood @catsmanac
 source/_integrations/entur_public_transport.markdown @hfurubotten @SanderBlom
 source/_integrations/envertech_evt800.markdown @daniel-bergmann-00
@@ -630,7 +630,7 @@ source/_integrations/klik_aan_klik_uit.markdown @Phunkafizer
 source/_integrations/kmtronic.markdown @dgomes
 source/_integrations/knocki.markdown @joostlek @jgatto1 @JakeBosh
 source/_integrations/knx.markdown @Julius2342 @farmio @marvin-w
-source/_integrations/kodi.markdown @OnFreund
+source/_integrations/kodi.markdown @OnFreund @olympia @kel-mo
 source/_integrations/konnected_esphome.markdown @jesserockz @kbx81 @bdraco @arturpragacz
 source/_integrations/kostal_plenticore.markdown @stegm
 source/_integrations/kraken.markdown @eifinger
@@ -1109,6 +1109,7 @@ source/_integrations/smlight.markdown @tl-sl
 source/_integrations/smtp.markdown @tr4nt0r
 source/_integrations/smud.markdown @tronikos
 source/_integrations/snapcast.markdown @luar123
+source/_integrations/snmp.markdown @IsaccoBenedetti
 source/_integrations/snoo.markdown @Lash-L
 source/_integrations/snooz.markdown @AustinBrunkhorst
 source/_integrations/sofar.markdown @darkrain-nl
@@ -1592,6 +1593,7 @@ source/_actions/forecast_solar.get_forecast.markdown @klaasnicolaas @frenck
 source/_actions/foscam.ptz.markdown @Foscam-wangzhengyu
 source/_actions/foscam.ptz_preset.markdown @Foscam-wangzhengyu
 source/_actions/fritz.dial.markdown @AaronDavidSchneider @chemelli74 @mib1185
+source/_actions/fritz.get_mesh_info.markdown @AaronDavidSchneider @chemelli74 @mib1185
 source/_actions/fritz.set_guest_wifi_password.markdown @AaronDavidSchneider @chemelli74 @mib1185
 source/_actions/frontend.reload_themes.markdown @home-assistant/frontend
 source/_actions/frontend.set_theme.markdown @home-assistant/frontend
@@ -1811,8 +1813,9 @@ source/_actions/knx.read.markdown @Julius2342 @farmio @marvin-w
 source/_actions/knx.reload.markdown @Julius2342 @farmio @marvin-w
 source/_actions/knx.save_scene.markdown @Julius2342 @farmio @marvin-w
 source/_actions/knx.send.markdown @Julius2342 @farmio @marvin-w
-source/_actions/kodi.add_to_playlist.markdown @OnFreund
-source/_actions/kodi.call_method.markdown @OnFreund
+source/_actions/kodi.add_to_playlist.markdown @OnFreund @olympia @kel-mo
+source/_actions/kodi.call_method.markdown @OnFreund @olympia @kel-mo
+source/_actions/kodi.send_message.markdown @OnFreund @olympia @kel-mo
 source/_actions/lametric.chart.markdown @robbiet480 @frenck @bachya
 source/_actions/lametric.message.markdown @robbiet480 @frenck @bachya
 source/_actions/lawn_mower.dock.markdown @home-assistant/core
@@ -1832,14 +1835,16 @@ source/_actions/lcn.send_keys.markdown @alengwenus
 source/_actions/lcn.var_abs.markdown @alengwenus
 source/_actions/lcn.var_rel.markdown @alengwenus
 source/_actions/lcn.var_reset.markdown @alengwenus
+source/_actions/lifx.effect_clouds.markdown @Djelibeybi
 source/_actions/lifx.effect_colorloop.markdown @Djelibeybi
 source/_actions/lifx.effect_colorsweep.markdown @Djelibeybi
 source/_actions/lifx.effect_flame.markdown @Djelibeybi
 source/_actions/lifx.effect_morph.markdown @Djelibeybi
 source/_actions/lifx.effect_move.markdown @Djelibeybi
 source/_actions/lifx.effect_pulse.markdown @Djelibeybi
-source/_actions/lifx.effect_sky.markdown @Djelibeybi
 source/_actions/lifx.effect_stop.markdown @Djelibeybi
+source/_actions/lifx.effect_sunrise.markdown @Djelibeybi
+source/_actions/lifx.effect_sunset.markdown @Djelibeybi
 source/_actions/lifx.paint_theme.markdown @Djelibeybi
 source/_actions/lifx.set_hev_cycle_state.markdown @Djelibeybi
 source/_actions/lifx.set_mood.markdown @Djelibeybi
@@ -2344,7 +2349,9 @@ source/_actions/velbus.scan.markdown @Cereal2nd @brefra
 source/_actions/velbus.set_memo_text.markdown @Cereal2nd @brefra
 source/_actions/velbus.sync_clock.markdown @Cereal2nd @brefra
 source/_actions/vesync.update_devices.markdown @markperdue @webdjoe @thegardenmonkey @cdnninja @iprak @sapuseven
+source/_actions/vicare.cancel_holiday.markdown @CFenner @lackas
 source/_actions/vicare.get_circulation_schedule.markdown @CFenner @lackas
+source/_actions/vicare.schedule_holiday.markdown @CFenner @lackas
 source/_actions/vicare.set_circulation_schedule.markdown @CFenner @lackas
 source/_actions/vicare.set_vicare_mode.markdown @CFenner @lackas
 source/_actions/victron_remote_monitoring.get_forecast.markdown @AndyTempel
@@ -2408,6 +2415,8 @@ source/_actions/yeelight.set_mode.markdown @shenxn @starkillerOG @alexyao2015
 source/_actions/yeelight.set_music_mode.markdown @shenxn @starkillerOG @alexyao2015
 source/_actions/yeelight.start_flow.markdown @shenxn @starkillerOG @alexyao2015
 source/_actions/yolink.play_on_speaker_hub.markdown @matrixd2
+source/_actions/yoto.clear_sleep_timer.markdown @cdnninja @piitaya
+source/_actions/yoto.set_sleep_timer.markdown @cdnninja @piitaya
 source/_actions/zha.clear_lock_user_code.markdown @dmulcahey @adminiuga @puddly @TheJulianJES
 source/_actions/zha.disable_lock_user_code.markdown @dmulcahey @adminiuga @puddly @TheJulianJES
 source/_actions/zha.enable_lock_user_code.markdown @dmulcahey @adminiuga @puddly @TheJulianJES

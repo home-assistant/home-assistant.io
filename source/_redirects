@@ -574,6 +574,7 @@ layout: null
 /integrations/bmp280 /more-info/removed-integration 301
 /integrations/bmw_connected_drive /more-info/removed-integration 301
 /integrations/bom /more-info/removed-integration 301
+/integrations/brunt /more-info/removed-integration 301
 /integrations/circuit /more-info/removed-integration 301
 /integrations/ciscospark /more-info/removed-integration 301
 /integrations/clementine /more-info/removed-integration 301
@@ -888,6 +889,9 @@ layout: null
 # Deprecated iZone airflow actions, replaced by the zone damper number entities
 /actions/izone.airflow_max /integrations/izone/#zone-dampers 301
 /actions/izone.airflow_min /integrations/izone/#zone-dampers 301
+
+# Deprecated LIFX Sky action, replaced by one action for each sky type
+/actions/lifx.effect_sky /integrations/lifx/#light-effects 301
 
 # Template function category pages merged into index
 /template-functions/category/area/ /template-functions/#area

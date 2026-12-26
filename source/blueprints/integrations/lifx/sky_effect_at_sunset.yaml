@@ -1,21 +1,21 @@
 blueprint:
-  name: Start the LIFX Sky effect at sunset
+  name: Play a LIFX sunset when the sun sets
   description: >
-    Start the Sky effect on a LIFX matrix light, such as a Ceiling, Mirror,
+    Play the Sunset effect on a LIFX matrix light, such as a Ceiling, Mirror,
     Luna, or Tube, when the sun sets.
 
-    The effect keeps running until you stop it. Use the LIFX **Stop effect**
-    action to return the light to normal control.
+    The sunset plays once across the duration you choose. To end it early,
+    use the LIFX **Stop effect** action.
   domain: automation
   author: Djelibeybi
   homeassistant:
-    min_version: 2024.10.0
+    min_version: 2027.1.0
 
   input:
     lifx_lights:
       name: LIFX lights
       description: >
-        The lights that run the Sky effect. Only LIFX matrix lights running
+        The lights that play the sunset. Only LIFX matrix lights running
         firmware 4.0 or later support this effect, such as the Ceiling,
         Mirror, Luna, Tube, and E26 Candle Color.
       selector:
@@ -24,30 +24,23 @@ blueprint:
             - integration: lifx
               domain: light
 
-    sky_type:
-      name: Sky type
-      description: The style of sky to animate.
-      default: Sunset
-      selector:
-        select:
-          options:
-            - Clouds
-            - Sunrise
-            - Sunset
-
-    speed:
-      name: Speed
-      description: >
-        For the Sunrise and Sunset sky types, how long the effect takes to
-        complete. For the Clouds sky type, how fast the clouds move across
-        the light.
-      default: 120
+    duration:
+      name: Duration
+      description: How long the sunset takes to play once.
+      default: 1800
       selector:
         number:
           min: 1
-          max: 3600
+          max: 86400
           unit_of_measurement: seconds
           mode: box
+
+    power_off:
+      name: Power off
+      description: Turn the lights off when the sunset ends.
+      default: true
+      selector:
+        boolean:
 
     sunset_offset:
       name: Sunset offset
@@ -64,8 +57,8 @@ triggers:
     offset: !input sunset_offset
 
 actions:
-  - action: lifx.effect_sky
+  - action: lifx.effect_sunset
     target: !input lifx_lights
     data:
-      sky_type: !input sky_type
-      speed: !input speed
+      duration: !input duration
+      power_off: !input power_off
