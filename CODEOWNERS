@@ -1818,6 +1818,7 @@ source/_actions/kodi.call_method.markdown @OnFreund @olympia @kel-mo
 source/_actions/kodi.send_message.markdown @OnFreund @olympia @kel-mo
 source/_actions/lametric.chart.markdown @robbiet480 @frenck @bachya
 source/_actions/lametric.message.markdown @robbiet480 @frenck @bachya
+source/_actions/lametric.send_message.markdown @robbiet480 @frenck @bachya
 source/_actions/lawn_mower.dock.markdown @home-assistant/core
 source/_actions/lawn_mower.pause.markdown @home-assistant/core
 source/_actions/lawn_mower.start_mowing.markdown @home-assistant/core
