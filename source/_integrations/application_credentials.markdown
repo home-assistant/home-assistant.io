@@ -13,11 +13,9 @@ Some integrations like [Google Calendar](/integrations/google/) will automatical
 ## To view stored application credentials
 
 1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
-2. In the top right corner, select the three dots {% icon "mdi:dots-vertical" %} menu and select **Application credentials**.
+2. On the **Integrations** tab, open the three dots {% icon "mdi:dots-vertical" %} menu in the top right corner and select **Application credentials**.
 
-    ![Devices and services overflow menu](/images/integrations/application_credentials/devices-and-services-menu.png)
-
-    ![Application credential list](/images/integrations/application_credentials/application-credentials.png)
+   ![The three dots menu on the Integrations tab showing Application credentials](/images/integrations/application_credentials/integrations-menu.webp)
 
 ## Manual setup
 
@@ -26,23 +24,21 @@ when setting up for the first time. You may also manually enter credentials with
 
 1. Obtain an OAuth *Client ID* and *Client Secret* from the cloud provider. The integration should have specific instructions for this.
 2. In Home Assistant, go to {% my integrations title="**Settings** > **Devices & services**" %}.
-3. In the top right corner, select the three dots {% icon "mdi:dots-vertical" %} menu and select **Application credentials**.
-4. Select the integration, enter a *Name* and your OAuth *Client ID* and *Client Secret*.
-5. Save the credentials.
+3. On the **Integrations** tab, open the three dots {% icon "mdi:dots-vertical" %} menu in the top right corner and select **Application credentials**.
+4. Select **Add application credential**.
+5. Under **Integration**, select the integration you want to set up.
+6. Enter a **Name**, the **OAuth client ID**, and the **OAuth client secret**.
 
-    ![Manual setup](/images/integrations/application_credentials/application-credential-setup.png)
+   ![The Add application credentials dialog with example values for Spotify](/images/integrations/application_credentials/add-application-credential.webp)
 
-6. You may then visit **Integrations** and set up the integration.
+7. Select **Add**.
+8. Return to **Integrations** to set up the integration.
 
 ## Deleting application credentials
 
 To delete an application credential, for example because you created a new one, follow these steps:
 
 1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
-
-    ![Devices and services overflow menu](/images/integrations/application_credentials/devices-and-services-menu.png)
-
-2. In the top right corner, select the three dots {% icon "mdi:dots-vertical" %} menu and select **Application credentials**.
-3. Select the credential from the list, select the three dots {% icon "mdi:dots-vertical" %} menu and select **Delete**.
-
-    ![Application credential list](/images/integrations/application_credentials/application-credential_delete.png)
+2. On the **Integrations** tab, open the three dots {% icon "mdi:dots-vertical" %} menu in the top right corner and select **Application credentials**.
+3. In the row for the credential you want to delete, open the three dots {% icon "mdi:dots-vertical" %} menu and select **Delete**.
+4. To confirm, select **Delete** again.
