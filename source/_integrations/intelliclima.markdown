@@ -129,6 +129,139 @@ A sensor shows as unknown while the device has no reading for it.
   - **Remarks**: This is an estimate, not a direct carbon dioxide measurement. Solvents and cooking can also affect the reading.
   - **Available for devices**: Ecocomfort 3
 
+## IntelliClima automation examples
+
+Use the sensors and fan of your Ecocomfort device to ventilate based on air quality or on a schedule. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Increasing ventilation when VOC levels are high
+
+Set the fan to 75% when the VOC level has been above 300 ppm for 2 minutes.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Your Ecocomfort VOC sensor (`sensor.ecocomfort_2_voc`)
+  - **Above**: `300`
+  - **For at least**: 2 minutes
+- **Action**: Set fan speed
+  - **Target**: Ecocomfort 2 (`fan.ecocomfort_2`)
+  - **Percentage**: `75`
+
+{% details "YAML example for increasing ventilation when VOC levels are high" %}
+
+Replace the entity IDs with the ones of your device.
+
+{% example %}
+automation: |
+  alias: "Adjust ventilation by air quality"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.ecocomfort_2_voc
+      above: 300
+      for:
+        minutes: 2
+  actions:
+    - action: fan.set_percentage
+      target:
+        entity_id: fan.ecocomfort_2
+      data:
+        percentage: 75
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Reducing ventilation when air quality improves
+
+Lower the fan to 25% when the VOC level drops below 150 ppm.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Your Ecocomfort VOC sensor (`sensor.ecocomfort_2_voc`)
+  - **Below**: `150`
+- **Action**: Set fan speed
+  - **Target**: Ecocomfort 2 (`fan.ecocomfort_2`)
+  - **Percentage**: `25`
+
+{% details "YAML example for reducing ventilation when air quality improves" %}
+
+Replace the entity IDs with the ones of your device.
+
+{% example %}
+automation: |
+  alias: "Reduce ventilation when air quality improves"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.ecocomfort_2_voc
+      below: 150
+  actions:
+    - action: fan.set_percentage
+      target:
+        entity_id: fan.ecocomfort_2
+      data:
+        percentage: 25
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Running high-speed ventilation at night
+
+Run the ventilation at full speed from 22:00 for air exchange at night. Together with the next automation, this creates a day and night ventilation schedule.
+
+- **Trigger**: Time
+  - **At time**: `22:00`
+- **Action**: Set fan speed
+  - **Target**: Ecocomfort 2 (`fan.ecocomfort_2`)
+  - **Percentage**: `100`
+
+{% details "YAML example for running high-speed ventilation at night" %}
+
+Replace the entity IDs with the ones of your device.
+
+{% example %}
+automation: |
+  alias: "Nighttime high-speed ventilation"
+  triggers:
+    - trigger: time
+      at: "22:00:00"
+  actions:
+    - action: fan.set_percentage
+      target:
+        entity_id: fan.ecocomfort_2
+      data:
+        percentage: 100
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Running low-speed ventilation during the day
+
+Reduce the ventilation to 25% at 07:00, when people are home during the day.
+
+- **Trigger**: Time
+  - **At time**: `07:00`
+- **Action**: Set fan speed
+  - **Target**: Ecocomfort 2 (`fan.ecocomfort_2`)
+  - **Percentage**: `25`
+
+{% details "YAML example for running low-speed ventilation during the day" %}
+
+Replace the entity IDs with the ones of your device.
+
+{% example %}
+automation: |
+  alias: "Daytime low-speed ventilation"
+  triggers:
+    - trigger: time
+      at: "07:00:00"
+  actions:
+    - action: fan.set_percentage
+      target:
+        entity_id: fan.ecocomfort_2
+      data:
+        percentage: 25
+{% endexample %}
+
+{% enddetails %}
+
 ## Data updates
 
 The **IntelliClima** integration uses **cloud polling** to fetch device status. The integration {% term polling polls %} the IntelliClima cloud API every 1 minute by default to retrieve current device state, sensor readings, and configuration.
@@ -137,74 +270,6 @@ This means:
 - An active internet connection is required on the Home Assistant device.
 - Your Ecocomfort device must be connected to the internet and registered with the IntelliClima+ service.
 - Data updates are limited by cloud API availability and latency.
-
-## Examples
-
-### Automatic ventilation based on air quality
-
-The following automation adjusts the fan speed based on VOC sensor readings. Replace `sensor.ecocomfort_2_voc` and `fan.ecocomfort_2` with your own entity IDs.
-
-```yaml
-automation:
-  - alias: "Adjust ventilation by air quality"
-    description: "Increase ventilation when VOC levels are high"
-    triggers:
-      - trigger: numeric_state
-        entity_id: sensor.ecocomfort_2_voc
-        above: 300        
-        for:
-          minutes: 2
-    actions:
-      - action: fan.set_percentage
-        target:
-          entity_id: fan.ecocomfort_2
-        data:
-          percentage: 75
-
-  - alias: "Reduce ventilation when air quality improves"
-    description: "Lower ventilation speed when VOC levels normalize"
-    triggers:
-      - trigger: numeric_state
-        entity_id: sensor.ecocomfort_2_voc
-        below: 150
-    actions:
-      - action: fan.set_percentage
-        target:
-          entity_id: fan.ecocomfort_2
-        data:
-          percentage: 25
-```
-
-### Time-based ventilation schedule
-
-Create a day and night ventilation schedule to run high speed at night and low speed during the day:
-
-```yaml
-automation:
-  - alias: "Nighttime high-speed ventilation"
-    description: "Run ventilation at high speed during night for air exchange"
-    triggers:
-      - trigger: time
-        at: "22:00:00"
-    actions:
-      - action: fan.set_percentage
-        target:
-          entity_id: fan.ecocomfort_2
-        data:
-          percentage: 100
-
-  - alias: "Daytime low-speed ventilation"
-    description: "Reduce ventilation during day when people are home"
-    triggers:
-      - trigger: time
-        at: "07:00:00"
-    actions:
-      - action: fan.set_percentage
-        target:
-          entity_id: fan.ecocomfort_2
-        data:
-          percentage: 25
-```
 
 ## Known limitations
 

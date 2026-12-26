@@ -97,39 +97,41 @@ scene:
 
 {% include integrations/actions.md %}
 
-## Automation examples
+## Input text automation examples
 
-Here's an example using `input_text` in an action in an automation.
+Use a text helper to store a value from another entity. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
-```yaml
-# Example configuration.yaml entry using 'input_text' in an action in an automation
-input_select:
-  scene_bedroom:
-    name: Scene
-    options:
-      - Select
-      - Concentrate
-      - Energize
-      - Reading
-      - Relax
-      - 'OFF'
-    initial: "Select"
-input_text:
-  bedroom:
-    name: Brightness
-    
-automation:
-  - alias: "Bedroom Light - Custom"
-    triggers:
-      - trigger: state
-        entity_id: input_select.scene_bedroom
-    actions:
-      - action: input_text.set_value
-        target:
-          entity_id: input_text.bedroom
-        data:
-          value: "{{ states('input_select.scene_bedroom') }}"
-```
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Storing the selected scene in a text helper
+
+Each time you select another option in a dropdown helper, store that option in a text helper. The dropdown helper in this example is named **Scene**, and the text helper is named **Brightness**.
+
+- **Trigger**: State changed
+  - **Entity**: Scene (`input_select.scene_bedroom`)
+- **Action**: Set input text value
+  - **Target**: Brightness (`input_text.bedroom`)
+  - **Value**: The selected option, using the template from the YAML example
+
+{% details "YAML example for storing the selected scene in a text helper" %}
+
+Replace the entity IDs with the ones of your dropdown helper and text helper.
+
+{% example %}
+automation: |
+  alias: "Store the bedroom scene"
+  triggers:
+    - trigger: state
+      entity_id: input_select.scene_bedroom
+  actions:
+    - action: input_text.set_value
+      target:
+        entity_id: input_text.bedroom
+      data:
+        value: "{{ states('input_select.scene_bedroom') }}"
+{% endexample %}
+
+{% enddetails %}
 
 ## Troubleshooting
 

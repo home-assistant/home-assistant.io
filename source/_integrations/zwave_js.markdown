@@ -675,21 +675,7 @@ Value Updated example:
 }
 ```
 
-This event can be used to trigger a refresh of values when the new state needs to be retrieved. Here's an example automation:
-
-```yaml
-triggers:
-  - trigger: event
-    event_type: zwave_js_value_updated
-    event_data:
-      entity_id: switch.in_wall_dual_relay_switch
-actions:
-  - action: zwave_js.refresh_value
-    data:
-      entity_id:
-        - switch.in_wall_dual_relay_switch_2
-        - switch.in_wall_dual_relay_switch_3
-```
+This event can be used to trigger a refresh of values when the new state needs to be retrieved, like in the [automation that refreshes related switch entities](#automation-refreshing-related-switch-entities).
 
 <a id="automations"></a>
 <a id="zwave_jsvalue_updated"></a>
@@ -702,6 +688,44 @@ actions:
 {% include integrations/conditions.md %}
 
 {% include integrations/actions.md %}
+
+## Z-Wave automation examples
+
+Use the Z-Wave JS events to react to what your devices report. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Refreshing related switch entities
+
+Refresh the values of the second and third switch entities of an in-wall dual relay switch when Z-Wave JS reports a value update for its main switch entity. For the data of this event, see [Value updated events](#value-updated-events).
+
+- **Trigger**: Manual event received
+  - **Event type**: `zwave_js_value_updated`
+  - **Event data**: `entity_id: switch.in_wall_dual_relay_switch`
+- **Action**: Refresh values
+  - **Entities**: In-wall dual relay switch 2 (`switch.in_wall_dual_relay_switch_2`) and In-wall dual relay switch 3 (`switch.in_wall_dual_relay_switch_3`)
+
+{% details "YAML example for refreshing related switch entities" %}
+
+Replace the entity IDs with the ones of your Z-Wave switches.
+
+{% example %}
+automation: |
+  alias: "Refresh the other relays of the switch"
+  triggers:
+    - trigger: event
+      event_type: zwave_js_value_updated
+      event_data:
+        entity_id: switch.in_wall_dual_relay_switch
+  actions:
+    - action: zwave_js.refresh_value
+      data:
+        entity_id:
+          - switch.in_wall_dual_relay_switch_2
+          - switch.in_wall_dual_relay_switch_3
+{% endexample %}
+
+{% enddetails %}
 
 ## Setting up a Z-Wave server without using the Z-Wave JS app
 

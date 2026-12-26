@@ -76,68 +76,85 @@ The **Jandy iAquaLink** integration provides the following entities.
   - **Examples**: Filter pumps, cleaners, waterfalls, blowers, and other equipment connected to auxiliary relays.
   - **Remarks**: The exact switch entities depend on how your pool or spa system is configured.
 
-## Examples
+## Jandy iAquaLink automation examples
 
-Examples of automations you can create using the Jandy iAquaLink integration.
+Use your iAquaLink entities to heat your spa on a schedule and to keep an eye on your pool equipment. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
-### Preheat the spa on a schedule
+{% include docs/paste_yaml_tip.md %}
 
-This automation turns on the spa heater and sets the target temperature every weekday afternoon.
+### Automation: Preheating the spa on a schedule
 
-This example assumes your iAquaLink system is configured to use degrees Fahrenheit.
+Turn on the spa heater and set the target temperature every weekday afternoon. This example assumes your iAquaLink system is configured to use degrees Fahrenheit.
 
-{% details "Example YAML configuration" %}
+- **Trigger**: Time
+  - **At time**: `16:30`
+- **Condition**: Time
+  - **Weekdays**: Monday, Tuesday, Wednesday, Thursday, and Friday
+- **Action**: Set thermostat target temperature
+  - **Target**: Spa heater (`climate.spa_heater`)
+  - **Target temperature**: `100`
+  - **HVAC mode**: Heat
 
-```yaml
-alias: "Preheat spa before evening"
-description: >
-  Turn on the spa heater and set the target temperature every weekday afternoon.
-triggers:
-  - trigger: time
-    at: "16:30:00"
-conditions:
-  - condition: time
-    weekday:
-      - mon
-      - tue
-      - wed
-      - thu
-      - fri
-actions:
-  - action: climate.set_temperature
-    target:
-      entity_id: climate.spa_heater
-    data:
-      hvac_mode: heat
-      temperature: 100
-```
+{% details "YAML example for preheating the spa on a schedule" %}
+
+Replace the entity ID with the one of your spa heater.
+
+{% example %}
+automation: |
+  alias: "Preheat the spa before the evening"
+  triggers:
+    - trigger: time
+      at: "16:30:00"
+  conditions:
+    - condition: time
+      weekday:
+        - mon
+        - tue
+        - wed
+        - thu
+        - fri
+  actions:
+    - action: climate.set_temperature
+      target:
+        entity_id: climate.spa_heater
+      data:
+        hvac_mode: heat
+        temperature: 100
+{% endexample %}
 
 {% enddetails %}
 
-### Notify when freeze protection turns on
+### Automation: Notifying when freeze protection turns on
 
-This automation sends a notification when your controller activates freeze protection.
+Send a notification when your controller activates freeze protection.
 
-{% details "Example YAML configuration" %}
+- **Trigger**: State changed
+  - **Entity**: Freeze protection (`binary_sensor.freeze_protection`)
+  - **To**: Cold
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: `Pool freeze protection active`
+  - **Message**: `The Jandy controller has enabled freeze protection.`
 
-```yaml
-alias: "Notify when freeze protection starts"
-description: >
-  Send a notification when the pool controller enables
-  freeze protection.
-triggers:
-  - trigger: state
-    entity_id: binary_sensor.freeze_protection
-    to: "on"
-actions:
-  - action: notify.send_message
-    target:
-      entity_id: notify.my_device
-    data:
-      title: "Pool freeze protection active"
-      message: >
-        The Jandy controller has enabled freeze protection.
-```
+{% details "YAML example for notifying when freeze protection turns on" %}
+
+Replace the entity IDs with the ones of your freeze protection sensor and notification device.
+
+{% example %}
+automation: |
+  alias: "Notify when freeze protection starts"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.freeze_protection
+      to: "on"
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        title: "Pool freeze protection active"
+        message: "The Jandy controller has enabled freeze protection."
+{% endexample %}
 
 {% enddetails %}
 

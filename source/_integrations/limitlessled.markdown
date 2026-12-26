@@ -102,18 +102,13 @@ LimitlessLED has a `night` effect that can be used to dim the lights below `brig
 Note that the `brightness`, `color` and `temperature` attributes cannot be used when using the `night` effect. You can turn on `night` effect by using the `effect` attribute of the normal `light.turn_on` action. Here is an example:
 
 ```yaml
-automation:
-  - alias: "..."
-    triggers:
-      # ...
-    actions:
-      - action: light.turn_on
-        target:
-          entity_id:
-            - light.office
-            - light.kitchen
-        data:
-          effect: night
+action: light.turn_on
+target:
+  entity_id:
+    - light.office
+    - light.kitchen
+data:
+  effect: night
 ```
 
 ### Properties

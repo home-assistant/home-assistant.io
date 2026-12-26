@@ -1,25 +1,7 @@
 ---
-title: Škoda
 description: Instructions on setting up Škoda within Home Assistant.
 ha_release: '2026.11'
-ha_iot_class: Cloud Polling
-ha_codeowners:
-  - '@TomVSB'
-  - '@DavidMagyarics'
-  - '@dvx76'
 ha_domain: skoda
-ha_integration_type: device
-ha_config_flow: true
-ha_categories:
-  - vehicles_transport.cars_evs
-ha_platforms:
-  - binary_sensor
-  - climate
-  - device_tracker
-  - number
-  - sensor
-  - switch
-ha_quality_scale: bronze
 related:
   - url: https://public.api.connect.skoda-auto.cz/docs
     title: Škoda public API documentation
@@ -140,9 +122,7 @@ The vehicle applies a command with a short delay. After you switch it, the switc
 
 {% include integrations/actions.md %}
 
-## Examples
-
-### Showing the vehicle render on a dashboard
+## Showing the vehicle render on a dashboard
 
 The device tracker uses the render image of the vehicle as its picture, for example on the map. To show the full render image on a dashboard:
 
@@ -150,22 +130,45 @@ The device tracker uses the render image of the vehicle as its picture, for exam
 2. For **Entity**, select the device tracker of your vehicle.
 3. Turn on **Show entity picture**.
 
-### Getting notified when charging is interrupted
+## Škoda automation examples
+
+Use the Škoda sensors to keep an eye on your vehicle. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Notifying when charging is interrupted
 
 Send a notification if charging unexpectedly stops before the vehicle is fully charged.
 
-```yaml
-alias: Notify me if charging is interrupted
-triggers:
-  - trigger: state
-    entity_id: sensor.your_vehicle_charging_state
-    to: "charging_interrupted"
-actions:
-  - action: notify.mobile_app_phone_john_doe
-    data:
-      title: 🚘 Škoda
-      message: "Charging was interrupted."
-```
+- **Trigger**: State changed
+  - **Entity**: Your vehicle Charging state (`sensor.your_vehicle_charging_state`)
+  - **To**: Charging interrupted
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: `🚘 Škoda`
+  - **Message**: `Charging was interrupted.`
+
+{% details "YAML example for a notification when charging is interrupted" %}
+
+Replace the entity IDs with the ones of your vehicle's Charging state sensor and notification device.
+
+{% example %}
+automation: |
+  alias: "Notify me if charging is interrupted"
+  triggers:
+    - trigger: state
+      entity_id: sensor.your_vehicle_charging_state
+      to: "charging_interrupted"
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        title: "🚘 Škoda"
+        message: "Charging was interrupted."
+{% endexample %}
+
+{% enddetails %}
 
 ## Data updates
 

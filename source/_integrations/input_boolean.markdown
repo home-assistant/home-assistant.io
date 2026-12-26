@@ -61,13 +61,31 @@ By default, a toggle helper restores the state it had before Home Assistant stop
 
 To always start with the same state, set **Each time Home Assistant starts** to **Turn on** or **Turn off**, as described in [Configuration](#configuration). To change this for an existing toggle helper, go to {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %} and select the toggle helper. Select **Settings** {% icon "mdi:cog-outline" %}, then expand **More options**. In YAML, use the `initial` option.
 
-## Automation examples
+## Input boolean automation examples
 
-Here's an example of an automation using the above `input_boolean`. This action
-will only occur if the `input_boolean` is on.
+Use a toggle helper to turn parts of an automation on or off. To change the state of a toggle helper from an automation, use one of the actions from the [List of actions](#list-of-actions). Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
-```yaml
-automation:
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Notifying when someone arrives home
+
+Send a notification when the garage motion sensor detects motion, but only if the toggle helper from the [Configuration](#configuration) example is on.
+
+- **Trigger**: State changed
+  - **Entity**: Motion garage (`binary_sensor.motion_garage`)
+  - **To**: Detected
+- **Condition**: State
+  - **Entity**: Notify when someone arrives home (`input_boolean.notify_home`)
+  - **State**: On
+- **Action**: Send a notification with pushbullet
+  - **Message**: `Honey, I'm home!`
+
+{% details "YAML example for notifying when someone arrives home" %}
+
+Replace the entity IDs with the ones of your motion sensor and toggle helper.
+
+{% example %}
+automation: |
   alias: "Arriving home"
   triggers:
     - trigger: state
@@ -80,19 +98,10 @@ automation:
   actions:
     - action: notify.pushbullet
       data:
-        title: ""
         message: "Honey, I'm home!"
-```
+{% endexample %}
 
-You can also set or change the status of an `input_boolean` by using
-`input_boolean.turn_on`, `input_boolean.turn_off` or `input_boolean.toggle` in
-your automation action.
-
-```yaml
-action: input_boolean.turn_on
-target:
-  entity_id: input_boolean.notify_home
-```
+{% enddetails %}
 
 ## Troubleshooting
 

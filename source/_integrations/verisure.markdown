@@ -27,20 +27,7 @@ The requirement is that you have set up your Verisure hub first, with the instru
 
 The `changed_by` attribute enables one to be able to take different actions depending on who armed/disarmed the alarm in [automation](/getting-started/automation/).
 
-```yaml
-automation:
-  - alias: "Alarm status changed"
-    triggers:
-      - trigger: state
-        entity_id: alarm_control_panel.alarm_1
-    actions:
-      - action: notify.notify
-        data:
-          message: >
-            Alarm changed from {{ trigger.from_state.state }}
-            to {{ trigger.to_state.state }}
-            by {{ trigger.to_state.attributes.changed_by }}
-```
+For an example, see the [automation that notifies you when the alarm status changes](#automation-notifying-when-the-alarm-status-changes).
 
 {% include integrations/actions.md %}
 
@@ -57,6 +44,45 @@ automation:
 | code | Lock was unlocked by exterior code |
 | auto | Lock was locked/unlocked automatically by Verisure rule |
 | remote | Lock was locked/unlocked automatically by Verisure App |
+
+## Verisure automation examples
+
+Use the Verisure alarm control panel to stay informed about your alarm. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Notifying when the alarm status changes
+
+Send a notification when the alarm status changes, with the old and new status and who changed it.
+
+- **Trigger**: State changed
+  - **Entity**: Your Verisure alarm (`alarm_control_panel.alarm_1`)
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Message**: The old and new status and the `changed_by` attribute, using the template from the YAML example
+
+{% details "YAML example for a notification when the alarm status changes" %}
+
+Replace the entity IDs with the ones of your Verisure alarm and notification device.
+
+{% example %}
+automation: |
+  alias: "Alarm status changed"
+  triggers:
+    - trigger: state
+      entity_id: alarm_control_panel.alarm_1
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: >
+          Alarm changed from {{ trigger.from_state.state }}
+          to {{ trigger.to_state.state }}
+          by {{ trigger.to_state.attributes.changed_by }}
+{% endexample %}
+
+{% enddetails %}
 
 ## Limitations and known issues
 

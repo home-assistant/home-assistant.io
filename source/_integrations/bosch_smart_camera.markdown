@@ -1,22 +1,7 @@
 ---
-title: Bosch Smart Camera
 description: Instructions on how to integrate Bosch cameras into Home Assistant.
-ha_categories:
-  - security_safety.cameras
 ha_release: 2026.11
-ha_iot_class: Cloud Polling
-ha_config_flow: true
 ha_domain: bosch_smart_camera
-ha_codeowners:
-  - "@mosandlt"
-ha_platforms:
-  - camera
-  - light
-  - sensor
-  - switch
-  - update
-ha_integration_type: hub
-ha_quality_scale: bronze
 ---
 
 The **Bosch Smart Camera** {% term integration %} connects your Bosch SingleKey ID account to Home Assistant. Each camera of the account is added as a camera entity that shows the latest available event image.

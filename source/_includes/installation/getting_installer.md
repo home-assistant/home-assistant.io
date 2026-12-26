@@ -1,0 +1,68 @@
+{% comment %}
+The macOS steps are shared with the macOS installation page. Inside the tabbed block, every line needs 4 spaces of indentation, so the steps are indented after including them.
+{% endcomment -%}
+{% capture macos_steps %}{% include installation/getting_installer_macos.md %}{% endcapture -%}
+{% capture newline %}
+{% endcapture -%}
+{% capture indented_newline %}
+    {% endcapture -%}
+The Home Assistant Installer runs on your computer, not on the {{ include.device }}.
+It's available for Windows, macOS, and Linux.
+It looks up the latest version of the {% term "Home Assistant Operating System" %}, downloads it from GitHub, and verifies its signature, so your computer needs an internet connection.
+
+{% tabbed_block %}
+
+- title: Windows
+  content: |
+
+    Prerequisites:
+
+    - A computer with Windows 10 or 11 and a 64-bit Intel or AMD processor.
+
+    To download, install, and start the Home Assistant Installer:
+
+    1. [Download the Home Assistant Installer for Windows](/installer/download/windows).
+    2. Double-click the downloaded `.exe` file.
+       - Result: The setup of the Home Assistant Installer opens on its welcome screen. The setup adds the installer for your user account only, so it doesn't ask for an administrator password.
+    3. Select **Next**.
+    4. Keep the suggested folder and select **Install**.
+       - If your computer doesn't have Microsoft Edge WebView2 yet, the setup downloads and installs it first.
+    5. When the setup shows **Installation Complete**, select **Next**.
+    6. On the last screen, select **Finish**.
+       - To add a shortcut to your desktop, select **Create desktop shortcut** first.
+       - Result: The Home Assistant Installer is in your **Start** menu.
+    7. Open the **Start** menu and select **Home Assistant Installer**.
+       - Result: The installer opens on its welcome screen. Below **Let's go**, it lists the Home Assistant systems it finds on your network. You don't need to select one of them.
+
+- title: macOS
+  content: |
+
+    Prerequisites:
+
+    - A Mac with macOS 14.5 or newer. The same installer works on Macs with Apple silicon and on Macs with an Intel processor.
+
+    {{ macos_steps | strip | replace: newline, indented_newline }}
+
+- title: Linux
+  content: |
+
+    Prerequisites:
+
+    - A computer with a 64-bit Intel or AMD processor and one of the following Linux distributions:
+      - Ubuntu 22.04 or newer
+      - Debian 12 or newer
+      - A maintained Fedora release
+
+    On Linux, the installer comes as an AppImage: a single file that you can start without installing it. The installer is also available as a [`.deb` package](/installer/download/linux-deb) and an [`.rpm` package](/installer/download/linux-rpm), but these steps use the AppImage.
+
+    To download and start the Home Assistant Installer:
+
+    1. [Download the Home Assistant Installer for Linux](/installer/download/linux).
+    2. Allow the file to run as a program.
+       - In the **Files** app of Ubuntu, right-click the file, select **Properties**, and turn on **Executable as Program**.
+       - Or open a terminal and enter `chmod +x ~/Downloads/Home.Assistant.Installer_*_amd64.AppImage`.
+    3. Double-click the `.AppImage` file.
+       - Or open a terminal and enter `~/Downloads/Home.Assistant.Installer_*_amd64.AppImage`.
+       - Result: The installer opens on its welcome screen. Below **Let's go**, it lists the Home Assistant systems it finds on your network. You don't need to select one of them.
+
+{% endtabbed_block %}

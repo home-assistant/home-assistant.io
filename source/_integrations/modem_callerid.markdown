@@ -23,40 +23,111 @@ Reported models with this integration include that work:
 Devices that did not work:
 - [StarTech.com USB56KEM3](https://www.startech.com/en-us/networking-io/usb56kem3)
 
-## Examples
+## Phone Modem automation examples
 
-An example automation:
+Use the Phone Modem sensor to get notified about incoming calls. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
-```yaml
-automation:
-  - alias: "Notify CallerID"
-    triggers:
-      - trigger: state
-        entity_id: sensor.phone_modem
-        to: "callerid"
-    actions:
-      - action: notify.notify
-        data:
-          message: "Call from {{ state_attr('sensor.phone_modem', 'cid_name') }} at {{ state_attr('sensor.phone_modem', 'cid_number') }} "
+{% include docs/paste_yaml_tip.md %}
 
-  - alias: "Notify CallerID webui"
-    triggers:
-      - trigger: state
-        entity_id: sensor.phone_modem
-        to: "callerid"
-    actions:
-      - action: persistent_notification.create
-        data:
-          title: "Call from"
-          message: "{{ state_attr('sensor.phone_modem', 'cid_time').strftime("%I:%M %p") }} {{ state_attr('sensor.phone_modem', 'cid_name') }}  {{ state_attr('sensor.phone_modem', 'cid_number') }} "
+### Automation: Notifying on incoming calls
 
-  - alias: "Say CallerID"
-    triggers:
-      - trigger: state
-        entity_id: sensor.phone_modem
-        to: "callerid"
-    actions:
-      - action: tts.google_say
-        data:
-          message: "Call from {{ state_attr('sensor.phone_modem', 'cid_name') }}"
-```
+Send a notification with the name and number of the caller.
+
+- **Trigger**: State changed
+  - **Entity**: Phone Modem (`sensor.phone_modem`)
+  - **To**: `callerid`
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Message**: The caller's name and number, using the template from the YAML example
+
+{% details "YAML example for a notification on incoming calls" %}
+
+Replace the entity IDs with the ones of your phone modem sensor and notification device.
+
+{% example %}
+automation: |
+  alias: "Notify CallerID"
+  triggers:
+    - trigger: state
+      entity_id: sensor.phone_modem
+      to: "callerid"
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: >
+          Call from {{ state_attr('sensor.phone_modem', 'cid_name') }}
+          at {{ state_attr('sensor.phone_modem', 'cid_number') }}
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Showing incoming calls in Home Assistant
+
+Create a persistent notification in Home Assistant with the time, name, and number of the caller.
+
+- **Trigger**: State changed
+  - **Entity**: Phone Modem (`sensor.phone_modem`)
+  - **To**: `callerid`
+- **Action**: Create persistent notification
+  - **Title**: `Call from`
+  - **Message**: The time, name, and number of the caller, using the template from the YAML example
+
+{% details "YAML example for showing incoming calls in Home Assistant" %}
+
+Replace the entity ID with the one of your phone modem sensor.
+
+{% example %}
+automation: |
+  alias: "Notify CallerID webui"
+  triggers:
+    - trigger: state
+      entity_id: sensor.phone_modem
+      to: "callerid"
+  actions:
+    - action: persistent_notification.create
+      data:
+        title: "Call from"
+        message: >
+          {% set s = 'sensor.phone_modem' %}
+          {{ state_attr(s, 'cid_time').strftime('%I:%M %p') }}
+          {{ state_attr(s, 'cid_name') }}
+          {{ state_attr(s, 'cid_number') }}
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Announcing incoming calls
+
+Announce the name of the caller on a speaker.
+
+- **Trigger**: State changed
+  - **Entity**: Phone Modem (`sensor.phone_modem`)
+  - **To**: `callerid`
+- **Action**: Speak
+  - **Target**: Google Translate en com (`tts.google_translate_en_com`)
+  - **Media player entity**: Living room (`media_player.living_room`)
+  - **Message**: The caller's name, using the template from the YAML example
+
+{% details "YAML example for announcing incoming calls" %}
+
+Replace the entity IDs with the ones of your phone modem sensor, text-to-speech entity, and media player.
+
+{% example %}
+automation: |
+  alias: "Say CallerID"
+  triggers:
+    - trigger: state
+      entity_id: sensor.phone_modem
+      to: "callerid"
+  actions:
+    - action: tts.speak
+      target:
+        entity_id: tts.google_translate_en_com
+      data:
+        media_player_entity_id: media_player.living_room
+        message: "Call from {{ state_attr('sensor.phone_modem', 'cid_name') }}"
+{% endexample %}
+
+{% enddetails %}

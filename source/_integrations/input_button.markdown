@@ -40,7 +40,9 @@ input_button:
       type: icon
 {% endconfiguration %}
 
-## Automation examples
+{% include integrations/actions.md %}
+
+## Input button automation examples
 
 The `input_button` entity is stateless, as in, it cannot have a state like the
 `on` or `off` state that, for example, a normal switch entity has.
@@ -50,22 +52,40 @@ the input button entity has been pressed in the Home Assistant UI or pressed via
 an action.
 
 To run an automation when you press a button helper, use the
-[Button pressed](/triggers/button.pressed/) trigger. For example:
+[Button pressed](/triggers/button.pressed/) trigger. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
-```yaml
-triggers:
-  - trigger: button.pressed
-    target:
-      entity_id: input_button.my_button
-actions:
-  - action: notify.frenck
-    data:
-      message: "My button has been pressed!"
-```
+{% include docs/paste_yaml_tip.md %}
 
-For more details and examples, see the [Button pressed](/triggers/button.pressed/) trigger.
+### Automation: Notifying when a button helper is pressed
 
-{% include integrations/actions.md %}
+Send a notification when you press a button helper. For more details and examples, see the [Button pressed](/triggers/button.pressed/) trigger.
+
+- **Trigger**: Button pressed
+  - **Target**: My button (`input_button.my_button`)
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Message**: `My button has been pressed!`
+
+{% details "YAML example for notifying when a button helper is pressed" %}
+
+Replace the entity IDs with the ones of your button helper and notification device.
+
+{% example %}
+automation: |
+  alias: "Notify when my button is pressed"
+  triggers:
+    - trigger: button.pressed
+      target:
+        entity_id: input_button.my_button
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: "My button has been pressed!"
+{% endexample %}
+
+{% enddetails %}
 
 ## Troubleshooting
 

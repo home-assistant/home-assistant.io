@@ -45,33 +45,50 @@ The integration polls the Powerfox cloud every 10 seconds. Power, heat, and wate
 
 This integration does not provide additional actions.
 
-## Examples
+## Powerfox Cloud automation examples
 
-### Get alerted when power usage spikes
+Use the Poweropti sensors to keep an eye on sudden peaks in your electricity usage. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
-Use this automation to keep an eye on sudden peaks in your electricity usage. When the Powerfox sensor reports more than 4 kW for two minutes, Home Assistant sends a notification so you can react quickly (for example by switching off large loads).
+{% include docs/paste_yaml_tip.md %}
 
-{% details "Example YAML automation" %}
-```yaml
-alias: "Powerfox high usage alert"
-description: "Notify me when the Powerfox meter reports sustained high power draw."
-triggers:
-  - trigger: numeric_state
-    entity_id: sensor.poweropti_power
-    above: 4000
-    for:
-      minutes: 2
-actions:
-  - action: notify.send_message
-    target:
-      entity_id: notify.my_device
-    data:
-      title: "High consumption detected"
-      message: "Powerfox currently reports {{ states('sensor.poweropti_power') }} W."
-```
+### Automation: Getting alerted when power usage spikes
+
+When the Powerfox sensor reports more than 4 kW for two minutes, Home Assistant sends a notification so you can react quickly (for example, by switching off large loads).
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Your Poweropti Power (`sensor.poweropti_power`)
+  - **Above**: `4000`
+  - **For at least**: 2 minutes
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: `High consumption detected`
+  - **Message**: The current power usage, using the template from the YAML example
+
+{% details "YAML example for a power usage spike alert" %}
+
+Replace the entity IDs with the ones of your Poweropti power sensor and notification device, and change the threshold to fit your installation.
+
+{% example %}
+automation: |
+  alias: "Powerfox high usage alert"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.poweropti_power
+      above: 4000
+      for:
+        minutes: 2
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        title: "High consumption detected"
+        message: >
+          Powerfox currently reports
+          {{ states('sensor.poweropti_power') }} W.
+{% endexample %}
+
 {% enddetails %}
-
-Replace the threshold value, and the `notify` target with the entities that exist in your installation.
 
 ## Supported functionality
 

@@ -108,33 +108,45 @@ These sensors are disabled by default, because calculating them can take a long 
 
 {% include integrations/actions.md %}
 
-## Examples
+## Portainer automation examples
 
-The following examples show how to use the Portainer integration in Home Assistant automations. These examples are just a starting point, and you can use them as inspiration to create your own automations.
+Use the Portainer entities to get notified about your containers. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
-### Notify when a container went down
+{% include docs/paste_yaml_tip.md %}
 
-The following example sends a notification to your mobile device when a container went down.
+### Automation: Notifying when a container went down
 
-```yaml
-automation:
-  - alias: "Container went down"
-    triggers:
-      - trigger: state
-        entity_id:
-          - sensor.container_state
-        to:
-          - exited
+Send a notification to your mobile device when a container went down.
 
-    actions:
-      - action: notify.send_message
-        target:
-          entity_id: notify.my_device
-        data:
-          title: "Container alert"
-          message: "Container went down!"
-```
+- **Trigger**: State changed
+  - **Entity**: Your container State (`sensor.container_state`)
+  - **To**: Exited
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: `Container alert`
+  - **Message**: `Container went down!`
 
+{% details "YAML example for a notification when a container went down" %}
+
+Replace the entity IDs with the ones of your container state sensor and notification device.
+
+{% example %}
+automation: |
+  alias: "Container went down"
+  triggers:
+    - trigger: state
+      entity_id: sensor.container_state
+      to: "exited"
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        title: "Container alert"
+        message: "Container went down!"
+{% endexample %}
+
+{% enddetails %}
 
 ## Supported devices
 

@@ -71,46 +71,9 @@ Each Point exposes the following binary sensors:
 The binary sensors **button_press**, **sound** and **tamper** are switched `On` for a brief moment and are then switched back to `Off`.
 {% endnote %}
 
-### Automation example
-
-The following example show how to implement an automation for the **button_press** binary sensor.
-
-```yaml
-# Example configuration.yaml Automation entry
-automation:
-  alias: "Point button press"
-  triggers:
-  - trigger: state
-    entity_id: binary_sensor.point_button_press  # Change this accordingly
-    to: "on"
-  actions:
-  - action: persistent_notification.create
-    data:
-      title: Point button press
-      message: Point button was pressed.
-```
-
 ### Webhook events
 
-The events shown as [binary sensors](#binary-sensor) are sent to Home Assistant as webhooks with the `event_type` set to `point_webhook_received`. Below is an example of how to use such a webhook do note the `trigger.event.data.event.device_id` which translates to the id of the Point device that sent the event.
-
-```yaml
-# Example configuration.yaml Automation entry
-automation:
-  alias: "Point button press (webhook)"
-  triggers:
-  - trigger: event
-    event_type: point_webhook_received
-    event_data: {}
-  conditions:
-    - condition: template
-      value_template: "{{ trigger.event.data.event.type == 'short_button_press' }}"
-  actions:
-  - action: persistent_notification.create
-    data:
-      title: Point button press (webhook)
-      message: "Button press on Point {{ trigger.event.data.event.device_id }}"
-```
+The events shown as [binary sensors](#binary-sensor) are sent to Home Assistant as webhooks with the `event_type` set to `point_webhook_received`. For example, the [automation that notifies about a button press from a webhook](#automation-notifying-about-a-button-press-from-a-webhook) uses `trigger.event.data.event.device_id`, which is the ID of the Point device that sent the event.
 
 ## Sensor
 
@@ -119,3 +82,71 @@ Each Point exposes the following sensors:
 - **temperature**: Temperature in °C.
 - **humidity**: Percentage of humidity in the air.
 - **sound_level**: Sound level in dBA
+
+## Minut Point automation examples
+
+Use the Point binary sensors and webhook events to get notified about what your Point detects. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Notifying about a button press
+
+Create a notification when the button on your Point is pressed, using the **button_press** binary sensor.
+
+- **Trigger**: State changed
+  - **Entity**: Your Point button press binary sensor (`binary_sensor.point_button_press`)
+  - **To**: On
+- **Action**: Create persistent notification
+  - **Title**: `Point button press`
+  - **Message**: `Point button was pressed.`
+
+{% details "YAML example for a button press notification" %}
+
+Replace the entity ID with the one of your Point button press binary sensor.
+
+{% example %}
+automation: |
+  alias: "Point button press"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.point_button_press
+      to: "on"
+  actions:
+    - action: persistent_notification.create
+      data:
+        title: "Point button press"
+        message: "Point button was pressed."
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Notifying about a button press from a webhook
+
+Create a notification when a Point sends a short button press as a [webhook event](#webhook-events). The notification includes the ID of the Point device that sent the event.
+
+- **Trigger**: Manual event received
+  - **Event type**: `point_webhook_received`
+- **Condition**: Template
+  - **Value template**: The template from the YAML example, which only continues when the event is a short button press
+- **Action**: Create persistent notification
+  - **Title**: `Point button press (webhook)`
+  - **Message**: The ID of the Point device, using the template from the YAML example
+
+{% details "YAML example for a button press notification from a webhook" %}
+
+{% example %}
+automation: |
+  alias: "Point button press (webhook)"
+  triggers:
+    - trigger: event
+      event_type: point_webhook_received
+  conditions:
+    - "{{ trigger.event.data.event.type == 'short_button_press' }}"
+  actions:
+    - action: persistent_notification.create
+      data:
+        title: "Point button press (webhook)"
+        message: "Button press on Point {{ trigger.event.data.event.device_id }}"
+{% endexample %}
+
+{% enddetails %}

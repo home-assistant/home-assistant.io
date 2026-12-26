@@ -122,8 +122,8 @@ in automations (etc).
 - For file storage events, the integration will automatically add
   `media_content_id` (an identifier that can be used to play the media in a
   Home Assistant media player) and `file_url` (a raw URL to the media). See
-  [example automation](#automation-movies) below for an illustration of how
-  this can be used.
+  the [automation that plays stored movies](#automation-playing-stored-movies-on-a-tv)
+  for an illustration of how this can be used.
 - `file_type` will be less than 8 if the media stored is an image, otherwise,
   it is a movie/video. See [the motion
   source](https://github.com/Motion-Project/motion/blob/master/src/motion.h#L177)
@@ -260,15 +260,31 @@ A dashboard card with icons that will call the `action` action to send action co
             entity_id: camera.living_room
 ```
 
-## Example Automations
+## motionEye automation examples
 
-### Set text overlay when alarm is armed
+Use the motionEye actions and events to show information on your cameras and play stored media. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
-A simple automation to set text overlay indicating the alarm armed status. Text overlay
-must be switched on for this automation to work (controllable via `switch.<name>_text_overlay`).
+{% include docs/paste_yaml_tip.md %}
 
-```yaml
-- alias: "Set camera text overlay to armed"
+### Automation: Showing on the camera that the alarm is armed
+
+Show `Alarm is ARMED` as text on the camera when the alarm is armed away. The text overlay must be turned on for this to work, with the Text overlay switch of your camera (`switch.living_room_text_overlay`).
+
+- **Trigger**: State changed
+  - **Entity**: Your alarm (`alarm_control_panel.home_alarm`)
+  - **To**: Armed away
+- **Action**: Set text overlay
+  - **Target**: Living room (`camera.living_room`)
+  - **Left text overlay**: `custom-text`
+  - **Left custom text**: `Alarm is ARMED`
+
+{% details "YAML example for showing on the camera that the alarm is armed" %}
+
+Replace the entity IDs with the ones of your alarm control panel and motionEye camera.
+
+{% example %}
+automation: |
+  alias: "Set camera text overlay to armed"
   triggers:
     - trigger: state
       entity_id: alarm_control_panel.home_alarm
@@ -280,8 +296,29 @@ must be switched on for this automation to work (controllable via `switch.<name>
       data:
         left_text: custom-text
         custom_left_text: "Alarm is ARMED"
+{% endexample %}
 
-- alias: "Set camera text overlay to disarmed"
+{% enddetails %}
+
+### Automation: Showing on the camera that the alarm is disarmed
+
+Show `Alarm is disarmed` as text on the camera when the alarm is disarmed. The text overlay must be turned on for this to work, with the Text overlay switch of your camera (`switch.living_room_text_overlay`).
+
+- **Trigger**: State changed
+  - **Entity**: Your alarm (`alarm_control_panel.home_alarm`)
+  - **To**: Disarmed
+- **Action**: Set text overlay
+  - **Target**: Living room (`camera.living_room`)
+  - **Left text overlay**: `custom-text`
+  - **Left custom text**: `Alarm is disarmed`
+
+{% details "YAML example for showing on the camera that the alarm is disarmed" %}
+
+Replace the entity IDs with the ones of your alarm control panel and motionEye camera.
+
+{% example %}
+automation: |
+  alias: "Set camera text overlay to disarmed"
   triggers:
     - trigger: state
       entity_id: alarm_control_panel.home_alarm
@@ -293,21 +330,33 @@ must be switched on for this automation to work (controllable via `switch.<name>
       data:
         left_text: custom-text
         custom_left_text: "Alarm is disarmed"
-```
+{% endexample %}
 
-<a name="automation-movies"></a>
+{% enddetails %}
 
-### Automatically play stored movies
+### Automation: Playing stored movies on a TV
 
-An automation to cast stored movie clips to a TV as they arrive.
+Cast stored movie clips to a TV as they arrive.
 
-```yaml
-- alias: "Cast motionEye movie clips"
+- **Trigger**: Manual event received
+  - **Event type**: `motioneye.file_stored`
+  - **Event data**: `file_type: "8"`, so only movies are cast
+- **Action**: Play specified media
+  - **Target**: Kitchen TV (`media_player.kitchen_tv`)
+  - **Media content ID**: The stored movie, using the template from the YAML example
+  - **Media content type**: `video`
+
+{% details "YAML example for playing stored movies on a TV" %}
+
+Replace the entity ID with the one of your media player.
+
+{% example %}
+automation: |
+  alias: "Cast motionEye movie clips"
   triggers:
     - trigger: event
       event_type: motioneye.file_stored
       event_data:
-        # Only cast video.
         file_type: "8"
   actions:
     - action: media_player.play_media
@@ -316,7 +365,9 @@ An automation to cast stored movie clips to a TV as they arrive.
       data:
         media_content_id: "{{ trigger.event.data.media_content_id }}"
         media_content_type: video
-```
+{% endexample %}
+
+{% enddetails %}
 
 ## Debugging
 

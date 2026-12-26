@@ -65,58 +65,75 @@ Password:
 
 {% include integrations/actions.md %}
 
-## Automations
+## Bring! automation examples
 
-Get started with these automation examples for **Bring!**, each featuring ready-to-use blueprints!
+Use your Bring! shopping lists to know when it is time to go shopping. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example, or import it as a blueprint.
 
-### Grocery shopping reminder 🛒
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Grocery shopping reminder
 
 Get notified when it's time to go grocery shopping. A notification is sent when your shopping list reaches a set threshold or when urgent items are added.
 
 {% my blueprint_import badge blueprint_url="https://community.home-assistant.io/t/bring-grocery-shopping-reminder/843123" %}
 
-{% details "Example YAML configuration" %}
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Shopping list (`todo.shopping_list`)
+  - **Above**: `10`
+  - **Trigger ID**: `shopping list too long`
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Shopping list Urgent (`sensor.shopping_list_urgent`)
+  - **Above**: `0`
+  - **Trigger ID**: `shopping is urgent`
+- **Action**: Choose
+  - **Option 1**: Triggered by `shopping list too long`, then Send a notification with the title `Shopping needed soon 🛒` and the message from the YAML example
+  - **Option 2**: Triggered by `shopping is urgent`, then Send a notification with the title `🚨 Time to go shopping! 🛒` and the message from the YAML example
+- **Action**: Delay
+  - **Duration**: 1 hour
 
+{% details "YAML example for a grocery shopping reminder" %}
 
-```yaml
-triggers:
-  - trigger: numeric_state
-    entity_id: todo.shopping_list
-    above: 10
-    id: shopping list too long
-  - trigger: numeric_state
-    entity_id: sensor.shopping_list_urgent
-    above: 0
-    id: shopping is urgent
-actions:
-  - choose:
-      - conditions:
-          - condition: trigger
-            id: shopping list too long
-        sequence:
-          - action:
-              - action: notify.notify
-                data:
-                  message: >-
-                    The list is getting long, plan a trip to the grocery shop in
-                    the next days
-                  title: Shopping needed soon 🛒
-      - conditions:
-          - condition: trigger
-            id: shopping is urgent
-        sequence:
-          - action:
-              - action: notify.notify
-                data:
-                  title: 🚨 Time to go shopping! 🛒
-                  message: Urgent groceries needed! Grab your shopping bag and go!
-  - delay:
-      hours: 1
-mode: single
-alias: "Bring!: Grocery shopping reminder 🛒"
-description: "Get notified when it's time to go grocery shopping. A notification is sent when your shopping list reaches a set threshold or when urgent items are added."
-```
+Replace the entity IDs with the ones of your Bring! shopping list and its urgent items sensor.
 
+{% example %}
+automation: |
+  alias: "Bring!: Grocery shopping reminder"
+  description: >
+    Get notified when it's time to go grocery shopping. A notification is sent
+    when your shopping list reaches a set threshold or when urgent items are
+    added.
+  triggers:
+    - trigger: numeric_state
+      entity_id: todo.shopping_list
+      above: 10
+      id: "shopping list too long"
+    - trigger: numeric_state
+      entity_id: sensor.shopping_list_urgent
+      above: 0
+      id: "shopping is urgent"
+  actions:
+    - choose:
+        - conditions:
+            - condition: trigger
+              id: "shopping list too long"
+          sequence:
+            - action: notify.notify
+              data:
+                title: "Shopping needed soon 🛒"
+                message: >
+                  The list is getting long, plan a trip to the grocery shop in
+                  the next days.
+        - conditions:
+            - condition: trigger
+              id: "shopping is urgent"
+          sequence:
+            - action: notify.notify
+              data:
+                title: "🚨 Time to go shopping! 🛒"
+                message: "Urgent groceries needed! Grab your shopping bag and go!"
+    - delay:
+        hours: 1
+{% endexample %}
 
 {% enddetails %}
 

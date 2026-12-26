@@ -88,40 +88,51 @@ Below is a complete overview of the entities this integration provides.
 - TX1 force +5v (Forces the +5v line on the HDMI cable for TX1 to be active)
 - IP interrupt (Enables or disables the TCP command server)
 
+## HDFury automation examples
+
+Use the HDFury selects in automations, for example to switch inputs when a device turns on. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Switch HDMI input
+
+Switch the HDFury input to the correct source when the media player powers on.
+
+- **Trigger**: State changed
+  - **Entity**: NVIDIA SHIELD (`remote.nvidia_shield`)
+  - **From**: Off
+  - **To**: On
+- **Action**: Select option
+  - **Target**: HDFury Port select TX0 (`select.hdfury_port_selector_tx0`)
+  - **Option**: Input 1
+
+{% details "YAML example for switching the HDMI input" %}
+
+Replace the entity IDs with the ones of your media player remote and HDFury port select.
+
+{% example %}
+automation: |
+  alias: "Switch HDFury input to Nvidia SHIELD when powered on"
+  triggers:
+    - trigger: state
+      entity_id: remote.nvidia_shield
+      from: "off"
+      to: "on"
+  actions:
+    - action: select.select_option
+      target:
+        entity_id: select.hdfury_port_selector_tx0
+      data:
+        option: "1"
+{% endexample %}
+
+{% enddetails %}
+
 ## Data updates
 
 This integration uses local {% term polling %}, meaning it checks for changes to all entities by regularly communicating with the HDFury device.
 
 The integration will retrieve data from the device every minute.
-
-## Examples
-
-The following examples show how to use the HDFury integration in Home Assistant automations.
-These examples are just a starting point, and you can use them as inspiration to create your own automations.
-
-### Switch HDMI input
-
-The following example switches the HDFury input to the correct source when the media player powers on.
-
-```yaml
-automation:
-  - alias: "Switch HDFury input to Nvidia SHIELD when powered on"
-    triggers:
-      - trigger: state
-        entity_id:
-          - remote.nvidia_shield
-        to:
-          - "on"
-        from:
-          - "off"
-
-    actions:
-      - action: select.select_option
-        target:
-          entity_id: select.hdfury_port_selector_tx0
-        data:
-          option: 1
-```
 
 ## Known limitations
 

@@ -48,19 +48,7 @@ After that, you will get redirected to your `REDIRECT_URL` with the `access_toke
 
 The integration accepts pushes from Foursquare at `/api/foursquare`. The route does not require authentication.
 
-Foursquare check-in events can be used out of the box to trigger automation actions, e.g.:
-
-```yaml
-automation:
-  - alias: "Trigger action when you check into a venue."
-    triggers:
-      - trigger: event
-        event_type: foursquare.push
-    actions:
-      - action: script.turn_on
-        target:
-          entity_id: script.my_action
-```
+Foursquare check-in events can be used out of the box to trigger automation actions. For an example, see the [Foursquare automation examples](#foursquare-automation-examples).
 
 ### Check ins
 
@@ -77,3 +65,36 @@ Parameters:
 - **llAcc** (*Optional*): Accuracy of the user's latitude and longitude, in meters.
 - **alt** (*Optional*): Altitude of the user's location, in meters.
 - **altAcc** (*Optional*): Vertical accuracy of the user's location, in meters.
+
+## Foursquare automation examples
+
+Use the Foursquare check-in events to act when you check in to a venue. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Run a script when you check in to a venue
+
+Run a script each time you check in to a venue on Foursquare.
+
+- **Trigger**: Manual event received
+  - **Event type**: `foursquare.push`
+- **Action**: Turn on script
+  - **Target**: My action (`script.my_action`)
+
+{% details "YAML example for running a script on a check-in" %}
+
+Replace the entity ID with the one of your script.
+
+{% example %}
+automation: |
+  alias: "Trigger action when you check into a venue"
+  triggers:
+    - trigger: event
+      event_type: foursquare.push
+  actions:
+    - action: script.turn_on
+      target:
+        entity_id: script.my_action
+{% endexample %}
+
+{% enddetails %}

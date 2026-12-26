@@ -154,30 +154,6 @@ Events triggered when a specific sound is detected during sleep tracking.
 | `jet_lag_start` | Jet lag prevention started |
 | `jet_lag_stop`  | Jet lag prevention stopped |
 
-## Automation
-
-Here’s an example automation: when your Sleep as Android alarm starts ringing, your bedroom blinds will automatically open.
-
-```yaml
-alias: Open window blinds on Alarm
-triggers:
-  - trigger: state
-    entity_id:
-      - event.sleep_as_android_alarm_clock
-    attribute: event_type
-    to: alert_start
-    not_from: unavailable
-conditions:
-  - condition: state
-    entity_id: person.user1
-    state: home
-actions:
-  - action: cover.open_cover
-    target:
-      entity_id: cover.bedroom_blinds
-mode: single
-```
-
 ## Control Sleep as Android via Home Assistant
 
 The **Sleep as Android** app can be automated through its [Intent API](https://sleep.urbandroid.org/docs/devs/intent_api.html), allowing you to perform actions such as:
@@ -192,6 +168,52 @@ Thanks to the **Home Assistant Companion App for Android**, which supports [broa
 To make this even easier, you can import the following blueprint. It supports nearly all Sleep as Android actions, so you can automate your sleep routine without writing any custom scripts:
 
 {% blueprint_example blueprint="sleep_as_android/sleep_as_android_trigger_app_actions.yaml" %}
+
+## Sleep as Android automation examples
+
+Use the Sleep as Android events to start your day. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Opening the blinds when the alarm rings
+
+Open the bedroom blinds when your Sleep as Android alarm starts ringing, if you are home.
+
+- **Trigger**: State changed
+  - **Entity**: Sleep as Android Alarm clock (`event.sleep_as_android_alarm_clock`)
+  - **Attribute**: Event type
+  - **From**: Is not Unavailable
+  - **To**: Alarm started
+- **Condition**: State
+  - **Entity**: User1 (`person.user1`)
+  - **State**: Home
+- **Action**: Open cover
+  - **Target**: Bedroom blinds (`cover.bedroom_blinds`)
+
+{% details "YAML example for opening the blinds when the alarm rings" %}
+
+Replace the entity IDs with the ones of your Sleep as Android alarm clock event, your person, and your blinds.
+
+{% example %}
+automation: |
+  alias: "Open window blinds on alarm"
+  triggers:
+    - trigger: state
+      entity_id: event.sleep_as_android_alarm_clock
+      attribute: event_type
+      to: "alert_start"
+      not_from: "unavailable"
+  conditions:
+    - condition: state
+      entity_id: person.user1
+      state: "home"
+  actions:
+    - action: cover.open_cover
+      target:
+        entity_id: cover.bedroom_blinds
+{% endexample %}
+
+{% enddetails %}
 
 ## Data updates
 

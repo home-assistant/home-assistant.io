@@ -60,59 +60,90 @@ Depending on your meter type, different sensors are available:
 The sensors are updated every 30 seconds. This pulls the latest data available from the inexogy API.
 Note that this doesn't mean the meter data itself is new every 30 seconds. The frequency at which your meter sends new data to inexogy depends on your meter model and measurement concept.
 
-## Use cases and examples
-
-### Energy dashboard
+## Energy dashboard
 
 The total consumption and production sensors provided by this integration are fully compatible with the [Home Assistant Energy Dashboard](/docs/energy/).
 
 - `sensor.electricity_example_street_11_total_consumption` (total consumption) can be added to the "Grid consumption" field.
 - `sensor.electricity_example_street_11_total_production` (total production) can be added to the "Return to grid" field.
 
-### Automations
+## inexogy automation examples
 
-You can use the current power sensor (`sensor.electricity_example_street_11_total_power`) to trigger automations based on your electricity usage.
+Use the current power sensor (`sensor.electricity_example_street_11_total_power`) to react to your electricity usage. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
-Example: Send a notification when power consumption exceeds 3000&nbsp;W for 5 minutes.
+{% include docs/paste_yaml_tip.md %}
 
+### Automation: Notify on high power consumption
 
-```yaml
-automation:
-  - alias: High Power Consumption Detected
-    trigger:
-      - trigger: numeric_state
-        entity_id: sensor.electricity_example_street_11_total_power
-        above: 3000
-        for:
-          minutes: 5
-    actions:
-      - action: notify.send_message
-        target:
-          entity_id: notify.my_device
-        data:
-          message: "High power consumption detected: {{ states('sensor.electricity_example_street_11_total_power') }} W"
-```
+Send a notification when power consumption stays above 3000&nbsp;W for 5 minutes.
 
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Electricity Example Street 11 Total power (`sensor.electricity_example_street_11_total_power`)
+  - **Above**: `3000`
+  - **For at least**: 5 minutes
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Message**: The power consumption, using the template from the YAML example
 
-Example: Turn off high-power devices when photovoltaic production is insufficient (for bidirectional meters).
+{% details "YAML example for a high power consumption notification" %}
 
+Replace the entity IDs with the ones of your meter and notification device.
 
-```yaml
-automation:
-  - alias: Consumption Control Based on PV Output
-    trigger:
-      - trigger: state
-        entity_id: sensor.electricity_example_street_11_total_power
-    condition:
-      - condition: numeric_state
-        entity_id: sensor.electricity_example_street_11_total_power
-        above: 0  # Positive value means grid consumption
-    actions:
-      - action: switch.turn_off
-        target:
-          entity_id: switch.high_power_device
-```
+{% example %}
+automation: |
+  alias: "High power consumption detected"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.electricity_example_street_11_total_power
+      above: 3000
+      for:
+        minutes: 5
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: >
+          High power consumption detected:
+          {{ states('sensor.electricity_example_street_11_total_power') }} W
+{% endexample %}
 
+{% enddetails %}
+
+### Automation: Turn off high-power devices when solar production is too low
+
+Turn off a high-power device when you use power from the grid, because your solar panels do not produce enough. This works with bidirectional meters, where a positive value means grid consumption.
+
+- **Trigger**: State changed
+  - **Entity**: Electricity Example Street 11 Total power (`sensor.electricity_example_street_11_total_power`)
+- **Condition**: Numeric state
+  - **Entity**: Electricity Example Street 11 Total power (`sensor.electricity_example_street_11_total_power`)
+  - **Above**: `0`
+- **Action**: Turn off switch
+  - **Target**: High power device (`switch.high_power_device`)
+
+{% details "YAML example for consumption control based on solar output" %}
+
+Replace the entity IDs with the ones of your meter and high-power device.
+
+{% example %}
+automation: |
+  alias: "Consumption control based on PV output"
+  triggers:
+    - trigger: state
+      entity_id: sensor.electricity_example_street_11_total_power
+  conditions:
+    # Positive value means grid consumption
+    - condition: numeric_state
+      entity_id: sensor.electricity_example_street_11_total_power
+      above: 0
+  actions:
+    - action: switch.turn_off
+      target:
+        entity_id: switch.high_power_device
+{% endexample %}
+
+{% enddetails %}
 
 ## Troubleshooting
 

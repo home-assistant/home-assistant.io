@@ -220,22 +220,7 @@ Devices with buttons (e.g., HM-Sen-MDIR-WM55, remote controls) may not be fully 
 As an example:
 The HM-Sen-MDIR-WM55 motion detector will be displayed as 2 entities. A motion sensor and a brightness sensor. On top of that we have 2 sets (one set per button) of 4 events: PRESS_SHORT, PRESS_LONG, PRESS_CONT, PRESS_LONG_RELEASE. Be aware, that there are devices which don't provide all of these events. But in general: if you can press it, it usually at least has PRESS_SHORT.
 
-Here's an example of how to use these events for automations:
-
-```yaml
-automation:
-  triggers:
-    - trigger: event
-      event_type: homematic.keypress
-      event_data:
-        name: "Kitchen Switch"
-        channel: 1
-        param: PRESS_SHORT
-  actions:
-    - action: switch.turn_on
-      target:
-        entity_id: switch.Kitchen_Ambience
-```
+For an example of how to use these events, see the [automation that turns on a switch with a button press](#automation-turning-on-a-switch-with-a-button-press).
 
 The channel parameter is equal to the channel of the button you are configuring the automation for. You can view the available channels in the UI you use to pair your devices.
 The name depends on if you chose to resolve names or not. If not, it will be the device ID (e.g., LEQ1234657). If you chose to resolve names (and that is successful), it will be the name you have set in your CCU or in the metadata (e.g., "Kitchen Switch").
@@ -265,6 +250,94 @@ To get the `homematic.keypress` event for some Homematic IP devices like WRC2 / 
 9. At the end, you can delete this program from the CCU
 
 {% include integrations/actions.md %}
+
+## Homematic automation examples
+
+Use Homematic button events to control other devices, and the **Reconnect** action to restore the connection to your CCU or Homegear. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Turning on a switch with a button press
+
+Turn on a switch when you briefly press the first button of a Homematic device. For the values of `name`, `channel`, and `param`, see [Devices with buttons](#devices-with-buttons).
+
+- **Trigger**: Manual event received
+  - **Event type**: `homematic.keypress`
+  - **Event data**: `name: "Kitchen Switch"`, `channel: 1`, and `param: PRESS_SHORT`
+- **Action**: Turn on switch
+  - **Target**: Kitchen ambience (`switch.kitchen_ambience`)
+
+{% details "YAML example for turning on a switch with a button press" %}
+
+Replace `Kitchen Switch` and the channel with the name and channel of your button, and the entity ID with the one of your switch.
+
+{% example %}
+automation: |
+  alias: "Turn on the kitchen ambience with a button press"
+  triggers:
+    - trigger: event
+      event_type: homematic.keypress
+      event_data:
+        name: "Kitchen Switch"
+        channel: 1
+        param: PRESS_SHORT
+  actions:
+    - action: switch.turn_on
+      target:
+        entity_id: switch.kitchen_ambience
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Reconnecting when a sensor stops updating
+
+Reconnect to the CCU or Homegear when a frequently updated Homematic sensor has not sent an update for over 10 minutes. This uses the helper binary sensor from [Detecting lost connections](#detecting-lost-connections).
+
+- **Trigger**: State changed
+  - **Entity**: Homematic is sending updates (`binary_sensor.homematic_is_sending_updates`)
+  - **To**: Off
+- **Action**: Reconnect
+
+{% details "YAML example for reconnecting when a sensor stops updating" %}
+
+Replace the entity ID with the one of your helper binary sensor.
+
+{% example %}
+automation: |
+  alias: "Reconnect Homematic when updates stop"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.homematic_is_sending_updates
+      to: "off"
+  actions:
+    - action: homematic.reconnect
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Reconnecting after a CCU reboot
+
+Reconnect to the CCU whenever its last reboot time changes. This uses the template sensor from [Detecting lost connections](#detecting-lost-connections).
+
+- **Trigger**: State changed
+  - **Entity**: v last reboot (`sensor.v_last_reboot`)
+- **Action**: Reconnect
+
+{% details "YAML example for reconnecting after a CCU reboot" %}
+
+Replace the entity ID with the one of your template sensor.
+
+{% example %}
+automation: |
+  alias: "Reconnect Homematic after a CCU reboot"
+  triggers:
+    - trigger: state
+      entity_id: sensor.v_last_reboot
+  actions:
+    - action: homematic.reconnect
+{% endexample %}
+
+{% enddetails %}
 
 ## Integrating HMIP-DLD
 
@@ -298,7 +371,7 @@ template:
 
 When the connection to your Homematic CCU or Homegear is lost, Home Assistant will stop getting updates from devices. This may happen after rebooting the CCU for example. Due to the nature of the communication protocol this cannot be handled automatically, so you must call *homematic.reconnect* in this case. That's why it is usually a good idea to check if your Homematic integrations are still updated properly, to detect connection losses. This can be done in several ways through an automation:
 
-- If you have a sensor which you know will be updated frequently (e.g., an outdoor temperature sensor, voltage sensor or light sensor) you could set up a helper binary sensor and an automation like this:
+- If you have a sensor which you know will be updated frequently (e.g., an outdoor temperature sensor, voltage sensor or light sensor) you could set up a helper binary sensor like this:
 
 ```yaml
 template:
@@ -306,19 +379,9 @@ template:
       - name: "Homematic is sending updates"
         state: >-
           {{ (now() - states.sensor.office_voltage.last_changed).seconds < 600 }}
-
-automation:
-  - alias: "Homematic Reconnect"
-    triggers:
-      - trigger: state
-        entity_id: binary_sensor.homematic_is_sending_updates
-        to: "off"
-    actions:
-      # Reconnect, if sensor has not been updated for over 10 minutes
-      - action: homematic.reconnect
 ```
 
-  The important part is the `sensor.time` entity (from time_date integration). This will update the binary sensor on every change of the sensor and every minute. If the Homematic sensor does not send any updates anymore, the `sensor.time` will set the binary sensor to `off` 10 minutes after the last sensor update. This will trigger the automation.
+  The important part is the `sensor.time` entity (from time_date integration). This will update the binary sensor on every change of the sensor and every minute. If the Homematic sensor does not send any updates anymore, the `sensor.time` will set the binary sensor to `off` 10 minutes after the last sensor update. This will trigger the [automation that reconnects when a sensor stops updating](#automation-reconnecting-when-a-sensor-stops-updating).
 
 - If you have a CCU you can also create a system variable on the CCU, which stores its last reboot time. Since Home Assistant can still refresh system variables from the CCU (even after a reboot) this is another option to call *homematic.reconnect*. Even though this option might look preferable to many since it does not rely on a sensor, **it is less fail-safe** than checking for updates of a sensor. Since the variable on the CCU is only changed on boot, any problem that causes the connection between Home Assistant and the CCU to break but will not result in a reboot will not be detected (eg. in case of networking issues). This is how this can be done:
 
@@ -345,17 +408,7 @@ automation:
      ```
 
 
-  4. Set up an automation which calls *homematic.reconnect* whenever the sensor variable changes:
-
-     ```yaml
-     automation:
-       - alias: "Homematic CCU Reboot"
-         triggers:
-           - trigger: state
-             entity_id: sensor.v_last_reboot
-         actions:
-           - action: homematic.reconnect
-     ```
+  4. Set up the [automation that reconnects after a CCU reboot](#automation-reconnecting-after-a-ccu-reboot).
 
 ## Notifications
 
