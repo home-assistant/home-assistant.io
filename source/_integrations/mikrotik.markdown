@@ -90,12 +90,11 @@ router's IP address and a DNS name, and selects it for `api-ssl`:
 /certificate sign api-cert ca=local-ca
 /ip service set api-ssl certificate=api-cert
 /ip service enable api-ssl
-/certificate export-certificate local-ca file-name=local-ca.crt \
-    export-passphrase=""
+/certificate export-certificate local-ca export-passphrase=""
 ```
 
-The exported `local-ca.crt` is the trust anchor. A certificate from a public certificate authority
-needs no extra step. For a self-signed certificate or a private certificate authority, set
+The exported `cert_export_local-ca.crt` is the trust anchor. A certificate from a public certificate
+authority needs no extra step. For a self-signed certificate or a private certificate authority, set
 `REQUESTS_CA_BUNDLE` in the Home Assistant environment to a bundle that includes the CA. The
 integration uses Home Assistant's client SSL context, which honors that variable.
 
