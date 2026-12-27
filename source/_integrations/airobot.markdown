@@ -42,6 +42,7 @@ After initial setup, the thermostat does not require internet connectivity to fu
 
 Modbus TCP is off by default and requires an Ethernet connection to the ventilation unit.
 It does not work over Wi-Fi.
+For both manual setup and DHCP discovery, Home Assistant must be able to read a valid serial number from the unit over Modbus TCP.
 
 1. Connect the unit to your local network with an Ethernet cable.
    Use the RJ45 port near the power cable input or, if there is no port on the enclosure, the **LAN** socket on the controller board.
@@ -61,7 +62,10 @@ If your unit has no control panel, Airobot customer support can activate Modbus 
 
 {% include integrations/config_flow.md %}
 
-Both device types can be automatically discovered via DHCP when they are on the same network as Home Assistant. A discovered thermostat asks for its password; a discovered ventilation unit only needs to be confirmed. If automatic discovery does not work, add the integration manually and choose **Thermostat** or **Ventilation unit**.
+Home Assistant can discover both device types via DHCP on the same network.
+For a discovered thermostat, enter its password.
+A ventilation unit must be reachable over Modbus TCP before Home Assistant can ask you to confirm setup.
+If automatic discovery does not work, add the integration manually and choose **Thermostat** or **Ventilation unit**.
 
 Thermostat:
 
@@ -81,9 +85,11 @@ Host:
     description: "The hostname of your ventilation unit or the fixed IP address you noted when enabling Modbus TCP."
 {% endconfiguration_basic %}
 
+The default name shows the unit's serial number with any leading zeros, for example, **Airobot Ventilation 01234567**.
+
 ## Reconfiguration
 
-If you need to update the connection settings for your thermostat (IP address or hostname, Device ID, or password) or your ventilation unit (IP address), you can reconfigure the integration without removing and re-adding it:
+If you need to update the connection settings for your thermostat (IP address or hostname, Device ID, or password) or your ventilation unit (IP address or hostname), you can reconfigure the integration without removing and re-adding it:
 
 1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
 2. On the **Airobot** integration, select the three-dot menu and choose **Reconfigure**.
@@ -96,7 +102,8 @@ This is useful when:
 - You need to update the thermostat's Device ID or password.
 - You want to switch the thermostat between IP address and hostname.
 
-For a ventilation unit, reconfiguration is refused if a different ventilation unit answers at the new address, or if the address already belongs to another configured ventilation unit. If the unit was identified by its MAC address when it was added, reconfiguration is also refused when the unit at the new address does not report its identity.
+Home Assistant accepts the new address if the ventilation unit reports the same serial number.
+If the serial number is different or unreadable, Home Assistant keeps the previous address.
 
 ## Supported functionality
 
@@ -206,8 +213,9 @@ The integration provides the following sensor entities for a ventilation unit.
   - **Unit**: °C and %
 
 - **Outside air temperature** and **Outside air humidity**
-  - **Description**: Temperature and relative humidity of the outdoor air taken in by the unit.
+  - **Description**: Temperature and relative humidity of the air entering the unit from outside.
   - **Unit**: °C and %
+  - **Remarks**: The temperature sensor is after the preheater. When the preheater runs, the reading can be higher than the outdoor temperature.
 
 - **Exhaust air temperature** and **Exhaust air humidity**
   - **Description**: Temperature and relative humidity of the air blown outside, measured after the heat exchanger.
@@ -249,6 +257,7 @@ The integration provides the following sensor entities for a ventilation unit.
 - **Heat recovery efficiency**
   - **Description**: How much of the extracted air's heat is recovered into the supply air.
   - **Unit**: %
+  - **Remarks**: The reported efficiency can be inaccurate while the preheater is running.
 
 ## Examples
 
@@ -319,8 +328,12 @@ Ventilation units are also polled every 30 seconds, over Modbus TCP. The connect
 - **Modbus TCP over Ethernet only**: The Airobot app uses Bluetooth for setup, not for the Home Assistant connection.
   On units with software version 548 or later, Wi-Fi can back up the Airobot cloud connection, but Modbus TCP still requires Ethernet.
   The integration does not support Modbus RTU (serial) or the Airobot cloud service.
-- **One Modbus client**: The unit handles one active Modbus TCP connection at a time. While Home Assistant is connected, other Modbus clients, such as a building management system, a diagnostic tool, or a Modbus hub configured in YAML, may get no response.
-- **Identification**: The integration identifies a ventilation unit by its MAC address, which it reads from registers that Airobot's Modbus specification does not document. If your unit's firmware does not provide them, a manually added unit is tracked by its IP address, and reconfiguration cannot check that the unit at the new address is the same unit. A unit added through DHCP discovery uses the MAC address from discovery instead.
+- **One Modbus client**: Use only one Modbus TCP connection to the unit at a time.
+  Using both a hostname and an IP address for the same unit can open a second connection and interrupt updates.
+  Use the same address throughout Home Assistant, preferably the unit's fixed Ethernet IP address.
+- **Identification**: Home Assistant automatically reads the unit's serial number over Modbus TCP, even when you enter a hostname or IP address manually.
+  If Home Assistant can't read the serial number during setup, try again after the unit finishes starting up.
+  You can't enter the serial number yourself or use the IP address instead.
 
 ## Troubleshooting
 
@@ -421,7 +434,7 @@ Home Assistant cannot reach the unit's Modbus TCP interface on port 502.
    - From a computer on the same network, check that the port is open, for example with `nc -zv <unit-ip> 502`.
 
 5. **Disconnect other Modbus clients**:
-   - The unit answers one Modbus TCP client at a time. Disconnect any other Modbus client, such as a building management system or a diagnostic tool.
+   - Disconnect other Modbus clients, such as a building management system or a diagnostic tool, before trying again.
 
 {% enddetails %}
 
@@ -429,11 +442,14 @@ Home Assistant cannot reach the unit's Modbus TCP interface on port 502.
 
 **Symptom:** The ventilation unit's entities become unavailable and stay unavailable
 
-The unit can run out of network connections if other clients keep opening new Modbus connections without closing them.
+Home Assistant checks the serial number during setup and each time it reconnects to the unit.
+If a temporary error prevents Home Assistant from reading a configured unit's serial number, it retries automatically.
 
-1. **Restart the unit** to clear its open connections.
-2. **Check other Modbus clients** on your network and configure them to close their connection after each poll.
-3. **Check the address**: If a different ventilation unit answers at the configured address, the entities become unavailable instead of showing the other unit's readings. The integration checks this at startup and whenever the connection to the unit is re-established. Reconfigure the integration with the unit's current address.
+If a different unit answers, the entities stay unavailable.
+Open the notification under {% my repairs title="**Settings** > **System** > **Repairs**" %} and follow the instructions to [reconfigure the integration](#reconfiguration) with the original unit's current address.
+
+If there's no repair notification, check for [a second Modbus connection](#known-limitations).
+If the unit still doesn't respond after a network change, restart it to clear open connections.
 
 {% enddetails %}
 
