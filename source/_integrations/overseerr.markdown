@@ -28,7 +28,7 @@ Manage the Seerr webhook:
 
 {% configuration_basic %}
 Manage the Seerr webhook:
-    description: "Lets Home Assistant set up the webhook in Seerr and replace an existing one. Turn this off to keep your own webhook."
+    description: "Lets Home Assistant set up the webhook in Seerr and replace an existing one. Turn this off to keep your own webhook. This is on by default."
 {% endconfiguration_basic %}
 
 ## Supported versions
@@ -213,7 +213,7 @@ icon: mdi:subtitles
 
 ## Data updates
 
-When loading the integration, it will try to configure the webhook in Seerr to give updates to Home Assistant.
+By default, when loading the integration, it will try to configure the webhook in Seerr to give updates to Home Assistant.
 This makes the integration a push-based integration.
 
 When the integration receives an update about the requests, it updates the statistics to make sure they are up to date.
