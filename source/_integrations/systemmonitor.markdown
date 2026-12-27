@@ -167,11 +167,6 @@ To learn more, refer to the [Linux kernel documentation on PSI](https://docs.ker
 - **IO pressure full total**
   - **Description**: Total time in which all active tasks waited for disk input and output.
 
-{% include integrations/triggers.md %}
-
-{% include integrations/conditions.md %}
-
-{% include integrations/actions.md %}
 
 ## System monitor automation examples
 
@@ -253,8 +248,7 @@ automation: |
 
 ## Data updates
 
-The integration {% term polling polls %} the system every 15 seconds.
-To keep the load on your system low, it only collects the data for entities that are enabled.
+After the initial update, it only collects the data for entities that are enabled.
 
 ## Known limitations
 
