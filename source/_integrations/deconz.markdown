@@ -300,7 +300,7 @@ This needs `on: true` to change the color while the bulb is off. With `on: true`
   - **Entity**: Hue lamp (`light.hue_lamp`)
   - **Path**: `/state`
   - **Configuration payload**: The payload from the YAML example, which turns the bulb on and makes it breathe in red
-- **Action**: Delay
+- **Action**: Wait for time to pass (delay)
   - **Duration**: 15 seconds
 - **Action**: Configure
   - **Entity**: Hue lamp (`light.hue_lamp`)

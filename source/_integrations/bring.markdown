@@ -88,7 +88,7 @@ Get notified when it's time to go grocery shopping. A notification is sent when 
 - **Action**: Choose
   - **Option 1**: Triggered by `shopping list too long`, then Send a notification with the title `Shopping needed soon 🛒` and the message from the YAML example
   - **Option 2**: Triggered by `shopping is urgent`, then Send a notification with the title `🚨 Time to go shopping! 🛒` and the message from the YAML example
-- **Action**: Delay
+- **Action**: Wait for time to pass (delay)
   - **Duration**: 1 hour
 
 {% details "YAML example for a grocery shopping reminder" %}

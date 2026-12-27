@@ -386,11 +386,11 @@ For examples, see the [automation that sends a notification with a thumbnail](#a
 The iOS Companion App does not support video attachments via local URLs. Images work with relative paths, but for video attachments you need to use an externally accessible URL or a different delivery method.
 {% endnote %}
 
-## Event Entities Support
+## Event entities support
 
 The UniFi Protect integration provides support for various event types triggered by connected devices. Below are the descriptions for each supported event type:
 
-### Doorbell Ring Event
+### Doorbell ring event
 
 - **Event Name**: Doorbell
 - **Event Attributes**:
@@ -402,7 +402,7 @@ The Event received trigger only reacts to actual `ring` events. It does not fire
 
 For an example, see the [automation that notifies you when someone rings the doorbell](#automation-notifying-when-someone-rings-the-doorbell).
 
-### NFC Card Scanned Event
+### NFC card scanned event
 
 - **Event Name**: NFC
 - **Event Attributes**:
@@ -413,13 +413,13 @@ For an example, see the [automation that notifies you when someone rings the doo
 
 For an example, see the [automation that notifies you when a known NFC card is scanned](#automation-notifying-when-a-known-nfc-card-is-scanned).
 
-You can obtain the `nfc_id` using the [Action unifiprotect.get_user_keyring_info](#action-get-user-keyring-info).
+You can obtain the `nfc_id` using the [Action unifiprotect.get_user_keyring_info](/actions/unifiprotect.get_user_keyring_info/).
 
 {% warning %}
 When processing NFC scans, always validate the scanned ID. Unknown NFC cards also trigger the scan event. Additionally, this event was developed using third-party cards, as the developer did not have access to official UniFi cards at the time. With third-party cards, the scan relies on the card's serial number. While this approach is not uncommon, it is essential to note that the card's serial number is generally not considered a secure identifier and can be duplicated relatively easily. When the device becomes unavailable and becomes available again in Home Assistant, repeated event processing can occur. The state change is not an issue with the integration but should be considered, mainly if the device is used for actions such as unlocking doors.
 {% endwarning %}
 
-### Fingerprint Identified Event
+### Fingerprint identified event
 
 - **Event Name**: Fingerprint
 - **Event Attributes**:
@@ -428,7 +428,7 @@ When processing NFC scans, always validate the scanned ID. Unknown NFC cards als
   - **ulp_id**: The ID used to identify the person. If no fingerprint match is found, the `ulp_id` will be empty and the `event_type` will be `not_identified`.
 - **Description**: This event is triggered when a fingerprint is scanned by a compatible device. If the fingerprint is recognized, it provides a `ulp_id`, which represents the internal user ID. If the fingerprint is not recognized, the `event_type` will be set to `not_identified`, and no `ulp_id` will be provided.
 
-You can obtain the `ulp_id` using the [Action unifiprotect.get_user_keyring_info](#action-get-user-keyring-info).
+You can obtain the `ulp_id` using the [Action unifiprotect.get_user_keyring_info](/actions/unifiprotect.get_user_keyring_info/).
 
 For an example, see the [automation that notifies you when a known fingerprint is identified](#automation-notifying-when-a-known-fingerprint-is-identified).
 
@@ -436,7 +436,7 @@ For an example, see the [automation that notifies you when a known fingerprint i
 Similar to NFC, an event is triggered when a fingerprint is recognized and not recognized. However, unlike NFC, at the time of implementation, no fingerprint ID is included in the event if the fingerprint is unknown. When the device becomes unavailable and becomes available again in Home Assistant, repeated event processing can occur. The state change is not an issue with the integration but should be considered, mainly if the device is used for actions such as unlocking doors.
 {% endwarning %}
 
-### Vehicle Detection Event
+### Vehicle detection event
 
 - **Event Name**: Vehicle
 - **Event Attributes**:
@@ -453,7 +453,7 @@ Similar to NFC, an event is triggered when a fingerprint is recognized and not r
     - **zone**: List of zone IDs where the vehicle was detected.
 - **Description**: This event is triggered when a camera with Smart Detection capabilities detects a vehicle. Unlike other event types that fire immediately, vehicle detection uses a 3-second delay to allow optimal thumbnail and License Plate Recognition (LPR) data to arrive. The delay ensures Home Assistant receives the thumbnail with the highest confidence LPR data before firing the event.
 
-#### How Vehicle Detection Works
+#### How vehicle detection works
 
 The vehicle detection event uses a delayed firing mechanism to optimize data quality:
 
@@ -483,7 +483,7 @@ Vehicle detection events are fired even if no license plate is detected. The `li
 License Plate Recognition can be triggered by various sources, including images or printed materials showing license plates. Always use caution when creating automations based on license plate detection, especially for security-sensitive actions like opening garage doors or unlocking gates. Consider implementing additional verification methods or time-based restrictions to prevent unwanted triggering. Use at your own risk.
 {% endwarning %}
 
-### Motion Detection Event
+### Motion detection event
 
 - **Event Name**: Motion detection
 - **Event Attributes**:
@@ -491,7 +491,7 @@ License Plate Recognition can be triggered by various sources, including images 
   - **event_id**: A unique ID that identifies the motion event.
 - **Description**: This event fires each time a camera starts detecting motion. It complements the camera's **Motion** sensor by giving you a point-in-time event to trigger automations on, and provides an `event_id` you can use to fetch related media.
 
-### Smart Detection Event
+### Smart detection event
 
 - **Event Name**: Smart detection
 - **Event Attributes**:
@@ -513,7 +513,7 @@ The Smart detection event reports _which_ type was detected, not the richer reco
 
 For an example, see the [automation that notifies you when a person is detected](#automation-notifying-when-a-person-is-detected).
 
-### Sound Detection Event
+### Sound detection event
 
 - **Event Name**: Sound detection
 - **Event Attributes**:
@@ -522,7 +522,7 @@ For an example, see the [automation that notifies you when a person is detected]
   - **smart_detect_types**: The full set of sound types detected during the event.
 - **Description**: This event fires for each sound a camera with audio detection detects. As with smart detection, each type fires once across the lifecycle of an event, so an audio alarm that UniFi Protect reports partway through an event surfaces reliably.
 
-### Key Fob Button Event
+### Key fob button event
 
 - **Event Name**: Button
 - **Event Attributes**:
@@ -536,7 +536,7 @@ A key fob does not report which buttons it physically has, so every fob exposes 
 
 For an example, see the [automation that notifies you when the panic button is pressed](#automation-notifying-when-the-panic-button-is-pressed).
 
-### Alarm Hub Input Event
+### Alarm Hub input event
 
 - **Event Name**: The input name configured in UniFi Protect, or _Input_ followed by the number of its terminal.
 - **Event Attributes**:
@@ -555,7 +555,7 @@ To react to an Alarm Hub event in an automation, use the [**Event received**](/t
 
 For examples, see the [automation that notifies you when the front door opens](#automation-notifying-when-the-front-door-opens) and the [automation that turns on the hallway light on motion](#automation-turning-on-the-hallway-light-on-motion).
 
-#### Example Alarm Hub Door State
+#### Example Alarm Hub door state
 
 To see whether a door is open or closed, you can create a binary sensor from the entry events. Add this to your {% term "`configuration.yaml`" %} file. The binary sensor keeps its state when Home Assistant restarts and updates with the next entry event.
 
@@ -581,7 +581,7 @@ template:
 
 {% endraw %}
 
-### Alarm Hub Event
+### Alarm Hub event
 
 - **Event Name**: The name of the Alarm Hub.
 - **Event Attributes**:
@@ -593,7 +593,7 @@ template:
 
 There is no event when the cover is closed again. UniFi Protect keeps the tamper alert until it is cleared in UniFi Protect.
 
-### Smoke Detector Alarm Event
+### Smoke detector alarm event
 
 - **Event Name**: Alarm
 - **Event Attributes**:
@@ -609,7 +609,7 @@ The detector sounds its own alarm, whether or not Home Assistant is running. Use
 
 For an example, see the [automation that turns on all lights on a smoke alarm](#automation-turning-on-all-lights-on-a-smoke-alarm).
 
-### Smoke Detector Maintenance Event
+### Smoke detector maintenance event
 
 - **Event Name**: Maintenance
 - **Event Attributes**:

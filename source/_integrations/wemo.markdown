@@ -114,7 +114,12 @@ set to the value `LongPress` and a `name` parameter indicating the dimmer or lig
 
 A `device` automation can also be used through the automation editor. Look for the `Wemo button was pressed for 2 seconds` trigger for the dimmer or light switch device.
 
-Note: Due to the way that long press events are received by Home Assistant, modifying any of the Rules through the WeMo app can cause long press events to stop working until Home Assistant is restarted. Home Assistant modifies the local device's rules database to enable long press event support. This local modification is not synchronized with the cloud service. Any rule changes from the cloud service (via the app) will likely overwrite the local changes made by Home Assistant.
+{% note %}
+Due to the way that long press events are received by Home Assistant, modifying any of the rules through the WeMo app can cause long press events to stop working until Home Assistant is restarted.
+Home Assistant modifies the local device's rules database to enable long press event support.
+This local modification is not synchronized with the cloud service.
+Any rule changes from the cloud service (through the app) will likely overwrite the local changes made by Home Assistant.
+{% endnote %}
 
 ## Belkin WeMo automation examples
 

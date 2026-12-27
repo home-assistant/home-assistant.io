@@ -22,9 +22,9 @@ The ThermoPro integration will automatically discover devices once the [Bluetoot
 
 ## Buttons
 
-These {% term actions %} allow one to set the time on supported devices (TP358, TP393) via Home Assistant.
+With these buttons, you can set the time on supported devices (TP358, TP393) from Home Assistant.
 
-### Button `Set Date&Time`
+### Set date & time
 
 Sets the date & time on target devices to the system time in 24-hour notation.
 The device is capable of showing 12-hour notation (AM/PM) but setting this is currently not implemented.

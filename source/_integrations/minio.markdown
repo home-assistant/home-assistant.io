@@ -86,12 +86,12 @@ Upload new files from a folder watched by the [Folder watcher](/integrations/fol
 - **Trigger**: Manual event received
   - **Event type**: `folder_watcher`
   - **Event data**: `event_type: created`
-- **Action**: Delay
+- **Action**: Wait for time to pass (delay)
   - **Duration**: 1 second
 - **Action**: Put
   - **Bucket**: `camera-image-object-detection`
   - **File path** and **Key**: The templates from the YAML example
-- **Action**: Delay
+- **Action**: Wait for time to pass (delay)
   - **Duration**: 1 second
 - **Action**: remove_file
 

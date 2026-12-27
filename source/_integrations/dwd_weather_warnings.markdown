@@ -62,7 +62,7 @@ When the current warning level reaches 3 during the day, set the volume of your 
   - **Target**: Living room (`media_player.living_room`)
   - **Level**: `0.14`
 - **Action**: Speak
-  - **Target**: Google Translate German (`tts.google_translate_de_de`)
+  - **Target**: Google Translate de de (`tts.google_translate_de_de`)
   - **Media player entity**: Living room (`media_player.living_room`)
   - **Message**: The warnings, using the template from the YAML example
 
