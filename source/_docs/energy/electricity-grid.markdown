@@ -29,7 +29,7 @@ The P1 port is a standardized port in the Netherlands, Belgium, Luxembourg, Swed
 
 We have worked with creator [Marcel Zuidwijk](https://www.zuidwijk.com) to develop [SlimmeLezer+](https://www.zuidwijk.com/product/slimmelezer-plus/). It's an affordable P1 reader powered by [ESPHome](https://esphome.io) that will seamlessly integrate this information in Home Assistant. It is being sold on [his website](https://www.zuidwijk.com/product/slimmelezer-plus/) and the firmware is open source [on GitHub](https://github.com/zuidwijk/dsmr).
 
-Norway and Sweden specific info on the connector can be found at [hanporten.se](https://hanporten.se/). 
+Norway and Sweden specific info on the connection can be found at [hanporten.se](https://hanporten.se/). 
 
 ![Photo of SlimmeLezer attached to a smart electricity meter](/images/docs/energy/slimmelezer.jpg)
 
