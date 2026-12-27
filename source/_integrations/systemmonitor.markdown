@@ -89,7 +89,7 @@ You can select from the pre-populated list (current running processes) or manual
 
 If you imported the integration from a YAML configuration, the options also show a collapsed **Imported YAML resources** section. It lists the resources from your YAML configuration. To remove a resource, deselect it and select **Submit**. You cannot add resources in this section.
 
-If the integration is loaded, removing a disk resource for a disk that is not mounted also removes its sensor.
+Removing a disk resource for a disk that is not mounted also removes its sensor. You can only remove disk resources while the integration is loaded.
 
 ## Disk usage
 
