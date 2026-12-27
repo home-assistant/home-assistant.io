@@ -104,6 +104,7 @@ Shutter Control and Micromodule Shutter Control devices support opening, closing
 
 - A Light Control micromodule dimmer gets a light entity that supports turning on and off and setting the brightness.
 - A Motion Detector II gets an **Orientation light** entity that supports turning on and off and setting the brightness.
+- A Hue or LEDVANCE light paired with the controller gets a light entity that supports turning on and off and setting the brightness.
 
 ### Number
 
