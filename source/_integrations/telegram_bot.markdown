@@ -343,28 +343,32 @@ message_thread_id: "<message thread id>"
 
 For an example, see the [automation that shows sent messages in a notification](#automation-showing-sent-messages-in-a-notification).
 
-## Example: send_message with formatted Text
+## Sending and editing messages
+
+The following examples show actions you can use in an automation or script to send, edit, and delete messages.
+
+### Formatting the message text
 
 ```yaml
 actions:
   - action: telegram_bot.send_message
     data:
-      title: Example Message
+      title: Example message
       message: 'Message with *BOLD*, _ITALIC_ and `MONOSPACE` Text'
 ```
 
-## Example: send_message with message tag
+### Tagging a message
 
 ```yaml
 actions:
   - action: telegram_bot.send_message
     data:
-      title: Example Message
+      title: Example message
       message: "Message with tag"
       message_tag: "example_tag"
 ```
 
-## Example: send_message with disabled webpage preview
+### Disabling the webpage preview
 
 ```yaml
 actions:
@@ -376,7 +380,7 @@ actions:
       disable_web_page_preview: true
 ```
 
-## Example: send_message then edit it after a delay
+### Editing a message after a delay
 
 ```yaml
 actions:
@@ -393,38 +397,11 @@ actions:
       message_id: "{{ response.chats[0].message_id }}"
 ```
 
-## Example: send_message to a topic within a group
+### Deleting a message after a delay
+
+The message is deleted from every chat it was sent to.
 
 ```yaml
-actions:
-  - action: telegram_bot.send_message
-    data:
-      message: "Message to a topic"
-      message_thread_id: 123
-```
-
-## Example: send_media_group
-
-The following example sends a photo and a video as one album to the allowed chat of a specific bot notify entity.
-A media group must contain between 2 and 10 items. To learn how the action determines the chat, refer to [Recipients of send actions](#recipients-of-send-actions).
-
-```yaml
-actions:
-  - action: telegram_bot.send_media_group
-    data:
-      entity_id: notify.telegram_bot_chat # Replace with your notify entity
-      media:
-        - url: https://example/image.jpg
-          caption: My album
-          media_type: photo
-        - url: https://example/video.mp4
-          media_type: video
-```
-
-## Example: automation to send a message and delete after a delay
-
-```yaml
-alias: telegram send message and delete
 actions:
   - action: telegram_bot.send_message
     data:
@@ -439,6 +416,34 @@ actions:
             message_id: "{{ repeat.item.message_id }}"
             chat_id: "{{ repeat.item.chat_id }}"
       for_each: "{{ response.chats }}"
+```
+
+### Sending a message to a topic within a group
+
+```yaml
+actions:
+  - action: telegram_bot.send_message
+    data:
+      message: "Message to a topic"
+      message_thread_id: 123
+```
+
+### Sending photos and videos as an album
+
+The following example sends a photo and a video as one album to the allowed chat of a specific bot notify entity. Replace `notify.telegram_bot_chat` with your notify entity.
+A media group must contain between 2 and 10 items. To learn how the action determines the chat, refer to [Recipients of send actions](#recipients-of-send-actions).
+
+```yaml
+actions:
+  - action: telegram_bot.send_media_group
+    data:
+      entity_id: notify.telegram_bot_chat
+      media:
+        - url: https://example/image.jpg
+          caption: My album
+          media_type: photo
+        - url: https://example/video.mp4
+          media_type: video
 ```
 
 ## Telegram bot automation examples

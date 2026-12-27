@@ -81,7 +81,10 @@ Home Assistant already uses SimpliSafe secret alerts as triggers to turn on bina
 
 ## Camera events
 
-Each supported SimpliSafe camera (reports `camera_motion_detected`) and doorbell (reports `doorbell_detected`) also provides its own event {% term entity %}.
+Each supported SimpliSafe camera also provides its own event {% term entities %}:
+
+- **Motion** (`camera_motion_detected`): on every camera, including the doorbell.
+- **Ring** (`ring`): on the doorbell.
 
 For example, use the event entity of your doorbell in the [automation that notifies you when the doorbell rings](#automation-notifying-you-when-the-doorbell-rings).
 
