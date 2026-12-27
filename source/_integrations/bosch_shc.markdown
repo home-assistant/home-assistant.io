@@ -76,6 +76,7 @@ A Smoke Detection System gets a **Smoke** binary sensor. It turns on while the s
 - A Micromodule Dimmer with a dimmer configuration gets **Preview max brightness** and **Preview min brightness** configuration buttons that flash the connected load at that brightness, to help with calibration. They are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
 - A Motion Detector II that supports it gets **Start function test** and **Stop function test** buttons that start and stop the detector's walk test.
 - The water alarm system gets a **Mute alarm** button that mutes a triggered water alarm.
+- The alarm system gets a **Mute alarm** button that mutes a triggered intrusion alarm.
 
 ### Climate
 
@@ -104,6 +105,7 @@ Shutter Control and Micromodule Shutter Control devices support opening, closing
 
 - A Light Control micromodule dimmer gets a light entity that supports turning on and off and setting the brightness.
 - A Motion Detector II gets an **Orientation light** entity that supports turning on and off and setting the brightness.
+- A Hue or LEDVANCE light paired with the controller gets a light entity that supports turning on and off and setting the brightness.
 
 ### Number
 
@@ -139,6 +141,7 @@ The select platform lets you choose between a set of predefined options. Select 
 - Motion Detector II that supports it: a **Sensitivity for alarm system** select and a **Sensitivity for other cases** select, each letting you choose between **High**, **Medium**, or **Low**. In YAML, the medium option is `middle`.
 - Micromodule Dimmer that supports it: a **Dimmer phase control** select, letting you choose between **Trailing edge phase cut** and **Leading edge phase cut**. In YAML, the options are `trailing` and `leading`.
 - Motion Detector II: an **Orientation light response time** select, letting you choose between **Long** and **Short**. In YAML, the options are `long` and `short`.
+- A Motion Detector II, Micromodule Relay, Smart Plug, or Smart Plug Compact that advertises installation profiles gets a **Purpose of use** configuration select (for example **Standard** or **Outdoors**). Changing it reloads the integration, because a different profile can add or remove entities of the device.
 
 ### Sensors
 
@@ -198,6 +201,7 @@ Some devices also get an additional, device-specific switch. These are configura
 - Twinguard that supports this feature: **Heartbeat**, which enables or disables its nightly self-test notification
 - Micromodule Relay that supports switch configuration: **Swap inputs** and **Swap outputs**
 - Smart Plug or Smart Plug Compact that supports this feature: **RCD warning**, which controls whether the Bosch Smart Home app warns that the residual current device (RCD) may trip when you switch off a plug connected to a mini PV system
+- Smoke Detector or Twinguard that supports smoke sensitivity: **Pre-alarm**, which enables or disables the pre-alarm
 
 ### Update
 
