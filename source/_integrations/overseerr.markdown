@@ -17,6 +17,11 @@ API key:
     description: "The API key of your Seerr instance, which can be found in the Seerr settings."
     required: true
     type: string
+Manage the Seerr webhook:
+    description: "Lets Home Assistant set up the webhook in Seerr and replace an existing one. Turn this off to keep your own webhook."
+    required: true
+    type: boolean
+    default: true
 {% endconfiguration_basic %}
 
 {% include integrations/option_flow.md %}
@@ -214,14 +219,14 @@ This makes the integration a push-based integration.
 When the integration receives an update about the requests, it updates the statistics to make sure they are up to date.
 In addition, the integration checks for updates every 5 minutes.
 
-If you turn off **Manage the Seerr webhook** in the integration options, the webhook in Seerr is left as is. The sensors are then updated every 5 minutes, and the media event entity is unavailable.
+If you turn off **Manage the Seerr webhook**, the webhook in Seerr is left as is. The sensors are then updated every 5 minutes, and the media event entity is unavailable.
 
 ## Known limitations
 
 There are a few known limitations for using the integration:
 - Seerr is only capable of having one webhook set up at a time.
 This means you can only have one Home Assistant instance connected to your Seerr instance at a time.
-By default, the integration replaces a webhook you set up yourself. To keep your own webhook, turn off **Manage the Seerr webhook** in the integration options.
+By default, the integration replaces a webhook you set up yourself. To keep your own webhook, turn off **Manage the Seerr webhook** during setup or in the integration options.
 - The integration is not able to function with <abbr title="cross-site request forgery">CSRF</abbr> protection turned on. In Overseer, go to **Settings** and turn off the **CSRF Protection**.
 
 ## Removing the integration
