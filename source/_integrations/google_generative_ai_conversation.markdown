@@ -70,6 +70,25 @@ Temperature, top-p, and top-k apply to Gemini models with numeric versions befor
 
 For text-to-speech, the same model-specific behavior applies to temperature. Thinking settings apply to supported text models. Switching models keeps your saved settings, while selecting the recommended settings resets the configurable options.
 
+## Supported functionality
+
+### Sensors
+
+Each conversation agent, live voice agent, AI task, speech-to-text, and text-to-speech subentry has the following sensors. They count the tokens that Google reports for its requests, so that you can follow your usage in Home Assistant, for example on a statistics card or in an automation.
+
+- **Input tokens**
+  - **Description**: Total number of tokens sent to the model. This includes tokens read from the cache.
+- **Cached input tokens**
+  - **Description**: Number of input tokens served from [context caching](https://ai.google.dev/gemini-api/docs/caching). They are part of **Input tokens**.
+- **Output tokens**
+  - **Description**: Number of tokens generated in the model's response.
+- **Thought tokens**
+  - **Description**: Number of tokens the model used for internal reasoning ([thinking](https://ai.google.dev/gemini-api/docs/thinking)).
+
+All of these sensors are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity). A sensor counts from the moment you enable it, and keeps its value when Home Assistant restarts. Requests made while the sensor was disabled are not counted.
+
+The sensors count tokens only. They don't calculate costs, because the price depends on the model and the service tier. To see what you are charged, check [Google AI Studio](https://aistudio.google.com/spend).
+
 ## Google Search
 
 Due to an API limitation we cannot have the [Google Search tool](https://ai.google.dev/gemini-api/docs/grounding) together with other tools. Request fails with `400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'Tool use with function calling is unsupported', 'status': 'INVALID_ARGUMENT'}}`.
