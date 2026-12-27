@@ -21,13 +21,13 @@ If you have Bluetooth devices, add them to the app through a Tuya Bluetooth or m
 
 ### Obtaining User Code for sign-in
 
-To sign-in, you will need to get your **User Code** from the Smart Life /
-Tuya Smart app. You can find it by opening the app and:
+To find your user code, open the Smart Life or Tuya Smart app.
 
 1. On the tab bar, select **Me**.
 2. Select the **⚙️ (gear)** icon in the top-right corner.
 3. Tap **Account and Security**.
-4. At the bottom, **User Code** will be shown; you need to when setting up this integration.
+4. Find **User Code** at the bottom of the screen.
+   When you set up Tuya in Home Assistant, enter the code exactly as shown.
 
 {% include integrations/config_flow.md %}
 
@@ -60,6 +60,31 @@ Tuya supports scenes in their app. These allow triggering some of the more compl
 {% include integrations/actions.md %}
 
 ## Troubleshooting
+
+{% details "I can't find where to update my Tuya password in Home Assistant" %}
+
+### Symptom
+
+You changed your password in the Smart Life or Tuya Smart app, but there's no password field in the Tuya integration settings.
+
+#### Description
+
+Home Assistant uses your user code and a QR code to connect to Tuya.
+You don't need to update your app password in Home Assistant.
+
+#### Resolution
+
+If Home Assistant asks you to reauthenticate, make sure you're signed in to the same account in the Smart Life or Tuya Smart app.
+
+1. Go to {% my repairs title="**Settings** > **System** > **Repairs**" %} and select the issue for your Tuya account.
+2. Follow the prompts to get a QR code.
+   If Home Assistant asks for your [user code](#obtaining-user-code-for-sign-in), enter it exactly as shown in the app before selecting **Submit**.
+3. Use the app to scan the QR code and complete the sign-in.
+4. Return to Home Assistant and select **Submit**.
+
+If Home Assistant asks you to [reauthenticate after every reload](#integration-requires-re-authenticating-after-every-integration-reload), you may need to accept Tuya's updated terms and conditions.
+
+{% enddetails %}
 
 ### Unsupported device or missing device functionality
 
