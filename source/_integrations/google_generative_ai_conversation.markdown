@@ -105,12 +105,22 @@ To use a Google Gemini evaluation entity when an action does not specify one:
 ### Supported attachments
 
 You can attach files alongside or instead of text or structured data in **State**.
-MIME type parameters are stripped automatically, `image/jpg` is normalized to `image/jpeg`, and unsupported file types are rejected:
+Home Assistant strips MIME type parameters, normalizes common MIME type aliases, and passes image, audio, video, and other attachments (as documents) to the Google Gemini Decisions API.
+Unsupported file types are rejected by the Gemini API.
 
-- **Images**: `image/png`, `image/jpeg`, `image/webp`, `image/heic`, `image/heif`, `image/gif`, `image/bmp`, and `image/tiff`
-- **Audio**: `audio/wav`, `audio/mp3`, `audio/aiff`, `audio/aac`, `audio/ogg`, `audio/flac`, `audio/mpeg`, `audio/m4a`, `audio/l16`, `audio/opus`, `audio/alaw`, `audio/mulaw`, and `audio/webm`
-- **Video**: `video/mp4`, `video/mpeg`, `video/mpg`, `video/mov`, `video/avi`, `video/x-flv`, `video/webm`, `video/wmv`, and `video/3gpp`
-- **Documents**: PDF (`application/pdf`), CSV (`text/csv`), Microsoft Word (`application/msword`, `application/vnd.openxmlformats-officedocument.wordprocessingml.document`, `application/vnd.openxmlformats-officedocument.wordprocessingml.template`), Microsoft Excel (`application/vnd.ms-excel`, `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`), Microsoft PowerPoint (`application/vnd.ms-powerpoint`, `application/vnd.openxmlformats-officedocument.presentationml.presentation`), and OpenDocument (`application/vnd.oasis.opendocument.text`, `application/vnd.oasis.opendocument.spreadsheet`, `application/vnd.oasis.opendocument.presentation`)
+Normalized MIME type aliases:
+
+- `image/jpg` to `image/jpeg`
+- `audio/x-wav`, `audio/wave`, and `audio/vnd.wave` to `audio/wav`
+- `audio/mp4` to `audio/m4a`
+- `video/quicktime` to `video/mov`
+
+Commonly supported attachment formats include:
+
+- **Images**: PNG, JPEG, WebP, HEIC, HEIF, GIF, BMP, and TIFF
+- **Audio**: WAV, MP3, AIFF, AAC, OGG, FLAC, MPEG, M4A, L16, Opus, A-law, mu-law, and WebM
+- **Video**: MP4, MPEG, MPG, MOV, AVI, FLV, WebM, WMV, and 3GPP
+- **Documents**: PDF, CSV, Microsoft Word (`.doc`, `.docx`, `.dotx`), Microsoft Excel (`.xls`, `.xlsx`), Microsoft PowerPoint (`.ppt`, `.pptx`), and OpenDocument (`.odt`, `.ods`, `.odp`)
 
 ## Google Search
 
