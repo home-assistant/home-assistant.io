@@ -47,6 +47,7 @@ automation:
 ## Binary sensor
 
 - Ethernet status
+- Secure mode: On when Verisure reports secure mode as active for a lock, and off when it is inactive. Only available for locks that support it. Secure mode can't be changed from Home Assistant.
 
 ## Lock
 
