@@ -570,7 +570,7 @@ You can edit or delete them there like any other.
 These tools don't send telegrams themselves.
 A new entity requests its state from the bus, like any other KNX entity that has a state address.
 
-#### Entity exposures
+#### Exposed entities
 
 These tools set up and manage [entity exposures](#entity-exposures) the same way the KNX panel does.
 An entity exposure sends the state or an attribute of a Home Assistant {% term entity %} to a KNX group address whenever it changes.
@@ -581,21 +581,28 @@ It doesn't include time and date exposures.
 `get_expose_config` returns the configuration of one entity: one set of options per group address, and your notes.
 
 `validate_expose` checks a configuration without storing it.
-`update_expose` and `delete_expose` change the exposures of an entity.
-`update_expose` creates the exposures of an entity.
+`update_expose` creates an entity's exposures.
 If the entity already has exposures configured in the KNX panel, it replaces all of them.
 `delete_expose` stops exposing an entity and removes the configuration.
 It doesn't change the entity itself.
+The tools don't check whether the entity exists in Home Assistant.
 
 A configuration needs at least one group address with its <abbr title="data point type">DPT</abbr>.
-The other options are the same as in the KNX panel: an attribute to send instead of the state, a value template, a default value, a cooldown, periodic sending, sending the value when the exposure starts, and responding to read requests.
+The other options are the same as in the KNX panel:
+
+- An attribute to send instead of the state
+- A value template
+- A default value
+- A cooldown
+- Periodic sending
+- Sending the value on start
+- Responding to read requests
 
 These tools can't read, change, or delete exposures configured in YAML.
 `get_expose_config` and `delete_expose` only work with entities that have exposures configured in the KNX panel.
 `validate_expose` and `update_expose` refuse a group address the entity is exposed to in YAML.
 An agent can still add a different group address for that entity.
 The exposures configured in YAML stay as they are.
-The tools don't check whether the entity exists in Home Assistant.
 
 Exposures created by an agent show up in the KNX panel.
 You can edit or delete them there like any other.
