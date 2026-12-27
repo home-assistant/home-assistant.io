@@ -47,7 +47,7 @@ automation:
 ## Binary sensor
 
 - Ethernet status
-- Secure mode: On when Verisure reports secure mode as active for a lock, and off when it is inactive. Only available for locks that support it. Secure mode can't be changed from Home Assistant.
+- Secure mode: On when Verisure reports secure mode as active for a lock, and off when it is inactive. In secure mode, the door is locked from both the inside and the outside. On a Yale Doorman, it can then only be opened with a code or key tag from the outside, or with a remote control. Only available for locks that support it. Secure mode can't be changed from Home Assistant.
 
 ## Lock
 
