@@ -1,21 +1,7 @@
 ---
-title: Honeywell String Lights
 description: Instructions on how to integrate Honeywell String Lights into Home Assistant.
-ha_category:
-  - Light
-  - Radio frequency-controlled
-ha_categories:
-  - lighting
 ha_release: 2026.5
-ha_iot_class: Assumed State
-ha_config_flow: true
-ha_codeowners:
-  - '@balloob'
 ha_domain: honeywell_string_lights
-ha_platforms:
-  - light
-ha_integration_type: device
-ha_quality_scale: bronze
 ---
 
 The **Honeywell String Lights** {% term integration %} lets you control a Honeywell radio frequency (RF) remote-controlled string light set from Home Assistant.
@@ -32,6 +18,17 @@ The transmitter must support 433.92&nbsp;MHz OOK transmissions. For example, you
 Radio frequency transmitter:
   description: "Select the RF transmitter that Home Assistant should use to control the lights. Only transmitters that support 433.92&nbsp;MHz OOK transmissions are shown."
 {% endconfiguration_basic %}
+
+## Reconfiguring the integration
+
+If you replace your RF transmitter, you can switch the lights to the new one without removing and re-adding the integration.
+
+1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
+2. Find the **Honeywell String Lights** integration and select it.
+3. Next to the lights, select the three dots {% icon "mdi:dots-vertical" %} menu and choose **Reconfigure**.
+4. Select the RF transmitter you want to use, then select **Submit**.
+
+The same rule as during setup applies: an RF transmitter can only be used for one set of Honeywell String Lights.
 
 ## Assumed state
 

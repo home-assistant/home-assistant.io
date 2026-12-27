@@ -1,0 +1,21 @@
+{
+  "domain": "evohome",
+  "name": "Honeywell Total Connect Comfort (Europe)",
+  "integration_type": "hub",
+  "codeowners": [
+    "@zxdavb"
+  ],
+  "config_flow": true,
+  "iot_class": "cloud_polling",
+  "categories": [
+    "climate.thermostats_heating"
+  ],
+  "connectivity": [
+    "cloud"
+  ],
+  "platforms": [
+    "button",
+    "climate",
+    "water_heater"
+  ]
+}

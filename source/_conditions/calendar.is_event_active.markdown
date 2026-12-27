@@ -53,9 +53,9 @@ behavior:
   default: any
 for:
   description: >
-    How long the event must be active before the condition passes. Accepts a duration string in `HH:MM:SS` format.
+    How long the event must be active before the condition passes. Accepts a duration string in `HH:MM:SS` format. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
   required: false
-  type: string
+  type: [string, integer, map]
   default: "00:00:00"
 {% endoptions_yaml %}
 
@@ -70,8 +70,8 @@ for:
 Half an hour before sunset, if there is not an active event in the calendar, this automation sends a notification to the mobile phone with a reminder to go for a sunset run.
 
 - **Trigger**: Sunset
-  - **Offset**: `00:30:00`
-  - **Offset type**: Before
+  - **Offset**: Before
+  - **Duration**: `00:30:00`
 - **Condition**: Calendar event is active
   - **Blocks**: Not
 - **Action**: Send a notification message

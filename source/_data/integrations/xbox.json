@@ -1,0 +1,30 @@
+{
+  "domain": "xbox",
+  "name": "Xbox",
+  "integration_type": "hub",
+  "codeowners": [
+    "@tr4nt0r"
+  ],
+  "config_flow": true,
+  "iot_class": "cloud_polling",
+  "quality_scale": "platinum",
+  "categories": [
+    "media_entertainment.gaming"
+  ],
+  "connectivity": [
+    "cloud"
+  ],
+  "platforms": [
+    "binary_sensor",
+    "diagnostics",
+    "event",
+    "image",
+    "media_player",
+    "remote",
+    "sensor"
+  ],
+  "discovery": [
+    "dhcp",
+    "ssdp"
+  ]
+}
