@@ -203,8 +203,11 @@ On dual-basket air fryers, you get a separate set of these sensors for each bask
 | `stop_cooking`          | Stops cooking or preheating                                                            |
 | `pause_cooking`         | Pauses cooking. Only on air fryers that support pausing (CS137, CS158, Turbo Tower Pro) |
 | `resume_cooking`        | Resumes paused cooking with the remaining time. Same air fryers as pause               |
+| `quit_sync`             | Ends the sync between both baskets. Only on the Turbo Tower Pro                        |
 
-On dual-basket air fryers, each button is available once per basket, such as **Basket 1 pause cooking**. It only acts on that basket.
+On dual-basket air fryers, the stop, pause, and resume buttons are available once per basket, such as **Basket 1 pause cooking**. Each one only acts on that basket.
+
+When you set both baskets to finish at the same time, the basket with the shorter cooking time waits before it starts. To stop syncing the baskets, use the **End basket sync** button. The waiting basket then starts cooking right away with its full time.
 
 
 ## Extracting attribute data
