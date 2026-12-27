@@ -14,7 +14,8 @@ It reads the Wi-Fi clients of the device's own access points through [ubus](http
 The integration should be configured on OpenWrt devices providing wireless access points, not on devices acting only as routers.
 {% endimportant %}
 
-Before this scanner can be used, you have to install the ubus RPC packages on OpenWrt (versions older than 18.06.x do not require the `uhttpd-mod-ubus` package):
+These instructions are for OpenWrt 25.12 and newer.
+Before you add the integration, install the ubus RPC packages on your OpenWrt device:
 
 ```bash
 apk update
