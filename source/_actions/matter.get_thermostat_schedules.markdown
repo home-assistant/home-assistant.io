@@ -21,8 +21,8 @@ To get thermostat schedules from an automation or a script:
 2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
 3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
 4. In the **Then do** section, select **Add action**.
-5. Under **By target** (see [Targets](#targets)), select your thermostat.
-6. Under **Matter**, select **Get thermostat schedules**.
+5. Select what you want to control. Under **By target** (see [Targets](#targets)), select your thermostat.
+6. From the actions shown for that target, under **Matter**, select **Get thermostat schedules**.
 7. In **Response variable**, enter a name for the result, such as `thermostat_schedules`.
 8. Select **Save**.
 
@@ -57,12 +57,22 @@ The response groups schedules by entity ID. For each thermostat, it includes:
 - `active_schedule_handle`: The handle of the active schedule, or `null` if no schedule is active. Match this value to a schedule's `handle` to find its name and transitions.
 - `schedules`: A list of schedules stored on the thermostat. Each schedule includes:
   - `handle`: The schedule's identifier, encoded in Base64.
-  - `name`: The schedule's name, if it has one.
+  - `name`: The schedule's name, or `null` if it has none.
   - `system_mode`: The operating mode, such as `heat`, `cool`, or `heat_cool`.
-  - `preset_handle`: The identifier of the schedule's default preset, if set.
+  - `preset_handle`: The identifier of the schedule's default preset, or `null` if none is set.
   - `built_in`: Whether the schedule comes with the thermostat, or `null` if the thermostat doesn't report this.
-  - `transitions`: A list of scheduled changes. Each change specifies the `days` (such as `mon` and `tue`) and `time` (such as `06:30`). The fields `system_mode`, `preset_handle`, `heating_setpoint`, and `cooling_setpoint` are `null` when the change doesn't specify them. Temperatures are in degrees Celsius.
-- `limits`: The maximum number of schedules (`max_schedules`), scheduled changes (`max_transitions`), and changes per day (`max_transitions_per_day`), if reported. The `schedule_types` list shows which features each operating mode supports, such as names, presets, and target temperatures.
+  - `transitions`: A list of scheduled changes. Each change specifies the `days` (such as `mon` and `tue`, or `away` for when you're away) and `time` (such as `06:30`). The fields `system_mode`, `preset_handle`, `heating_setpoint`, and `cooling_setpoint` are `null` when the change doesn't specify them. Temperatures are in degrees Celsius.
+- `limits`: The schedule limits of the thermostat:
+  - `max_schedules`: The maximum number of schedules the thermostat can store.
+  - `max_transitions`: The maximum number of scheduled changes in each schedule.
+  - `max_transitions_per_day`: The maximum number of scheduled changes per day in each schedule, or `null` if there is no daily limit.
+  - `schedule_types`: A list of the operating modes that schedules can use. Each entry includes:
+    - `system_mode`: The operating mode, such as `heat`.
+    - `max_schedules`: The maximum number of schedules for this mode.
+    - `supports_presets`: Whether schedules can use presets.
+    - `supports_setpoints`: Whether schedules can set target temperatures.
+    - `supports_names`: Whether schedules can have names.
+    - `supports_off`: Whether schedules can turn the thermostat off.
 
 For example, to read the active schedule handle from the response above, use `thermostat_schedules['climate.living_room'].active_schedule_handle` in a template.
 
