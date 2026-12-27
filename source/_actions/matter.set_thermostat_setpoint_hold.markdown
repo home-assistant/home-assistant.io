@@ -33,7 +33,7 @@ To hold or release the target temperature from an automation or a script:
 Enabled:
   description: Turn on to hold the current target temperature or off to release the hold.
 Duration:
-  description: How long to hold the temperature, from 1 to 1440 minutes. Only set this when starting a hold.
+  description: How long to hold the temperature, from 1 to 1440 whole minutes. Only set this when starting a hold.
   required: false
 {% endoptions_ui %}
 
@@ -70,12 +70,77 @@ enabled:
   required: true
   type: boolean
 duration:
-  description: How long to hold the temperature, from 1 to 1440 minutes. Only valid when `enabled` is `true`. Omit it to hold the temperature without a time limit.
+  description: How long to hold the temperature, from 1 to 1440 whole minutes. Only valid when `enabled` is `true`. Omit it to hold the temperature without a time limit.
   required: false
   type: integer
 {% endoptions_yaml %}
 
 {% include actions/targets.md entity_type="Matter thermostat" example="climate.living_room" %}
+
+{% include actions/more_examples.md %}
+
+### Automation: hold the temperature for an extra hour
+
+If you're staying up late, press a button in Home Assistant to hold the living room's current target temperature for one hour. Create a [Button helper](/integrations/input_button/) named **Hold living room temperature** first. Your thermostat must support timed holds.
+
+- **Trigger**: Button pressed
+  - **Target**: Hold living room temperature (`input_button.hold_living_room_temperature`)
+- **Action**: Set thermostat setpoint hold
+  - **Target**: Living room thermostat (`climate.living_room`)
+  - **Enabled**: On
+  - **Duration**: 60 minutes
+
+{% details "YAML example for starting a one-hour hold" %}
+
+{% example %}
+automation: |
+  alias: "Hold the living room temperature for one hour"
+  triggers:
+    - trigger: button.pressed
+      target:
+        entity_id: input_button.hold_living_room_temperature
+  actions:
+    - action: matter.set_thermostat_setpoint_hold
+      target:
+        entity_id: climate.living_room
+      data:
+        enabled: true
+        duration: 60
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: release a hold when you get home
+
+If you use a setpoint hold while you're out, release it when you enter your home zone so the thermostat can follow its schedule again.
+
+- **Trigger**: Zone entered
+  - **Target**: Alex (`person.alex`)
+  - **Zone**: Home (`zone.home`)
+- **Action**: Set thermostat setpoint hold
+  - **Target**: Living room thermostat (`climate.living_room`)
+  - **Enabled**: Off
+
+{% details "YAML example for releasing a hold when you get home" %}
+
+{% example %}
+automation: |
+  alias: "Release the living room temperature hold when I get home"
+  triggers:
+    - trigger: zone.entered
+      target:
+        entity_id: person.alex
+      options:
+        zone: zone.home
+  actions:
+    - action: matter.set_thermostat_setpoint_hold
+      target:
+        entity_id: climate.living_room
+      data:
+        enabled: false
+{% endexample %}
+
+{% enddetails %}
 
 {% include actions/stuck.md %}
 

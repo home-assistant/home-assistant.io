@@ -54,9 +54,9 @@ This action has no options.
 
 The response groups schedules by entity ID. For each thermostat, it includes:
 
-- `active_schedule_handle`: The handle of the active schedule, or `null` if no schedule is active. Match this value to a schedule's `handle` to find its name and transitions.
+- `active_schedule_handle`: The handle of the active schedule, or `null` if no schedule is active. If this value isn't `null`, match it to a schedule's `handle` to find its name and transitions.
 - `schedules`: A list of schedules stored on the thermostat. Each schedule includes:
-  - `handle`: The schedule's identifier, encoded in Base64.
+  - `handle`: The schedule's identifier, encoded in Base64, or `null` if the thermostat doesn't provide one. A schedule without a handle can't be activated by name or handle.
   - `name`: The schedule's name, or `null` if it has none.
   - `system_mode`: The operating mode, such as `heat`, `cool`, or `heat_cool`.
   - `preset_handle`: The identifier of the schedule's default preset, or `null` if none is set.
@@ -75,6 +75,95 @@ The response groups schedules by entity ID. For each thermostat, it includes:
     - `supports_off`: Whether schedules can turn the thermostat off.
 
 For example, to read the active schedule handle from the response above, use `thermostat_schedules['climate.living_room'].active_schedule_handle` in a template.
+
+{% include actions/more_examples.md %}
+
+### Automation: show which schedule is active
+
+Every morning, check the living room thermostat's active schedule and show its name in a Home Assistant notification. If the schedule has no name, show its handle instead.
+
+- **Trigger**: Time
+  - **At time**: 07:00
+- **Action**: Get thermostat schedules
+  - **Target**: Living room thermostat (`climate.living_room`)
+  - **Response variable**: `thermostat_schedules`
+- **Action**: Create persistent notification
+  - **Message**: The active schedule's name or handle, using the template in the YAML example.
+  - **Notification ID**: `living_room_thermostat_schedule`
+
+{% details "YAML example for showing the active schedule" %}
+
+{% example %}
+automation: |
+  alias: "Show the active living room thermostat schedule"
+  triggers:
+    - trigger: time
+      at: "07:00:00"
+  actions:
+    - action: matter.get_thermostat_schedules
+      target:
+        entity_id: climate.living_room
+      response_variable: thermostat_schedules
+    - action: persistent_notification.create
+      data:
+        notification_id: living_room_thermostat_schedule
+        message: >
+          {% set thermostat = thermostat_schedules['climate.living_room'] %}
+          {% set active = thermostat.active_schedule_handle %}
+          {% set name = thermostat.schedules
+            | rejectattr('handle', 'none')
+            | selectattr('handle', 'eq', active)
+            | map(attribute='name') | first | default(none) %}
+          Active living room thermostat schedule: {{ name or active or 'None' }}.
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: restore your usual schedule if it exists
+
+When you arrive home, switch the thermostat to your usual schedule. Check the response first so the automation skips activation if the schedule was removed or if more than one selectable schedule has that name.
+
+- **Trigger**: Zone entered
+  - **Target**: Alex (`person.alex`)
+  - **Zone**: Home (`zone.home`)
+- **Action**: Get thermostat schedules
+  - **Target**: Living room thermostat (`climate.living_room`)
+  - **Response variable**: `thermostat_schedules`
+- **Condition**: Template (as an action step)
+  - **Value template**: Exactly one schedule named `At home` has a handle, using the template in the YAML example.
+- **Action**: Set thermostat active schedule
+  - **Target**: Living room thermostat (`climate.living_room`)
+  - **Schedule name**: `At home`
+
+{% details "YAML example for restoring your usual schedule" %}
+
+{% example %}
+automation: |
+  alias: "Restore the living room thermostat schedule when I get home"
+  triggers:
+    - trigger: zone.entered
+      target:
+        entity_id: person.alex
+      options:
+        zone: zone.home
+  actions:
+    - action: matter.get_thermostat_schedules
+      target:
+        entity_id: climate.living_room
+      response_variable: thermostat_schedules
+    - condition: template
+      value_template: >
+        {{ thermostat_schedules['climate.living_room'].schedules
+          | rejectattr('handle', 'none')
+          | selectattr('name', 'eq', 'At home') | list | count == 1 }}
+    - action: matter.set_thermostat_active_schedule
+      target:
+        entity_id: climate.living_room
+      data:
+        schedule_name: "At home"
+{% endexample %}
+
+{% enddetails %}
 
 {% include actions/stuck.md %}
 

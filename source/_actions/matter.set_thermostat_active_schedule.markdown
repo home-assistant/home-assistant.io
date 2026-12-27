@@ -77,6 +77,68 @@ schedule_handle:
 
 {% include actions/targets.md entity_type="Matter thermostat" example="climate.living_room" %}
 
+{% include actions/more_examples.md %}
+
+### Automation: switch to your away schedule when you leave
+
+If your thermostat has a schedule named `Away`, activate it when you leave your home zone. Replace `Away` with the exact name used on your thermostat.
+
+- **Trigger**: Zone left
+  - **Target**: Alex (`person.alex`)
+  - **Zone**: Home (`zone.home`)
+- **Action**: Set thermostat active schedule
+  - **Target**: Living room thermostat (`climate.living_room`)
+  - **Schedule name**: `Away`
+
+{% details "YAML example for switching to your away schedule" %}
+
+{% example %}
+automation: |
+  alias: "Switch the living room thermostat to the away schedule"
+  triggers:
+    - trigger: zone.left
+      target:
+        entity_id: person.alex
+      options:
+        zone: zone.home
+  actions:
+    - action: matter.set_thermostat_active_schedule
+      target:
+        entity_id: climate.living_room
+      data:
+        schedule_name: "Away"
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: switch to an unnamed schedule at bedtime
+
+If your thermostat has an unnamed schedule you use at night, select it by its handle. Replace `AQ==` with the handle from [Get thermostat schedules](/actions/matter.get_thermostat_schedules/).
+
+- **Trigger**: Time
+  - **At time**: 22:00
+- **Action**: Set thermostat active schedule
+  - **Target**: Living room thermostat (`climate.living_room`)
+  - **Schedule handle**: `AQ==`
+
+{% details "YAML example for selecting an unnamed schedule" %}
+
+{% example %}
+automation: |
+  alias: "Switch the living room thermostat to the night schedule"
+  triggers:
+    - trigger: time
+      at: "22:00:00"
+  actions:
+    - action: matter.set_thermostat_active_schedule
+      target:
+        entity_id: climate.living_room
+      data:
+        schedule_handle: "AQ=="
+{% endexample %}
+
+{% enddetails %}
+
 {% include actions/stuck.md %}
 
 {% include actions/related.md %}
