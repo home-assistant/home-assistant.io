@@ -116,8 +116,8 @@ Replace `media_player.living_room` with your player's entity ID.
 
 {% example %}
 action: |
-  variables:
-    now_playing: "{{ state_attr('media_player.living_room', 'media_title') }}"
+  - variables:
+      now_playing: "{{ state_attr('media_player.living_room', 'media_title') }}"
 {% endexample %}
 
 Use `now_playing` in a template in a later action, such as a notification message.
