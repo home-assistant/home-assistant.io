@@ -99,6 +99,7 @@ The **Total Energy** sensor is not real-time. It updates in 1 kWh steps, so the 
 ## Setting a weekday and weekend schedule
 
 This example sets different schedules for weekdays and weekends. Each day can have multiple time slots.
+Replace `abc123device456` with the device ID of your BSB-LAN device. To find the device ID, go to {% my devices title="**Settings** > **Devices & services** > **Devices**" %} and select your BSB-LAN device: the device ID is the last part of the page address.
 
 ```yaml
 action: bsblan.set_hot_water_schedule

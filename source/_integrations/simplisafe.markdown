@@ -56,7 +56,7 @@ Each SimpliSafe system provides a system event {% term entity %} that captures e
 - `sensor_serial`: The serial number of the sensor that triggered the event (if applicable).
 - `sensor_type`: The type of sensor that triggered the event (if applicable).
 
-### Automation example: detecting secret alert events
+### Detecting secret alert events
 
 Home Assistant already uses SimpliSafe secret alerts as triggers to turn on binary sensors. However, if you want to manually listen for them or adapt this example to listen for another type of system event, you can do the following:
 
@@ -83,23 +83,7 @@ Home Assistant already uses SimpliSafe secret alerts as triggers to turn on bina
 
 Each supported SimpliSafe camera (reports `camera_motion_detected`) and doorbell (reports `doorbell_detected`) also provides its own event {% term entity %}.
 
-### Automation example: doorbell notification
-
-{% example %}
-automation: |
-  - alias: "Notify me when the doorbell rings"
-    triggers:
-      - trigger: event.received
-        target:
-          entity_id: event.YOUR_DOORBELL
-    actions:
-      - action: notify.send_message
-        target:
-          entity_id: notify.YOUR_PHONE
-        data:
-          message: "Someone is at the front door."
-{% endexample %}
-
+For example, use the event entity of your doorbell in the [automation that notifies you when the doorbell rings](#automation-notifying-you-when-the-doorbell-rings).
 
 ## `SIMPLISAFE_NOTIFICATION` events
 
@@ -116,6 +100,47 @@ Note that when Home Assistant restarts, `SIMPLISAFE_NOTIFICATION` events will fi
 again for any notifications still active in the SimpliSafe web and mobile apps. To
 prevent this, either (a) clear them in the web/mobile app or (b) use the
 `clear_notifications` button provided by the alarm control panel.
+
+## SimpliSafe automation examples
+
+Use the event entities of your cameras and doorbells to react to what happens at your door. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Notifying you when the doorbell rings
+
+Send a notification to your phone when someone rings your SimpliSafe doorbell.
+
+- **Trigger**: Event received
+  - **Target**: Front door doorbell (`event.front_door_doorbell`)
+  - **Event type**: Ring
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Message**: `Someone is at the front door.`
+
+{% details "YAML example for notifying you when the doorbell rings" %}
+
+Replace the entity IDs with the ones of your doorbell and notification device.
+
+{% example %}
+automation: |
+  alias: "Notify me when the doorbell rings"
+  triggers:
+    - trigger: event.received
+      target:
+        entity_id: event.front_door_doorbell
+      options:
+        event_type:
+          - ring
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: "Someone is at the front door."
+{% endexample %}
+
+{% enddetails %}
 
 ## Removing the integration
 

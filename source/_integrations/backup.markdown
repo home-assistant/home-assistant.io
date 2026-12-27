@@ -83,6 +83,10 @@ The size of the last successful automatic backup, as it was created. You can use
 
 ## Backup automation examples
 
+Use the backup event entity to react when a backup finishes or fails. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
 ### Automation: Get notified when a backup fails
 
 When a backup fails, send a notification to your phone with the reason.

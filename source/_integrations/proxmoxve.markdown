@@ -220,11 +220,11 @@ For each node in your Proxmox VE environment, the update entity shows whether th
 - Start a VM only when you need it, such as a game server, and shut it down again at night.
 - Create a snapshot of a VM or container on a schedule, so you can go back to an earlier state if something goes wrong.
 
-## Data updates
-
-Data is {% term polling polled %} from devices every 60 seconds.
-
 ## Proxmox VE automation examples
+
+Use the sensors and buttons of your Proxmox VE nodes and virtual machines to get alerts and to automate maintenance. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
 
 ### Automation: Alert for offline VM
 
@@ -288,6 +288,10 @@ automation: |
 {% caution %}
 Home Assistant does not remove snapshots. Each time the automation runs, it adds a new snapshot, named `homeassistant_snapshot_` followed by the date and time in UTC. Snapshots take up space on the storage of the VM, so remove old snapshots regularly in Proxmox VE: select the VM, open **Snapshots**, select the snapshot, and select **Remove**.
 {% endcaution %}
+
+## Data updates
+
+Data is {% term polling polled %} from devices every 60 seconds.
 
 ## Known limitations
 
