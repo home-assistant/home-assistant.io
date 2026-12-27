@@ -10,6 +10,10 @@ The **OpenWrt (luci)** {% term integration %} tracks the devices connected to a 
 
 This integration works with routers running OpenWrt that have the LuCI web interface and its RPC package installed. It has been used with a wide range of OpenWrt-supported hardware.
 
+The RPC package, `luci-mod-rpc`, is available for OpenWrt 25.12 and older.
+OpenWrt 26 no longer includes it, so this integration doesn't work with OpenWrt 26.
+The [OpenWrt (ubus)](/integrations/ubus/) integration is an alternative, but it only tracks Wi-Fi clients connected to the router's own access points.
+
 ## Prerequisites
 
 Before you add the integration, prepare your router:
@@ -73,6 +77,26 @@ Earlier versions of this integration stored the devices it tracked in the `known
 1. Open the `known_devices.yaml` file in your Home Assistant configuration directory (the same place as your {% term "`configuration.yaml`" %} file).
 2. Remove the entries listed in the repair issue.
 3. Restart Home Assistant.
+
+{% details "The router does not provide the LuCI RPC API" %}
+
+### Symptom: "The router does not provide the LuCI RPC API from the `luci-mod-rpc` package"
+
+You see this message when you add the integration, when you enter new credentials, or on an integration that worked before.
+If you still use a YAML configuration, Home Assistant shows a repair issue titled **YAML configuration import failed: LuCI RPC API missing** instead.
+
+#### Description
+
+The integration needs the `luci-mod-rpc` package on your router.
+OpenWrt doesn't install it by default, and a firmware upgrade can remove it.
+OpenWrt 26 no longer includes the package.
+
+#### Resolution
+
+- **OpenWrt 25.12 and older**: Install the package as described in the [prerequisites](#prerequisites). Then add the integration again. If it was already set up, reload it instead. If you use a YAML configuration, restart Home Assistant.
+- **OpenWrt 26**: Use the [OpenWrt (ubus)](/integrations/ubus/) integration instead. It only tracks Wi-Fi clients connected to the router's own access points, so check that it finds the devices you need before you remove this integration.
+
+{% enddetails %}
 
 ## Removing the integration
 
