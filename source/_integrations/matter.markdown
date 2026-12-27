@@ -358,6 +358,18 @@ The lines between devices show how they connect, and how well they can reach eac
 
 A connection without any recent signal is not drawn. A device that has no known route to Home Assistant is shown without a connection.
 
+## Electricity tariffs
+
+Some electricity meters can switch a load, such as a water heater, on and off with the tariff. If a Matter device reports this, Home Assistant creates an **Auxiliary load required state** sensor. It shows the state that the current tariff period requires for auxiliary load switch 1:
+
+- **On**: The load should be on.
+- **Off**: The load should be off.
+- **Not required**: The tariff doesn't require a state for the load.
+
+The sensor is **Unknown** when the device doesn't report a required state for the current period.
+
+You can use the sensor in automations, for example, to turn on a smart plug when the tariff requires the load to be on. The sensor is read-only: it can't control the switch of the meter, and it doesn't show whether the load is actually on.
+
 ## Matter OTA device updates
 
 The Matter protocol supports OTA (Over-the-Air) software updates. But the OTA software update is an optional feature for Matter devices, so not all Matter devices implement it. Home Assistant creates an update entity for every Matter device which does support Matter updates.
