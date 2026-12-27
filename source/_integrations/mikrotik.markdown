@@ -74,8 +74,9 @@ Consider home interval:
 
 ## Use a certificate
 
-To use SSL, enable the `api-ssl` service on RouterOS and select its certificate. Home Assistant
-validates the certificate chain and checks that the certificate covers the **Host** you configured.
+To use SSL, enable the `api-ssl` service on RouterOS and select its certificate. In Home Assistant,
+set **Port** to `8729` and enable **Verify SSL certificate**. Home Assistant validates the certificate
+chain and checks that the certificate covers the **Host** you configured.
 A DNS name and an IP address are separate checks: when **Host** is an IP address, the certificate must
 contain an IP subject alternative name for it.
 
@@ -83,20 +84,25 @@ The following example creates a local certificate authority, issues a certificat
 router's IP address and a DNS name, and selects it for `api-ssl`:
 
 ```bash
-/certificate add name=local-ca common-name=local-ca key-usage=key-cert-sign,crl-sign
+/certificate add name=local-ca common-name=local-ca \
+    key-usage=key-cert-sign,crl-sign
 /certificate sign local-ca
-/certificate add name=api-cert common-name=api key-usage=tls-server subject-alt-name=IP:192.168.1.1,DNS:router.lan
+/certificate add name=api-cert common-name=api \
+    key-usage=tls-server \
+    subject-alt-name=IP:192.168.1.1,DNS:router.lan
 /certificate sign api-cert ca=local-ca
 /ip service set api-ssl certificate=api-cert
 /ip service enable api-ssl
 /certificate export-certificate local-ca export-passphrase=""
 ```
 
-The exported `local-ca.crt` is the trust anchor. A certificate from a public certificate authority
-needs no extra step. For a self-signed certificate or a private certificate authority, either:
+The exported `cert_export_local-ca.crt` is the trust anchor. A certificate from a public certificate
+authority needs no extra step. For a self-signed certificate or a private certificate authority,
+either:
 
-- Set **CA certificate** in the integration to the bundle's path, relative to the Home Assistant
-  configuration directory or absolute. This option requires **Verify SSL certificate**.
+- Copy `cert_export_local-ca.crt` to the Home Assistant configuration directory and set
+  **CA certificate** in the integration to that file's path, relative to the configuration directory
+  or absolute. This option requires **Verify SSL certificate**.
 - Or set `REQUESTS_CA_BUNDLE` in the Home Assistant environment to a bundle that includes the CA;
   the integration uses Home Assistant's client SSL context and honors it.
 
@@ -247,12 +253,16 @@ The **MikroTik** {% term integration %} {% term polling polls %} the router's Ro
 
 The integration tracks wired devices from the router's DHCP lease table, which it uses automatically when the wireless registration table returns no devices, and always when **Force scanning using DHCP** is enabled. If a wired device that has a DHCP lease still shows as `not_home` while it's connected, enable the **Force scanning using DHCP** [configuration option](#configuration-options) so the lease table is always scanned, and optionally enable **Enable ARP ping** so the integration verifies that the device is still reachable instead of trusting the lease. A wired device without a DHCP lease, such as one with a manually configured static IP address, can't be tracked.
 
-### Setup fails with a certificate error
+{% details "Setup fails with a certificate error" %}
 
-#### Resolution
+### Symptom: Setup fails with "The TLS certificate of the router could not be verified"
+
+#### Description
 
 The integration reports that the router certificate could not be verified when the chain or the
 hostname check fails.
+
+#### Resolution
 
 1. Make sure **Host** matches a DNS name or IP address in the certificate. For an IP address, add an
    IP subject alternative name to the router certificate, for example
@@ -260,6 +270,8 @@ hostname check fails.
 2. When the certificate is self-signed or issued by a private certificate authority, trust that CA as
    described under [Use a certificate](#use-a-certificate).
 3. Do not disable **Verify SSL certificate** to work around this: that switches to the plaintext API.
+
+{% enddetails %}
 
 ### Setup fails with a connection or authentication error
 
