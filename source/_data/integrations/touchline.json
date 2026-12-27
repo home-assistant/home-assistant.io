@@ -7,10 +7,18 @@
   ],
   "config_flow": true,
   "iot_class": "local_polling",
+  "quality_scale": "platinum",
   "categories": [
     "climate.thermostats_heating"
   ],
+  "connectivity": [
+    "network"
+  ],
   "platforms": [
-    "climate"
+    "climate",
+    "diagnostics"
+  ],
+  "discovery": [
+    "dhcp"
   ]
 }

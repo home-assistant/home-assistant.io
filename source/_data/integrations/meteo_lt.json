@@ -11,7 +11,11 @@
   "categories": [
     "weather_alerts.forecasts"
   ],
+  "connectivity": [
+    "cloud"
+  ],
   "platforms": [
+    "diagnostics",
     "weather"
   ]
 }

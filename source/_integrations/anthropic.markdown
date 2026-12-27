@@ -4,7 +4,7 @@ ha_release: 2024.9
 ha_domain: anthropic
 related:
   - docs: /voice_control/voice_remote_expose_devices/
-    title: Exposing entities to Assist
+    title: Exposing entities to voice assistants
   - docs: /voice_control/assist_create_open_ai_personality/
     title: Create an AI personality
   - url: https://console.anthropic.com/settings/keys
@@ -18,6 +18,8 @@ related:
 The **Anthropic** {% term integrations %} adds conversation agents and AI task entities powered by [Anthropic](https://www.anthropic.com)'s Claude models to Home Assistant.
 
 Controlling Home Assistant is done by providing the AI access to the **Device control** set of tools. You can control what devices and entities it can access from the {% my voice_assistants title="exposed entities page" %}. The AI can provide you information about your devices and control them.
+
+When you talk to an Anthropic conversation agent through an {% term assistant %}, Home Assistant first checks your [sentence triggers](/triggers/conversation/). If one of them matches, the sentence trigger answers, and the conversation agent doesn't get the sentence. Sentence triggers don't run when you call the conversation agent directly, for example with the `conversation.process` action. They also don't run when you answer a follow-up question from the conversation agent.
 
 Legal note: Individuals and hobbyists are welcome to use the Anthropic API [for personal use](https://support.anthropic.com/en/articles/8987200-can-i-use-the-claude-api-for-individual-use), however, the use of the API is subject to their [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms), regardless of whether you are an individual or representing a company.
 
@@ -67,11 +69,13 @@ Maximum tokens to return in response:
 Caching strategy:
   description: Optimize your API usage by allowing resuming from specific prefixes in your prompts. This significantly reduces processing time and costs in multi-turn conversations, but may increase cost for single-turn conversations. The cache duration is 5 minutes, the cache writes are [billed](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#pricing) at 1.25 times the base input tokens price, and cache read tokens are 0.1 times the base input tokens price. This means that the cache can reduce your costs and latency if you are likely to either call a tool to control your home, which also counts as a multi-turn conversation, or reply to the model with a follow-up. There are 3 caching strategies available, `Disabled` (if you often ask general-knowledge questions without follow-up), `System prompt` (caches system prompt and tools, useful if you often have short conversations like asking time or turning on lights), and `Full` (caches every user message, useful if you often have long conversations).
 Thinking type:
-  description: Controls when Claude spends additional tokens reasoning through requests or tool results. **Disabled** turns thinking off, **Enabled** uses a thinking budget, and **Adaptive** lets Claude decide when and how much to think. The default is **Adaptive** on models that support it. If the selected model supports only one type, this option is not displayed. See [thinking](https://platform.claude.com/docs/en/build-with-claude/thinking) for details.
+  description: Controls when Claude spends additional tokens reasoning through requests or tool results. **Disabled** turns thinking off, **Enabled** uses a thinking budget, and **Adaptive** lets Claude decide when and how much to think. **Between tool calls** turns off up-front thinking, so Claude doesn't think before it answers and only writes short notes between tool calls. It is the lowest setting on models that can't turn thinking off, such as Claude Sonnet 5.5. The default is **Adaptive** on models that support it. If the selected model supports only one type, this option is not displayed. See [thinking](https://platform.claude.com/docs/en/build-with-claude/thinking) for details.
 Thinking budget:
   description: The tokens available for [extended thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking) when **Thinking type** is **Enabled**. The budget must be less than **Maximum Tokens to Return in Response**. Larger budgets can improve reasoning on complex requests but may increase response time and cost. This option is available on models that support manual extended thinking and is unused with other thinking types. To turn thinking off, select **Disabled** under **Thinking type**, if the model supports it.
 Effort:
-  description: Controls how much work Claude puts into a response, balancing thoroughness, response time, and token usage. Depending on the model, the available levels are **Low**, **Medium**, **High**, **X-High**, and **Max**. The default is **Low**. Effort applies independently of **Thinking type**, including with thinking disabled or with a manual thinking budget on models that support both. Some models require thinking for higher effort levels. See [effort](https://platform.claude.com/docs/en/build-with-claude/effort) for details.
+  description: Controls how much work Claude puts into a response, balancing thoroughness, response time, and token usage. Depending on the model, the available levels are **Low**, **Medium**, **High**, **X-High**, and **Max**. The default is **Low**. Effort applies independently of **Thinking type**, including with thinking disabled or with a manual thinking budget on models that support both. Some models require thinking for higher effort levels. **X-High** and **Max** don't work with **Between tool calls**. See [effort](https://platform.claude.com/docs/en/build-with-claude/effort) for details.
+Fast mode:
+  description: Makes Claude generate responses faster. Fast mode is billed at a higher rate than standard speed; see Anthropic's [fast mode pricing](https://platform.claude.com/docs/en/about-claude/pricing#fast-mode-pricing). It speeds up output, but not the wait before Claude starts to respond. This option is off by default and is only shown for models that support it, such as Claude Opus 5.5. If your fast mode requests are rate limited, Home Assistant retries the request a few times. If it is still rate limited, Home Assistant sends that request again at standard speed. That request is billed at the standard rate. Other errors, such as Anthropic being overloaded, aren't retried at standard speed. See [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode) for details.
 Code execution:
   description: Enable the server-side [Code execution tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool). With this tool, the model can analyze data, perform complex calculations, run system commands, including writing code, in a secure, sandboxed environment.
 Enable web search:
@@ -113,6 +117,7 @@ The following table describes which [API features](https://platform.claude.com/d
 | [Data residency](https://platform.claude.com/docs/en/build-with-claude/data-residency) | Control where model inference runs using geographic controls. Specify `"global"` or `"us"` routing per request via the `inference_geo` parameter. | Not supported | We might add support later, but it is not clear why you would need this in Home Assistant |
 | [Effort](https://platform.claude.com/docs/en/build-with-claude/effort) | Control how many tokens Claude uses when responding with the effort parameter, trading off between response thoroughness and token efficiency. | Supported | Use **Effort** on models that support it, including when thinking is disabled |
 | [Extended thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking) | Enhanced reasoning capabilities for complex tasks, providing transparency into Claude's step-by-step thought process before delivering its final answer. | Supported | Select **Enabled** under **Thinking type** and set **Thinking budget**, where supported. The thinking summaries are displayed in the Assist interface |
+| [Fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode) | Up to 2.5 times as many output tokens per second from supported models, at premium pricing. | Supported | Use the **Fast mode** option on supported models |
 | [PDF support](https://platform.claude.com/docs/en/build-with-claude/pdf-support) | Process and analyze text and visual content from PDF documents. | Supported | Use `ai_task.generate_data` action with attachments to use this feature |
 | [Search results](https://platform.claude.com/docs/en/build-with-claude/search-results) | Enable natural citations for RAG applications by providing search results with proper source attribution. Achieve web search-quality citations for custom knowledge bases and tools. | Not supported | We receive the citations but they are not currently displayed in the interface. The response text itself usually provides sufficient information. |
 | [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) | Guarantee schema conformance with two approaches: JSON outputs for structured data responses, and strict tool use for validated tool inputs. | Supported | Use `ai_task.generate_data` action with response schema to use this feature |
@@ -204,10 +209,6 @@ This may happen when the **Maximum Tokens to Return in Response** integration op
 ### Integration fails to set up, the logs show ImportError or AttributeError
 
 This may happen if the Python anthropic client had failed to upgrade to the correct version. If you know how to log into the Home Assistant container and manually reinstall the client, try that. Otherwise, downgrading and re-upgrading Home Assistant should help.
-
-## Known limitations
-
-This integration does not integrate with [sentence triggers](/triggers/conversation/).
 
 ## Removing the integration
 

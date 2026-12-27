@@ -13,7 +13,11 @@
     "health_wellbeing",
     "security_safety.cameras"
   ],
+  "connectivity": [
+    "network"
+  ],
   "platforms": [
+    "binary_sensor",
     "select",
     "sensor",
     "switch"

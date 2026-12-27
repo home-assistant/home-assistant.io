@@ -11,11 +11,15 @@
   "categories": [
     "energy.solar_batteries"
   ],
+  "connectivity": [
+    "network"
+  ],
   "platforms": [
     "button",
     "diagnostics",
     "number",
     "select",
-    "sensor"
+    "sensor",
+    "switch"
   ]
 }

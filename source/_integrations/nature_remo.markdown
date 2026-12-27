@@ -1,20 +1,7 @@
 ---
-title: Nature Remo
 description: Instructions on how to integrate Nature Remo smart remote controllers with Home Assistant.
 ha_release: '2026.11'
-ha_categories:
-  - buttons_remotes
-  - energy.meters_monitoring
-  - sensors.temperature_humidity
-ha_iot_class: Cloud Polling
-ha_config_flow: true
 ha_domain: nature_remo
-ha_platforms:
-  - sensor
-ha_codeowners:
-  - '@tnj'
-ha_integration_type: hub
-ha_quality_scale: bronze
 ---
 
 The **Nature Remo** {% term integration %} connects the smart remote controllers made by [Nature](https://nature.global/) to Home Assistant through the [Nature Remo Cloud API](https://developer.nature.global/). The Remo series are infrared remote hubs with built-in environment sensors, popular for controlling air conditioners, TVs, and lights. The Remo E series is a separate product line: it has no infrared hardware and is instead an ECHONET Lite controller that reads and controls ECHONET Lite devices, most commonly a residential smart meter.
@@ -118,9 +105,13 @@ Hubs running older firmware do not report an online/offline flag; an unplugged h
 
 ## Troubleshooting
 
-{% details "The entry fails with an invalid or revoked access token" %}
+{% details "Home Assistant asks you to reauthenticate" %}
 
-Home Assistant could not authenticate against the Nature cloud, because the access token was revoked or belongs to an account that no longer exists. Generate a new token at [home.nature.global](https://home.nature.global/), delete the Nature Remo entry, and set the integration up again with the new token.
+The Nature cloud rejected the access token, because it was revoked or regenerated at [home.nature.global](https://home.nature.global/), or because it belongs to an account that no longer exists. The log shows "Access token is invalid or was revoked", and Home Assistant starts a reauthentication flow.
+
+To resolve this issue, generate a new access token, select **Reconfigure** on the integration's notification, and enter the new token. The integration reconnects without losing your existing entities or automations.
+
+The new token must belong to the same Nature account that the entry was set up with, so a token for a different account is rejected with **The access token belongs to a different Nature account.** To add a second Nature account, set the integration up again with that account's token.
 
 {% enddetails %}
 

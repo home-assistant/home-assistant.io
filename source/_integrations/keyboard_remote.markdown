@@ -8,7 +8,7 @@ The **Keyboard Remote** {% term integration %} lets you use a USB or Bluetooth k
 
 Each input device is added as a separate integration entry, so you can connect multiple keyboards or remotes and configure them independently.
 
-Because the integration uses the Linux `evdev` interface, it works only on Linux-based Home Assistant installations. The integration captures the device exclusively. This means a keyboard you add here can no longer be used for regular typing.
+Because the integration uses the Linux `evdev` interface, it works only on Linux-based Home Assistant installations. By default, the integration captures the device exclusively. This means a keyboard you add here can no longer be used for regular typing. If other programs should keep receiving the device's events, for example a gamepad that is also used to play games, turn off **Exclusive access** in the [configuration options](#configuration-options).
 
 ## Prerequisites
 
@@ -16,7 +16,7 @@ Before setting up the integration, make sure you meet the following requirements
 
 - Your Home Assistant instance runs on a Linux-based system (Home Assistant OS, or Home Assistant Container on Linux).
 - The input device you want to use is connected to your system and recognized by Linux. For Bluetooth devices, pair them first using your operating system's Bluetooth settings.
-- The Home Assistant process has read and write access to the device files under `/dev/input/`. On [Home Assistant Operating System](#running-on-home-assistant-operating-system) this is handled for you. For [Home Assistant Container](#running-in-a-container) you have to pass the devices in yourself.
+- The Home Assistant process has read access to the device files under `/dev/input/`. Write access is not needed, even for exclusive access. On [Home Assistant Operating System](#running-on-home-assistant-operating-system) this is handled for you. For [Home Assistant Container](#running-in-a-container) you have to pass the devices in yourself.
 
 {% include integrations/config_flow.md %}
 
@@ -32,6 +32,8 @@ After setup, you can adjust the following options for each device. To access the
 {% configuration_basic %}
 Key event types:
   description: "Which key events the integration listens for. You can select one or more of: `key_up` (key released), `key_down` (key pressed), and `key_hold` (key held down). By default, only `key_up` is enabled. Be aware that `key_hold` can generate a large number of events very quickly."
+Exclusive access:
+  description: "When enabled, the integration grabs the device so that no other program, including the operating system, receives its key presses. Enabled by default. Turn it off to share the device with other programs, for example a gamepad that is also used to play games. Home Assistant then receives the events alongside them."
 Emulate key hold:
   description: "When enabled, the integration emulates `key_hold` events in software for devices that do not send them natively. Disabled by default."
 Key hold delay:
@@ -203,10 +205,10 @@ USB devices without a serial number, such as two keyboards of the same model, sh
 
 ### Permission denied errors
 
-If the integration fails to access the device, the Home Assistant process may not have read and write permissions on the input device file. You can grant permissions with:
+If the integration fails to access the device, the Home Assistant process may not have read permission on the input device file. You can grant it with:
 
 ```bash
-sudo setfacl -m u:HASS_USER:rw /dev/input/event*
+sudo setfacl -m u:HASS_USER:r /dev/input/event*
 ```
 
 Replace `HASS_USER` with the user that runs Home Assistant.
@@ -214,7 +216,7 @@ Replace `HASS_USER` with the user that runs Home Assistant.
 To make this permanent, create a udev rule that applies permissions for all event input devices. Add a file `/etc/udev/rules.d/99-userdev-input.rules` with the following content:
 
 ```bash
-KERNEL=="event*", SUBSYSTEM=="input", RUN+="/usr/bin/setfacl -m u:HASS_USER:rw $env{DEVNAME}"
+KERNEL=="event*", SUBSYSTEM=="input", RUN+="/usr/bin/setfacl -m u:HASS_USER:r $env{DEVNAME}"
 ```
 
 You can verify the current permissions with:
@@ -244,8 +246,8 @@ services:
       - /dev/input:/dev/input/ # This is needed to read input events.
     restart: unless-stopped
     device_cgroup_rules:
-      # Allow creation of /dev/input/* with mknod
-      - 'c 13:* rmw'
+      # Allow reading /dev/input/*, and creating it with mknod
+      - 'c 13:* rm'
     devices:
       # Since input IDs may change, pass them all in
       - "/dev/input/"

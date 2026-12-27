@@ -1,11 +1,14 @@
 {
   "domain": "nmbs",
-  "name": "NMBS",
+  "name": "NMBS/SNCB",
   "integration_type": "service",
   "config_flow": true,
   "iot_class": "cloud_polling",
   "categories": [
     "vehicles_transport.public_transport"
+  ],
+  "connectivity": [
+    "cloud"
   ],
   "platforms": [
     "sensor"
