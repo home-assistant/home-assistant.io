@@ -384,11 +384,11 @@ Whether the vehicle actually discharges also depends on the vehicle, the charger
 
 ## Electricity tariffs
 
-Some electricity meters can switch a load, such as a water heater, on and off with the tariff. If a Matter device reports this, Home Assistant creates an **Auxiliary load required state** sensor. It shows the state that the current tariff period requires for auxiliary load switch 1:
+Some electricity meters can switch a load, such as a water heater, on and off with the tariff. If a Matter device reports this, Home Assistant creates a **Required auxiliary load state** sensor. It shows the state that the current tariff period requires for auxiliary load switch 1:
 
 - **On**: The load should be on.
 - **Off**: The load should be off.
-- **Not required**: The tariff doesn't require a state for the load.
+- **No requirement**: The tariff doesn't require a state for the load.
 
 The sensor is **Unknown** when the device doesn't report a required state for the current period.
 
