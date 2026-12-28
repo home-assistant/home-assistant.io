@@ -325,7 +325,7 @@ If you restart before you remove the alert, it stays off and only the automation
 
 The automation uses the same notification actions as your alert. If one of them is deprecated, edit the automation and use `notify.send_message` or the `send_message` action of your notification integration instead.
 
-If the repair issue can't create the automation, your alert keeps working. The repair issue then shows the reason and the YAML of the automation, so you can add it yourself.
+If the repair issue can't create the automation, your alert stays active. This happens, for example, when your alert uses a notification action that doesn't exist. The repair issue then shows the reason and the YAML of the automation, so you can complete and add it yourself. It stays until you remove the alert from your YAML configuration and restart Home Assistant.
 
 ### Creating the automation yourself
 
