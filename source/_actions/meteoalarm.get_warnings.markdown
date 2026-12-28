@@ -99,7 +99,7 @@ template:
 ## Good to know
 
 - The action returns the warnings from the integration's last update. It does not send a new request to MeteoAlarm, so you can call it as often as you like.
-- If MeteoAlarm can't be reached, the action returns the warnings from the last successful update that haven't expired yet, even though the binary sensor is unavailable.
+- If MeteoAlarm can't be reached, the action returns the warnings from the last successful update that haven't expired yet, even though the binary sensor is unavailable. If there are none left, the action fails with an error instead of returning an empty list, because it can't know whether there are new warnings.
 - Warnings that haven't started yet are included. Use `onset` to see when the weather is expected to start.
 
 {% include actions/try_it.md %}
