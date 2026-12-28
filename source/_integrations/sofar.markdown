@@ -185,7 +185,7 @@ They have no binary sensors, buttons, events, numbers, selects, switches, or act
 
 - **Run mode**: Whether the inverter is waiting, checking, running normally, or in a fault or permanent fault state.
 - **Power**: PV power total, active power output, and reactive power output.
-- **PV strings**: Power for each solar panel string, plus voltage and current. Each string gets its own device, connected via the inverter. Models with one PV input, such as the TL-G3, get only one string.
+- **PV strings**: Power for up to two solar panel strings, plus voltage and current. Each string gets its own device, connected via the inverter. Models with one PV input, such as the TL-G3, get only one string.
 - **Grid measurements**: Frequency, and voltage and current for each phase. Single-phase models get only L1.
 - **Temperatures**: Inverter and module temperature.
 - **Energy totals**: Solar generation, today and all-time.
@@ -325,6 +325,7 @@ A PV inverter switches off when there's no sunlight, so its entities are unavail
 ## Known limitations
 
 - Serial connections use 8 data bits, no parity, and 1 stop bit (8N1), which is what Sofar inverters use on their RS485 port. Only the baud rate can be changed.
+- Older-generation models in the `I1`, `J1`, and `J2` families can have a third PV input. The older register map only reports the first two, so the third string has no sensors, and **PV power total** leaves it out. **Active power output** still includes it.
 
 ## Troubleshooting
 
