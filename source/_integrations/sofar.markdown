@@ -109,7 +109,8 @@ To update the connection settings:
 5. Select **Submit** to save the new settings.
 
 The integration reads the serial number again and only accepts the new settings if they lead to the same inverter, so reconfiguring can't accidentally point an entry at a different device and take its history with it.
-It also detects the inverter's register generation again.
+If the inverter now answers as another register generation, reconfiguring stops.
+In that case, remove the inverter and add it again.
 
 ## Supported functionality
 
