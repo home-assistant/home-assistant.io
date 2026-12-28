@@ -45,7 +45,7 @@ The following devices can't be turned on with this integration:
 2. Find the MAC address of the network adapter that connects the device to your network.
    - You can usually find it in the network settings of the device or in the device list of your router.
    - If the device has both Ethernet and Wi-Fi, each has its own MAC address. Use the one of the connection that supports Wake-on-LAN.
-3. Make sure the device is on the same local network as Home Assistant.
+3. Make sure the device is on the same local network as Home Assistant, unless your router is configured to forward magic packets to another subnet.
 
 {% include integrations/config_flow.md %}
 
@@ -54,12 +54,6 @@ Add the integration once for each device you want to wake up.
 {% configuration_basic %}
 MAC address:
   description: "The MAC address of the device to wake up. For example, `00:01:02:03:04:05`."
-SecureOn password:
-  description: "The SecureOn password to append to the magic packet, in 6-byte hexadecimal format. For example, `00:aa:22:bb:33:cc`. Only enter a password if you have set one on the network adapter of the device."
-Broadcast address:
-  description: "The IP address or hostname to send the magic packet to. Defaults to `255.255.255.255`, which reaches all devices on the local network, and is normally not changed."
-Broadcast port:
-  description: "The port to send the magic packet to. Defaults to `9` and is normally not changed."
 {% endconfiguration_basic %}
 
 ### Setting up a switch in YAML
@@ -308,7 +302,7 @@ Home Assistant sends the magic packet, but does not receive a reply. The packet 
 4. Check that you entered the MAC address of the correct network adapter.
 5. If you set a SecureOn password on the network adapter, check that you entered the same password in Home Assistant. If you did not set one, leave the field empty.
 6. If you changed the broadcast address or the broadcast port, go back to the default values.
-7. Check that Home Assistant and the device are on the same subnet.
+7. Check that Home Assistant and the device are on the same subnet, or that your router is configured to forward Wake-on-LAN packets between the networks.
 8. If you run {% term "Home Assistant Container" %}, check that the container uses the network of the host, as described in the [installation instructions](/installation/linux/).
 
 {% enddetails %}
