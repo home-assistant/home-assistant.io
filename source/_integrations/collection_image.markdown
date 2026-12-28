@@ -56,7 +56,7 @@ An image entity was created, but it is either unknown, unavailable, or shows a b
 
 #### Resolution
 
-If an existing entity is no longer working, ensure that the original source media it was based on still exists and is accessible in the media browser. If the media was temporarily unavailable but has since been restored, you can use the `homeassistant.reload_config_entry` action to target the entity and cause it to reload and try to resolve the source media again.
+If the media was temporarily unavailable but has since been restored, use the [`homeassistant.reload_config_entry`](/integrations/homeassistant/#action-reload-config-entry) action with the collection image integration's configuration entry ID to reload it and try to resolve the source media again.
 
 If it still does not show properly, you can download diagnostics from the overflow menu for the entity from the helpers page, and use the link at the bottom of this page to open a new issue, including the diagnostic report.
 
