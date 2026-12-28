@@ -845,6 +845,14 @@ Both entities can use these options, but the availability of these will depend o
 
 {% details "List of sensors" %}
 
+- **Program start time**:
+  - **Description**: Represents the time when a program with a delayed start will begin.
+  - **Availability**: Dishwasher
+
+{% note %}
+This sensor is only available while the appliance is waiting for a delayed start.
+{% endnote %}
+
 - **Finish time**:
   - **Description**: Represents the time when the program will end.
   - **Availability**: Coffee maker, Hood, Oven, Dishwasher, Dryer, Washer, Washer dryer
