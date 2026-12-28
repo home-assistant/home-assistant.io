@@ -332,8 +332,14 @@ If the repair issue can't create the automation, your alert stays active. This h
 
 1. If you want to acknowledge the notifications, go to {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %} and create a **Toggle** helper. Use its entity ID in the automation.
 2. Create the automation, based on one of the following examples.
+   - If your alert uses values from `secrets.yaml`, add the automation to your {% term "`configuration.yaml`" %} file instead of using the automation editor, so you can keep using `!secret`. Give the block [its own label](/docs/automation/yaml/), such as `automation garage:`, so it doesn't conflict with the automations you created in the UI.
 3. Replace the notification action and its target with your own. The examples use `notify.send_message` with a [notify entity](/integrations/notify/). If your notification integration has no notify entity, or if your alert uses `data`, use the notification action of that integration.
-4. If you used the alert in dashboards, scripts, or other automations, use the helper instead. To acknowledge the notifications, use `input_boolean.turn_on` instead of `alert.turn_off`. To receive them again, use `input_boolean.turn_off` instead of `alert.turn_on`.
+4. If you used the alert in dashboards, scripts, or other automations, update these too:
+   - To check if the problem exists, use the entity that the alert watched.
+   - To check if the notifications are acknowledged, use the helper.
+   - To acknowledge the notifications, use `input_boolean.turn_on` instead of `alert.turn_off`.
+   - To receive the notifications again, use `input_boolean.turn_off` instead of `alert.turn_on`.
+   - To switch between the two, use `input_boolean.toggle` instead of `alert.toggle`.
 5. Remove the alert from your YAML configuration and restart Home Assistant.
    - Result: Only the automation sends notifications. If the problem already exists, the automation starts right away.
 
@@ -370,7 +376,7 @@ automation: |
       entity_id: binary_sensor.garage_door
       state: "on"
   actions:
-    - action: input_boolean.turn_off
+    - action: homeassistant.turn_off
       target:
         entity_id: input_boolean.garage_door_acknowledged
     - repeat:
