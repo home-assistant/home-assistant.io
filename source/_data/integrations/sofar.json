@@ -19,6 +19,7 @@
     "button",
     "diagnostics",
     "event",
+    "number",
     "select",
     "sensor",
     "switch"

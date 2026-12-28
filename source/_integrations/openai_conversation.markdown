@@ -135,7 +135,7 @@ You can use the OpenAI integration to [talk to Super Mario and, if desired, have
 
 ## Known limitations
 
-- Some older models are not supported, for example, `o1-mini`, `o1-preview`, and the realtime preview models. If you select one of them, Home Assistant shows **This model is not supported, please select a different model**.
+- Some models are not supported, for example, `chat-latest`. If you select one of them, Home Assistant shows **This model is not supported, please select a different model**.
 
 ## Troubleshooting
 

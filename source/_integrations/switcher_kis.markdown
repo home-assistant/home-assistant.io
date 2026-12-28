@@ -28,6 +28,7 @@ The following devices are known to be supported by the integration:
 - Switcher Light SL02
 - Switcher Light SL02 Mini
 - Switcher Light SL03
+- Switcher Light SL04
 - Switcher Heater
 
 ## Prerequisites
@@ -43,6 +44,7 @@ To enhance security, certain Switcher devices require a token for operation. The
 - Switcher Light SL02
 - Switcher Light SL02 Mini
 - Switcher Light SL03
+- Switcher Light SL04
 - Switcher Heater
 
 To integrate your token-based Switcher devices with Home Assistant, you'll need the following information:

@@ -6,6 +6,8 @@ description: "The entities card is the most common type of card. It groups items
 related:
   - docs: /dashboards/actions/
     title: Card actions
+  - docs: /dashboards/content/
+    title: Card content
   - docs: /dashboards/header-footer/
     title: Card header and footer
   - docs: /dashboards/cards/
@@ -88,12 +90,11 @@ image:
   required: false
   description: Overwrites entity picture.
   type: string
-secondary_info:
+secondary:
   required: false
-  description: >
-    Show one or more pieces of additional info. Can be either a string with a single item, or a list of strings.
-    Valid values: `entity-id`, `last_changed`, `last_updated`, `area_name`, `floor_name`, `device_name`, `state`, or any attribute of the entity.
+  description: Content of the second line, shown under the name. Can be a string or a list of content parts. See [Card content](/dashboards/content/).
   type: [string, list]
+  default: No second line.
 time_format:
   required: false
   description: >

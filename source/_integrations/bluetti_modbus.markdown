@@ -64,6 +64,9 @@ The following are added as diagnostic entities on the **Built-in battery** devic
 
 On the power station:
 
+- **Total battery SoC**: The charge level across all battery packs, the built-in one included.
+- **Battery status**: Whether the batteries are idle, charging, or discharging.
+- **Time to full charge**, **Time to empty**: The device's own estimates. Time to full charge is only shown while the batteries charge, and time to empty while they discharge. The device does not update them otherwise.
 - **AC output power**, **AC output voltage**, **AC output current**, **Total AC output energy**: What the device is feeding to AC loads.
 - **PV 1 input voltage**, **PV 1 input current**, **PV 1 input power**, and the same for **PV 2** to **PV 4**: Each of the four solar inputs (MPPT trackers). An input with no panel connected reads 0.
 - **PV AC power**, **PV AC energy**, **Total PV input power**, **Total PV input energy**: Combined solar production.
@@ -72,9 +75,20 @@ On the power station:
 - **Inverter status**: The inverter's current status.
 - **Inverter voltage**, **Inverter current**, **Total inverter power**: The inverter's output. The power is negative while the inverter charges the battery.
 
-The following are added as diagnostic entities on the power station: **Inverter count**, **PV 1 input type** to **PV 4 input type**, **DC PV input count**.
+The following are added as diagnostic entities on the power station: **Total battery SoH**, **Battery pack count**, **Inverter count**, **PV 1 input type** to **PV 4 input type**, **DC PV input count**.
 
 The device page links to the power station's own web interface. The serial number appears on the device's info page too, alongside the ARM, DSP, and IoT module firmware versions, and the built-in battery's BMS firmware version when the device reports one ({% my integrations title="**Settings** > **Devices & services**" %}, select the integration entry, then the device) - neither is a sensor.
+
+### Binary sensors
+
+On the power station:
+
+- **Inverter fault**: On while the device reports an inverter fault, including a code that BLUETTI's table does not list.
+- **Inverter warning**: On while the device reports an inverter warning, including a code that BLUETTI's table does not list. It stays on while the power station is not connected to the grid (E127).
+
+The power station also has one diagnostic entity for each code in BLUETTI's [fault and alarm table](https://github.com/bluetti-official/bluetti-modbus-tcp-slave/blob/b96ba38ebd8306dd76c9eeb3951983643538c2f1/doc/Bluetti-Modbus-Open-Protocol-Fault-and-Alarm-Table.xlsx): 53 faults and 11 warnings. There is one more for warning **E127: grid not connected**, which the table leaves out but the BLUETTI app shows. Each is named after the code the BLUETTI app shows, for example **E012: main relay failure**. These entities are disabled by default, so enable the ones you want to follow. The integration diagnostics also list, by name, the codes active when you download them.
+
+A fault or warning that clears between two polls is not seen.
 
 ### Controls
 
@@ -93,13 +107,12 @@ Home Assistant keeps one Modbus connection per address and shares it between the
 
 ### Controls and sensors
 
-- The fault and warning bits are not available as binary sensors yet.
 - The AC output cannot be switched from Home Assistant yet.
 - Grid charging and grid feed-in are not available yet. The power station's working mode can undo a change made outside the BLUETTI app.
 
 ### Battery packs
 
-- The battery pack summary (charge level and state of health across all packs, the pack count, the battery status, and the time to full or empty) is not available yet, and neither are BC260 expansion packs.
+- BC260 expansion packs do not have entities of their own yet. They are counted in the battery pack summary: the total SoC and SoH, the pack count, the battery status, and the time to full or empty.
 
 ### Phase measurements
 

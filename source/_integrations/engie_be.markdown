@@ -40,7 +40,7 @@ The **ENGIE Belgium** integration provides the following entities.
 
 ### Sensors
 
-The integration looks at the contract on each meter and creates the price sensors that fit it. Every address also gets sensors for the capacity tariff peaks.
+The integration looks at the contract on each meter and creates matching price sensors, plus slot sensors for the supplier and network schedules when they have more than one rate period. Every address also gets sensors for the capacity tariff peaks.
 
 #### Fixed and variable tariff prices
 
@@ -48,7 +48,7 @@ Prices are in EUR/kWh, shown with six decimals. The gas price per m³ is in EUR/
 
 These sensors show the supplier energy price only. They do not include network and distribution costs, energy taxes and levies, green energy contributions, or other charges on your bill, so your total cost per kWh is higher than the value shown. The default sensors include VAT, and each one has an excluding-VAT version that is turned off by default. You can turn it on from the entity settings if you need the price before VAT.
 
-Entity IDs are derived from the device name, which is the full address, so a meter at an address like Main Street 1, 1000 Brussels ends up with IDs like `sensor.main_street_1_1000_brussels_electricity_offtake_price`. When an address has two meters of the same energy type, the last four digits of the meter's EAN are added so the two stay apart.
+Each meter gets its own device under the address device, named after the energy type and the last four digits of the meter's EAN, like **Electricity (EAN …0002)**. The price and slot sensors of a meter are on that device, so you can tell the meters apart.
 
 Gas is always billed at a single rate:
 
@@ -75,6 +75,20 @@ A tri-rate contract adds a super off-peak sensor on top of the peak and off-peak
 - **Electricity super off-peak injection price**: injection price during super off-peak hours
 
 Injection sensors only appear when your contract includes injection, for example when you have solar panels.
+
+#### Supplier time-of-use slots
+
+On a fixed or variable tariff with more than one rate period, each electricity meter gets a **Supplier offtake slot** sensor. The sensor shows the rate period that is active now: Day, Exclusive night, Off-peak, Peak, Super off-peak, or Total hours. The value switches exactly when the rate period changes, so automations can trigger on the switch.
+
+When the meter has an injection schedule with more than one rate period, it also gets a **Supplier injection slot** sensor.
+
+Each meter gets its own device under the address device, named after the energy type and the last four digits of the meter's EAN, like `Electricity (EAN …0002)`. The meter's slot sensors sit on that device, so you can tell the meters apart. Addresses on a dynamic tariff get no slot sensors.
+
+#### Network time-of-use slots
+
+Next to the supplier schedule, ENGIE also publishes the schedule of your regional network operator, like Fluvius in Flanders, Sibelga in Brussels, or ORES in Wallonia. When the network offtake schedule has more than one rate period, the meter gets a **Network offtake slot** sensor. When the network injection schedule has more than one rate period, it also gets a **Network injection slot** sensor. These sensors work the same way as the supplier slot sensors.
+
+A network schedule with a single rate period gets no slot sensor, and addresses on a dynamic tariff get none either. If no slot covers the current time or ENGIE returns an unknown slot code, the sensor reports `unknown`.
 
 #### Dynamic tariff (EPEX) prices
 
@@ -168,6 +182,8 @@ The integration polls the ENGIE API once an hour. Contracted prices only change 
 For an address on a dynamic tariff, the integration also fetches the EPEX day-ahead prices once an hour. The EPEX sensors refresh on every quarter-hour boundary, so the current and next prices switch on time. If the prices cannot be fetched during startup, the sensors stay unavailable and come back once a retry succeeds.
 
 The capacity tariff peak sensors are polled once an hour as well, so they pick up a newly published peak on the next poll.
+
+The supplier slot schedules are fetched once an hour as well. The slot sensors switch at the exact rate period boundary, so a change never waits for the next fetch.
 
 If the session is revoked, the integration can no longer reach the API and its sensors become unavailable. The usual cause is signing in to the same ENGIE account somewhere else, so a dedicated user (see [Prerequisites](#prerequisites)) avoids it. Home Assistant will ask you to sign in again.
 

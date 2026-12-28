@@ -45,9 +45,9 @@ Show State:
   description: A toggle to show or hide the state of the entity.
 Show Icon:
   description: A toggle to show or hide the icon.
-Tap Action:
+On tap:
   description: The action taken on card tap. For more information, see the [action documentation](/dashboards/actions/#tap-action).
-Hold Action:
+On hold:
   description: The action taken on card tap and hold. For more information, see the [action documentation](/dashboards/actions/#hold-action).
 {% endconfiguration_basic %}
 
