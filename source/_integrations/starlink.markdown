@@ -4,11 +4,26 @@ ha_release: 2023.2
 ha_domain: starlink
 ---
 
-The **Starlink** {% term integration %} allows you to integrate your [Starlink](https://www.starlink.com/) into Home Assistant.
+The **Starlink** {% term integration %} connects Home Assistant to your [Starlink](https://www.starlink.com/) dish. Starlink is a satellite internet service from SpaceX. You can use the integration to monitor your internet connection and the dish, for example its throughput, ping, obstructions, and power use. You can also restart or stow the dish and set its sleep schedule.
 
-**Important:** If your Starlink is in bypass mode, you will need to open a route to it so that the local API can be accessed. Otherwise this integration will not work.
+The integration talks to the dish over your local network. You don't need to enter your Starlink account details.
+
+## Prerequisites
+
+- Your Starlink dish is set up and powered on.
+- Home Assistant can reach the dish at `192.168.100.1` on port `9200`. The dish always uses this address, even if your home network uses a different address range.
+- If your Starlink router is in bypass mode, or you use your own router, you may need to add a static route to `192.168.100.1` in your router. Without it, Home Assistant can't reach the dish.
+
+To check that the dish can be reached, open `http://192.168.100.1` in a browser on the same network as Home Assistant. If the Starlink page loads, your network can reach the dish.
 
 {% include integrations/config_flow.md %}
+
+{% configuration_basic %}
+IP address:
+  description: "The IP address and port of your Starlink dish. The default, `192.168.100.1:9200`, works for most setups. Only change it if you reach the dish at a different address, for example, through port forwarding."
+{% endconfiguration_basic %}
+
+## Supported functionality
 
 ### Sensors
 
@@ -60,3 +75,9 @@ The **Starlink** {% term integration %} allows you to integrate your [Starlink](
 
 - Sleep start - The time at which Starlink will enter sleep mode, if "Sleep Schedule" is enabled
 - Sleep end - The time at which Starlink will exit sleep mode, if "Sleep Schedule" is enabled
+
+## Removing the integration
+
+This integration follows standard integration removal. No extra steps are required.
+
+{% include integrations/remove_device_service.md %}
