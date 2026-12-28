@@ -90,8 +90,8 @@ The following entities will be added, if they are supported by the MusicCast dev
 ### Sensor entities
 
 The following entities will be added, if they are supported by the MusicCast device:
-- Signal format (diagnostic, zone level)
-  - The audio format the zone is playing, for example, PCM
+- Audio format (diagnostic, zone level)
+  - The format of the audio signal the zone is playing, for example, PCM
 - Wi-Fi signal (diagnostic, device level)
   - The strength of the Wi-Fi connection. This entity is disabled by default
 
