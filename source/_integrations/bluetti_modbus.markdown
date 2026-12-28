@@ -79,6 +79,17 @@ The following are added as diagnostic entities on the power station: **Total bat
 
 The device page links to the power station's own web interface. The serial number appears on the device's info page too, alongside the ARM, DSP, and IoT module firmware versions, and the built-in battery's BMS firmware version when the device reports one ({% my integrations title="**Settings** > **Devices & services**" %}, select the integration entry, then the device) - neither is a sensor.
 
+### Binary sensors
+
+On the power station:
+
+- **Inverter fault**: On while the device reports an inverter fault, including a code that BLUETTI's table does not list.
+- **Inverter warning**: On while the device reports an inverter warning, including a code that BLUETTI's table does not list. It stays on while the power station is not connected to the grid (E127).
+
+The power station also has one diagnostic entity for each code in BLUETTI's [fault and alarm table](https://github.com/bluetti-official/bluetti-modbus-tcp-slave/blob/b96ba38ebd8306dd76c9eeb3951983643538c2f1/doc/Bluetti-Modbus-Open-Protocol-Fault-and-Alarm-Table.xlsx): 53 faults and 11 warnings. There is one more for warning **E127: grid not connected**, which the table leaves out but the BLUETTI app shows. Each is named after the code the BLUETTI app shows, for example **E012: main relay failure**. These entities are disabled by default, so enable the ones you want to follow. The integration diagnostics also list, by name, the codes active when you download them.
+
+A fault or warning that clears between two polls is not seen.
+
 ### Controls
 
 - **Charge limit**, **Discharge limit**: The battery levels the power station stops charging at, and stops discharging at. Both accept 5 to 100 %.
@@ -96,7 +107,6 @@ Home Assistant keeps one Modbus connection per address and shares it between the
 
 ### Controls and sensors
 
-- The fault and warning bits are not available as binary sensors yet.
 - The AC output cannot be switched from Home Assistant yet.
 - Grid charging and grid feed-in are not available yet. The power station's working mode can undo a change made outside the BLUETTI app.
 

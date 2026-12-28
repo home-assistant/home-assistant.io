@@ -8,7 +8,6 @@
   ],
   "config_flow": true,
   "iot_class": "cloud_push",
-  "quality_scale": "legacy",
   "categories": [
     "climate.thermostats_heating"
   ],

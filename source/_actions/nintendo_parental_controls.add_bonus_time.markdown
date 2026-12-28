@@ -9,7 +9,7 @@ The **Nintendo Switch parental controls: Add bonus time** action grants extra sc
 
 This is useful when you want an automation to reward a little extra play time, for example after chores are done or on a special occasion.
 
-This action does not support targets. In the UI, you are not prompted to choose an area, entity, or label. Instead, you select the Nintendo Switch to grant bonus time to through the **Device** option.
+This action does not support targets. In the UI, you are not prompted to choose an area, entity, or label. Instead, you select the Nintendo Switch to grant bonus time to through the **Device** option. Only users with administrator rights can run this action.
 
 {% include actions/ui_header.md %}
 

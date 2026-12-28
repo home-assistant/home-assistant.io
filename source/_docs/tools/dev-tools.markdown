@@ -65,6 +65,20 @@ The list can contain hundreds of {% term entities %}. To find the entity you are
 4. Optional: To show, hide, or reorder columns, select **Customize table** {% icon "mdi:table-cog" %}.
    - For example, show **Raw state** to see states as Home Assistant stores them, like `on` instead of **On**, or **Attributes** to see the attributes of each entity in the list.
 
+### Resizing columns
+
+When values are cut off, such as long attributes, you can make a column wider. Resizing columns isn't available on narrow screens, such as a phone.
+
+1. Go to {% my tools_states title="**Settings** > **Tools** > **States**" %}.
+2. Drag the handle at the end of a column's heading. With a mouse, the handle appears when you point to the column headings.
+   - You can't make a column narrower than its heading.
+   - To fit the column to the rows currently shown, double-click the handle.
+   - To resize without dragging, select the handle, then select **Wider**, **Narrower**, **Fit to content**, **Reset width**, or **Reset all widths**.
+   - To use the keyboard, press <kbd>Tab</kbd> until the handle has focus, then press <kbd>←</kbd> or <kbd>→</kbd>. Hold <kbd>Shift</kbd> for larger steps. To open the menu, press <kbd>Enter</kbd> or <kbd>Space</kbd>.
+   - Result: Home Assistant saves the column widths in this browser.
+
+To reset the column widths together with which columns are shown and their order, select **Customize table** {% icon "mdi:table-cog" %} > **Restore defaults**.
+
 ### Viewing the details of an entity
 
 1. Go to {% my tools_states title="**Settings** > **Tools** > **States**" %}.

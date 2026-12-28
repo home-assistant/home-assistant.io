@@ -37,7 +37,7 @@ Badges are small widgets that sit at the top of a dashboard view, above all the 
    - To learn how to combine names, the state, attributes, and your own text, see [Card content](/dashboards/content/).
 
    ![Screenshot showing how to configure a badge](/images/dashboards/badge_configure.png)
-7. On the **Extras** tab, under **Interactions**, you can define the tap behavior.
+7. On the **Extras** tab, under **Interactions**, you can choose what happens **On tap**, **On hold**, and **On double tap**.
 8. If you want this badge to be visible only to specific users or under a certain condition, go to **Visibility** on the **Extras** tab to [define those conditions](/dashboards/cards/#showing-or-hiding-a-card-or-badge-conditionally).
    - The [available conditions](/dashboards/conditional/#conditions-options) are the same as the ones for the conditional card.
 9. Select **Save**.
