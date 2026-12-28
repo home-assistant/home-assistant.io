@@ -201,10 +201,14 @@ template:
       state: "{{ state_attr('climate.leq123456', 'level') }}"
 ```
 
+### Service messages sensor
+
+The integration adds a service messages sensor for each host, for example, `sensor.ccu2_service_messages`. Its state is the number of service messages of the CCU/Homegear. The number is polled from the CCU/Homegear in an interval of 5 minutes. The attributes of the sensor are the system variables, see [Variables](#variables).
+
 ### Variables
 
 It is possible to read and set values of system variables you have set up on the CCU/Homegear. The supported types for setting values are float- and bool-variables. With the CCU a user with Admin-access is required.
-The states of the variables are available through the attributes of your hub entity (e.g., `homematic.ccu2`). Use templates (as mentioned above) to make your variables available to automations or as entities.
+The states of the variables are available through the attributes of the service messages sensor of your host (for example, `sensor.ccu2_service_messages`). Use templates (as mentioned above) to make your variables available to automations or as entities.
 The values of variables are polled from the CCU/Homegear in an interval of 30 seconds. Setting the value of a variable happens instantly and is directly pushed.
 
 ### Events
@@ -339,7 +343,7 @@ automation:
      template:
        - sensor:
          - name: "v last reboot"
-           state: "{{ state_attr('homematic.ccu2', 'V_Last_Reboot') or '01.01.1970 00:00:00' }}"
+           state: "{{ state_attr('sensor.ccu2_service_messages', 'V_Last_Reboot') or '01.01.1970 00:00:00' }}"
            icon: "mdi:clock"
      ```
 

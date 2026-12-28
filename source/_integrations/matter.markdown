@@ -394,6 +394,17 @@ The sensor is **Unknown** when the device doesn't report a required state for th
 
 You can use the sensor in automations, for example, to turn on a smart plug when the tariff requires the load to be on. The sensor is read-only: it can't control the switch of the meter, and it doesn't show whether the load is actually on.
 
+## Thermostats
+
+Some Matter thermostats can tell whether a room is occupied and use a different target temperature when nobody is there. If your thermostat supports this, you can set these temperatures in Home Assistant. Depending on whether the thermostat can heat, cool, or both, the following entities are created:
+
+- **Unoccupied heating setpoint** (number): The temperature the thermostat heats to when the room is unoccupied.
+- **Unoccupied cooling setpoint** (number): The temperature the thermostat cools to when the room is unoccupied.
+
+The thermostat decides when to use these temperatures. Changing them doesn't change the target temperature of the thermostat's climate entity, which applies when the room is occupied.
+
+The range you can choose from depends on the limits of your thermostat. If the thermostat can switch between heating and cooling automatically, the two temperatures must also stay a minimum distance apart. If you can't set the value you want, change the other temperature first.
+
 ## Matter OTA device updates
 
 The Matter protocol supports OTA (Over-the-Air) software updates. But the OTA software update is an optional feature for Matter devices, so not all Matter devices implement it. Home Assistant creates an update entity for every Matter device which does support Matter updates.
@@ -409,11 +420,27 @@ Notification of an OTA update for a Matter device
 Home Assistant Matter updates currently don't work for Thread devices on a Thread network with (any) Apple border routers. Instead, you'll typically see a "Target node did not process the update file" error. Apple border routers don't forward the mDNS packets needed to discover the update provider on the Home Assistant end. The Apple Home ecosystem might offer updates from their end as an alternative (for example, for Eve devices).
 {% endnote %}
 
+## Showing messages on a Matter device
+
+Some Matter devices with a screen, such as TVs, can show text messages. For each device that supports this, Home Assistant adds a **Messages** notify {% term entity %}. Use it in your automations to show alerts and reminders on a screen you are already looking at.
+
+To show a message, use the [Send a notification message](/actions/notify.send_message/) action. The message has medium priority and is available for 60 seconds. It can be up to 256 characters long in plain English text. Accented letters, other scripts, and emoji count as more than one character.
+
+Messages can't turn on a device. If your TV is off, a message may expire before you turn it on.
+
 {% include integrations/actions.md %}
 
 ## Automate on a button press
 
 You have a device that takes button presses as inputs (such as a Tuo Smart Button, VTM31SN dimmer by Inovelli, or the Matter Pushbutton Module by Innovation Matters) and now want to trigger an automation based on that button press. To learn how to create an automation triggered by a button press, refer to this [tutorial](/integrations/event/#automating-on-a-button-press).
+
+## Automate on a doorbell ring
+
+A Matter doorbell, including the button of an audio or video doorbell, creates a **Doorbell** {% term "event entity" %} with the [doorbell device class](/integrations/event/#device-class). Each time someone presses the doorbell button, the entity reports a **Ring** event.
+
+A press reports a single **Ring** event, even on a doorbell that also detects long presses or multiple presses. The doorbell doesn't create a separate button entity for the same button.
+
+To start an automation when the doorbell rings, use the [Doorbell rang](/triggers/doorbell.rang/) trigger and select the doorbell entity.
 
 ## Experiment with Matter using a ESP32 dev board
 
