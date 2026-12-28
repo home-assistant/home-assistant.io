@@ -1,25 +1,7 @@
 ---
-title: Škoda
 description: Instructions on setting up Škoda within Home Assistant.
 ha_release: '2026.11'
-ha_iot_class: Cloud Polling
-ha_codeowners:
-  - '@TomVSB'
-  - '@DavidMagyarics'
-  - '@dvx76'
 ha_domain: skoda
-ha_integration_type: device
-ha_config_flow: true
-ha_categories:
-  - vehicles_transport.cars_evs
-ha_platforms:
-  - binary_sensor
-  - climate
-  - device_tracker
-  - number
-  - sensor
-  - switch
-ha_quality_scale: bronze
 related:
   - url: https://public.api.connect.skoda-auto.cz/docs
     title: Škoda public API documentation
@@ -88,6 +70,7 @@ The **Škoda** integration provides the following entities. The available entiti
 - **Hood**: Whether the hood is open.
 - **Lights**: Whether the lights are on.
 - **Charging cable**: Whether the charging cable is plugged in, for vehicles that support charging.
+- **Charging cable lock**: Whether the charging cable is unlocked, for vehicles that support charging. It can also show as unlocked when no cable is plugged in. Disabled by default.
 - **Air conditioning**: Whether the air conditioning is running.
 - **Auxiliary heating**: Whether the auxiliary heating is running, for equipped vehicles.
 - **Moving**: Whether the vehicle is moving, for vehicles that report their parking position.

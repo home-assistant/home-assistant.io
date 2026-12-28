@@ -1,19 +1,7 @@
 ---
-title: LibreSync
 description: Instructions on how to integrate audio hubs built on the Libre Wireless LibreSync platform, such as the Platin Stereo Hub, into Home Assistant.
-ha_categories:
-  - media_entertainment.speakers_audio
 ha_domain: libresync
-ha_ssdp: true
-ha_integration_type: device
 ha_release: '2026.11'
-ha_codeowners:
-  - '@drsound'
-ha_config_flow: true
-ha_platforms:
-  - media_player
-ha_iot_class: Local Push
-ha_quality_scale: bronze
 ---
 
 The **LibreSync** {% term integration %} lets you control audio hubs built on the Libre Wireless LibreSync platform over your local network, such as the Platin Stereo Hub. It needs no cloud account, and the vendor's app is only needed for the hub's initial setup.

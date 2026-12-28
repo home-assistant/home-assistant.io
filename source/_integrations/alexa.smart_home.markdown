@@ -391,9 +391,9 @@ alexa:
                   type: string
                 display_categories:
                   description: >-
-                    Display category and iconography each entity is shown in the Alexa app. Separate each category with a comma. First category is primary. e.g., `MUSIC_SYSTEM,STREAMING_DEVICE,SPEAKER`. See [Alexa Display Categories](#alexa-display-categories) for a list of available categories.
+                    The display category and iconography under which each entity appears in the Alexa app, either as a single category or as a list of categories. The first category is primary. For example, `[MUSIC_SYSTEM, STREAMING_DEVICE, SPEAKER]`. Configuring the categories as a comma-separated string is deprecated and will stop working in Home Assistant 2027.7. See [Alexa Display Categories](#alexa-display-categories) for a list of available categories.
                   required: false
-                  type: string
+                  type: [string, list]
 {% endconfiguration %}
 
 <!-- omit in toc -->
@@ -461,7 +461,9 @@ Configure a display category to override the display category and iconography ea
 
 ```yaml
 light.kitchen_light:
-  display_categories: LIGHT,SWITCH
+  display_categories:
+    - LIGHT
+    - SWITCH
 ```
 
 {% note %}
@@ -1007,10 +1009,21 @@ Run script with script name, or _"turn on"_ utterance. Deactivate a running scri
 
 Requires [Proactive Events](#proactive-events) enabled.
 
-Only temperature sensors are configured.
+Sensors with a [`device_class`](/integrations/sensor/#device-class) of `temperature` or `humidity` are supported. Other sensor types have no matching Alexa interface and are not exposed.
+
+| `device_class` | Unit | Alexa interface |
+| -------------- | ---- | --------------- |
+| `temperature`  | `°C` or `°F` | `Alexa.TemperatureSensor` |
+| `humidity`     | `%`  | `Alexa.HumiditySensor` |
+
+Temperature sensors can be queried by voice:
 
 - _"Alexa, what's the temperature in the kitchen?"_
 - _"Alexa, what's the upstairs temperature?"_
+
+{% note %}
+Humidity sensors cannot be queried by voice. Amazon documents that the [`Alexa.HumiditySensor`](https://developer.amazon.com/docs/device-apis/alexa-humiditysensor.html) interface has no user utterances. The value is shown in the Alexa app.
+{% endnote %}
 
 ### Switch, Input Boolean
 

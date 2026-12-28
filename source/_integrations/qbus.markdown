@@ -33,7 +33,11 @@ There is currently support for the following **Qbus** products within Home Assis
 - **Climate**: manage thermostats by setting temperature and choosing presets.
 - **Cover**: operate covers with support for actions like open, close, stop, position adjustment, and tilt — depending on your setup.
   - The slats are closed at tilt position `0` and `100`, and open at `50`. [Toggle cover tilt](/actions/cover.toggle_cover_tilt/) opens the slats from both closed positions. [Close cover tilt](/actions/cover.close_cover_tilt/) moves them to `0`.
-- **Light**: control dimmer lights and multi-color lights, allowing both on/off functionality and brightness adjustment. Multi-color lights also support changing the color and applying effects.
+- **Light**: control dimmer, multi-color, and warm-white/cold-white lights.
+  - All support on/off and brightness adjustment.
+  - Multi-color lights also support changing the color.
+  - Warm-white/cold-white lights support adjusting the color temperature.
+  - Multi-color and warm-white/cold-white lights support effects if effects are configured on the Qbus output.
 - **Scene**: activate predefined scenes.
 - **Select**: select stepper values.
 - **Sensor**: display sensor values from devices like gauges, humidity sensors, thermostats, ventilation, and weather stations.
@@ -114,7 +118,15 @@ actions:
 
 ## Known limitations
 
+### Firmware updates
+
 The integration does not provide a way to update the firmware on the devices. This can only be done with the configuration software System Manager.
+
+### Color temperature of warm-white/cold-white lights
+
+Qbus controls warm-white/cold-white lights by mixing the warm and cold white channels. The Qbus controller does not know the color temperature range of the connected LED strip, so Home Assistant assumes a typical range of 2700 K (warm white) to 6500 K (cold white). If your LED strip has a different range, the color temperature shown in Home Assistant may differ slightly from the actual light color.
+
+At the warmest setting, Home Assistant turns on only the first channel. At the coldest setting, it turns on only the second channel. If your LED strip has the warm and cold white channels wired the other way around, warm and cold are reversed in Home Assistant.
 
 ## Troubleshooting
 

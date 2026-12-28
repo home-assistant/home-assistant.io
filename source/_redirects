@@ -574,6 +574,7 @@ layout: null
 /integrations/bmp280 /more-info/removed-integration 301
 /integrations/bmw_connected_drive /more-info/removed-integration 301
 /integrations/bom /more-info/removed-integration 301
+/integrations/brunt /more-info/removed-integration 301
 /integrations/circuit /more-info/removed-integration 301
 /integrations/ciscospark /more-info/removed-integration 301
 /integrations/clementine /more-info/removed-integration 301
@@ -889,6 +890,9 @@ layout: null
 /actions/izone.airflow_max /integrations/izone/#zone-dampers 301
 /actions/izone.airflow_min /integrations/izone/#zone-dampers 301
 
+# Deprecated LIFX Sky action, replaced by one action for each sky type
+/actions/lifx.effect_sky /integrations/lifx/#light-effects 301
+
 # Template function category pages merged into index
 /template-functions/category/area/ /template-functions/#area
 /template-functions/category/collection/ /template-functions/#collection
@@ -944,6 +948,12 @@ layout: null
 /actions/tts.microsoft_say /actions/tts.say/ 301
 /actions/tts.voicerss_say /actions/tts.say/ 301
 /actions/tts.yandextts_say /actions/tts.say/ 301
+
+# Deprecated Vallox actions, replaced by the fan presets and the fan speed number entities
+/actions/vallox.set_profile /integrations/vallox/#fan-presets 301
+/actions/vallox.set_profile_fan_speed_away /integrations/vallox/#number 301
+/actions/vallox.set_profile_fan_speed_boost /integrations/vallox/#number 301
+/actions/vallox.set_profile_fan_speed_home /integrations/vallox/#number 301
 
 # Any action without its own page shows an explanation instead of a plain 404.
 # Keep this rule last, so the specific action redirects above it keep working.

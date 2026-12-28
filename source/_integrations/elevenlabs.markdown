@@ -38,6 +38,14 @@ An overview of supported languages is available at [complete list of supported l
 
 List of models and their capabilities can be determined at [models documentation](https://elevenlabs.io/docs/capabilities/speech-to-text#models).
 
+#### Keyterms
+
+If speech-to-text often mishears certain words, such as names, places, or song titles, add them as **Speech-to-text keyterms** in the integration options. ElevenLabs then recognizes these words more accurately. Keyterms are not available with the Scribe v1 models.
+
+- Each keyterm must be shorter than 50 characters and have at most 5 words.
+- You can add up to 1000 keyterms.
+- ElevenLabs charges 20% more for speech-to-text requests that use keyterms. With more than 100 keyterms, each request is billed for at least 20 seconds. For details, see the [ElevenLabs speech-to-text documentation](https://elevenlabs.io/docs/capabilities/speech-to-text).
+
 ## Using ElevenLabs text-to-speech in automations
 
 To use ElevenLabs text-to-speech from an automation or a script, use the [**Speak**](/actions/tts.speak/) action and select your ElevenLabs text-to-speech entity as the target. The entity is named ElevenLabs by default.
@@ -67,6 +75,10 @@ Auto-detect language:
   required: false
   type: boolean
   default: false
+Speech-to-text keyterms:
+  description: "Words or short phrases that speech-to-text should recognize more accurately. See [Keyterms](#keyterms)."
+  required: false
+  type: list
 
 {% endconfiguration %}
 

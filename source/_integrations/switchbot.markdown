@@ -216,6 +216,21 @@ Features:
 Attributes:
 - `Switch mode`: Specifies the mode of the device. If `true`, the device is in Pull/Retract mode for toggle switches otherwise the device is in momentary switch mode.
 
+##### Reverse on/off directions
+
+The **Reverse on/off directions** configuration switch changes the direction the Bot uses for on and off commands.
+The setting is saved on the Bot itself. It doesn't just change how Home Assistant shows the state.
+
+This entity is disabled by default.
+To use it, [enable the entity](/common-tasks/general/#enabling-or-disabling-entities) for your Bot.
+Turn it on to enable reversed directions, or off to restore normal directions.
+If the Bot moves your switch the wrong way for on/off, turn this setting on.
+Turn it off to go back to the default direction.
+
+Changing this setting uses local Bluetooth and does not require the SwitchBot app, a hub, or a device reset.
+The Bot's current operating mode and strength are preserved.
+This setting is only available when the Bot is in switch mode (Pull/Retract mode). In momentary switch mode, the entity is unavailable.
+
 #### Plug Mini
 
 Features:
@@ -964,6 +979,11 @@ Features:
 
 SwitchBot devices use a [​​local push](/blog/2016/02/12/classifying-the-internet-of-things/#classifiers)​​ strategy to maintain real-time status updates. When devices detect state changes, they actively push updates to Home Assistant for immediate synchronization. For user-initiated actions through Home Assistant (for example, when turning a device on/off), the integration performs an additional proactive status fetch to ensure instant confirmation of the new state.
 The integration connects locally to the devices without going via the SwitchBot Cloud.
+
+The Bot's **Reverse on/off directions** setting is not included in its regular Bluetooth advertisements.
+When the entity is enabled, Home Assistant reads the setting after startup and then once a week.
+When you change the setting from Home Assistant, the new value shows right away.
+If you change it elsewhere, like in the SwitchBot app, the new value may not appear until the next weekly update.
 
 ## Known limitations
 
