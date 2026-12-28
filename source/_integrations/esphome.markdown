@@ -121,7 +121,7 @@ ESPHome can retrieve the state of Home Assistant entities using the [Native API]
 
 An ESPHome device can ask you to choose Home Assistant {% term entities %}, for example the door sensor of a gate.
 The device asks in its [setup wizard](https://esphome.io/components/api/#wizard).
-You see each page of the wizard as a row in the setup checklist of the device.
+You see each page of the wizard as a row in the setup checklist of the device, unless one page is all there is to set up.
 Home Assistant stores your choice and sends it to the device every time the device connects, and again when you change it.
 The device doesn't keep the choice when it restarts.
 
@@ -134,8 +134,10 @@ To choose the entities:
 
 1. Go to {% my devices title="**Settings** > **Devices & services** > **Devices**" %} and select the device.
 2. Select **Set up** on the device page to open a dialog titled **Set up your ESPHome device** with a checklist.
-   The button is on a banner, or on a card if you selected **Later**.
-3. Open the row of the page that asks for entities if it's closed.
+   The button is on a banner, or on a card if you selected **Later** or everything is set up.
+   If one page of the wizard is all there is to set up, the dialog shows that page without a checklist.
+   The banner and the dialog then take the title and description of the page, if it has them.
+3. If you see a checklist, make sure the row of the page that asks for entities is open.
    The row has the title of the page, or **Device settings** if the page has none, and **Choose entities** on its second line.
    It shows an entity picker for each input of that page.
    It also shows the device's own entities of that page next to those inputs, such as a switch you can use right there.
@@ -146,7 +148,7 @@ To choose the entities:
 
 You can leave an input empty, but a row only gets a check mark once every input of its page has an entity.
 
-To change a choice, open the row of the page again and choose another entity.
+To change a choice, select **Set up** again and choose another entity.
 If you clear an input, Home Assistant can't tell the device to forget the choice, so the device keeps using the old entity until it restarts.
 If you change the entity ID of a chosen entity or delete it, Home Assistant keeps the old entity ID and doesn't tell you.
 Choose the right entity in the picker.
