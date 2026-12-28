@@ -60,14 +60,42 @@ Depending on your meter type, different sensors are available:
 The sensors are updated every 30 seconds. This pulls the latest data available from the inexogy API.
 Note that this doesn't mean the meter data itself is new every 30 seconds. The frequency at which your meter sends new data to inexogy depends on your meter model and measurement concept.
 
+### Historical statistics
+
+The integration automatically imports hourly statistics for electricity consumption, electricity production, and gas consumption, depending on the readings your meter provides.
+The first import includes up to 365 days of history available from inexogy, starting no earlier than the meter's first measurement.
+
+These statistics are separate from the sensor entities and do not add historical readings to the sensors' history.
+You can select them directly in the Energy dashboard configuration.
+
 ## Use cases and examples
 
 ### Energy dashboard
 
-The total consumption and production sensors provided by this integration are fully compatible with the [Home Assistant Energy Dashboard](/docs/energy/).
+Use the imported statistics in the [Energy dashboard](/docs/energy/) to include correctly timestamped historical consumption and production from inexogy.
 
-- `sensor.electricity_example_street_11_total_consumption` (total consumption) can be added to the "Grid consumption" field.
-- `sensor.electricity_example_street_11_total_production` (total production) can be added to the "Return to grid" field.
+#### Adding imported statistics to the Energy dashboard
+
+1. Go to {% my config_energy title="**Settings** > **Dashboards** > **Energy**" %}.
+2. Select the imported statistics for your meter:
+
+   - For electricity, add or edit a grid connection under **Electricity grid**.
+     Select **Electricity STREET_NAME STREET_NUMBER consumption** for energy consumed from the grid and, if available, **Electricity STREET_NAME STREET_NUMBER production** for energy returned to the grid.
+   - For gas, add or edit a source under **Gas consumption** and select **Gas STREET_NAME STREET_NUMBER consumption**.
+
+3. Save your changes.
+
+Once the import completes, you can select earlier dates in the Energy dashboard to view the imported history.
+
+#### Sensor statistics
+
+The existing total consumption and production sensors are also compatible with the Energy dashboard:
+
+- `sensor.electricity_example_street_11_total_consumption` provides energy consumed from the grid.
+- `sensor.electricity_example_street_11_total_production` provides energy returned to the grid.
+
+For each meter and consumption or production total, select either the imported statistic or the corresponding sensor.
+Adding both counts the same usage twice.
 
 ### Automations
 
