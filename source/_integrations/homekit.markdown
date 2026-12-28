@@ -535,7 +535,7 @@ automation:
       event_type: homekit_state_change
       event_data:
         entity_id: cover.garage_door
-        action: open_cover
+        service: open_cover
   actions:
     - action: persistent_notification.create
       data:
