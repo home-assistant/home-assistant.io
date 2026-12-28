@@ -316,10 +316,11 @@ You can replace an alert with an {% term automation %}. For each alert that send
 
 1. Go to {% my repairs title="**Settings** > **System** > **Repairs**" %} and open the repair issue to replace your alert.
 2. If the repair issue mentions a [toggle](/integrations/input_boolean/) {% term helper %}, create this helper with the name and entity ID from the repair issue. When you turn it on, for example from your dashboard, you acknowledge the alert. The reminders then stop until the next alert. Without the helper, you still receive all notifications.
-3. Select **Create automation**.
+3. Check the YAML of the automation. Its values are saved as readable text. If one of them is a secret, [create the automation yourself](#creating-the-automation-yourself) instead.
+4. Select **Create automation**.
    - Result: The automation is active right away, and your alert stops. A new repair issue asks you to remove the alert from your YAML configuration.
-4. If you used the alert in dashboards, scripts, or other automations, update these too.
-5. Remove the alert from your YAML configuration and restart Home Assistant.
+5. If you used the alert in dashboards, scripts, or other automations, update these too.
+6. Remove the alert from your YAML configuration and restart Home Assistant.
 
 If you restart before you remove the alert, Home Assistant no longer loads the alert and only the automation sends notifications.
 
