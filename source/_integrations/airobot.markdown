@@ -1,5 +1,5 @@
 ---
-description: Instructions on how to integrate Airobot smart thermostats for intelligent floor heating control into Home Assistant.
+description: Instructions on how to integrate Airobot smart thermostats and ventilation units into Home Assistant.
 ha_release: 2025.12
 ha_domain: airobot
 related:
@@ -7,19 +7,26 @@ related:
     title: Airobot
   - url: https://airobothome.com/heat-control-products/
     title: Airobot Heat Control Products
+  - url: https://airobothome.com/ventilation-products/
+    title: Airobot Ventilation Products
 ---
 
 The **Airobot** {% term integration %} allows you to control and monitor [Airobot](https://airobothome.com/) smart thermostats for intelligent floor heating control via the local REST API. The thermostat uses adaptive learning with a <abbr title="Time Proportional Integral">TPI</abbr> algorithm to maintain stable temperatures and optimize energy efficiency. Optional built-in carbon dioxide and humidity sensors monitor indoor air quality for a healthier living environment.
 
-Use case: Create presence-based heating automations, use BOOST to quickly warm rooms before arrival, monitor air quality to trigger ventilation alerts, and track heating runtime patterns for energy optimization.
+The integration also supports Airobot ventilation units (heat recovery ventilators) through their local Modbus TCP interface. It reports the unit's temperatures, humidity, air quality, fan speeds, and heat recovery efficiency.
+
+Use case: Create presence-based heating automations, use BOOST to quickly warm rooms before arrival, monitor air quality to trigger ventilation alerts, track heating runtime patterns for energy optimization, and follow indoor air quality and heat recovery on your ventilation unit.
 
 ## Supported devices
 
 The following devices are supported by the integration:
 
 - Airobot Smart Thermostat TE1 with firmware version 1.8 or later
+- Airobot ventilation units with Modbus TCP: models L, L5, S1, S2, V3, V4, V6, and V8
 
 ## Prerequisites
+
+### Thermostat
 
 Before setting up the integration, ensure your Airobot thermostat is properly configured:
 
@@ -31,9 +38,36 @@ Before setting up the integration, ensure your Airobot thermostat is properly co
 
 After initial setup, the thermostat does not require internet connectivity to function with Home Assistant.
 
+### Ventilation unit
+
+Modbus TCP is off by default and requires an Ethernet connection to the ventilation unit.
+It does not work over Wi-Fi.
+For both manual setup and DHCP discovery, Home Assistant must be able to read a valid serial number from the unit over Modbus TCP.
+
+1. Connect the unit to your local network with an Ethernet cable.
+   Use the RJ45 port near the power cable input or, if there is no port on the enclosure, the **LAN** socket on the controller board.
+2. Stand near the unit and open the Airobot mobile app (version 3.18 or later).
+   Connect to the unit over Bluetooth in the app.
+3. In the unit's settings, select **Modbus TCP** and turn it on.
+4. Choose an unused IP address on your Ethernet network and confirm it as the unit's fixed IP address.
+   To avoid address conflicts, reserve the address for the unit in your router or choose one outside the range your router assigns automatically.
+5. Note the IP address and select **Save and restart**.
+   Wait for the unit to restart before adding it to Home Assistant.
+
+If the app doesn't show **Modbus TCP**, go to **Menu** > **Settings** > **Other** > **Modbus TCP** on the unit's control panel and select **ON**.
+The unit restarts and uses the address assigned by your router as its fixed IP address.
+You can find this address in your router's list of connected devices.
+
+If your unit has no control panel, Airobot customer support can activate Modbus TCP remotely while the unit is connected to the internet.
+
 {% include integrations/config_flow.md %}
 
-The integration can be automatically discovered via DHCP when the thermostat is on the same network. If automatic discovery does not work, you can manually add the integration.
+Home Assistant can discover both device types via DHCP on the same network.
+For a discovered thermostat, enter its password.
+A ventilation unit must be reachable over Modbus TCP before Home Assistant can ask you to confirm setup.
+If automatic discovery does not work, add the integration manually and choose **Thermostat** or **Ventilation unit**.
+
+Thermostat:
 
 {% configuration_basic %}
 Host:
@@ -44,9 +78,18 @@ Password:
     description: "The thermostat password. You can find this in the thermostat menu under **Connectivity** > **Mobile app** screen. This is the same credential used to pair the mobile app."
 {% endconfiguration_basic %}
 
+Ventilation unit:
+
+{% configuration_basic %}
+Host:
+    description: "The hostname of your ventilation unit or the fixed IP address you noted when enabling Modbus TCP."
+{% endconfiguration_basic %}
+
+The default name shows the unit's serial number with any leading zeros, for example, **Airobot Ventilation 01234567**.
+
 ## Reconfiguration
 
-If you need to update the connection settings for your thermostat (such as changing the IP address, Device ID, or password), you can reconfigure the integration without removing and re-adding it:
+If you need to update the connection settings for your thermostat (IP address or hostname, Device ID, or password) or your ventilation unit (IP address or hostname), you can reconfigure the integration without removing and re-adding it:
 
 1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
 2. On the **Airobot** integration, select the three-dot menu and choose **Reconfigure**.
@@ -55,13 +98,16 @@ If you need to update the connection settings for your thermostat (such as chang
 
 This is useful when:
 
-- Your thermostat's IP address has changed (for example, after a router restart or a DHCP lease renewal).
-- You need to update the Device ID or password.
-- You want to switch between IP address and hostname.
+- Your device's IP address has changed.
+- You need to update the thermostat's Device ID or password.
+- You want to switch the thermostat between IP address and hostname.
+
+Home Assistant accepts the new address if the ventilation unit reports the same serial number.
+If the serial number is different or unreadable, Home Assistant keeps the previous address.
 
 ## Supported functionality
 
-The **Airobot** integration provides the following entities.
+The **Airobot** integration provides the following entities. The thermostat entities are described first, followed by the [ventilation unit](#ventilation-unit-sensors) entities.
 
 ### Climate
 
@@ -152,6 +198,67 @@ The integration provides switch entities for controlling thermostat features:
 - **Child lock**: Enable or disable the child lock feature on the thermostat. When enabled, the physical buttons on the thermostat are locked to prevent accidental or unauthorized changes to settings.
 - **Actuator exercise disabled**: Enable or disable the actuator exercise function. To prevent valve sticking, the actuator exercise periodically switches off the valve for 8 minutes at least every 96 hours. This entity is disabled by default.
 
+### Ventilation unit sensors
+
+The integration provides the following sensor entities for a ventilation unit.
+
+#### Temperature and humidity
+
+- **Extract air temperature** and **Extract air humidity**
+  - **Description**: Temperature and relative humidity of the air extracted from the rooms, measured before the heat exchanger.
+  - **Unit**: °C and %
+
+- **Supply air temperature** and **Supply air humidity**
+  - **Description**: Temperature and relative humidity of the fresh air supplied to the rooms, measured after the heat exchanger.
+  - **Unit**: °C and %
+
+- **Outside air temperature** and **Outside air humidity**
+  - **Description**: Temperature and relative humidity of the air entering the unit from outside.
+  - **Unit**: °C and %
+  - **Remarks**: The temperature sensor is after the preheater. When the preheater runs, the reading can be higher than the outdoor temperature.
+
+- **Exhaust air temperature** and **Exhaust air humidity**
+  - **Description**: Temperature and relative humidity of the air blown outside, measured after the heat exchanger.
+  - **Unit**: °C and %
+
+- **Extra temperature** and **Extra humidity**
+  - **Description**: An optional extra sensor, used when the unit controls an external humidifier.
+  - **Unit**: °C and %
+  - **Remarks**: Only created if the extra sensor is installed.
+
+#### Air quality
+
+- **Carbon dioxide**
+  - **Description**: The carbon dioxide concentration measured by the unit.
+  - **Unit**: ppm
+
+- **VOC index**
+  - **Description**: The volatile organic compounds index (0-500).
+
+- **PM2.5**
+  - **Description**: The fine particulate matter concentration.
+  - **Unit**: µg/m³
+  - **Remarks**: Only reports values on units with the optional PM2.5 sensor. The entity is always created; disable it if your unit has no PM2.5 sensor.
+
+#### Fans and heat recovery
+
+- **Supply fan level** and **Extract fan level**
+  - **Description**: The level each fan is currently running at (0-10).
+
+- **Supply fan speed** and **Extract fan speed**
+  - **Description**: The rotation speed of each fan.
+  - **Unit**: rpm
+
+- **Supply airflow** and **Extract airflow**
+  - **Description**: The measured airflow of each fan.
+  - **Unit**: m³/h
+  - **Remarks**: Only constant-flow models measure airflow. These entities are disabled by default; enable them if your unit is a constant-flow model.
+
+- **Heat recovery efficiency**
+  - **Description**: How much of the extracted air's heat is recovered into the supply air.
+  - **Unit**: %
+  - **Remarks**: The reported efficiency can be inaccurate while the preheater is running.
+
 ## Examples
 
 Examples of automations you can create using the Airobot integration.
@@ -204,13 +311,29 @@ actions:
 
 The **Airobot** integration {% term polling polls %} data from the thermostat every 30 seconds. This interval matches the thermostat's internal measurement cycle, ensuring efficient data synchronization without overwhelming the device.
 
+Ventilation units are also polled every 30 seconds, over Modbus TCP. The connection is managed by the [Modbus](/integrations/modbus/) integration, and you can check its status under {% my config_modbus title="**Settings** > **Connectivity** > **Modbus**" %}. A Modbus hub configured in YAML opens a connection of its own, which the unit counts as another client (see [Known limitations](#known-limitations)).
+
 ## Known limitations
 
-- **Local API only**: The integration only supports the local REST API. Cloud-based control through the Airobot cloud service is not supported.
+### Thermostat
+
+- **Local API only**: The integration connects to thermostats through their local REST API. Cloud-based control through the Airobot cloud service is not supported.
 - **Manual API enablement**: The local REST API must be manually enabled on the thermostat before the integration can connect. It is disabled by default for security reasons.
 - **Firmware requirements**: Only firmware version 1.8 or later is supported. Older firmware versions do not provide the local REST API.
 - **Heating only**: The thermostat is designed for floor heating control only and does not support cooling modes.
 - **Optional sensors**: Carbon dioxide and floor temperature sensors are only available if the corresponding hardware is installed in your thermostat model.
+
+### Ventilation unit
+
+- **Modbus TCP over Ethernet only**: The Airobot app uses Bluetooth for setup, not for the Home Assistant connection.
+  On units with software version 548 or later, Wi-Fi can back up the Airobot cloud connection, but Modbus TCP still requires Ethernet.
+  The integration does not support Modbus RTU (serial) or the Airobot cloud service.
+- **One Modbus client**: Use only one Modbus TCP connection to the unit at a time.
+  Using both a hostname and an IP address for the same unit can open a second connection and interrupt updates.
+  Use the same address throughout Home Assistant, preferably the unit's fixed Ethernet IP address.
+- **Identification**: Home Assistant automatically reads the unit's serial number over Modbus TCP, even when you enter a hostname or IP address manually.
+  If Home Assistant can't read the serial number during setup, try again after the unit finishes starting up.
+  You can't enter the serial number yourself or use the IP address instead.
 
 ## Troubleshooting
 
@@ -290,10 +413,50 @@ The integration loses connection to the thermostat, causing the entity to become
 
 {% enddetails %}
 
+{% details "Cannot connect to ventilation unit" %}
+
+**Symptom:** "Failed to connect" when adding a ventilation unit
+
+Home Assistant cannot reach the unit's Modbus TCP interface on port 502.
+
+1. **Check the Ethernet connection**:
+   - Make sure the Ethernet cable is connected at both ends.
+     Modbus TCP does not work over Wi-Fi, even if the unit appears online in the Airobot app.
+
+2. **Check that Modbus TCP is enabled**:
+   - Check **Modbus TCP** in the Airobot app over Bluetooth or on the unit's control panel.
+     If it's off, [enable Modbus TCP](#ventilation-unit) and wait for the unit to restart.
+
+3. **Check the IP address**:
+   - Make sure the address you entered in Home Assistant matches the unit's fixed Ethernet IP address, not its Wi-Fi address.
+
+4. **Check port 502**:
+   - From a computer on the same network, check that the port is open, for example with `nc -zv <unit-ip> 502`.
+
+5. **Disconnect other Modbus clients**:
+   - Disconnect other Modbus clients, such as a building management system or a diagnostic tool, before trying again.
+
+{% enddetails %}
+
+{% details "Ventilation unit stops responding" %}
+
+**Symptom:** The ventilation unit's entities become unavailable and stay unavailable
+
+Home Assistant checks the serial number during setup and each time it reconnects to the unit.
+If a temporary error prevents Home Assistant from reading a configured unit's serial number, it retries automatically.
+
+If a different unit answers, the entities stay unavailable.
+Open the notification under {% my repairs title="**Settings** > **System** > **Repairs**" %} and follow the instructions to [reconfigure the integration](#reconfiguration) with the original unit's current address.
+
+If there's no repair notification, check for [a second Modbus connection](#known-limitations).
+If the unit still doesn't respond after a network change, restart it to clear open connections.
+
+{% enddetails %}
+
 ## Removing the integration
 
 This integration follows standard integration removal. No extra steps are required.
 
 {% include integrations/remove_device_service.md %}
 
-You can optionally disable the local API on the thermostat after removing the integration by navigating to **Connectivity** > **Local API** > **Disable**.
+You can optionally disable the local API on the thermostat after removing the integration by navigating to **Connectivity** > **Local API** > **Disable**. On a ventilation unit, you can disable Modbus TCP under **Menu** > **Settings** > **Other** > **Modbus TCP**.
