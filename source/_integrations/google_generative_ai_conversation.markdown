@@ -107,6 +107,7 @@ To use a Google Gemini evaluation entity when an action does not specify one:
 You can attach files alongside or instead of text or structured data in **State**.
 Home Assistant strips MIME type parameters, normalizes common MIME type aliases, and passes image, audio, video, and other attachments (as documents) to the Google Gemini Decisions API.
 Unsupported file types are rejected by the Gemini API.
+Attachments are sent inline with the request and can be at most 75 MB combined per evaluation.
 
 Normalized MIME type aliases:
 
