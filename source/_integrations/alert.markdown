@@ -7,6 +7,10 @@ related:
     title: Configuration file
 ---
 
+{% important %}
+The **Alert** integration is deprecated and will be removed in Home Assistant 2027.7.0. [Replace your alerts with automations](#replacing-an-alert-with-an-automation) before then.
+{% endimportant %}
+
 The **Alert** {% term integration %} is designed to notify you when problematic issues arise.
 For example, if the garage door is left open, the `alert` integration can be used
 to remind you of this by sending you repeating notifications at customizable
@@ -303,6 +307,74 @@ alert:
 ```
 
 [template]: /docs/templating/
+
+## Replacing an alert with an automation
+
+You can replace an alert with an {% term automation %}. In an automation, you can choose any {% term action %} to send the notification, such as `notify.send_message` or the `send_message` action of your notification integration.
+
+The following automation replaces an alert for a garage door. It sends a notification when the door opens, repeats it every 30 minutes while the door stays open, and sends a last notification when the door closes.
+
+To acknowledge the notifications, the automation uses a [toggle helper](/integrations/input_boolean/) named `Garage door acknowledged`. Create this helper first. When you turn it on, for example from your dashboard, the reminders stop until the next time the door opens.
+
+{% details "YAML example for replacing an alert with an automation" %}
+
+{% example %}
+automation: |
+  alias: "Garage door left open"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.garage_door
+      to: "on"
+    - trigger: homeassistant
+      event: start
+  conditions:
+    - condition: state
+      entity_id: binary_sensor.garage_door
+      state: "on"
+  actions:
+    - action: input_boolean.turn_off
+      target:
+        entity_id: input_boolean.garage_door_acknowledged
+    - repeat:
+        while:
+          - condition: state
+            entity_id: binary_sensor.garage_door
+            state: "on"
+        sequence:
+          - if:
+              - condition: state
+                entity_id: input_boolean.garage_door_acknowledged
+                state: "off"
+            then:
+              - action: notify.send_message
+                target:
+                  entity_id: notify.ryans_phone
+                data:
+                  message: "Garage is open"
+          - wait_for_trigger:
+              - trigger: state
+                entity_id: binary_sensor.garage_door
+                to: "off"
+            timeout:
+              minutes: 30
+    - action: notify.send_message
+      target:
+        entity_id: notify.ryans_phone
+      data:
+        message: "Garage is closed"
+  mode: restart
+{% endexample %}
+
+{% enddetails %}
+
+You can change the automation to replace the other options of an alert:
+
+- `skip_first`: Add `for: "00:30:00"` to the state trigger. The first notification is then sent after 30 minutes.
+- `repeat` with a list of numbers: Use a template for the minutes of the `timeout`. For example, to wait 15, 30, and then 60 minutes each time, use `"{{ [15, 30, 60][[repeat.index, 3] | min - 1] }}"`.
+- `can_acknowledge: false`: Leave out the helper, and send the notification without the `if` action.
+- `data`: Use the action of your notification integration that supports these options.
+
+After you replace all your alerts, remove `alert` from your YAML configuration and restart Home Assistant.
 
 {% include integrations/actions.md %}
 
