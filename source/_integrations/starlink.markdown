@@ -20,7 +20,7 @@ To check that the dish can be reached, open `http://192.168.100.1` in a browser 
 
 {% configuration_basic %}
 IP address:
-  description: "The IP address and port of your Starlink dish. The default, `192.168.100.1:9200`, works for most setups. Only change it if you reach the dish at a different address, for example, through port forwarding."
+  description: "The IP address and port of your Starlink dish. The default, `192.168.100.1:9200`, works for most setups. Only change it if you reach the dish at a different address, for example, over a VPN."
 {% endconfiguration_basic %}
 
 ## Supported functionality
