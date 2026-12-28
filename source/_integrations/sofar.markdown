@@ -35,12 +35,16 @@ Some serial-number prefixes are also used by older Sofar models, so the marketed
 
 ### Older-generation PV inverters
 
-The integration also supports the older-generation (G1) Sofar PV inverters from 1 to 40 kW, such as the KTL-X and TL-G3 series. These use an older Modbus register map. You don't need to choose the generation: during setup, the integration first tries the current-generation register map. If the inverter doesn't answer it, the integration tries the older one.
+The integration also supports the older-generation (G1) Sofar PV inverters from 1 to 40 kW, such as the KTL-X and TL-G3 series.
+These use an older Modbus register map.
+You don't need to choose the generation: during setup, the integration first tries the current-generation register map.
+If the inverter doesn't answer it, the integration tries the older one.
 
-The integration recognizes an older-generation inverter by the second and third characters of its serial number, which name its family. The first character is the brand, such as `S`, or `Z` and `T` for rebadged models:
+The integration recognizes an older-generation inverter by the second and third characters of its serial number, which name its family.
+The first character is the brand, such as `S`, or `Z` and `T` for rebadged models:
 
-- `A1`, `A3`, `B1`, `H1`, and `K1` for single-phase models.
-- `C1`–`C4`, `D1`, `D3`, `D4`, `F1`–`F4`, `G1`, `G3`, `G4`, `I1`, `J1`, `J2`, `L1`, and `N1` for three-phase models.
+- `A1`, `A3`, `B1`, `H1`, and `K1` for single-phase models
+- `C1`–`C4`, `D1`, `D3`, `D4`, `F1`–`F4`, `G1`, `G3`, `G4`, `I1`, `J1`, `J2`, `L1`, and `N1` for three-phase models
 
 For example, a serial number starting with `SF4` is a three-phase KTL-X, and one starting with `SA3` is a single-phase TL-G3.
 
@@ -48,7 +52,8 @@ Older-generation inverters are read-only and provide [a smaller set of sensors](
 
 ## Unsupported devices
 
-Older-generation Sofar storage and hybrid inverters, whose serial numbers name the `E1` or `M1` family, aren't supported. They use another register map from both the current-generation inverters and the older-generation PV inverters.
+Older-generation Sofar storage and hybrid inverters, whose serial numbers name the `E1` or `M1` family, aren't supported.
+They use another register map from both the current-generation inverters and the older-generation PV inverters.
 
 ## Prerequisites
 
@@ -103,7 +108,8 @@ To update the connection settings:
    - If you switch, only the **Modbus unit ID** carries over.
 5. Select **Submit** to save the new settings.
 
-The integration reads the serial number again and only accepts the new settings if they lead to the same inverter, so reconfiguring can't accidentally point an entry at a different device and take its history with it. It also detects the inverter's register generation again.
+The integration reads the serial number again and only accepts the new settings if they lead to the same inverter, so reconfiguring can't accidentally point an entry at a different device and take its history with it.
+It also detects the inverter's register generation again.
 
 ## Supported functionality
 
@@ -158,21 +164,6 @@ The **Sofar** integration reads a large number of sensors from the inverter. Onl
 
 The readings most people need are enabled by default. Per-phase detail, the reactive power totals, daily energy counters, the battery configuration, the battery pack cell sensors, and the current settings are disabled. To use one of them, enable it from the entity's settings.
 
-### Older-generation PV inverter entities
-
-Older-generation PV inverters provide only sensors. They have no binary sensors, buttons, events, numbers, selects, switches, or actions.
-
-- **Run mode**: Whether the inverter is waiting, checking, running normally, or in a fault or permanent fault state.
-- **Power**: PV power total, active power output, and reactive power output.
-- **PV strings**: Power for each solar panel string, plus voltage and current. Each string gets its own device, connected via the inverter. Models with one PV input, such as the TL-G3, get only one string.
-- **Grid measurements**: Frequency, and voltage and current for each phase. Single-phase models get only L1.
-- **Temperatures**: Inverter and module temperature.
-- **Energy totals**: Solar generation, today and all-time.
-
-The reactive power, the per-phase voltage and current, the PV string voltage and current, and today's solar generation are disabled by default. To use one of them, enable it from the entity's settings.
-
-The device information shows the inverter's firmware versions. If you add the inverter or Home Assistant starts while it's off at night, the versions appear once the inverter first answers.
-
 ### Switches
 
 - **Inverter**: Named after the inverter itself, this switch stops and resumes its operation remotely. Turning it off puts the inverter into its waiting state rather than cutting power to it.
@@ -185,6 +176,24 @@ The **Battery priority** and **Grid charging** switches change the self-use sett
 
 - The inverter keeps these settings as one of its time-of-use rules, and shows one rule at a time. Opening the **Time-of-Use** page in the SofarCloud app switches it to another rule. Until it switches back, these entities are unknown. Selecting **Read** in the app's **Self-use** view, or changing one of them from Home Assistant, brings them back.
 - Each change is stored in the inverter's permanent memory. A change to a value that's already set isn't written again. Use these entities for settings you change now and then, rather than in automations that run often.
+
+### Older-generation PV inverter entities
+
+Older-generation PV inverters provide only sensors.
+They have no binary sensors, buttons, events, numbers, selects, switches, or actions.
+
+- **Run mode**: Whether the inverter is waiting, checking, running normally, or in a fault or permanent fault state.
+- **Power**: PV power total, active power output, and reactive power output.
+- **PV strings**: Power for each solar panel string, plus voltage and current. Each string gets its own device, connected via the inverter. Models with one PV input, such as the TL-G3, get only one string.
+- **Grid measurements**: Frequency, and voltage and current for each phase. Single-phase models get only L1.
+- **Temperatures**: Inverter and module temperature.
+- **Energy totals**: Solar generation, today and all-time.
+
+The reactive power, the per-phase voltage and current, the PV string voltage and current, and today's solar generation are disabled by default.
+To use one of them, enable it from the entity's settings.
+
+The device information shows the inverter's firmware versions.
+If you add the inverter or Home Assistant starts while it's off at night, the versions appear once the inverter first answers.
 
 {% include integrations/actions.md %}
 
@@ -346,7 +355,9 @@ If setup reports that the adapter is reachable but the inverter behind it didn't
 
 #### Description
 
-The integration identifies the inverter by its serial number or by the registers it reports it serves. If setup fails with an unrecognized inverter error, neither matches a supported model. The inverter might be an older-generation storage or hybrid model, or your model may not be supported yet.
+The integration identifies the inverter by its serial number or by the registers it reports it serves.
+If setup fails with an unrecognized inverter error, neither matches a supported model.
+The inverter might be an older-generation storage or hybrid model, or your model may not be supported yet.
 
 #### Resolution
 
