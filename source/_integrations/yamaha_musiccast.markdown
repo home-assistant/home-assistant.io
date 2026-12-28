@@ -87,6 +87,14 @@ The following entities will be added, if they are supported by the MusicCast dev
 - Link Audio Quality (configuration, zone level)
   - Set the audio quality for grouped speakers
 
+### Sensor entities
+
+The following entities will be added, if they are supported by the MusicCast device:
+- Signal format (diagnostic, zone level)
+  - The audio format the zone is playing, for example, PCM
+- Wi-Fi signal (diagnostic, device level)
+  - The strength of the Wi-Fi connection. This entity is disabled by default
+
 ### Switch entities
 
 The following entities will be added, if they are supported by the MusicCast device:
