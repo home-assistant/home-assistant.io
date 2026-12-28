@@ -25,6 +25,14 @@ layout: null
 /latest-release-notes/ {{ release_notes | where: "categories", "Core" | map: 'url' | first }}{{ site.patch_version_notes }} 302!
 /latest-ios-release-notes/ {{ release_notes | where: "categories", "iOS" | map: 'url' | first }} 302!
 
+# Download the latest Home Assistant Installer, looked up when the site is built
+{% assign installer_downloads = site.data.installer_data.downloads %}
+/installer/download/windows {{ installer_downloads.windows.url }} 302!
+/installer/download/macos {{ installer_downloads.macos.url }} 302!
+/installer/download/linux {{ installer_downloads.linux.url }} 302!
+/installer/download/linux-deb {{ installer_downloads.linux_deb.url }} 302!
+/installer/download/linux-rpm {{ installer_downloads.linux_rpm.url }} 302!
+
 # Matter workshop June 2022
 /skyconnect-interest https://docs.google.com/forms/d/e/1FAIpQLScEjHSBJszUZfgO3MIDO51IHr3Oeohcs8BLpRIjY1liJ58IpA/viewform?usp=sf_link
 /matter-june-22 https://docs.google.com/document/d/1MldgA337wHTEx-vPkoxlCqKHrhVm5QIcHV32iLsv_2k/edit?usp=sharing
@@ -366,8 +374,8 @@ layout: null
 /ecosystem/notebooks/stats https://contributors.home-assistant.io/data/
 /examples/notify.mqtt /integrations/mqtt/#mqtt-notifications
 /ios/whats-new https://companion.home-assistant.io/docs/getting_started/getting-started
-/installation/#about-installation-methods /installation/#about-installation-types
-/installation/nuc /installation/generic-x86-64
+/installation/#about-installation-methods /installation/how-home-assistant-runs/#installation-types
+/installation/nuc /installation/mini-pc
 /integrations/auth /docs/authentication
 /integrations/automation /docs/automation
 /integrations/blueprint /docs/automation/using_blueprints
@@ -423,7 +431,7 @@ layout: null
 /docs/installation/virtualenv /installation
 /hassio /getting-started
 /hassio/commandline /common-tasks/os#home-assistant-via-the-command-line
-/hassio/flashing_n2_otg /installation/odroid/#flashing-an-odroid-n2
+/hassio/flashing_n2_otg /installation/odroid/#connecting-an-odroid-n2-without-an-adapter
 /hassio/haos_common_tasks /common-tasks/os
 /hassio/hassos_faq /faq
 /hassio/index /installation
@@ -608,6 +616,7 @@ layout: null
 /integrations/eight_sleep /more-info/removed-integration 301
 /integrations/eliqonline /more-info/removed-integration 301
 /integrations/enmax /more-info/removed-integration 301
+/integrations/enphase_envoy /more-info/removed-integration 302
 /integrations/envirophat /more-info/removed-integration 301
 /integrations/epsonworkforce /more-info/removed-integration 301
 /integrations/essent /more-info/removed-integration 301
@@ -802,15 +811,17 @@ layout: null
 /installations/* /installation/:splat 301
 /install /installation/ 301
 /install/* /installation/:splat 301
-/installation/generic /installation/generic-x86-64/ 301
-/installation/generic-86-64 /installation/generic-x86-64/ 301
-/installation/generic-x-86-64 /installation/generic-x86-64/ 301
-/installation/generic-x84-64 /installation/generic-x86-64/ 301
-/installation/generic-x86 /installation/generic-x86-64/ 301
-/installation/generic-x86-x64 /installation/generic-x86-64/ 301
-/installation/genericx86-64 /installation/generic-x86-64/ 301
-/installation/x86 /installation/generic-x86-64/ 301
-/installation/x86-64 /installation/generic-x86-64/ 301
+/installation/generic /installation/mini-pc/ 301
+/installation/generic-86-64 /installation/mini-pc/ 301
+/installation/generic-x-86-64 /installation/mini-pc/ 301
+/installation/generic-x84-64 /installation/mini-pc/ 301
+/installation/generic-x86 /installation/mini-pc/ 301
+/installation/generic-x86-x64 /installation/mini-pc/ 301
+/installation/genericx86-64 /installation/mini-pc/ 301
+/installation/x86 /installation/mini-pc/ 301
+/installation/x86-64 /installation/mini-pc/ 301
+/installation/generic-x86-64 /installation/mini-pc/ 301
+/installation/green /installation/ready-to-use/ 301
 /installation/raspberry-pi /installation/raspberrypi/ 301
 /installation/proxmox /installation/ 301
 /installation/virtual-machine /installation/ 301

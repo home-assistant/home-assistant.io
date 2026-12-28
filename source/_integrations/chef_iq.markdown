@@ -42,7 +42,9 @@ A probe exposes the following sensors:
 - Keep a record of your cooks: the temperature history shows how the food and the cooking environment progressed, which helps to repeat a good cook or fix a bad one.
 - Know when to charge: get a reminder when the probe battery runs low, so it is ready for the next cook.
 
-## Examples
+## Chef iQ automation examples
+
+Use the probe temperatures and battery level to know when your food is done or your smoker needs attention. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
 {% include docs/paste_yaml_tip.md %}
 
@@ -55,7 +57,7 @@ Waiting next to the grill is no fun. Send a notification when the food core temp
 - **Trigger**: Numeric state
   - **Entity**: Food temperature (`sensor.cq60_079a_food_temperature`)
   - **Above**: `63`
-- **Action**: Notifications: Send a notification via mobile_app_phone (`notify.mobile_app_phone`)
+- **Action**: Send a notification via mobile_app_phone (`notify.mobile_app_phone`)
   - **Message**: `Roast is at {% raw %}{{ states('sensor.cq60_079a_food_temperature') }}{% endraw %}°. Time to take it out.`
 
 {% details "YAML example for notifying when the food is done" %}
@@ -89,7 +91,7 @@ A fire that dies down or runs away ruins a long cook. Send a notification when t
   - **Entity**: Ambient temperature (`sensor.cq60_079a_ambient_temperature`)
   - **Above**: `135`
   - **For**: 5 minutes
-- **Action**: Notifications: Send a notification via mobile_app_phone (`notify.mobile_app_phone`)
+- **Action**: Send a notification via mobile_app_phone (`notify.mobile_app_phone`)
   - **Message**: `The smoker is out of range. Check the fire.`
 
 {% details "YAML example for warning when the smoker drifts out of range" %}
@@ -121,7 +123,7 @@ A flat probe on cook day is annoying. Send a notification when the battery drops
 - **Trigger**: Numeric state
   - **Entity**: Battery (`sensor.cq60_079a_battery`)
   - **Below**: `20`
-- **Action**: Notifications: Send a notification via mobile_app_phone (`notify.mobile_app_phone`)
+- **Action**: Send a notification via mobile_app_phone (`notify.mobile_app_phone`)
   - **Message**: `The meat probe battery is below 20%. Put it back on its dock.`
 
 {% details "YAML example for reminding yourself to charge the probe" %}

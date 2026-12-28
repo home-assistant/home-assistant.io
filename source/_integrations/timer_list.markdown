@@ -1,13 +1,7 @@
 ---
-title: Timer list
 description: Manage multiple countdown timers in a timer list entity.
 ha_release: "2026.12"
 ha_domain: timer_list
-ha_integration_type: entity
-ha_quality_scale: internal
-ha_codeowners:
-  - '@home-assistant/core'
-  - '@synesthesiam'
 related:
   - docs: /integrations/timer/
     title: Timer helper

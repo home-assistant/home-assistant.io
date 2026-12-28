@@ -50,6 +50,7 @@ These helpers keep what you or an automation set: a value, like the state of a t
 These helpers calculate their value from other entities, and update it when those entities change. For example:
 
 - [**Combine the state of several sensors**](/integrations/min_max/): The minimum, maximum, average, or sum of several sensors.
+- [**Compensation**](/integrations/compensation/): A corrected sensor reading, such as a temperature adjusted to match a reference thermometer.
 - [**Derivative sensor**](/integrations/derivative/): How fast a value changes, such as how fast the temperature rises.
 - [**Integral sensor**](/integrations/integration/): A total over time. For example, it calculates the energy used from the power.
 - [**Utility Meter**](/integrations/utility_meter/): The use of energy, gas, or water per day, week, month, or another period.

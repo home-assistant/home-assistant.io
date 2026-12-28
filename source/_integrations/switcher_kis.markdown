@@ -118,7 +118,9 @@ Switcher devices work well with automations. Here are a few ideas to get you sta
 
 Have hot water ready in the morning, without leaving the water heater on all night. On weekdays at 6:00, this automation turns on the water heater for 45 minutes. The water heater then turns itself off.
 
-- **Trigger**: Time: at 06:00 on weekdays
+- **Trigger**: Time
+  - **At time**: 06:00
+  - **Days of the week**: Monday, Tuesday, Wednesday, Thursday, and Friday
 - **Action**: Turn on with timer
   - **Target**: Water heater (`switch.switcher_kis_boiler`)
   - **Timer**: 45
@@ -151,7 +153,7 @@ automation: |
 
 Close the shutters when the sun goes down.
 
-- **Trigger**: Sun: at sunset
+- **Trigger**: Sunset
 - **Action**: Close cover
   - **Target**: Living room shutter (`cover.living_room_shutter`)
 
@@ -175,7 +177,8 @@ automation: |
 
 Start cooling the bedroom before you go to bed. Every day at 21:30, this automation sets the air conditioner to cool to 24 °C.
 
-- **Trigger**: Time: at 21:30
+- **Trigger**: Time
+  - **At time**: 21:30
 - **Action**: Set thermostat target temperature
   - **Target**: Bedroom air conditioner (`climate.bedroom_air_conditioner`)
   - **Temperature**: 24
@@ -206,9 +209,16 @@ If the Switcher Breeze misses a command from the air conditioner's own remote, t
 
 Adjust the power thresholds to match your air conditioner. Choose a turn-off threshold below the power the air conditioner uses when only the fan is running, so the state does not change while the air conditioner pauses cooling.
 
-- **Triggers**:
-  - Numeric state: Air conditioner power above 30 W for 2 minutes, with the trigger ID `on`
-  - Numeric state: Air conditioner power below 10 W for 5 minutes, with the trigger ID `off`
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Air conditioner power (`sensor.air_conditioner_power`)
+  - **Above**: 30
+  - **For at least**: 2 minutes
+  - **Trigger ID**: `on`
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Air conditioner power (`sensor.air_conditioner_power`)
+  - **Below**: 10
+  - **For at least**: 5 minutes
+  - **Trigger ID**: `off`
 - **Action**: Choose
   - **Option 1**: Triggered by `on`
     - **Action**: Press button

@@ -110,75 +110,121 @@ Each Yoto player also provides several sensors:
 - **Content source**: what the player is playing from, such as a physical card, the app, or streaming content.
 - **Day mode**: the player's current mode (day or night).
 
-## Examples
+## Yoto automation examples
 
-Here are a few ways to use your Yoto players in automations.
+Use your Yoto players together with the rest of your home. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
-### Play a card from a bedside button
+{% include docs/paste_yaml_tip.md %}
 
-Pair a wireless button with a player so a card starts on demand, for example a bedtime story at the press of a button by the bed. The easiest way to set this up is in the automation editor: add your button as the trigger, then add the action that plays the card. The exact trigger depends on your button. The example below uses a button that exposes an event entity. Replace the card ID with one from your own library by browsing it in the media browser and copying the `media_content_id` of the card you want.
+### Automation: Playing a card from a bedside button
 
-```yaml
-automation:
-  - alias: "Play the bedtime card from the bedside button"
-    triggers:
-      - trigger: state
-        entity_id: event.bedside_button
-    actions:
-      - action: media_player.play_media
-        target:
-          entity_id: media_player.yoto_player
-        data:
-          media_content_type: "music"
-          media_content_id: "yoto://card/abc123"
-```
+Pair a wireless button with a player so a card starts on demand, for example a bedtime story at the press of a button by the bed. The exact trigger depends on your button. This example uses a button that exposes an event entity.
 
-### Set a later wake-up time on weekends
+- **Trigger**: State changed
+  - **Entity**: Bedside button (`event.bedside_button`)
+  - **From**: Is not Unknown and Unavailable
+- **Action**: Play specified media
+  - **Target**: Your Yoto player (`media_player.yoto_player`)
+  - **Media**: The card `yoto://card/abc123`
 
-Each player has a **Day mode start** time entity that controls when it switches to day mode. This automation changes that time so the player lights up later on weekends. Just after midnight, it sets the day mode start to 8:00 AM on Saturday and Sunday, and back to 7:00 AM on the other days.
+{% details "YAML example for playing a card from a bedside button" %}
 
-```yaml
-automation:
-  - alias: "Later wake-up on weekends"
-    triggers:
-      - trigger: time
-        at: "00:01:00"
-    actions:
-      - if:
-          - condition: time
-            weekday:
-              - sat
-              - sun
-        then:
-          - action: time.set_value
-            target:
-              entity_id: time.yoto_player_day_mode_start
-            data:
-              time: "08:00:00"
-        else:
-          - action: time.set_value
-            target:
-              entity_id: time.yoto_player_day_mode_start
-            data:
-              time: "07:00:00"
-```
+Replace the entity IDs with the ones of your button and Yoto player. Replace `abc123` with the ID of a card from your own library: browse your library in the media browser and copy the `media_content_id` of the card you want.
 
-### Notify when the battery is low
+{% example %}
+automation: |
+  alias: "Play the bedtime card from the bedside button"
+  triggers:
+    - trigger: state
+      entity_id: event.bedside_button
+      not_from:
+        - "unknown"
+        - "unavailable"
+  actions:
+    - action: media_player.play_media
+      target:
+        entity_id: media_player.yoto_player
+      data:
+        media_content_type: "music"
+        media_content_id: "yoto://card/abc123"
+{% endexample %}
 
-This automation sends a notification to your phone when a player's battery drops below 20%.
+{% enddetails %}
 
-```yaml
-automation:
-  - alias: "Notify when the Yoto battery is low"
-    triggers:
-      - trigger: numeric_state
-        entity_id: sensor.yoto_player_battery
-        below: 20
-    actions:
-      - action: notify.mobile_app_phone
-        data:
-          message: "The Yoto player battery is below 20%."
-```
+### Automation: Setting a later wake-up time on weekends
+
+Each player has a **Day mode start** time entity that controls when it switches to day mode. Change that time so the player lights up later on weekends: just after midnight, set the day mode start to 8:00 AM on Saturday and Sunday, and back to 7:00 AM on the other days.
+
+- **Trigger**: Time
+  - **At time**: `00:01`
+- **Action**: If-then
+  - **If**: Time, with **Days of the week** Saturday and Sunday
+  - **Then**: Set time, with the target Your Yoto player Day mode start (`time.yoto_player_day_mode_start`) and **Time** `08:00`
+  - **Else**: Set time, with the target Your Yoto player Day mode start (`time.yoto_player_day_mode_start`) and **Time** `07:00`
+
+{% details "YAML example for setting a later wake-up time on weekends" %}
+
+Replace the entity ID with the one of the Day mode start entity of your Yoto player.
+
+{% example %}
+automation: |
+  alias: "Later wake-up on weekends"
+  triggers:
+    - trigger: time
+      at: "00:01:00"
+  actions:
+    - if:
+        - condition: time
+          weekday:
+            - sat
+            - sun
+      then:
+        - action: time.set_value
+          target:
+            entity_id: time.yoto_player_day_mode_start
+          data:
+            time: "08:00:00"
+      else:
+        - action: time.set_value
+          target:
+            entity_id: time.yoto_player_day_mode_start
+          data:
+            time: "07:00:00"
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Notifying when the battery is low
+
+Send a notification when the battery of a player drops below 20%.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Your Yoto player Battery (`sensor.yoto_player_battery`)
+  - **Below**: `20`
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Message**: `The Yoto player battery is below 20%.`
+
+{% details "YAML example for a notification when the battery is low" %}
+
+Replace the entity IDs with the ones of your Yoto player Battery sensor and notification device.
+
+{% example %}
+automation: |
+  alias: "Notify when the Yoto battery is low"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.yoto_player_battery
+      below: 20
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: "The Yoto player battery is below 20%."
+{% endexample %}
+
+{% enddetails %}
 
 ## Data updates
 

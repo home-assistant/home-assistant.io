@@ -75,31 +75,51 @@ The **Ghost** integration provides the following entities.
 
 For each active newsletter on your Ghost site, an additional sensor is created showing the subscriber count for that newsletter.
 
+## Ghost automation examples
+
+Use the Ghost sensors to celebrate your site's growth. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Announce milestone member counts
+
+Send a notification each time your total member count reaches a multiple of 100.
+
+- **Trigger**: State changed
+  - **Entity**: My Ghost site Total members (`sensor.my_ghost_site_total_members`)
+- **Condition**: Template
+  - **Value template**: The template from the YAML example, which only continues when the member count is a multiple of 100
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: `Milestone reached!`
+  - **Message**: The member count, using the template from the YAML example
+
+{% details "YAML example for announcing member milestones" %}
+
+Replace the entity IDs with the ones of your Ghost total members sensor and notification device.
+
+{% example %}
+automation: |
+  alias: "Member milestone celebration"
+  triggers:
+    - trigger: state
+      entity_id: sensor.my_ghost_site_total_members
+  conditions:
+    - "{{ trigger.to_state.state | int % 100 == 0 }}"
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        title: "Milestone reached!"
+        message: "You now have {{ trigger.to_state.state }} members!"
+{% endexample %}
+
+{% enddetails %}
+
 ## Data updates
 
 The integration {% term polling polls %} your Ghost site every 5 minutes to update sensor data.
-
-## Examples
-
-### Announce milestone member counts
-
-```yaml
-automation:
-  - alias: "Member milestone celebration"
-    triggers:
-      - trigger: state
-        entity_id: sensor.my_ghost_site_total_members
-    conditions:
-      - condition: template
-        value_template: "{{ trigger.to_state.state | int % 100 == 0 }}"
-    actions:
-      - action: notify.send_message
-        target:
-          entity_id: notify.my_device
-        data:
-          title: "Milestone reached!"
-          message: "You now have {{ trigger.to_state.state }} members!"
-```
 
 ## Known limitations
 

@@ -12,7 +12,7 @@ related:
     title: Entity and card naming
 ---
 
-The thermostat card gives control of your [climate](/integrations/#climate) {% term entity %} or [water heater](/integrations/#water_heater) {% term entity %}, allowing you to change the temperature and mode of the {% term entity %}.
+The thermostat card gives control of your [climate](/integrations/category/climate/) {% term entity %} or [water heater](/integrations/category/climate/water_heaters/) {% term entity %}, allowing you to change the temperature and mode of the {% term entity %}.
 
 <p class='img'>
   <img src='/images/dashboards/thermostat_card.png' alt='Screenshot of the thermostat card'>

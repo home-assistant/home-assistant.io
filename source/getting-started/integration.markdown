@@ -14,7 +14,7 @@ Along the way, you learn the following:
 
 - How to add an integration.
 - Where to find the page of an integration, and the entities that it provides.
-- How to rename an integration entry.
+- How to rename a service, and the sensor that it provides.
 
 ## Prerequisites
 
@@ -49,17 +49,16 @@ Each integration has its own page. It lists the entries of the integration, and 
      - The automations, scripts, and scenes that use the service.
      - The activity of the service, like changes and updates.
 
-## Step 3: Rename the Workday entry
+## Step 3: Rename the Workday service
 
-1. Go back to the Workday integration page.
-2. On the entry, select **Menu** {% icon "mdi:dots-vertical" %} > **Rename**.
-3. Enter a new name, for example `Workday`, then select **OK**.
-   - Result: The entry shows the new name.
+1. On the service page, in the top-right corner, select **Edit settings** {% icon "mdi:pencil" %}.
+2. In the **Name** field, enter `Workday`.
+3. Select **Update**.
+   - Result: The service is called **Workday**. The binary sensor uses the same name.
 
 ## Step 4: Check the Workday sensor
 
-1. On the entry, select **1 service**.
-2. Under **Sensors**, select the binary sensor.
+1. Under **Sensors**, select the binary sensor.
    - Result: The sensor shows **On** if tomorrow is a workday, and **Off** if it isn't.
 
 You've added your first integration. You're now ready to use **Workday** in an automation.
@@ -67,7 +66,7 @@ You've added your first integration. You're now ready to use **Workday** in an a
 ## Next steps
 
 - Use the Workday sensor in the [automation tutorial](/getting-started/automation/).
-- Add Workday again for another country. For example, add it to know when your colleagues in another country have a holiday. On the Workday integration page, select **Add service** and follow the same steps as in [Step 1](#step-1-add-the-workday-integration).
+- Add Workday again for another country. For example, add it to know when your colleagues in another country have a holiday. On the Workday integration page, select **Add service** and follow the same steps as in [Step 1](#step-1-add-the-workday-integration). For more about adding an integration more than once, refer to [Adding another instance of an integration](/common-tasks/general/integrations/#adding-another-instance-of-an-integration).
 - Add the devices that Home Assistant discovered. Examples are smart TVs, printers, or speakers. On the **Integrations** page, under **Discovered**, select **Add** on the device, then follow the steps on screen.
 - Find other integrations in the **Add device or integration** dialog. To open it from a dashboard, select **Add to Home Assistant** {% icon "mdi:plus" %} > **Add device or integration**. On a narrow screen, such as a phone, select the three dots {% icon "mdi:dots-vertical" %} menu > **Add to Home Assistant** > **Add device or integration**. In the dialog, you can do the following:
   - Under **Add a device**, select **Discovered** to see the devices that Home Assistant found. If you use Zigbee, Z-Wave, or Matter, you also find buttons to add a device of that type.
