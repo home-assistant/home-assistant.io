@@ -81,6 +81,8 @@ message_type: Alert
 attribution: Information provided by MeteoAlarm
 ```
 
+{% include integrations/actions.md %}
+
 ## Data updates
 
 The integration {% term polling polls %} the country's MeteoAlarm feed every 5 minutes. If MeteoAlarm can't be reached, the error is logged once and the sensor becomes unavailable until the next successful update. If MeteoAlarm can't be reached when Home Assistant starts, the integration retries the setup later.
@@ -135,7 +137,7 @@ Replace `binary_sensor.meteoalarm` with your sensor's entity ID, and `notify.my_
 
 ## Known limitations
 
-- The sensor shows one warning, the most severe one. When several warnings are current at once, the others aren't shown.
+- The sensor shows one warning, the most severe one. When several warnings are current at once, use the [`meteoalarm.get_warnings`](/actions/meteoalarm.get_warnings/) action to get them all.
 - The sensor is on from when a warning is published until it expires, which can be before the weather is expected. Some weather services, such as AEMET in Spain, publish warnings a day or two ahead. Use the `onset` attribute to see when the weather is expected to start.
 - A location only gets the warnings from the feed of the country you chose. Near a border, add a second location or region for the neighboring country.
 - Not every country uses the same region names or codes in its feed, and some feeds keep warnings for a while after they expire.
