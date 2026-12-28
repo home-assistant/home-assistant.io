@@ -52,6 +52,8 @@ The integration supports two authentication methods:
 - **Username and password**: Use your Growatt account credentials for authentication.
 - **API token**: Use an API token for authentication. This is the officially supported method by Growatt and offers better security, more features, and improved stability. Not all inverter models are supported yet—check the **Compatibility** section below to confirm your inverter is supported.
 
+To switch from username and password to an API token, remove the integration and add it again using the token.
+
 ### Obtaining an API token
 
 You can generate an API token using either the web interface or the ShinePhone mobile app.
