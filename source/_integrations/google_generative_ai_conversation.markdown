@@ -77,13 +77,13 @@ For text-to-speech, the same model-specific behavior applies to temperature. Thi
 Each conversation agent, live voice agent, AI task, speech-to-text, and text-to-speech subentry has the following sensors. They count the tokens that Google reports for its requests, so that you can follow your usage in Home Assistant, for example on a statistics card or in an automation.
 
 - **Input tokens**
-  - **Description**: Total number of tokens sent to the model. This includes tokens read from the cache.
+  - **Description**: Total number of tokens sent to the model. This includes tokens read from the cache and server-side tool results (such as Google Search grounding).
 - **Cached input tokens**
   - **Description**: Number of input tokens served from [context caching](https://ai.google.dev/gemini-api/docs/caching). They are part of **Input tokens**.
 - **Output tokens**
   - **Description**: Number of tokens generated in the model's response.
 - **Thought tokens**
-  - **Description**: Number of tokens the model used for internal reasoning ([thinking](https://ai.google.dev/gemini-api/docs/thinking)).
+  - **Description**: Number of tokens the model used for internal reasoning ([thinking](https://ai.google.dev/gemini-api/docs/thinking)). They are not included in **Output tokens**.
 
 All of these sensors are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity). A sensor counts from the moment you enable it, and keeps its value when Home Assistant restarts. Requests made while the sensor was disabled are not counted.
 
