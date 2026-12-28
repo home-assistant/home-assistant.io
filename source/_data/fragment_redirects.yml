@@ -502,3 +502,5 @@
   setting-up-home-assistant-os-on-proxmox: /installation/proxmox/#step-3-setting-up-home-assistant-os-on-proxmox
   accessing-home-assistant: /installation/proxmox/#step-4-opening-home-assistant
   removing-the-home-assistant-installer: /installation/installer/#removing-the-home-assistant-installer
+"/integrations/voice_support/":
+  installing-the-beta-firmware-on-the-voice-preview-edition: /integrations/voice_support/#prerequisites
