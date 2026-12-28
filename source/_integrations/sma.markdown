@@ -1,29 +1,59 @@
 ---
-description: Instructions on how to connect your SMA Solar Inverter to Home Assistant.
-ha_release: 0.36
+description: Instructions on how to connect your SMA Solar Inverter or SMA Sunny Home Manager 2.0 to Home Assistant.
+ha_release: 2027.1
 ha_domain: sma
 ---
 
-The **SMA Solar** {% term integration %} will poll a [SMA](http://www.sma-solar.com/) [(US)](https://www.sma-america.com/) solar inverter, energy meter or battery inverter and present the values as sensors in Home Assistant.
+The **SMA Solar** {% term integration %} presents values from an [SMA](http://www.sma-solar.com/) [(US)](https://www.sma-america.com/) solar inverter, energy meter or battery inverter as sensors in Home Assistant. Solar inverters and batteries are read by polling the device's web interface. An SMA Sunny Home Manager 2.0 is read by listening to the Speedwire multicast messages it sends on your local network.
 
 
 {% include integrations/config_flow.md %}
 
 ### Installation details
 
-When Home Assistant discovers a new SMA device, or when you manually add one, the following form is presented:
+When you add an SMA device, the first form asks which kind of device you have:
 
-- **Host**: the hostname or IP address (if discovered via DHCP, this field will not be displayed as it's known via discovery)
-- Use SSL certificate
-- Verify SSL certificate
-- **Group**: choose either **user** or **installer** (default: **user**). Ask your installer if you’re unsure which to use
-- **Password**: use your password or ask your installer the default password that has been set up
+- **Sunny Boy / Sunny Tripower with Webconnect (host and password)**: the device's web interface is used. The following fields are shown:
+  - **Host**: the hostname or IP address (if discovered via DHCP, this field will not be displayed as it's known via discovery)
+  - Use SSL certificate
+  - Verify SSL certificate
+  - **Group**: choose either **user** or **installer** (default: **user**). Ask your installer if you’re unsure which to use
+  - **Password**: use your password or ask your installer the default password that has been set up
+- **SMA Home Manager 2.0 (Speedwire, same network)**: no host or password is needed. Home Assistant searches the local network for Home Manager 2.0 devices. If more than one is found, you choose which one to add. Devices that are already set up are not offered again. A Home Manager 2.0 has no settings to reconfigure; to switch to a different device, remove the entry and add the new device.
 
 ## Supported Devices
 
 Not all inverters, energy meters and batteries from SMA are supported.
 
-The integration uses the device's web interface (called webconnect). Before you start, make sure you can connect to the solar inverter from your favorite web browser. Devices with the ennexos operating system (like the Tripower X series) and all Energy Meters (SMA Energy Meter and SMA Sunny Home Manager) are not supported.
+The Webconnect option uses the device's web interface. Before you start, make sure you can connect to the solar inverter from your favorite web browser. Devices with the ennexos operating system (like the Tripower X series) and the SMA Energy Meter are not supported through Webconnect.
+
+The SMA Sunny Home Manager 2.0 is supported through the Speedwire option, see [SMA Home Manager 2.0](#sma-home-manager-20) below. Other Home Manager versions and the SMA Energy Meter are not supported.
+
+## SMA Home Manager 2.0
+
+The Home Manager 2.0 sends its measurements as UDP multicast on the local network, about once per second. Home Assistant listens for these messages and creates sensors from them. No login is needed, and no polling is done.
+
+Prerequisites:
+
+- The Home Manager 2.0 is on the same network as Home Assistant.
+- The Speedwire data protocol is enabled on the Home Manager 2.0. The steps are described in the device manual.
+- UDP multicast packets sent to the group `239.12.255.254`, port `9522`, reach the Home Assistant host. If a firewall is active on the host, it must allow incoming UDP traffic on port `9522`.
+
+### Sensors
+
+The Home Manager 2.0 creates the following sensors. Positive grid power means electricity is drawn from the grid. Negative grid power means electricity is fed into the grid.
+
+- **Grid power** (W): net power at the grid connection, calculated as import minus export.
+- **Grid import power** (W): power drawn from the grid.
+- **Grid export power** (W): power fed into the grid.
+- **Grid energy import** (kWh): total energy drawn from the grid.
+- **Grid energy export** (kWh): total energy fed into the grid.
+- **Grid frequency** (Hz): grid frequency.
+- **L1 grid power**, **L2 grid power**, and **L3 grid power** (W): net power for each phase.
+- **L1 voltage**, **L2 voltage**, and **L3 voltage** (V): voltage for each phase.
+- **L1 current**, **L2 current**, and **L3 current** (A): current for each phase.
+
+The sensors become unavailable if no message arrives for 60 seconds.
 
 ## Sensors
 
@@ -169,3 +199,41 @@ The SMA WebConnect module supports a wide variety of sensors, but not all of the
 | battery_discharge_b | kWh | Discharge battery A |
 | battery_discharge_c | kWh | Discharge battery A |
 | inverter_power_limit | W | Power limit of the Inverter |
+
+## Troubleshooting
+
+{% details "No SMA Home Manager 2.0 found" %}
+
+**Symptom:** The setup aborts with "No SMA Home Manager 2.0 found."
+
+Home Assistant listens for a few seconds and did not receive a message from a Home Manager 2.0.
+
+1. Check that the Speedwire data protocol is enabled on the Home Manager 2.0.
+2. Check that the Home Manager 2.0 and Home Assistant are on the same network. Multicast packets are usually not forwarded between subnets or VLANs.
+3. If a firewall is active on the Home Assistant host, allow incoming UDP traffic on port `9522`.
+4. Try the setup again.
+
+{% enddetails %}
+
+{% details "Could not listen for SMA Speedwire telegrams" %}
+
+**Symptom:** The setup aborts with "Could not listen for SMA Speedwire telegrams on this network", or an existing entry does not load.
+
+Home Assistant could not open UDP port `9522`.
+
+1. Check whether another program on the Home Assistant host uses port `9522`, for example another Speedwire or energy meter add-on that does not share the port.
+2. Stop that program, then try the setup again or reload the integration.
+
+{% enddetails %}
+
+{% details "Home Manager sensors become unavailable" %}
+
+**Symptom:** The Home Manager 2.0 sensors show as unavailable.
+
+No message has arrived from the Home Manager 2.0 for 60 seconds.
+
+1. Check that the Home Manager 2.0 is powered on and connected to the network.
+2. Check whether a change to the network, such as a new switch, VLAN, or firewall rule, now blocks multicast packets to `239.12.255.254`.
+3. The sensors become available again as soon as the next message arrives.
+
+{% enddetails %}
