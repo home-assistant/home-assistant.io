@@ -18,6 +18,7 @@
        - **Number of CPUs**: Set to at least **2**.
        - **Use EFI**: Select the checkbox to use UEFI instead of legacy BIOS. Home Assistant requires UEFI to boot.
     5. Select **Next**.
+       - If VirtualBox 7.2.24 on Windows takes you directly to the **Summary** step, cancel the wizard. In the VirtualBox preferences, switch to **Expert** mode. Create a new virtual machine using the same settings, but without a virtual hard disk. Select **Finish** and continue with the next section.
     6. In the **Virtual hard disk** step, select **Do not add a virtual hard disk**.
        - Home Assistant uses the disk image you attach in the next section.
        - If VirtualBox asks whether to continue without a hard disk, select **Continue**.
