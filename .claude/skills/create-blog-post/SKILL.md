@@ -159,7 +159,7 @@ which cwebp || sudo apt-get install -y webp
 - Find the `art` image in `create-blog-post/` (any extension: `.webp`, `.png`, `.jpg`, `.jpeg`)
 - Prefer the original PNG export. If the source is a `.jpg`, `.jpeg`, or lossy `.webp` (`webpinfo` shows `Format: Lossy`), it has already lost quality: ask whether the original PNG is available
 - If the source is already `.webp` and is 1200x630, copy it to `source/images/blog/YYYY-MM-slug/art.webp` without re-encoding it
-- If the source is any other format, convert to lossless WebP: `cwebp -lossless -z 9 input -o source/images/blog/YYYY-MM-slug/art.webp`. Do not use `-q 85` for the hero image: lossy compression leaves blur and halos around text, logos, and flat colors
+- Otherwise, including for a `.webp` of any other size, convert to lossless WebP: `cwebp -lossless -z 9 input -o source/images/blog/YYYY-MM-slug/art.webp`. Do not use `-q 85` for the hero image: lossy compression leaves blur and halos around text, logos, and flat colors
 - Only if the lossless file is larger than 500 KB (usually because the art contains a photo), use `cwebp -q 95 -sharp_yuv` instead
 - The OG image must be exactly 1200x630 pixels. Add `-resize 1200 630` only if the source is larger and has the same aspect ratio. Never upscale a smaller image or stretch one with a different aspect ratio: ask for a new export instead
 - Compare the result with the source at full size, and check that text and logo edges are sharp
