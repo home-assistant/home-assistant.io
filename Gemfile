@@ -18,7 +18,7 @@ group :jekyll_plugins do
 end
 
 gem 'sinatra', '4.2.2'
-gem 'nokogiri', '1.19.8'
+gem 'nokogiri', '1.20.0'
 gem 'ostruct', '0.6.3'
 gem 'bigdecimal', '4.1.4'
 
