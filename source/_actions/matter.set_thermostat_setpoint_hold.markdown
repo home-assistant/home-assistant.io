@@ -9,7 +9,7 @@ related_actions:
 
 Use this action to keep the current target temperature (the setpoint) when the next scheduled temperature change is due. For example, if you're staying up late, you can hold the daytime temperature for another hour without editing the schedule.
 
-The hold applies to the thermostat's current operating mode. Your thermostat must support setpoint holds. The thermostat handles when a timed hold ends. Some thermostats support holds without a time limit but don't let you set a duration.
+The hold applies to the thermostat's current operating mode. Your thermostat must support setpoint holds.
 
 {% include actions/ui_header.md %}
 
@@ -139,6 +139,11 @@ automation: |
 {% endexample %}
 
 {% enddetails %}
+
+## Good to know
+
+- Some thermostats support holds without a time limit but don't let you set a duration. Leave **Duration** empty on those thermostats.
+- The thermostat, not Home Assistant, handles when a timed hold ends.
 
 {% include actions/stuck.md %}
 
