@@ -396,6 +396,18 @@ Matter has no command to stop only one direction. Turning off **Enable charging*
 
 Whether the vehicle actually discharges also depends on the vehicle, the charger settings, and your installation.
 
+## Electricity tariffs
+
+Some electricity meters can switch a load, such as a water heater, on and off with the tariff. If a Matter device reports this, Home Assistant creates a **Required auxiliary load state** sensor. It shows the state that the current tariff period requires for auxiliary load switch 1:
+
+- **On**: The load should be on.
+- **Off**: The load should be off.
+- **No requirement**: The tariff doesn't require a state for the load.
+
+The sensor is **Unknown** when the device doesn't report a required state for the current period.
+
+You can use the sensor in automations, for example, to turn on a smart plug when the tariff requires the load to be on. The sensor is read-only: it can't control the switch of the meter, and it doesn't show whether the load is actually on.
+
 ## Thermostats
 
 Some Matter thermostats can tell whether a room is occupied and use a different target temperature when nobody is there. If your thermostat supports this, you can set these temperatures in Home Assistant. Depending on whether the thermostat can heat, cool, or both, the following entities are created:
