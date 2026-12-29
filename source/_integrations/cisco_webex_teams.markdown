@@ -42,74 +42,7 @@ notify:
 
 Webex clients can render rich text via a whitelisted set of html tags.
 
-For example, you could configure automations to display details in an easy to read fashion like so:
-
-<p class='img'>
-<img src='/images/integrations/cisco_webex_teams/rich_formatting.png' />
-Rich text as displayed in the macOS client.
-</p>
-
-Here are the automations for the above screenshot:
-
-```yaml
-
-# Rich Text Example 1.
-# Show a one line message with a red banner
-- alias: "Notify On Build Failing"
-  triggers:
-    - trigger: webhook
-      webhook_id: build_failed
-  actions:
-    - action: notify.cisco_webex_teams_notify
-      data:
-        message: "<blockquote class=danger>Build 0.89.5 compile failed."
-
-
-# Rich Text Example 2.
-# Show a title and multi-line message with a yellow banner, 
-# with lists, a person mention and a link
-- alias: "Notify On Build Unstable"
-  triggers:
-    - trigger: webhook
-      webhook_id: build_unstable
-  actions:
-    - action: notify.cisco_webex_teams_notify
-      data:
-        title: "<strong>Build 0.89.6 is unstable.</strong>"
-        message: "<blockquote class=warning>Version 0.89.6 failed verifications.
-        
-        <ul>
-          <li> test_osx
-          <li> test_win_lint
-
-          <li>... and 4 more.
-        </ul>
-        <p><@personEmail:sparkbotjeeves@sparkbot.io></p>
-        <p><small><i>View <a href='https://demo/testReport/'>Test Report</a></i></small><br></p>
-        "
-
-# Rich Text Example 3.
-# Show a title and multi-line message with a blue banner, 
-# with lists, a person mention and a link
-- alias: "Notify On Build Passing"
-  triggers:
-    - trigger: webhook
-      webhook_id: build_passed
-  actions:
-    - action: notify.cisco_webex_teams_notify
-      data:
-        title: "<strong>✅ Version 0.89.7 passed all tests and deployed to production!</strong>"
-        message: "<blockquote class=info>Version 0.89.7 passed all verifications.
-        
-        <ul>
-          <li> test_cov
-          <li> test_osx
-          <li> test_win
-          <li> test_linux
-          <li>... and 45 more.
-        </ul>
-        "
-```
+For automations that send rich text messages, see the [Cisco Webex Teams automation examples](#cisco-webex-teams-automation-examples).
 
 The following is a list of the allowed html tags and attributes:
 
@@ -148,3 +81,121 @@ room_id:
 {% endconfiguration %}
 
 To use notifications, please see the [getting started with automation page](/getting-started/automation/).
+
+## Cisco Webex Teams automation examples
+
+Use rich text to show build results in an easy-to-read way in Webex. The following examples create the messages in this screenshot:
+
+<p class='img'>
+<img src='/images/integrations/cisco_webex_teams/rich_formatting.png' />
+Rich text as displayed in the macOS client.
+</p>
+
+Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Notify when a build fails
+
+Show a one-line message with a red banner when a build fails.
+
+- **Trigger**: Webhook
+  - **Webhook ID**: `build_failed`
+- **Action**: Send a notification with cisco_webex_teams_notify
+  - **Message**: The message from the YAML example
+
+{% details "YAML example for a failed build notification" %}
+
+Replace `notify.cisco_webex_teams_notify` with the notify action of your notifier (`notify.NOTIFIER_NAME`).
+
+{% example %}
+automation: |
+  alias: "Notify on build failing"
+  triggers:
+    - trigger: webhook
+      webhook_id: build_failed
+  actions:
+    - action: notify.cisco_webex_teams_notify
+      data:
+        message: "<blockquote class=danger>Build 0.89.5 compile failed."
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Notify when a build is unstable
+
+Show a title and a multi-line message with a yellow banner, with a list, a person mention, and a link, when a build is unstable.
+
+- **Trigger**: Webhook
+  - **Webhook ID**: `build_unstable`
+- **Action**: Send a notification with cisco_webex_teams_notify
+  - **Title** and **Message**: The title and message from the YAML example
+
+{% details "YAML example for an unstable build notification" %}
+
+Replace `notify.cisco_webex_teams_notify` with the notify action of your notifier (`notify.NOTIFIER_NAME`).
+
+{% example %}
+automation: |
+  alias: "Notify on build unstable"
+  triggers:
+    - trigger: webhook
+      webhook_id: build_unstable
+  actions:
+    - action: notify.cisco_webex_teams_notify
+      data:
+        title: "<strong>Build 0.89.6 is unstable.</strong>"
+        message: >
+          <blockquote class=warning>Version 0.89.6 failed verifications.
+
+          <ul>
+            <li> test_osx
+            <li> test_win_lint
+            <li>... and 4 more.
+          </ul>
+          <p><@personEmail:sparkbotjeeves@sparkbot.io></p>
+          <p><small><i>View
+          <a href='https://demo/testReport/'>Test Report</a>
+          </i></small><br></p>
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Notify when a build passes
+
+Show a title and a multi-line message with a blue banner, with a list, when a build passes and is deployed.
+
+- **Trigger**: Webhook
+  - **Webhook ID**: `build_passed`
+- **Action**: Send a notification with cisco_webex_teams_notify
+  - **Title** and **Message**: The title and message from the YAML example
+
+{% details "YAML example for a passed build notification" %}
+
+Replace `notify.cisco_webex_teams_notify` with the notify action of your notifier (`notify.NOTIFIER_NAME`).
+
+{% example %}
+automation: |
+  alias: "Notify on build passing"
+  triggers:
+    - trigger: webhook
+      webhook_id: build_passed
+  actions:
+    - action: notify.cisco_webex_teams_notify
+      data:
+        title: >
+          <strong>✅ Version 0.89.7 passed all tests and deployed to
+          production!</strong>
+        message: >
+          <blockquote class=info>Version 0.89.7 passed all verifications.
+
+          <ul>
+            <li> test_cov
+            <li> test_osx
+            <li> test_win
+            <li> test_linux
+            <li>... and 45 more.
+          </ul>
+{% endexample %}
+
+{% enddetails %}

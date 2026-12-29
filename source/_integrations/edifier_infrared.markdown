@@ -35,12 +35,14 @@ The integration supports the following Edifier speaker models and remote profile
 - R1855DB
 - R2000DB
 - R2730DB
+- RC1000W
 - RC10D1
 - RC13D
 - RC17A
 - RC20G
 - RC31A
 - RC80B
+- S1000W
 - S3000 Pro
 - S360DB
 
@@ -69,6 +71,7 @@ Some models also provide button entities for functionality that is not exposed b
 - **Optical**: Switches the speaker to its optical input.
 - **Coaxial**: Switches the speaker to its coaxial input.
 - **Optical / Coaxial**: Toggles between the optical and coaxial inputs.
+- **Wi-Fi**: Switches the speaker to its Wi-Fi input.
 - **Classic EQ**, **Dynamic EQ**, **Monitor EQ**, and **Vocal EQ**: Select the corresponding equalizer preset.
 - **FX on** and **FX off**: Turn the speaker's sound effects on or off.
 

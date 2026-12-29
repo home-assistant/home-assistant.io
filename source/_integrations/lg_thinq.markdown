@@ -273,31 +273,47 @@ A read-only property which has states is represented as a sensor platform.
 | Dryer<br>Styler<br>Washer<br>Washcombo Main<br>Washcombo Mini<br>Washtower<br>Washtower Dryer<br>Washtower Washer | Current status<br>Delayed start/end<br>Remaining time<br>Total time<br>Cycles |
 | Ventilator | Carbon dioxide<br>PM1<br>PM10<br>PM2.5<br>Sleep timer<br>Temperature<br>Schedule turn-off<br>Schedule turn-on |
 
-## Automation example
+## LG ThinQ automation examples
 
-### Notification, error event
+Use the LG ThinQ notification events to act when an appliance needs attention. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
-> - Guide: [Automating on event](/integrations/event/#automating-on-a-button-press)
-> - Important: guide's step 3, 4
-> - You can select the state change you want to act as trigger in step 4
+{% include docs/paste_yaml_tip.md %}
 
-```yaml
-alias: lack of water example
-description: Toggle switch when air purifier's lack_of_water
-triggers:
-  - trigger: state
-    entity_id:
-      - event.purifier_notification
-actions:
-  - condition: state
-    entity_id: event.purifier_notification
-    attribute: event_type
-    state: lack_of_water
-  - type: toggle
-    device_id: xxxxxxxx
-    entity_id: xxxxxxxx
-    domain: switch
-```
+### Automation: Toggling a switch when the air purifier is out of water
+
+Toggle a switch when the air purifier reports that its water tank is empty. The trigger fires on every new notification of the air purifier, and the condition only continues for the `lack_of_water` notification. For more about automating on event entities, see the [event automation examples](/integrations/event/#event-automation-examples).
+
+- **Trigger**: State changed
+  - **Entity**: Purifier Notification (`event.purifier_notification`)
+- **Condition**: State
+  - **Entity**: Purifier Notification (`event.purifier_notification`)
+  - **Attribute**: Event type
+  - **State**: There is no water in the water tank
+- **Action**: Toggle switch
+  - **Target**: Your switch (`switch.my_switch`)
+
+{% details "YAML example for toggling a switch when the air purifier is out of water" %}
+
+Replace the entity IDs with the ones of your air purifier notification event and your switch.
+
+{% example %}
+automation: |
+  alias: "Lack of water example"
+  triggers:
+    - trigger: state
+      entity_id: event.purifier_notification
+  conditions:
+    - condition: state
+      entity_id: event.purifier_notification
+      attribute: event_type
+      state: lack_of_water
+  actions:
+    - action: switch.toggle
+      target:
+        entity_id: switch.my_switch
+{% endexample %}
+
+{% enddetails %}
 
 ## Troubleshooting
 

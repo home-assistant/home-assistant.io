@@ -1,21 +1,7 @@
 ---
-title: E3/DC
 description: Instructions on how to integrate an E3/DC home power station with Home Assistant over Modbus TCP.
-ha_categories:
-  - energy.solar_batteries
 ha_release: "2026.12"
-ha_iot_class: Local Polling
-ha_codeowners:
-  - '@AlCalzone'
 ha_domain: e3dc
-ha_config_flow: true
-ha_integration_type: device
-ha_platforms:
-  - binary_sensor
-  - diagnostics
-  - sensor
-ha_quality_scale: bronze
-ha_zeroconf: true
 ---
 
 The **E3/DC** {% term integration %} connects Home Assistant to an E3/DC home power station from HagerEnergy over Modbus TCP. It reads the power flows between solar, battery, house, grid and wallboxes.
@@ -89,7 +75,7 @@ These sensors depend on the installed hardware:
 - **Grid power L1**, **Grid power L2** and **Grid power L3**, the power per phase at the grid connection point, if a power meter measures it. They are disabled by default.
 - **Emergency power**, if the power station supports emergency power. It shows whether emergency power is active, inactive or not available. On the S10 E and S10 E PRO, **Motor switch off** means the emergency power motor switch is not in its on position.
 
-These sensors appear as soon as the power station reports the hardware. The integration only checks for a wallbox when it starts, so reload it after you add one.
+These sensors appear as soon as the power station reports the hardware.
 
 These sensors depend on the firmware:
 
@@ -108,6 +94,15 @@ The power station device has these binary sensors:
 - **Feed-in limited**: output is throttled because the maximum feed-in was reached.
 - **Charging lockout period** and **Discharging lockout period**: a lockout time from **Smart Charge** is active. Disabled by default.
 
+### Wallboxes
+
+Each E3/DC wallbox the power station reaches gets its own device, connected through the power station. The devices are numbered by their slot in the power station's wallbox setup, starting with **Wallbox 1**. Each wallbox has these binary sensors:
+
+- **Charging**: a vehicle is charging.
+- **Type 2 plug**: the Type 2 plug is plugged in. The Multi Connect I, Multi Connect II, and efy report it only while the plug is also connected to a vehicle.
+
+Wallboxes appear as soon as the power station reports them, and their sensors become unavailable when it no longer reaches them. If the E3/DC app shows a wallbox that Home Assistant doesn't, check that the IP address in the power station's wallbox settings is the wallbox's current address.
+
 ### Power meters and inverters
 
 Each configured power meter gets its own device, connected through the power station. The meter at the grid connection point is the exception: the power station's grid sensors cover it. Each power meter device has these sensors:
@@ -123,9 +118,165 @@ The power station's own inverter gets its own device, **Inverter 1**, as a part 
 
 Power meters appear as soon as the power station reports them, including ones you add later. An additional inverter that you connect later appears within 10 minutes.
 
+If the power station no longer reports a power meter or an additional inverter, its sensors become unavailable.
+An additional inverter also stops reporting while it sleeps, for example, at night. Its sensors come back when it wakes up.
+
+### Deleting devices
+
+If you removed a power meter, an additional inverter, or a wallbox for good, you can delete its device:
+
+1. Go to {% my devices title="**Settings** > **Devices & services** > **Devices**" %} and select the device.
+2. Select the three-dot {% icon "mdi:dots-vertical" %} menu, and then select **Delete**.
+
+You can only delete the device while the power station doesn't report the part. You can't delete the power station device or **Inverter 1**.
+If the power station reports the part again later, its device comes back.
+## Using the power station in the Energy dashboard
+
+The power station reports power, but no energy totals. The **Energy** dashboard can create the energy sensors from the power sensors. Those sensors start counting when you create them.
+
+**PV power** is never negative, so the dashboard can use it directly:
+
+1. Go to {% my config_energy title="**Settings** > **Dashboards** > **Energy**" %}.
+2. Under **Solar panels**, select **Add solar production**.
+3. Select **PV power** as the power sensor, and select **Save**.
+4. Select **Create** to create the energy sensor.
+
+**Grid power** and **Battery power** change sign with the direction of the flow. The dashboard needs one power sensor per direction, so split each of them in two first:
+
+1. Go to {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %} and select **Create helper** > **Template** > **Sensor**.
+2. Create one sensor for each template below. Set the unit to **W**, the device class to **Power** and the state class to **Measurement**. Replace the entity IDs with those of your power station.
+   - Grid import: {% raw %}`{{ max(states('sensor.e3_dc_s10_x_grid_power') | float(0), 0) }}`{% endraw %}
+   - Grid export: {% raw %}`{{ max(-(states('sensor.e3_dc_s10_x_grid_power') | float(0)), 0) }}`{% endraw %}
+   - Battery charging: {% raw %}`{{ max(-(states('sensor.e3_dc_s10_x_battery_power') | float(0)), 0) }}`{% endraw %}
+   - Battery discharging: {% raw %}`{{ max(states('sensor.e3_dc_s10_x_battery_power') | float(0), 0) }}`{% endraw %}
+3. In each form, under **Additional options**, set **Availability** to {% raw %}`{{ has_value('sensor.e3_dc_s10_x_grid_power') }}`{% endraw %} for the grid sensors, or to {% raw %}`{{ has_value('sensor.e3_dc_s10_x_battery_power') }}`{% endraw %} for the battery sensors. The sensors are then unavailable while the power station is unreachable. Without this, the energy sensors count that time as 0 W.
+4. Go to {% my config_energy title="**Settings** > **Dashboards** > **Energy**" %}.
+5. Under **Electricity grid**, select **Add grid connection**. Set **Type of power measurement** to **Two sensors**, select the grid import and export sensors, and select **Save**. Then select **Create** to create the energy sensors.
+6. Under **Home battery storage**, select **Add battery system**. Under **What does your battery measure?**, select **Only total in and out**. Set **Type of power measurement** to **Two sensors**, select the battery discharging and charging sensors, and select **Save**. Then select **Create** to create the energy sensors.
+
+## E3/DC automation examples
+
+Use the E3/DC sensors to react to power outages and to use surplus solar power. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Notify about a power outage
+
+If the power station supports emergency power, its **Emergency power** sensor changes to **Active** when the grid fails. Send a notification to your phone at that moment, and another one when the grid is back.
+
+- **Trigger**: State changed
+  - **Entity**: E3/DC S10 X Emergency power (`sensor.e3_dc_s10_x_emergency_power`)
+  - **To**: Active
+  - **Trigger ID**: `outage`
+- **Trigger**: State changed
+  - **Entity**: E3/DC S10 X Emergency power (`sensor.e3_dc_s10_x_emergency_power`)
+  - **From**: Active
+  - **To**: Inactive
+  - **Trigger ID**: `restored`
+- **Action**: If-then
+  - **If**: Triggered by `outage`
+  - **Then**: Send a notification via mobile_app_your_phone, with the message `Power outage. The house runs on the battery.`
+  - **Else**: Send a notification via mobile_app_your_phone, with the message `The grid is back.`
+
+{% details "YAML example for a power outage notification" %}
+
+Replace the entity ID with the one of your power station, and `notify.mobile_app_your_phone` with your own notify action.
+
+{% example %}
+automation: |
+  alias: "Notify about a power outage"
+  triggers:
+    - trigger: state
+      entity_id: sensor.e3_dc_s10_x_emergency_power
+      to: "active"
+      id: outage
+    - trigger: state
+      entity_id: sensor.e3_dc_s10_x_emergency_power
+      from: "active"
+      to: "inactive"
+      id: restored
+  actions:
+    - if:
+        - condition: trigger
+          id: outage
+      then:
+        - action: notify.mobile_app_your_phone
+          data:
+            message: "Power outage. The house runs on the battery."
+      else:
+        - action: notify.mobile_app_your_phone
+          data:
+            message: "The grid is back."
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Use surplus solar power
+
+**Grid power** is negative while the power station feeds power into the grid. Turn on a device, such as a pool pump or a heater on a smart plug, after the power station has fed in more than 1500 W for 10 minutes. Turn the device off again after the house has drawn power from the grid for 5 minutes. Set the 1500 W to about the power the device needs.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: E3/DC S10 X Grid power (`sensor.e3_dc_s10_x_grid_power`)
+  - **Below**: `-1500`
+  - **For at least**: 10 minutes
+  - **Trigger ID**: `surplus`
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: E3/DC S10 X Grid power (`sensor.e3_dc_s10_x_grid_power`)
+  - **Above**: `0`
+  - **For at least**: 5 minutes
+  - **Trigger ID**: `import`
+- **Action**: If-then
+  - **If**: Triggered by `surplus`
+  - **Then**: Turn on switch, with the target Pool pump (`switch.pool_pump`)
+  - **Else**: Turn off switch, with the target Pool pump (`switch.pool_pump`)
+
+{% details "YAML example for using surplus solar power" %}
+
+Replace the entity IDs with the ones of your power station and your device.
+
+{% example %}
+automation: |
+  alias: "Run the pool pump on surplus solar power"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.e3_dc_s10_x_grid_power
+      below: -1500
+      for:
+        minutes: 10
+      id: surplus
+    - trigger: numeric_state
+      entity_id: sensor.e3_dc_s10_x_grid_power
+      above: 0
+      for:
+        minutes: 5
+      id: import
+  actions:
+    - if:
+        - condition: trigger
+          id: surplus
+      then:
+        - action: switch.turn_on
+          target:
+            entity_id: switch.pool_pump
+      else:
+        - action: switch.turn_off
+          target:
+            entity_id: switch.pool_pump
+{% endexample %}
+
+{% enddetails %}
+
 ## Data updates
 
 The integration polls the power station every 5 seconds. Every 10 minutes, it also looks for additional inverters that you connected after the integration started.
+
+## Known limitations
+
+- The integration only reads from the power station. It can't change its settings or control the battery.
+- The power station reports no energy counters. To track energy, for example in the Energy dashboard, create an [Integral](/integrations/integration/) helper from a power sensor.
+- **Wallbox power** and **Wallbox solar power** are the totals of all wallboxes. The power station reports no power per wallbox.
+- The power station only reports E3/DC's own wallboxes. A wallbox from another manufacturer doesn't show up.
+- Some firmware, such as H20_2026_44 on the E3/DC One, reports a battery capacity of 0. The integration then creates no **Stored energy**, **Battery capacity**, **Maximum charge power**, or **Maximum discharge power** sensors.
 
 ## Troubleshooting
 

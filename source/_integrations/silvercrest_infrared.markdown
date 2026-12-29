@@ -1,22 +1,10 @@
 ---
-title: SilverCrest Infrared
 description: Integration to control SilverCrest infrared devices using an infrared emitter, and to use their remote in automations with an infrared receiver.
 ha_release: 2026.11
-ha_iot_class: Assumed state
-ha_codeowners:
-  - '@tr4nt0r'
 ha_domain: silvercrest_infrared
-ha_integration_type: device
-ha_categories:
-  - climate.fans_ventilation
-ha_config_flow: true
-ha_platforms:
-  - button
-  - event
-ha_quality_scale: bronze
 ---
 
-The **SilverCrest Infrared** {% term integration %} lets you control SilverCrest infrared devices with any infrared emitter previously configured in Home Assistant. With an infrared receiver, you can also use the device's remote to trigger automations.
+The **SilverCrest Infrared** {% term integration %} lets you control SilverCrest infrared devices with any infrared emitter previously configured in Home Assistant. With an infrared receiver, you can also use the device's remote to trigger automations. [SilverCrest](https://my-silvercrest.com) is a Lidl brand for household appliances and consumer electronics. The product range includes kitchen appliances, electronics, and smart home devices.
 
 Because the integration communicates over infrared, it operates in a one-way, fire-and-forget fashion: commands are sent to the device, but there is no feedback channel to confirm its current state. The integration therefore uses assumed states.
 

@@ -140,58 +140,101 @@ data:
   sound: "notification"
 ```
 
+## LaMetric automation examples
+
+Use the `lametric.send_message` action to show messages with a sound, icon, and priority. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Notifying on arrival
+
+Send a notification to the LaMetric device when someone arrives at school, with a custom sound, icon, and priority. With `cycles` set to `0`, the notification stays on screen until it is dismissed.
+
+- **Trigger**: State changed
+  - **Entity**: Tom mobile (`device_tracker.tom_mobile`)
+  - **From**: Away
+  - **To**: School
+- **Action**: Send a message
+  - **Target**: My LaMetric Message (`notify.my_lametric_message`)
+  - **Message**: Tom has arrived at school!
+  - **Icon ID**: 51
+  - **Sound**: Notification 1
+  - **Cycles**: 0
+  - **Icon type**: Info
+  - **Priority**: Critical
+
+{% details "YAML example for a notification on arrival" %}
+
+Replace the entity ID with the one of your device tracker, `school` with the zone you want, and `notify.my_lametric_message` with the notify entity of your LaMetric device (see [Notifications](#notifications)).
+
+{% example %}
+automation: |
+  alias: "Send notification on arrival at school"
+  triggers:
+    - trigger: state
+      entity_id: device_tracker.tom_mobile
+      from: "not_home"
+      to: "school"
+  actions:
+    - action: lametric.send_message
+      target:
+        entity_id: notify.my_lametric_message
+      data:
+        message: "Tom has arrived at school!"
+        sound: "notification"
+        icon: "51"
+        cycles: 0
+        priority: "critical"
+        icon_type: "info"
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Showing a doorbell notification with sound
+
+Play a sound and show a message on the LaMetric device when the doorbell is pressed.
+
+- **Trigger**: State changed
+  - **Entity**: Doorbell (`binary_sensor.doorbell`)
+  - **From**: Off
+  - **To**: On
+- **Action**: Send a message
+  - **Target**: My LaMetric Message (`notify.my_lametric_message`)
+  - **Message**: Ding dong!
+  - **Icon ID**: a13710
+  - **Sound**: Knock knock
+  - **Icon type**: Alert
+  - **Priority**: Critical
+
+{% details "YAML example for a doorbell notification with sound" %}
+
+Replace the entity ID with the one of your doorbell, and `notify.my_lametric_message` with the notify entity of your LaMetric device (see [Notifications](#notifications)).
+
+{% example %}
+automation: |
+  alias: "Doorbell notification"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.doorbell
+      from: "off"
+      to: "on"
+  actions:
+    - action: lametric.send_message
+      target:
+        entity_id: notify.my_lametric_message
+      data:
+        message: "Ding dong!"
+        sound: "knock-knock"
+        icon: "a13710"
+        priority: critical
+        icon_type: alert
+{% endexample %}
+
+{% enddetails %}
+
 ## Data updates
 
 The integration polls the LaMetric device every 30 seconds over the local network for the latest state.
-
-## LaMetric automation examples
-
-### Automation: Notify on arrival
-
-Send a notification to the LaMetric device when someone arrives at school, with a custom sound, icon, and priority:
-
-```yaml
-alias: "Send notification on arrival at school"
-triggers:
-  - trigger: state
-    entity_id: device_tracker.tom_mobile
-    from: "not_home"
-    to: "school"
-actions:
-  - action: lametric.send_message
-    target:
-      entity_id: notify.my_lametric_message
-    data:
-      message: "Tom has arrived at school!"
-      sound: "notification"
-      icon: "51"
-      cycles: 0
-      priority: "critical"
-      icon_type: "info"
-```
-
-### Automation: Doorbell notification with sound
-
-Play a sound and show a message on the LaMetric device when the doorbell is pressed:
-
-```yaml
-alias: "Doorbell notification"
-triggers:
-  - trigger: state
-    entity_id: binary_sensor.doorbell
-    from: "off"
-    to: "on"
-actions:
-  - action: lametric.send_message
-    target:
-      entity_id: notify.my_lametric_message
-    data:
-      message: "Ding dong!"
-      sound: "knock-knock"
-      icon: "a13710"
-      priority: critical
-      icon_type: alert
-```
 
 ## Notification sounds
 

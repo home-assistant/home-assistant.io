@@ -33,11 +33,11 @@ Color:
   description: The color of the icon and background accent. Accepts a [color token](#available-colors) or a hex color code. Defaults to the primary color of your theme.
 Vertical:
   description: Displays the icon above the label instead of next to it.
-Tap action:
+On tap:
   description: The action taken when the card is tapped. For more information, see the [action documentation](/dashboards/actions/#tap-action).
-Hold action:
+On hold:
   description: The action taken when the card is tapped and held. For more information, see the [action documentation](/dashboards/actions/#hold-action).
-Double tap action:
+On double tap:
   description: The action taken when the card is double-tapped. For more information, see the [action documentation](/dashboards/actions/#double-tap-action).
 {% endconfiguration_basic %}
 

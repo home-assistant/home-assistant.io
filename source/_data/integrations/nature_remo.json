@@ -17,6 +17,7 @@
     "cloud"
   ],
   "platforms": [
+    "diagnostics",
     "sensor"
   ]
 }
