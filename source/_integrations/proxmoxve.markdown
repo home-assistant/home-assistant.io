@@ -168,6 +168,8 @@ Some entities are not enabled by default. You can enable them from the device pa
 - **Disk usage** and **Max disk usage**: Disk space in use and total disk space of the node/VM/LXC.
 - **Memory usage** and **Memory usage percentage**: The amount of memory in use, and the percentage of memory in use, on the node/VM/LXC.
 - **Max memory usage**: Total amount of memory of the node/VM/LXC.
+- **Swap usage** and **Swap usage percentage**: The amount of swap in use, and the percentage of swap in use, on the LXC. The percentage shows **Unknown** if no swap is assigned to the LXC.
+- **Max swap usage**: Total amount of swap assigned to the LXC.
 - **Network input** and **Network output**: Amount of incoming and outgoing network traffic since the VM/LXC started.
 - **Status** (node): Shows whether the node is **Online** or **Offline**.
 - **Status** (VM/LXC): Shows whether the VM/LXC is **Running**, **Stopped**, or **Suspended**.
