@@ -27,11 +27,14 @@ You can add images, videos, and audio files. Each file can be up to 20 MB. The f
 
 1. Go to {% my media_browser title="**Media** > **My media**" %}.
 2. Open the folder where you want to add the files.
-3. In the top-right corner, select {% icon "mdi:folder-edit" %} **Manage**.
-   - Result: The **Media management** dialog opens.
-4. Select {% icon "mdi:upload" %} **Add media**, and choose the files on your device.
-   - Result: The files show up in the list. If a file can't be uploaded, Home Assistant shows **Upload failed** with the reason.
-5. If you uploaded the wrong file, [remove it](#removing-media-using-the-media-browser).
+3. Choose how to add your files.
+   - Drag images, videos, or audio files from your computer and drop them into the open folder in the media browser.
+   - In the top-right corner, select {% icon "mdi:folder-edit" %} **Manage**.
+     In the **Media management** dialog, select {% icon "mdi:upload" %} **Add media** and choose the files on your device.
+
+   The files show up in the folder.
+   If a file can't be uploaded, Home Assistant shows **Upload failed** with the reason.
+4. If you uploaded the wrong file, [remove it](#removing-media-using-the-media-browser).
 
 ## Removing media using the media browser
 
