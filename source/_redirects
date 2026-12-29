@@ -834,6 +834,7 @@ layout: null
 /getting-started/installation-synology /installation/ 301
 
 # Other blog redirects
+/images/blog/2026-12-home-assistant-installer/art.webp /images/blog/2026-12-home-assistant-installer/hero.webp 301
 /blog/2017/02/22/home-assistant-tshirts-have-arrived/ /blog/2026/02/19/open-home-foundation-merch-store-announcement/ 301!
 
 # Templating documentation reorganization
