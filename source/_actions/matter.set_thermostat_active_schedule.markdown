@@ -5,7 +5,6 @@ domain: matter
 description: "Activates a schedule stored on a Matter thermostat by name or handle."
 related_actions:
   - matter.get_thermostat_schedules
-  - matter.set_thermostat_setpoint_hold
 ---
 
 Use this action to switch between schedules stored on your Matter thermostat. For example, you can switch from your usual workweek schedule to a weekend schedule on a day off.

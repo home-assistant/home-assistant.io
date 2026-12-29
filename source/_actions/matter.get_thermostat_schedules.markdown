@@ -6,7 +6,6 @@ response: required
 description: "Returns a Matter thermostat's stored schedules, active schedule handle, and schedule limits."
 related_actions:
   - matter.set_thermostat_active_schedule
-  - matter.set_thermostat_setpoint_hold
 ---
 
 Use this action to find out which schedule your Matter thermostat is following and when it changes the target temperature. You can also look up a schedule's handle, an identifier you can use to [activate the schedule](/actions/matter.set_thermostat_active_schedule/) even if it has no name.
