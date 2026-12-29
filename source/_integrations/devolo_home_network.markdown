@@ -97,6 +97,121 @@ Since firmware 7.10 also the following device without Wi-Fi can be used as long 
 - Magic 1 LAN 1-1
 - Gigabridge
 
+## devolo Home Network automation examples
+
+Use the devolo sensors, buttons, and switches to keep your network running smoothly. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Restart the PLC device on loss of pairing
+
+PLC networks are sometimes flaky. To restore a network's state, it can help to restart the PLC device attached to the router when the number of PLC devices is lower than expected. If you use this automation, keep in mind that some devices might be on standby. In this example, the expected number of devices is 3.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: devolo 001 Connected PLC devices (`sensor.devolo_001_connected_plc_devices`)
+  - **Below**: `3`
+  - **For at least**: 10 minutes
+- **Action**: Press button
+  - **Target**: devolo 001 Restart device (`button.devolo_001_restart_device`)
+
+{% details "YAML example for restarting the PLC device" %}
+
+Replace the entity IDs with the ones of your devolo device.
+
+{% example %}
+automation: |
+  alias: "PLC feeder restart"
+  description: >
+    Restart the device connected to the router if the number of PLC devices
+    is unexpectedly low
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.devolo_001_connected_plc_devices
+      below: 3
+      for:
+        minutes: 10
+  actions:
+    - action: button.press
+      target:
+        entity_id: button.devolo_001_restart_device
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Notify on data rate drop
+
+Noise on the electric wire can significantly disturb PLC data rates. A notification close to a drop can help you find what caused it. This example uses a drop of more than 25% as the threshold.
+
+- **Trigger**: State changed
+  - **Entity**: devolo 001 PLC downlink PHY rate (devolo 002) (`sensor.devolo_001_plc_downlink_phy_rate_devolo_002`) and devolo 001 PLC uplink PHY rate (devolo 002) (`sensor.devolo_001_plc_uplink_phy_rate_devolo_002`)
+- **Condition**: Template
+  - **Value template**: The template from the YAML example, which only continues when the new value is less than 75% of the previous value
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: PLC data rate dropped
+  - **Message**: The sensor name, new data rate, and unit, using the template from the YAML example
+
+{% details "YAML example for a data rate drop notification" %}
+
+Replace the entity IDs with the ones of your devolo devices and notification device.
+
+{% example %}
+automation: |
+  alias: "PLC data rate"
+  description: "PLC data rate dropped more than 25%"
+  triggers:
+    - trigger: state
+      entity_id:
+        - sensor.devolo_001_plc_downlink_phy_rate_devolo_002
+        - sensor.devolo_001_plc_uplink_phy_rate_devolo_002
+  conditions:
+    - >
+      {{ (trigger.to_state.state | float(0)
+          / trigger.from_state.state | float(1)) < 0.75 }}
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        title: "PLC data rate dropped"
+        message: >
+          PLC data rate of {{ trigger.to_state.name }} dropped to
+          {{ trigger.to_state.state }}
+          {{ trigger.to_state.attributes.unit_of_measurement }}
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Turn the guest Wi-Fi on and off at set times
+
+You might want to offer your guest Wi-Fi only during the day and turn it off at night. Toggle the guest Wi-Fi at 08:00 and at 17:00.
+
+- **Trigger**: Time
+  - **At time**: `08:00` and `17:00`
+- **Action**: Toggle switch
+  - **Target**: devolo 001 Enable guest Wi-Fi (`switch.devolo_001_enable_guest_wifi`)
+
+{% details "YAML example for toggling the guest Wi-Fi" %}
+
+Replace `switch.devolo_001_enable_guest_wifi` with the entity ID of your guest Wi-Fi switch.
+
+{% example %}
+automation: |
+  alias: "Toggle guest Wi-Fi"
+  description: "Turn guest Wi-Fi on and off"
+  triggers:
+    - trigger: time
+      at:
+        - "08:00:00"
+        - "17:00:00"
+  actions:
+    - action: switch.toggle
+      target:
+        entity_id: switch.devolo_001_enable_guest_wifi
+{% endexample %}
+
+{% enddetails %}
+
 ## Known limitations
 
 This integration only supports using the API the devolo Home Network App uses. The device website usually offers additional features. However, these features are not available via API and thus cannot be supported until devolo adds them to the API.
@@ -106,83 +221,6 @@ This integration only supports using the API the devolo Home Network App uses. T
 ### Gigabridge
 
 The devolo Gigabridge is the only device that comes with a default password. However, it seems that in factory default the password works for the device website but not for the API. If you give the device a new password via the website, it is applied to both and the integration starts working. Even using the same password again works.
-
-## Example automations
-
-### Restart PLC device on loss of pairing
-
-PLC networks are sometimes flaky. To restore a network's state, it's sometimes a good idea to reboot the PLC device attached to the router if the number of PLC devices is lower than expected. If you apply this automation, keep in mind that devices might be expected on standby. In this example, the expected number of devices is 3.
-
-
-```yaml
-alias: "PLC Feeder Restart"
-description: "Restart device connected to the router if number of PLC devices is unexpected low"
-triggers:
-  - trigger: numeric_state
-    entity_id:
-      - sensor.devolo_001_connected_plc_devices  # Replace with your device's sensor
-    for:
-      hours: 0
-      minutes: 10
-      seconds: 0
-    below: 3
-actions:
-  - action: button.press
-    target:
-      entity_id: button.devolo_001_restart_device  # Replace with your device's button
-```
-
-
-### Notify on data rate drop
-
-Noise on the electric wire can significant disturb PLC data rates. A notification close to a drop can help identify the action that lead to the drop. The following example takes 25% as threshold.
-
-
-```yaml
-alias: "PLC data rate"
-description: "PLC data rate dropped more than 25%"
-triggers:
-  - entity_id:
-      - sensor.devolo_001_plc_downlink_phy_rate_devolo_002  # Replace with your device's sensors
-      - sensor.devolo_001_plc_uplink_phy_rate_devolo_002
-    trigger: state
-conditions:
-  - condition: template
-    value_template: >-
-      # Checks if new value is less than 75% of previous value
-      {{ (trigger.to_state.state|float / trigger.from_state.state|float) < 0.75 }}
-actions:
-  - action: notify.send_message
-    target:
-      entity_id: notify.my_device
-    data:
-      message: >-
-        PLC data rate of {{ trigger.to_state.name }} dropped to {{
-        trigger.to_state.state }}
-        {{trigger.to_state.attributes.unit_of_measurement}}
-      title: PLC data rate dropped
-```
-
-
-### Enable guest wifi on time basis
-
-You might want to expose your guest wifi only during the day but turn it off at night.
-
-
-```yaml
-alias: "Toggle guest Wi-Fi"
-description: "Turn Guest Wi-Fi on and off"
-triggers:
-  - trigger: time
-    at: 
-    - "08:00:00"
-    - "17:00:00"
-actions:
-  - action: switch.toggle
-    target:
-      entity_id: switch.devolo_001_enable_guest_wifi  # Replace with your device's switch
-```
-
 
 ## Removing the integration
 

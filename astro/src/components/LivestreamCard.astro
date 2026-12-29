@@ -156,8 +156,16 @@ const thumbnail = videoId ? await bestThumbnailAtBuild(videoId) : undefined;
 
     &[data-state="upcoming"] .livestream-card__thumb,
     &[data-state="past"] .livestream-card__thumb,
-    &[data-state="live"][data-player="pending"] .livestream-card__thumb {
+    &[data-state="live"][data-player="pending"] .livestream-card__thumb,
+    &[data-state="live"][data-player="loading"] .livestream-card__thumb {
       display: block;
+    }
+
+    // Loading: the player is in the layout so it can start, but stays
+    // invisible over the thumbnail until it reports that it is playing.
+    &[data-state="live"][data-player="loading"] .livestream-card__player {
+      display: block;
+      opacity: 0;
     }
 
     &[data-state="live"][data-player="ready"] .livestream-card__player {

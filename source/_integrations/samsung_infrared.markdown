@@ -95,31 +95,32 @@ If you pair the Samsung Infrared integration with a smart plug with power monito
 {% details "YAML example for turning off the TV when the room is empty" %}
 
 {% example %}
-alias: "Turn TV off if the room is empty"
-triggers:
-  - trigger: occupancy.cleared
-    target:
-      entity_id: binary_sensor.living_room_occupancy
-    options:
-      for:
-        minutes: 15
-conditions:
-  - condition: power.is_value
-    target:
-      entity_id: sensor.tv_power
-    options:
-      behavior: any
-      for: '00:01:00'
-      threshold:
-        type: above
-        value:
-          active_choice: number
-          number: 10
-          unit_of_measurement: W
-actions:
-  - action: button.press
-    target:
-      entity_id: button.samsung_tv_power
+automation: |
+  alias: "Turn TV off if the room is empty"
+  triggers:
+    - trigger: occupancy.cleared
+      target:
+        entity_id: binary_sensor.living_room_occupancy
+      options:
+        for:
+          minutes: 15
+  conditions:
+    - condition: power.is_value
+      target:
+        entity_id: sensor.tv_power
+      options:
+        behavior: any
+        for: "00:01:00"
+        threshold:
+          type: above
+          value:
+            active_choice: number
+            number: 10
+            unit_of_measurement: W
+  actions:
+    - action: button.press
+      target:
+        entity_id: button.samsung_tv_power
 {% endexample %}
 
 {% enddetails %}
@@ -128,30 +129,23 @@ actions:
 
 You could also configure an automation to turn a TV on in the morning.
 
- - **Trigger**: Time: It is 9:00 am
+- **Trigger**: Time
+  - **At time**: 09:00
 - **Action**: Press button
+  - **Target**: Samsung TV power (`button.samsung_tv_power`)
 
 {% details "YAML example for turning on the TV at 09:00 every day" %}
 
 {% example %}
-triggers:
-  - trigger: time
-    at: '09:00:00'
-    weekday:
-      - mon
-      - tue
-      - wed
-      - thu
-      - fri
-      - sat
-      - sun
-conditions: []
-actions:
-  - action: button.press
-    metadata: {}
-    target:
-      entity_id: button.samsung_tv_power
-    data: {}
+automation: |
+  alias: "Turn on the TV in the morning"
+  triggers:
+    - trigger: time
+      at: "09:00:00"
+  actions:
+    - action: button.press
+      target:
+        entity_id: button.samsung_tv_power
 {% endexample %}
 
 {% enddetails %}

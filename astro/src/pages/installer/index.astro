@@ -1,0 +1,749 @@
+---
+// The Home Assistant Installer download page, /installer/.
+//
+// The front door to the installer: download it, then find the guide for
+// the system Home Assistant will run on. The steps themselves stay in the
+// documentation (/installation/installer/ and the guide of each system);
+// this page links there and repeats none of them. People who come here
+// looking for installation steps are sent to the right guide in the
+// second section.
+//
+// A page of its own, with no Jekyll version. The release comes from
+// source/_data/installer_data.json (rake installer_data), read and checked
+// by src/lib/installer.mjs; the same file feeds the
+// /installer/download/<platform> redirects the documentation links to.
+//
+// Right next to the download, the hero points out the easier way:
+// Home Assistant Green, which comes with Home Assistant installed. Its buy
+// button opens the same distributor dialog as the product pages.
+//
+// Without JavaScript, the page lists the downloads for every platform. A
+// small script below detects the visitor's computer and puts its
+// download first. Phones and tablets get a note instead: the installer
+// runs on a computer.
+import Site from "../../layouts/Site.astro";
+import Button from "../../components/Button.astro";
+import BuyDialog from "../../components/BuyDialog.astro";
+import Icon from "../../components/Icon.astro";
+import Label from "../../components/Label.astro";
+import NoBreak from "../../components/NoBreak.astro";
+import { loadInstaller } from "../../lib/installer.mjs";
+import { platforms, steps, systems } from "./_content";
+
+const installer = loadInstaller();
+
+const title = "Download the Home Assistant Installer";
+const description =
+  "Download the Home Assistant Installer for Windows, macOS, or Linux. It installs Home Assistant on a Raspberry Pi, a mini PC, a Proxmox server, and more.";
+
+// "Version 1.0.0-beta.6 · Pre-release · December 21, 2026", without the
+// parts the release data doesn't have.
+const versionLine = installer.version
+  ? [`Version ${installer.version}`, installer.prerelease && "Pre-release", installer.releasedOn]
+      .filter(Boolean)
+      .join(" · ")
+  : null;
+
+const docs = "/installation/installer/";
+---
+
+<Site title={title} description={description} image="/images/installation/installer/path-selection.png">
+  <main class="installer">
+    <!-- "Home Assistant" never breaks across lines anywhere on the page,
+         and neither does "Home Assistant Green". The longer name goes
+         first, because the phrases are joined in order. -->
+    <NoBreak phrases={["Home Assistant Green", "Home Assistant"]}>
+    <section class="hero" aria-labelledby="installer-title">
+      <div class="hero-text">
+        <Label>Home Assistant Installer</Label>
+        <h1 id="installer-title">Install Home Assistant from your computer</h1>
+        <p class="lead">
+          The Home Assistant Installer is an app for your computer. It installs Home Assistant on a Raspberry Pi,
+          a mini PC, a Proxmox server, and more, and guides you through every step.
+        </p>
+
+        <div class="download" data-installer-download>
+          {
+            platforms.map((platform) => {
+              const main = installer.downloads[platform.downloads[0].key];
+              return (
+                <div class:list={["detected", `detected--${platform.id}`]}>
+                  <Button href={main.url} icon="download" data-download={platform.downloads[0].key}>
+                    {platform.downloads[0].label}
+                  </Button>
+                  <p class="detected-meta">
+                    {[versionLine, main.size].filter(Boolean).join(" · ")}
+                    <br />
+                    {platform.requirement}
+                  </p>
+                  {platform.downloads.length > 1 && (
+                    <p class="detected-meta">
+                      Also available as a{" "}
+                      {platform.downloads.slice(1).map(({ key, format }, index) => (
+                        <>
+                          {index > 0 && " or "}
+                          <a class="platform-alternative" href={installer.downloads[key].url} data-download={key}>{format}</a>
+                        </>
+                      ))}{" "}
+                      package.
+                    </p>
+                  )}
+                </div>
+              );
+            })
+          }
+
+          <p class="phone-note">
+            <Icon name="cellphone" />
+            <span>
+              The installer runs on a computer. To download it, open this page on your Windows, Mac, or Linux
+              computer.
+            </span>
+          </p>
+
+          <h2 class="platforms-title">
+            <span class="platforms-title--all">Download the installer</span>
+            <span class="platforms-title--other">Other computers</span>
+          </h2>
+          <ul class="platforms">
+            {
+              platforms.map((platform) => {
+                const [main, ...alternatives] = platform.downloads;
+                return (
+                  <li class:list={["platform", `platform--${platform.id}`]}>
+                    <span class="platform-icon">
+                      <Icon name={platform.icon} />
+                    </span>
+                    <span class="platform-text">
+                      <span class="platform-name">{platform.name}</span>
+                      <span class="platform-requirement">{platform.requirement}</span>
+                    </span>
+                    <span class="platform-links">
+                      <Button href={installer.downloads[main.key].url} outline icon="download" data-download={main.key}>
+                        {main.label.replace("Download for ", "")}
+                      </Button>
+                      {alternatives.length > 0 && (
+                        <span class="platform-alternatives">
+                          {alternatives.map(({ key, label }, index) => (
+                            <>
+                              {index > 0 && " · "}
+                              <a class="platform-alternative" href={installer.downloads[key].url} data-download={key}>{label}</a>
+                            </>
+                          ))}
+                        </span>
+                      )}
+                    </span>
+                  </li>
+                );
+              })
+            }
+          </ul>
+          {versionLine && <p class="platforms-meta">{versionLine}</p>}
+        </div>
+      </div>
+
+      <div class="hero-side">
+        <figure class="hero-image">
+          <img
+            src="/images/installation/installer/path-selection.png"
+            width="1280"
+            height="720"
+            alt="The Home Assistant Installer asks what you would like to install on: Home Assistant hardware, Raspberry Pi & other boards, Mini PC or other computer, Proxmox server, Virtual machine, or Other options"
+            fetchpriority="high"
+          />
+        </figure>
+
+        <aside class="green-offer" aria-labelledby="green-title">
+          <img
+            class="green-image"
+            src="/images/green/ha-green-photo-front-p-800.jpg"
+            width="800"
+            height="533"
+            alt="Home Assistant Green"
+          />
+          <div class="green-text">
+            <h2 id="green-title">Rather skip installing? Get Home Assistant Green</h2>
+            <p>
+              Home Assistant Green comes with Home Assistant already installed. Plug it into power and your
+              network, and you're ready to start. No installer, no SD card, nothing to prepare.
+            </p>
+            <div class="green-actions">
+              <Button href="#buy" scheme="green" onDark data-buy-dialog data-buy-context="installer">
+                Buy Home Assistant Green
+              </Button>
+              <a href="/green/">Learn more about Home Assistant Green</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="systems" aria-labelledby="systems-title">
+      <h2 id="systems-title">Looking for the installation steps?</h2>
+      <p class="section-lead">
+        Every system has its own guide: what you need, how to prepare it, and how the installer takes it from
+        there. Pick the one Home Assistant will run on.
+      </p>
+      <ul class="system-list">
+        {
+          systems.map((system) => (
+            <li>
+              <a class="system" href={system.href}>
+                <img class="system-image" src={system.image} width="64" height="64" alt="" loading="lazy" />
+                <span class="system-text">
+                  <span class="system-title">{system.title}</span>
+                  <span class="system-description">{system.text}</span>
+                </span>
+                <span class="system-arrow" aria-hidden="true">
+                  <Icon name="arrow-right" />
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <ul class="system-more">
+        <li>
+          Not sure what to run Home Assistant on?{" "}
+          <a href="/installation/">Compare your options</a>.
+        </li>
+        <li>
+          Want Home Assistant next to other things on a server or NAS you already have?{" "}
+          <a href="/installation/shared/">Add Home Assistant to a system you already use</a>.
+        </li>
+      </ul>
+    </section>
+
+    <section class="how" aria-labelledby="how-title">
+      <h2 id="how-title">How it works</h2>
+      <ol class="steps">
+        {
+          steps.map((step) => (
+            <li class="step">
+              <span class="step-title">{step.title}</span>
+              <span class="step-text">{step.text}</span>
+            </li>
+          ))
+        }
+      </ol>
+      <p>
+        <a href={docs}>Learn more about the Home Assistant Installer</a>
+      </p>
+    </section>
+
+    <section class="more" aria-labelledby="more-title">
+      <h2 id="more-title">More about the installer</h2>
+      <ul class="more-list">
+        <li><a href={`${docs}#updating-the-home-assistant-installer`}>Updating the installer</a></li>
+        <li><a href={`${docs}#removing-the-home-assistant-installer`}>Removing the installer</a></li>
+        <li><a href="/installation/troubleshooting/">Troubleshooting installation problems</a></li>
+        <li>
+          <a href={installer.releaseUrl}>
+            {installer.version ? `What's new in version ${installer.version}` : "What's new in the installer"}
+          </a>
+        </li>
+        <li><a href="https://github.com/home-assistant/installer">Source code on GitHub</a></li>
+      </ul>
+    </section>
+    </NoBreak>
+  </main>
+
+  <BuyDialog product="green" />
+</Site>
+
+<script>
+  import { track } from "../../lib/analytics";
+
+  // Which download to put first: the computer the visitor is on, "phone"
+  // for phones, tablets and Chromebooks (the installer doesn't run there),
+  // or nothing when it's unclear, which keeps the plain list.
+  function detectPlatform(): string | null {
+    const agent = navigator.userAgent;
+    const hints = (navigator as { userAgentData?: { platform?: string; mobile?: boolean } }).userAgentData;
+    const platform = hints?.platform || navigator.platform || "";
+
+    if (hints?.mobile || /Android|iPhone|iPad|iPod|CrOS/i.test(agent)) return "phone";
+    // An iPad asks for the desktop site and says it's a Mac; its touch
+    // screen gives it away.
+    if (/Mac/i.test(platform) && navigator.maxTouchPoints > 1) return "phone";
+    if (/Win/i.test(platform)) return "windows";
+    if (/Mac/i.test(platform)) return "macos";
+    // The Linux builds are for Intel and AMD processors only.
+    if (/Linux/i.test(platform) && !/arm|aarch64/i.test(platform)) return "linux";
+    return null;
+  }
+
+  const download = document.querySelector<HTMLElement>("[data-installer-download]");
+  if (download) {
+    const detected = detectPlatform();
+    if (detected) download.dataset.platform = detected;
+
+    download.addEventListener("click", (event) => {
+      const link = (event.target as Element).closest<HTMLElement>("[data-download]");
+      if (!link) return;
+      track("Installer download", { file: link.dataset.download ?? "", detected: detected ?? "none" });
+    });
+  }
+</script>
+
+<style lang="scss">
+  @use "../../styles/breakpoints";
+  @use "../../styles/layout";
+
+  .installer {
+    --layout-max-width: var(--layout-product-width);
+    color: var(--color-ink);
+    font-size: var(--font-size-large);
+    line-height: 1.5;
+  }
+
+  /* Links in running text. The buttons and the system tiles have their
+     own colors. */
+  .system-more a,
+  .how a,
+  .more-list a,
+  .platform-alternative {
+    color: var(--color-link);
+  }
+
+  section {
+    @include layout.container;
+    padding-block: var(--space-xxlarge);
+  }
+
+  h1,
+  h2 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
+  h2 {
+    font-size: var(--font-size-heading);
+    margin: 0 0 var(--space-large);
+  }
+
+  .section-lead {
+    color: var(--color-ink-muted);
+    margin: 0 0 var(--space-xlarge);
+    max-width: var(--layout-reading-width);
+  }
+
+  /* The hero: the pitch and the download, with a screenshot of the
+     installer next to them on wide screens. */
+
+  .hero {
+    background: var(--color-surface-light);
+    display: grid;
+    gap: var(--space-xxlarge);
+
+    h1 {
+      font-size: var(--font-size-title);
+      margin: var(--space-large) 0;
+    }
+  }
+
+  .lead {
+    color: var(--color-ink-muted);
+    font-size: var(--font-size-prose);
+    margin: 0 0 var(--space-xlarge);
+    max-width: 40rem;
+  }
+
+  /* Lined up with the text column at both ends: the screenshot at the
+     top, the Green card at the bottom. */
+  .hero-side {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xlarge);
+    justify-content: space-between;
+  }
+
+  /* On phones the Green card comes straight after the download, above the
+     screenshot of an app that doesn't run there anyway. */
+  .green-offer {
+    order: -1;
+  }
+
+  @media only screen and (min-width: breakpoints.$desk) {
+    .green-offer {
+      order: 0;
+    }
+  }
+
+  .hero-image {
+    margin: 0;
+
+    img {
+      border-radius: var(--radius-medium);
+      box-shadow: var(--shadow-panel);
+      display: block;
+      height: auto;
+      width: 100%;
+    }
+  }
+
+  @media only screen and (min-width: breakpoints.$desk) {
+    .hero {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      padding-block: var(--space-xxxlarge);
+    }
+  }
+
+  /* The easier way: Home Assistant Green, on a dark card so it stands
+     apart from the installer around it. Not `.green`: that is the
+     Button's scheme class, and the card's styles would reach it. */
+
+  .green-offer {
+    align-items: start;
+    background: var(--color-ink);
+    border-radius: var(--radius-medium);
+    color: var(--color-text-inverse);
+    display: grid;
+    gap: var(--space-large);
+    grid-template-columns: 5rem minmax(0, 1fr);
+    padding: var(--space-xlarge);
+
+    h2 {
+      font-size: var(--font-size-xlarge);
+      margin: 0 0 var(--space-small);
+    }
+
+    p {
+      color: var(--color-text-inverse-muted);
+      font-size: var(--font-size-medium);
+      margin: 0 0 var(--space-large);
+    }
+
+    a:not(:global(.button)) {
+      color: var(--color-green);
+      font-size: var(--font-size-medium);
+    }
+  }
+
+  /* The photo is 3:2; the card shows the device in a square. */
+  .green-image {
+    aspect-ratio: 1;
+    border-radius: var(--radius-small);
+    display: block;
+    height: auto;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  .green-actions {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-medium) var(--space-xlarge);
+  }
+
+  @media only screen and (min-width: breakpoints.$tab) {
+    .green-offer {
+      grid-template-columns: 7.5rem minmax(0, 1fr);
+    }
+  }
+
+  /* The download. Every part below is in the page for every visitor; the
+     platform the script detected (data-platform) picks which show. */
+
+  .detected,
+  .phone-note,
+  .platforms-title--other {
+    display: none;
+  }
+
+  /* The main download is a size up from the Button's own. Its icon
+     circle grows with it, so it keeps the same even inset (0.5rem) on
+     the top, bottom and right as a regular button. */
+  .detected {
+    margin-bottom: var(--space-xxlarge);
+
+    :global(.button) {
+      font-size: var(--font-size-large);
+      min-height: 3rem;
+    }
+
+    :global(.button > .icon) {
+      font-size: var(--font-size-large);
+      height: 2rem;
+      width: 2rem;
+    }
+  }
+
+  .detected-meta {
+    color: var(--color-ink-muted);
+    font-size: var(--font-size-medium);
+    margin: var(--space-medium) 0 0;
+  }
+
+  @each $platform in windows, macos, linux {
+    .download[data-platform="#{$platform}"] {
+      .detected--#{$platform} {
+        display: block;
+      }
+
+      .platform--#{$platform} {
+        display: none;
+      }
+
+      .platforms-title--all,
+      .platforms-meta {
+        display: none;
+      }
+
+      .platforms-title--other {
+        display: inline;
+      }
+    }
+  }
+
+  .download[data-platform="phone"] .phone-note {
+    align-items: flex-start;
+    background: var(--color-light-blue);
+    border-radius: var(--radius-small);
+    display: flex;
+    gap: var(--space-medium);
+    margin: 0 0 var(--space-xlarge);
+    padding: var(--space-large);
+
+    :global(.icon) {
+      font-size: var(--font-size-xxlarge);
+    }
+  }
+
+  .platforms-title {
+    font-size: var(--font-size-large);
+    margin: 0 0 var(--space-medium);
+  }
+
+  .platforms {
+    display: grid;
+    gap: var(--space-small);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .platform {
+    align-items: center;
+    background: var(--color-surface);
+    border-radius: var(--radius-small);
+    display: grid;
+    gap: var(--space-small) var(--space-medium);
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: var(--space-medium) var(--space-large);
+  }
+
+  .platform-icon {
+    font-size: var(--font-size-xxlarge);
+    line-height: 1;
+  }
+
+  .platform-name {
+    display: block;
+    font-family: var(--font-heading);
+    font-weight: 700;
+  }
+
+  .platform-requirement {
+    color: var(--color-ink-muted);
+    display: block;
+    font-size: var(--font-size-small);
+  }
+
+  /* On phones the links sit under the name, lined up with it. Packages sit
+     under the download button they belong to. */
+  .platform-links {
+    align-items: flex-start;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xsmall);
+    grid-column: 2;
+  }
+
+  .platform-alternatives {
+    color: var(--color-ink-muted);
+    font-size: var(--font-size-small);
+  }
+
+  .platforms-meta {
+    color: var(--color-ink-muted);
+    font-size: var(--font-size-small);
+    margin: var(--space-medium) 0 0;
+  }
+
+  @media only screen and (min-width: breakpoints.$tab) {
+    .platform {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+    }
+
+    .platform-links {
+      align-items: flex-end;
+      grid-column: auto;
+    }
+  }
+
+  /* Looking for the installation steps: a tile per system. */
+
+  .system-list {
+    display: grid;
+    gap: var(--space-medium);
+    list-style: none;
+    margin: 0 0 var(--space-xlarge);
+    padding: 0;
+  }
+
+  @media only screen and (min-width: breakpoints.$tab) {
+    .system-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media only screen and (min-width: breakpoints.$desk) {
+    .system-list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .system {
+    align-items: center;
+    background: var(--color-surface);
+    border-radius: var(--radius-small);
+    box-shadow: inset 0 0 0 1px var(--color-banner-stroke);
+    box-sizing: border-box;
+    color: var(--color-ink);
+    display: flex;
+    gap: var(--space-large);
+    height: 100%;
+    padding: var(--space-large);
+    text-decoration: none;
+    transition: box-shadow 0.2s ease;
+
+    &:hover {
+      box-shadow: inset 0 0 0 2px var(--color-ha-blue);
+    }
+
+    &:focus-visible {
+      box-shadow: inset 0 0 0 0.25rem var(--color-ink);
+      outline: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  .system-image {
+    flex: none;
+    height: 4rem;
+    object-fit: contain;
+    width: 4rem;
+  }
+
+  .system-text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .system-title {
+    display: block;
+    font-family: var(--font-heading);
+    font-weight: 700;
+  }
+
+  .system-description {
+    color: var(--color-ink-muted);
+    display: block;
+    font-size: var(--font-size-medium);
+  }
+
+  .system-arrow {
+    background: var(--color-ha-blue-light);
+    border-radius: var(--radius-pill);
+    display: grid;
+    flex: none;
+    font-size: var(--font-size-medium);
+    height: 1.5rem;
+    place-items: center;
+    width: 1.5rem;
+  }
+
+  .system-more {
+    display: grid;
+    gap: var(--space-small);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* How it works: three numbered steps. */
+
+  .how {
+    background: var(--color-surface-light);
+
+    p {
+      margin: var(--space-xlarge) 0 0;
+    }
+  }
+
+  .steps {
+    counter-reset: step;
+    display: grid;
+    gap: var(--space-xlarge);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  @media only screen and (min-width: breakpoints.$tab) {
+    .steps {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .step {
+    counter-increment: step;
+
+    &::before {
+      background: var(--color-ha-blue);
+      border-radius: var(--radius-pill);
+      content: counter(step);
+      display: grid;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      height: 2.5rem;
+      margin-bottom: var(--space-medium);
+      place-items: center;
+      width: 2.5rem;
+    }
+  }
+
+  .step-title {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: var(--font-size-xlarge);
+    font-weight: 700;
+    margin-bottom: var(--space-small);
+  }
+
+  .step-text {
+    color: var(--color-ink-muted);
+    display: block;
+  }
+
+  /* More about the installer: plain links. */
+
+  .more-list {
+    display: grid;
+    gap: var(--space-small);
+    margin: 0;
+    padding-left: var(--space-xlarge);
+  }
+
+  @media only screen and (min-width: breakpoints.$tab) {
+    .more-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

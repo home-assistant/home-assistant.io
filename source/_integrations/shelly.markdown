@@ -21,15 +21,19 @@ Verify SSL:
 {% include integrations/option_flow.md %}
 
 {% configuration_basic %}
-Bluetooth scanner mode:
+Bluetooth scanning mode:
   description: "Pick how the Shelly scans for Bluetooth devices. <br> **Auto** is recommended for most setups. The Shelly listens passively and only briefly switches to active scanning when needed, saving around 95% of the scan related battery drain on your Bluetooth devices while still discovering devices and updates quickly. <br> **Active** continuously asks devices for full information. Updates are the fastest, but it uses more battery on the devices around you. <br> **Passive** only listens; never asks devices for extra information. Uses the least battery on your devices, but some details may be missing because some integrations need active scanning to work. <br> **Disabled** turns the Shelly Bluetooth scanner off."
+Only forward these Bluetooth devices:
+  description: "Found under **Additional Bluetooth filter options**. Select up to 32 Bluetooth devices, or enter their addresses in the format `AA:BB:CC:DD:EE:FF`. The Shelly drops advertisements from all other devices. Leave empty to forward all devices."
+Minimum signal strength:
+  description: "Found under **Additional Bluetooth filter options**. The Shelly drops advertisements weaker than this value. Enter a value between -100 and -30 dBm. Values closer to 0 are stronger, so -70 filters out more devices than -90. Leave empty for no limit."
 {% endconfiguration_basic %}
 
 ## Shelly device generations
 
 There are four generations of devices and all generations are supported by this integration. There are some differences in how devices should be configured and in the naming of entities and devices between generations.
 
-Shelly BLU series devices (for example, Shelly BLU H&T) are not supported; please use the BTHome integration to configure such devices with Home Assistant. The exception to this is Shelly BLU TRV, which is supported by this integration via Shelly BLU Gateway Gen3 or other Shelly devices with built-in BLU TRV support.
+Shelly BLU series devices (for example, Shelly BLU H&T) are not supported; please use the BTHome integration to configure such devices with Home Assistant. The exception to this is Shelly BLU TRV, which is supported by this integration via Shelly BLU Gateway Gen3 or Shelly IR Controller Gen4.
 
 ## Shelly Enhanced Security
 
@@ -93,13 +97,24 @@ The Wi-Fi BSSID sensor shows the MAC address of the access point the device is c
 
 ## Bluetooth Support
 
-Shelly Gen 2 and newer devices (excluding battery-powered models) can act as Bluetooth proxies, forwarding advertisement data. You can enable either active or passive listening through the device’s options flow.
+Shelly Gen 2 and newer devices (excluding battery-powered models) can act as Bluetooth proxies, forwarding advertisement data. To turn this on, set **Bluetooth scanning mode** to **Auto**, **Active**, or **Passive** in the integration options.
 
 {% tip %}
 Shelly devices do **not** support proxying active (GATT) connections.
 {% endtip %}
 
 For more details, see [Remote Adapters](/connectivity/bluetooth/#remote-adapters-bluetooth-proxies) in the [Bluetooth integration](/integrations/bluetooth).
+
+### Filtering Bluetooth advertisements
+
+By default, the Shelly forwards every advertisement it receives. On metered or slow connections, or in places with many Bluetooth devices, you can reduce network traffic by filtering them on the Shelly. The filters only apply when **Bluetooth scanning mode** is not set to **Disabled**.
+
+The device list shows only the devices this Shelly currently forwards:
+
+- If Bluetooth scanning was off, turn it on and save first. Then open the options again to see nearby devices.
+- If you already selected devices, only those are listed. To add another one, enter its address, or clear the list, save, and open the options again after a short wait.
+
+Devices that change their Bluetooth address, like phones, can't be filtered reliably by address.
 
 ## Range Extender Support
 
@@ -173,7 +188,7 @@ Examples:
 The integration also creates a child device for every IR device, even if there is only one. The child device is named after the IR device, or `IR Device` followed by its ID if the IR device has no name.
 
 {% note %}
-Shelly BLU TRV devices are not child devices. A BLU TRV is a separate physical device that Home Assistant reaches through a Shelly BLU Gateway Gen3 or another Shelly device with built-in BLU TRV support. The integration creates it as a sub-device connected through that Shelly device. Unlike a child device, a BLU TRV has its own model and firmware, and it does not inherit the area of the Shelly device it connects through.
+Shelly BLU TRV devices are not child devices. A BLU TRV is a separate physical device that Home Assistant reaches through a Shelly BLU Gateway Gen3 or Shelly IR Controller Gen4. The integration creates it as a sub-device connected through that Shelly device. Unlike a child device, a BLU TRV has its own model and firmware, and it does not inherit the area of the Shelly device it connects through.
 {% endnote %}
 
 ## Cover entities
@@ -219,6 +234,26 @@ For generation 2+ hardware, it's possible to select if a device's input is conne
 Generation 2+ devices with a physical input provide an **Input lock** switch. When it is on, the device ignores all changes to its physical inputs. The output can still be controlled from Home Assistant, the Shelly app, and automations.
 
 The switch is created for every switch or cover channel that supports it. This entity is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity). Changes made in the Shelly app or web interface are reflected in Home Assistant as well.
+
+## Switch usage counters
+
+Generation 2+ switch channels that report usage counters get the following diagnostic sensors:
+
+- **Total runtime**: How long the output has been on.
+- **Switching cycles**: How many times the output has been turned on.
+- **Runtime above power threshold**: How long the output has been on while its power was above the threshold set on the device.
+
+The runtime sensors show hours by default. The integration only creates the sensors that the device firmware reports. These entities are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
+
+## LED mode of plugs and power strips
+
+Generation 2+ plugs and power strips with LED settings provide an **LED mode** select entity. Use it to choose what the LED shows:
+
+- **Power consumption**: The LED shows the power consumption.
+- **Switch state**: The LED shows whether the output is on or off.
+- **Off**: The LED is off.
+
+Changes made in the Shelly app or web interface are reflected in Home Assistant without reloading the device.
 
 ## Media player entities
 
@@ -343,35 +378,7 @@ The simplest way to create automations is to use the Home Assistant automation e
 3. In the Trigger dropdown menu, select `Button double clicked`.
 4. Set any conditions and actions to complete your automation.
 
-You can also create automations using YAML, for example:
-
-```yaml
-- alias: "Toggle living room light"
-  triggers:
-    - trigger: event
-      event_type: shelly.click
-      event_data:
-        device: shellyswitch25-AABBCC
-        channel: 1
-        click_type: single
-  actions:
-    - action: light.toggle
-      target:
-        entity_id: light.living_room
-
-- alias: "Toggle living room lamp"
-  triggers:
-    - trigger: event
-      event_type: shelly.click
-      event_data:
-        device: shellyswitch25-AABBCC
-        channel: 2
-        click_type: long
-  actions:
-    - action: light.toggle
-      target:
-        entity_id: light.lamp_living_room
-```
+For examples in YAML, see the [Shelly automation examples](#shelly-automation-examples).
 
 ### Possible values for `click_type`
 
@@ -443,6 +450,76 @@ Trigger reboot of device.
 
 {% include integrations/actions.md %}
 
+## Shelly automation examples
+
+Use the `shelly.click` events to control your home with the switches and buttons connected to your Shelly devices. To find the event data of your device, see [Listening for events](#listening-for-events). Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Toggling a light with a single press
+
+Toggle the living room light when you press the switch on the first channel once.
+
+- **Trigger**: Manual event received
+  - **Event type**: `shelly.click`
+  - **Event data**: `device: shellyswitch25-AABBCC`, `channel: 1`, and `click_type: single`
+- **Action**: Toggle light
+  - **Target**: Living room light (`light.living_room`)
+
+{% details "YAML example for toggling a light with a single press" %}
+
+Replace `shellyswitch25-AABBCC` with the name of your Shelly device from the event data, and the entity ID with the one of your light.
+
+{% example %}
+automation: |
+  alias: "Toggle living room light"
+  triggers:
+    - trigger: event
+      event_type: shelly.click
+      event_data:
+        device: shellyswitch25-AABBCC
+        channel: 1
+        click_type: single
+  actions:
+    - action: light.toggle
+      target:
+        entity_id: light.living_room
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Toggling a lamp with a long press
+
+Toggle the living room lamp when you press and hold the switch on the second channel.
+
+- **Trigger**: Manual event received
+  - **Event type**: `shelly.click`
+  - **Event data**: `device: shellyswitch25-AABBCC`, `channel: 2`, and `click_type: long`
+- **Action**: Toggle light
+  - **Target**: Living room lamp (`light.lamp_living_room`)
+
+{% details "YAML example for toggling a lamp with a long press" %}
+
+Replace `shellyswitch25-AABBCC` with the name of your Shelly device from the event data, and the entity ID with the one of your light.
+
+{% example %}
+automation: |
+  alias: "Toggle living room lamp"
+  triggers:
+    - trigger: event
+      event_type: shelly.click
+      event_data:
+        device: shellyswitch25-AABBCC
+        channel: 2
+        click_type: long
+  actions:
+    - action: light.toggle
+      target:
+        entity_id: light.lamp_living_room
+{% endexample %}
+
+{% enddetails %}
+
 ## Shelly Camera
 
 The integration creates one camera entity for each available stream. Stream 1 is disabled by default.
@@ -474,6 +551,33 @@ The integration also creates two binary sensors:
 - Safety switch lock state. When locked, the device can't be controlled remotely.
 - Output state.
 
+## Shelly IR Controller Gen4
+
+The [Shelly IR Controller Gen4](https://kb.shelly.cloud/knowledge-base/shelly-ir-controller-gen4) sends infrared (IR) signals to control appliances such as TVs, air conditioners, and audio systems.
+It can also learn IR codes from your existing handheld remotes.
+
+### IR devices and IR codes
+
+In the Shelly app or the web interface of the device, you can add IR devices, such as a TV, and store IR codes for each of them.
+The integration creates a child device for every IR device, and a `button` entity for every IR code stored for that IR device.
+Pressing the button sends the IR code to your appliance.
+
+When you add, rename, or remove IR devices or IR codes on the Shelly device, Home Assistant updates the child devices and buttons automatically.
+
+### Infrared entities
+
+The integration also creates infrared entities for the Shelly IR Controller Gen4:
+
+- **Infrared emitter**: Allows other integrations to send IR commands through the Shelly device.
+- **Infrared receiver**: Allows other integrations to receive IR signals picked up by the Shelly device, for example from a handheld remote.
+
+With these entities, you can use the Shelly IR Controller Gen4 as an [infrared remote adapter](/connectivity/infrared/#infrared-remote-adapters) for integrations that control infrared devices, such as [LG Infrared](/integrations/lg_infrared/) or [Samsung Infrared](/integrations/samsung_infrared/).
+For more details, refer to the [Infrared](/integrations/infrared/) integration.
+
+The **Infrared receiver** entity is only created when RAW receive is enabled on the Shelly device.
+If RAW receive is disabled and the device runs up-to-date firmware, Home Assistant shows a repair issue for the device.
+To enable RAW receive from Home Assistant, open the repair issue and select **Enable RAW receive**.
+
 ## Shelly Thermostatic Radiator Valve (TRV)
 
 Shelly TRV generates 2 entities that can be used to control the device behavior: `climate` and `number`.
@@ -486,6 +590,10 @@ As soon as you change the temperature, it gets enabled again.
 ## Shelly Gas with Valve add-on
 
 If you have the Valve add-on connected to Shelly Gas, the integration will create two entities for the valve. The `valve` entity allows you to control the valve, the `sensor` entity shows exact states of the valve.
+
+## LinkedGo ST1820 Smart floor heating thermostat
+
+LinkedGo ST1820 powered by Shelly devices create a climate entity for temperature control, **Frost protection** and **Child lock** switches, and sensors for temperature, humidity, and the relay status of the floor-heating valve ([disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)).
 
 ## CoAP port (generation 1)
 
@@ -527,9 +635,33 @@ Please check from the device Web UI that the configured server is reachable.
 
 ## Troubleshooting
 
+### Collecting debug logs
+
 1. [Enable debug logging](/docs/configuration/troubleshooting/#enabling-debug-logging).
 2. Take necessary steps/actions to replicate the issue.
 3. [Disable debug logging and download logs](/docs/configuration/troubleshooting/#disable-debug-logging-and-download-logs).
+
+{% details "Unsupported firmware" %}
+
+### Symptom: "Unsupported firmware for device"
+
+Home Assistant shows a repair issue named **Unsupported firmware for device** followed by the device name. You can find it in {% my repairs title="**Settings** > **System** > **Repairs**" %}.
+
+#### Description
+
+Each Shelly model needs a minimum firmware version to work with Home Assistant, and your device runs older firmware.
+
+- For devices that are always online, the integration creates only the firmware update entity.
+- For battery-powered devices, the entities don't receive new data until the firmware is updated.
+
+#### Resolution
+
+- For devices that are always online, open the repair issue and select **Submit**. The device updates to the latest stable firmware. If the device does not offer an update, check that it can reach the internet, including its gateway, DNS server, and time settings, and then restart the device.
+- Battery-powered devices sleep most of the time, so Home Assistant cannot start the update for them. Update the firmware from the Shelly app or the device's web interface.
+
+After the device runs supported firmware, the integration finishes setting up the device automatically and creates all entities. You don't need to do anything else.
+
+{% enddetails %}
 
 ## Known issues and limitations
 

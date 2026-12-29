@@ -86,30 +86,49 @@ Each vehicle also gets the following sensors. For example, `sensor.2021_toyota_c
 
 All sensors update together with the device tracker on each poll and become unavailable while the Spireon API cannot be reached.
 
+## LoJack automation examples
+
+Use the LoJack device tracker to know where your vehicle is. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Notifying when your vehicle arrives home
+
+Send a notification when your vehicle arrives home.
+
+- **Trigger**: State changed
+  - **Entity**: Your vehicle (`device_tracker.lojack_camry`)
+  - **To**: Home
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Message**: `Your vehicle has arrived home.`
+
+{% details "YAML example for a notification when your vehicle arrives home" %}
+
+Replace the entity IDs with the ones of your vehicle and notification device.
+
+{% example %}
+automation: |
+  alias: "Notify when vehicle arrives home"
+  triggers:
+    - trigger: state
+      entity_id: device_tracker.lojack_camry
+      to: "home"
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: "Your vehicle has arrived home."
+{% endexample %}
+
+{% enddetails %}
+
 ## Data updates
 
 The **LoJack** integration {% term polling polls %} data from the Spireon cloud API every 5 minutes by default. Each poll retrieves the latest vehicle data (location and telemetry) cached on the Spireon server. It does _not_ command the vehicle's hardware to obtain a new GPS fix. The server-side cache is updated whenever the vehicle's LoJack hardware periodically reports in (the reporting interval is determined by the LoJack hardware and firmware and is not configurable).
 
 Calling the `homeassistant.update_entity` action re-fetches the latest vehicle data already stored on the Spireon server, refreshing the device tracker and sensors together. This is fast and lightweight but only returns whatever data the server already has. If the vehicle has not reported in recently, you will get stale data. Use this approach when you want to check the vehicle more frequently than every 5 minutes, or when you need a quick, low-overhead update.
-
-## Examples
-
-### Arrival and departure notifications
-
-```yaml
-automation:
-  - alias: "Notify when vehicle arrives home"
-    triggers:
-      - trigger: state
-        entity_id: device_tracker.lojack_camry
-        to: "home"
-    actions:
-      - action: notify.send_message
-        target:
-          entity_id: notify.my_device
-        data:
-          message: "Your vehicle has arrived home."
-```
 
 ## Known limitations
 
