@@ -52,6 +52,7 @@ Steps to Integrate an Amazon Alexa Smart Home Skill with Home Assistant:
     - [Presence Detection with Binary Sensor](#presence-detection-with-binary-sensor)
   - [Camera](#camera)
     - [WebRTC live view](#webrtc-live-view)
+    - [Talking through the camera](#talking-through-the-camera)
   - [Climate](#climate)
     - [Set Thermostat Temperature](#set-thermostat-temperature)
     - [Thermostat Mode](#thermostat-mode)
@@ -639,6 +640,22 @@ Echo Show devices can also show your camera's live view using WebRTC. This works
 
 {% important %}
 Alexa only checks if a camera supports WebRTC when it discovers your devices. If WebRTC becomes available later, for example because go2rtc started after Alexa discovered your devices, the live view won't show up for that camera. To fix this, just say _"Alexa, discover devices"_, so Alexa picks up the change.
+{% endimportant %}
+
+#### Talking through the camera
+
+If your camera has a speaker, you can talk to whoever is in front of it while you watch its live view. Use the microphone button in the live view on your Echo device or in the Alexa app.
+
+This needs all of the following:
+
+- Your camera's integration declares two-way audio support for the camera. Not all integrations do, so check the documentation of your camera's integration.
+- The camera streams over WebRTC, like in the [WebRTC live view](#webrtc-live-view) above.
+- You turned on the **Two-way audio** preview feature under **Settings** > **System** > **Labs**. Two-way audio is a preview feature, so it can change or break between releases.
+
+Whether you can talk and listen at the same time or use the microphone button as push-to-talk depends on what your camera supports. Cameras that cannot capture and play audio at the same time use push-to-talk.
+
+{% important %}
+Alexa only checks what a camera can do when it discovers your devices. If you turn the preview feature on or off, or your camera's integration starts supporting two-way audio, say _"Alexa, discover devices"_, so Alexa picks up the change.
 {% endimportant %}
 
 ### Climate
