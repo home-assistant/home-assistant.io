@@ -328,7 +328,7 @@ Home Assistant does not remove snapshots. Each time the automation runs, it adds
 
 Data is {% term polling polled %} from devices every 60 seconds.
 
-The MAC addresses of VMs and containers are read every 6 hours, when the integration starts or is reloaded, and when a new VM or container is found.
+The MAC addresses of VMs and containers are read every hour, and when the integration starts or is reloaded.
 
 ## Known limitations
 
@@ -342,7 +342,7 @@ The MAC addresses of VMs and containers are read every 6 hours, when the integra
 - The **Guest agent** binary sensor requires Proxmox VE 9 or later, and is only available for VMs with the QEMU guest agent enabled in Proxmox VE. If the agent is enabled but not installed or not running in the VM, the sensor shows **Disconnected**. Containers do not have a guest agent.
 - If you remove `VM.GuestAgent.Audit` for a VM that has a **Guest agent** binary sensor, the sensor is not removed. After you reload the integration, you can remove it from the device page.
 - Authentication with an API token requires Proxmox VE 6.2 or later.
-- A change to the network interfaces of a VM or container, such as a new MAC address, can take up to 6 hours to show. To show it right away, reload the integration.
+- The MAC addresses of a new VM or container, or of a changed network interface, can take up to an hour to show. To show them right away, reload the integration.
 - A MAC address that more than one VM or container has is not added, because it can't identify a single device.
 
 ## Troubleshooting
