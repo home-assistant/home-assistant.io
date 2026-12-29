@@ -45,13 +45,16 @@ Infrared receiver:
   description: "The infrared receiver entity to use for receiving commands from your LG remote. This must be an entity provided by a hardware integration (such as ESPHome) that has already been set up with an IR receiver. For a TV, received commands are available as events you can use in automations. For an air conditioner, they keep the climate entity in sync with the physical remote."
 Supported modes:
   description: "The operating modes your air conditioner supports. Select at least one of **Cool**, **Heat**, **Dry**, and **Fan only**. Check your remote or the manual of your unit to see which modes it has. Selecting a mode your unit does not have breaks nothing. Your air conditioner simply does not respond to it. This option is shown for an air conditioner only."
+Room temperature sensor:
+  description: "For air conditioners only. Select an existing temperature sensor to show the current room temperature on the climate entity. You can leave this field empty."
 {% endconfiguration_basic %}
 
 For a TV, select at least one of **Infrared emitter** or **Infrared receiver**. Select both if you want to be able to send commands to your TV and react to commands from the remote. For a home theater, select an **Infrared emitter**.
 
 ## Reconfiguring the integration
 
-If you replace your infrared emitter, add a receiver later, or want to change the modes of your air conditioner, you can update the device without removing and re-adding the integration.
+You can replace your infrared emitter or add a receiver without removing and re-adding the integration.
+For an air conditioner, you can also change the supported modes or select, replace, or clear the room temperature sensor.
 
 1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
 2. Find the **LG Infrared** integration and select it.
@@ -185,6 +188,18 @@ Horizontal swing positions the airflow left or right:
 #### Temperature range
 
 Supported range: 16 °C to 30 °C in 1 °C steps.
+
+#### Room temperature
+
+During setup or [reconfiguration](#reconfiguring-the-integration), select a temperature sensor in the same room under **Room temperature sensor**.
+The climate entity shows the current temperature as the sensor updates.
+Home Assistant converts the units automatically.
+
+You can use this reading in automations.
+Home Assistant does not send the reading to the air conditioner, which continues to use its own thermostat.
+
+If you leave the field empty or the sensor reading is unavailable or invalid, the climate entity shows no current temperature.
+You can still control the air conditioner.
 
 #### Buttons
 
