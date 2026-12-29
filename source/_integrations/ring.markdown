@@ -38,7 +38,7 @@ There is currently support for the following device types within Home Assistant:
 - **Doorbells**: Doorbell, Doorbell 2, Doorbell 3, Doorbell 3 Plus, Doorbell 4, Doorbell Pro, Doorbell Pro 2, Doorbell Elite, Doorbell Wired, Battery Doorbell, Doorbell (2nd Gen), Peephole Cam
 - **Stickup cams**: Floodlight Cam, Floodlight Cam Pro, Floodlight Cam Plus, Indoor Cam, Indoor Cam (2nd Gen), Spotlight Cam Battery, Spotlight Cam Wired, Spotlight Cam Plus, Spotlight Cam Pro, Stick Up Cam, Stick Up Battery, Stick Up Wired, Stick Up Cam (3rd Gen)
 - **Chimes**: Chime, Chime Pro
-- **Intercoms**: Intercom
+- **Intercoms**: Intercom, Intercom Video
 
 
 ## Supported functionality
@@ -55,10 +55,10 @@ Once you have enabled the [Ring integration](/integrations/ring), you can start 
 
 ### Camera
 
-Once you have enabled the [Ring integration](/integrations/ring), you can start using the camera platform.
-Currently, it supports doorbells and stickup cameras.
-Two camera entities are provided: `live_view` and `last_recording`.
-`last_recording` is disabled by default.
+You can watch live video from Ring doorbells, Ring cameras, and Ring Intercom Video using the `live_view` camera entity.
+
+If you have a Ring subscription, supported doorbells and cameras also provide the `last_recording` camera entity.
+This entity is disabled by default and isn't available for Ring Intercom Video.
 
 {% important %}
 Downloading and playing Ring video from the `last_recording` camera will require a Ring Protect plan.
