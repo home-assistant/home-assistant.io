@@ -168,9 +168,12 @@ Some entities are not enabled by default. You can enable them from the device pa
 - **Disk usage** and **Max disk usage**: Disk space in use and total disk space of the node/VM/LXC.
 - **Memory usage** and **Memory usage percentage**: The amount of memory in use, and the percentage of memory in use, on the node/VM/LXC.
 - **Max memory usage**: Total amount of memory of the node/VM/LXC.
-- **Network input** and **Network output**: Amount of incoming and outgoing network traffic since the VM/LXC started.
-- **Status** (node): Shows whether the node is **Online** or **Offline**.
-- **Status** (VM/LXC): Shows whether the VM/LXC is **Running**, **Stopped**, or **Suspended**.
+- Network traffic:
+  - Node: **Network input rate** and **Network output rate** show the incoming and outgoing network traffic of the node, averaged per minute. Only the physical network interfaces of the node count, so traffic between VMs/LXCs on the same node is not included.
+  - VM/LXC: **Network input** and **Network output** show the amount of incoming and outgoing network traffic since the VM/LXC started.
+- **Status**:
+  - Node: Shows whether the node is **Online** or **Offline**.
+  - VM/LXC: Shows whether the VM/LXC is **Running**, **Stopped**, or **Suspended**.
 - **Uptime**: Time since the node/VM/LXC started.
 - **Last backup** and **Backup duration**: Time and duration of the last backup on the node. Shows **Unknown** if no backups exist.
 - **Used storage**: Space in use on a storage.
