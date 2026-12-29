@@ -172,13 +172,20 @@ If your model is not on the list, give it a test. If everything works correctly,
 
 {% details "The TV did not confirm a command" %}
 
-If you see **The TV did not confirm the command**, check the TV screen before you try again.
-The TV may have acted on the command even if Home Assistant did not receive a reply.
+### Symptom
 
-If you changed the input, check which input the TV is using.
-On TVs that report their current input, Home Assistant updates the source the next time it checks the TV.
-A failed command alone does not mean the TV is off.
+When you send a command, Home Assistant shows **The TV did not confirm the command**.
 
-If the error continues, check that the TV is on and connected to your network.
+#### Description
+
+Home Assistant did not receive confirmation from the TV.
+The TV may have acted on the command. A failed command alone does not mean the TV is off.
+
+#### Resolution
+
+1. Check the TV screen before you try the command again.
+2. If you changed the input, check which input the TV is using.
+   On TVs that report their current input, Home Assistant updates the source the next time it checks the TV.
+3. If the error continues, check that the TV is on and connected to your network.
 
 {% enddetails %}
