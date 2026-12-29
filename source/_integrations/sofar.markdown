@@ -326,6 +326,7 @@ A PV inverter switches off when there's no sunlight, so its entities are unavail
 
 - Serial connections use 8 data bits, no parity, and 1 stop bit (8N1), which is what Sofar inverters use on their RS485 port. Only the baud rate can be changed.
 - Older-generation models in the `I1`, `J1`, and `J2` families can have a third PV input. The older register map only reports the first two, so the third string has no sensors, and **PV power total** leaves it out. **Active power output** still includes it.
+- Older-generation inverters can miss requests when they share an RS485 bus with other Modbus devices. A request that comes right after another device's reply goes unanswered, so the sensors can become unavailable for a while. If this happens, connect the older-generation inverter to an RS485 bus of its own.
 
 ## Troubleshooting
 
