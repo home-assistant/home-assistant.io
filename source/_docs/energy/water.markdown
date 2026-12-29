@@ -9,7 +9,8 @@ Home Assistant allows you to track your water usage in the home [energy manageme
 
 There are countless types of water meters being used around the world.
 
-First check whether Home Assistant has an integration for your water meter or water provider. If you need a separate reader, check whether your meter has a display, a rotating disk, a magnet, or a wireless transmitter. Confirm that the reader supports your meter model before you buy or build it.
+First check whether Home Assistant has an integration for your water meter or water provider.
+If you need a separate reader, check whether your meter has a display, a rotating disk, a magnet, or a wireless transmitter. Confirm that the reader supports your meter model before you buy or build it.
 
 ## Home Assistant integrations
 
@@ -23,7 +24,8 @@ The following integrations can provide water usage data.
 - [Suez Water](/integrations/suez_water)
 - [Watergate](/integrations/watergate)
 
-If your water meter has a seven-segment display, you can use Home Assistant's built-in [Seven Segments OCR](/integrations/seven_segments) integration to read the digits. It requires a [camera](/integrations/camera) in Home Assistant pointed at the display.
+If your water meter has a seven-segment display, you can use Home Assistant's built-in [Seven Segments OCR](/integrations/seven_segments) integration to read the digits.
+It requires a [camera](/integrations/camera) in Home Assistant pointed at the display.
 
 If your water monitor uses one of these protocols, use the corresponding integration.
 
@@ -35,9 +37,12 @@ Some water monitors also let you control a [shutoff valve](/integrations/valve) 
 
 ## Individual water devices
 
-Similar to tracking individual energy devices, Home Assistant supports tracking water usage of individual devices. This feature allows you to monitor water consumption from specific appliances or fixtures in your home, such as washing machines, dishwashers, or individual faucets.
+Similar to tracking individual energy devices, Home Assistant supports tracking water usage of individual devices.
+This feature allows you to monitor water consumption from specific appliances or fixtures in your home, such as washing machines, dishwashers, or individual faucets.
 
-You can create hierarchies of water devices by setting one device as an "upstream device" of another. This prevents double-counting when you have, for example, a main water meter and individual device meters. For more details on setting up device hierarchies and preventing double-counting, see the [individual devices documentation](/docs/energy/individual-devices).
+You can create hierarchies of water devices by setting one device as an "upstream device" of another.
+This prevents double-counting when you have, for example, a main water meter and individual device meters.
+For more details on setting up device hierarchies and preventing double-counting, see the [individual devices documentation](/docs/energy/individual-devices).
 
 ## Community-made sensors
 
@@ -52,11 +57,13 @@ You can use a camera to read the numbers on your meter's display.
 
 ### Rotating disk (using a light sensor)
 
-The [Muino water meter reader](https://watermeter.muino.nl/) uses ESPHome and a three-phase light sensor to track the rotation of the disk. If you're building a battery-powered reader, you can use the [Muino light sensor](https://muino.nl/product/3-phase-muino-light-sensor-encoder/).
+The [Muino water meter reader](https://watermeter.muino.nl/) uses ESPHome and a three-phase light sensor to track the rotation of the disk.
+If you're building a battery-powered reader, you can use the [Muino light sensor](https://muino.nl/product/3-phase-muino-light-sensor-encoder/).
 
 ### Rotating magnet
 
-A proximity sensor detects each pass of the magnet. Check your meter's specifications to find out how much water each pulse represents.
+A proximity sensor detects each pass of the magnet.
+Check your meter's specifications to find out how much water each pulse represents.
 
 These ESPHome readers use proximity sensors.
 
@@ -73,7 +80,8 @@ You can also build your own reader.
 
 ### Culligan water softeners
 
-On compatible Culligan water softeners, [cullAssistant](https://github.com/LelandSindt/cullAssistant) uses ESPHome to read the `DEBUG PORT`. It reports total usage, flow rate, and the number of gallons remaining until the next recharge.
+On compatible Culligan water softeners, [cullAssistant](https://github.com/LelandSindt/cullAssistant) uses ESPHome to read the `DEBUG PORT`.
+It reports total usage, flow rate, and the number of gallons remaining until the next recharge.
 
 ## Wireless meter readers
 
@@ -81,11 +89,14 @@ If your meter transmits readings wirelessly, choose a receiver and software that
 
 ### Wireless M-Bus
 
-If your meter uses [Wireless M-Bus](https://en.wikipedia.org/wiki/Meter-Bus), the [wmbusmeters app for Home Assistant](https://github.com/wmbusmeters/wmbusmeters-ha-addon) can publish readings over MQTT. The [wmbusmeters project](https://github.com/wmbusmeters/wmbusmeters/) supports several receivers, including RTL-SDR with the [rtl-wmbus library](https://github.com/xaelsouth/rtl-wmbus). You can also build an [ESPHome-based receiver](https://github.com/SzczepanLeon/esphome-components). For setup tips, see the [community page](https://community.home-assistant.io/t/add-on-request-wmbusmeter/228988).
+If your meter uses [Wireless M-Bus](https://en.wikipedia.org/wiki/Meter-Bus), the [wmbusmeters app for Home Assistant](https://github.com/wmbusmeters/wmbusmeters-ha-addon) can publish readings over MQTT.
+The [wmbusmeters project](https://github.com/wmbusmeters/wmbusmeters/) supports several receivers, including RTL-SDR with the [rtl-wmbus library](https://github.com/xaelsouth/rtl-wmbus). You can also build an [ESPHome-based receiver](https://github.com/SzczepanLeon/esphome-components).
+For setup tips, see the [community page](https://community.home-assistant.io/t/add-on-request-wmbusmeter/228988).
 
 ### Itron EverBlu Cyble Enhanced RF meters
 
-The [everblu-meters-esp8266/esp32](https://github.com/genestealer/everblu-meters-esp8266-improved) project reads these meters using the RADIAN protocol at 433 MHz. It requires an ESP32 or ESP8266 and a CC1101 transceiver and supports MQTT discovery in Home Assistant. Support for AnyQuest Cyble Enhanced, EverBlu Cyble, and AnyQuest Cyble Basic meters is untested.
+The [everblu-meters-esp8266/esp32](https://github.com/genestealer/everblu-meters-esp8266-improved) project reads these meters using the RADIAN protocol at 433 MHz. It requires an ESP32 or ESP8266 and a CC1101 transceiver and supports MQTT discovery in Home Assistant.
+Support for AnyQuest Cyble Enhanced, EverBlu Cyble, and AnyQuest Cyble Basic meters is untested.
 
 ### Reading the meter wirelessly via RTL-SDR
 
@@ -97,6 +108,9 @@ If you use [MQTT](/integrations/mqtt) or [RESTful](/integrations/rest) to config
 
 ## Viewing your water usage
 
-Once a compatible water consumption sensor is available in Home Assistant, go to {% my config_energy title="**Settings** > **Dashboards** > **Energy**" %} and add it to the **Energy** dashboard. Home Assistant then uses long-term statistics from the sensor to calculate and display your water consumption over time. Use the date controls on the **Energy** dashboard to review usage for different periods.
+Once a compatible water consumption sensor is available in Home Assistant, go to {% my config_energy title="**Settings** > **Dashboards** > **Energy**" %} and add it to the **Energy** dashboard.
+Home Assistant then uses long-term statistics from the sensor to calculate and display your water consumption over time.
+Use the date controls on the **Energy** dashboard to review usage for different periods.
 
-For cumulative water meters, a sensor with `state_class: total_increasing` can handle meter resets. When the sensor value drops because a meter resets or is replaced, Home Assistant starts a new meter cycle while keeping the previously accumulated consumption in its long-term statistics.
+For cumulative water meters, a sensor with `state_class: total_increasing` can handle meter resets.
+When the sensor value drops because a meter resets or is replaced, Home Assistant starts a new meter cycle while keeping the previously accumulated consumption in its long-term statistics.
