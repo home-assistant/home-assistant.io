@@ -46,7 +46,8 @@ The first character is the brand, such as `S`, or `Z` and `T` for rebadged model
 - `A1`, `A3`, `B1`, `H1`, and `K1` for single-phase models
 - `C1`–`C4`, `D1`, `D3`, `D4`, `F1`–`F4`, `G1`, `G3`, `G4`, `I1`, `J1`, `J2`, `L1`, and `N1` for three-phase models
 
-For example, a serial number starting with `SF4` is a three-phase KTL-X, and one starting with `SA3` is a single-phase TL-G3.
+For example, `SF4` can be a three-phase KTL-X, and `SA3` a single-phase TL-G3.
+Some prefixes, such as `SF4` and `SA1`, are used by both generations. The integration tells them apart by the register map the inverter answers.
 
 Older-generation inverters are read-only and provide [a smaller set of sensors](#older-generation-pv-inverter-entities).
 
@@ -194,7 +195,7 @@ The reactive power, the per-phase voltage and current, the PV string voltage and
 To use one of them, enable it from the entity's settings.
 
 The device information shows the inverter's firmware versions.
-If you add the inverter or Home Assistant starts while it's off at night, the versions appear once the inverter first answers.
+If Home Assistant starts while the inverter is off at night, the versions appear once the inverter first answers.
 
 {% include integrations/actions.md %}
 
