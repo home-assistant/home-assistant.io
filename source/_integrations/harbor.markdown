@@ -61,7 +61,7 @@ The Harbor Sleep integration provides binary sensor, event, select, sensor, and 
 ### Events
 
 - **Motion**: Fires when the camera detects motion.
-- **Sound**: Fires when the camera detects sound. The event includes the measured sound level in decibels.
+- **Sound**: Fires when the camera detects a sound anomaly, such as a sudden loud sound or a sustained noise, based on its sound alert threshold. It does not fire for every sound the microphone picks up. The event includes the measured sound level in decibels.
 - **Recognized sound**: Fires when the camera's AI sound detection recognizes a sound. The event type is the sound that was recognized: **Cry**, **Cough**, **Laugh**, **Talk**, or **Scream**. The event includes the measured sound level in decibels.
 
 AI sound detection requires a Harbor subscription. The sounds the camera listens for are chosen in the AI sound alert settings of the Harbor app.
