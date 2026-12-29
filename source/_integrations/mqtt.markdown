@@ -183,8 +183,9 @@ Every app with write access to the `share` folder can replace the socket and cap
 {% endwarning %}
 
 1. Go to {% my supervisor_addon title="**Settings** > **Apps** > **Mosquitto broker**" addon="core_mosquitto" %} and select the **Configuration** tab.
-2. Turn on the **Unix socket** option.
-3. Save the configuration and restart the app.
+2. Turn on **Show unused optional configuration options**. The **Unix socket** option is hidden until it is set.
+3. Turn on the **Unix socket** option.
+4. Save the configuration and restart the app.
 
 Keep the following in mind:
 
