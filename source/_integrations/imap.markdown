@@ -152,69 +152,121 @@ template:
 
 {% include integrations/actions.md %}
 
-## Example - post-processing
+## IMAP automation examples
 
-The example below filters the event trigger by `entry_id`, fetches the message and stores it in `message_text`. It then marks the message in the event as seen and finally, it adds a notification with the subject of the message. The `seen` action `entry_id` can be a template or literal string. In UI mode you can select the desired entry from a list as well.
+Use the `imap_content` event and the IMAP actions to process incoming emails. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
-```yaml
-alias: "imap fetch and seen example"
-description: "Fetch and mark an incoming message as seen"
-triggers:
-  - trigger: event
-    event_type: imap_content
-    event_data:
-      entry_id: 91fadb3617c5a3ea692aeb62d92aa869
-conditions:
-  - condition: template
-    value_template: "{{ trigger.event.data['sender'] == 'info@example.com' }}"
-actions:
-  - action: imap.fetch
-    data:
-      entry: 91fadb3617c5a3ea692aeb62d92aa869
-      uid: "{{ trigger.event.data['uid'] }}"
-    response_variable: message_text
-  - action: imap.seen
-    data:
-      entry: 91fadb3617c5a3ea692aeb62d92aa869
-      uid: "{{ trigger.event.data['uid'] }}"
-  - action: persistent_notification.create
-    data:
-      message: "{{ message_text['subject'] }}"
-```
+{% include docs/paste_yaml_tip.md %}
 
-In case you want to process a message part, use the `fetch_part` action, and specify the `part` option. 
+### Automation: Fetching a message and marking it as seen
 
-```yaml
-alias: "imap fetch and seen example"
-description: "Fetch and mark an incoming message as seen"
-triggers:
-  - trigger: event
-    event_type: imap_content
-    event_data:
-      entry_id: 91fadb3617c5a3ea692aeb62d92aa869
-conditions:
-  - condition: template
-    value_template: "{{ trigger.event.data['sender'] == 'info@example.com' }}"
-  - condition: template
-    value_template: "{{ trigger.event.data['parts'].get('1') }}"
-  - condition: template
-    value_template: "{{ trigger.event.data['parts']['1'].get('content_type') == 'text/plain' }}"
-actions:
-  - action: imap.fetch_part
-    data:
-      entry: 91fadb3617c5a3ea692aeb62d92aa869
-      uid: "{{ trigger.event.data['uid'] }}"
-      part: "1"
-    response_variable: message_text
-  - action: imap.seen
-    data:
-      entry: 91fadb3617c5a3ea692aeb62d92aa869
-      uid: "{{ trigger.event.data['uid'] }}"
-  - action: persistent_notification.create
-    data:
-      message: "{{ message_text['part_data'] | base64_decode }}"
-```
+When an email from a specific sender comes in, fetch the message and store it in `message_text`. Then mark the message as seen, and add a notification with the subject of the message. The **Entry** of the actions can be a template or a literal string. In the automation editor, you can also select the entry from a list.
 
+- **Trigger**: Manual event received
+  - **Event type**: `imap_content`
+  - **Event data**: `entry_id: YOUR_CONFIG_ENTRY_ID`
+- **Condition**: Template
+  - **Value template**: The template from the YAML example, which only continues when the sender is `info@example.com`
+- **Action**: Fetch message
+  - **Entry**: Your IMAP entry
+  - **UID**: The UID of the message, using the template from the YAML example
+  - **Response variable**: `message_text`
+- **Action**: Mark message as seen
+  - **Entry**: Your IMAP entry
+  - **UID**: The UID of the message, using the template from the YAML example
+- **Action**: Create persistent notification
+  - **Message**: The subject of the message, using the template from the YAML example
+
+{% details "YAML example for fetching a message and marking it as seen" %}
+
+Replace `YOUR_CONFIG_ENTRY_ID` with the entry ID of your IMAP integration, and `info@example.com` with the sender you want to process emails from.
+
+{% example %}
+automation: |
+  alias: "Fetch an email and mark it as seen"
+  triggers:
+    - trigger: event
+      event_type: imap_content
+      event_data:
+        entry_id: YOUR_CONFIG_ENTRY_ID
+  conditions:
+    - "{{ trigger.event.data['sender'] == 'info@example.com' }}"
+  actions:
+    - action: imap.fetch
+      data:
+        entry: YOUR_CONFIG_ENTRY_ID
+        uid: "{{ trigger.event.data['uid'] }}"
+      response_variable: message_text
+    - action: imap.seen
+      data:
+        entry: YOUR_CONFIG_ENTRY_ID
+        uid: "{{ trigger.event.data['uid'] }}"
+    - action: persistent_notification.create
+      data:
+        message: "{{ message_text['subject'] }}"
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Fetching a message part and marking it as seen
+
+To process a part of a message, use the **Fetch message part** action and set the **Part**. When an email from a specific sender comes in with a plain text part `1`, fetch that part, mark the message as seen, and add a notification with the decoded text of the part.
+
+- **Trigger**: Manual event received
+  - **Event type**: `imap_content`
+  - **Event data**: `entry_id: YOUR_CONFIG_ENTRY_ID`
+- **Condition**: Template
+  - **Value template**: The template from the YAML example, which only continues when the sender is `info@example.com`
+- **Condition**: Template
+  - **Value template**: The template from the YAML example, which only continues when the message has a part `1`
+- **Condition**: Template
+  - **Value template**: The template from the YAML example, which only continues when part `1` is plain text
+- **Action**: Fetch message part
+  - **Entry**: Your IMAP entry
+  - **UID**: The UID of the message, using the template from the YAML example
+  - **Part**: `1`
+  - **Response variable**: `message_text`
+- **Action**: Mark message as seen
+  - **Entry**: Your IMAP entry
+  - **UID**: The UID of the message, using the template from the YAML example
+- **Action**: Create persistent notification
+  - **Message**: The decoded text of the part, using the template from the YAML example
+
+{% details "YAML example for fetching a message part and marking it as seen" %}
+
+Replace `YOUR_CONFIG_ENTRY_ID` with the entry ID of your IMAP integration, and `info@example.com` with the sender you want to process emails from.
+
+{% example %}
+automation: |
+  alias: "Fetch an email part and mark the email as seen"
+  triggers:
+    - trigger: event
+      event_type: imap_content
+      event_data:
+        entry_id: YOUR_CONFIG_ENTRY_ID
+  conditions:
+    - "{{ trigger.event.data['sender'] == 'info@example.com' }}"
+    - "{{ trigger.event.data['parts'].get('1') }}"
+    - >
+      {{ trigger.event.data['parts']['1'].get('content_type')
+         == 'text/plain' }}
+  actions:
+    - action: imap.fetch_part
+      data:
+        entry: YOUR_CONFIG_ENTRY_ID
+        uid: "{{ trigger.event.data['uid'] }}"
+        part: "1"
+      response_variable: message_text
+    - action: imap.seen
+      data:
+        entry: YOUR_CONFIG_ENTRY_ID
+        uid: "{{ trigger.event.data['uid'] }}"
+    - action: persistent_notification.create
+      data:
+        message: "{{ message_text['part_data'] | base64_decode }}"
+{% endexample %}
+
+{% enddetails %}
 
 ## Example - keyword spotting
 
@@ -266,8 +318,8 @@ template:
       - name: "Previous Day Energy Use"
         unit_of_measurement: "kWh"
         state: >
-        {{ trigger.event.data["text"]
-          | regex_findall_index("\*Yesterday's Energy Use:\* ([0-9]+) kWh") }}
+          {{ trigger.event.data["text"]
+            | regex_findall_index("\*Yesterday's Energy Use:\* ([0-9]+) kWh") }}
       - name: "Previous Day Cost"
         unit_of_measurement: "$"
         state: >

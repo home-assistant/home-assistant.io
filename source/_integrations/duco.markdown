@@ -200,16 +200,30 @@ The subsystem problem entities turn on when Duco reports `Error` or `Disable` an
 - Monitor ventilation activity over time via the logbook.
 - Trigger automations based on CO₂ levels or humidity reported by connected Duco modules.
 
-## Examples
+## Duco automation examples
 
-The example entity IDs below use the default naming that Home Assistant assigns on a new Home Assistant installation. Replace them with the entity IDs from your own system.
+Use your Duco fans to ventilate when you need it most. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples, or import one of the blueprints.
 
-### Activate high ventilation while cooking
+{% include docs/paste_yaml_tip.md %}
 
-This automation switches the ventilation to high speed when the kitchen hood is turned on, and returns it to automatic mode five minutes after the hood is switched off.
+### Automation: High ventilation while cooking
 
-```yaml
-- alias: "High ventilation while cooking"
+Switch the ventilation to high speed when the kitchen hood is turned on.
+
+- **Trigger**: State changed
+  - **Entity**: Kitchen hood (`switch.kitchen_hood`)
+  - **To**: On
+- **Action**: Set fan speed
+  - **Target**: Node 1 (`fan.node_1`)
+  - **Percentage**: `100`
+
+{% details "YAML example for high ventilation while cooking" %}
+
+Replace the entity IDs with the ones of your kitchen hood switch and Duco fan.
+
+{% example %}
+automation: |
+  alias: "High ventilation while cooking"
   triggers:
     - trigger: state
       entity_id: switch.kitchen_hood
@@ -220,8 +234,29 @@ This automation switches the ventilation to high speed when the kitchen hood is 
         entity_id: fan.node_1
       data:
         percentage: 100
+{% endexample %}
 
-- alias: "Return to auto after cooking"
+{% enddetails %}
+
+### Automation: Return to automatic mode after cooking
+
+Return the ventilation to automatic mode five minutes after the kitchen hood is turned off.
+
+- **Trigger**: State changed
+  - **Entity**: Kitchen hood (`switch.kitchen_hood`)
+  - **To**: Off
+  - **For at least**: 5 minutes
+- **Action**: Set fan speed
+  - **Target**: Node 1 (`fan.node_1`)
+  - **Percentage**: `0`
+
+{% details "YAML example for returning to automatic mode after cooking" %}
+
+Replace the entity IDs with the ones of your kitchen hood switch and Duco fan.
+
+{% example %}
+automation: |
+  alias: "Return to auto after cooking"
   triggers:
     - trigger: state
       entity_id: switch.kitchen_hood
@@ -233,14 +268,28 @@ This automation switches the ventilation to high speed when the kitchen hood is 
         entity_id: fan.node_1
       data:
         percentage: 0
-```
+{% endexample %}
 
-### Reduce ventilation when nobody is home
+{% enddetails %}
 
-When the last person leaves home, the ventilation hands control back to Duco (automatic mode). When someone returns, it switches to medium speed.
+### Automation: Hand control back to Duco when everyone leaves
 
-```yaml
-- alias: "Ventilation auto mode on leave"
+When the last person leaves home, hand control of the ventilation back to Duco (automatic mode).
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Home (`zone.home`)
+  - **Below**: `1`
+- **Action**: Set fan speed
+  - **Target**: Node 1 (`fan.node_1`)
+  - **Percentage**: `0`
+
+{% details "YAML example for automatic mode when everyone leaves" %}
+
+Replace `fan.node_1` with the entity ID of your Duco fan.
+
+{% example %}
+automation: |
+  alias: "Ventilation auto mode on leave"
   triggers:
     - trigger: numeric_state
       entity_id: zone.home
@@ -251,8 +300,28 @@ When the last person leaves home, the ventilation hands control back to Duco (au
         entity_id: fan.node_1
       data:
         percentage: 0
+{% endexample %}
 
-- alias: "Ventilation medium speed on arrive"
+{% enddetails %}
+
+### Automation: Medium ventilation when someone arrives
+
+When someone arrives home, switch the ventilation to medium speed.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Home (`zone.home`)
+  - **Above**: `0`
+- **Action**: Set fan speed
+  - **Target**: Node 1 (`fan.node_1`)
+  - **Percentage**: `66`
+
+{% details "YAML example for medium ventilation on arrival" %}
+
+Replace `fan.node_1` with the entity ID of your Duco fan.
+
+{% example %}
+automation: |
+  alias: "Ventilation medium speed on arrive"
   triggers:
     - trigger: numeric_state
       entity_id: zone.home
@@ -263,15 +332,17 @@ When the last person leaves home, the ventilation hands control back to Duco (au
         entity_id: fan.node_1
       data:
         percentage: 66
-```
+{% endexample %}
 
-### Boost ventilation based on CO₂
+{% enddetails %}
+
+### Automation: Boost ventilation based on CO₂
 
 Boost a Duco fan when CO₂ rises above a chosen threshold and return it to automatic mode when CO₂ drops below a lower threshold.
 
 {% blueprint_example blueprint="duco/co2_ventilation.yaml" %}
 
-### Boost ventilation based on humidity
+### Automation: Boost ventilation based on humidity
 
 Boost a Duco fan when humidity rises above a chosen threshold and return it to automatic mode when humidity drops below a lower threshold.
 

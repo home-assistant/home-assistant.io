@@ -74,6 +74,26 @@ Network receivers from Onkyo and Integra are supported starting with models from
 
 ## Troubleshooting
 
+{% details "The receiver disconnects repeatedly" %}
+
+### Symptom: The receiver disconnects from Home Assistant repeatedly
+
+The logs may show `Disconnect detected` with an `IncompleteReadError` from `aioonkyo.receiver`.
+
+#### Description
+
+Some receivers, including the TX-RZ30, allow only one eISCP connection per host.
+When another program on the Home Assistant host opens a connection to the receiver, the receiver can close the integration's existing connection.
+Programs on other computers in your network are not affected and can stay connected at the same time.
+
+#### Resolution
+
+1. Check for other programs on the Home Assistant host that connect to the receiver on TCP port `60128`. These can include custom integrations, `shell_command` or `command_line` scripts, and apps or containers using host networking.
+2. Stop or disable those additional connections and use the Onkyo integration to control the receiver.
+3. Check whether the receiver stays connected and the disconnect warnings stop. If they continue, check the receiver's network connection and power cycle it.
+
+{% enddetails %}
+
 ### No entities created
 
 Restart your receiver (power cycle).

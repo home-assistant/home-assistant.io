@@ -25,7 +25,7 @@ Example of a configuration.yaml file, accessed using the File editor app on a Ho
 
 ## Editing `configuration.yaml`
 
-How you edit your `configuration.yaml` file depends on your editor preferences and the [installation type](/installation/#about-installation-types) you used to set up Home Assistant. Follow these steps:
+How you edit your `configuration.yaml` file depends on your editor preferences and the [installation type](/installation/how-home-assistant-runs/#installation-types) you used to set up Home Assistant. Follow these steps:
 
 1. [Set up file access and prepare an editor](#set-up-file-access-and-prepare-an-editor).
 2. [Find the configuration directory](#find-the-configuration-directory).
@@ -35,7 +35,7 @@ How you edit your `configuration.yaml` file depends on your editor preferences a
 ### To set up file access and prepare an editor
 
 Before you can edit a file, you need to know how to access files in Home Assistant and setup an editor.
-File access depends on your [installation type](/installation/#about-installation-types). If you use {% term "Home Assistant Operating System" %}, you can use editor apps, for example. If you use {% term "Home Assistant Container" %}, apps are not available.
+File access depends on your [installation type](/installation/how-home-assistant-runs/#installation-types). If you use {% term "Home Assistant Operating System" %}, you can use editor apps, for example. If you use {% term "Home Assistant Container" %}, apps are not available.
 
 To set up file access on the Home Assistant Operating System, follow these steps:
 
@@ -61,7 +61,9 @@ To set up file access on the Home Assistant Operating System, follow these steps
 
 Once you have located the config folder, you can edit your `configuration.yaml` file. How you edit the file depends on the editor you set up in step 1:
 
-- **If you are using the File editor app**: Open the app, navigate to the `/config` folder in the file browser on the left, and select the `configuration.yaml` file to open it in the editor.
+- **If you are using the File editor app**: Open the app and select `configuration.yaml` in the file browser on the left.
+  The app opens your configuration directory as `/homeassistant`, which is the same directory that Home Assistant uses as `/config`.
+  You do not need to move the file into a subfolder named `config`.
 - **If you are using the Studio Code Server app**: Open the app, use the file explorer on the left to navigate to the `configuration.yaml` file, and select it to open in the editor.
 - **If you are using Samba to access files**: Navigate to the shared folder on your computer, locate the `configuration.yaml` file, and open it with your favorite text editor like [Notepad++](https://notepad-plus-plus.org/) or [Visual Studio Code](https://code.visualstudio.com/).
 
@@ -75,7 +77,7 @@ If you have watched any videos about setting up Home Assistant using `configurat
 
 After changing configuration or automation files, you can check if the configuration is valid. A configuration check is also applied automatically when you reload the configuration or when you restart Home Assistant.
 
-The method for running a configuration check depends on your [installation type](/installation/#about-installation-types). Check the common tasks for your installation type:
+The method for running a configuration check depends on your [installation type](/installation/how-home-assistant-runs/#installation-types). Check the common tasks for your installation type:
 
 - [Configuration check on Operating System](/common-tasks/os/#configuration-check)
 - [Configuration check on Container](/common-tasks/container/#configuration-check)

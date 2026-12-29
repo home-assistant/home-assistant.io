@@ -183,12 +183,30 @@ The **Specialized Turbo** integration provides 26 sensor entities.
   - **Description**: Total ride energy in kilocalories
   - **Remarks**: Disabled by default
 
-## Automation examples
+## Specialized Turbo automation examples
 
-### Notify when the battery is fully charged
+Use the battery sensors of your bike to know when it is ready to ride, or due for a service. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
-```yaml
-- alias: "Bike battery full"
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Notifying when the battery is fully charged
+
+Send a notification when the battery of your bike is fully charged.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Your bike Battery (`sensor.specialized_turbo_battery`)
+  - **Above**: `99`
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Message**: `Your bike is fully charged.`
+
+{% details "YAML example for a notification when the battery is fully charged" %}
+
+Replace the entity IDs with the ones of your bike's Battery sensor and notification device.
+
+{% example %}
+automation: |
+  alias: "Bike battery full"
   triggers:
     - trigger: numeric_state
       entity_id: sensor.specialized_turbo_battery
@@ -199,14 +217,28 @@ The **Specialized Turbo** integration provides 26 sensor entities.
         entity_id: notify.my_device
       data:
         message: "Your bike is fully charged."
-```
+{% endexample %}
 
-### Warn when battery health decreases
+{% enddetails %}
 
-{% raw %}
+### Automation: Warning when the battery health decreases
 
-```yaml
-- alias: "Bike battery health warning"
+Send a notification when the battery health of your bike drops below 80%.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Your bike Battery health (`sensor.specialized_turbo_battery_health`)
+  - **Below**: `80`
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Message**: The battery health, using the template from the YAML example
+
+{% details "YAML example for a battery health warning" %}
+
+Replace the entity IDs with the ones of your bike's Battery health sensor and notification device.
+
+{% example %}
+automation: |
+  alias: "Bike battery health warning"
   triggers:
     - trigger: numeric_state
       entity_id: sensor.specialized_turbo_battery_health
@@ -218,13 +250,11 @@ The **Specialized Turbo** integration provides 26 sensor entities.
       data:
         message: >
           Bike battery health is at
-          {{ states(
-            'sensor.specialized_turbo_battery_health'
-          ) }}%.
+          {{ states('sensor.specialized_turbo_battery_health') }}%.
           Consider scheduling a service.
-```
+{% endexample %}
 
-{% endraw %}
+{% enddetails %}
 
 ## Data updates
 

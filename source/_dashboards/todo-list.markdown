@@ -5,7 +5,7 @@ sidebar_label: To-do list
 description: "The to-do list card allows you to add, edit, check-off, and clear items from your to-do list."
 related:
   - docs: /dashboards/dashboards/
-    title: Dashboards
+    title: Managing dashboards
   - docs: /integrations/frontend/
     title: Themes
   - docs: /dashboards/cards/

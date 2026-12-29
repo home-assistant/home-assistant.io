@@ -9,7 +9,7 @@ related:
   - docs: /dashboards/cards/
     title: Dashboard cards
   - docs: /dashboards/naming/
-    title: Card naming
+    title: Entity and card naming
 ---
 
 The distribution card displays the values of multiple entities as a segmented bar. Each entity is shown as a colored segment and listed in a legend below the bar.
@@ -21,7 +21,7 @@ Use this card to compare the current values of related entities, for example pow
 Screenshot of the distribution card.
 </p>
 
-Selecting a segment in the bar opens the more-info dialog for that entity. You can also select legend items to hide or show individual segments.
+Selecting a segment in the bar opens the {% term "more info dialog" %} for that entity. You can also select legend items to hide or show individual segments.
 
 {% include dashboard/edit_dashboard.md %}
 
@@ -60,7 +60,7 @@ entity:
   type: string
 name:
   required: false
-  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [naming documentation](/dashboards/naming/).
+  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [Entity and card naming](/dashboards/naming/).
   type: [string, map, list]
 color:
   required: false
