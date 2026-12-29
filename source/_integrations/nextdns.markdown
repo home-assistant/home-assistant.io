@@ -341,7 +341,8 @@ Here are a few ideas to get you started.
 
 This automation turns on the **Block social networks** switch of the kids profile every evening.
 
-- **Trigger**: Time: 20:00
+- **Trigger**: Time
+  - **At time**: 20:00
 - **Action**: Turn on switch
   - **Target**: Block social networks (`switch.kids_block_social_networks`)
 
@@ -365,7 +366,8 @@ automation: |
 
 This automation turns off the **Block social networks** switch of the kids profile after school.
 
-- **Trigger**: Time: 16:00
+- **Trigger**: Time
+  - **At time**: 16:00
 - **Action**: Turn off switch
   - **Target**: Block social networks (`switch.kids_block_social_networks`)
 

@@ -87,31 +87,7 @@ The **Transmission** {% term integration %} provides an {% term "Event entity" %
 - **State attribute**: `labels`
   - **Description**: The list of labels added to the torrent.
 
-### Usage examples
-
-Create a persistent notification when a torrent is downloaded.
-
-```yaml
-alias: Transmission torrent downloaded event
-description: "Notify when a torrent is downloaded"
-triggers:
-  - trigger: state
-    entity_id:
-      - event.transmission_torrent
-    not_from:
-      - unavailable
-conditions:
-  - condition: state
-    entity_id: event.transmission_torrent
-    attribute: event_type
-    state: "downloaded"
-actions:
-  - action: persistent_notification.create
-    data:
-      message: >
-        {{ state_attr(trigger.entity_id, 'name') }} was downloaded
-mode: single
-```
+For an example, see the [automation that notifies you when a torrent is downloaded](#automation-notifying-when-a-torrent-is-downloaded).
 
 ## Event automation
 
@@ -125,34 +101,96 @@ Possible events are:
 
 Inside the event, there is the name of the torrent that is started or completed and the path where the files are downloaded, as seen in the Transmission User Interface.
 
-Example of an automation that notifies on successful download and removes the torrent from the client if the torrent has a label of Remove:
-
-```yaml
-alias: Transmission download complete
-description: "Notify on download complete and remove if label set"
-triggers:
-  - trigger: event
-    event_type: transmission_downloaded_torrent
-actions:
-  - action: notify.persistent_notification
-    metadata: {}
-    data:
-      message: >-
-        {{trigger.event.data.name}} downloaded to
-        {{trigger.event.data.download_path}} with labels
-        {{trigger.event.data.labels}}
-  - if:
-      - condition: template
-        value_template: "{{ 'Remove' in trigger.event.data.labels }}"
-    then:
-      - action: transmission.remove_torrent
-        data:
-          delete_data: false
-          entry_id: YOUR_TRANSMISSION_ENTRY_ID
-          id: "{{trigger.event.data.id}}"
-```
+For an example, see the [automation that removes downloaded torrents with a label](#automation-removing-downloaded-torrents-with-a-label).
 
 {% include integrations/actions.md %}
+
+## Transmission automation examples
+
+Use the Transmission event entity and events to react to your torrents. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Notifying when a torrent is downloaded
+
+Create a persistent notification when a torrent is downloaded.
+
+- **Trigger**: State changed
+  - **Entity**: Transmission Torrent (`event.transmission_torrent`)
+  - **From**: Is not Unknown and Unavailable
+- **Condition**: State
+  - **Entity**: Transmission Torrent (`event.transmission_torrent`)
+  - **Attribute**: Event type
+  - **State**: Downloaded
+- **Action**: Create persistent notification
+  - **Message**: The name of the torrent, using the template from the YAML example
+
+{% details "YAML example for a notification when a torrent is downloaded" %}
+
+Replace the entity ID with the one of your Transmission event entity.
+
+{% example %}
+automation: |
+  alias: "Transmission torrent downloaded event"
+  triggers:
+    - trigger: state
+      entity_id: event.transmission_torrent
+      not_from:
+        - "unknown"
+        - "unavailable"
+  conditions:
+    - condition: state
+      entity_id: event.transmission_torrent
+      attribute: event_type
+      state: "downloaded"
+  actions:
+    - action: persistent_notification.create
+      data:
+        message: >
+          {{ state_attr(trigger.entity_id, 'name') }} was downloaded.
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Removing downloaded torrents with a label
+
+Create a persistent notification when a download is complete, and remove the torrent from the client if it has the `Remove` label. The downloaded files stay.
+
+- **Trigger**: Manual event received
+  - **Event type**: `transmission_downloaded_torrent`
+- **Action**: Send a persistent notification
+  - **Message**: The name, download path, and labels of the torrent, using the template from the YAML example
+- **Action**: If-then
+  - **If**: Template, which checks if the torrent has the `Remove` label
+  - **Then**: Remove torrent, with your Transmission entry as **Transmission entry**, and the torrent ID from the event as **ID**, using the template from the YAML example
+
+{% details "YAML example for removing downloaded torrents with a label" %}
+
+Replace `YOUR_TRANSMISSION_ENTRY_ID` with the ID of your Transmission entry. When you create the automation in the editor, you can select the entry under **Transmission entry** instead.
+
+{% example %}
+automation: |
+  alias: "Transmission download complete"
+  triggers:
+    - trigger: event
+      event_type: transmission_downloaded_torrent
+  actions:
+    - action: notify.persistent_notification
+      data:
+        message: >
+          {{ trigger.event.data.name }} downloaded to
+          {{ trigger.event.data.download_path }} with labels
+          {{ trigger.event.data.labels }}
+    - if:
+        - "{{ 'Remove' in trigger.event.data.labels }}"
+      then:
+        - action: transmission.remove_torrent
+          data:
+            entry_id: YOUR_TRANSMISSION_ENTRY_ID
+            id: "{{ trigger.event.data.id }}"
+{% endexample %}
+
+{% enddetails %}
 
 ## Templating
 

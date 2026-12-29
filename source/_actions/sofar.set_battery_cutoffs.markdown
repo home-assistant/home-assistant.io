@@ -144,6 +144,91 @@ automation: |
 
 {% enddetails %}
 
+### Script: change one cut-off from a dashboard
+
+The action needs all the discharge cut-offs in every call. This script lets you change only the values you want, for example only the charge cut-off, and keeps the others as they are: each field you leave empty falls back to the current value of the matching battery configuration sensor. When you open the script from a dashboard, it shows its fields as a form with a **Run** button.
+
+Before you start, enable the battery configuration sensors that the script reads. They're disabled by default:
+
+- **On-grid discharge cut-off state of charge**
+- **Off-grid discharge cut-off state of charge**
+- **Off-grid discharge recovery state of charge**
+- **Charge cut-off state of charge**, if your inverter supports the charge cut-off
+
+To add the script:
+
+1. Go to {% my scripts title="**Settings** > **Automations & scenes** > **Scripts**" %}.
+2. Select **Create script**, then select **Create new script**.
+3. Select the three dots menu {% icon "mdi:dots-vertical" %}, then select **Edit in YAML**.
+4. Paste the YAML example below.
+5. Replace the `config_entry_id` and the entity IDs with your own.
+   - If your inverter doesn't support the charge cut-off, remove the `charge` field and the `charge_cutoff_soc` entry with its template.
+6. Select **Save**.
+
+If you leave a field empty while its sensor is unavailable, the script stops with a template error saying that `int` got invalid input, and the action isn't called, so nothing is written.
+
+The values you keep still count toward the action's rules: the on-grid discharge cut-off can't be below the off-grid one, and the off-grid recovery must be at least 5% above the off-grid cut-off. If a single change breaks one of these, for example raising the off-grid cut-off to 30% while the recovery stays at 20%, the action fails with an error and nothing is written. Fill in both fields in that case.
+
+Like the action, the script only runs for users with administrator rights.
+
+{% details "YAML example for changing one cut-off" %}
+
+{% example %}
+script: |
+  alias: "Sofar battery cut-offs"
+  fields:
+    on_grid:
+      name: "On-grid discharge cut-off"
+      selector:
+        number:
+          min: 10
+          max: 100
+          unit_of_measurement: "%"
+    off_grid:
+      name: "Off-grid discharge cut-off"
+      selector:
+        number:
+          min: 10
+          max: 30
+          unit_of_measurement: "%"
+    recovery:
+      name: "Off-grid discharge recovery"
+      selector:
+        number:
+          min: 15
+          max: 100
+          unit_of_measurement: "%"
+    charge:
+      name: "Charge cut-off"
+      selector:
+        number:
+          min: 60
+          max: 100
+          unit_of_measurement: "%"
+  sequence:
+    - action: sofar.set_battery_cutoffs
+      data:
+        config_entry_id: a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4
+        on_grid_discharge_cutoff_soc: >
+          {% set current = states(
+            'sensor.sofar_on_grid_discharge_cut_off_state_of_charge') %}
+          {{ on_grid | default(current) | int }}
+        off_grid_discharge_cutoff_soc: >
+          {% set current = states(
+            'sensor.sofar_off_grid_discharge_cut_off_state_of_charge') %}
+          {{ off_grid | default(current) | int }}
+        off_grid_recovery_soc: >
+          {% set current = states(
+            'sensor.sofar_off_grid_discharge_recovery_state_of_charge') %}
+          {{ recovery | default(current) | int }}
+        charge_cutoff_soc: >
+          {% set current = states(
+            'sensor.sofar_charge_cut_off_state_of_charge') %}
+          {{ charge | default(current) | int }}
+{% endexample %}
+
+{% enddetails %}
+
 {% include actions/stuck.md %}
 
 {% include actions/related.md %}

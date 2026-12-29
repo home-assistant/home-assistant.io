@@ -45,7 +45,7 @@ And with local integration, that kind of proactive awareness extends further sti
 
 {% include integrations/device_list.html brand="sensereo" %}
 
-Like all partners of the Works with Home Assistant program, Sensereo commits to providing long-term support and firmware updates, as well as staying connected to the community they're helping protect 💪. As always, the MS-1 and MSC-1 have been rigorously tested and certified by our in-house team to meet our core requirements of local control, privacy, and long-term sustainability. The program's operated by the <a href="https://www.openhomefoundation.org/" target="_blank" rel="noopener">Open Home Foundation</a>, which is funded with the support of [Home Assistant Cloud](/cloud/) subscribers. With each new partner like Sensereo that expands the program, we're able to give more choice, support, and peace of mind to Home Assistant users.
+Like all partners of the Works with Home Assistant program, Sensereo commits to providing long-term support and firmware updates, as well as staying connected to the community they're helping protect 💪. As always, the MS-1 and MSC-1 have been rigorously tested and certified by our in-house team to meet our core requirements of local control, privacy, and long-term sustainability. The program's operated by the <a href="https://www.openhomefoundation.org/" target="_blank" rel="noopener">Open Home Foundation</a>, which is funded with the support of [Home Assistant Link](/cloud/) (formerly known as Home Assistant Cloud) subscribers. With each new partner like Sensereo that expands the program, we're able to give more choice, support, and peace of mind to Home Assistant users.
 
 ## Breathe easy
 

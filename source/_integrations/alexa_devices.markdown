@@ -66,6 +66,34 @@ Audio files must meet certain criteria on size, bit and sample rates and must be
 
 Amazon provide a set of [sounds you can use](https://developer.amazon.com/en-US/docs/alexa/custom-skills/ask-soundlibrary.html) which contains the markup you will need for that clip.
 
+For example:
+
+```yaml
+action: notify.send_message
+data:
+  message: >
+    Hello, lets have some examples.
+    <amazon:emotion name="excited" intensity="medium"> This is me being mildly excited! </amazon:emotion>
+    The farmer's dog was called <say-as interpret-as='spell-out'>bingo</say-as>.
+    <prosody pitch='high'> I can sing high </prosody> <prosody pitch='low'> and I can sing low </prosody>
+target:
+  entity_id: notify.study_dot_speak
+```
+
+```yaml
+action: notify.send_message
+data:
+  message: >
+    Stop! <break time='3s'/> Hammer Time. Watch out
+    <audio src="soundbank://soundlibrary/scifi/amzn_sfx_scifi_laser_gun_battle_01"/>
+    Shields up! <audio src="soundbank://soundlibrary/scifi/amzn_sfx_scifi_shields_up_01" />
+    <amazon:effect name="whispered">
+      <prosody rate="x-slow"><prosody volume="loud">Enough now</prosody></prosody>
+    </amazon:effect>
+target:
+  entity_id: notify.study_dot_speak
+```
+
 {% enddetails %}
 
 ## Sensors
@@ -103,57 +131,9 @@ In addition to sensors, you can use the following entities:
 - **Switch** - Do not disturb, Amazon Smart Plug, AQM LED
 - **To-do list** - Shopping, to-do, and custom lists.
 
-## Examples
+## Creating a "Last Called" sensor
 
-### Send announcement when you arrive home
-
-```yaml
-automation:
-- alias: "Alexa Announce"
-  id: "alexa_announce"
-  triggers:
-    - trigger: state
-      entity_id: person.simone
-      to: "home"
-  actions:
-    - action: notify.send_message
-      data:
-        message: Welcome home Simone
-      target:
-        entity_id: notify.echo_dot_living_room_announce
-```
-
-### Using advanced markup in a notification
-
-```yaml
-action: notify.send_message
-data:
-  message: >
-    Hello, lets have some examples.
-    <amazon:emotion name="excited" intensity="medium"> This is me being mildly excited! </amazon:emotion>
-    The farmer's dog was called <say-as interpret-as='spell-out'>bingo</say-as>.
-    <prosody pitch='high'> I can sing high </prosody> <prosody pitch='low'> and I can sing low </prosody>
-target:
-  entity_id: notify.study_dot_speak
-```
-
-```yaml
-action: notify.send_message
-data:
-  message: >
-    Stop! <break time='3s'/> Hammer Time. Watch out
-    <audio src="soundbank://soundlibrary/scifi/amzn_sfx_scifi_laser_gun_battle_01"/>
-    Shields up! <audio src="soundbank://soundlibrary/scifi/amzn_sfx_scifi_shields_up_01" />
-    <amazon:effect name="whispered">
-      <prosody rate="x-slow"><prosody volume="loud">Enough now</prosody></prosody>
-    </amazon:effect>
-target:
-  entity_id: notify.study_dot_speak
-```
-
-### Create a "Last Called" sensor
-
-The integration exposes an event entity for each Alexa device that records voice interactions. Each voice interaction updates the corresponding event entity with details such as the recognized intent, the spoken command, and Alexa's reply. When Alexa's Voice ID recognizes the speaker, the event also includes the person's first name and type (for example, `ADULT` or `CHILD`). The following state-based template sensor tracks the Alexa device that most recently received a voice command and exposes related entities and attributes for use in automations.
+The integration exposes an event entity for each Alexa device that records voice interactions. Each voice interaction updates the corresponding event entity with details such as the recognized intent, the spoken command, and Alexa's reply. When Alexa's Voice ID recognizes the speaker, the event also includes the person's first name and type (for example, `ADULT` or `CHILD`). The following state-based template sensor tracks the Alexa device that most recently received a voice command and exposes related entities and attributes for use in automations. For an automation that uses it, see [Reply on the last Alexa device used](#automation-reply-on-the-last-alexa-device-used).
 
 {% details "Template sensor" %}
 
@@ -261,27 +241,79 @@ template:
 
 This sensor automatically tracks all Alexa devices in the integration and does not require any changes when devices are added, removed, or renamed.
 
-#### Attributes
+### Attributes
 
 The sensor exposes `media_player`, `notify_speak`, `notify_announce`, `voice_command`, `voice_reply`, `person_first_name`, `person_type`, and device metadata `device_id`, `serial_number`, and `event_entity` as attributes for use in automations. The `person_first_name` and `person_type` attributes are only populated when Alexa's Voice ID recognizes the speaker.
 
-{% details "Example: Reply to the last Alexa device used" %}
+## Alexa Devices automation examples
 
-```yaml
-automation:
-  - alias: Notify using the last Alexa device
-    triggers:
-      - trigger: state
-        entity_id: binary_sensor.motion
-        to: "on"
-    actions:
-      - action: notify.send_message
-        target:
-          entity_id: >
-            {{ state_attr('sensor.alexa_devices_last_called', 'notify_speak') }}
-        data:
-          message: Motion detected
-```
+Use your Echo devices to greet you or to announce what happens at home. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Send an announcement when you arrive home
+
+Announce a welcome message on your Echo device when you arrive home.
+
+- **Trigger**: State changed
+  - **Entity**: Simone (`person.simone`)
+  - **To**: Home
+- **Action**: Send a notification message
+  - **Target**: Echo Dot living room announce (`notify.echo_dot_living_room_announce`)
+  - **Message**: Welcome home, Simone
+
+{% details "YAML example for an arrival announcement" %}
+
+Replace the entity IDs with the ones of your person and Echo device.
+
+{% example %}
+automation: |
+  alias: "Alexa announce"
+  triggers:
+    - trigger: state
+      entity_id: person.simone
+      to: "home"
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.echo_dot_living_room_announce
+      data:
+        message: "Welcome home, Simone"
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Reply on the last Alexa device used
+
+Announce motion on the Alexa device you used last. This example needs the ["Last Called" sensor](#creating-a-last-called-sensor).
+
+- **Trigger**: State changed
+  - **Entity**: Motion (`binary_sensor.motion`)
+  - **To**: Detected
+- **Action**: Send a notification message
+  - **Target**: The `notify_speak` entity of the last called sensor, using the template from the YAML example
+  - **Message**: Motion detected
+
+{% details "YAML example for replying on the last Alexa device used" %}
+
+Replace `binary_sensor.motion` with the entity ID of your motion sensor.
+
+{% example %}
+automation: |
+  alias: "Notify using the last Alexa device"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.motion
+      to: "on"
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: >
+          {{ state_attr('sensor.alexa_devices_last_called', 'notify_speak') }}
+      data:
+        message: "Motion detected"
+{% endexample %}
+
 {% enddetails %}
 
 ## Data updates
