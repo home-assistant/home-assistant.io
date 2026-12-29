@@ -266,7 +266,7 @@ template:
 
 Set `device_id` to associate a YAML template entity with an existing device. The entity must have its own `unique_id`; a unique ID on the configuration block alone is not enough. This works for state-based and trigger-based entities.
 
-To find the device ID, open **Settings > Devices & services > Devices**, select the device, and copy the ID from the end of the page URL, after `/config/devices/device/`.
+To find the device ID, go to {% my devices title="**Settings** > **Devices & services** > **Devices**" %}, select the device, and copy the ID from the end of the page URL, after `/config/devices/device/`.
 
 ```yaml
 template:
@@ -277,7 +277,7 @@ template:
         state: "{{ is_state('sensor.printer_status', 'idle') }}"
 ```
 
-The device must already exist. Main and child devices are supported; composite devices are not supported. Linking does not create a device or transfer ownership of it to the Template integration. If the device cannot be found or is composite, Home Assistant logs a warning and loads the entity without the device link.
+The device must already exist. Main and child devices are supported; composite devices are not supported. Linking does not create a device or transfer ownership of it to the Template integration. If the device cannot be found or is composite, Home Assistant loads the entity without the device link.
 
 ## Alarm Control Panel
 
