@@ -171,7 +171,7 @@ which cwebp || sudo apt-get install -y webp
 **Replacing the hero image of a published post:**
 
 - Get the original image and convert it as described above. Do not re-encode the published `.webp`
-- Save it under a new filename, such as `hero.webp`, because social platforms cache the OG image by URL
+- Save it under a new filename, such as `art-v2.webp`, because social platforms cache the OG image by URL
 - Update both `og_image` in the front matter and the hero `<img>` in the post
 - Remove the old file, and redirect its path to the new one in `source/_redirects`, under `# Other blog redirects`
 
