@@ -28,10 +28,10 @@ To activate a thermostat schedule from an automation or a script:
 
 {% options_ui %}
 Schedule name:
-  description: The exact name of the schedule, including capitalization. The name must be unique on the thermostat.
+  description: The exact name of the schedule, including capitalization. The name must be unique among schedules with a handle.
   required: false
 Schedule handle:
-  description: The identifier of the schedule. Use this instead of the name if the schedule has no name or more than one schedule has the same name.
+  description: The identifier of the schedule. Use this instead of the name if the schedule is unnamed or its name matches more than one schedule with a handle.
   required: false
 {% endoptions_ui %}
 
@@ -65,7 +65,7 @@ Specify exactly one of `schedule_name` and `schedule_handle`.
 
 {% options_yaml %}
 schedule_name:
-  description: The exact, case-sensitive name of a single schedule on the thermostat.
+  description: The exact, case-sensitive name of the schedule. The name must be unique among schedules with a handle.
   required: false
   type: string
 schedule_handle:
