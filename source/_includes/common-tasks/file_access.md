@@ -85,11 +85,12 @@ Example of a configuration.yaml file, accessed using the File editor app on a Ho
 To install and use the **File editor** app, follow these steps:
 
 1. Go to {% my supervisor_addon title="**Settings** > **Apps** > **File editor**" addon="core_configurator" %} and select **Install**.
-   - By default, the app gives you access to the files in your `/config` directory.
-2. If you want to access directories outside the `/config` directory, turn off the **Enforce Basepath** option:
+   - By default, the app opens your configuration directory as `/homeassistant`.
+     This is the same directory that Home Assistant uses as `/config`.
+2. If you want to access directories outside the `/homeassistant` directory, turn off the **Enforce Basepath** option:
    - Open the **Configuration** tab.
    - Turn off **Enforce Basepath**, and then select **Save**.
-   - The **Enforce Basepath** option protects you from accidentally changing files outside the `/config` directory.
+   - The **Enforce Basepath** option limits file access to the `/homeassistant` directory.
 3. For information on other configuration settings, open the **Documentation** tab.
 4. To start the app, on the **Info** tab, select **Start**.
 5. To start browsing, on the **Info** tab, select **Open Web UI**.

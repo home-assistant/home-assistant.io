@@ -31,6 +31,7 @@ const named = (props) =>
 
 export default {
   title: "Button",
+  width: "40rem",
   description:
     "Call-to-action pill in five color schemes, fill or outline, with an " +
     "optional arrow or named icon. Mobile size below 480px.",

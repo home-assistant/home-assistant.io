@@ -113,9 +113,9 @@ The following diagnostic sensors are disabled by default:
 
 - **Firmware**: Shows the firmware version installed on the device and the latest version available for it. When a newer version is available, you can install it from Home Assistant. While the update is being installed, the entity shows its progress. The device checks for new firmware about once a day. This entity is only created when the device reports both its installed and its latest firmware version.
 
-## Examples
+## my-PV automation examples
 
-Here are a few ideas to get you started. Replace the entity IDs with those of your own devices.
+Use your my-PV water heater to store surplus solar power as heat, and to save energy while you are away. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples. Replace the entity IDs with those of your own devices.
 
 {% include docs/paste_yaml_tip.md %}
 
@@ -123,10 +123,13 @@ Here are a few ideas to get you started. Replace the entity IDs with those of yo
 
 On sunny days, there is often more solar power than you need. By raising the target temperature around noon, your hot water tank stores more of that energy as heat. This example uses a weather entity, so you need a weather integration set up in Home Assistant.
 
-- **Trigger**: Time: at 12:00
-- **Condition**: Entity state: your weather entity is `Sunny`
-- **Action**: Water heater: Set target temperature
-  - **Target**: your my-PV water heater
+- **Trigger**: Time
+  - **At time**: `12:00:00`
+- **Condition**: State
+  - **Entity**: Home (`weather.home`)
+  - **State**: Sunny
+- **Action**: Set water heater target temperature
+  - **Target**: my-PV AC THOR 9s (`water_heater.my_pv_ac_thor_9s`)
   - **Temperature**: 65
 
 The temperature is in the unit your Home Assistant uses. This example assumes Celsius. If your Home Assistant uses Fahrenheit, use 149 instead. Make sure the value is within your device's temperature range.
@@ -159,11 +162,13 @@ automation: |
 
 When you go on holiday, there is no need to keep your hot water tank warm. This example uses a toggle {% term helper %} to tell Home Assistant you are away. To create one, go to **Settings** > **Devices & services** > **Helpers**, select **Create helper** > **Toggle**, and name it, for example, `Vacation mode`. Turn the toggle on when you leave.
 
-- **Trigger**: Entity state: `Vacation mode` changes to `On`
-- **Action**: Water heater: Turn off
-  - **Target**: your my-PV water heater
+- **Trigger**: State changed
+  - **Entity**: Vacation mode (`input_boolean.vacation_mode`)
+  - **To**: On
+- **Action**: Turn off water heater
+  - **Target**: my-PV AC THOR 9s (`water_heater.my_pv_ac_thor_9s`)
 
-To turn heating back on when you return, create a second automation that triggers when `Vacation mode` changes to `Off` and uses the **Water heater: Turn on** action on your my-PV water heater.
+To turn heating back on when you return, create a second automation that triggers when `Vacation mode` changes to `Off` and uses the **Turn on water heater** action on your my-PV water heater.
 
 {% details "YAML example for turning off hot water heating while you are away" %}
 

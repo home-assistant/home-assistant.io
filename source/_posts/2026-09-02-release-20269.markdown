@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "2026.9: There's room on this bus"
-description: "Home Assistant Cloud gets clearer login visibility and a friendlier signup flow, the Security dashboard gains active alerts and favorites, Activity now explains why something changed, Matter gets its own network map, Modbus integrations learn to share a connection, charts become accessible by keyboard and sound, and 13 new integrations!"
+description: "Home Assistant Link gets clearer login visibility and a friendlier signup flow, the Security dashboard gains active alerts and favorites, Activity now explains why something changed, Matter gets its own network map, Modbus integrations learn to share a connection, charts become accessible by keyboard and sound, and 13 new integrations!"
 date: 2026-09-02 00:00:00
 date_formatted: "September 2, 2026"
 author: Franck Nijhof
@@ -19,7 +19,7 @@ Home Assistant 2026.9! 🎉
 
 I'll be honest: Modbus has never been the flashiest part of Home Assistant. It quietly powers solar inverters, heat pumps, and energy meters, but only if you're comfortable hand-writing your own register map in YAML, a real wall that's kept a huge category of devices out of reach. This release finally makes room on the bus: integrations that already know how a device talks over Modbus, sharing a single connection instead of fighting over it, so you simply pick your device in the UI like anything else in Home Assistant. It won't show up in a screenshot, but [modernizing Modbus](#modernizing-modbus) is hands-down my favorite change this release. 🔧
 
-I'm also really looking forward to jumping on [the new Cloud voice processing](#test-the-new-voice-processing) myself and putting it through its paces. We're a household with a non-English main language, and if you've ever run a private voice assistant in one, you know exactly how fast accents and background noise trip things up. This new speech-to-text engine specifically targets those pain points, so I'm very curious to see how it holds up against my own accent. 😉
+I'm also really looking forward to jumping on [the new Link voice processing](#test-the-new-voice-processing) myself and putting it through its paces. We're a household with a non-English main language, and if you've ever run a private voice assistant in one, you know exactly how fast accents and background noise trip things up. This new speech-to-text engine specifically targets those pain points, so I'm very curious to see how it holds up against my own accent. 😉
 
 And there's plenty more: [active alerts and favorites](#active-alerts-and-favorites-for-the-security-dashboard) for the Security dashboard, a shared [Sources panel](#a-new-sources-pane-for-history-and-activity) for History and Activity, Activity that finally explains [why something changed](#from-what-changed-to-why-it-changed), a brand new [network map for Matter](#insights-into-your-matter-world), charts you can now [navigate by keyboard and sound](#accessibility-for-charts), and 13 new integrations! 🚀
 
@@ -31,7 +31,7 @@ Enjoy the release!
 
 <!--more-->
 
-- [Home Assistant Cloud](#home-assistant-cloud)
+- [Home Assistant Link](#home-assistant-link)
   - [Seeing through the Cloud](#seeing-through-the-cloud)
   - [Test the new voice processing](#test-the-new-voice-processing)
   - [Float in to be a Cloud subscriber](#float-in-to-be-a-cloud-subscriber)
@@ -67,35 +67,35 @@ _A huge thank you to all the contributors who made this release possible! And a 
 [@piitaya]: https://github.com/piitaya
 [@googanhiem]: https://github.com/googanhiem
 
-## Home Assistant Cloud
+## Home Assistant Link
 
-[Home Assistant Cloud](https://www.home-assistant.io/cloud) is an essential part of funding the [Open Home Foundation](https://www.openhomefoundation.org/). We're so thankful for all the support from our subscribers, and from the start we've always been clear: this isn't just a donation to Home Assistant, we want it to provide real benefits to subscribers. Together with [Nabu Casa](https://www.nabucasa.com/), we've been constantly working to make Cloud better, and here are some useful recent additions.
+[Home Assistant Link](https://www.home-assistant.io/cloud) (formerly known as Home Assistant Cloud) is an essential part of funding the [Open Home Foundation](https://www.openhomefoundation.org/). We're so thankful for all the support from our subscribers, and from the start we've always been clear: this isn't just a donation to Home Assistant, we want it to provide real benefits to subscribers. Together with [Nabu Casa](https://www.nabucasa.com/), we've been constantly working to make Link better, and here are some useful recent additions.
 
 ### Seeing through the Cloud
 
-A new addition that should help security-conscious [Home Assistant Cloud](https://www.home-assistant.io/cloud) subscribers is the ability to better see who is attempting to log into your instance. In the past, they all looked like local requests, and you may have seen the *127.0.0.1 invalid login attempt* message, which wasn't that helpful. Now the proper IP address gets passed through, so whether that's you mixing up your passwords when logging in, or some bot trying their luck, you'll now know better where it's coming from.
+A new addition that should help security-conscious [Home Assistant Link](https://www.home-assistant.io/cloud) subscribers is the ability to better see who is attempting to log into your instance. In the past, they all looked like local requests, and you may have seen the *127.0.0.1 invalid login attempt* message, which wasn't that helpful. Now the proper IP address gets passed through, so whether that's you mixing up your passwords when logging in, or some bot trying their luck, you'll now know better where it's coming from.
 
-A side benefit of this change is that it's now possible to use IP banning to make it harder for these malicious actors, which was [added to the UI](https://www.home-assistant.io/blog/2026/08/05/release-20268/#want-to-change-the-port-weve-got-you-covered) in the previous release. In conjunction with setting up [multi-factor authentication](https://www.home-assistant.io/docs/authentication/multi-factor-auth/) (2FA) in Home Assistant, you can add a little extra peace of mind to your home, but that's not the only Cloud benefit being improved this month.
+A side benefit of this change is that it's now possible to use IP banning to make it harder for these malicious actors, which was [added to the UI](https://www.home-assistant.io/blog/2026/08/05/release-20268/#want-to-change-the-port-weve-got-you-covered) in the previous release. In conjunction with setting up [multi-factor authentication](https://www.home-assistant.io/docs/authentication/multi-factor-auth/) (2FA) in Home Assistant, you can add a little extra peace of mind to your home, but that's not the only Link benefit being improved this month.
 
 ### Test the new voice processing
 
-When we launched [Home Assistant Voice Preview Edition](https://www.home-assistant.io/voice-pe/), a good amount of the community jumped into running their own private voice assistants in their homes. Building something to rival big tech is still a [work-in-progress](https://www.home-assistant.io/blog/categories/assist/), but every year we get closer. Today, we're again asking for our Cloud subscribers to help us test another awesome step forward.
+When we launched [Home Assistant Voice Preview Edition](https://www.home-assistant.io/voice-pe/), a good amount of the community jumped into running their own private voice assistants in their homes. Building something to rival big tech is still a [work-in-progress](https://www.home-assistant.io/blog/categories/assist/), but every year we get closer. Today, we're again asking for our Link subscribers to help us test another awesome step forward.
 
-Our friends at [Nabu Casa](https://www.nabucasa.com/) are testing a new speech-to-text engine for Home Assistant Cloud, and it significantly improves the three common places voice processing gets tripped up: accents, background noise, and non-English languages. Many of us around the Foundation have been using it and finding it works great with our sometimes *unique* accents even in noisy environments.
+Our friends at [Nabu Casa](https://www.nabucasa.com/) are testing a new speech-to-text engine for Home Assistant Link, and it significantly improves the three common places voice processing gets tripped up: accents, background noise, and non-English languages. Many of us around the Foundation have been using it and finding it works great with our sometimes *unique* accents even in noisy environments.
 
 There are several big changes under the hood, including switching to a new provider [Soniox](https://soniox.com/), so it needs to be tested. You'll still get the same privacy guarantee of no logging, storing, or training on your audio. It'll be available to test via [Labs](https://my.home-assistant.io/redirect/labs/), with the normal caveat that it may not be a permanent addition, so provide [your feedback](https://docs.google.com/forms/d/e/1FAIpQLSdIxGYIGDi1z71TH4m7KF9VVjeDgKfZ87WQsljZYtMPiizVmA/closedform) on the Labs page if it's the right step forward.
 
-If you're a Home Assistant Cloud subscriber, you can toggle this on right now by heading to [**Settings \> System \> Labs**](https://my.home-assistant.io/redirect/labs/). If you're not a subscriber, there is a 31-day trial. Speaking of which, there are some big improvements on signing up coming as well.
+If you're a Home Assistant Link subscriber, you can toggle this on right now by heading to [**Settings \> System \> Labs**](https://my.home-assistant.io/redirect/labs/). If you're not a subscriber, there is a 31-day trial. Speaking of which, there are some big improvements on signing up coming as well.
 
 ### Float in to be a Cloud subscriber
 
-[Signing up for Home Assistant Cloud](https://my.home-assistant.io/redirect/cloud/) now begins on a clearer start page: one obvious button to **Start your free trial,** and a link to **Sign in** if you already have an account. It also finally shows what you would actually be getting. The old page left you to guess what was behind that button, which, fair enough, didn't help anyone. Now the features are listed right there, before you even start the trial.
+[Signing up for Home Assistant Link](https://my.home-assistant.io/redirect/cloud/) now begins on a clearer start page: one obvious button to **Start your free trial,** and a link to **Sign in** if you already have an account. It also finally shows what you would actually be getting. The old page left you to guess what was behind that button, which, fair enough, didn't help anyone. Now the features are listed right there, before you even start the trial.
 
-<img src='/images/blog/2026-09/cloud-signup.png' alt='Screenshot of the redesigned Home Assistant Cloud start page, with a button to start a free trial, a link to sign in, and an overview of what Home Assistant Cloud offers.' class='no-shadow' />
+<img src='/images/blog/2026-09/cloud-signup.png' alt='Screenshot of the redesigned Home Assistant Link start page, with a button to start a free trial, a link to sign in, and an overview of what Home Assistant Link offers.' class='no-shadow' />
 
-Now confirming your email will automatically log you in to Home Assistant Cloud, so you can immediately set up remote access, voice, and {% term backups %}. No more logging in after signing up! And as always, the one-month trial requires no payment details.
+Now confirming your email will automatically log you in to Home Assistant Link, so you can immediately set up remote access, voice, and {% term backups %}. No more logging in after signing up! And as always, the one-month trial requires no payment details.
 
-Home Assistant Cloud is built and run by [Nabu Casa](https://www.nabucasa.com/), a commercial partner of the [Open Home Foundation](https://www.openhomefoundation.org/). Every subscription **funds the foundation** directly, and with it, the full-time development of Home Assistant, this release included. 😊
+Home Assistant Link is built and run by [Nabu Casa](https://www.nabucasa.com/), a commercial partner of the [Open Home Foundation](https://www.openhomefoundation.org/). Every subscription **funds the foundation** directly, and with it, the full-time development of Home Assistant, this release included. 😊
 
 In return, you get secure remote access with no port forwarding or VPN, encrypted off-site {% term backups %} ready to restore your whole system the moment you need them, faster and more accurate speech-to-text and text-to-speech for your own voice assistant, native Amazon Alexa and Google Assistant support, and more. It's all built with the same respect for your privacy as Home Assistant itself: no ads, no data harvesting, just a service that keeps Home Assistant independent.
 

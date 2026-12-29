@@ -1,0 +1,67 @@
+---
+// Small uppercase pill with a dot that introduces a section or a block
+// of a page, such as "The smart home multi-tool" (Connect AUX-2) or
+// "Ease" (Home Assistant Link). The "Labels" component of the marketing
+// design system, built from its instance in the Figma file "Connect
+// AUX-2" (2586:1434). The label is written in sentence case and set in
+// capitals by CSS, so screen readers do not spell it out.
+//
+// Every variant has the same shape; only the colors change:
+//   - `default`: HA blue with navy text.
+//   - `secondary`: navy with white text.
+//   - `tertiary`: light blue with navy text.
+//   - `connect`: Connect blue with white text, for the Connect product
+//     pages.
+interface Props {
+  variant?: "default" | "secondary" | "tertiary" | "connect";
+}
+
+const { variant = "default" } = Astro.props;
+---
+
+<span class:list={["label", `label--${variant}`]}>
+  <span class="dot" aria-hidden="true"></span>
+  <span><slot /></span>
+</span>
+
+<style lang="scss">
+  .label {
+    align-items: center;
+    border-radius: var(--radius-pill);
+    color: var(--color-ink);
+    display: inline-flex;
+    font-family: var(--font-heading);
+    font-size: var(--font-size-small);
+    font-weight: 700;
+    gap: var(--space-small);
+    line-height: 1;
+    padding: 0.375rem var(--space-large);
+    text-transform: uppercase;
+  }
+
+  .dot {
+    background: currentColor;
+    border-radius: 50%;
+    flex: none;
+    height: 0.5rem;
+    width: 0.5rem;
+  }
+
+  .label--default {
+    background: var(--color-label);
+  }
+
+  .label--secondary {
+    background: var(--color-ink);
+    color: var(--color-text-inverse);
+  }
+
+  .label--tertiary {
+    background: var(--color-label-tertiary);
+  }
+
+  .label--connect {
+    background: var(--color-connect-line);
+    color: var(--color-text-inverse);
+  }
+</style>

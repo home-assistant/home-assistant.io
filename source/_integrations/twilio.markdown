@@ -46,42 +46,73 @@ You will get a URL of the following format: `https://<home-assistant-domain>/api
 
 Events coming in from Twilio will be available as events in Home Assistant and are fired as `twilio_data_received`. The data specified by Twilio will be available as the event data. You can use this event to trigger automations.
 
-Here is an example:
+## Twilio automation examples
 
-```yaml
-automation:
+Use the `twilio_data_received` event to react to calls and messages to your Twilio numbers. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Opening the garage door when a number calls
+
+Open the garage door when the number `+1XXXXXXXXXXX` calls `+1YYYYYYYYYYY`, one of your numbers registered in Twilio.
+
+- **Trigger**: Manual event received
+  - **Event type**: `twilio_data_received`
+  - **Event data**: `From: "+1XXXXXXXXXXX"`, `To: "+1YYYYYYYYYYY"`, `CallStatus: ringing`, and `Direction: inbound`
+- **Action**: Open cover
+  - **Target**: Garage door (`cover.garage_door`)
+
+{% details "YAML example for opening the garage door when a number calls" %}
+
+Replace `+1XXXXXXXXXXX` with the number that calls, `+1YYYYYYYYYYY` with your Twilio number, and the entity ID with the one of your garage door.
+
+{% example %}
+automation: |
+  alias: "Open the garage door on a call"
   triggers:
     - trigger: event
       event_type: twilio_data_received
       event_data:
-        From: '+1XXXXXXXXXXX'
-        To: '+1YYYYYYYYYYY'
+        From: "+1XXXXXXXXXXX"
+        To: "+1YYYYYYYYYYY"
         CallStatus: ringing
         Direction: inbound
   actions:
     - action: cover.open_cover
       target:
         entity_id: cover.garage_door
-```
+{% endexample %}
 
-The above opens the garage door when the number `+1XXXXXXXXXXX` calls `+1YYYYYYYYYYY` (considering that `+1YYYYYYYYYYY` is one of your numbers registered in Twilio).
+{% enddetails %}
 
-An example of an SMS handler:
+### Automation: Showing incoming text messages
 
-```yaml
-alias: "Twilio incoming"
-triggers:
-  - trigger: event
-    event_type: twilio_data_received
-actions:
-  - variables:
-      sender: |
-        {{ trigger.event.data.From }}
-      message: |
-        {{ trigger.event.data.Body }}
-  - action: notify.persistent_notification
-    data:
-      message: |
-        incoming twilio message from {{sender}}: {{ message }}
-        all event data: {{ trigger.event.data }}
-```
+Show a persistent notification with the sender, the text, and all event data when a text message comes in.
+
+- **Trigger**: Manual event received
+  - **Event type**: `twilio_data_received`
+- **Action**: Define variables
+  - **Variables**: `sender` and `message`, using the templates from the YAML example
+- **Action**: Send a persistent notification
+  - **Message**: The sender, the text, and the event data, using the template from the YAML example
+
+{% details "YAML example for showing incoming text messages" %}
+
+{% example %}
+automation: |
+  alias: "Twilio incoming"
+  triggers:
+    - trigger: event
+      event_type: twilio_data_received
+  actions:
+    - variables:
+        sender: "{{ trigger.event.data.From }}"
+        message: "{{ trigger.event.data.Body }}"
+    - action: notify.persistent_notification
+      data:
+        message: |
+          Incoming Twilio message from {{ sender }}: {{ message }}
+          All event data: {{ trigger.event.data }}
+{% endexample %}
+
+{% enddetails %}
