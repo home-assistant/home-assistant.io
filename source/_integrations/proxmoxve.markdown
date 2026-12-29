@@ -76,6 +76,8 @@ Home Assistant only creates the entities your Proxmox VE user has privileges for
 
 With `PVEVMUser` or `PVEVMAdmin`, a node only shows its **Status** sensor and **Status** binary sensor. The other node entities need `Sys.Audit`, so to monitor nodes fully, assign these roles together with `PVEAuditor`. `Sys.PowerMgmt` and `Sys.Modify` are only included in the `Administrator` role. To use them without full access, create a custom role with only the privileges you need.
 
+Home Assistant checks the privileges again about every 15 minutes, and reloads the integration when they changed. Entities for privileges you added are created. Existing entities for privileges you removed become unavailable, but keep their settings, such as a changed entity ID or area, so they come back the same way when you add the privilege again.
+
 ### Create a Home Assistant group
 
 Before creating the user, you need to create a group for the user.
@@ -337,7 +339,7 @@ Data is {% term polling polled %} from devices every 60 seconds.
 - Not all storage types and data are fully available through the Proxmox VE API.
 - The **Suspend all** button requires Proxmox VE 8.1 or later.
 - The **Guest agent** binary sensor requires Proxmox VE 9 or later, and is only available for VMs with the QEMU guest agent enabled in Proxmox VE. If the agent is enabled but not installed or not running in the VM, the sensor shows **Disconnected**. Containers do not have a guest agent.
-- If you remove `VM.GuestAgent.Audit` for a VM that has a **Guest agent** binary sensor, the sensor is not removed. After you reload the integration, you can remove it from the device page.
+- If you remove `VM.GuestAgent.Audit` for a VM that has a **Guest agent** binary sensor, the sensor is not removed. Once the integration has reloaded, the sensor is unavailable and you can remove it from the device page.
 - Authentication with an API token requires Proxmox VE 6.2 or later.
 
 ## Troubleshooting
@@ -348,7 +350,7 @@ Home Assistant only creates entities your Proxmox VE user has privileges for. Fo
 
 1. Check the privileges of your user against [Choose the right role](#choose-the-right-role), and add what is missing in Proxmox VE.
    - If you use an API token with **Privilege Separation** enabled, the token does not get the privileges of its user. Add the missing privileges to the token itself in the Proxmox VE web interface: select **Datacenter**, open **Permissions**, and select **Add** > **API Token Permission**.
-2. Home Assistant reads the privileges when the integration starts. Go to {% my integrations title="**Settings** > **Devices & services**" %}, select **Proxmox VE**, and reload the integration.
+2. Home Assistant notices the new privileges within about 15 minutes and reloads the integration. To use them right away, go to {% my integrations title="**Settings** > **Devices & services**" %}, select **Proxmox VE**, and reload the integration.
 
 {% enddetails %}
 
