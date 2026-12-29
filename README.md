@@ -23,15 +23,15 @@ Setting up to contribute to documentation and the process for submitting pull re
 
 ## Building and previewing the site in a container
 
-With Podman or Docker running, run either command from the repository root.
-The first run downloads Ruby, Node.js, and the project dependencies.
-The container uses the versions in `.ruby-version` and `.nvmrc`.
-
 - Run `./site` to preview Jekyll pages at [http://127.0.0.1:4000](http://127.0.0.1:4000).
   Wait for Jekyll to finish the first build before opening the preview.
   The preview rebuilds as you edit files.
   Press Ctrl+C to stop it.
 - Run `./site build` to build the full site with Jekyll and Astro in `public/`.
+
+Runs both With Podman or Docker.
+The first run downloads Ruby, Node.js, and the project dependencies.
+The container uses the versions in `.ruby-version` and `.nvmrc`.
 
 ## Site preview
 
