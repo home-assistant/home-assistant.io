@@ -79,7 +79,6 @@ If the camera model supports two-way audio ([see specifications of the camera mo
 
 Two-way audio has the following requirements:
 
-- The **Two-way audio** preview feature is enabled in {% my labs title="**Settings** > **System** > **Labs**" %}. For more information, see [Home Assistant Labs](/integrations/labs/).
 - The **Protocol** option of the integration is set to <abbr title="real-time streaming protocol">RTSP</abbr>.
 - Home Assistant is opened over HTTPS, because browsers only allow microphone access over a secure connection.
 

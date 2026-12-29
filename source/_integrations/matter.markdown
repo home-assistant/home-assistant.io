@@ -291,10 +291,9 @@ Prerequisites:
 
 To talk through the camera:
 
-1. Go to {% my labs title="**Settings** > **System** > **Labs**" %} and turn on the **Two-way audio** preview feature.
-2. Open the camera's live view and select **Start talking**.
-3. If your browser asks for microphone access, allow it.
-4. To stop, select **Stop talking**.
+1. Open the camera's live view and select **Start talking**.
+2. If your browser asks for microphone access, allow it.
+3. To stop, select **Stop talking**.
 
 ## Viewing your Matter network map
 

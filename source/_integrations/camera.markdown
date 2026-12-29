@@ -21,10 +21,6 @@ The `Preload stream` option will start the camera feed on Home Assistant startup
 
 ## Two-way audio
 
-{% labs %}
-Requires the **Two-way audio** Labs preview feature. Enable it at {% my labs title="**Settings** > **System** > **Labs**" %}.
-{% endlabs %}
-
 With two-way audio, you can talk to people near a camera or doorbell while you watch its live stream. For example, you can answer a visitor at your front door from your phone. Home Assistant sends the sound from your microphone to the speaker of the camera. Your microphone is only used after you select **Start talking**, and never by default.
 
 ### Talking through a camera
@@ -78,9 +74,8 @@ When you open the live stream of a camera, there is no **Start talking** button.
 
 #### Description
 
-The button only appears when all of these are true:
+The button only appears when both of these are true:
 
-- The **Two-way audio** Labs feature is enabled.
 - The camera and its integration support two-way audio.
 - Home Assistant can stream the camera using WebRTC.
 
@@ -88,11 +83,10 @@ The button only appears when all of these are true:
 
 To make the button appear:
 
-1. Make sure the **Two-way audio** preview feature is enabled in {% my labs title="**Settings** > **System** > **Labs**" %}.
-2. Check the documentation of the integration of your camera to see if it supports two-way audio.
-3. Make sure Home Assistant can stream the camera using WebRTC. On {% term "Home Assistant Operating System" %} and {% term "Home Assistant Container" %}, the [go2rtc](/integrations/go2rtc/) integration provides WebRTC for your cameras. It's set up automatically if your configuration includes [`default_config`](/integrations/default_config/).
+1. Check the documentation of the integration of your camera to see if it supports two-way audio.
+2. Make sure Home Assistant can stream the camera using WebRTC. On {% term "Home Assistant Operating System" %} and {% term "Home Assistant Container" %}, the [go2rtc](/integrations/go2rtc/) integration provides WebRTC for your cameras. It's set up automatically if your configuration includes [`default_config`](/integrations/default_config/).
 
-When all of these are true, the **Start talking** button appears the next time you open the more-info dialog of the camera.
+When both of these are true, the **Start talking** button appears the next time you open the more-info dialog of the camera.
 
 {% enddetails %}
 
