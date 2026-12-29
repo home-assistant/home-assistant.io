@@ -33,6 +33,12 @@ Processes to add as sensor(s):
   description: "The processes you want to monitor. Select a running process from the list, or enter the name of a process that is not running right now. You can add more than one process. For each process, the integration adds a **Process** binary sensor and an **Open file descriptors** sensor. When you remove a process from the list, its **Process** binary sensor is removed. If you enabled its **Open file descriptors** sensor, remove that entity yourself."
 {% endconfiguration_basic %}
 
+### Remove resources imported from YAML
+
+If you imported the integration from a YAML configuration, the options also show a collapsed **Imported YAML resources** section. It lists the resources from your YAML configuration. To remove a resource, deselect it and select **Submit**. You cannot add resources in this section.
+
+Removing a disk resource for a disk that is not mounted also removes its sensor. You can only remove disk resources while the integration is loaded.
+
 ## Supported functionality
 
 The integration adds a **System Monitor** service to Home Assistant, with the entities below.
