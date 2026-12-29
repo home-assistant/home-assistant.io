@@ -26,7 +26,7 @@ The following integrations can provide water usage data.
 
 If your water meter has a seven-segment display, you can use Home Assistant's built-in [Seven Segments OCR](/integrations/seven_segments) integration to read the digits.
 It requires a [camera](/integrations/camera) in Home Assistant pointed at the display.
-
+The integration creates an `image_processing` entity, so you must convert its numeric output to a water sensor with `device_class: water`, a supported volume unit, and `state_class: total` or `total_increasing` before adding it to the Energy dashboard.
 If your water monitor uses one of these protocols, use the corresponding integration.
 
 - [Z-Wave](/integrations/zwave_js)
