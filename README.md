@@ -21,6 +21,18 @@ Additionally, Netlify provides a preview deployment for every pull request, link
 
 Setting up to contribute to documentation and the process for submitting pull requests is explained in the [contributor documentation](https://contributors.home-assistant.io/writing/).
 
+## Building and previewing the site in a container
+
+With Podman or Docker running, run either command from the repository root.
+The first run downloads Ruby, Node.js, and the project dependencies.
+The container uses the versions in `.ruby-version` and `.nvmrc`.
+
+- Run `./site` to preview Jekyll pages at [http://127.0.0.1:4000](http://127.0.0.1:4000).
+  Wait for Jekyll to finish the first build before opening the preview.
+  The preview rebuilds as you edit files.
+  Press Ctrl+C to stop it.
+- Run `./site build` to build the full site with Jekyll and Astro in `public/`.
+
 ## Site preview
 
 In order to make the preview available on `http://127.0.0.1:4000`, use the following [bundler](

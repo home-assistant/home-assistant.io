@@ -1,0 +1,25 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+
+case ${1:-preview} in
+  preview) set -- -p 127.0.0.1:4000:4000 home-assistant-io-local 'preview[0.0.0.0]' ;;
+  build) set -- home-assistant-io-local generate ;;
+  *) echo "Usage: $0 [preview|build]" >&2; exit 2 ;;
+esac
+
+engine=docker
+if command -v podman >/dev/null 2>&1; then
+  engine=podman
+  set -- --userns=keep-id "$@"
+fi
+
+# Send only dependency manifests to the builder. Mount the live checkout below.
+tar -cf - Dockerfile Gemfile Gemfile.lock package.json package-lock.json |
+  "$engine" build -t home-assistant-io-local \
+    --build-arg RUBY_VERSION="$(cat .ruby-version)" \
+    --build-arg NODE_VERSION="$(cat .nvmrc)" -
+
+exec "$engine" run --rm --init --user "$(id -u):$(id -g)" \
+  -v "$PWD:/site" -v /site/node_modules \
+  --tmpfs /site/astro/node_modules:exec,mode=1777 "$@"
