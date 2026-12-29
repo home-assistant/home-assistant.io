@@ -69,7 +69,7 @@ Home Assistant only creates the entities your Proxmox VE user has privileges for
 
 - Monitor nodes, VMs, containers, and storages: the `PVEAuditor` role.
 - See whether the QEMU guest agent of a VM responds: `VM.GuestAgent.Audit` or `VM.GuestAgent.Unrestricted`. `VM.GuestAgent.Audit` is included in the `PVEAuditor` role.
-- Start, stop, and restart VMs and containers: `VM.PowerMgmt`, included in the `PVEVMUser` role.
+- Start, stop, shut down, and restart VMs and containers: `VM.PowerMgmt`, included in the `PVEVMUser` role.
 - Create snapshots: `VM.Snapshot`, included in the `PVEVMAdmin` role.
 - Restart and shut down nodes: `Sys.PowerMgmt`.
 - Show updates for nodes: `Sys.Modify`.
@@ -198,14 +198,14 @@ Buttons are only created when the Proxmox VE user has the required privileges (s
 - **Stop all**: Stops all VMs and LXCs known on a node.
 - **Suspend all**: Suspends all VMs on a node.
 - **Restart**: Restarts a node/VM/LXC.
-- **Shut down**: Shuts a node/VM down.
+- **Shut down**: Shuts a node/VM/LXC down.
 - **Pause**: Pauses a VM; only available to VMs.
 - **Suspend**: Suspends a VM to disk (hibernation); only available to VMs.
 - **Resume**: Resumes a paused VM; only available to VMs.
 - **Reset**: Resets a VM; only available to VMs.
 
 {% note %}
-**Restart** and **Shut down** stop a system cleanly. **Restart** shuts a VM or LXC down and then starts it again. **Shut down** on a VM sends an ACPI shutdown event to the guest operating system. On a node, these buttons restart or shut down the host.
+**Restart** and **Shut down** stop a system cleanly. **Restart** shuts a VM or LXC down and then starts it again. **Shut down** on a VM sends an ACPI shutdown event to the guest operating system; on an LXC, it shuts the container down cleanly. On a node, these buttons restart or shut down the host.
 **Stop** ends a running VM or LXC immediately. It is like pulling the power plug of a running computer and may damage data.
 {% endnote %}
 
