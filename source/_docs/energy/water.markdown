@@ -50,7 +50,7 @@ For more details on setting up device hierarchies and preventing double-counting
 
 You can use a camera to read the numbers on your meter's display.
 
-![How camera based sensors read a meter display](/images/docs/energy/ai-on-the-edge-device.jpg)
+![How camera-based sensors read a meter display](/images/docs/energy/ai-on-the-edge-device.jpg)
 
 - [AI-on-the-edge-device](https://github.com/jomjol/AI-on-the-edge-device) runs on an ESP32-CAM and sends readings to Home Assistant using MQTT discovery.
 - [watermeter](https://github.com/nohn/watermeter) runs in Docker and reads meter images using optical character recognition (OCR) and statistical pattern recognition. It is also available as a [Home Assistant App](/docs/apps-and-integrations).
