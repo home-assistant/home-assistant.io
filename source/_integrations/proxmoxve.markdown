@@ -159,6 +159,9 @@ To create a token:
 
 The integration creates a device for each node, VM, container, and storage, and adds new ones automatically. Each device page links to the matching page in the Proxmox VE web interface.
 
+VM and container devices include the MAC addresses of their network interfaces.
+This links them to the same device in other integrations that know it by its MAC address, such as a router or network scanner integration.
+
 Some entities are not enabled by default. You can enable them from the device page.
 
 ### Sensors
@@ -325,6 +328,8 @@ Home Assistant does not remove snapshots. Each time the automation runs, it adds
 
 Data is {% term polling polled %} from devices every 60 seconds.
 
+The MAC addresses of VMs and containers are read when the integration starts or is reloaded, and when a new VM or container is found.
+
 ## Known limitations
 
 - The integration connects to a single host. In a cluster, all nodes are reported through that host, but if that host is down, all entities become unavailable.
@@ -337,6 +342,8 @@ Data is {% term polling polled %} from devices every 60 seconds.
 - The **Guest agent** binary sensor requires Proxmox VE 9 or later, and is only available for VMs with the QEMU guest agent enabled in Proxmox VE. If the agent is enabled but not installed or not running in the VM, the sensor shows **Disconnected**. Containers do not have a guest agent.
 - If you remove `VM.GuestAgent.Audit` for a VM that has a **Guest agent** binary sensor, the sensor is not removed. After you reload the integration, you can remove it from the device page.
 - Authentication with an API token requires Proxmox VE 6.2 or later.
+- A change to the network interfaces of a VM or container, such as a new MAC address, only shows after you reload the integration.
+- A MAC address that more than one VM or container has is not added, because it can't identify a single device.
 
 ## Troubleshooting
 
