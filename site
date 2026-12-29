@@ -22,4 +22,5 @@ tar -cf - Dockerfile Gemfile Gemfile.lock package.json package-lock.json |
 
 exec "$engine" run --rm --init --user "$(id -u):$(id -g)" \
   -v "$PWD:/site" -v /site/node_modules \
+  -v home-assistant-io-astro-store:/site/.pnpm-store \
   --tmpfs /site/astro/node_modules:exec,mode=1777 "$@"
