@@ -217,7 +217,7 @@ Home Assistant must be able to read and write the socket path. If Home Assistant
 
 #### Fallback to the network connection
 
-If Home Assistant cannot connect through the Unix socket of the Mosquitto broker app, Home Assistant connects over the network instead, as long as the broker is reachable that way. This requires saved network settings (a hostname and port) that match the Mosquitto broker app, and a login that the broker accepts. Entries created by the app setup or discovery, and entries that were switched from the network to the Unix socket, have these settings. An entry that was set up manually with only a socket path has no hostname, so it has no fallback. If the broker rejects the login through the Unix socket, Home Assistant asks you to reauthenticate instead.
+If Home Assistant cannot connect through the Unix socket of the Mosquitto broker app, Home Assistant connects over the network instead, as long as the broker is reachable that way. The saved hostname must match the hostname advertised by the Mosquitto broker app. Home Assistant then checks whether it can connect using the saved port and login. Entries created by the app setup or discovery, and entries that were switched from the network to the Unix socket, have these settings. An entry that was set up manually with only a socket path has no hostname, so it has no fallback. If the broker rejects the login through the Unix socket, Home Assistant asks you to reauthenticate instead.
 
 The broker settings are not changed. Home Assistant keeps checking the Unix socket, and switches back as soon as it can connect through it. After a restart, Home Assistant always tries the Unix socket first.
 
