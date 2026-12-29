@@ -145,6 +145,8 @@ automation: |
 - Some thermostats support holds without a time limit but don't let you set a duration. Leave **Duration** empty on those thermostats.
 - The thermostat, not Home Assistant, handles when a timed hold ends.
 
+{% include actions/try_it.md %}
+
 {% include actions/stuck.md %}
 
 {% include actions/related.md %}
