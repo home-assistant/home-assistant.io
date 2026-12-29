@@ -50,9 +50,9 @@ Show the 3 most recent snapshots from a camera, changing every 20 seconds. At th
 - **Trigger**: Time pattern: seconds `40`
 - **Action**: If-then
   - **If**: Triggered by newest
-  - **Then**: Collection image: Select last
+  - **Then**: Select last
     - **Target**: Camera snapshots (`image.camera_snapshots_collection`)
-  - **Else**: Collection image: Select previous
+  - **Else**: Select previous
     - **Target**: Camera snapshots (`image.camera_snapshots_collection`)
 
 {% details "YAML example for rotating through recent camera snapshots" %}
