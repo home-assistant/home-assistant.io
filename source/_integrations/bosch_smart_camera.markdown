@@ -1,22 +1,7 @@
 ---
-title: Bosch Smart Camera
 description: Instructions on how to integrate Bosch cameras into Home Assistant.
-ha_categories:
-  - security_safety.cameras
 ha_release: 2026.11
-ha_iot_class: Cloud Polling
-ha_config_flow: true
 ha_domain: bosch_smart_camera
-ha_codeowners:
-  - "@mosandlt"
-ha_platforms:
-  - camera
-  - light
-  - sensor
-  - switch
-  - update
-ha_integration_type: hub
-ha_quality_scale: bronze
 ---
 
 The **Bosch Smart Camera** {% term integration %} connects your Bosch SingleKey ID account to Home Assistant. Each camera of the account is added as a camera entity that shows the latest available event image.
@@ -52,6 +37,22 @@ The **Privacy mode** switch turns the privacy mode of a camera on or off. While 
 
 The **Wi-Fi signal strength** sensor shows how well a camera is connected to your Wi-Fi network, in percent. It is a diagnostic sensor and is disabled by default. To use it, [enable the entity](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) from the device page of the camera.
 
+### Speaker level
+
+The **Speaker level** number sets the speaker volume of a camera, from 0 to 100 percent. It is only added for cameras that have a speaker and is shown with the configuration entities of the device.
+
+### Motion detection
+
+The **Motion detection** switch turns the motion detection of a camera on or off. The switch is shown with the configuration entities of the device. The camera can switch motion detection back on its own, for example because of its own rules. The switch then shows the state the camera reports at the next update.
+
+### Notifications
+
+The **Notifications** switch turns the push notifications of a camera on or off. While it is off, the camera sends no push notifications. The switch is shown with the configuration entities of the device.
+
+### Restart
+
+The **Restart** button restarts a camera. It is disabled by default. To use it, [enable the entity](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) from the device page of the camera.
+
 ### Firmware
 
 The **Firmware** entity shows the installed firmware version of a camera and whether a newer version is available. Bosch installs firmware updates on its own, so you cannot start an update from Home Assistant. While an update is installed, the entity shows its progress.
@@ -59,6 +60,10 @@ The **Firmware** entity shows the installed firmware version of a camera and whe
 ### Camera light
 
 The **Camera light** entity switches the light of an Eyes Outdoor camera on and off. The light cannot be dimmed. The entity is only added for the Eyes Outdoor camera.
+
+### Gen2 camera lights
+
+Gen2 outdoor cameras provide the dimmable lights **Front light**, **Top LED** and **Bottom LED**. Setting a brightness of 0 turns a light off. The color or white balance configured on the camera is kept.
 
 ## Data updates
 

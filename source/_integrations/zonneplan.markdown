@@ -5,7 +5,7 @@ ha_domain: zonneplan
 ---
 
 The **Zonneplan** {% term integration %} lets you retrieve electricity and gas price information from [Zonneplan](https://www.zonneplan.nl/), a Dutch provider of dynamic energy contracts and energy services, including home batteries and EV charge points.
-This integration currently provides electricity and gas price entities, your electricity and gas usage and costs for the current month, the status, control mode and settings of your Zonneplan home battery, and the status of your EV charge point. An action returns all known electricity prices, for example to plan when to charge an electric car.
+This integration currently provides electricity and gas price entities, your electricity and gas usage and costs for the current month, the status, control mode and settings of your Zonneplan home battery, and the status of your EV charge point. Actions return all known electricity and gas prices, for example to plan when to charge an electric car.
 
 ## Prerequisites
 
@@ -58,6 +58,21 @@ If your account has a Zonneplan home battery, the integration adds a device for 
 - **Energy discharged today**: The energy discharged from the battery so far today, in kWh.
 - **Charge cycles**: The number of full charge cycles.
 - **Backup power capacity** (diagnostic): The most energy that can be reserved for backup power, in Wh.
+
+#### EV charge point
+
+If your account has a Zonneplan EV charge point, the integration adds these sensors to each charge point device:
+
+- **Status**: What the charge point is doing: `Standby`, `Vehicle detected`, `Charging`, or `Error`.
+- **Power**: The power the charge point delivers to the car, in W.
+- **Session energy**: The energy charged in the current or last session, in kWh.
+- **Session cost**: The cost of the current or last session.
+- **Session flex result**: What flexible charging saved in the current or last session.
+- **Session average price**: The average electricity price of the current or last session, per kWh.
+- **Session start**: When the current or last session started.
+- **Session charged distance**: The driving range charged in the current or last session, in km.
+- **Next schedule start** and **Next schedule end**: The start and end of the next planned charging window.
+- **Load balancing health** (diagnostic, disabled by default): Whether dynamic load balancing works: `Healthy` or `Unhealthy`.
 
 ### Binary sensors
 

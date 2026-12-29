@@ -16,7 +16,7 @@ Before setting up the integration, make sure you meet the following requirements
 
 - Your Home Assistant instance runs on a Linux-based system (Home Assistant OS, or Home Assistant Container on Linux).
 - The input device you want to use is connected to your system and recognized by Linux. For Bluetooth devices, pair them first using your operating system's Bluetooth settings.
-- The Home Assistant process has read and write access to the device files under `/dev/input/`. On [Home Assistant Operating System](#running-on-home-assistant-operating-system) this is handled for you. For [Home Assistant Container](#running-in-a-container) you have to pass the devices in yourself.
+- The Home Assistant process has read access to the device files under `/dev/input/`. Write access is not needed, even for exclusive access. On [Home Assistant Operating System](#running-on-home-assistant-operating-system) this is handled for you. For [Home Assistant Container](#running-in-a-container) you have to pass the devices in yourself.
 
 {% include integrations/config_flow.md %}
 
@@ -75,67 +75,114 @@ The `keyboard_remote_disconnected` event is fired when a configured device is di
 - `device_descriptor` — The configured path of the device
 - `device_name` — The human-readable name of the device
 
-## Automation examples
+## Keyboard Remote automation examples
+
+Use the Keyboard Remote events to control your home with a keyboard or remote. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
 
 ### Automation: Turning on all lights with a key
 
-The following example turns on all lights when a specific key is released on a specific device:
+Turn on all lights when a specific key is released on a specific device. The automation editor cannot select all lights as a target, so the YAML example uses `entity_id: all` for that.
 
-```yaml
-automation:
-  - alias: "Keyboard all lights on"
-    triggers:
-      - trigger: event
-        event_type: keyboard_remote_command_received
-        event_data:
-          # Target a specific device by its path, as shown in the event data
-          device_descriptor: "/dev/input/by-id/usb-Example_Keyboard-event-kbd"
-          # Find your key code in Settings > Tools > Events
-          key_code: 107
-          # Only trigger on key released events
-          type: key_up
-    actions:
-      - action: light.turn_on
-        target:
-          entity_id: all
-```
+- **Trigger**: Manual event received
+  - **Event type**: `keyboard_remote_command_received`
+  - **Event data**: `device_descriptor: "/dev/input/by-id/usb-Example_Keyboard-event-kbd"`, `key_code: 107`, and `type: key_up`
+- **Action**: Turn on light
+  - **Target**: All lights (`all`)
+
+{% details "YAML example for turning on all lights with a key" %}
+
+Replace `/dev/input/by-id/usb-Example_Keyboard-event-kbd` with the path of your device and `107` with the key code, both as shown in the event data in **Settings** > **Tools** > **Events**.
+
+{% example %}
+automation: |
+  alias: "Keyboard all lights on"
+  triggers:
+    - trigger: event
+      event_type: keyboard_remote_command_received
+      event_data:
+        device_descriptor: "/dev/input/by-id/usb-Example_Keyboard-event-kbd"
+        key_code: 107
+        type: key_up
+  actions:
+    - action: light.turn_on
+      target:
+        entity_id: all
+{% endexample %}
+
+{% enddetails %}
 
 You can include `device_descriptor` or `device_name` in the event data to target a specific keyboard. This is especially useful when you have multiple Bluetooth remotes controlling different devices. Omit both to trigger the automation for any connected keyboard.
 
 You can also include `type` to limit the trigger to a specific event type, such as `key_down`, `key_up`, or `key_hold`.
 
-### Automation: Responding to device connections and disconnections
+### Automation: Playing a sound when a keyboard connects
 
-The integration automatically handles reconnections without requiring a restart. The following example plays a sound through a media player whenever a keyboard connects or disconnects, which is useful for Bluetooth devices that power off to save battery:
+The integration automatically handles reconnections without requiring a restart. Play a sound through a media player whenever a keyboard connects, which is useful for Bluetooth devices that power off to save battery.
 
-```yaml
-automation:
-  - alias: "Keyboard connected"
-    triggers:
-      - trigger: event
-        event_type: keyboard_remote_connected
-    actions:
-      - action: media_player.play_media
-        target:
-          entity_id: media_player.speaker
-        data:
-          media_content_id: "keyboard_connected.wav"
-          media_content_type: music
+- **Trigger**: Manual event received
+  - **Event type**: `keyboard_remote_connected`
+- **Action**: Play specified media
+  - **Target**: Speaker (`media_player.speaker`)
+  - **Media content ID**: `keyboard_connected.wav`
+  - **Media content type**: `music`
 
-  - alias: "Bluetooth keyboard disconnected"
-    triggers:
-      - trigger: event
-        event_type: keyboard_remote_disconnected
-        event_data:
-          device_name: "00:58:56:4C:C0:91"
-    actions:
-      - action: media_player.play_media
-        target:
-          entity_id: media_player.speaker
-        data:
-          media_content_id: "keyboard_disconnected.wav"
-          media_content_type: music
-```
+{% details "YAML example for playing a sound when a keyboard connects" %}
+
+Replace the entity ID with the one of your media player, and `keyboard_connected.wav` with a sound file it can play.
+
+{% example %}
+automation: |
+  alias: "Keyboard connected"
+  triggers:
+    - trigger: event
+      event_type: keyboard_remote_connected
+  actions:
+    - action: media_player.play_media
+      target:
+        entity_id: media_player.speaker
+      data:
+        media_content_id: "keyboard_connected.wav"
+        media_content_type: music
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Playing a sound when a Bluetooth keyboard disconnects
+
+Play a sound through a media player when a specific Bluetooth keyboard disconnects.
+
+- **Trigger**: Manual event received
+  - **Event type**: `keyboard_remote_disconnected`
+  - **Event data**: `device_name: "00:58:56:4C:C0:91"`
+- **Action**: Play specified media
+  - **Target**: Speaker (`media_player.speaker`)
+  - **Media content ID**: `keyboard_disconnected.wav`
+  - **Media content type**: `music`
+
+{% details "YAML example for playing a sound when a Bluetooth keyboard disconnects" %}
+
+Replace the entity ID with the one of your media player, and `keyboard_disconnected.wav` with a sound file it can play. Replace `00:58:56:4C:C0:91` with the name of your keyboard.
+
+{% example %}
+automation: |
+  alias: "Bluetooth keyboard disconnected"
+  triggers:
+    - trigger: event
+      event_type: keyboard_remote_disconnected
+      event_data:
+        device_name: "00:58:56:4C:C0:91"
+  actions:
+    - action: media_player.play_media
+      target:
+        entity_id: media_player.speaker
+      data:
+        media_content_id: "keyboard_disconnected.wav"
+        media_content_type: music
+{% endexample %}
+
+{% enddetails %}
 
 ## Migrating from YAML configuration
 
@@ -205,10 +252,10 @@ USB devices without a serial number, such as two keyboards of the same model, sh
 
 ### Permission denied errors
 
-If the integration fails to access the device, the Home Assistant process may not have read and write permissions on the input device file. You can grant permissions with:
+If the integration fails to access the device, the Home Assistant process may not have read permission on the input device file. You can grant it with:
 
 ```bash
-sudo setfacl -m u:HASS_USER:rw /dev/input/event*
+sudo setfacl -m u:HASS_USER:r /dev/input/event*
 ```
 
 Replace `HASS_USER` with the user that runs Home Assistant.
@@ -216,7 +263,7 @@ Replace `HASS_USER` with the user that runs Home Assistant.
 To make this permanent, create a udev rule that applies permissions for all event input devices. Add a file `/etc/udev/rules.d/99-userdev-input.rules` with the following content:
 
 ```bash
-KERNEL=="event*", SUBSYSTEM=="input", RUN+="/usr/bin/setfacl -m u:HASS_USER:rw $env{DEVNAME}"
+KERNEL=="event*", SUBSYSTEM=="input", RUN+="/usr/bin/setfacl -m u:HASS_USER:r $env{DEVNAME}"
 ```
 
 You can verify the current permissions with:
@@ -246,8 +293,8 @@ services:
       - /dev/input:/dev/input/ # This is needed to read input events.
     restart: unless-stopped
     device_cgroup_rules:
-      # Allow creation of /dev/input/* with mknod
-      - 'c 13:* rmw'
+      # Allow reading /dev/input/*, and creating it with mknod
+      - 'c 13:* rm'
     devices:
       # Since input IDs may change, pass them all in
       - "/dev/input/"

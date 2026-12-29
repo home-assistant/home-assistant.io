@@ -9,15 +9,12 @@ related:
   - docs: /dashboards/cards/
     title: Dashboard cards
   - docs: /dashboards/naming/
-    title: Card naming
+    title: Entity and card naming
 ---
 
 The plant status card is for all the lovely botanists out there.
 
-<p class='img'>
-<img src='/images/dashboards/plant_card.png' alt='Screenshot of the plant status card'>
-Screenshot of the plant status card.
-</p>
+{% include dashboard/demo.html demo="plant_status_top" caption="The plant status card." %}
 
 All options for this card can be configured via the user interface.
 
@@ -38,9 +35,9 @@ entity:
   type: string
 name:
   required: false
-  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [naming documentation](/dashboards/naming/).
+  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [Entity and card naming](/dashboards/naming/).
   type: [string, map, list]
-  default: Entity name
+  default: "[Default name of the entity](/dashboards/naming/#default-name)"
 theme:
   required: false
   description: Override the used theme for this card with any loaded theme. For more information about themes, see the [frontend documentation](/integrations/frontend/).

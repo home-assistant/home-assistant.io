@@ -61,6 +61,10 @@ Outdoor Sirens that report their power supply also get diagnostic **AC/DC error*
 
 A Motion Detector II gets an **Occupancy** binary sensor and a **Tamper** diagnostic binary sensor that turns on when the device was tampered with.
 
+A Shutter Contact II Plus gets a **Vibration** binary sensor that turns on while the contact detects vibration.
+
+A Shutter Control, Micromodule Shutter Control, or Micromodule Blinds gets a **Calibration required** diagnostic binary sensor. It turns on while the device doesn't know its fully open and fully closed positions yet. To fix this, calibrate the device in the Bosch Smart Home app.
+
 A Smoke Detection System gets a **Smoke** binary sensor. It turns on while the system reports a smoke alarm, including a pre-alarm or a muted alarm, and turns off when the alarm ends.
 
 ### Buttons
@@ -70,6 +74,9 @@ A Smoke Detection System gets a **Smoke** binary sensor. It turns on while the s
 - An Outdoor Siren gets a **Test alarm** button that fires a short alarm at the configured sound level.
 - A Smart Plug or Smart Plug Compact gets a **Reset consumption value** button that resets the accumulated energy consumption.
 - A Micromodule Dimmer with a dimmer configuration gets **Preview max brightness** and **Preview min brightness** configuration buttons that flash the connected load at that brightness, to help with calibration. They are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
+- A Motion Detector II that supports it gets **Start function test** and **Stop function test** buttons that start and stop the detector's walk test.
+- The water alarm system gets a **Mute alarm** button that mutes a triggered water alarm.
+- The alarm system gets a **Mute alarm** button that mutes a triggered intrusion alarm.
 
 ### Climate
 
@@ -98,6 +105,7 @@ Shutter Control and Micromodule Shutter Control devices support opening, closing
 
 - A Light Control micromodule dimmer gets a light entity that supports turning on and off and setting the brightness.
 - A Motion Detector II gets an **Orientation light** entity that supports turning on and off and setting the brightness.
+- A Hue or LEDVANCE light paired with the controller gets a light entity that supports turning on and off and setting the brightness.
 
 ### Number
 
@@ -113,6 +121,7 @@ The number platform lets you fine-tune numeric device settings:
 - A Thermostat II or Room Thermostat II that supports display configuration gets a **Display brightness** value (0 to 100 %) and a **Display on-time** value (0 to 3600 seconds), controlling how bright the display is and how long it stays on after a button press.
 - A Micromodule Dimmer that supports calibration gets a **Minimum brightness** and a **Maximum brightness** value (0 to 100 %), setting the lowest and highest brightness the dimmer outputs.
 - A Heating circuit gets an **Eco temperature** and a **Comfort temperature** value, setting the temperatures used by the eco and comfort levels within the range the controller allows.
+- An Outdoor Siren gets configuration values for the **Siren alarm duration** and **Flashing light alarm duration** (1 to 15 minutes), and the **Siren alarm delay** and **Flashing light alarm delay** (0 to 180 seconds).
 
 ### Select
 
@@ -132,6 +141,7 @@ The select platform lets you choose between a set of predefined options. Select 
 - Motion Detector II that supports it: a **Sensitivity for alarm system** select and a **Sensitivity for other cases** select, each letting you choose between **High**, **Medium**, or **Low**. In YAML, the medium option is `middle`.
 - Micromodule Dimmer that supports it: a **Dimmer phase control** select, letting you choose between **Trailing edge phase cut** and **Leading edge phase cut**. In YAML, the options are `trailing` and `leading`.
 - Motion Detector II: an **Orientation light response time** select, letting you choose between **Long** and **Short**. In YAML, the options are `long` and `short`.
+- A Motion Detector II, Micromodule Relay, Smart Plug, or Smart Plug Compact that advertises installation profiles gets a **Purpose of use** configuration select (for example **Standard** or **Outdoors**). Changing it reloads the integration, because a different profile can add or remove entities of the device.
 
 ### Sensors
 
@@ -148,14 +158,19 @@ The sensor platform allows you to monitor the states of your temperature, humidi
 - Micromodule Light Control
 - Micromodule Shutter Control
 - Micromodule Blinds
+- Shutter Control, Micromodule Shutter Control, and Micromodule Blinds: **Reference moving time top to bottom** and **Reference moving time bottom to top** diagnostic sensors.
 
 Outdoor Sirens that support it also provide diagnostic **Siren battery**, **Siren power source** (**Battery**, **Solar**, **12 V**, **230 V**, or **Unknown**), and **Siren solar charging** (**Bad**, **Medium**, **Good**, or **Unknown**) sensors.
 
-Smart Plug Compact devices also provide a communication quality sensor. Thermostats provide diagnostic valve position and valve motor status sensors; the legacy raw valve position sensor is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) because the valve entity provides the position directly.
+Smart Plug Compact, Micromodule Shutter Control, Micromodule Blinds, and Shutter Contact II devices also provide a communication quality sensor. Thermostats provide diagnostic valve position and valve motor status sensors; the legacy raw valve position sensor is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) because the valve entity provides the position directly.
 
 Room Thermostat II devices provide a humidity sensor if the device supports it and a **Floor temperature** sensor if a floor sensor is connected.
 
 Battery-powered devices also provide a diagnostic **Battery level** sensor (**OK**, **Low**, or **Critically low**; unknown if the device reports nothing). It is disabled by default because the **Battery** binary sensor already reports when the battery is low; [enable it](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) if you need the finer levels.
+
+Room Climate Control devices provide diagnostic sensors for the next scheduled change: **Next setpoint temperature** (the target temperature), **Next setpoint change** (when it applies), and **Next operation mode** (**Auto** or **Manual**).
+
+A Smart Plug or Smart Plug Compact in Mini-PV mode also provides an **Energy yield** sensor.
 
 In addition, a single **Open doors and windows** sensor is added for the whole home, not tied to a specific device. Its state is the total number of currently open doors, windows, and other openings, with the name of each open item listed in the `open_doors`, `open_windows`, and `open_others` state attributes.
 
@@ -186,6 +201,8 @@ Some devices also get an additional, device-specific switch. These are configura
 - Smart Plug or Smart Plug Compact that supports energy-saving mode: **Energy-saving mode**
 - Twinguard that supports this feature: **Heartbeat**, which enables or disables its nightly self-test notification
 - Micromodule Relay that supports switch configuration: **Swap inputs** and **Swap outputs**
+- Smart Plug or Smart Plug Compact that supports this feature: **RCD warning**, which controls whether the Bosch Smart Home app warns that the residual current device (RCD) may trip when you switch off a plug connected to a mini PV system
+- Smoke Detector or Twinguard that supports smoke sensitivity: **Pre-alarm**, which enables or disables the pre-alarm
 
 ### Update
 

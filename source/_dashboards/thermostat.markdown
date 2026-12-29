@@ -9,15 +9,12 @@ related:
   - docs: /dashboards/cards/
     title: Dashboard cards
   - docs: /dashboards/naming/
-    title: Card naming
+    title: Entity and card naming
 ---
 
-The thermostat card gives control of your [climate](/integrations/#climate) {% term entity %} or [water heater](/integrations/#water_heater) {% term entity %}, allowing you to change the temperature and mode of the {% term entity %}.
+The thermostat card gives control of your [climate](/integrations/category/climate/) {% term entity %} or [water heater](/integrations/category/climate/water_heaters/) {% term entity %}, allowing you to change the temperature and mode of the {% term entity %}.
 
-<p class='img'>
-  <img src='/images/dashboards/thermostat_card.png' alt='Screenshot of the thermostat card'>
-  Screenshot of the thermostat card.
-</p>
+{% include dashboard/demo.html demo="thermostat_top" caption="The thermostat card." %}
 
 All options for this card can be configured via the user interface.
 
@@ -38,7 +35,7 @@ entity:
   type: string
 name:
   required: false
-  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [naming documentation](/dashboards/naming/).
+  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [Entity and card naming](/dashboards/naming/).
   type: [string, map, list]
   default: Name of entity.
 theme:

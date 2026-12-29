@@ -267,7 +267,7 @@ of this release:
 There are many more improvements in this release; here are some of the other noteworthy changes:
 
 - A small but neat one: [@balloob] made it so discoveries shown on an integration page are now sorted by title. Helpful!
-- The [Home Assistant Cloud] integration will now raise a repair issue when your subscription has expired, helping make sure you’re aware and not caught off guard. Nice one, [@ludeeus]!
+- The [Home Assistant Link] (formerly known as Home Assistant Cloud) integration will now raise a repair issue when your subscription has expired, helping make sure you’re aware and not caught off guard. Nice one, [@ludeeus]!
 - More backup improvements! 🎉
   - Home Assistant will now raise a repair issue if not all add-ons or folders were successfully backed up. Thanks, [@emontnemery]!
   - [@agners] made it so that when an add-on is auto-updated, a backup is now correctly created as an "add-on"-backup. Great!
@@ -299,7 +299,7 @@ There are many more improvements in this release; here are some of the other not
 [@Passific]: https://github.com/Passific
 [@Petro31]: https://github.com/Petro31
 [event entity]: /integrations/event
-[Home Assistant Cloud]: /integrations/cloud
+[Home Assistant Link]: /integrations/cloud
 [Matter]: /integrations/matter
 [template entities]: /integrations/template/
 

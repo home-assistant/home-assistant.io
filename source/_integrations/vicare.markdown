@@ -49,6 +49,10 @@ The integration creates entities for the data points your device reports, so the
 
 ### Heating
 
+Each heating circuit appears as a separate device with its entities, so you can assign it to its own area.
+The device is named after the circuit in the ViCare app.
+If the circuit has no name, the device is named **Heating circuit** followed by the circuit number that Viessmann assigns, for example **Heating circuit 1**.
+
 Each heating circuit has a **Heating** climate entity. It shows the room temperature if the device measures one, and the supply temperature otherwise.
 
 The HVAC modes of the climate entity map to the Viessmann operation modes:
@@ -62,13 +66,17 @@ Each heating circuit also has an **Operating mode** select that offers all opera
 
 The `climate.set_temperature` action changes the temperature of the active program: the reduced or normal temperature, following your schedule, or the temperature of the preset if one is active. The presets *eco* and *comfort* are the Viessmann programs of the same name and end after 8 hours. Eco lowers the target temperature by 3 °C, and comfort heats to a temperature you configure. Number entities set the temperatures for the reduced, normal, and comfort programs, as well as the slope and shift of the heating curve.
 
-The holiday programs appear as **Holiday** and **Holiday at home** binary sensors, with sensors for their start and end dates.
+The holiday programs appear as **Holiday** and **Holiday at home** binary sensors, with sensors for their start and end dates. The [Schedule holiday](/actions/vicare.schedule_holiday/) action schedules one, and the [Cancel holiday](/actions/vicare.cancel_holiday/) action cancels it.
 
 ### Hot water
 
 The **Domestic hot water** water heater entity shows the hot water temperature and sets its target. It cannot switch hot water on or off. Use the **DHW operating mode** select if your device has one, or the **Operating mode** select of the heating circuit.
 
+Devices with legionella protection have a **DHW legionella protection** binary sensor. It is on only while the device heats the hot water to the legionella protection temperature. At all other times it is off, also while the function is switched on but not running.
+
 The **Activate one-time charge** button heats the hot water once, also outside of the schedule. Depending on the device, it heats to the normal temperature or to the **DHW secondary temperature**. The **Deactivate one-time charge** button stops it.
+
+You can read the weekly hot water schedule with the [Get hot water schedule](/actions/vicare.get_hot_water_schedule/) action and change it with the [Set hot water schedule](/actions/vicare.set_hot_water_schedule/) action.
 
 If your device has a domestic hot water circulation pump, you can read its weekly schedule with the [Get circulation schedule](/actions/vicare.get_circulation_schedule/) action and change it with the [Set circulation schedule](/actions/vicare.set_circulation_schedule/) action.
 
@@ -95,6 +103,22 @@ Heat pumps that report the heat they produce have the following sensors:
 - **Heating heat production today**: the heat produced for heating today
 - **DHW heat production today**: the heat produced for domestic hot water today
 
+Heat pumps that report their current power consumption have a **Power consumption** sensor that shows the electrical power the heat pump draws right now. Viessmann updates the daily consumption values only about once a day, so this sensor is the one to use for live consumption.
+
+Devices that report their PV strings, such as the Vitocharge VX3, have a **PV string _name_ power** sensor for each enabled PV string. The sensor is named after the string as configured on the device, for example, **PV string A power**. If a string has no name, its number is used instead, for example **PV string 0 power**. Comparing the strings can show a string that is failing or shaded. A **PV string _name_ voltage** sensor for each string is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
+
+Fuel cells that report their electricity production and grid exchange have the following sensors:
+
+- **Energy production total**: the electricity the fuel cell has produced in total
+- **Power import from grid** and **Power export to grid**: the power currently drawn from and fed into the grid
+- **Energy import from grid** and **Energy export to grid**: the total energy drawn from and fed into the grid
+
+You can use the energy sensors in the [energy dashboard](/docs/energy/).
+
+Gas boilers that report their target temperature have a **Boiler target temperature** sensor that shows the temperature the boiler currently heats its water to.
+
+Gas boilers that report why their burner stopped have a diagnostic sensor for each stop reason, such as **Normal burner stops**, **Burner stops by flame loss**, and **Burner stops without ignition at start**. Each sensor counts how often the burner has stopped for that reason in total. These sensors are disabled by default, so enable the ones you want to follow.
+
 Devices that report their internal pump have an **Internal pump** binary sensor that shows whether the pump is running.
 
 Devices that report the modulation of their internal pump have the following sensors:
@@ -103,6 +127,8 @@ Devices that report the modulation of their internal pump have the following sen
 - **Internal pump target modulation**: the modulation the device requests from the internal pump, in percent
 
 Not every device reports both. Some gas boilers only report the target.
+
+Heating circuits that report it have a **Target supply temperature** sensor: the supply temperature the heating curve currently asks for.
 
 {% include integrations/actions.md %}
 
@@ -119,7 +145,7 @@ Raise the hot water target to 60 °C when you feed more than 2 kW of solar power
 - **Trigger**: Numeric state crossed threshold
   - **Entity**: Your grid power sensor
   - **Below**: `-2000`
-  - **For**: 10 minutes
+  - **For at least**: 10 minutes
 - **Action**: Set water heater target temperature
   - **Target**: The **Domestic hot water** entity of your device
   - **Temperature**: `60`
@@ -151,7 +177,7 @@ Stop heating once it stays warm outside for a day, and keep the hot water runnin
 - **Trigger**: Numeric state crossed threshold
   - **Entity**: The **Outside temperature** sensor of your device
   - **Above**: `18`
-  - **For**: 24 hours
+  - **For at least**: 24 hours
 - **Action**: Select option
   - **Target**: The **Operating mode** select of your heating circuit
   - **Option**: **DHW only**
@@ -180,10 +206,10 @@ automation: |
 
 Get a notification when your heating has been unavailable in Home Assistant for an hour, for example because the gateway lost its connection.
 
-- **Trigger**: State
+- **Trigger**: State changed
   - **Entity**: The **Heating** climate entity of your device
   - **To**: Unavailable
-  - **For**: 1 hour
+  - **For at least**: 1 hour
 - **Action**: Send a notification message
   - **Target**: My Device (`notify.my_device`)
 
@@ -200,7 +226,7 @@ automation: |
   actions:
     - action: notify.send_message
       target:
-        entity_id: notify.my_phone
+        entity_id: notify.my_device
       data:
         message: "The heating has been offline in Home Assistant for an hour."
 {% endexample %}
@@ -214,17 +240,17 @@ This automation saves the circulation schedule when everyone leaves, turns the p
 - **Trigger**: Numeric state crossed threshold
   - **Entity**: Home
   - **Below**: `1`
-- **Action**: Viessmann ViCare: Get circulation schedule
+- **Action**: Get circulation schedule
   - **Target**: Main water heater
   - **Response variable**: `saved`
-- **Action**: Viessmann ViCare: Set circulation schedule
+- **Action**: Set circulation schedule
   - **Target**: Main water heater
   - **Monday** to **Sunday**: selected, with no slots
 - **Action**: Wait for a trigger
   - **Trigger**: Numeric state crossed threshold
     - **Entity**: Home
     - **Above**: `0`
-- **Action**: Viessmann ViCare: Set circulation schedule
+- **Action**: Set circulation schedule
   - **Target**: Main water heater
   - **Data** (in YAML mode): the saved schedule of the water heater, as shown in the example YAML
 
@@ -271,8 +297,8 @@ This automation turns off the circulation pump on Saturday and Sunday every Frid
 
 - **Trigger**: Time
   - **At time**: `20:00:00`
-  - **Weekdays**: Friday
-- **Action**: Viessmann ViCare: Set circulation schedule
+  - **Days of the week**: Friday
+- **Action**: Set circulation schedule
   - **Target**: Main water heater
   - **Saturday** and **Sunday**: selected, with no slots
 
@@ -312,16 +338,11 @@ Use your API client only for one Home Assistant installation. Two installations 
 - The water heater entity sets the target temperature only. Switching hot water on or off goes through the operating mode selects.
 - The Viessmann API does not provide the names of the rooms of a ViCare room control.
 
-## Reporting a new device or a missing value
-
-The integration only creates entities for the data points that the Viessmann API reports for your device. If your device has only a few entities, or a value you see in the ViCare app is missing in Home Assistant, it most likely needs support in [PyViCare](https://github.com/openviess/PyViCare), the library that reads the data for Home Assistant:
-
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %}, open the **Viessmann ViCare** integration, and select **Download diagnostics**. The file contains the data points of all your devices, with gateway IDs and credentials replaced by placeholders.
-2. Open a [new issue](https://github.com/openviess/PyViCare/issues/new) in the PyViCare repository, name your device model, describe the value you are missing, and attach the diagnostics file.
-
 ## Troubleshooting
 
-### Invalid redirection URI
+{% details "Invalid redirection URI" %}
+
+### Symptom: The browser shows "Invalid redirection URI"
 
 When adding or re-authenticating the integration, you get this error in the browser:
 
@@ -329,11 +350,24 @@ When adding or re-authenticating the integration, you get this error in the brow
 {"error":"invalid_request", "error_description":"Invalid redirection URI."}
 ```
 
-Set the **Redirect URIs** on your API client in the [Viessmann developer portal](https://app.developer.viessmann-climatesolutions.com) to exactly `https://my.home-assistant.io/redirect/oauth`, save (it may take up to an hour to become active), and try again.
+#### Description
 
-This error can also happen if you use a **Client ID** from older guides, like the one used by the ViCare app. That client only allows the redirect URI `vicare://oauth-callback/everest`, which Home Assistant cannot use. Instead of trying to change the redirect URI, create your own API client (see [prerequisites](#prerequisites)) and use its **Client ID**.
+Viessmann does not accept the redirect URI that Home Assistant sends for your **Client ID**. Either the redirect URI of your API client is not set, or the **Client ID** belongs to a client that does not allow it. The ViCare app's client, which older guides use, only allows `vicare://oauth-callback/everest`, which Home Assistant cannot use.
 
-### Client not registered
+#### Resolution
+
+1. If you used a **Client ID** from an older guide, create your own API client (see [prerequisites](#prerequisites)). If the integration is already set up, add the new **Client ID** to Home Assistant:
+   1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
+   2. In the top right corner, select the three dots {% icon "mdi:dots-vertical" %} menu and select **Application credentials**.
+   3. Select **Add application credential**, select **Viessmann ViCare** as the **Integration**, enter a **Name**, and enter the new **Client ID**. You can enter any value as the **Client Secret**.
+2. In the [Viessmann developer portal](https://app.developer.viessmann-climatesolutions.com), set the **Redirect URIs** of your API client to exactly `https://my.home-assistant.io/redirect/oauth` and save. It may take up to an hour to become active.
+3. Add or re-authenticate the integration again. If Home Assistant asks which credentials to use, select the new ones, which are last in the list.
+
+{% enddetails %}
+
+{% details "Client not registered" %}
+
+### Symptom: The browser shows "Client not registered"
 
 When adding the integration, you get this error in the browser:
 
@@ -341,16 +375,52 @@ When adding the integration, you get this error in the browser:
 {"error":"invalid_request", "error_description":"Client not registered."}
 ```
 
-The Client ID sent to Viessmann does not match a client in the developer portal. This usually happens after you have set up ViCare before: Home Assistant keeps your old Client ID as an application credential and reuses it automatically, even after you remove the integration. To enter a new Client ID, delete the stored one first:
+#### Description
+
+The **Client ID** sent to Viessmann does not match a client in the developer portal. This usually happens after you have set up ViCare before: Home Assistant keeps your old **Client ID** as an application credential and reuses it automatically, even after you remove the integration.
+
+#### Resolution
 
 1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
 2. In the top right corner, select the three dots {% icon "mdi:dots-vertical" %} menu and select **Application credentials**.
 3. Select the **Viessmann ViCare** credential, select the three dots {% icon "mdi:dots-vertical" %} menu and select **Delete**.
 4. Add the integration again. Setup now prompts for the application credentials again; enter the **Client ID** from your current client in the [Viessmann developer portal](https://app.developer.viessmann-climatesolutions.com).
 
-### Devices are unavailable for a while
+{% enddetails %}
 
-The Viessmann cloud loses contact with the gateway from time to time, and the Home Assistant log shows `GATEWAY_OFFLINE`. This usually resolves itself after a while. If it persists, power cycle the gateway.
+{% details "Devices are unavailable for a while" %}
+
+### Symptom: The entities of a device are unavailable for a while
+
+The entities of a device become unavailable and come back later. The Home Assistant log shows `GATEWAY_OFFLINE`.
+
+#### Description
+
+The Viessmann cloud loses contact with the gateway from time to time.
+
+#### Resolution
+
+1. Wait. The connection usually comes back on its own.
+2. If it does not, power cycle the gateway.
+
+{% enddetails %}
+
+{% details "A device or a value is missing" %}
+
+### Symptom: A device has only a few entities, or a value is missing
+
+Your device has only a few entities, or a value you see in the ViCare app is missing in Home Assistant.
+
+#### Description
+
+The integration only creates entities for the data points that the Viessmann API reports for your device. A missing value most likely needs support in [PyViCare](https://github.com/openviess/PyViCare), the library that reads the data for Home Assistant.
+
+#### Resolution
+
+1. Go to {% my integrations title="**Settings** > **Devices & services**" %}, open the **Viessmann ViCare** integration, and select **Download diagnostics**. The file contains the data points of all your devices, with gateway IDs and credentials replaced by placeholders.
+2. Open a [new issue](https://github.com/openviess/PyViCare/issues/new) in the PyViCare repository, name your device model, describe the value you are missing, and attach the diagnostics file.
+
+{% enddetails %}
 
 ## Removing the integration
 

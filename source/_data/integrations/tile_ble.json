@@ -12,7 +12,9 @@
     "presence_location.trackers"
   ],
   "platforms": [
+    "button",
     "device_tracker",
-    "diagnostics"
+    "diagnostics",
+    "sensor"
   ]
 }

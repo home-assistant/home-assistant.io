@@ -99,45 +99,79 @@ The integration creates a light entity for each Elgato Light device. You can con
 
 {% include integrations/actions.md %}
 
-## Examples
+## Elgato Light automation examples
 
-### Turn on lights when streaming software starts
+Use your Elgato lights and sensors in automations, for example to light your stream or to warn you about a low battery. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
-Automatically turn on your Elgato Key Light when OBS (or any other streaming software) starts streaming, using an entity exposed by an OBS integration:
+{% include docs/paste_yaml_tip.md %}
 
-```yaml
-alias: "Turn on key light when streaming"
-triggers:
-  - trigger: state
-    entity_id: binary_sensor.obs_streaming
-    to: "on"
-actions:
-  - action: light.turn_on
-    target:
-      entity_id: light.elgato_key_light
-    data:
-      brightness_pct: 80
-      color_temp_kelvin: 5600
-```
+### Automation: Turn on lights when streaming software starts
 
-### Low battery notification for Key Light Mini
+Automatically turn on your Elgato Key Light when OBS (or any other streaming software) starts streaming, using an entity exposed by an OBS integration.
 
-Send a mobile notification when the Key Light Mini battery drops below 20%:
+- **Trigger**: State changed
+  - **Entity**: OBS streaming (`binary_sensor.obs_streaming`)
+  - **To**: On
+- **Action**: Turn on light
+  - **Target**: Elgato Key Light (`light.elgato_key_light`)
+  - **Brightness**: 80%
+  - **Color temperature**: 5600 K
 
-```yaml
-alias: "Key Light Mini low battery"
-triggers:
-  - trigger: numeric_state
-    entity_id: sensor.elgato_key_light_mini_battery
-    below: 20
-actions:
-  - action: notify.send_message
-    target:
-      entity_id: notify.my_device
-    data:
-      title: "Key Light Mini"
-      message: "Battery is below 20%."
-```
+{% details "YAML example for turning on the key light when streaming" %}
+
+Replace the entity IDs with the ones of your streaming software entity and Elgato light.
+
+{% example %}
+automation: |
+  alias: "Turn on key light when streaming"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.obs_streaming
+      to: "on"
+  actions:
+    - action: light.turn_on
+      target:
+        entity_id: light.elgato_key_light
+      data:
+        brightness_pct: 80
+        color_temp_kelvin: 5600
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Low battery notification for Key Light Mini
+
+Send a mobile notification when the Key Light Mini battery drops below 20%.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Elgato Key Light Mini Battery (`sensor.elgato_key_light_mini_battery`)
+  - **Below**: `20`
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: `Key Light Mini`
+  - **Message**: `Battery is below 20%.`
+
+{% details "YAML example for a low battery notification" %}
+
+Replace the entity IDs with the ones of your Key Light Mini battery sensor and notification device.
+
+{% example %}
+automation: |
+  alias: "Key Light Mini low battery"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.elgato_key_light_mini_battery
+      below: 20
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        title: "Key Light Mini"
+        message: "Battery is below 20%."
+{% endexample %}
+
+{% enddetails %}
 
 ## Data updates
 

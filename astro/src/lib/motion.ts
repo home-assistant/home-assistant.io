@@ -27,3 +27,45 @@ export function reveal(
   }, options);
   io.observe(target);
 }
+
+// The class revealAll() adds to <html>: blocks are only hidden, ready
+// to fade up, under it (src/styles/_reveal.scss).
+export const revealClass = "js-reveal";
+
+// Fade up every block that matches `selector` as it scrolls into view,
+// for pages with many such blocks. The script adds .js-reveal to
+// <html> (styles: src/styles/_reveal.scss) and .is-in to each block in
+// view; a block's data-delay ("1" or "2") staggers it after its
+// neighbors. Without the script, without IntersectionObserver, or when
+// the visitor prefers reduced motion, nothing is hidden.
+//
+// A jump to a section (an in-page link, or a URL with a #) shows that
+// section's blocks at once, so it never lands on a blank section
+// mid-fade.
+export function revealAll(selector = "[data-reveal]") {
+  if (reducedMotion.matches || !("IntersectionObserver" in window)) return;
+  document.documentElement.classList.add(revealClass);
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("is-in");
+        observer.unobserve(entry.target);
+      }
+    },
+    { threshold: 0.15 },
+  );
+  document.querySelectorAll(selector).forEach((block) => observer.observe(block));
+
+  const revealTarget = () => {
+    const target =
+      location.hash && document.getElementById(location.hash.slice(1));
+    if (!target) return;
+    target.querySelectorAll(selector).forEach((block) => {
+      block.classList.add("is-in");
+      observer.unobserve(block);
+    });
+  };
+  addEventListener("hashchange", revealTarget);
+  revealTarget();
+}

@@ -98,76 +98,125 @@ scene:
 
 {% include integrations/actions.md %}
 
-## Automation examples
+## Input select automation examples
 
-The following example shows the usage of the `input_select.select_option` action in an automation:
+Use the dropdown helper actions to change the selected option or the list of options from an automation. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
-```yaml
-# Example configuration.yaml entry
-automation:
-  - alias: "example automation"
-    triggers:
-      - trigger: event
-        event_type: MY_CUSTOM_EVENT
-    actions:
-      - action: input_select.select_option
-        target:
-          entity_id: input_select.who_cooks
-        data:
-          option: "Paulus"
-```
+{% include docs/paste_yaml_tip.md %}
 
-To dynamically set the `input_select` options you can call `input_select.set_options` in an automation:
+### Automation: Selecting an option
 
-```yaml
-# Example configuration.yaml entry
-automation:
-  - alias: "example automation"
-    triggers:
-      - trigger: event
-        event_type: MY_CUSTOM_EVENT
-    actions:
-      - action: input_select.set_options
-        target:
-          entity_id: input_select.who_cooks
-        data:
-          options: ["Item A", "Item B", "Item C"]
-```
+Select an option in a dropdown helper when a custom event is fired.
 
-Example of `input_select` being used in a bidirectional manner, both being set by and controlled by an MQTT action in an automation.
+- **Trigger**: Manual event received
+  - **Event type**: `MY_CUSTOM_EVENT`
+- **Action**: Select input select option
+  - **Target**: Who cooks (`input_select.who_cooks`)
+  - **Option**: `Paulus`
 
-```yaml
-# Example configuration.yaml entry using 'input_select' in an action in an automation
-   
-# Define input_select
-input_select:
-  thermostat_mode:
-    name: Thermostat Mode
-    options:
-      - "auto"
-      - "off"
-      - "cool"
-      - "heat"
-    icon: mdi:target
+{% details "YAML example for selecting an option" %}
 
-# Automation.     
- # This automation script runs when a value is received via MQTT on retained topic: thermostatMode
- # It sets the value selector on the GUI. This selector also had its own automation when the value is changed.
-- alias: "Set Thermostat Mode Selector"
+Replace `MY_CUSTOM_EVENT` with your event type, and the entity ID with the one of your dropdown helper.
+
+{% example %}
+automation: |
+  alias: "Select who cooks"
+  triggers:
+    - trigger: event
+      event_type: MY_CUSTOM_EVENT
+  actions:
+    - action: input_select.select_option
+      target:
+        entity_id: input_select.who_cooks
+      data:
+        option: "Paulus"
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Setting the options
+
+Change the list of options of a dropdown helper when a custom event is fired.
+
+- **Trigger**: Manual event received
+  - **Event type**: `MY_CUSTOM_EVENT`
+- **Action**: Set input select options
+  - **Target**: Who cooks (`input_select.who_cooks`)
+  - **Options**: `Item A`, `Item B`, and `Item C`
+
+{% details "YAML example for setting the options" %}
+
+Replace `MY_CUSTOM_EVENT` with your event type, and the entity ID with the one of your dropdown helper.
+
+{% example %}
+automation: |
+  alias: "Set the options of who cooks"
+  triggers:
+    - trigger: event
+      event_type: MY_CUSTOM_EVENT
+  actions:
+    - action: input_select.set_options
+      target:
+        entity_id: input_select.who_cooks
+      data:
+        options:
+          - "Item A"
+          - "Item B"
+          - "Item C"
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Setting a dropdown helper from MQTT
+
+Select the option received on the retained MQTT topic `thermostatMode`. Together with the next automation, the dropdown helper is both set by and controls the MQTT topic. The helper in this example is named **Thermostat Mode** and has the options `auto`, `off`, `cool`, and `heat`.
+
+- **Trigger**: MQTT
+  - **Topic**: `thermostatMode`
+- **Action**: Select input select option
+  - **Target**: Thermostat Mode (`input_select.thermostat_mode`)
+  - **Option**: The payload of the MQTT message, using the template from the YAML example
+
+{% details "YAML example for setting a dropdown helper from MQTT" %}
+
+Replace the entity ID with the one of your dropdown helper, and `thermostatMode` with your MQTT topic.
+
+<!-- textlint-disable terminology -->
+{% example %}
+automation: |
+  alias: "Set the thermostat mode selector from MQTT"
   triggers:
     - trigger: mqtt
       topic: "thermostatMode"
-   # entity_id: input_select.thermostat_mode
   actions:
     - action: input_select.select_option
       target:
         entity_id: input_select.thermostat_mode
       data:
         option: "{{ trigger.payload }}"
+{% endexample %}
+<!-- textlint-enable terminology -->
 
- # This automation script runs when the thermostat mode selector is changed.
- # It publishes its value to the same MQTT topic it is also subscribed to.
-- alias: "Set Thermostat Mode"
+{% enddetails %}
+
+### Automation: Publishing the selected option to MQTT
+
+When you change the selected option of the dropdown helper, publish it to the same MQTT topic that the previous automation subscribes to.
+
+- **Trigger**: State changed
+  - **Entity**: Thermostat Mode (`input_select.thermostat_mode`)
+- **Action**: Publish
+  - **Topic**: `thermostatMode`
+  - **Retain**: On
+  - **Payload**: The selected option, using the template from the YAML example
+
+{% details "YAML example for publishing the selected option to MQTT" %}
+
+Replace the entity ID with the one of your dropdown helper, and `thermostatMode` with your MQTT topic.
+
+{% example %}
+automation: |
+  alias: "Publish the thermostat mode to MQTT"
   triggers:
     - trigger: state
       entity_id: input_select.thermostat_mode
@@ -177,7 +226,9 @@ input_select:
         topic: "thermostatMode"
         retain: true
         payload: "{{ states('input_select.thermostat_mode') }}"
-```
+{% endexample %}
+
+{% enddetails %}
 
 ## Troubleshooting
 

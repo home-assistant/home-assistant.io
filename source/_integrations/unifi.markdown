@@ -29,7 +29,7 @@ It is recommended to run latest stable versions of UniFi Network and UniFi OS.
 {% important %}
 **Early Access and Release Candidate versions are not supported by Home Assistant.**
 
-Using Early Access Release Candidate versions of UniFi Network or UniFi OS can bring unexpected changes. If you choose to opt into either the Early Access or the Release Candidate release channel and anything breaks in Home Assistant, you will need to wait until that version goes to the official Stable Release channel before it is expected to work.
+Using Early Access or Release Candidate versions of UniFi Network or UniFi OS can bring unexpected changes. If you choose to opt into either the Early Access or the Release Candidate release channel and anything breaks in Home Assistant, you will need to wait until that version goes to the official Stable Release channel before it is expected to work.
 {% endimportant %}
 
 ### Local user
@@ -38,16 +38,16 @@ You need a local user created in your UniFi OS Console. Ubiquiti SSO cloud users
 
 1. Sign in to your UniFi OS device.
 2. Go to **People** from the left-hand side menu.
-3. Select **Create New**.
+3. Select **Add New Person** (or **Create New** on older UniFi OS versions).
 4. Fill in the user details:
-    - Add **Name**.
-    - Check **Admin**.
+    - Add a **Name**.
+    - Select **Admin**.
     - Set a username and password.
-    - Check **Restrict to local access only**.
-    - Uncheck **Use a pre-defined role**.
-    - Set the first privilege level (**Network**) to **Full Management**.
-    - Set the second privilege level (**OS Settings**) to **None**.
-5. In the bottom right, select **Create**.
+    - Select **Local Account Only** (or **Restrict to local access only** on older UniFi OS versions).
+    - Select **Admin Custom** (or clear **Use a pre-defined role**).
+    - Set the **Network** privilege level to **Full Admin** (or **Full Management**).
+    - Set the **Control Plane** (or **OS Settings**) privilege level to **None**.
+5. In the bottom right, select **Save** (or **Create**).
 
 There is currently support for the following device types within Home Assistant:
 
@@ -116,6 +116,18 @@ Create entities from network clients:
   description: "Select which network clients to create entities from."
 {% endconfiguration_basic %}
 
+## Child devices for switch ports and power outlets
+
+Each switch port with entities in Home Assistant has its own [child device](/docs/configuration/customizing-entities/#parent-and-child-devices) under the UniFi switch it belongs to.
+Depending on the port, its child device can include port and PoE controls, a PoE power cycle button, and sensors for bandwidth, link speed, and PoE power.
+
+Each outlet with entities in Home Assistant has its own child device under the UniFi device it belongs to, such as a power distribution unit or smart plug.
+The child device groups the outlet's switch and power sensor when those features are available.
+
+You can give each child device its own name and {% term area %}.
+By default, the full entity name starts with the parent device's name.
+If you assign the child device directly to an area, Home Assistant leaves out the parent device's name.
+
 ## Button
 
 The Button entities will only be available and usable if the integration has a UniFi Network account with administrator privileges.
@@ -165,7 +177,10 @@ Provides per-port PoE control. Entities are disabled by default. This feature re
 
 ### Port control
 
-Provides individual control to enable or disable switch ports. Entities are disabled by default. This feature requires admin privileges.
+Provides individual control to enable or disable switch ports.
+Entities are disabled by default.
+This feature requires admin privileges.
+These controls appear on the [port's child device](#child-devices-for-switch-ports-and-power-outlets).
 
 ### Control DPI Traffic Restrictions
 
@@ -193,7 +208,7 @@ Entities appear for each Policy-Based Routing Rule. The switches can be identifi
 
 ### Control Zone-Based Firewall Policies
 
-Entities appear for each Zone-Based Firewall Policy. The switches can be identified from icon {% icon "mdi:security-network" %}.
+Entities appear for each Zone-Based Firewall Policy. The switches can be identified from icon {% icon "mdi:security-network" %}. Each policy gets its own [child device](/docs/configuration/customizing-entities/#parent-and-child-devices), named after the policy, under the **UniFi Network** device.
 
 ## Sensor
 
@@ -216,6 +231,7 @@ Get entities reporting uptime per network client or UniFi Network device.
 ### Power Outlet sensor
 
 Get entities reporting the power utilization for outlets that support metrics (such as the AC outlets on the USP-PDU-Pro).
+The sensor appears on the [outlet's child device](#child-devices-for-switch-ports-and-power-outlets).
 
 ### UPS sensors
 
@@ -250,6 +266,18 @@ Get entities reporting receiving and transmitting bandwidth per port. These sens
 
 Get entities reporting the link negotiation speed for network device ports. These sensors show the connection speed in megabits per second (Mbit/s) at which each port negotiated its link. Entities are disabled by default.
 
+### Speedtest sensors
+
+Get entities reporting the result of the latest speed test that your UniFi gateway ran. The gateway device gets three sensors:
+
+- **Speedtest download**: The download speed in megabits per second (Mbit/s).
+- **Speedtest upload**: The upload speed in megabits per second (Mbit/s).
+- **Speedtest ping**: The latency in milliseconds (ms).
+
+The sensors show the same result as UniFi Network. Home Assistant doesn't start a speed test itself. The values change when the gateway completes a new test, for example, one you start in UniFi Network. While a test is running, the sensors keep the last completed result, or show `unknown` until the first completed result is available.
+
+The sensors report one result for the gateway. If your gateway has more than one WAN, the results are not shown per WAN. These sensors are disabled by default. To use them, [enable](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) the ones you need.
+
 ### Firewall policy schedule status sensor
 
 Get entities reporting whether a Zone-Based Firewall Policy is in effect right now. A sensor appears for each policy you created; predefined policies are skipped. The sensor has one of these states:
@@ -262,11 +290,26 @@ The schedule is evaluated in the time zone of the UniFi Network application. If 
 
 ## Firewall policy schedules
 
-You can change the schedule of each Zone-Based Firewall Policy you created, for example to make a policy apply only today. The entities belong to the **UniFi Network** device. They are disabled by default and require admin privileges, so first [enable](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) the ones you need. Changes are sent to the UniFi Network application right away.
+You can change the schedule of each Zone-Based Firewall Policy you created, for example to block a network from now until the next morning. Each policy's entities belong to its own [child device](/docs/configuration/customizing-entities/#parent-and-child-devices) under the **UniFi Network** device, named after the policy. The entities are disabled by default and require admin privileges, so first [enable](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) the ones you need. Changes are sent to the UniFi Network application right away.
 
-- **Schedule** (select): The schedule mode: **Always**, **Every day**, **Every week**, **One time**, or **Custom**. **Every week** and **Custom** can only be chosen in the UniFi Network application.
+- **Schedule** (select): The schedule mode: **Always**, **Every day**, **Every week**, **One time**, or **Custom**.
+- **Schedule start** and **Schedule end** (time): The time window the policy applies in each day.
+- **Schedule all day** (switch): Whether an **Every week** or **Custom** schedule covers whole days instead of a time window.
+- **Schedule Monday** to **Schedule Sunday** (switches): The days of the week on which an **Every week** or **Custom** schedule applies. At least one day must stay selected, so to move a schedule to another day, turn the new day on before turning the old one off.
+- **Schedule start date** (date): The day a **One time** schedule applies on, or the first day of a **Custom** schedule.
+- **Schedule end date** (date): The last day of a **Custom** schedule. It must be after the start date.
 
-When you change the mode, the policy keeps its time window. If it didn't have one, it gets 09:00 to 12:00, like in the UniFi Network application. Choosing **One time** dates the schedule today, even when it's already selected. Today's date is taken from the UniFi Network application's time zone.
+Each mode uses only some of these settings:
+
+- **Always**: none.
+- **Every day**: the start and end times.
+- **Every week**: the days, all day, and the start and end times. The times aren't used when it runs all day.
+- **One time**: the start date and the start and end times.
+- **Custom**: the start and end dates, the days, all day, and the start and end times. The times aren't used when it runs all day.
+
+Settings the current mode doesn't use show an unknown state, and can't be changed until you choose a mode that uses them. Changing a setting never changes the mode.
+
+When you change the mode, the policy keeps its time window. If it didn't have one, it gets 09:00 to 12:00, like in the UniFi Network application. Choosing **One time** dates the schedule today, even when it's already selected. A **Custom** schedule chosen from another mode starts today and ends tomorrow. Choosing **Every week** or **Custom** from **Always**, **Every day**, or **One time** selects all seven days. Changing between **Every week** and **Custom** keeps the days and the all-day setting. Turning **Schedule all day** off gives the schedule a 09:00 to 12:00 time window, like in the UniFi Network application. Today's date is taken from the UniFi Network application's time zone. If a schedule's end time is earlier than its start time, the window runs past midnight into the next day.
 
 ## Light
 
@@ -291,6 +334,43 @@ UniFi gateways that report their Suricata intrusion prevention system (IPS) engi
 This entity is informational only: the engine upgrade cannot be installed from Home Assistant. The entity is still useful in automations, for example to get notified when an engine upgrade is waiting.
 
 ## Examples
+
+### Block a network until morning
+
+This script turns on a Zone-Based Firewall Policy from now until the next 08:00: the same morning when you run it between midnight and 08:00, or the next morning when you run it later in the day. The policy stops applying on its own at 08:00. The example assumes a policy named **Block kids' Wi-Fi** with its schedule entities enabled, and that Home Assistant and the UniFi Network application use the same time zone, because the start time is taken from Home Assistant's clock.
+
+- **Action**: Select an option, **One time**, on the policy's **Schedule** entity. Choose the mode first: the time entities can't be changed while the mode has no time window.
+- **Action**: Set the **Schedule start** time to now.
+- **Action**: Set the **Schedule end** time to 08:00.
+- **Action**: Turn on the policy's switch.
+
+{% details "YAML example for blocking a network until morning" %}
+
+{% example %}
+script: |
+  alias: "Block kids' Wi-Fi until morning"
+  sequence:
+    - action: select.select_option
+      target:
+        entity_id: select.unifi_network_block_kids_wi_fi_schedule
+      data:
+        option: one_time
+    - action: time.set_value
+      target:
+        entity_id: time.unifi_network_block_kids_wi_fi_schedule_start
+      data:
+        time: "{{ now().strftime('%H:%M:00') }}"
+    - action: time.set_value
+      target:
+        entity_id: time.unifi_network_block_kids_wi_fi_schedule_end
+      data:
+        time: "08:00:00"
+    - action: switch.turn_on
+      target:
+        entity_id: switch.unifi_network_block_kids_wi_fi
+{% endexample %}
+
+{% enddetails %}
 
 ### Community blueprints
 
@@ -335,3 +415,30 @@ logger:
     aiounifi: debug
     homeassistant.components.unifi: debug
 ```
+
+## Troubleshooting
+
+{% details "Home Assistant can't connect to UniFi Network with Verify SSL enabled" %}
+
+### Symptom: Home Assistant can't connect to UniFi Network
+
+The Home Assistant logs show a certificate verification error.
+
+#### Description
+
+Home Assistant needs to trust the certificate that UniFi Network presents.
+The certificate must also cover the address you enter in **Host**.
+For example, a certificate issued only for `unifi.example.com` won't work if you enter the console's IP address.
+
+#### Resolution
+
+1. Check which hostname the certificate covers.
+   If your console uses a self-signed certificate that Home Assistant doesn't trust, install and activate a trusted certificate on the console.
+2. Make sure the hostname resolves to the console's local IP address from Home Assistant.
+   If needed, add a record to your local DNS server.
+3. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select **UniFi Network**.
+4. Open the three dots {% icon "mdi:dots-vertical" %} menu next to the affected entry and select **Reconfigure**.
+5. Enter the hostname in **Host**, enable **Verify SSL**, and submit the form.
+6. Check that the integration connects and that your UniFi Network entities update.
+
+{% enddetails %}
