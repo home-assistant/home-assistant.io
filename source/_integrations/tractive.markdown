@@ -231,13 +231,16 @@ You see a pet or tracker in the Tractive app, but Home Assistant has no device o
 
 #### Description
 
-The integration only adds trackers that are assigned to a pet in the Tractive account you used to set up the integration. Pets without a tracker, and trackers that another account shares with you, are skipped. The integration looks for pets and trackers when it starts, so a tracker you assign later only shows up after the integration is reloaded.
+The integration only adds trackers that are assigned to a pet in the Tractive account you used to set up the integration. Pets without a tracker, and trackers that another account shares with you, are skipped.
+A tracker you assign to a pet after setting up the integration is added automatically, without reloading the integration.
+Home Assistant usually adds it within a few minutes after the tracker sends its first update to Tractive.
+The integration also checks your Tractive account for new pets and trackers every 6 hours.
 
 #### Resolution
 
 1. In the Tractive app, make sure the tracker is assigned to a pet.
 2. If the tracker is shared with you from another account, add the integration again with the Tractive account that owns the tracker. Each account gets its own entry.
-3. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select **Tractive**. Next to the entry, select the three-dot {% icon "mdi:dots-vertical" %} menu, then select **Reload**.
+3. Make sure the tracker is turned on, and check that the Tractive app shows its current location. After the tracker reports to Tractive, the pet and tracker usually show up in Home Assistant within a few minutes. In some cases, it can take up to 6 hours.
 
 {% enddetails %}
 
@@ -249,12 +252,14 @@ Your pet's device in Home Assistant has the **Weight** sensor, but no activity, 
 
 #### Description
 
-The integration only creates these sensors when the tracker provides health data. This depends on the tracker model and on your subscription. The integration checks for health data when it starts, so sensors for health data that becomes available later, for example after you upgrade your subscription, only show up after the integration is reloaded.
+The integration only creates these sensors when the tracker provides health data. This depends on the tracker model and on your subscription.
+When health data becomes available later, for example after you upgrade your subscription, the integration adds the sensors automatically, without reloading the integration.
+Each sensor shows up when Home Assistant receives its data from Tractive for the first time.
 
 #### Resolution
 
 1. In the Tractive app, check that you can see activity and sleep data for your pet. If the app doesn't show this data, your tracker or subscription doesn't provide it.
-2. If the app shows the data, go to {% my integrations title="**Settings** > **Devices & services**" %} and select **Tractive**. Next to the entry, select the three-dot {% icon "mdi:dots-vertical" %} menu, then select **Reload**.
+2. If the app shows the data, wait until the tracker syncs its data with Tractive. The sensors show up in Home Assistant automatically after that.
 
 {% enddetails %}
 
