@@ -339,7 +339,7 @@ Each source links to its devices. Child devices and devices that set `via_device
 
 - Select a node to focus on it. Everything that is not linked to it fades.
 - Entities, device triggers, and tags are hidden in the legend by default. When you focus on a device, its entities, device triggers, and tags are shown. When you focus on an entity, device trigger, or tag, only that item is shown with its topics.
-- Use the bar under the focused node to show its configuration with **Show configuration**, the more-info dialog of an entity with **Show more info**, or the page of a device with **Go to device**.
+- Use the bar under the focused node to show its configuration with **Show configuration**, the more info dialog of an entity with **Show more info**, or the page of a device with **Go to device**.
 - Use the search field to find nodes, **Filters** next to it to show only some sources, and the legend to show or hide types of nodes.
 - Use **Tree view** to switch between the graph and a tree from left to right.
 
