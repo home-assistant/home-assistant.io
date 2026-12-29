@@ -205,7 +205,7 @@ Some LED configurations, however, have limited functionality:
 - **Analog RGB + CCT** or **digital RGBCCT** strips, such as **WS2508** or hybrid **RGB + CCT** setups, cannot be controlled with separate sliders for color and color temperature.
 Home Assistant can only manage one color model at a time.
 
-## Example automations
+## Activating effects, palettes, and presets
 
 ### Activating random effect
 
@@ -269,18 +269,39 @@ from the first option instead of continuing the cycle.
 
 If you want to pick presets directly from the effects list in a light card, you can use a [template light](/integrations/template/#wrapping-wled-presets-as-light-effects) to wrap the WLED device and expose its presets as effects.
 
-### Automation using specific palette name
+## WLED automation examples
 
-An automation to turn on a WLED light and select a specific palette and
-set intensity, and speed can be created by first calling the `light.turn_on`
-action, then calling the `select.select_option` action to select the
-palette, then call the `number.set_value` action to set the intensity
-and again to set the speed. 
+Use your WLED lights to show what happens in and around your home. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
-Here is an example of all of these put together into an automation:
+{% include docs/paste_yaml_tip.md %}
 
-```yaml
-- alias: "Turn on WLED rain effect when weather changes to rainy"
+### Automation: Turning on a rain effect when it starts raining
+
+Turn on the rain effect with the Breeze palette when the weather changes to rainy. The automation first turns on the light with the effect, then selects the palette, and then sets the intensity and the speed.
+
+- **Trigger**: State changed
+  - **Entity**: Weather condition (`sensor.weather_condition`)
+  - **To**: `rainy`
+- **Action**: Turn on light
+  - **Target**: WLED (`light.wled`)
+  - **Effect**: `Rain`
+- **Action**: Select option
+  - **Target**: WLED Color palette (`select.wled_color_palette`)
+  - **Option**: `Breeze`
+- **Action**: Set number value
+  - **Target**: WLED Intensity (`number.wled_intensity`)
+  - **Value**: `200`
+- **Action**: Set number value
+  - **Target**: WLED Speed (`number.wled_speed`)
+  - **Value**: `255`
+
+{% details "YAML example for turning on a rain effect when it starts raining" %}
+
+Replace the entity IDs with the ones of your weather sensor and WLED entities.
+
+{% example %}
+automation: |
+  alias: "Turn on WLED rain effect when weather changes to rainy"
   triggers:
     - trigger: state
       entity_id: sensor.weather_condition
@@ -306,7 +327,9 @@ Here is an example of all of these put together into an automation:
         entity_id: number.wled_speed
       data:
         value: 255
-```
+{% endexample %}
+
+{% enddetails %}
 
 ## Troubleshooting
 

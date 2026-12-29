@@ -52,8 +52,11 @@ The hub is represented by a media player entity, which provides:
 
 ### Automation: Lower the volume in the evening
 
-- **Trigger**: Time: 22:00
-- **Action**: Media player: set the hub's volume to 20%
+- **Trigger**: Time
+  - **At time**: 22:00
+- **Action**: Set media player volume
+  - **Target**: Stereo hub (`media_player.stereo_hub`)
+  - **Level**: 0.2
 
 {% details "YAML example for lowering the volume in the evening" %}
 
@@ -77,8 +80,11 @@ automation: |
 
 This example uses the phone state sensor of the Home Assistant Companion app for Android. Pausing works for content streamed to the hub, not for a physical input.
 
-- **Trigger**: State: the phone starts ringing
-- **Action**: Media player: pause the hub
+- **Trigger**: State changed
+  - **Entity**: Phone Phone state (`sensor.phone_phone_state`)
+  - **To**: `ringing`
+- **Action**: Pause media
+  - **Target**: Stereo hub (`media_player.stereo_hub`)
 
 {% details "YAML example for pausing playback on an incoming call" %}
 

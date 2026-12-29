@@ -47,7 +47,8 @@ The first character is the brand, such as `S`, or `Z` and `T` for rebadged model
 - `C1`–`C4`, `D1`, `D3`, `D4`, `F1`–`F4`, `G1`, `G3`, `G4`, `I1`, `J1`, `J2`, `L1`, and `N1` for three-phase models
 
 For example, `SF4` can be a three-phase KTL-X, and `SA3` a single-phase TL-G3.
-Some prefixes, such as `SF4` and `SA1`, are used by both generations. The integration tells them apart by the register map the inverter answers.
+Some prefixes, such as `SF4` and `SA1`, are used by both generations.
+The integration tells them apart by the register map the inverter answers.
 
 Older-generation inverters are read-only and provide [a smaller set of sensors](#older-generation-pv-inverter-entities).
 
@@ -326,6 +327,7 @@ A PV inverter switches off when there's no sunlight, so its entities are unavail
 ## Known limitations
 
 - Serial connections use 8 data bits, no parity, and 1 stop bit (8N1), which is what Sofar inverters use on their RS485 port. Only the baud rate can be changed.
+- Data logger sticks that speak Solarman V5 on port `8899` instead of Modbus TCP, such as the LSW-3 Wi-Fi stick shipped with many Sofar inverters, aren't supported. Instead, wire the inverter's RS485 terminals to a Modbus TCP bridge, a USB-to-RS485 adapter on your Home Assistant host, or an ESPHome serial proxy.
 - Older-generation models in the `I1`, `J1`, and `J2` families can have a third PV input. The older register map only reports the first two, so the third string has no sensors, and **PV power total** leaves it out. **Active power output** still includes it.
 - Older-generation inverters can miss requests when they share an RS485 bus with other Modbus devices. A request that comes right after another device's reply goes unanswered, so the sensors can become unavailable for a while. If this happens, connect the older-generation inverter to an RS485 bus of its own.
 
@@ -336,7 +338,7 @@ If these steps don't help, [open an issue on GitHub](https://github.com/home-ass
 ### Cannot connect to the inverter
 
 1. Make sure the inverter is powered on. If it's connected through a Modbus TCP bridge or an ESPHome serial proxy, make sure that device is also powered on and reachable on your network.
-2. For a network connection, confirm the host and port are correct, and that nothing else is holding open the same Modbus connection.
+2. For a network connection, confirm the host and port are correct, and that nothing else is holding open the same Modbus connection. A Solarman V5 data logger stick, such as the LSW-3, can't be used, as described under [Known limitations](#known-limitations).
 3. For a serial connection, confirm the serial port is correct.
 4. Check that Modbus is enabled on the inverter, if it has a setting for this.
 5. If it still fails, include the connection type, the connection settings, and the Modbus unit ID in the issue report. If the integration is already added, also enable [debug logging](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics), reproduce the failure, and include the log.

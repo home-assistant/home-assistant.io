@@ -77,59 +77,7 @@ The integration provides the following buttons.
 - **Sync time**: set the controller's clock to Home Assistant's current local time. The controller runs its filtration intervals and light schedule on its own clock, which drifts over time, so your schedules can start and stop a few minutes off. Select this button to put the clock back in step. It appears under the **Configuration** section of the device page.
 - **LED next color**: advance the LED fixture to its next color. The integration briefly toggles the pool light off and back on (or just turns it on if it was off). The physical fixture interprets the power cycle as the color-advance signal, just as the **Next** button under **LED Color** does in the Vistapool app's **Illumination** screen. Available only if your controller reports an LED fixture.
 
-#### Examples
-
-The following automations show how you can wire pool state into the rest of your home. Replace the entity IDs with the ones your controller exposes.
-
-Notify when chlorine production drops, which usually means the salt level or cell needs attention:
-
-{% example %}
-automation: |
-  alias: "Pool: low chlorine production"
-  triggers:
-    - trigger: numeric_state
-      entity_id: sensor.my_pool_electrolysis
-      below: 5
-      for:
-        minutes: 30
-  actions:
-    - action: notify.persistent_notification
-      data:
-        title: "Pool chlorine low"
-        message: "The salt cell is producing less than 5 gr/h. Check salt level or clean the cell."
-{% endexample %}
-
-Notify when pH drifts outside the healthy range:
-
-{% example %}
-automation: |
-  alias: "Pool: pH out of range"
-  triggers:
-    - trigger: numeric_state
-      entity_id: sensor.my_pool_ph
-      below: 7.0
-    - trigger: numeric_state
-      entity_id: sensor.my_pool_ph
-      above: 7.6
-  actions:
-    - action: notify.persistent_notification
-      data:
-        title: "Pool pH out of range"
-        message: "pH is {{ states('sensor.my_pool_ph') }}. Healthy range is 7.0 to 7.6."
-{% endexample %}
-
-Cycle the pool light to the next color at sunset every evening:
-
-{% example %}
-automation: |
-  alias: "Pool: advance LED color at sunset"
-  triggers:
-    - trigger: sun.sunset
-  actions:
-    - action: button.press
-      target:
-        entity_id: button.my_pool_led_next_color
-{% endexample %}
+To change the color automatically, see the [automation that cycles the pool light color at sunset](#automation-cycling-the-pool-light-color-at-sunset).
 
 ### Sensors
 
@@ -241,6 +189,106 @@ Each of the three timer slots described above runs between a start time and an e
 If your controller supports light scheduling, two more time entities set the window the pool light runs in when **Light mode** is set to `auto`.
 
 - **Light schedule start**, **Light schedule end**: start and end time of the light schedule. The window can cross midnight, for example from 22:00 to 01:00.
+
+## Vistapool automation examples
+
+Use the sensors and buttons of your pool controller to keep an eye on the water and to control your pool light. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples. Replace the entity IDs with the ones your controller exposes.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Notifying when chlorine production drops
+
+Get a notification when chlorine production drops, which usually means the salt level or cell needs attention.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: My pool Electrolysis (`sensor.my_pool_electrolysis`)
+  - **Below**: 5
+  - **For at least**: 30 minutes
+- **Action**: Send a persistent notification
+  - **Title**: `Pool chlorine low`
+  - **Message**: `The salt cell is producing less than 5 gr/h. Check salt level or clean the cell.`
+
+{% details "YAML example for notifying when chlorine production drops" %}
+
+{% example %}
+automation: |
+  alias: "Pool: low chlorine production"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.my_pool_electrolysis
+      below: 5
+      for:
+        minutes: 30
+  actions:
+    - action: notify.persistent_notification
+      data:
+        title: "Pool chlorine low"
+        message: >
+          The salt cell is producing less than 5 gr/h.
+          Check salt level or clean the cell.
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Notifying when the pH is out of range
+
+Get a notification when the pH drifts outside the healthy range.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: My pool pH (`sensor.my_pool_ph`)
+  - **Below**: 7.0
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: My pool pH (`sensor.my_pool_ph`)
+  - **Above**: 7.6
+- **Action**: Send a persistent notification
+  - **Title**: `Pool pH out of range`
+  - **Message**: The template from the YAML example, which shows the current pH
+
+{% details "YAML example for notifying when the pH is out of range" %}
+
+{% example %}
+automation: |
+  alias: "Pool: pH out of range"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.my_pool_ph
+      below: 7.0
+    - trigger: numeric_state
+      entity_id: sensor.my_pool_ph
+      above: 7.6
+  actions:
+    - action: notify.persistent_notification
+      data:
+        title: "Pool pH out of range"
+        message: >
+          pH is {{ states('sensor.my_pool_ph') }}.
+          Healthy range is 7.0 to 7.6.
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Cycling the pool light color at sunset
+
+Cycle the pool light to the next color at sunset every evening.
+
+- **Trigger**: Sunset
+- **Action**: Press button
+  - **Target**: My pool LED next color (`button.my_pool_led_next_color`)
+
+{% details "YAML example for cycling the pool light color at sunset" %}
+
+{% example %}
+automation: |
+  alias: "Pool: advance LED color at sunset"
+  triggers:
+    - trigger: sun.sunset
+  actions:
+    - action: button.press
+      target:
+        entity_id: button.my_pool_led_next_color
+{% endexample %}
+
+{% enddetails %}
 
 ## Data updates
 

@@ -8,8 +8,8 @@ related:
     title: Card actions
   - docs: /dashboards/cards/
     title: Dashboard cards
-  - docs: /dashboards/dashboards/#home-dashboard
-    title: Home dashboard
+  - docs: /dashboards/dashboards/#overview-dashboard
+    title: Overview dashboard
   - docs: /docs/organizing/areas/
     title: About areas
 ---

@@ -282,6 +282,20 @@ This section provides a bit more information on some of the categories:
 
 **IP addresses**: Typically more than one IPv6 address is shown: link local, unique local, and global unicast. In some cases a device also supports IPv4. In that case there will also be listed an IPv4 address here.
 
+## Devices with several outlets
+
+Some Matter devices, such as power strips and dual plugs, have several outlets.
+Home Assistant shows each outlet as a separate [child device](/docs/configuration/customizing-entities/#parent-and-child-devices) when one set of labels reported by the device gives every outlet a different name, such as Top and Bottom.
+When the device cannot supply distinct names for all outlets from a single set of labels, Home Assistant groups the outlets on the main device.
+This feature applies to plug-in outlets on devices connected directly to Home Assistant through Matter.
+
+When Home Assistant can link a power or energy sensor to a single outlet, the sensor appears on that outlet's child device.
+Sensors that measure the whole device or several outlets together stay on the main device.
+
+You can rename each child device and assign it to its own {% term area %}.
+By default, the full entity name starts with the parent device's name.
+If you assign the child device directly to an area, Home Assistant leaves out the parent device's name.
+
 ## Talking through a Matter camera
 
 Prerequisites:
@@ -382,6 +396,29 @@ Matter has no command to stop only one direction. Turning off **Enable charging*
 
 Whether the vehicle actually discharges also depends on the vehicle, the charger settings, and your installation.
 
+## Electricity tariffs
+
+Some electricity meters can switch a load, such as a water heater, on and off with the tariff. If a Matter device reports this, Home Assistant creates a **Required auxiliary load state** sensor. It shows the state that the current tariff period requires for auxiliary load switch 1:
+
+- **On**: The load should be on.
+- **Off**: The load should be off.
+- **No requirement**: The tariff doesn't require a state for the load.
+
+The sensor is **Unknown** when the device doesn't report a required state for the current period.
+
+You can use the sensor in automations, for example, to turn on a smart plug when the tariff requires the load to be on. The sensor is read-only: it can't control the switch of the meter, and it doesn't show whether the load is actually on.
+
+## Thermostats
+
+Some Matter thermostats can tell whether a room is occupied and use a different target temperature when nobody is there. If your thermostat supports this, you can set these temperatures in Home Assistant. Depending on whether the thermostat can heat, cool, or both, the following entities are created:
+
+- **Unoccupied heating setpoint** (number): The temperature the thermostat heats to when the room is unoccupied.
+- **Unoccupied cooling setpoint** (number): The temperature the thermostat cools to when the room is unoccupied.
+
+The thermostat decides when to use these temperatures. Changing them doesn't change the target temperature of the thermostat's climate entity, which applies when the room is occupied.
+
+The range you can choose from depends on the limits of your thermostat. If the thermostat can switch between heating and cooling automatically, the two temperatures must also stay a minimum distance apart. If you can't set the value you want, change the other temperature first.
+
 ## Matter OTA device updates
 
 The Matter protocol supports OTA (Over-the-Air) software updates. But the OTA software update is an optional feature for Matter devices, so not all Matter devices implement it. Home Assistant creates an update entity for every Matter device which does support Matter updates.
@@ -396,6 +433,14 @@ Notification of an OTA update for a Matter device
 {% note %}
 Home Assistant Matter updates currently don't work for Thread devices on a Thread network with (any) Apple border routers. Instead, you'll typically see a "Target node did not process the update file" error. Apple border routers don't forward the mDNS packets needed to discover the update provider on the Home Assistant end. The Apple Home ecosystem might offer updates from their end as an alternative (for example, for Eve devices).
 {% endnote %}
+
+## Showing messages on a Matter device
+
+Some Matter devices with a screen, such as TVs, can show text messages. For each device that supports this, Home Assistant adds a **Messages** notify {% term entity %}. Use it in your automations to show alerts and reminders on a screen you are already looking at.
+
+To show a message, use the [Send a notification message](/actions/notify.send_message/) action. The message has medium priority and is available for 60 seconds. It can be up to 256 characters long in plain English text. Accented letters, other scripts, and emoji count as more than one character.
+
+Messages can't turn on a device. If your TV is off, a message may expire before you turn it on.
 
 {% include integrations/actions.md %}
 
