@@ -50,67 +50,7 @@ You can create an API key by logging in to your Uptime Kuma instance, navigating
 
 - **Uptime Kuma version**: The update entity indicates if Uptime Kuma is up-to-date or if there is a newer Uptime Kuma version available. For more information on how to update your Uptime Kuma instance, please refer to the [documentation](https://github.com/louislam/uptime-kuma/wiki/%F0%9F%86%99-How-to-Update). If you are using the Uptime Kuma community app for Home Assistant (formerly known as Uptime Kuma add-on), you will receive an update notification in Home Assistant as soon as the Uptime Kuma community app is updated.
 
-## Automations
-
-Get started with this automation example to create an Uptime Kuma warning light that changes color based on the monitor's status.
-
-{% details "Example YAML configuration" %}
-
-```yaml
-actions:
-  - choose:
-      - conditions:
-          - condition: state
-            entity_id: sensor.uptime_kuma_my_service
-            state: down
-        sequence:
-          - action: light.turn_on
-            data:
-              color_name: red
-            target:
-              entity_id: light.warning_light
-      - conditions:
-          - condition: state
-            entity_id: sensor.uptime_kuma_my_service
-            state: pending
-        sequence:
-          - action: light.turn_on
-            data:
-              color_name: yellow
-            target:
-              entity_id: light.warning_light
-      - conditions:
-          - condition: state
-            entity_id: sensor.uptime_kuma_my_service
-            state: maintenance
-        sequence:
-          - action: light.turn_on
-            data:
-              color_name: blue
-            target:
-              entity_id: light.warning_light
-      - conditions:
-          - condition: state
-            entity_id: sensor.uptime_kuma_my_service
-            state: up
-        sequence:
-          - action: light.turn_on
-            data:
-              color_name: green
-            target:
-              entity_id:
-                - light.warning_light
-triggers:
-  - trigger: state
-    entity_id:
-      - sensor.uptime_kuma_my_service
-```
-
-{% enddetails %}
-
-## Examples
-
-### Global status binary sensor
+## Creating a global status binary sensor
 
 If you'd like a single binary sensor that reflects the global status of your Uptime Kuma monitors, you can create a template binary sensor. This sensor will report a problem whenever one or more selected monitors are in a problem state (for example, down, pending, or maintenance).
 
@@ -141,6 +81,80 @@ If you'd like a single binary sensor that reflects the global status of your Upt
 - Add the chosen label to all the Uptime Kuma status sensors you want included in this global check.
 
 {% endimportant %}
+
+## Uptime Kuma automation examples
+
+Use the Uptime Kuma sensors to show the status of your services in your home. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Changing the color of a warning light with the monitor status
+
+Change the color of a warning light to match the status of an Uptime Kuma monitor.
+
+- **Trigger**: State changed
+  - **Entity**: My service Status (`sensor.my_service_status`)
+- **Action**: Choose
+  - **Option 1**: State, which checks if My service Status is Down, then Turn on light, with the target Warning light (`light.warning_light`) and **Color name** `red`
+  - **Option 2**: State, which checks if My service Status is Pending, then Turn on light, with the target Warning light (`light.warning_light`) and **Color name** `yellow`
+  - **Option 3**: State, which checks if My service Status is Maintenance, then Turn on light, with the target Warning light (`light.warning_light`) and **Color name** `blue`
+  - **Option 4**: State, which checks if My service Status is Up, then Turn on light, with the target Warning light (`light.warning_light`) and **Color name** `green`
+
+{% details "YAML example for changing the color of a warning light with the monitor status" %}
+
+Replace the entity IDs with the ones of your Uptime Kuma Status sensor and warning light.
+
+{% example %}
+automation: |
+  alias: "Uptime Kuma warning light"
+  triggers:
+    - trigger: state
+      entity_id: sensor.my_service_status
+  actions:
+    - choose:
+        - conditions:
+            - condition: state
+              entity_id: sensor.my_service_status
+              state: "down"
+          sequence:
+            - action: light.turn_on
+              target:
+                entity_id: light.warning_light
+              data:
+                color_name: "red"
+        - conditions:
+            - condition: state
+              entity_id: sensor.my_service_status
+              state: "pending"
+          sequence:
+            - action: light.turn_on
+              target:
+                entity_id: light.warning_light
+              data:
+                color_name: "yellow"
+        - conditions:
+            - condition: state
+              entity_id: sensor.my_service_status
+              state: "maintenance"
+          sequence:
+            - action: light.turn_on
+              target:
+                entity_id: light.warning_light
+              data:
+                color_name: "blue"
+        - conditions:
+            - condition: state
+              entity_id: sensor.my_service_status
+              state: "up"
+          sequence:
+            - action: light.turn_on
+              target:
+                entity_id: light.warning_light
+              data:
+                color_name: "green"
+{% endexample %}
+
+{% enddetails %}
 
 ## Data updates
 

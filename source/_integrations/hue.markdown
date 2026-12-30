@@ -19,6 +19,14 @@ The Hue concept is based on Rooms and Zones. Although the underlying Hue lights 
 
 Home Assistant creates lights for each Hue zone and room automatically but disables them by default. To enable them, go to {% my integrations title="**Settings** > **Devices & services**" %}, select the **Philips Hue** integration, and enable the grouped light entities you want to use.
 
+## Gradient lights
+
+A Hue gradient light, such as a gradient lightstrip, can show several colors at once. On a V2 bridge (square shape), Home Assistant creates an extra light entity for each color point of the gradient, named **Segment 1**, **Segment 2**, and so on. The number of segments depends on how many color points the light supports. With these entities, you can set the color of each part of the light separately, for example, in an automation or a scene.
+
+- A segment only sets its own color. It supports colors, not color temperature. Turning a segment on or off, and changing its brightness, applies to the whole light, because the Hue bridge can't control these for each segment.
+- The segment entities are [hidden](/docs/configuration/customizing-entities/#hidden-entities) by default. A command that targets the area or the device of the light only reaches the main light, not each segment. To set the color of a segment, select the segment entity itself, for example, as the target of the **Turn on light** action.
+- If you set the color of several segments at the same time, Home Assistant sends them to the bridge together.
+
 ## Scenes
 
 You can create, edit, and delete Hue scenes from the official Hue app on iOS and Android. Each room and zone can have its own scenes, and there is a large library of preset scenes for specific moods. These Hue scenes are automatically imported into Home Assistant and available as scene entities. Creating or editing Hue scenes in Home Assistant is not supported.
@@ -76,6 +84,26 @@ To activate a scene on a V1 bridge:
 
 1. Go to **Scripts** and select **Add New Script** > **Add Action** > **Philips Hue: Activate Scene**.
 2. Select the room name in the **Group** field and the scene name in the **Scene** field.
+
+## Migrating to a Hue Bridge Pro
+
+The Hue app can migrate your existing V2 bridge (square shape), including its lights, accessories, rooms, scenes, and automations, to a Hue Bridge Pro. Home Assistant detects this migration automatically. As soon as Home Assistant discovers the new Hue Bridge Pro on your network and can connect to it with the existing credentials, it moves the existing integration entry to the new bridge. Your devices, entities, and automations keep working.
+
+1. Complete the migration in the Hue app, including the reset of the old bridge.
+2. Do not add the newly discovered Hue bridge under {% my integrations title="**Settings** > **Devices & services**" %}, and do not ignore it either. Adding it creates a second integration entry with new devices and entities. Ignoring it prevents Home Assistant from moving the existing entry to the new bridge.
+3. If your Hue devices are still unavailable a few minutes after the migration finished, restart Home Assistant. On startup, Home Assistant discovers the new bridge again and completes the migration.
+
+{% note %}
+If you ignored the new bridge by accident, go to {% my integrations title="**Settings** > **Devices & services**" %}, show the ignored integrations, delete the ignored Philips Hue entry, and restart Home Assistant.
+{% endnote %}
+
+## Replacing a bridge without migration
+
+If you move to a new bridge without the migration in the Hue app, for example from a V1 bridge (round shape) to a V2 bridge, or from one V2 bridge to another, Home Assistant cannot detect the change. The existing integration entry keeps trying to connect to the old bridge. To move to the new bridge:
+
+1. Delete the **Philips Hue** integration entry of the old bridge.
+2. Add the new bridge. It is usually discovered automatically, or you can add it by its IP address.
+3. Check automations, scripts, and dashboards that refer to Hue devices, such as device triggers for Hue remotes, because device IDs change.
 
 {% include integrations/actions.md %}
 
