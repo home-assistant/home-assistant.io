@@ -26,7 +26,7 @@ To get sensors for your installation, you need your installation's site ID and a
 Access to **Admin** and **API Access** depends on the permissions assigned to your SolarEdge account, and many homeowner accounts do not show this option by default. If **Admin** or **API Access** is not available, contact your installer or SolarEdge site administrator to obtain administrator access or an API key.
 
 {% note %}
-This integration requires a Monitoring V1 API key from `monitoring.solaredge.com`. The SolarEdge Developer Platform (`developer.solaredge.com`) uses OAuth 2.0 client credentials and is not supported by this integration.
+The site sensors need an API key from the SolarEdge web portal. Credentials from the SolarEdge Developer Platform don't work with this integration.
 {% endnote %}
 
 Sensor data is updated every 15 minutes to stay within the daily rate limit of 300 requests per day.
