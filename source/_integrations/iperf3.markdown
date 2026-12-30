@@ -24,21 +24,18 @@ Host:
     description: "Hostname or IP address of the iperf3 server to test against."
 Port:
     description: "Port number of the iperf3 server (default: 5201)."
+{% endconfiguration_basic %}
+
+{% include integrations/option_flow.md %}
+
+{% configuration_basic %}
 Duration:
     description: "Test duration in seconds (default: 10, range: 5-10)."
 Parallel streams:
-    description: "Number of parallel streams to use during the test (default: 1, range: 1-20)."
+    description: "Number of parallel streams to use during the test (default: 1, range: 1-20). More streams can improve throughput in some situations, but also increase CPU usage."
 Protocol:
     description: "Network protocol to use for the test: TCP or UDP (default: TCP)."
 {% endconfiguration_basic %}
-
-<br>
-
-{% important %}
-
-Increasing the number of **parallel streams** can improve throughput in some situations but also increases CPU usage.
-
-{% endimportant %}
 
 ## Supported functionality
 
@@ -56,7 +53,9 @@ The **Iperf3** integration provides the following entities.
 
 ## Data updates
 
-The **Iperf3** integration performs a speedtest every 60 minutes by default.
+The **Iperf3** integration performs a speed test every 60 minutes by default.
+
+To use a different interval, turn off **Enable polling for changes** in the system options of the integration entry. Then, run the [Speedtest](/actions/iperf3.speedtest/) action from an automation with a time trigger.
 
 ## Removing the integration
 
