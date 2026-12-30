@@ -104,7 +104,7 @@ The following entities will be added, if they are supported by the MusicCast dev
 - Bitrate (diagnostic, zone level)
   - The bitrate of the audio signal the zone is playing. The state is unknown when the device does not report a bitrate. This entity is disabled by default.
 - Sample rate (diagnostic, zone level)
-  - The sample rate of the audio signal the zone is playing.
+  - The sample rate of the audio signal the zone is playing. The state is unknown when the device does not report a sample rate, for example, when nothing is playing.
 - Wi-Fi signal (diagnostic, device level)
   - The strength of the Wi-Fi connection. This entity is disabled by default
 
