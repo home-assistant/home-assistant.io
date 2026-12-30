@@ -35,7 +35,11 @@ Until you accept the warning, Home Assistant cannot install or update Marketplac
 
 ## What you can install
 
-Marketplace projects are published in GitHub repositories. A repository is a project's source-code location on GitHub. The Marketplace includes the following content types.
+Marketplace projects are published in GitHub repositories. A repository is a project's source-code location on GitHub.
+
+The Marketplace doesn't install apps. Apps run next to Home Assistant as separate applications, and you install them from the app store on {% term "Home Assistant Operating System" %}. For the differences, refer to [Apps and integrations](/docs/apps-and-integrations/).
+
+The Marketplace includes the following content types.
 
 ### Integrations
 
@@ -74,9 +78,13 @@ The Marketplace opens to the catalog. To find a project:
 
 - Use **Search** to look for a name, a description, or the name of a repository.
 - Use **Filters** to show specific content types or only installed projects.
+- Under **Filters**, use **Category** to find integrations by what they do. Selecting a parent category also includes its subcategories. This filter is available when the listed repositories provide category information; projects without that information do not match a selected category.
 - Use **Sort by** to order the list, for example by the number of GitHub stars or by recent activity.
 
 Select a repository to open its page. It shows the project description, available version, author, and links to the source code and issue tracker. Use this information to decide whether you trust the project.
+
+The page also shows the README of the repository. If the repository has a README in the language of Home Assistant next to `README.md`, such as `README.de.md` or `README.pt-BR.md`, the page shows that one instead.
+The repository list also has an optional **Categories** column. It is hidden by default and shows the categories provided by each integration. These categories describe the integration's purpose; they are separate from content types such as integrations, dashboards, themes, and templates.
 
 Repositories that recently joined the catalog are marked as new. To clear that mark for all of them, select the three dots {% icon "mdi:dots-vertical" %} menu in the upper-right corner, then select **Dismiss new repositories**.
 
@@ -89,8 +97,8 @@ Repositories that recently joined the catalog are marked as new. To clear that m
 
 What happens next depends on the type:
 
-- **Integration**: When Home Assistant can load it immediately, the integration setup page opens after the installation is complete. If you close it, add the integration later under {% my integrations title="**Settings** > **Devices & services**" %}. Some integrations can only load after a restart, for example when they use YAML configuration. A repair under {% my repairs title="**Settings** > **System** > **Repairs**" %} reminds you when a restart is needed and can restart Home Assistant for you.
-- **Dashboard**: Reload your browser to load the new dashboard resource. If your configuration folder did not contain a `www` folder when Home Assistant started, a repair asks you to restart Home Assistant first.
+- **Integration**: When Home Assistant can load it immediately, the integration setup page opens after the installation is complete. If you close it, add the integration later under {% my integrations title="**Settings** > **Devices & services**" %}. Some integrations can only load after a restart, for example when they use YAML configuration. A [notice](/integrations/homeassistant/#restart-and-reboot-required) at the top of the **Settings** page tells you when a restart is needed. Select **Restart** in the notice to restart Home Assistant.
+- **Dashboard**: Reload your browser to load the new dashboard resource. If your configuration folder did not contain a `www` folder when Home Assistant started, a notice at the top of the **Settings** page asks you to restart Home Assistant first.
 - **Theme** and **Template**: Home Assistant reloads these automatically, and they are ready to use.
 
 ### Installing another version
@@ -113,7 +121,7 @@ For each installed repository, the Marketplace creates an [update entity](/integ
 
 The Marketplace checks the catalog for new versions every 6 hours. If it cannot reach the catalog or GitHub for a repository that you added from a link, the affected update entities are unavailable until the Marketplace can reach it again. Installed content keeps working in the meantime.
 
-After you update an integration, restart Home Assistant to apply the update. A repair reminds you and can restart Home Assistant for you.
+After you update an integration, restart Home Assistant to apply the update. A [notice](/integrations/homeassistant/#restart-and-reboot-required) at the top of the **Settings** page reminds you, and lists the integrations that wait for the restart. When you update several integrations, one restart applies all of the updates.
 
 By default, the Marketplace offers stable releases only. To also get pre-releases of a repository, enable its **Pre-release** switch. You can find it on the repository's Marketplace device page, under {% my integration domain="marketplace" title="**Settings** > **Devices & services** > **Marketplace**" %}. The **Pre-release** entity is disabled by default. Enable the entity, then turn on the switch.
 
@@ -164,7 +172,7 @@ automation: |
 
 The Marketplace deletes the installed files. For a dashboard card, it also removes its dashboard resource unless you manage resources in YAML. In that case, remove the resource from your YAML configuration.
 
-When an integration that you uninstall is still running, a repair under {% my repairs title="**Settings** > **System** > **Repairs**" %} asks you to restart Home Assistant and can do that for you.
+When an integration that you uninstall is still running, a notice at the top of the **Settings** page asks you to restart Home Assistant.
 
 An integration cannot be uninstalled while it is still configured in Home Assistant. Its setup uses the files that the Marketplace installed. Without those files, the integration would fail to load and leave its devices and entities behind. The Marketplace shows the existing integration setups. Select **View integration** to remove the integration setup yourself, or **Delete and uninstall** to remove the setup and uninstall the integration in one step. The Marketplace asks you to confirm because removing the setup also deletes its devices and entities.
 
@@ -209,6 +217,8 @@ A GitHub connection is needed for:
 
 The connection does not request access to private repositories or permission to make changes on GitHub. The Marketplace can read only the public information available without signing in.
 
+The connection is only used when the Marketplace gets its content from GitHub. With a relay as the [download source](#download-source), the Marketplace does not use your GitHub account.
+
 ### Connecting your GitHub account
 
 The Marketplace uses GitHub's device sign-in method. You approve the connection in GitHub rather than entering your password in Home Assistant.
@@ -226,6 +236,29 @@ To connect GitHub before you need it, or to connect a different GitHub account, 
 
 You can revoke the connection at any time in your GitHub account settings under **Applications** > **Authorized OAuth Apps**. The Marketplace then notices that the token no longer works and asks you to connect again. Until you do, Marketplace features that require GitHub become unavailable.
 
+## Download source
+
+By default, the Marketplace gets the catalog and everything you install from GitHub. If GitHub is unstable, the Marketplace can use a relay instead. A relay forwards the Marketplace's downloads through a server that can reach GitHub.
+
+The following download sources are available:
+
+- **GitHub**: run by GitHub and the Open Home Foundation. This is the default.
+- **Unofficial China relays**: run by the Home Assistant China community ([hasscn.top](https://hasscn.top)), with third-party relays as a fallback.
+
+{% important %}
+With a relay as the download source, everything the Marketplace downloads goes through whoever runs that relay, including any third-party relays it falls back to: the catalog and the content you install. Only choose a download source you trust.
+{% endimportant %}
+
+To change the download source:
+
+1. Go to **Settings** > **Marketplace**.
+2. In the upper-right corner, select the three dots {% icon "mdi:dots-vertical" %} menu, then select **Download source**.
+3. Choose the download source, then select **Submit**.
+
+The Marketplace restarts with the new download source right away.
+
+If the Marketplace cannot reach the catalog and a relay is available for your country, a repair suggests the relay. You can switch to the relay from the repair, or keep using GitHub. If you keep using GitHub, the Marketplace stops suggesting the relay.
+
 ## Coming from HACS
 
 The Marketplace replaces the Home Assistant Community Store (HACS) in Home Assistant. If you used HACS, the Marketplace migrates your HACS content automatically when Home Assistant starts after the update.
@@ -238,6 +271,7 @@ During the migration:
 - Your custom repositories and update entities carry over with their names, areas, and labels.
 - The HACS integration is removed, together with its files.
 - Bookmarks to `/hacs` open the Marketplace.
+- If you used [HACS-China](https://github.com/hacs-china), the Marketplace switches to the [Unofficial China relays](#download-source) as the download source. A GitHub token from its shared pool is removed. Your own GitHub connection is kept.
 
 The following HACS features and paths change in the Marketplace:
 
@@ -250,7 +284,7 @@ The following HACS features and paths change in the Marketplace:
 The update entities keep their entity IDs, so automations and dashboards that use them keep working. References to HACS itself change:
 
 - **Templates**: Templates that look up entities by the HACS integration must use the Marketplace integration name instead. A template that uses `integration_entities('hacs')` finds nothing. Use `integration_entities('marketplace')` instead.
-- **Restart after an update**: HACS stored restart information in the `release_summary` attribute of its update entities. The Marketplace creates a repair under {% my repairs title="**Settings** > **System** > **Repairs**" %} instead. The attribute remains empty.
+- **Restart after an update**: HACS stored restart information in the `release_summary` attribute of its update entities. The Marketplace shows a notice at the top of the **Settings** page instead. The attribute remains empty. To act on a pending restart in your automations, use the [Restart required](/triggers/homeassistant.restart_required/) trigger.
 - **WebSocket API for custom tools**: Tools that call HACS `hacs/` commands, such as `hacs/repositories/list`, receive an unknown command. The Marketplace provides its own commands under `marketplace/`, with a different command format.
 - **Links and icons**: Links to the integration page of HACS, and the `hacs:hacs` icon on dashboards, now lead to and show the Marketplace.
 - **Custom integrations that use HACS data**: HACS is removed when Home Assistant first starts after the update. Custom integrations that read the `hacs.*` files in `.storage`, use `hass.data["hacs"]`, or listen to `hacs_dispatch_*` signals no longer find that data. Marketplace update entities provide the same installed-version and latest-version information.

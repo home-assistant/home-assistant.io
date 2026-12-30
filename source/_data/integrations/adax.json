@@ -2,13 +2,17 @@
   "domain": "adax",
   "name": "Adax",
   "codeowners": [
-    "@danielhiversen",
+    "@Danielhiversen",
     "@lazytarget"
   ],
   "config_flow": true,
   "iot_class": "local_polling",
   "categories": [
     "climate.thermostats_heating"
+  ],
+  "connectivity": [
+    "cloud",
+    "network"
   ],
   "platforms": [
     "climate",

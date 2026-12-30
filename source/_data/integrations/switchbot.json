@@ -3,7 +3,7 @@
   "name": "SwitchBot Bluetooth",
   "integration_type": "device",
   "codeowners": [
-    "@danielhiversen",
+    "@Danielhiversen",
     "@RenierM26",
     "@murtas",
     "@Eloston",
@@ -17,6 +17,9 @@
     "sensors",
     "blinds_curtains",
     "plugs_switches"
+  ],
+  "connectivity": [
+    "bluetooth"
   ],
   "platforms": [
     "binary_sensor",

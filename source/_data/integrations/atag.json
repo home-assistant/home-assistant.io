@@ -3,12 +3,15 @@
   "name": "Atag",
   "integration_type": "device",
   "codeowners": [
-    "@MatsNL"
+    "@MatsNl"
   ],
   "config_flow": true,
   "iot_class": "local_polling",
   "categories": [
     "climate.thermostats_heating"
+  ],
+  "connectivity": [
+    "network"
   ],
   "platforms": [
     "climate",

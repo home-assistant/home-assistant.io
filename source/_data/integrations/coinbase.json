@@ -3,12 +3,15 @@
   "name": "Coinbase",
   "integration_type": "service",
   "codeowners": [
-    "@tombrien"
+    "@TomBrien"
   ],
   "config_flow": true,
   "iot_class": "cloud_polling",
   "categories": [
     "finance"
+  ],
+  "connectivity": [
+    "cloud"
   ],
   "platforms": [
     "diagnostics",

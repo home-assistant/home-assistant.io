@@ -1,7 +1,7 @@
 {
   "domain": "nuheat",
   "name": "NuHeat",
-  "integration_type": "device",
+  "integration_type": "hub",
   "codeowners": [
     "@tstabrawa"
   ],
@@ -9,6 +9,9 @@
   "iot_class": "cloud_polling",
   "categories": [
     "climate.thermostats_heating"
+  ],
+  "connectivity": [
+    "cloud"
   ],
   "platforms": [
     "climate"

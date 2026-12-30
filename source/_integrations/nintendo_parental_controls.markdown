@@ -69,6 +69,9 @@ The **Nintendo Switch Parental Controls** integration provides the following ent
   - **Description**: The amount total amount of time remaining for a device.
   - **Unit of measurement**: `minutes`
   - **Device class**: `duration`
+- **Last synced**
+  - **Description**: When the Switch last applied its parental control settings from Nintendo. After you change a limit, bedtime, or bonus time, the Switch has the new setting once this moves past the time of the change. The Switch only syncs while it is online. This is a diagnostic sensor.
+  - **Device class**: `timestamp`
 
 #### Switch
 
@@ -84,11 +87,15 @@ The **Nintendo Switch Parental Controls** integration provides the following ent
 
 {% include integrations/actions.md %}
 
+## Data updates
+
+The integration {% term polling polls %} Nintendo's servers every 60 seconds.
+
 ## Known limitations
 
 - The integration currently does not provide all the functionality found in the mobile app. Future updates will see this extended.
 - A cloud connection is required as it is not possible to make a local connection to your Switch.
-- The range used for bonus time is set by Nintendo and therefore cannot be changed.
+- Bonus time can be 5 to 60 minutes, or unlimited for the rest of the day. Nintendo sets these options, so other amounts can't be used.
 - When changing the PIN, Nintendo will send you an email automatically. This cannot be disabled in the integration. The email does not contain the PIN itself.
 
 ## Troubleshooting
@@ -96,6 +103,10 @@ The **Nintendo Switch Parental Controls** integration provides the following ent
 ### Data is not updating in Home Assistant
 
 Make sure the Switch has access to the internet, without this, usage data is not being sent to Nintendo.
+
+### Entities of one Switch are unavailable
+
+Home Assistant marks a Switch's entities as unavailable when it could not fetch that Switch's data from Nintendo in the last update, instead of showing old values. This usually clears on its own at the next update. If it doesn't, check the Switch in the Nintendo Switch Parental Controls app.
 
 ## Removing the integration
 

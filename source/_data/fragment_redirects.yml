@@ -8,16 +8,18 @@
   preparing-for-a-backup: /common-tasks/general/backups/#preparing-for-a-backup
   setting-up-an-automatic-backup-process: /common-tasks/general/backups/#setting-up-an-automatic-backup-process
   defining-backup-locations: /common-tasks/general/backups/#defining-backup-locations
-  about-the-backup-storage-on-home-assistant-cloud: /common-tasks/general/backups/#about-the-backup-storage-on-home-assistant-cloud
+  about-the-backup-storage-on-home-assistant-cloud: /common-tasks/general/backups/#about-the-backup-storage-on-home-assistant-link
   to-define-the-backup-location-for-automatic-backups: /common-tasks/general/backups/#to-define-the-backup-location-for-automatic-backups
   creating-a-backup-automation-using-the-backup-action: /common-tasks/general/backups/#creating-a-backup-automation-using-the-backup-action
   creating-a-manual-backup: /common-tasks/general/backups/#creating-a-manual-backup
   downloading-your-local-backups: /common-tasks/general/backups/#downloading-your-local-backups
-  downloading-a-backup-from-home-assistant-cloud: /common-tasks/general/backups/#downloading-a-backup-from-home-assistant-cloud
+  downloading-a-backup-from-home-assistant-cloud: /common-tasks/general/backups/#downloading-a-backup-from-home-assistant-link
   app-update-backups: /common-tasks/general/backups/#app-update-backups
   changing-app-update-backup-settings: /common-tasks/general/backups/#changing-app-update-backup-settings
   deleting-obsolete-backups: /common-tasks/general/backups/#deleting-obsolete-backups
   restoring-a-backup: /common-tasks/general/backups/#restoring-a-backup
+  removing-an-integration-instance: /common-tasks/general/integrations/#removing-an-integration-instance
+  to-remove-an-integration-instance-from-home-assistant: /common-tasks/general/integrations/#removing-an-integration-instance
   estimated-duration: /common-tasks/general/backups/#estimated-duration
   restoring-a-backup-during-onboarding: /common-tasks/general/backups/#restoring-a-backup-during-onboarding
   to-restore-a-backup-during-onboarding: /common-tasks/general/backups/#to-restore-a-backup-during-onboarding
@@ -29,6 +31,29 @@
   enabling-entities: /docs/configuration/customizing-entities/#disabling-or-enabling-an-entity
   to-enable-or-disable-a-single-entity: /docs/configuration/customizing-entities/#disabling-or-enabling-an-entity
   to-enable-or-disable-multiple-entities: /docs/configuration/customizing-entities/#disabling-or-enabling-an-entity
+"/common-tasks/general/backups/":
+  about-the-backup-storage-on-home-assistant-cloud: /common-tasks/general/backups/#about-the-backup-storage-on-home-assistant-link
+  downloading-a-backup-from-home-assistant-cloud: /common-tasks/general/backups/#downloading-a-backup-from-home-assistant-link
+  to-download-a-home-assistant-cloud-backup-from-the-backups-page: /common-tasks/general/backups/#to-download-a-home-assistant-link-backup-from-the-backups-page
+  to-download-a-backup-from-your-home-assistant-cloud-account: /common-tasks/general/backups/#to-download-a-backup-from-your-home-assistant-link-account
+  to-delete-a-backup-from-your-home-assistant-cloud-account: /common-tasks/general/backups/#to-delete-a-backup-from-your-home-assistant-link-account
+"/integrations/google_assistant/":
+  automatic-setup-via-home-assistant-cloud: /integrations/google_assistant/#automatic-setup-via-home-assistant-link
+  manual-setup-if-you-dont-have-home-assistant-cloud: /integrations/google_assistant/#manual-setup-if-you-dont-have-home-assistant-link
+"/integrations/alexa/":
+  automatic-setup-via-home-assistant-cloud: /integrations/alexa/#automatic-setup-via-home-assistant-link
+"/integrations/telegram_bot/":
+  home-assistant-cloud: /integrations/telegram_bot/#home-assistant-link
+"/integrations/config/":
+  home-assistant-cloud: /integrations/config/#home-assistant-link
+"/integrations/cloud/":
+  home-assistant-cloud-automation-examples: /integrations/cloud/#home-assistant-link-automation-examples
+"/triggers/webhook/":
+  using-a-webhook-with-home-assistant-cloud: /triggers/webhook/#using-a-webhook-with-home-assistant-link
+"/docs/configuration/remote/":
+  home-assistant-cloud: /docs/configuration/remote/#home-assistant-link
+"/more-info/no-url-available/":
+  using-nabu-casa-home-assistant-cloud: /more-info/no-url-available/#using-nabu-casa-home-assistant-link
 "/common-tasks/general/logs/":
   viewing-the-logs-of-other-parts-of-the-system: /common-tasks/os/logs/#viewing-the-logs-of-other-parts-of-the-system
   viewing-the-logs-of-an-earlier-startup: /common-tasks/os/logs/#viewing-the-logs-of-an-earlier-startup
@@ -36,10 +61,12 @@
   enable-duplicate-log-file: /common-tasks/os/logs/#writing-the-home-assistant-log-to-a-file
   installing-and-using-the-samba-app: /common-tasks/os/#installing-and-using-the-samba-share-app
   installing-and-using-the-visual-studio-code-vsc-app: /common-tasks/os/#installing-and-using-the-studio-code-server-app
-  flashing-an-odroid-m1s: /installation/odroid/#flashing-an-odroid-m1s
-  flashing-an-odroid-n2: /installation/odroid/#flashing-an-odroid-n2
+  flashing-an-odroid-m1s: /installation/odroid/#booting-an-odroid-m1s-into-mass-storage-mode
+  flashing-an-odroid-n2: /installation/odroid/#connecting-an-odroid-n2-without-an-adapter
   snapshots: /common-tasks/general/backups/
   backups: /common-tasks/general/backups/
+  installing-a-third-party-app-repository: /common-tasks/os/apps/#adding-an-app-repository
+  troubleshooting-repository-is-not-showing-up: /common-tasks/os/apps/#an-added-repository-doesnt-show-up
 "/conditions/":
   logical-conditions: /conditions/and/
   and-condition: /conditions/and/
@@ -253,6 +280,231 @@
 # the browser keeps the anchor.
 "/installation/":
   snapshots: /common-tasks/general/backups/
+  about-installation-types: /installation/how-home-assistant-runs/#installation-types
+  about-installation-methods: /installation/how-home-assistant-runs/#installation-types
+  compare-installation-methods: /installation/how-home-assistant-runs/#installation-types
+"/installation/troubleshooting/":
+  cant-access-home-assistant-in-my-browser: /installation/troubleshooting/#symptom-cant-access-home-assistant-in-your-browser
+  error-installing-home-assistant: /installation/troubleshooting/#symptom-error-installing-home-assistant
+  stuck-at-preparing-home-assistant: /installation/troubleshooting/#symptom-stuck-at-preparing-home-assistant
 "/docs/configuration/troubleshooting/":
   disable-debug-logging-and-download-logs: /docs/configuration/troubleshooting/#disabling-debug-logging-and-downloading-the-log
   download-diagnostics: /docs/configuration/troubleshooting/#downloading-diagnostics
+  asking-ai-to-help-find-a-problem: /docs/configuration/troubleshooting/#troubleshooting-with-ai
+"/docs/energy/faq/":
+  troubleshooting-missing-entities: /docs/energy/faq/#symptom-the-sensor-doesnt-appear-in-the-selection-list
+"/integrations/ollama/":
+  controlling-home-assistant: /integrations/ollama/#setting-up-an-ollama-assistant-with-device-control
+"/voice_control/troubleshooting/":
+  i-do-not-see-any-assistant: /voice_control/troubleshooting/#symptom-no-assistants-under-settings--voice-assistants
+  i-do-not-see-a-text-to-speech-or-speech-to-text-option: /voice_control/troubleshooting/#symptom-a-text-to-speech-or-speech-to-text-service-is-missing
+  assist-does-not-understand-my-question-about-the-weather-forecast: /voice_control/troubleshooting/#symptom-assist-doesnt-understand-my-question-about-the-weather
+  i-dont-get-a-voice-response: /voice_control/troubleshooting/#symptom-no-voice-response
+  local-network-settings: /voice_control/troubleshooting/#symptom-no-voice-response
+  missing-media-source: /voice_control/troubleshooting/#symptom-no-voice-response
+  test-a-sentence-per-language-without-voice-without-executing-commands: /voice_control/troubleshooting/#testing-a-sentence-without-running-it
+  test-a-sentence-per-assistant-without-voice-while-executing-the-commands: /voice_control/troubleshooting/#testing-a-sentence-with-an-assistant
+  view-debug-information: /voice_control/troubleshooting/#viewing-debug-information
+  tweaking-the-assist-audio-configuration-for-your-device: /integrations/assist_pipeline/#debug-recordings
+  to-tweak-the-assist-audio-configuration-for-your-device: /integrations/assist_pipeline/#debug-recordings
+"/voice_control/voice_remote_expose_devices/":
+  exposing-your-devices-to-assist: /voice_control/voice_remote_expose_devices/#exposing-entities-to-a-voice-assistant
+  exposing-your-devices: /voice_control/voice_remote_expose_devices/#exposing-entities-to-a-voice-assistant
+  turning-off-expose-new-entities: /voice_control/voice_remote_expose_devices/#changing-expose-new-entities
+"/voice_control/assist_create_open_ai_personality/":
+  creating-a-voice-assistant-personality-with-an-llm-based-conversation-agent: /voice_control/assist_create_open_ai_personality/#creating-an-assistant-with-an-ai-personality
+  prerequisites: /voice_control/assist_create_open_ai_personality/#creating-an-assistant-with-an-ai-personality
+"/installation/installer/":
+  updating-the-home-assistant-installer-on-windows: /installation/installer/#updating-the-home-assistant-installer
+  updating-the-home-assistant-installer-on-linux: /installation/installer/#updating-the-home-assistant-installer
+  how-the-home-assistant-installer-works: /installer/#how-title
+  supported-hardware-and-virtual-machines: /installer/#systems-title
+  troubleshooting: /installation/troubleshooting/
+"/installation/raspberrypi/":
+  writing-home-assistant-to-your-sd-card: /installation/raspberrypi/#step-3-writing-home-assistant-os-to-your-sd-card
+  other-ways-to-install-home-assistant: /installation/raspberrypi/#installing-home-assistant-operating-system
+  writing-home-assistant-with-raspberry-pi-imager: /installation/raspberrypi/#step-3-writing-home-assistant-os-to-your-sd-card
+  write-the-image-to-your-sd-card: /installation/raspberrypi/#step-3-writing-home-assistant-os-to-your-sd-card
+  install-home-assistant-operating-system: /installation/raspberrypi/#step-3-writing-home-assistant-os-to-your-sd-card
+  install-home-assistant-container: /installation/raspberrypi-other/
+  start-up-your-raspberry-pi: /installation/raspberrypi/#step-4-starting-up-your-raspberry-pi
+  access-home-assistant: /installation/raspberrypi/#step-5-opening-home-assistant
+  downloading-the-home-assistant-image: /installation/raspberrypi/#step-3-writing-home-assistant-os-to-your-sd-card
+"/installation/odroid/":
+  enabling-spi-boot-mode: /installation/odroid/#connecting-an-odroid-n2-without-an-adapter
+  enabling-usb-drive-mode: /installation/odroid/#connecting-an-odroid-n2-without-an-adapter
+  writing-home-assistant-to-your-boot-medium: /installation/odroid/#step-4-writing-home-assistant-os-to-your-boot-medium
+  other-ways-to-install-home-assistant: /installation/odroid/#installing-home-assistant-operating-system
+  writing-home-assistant-with-balenaetcher: /installation/odroid/#step-4-writing-home-assistant-os-to-your-boot-medium
+  write-the-image-to-your-boot-medium: /installation/odroid/#step-4-writing-home-assistant-os-to-your-boot-medium
+  install-home-assistant-operating-system: /installation/odroid/#step-4-writing-home-assistant-os-to-your-boot-medium
+  flashing-an-odroid-n2: /installation/odroid/#connecting-an-odroid-n2-without-an-adapter
+  flashing-an-odroid-m1s: /installation/odroid/#booting-an-odroid-m1s-into-mass-storage-mode
+  booting-into-mass-storage-mode: /installation/odroid/#booting-an-odroid-m1s-into-mass-storage-mode
+  restoring-the-hardkernel-bootloader: /installation/odroid/#restoring-the-hardkernel-bootloader-on-an-odroid-m1s
+  start-up-your-odroid: /installation/odroid/#step-5-starting-up-your-odroid
+  boot-into-mass-storage-mode: /installation/odroid/#booting-an-odroid-m1s-into-mass-storage-mode
+  what-you-will-need: /installation/odroid/#connecting-an-odroid-n2-without-an-adapter
+  what-you-will-need-1: /installation/odroid/#booting-an-odroid-m1s-into-mass-storage-mode
+  flashing-home-assistant: /installation/odroid/#step-4-writing-home-assistant-os-to-your-boot-medium
+  flashing-home-assistant-m1s: /installation/odroid/#step-4-writing-home-assistant-os-to-your-boot-medium
+  hk-recovery: /installation/odroid/#restoring-the-hardkernel-bootloader-on-an-odroid-m1s
+  installing-the-home-assistant-operating-system-with-the-home-assistant-installer: /installation/odroid/#installing-home-assistant-operating-system
+  getting-the-home-assistant-installer-on-your-computer: /installation/odroid/#step-1-getting-the-home-assistant-installer-on-your-computer
+  connecting-the-boot-medium-to-your-computer: /installation/odroid/#step-3-connecting-the-boot-medium-to-your-computer
+  allowing-the-home-assistant-installer-to-write-to-the-drive: /installation/odroid/#step-2-allowing-the-home-assistant-installer-to-write-to-the-boot-medium
+  writing-home-assistant-os-to-your-boot-medium: /installation/odroid/#step-4-writing-home-assistant-os-to-your-boot-medium
+  starting-up-your-odroid: /installation/odroid/#step-5-starting-up-your-odroid
+  accessing-home-assistant: /installation/odroid/#step-6-opening-home-assistant
+  removing-the-home-assistant-installer: /installation/installer/#removing-the-home-assistant-installer
+"/installation/mini-pc/":
+  install-home-assistant-container: /installation/generic-x86-64-other/#install-home-assistant-container
+  platform-installation: /installation/generic-x86-64-other/#platform-installation
+  restart-home-assistant: /installation/generic-x86-64-other/#restart-home-assistant
+  allow-time-for-a-clean-shutdown: /installation/generic-x86-64-other/#allow-time-for-a-clean-shutdown
+  docker-compose: /installation/generic-x86-64-other/#docker-compose
+  exposing-devices: /installation/generic-x86-64-other/#exposing-devices
+  optimizations: /installation/generic-x86-64-other/#optimizations
+  creating-a-usb-installer: /installation/mini-pc/#step-3-installing-home-assistant-os-with-one-of-three-methods
+  installing-home-assistant-os-from-the-usb-installer: /installation/mini-pc/#step-3-installing-home-assistant-os-with-one-of-three-methods
+  writing-home-assistant-os-to-the-drive: /installation/mini-pc/#step-3-installing-home-assistant-os-with-one-of-three-methods
+  saving-the-iso-file: /installation/mini-pc/#step-3-installing-home-assistant-os-with-one-of-three-methods
+  installing-home-assistant-os-from-the-iso-file: /installation/mini-pc/#step-3-installing-home-assistant-os-with-one-of-three-methods
+  installing-home-assistant-from-the-usb-installer: /installation/mini-pc/#step-3-installing-home-assistant-os-with-one-of-three-methods
+  writing-home-assistant-to-the-drive: /installation/mini-pc/#step-3-installing-home-assistant-os-with-one-of-three-methods
+  installing-home-assistant-from-the-iso-file: /installation/mini-pc/#step-3-installing-home-assistant-os-with-one-of-three-methods
+  other-ways-to-install-home-assistant: /installation/mini-pc/#installing-home-assistant-operating-system
+  installing-home-assistant: /installation/mini-pc/#installing-home-assistant-operating-system
+  method-1-installing-with-a-usb-installer: /installation/mini-pc/#step-3-installing-home-assistant-os-with-one-of-three-methods
+  method-2-writing-the-drive-of-your-mini-pc: /installation/mini-pc/#step-3-installing-home-assistant-os-with-one-of-three-methods
+  method-3-installing-with-an-iso-file: /installation/mini-pc/#step-3-installing-home-assistant-os-with-one-of-three-methods
+  installing-from-ubuntu-on-a-usb-flash-drive: /installation/mini-pc/#installing-home-assistant-operating-system
+  writing-the-image-with-balenaetcher: /installation/mini-pc/#installing-home-assistant-operating-system
+  install-home-assistant-operating-system: /installation/mini-pc/#installing-home-assistant-operating-system
+  configure-the-bios-on-your-x86-64-hardware: /installation/mini-pc/#preparing-your-mini-pc
+  write-haos-onto-your-x86-64-hardware: /installation/mini-pc/#installing-home-assistant-operating-system
+  method-1-installing-haos-via-ubuntu-booting-from-a-usb-flash-drive: /installation/mini-pc/#installing-home-assistant-operating-system
+  required-material: /installation/mini-pc/#installing-home-assistant-operating-system
+  to-install-haos-via-ubuntu-from-a-usb-flash-drive: /installation/mini-pc/#installing-home-assistant-operating-system
+  method-2-installing-haos-directly-from-a-boot-medium: /installation/mini-pc/#installing-home-assistant-operating-system
+  required-material-1: /installation/mini-pc/#installing-home-assistant-operating-system
+  write-the-image-to-your-boot-medium: /installation/mini-pc/#installing-home-assistant-operating-system
+  start-up-your-generic-x86-64: /installation/mini-pc/#step-3-installing-home-assistant-os-with-one-of-three-methods
+  other-ways-to-install-the-home-assistant-operating-system: /installation/mini-pc/#installing-home-assistant-operating-system
+  method-1-installing-home-assistant-os-from-ubuntu-on-a-usb-flash-drive: /installation/mini-pc/#installing-home-assistant-operating-system
+  method-2-writing-home-assistant-os-with-balenaetcher: /installation/mini-pc/#installing-home-assistant-operating-system
+  installing-the-home-assistant-operating-system-with-the-home-assistant-installer: /installation/mini-pc/#installing-home-assistant-operating-system
+  getting-the-home-assistant-installer-on-your-computer: /installation/mini-pc/#step-1-getting-the-home-assistant-installer-on-your-computer
+  allowing-the-home-assistant-installer-to-write-to-the-drive: /installation/mini-pc/#step-2-allowing-the-home-assistant-installer-to-write-to-the-drive
+  installing-home-assistant-os-with-one-of-three-methods: /installation/mini-pc/#step-3-installing-home-assistant-os-with-one-of-three-methods
+  method-1-installing-home-assistant-os-from-a-usb-installer: /installation/mini-pc/#step-3-installing-home-assistant-os-with-one-of-three-methods
+  method-2-writing-home-assistant-os-to-the-drive-of-your-mini-pc: /installation/mini-pc/#step-3-installing-home-assistant-os-with-one-of-three-methods
+  method-3-installing-home-assistant-os-from-an-iso-file: /installation/mini-pc/#step-3-installing-home-assistant-os-with-one-of-three-methods
+  starting-up-your-mini-pc: /installation/mini-pc/#step-3-installing-home-assistant-os-with-one-of-three-methods
+  accessing-home-assistant: /installation/mini-pc/#step-4-opening-home-assistant
+  removing-the-home-assistant-installer: /installation/installer/#removing-the-home-assistant-installer
+"/installation/macos/":
+  install-home-assistant-operating-system: /installation/macos/#installing-home-assistant-operating-system
+  download-the-appropriate-image: /installation/macos/#step-2-setting-up-home-assistant-os-in-utm
+  download-and-decompress-the-appropriate-image: /installation/macos/#step-2-setting-up-home-assistant-os-in-utm
+  create-and-configure-the-virtual-machine: /installation/macos/#step-2-setting-up-home-assistant-os-in-utm
+  create-the-virtual-machine: /installation/macos/#step-2-setting-up-home-assistant-os-in-utm
+  configure-network: /installation/macos/#virtual-machine-settings
+  start-up-your-virtual-machine: /installation/macos/#step-3-opening-home-assistant
+"/installation/linux/":
+  no-access-to-the-frontend: /installation/linux/#symptom-home-assistant-doesnt-open-on-other-devices
+  install-home-assistant-operating-system: /installation/linux/#installing-home-assistant-operating-system
+  download-the-appropriate-image: /installation/linux/#step-1-downloading-the-home-assistant-os-image
+  create-and-configure-the-virtual-machine: /installation/linux/#step-2-creating-the-virtual-machine
+  start-up-your-virtual-machine: /installation/linux/#step-3-starting-up-your-virtual-machine
+"/installation/windows/":
+  install-home-assistant-operating-system: /installation/windows/#installing-home-assistant-operating-system
+  download-the-appropriate-image: /installation/windows/#step-1-downloading-the-home-assistant-os-image
+  create-and-configure-the-virtual-machine: /installation/windows/#step-2-creating-the-virtual-machine
+  start-up-your-virtual-machine: /installation/windows/#step-3-starting-up-your-virtual-machine
+"/installation/alternative/":
+  install-home-assistant-operating-system: /installation/alternative/#installing-home-assistant-operating-system
+  download-the-appropriate-image: /installation/alternative/#step-1-downloading-the-home-assistant-os-image
+  create-and-configure-the-virtual-machine: /installation/alternative/#step-2-creating-the-virtual-machine
+  start-up-your-virtual-machine: /installation/alternative/#step-3-starting-up-your-virtual-machine
+# Blog post headings renamed from Home Assistant Cloud to Home Assistant Link.
+"/blog/2018/09/17/thinking-big/":
+  is-home-assistant-cloud-open-source: /blog/2018/09/17/thinking-big/#is-home-assistant-link-open-source
+"/blog/2018/12/12/release-84/":
+  cloud-webhooks: /blog/2018/12/12/release-84/#webhooks
+"/blog/2019/11/22/state-of-the-union/":
+  voice-for-home-assistant-cloud: /blog/2019/11/22/state-of-the-union/#voice-for-home-assistant-link
+"/blog/2020/09/17/release-115/":
+  improved-ways-of-exposing-entities-via-home-assistant-cloud: /blog/2020/09/17/release-115/#improved-ways-of-exposing-entities-via-home-assistant-link
+"/blog/2020/12/13/release-202012/":
+  new-neural-voices-for-nabu-casa-cloud-tts: /blog/2020/12/13/release-202012/#new-neural-voices-for-home-assistant-link-tts
+"/blog/2021/02/03/release-20212/":
+  cloud-text-to-speech-settings: /blog/2021/02/03/release-20212/#link-text-to-speech-settings
+"/blog/2023/04/27/year-of-the-voice-chapter-2/":
+  voice-assistant-powered-by-home-assistant-cloud: /blog/2023/04/27/year-of-the-voice-chapter-2/#voice-assistant-powered-by-home-assistant-link
+"/blog/2024/06/12/roadmap-2024h1/":
+  home-assistant-cloud-peace-of-mind: /blog/2024/06/12/roadmap-2024h1/#home-assistant-link-peace-of-mind
+  later-priority-cloud-monitoring: /blog/2024/06/12/roadmap-2024h1/#later-priority-monitoring-with-link
+"/blog/2024/11/14/roadmap-2024h2/":
+  home-assistant-cloud: /blog/2024/11/14/roadmap-2024h2/#home-assistant-link
+"/blog/2025/01/03/release-20251/":
+  home-assistant-cloud-backups-: /blog/2025/01/03/release-20251/#home-assistant-link-backups-
+"/blog/2025/04/02/release-20254/":
+  onboarding-with-a-home-assistant-cloud-backup: /blog/2025/04/02/release-20254/#onboarding-with-a-home-assistant-link-backup
+"/blog/2025/05/07/release-20255/":
+  lots-of-new-text-to-speech-voice-variants-for-home-assistant-cloud-subscribers: /blog/2025/05/07/release-20255/#lots-of-new-text-to-speech-voice-variants-for-home-assistant-link-subscribers
+"/blog/2025/08/06/release-20258/":
+  streaming-text-to-speech-for-home-assistant-cloud: /blog/2025/08/06/release-20258/#streaming-text-to-speech-for-home-assistant-link
+"/blog/2026/08/05/release-20268/":
+  home-assistant-cloud-now-easier-to-explore: /blog/2026/08/05/release-20268/#home-assistant-link-now-easier-to-explore
+"/getting-started/onboarding_dashboard/":
+  types-of-dashboards: /getting-started/onboarding_dashboard/#dashboards-views-and-cards
+  elements-of-a-dashboard: /getting-started/onboarding_dashboard/#dashboards-views-and-cards
+  first-contact-with-the-overview-dashboard: /getting-started/onboarding_dashboard/#the-overview-dashboard
+  creating-a-new-dashboard: /getting-started/onboarding_dashboard/#tutorial-create-a-kitchen-dashboard
+  editing-cards-in-a-new-dashboard: /getting-started/onboarding_dashboard/#tutorial-create-a-kitchen-dashboard
+  learning-more-about-dashboards: /getting-started/onboarding_dashboard/#related-topics
+"/blog/2026/09/02/release-20269/":
+  home-assistant-cloud: /blog/2026/09/02/release-20269/#home-assistant-link
+"/dashboards/dashboards/":
+  home-dashboard: /dashboards/dashboards/#overview-dashboard
+  editing-the-home-dashboard: /dashboards/dashboards/#personalizing-the-overview-dashboard
+  home-assistant-built-in-dashboards: /dashboards/dashboards/#dashboards-that-home-assistant-creates-for-you
+  dashboards-only-shown-in-the-dashboard-list-by-default: /dashboards/dashboards/#built-in-dashboards
+  reorganizing-items-in-the-sidebar: /dashboards/customizing-the-sidebar/#reordering-and-hiding-sidebar-items
+  restoring-the-sidebar-to-its-defaults: /dashboards/customizing-the-sidebar/#resetting-the-sidebar-to-its-defaults
+"/dashboards/customizing-the-sidebar/":
+  reorganizing-items-in-the-sidebar: /dashboards/customizing-the-sidebar/#reordering-and-hiding-sidebar-items
+  restoring-the-sidebar-to-its-defaults: /dashboards/customizing-the-sidebar/#resetting-the-sidebar-to-its-defaults
+"/integrations/llm/":
+  what-the-home-assistant-ai-tools-can-reach: /integrations/llm/#what-the-home-assistant-ai-tools-can-do
+"/integrations/lametric/":
+  notify-entity: /integrations/lametric/#notifications
+  legacy-notify-action: /actions/lametric.send_message/#options-in-yaml
+  examples: /integrations/lametric/#lametric-automation-examples
+  notify-on-arrival: /integrations/lametric/#automation-notifying-on-arrival
+  doorbell-notification-with-sound: /integrations/lametric/#automation-showing-a-doorbell-notification-with-sound
+"/getting-started/concepts-terminology/":
+  devices: /getting-started/concepts-terminology/#devices-and-services
+"/getting-started/automation/":
+  turning-on-the-lights-before-sunset: /getting-started/automation/#adding-milk-to-the-shopping-list-on-tuesdays
+  to-automatically-turn-on-the-lights-before-sunset: /getting-started/automation/#adding-milk-to-the-shopping-list-on-tuesdays
+  dimming-the-lights-the-night-before-a-workday: /getting-started/automation/#getting-a-frost-warning-the-evening-before-a-workday
+  to-dim-the-light-the-night-before-a-workday: /getting-started/automation/#getting-a-frost-warning-the-evening-before-a-workday
+"/getting-started/integration/":
+  step-3-rename-the-workday-entry: /getting-started/integration/#step-3-rename-the-workday-service
+"/integrations/person/":
+  configuring-the-person-integration-via-the-home-assistant-configuration-panel: /integrations/person/#enabling-the-person-integration
+"/getting-started/presence-detection/":
+  about-setting-up-zone-presence-detection: /getting-started/presence-detection/#next-steps
+  adding-zone-presence-detection-with-a-mobile-phone: /getting-started/presence-detection/#step-1-share-the-location-of-your-phone
+  to-add-zone-presence-detection-with-a-mobile-phone: /getting-started/presence-detection/#step-1-share-the-location-of-your-phone
+  adding-presence-detection-for-other-persons-in-your-home: /getting-started/presence-detection/#next-steps
+"/installation/proxmox/":
+  setting-up-home-assistant-on-proxmox: /installation/proxmox/#step-3-setting-up-home-assistant-os-on-proxmox
+  installing-the-home-assistant-operating-system-with-the-home-assistant-installer: /installation/proxmox/#installing-home-assistant-operating-system
+  preparing-your-proxmox-ve-server: /installation/proxmox/#step-1-preparing-your-proxmox-ve-server
+  getting-the-home-assistant-installer-on-your-computer: /installation/proxmox/#step-2-getting-the-home-assistant-installer-on-your-computer
+  setting-up-home-assistant-os-on-proxmox: /installation/proxmox/#step-3-setting-up-home-assistant-os-on-proxmox
+  accessing-home-assistant: /installation/proxmox/#step-4-opening-home-assistant
+  removing-the-home-assistant-installer: /installation/installer/#removing-the-home-assistant-installer

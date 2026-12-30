@@ -38,7 +38,8 @@ Use the [energy dashboard](/energy) to track costs with these sensors:
 
 - **Current all-in price**: Electricity costs based on EnergyZero's all-in prices
 - **Current market price**: Only the market component of your electricity costs
-- **Current hour**: Gas costs based on the gas market price
+- **Current hour all-in price**: Gas costs based on EnergyZero's all-in gas price
+- **Current hour market price**: Only the market component of your gas costs
 
 To show prices in a dashboard chart, use one of the actions with a [template sensor](#prices-sensor-with-response-data).
 
@@ -48,7 +49,7 @@ The integration will poll the EnergyZero API every 10 minutes to update the data
 
 ## Known limitations
 
-Market prices include VAT but exclude energy tax and purchase costs. Gas sensors provide market prices only.
+Market prices include VAT but exclude energy tax and purchase costs. The all-in gas price adds energy tax to the market price, but excludes EnergyZero's purchase costs.
 
 The all-in electricity sensors use EnergyZero's rates. If your contract uses different rates, you can calculate your own price with a [template sensor](#all-in-price-sensor). There is no option to configure contract rates in the integration.
 
@@ -89,50 +90,86 @@ The integration also provides five sensors for the all-in electricity prices fro
 
 The current and next prices follow the same interval as the market sensors. Both sets of sensors appear on the **Electricity price** device.
 
-### Gas market price
+### Gas price
 
-For the dynamic gas prices, only entities are created that display the
-`current` and `next hour` price because the price is always fixed for
-24 hours; new prices are published every morning at **05:00 UTC time**.
+The gas price is fixed for 24 hours; new prices are published every morning at **05:00 UTC time**. For that reason, the integration only creates sensors for the current and next hour:
+
+- **Current hour market price** and **Next hour market price**
+- **Current hour all-in price** and **Next hour all-in price**
+
+The all-in sensors show the market price plus energy tax, including VAT. All four sensors appear on the **Gas price** device.
+
+The market sensors were previously named **Current hour** and **Next hour**. They keep their entity IDs, so your automations and templates continue to work with the renamed sensors.
 
 {% include integrations/actions.md %}
 
-## Examples
+## EnergyZero automation examples
+
+Use the EnergyZero price sensors to act when electricity is cheap. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
 
 ### Automation: Run an action when the electricity price is low
 
-This example runs an action when the current electricity price drops below €0.10/kWh.
+Run an action, such as a notification, when the current electricity price drops below €0.10/kWh.
 
-```yaml
-alias: "EnergyZero low electricity price"
-triggers:
-  - trigger: numeric_state
-    entity_id: sensor.energyzero_today_energy_current_hour_price
-    below: 0.10
-actions:
-  - action: notify.send_message
-    target:
-      entity_id: notify.my_device
-    data:
-      message: "The current electricity price is below €0.10/kWh."
-```
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Current hour market price (`sensor.energyzero_today_energy_current_hour_price`)
+  - **Below**: `0.10`
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Message**: `The current electricity price is below €0.10/kWh.`
+
+{% details "YAML example for a low electricity price notification" %}
+
+Replace the entity IDs with the ones of your EnergyZero price sensor and notification device.
+
+{% example %}
+automation: |
+  alias: "EnergyZero low electricity price"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.energyzero_today_energy_current_hour_price
+      below: 0.10
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: "The current electricity price is below €0.10/kWh."
+{% endexample %}
+
+{% enddetails %}
 
 ### Automation: Run an action at the lowest price time
 
-This example runs an action when the lowest electricity price time for today is reached.
+Run an action, such as a notification, when today's lowest electricity price time is reached.
 
-```yaml
-alias: "EnergyZero lowest electricity price time"
-triggers:
-  - trigger: time
-    at: sensor.energyzero_today_energy_lowest_price_time
-actions:
-  - action: notify.send_message
-    target:
-      entity_id: notify.my_device
-    data:
-      message: "The lowest electricity price time for today has started."
-```
+- **Trigger**: Time
+  - **At time**: Lowest market price time (`sensor.energyzero_today_energy_lowest_price_time`)
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Message**: `The lowest electricity price time for today has started.`
+
+{% details "YAML example for an action at the lowest price time" %}
+
+Replace the entity IDs with the ones of your EnergyZero lowest price time sensor and notification device.
+
+{% example %}
+automation: |
+  alias: "EnergyZero lowest electricity price time"
+  triggers:
+    - trigger: time
+      at: sensor.energyzero_today_energy_lowest_price_time
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: "The lowest electricity price time for today has started."
+{% endexample %}
+
+{% enddetails %}
 
 ## Templates
 

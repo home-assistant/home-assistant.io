@@ -12,7 +12,11 @@
     "vehicles_transport.cars_evs",
     "presence_location.trackers"
   ],
+  "connectivity": [
+    "cloud"
+  ],
   "platforms": [
+    "binary_sensor",
     "device_tracker",
     "sensor"
   ]

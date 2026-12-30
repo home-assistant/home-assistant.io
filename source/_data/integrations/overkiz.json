@@ -3,12 +3,16 @@
   "name": "Overkiz",
   "integration_type": "hub",
   "codeowners": [
-    "@imicknl"
+    "@iMicknl"
   ],
   "config_flow": true,
   "iot_class": "local_polling",
   "categories": [
     "hubs_protocols.smart_home_hubs"
+  ],
+  "connectivity": [
+    "cloud",
+    "network"
   ],
   "platforms": [
     "alarm_control_panel",

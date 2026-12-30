@@ -3,12 +3,15 @@
   "name": "NextBus",
   "integration_type": "service",
   "codeowners": [
-    "@vividboarder"
+    "@ViViDboarder"
   ],
   "config_flow": true,
   "iot_class": "cloud_polling",
   "categories": [
     "vehicles_transport.public_transport"
+  ],
+  "connectivity": [
+    "cloud"
   ],
   "platforms": [
     "sensor"

@@ -4,7 +4,6 @@
   "integration_type": "device",
   "codeowners": [
     "@Danielhiversen",
-    "@zhulik",
     "@bieniu"
   ],
   "config_flow": true,
@@ -12,6 +11,9 @@
   "quality_scale": "silver",
   "categories": [
     "pets"
+  ],
+  "connectivity": [
+    "cloud"
   ],
   "platforms": [
     "binary_sensor",

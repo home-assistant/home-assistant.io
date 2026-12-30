@@ -43,9 +43,53 @@ The integration configuration will require the **Client ID** and **Client Secret
 
 ## Supported heat-pump systems
 
-The integration supports all heat-pump devices that can be connected to the myUplink cloud service. See [Works with myUplink](https://myuplink.com/legal/works-with/en).
+The integration supports all heat-pump devices that can be connected to the myUplink cloud service. See [Works with myUplink](https://myuplink.com/works-with).
 However, the representation in Home Assistant depends on how and to what extent the manufacturer has implemented the service.
 
+## Supported functionality
+
+Each device in your myUplink account, such as a heat pump or a control module, becomes a device in Home Assistant, named after its myUplink system. Which entities you get depends on the model and on what the manufacturer makes available in myUplink, so the list differs between installations.
+
+Most data points that myUplink reports for a device become an entity. The type of the entity is chosen from what the data point says about itself. Data points used for scheduling are left out, as are some data points that the integration knows aren't useful on specific models.
+
+Entity names come from myUplink, for example "Room temperature (BT50)".
+
+### Binary sensors
+
+- **Alarm**
+  - **Description**: On when the system has an active alarm.
+  - **Remarks**: There is one for each myUplink system, on its first device.
+- **Connectivity**
+  - **Description**: Whether the device is connected to myUplink.
+  - **Remarks**: There is one for each device.
+- Data points that can only be off or on, and that you can't change.
+
+### Numbers
+
+- Data points with a minimum and a maximum value that you can change.
+
+### Selects
+
+- **Smart home mode**
+  - **Description**: The system's smart home mode: Default, Normal, Away, Vacation, or Home.
+  - **Remarks**: There is one for each myUplink system that reports a smart home mode, on its first device. What each mode does depends on the model. On some heat pumps, Vacation lowers the heating, while on others the mode changes without a visible effect. After you change the mode, myUplink can take up to 30 minutes to report it. Until then, the select shows the mode you chose.
+- Data points with a list of options that you can change.
+
+### Sensors
+
+- Everything else that has a numeric value, such as temperatures, energy, and operating times.
+  - On some models, a few common data points, such as status, priority, compressor status, and additional heating, show their state as text from myUplink. For those, an extra sensor named after the data point, with "raw" at the end, holds the original number. It is disabled by default.
+  - Energy log sensors are disabled by default.
+
+### Switches
+
+- Data points that can only be off or on, and that you can change.
+
+### Updates
+
+- **Firmware**
+  - **Description**: The installed and the latest available firmware version.
+  - **Remarks**: Firmware is updated through myUplink, not from Home Assistant.
 ## Use cases
 
 Common use cases include:
@@ -55,30 +99,53 @@ Common use cases include:
 - **Automation**: Adjust the temperature curve offset during holiday mode
 - **Analytics**: View long-term statistics and graphs for the relevant sensors
 
-## Example
+{% include integrations/actions.md %}
 
-Automation that will send a notification to a smartphone when the hot water reserve is getting low. In this example a temperature below 42°C in the middle of the water tank will trigger the notification. Note that actual entity name varies between models of heat pumps. You will have to adapt the yaml code to your own installation.
+## myUplink automation examples
 
-```yaml
-automation:
-  - alias: "Notify on low hot water reserve"
-    triggers:
-      - trigger: numeric_state
-        entity_id:
-          - sensor.your_pump_hot_water_charging_bt6
-        below: 42
-    actions:
-      - action: notify.send_message
-        target:
-          entity_id: notify.my_device
-        data:
-          message: "Hot water reserve is getting low."
-          title: "Water heater"
-```
+Use the myUplink sensors to get notified about your heat pump. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Notifying on low hot water reserve
+
+Send a notification to your phone when the hot water reserve is getting low. In this example, a temperature below 42°C in the middle of the water tank triggers the notification.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Your heat pump hot water sensor (`sensor.your_pump_hot_water_charging_bt6`)
+  - **Below**: `42`
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: `Water heater`
+  - **Message**: `Hot water reserve is getting low.`
+
+{% details "YAML example for a notification on low hot water reserve" %}
+
+Replace the entity IDs with the ones of your hot water temperature sensor and notification device. The name of this sensor differs between heat pump models.
+
+{% example %}
+automation: |
+  alias: "Notify on low hot water reserve"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.your_pump_hot_water_charging_bt6
+      below: 42
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: "Hot water reserve is getting low."
+        title: "Water heater"
+{% endexample %}
+
+{% enddetails %}
 
 ## Data updates
 
 The integration will poll the API for data every 60 seconds. This polling interval is designed to work within the rate limits of myUplink APIs while providing timely updates.
+
+A device that is added to your myUplink account later, such as a new control module, is added to Home Assistant with the next update. You don't need to reload the integration.
 
 ## Known limitations
 

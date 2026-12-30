@@ -3,12 +3,15 @@
   "name": "Anthem A/V Receivers",
   "integration_type": "device",
   "codeowners": [
-    "@hyralex"
+    "@Hyralex"
   ],
   "config_flow": true,
   "iot_class": "local_push",
   "categories": [
     "media_entertainment.speakers_audio"
+  ],
+  "connectivity": [
+    "network"
   ],
   "platforms": [
     "media_player"

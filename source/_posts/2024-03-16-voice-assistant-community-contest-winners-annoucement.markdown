@@ -119,7 +119,7 @@ HA-Visual-Voice-Assistant is an impressive voice experience that creates on-the-
 
 ## Thank you
 
-Thank you to the Home Assistant community for subscribing to [Home Assistant Cloud](https://www.nabucasa.com/) to support Year of the Voice and the development of Home Assistant, ESPHome, and other projects in general.
+Thank you to the Home Assistant community for subscribing to [Home Assistant Link](https://www.nabucasa.com/) (formerly known as Home Assistant Cloud) to support Year of the Voice and the development of Home Assistant, ESPHome, and other projects in general.
 
 We will contact all winners and runners-up in the next few days to organize shipping.
 We are looking forward to having the winners on the livestream with us on the 10th of April.

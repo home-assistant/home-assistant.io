@@ -3,13 +3,16 @@
   "name": "Xiaomi Gateway (Aqara)",
   "integration_type": "hub",
   "codeowners": [
-    "@danielhiversen",
+    "@Danielhiversen",
     "@syssi"
   ],
   "config_flow": true,
   "iot_class": "local_push",
   "categories": [
     "hubs_protocols.smart_home_hubs"
+  ],
+  "connectivity": [
+    "zigbee"
   ],
   "platforms": [
     "binary_sensor",

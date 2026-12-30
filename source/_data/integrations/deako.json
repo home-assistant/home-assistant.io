@@ -3,13 +3,17 @@
   "name": "Deako",
   "codeowners": [
     "@sebirdman",
-    "@balake",
-    "@deakolights"
+    "@Balake",
+    "@DeakoLights",
+    "@iulianmac"
   ],
   "config_flow": true,
   "iot_class": "local_polling",
   "categories": [
     "plugs_switches"
+  ],
+  "connectivity": [
+    "network"
   ],
   "platforms": [
     "light"

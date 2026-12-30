@@ -10,11 +10,16 @@
   "categories": [
     "climate.thermostats_heating"
   ],
+  "connectivity": [
+    "cloud"
+  ],
   "platforms": [
     "binary_sensor",
     "climate",
     "select",
-    "sensor"
+    "sensor",
+    "switch",
+    "time"
   ],
   "discovery": [
     "dhcp"

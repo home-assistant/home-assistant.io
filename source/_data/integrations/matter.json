@@ -10,6 +10,9 @@
   "categories": [
     "hubs_protocols.wireless_protocols"
   ],
+  "connectivity": [
+    "matter"
+  ],
   "platforms": [
     "binary_sensor",
     "button",
@@ -21,6 +24,7 @@
     "fan",
     "light",
     "lock",
+    "notify",
     "number",
     "select",
     "sensor",

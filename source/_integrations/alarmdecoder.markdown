@@ -101,37 +101,37 @@ Alongside these, the **AlarmDecoder** {% term integration %} supports the standa
 Using a combination of the available {% term actions %} and attributes, you can create switch templates.
 
 ```yaml
-- platform: template
-  switches:
-    alarm_chime:
-      friendly_name: Chime
-      value_template: "{{ is_state_attr('alarm_control_panel.alarm_panel', 'chime', true) }}"
-      turn_on:
-        - condition: state
-          entity_id: alarm_control_panel.alarm_panel
-          attribute: chime
-          state: false
-        - action: alarmdecoder.alarm_toggle_chime
-          target:
+# Example configuration.yaml entry
+template:
+  - switch:
+      - name: "Chime"
+        unique_id: alarm_chime
+        state: >
+          {{ is_state_attr('alarm_control_panel.alarm_panel', 'chime', true) }}
+        turn_on:
+          - condition: state
             entity_id: alarm_control_panel.alarm_panel
-          data:
-            code: !secret alarm_code
-      turn_off:
-        - condition: state
-          entity_id: alarm_control_panel.alarm_panel
-          attribute: chime
-          state: true
-        - action: alarmdecoder.alarm_toggle_chime
-          target:
+            attribute: chime
+            state: false
+          - action: alarmdecoder.alarm_toggle_chime
+            target:
+              entity_id: alarm_control_panel.alarm_panel
+            data:
+              code: !secret alarm_code
+        turn_off:
+          - condition: state
             entity_id: alarm_control_panel.alarm_panel
-          data:
-            code: !secret alarm_code
-      icon_template: >-
-        {% if is_state_attr('alarm_control_panel.alarm_panel', 'chime', true) %}
-          mdi:bell-ring
-        {% else %}
-          mdi:bell-off
-        {% endif %}
+            attribute: chime
+            state: true
+          - action: alarmdecoder.alarm_toggle_chime
+            target:
+              entity_id: alarm_control_panel.alarm_panel
+            data:
+              code: !secret alarm_code
+        icon: >
+          {{ 'mdi:bell-ring'
+             if is_state_attr('alarm_control_panel.alarm_panel', 'chime', true)
+             else 'mdi:bell-off' }}
 ```
 
 

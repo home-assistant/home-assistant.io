@@ -1,6 +1,6 @@
 {
   "domain": "blebox",
-  "name": "BleBox devices",
+  "name": "BleBox",
   "integration_type": "device",
   "codeowners": [
     "@bbx-a",
@@ -14,6 +14,9 @@
     "plugs_switches",
     "blinds_curtains",
     "lighting.led_strips_controllers"
+  ],
+  "connectivity": [
+    "network"
   ],
   "platforms": [
     "binary_sensor",

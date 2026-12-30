@@ -11,6 +11,10 @@
   "categories": [
     "appliances_cleaning.cooking"
   ],
+  "connectivity": [
+    "bluetooth",
+    "cloud"
+  ],
   "platforms": [
     "binary_sensor",
     "button",
@@ -20,7 +24,8 @@
     "select",
     "sensor",
     "switch",
-    "update"
+    "update",
+    "water_heater"
   ],
   "discovery": [
     "bluetooth",

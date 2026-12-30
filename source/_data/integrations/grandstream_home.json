@@ -11,7 +11,11 @@
   "categories": [
     "security_safety.doorbells_intercoms"
   ],
+  "connectivity": [
+    "network"
+  ],
   "platforms": [
+    "event",
     "sensor"
   ],
   "discovery": [

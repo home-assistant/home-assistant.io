@@ -3,13 +3,16 @@
   "name": "Tuya",
   "integration_type": "hub",
   "codeowners": [
-    "@Tuya",
+    "@tuya",
     "@zlinoliver"
   ],
   "config_flow": true,
   "iot_class": "cloud_push",
   "categories": [
     "hubs_protocols.smart_home_hubs"
+  ],
+  "connectivity": [
+    "cloud"
   ],
   "platforms": [
     "alarm_control_panel",

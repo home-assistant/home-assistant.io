@@ -2,12 +2,17 @@
   "domain": "ubus",
   "name": "OpenWrt (ubus)",
   "integration_type": "hub",
+  "codeowners": [
+    "@kristbaum"
+  ],
   "config_flow": true,
   "iot_class": "local_polling",
-  "quality_scale": "legacy",
   "categories": [
     "presence_location.network_presence",
     "computers_network.routers_network"
+  ],
+  "connectivity": [
+    "network"
   ],
   "platforms": [
     "device_tracker"

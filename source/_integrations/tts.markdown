@@ -6,7 +6,7 @@ related:
   - url: https://www.home-assistant.io/integrations/#text-to-speech
     title: List of integrations using the TTS integration
   - url: https://www.nabucasa.com/config/tts/
-    title: TTS with Home Assistant Cloud
+    title: TTS with Home Assistant Link
   - url: https://www.home-assistant.io/integrations/google_translate/
     title: Google Translate TTS
   - url: https://www.home-assistant.io/integrations/microsoft/
@@ -19,7 +19,7 @@ Text-to-speech (TTS) enables Home Assistant to speak to you.
 
 {% include integrations/building_block_integration.md %}
 
-See all [TTS integrations](/integrations/#text-to-speech) using this building block for ways to use it in your automations. If you are using the Home Assistant voice assistant [Assist](/voice_control/), it uses TTS when replying to you. Another way to use TTS is by using [TTS with Home Assistant Cloud](https://www.nabucasa.com/config/tts/).
+See all [TTS integrations](/integrations/#text-to-speech) using this building block for ways to use it in your automations. If you are using the Home Assistant voice assistant [Assist](/voice_control/), it uses TTS when replying to you. Another way to use TTS is by using [TTS with Home Assistant Link](https://www.nabucasa.com/config/tts/).
 
 ## Text-to-speech states
 
@@ -49,6 +49,7 @@ Available preferred audio settings, all optional, are:
 - `preferred_sample_channels`: Set the number of audio channels. When not supported by the target entity platform, the value is a number among ones supported by the `-ac` parameter of FFmpeg tool.
 - `preferred_sample_bytes`: Set the audio bit sampling. When not supported by the target entity platform, can only be set to `2` to use 16-bit audio sampling (any other value is ignored).
 - `preferred_bitrate`: Set the audio bitrate in kbps as a number, for example `48`. This setting applies to MP3 output only. By default, Home Assistant encodes MP3 audio at a variable bitrate. If you set this option, Home Assistant encodes the audio at a constant bitrate, which some hardware decoders require.
+- `preferred_gain`: Set the gain in dB as a number to make the speech louder or quieter, for example `3` or `-3`. A limiter keeps louder audio from clipping. By default, Assist satellites play spoken replies and spoken [announcements](/actions/assist_satellite.announce/) 6 dB louder. ESPHome media players do the same for speech from the [`speak` action](/actions/tts.speak/), while other media keeps its level. To play the speech from the `speak` action at its original level, set this option to `0`.
 
 Example to produce an MP3 audio at 22050Hz:
 

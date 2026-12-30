@@ -2,13 +2,16 @@
   "domain": "switchmate",
   "name": "Switchmate SimplySmart Home",
   "codeowners": [
-    "@danielhiversen",
+    "@Danielhiversen",
     "@qiz-li"
   ],
   "iot_class": "local_polling",
   "quality_scale": "legacy",
   "categories": [
     "plugs_switches"
+  ],
+  "connectivity": [
+    "bluetooth"
   ],
   "platforms": [
     "switch"

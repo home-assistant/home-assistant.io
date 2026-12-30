@@ -3,7 +3,7 @@
   "name": "Homevolt",
   "integration_type": "device",
   "codeowners": [
-    "@danielhiversen",
+    "@Danielhiversen",
     "@liudger"
   ],
   "config_flow": true,
@@ -11,6 +11,9 @@
   "quality_scale": "silver",
   "categories": [
     "energy.solar_batteries"
+  ],
+  "connectivity": [
+    "network"
   ],
   "platforms": [
     "diagnostics",

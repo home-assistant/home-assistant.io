@@ -5,18 +5,22 @@
   "codeowners": [
     "@markperdue",
     "@webdjoe",
-    "@thegardenmonkey",
+    "@TheGardenMonkey",
     "@cdnninja",
     "@iprak",
-    "@sapuseven"
+    "@SapuSeven",
+    "@KindOfNerdy"
   ],
   "config_flow": true,
   "iot_class": "cloud_polling",
-  "quality_scale": "bronze",
+  "quality_scale": "silver",
   "categories": [
     "climate.air_purifiers_humidifiers",
     "plugs_switches",
     "appliances_cleaning.cooking"
+  ],
+  "connectivity": [
+    "cloud"
   ],
   "platforms": [
     "binary_sensor",

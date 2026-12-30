@@ -3,13 +3,16 @@
   "name": "SimpleFin",
   "integration_type": "service",
   "codeowners": [
-    "@scottg489",
+    "@ScottG489",
     "@jeeftor"
   ],
   "config_flow": true,
   "iot_class": "cloud_polling",
   "categories": [
     "finance"
+  ],
+  "connectivity": [
+    "cloud"
   ],
   "platforms": [
     "binary_sensor",

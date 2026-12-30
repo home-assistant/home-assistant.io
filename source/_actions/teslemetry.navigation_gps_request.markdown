@@ -24,7 +24,7 @@ To send a destination from an automation or a script:
 5. From the search box, search for and select **Teslemetry: Navigate to coordinates**.
 6. Select the **Vehicle** to send the destination to.
 7. Set the **Location** to the coordinates you want to navigate to.
-8. _Optional_: set the **Order** if you are sending more than one destination.
+8. _Optional_: set the **Order** to choose where the destination goes in the current trip.
 9. Select **Save**.
 
 ### Options in the UI
@@ -35,7 +35,7 @@ Vehicle:
 Location:
   description: The location to navigate to, as a latitude and longitude.
 Order:
-  description: The order for this destination when you send multiple destinations.
+  description: Where to put the destination in the current trip. Replace the trip, add it as the next stop, or add it as the last stop.
   required: false
 {% endoptions_ui %}
 
@@ -70,10 +70,10 @@ gps:
   type: map
 order:
   description: >
-    The order for this destination when you send multiple destinations.
+    Where to put the destination in the current trip. Use `replace` to replace the trip, `prepend` to add it as the next stop, or `append` to add it as the last stop.
   required: false
-  type: integer
-  default: 1
+  type: string
+  default: replace
 {% endoptions_yaml %}
 
 ## Good to know

@@ -3,7 +3,7 @@
   "name": "Airthings",
   "integration_type": "hub",
   "codeowners": [
-    "@danielhiversen",
+    "@Danielhiversen",
     "@LaStrada"
   ],
   "config_flow": true,
@@ -11,7 +11,11 @@
   "categories": [
     "sensors.air_quality"
   ],
+  "connectivity": [
+    "cloud"
+  ],
   "platforms": [
+    "diagnostics",
     "sensor"
   ],
   "discovery": [
