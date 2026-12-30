@@ -145,7 +145,7 @@ The dish turns off **Use Starlink positioning exclusively** when it restarts. Th
 
 - **Trigger**: State changed
   - **Entity**: Starlink Last restart (`sensor.starlink_last_restart`)
-  - **Not to**: Unavailable or unknown
+  - **To**: Is not Unavailable or Unknown
 - **Action**: Turn on switch
   - **Target**: Starlink Use Starlink positioning exclusively (`switch.starlink_use_starlink_positioning_exclusively`)
 
