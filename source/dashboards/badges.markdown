@@ -37,7 +37,7 @@ Badges are small widgets that sit at the top of a dashboard view, above all the 
    - To learn how to combine names, the state, attributes, and your own text, see [Card content](/dashboards/content/).
 
    ![Screenshot showing how to configure a badge](/images/dashboards/badge_configure.png)
-7. On the **Extras** tab, under **Interactions**, you can define the tap behavior.
+7. On the **Extras** tab, under **Interactions**, you can choose what happens **On tap**, **On hold**, and **On double tap**.
 8. If you want this badge to be visible only to specific users or under a certain condition, go to **Visibility** on the **Extras** tab to [define those conditions](/dashboards/cards/#showing-or-hiding-a-card-or-badge-conditionally).
    - The [available conditions](/dashboards/conditional/#conditions-options) are the same as the ones for the conditional card.
 9. Select **Save**.
@@ -114,7 +114,7 @@ time_format:
   type: [string, map]
 tap_action:
   required: false
-  description: Action taken on card tap. See [action documentation](/dashboards/actions/#tap-action). By default, it will show the "more-info" dialog.
+  description: Action taken on card tap. See [action documentation](/dashboards/actions/#tap-action). By default, it will show the more info dialog.
   type: map
 hold_action:
   required: false
@@ -128,7 +128,7 @@ double_tap_action:
 
 ## Alert badge
 
-The alert badge is the badge version of the [alert card](/dashboards/alert/). It highlights an entity that needs attention, showing its name and state over a colored background that can pulse to draw the eye. By default, selecting the badge opens the **More info** dialog. This badge supports [actions](/dashboards/actions/).
+The alert badge is the badge version of the [alert card](/dashboards/alert/). It highlights an entity that needs attention, showing its name and state over a colored background that can pulse to draw the eye. By default, selecting the badge opens the {% term "more info dialog" %}. This badge supports [actions](/dashboards/actions/).
 
 Like the card, it supports alarm control panel, binary sensor, cover, and lock entities, and only shows its color and pulse while the entity is in an [alert state](/dashboards/alert/). The rest of the time, it uses the clear color, if you set one. To hide the badge when nothing needs attention, add a [visibility condition](/dashboards/cards/#showing-or-hiding-a-card-or-badge-conditionally) on the entity's state.
 
@@ -151,7 +151,7 @@ entity:
   type: string
 name:
   required: false
-  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [naming documentation](/dashboards/naming/).
+  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [Entity and card naming](/dashboards/naming/).
   type: [string, map, list]
 icon:
   required: false
@@ -189,7 +189,7 @@ show_state:
   default: "true"
 tap_action:
   required: false
-  description: Action taken on badge tap. See [action documentation](/dashboards/actions/#tap-action). By default, it will show the "more-info" dialog.
+  description: Action taken on badge tap. See [action documentation](/dashboards/actions/#tap-action). By default, it will show the more info dialog.
   type: map
 hold_action:
   required: false
@@ -318,7 +318,7 @@ entity:
   type: string
 name:
   required: false
-  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [naming documentation](/dashboards/naming/).
+  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [Entity and card naming](/dashboards/naming/).
   type: [string, map, list]
 icon:
   required: false

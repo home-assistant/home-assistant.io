@@ -2,95 +2,158 @@
 type: card
 title: "Clock card"
 sidebar_label: Clock
-description: "The Clock card shows the current time in a variety of formats and sizes."
+description: "The Clock card shows the current time as a digital or an analog clock, in different sizes and time zones."
 related:
   - docs: /docs/configuration/basic/
     title: Set your time zone
+  - docs: /dashboards/date/
+    title: Date card
+  - docs: /dashboards/cards/
+    title: Dashboard cards
 ---
 
-The Clock card shows the current time in a variety of formats, sizes and time zones.
+The Clock card shows the current time as a digital or an analog clock.
+You can choose the size, show the date, and use another time zone, for example to show the time in another city.
 
-{% include dashboard/demo.html demo="clock_large" caption="A large clock card." %}
-
-All options for this card can be configured via the user interface.
+{% include dashboard/demo.html demo="clock_analog_minute_ticks" caption="For example, an analog clock card. The default style is digital." %}
 
 {% include dashboard/edit_dashboard.md %}
 
 ## Card settings
 
+You can configure all options of this card in the UI.
+Some settings are only shown for one clock style.
+
+{% configuration_basic %}
+Title:
+  description: Adds a title to the top of the card.
+Clock style:
+  description: "Sets the style of the clock to **Digital** or **Analog**. The default is **Digital**."
+Clock size:
+  description: "Sets the size of the clock to **Small**, **Medium**, or **Large**. The default is **Small**."
+Display seconds:
+  description: Shows the seconds. On an analog clock, this adds a seconds hand.
+No background:
+  description: Removes the background of the card.
+Date:
+  description: "Shows the date with the time. Select a preset, like **Short** or **Long**, or select **Custom** to choose and order the date parts yourself. If you leave it empty, no date is shown. For the presets and parts, refer to [Formatting the date](/dashboards/date/#formatting-the-date) on the Date card page."
+Time format:
+  description: "This setting is only shown for the digital clock. **Use user settings** follows the time format in your user profile. You can also select **Auto (use language setting)**, **Use system locale**, **12 hours (AM/PM)**, or **24 hours**."
+Border:
+  description: Shows a border around the clock. This setting is only shown for the analog clock.
+Ticks:
+  description: "Sets the marks on the outside of the clock to **None**, **Quarter** (every 15 minutes), **Hour** (every hour), or **Minute** (every minute). The default is **Hour**. This setting is only shown for the analog clock."
+Seconds motion:
+  description: "This setting is only shown for the analog clock, when **Display seconds** is on. **Continuous** moves the seconds hand smoothly, **Tick** moves it in steps of one second. The default is **Continuous**."
+Clock face style:
+  description: "This setting is only shown for the analog clock, when **Ticks** isn't **None**. **Markers** shows simple marks, **Numbers** shows numbers at the marks, and **Roman numerals** shows Roman numerals at the marks. For example, with **Quarter** ticks, you see 12, 3, 6, and 9. The default is **Markers**."
+Time zone:
+  description: Sets the time zone of the clock. By default, the clock uses the time zone setting of your user profile.
+{% endconfiguration_basic %}
+
+## YAML configuration
+
+The following YAML options are available when you use YAML mode or prefer to use YAML in the code editor in the UI.
+
 {% configuration %}
+type:
+  required: true
+  description: "`clock`"
+  type: string
 title:
-  description: Adds a title to the top of the card
+  description: Adds a title to the top of the card.
   type: string
   required: false
 clock_style:
-  description: Allows the clock to be displayed in a digital or analog style. Defaults to digital.
+  description: Sets the style of the clock.
   type: list
   required: false
   default: digital
   keys:
     digital:
-      description: Digital clock style.
+      description: Shows a digital clock.
     analog:
-      description: Analog clock style.
+      description: Shows an analog clock.
 clock_size:
-  description: Adjusts the size of the text allowing a wider range of use with different types of dashboards. Defaults to small.
+  description: Sets the size of the clock.
   type: list
   required: false
   default: small
   keys:
     small:
-      description: Small clock size.
+      description: Shows a small clock.
     medium:
-      description: Medium clock size.
+      description: Shows a medium clock.
     large:
-      description: Large clock size.
+      description: Shows a large clock.
 show_seconds:
-  description: Shows seconds alongside the clock, providing the time format is in a 12-hour format.
+  description: Shows the seconds. On an analog clock, this adds a seconds hand.
   type: boolean
   required: false
   default: false
 no_background:
-  description: Removes the background of the clock card.
+  description: Removes the background of the card.
   type: boolean
   required: false
   default: false
+date_format:
+  description: "Shows the date with the time, either as a preset or as a list of date parts. If left empty, no date is shown. For the available presets and parts, refer to [Formatting the date](/dashboards/date/#formatting-the-date) on the Date card page."
+  type: [string, list]
+  required: false
 time_format:
-  description: Allows the time format to be changed on a per-card level. Defaults to the user profile setting.
+  description: "Sets the time format of the digital clock to `language`, `system`, `12`, or `24`. If not set, the card uses the time format of your user profile."
   type: string
   required: false
 time_zone:
-  description: Change the timezone used for the time on a per-card level. Defaults to the user profile setting.
+  description: "Sets the time zone of the clock, for example `Europe/London`. If not set, the card uses the time zone setting of your user profile."
   type: string
   required: false
-date_format:
-  description: "Shows the date with the time, either as a preset or as a list of date parts. If left empty, no date is shown. See [Formatting the date](/dashboards/date/#formatting-the-date) on the date card page for the available presets and parts."
-  type: [string, list]
-  required: false
 border:
-  description: With the analog clock style, shows a border around the clock face.
+  description: Shows a border around the clock. Only applies to the analog clock.
   type: boolean
   required: false
   default: false
 ticks:
-  description: With the analog clock style, shows ticks (indices) on the clock face.
+  description: Sets the marks on the outside of the clock. Only applies to the analog clock.
   type: list
   required: false
   default: hour
   keys:
     none:
-      description: No ticks are shown.
+      description: Shows no marks, only the hands.
     quarter:
-      description: Quarter hour ticks are shown.
+      description: Shows a mark every 15 minutes.
     hour:
-      description: Hour ticks are shown.
+      description: Shows a mark every hour.
     minute:
-      description: Minute ticks are shown.
+      description: Shows a mark every minute.
+seconds_motion:
+  description: Sets how the seconds hand moves, when `show_seconds` is `true`. Only applies to the analog clock.
+  type: list
+  required: false
+  default: continuous
+  keys:
+    continuous:
+      description: The seconds hand moves smoothly.
+    tick:
+      description: The seconds hand moves in steps of one second.
+face_style:
+  description: Sets the marks on the clock face, when `ticks` isn't `none`. Only applies to the analog clock.
+  type: list
+  required: false
+  default: markers
+  keys:
+    markers:
+      description: Shows simple marks.
+    numbers_upright:
+      description: Shows numbers at the marks.
+    roman:
+      description: Shows Roman numerals at the marks.
 {% endconfiguration %}
 
 ### Examples
 
-Basic example:
+This example shows a small digital clock with the default settings:
 
 ```yaml
 type: clock
@@ -98,7 +161,7 @@ type: clock
 
 {% include dashboard/demo.html demo="clock_default" caption="The basic clock card." %}
 
-Example of a larger clock card for tablet dashboards:
+This example shows a large clock in 12-hour format with seconds, for example for a dashboard on a tablet:
 
 ```yaml
 type: clock
@@ -109,7 +172,7 @@ show_seconds: true
 
 {% include dashboard/demo.html demo="clock_large" caption="A large, 12 hour clock card showing am/pm and seconds." %}
 
-A medium-sized clock card better suited for desktop dashboards:
+This example shows a medium clock in 12-hour format, for example for a dashboard on a computer:
 
 ```yaml
 type: clock
@@ -120,32 +183,33 @@ show_seconds: false
 
 {% include dashboard/demo.html demo="clock_medium" caption="A medium, 12 hour clock showing am/pm." %}
 
-A medium-sized, 24 hour clock using the London timezone with a title
+This example shows a medium clock in 24-hour format with seconds, in the London time zone, with a title:
 
 ```yaml
 type: clock
 clock_size: medium
+time_format: "24"
+show_seconds: true
 time_zone: Europe/London
 title: London 💂
-
 ```
 
 {% include dashboard/demo.html demo="clock_london" caption="A medium, 24 hour clock in London, with a title." %}
 
-A medium-sized, 12 hour clock using the New York timezone with a title
+This example shows a medium clock in 12-hour format with seconds, in the New York time zone, with a title:
 
 ```yaml
 type: clock
 clock_size: medium
 time_format: "12"
+show_seconds: true
 time_zone: America/New_York
 title: New York 🦅
-
 ```
 
 {% include dashboard/demo.html demo="clock_new_york" caption="A medium, 12 hour clock in New York showing am/pm, with a title." %}
 
-A medium-sized clock showing the date below the time, using the long date preset:
+This example shows a medium clock with the date below the time, using the long date preset:
 
 ```yaml
 type: clock
@@ -153,7 +217,7 @@ clock_size: medium
 date_format: long
 ```
 
-Analog clock with no border and hour ticks:
+This example shows a medium analog clock with a mark for every hour and no border:
 
 ```yaml
 type: clock
@@ -165,7 +229,7 @@ ticks: hour
 
 {% include dashboard/demo.html demo="clock_analog_hour_ticks" caption="A medium, analog clock with hour ticks." %}
 
-Analog clock with border and minute ticks showing seconds:
+This example shows a medium analog clock with a border, a mark for every minute, and a seconds hand:
 
 ```yaml
 type: clock
@@ -178,7 +242,7 @@ ticks: minute
 
 {% include dashboard/demo.html demo="clock_analog_minute_ticks" caption="A medium, analog clock with a border and minute ticks, showing seconds." %}
 
-Analog clock with a title, no ticks and border with seconds:
+This example shows a medium analog clock in the Mountain time zone, with a title, a border, a seconds hand, and no marks:
 
 ```yaml
 type: clock
@@ -187,6 +251,7 @@ clock_size: medium
 show_seconds: true
 border: true
 ticks: none
+time_zone: America/Denver
 title: Mountain Time
 ```
 

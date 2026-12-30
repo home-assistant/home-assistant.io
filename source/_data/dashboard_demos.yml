@@ -1628,6 +1628,7 @@ demos:
       show_seconds: true
       border: true
       ticks: none
+      time_zone: America/Denver
       title: Mountain Time
 
   # Date card, the examples of source/_dashboards/date.markdown

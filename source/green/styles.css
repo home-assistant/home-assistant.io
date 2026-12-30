@@ -1297,6 +1297,27 @@ h4.heading-small {
   color: #18bcf2;
 }
 
+.uppercase-large.hero-slogan {
+  margin-bottom: 0;
+  font-family: Figtree, "Helvetica Neue", Arial, sans-serif;
+}
+
+.hero-line {
+  display: block;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .circular-ticker-wrapper {
   width: 100%;
   display: flex;

@@ -3,7 +3,7 @@
   "name": "Broadlink",
   "integration_type": "device",
   "codeowners": [
-    "@danielhiversen",
+    "@Danielhiversen",
     "@felipediel",
     "@L-I-Am",
     "@DAB-LABS"
@@ -23,6 +23,7 @@
     "binary_sensor",
     "climate",
     "diagnostics",
+    "fan",
     "infrared",
     "light",
     "number",

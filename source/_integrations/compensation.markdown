@@ -4,7 +4,7 @@ ha_release: '2021.5'
 ha_domain: compensation
 ---
 
-The **Compensation** {% term integration %} consumes the {% term state %} from other {% term sensors %}. It exports the compensated value as state in a separate {% term entity %} and the following values as attributes: `entity_id` and `coefficients`. A single polynomial, linear by default, is fit to all data points provided.
+The **Compensation** helper adjusts a sensor reading using the reference values you provide. It stores the corrected value in a separate sensor entity with the attributes `entity_id` and `coefficients`. A single polynomial, linear by default, is fit to all data points provided.
 
 {% include integrations/config_flow.md %}
 

@@ -267,24 +267,9 @@ If params are provided service sends JSON as payload with such structure:
 }
 ```
 
-Action trigger example:
-
-```yaml
-- alias: "Push command based on sensor"
-    triggers:
-      - trigger: state
-        entity_id: sensor.sensor
-    actions:
-      - action: vacuum.send_command
-        target:
-          entity_id: vacuum.vacuum_entity
-        data:
-          command: "custom_command"
-          params:
-            - key: value
-```
-
 MQTT topic: `vacuum/send_command`
+
+For an example, see the [automation that sends a custom command when a sensor changes](#automation-sending-a-custom-command-when-a-sensor-changes).
 
 ### Status/Sensor Updates
 
@@ -324,6 +309,45 @@ Possible MQTT payloads:
 - `medium` - Medium fan speed
 - `high` - High fan speed
 - `max` - Max fan speed
+
+## MQTT Vacuum automation examples
+
+Use the vacuum actions to send commands to your MQTT vacuum from automations. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Sending a custom command when a sensor changes
+
+Send a custom command with a parameter to the vacuum when the state of a sensor changes. The vacuum receives the command on its `send_command_topic`, as described in [Send custom command](#send-custom-command).
+
+- **Trigger**: State changed
+  - **Entity**: Your sensor (`sensor.sensor`)
+- **Action**: Send command to vacuum cleaner
+  - **Target**: MQTT Vacuum (`vacuum.mqtt_vacuum`)
+  - **Command**: `custom_command`
+  - **Parameters**: `key: value`
+
+{% details "YAML example for sending a custom command when a sensor changes" %}
+
+Replace the entity IDs with the ones of your sensor and MQTT vacuum, and the command and parameters with the ones your vacuum supports.
+
+{% example %}
+automation: |
+  alias: "Push command based on sensor"
+  triggers:
+    - trigger: state
+      entity_id: sensor.sensor
+  actions:
+    - action: vacuum.send_command
+      target:
+        entity_id: vacuum.mqtt_vacuum
+      data:
+        command: "custom_command"
+        params:
+          key: "value"
+{% endexample %}
+
+{% enddetails %}
 
 ## Usage examples
 

@@ -44,18 +44,41 @@ A scale exposes the following sensors:
 Updates of the battery sensor, and of the impedance sensor on scales that do not broadcast impedance, require an active Bluetooth connection and relatively close proximity. If you use a <a href="/connectivity/bluetooth/#remote-adapters-bluetooth-proxies" target="_blank">Bluetooth proxy</a>, ensure it supports active connections.
 {% endimportant %}
 
-## Examples
+## Calculating your body mass index
+
+This template sensor calculates your body mass index (BMI) from the weight sensor. Replace `sensor.okok_scale_2345_weight` with the entity ID of your scale's weight sensor, and `1.80` with your height in meters. This example requires the weight sensor's unit in Home Assistant to be set to kilograms.
+
+To create this sensor in the UI, go to {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %}, select **Create helper** > **Template** > **Template a sensor**, and enter the template below as the **State template**.
+
+{% details "Template example for the body mass index" %}
+
+{% example %}
+template: |
+  {% set weight = states('sensor.okok_scale_2345_weight') | float(0) %}
+  {% set height = 1.80 %}
+  {{ (weight / (height ** 2)) | round(1) }}
+output: "23.1"
+{% endexample %}
+
+{% enddetails %}
+
+## OKOK Scale automation examples
+
+Use the weight sensor of your scale to keep track of your measurements. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
 {% include docs/paste_yaml_tip.md %}
 
-### Send a notification with your weight
+### Automation: Send a notification with your weight
 
 This automation sends a notification to your phone when the reported weight changes. It does not send a new notification if a measurement has the same value as the previous one. Replace `sensor.okok_scale_2345_weight` with the entity ID of your scale's weight sensor, and `notify.mobile_app_your_phone` with your notification action.
 
-To create this automation in the UI, go to {% my automations title="**Settings** > **Automations & scenes**" %}, select **Create automation**, and add:
-
-- **Trigger**: **Entity** > **State**, with the weight sensor as the entity.
-- **Action**: **Notifications** > **Send a notification via mobile_app_your_phone**, with a message that contains the weight.
+- **Trigger**: State changed
+  - **Entity**: OKOK Scale 2345 Weight (`sensor.okok_scale_2345_weight`)
+  - **From**: Is not Unknown and Unavailable
+  - **To**: Is not Unknown and Unavailable
+- **Action**: Send a notification via mobile_app_your_phone
+  - **Title**: `New measurement`
+  - **Message**: The template from the YAML example, which shows your weight
 
 {% details "YAML example for a weight notification" %}
 
@@ -78,24 +101,6 @@ automation: |
         message: >
           You weigh {{ trigger.to_state.state }}
           {{ trigger.to_state.attributes.unit_of_measurement }}.
-{% endexample %}
-
-{% enddetails %}
-
-### Calculate your body mass index
-
-This template sensor calculates your body mass index (BMI) from the weight sensor. Replace `sensor.okok_scale_2345_weight` with the entity ID of your scale's weight sensor, and `1.80` with your height in meters. This example requires the weight sensor's unit in Home Assistant to be set to kilograms.
-
-To create this sensor in the UI, go to {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %}, select **Create helper** > **Template** > **Template a sensor**, and enter the template below as the **State template**.
-
-{% details "Template example for the body mass index" %}
-
-{% example %}
-template: |
-  {% set weight = states('sensor.okok_scale_2345_weight') | float(0) %}
-  {% set height = 1.80 %}
-  {{ (weight / (height ** 2)) | round(1) }}
-output: "23.1"
 {% endexample %}
 
 {% enddetails %}

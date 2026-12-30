@@ -76,18 +76,20 @@ The integration creates one device per ventilation unit on the account, each exp
   - **Description**: The volume of air, in cubic meters, the unit has moved over its whole life.
   - **Remarks**: This diagnostic entity is disabled by default.
 
-## Examples
+## Helty Flow Cloud automation examples
+
+Use the filter sensor to get a reminder before the filter needs to be replaced. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
 {% include docs/paste_yaml_tip.md %}
 
-### Get a reminder before the filter is due
+### Automation: Get a reminder before the filter is due
 
 The unit raises its filter alarm when the filter has treated 90,000 m³ of air. This automation sends you a reminder a little earlier, at 85,000 m³, so you have time to get a replacement filter before the alarm goes off.
 
 - **Trigger**: Numeric state
   - **Entity**: the **Air treated by filter** sensor of your unit
   - **Above**: 85000
-- **Action**: Notifications: Send a notification
+- **Action**: Send a notification with notify
   - **Message**: The ventilation filter is close to its replacement point.
 
 {% details "YAML example for a filter reminder" %}

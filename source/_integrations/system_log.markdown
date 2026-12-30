@@ -55,68 +55,102 @@ Traceback (most recent call last):
 
 The message ("Unable to find integration system_healt"), name (`homeassistant.loader`) and level (`ERROR`) can easily be extracted from the log. The exact timestamp and if there is a stack trace that's shown as well. 
 
-## Examples 
+## System Log automation examples
 
-Here are some examples using the events posted by `system_log`. `fire_event` must be set to `true` for these to work.
+Use the `system_log_event` events to react to warnings and errors, and the **Write to system log** action to add your own log entries. The first two examples need `fire_event` set to `true` (see [Configuration](#configuration)). Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
-### Counting Number of Warnings
+{% include docs/paste_yaml_tip.md %}
 
-This will create a `counter` that increases every time a warning is logged:
+### Automation: Counting warnings
 
-```yaml
-counter:
-  warning_counter:
-    name: Warnings
-    icon: mdi:alert
+Increase a counter every time a warning is logged. The counter is a {% term helper %} named **Warnings** that you create separately under {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %}.
 
-automation:
-  - alias: "Count warnings"
-    triggers:
-      - trigger: event
-        event_type: system_log_event
-        event_data:
-          level: WARNING
-    actions:
-      - action: counter.increment
-        target:
-          entity_id: counter.warning_counter
-```
+- **Trigger**: Manual event received
+  - **Event type**: `system_log_event`
+  - **Event data**: `level: WARNING`
+- **Action**: Increment counter
+  - **Target**: Warnings (`counter.warnings`)
 
-### Conditional Messages
+{% details "YAML example for counting warnings" %}
 
-This automation will create a persistent notification whenever an error or warning is logged that has the word "action" in the message:
+Replace the entity ID with the one of your counter helper.
 
-```yaml
-automation:
-  - alias: "Create notifications for 'action' errors"
-    triggers:
-      - trigger: event
-        event_type: system_log_event
-    conditions:
-      - condition: template
-        value_template: '{{ "action" in trigger.event.data.message[0] }}'
-    actions:
-      - action: persistent_notification.create
-        data:
-          title: "Something bad happened"
-          message: "{{ trigger.event.data.message[0] }}"
-```
+{% example %}
+automation: |
+  alias: "Count warnings"
+  triggers:
+    - trigger: event
+      event_type: system_log_event
+      event_data:
+        level: WARNING
+  actions:
+    - action: counter.increment
+      target:
+        entity_id: counter.warnings
+{% endexample %}
 
-### Writing to log
+{% enddetails %}
 
-This automation will create a new log entry when the door is opened:
+### Automation: Notifying about errors that mention actions
 
-```yaml
-automation:
-  - alias: "Log door opened"
-    triggers:
-      - trigger: state
-        entity_id: binary_sensor.door
-        from: "off"
-        to: "on"
-    actions:
-      - action: system_log.write
-        data:
-          message: "Door opened!"
-          level: info
-```
+Create a persistent notification whenever an error or warning is logged that has the word "action" in the message.
+
+- **Trigger**: Manual event received
+  - **Event type**: `system_log_event`
+- **Condition**: Template
+  - **Value template**: The template from the YAML example, which only continues when the message contains the word "action"
+- **Action**: Create persistent notification
+  - **Title**: `Something bad happened`
+  - **Message**: The logged message, using the template from the YAML example
+
+{% details "YAML example for notifying about errors that mention actions" %}
+
+{% example %}
+automation: |
+  alias: "Create notifications for 'action' errors"
+  triggers:
+    - trigger: event
+      event_type: system_log_event
+  conditions:
+    - "{{ 'action' in trigger.event.data.message[0] }}"
+  actions:
+    - action: persistent_notification.create
+      data:
+        title: "Something bad happened"
+        message: "{{ trigger.event.data.message[0] }}"
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Writing to the log when the door opens
+
+Add a log entry when the door is opened.
+
+- **Trigger**: State changed
+  - **Entity**: Door (`binary_sensor.door`)
+  - **From**: Closed
+  - **To**: Open
+- **Action**: Write to system log
+  - **Message**: `Door opened!`
+  - **Level**: Info
+
+{% details "YAML example for writing to the log when the door opens" %}
+
+Replace the entity ID with the one of your door sensor.
+
+{% example %}
+automation: |
+  alias: "Log door opened"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.door
+      from: "off"
+      to: "on"
+  actions:
+    - action: system_log.write
+      data:
+        message: "Door opened!"
+        level: info
+{% endexample %}
+
+{% enddetails %}
