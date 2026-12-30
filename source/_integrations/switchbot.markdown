@@ -185,6 +185,7 @@ In addition to the certified devices, the following devices are also supported:
 ### Buttons
 
 - [Art Frame](https://www.switch-bot.com/products/switchbot-ai-art-frame)
+- Art Frame 2 (W1176)
 
 ### Keypads
 
@@ -1002,11 +1003,11 @@ Features:
 
 A Bot can also be added as a button entity. See the [Bot](#bot) options.
 
-button entities are added for art frame.
+Art Frame and Art Frame 2 provide buttons to display the next, previous, or a random image.
 
-This is an encrypted device.
+These are encrypted devices.
 
-Note: Users need to preset images in the app.
+Add images in the SwitchBot app before using the image buttons. For Art Frame 2, the random image button selects from stored user images.
 
 Features:
 - next image
