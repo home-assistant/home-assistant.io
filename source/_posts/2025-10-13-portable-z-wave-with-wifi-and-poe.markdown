@@ -81,7 +81,7 @@ Your results will likely differ somewhat, especially in less ideal conditions an
 
 ## Thanks
 
-This project was brought to you by a collaboration between Nabu Casa and the people below from the Open Home Foundation. None of this would be possible without the support of [Home Assistant Cloud subscribers](/cloud/) and those who care about Z-Wave and have purchased the Home Assistant Connect ZWA-2. Thank you\!
+This project was brought to you by a collaboration between Nabu Casa and the people below from the Open Home Foundation. None of this would be possible without the support of [Home Assistant Link subscribers](/cloud/) (formerly known as Home Assistant Cloud) and those who care about Z-Wave and have purchased the Home Assistant Connect ZWA-2. Thank you\!
 
 Thanks to Dominic, founder of Z-Wave JS, for quickly jumping in on this project, adding support to Z-Wave JS, and building the browser installation tooling.
 

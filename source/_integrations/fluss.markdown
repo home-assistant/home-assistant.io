@@ -46,7 +46,46 @@ If you don't have a sensor installed yet and would like to see the open or close
 
 ## Data updates
 
-The integration {% term polling polls %} the Fluss+ cloud API every 30 minutes for updated device status. After you open or close a cover, the integration also schedules an additional status refresh, so the entity state catches up without waiting for the next scheduled poll. This ensures the entity reflects its new position without waiting for the next scheduled poll.
+The integration {% term polling polls %} the Fluss+ cloud API every 30 minutes for updated device status. After you open or close a cover, the integration also schedules an additional status refresh, so the entity reflects its new position without waiting for the next scheduled poll.
+
+
+## Troubleshooting
+
+{% details "The cover is unavailable or missing, but the button works" %}
+
+### Symptom: The cover is unavailable or missing, but the button still works
+
+The cover entity of a Fluss+ device is unavailable or doesn't exist, while its button is available.
+
+#### Description
+
+The Fluss+ cloud API refused the status request, for example because your account reached its API usage limit for the current billing cycle.
+The integration keeps running, so the buttons stay available. Without a status, the cover can't show a position, so it becomes unavailable. If Home Assistant couldn't read the status when it started, the cover isn't created until a status request succeeds.
+
+#### Resolution
+
+1. Check the API usage of your Fluss+ account for the current billing cycle.
+2. Wait. The integration requests the status again every 30 minutes, and the cover becomes available as soon as a request succeeds.
+
+If the limit is reached, pressing a button shows the error that the Fluss+ API returns.
+
+{% enddetails %}
+
+{% details "Home Assistant asks you to reauthenticate" %}
+
+### Symptom: Home Assistant asks you to reauthenticate
+
+In {% my integrations title="**Settings** > **Devices & services**" %}, the Fluss+ integration asks you to reauthenticate.
+
+#### Description
+
+The Fluss+ cloud API rejected your API key.
+
+#### Resolution
+
+Follow the prompt and enter a valid [API key](https://support.fluss.io/portal/en/kb/articles/how-to-get-an-api-key-on-fluss-plus).
+
+{% enddetails %}
 
 ## Removing the integration
 

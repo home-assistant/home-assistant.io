@@ -75,7 +75,7 @@ closed_tilt_positions:
   description: "The tilt positions where the slats are closed: `0`, `100`, or both. Overrides the closed tilt positions derived from `tilt_start_angle` and `tilt_end_angle`. See [tilt positions](#tilt-positions)."
   required: false
   type: list
-  default: "The ends where the slats lie the flattest if the angles are set, else `0`."
+  default: "The ends where the slats lie the flattest if the angles are set. Else `100` if `open_tilt_position` is `0`, and `0` otherwise."
 command_topic:
   description: The MQTT topic to publish commands to control the cover.
   required: false
@@ -432,7 +432,7 @@ mqtt:
       position_template: "{{ value.y }}"
       tilt_command_topic: "living-room-cover/tilt"
       tilt_status_topic: "living-room-cover/tilt-state"
-      tilt_status_template: "{{ value_json["PWM"]["PWM1"] }}"
+      tilt_status_template: "{{ value_json['PWM']['PWM1'] }}"
       tilt_min: 0
       tilt_max: 180
       tilt_start_angle: -90
@@ -595,7 +595,7 @@ mqtt:
             "tilt_position": {{ new_tilt_position }}
           }
         {% endif %}
-    tilt_command_template: >-
+      tilt_command_template: >-
         {% set position = state_attr(entity_id, "current_position") %}
         {% set tilt = state_attr(entity_id, "current_tilt_position") %}
         {% set movement = (tilt_position - tilt) / 100 * tilt_max %}

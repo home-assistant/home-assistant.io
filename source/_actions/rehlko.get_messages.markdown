@@ -25,7 +25,8 @@ To get messages from an automation or a script:
 5. From the search box, search for and select **Rehlko: Get messages**.
 6. Select the **Generator** and the **Message type**.
 7. Optionally, enter a **Last message ID** or a **Limit**.
-8. Select **Save**.
+8. In the **Response variable** field, enter a name to store the messages in, such as `generator_events`.
+9. Select **Save**.
 
 This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
 
@@ -113,7 +114,16 @@ Each notification includes the following fields:
 - `type`: The type of the notification, such as `EngineStartedNotice` or `OfflineNotice`.
 - `message`: The text of the notification, as shown in the Rehlko app.
 
-Alerts have fields similar to events.
+Each alert includes the following fields:
+
+- `id`: The ID of the alert.
+- `timestamp`: When the alert was reported.
+- `type`: The type of the alert, such as `notice`.
+- `event` and `name`: The alert as text, such as `Not Connected`.
+- `level`: The severity of the alert. It can be `None`.
+- `isCriticalFault`: Whether the alert is a critical fault.
+- `canRemoteResetFault`: Whether the fault can be reset remotely. It can be empty.
+- `parameter`, `parameterId`, and `fmi`: For alerts about a measurement, the measurement, its ID, and what was wrong with it.
 
 A shortened example of the response for events looks like this:
 
@@ -139,15 +149,31 @@ messages:
     fmi: NotApplicable
 ```
 
+## Good to know
+
+- The IDs of messages are not in order, and can be negative. To find newer messages, use **Last message ID** rather than comparing IDs.
+- Notifications are shared by all generators of your Rehlko account. The action only returns the notifications of the selected generator.
+- If Home Assistant is down for longer than Rehlko keeps the message with the **Last message ID**, all messages are returned. This can mean messages you already handled are returned again.
+
+{% include actions/try_it.md %}
+
 {% include actions/more_examples.md %}
 
-### Automation: send new generator warnings to your phone
+### Automation: Send new generator warnings to your phone
 
 Every 10 minutes, get the events that are newer than the last one seen, and send each warning or shutdown to your phone. The ID of the newest event is stored in a text helper, `input_text.generator_last_event_id`, which you need to create first. Use a text helper, not a number helper, because the IDs are too large for a number helper.
 
+The first run only stores the ID of the newest event. This way, you don't get a notification for every warning from the past.
+
 - **Trigger**: Time pattern
-  - **Minutes**: /10
-- **Action**: Rehlko: Get messages, followed by a notification for each new warning or shutdown, and an update of the text helper
+  - **Minutes**: `/10`
+- **Action**: Get messages
+  - **Generator**: Your generator
+  - **Message type**: Events
+  - **Last message ID**: The ID stored in the text helper
+- **Action**: Send a notification message, for each new warning or shutdown
+  - **Target**: My Device (`notify.my_device`)
+- **Action**: Set the text helper to the ID of the newest event
 
 {% details "YAML example for sending new generator warnings" %}
 
@@ -156,7 +182,7 @@ automation: |
   alias: "Send new generator warnings"
   triggers:
     - trigger: time_pattern
-      minutes: /10
+      minutes: "/10"
   actions:
     - action: rehlko.get_messages
       data:
@@ -164,13 +190,19 @@ automation: |
         message_type: events
         last_message_id: "{{ states('input_text.generator_last_event_id') | int(0) }}"
       response_variable: result
-    - repeat:
-        for_each: "{{ result.messages | reverse | selectattr('level', 'in', ['Warning', 'Shutdown']) | list }}"
-        sequence:
-          - action: notify.mobile_app_my_phone
-            data:
-              title: "Generator {{ repeat.item.level | lower }}"
-              message: "{{ repeat.item.name }}"
+    - if:
+        - condition: template
+          value_template: "{{ states('input_text.generator_last_event_id') | int(0) != 0 }}"
+      then:
+        - repeat:
+            for_each: "{{ result.messages | reverse | selectattr('level', 'in', ['Warning', 'Shutdown']) | list }}"
+            sequence:
+              - action: notify.send_message
+                target:
+                  entity_id: notify.my_device
+                data:
+                  title: "Generator {{ repeat.item.level | lower }}"
+                  message: "{{ repeat.item.name }}"
     - if:
         - condition: template
           value_template: "{{ result.messages | count > 0 }}"
@@ -186,7 +218,7 @@ automation: |
 
 Don't set a **Limit** in this automation. If more new events arrive between two runs than the limit allows, the older ones are skipped.
 
-### Dashboard: show the latest events
+### Dashboard: Show the latest events
 
 A dashboard card can't call an action itself. Instead, use a [template sensor](/integrations/template/) that gets the latest events every 10 minutes and stores them in an attribute. Add it to your {% term "`configuration.yaml`" %} file:
 
@@ -196,7 +228,7 @@ A dashboard card can't call an action itself. Instead, use a [template sensor](/
 template:
   - triggers:
       - trigger: time_pattern
-        minutes: /10
+        minutes: "/10"
     actions:
       - action: rehlko.get_messages
         data:
@@ -230,14 +262,6 @@ content: |
 {% endraw %}
 
 Keep the **Limit** small. Attributes larger than 16 KB aren't stored in the history.
-
-## Notes
-
-- The IDs of messages are not in order, and can be negative. To find newer messages, use **Last message ID** rather than comparing IDs.
-- Notifications are shared by all generators of your Rehlko account. The action only returns the notifications of the selected generator.
-- If Home Assistant is down for longer than Rehlko keeps the message with the **Last message ID**, all messages are returned. This can mean messages you already handled are returned again.
-
-{% include actions/try_it.md %}
 
 {% include actions/stuck.md %}
 

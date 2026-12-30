@@ -13,7 +13,7 @@ related:
   - docs: /dashboards/cards/
     title: Dashboard cards
   - docs: /dashboards/naming/
-    title: Card naming
+    title: Entity and card naming
 ---
 
 The button card allows you to add buttons to perform tasks.
@@ -45,9 +45,9 @@ Show State:
   description: A toggle to show or hide the state of the entity.
 Show Icon:
   description: A toggle to show or hide the icon.
-Tap Action:
+On tap:
   description: The action taken on card tap. For more information, see the [action documentation](/dashboards/actions/#tap-action).
-Hold Action:
+On hold:
   description: The action taken on card tap and hold. For more information, see the [action documentation](/dashboards/actions/#hold-action).
 {% endconfiguration_basic %}
 
@@ -66,9 +66,9 @@ entity:
   type: string
 name:
   required: false
-  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [naming documentation](/dashboards/naming/). If not configured, the default name of the entity is displayed only if the card interacts with an entity. Otherwise, no name is displayed.
+  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [Entity and card naming](/dashboards/naming/). If not configured, the default name of the entity is displayed only if the card interacts with an entity. Otherwise, no name is displayed.
   type: [string, map, list]
-  default: Entity name
+  default: "[Default name of the entity](/dashboards/naming/#default-name)"
 icon:
   required: false
   description: The icon that is displayed on the card. It defaults to the entity domain icon only if the card interacts with an entity. Otherwise, if not configured, no icon is displayed.
@@ -149,12 +149,9 @@ tap_action:
 
 Example of 4 buttons on a vertical stack card:
 
-<p class='img'>
-<img src='/images/dashboards/buttons_on_vertical_stack_card.png' alt='Screenshot of a vertical stack card with 4 buttons and an entity selector'>
-Screenshot of a vertical stack card with 4 buttons and an entity selector.
-</p>
+{% include dashboard/demo.html demo="button_vertical_stack" caption="A vertical stack card with 4 buttons and an entity selector." %}
 
-The image shows a vertical stack card with 4 buttons arranged in a horizontal stack card and an entity selector. The buttons use the toggle action to run a script, for example, the Netflix script, which starts up the TV and opens Netflix. To learn how to create scripts, refer to [scripts](/docs/script/).
+The demo shows a vertical stack card with 4 buttons arranged in a horizontal stack card and an entity selector. The buttons use the toggle action to run a script, for example, the Netflix script, which starts up the TV and opens Netflix. To learn how to create scripts, refer to [scripts](/docs/script/).
 
 ```yaml
 type: vertical-stack

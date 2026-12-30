@@ -1,20 +1,7 @@
 ---
-title: BUSY Bar
 description: Monitor the battery and Wi-Fi connection of your BUSY Bar and press its keys from Home Assistant.
-ha_categories:
-  - sensors
 ha_release: 2026.12
-ha_iot_class: Local Polling
-ha_codeowners:
-  - '@truetug'
-  - '@gornekich'
 ha_domain: busybar
-ha_config_flow: true
-ha_zeroconf: true
-ha_platforms:
-  - button
-  - sensor
-ha_integration_type: device
 ---
 
 The **BUSY Bar** {% term integration %} monitors the battery and Wi-Fi connection of your [BUSY Bar](https://busy.app) and lets you press its keys from Home Assistant. It communicates directly with the bar over your local network. No cloud account is required.
@@ -61,7 +48,18 @@ The following buttons are [disabled by default](/docs/configuration/customizing-
 ### Sensors
 
 - **Battery**: The remaining battery charge, as a percentage.
+- **Charging state**: Whether the battery is **Discharging**, **Charging**, or **Charged**.
+
+The following diagnostic sensors are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity). You can enable them in the entity settings if needed.
+
 - **Wi-Fi signal**: The Wi-Fi signal strength, in dBm.
+- **Battery voltage**: The battery voltage, in mV.
+- **Battery current**: The battery current, in mA. The value is negative while the battery is discharging.
+- **USB voltage**: The voltage supplied over USB, in mV.
+- **Uptime**: The date and time the bar last started.
+- **Wi-Fi SSID**: The name of the Wi-Fi network the bar is connected to.
+- **Wi-Fi channel**: The Wi-Fi channel the bar uses.
+- **IP address**: The IP address of the bar on your network.
 
 ## Data updates
 

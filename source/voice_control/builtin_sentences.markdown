@@ -153,9 +153,18 @@ To send a vacuum to clean an area, the vacuum must support cleaning areas, and i
 - *broadcast that dinner is ready*
   - Plays the message on all other voice satellites that can play announcements. For example, [Home Assistant Voice Preview Edition](/voice-pe/) can. Analog phones that you connect through [Voice over IP](/integrations/voip/) don't get the message.
 
+The built-in conversation agent always plays the message on all of these voice satellites. To play it in one area or on one floor only, use an AI {% term "conversation agent" %} that uses the [**Device control**](/integrations/llm/#sets-of-ai-tools) set of AI tools. Then you can say, for example:
+
+- *tell the kitchen that dinner is ready*
+  - Plays the message on the voice satellites in the area called Kitchen.
+- *broadcast on the upstairs floor that the movie starts*
+  - Plays the message on the voice satellites in all areas on the floor called Upstairs.
+
+A voice satellite is in an area if the satellite or its device is assigned to that area. You don't need to expose the voice satellites to Assist. The voice satellite that you talk to doesn't play the message. For details, refer to the **Broadcast message** AI tool in [List of Device control AI tools](/integrations/llm/#list-of-device-control-ai-tools).
+
 ## Timers
 
-Timers created with Assist are voice timers. They are separate from [Timer helper entities](/integrations/timer/) and do not create `timer.*` entities that you can use in dashboards, scripts, or automations.
+Timers created with Assist are voice timers. They are separate from [Timer helper](/integrations/timer/) entities (`timer.*`). On supported voice satellites, such as [ESPHome](/integrations/esphome/) voice satellites including [Home Assistant Voice Preview Edition](/voice-pe/), voice timers are exposed through a [Timer list](/integrations/timer_list/) entity that you can view and control in dashboards, scripts, and automations.
 
 A voice timer belongs to the {% term "voice satellite" %} where you start it. The voice satellite must support timers. For example, [Home Assistant Voice Preview Edition](/voice-pe/) supports them. The Assist dialog in Home Assistant doesn't. If you start a timer where timers aren't supported, Assist responds that the device doesn't support timers.
 
@@ -292,6 +301,25 @@ Assist found the {% term entity %}, but the entity isn't exposed to Assist. Assi
 1. Expose the entity to Assist. For the steps, refer to [Exposing entities to voice assistants](/voice_control/voice_remote_expose_devices/).
 2. Say the sentence again.
    - Result: Assist does what you asked.
+
+{% enddetails %}
+
+{% details "Assist controls other entities instead of the one you named" %}
+
+<h3 class="no_toc">Symptom</h3>
+
+You used the name of an entity, such as `Light` in "turn on the light", but Assist controlled the matching entities in the area of the voice satellite instead.
+
+#### Description
+
+The name of the entity also describes a kind of device, such as `Light` or `Fan`. If the entity isn't in the area or on the floor that your sentence points to, Assist controls the matching entities there instead. If you don't say an area or a floor, this is the area of the voice satellite. For details, refer to [When a name also describes a kind of device](/voice_control/aliases/#when-a-name-also-describes-a-kind-of-device).
+
+#### Resolution
+
+1. Say the area or the floor of the entity in your sentence. For example, "turn on the kitchen light".
+2. If you want to control the entity from anywhere, give it a name or an alias that doesn't describe a kind of device, such as `Desk lamp`. For the steps, refer to [Adding an alias of an entity](/voice_control/aliases/#adding-an-alias-of-an-entity).
+3. Say the sentence again.
+   - Result: Assist controls the entity.
 
 {% enddetails %}
 
