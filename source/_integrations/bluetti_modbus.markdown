@@ -6,6 +6,15 @@ ha_domain: bluetti_modbus
 
 The **BLUETTI Modbus** {% term integration %} connects Home Assistant to your [BLUETTI](https://www.bluettipower.com/) power station over your own network, using the Modbus TCP interface built into the device. There is no account, no API key, and no cloud service involved, so your readings keep arriving in Home Assistant even when your internet connection or the BLUETTI cloud service is down.
 
+## Use cases
+
+With your power station in Home Assistant, you can:
+
+- Follow your solar production, your grid import and export, and the energy going in and out of the battery in the [energy dashboard](/home-energy-management/).
+- Run large loads, such as a water heater, while your solar panels produce a lot.
+- Get a notification when the power station loses the grid and runs off-grid.
+- Change the charge and discharge limits from an automation, for example to keep more charge in the battery in winter.
+
 ## Supported devices
 
 This integration has been tested with, or reported to work on, the following power stations:
@@ -64,6 +73,9 @@ The following are added as diagnostic entities on the **Built-in battery** devic
 
 On the power station:
 
+- **Total battery SoC**: The charge level across all battery packs, the built-in one included.
+- **Battery status**: Whether the batteries are idle, charging, or discharging.
+- **Time to full charge**, **Time to empty**: The device's own estimates. Time to full charge is only shown while the batteries charge, and time to empty while they discharge. The device does not update them otherwise.
 - **AC output power**, **AC output voltage**, **AC output current**, **Total AC output energy**: What the device is feeding to AC loads.
 - **PV 1 input voltage**, **PV 1 input current**, **PV 1 input power**, and the same for **PV 2** to **PV 4**: Each of the four solar inputs (MPPT trackers). An input with no panel connected reads 0.
 - **PV AC power**, **PV AC energy**, **Total PV input power**, **Total PV input energy**: Combined solar production.
@@ -72,9 +84,25 @@ On the power station:
 - **Inverter status**: The inverter's current status.
 - **Inverter voltage**, **Inverter current**, **Total inverter power**: The inverter's output. The power is negative while the inverter charges the battery.
 
-The following are added as diagnostic entities on the power station: **Inverter count**, **PV 1 input type** to **PV 4 input type**, **DC PV input count**.
+The following are added as diagnostic entities on the power station: **Total battery SoH**, **Battery pack count**, **Inverter count**, **PV 1 input type** to **PV 4 input type**, **DC PV input count**.
+
+Some sensors are disabled by default, because few people need them. This applies to sensors the integration adds from this release on: the sensors you already have keep their current setting. To use a disabled sensor, enable it in its entity settings:
+
+- On the power station: **Grid frequency**, **Inverter voltage**, **Inverter current**, **Inverter count**, **DC PV input count**, and **PV 1 input type** to **PV 4 input type**.
+- On the **Built-in battery** device: **Cell count** and **Temperature sensor count**.
 
 The device page links to the power station's own web interface. The serial number appears on the device's info page too, alongside the ARM, DSP, and IoT module firmware versions, and the built-in battery's BMS firmware version when the device reports one ({% my integrations title="**Settings** > **Devices & services**" %}, select the integration entry, then the device) - neither is a sensor.
+
+### Binary sensors
+
+On the power station:
+
+- **Inverter fault**: On while the device reports an inverter fault, including a code that BLUETTI's table does not list.
+- **Inverter warning**: On while the device reports an inverter warning, including a code that BLUETTI's table does not list. It stays on while the power station is not connected to the grid (E127).
+
+The power station also has one diagnostic entity for each code in BLUETTI's [fault and alarm table](https://github.com/bluetti-official/bluetti-modbus-tcp-slave/blob/b96ba38ebd8306dd76c9eeb3951983643538c2f1/doc/Bluetti-Modbus-Open-Protocol-Fault-and-Alarm-Table.xlsx): 53 faults and 11 warnings. There is one more for warning **E127: grid not connected**, which the table leaves out but the BLUETTI app shows. Each is named after the code the BLUETTI app shows, for example **E012: main relay failure**. These entities are disabled by default, so enable the ones you want to follow. The integration diagnostics also list, by name, the codes active when you download them.
+
+A fault or warning that clears between two polls is not seen.
 
 ### Controls
 
@@ -82,6 +110,101 @@ The device page links to the power station's own web interface. The serial numbe
 - **Working mode**: The power station's working mode, as in the BLUETTI app: **Self-consumption**, **Backup**, or **Custom**. A mode Home Assistant does not know shows as unknown. On a firmware that does not report the working mode, the entity is unavailable.
 
 The charge and discharge limits are configuration entities. The controls are read every 60 seconds, so a change made in the BLUETTI app shows up within a minute. They are unavailable while the power station cannot be read.
+
+## BLUETTI Modbus automation examples
+
+Use your solar production to run a load, or get a notification when the grid goes down. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Running a water heater on solar power
+
+Use your solar production while it is high. This automation turns on a water heater once the solar panels have produced more than 1500 W for 10 minutes, and turns it off once production has stayed below 800 W for 10 minutes.
+
+- **Trigger**: Numeric state: **Total PV input power** above 1500 for 10 minutes
+  - **Trigger ID**: high
+- **Trigger**: Numeric state: **Total PV input power** below 800 for 10 minutes
+  - **Trigger ID**: low
+- **Action**: If-then
+  - **If**: Triggered by high
+  - **Then**: Turn on switch
+    - **Target**: Water heater (`switch.water_heater`)
+  - **Else**: Turn off switch
+    - **Target**: Water heater (`switch.water_heater`)
+
+{% details "YAML example for running a water heater on solar power" %}
+
+Replace `sensor.balco_260_total_pv_input_power` and `switch.water_heater` with the entity IDs of your own sensor and switch, and adjust the power levels to your solar panels and your water heater.
+
+{% example %}
+automation: |
+  alias: "Run the water heater on solar power"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.balco_260_total_pv_input_power
+      above: 1500
+      for:
+        minutes: 10
+      id: "high"
+    - trigger: numeric_state
+      entity_id: sensor.balco_260_total_pv_input_power
+      below: 800
+      for:
+        minutes: 10
+      id: "low"
+  actions:
+    - if:
+        - condition: trigger
+          id: "high"
+      then:
+        - action: switch.turn_on
+          target:
+            entity_id: switch.water_heater
+      else:
+        - action: switch.turn_off
+          target:
+            entity_id: switch.water_heater
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Getting a notification when the power station goes off-grid
+
+Know when the grid goes down. This automation sends a notification when the inverter starts to run off-grid. It skips a change from unavailable, so a short connection drop during an outage does not send the notification again. An outage that starts while the power station is unavailable is not reported either.
+
+- **Trigger**: State: **Inverter status** changes to Off-grid or Off-grid (abnormal)
+  - **From (exclude)**: Off-grid, Off-grid (abnormal), Unavailable, Unknown
+- **Action**: Send a notification message
+  - **Target**: My phone (`notify.my_phone`)
+  - **Message**: The power station is running off-grid.
+
+{% details "YAML example for getting a notification when the power station goes off-grid" %}
+
+Replace `sensor.balco_260_inverter_status` and `notify.my_phone` with the entity IDs of your own sensor and notification target.
+
+{% example %}
+automation: |
+  alias: "Notify when the power station goes off-grid"
+  triggers:
+    - trigger: state
+      entity_id: sensor.balco_260_inverter_status
+      not_from:
+        - "off_grid"
+        - "abnormal_off_grid"
+        - "unavailable"
+        - "unknown"
+      to:
+        - "off_grid"
+        - "abnormal_off_grid"
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_phone
+      data:
+        message: "The power station is running off-grid."
+{% endexample %}
+
+{% enddetails %}
 
 ## Data updates
 
@@ -93,13 +216,12 @@ Home Assistant keeps one Modbus connection per address and shares it between the
 
 ### Controls and sensors
 
-- The fault and warning bits are not available as binary sensors yet.
 - The AC output cannot be switched from Home Assistant yet.
 - Grid charging and grid feed-in are not available yet. The power station's working mode can undo a change made outside the BLUETTI app.
 
 ### Battery packs
 
-- The battery pack summary (charge level and state of health across all packs, the pack count, the battery status, and the time to full or empty) is not available yet, and neither are BC260 expansion packs.
+- BC260 expansion packs do not have entities of their own yet. They are counted in the battery pack summary: the total SoC and SoH, the pack count, the battery status, and the time to full or empty.
 
 ### Phase measurements
 

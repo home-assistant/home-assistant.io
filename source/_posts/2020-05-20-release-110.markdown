@@ -183,7 +183,7 @@ communicating on your internal network versus the outside world. Please note,
 that these are overrides. By default, Home Assistant will try to figure this out
 on its own.
 
-If you have a Home Assistant Cloud subscription, integrations can now also
+If you have a Home Assistant Link (formerly known as Home Assistant Cloud) subscription, integrations can now also
 leverage that. This will reduce the amount of, often complex, configuration
 needed.
 

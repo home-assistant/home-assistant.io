@@ -27,35 +27,7 @@ Maximum feed entries:
 
 ### Automation
 
-Feedreader events can be used out of the box to {% term trigger %} automation actions, e.g.:
-
-```yaml
-automation:
-  - alias: "Trigger action when new element(s) in RSS feed"
-    triggers:
-      - trigger: event
-        event_type: feedreader
-    actions:
-      - action: script.turn_on
-        target:
-          entity_id: script.my_action
-```
-
-```yaml
-automation:
-  - alias: "Send notification of RSS feed title when updated"
-    triggers:
-      - trigger: event
-        event_type: feedreader
-        event_data:
-          feed_url: "https://hasspodcast.io/feed/podcast"
-    actions:
-      - action: persistent_notification.create
-        data:
-          title: "New HA Podcast available"
-          message: "New Podcast available - {{ as_timestamp(now()) | timestamp_custom('%I:%M:%S %p %d%b%Y', true) }}"
-          notification_id: "{{ trigger.event.data.title }}"
-```
+Feedreader events can be used out of the box to {% term trigger %} automation actions. For examples, see the [Feedreader automation examples](#feedreader-automation-examples).
 
 The `trigger.event.data` variable contains at least the following keys, there might be more depending on the data the configured feed is providing.
 
@@ -90,6 +62,74 @@ To get started developing custom integrations, please refer to the [developers](
 ### Other examples
 
 For a drop in packaged complete example of Feedreader, you can use the [PodCast notifier](https://github.com/CCOSTAN/Home-AssistantConfig/blob/22c19375ac5dcb49e0648aa16c431537407aa5e4/config/packages/hasspodcast.yaml).
+
+## Feedreader automation examples
+
+Use the feedreader events to act on new entries in your feeds. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Run a script when a feed has new entries
+
+Run a script each time one of your feeds has a new entry.
+
+- **Trigger**: Manual event received
+  - **Event type**: `feedreader`
+- **Action**: Turn on script
+  - **Target**: My action (`script.my_action`)
+
+{% details "YAML example for running a script on new feed entries" %}
+
+Replace the entity ID with the one of your script.
+
+{% example %}
+automation: |
+  alias: "Trigger action when new element(s) in RSS feed"
+  triggers:
+    - trigger: event
+      event_type: feedreader
+  actions:
+    - action: script.turn_on
+      target:
+        entity_id: script.my_action
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Send a notification when a podcast feed is updated
+
+Create a persistent notification when the Home Assistant Podcast feed has a new entry.
+
+- **Trigger**: Manual event received
+  - **Event type**: `feedreader`
+  - **Event data**: `feed_url: "https://hasspodcast.io/feed/podcast"`
+- **Action**: Create persistent notification
+  - **Title**: `New Home Assistant Podcast available`
+  - **Message** and **Notification ID**: The templates from the YAML example
+
+{% details "YAML example for a podcast feed notification" %}
+
+Replace `https://hasspodcast.io/feed/podcast` with the URL of your feed.
+
+{% example %}
+automation: |
+  alias: "Send notification of RSS feed title when updated"
+  triggers:
+    - trigger: event
+      event_type: feedreader
+      event_data:
+        feed_url: "https://hasspodcast.io/feed/podcast"
+  actions:
+    - action: persistent_notification.create
+      data:
+        title: "New Home Assistant Podcast available"
+        message: >
+          New podcast available -
+          {{ as_timestamp(now()) | timestamp_custom('%I:%M:%S %p %d%b%Y', true) }}
+        notification_id: "{{ trigger.event.data.title }}"
+{% endexample %}
+
+{% enddetails %}
 
 ## Removing the integration
 

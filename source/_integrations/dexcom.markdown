@@ -39,11 +39,34 @@ The **Glucose reading time** sensor shows when the latest reading was taken. For
 
 If Dexcom has no reading from the last 10 minutes, for example when the transmitter is out of range, the sensors show as unknown.
 
-## Example automation
+## Dexcom automation examples
 
-```yaml
-- alias: "Overnight low kitchen lights"
-  description: "Turn on the lights in the kitchen if my blood sugar drops low overnight"
+Use your glucose readings to get help when you need it. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Turn on the kitchen lights when your blood sugar drops low overnight
+
+Turn on the lights in the kitchen if your blood sugar drops below 65 at night.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Dexcom YOUR_USERNAME Glucose value (`sensor.dexcom_YOUR_USERNAME_glucose_value`)
+  - **Below**: `65`
+- **Condition**: Time
+  - **After**: `22:00`
+  - **Before**: `06:00`
+- **Action**: Turn on light
+  - **Target**: Kitchen (`light.kitchen`)
+
+{% details "YAML example for overnight low kitchen lights" %}
+
+Replace `YOUR_USERNAME` with your Dexcom username, and `light.kitchen` with the entity ID of your light.
+
+{% example %}
+automation: |
+  alias: "Overnight low kitchen lights"
+  description: >
+    Turn on the lights in the kitchen if my blood sugar drops low overnight
   triggers:
     - trigger: numeric_state
       entity_id: sensor.dexcom_YOUR_USERNAME_glucose_value
@@ -54,6 +77,8 @@ If Dexcom has no reading from the last 10 minutes, for example when the transmit
       before: "06:00:00"
   actions:
     - action: light.turn_on
-        target:
-          entity_id: light.kitchen
-```
+      target:
+        entity_id: light.kitchen
+{% endexample %}
+
+{% enddetails %}

@@ -80,77 +80,139 @@ For Docker-based installations of AdGuard Home, no update entity is available fo
 
 {% include integrations/actions.md %}
 
-## Examples
+## AdGuard Home automation examples
 
-### Block social media during work hours
+Use the AdGuard Home actions and switches to adjust your network protection automatically. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
-This automation blocks social media sites during business hours:
+{% include docs/paste_yaml_tip.md %}
 
-```yaml
-automation:
-  - alias: "Block social media during work"
-    triggers:
-      - trigger: time
-        at: "09:00:00"
-    actions:
-      - action: adguard.add_url
-        data:
-          name: "Social media blocklist"
-          url: "https://raw.githubusercontent.com/example/social-media-blocklist/main/list.txt"
-      - action: adguard.refresh
+### Automation: Block social media during work hours
 
-  - alias: "Unblock social media after work"
-    triggers:
-      - trigger: time
-        at: "17:00:00"
-    actions:
-      - action: adguard.remove_url
-        data:
-          url: "https://raw.githubusercontent.com/example/social-media-blocklist/main/list.txt"
-```
+Add a blocklist with social media sites at the start of the work day.
 
-### Enable strict filtering when guests arrive
+- **Trigger**: Time
+  - **At time**: `09:00`
+- **Action**: Add URL
+  - **Name**: `Social media blocklist`
+  - **URL**: The URL of your blocklist
+- **Action**: Refresh
 
-Automatically enable all protection features when guests connect to your network:
+{% details "YAML example for blocking social media" %}
 
-```yaml
-automation:
-  - alias: "Enable strict filtering for guests"
-    triggers:
-      - trigger: state
-        entity_id: group.guest_devices
-        from: "not_home"
-        to: "home"
-    actions:
-      - action: switch.turn_on
-        target:
-          entity_id:
-            - switch.adguard_parental_control
-            - switch.adguard_safe_browsing
-            - switch.adguard_safe_search
-```
+Replace `https://example.com/social-media-blocklist.txt` with the URL of your blocklist.
 
-### Monitor DNS performance
+{% example %}
+automation: |
+  alias: "Block social media during work"
+  triggers:
+    - trigger: time
+      at: "09:00:00"
+  actions:
+    - action: adguard.add_url
+      data:
+        name: "Social media blocklist"
+        url: "https://example.com/social-media-blocklist.txt"
+    - action: adguard.refresh
+{% endexample %}
 
-Send a notification if DNS response time exceeds threshold:
+{% enddetails %}
 
+### Automation: Unblock social media after work
 
-```yaml
-automation:
-  - alias: "Alert on slow DNS"
-    triggers:
-      - trigger: numeric_state
-        entity_id: sensor.adguard_average_processing_speed
-        above: 50
-    actions:
-      - action: notify.send_message
-        target:
-          entity_id: notify.my_device
-        data:
-          title: "DNS Performance Alert"
-          message: "AdGuard DNS response time is {{ states('sensor.adguard_average_processing_speed') }}ms"
-```
+Remove the social media blocklist at the end of the work day.
 
+- **Trigger**: Time
+  - **At time**: `17:00`
+- **Action**: Remove URL
+  - **URL**: The URL of your blocklist
+
+{% details "YAML example for unblocking social media" %}
+
+Replace `https://example.com/social-media-blocklist.txt` with the URL of your blocklist.
+
+{% example %}
+automation: |
+  alias: "Unblock social media after work"
+  triggers:
+    - trigger: time
+      at: "17:00:00"
+  actions:
+    - action: adguard.remove_url
+      data:
+        url: "https://example.com/social-media-blocklist.txt"
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Enable strict filtering when guests arrive
+
+Turn on all protection features when guests connect to your network.
+
+- **Trigger**: State changed
+  - **Entity**: Guest devices (`group.guest_devices`)
+  - **From**: Away
+  - **To**: Home
+- **Action**: Turn on switch
+  - **Target**: AdGuard Parental control (`switch.adguard_parental_control`), AdGuard Safe browsing (`switch.adguard_safe_browsing`), and AdGuard Safe search (`switch.adguard_safe_search`)
+
+{% details "YAML example for enabling strict filtering" %}
+
+Replace the entity IDs with the ones of your guest device group and AdGuard Home switches.
+
+{% example %}
+automation: |
+  alias: "Enable strict filtering for guests"
+  triggers:
+    - trigger: state
+      entity_id: group.guest_devices
+      from: "not_home"
+      to: "home"
+  actions:
+    - action: switch.turn_on
+      target:
+        entity_id:
+          - switch.adguard_parental_control
+          - switch.adguard_safe_browsing
+          - switch.adguard_safe_search
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Get notified about slow DNS responses
+
+Send a notification when the average DNS processing time is above 50 ms.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: AdGuard Average processing speed (`sensor.adguard_average_processing_speed`)
+  - **Above**: `50`
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: DNS performance alert
+  - **Message**: The response time, using the template from the YAML example
+
+{% details "YAML example for a slow DNS notification" %}
+
+Replace the entity IDs with the ones of your AdGuard Home sensor and notification device.
+
+{% example %}
+automation: |
+  alias: "Alert on slow DNS"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.adguard_average_processing_speed
+      above: 50
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        title: "DNS performance alert"
+        message: >
+          AdGuard DNS response time is
+          {{ states('sensor.adguard_average_processing_speed') }} ms.
+{% endexample %}
+
+{% enddetails %}
 
 ## Data updates
 

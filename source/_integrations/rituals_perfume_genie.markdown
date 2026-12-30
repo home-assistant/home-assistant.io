@@ -74,25 +74,38 @@ The entities you see depend on your model. The battery and charging entities app
 
 Rituals doesn't report how far along a firmware update is. Home Assistant shows the update as in progress until the diffuser reports the new firmware, for up to 30 minutes.
 
-## Examples
+## Rituals Perfume Genie automation examples
 
-The following example shows how to use the Rituals Perfume Genie integration in a Home Assistant automation. It is a starting point you can build on for your own ideas.
+Use the diffuser switch to start the fragrance on a schedule. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
-### Turn the diffuser on at a specific time
+{% include docs/paste_yaml_tip.md %}
 
-This automation starts the fragrance every evening at 18:00.
+### Automation: Turning on the diffuser in the evening
 
-```yaml
-automation:
-  - alias: "Start fragrance in evening"
-    triggers:
-      - trigger: time
-        at: "18:00:00"
-    actions:
-      - action: switch.turn_on
-        target:
-          entity_id: switch.rituals_perfume_genie_diffuser
-```
+Start the fragrance every evening at 18:00.
+
+- **Trigger**: Time
+  - **At time**: `18:00`
+- **Action**: Turn on switch
+  - **Target**: Your diffuser (`switch.rituals_perfume_genie_diffuser`)
+
+{% details "YAML example for turning on the diffuser in the evening" %}
+
+Replace the entity ID with the one of your diffuser.
+
+{% example %}
+automation: |
+  alias: "Start fragrance in evening"
+  triggers:
+    - trigger: time
+      at: "18:00:00"
+  actions:
+    - action: switch.turn_on
+      target:
+        entity_id: switch.rituals_perfume_genie_diffuser
+{% endexample %}
+
+{% enddetails %}
 
 ## Data updates
 

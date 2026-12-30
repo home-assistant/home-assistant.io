@@ -24,7 +24,8 @@
     "select",
     "sensor",
     "switch",
-    "update"
+    "update",
+    "water_heater"
   ],
   "discovery": [
     "bluetooth",

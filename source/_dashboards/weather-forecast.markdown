@@ -9,7 +9,7 @@ related:
   - docs: /dashboards/cards/
     title: Dashboard cards
   - docs: /dashboards/naming/
-    title: Card naming
+    title: Entity and card naming
   - docs: /integrations/weather/
     title: Weather integration
   - docs: /integrations/#weather
@@ -34,7 +34,7 @@ Show Forecast:
 Forecast type:
   description: Select the forecast to display between **Daily**, **Hourly**, and **Twice daily**.
 Secondary Info Attribute:
-  description: Here you can specify a secondary attribute to show under the current temperature. Ex. Extrema, Precipitation, Humidity. If not set, it will default to Extrema (High/Low) if available, if not available then Precipitation and if precipitation isn't available then Humidity.
+  description: Here you can specify a secondary attribute to show under the current temperature. Ex. Extrema, Precipitation, Humidity. If not set, it will default to Extrema (High/Low) if available, if not available then Precipitation and if precipitation isn't available then Humidity. When the card shows a daily forecast that starts with today, nothing is shown by default, because the first day already shows today's high and low.
 Round temperature:
   description: Check this if you would like to round all temperature values in the card to its nearest integer.
 Theme:
@@ -63,9 +63,9 @@ entity:
   type: string
 name:
   required: false
-  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [naming documentation](/dashboards/naming/).
+  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [Entity and card naming](/dashboards/naming/).
   type: [string, map, list]
-  default: Entity name
+  default: "[Default name of the entity](/dashboards/naming/#default-name)"
 show_current:
   required: false
   description: Show the current weather conditions above the forecast.
@@ -84,7 +84,7 @@ secondary_info_attribute:
   required: false
   description: Which attribute to display under the temperature.
   type: string
-  default: Defaults to `extrema` if available, if not available then `precipitation` and if precipitation isn't available then `humidity`.
+  default: Defaults to `extrema` if available, if not available then `precipitation` and if precipitation isn't available then `humidity`. If the card shows a daily forecast that starts with today, this line stays empty by default, because the first forecast day already shows today's high and low.
 round_temperature:
   required: false
   description: Round temperature values to the closest integer.
