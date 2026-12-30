@@ -1,19 +1,7 @@
 ---
-title: Grandstream Home
 description: Instructions on how to integrate Grandstream devices with Home Assistant.
-ha_categories:
-  - security_safety.doorbells_intercoms
 ha_release: 2026.11
-ha_iot_class: Local Polling
-ha_config_flow: true
-ha_codeowners:
-  - '@wtxu-gs'
 ha_domain: grandstream_home
-ha_platforms:
-  - sensor
-ha_integration_type: device
-ha_quality_scale: bronze
-ha_zeroconf: true
 ---
 
 The **Grandstream Home** {% term integration %} allows you to integrate [Grandstream](https://www.grandstream.com/) devices with Home Assistant for monitoring. This integration supports door access control systems (GDS372x, GSC356X).

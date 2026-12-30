@@ -133,39 +133,50 @@ Currently, only devices from the **"Home"** range are supported:
 - Control your smart coffee scales (tare/timer start) when a brew starts.
 - Turn on lights next to the machine while a brew is running.
 
-## Automations
+## La Marzocco automation examples
 
-Get started with these automation examples.
+Use the La Marzocco switches to prepare your machine the way you like it. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
-### Turn steamboiler on when machine is turned on
+{% include docs/paste_yaml_tip.md %}
 
-I often drink milk beverages in the morning and espresso in the afternoon, but forget to re-enable the steamboiler again, so this automation ensures that the steam boiler is always turned on, when the machine is turned on.
+### Automation: Turning on the steam boiler when the machine turns on
 
-{% details "Example YAML configuration" %}
+Make sure the steam boiler is on whenever the machine turns on. This helps if you turn off the steam boiler for espresso in the afternoon but want it back for milk drinks the next morning.
 
-```yaml
-alias: Turn steamboiler on when machine is turned on
-description: Ensure the steamboiler is on, when the machine gets turned on
-triggers:
-  - trigger: state
-    entity_id:
-      - switch.mr000000
-    from: "off"
-    to: "on"
-conditions:
-  - condition: state
-    entity_id: switch.mr000000_steam_boiler
-    state: "off"
-actions:
-  - action: switch.turn_on
-    target:
+- **Trigger**: State changed
+  - **Entity**: Your machine (`switch.mr000000`)
+  - **From**: Off
+  - **To**: On
+- **Condition**: State
+  - **Entity**: Your machine Steam boiler (`switch.mr000000_steam_boiler`)
+  - **State**: Off
+- **Action**: Turn on switch
+  - **Target**: Your machine Steam boiler (`switch.mr000000_steam_boiler`)
+
+{% details "YAML example for turning on the steam boiler" %}
+
+Replace the entity IDs with the ones of your machine.
+
+{% example %}
+automation: |
+  alias: "Turn on the steam boiler when the machine turns on"
+  triggers:
+    - trigger: state
+      entity_id: switch.mr000000
+      from: "off"
+      to: "on"
+  conditions:
+    - condition: state
       entity_id: switch.mr000000_steam_boiler
-    data: {}
-mode: single
+      state: "off"
+  actions:
+    - action: switch.turn_on
+      target:
+        entity_id: switch.mr000000_steam_boiler
+{% endexample %}
 
-```
 {% enddetails %}
-  
+
 ## Known Limitations
 
 - Only La Marzocco native app accounts are supported, social logins (Google, Apple & WeChat) are not supported

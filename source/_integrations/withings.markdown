@@ -85,7 +85,7 @@ You do not enter the webhook URL anywhere in the integration. Home Assistant bui
 
 Home Assistant prefers the **Internet** URL and falls back to the **Local Network** URL. For Withings webhooks to register successfully, the URL that Home Assistant selects must be a public HTTPS URL on port 443 with a valid certificate.
 
-If you use Home Assistant Cloud from [Nabu Casa](https://www.nabucasa.com/), a cloudhook is registered instead. Cloudhooks meet all requirements above automatically and do not need any network configuration.
+If you use Home Assistant Link from [Nabu Casa](https://www.nabucasa.com/), a cloudhook is registered instead. Cloudhooks meet all requirements above automatically and do not need any network configuration.
 
 #### Changing the webhook URL
 
@@ -108,6 +108,29 @@ For example, measurement sensors like weight only work when data has been regist
 Sleep sensors are only created if the {% term integration %} can find sleep data for you within the last day.
 
 Workout {% term calendar %} and the workout and activity sensors show if the latest available data point is no older than 14 days.
+
+### Basal metabolic rate
+
+The **Basal metabolic rate** sensor shows your estimated daily energy requirement at rest in kilocalories per day (kcal/day). It is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) and is created only when Withings returns this measurement.
+
+Withings lists basal metabolic rate as requiring its Advanced Biomarkers API plan. See [Withings' available health data](https://developer.withings.com/developer-guide/v3/data-api/all-available-health-data/) for supported devices and API availability.
+
+### Metabolic age
+
+The **Metabolic age** sensor shows the metabolic age that Withings estimates for you, in years. It is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) and is created only when Withings returns this measurement. To find out which devices measure it, see [Withings' available health data](https://developer.withings.com/developer-guide/v3/data-api/all-available-health-data/).
+
+### Sleep sensors that are disabled by default
+
+The following sleep sensors show data from your last night's sleep. They are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity). Like all sleep sensors, they are only created if there is sleep data from the last day.
+
+- **Total sleep time**: How long you slept, in hours.
+- **Time in bed**: How long you were in bed, in hours.
+- **Awake after sleep onset**: How long you were awake after you first fell asleep, in hours.
+- **Sleep efficiency**: How much of your time in bed you slept, in percent.
+- **REM sleep phases**: How many REM sleep phases you had.
+- **Out of bed count**: How many times you got out of bed.
+- **Heart rate variability at sleep start** and **Heart rate variability at sleep end**: Your average heart rate variability at the start and at the end of the night, in milliseconds.
+- **Apnea-hypopnea index**: How many times per hour your breathing stopped or became very shallow while you slept, in events per hour. Withings only provides this value in some regions and for some devices. If Withings has no value for the night, the sensor shows **Unknown**.
 
 ## Removing the integration
 

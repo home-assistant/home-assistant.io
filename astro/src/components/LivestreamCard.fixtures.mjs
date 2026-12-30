@@ -5,6 +5,7 @@
 // ended within the last 12.
 export default {
   title: "Livestream card",
+  width: "24rem",
   description:
     "A channel's live, upcoming or just-ended stream, with a countdown " +
     "or a muted embed. Hidden when there is no stream.",

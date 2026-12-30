@@ -174,33 +174,7 @@ This applies to these three limits only. The `Battery minimum reserve` and `Batt
 
 `Battery charge power limit` limits charging _power_. It is not a "charge to 80 %" setting. The inverter exposes no maximum state of charge over Modbus at all; only the minimum reserve.
 
-A charge ceiling can be built as an automation instead, using the battery's state of charge sensor and the charge power limit:
-
-```yaml
-automation:
-  - alias: "Stop charging the battery at 80%"
-    triggers:
-      - trigger: numeric_state
-        entity_id: sensor.byd_battery_box_premium_hv_state_of_charge
-        above: 80
-    actions:
-      - action: number.set_value
-        target:
-          entity_id: number.gen24_battery_charge_power_limit
-        data:
-          value: 0
-  - alias: "Allow charging the battery again below 75%"
-    triggers:
-      - trigger: numeric_state
-        entity_id: sensor.byd_battery_box_premium_hv_state_of_charge
-        below: 75
-    actions:
-      - action: number.set_value
-        target:
-          entity_id: number.gen24_battery_charge_power_limit
-        data:
-          value: 100
-```
+A charge ceiling can be built as an automation instead, using the battery's state of charge sensor and the charge power limit. See the automations to [stop charging the battery at 80%](#automation-stop-charging-the-battery-at-80) and to [allow charging the battery again below 75%](#automation-allow-charging-the-battery-again-below-75).
 
 `Battery charge power limiting` has to be on for this to take effect. Discharging is limited by its own setpoint, so the battery still supplies the house while charging is held at `0 %`. If Home Assistant stops running, the inverter keeps the last setpoint and switch state until you change them again, unless **Revert the power and battery limits if Home Assistant stops** is on. See [Falling back to the inverter's own settings](#falling-back-to-the-inverters-own-settings).
 
@@ -213,43 +187,9 @@ The battery limits range from `-100 %` to `100 %`, and a negative value reverses
 - With both limits on, the charge limit plus the discharge limit must not be below `0 %`. The inverter refuses anything else, including both limits negative at once, and Home Assistant rejects such a change with an error before sending it. With a `Battery charge power limit` of `40 %` on, for example, a discharge limit of `-100 %` is refused, while `-40 %` will force a charge at `40 %`.
 - Forcing replaces the value of the limit it uses. If that limit was set to something else before, set it back yourself afterwards.
 
-To charge the battery from the grid during a cheap night tariff, with grid charging allowed on the inverter (see above) and `Battery charge power limiting` off or at `100 %`:
+To charge the battery from the grid during a cheap night tariff, with grid charging allowed on the inverter (see above) and `Battery charge power limiting` off or at `100 %`, see the automations to [charge the battery from the grid at night](#automation-charge-the-battery-from-the-grid-at-night) and to [stop charging the battery from the grid in the morning](#automation-stop-charging-the-battery-from-the-grid-in-the-morning).
 
-```yaml
-automation:
-  - alias: "Charge the battery from the grid at night"
-    triggers:
-      - trigger: time
-        at: "02:00:00"
-    actions:
-      - action: number.set_value
-        target:
-          entity_id: number.gen24_battery_discharge_power_limit
-        data:
-          value: -100
-      - action: switch.turn_on
-        target:
-          entity_id:
-            - switch.gen24_battery_discharge_power_limiting
-            - switch.gen24_battery_grid_charging
-  - alias: "Stop charging the battery from the grid in the morning"
-    triggers:
-      - trigger: time
-        at: "06:00:00"
-    actions:
-      - action: number.set_value
-        target:
-          entity_id: number.gen24_battery_discharge_power_limit
-        data:
-          value: 100
-      - action: switch.turn_off
-        target:
-          entity_id:
-            - switch.gen24_battery_discharge_power_limiting
-            - switch.gen24_battery_grid_charging
-```
-
-With a lower charge limit on, the `-100 %` is refused, as the two limits would add up to less than `0 %`. That includes the charge ceiling example above, which holds the charge limit at `0 %`, so the two examples can't be combined unchanged: either turn `Battery charge power limiting` off for the night, or force with no more than the charge limit, for example `-40 %` at a charge limit of `40 %`.
+With a lower charge limit on, the `-100 %` is refused, as the two limits would add up to less than `0 %`. That includes the [charge ceiling example](#automation-stop-charging-the-battery-at-80), which holds the charge limit at `0 %`, so the two examples can't be combined unchanged: either turn `Battery charge power limiting` off for the night, or force with no more than the charge limit, for example `-40 %` at a charge limit of `40 %`.
 
 Unless **Revert the power and battery limits if Home Assistant stops** is on, a forced charge stays on the inverter if Home Assistant stops running, so the battery keeps charging from the grid until the limit is changed again. See [Falling back to the inverter's own settings](#falling-back-to-the-inverters-own-settings).
 
@@ -287,42 +227,192 @@ Recommended energy dashboard configuration for meter location in consumption pat
 1. Use [Riemann sum](/integrations/integration/) to integrate `SolarNet Power grid import` and `SolarNet Power grid export` entities into energy values (Wh or kWh).
 2. Use these energy entities for `Grid consumption` and `Return to grid` in the energy dashboard configuration.
 
-## Example automation
+## Fronius automation examples
 
-The following {% term automation %} toggles a switch when the solar production crosses certain thresholds:
+Use the Fronius sensors and Modbus TCP controls to react to your solar production and to manage your battery. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
-```yaml
-description: "Turn on switch when PV power is above 1000 W and turn it off below 50 W."
-mode: single
-triggers:
-  - trigger: state
-    entity_id:
-      - sensor.solarnet_power_photovoltaics
-conditions: []
-actions:
-  - choose:
-      - conditions:
-          - condition: numeric_state
-            entity_id: sensor.solarnet_power_photovoltaics
-            above: 1000
-        sequence:
-          - action: switch.turn_on
-            metadata: {}
-            data: {}
-            target:
-              entity_id: switch.swtest
-      - conditions:
-          - condition: numeric_state
-            entity_id: sensor.solarnet_power_photovoltaics
-            below: 50
-        sequence:
-          - action: switch.turn_off
-            metadata: {}
-            data: {}
-            target:
-              entity_id: switch.swtest
+{% include docs/paste_yaml_tip.md %}
 
-```
+### Automation: Toggle a switch on solar production
+
+Turn on a switch when the solar production rises above 1000 W, and turn it off again when it drops below 50 W.
+
+- **Trigger**: State changed
+  - **Entity**: SolarNet Power photovoltaics (`sensor.solarnet_power_photovoltaics`)
+- **Action**: Choose
+  - **Option 1**: Numeric state, SolarNet Power photovoltaics above `1000`, then Turn on switch, with the target Swtest (`switch.swtest`)
+  - **Option 2**: Numeric state, SolarNet Power photovoltaics below `50`, then Turn off switch, with the target Swtest (`switch.swtest`)
+
+{% details "YAML example for toggling a switch on solar production" %}
+
+Replace the entity IDs with the ones of your SolarNet photovoltaics power sensor and switch.
+
+{% example %}
+automation: |
+  alias: "Toggle a switch on solar production"
+  description: "Turn on switch above 1000 W PV power, turn it off below 50 W."
+  triggers:
+    - trigger: state
+      entity_id: sensor.solarnet_power_photovoltaics
+  actions:
+    - choose:
+        - conditions:
+            - condition: numeric_state
+              entity_id: sensor.solarnet_power_photovoltaics
+              above: 1000
+          sequence:
+            - action: switch.turn_on
+              target:
+                entity_id: switch.swtest
+        - conditions:
+            - condition: numeric_state
+              entity_id: sensor.solarnet_power_photovoltaics
+              below: 50
+          sequence:
+            - action: switch.turn_off
+              target:
+                entity_id: switch.swtest
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Stop charging the battery at 80%
+
+Set the battery charge power limit to `0 %` when the battery is charged above 80%. Together with [Allow charging the battery again below 75%](#automation-allow-charging-the-battery-again-below-75), this builds the [charge ceiling](#the-battery-limits-are-power-not-a-charge-level). `Battery charge power limiting` has to be on.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: BYD Battery-Box Premium HV State of charge (`sensor.byd_battery_box_premium_hv_state_of_charge`)
+  - **Above**: `80`
+- **Action**: Set number value
+  - **Target**: GEN24 Battery charge power limit (`number.gen24_battery_charge_power_limit`)
+  - **Value**: `0`
+
+{% details "YAML example for stopping the battery charge at 80%" %}
+
+Replace the entity IDs with the ones of your battery state of charge sensor and inverter.
+
+{% example %}
+automation: |
+  alias: "Stop charging the battery at 80%"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.byd_battery_box_premium_hv_state_of_charge
+      above: 80
+  actions:
+    - action: number.set_value
+      target:
+        entity_id: number.gen24_battery_charge_power_limit
+      data:
+        value: 0
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Allow charging the battery again below 75%
+
+Set the battery charge power limit back to `100 %` when the battery drops below 75%.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: BYD Battery-Box Premium HV State of charge (`sensor.byd_battery_box_premium_hv_state_of_charge`)
+  - **Below**: `75`
+- **Action**: Set number value
+  - **Target**: GEN24 Battery charge power limit (`number.gen24_battery_charge_power_limit`)
+  - **Value**: `100`
+
+{% details "YAML example for allowing the battery to charge again" %}
+
+Replace the entity IDs with the ones of your battery state of charge sensor and inverter.
+
+{% example %}
+automation: |
+  alias: "Allow charging the battery again below 75%"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.byd_battery_box_premium_hv_state_of_charge
+      below: 75
+  actions:
+    - action: number.set_value
+      target:
+        entity_id: number.gen24_battery_charge_power_limit
+      data:
+        value: 100
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Charge the battery from the grid at night
+
+At 02:00, [force the battery to charge](#forcing-the-battery-to-charge-or-discharge) at its full rate during a cheap night tariff. Grid charging has to be allowed on the inverter, and `Battery charge power limiting` has to be off or at `100 %`.
+
+- **Trigger**: Time
+  - **At time**: `02:00`
+- **Action**: Set number value
+  - **Target**: GEN24 Battery discharge power limit (`number.gen24_battery_discharge_power_limit`)
+  - **Value**: `-100`
+- **Action**: Turn on switch
+  - **Target**: GEN24 Battery discharge power limiting (`switch.gen24_battery_discharge_power_limiting`) and GEN24 Battery grid charging (`switch.gen24_battery_grid_charging`)
+
+{% details "YAML example for charging the battery from the grid at night" %}
+
+Replace the entity IDs with the ones of your inverter.
+
+{% example %}
+automation: |
+  alias: "Charge the battery from the grid at night"
+  triggers:
+    - trigger: time
+      at: "02:00:00"
+  actions:
+    - action: number.set_value
+      target:
+        entity_id: number.gen24_battery_discharge_power_limit
+      data:
+        value: -100
+    - action: switch.turn_on
+      target:
+        entity_id:
+          - switch.gen24_battery_discharge_power_limiting
+          - switch.gen24_battery_grid_charging
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Stop charging the battery from the grid in the morning
+
+At 06:00, set the battery discharge power limit back to `100 %` and turn off the forced charging.
+
+- **Trigger**: Time
+  - **At time**: `06:00`
+- **Action**: Set number value
+  - **Target**: GEN24 Battery discharge power limit (`number.gen24_battery_discharge_power_limit`)
+  - **Value**: `100`
+- **Action**: Turn off switch
+  - **Target**: GEN24 Battery discharge power limiting (`switch.gen24_battery_discharge_power_limiting`) and GEN24 Battery grid charging (`switch.gen24_battery_grid_charging`)
+
+{% details "YAML example for stopping the battery charge in the morning" %}
+
+Replace the entity IDs with the ones of your inverter.
+
+{% example %}
+automation: |
+  alias: "Stop charging the battery from the grid in the morning"
+  triggers:
+    - trigger: time
+      at: "06:00:00"
+  actions:
+    - action: number.set_value
+      target:
+        entity_id: number.gen24_battery_discharge_power_limit
+      data:
+        value: 100
+    - action: switch.turn_off
+      target:
+        entity_id:
+          - switch.gen24_battery_discharge_power_limiting
+          - switch.gen24_battery_grid_charging
+{% endexample %}
+
+{% enddetails %}
 
 ## Note
 

@@ -11,8 +11,8 @@ related:
     title: Categories
   - docs: /template-functions/#area
     title: Using areas in templates
-  - docs: /dashboards/dashboards/#home-dashboard
-    title: Home dashboard
+  - docs: /dashboards/dashboards/#overview-dashboard
+    title: Overview dashboard
 ---
 
 An area in Home Assistant is a logical grouping of {% term devices %} and {% term entities %} that are meant to match areas (or rooms) in the physical world of your home. Areas allow you to target an entire group of devices with an action.
@@ -66,6 +66,15 @@ When you assign a device to an area, its entities are in that area too, unless y
 3. Turn off **Use device area**, select the area, and then select **Update**.
    - An entity without a name of its own always uses the area of its device.
 
+An entity with its own area belongs to that area, for example, when you target the area in an automation.
+Assigning an entity its own area also has these effects:
+
+- The entity keeps its own area when you move its device to another area later.
+  To make the entity follow the area of its device again, turn on **Use device area** in the entity settings.
+- By default, the entity is shown with its own name, without the name of its device.
+  For example, the `Outdoor temperature` sensor of a device called `Heating controller` is shown as `Outdoor temperature` instead of `Heating controller Outdoor temperature`.
+  For more information, refer to [Default name](/dashboards/naming/#default-name).
+
 ## Assigning an area to multiple items
 
 You can assign an area to multiple items at once in the {% term automation %}, {% term scene %}, {% term script %}, and {% term device %} pages.
@@ -73,11 +82,12 @@ You can assign an area to multiple items at once in the {% term automation %}, {
 1. Depending on what you want to assign, go to one of the following pages:
    - For automations, scripts, or scenes {% my automations title="**Settings** > **Automations & scenes**" %} and open the respective tab.
    - For devices, go to {% my devices title="**Settings** > **Devices & services** > **Devices**" %}.
-2. In the list, [select all the items](/docs/organizing/tables#selecting-multiple-items-in-a-table) you want to assign to an area.
+2. Optional: To list only the items that don't have an area yet, [filter the table](/docs/organizing/tables#filtering-items-in-a-table) by **No area**.
+3. In the list, [select all the items](/docs/organizing/tables#selecting-multiple-items-in-a-table) you want to assign to an area.
 
     ![Screenshot showing how to assign multiple devices to an area](/images/organizing/area_assign_devices.png)
 
-3. In the top right corner, select **Move to area** and select the target area from the list.
+4. In the top right corner, select **Move to area** and select the target area from the list.
 
 ## Assigning an area to a device from the devices dashboard
 
@@ -131,3 +141,34 @@ Follow these steps to delete an area. It will be removed from the floor it was a
 3. To confirm, select **Delete**.
    - Result: The area is deleted. Its devices are no longer assigned to any area.
 4. Adjust or delete the automations and scripts that used this area, and assign its devices to a new area.
+
+## Troubleshooting
+
+{% details "Entity … has an area but no name of its own" %}
+
+### Symptom: "Entity … has an area but no name of its own"
+
+Under {% my repairs title="**Settings** > **System** > **Repairs**" %}, Home Assistant shows **Entity … has an area but no name of its own**. The title shows the entity ID of the affected entity.
+
+#### Description
+
+An entity without a name of its own is the main entity of its device.
+It represents the device, so it's shown with the name of the device and always uses the area of the device.
+The affected entity has no name of its own, but it has an area of its own, and Home Assistant doesn't support that combination.
+This can happen, for example, when the integration that provides the entity removes the entity's name.
+
+#### Resolution
+
+Decide whether the entity should stay the main entity of its device, or have its own name and area:
+
+1. In the repair, select **entity settings**.
+2. Choose one of the following:
+   - To keep the entity as the main entity of its device, turn on **Use device area**.
+     The entity is then in the same area as its device, and is still shown with the name of the device.
+   - To keep the entity in its own area, turn off **Main entity of the device**, and enter a **Name** for the entity.
+     The entity then keeps its own area, and is shown with its own name, without the name of the device.
+     For more information, refer to [Recommendations on entity naming and related elements](/docs/configuration/customizing-entities/#recommendations-on-entity-naming-and-related-elements).
+3. Select **Update**.
+   - Result: The repair goes away.
+
+{% enddetails %}

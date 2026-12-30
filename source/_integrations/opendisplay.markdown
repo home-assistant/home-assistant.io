@@ -56,8 +56,10 @@ Devices configured with [OpenDisplay Flex](https://opendisplay.org/protocol/flex
 
 [OpenDisplay Flex](https://opendisplay.org/protocol/flex-standard.html) devices with configured physical inputs provide {% term event %} entities. Home Assistant creates one event entity for each physical button.
 
-- `button_down`: The button was pressed.
-- `button_up`: The button was released.
+- `press_start`: The button was pressed.
+- `press_end`: The button was released.
+
+To start an automation when you press a button, use the [Button pressed](/triggers/button.pressed/) trigger.
 
 {% note %}
 Home Assistant detects button events by comparing Bluetooth Low Energy advertisements, so it does not need an active Bluetooth connection. A press and release that happens between two advertisements might not be detected.
@@ -67,7 +69,7 @@ Home Assistant detects button events by comparing Bluetooth Low Energy advertise
 
 ## OpenDisplay automation examples
 
-You can use automations to show information or images at useful times.
+You can use automations to show information or images at useful times. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
 {% include docs/paste_yaml_tip.md %}
 
@@ -75,12 +77,15 @@ You can use automations to show information or images at useful times.
 
 Show an image from your media folder on the display each morning.
 
-- **Trigger**: Time: 07:00:00
-- **Action**: OpenDisplay: Upload image
+- **Trigger**: Time
+  - **At time**: `07:00:00`
+- **Action**: Upload image
   - **Device**: Your OpenDisplay device
   - **Image**: The image to show
 
-{% details "Show example YAML" %}
+{% details "YAML example for showing a daily image every morning" %}
+
+Replace `a1b2c3d4e5f6` with the device ID of your OpenDisplay device, and the image path with the one of your image. To find the device ID, go to {% my devices title="**Settings** > **Devices & services** > **Devices**" %} and select your OpenDisplay device: the device ID is the last part of the page address.
 
 {% example %}
 automation: |
@@ -104,11 +109,13 @@ automation: |
 Change the display image when the sun sets.
 
 - **Trigger**: Sunset
-- **Action**: OpenDisplay: Upload image
+- **Action**: Upload image
   - **Device**: Your OpenDisplay device
   - **Image**: The image to show
 
-{% details "Show example YAML" %}
+{% details "YAML example for showing an image at sunset" %}
+
+Replace `a1b2c3d4e5f6` with the device ID of your OpenDisplay device, and the image path with the one of your image. To find the device ID, go to {% my devices title="**Settings** > **Devices & services** > **Devices**" %} and select your OpenDisplay device: the device ID is the last part of the page address.
 
 {% example %}
 automation: |

@@ -181,115 +181,160 @@ For details about each of these entities, see the descriptions above under [**Se
 
 {% include integrations/actions.md %}
 
-## Automations
+## Habitica automation examples
 
-Get started with these automation examples for Habitica, each featuring ready-to-use blueprints!
-
-### Auto-accept quest invitation
-
-Automatically accepts quest invitations from your Habitica party and creates a persistent notification to inform you when a quest has been successfully accepted.
-
-{% my blueprint_import badge blueprint_url="https://community.home-assistant.io/t/habitica-auto-accept-quest-invitation/791002" %}
-
-{% details "Example YAML configuration" %}
-
-```yaml
-triggers:
-  - trigger: state
-    entity_id: binary_sensor.habitica_pending_quest_invitation
-    from: "off"
-    to: "on"
-actions:
-  - action: habitica.accept_quest
-    data:
-      config_entry: config_entry_id
-    response_variable: action_response
-  - action: notify.persistent_notification
-    data:
-      title: You have been invited to a quest!
-      message: >-
-        ![{{action_response["key"]}}](https://habitica-assets.s3.amazonaws.com/mobileApp/images/inventory_quest_scroll_{{action_response["key"]}}.png)
-
-        The invitation has been accepted, and the quest {% if
-        action_response["active"] %}has already started{% else %}is waiting
-        for other party members to join{% endif %}.
-```
-
-{% enddetails %}
+Get started with these automation examples for Habitica, each featuring ready-to-use blueprints! Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
 {% note %}
 When creating automations, be mindful of the [rate limits](#known-limitations). Frequent triggers or multiple concurrent automations can quickly exceed the allowed number of requests.
 {% endnote %}
 
-### Create "Empty the dishwasher" to-do
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Auto-accept quest invitation
+
+Automatically accepts quest invitations from your Habitica party and creates a persistent notification to inform you when a quest has been successfully accepted.
+
+{% my blueprint_import badge blueprint_url="https://community.home-assistant.io/t/habitica-auto-accept-quest-invitation/791002" %}
+
+- **Trigger**: State changed
+  - **Entity**: Habitica Pending quest invitation (`binary_sensor.habitica_pending_quest_invitation`)
+  - **From**: Off
+  - **To**: On
+- **Action**: Accept a quest invitation
+  - **Select character**: Your Habitica character
+  - **Response variable**: `action_response`
+- **Action**: Send a persistent notification
+  - **Title**: `You have been invited to a quest!`
+  - **Message**: The quest scroll image and status, using the template from the YAML example
+
+{% details "YAML example for auto-accepting quest invitations" %}
+
+Replace the entity ID with the one of your Habitica pending quest invitation sensor, and `YOUR_CONFIG_ENTRY_ID` with the config entry ID of your Habitica character (in the UI, select it in **Select character**).
+
+{% example %}
+automation: |
+  alias: "Auto-accept quest invitation"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.habitica_pending_quest_invitation
+      from: "off"
+      to: "on"
+  actions:
+    - action: habitica.accept_quest
+      data:
+        config_entry: YOUR_CONFIG_ENTRY_ID
+      response_variable: action_response
+    - action: notify.persistent_notification
+      data:
+        title: "You have been invited to a quest!"
+        message: >
+          {% set key = action_response["key"] %}
+          {% set img = "https://habitica-assets.s3.amazonaws.com/mobileApp/"
+          ~ "images/inventory_quest_scroll_" ~ key ~ ".png" %}
+          ![{{ key }}]({{ img }})
+
+          The invitation has been accepted, and the quest {% if
+          action_response["active"] %}has already started{% else %}is waiting
+          for other party members to join{% endif %}.
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Create "Empty the dishwasher" to-do
 
 Automatically create a Habitica to-do when the dishwasher finishes its cycle.
 
 {% my blueprint_import badge blueprint_url="https://community.home-assistant.io/t/habitica-create-to-do-when-dishwasher-finishes-its-cycle/786625" %}
 
-{% details "Example YAML configuration" %}
+- **Trigger**: State changed
+  - **Entity**: Dishwasher (`sensor.dishwasher`)
+  - **From**: `on`
+  - **To**: `off`
+- **Action**: Add to-do list item
+  - **Target**: Habitica To-Do's (`todo.habitica_to_dos`)
+  - **Item name**: `Empty the dishwasher 🥣🍽️`
+  - **Due date**: Today, using the template from the YAML example
+  - **Description**: `Empty the clean dishes from the dishwasher and load any dirty dishes that are waiting.`
 
-```yaml
-triggers:
-  - trigger: state
-    entity_id: sensor.dishwasher
-    from: "on"
-    to: "off"
+{% details "YAML example for creating a dishwasher to-do" %}
 
-actions:
-  - action: todo.add_item
-    data:
-      item: "Empty the dishwasher 🥣🍽️"
-      due_date: "{{now().date()}}"
-      description: "Empty the clean dishes from the dishwasher and load any dirty dishes that are waiting."
-    target:
-      entity_id: todo.habitica_to_dos
-```
+Replace the entity IDs with the ones of your dishwasher sensor and Habitica to-do list.
+
+{% example %}
+automation: |
+  alias: "Create Empty the dishwasher to-do"
+  triggers:
+    - trigger: state
+      entity_id: sensor.dishwasher
+      from: "on"
+      to: "off"
+  actions:
+    - action: todo.add_item
+      target:
+        entity_id: todo.habitica_to_dos
+      data:
+        item: "Empty the dishwasher 🥣🍽️"
+        due_date: "{{ now().date() }}"
+        description: >
+          Empty the clean dishes from the dishwasher and load any dirty dishes
+          that are waiting.
+{% endexample %}
 
 {% enddetails %}
 
-### Complete toothbrushing tasks on your Habitica Dailies list
+### Automation: Complete toothbrushing tasks on your Habitica Dailies list
 
-Automatically mark your morning and evening toothbrushing dailies as complete when your toothbrush usage is detected.
+Automatically mark your morning and evening toothbrushing dailies as complete when your toothbrush usage is detected. The trigger waits 10 seconds to avoid false triggers.
 
 {% my blueprint_import badge blueprint_url="https://community.home-assistant.io/t/habitica-complete-toothbrushing-tasks-on-your-habitica-dailies-list/786631" %}
 
-{% details "Example YAML configuration" %}
+- **Trigger**: State changed
+  - **Entity**: Oral-B toothbrush state (`sensor.oralb_toothbrush_state`)
+  - **To**: Running
+  - **For at least**: 10 seconds
+- **Action**: Choose
+  - **Option 1**: Time, after `05:00` and before `12:00`, then Update to-do list item, with the target Habitica Dailies (`todo.habitica_dailies`), the item name or UID `Brush your teeth in the morning 🪥`, and **Set status** Completed
+  - **Option 2**: Time, after `18:00` and before `23:59`, then Update to-do list item, with the target Habitica Dailies (`todo.habitica_dailies`), the item name or UID `Brush your teeth before bed 🪥`, and **Set status** Completed
 
-```yaml
-triggers:
-  - trigger: state
-    entity_id: sensor.oralb_toothbrush_state
-    to: "running"
-    for:
-      hours: 0
-      minutes: 0
-      seconds: 10 # Time delay for debouncing to avoid false triggers
-actions:
-  - choose:
-      - conditions:
-          - condition: time
-            after: "05:00:00"
-            before: "12:00:00"
-        sequence:
-          - action: todo.update_item
-            data:
-              item: "Brush your teeth in the morning 🪥"
-              status: completed
-            target:
-              entity_id: todo.habitica_dailies
-      - conditions: 
-          - condition: time
-            after: "18:00:00"
-            before: "23:59:00"
-        sequence:
-          - action: todo.update_item
-            data:
-              item: "Brush your teeth before bed 🪥"
-              status: completed
-            target:
-              entity_id: todo.habitica_dailies
-```
+{% details "YAML example for completing toothbrushing dailies" %}
+
+Replace the entity IDs with the ones of your toothbrush sensor and Habitica dailies list.
+
+{% example %}
+automation: |
+  alias: "Complete toothbrushing dailies"
+  triggers:
+    - trigger: state
+      entity_id: sensor.oralb_toothbrush_state
+      to: "running"
+      for:
+        seconds: 10
+  actions:
+    - choose:
+        - conditions:
+            - condition: time
+              after: "05:00:00"
+              before: "12:00:00"
+          sequence:
+            - action: todo.update_item
+              target:
+                entity_id: todo.habitica_dailies
+              data:
+                item: "Brush your teeth in the morning 🪥"
+                status: completed
+        - conditions:
+            - condition: time
+              after: "18:00:00"
+              before: "23:59:00"
+          sequence:
+            - action: todo.update_item
+              target:
+                entity_id: todo.habitica_dailies
+              data:
+                item: "Brush your teeth before bed 🪥"
+                status: completed
+{% endexample %}
 
 {% enddetails %}
 

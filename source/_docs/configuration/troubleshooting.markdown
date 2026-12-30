@@ -139,10 +139,11 @@ This can have many causes, such as a problem with the device or service, the net
 
 ##### Resolution
 
-1. Check [the logs](/integrations/logger/#viewing-logs) for errors related to the integration.
+1. [Check the health of the integration](#checking-the-health-of-an-integration).
+2. Check [the logs](/integrations/logger/#viewing-logs) for errors related to the integration.
    - To get more details, [turn on debug logging](#enabling-debug-logging) for the integration.
-2. Check the troubleshooting section on the documentation page of the integration.
-3. If you can't find the cause, [report the issue](/help/reporting_issues/) and include the logs.
+3. Check the troubleshooting section on the documentation page of the integration.
+4. If you can't find the cause, [report the issue](/help/reporting_issues/) and include the logs.
 
 {% enddetails %}
 
@@ -191,9 +192,116 @@ The entity name must not start or end with an underscore. If you create an entit
 
 For instructions on how to change an entity name, refer to the section on [customizing entities](/docs/configuration/customizing-entities/).
 
+## Troubleshooting with AI
+
+AI can help you find out why an {% term integration %} doesn't work. You can ask a {% term "conversation agent" %} in {% term Assist %}, or an {% term "AI app" %}, such as Claude or ChatGPT. With the **Home Assistant** set of {% term "AI tools" %}, a conversation agent or an AI app can read your logs, the status of your integrations, and information about your system. You can check the answers with the steps in [Debug logs and diagnostics](#debug-logs-and-diagnostics). AI can also help you configure Home Assistant. For details, refer to [Configuring Home Assistant with AI](/common-tasks/general/configuring-with-ai/).
+
+{% important %}
+**Risk of sharing sensitive information**
+
+The conversation agent or AI app sends what it reads to its AI provider. This includes your logs. The **Get logs** AI tool masks values that look like credentials, but it can't recognize every secret. Logs can also contain other sensitive information. For example, they can contain IP addresses, user names, or your location.
+
+To avoid this:
+
+- Before you ask, check what your logs contain. For details, refer to [Sensitive information in logs](/common-tasks/general/logs/#sensitive-information-in-logs).
+- Turn off debug logging when you don't need it. Debug logs often contain more sensitive information.
+- Use a local AI model. Then your logs don't leave your network. For example, use a conversation agent from [Ollama](/integrations/ollama/), which runs the AI model on a computer in your home. For an AI app, refer to [Asking an AI app](#asking-an-ai-app).
+{% endimportant %}
+
+### Asking a conversation agent in Assist
+
+You can ask a conversation agent in the Assist dialog of Home Assistant. The **Home Assistant** AI tools can also change things without asking you first. For example, they can reload an integration or perform actions. For details, refer to [Sets of AI tools](/integrations/llm/#sets-of-ai-tools).
+
+Prerequisites:
+
+- An administrator account in Home Assistant.
+- An assistant whose conversation agent uses the **Home Assistant** set of AI tools. For the steps, refer to [Setting up a separate assistant for the Home Assistant AI tools](/integrations/llm/#setting-up-a-separate-assistant-for-the-home-assistant-ai-tools).
+
+To ask a conversation agent in Assist:
+
+1. On a dashboard, in the top-right corner, select **Assist** {% icon "mdi:comment-processing-outline" %}.
+   - On a narrow screen, it's under **Menu** {% icon "mdi:dots-vertical" %}. On a computer, you can also press <kbd>A</kbd>.
+2. At the top of the dialog, select the name of the assistant, and choose the assistant that uses the Home Assistant AI tools.
+3. Describe the problem, and ask what causes it.
+   - For example, ask "Why isn't my integration working?" or "Which errors are in the logs?"
+4. Optional: To see what the conversation agent looked at, select **Show details** above the answer.
+   - Result: The details list the AI tools that the conversation agent used, with the result it got back.
+5. Check the answer before you act on it.
+   - The conversation agent can be wrong. Compare its answer with the [logs](/common-tasks/general/logs/).
+
+### Asking an AI app
+
+You can also ask an {% term "AI app" %}. For example, you can ask Claude, ChatGPT, Claude Code, Codex, or OpenCode. The AI app connects to Home Assistant through the [Model Context Protocol](/integrations/mcp_server/) integration. It then uses the same AI tools as a conversation agent.
+
+To keep your logs on your network, use an AI app with a local AI model. For example, OpenCode can use a model from an Ollama server on a computer in your home. For the steps, refer to [OpenCode](https://docs.ollama.com/integrations/opencode) in the Ollama documentation.
+
+Prerequisites:
+
+- An administrator account in Home Assistant.
+- An AI app that supports <abbr title="Model Context Protocol">MCP</abbr> servers.
+
+To ask an AI app:
+
+1. Connect your AI app to Home Assistant, and sign in with an administrator account.
+   - For the steps, refer to the [Prerequisites](/integrations/mcp_server/#prerequisites) and [Client configuration](/integrations/mcp_server/#client-configuration) in the Model Context Protocol documentation.
+   - Use the **Main URL**. The individual URLs ignore the configuration options of the integration, including **Read-only**.
+   - The AI app needs the **Home Assistant** set of AI tools. When you enable the integration, the main URL includes it. If you set it up earlier, check that **Expose all AI tools** is turned on, or that **Home Assistant** is selected under **AI tools**.
+2. Optional: To keep the AI app from changing anything, turn on **Read-only**. For details, refer to [Configuration options](/integrations/mcp_server/#configuration-options).
+   - This option only applies to the main URL. The individual URLs ignore it.
+   - Result: The AI app can still read your logs, but it can't change anything. For example, it can't reload integrations or perform actions.
+3. In the AI app, describe the problem, and ask what causes it.
+   - For example, ask "Why isn't my integration working?" or "Which errors are in the logs?"
+4. Check the answer before you act on it.
+   - The AI app can be wrong. Compare its answer with the [logs](/common-tasks/general/logs/).
+
+## Checking the health of an integration
+
+When an integration doesn't work as expected, check its health first. The health check shows in one place if the integration is set up, which of its entities are unavailable, and if there are open repairs or errors in the log. For most problems, it also links to the page where you can fix them.
+
+1. Go to {% my integrations title="**Settings** > **Devices & services**" %}, and select the integration.
+2. On the entry that has the problem, select **Menu** {% icon "mdi:dots-vertical" %} > **Health** {% icon "mdi:heart-pulse" %}.
+   - If you set up the integration more than once, the integration page lists an entry for each.
+   - Result: The **Health of …** dialog opens. At the top, it says if everything looks fine, if some things need a look, or if the integration has a problem.
+3. Check the lines below this summary:
+   - The state of the entry. For example, **Loaded** or **Failed setup, will retry**. If the setup failed, the line also shows the error.
+   - If the entry needs to be reauthenticated or reconfigured. To do this, select **Go to the integrations**.
+   - How many of its entities are available. The dialog lists up to 5 unavailable entities. To see all entities of the entry, select **View entities**.
+   - The number of open repairs. To see them, select **View repairs**.
+   - The number of errors and warnings in the recent log. To see them, select **View logs**. The logs open with a filter for the integration.
+   - How long the integration took to start.
+   - The repairs, the log messages, and the startup time are for the entire integration, not for one entry. If you set up the integration more than once, they can come from another entry.
+4. If the health check doesn't show the cause, [turn on debug logging](#enabling-debug-logging), or [download diagnostics](#downloading-diagnostics).
+
+## Problems during startup
+
+{% details "Home Assistant takes a long time to start" %}
+
+### Symptom: Home Assistant takes a long time to start
+
+After a restart, Home Assistant shows the **Home Assistant is starting** message at the bottom of the screen for a long time. Until startup is finished, some features are not available yet.
+
+#### Description
+
+Home Assistant sets up all integrations during startup. Startup is finished when all integrations are set up, or have failed to set up. An integration that waits for a device or service that doesn't respond can make startup take longer.
+
+#### Resolution
+
+These steps require administrator rights. The **Startup details** button is not shown to other users.
+
+1. While Home Assistant starts, select {% icon "mdi:information-outline" %} **Startup details** in the **Home Assistant is starting** message.
+   - The dialog shows which integrations are being set up at this moment, and for how long.
+   - After startup, it shows the slowest integrations and the integrations that failed to set up.
+   - For details, refer to [Following the startup of Home Assistant](/more-info/system-information/#following-the-startup-of-home-assistant).
+2. If startup is already finished, check the [integration startup times](/more-info/system-information/#viewing-integration-startup-times).
+3. For an integration that is slow or failed to set up, [check its health](#checking-the-health-of-an-integration).
+   - It often waits for a device or service that doesn't respond. Check that the device is on and connected to your network.
+4. If the cause is still unclear, [turn on debug logging](#enabling-debug-logging) for the integration, and restart Home Assistant. Debug logging stays on during the next startup.
+
+{% enddetails %}
+
 ## Debug logs and diagnostics
 
-When an integration doesn't work as expected, debug logs and diagnostics help find the cause. Debug logs show in detail what the integration does. Diagnostics describe how the integration is set up.
+When an integration doesn't work as expected, debug logs and diagnostics help find the cause. Debug logs show in detail what the integration does. Diagnostics describe how the integration is set up. Before you collect them, [check the health of the integration](#checking-the-health-of-an-integration).
 
 ### Enabling debug logging
 
@@ -204,20 +312,26 @@ Debug logging writes many messages, which uses disk space. Turn it off as soon a
 Debug logging stays on if you restart Home Assistant once, so the log also shows what happens during startup. After the next restart, it's off again.
 
 1. Go to {% my integrations title="**Settings** > **Devices & services**" %}, and select the integration.
+   - If the problem happens while you set up the integration, it isn't listed yet. To turn on debug logging before you add it, open its page directly: add `/config/integrations/integration/<domain>` to the address of your Home Assistant. Replace `<domain>` with the last part of the address of the integration's documentation page. For example, for `https://www.home-assistant.io/integrations/hue/`, use `hue`.
 2. Select **Menu** {% icon "mdi:dots-vertical" %} > **Enable debug logging**.
    - Result: The integration page shows **Debug logging enabled**.
 3. Make the problem happen again. If you want to follow the messages as they come in while you reproduce the problem, see [Viewing the live log of an integration](#viewing-the-live-log-of-an-integration).
-   - For example, run the automation that fails, or use the device that doesn't respond.
+   - For example, run the automation that fails, use the device that doesn't respond, or [add the integration](/getting-started/integration/#adding-integrations) again.
 4. To get the log, continue with [Disabling debug logging and downloading the log](#disabling-debug-logging-and-downloading-the-log).
 
 ### Disabling debug logging and downloading the log
 
-When you turn off debug logging, Home Assistant downloads the log right away. The log contains all messages of Home Assistant, including the debug messages of the integration.
+When you turn off debug logging, the integration page offers the log for download. The log contains all messages of Home Assistant, including the debug messages of the integration.
 
 1. Go to {% my integrations title="**Settings** > **Devices & services**" %}, and select the integration.
+   - If the integration isn't set up, open its page directly, as described in [Enabling debug logging](#enabling-debug-logging).
 2. Select **Menu** {% icon "mdi:dots-vertical" %} > **Disable debug logging**.
    - You can also select **Disable** next to **Debug logging enabled**.
+   - Result: The integration page shows **Debug log ready**. The message stays until you close it, turn on debug logging again, or leave the page.
+3. Select **Download**.
    - Result: Your browser saves the log as a file, for example, `home-assistant_<integration>_<date and time>.log`.
+
+If Home Assistant doesn't write a log file, for example, because the `HA_DISABLE_LOG_FILE` environment variable is set, a dialog tells you that no log can be downloaded.
 
 ### Viewing the live log of an integration
 

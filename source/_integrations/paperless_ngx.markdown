@@ -72,33 +72,48 @@ This integration provides {% term sensors %} for the following information from 
 | **Status sanity**        | Indicates the sanity of the Paperless-ngx documents.                           |
 | **Software**             | Indicates whether a new Paperless-ngx update ist available.                    |
 
-## Example automations
+## Paperless-ngx automation examples
 
-{% details "Send a push notification if a new document is available" %}
+Use the Paperless-ngx sensors to get notified about new documents. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
-```yaml
-alias: New document push notification
-description: Sends a push notification if a new document is available
-triggers:
-  - entity_id: sensor.paperless_documents_inbox
-    to: null
-    trigger: state
-conditions:
-  - condition: template
-    value_template: |
-      {% if trigger.from_state is not none and trigger.to_state is not none %}
-        {{ trigger.to_state.state > trigger.from_state.state }}
-      {% else %}
-        false
-      {% endif %}
-actions:
-  - action: notify.send_message
-    target:
-      entity_id: notify.my_device
-    metadata: {}
-    data:
-      message: A new document is available.
-```
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Notifying when a new document is available
+
+Send a push notification when the number of documents in the inbox goes up.
+
+- **Trigger**: State changed
+  - **Entity**: Your Paperless-ngx Documents in inbox (`sensor.paperless_ngx_documents_in_inbox`)
+- **Condition**: Template
+  - **Value template**: The template from the YAML example, which only continues when the number of documents went up
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Message**: `A new document is available.`
+
+{% details "YAML example for a new document notification" %}
+
+Replace the entity IDs with the ones of your Paperless-ngx documents in inbox sensor and notification device.
+
+{% example %}
+automation: |
+  alias: "New document push notification"
+  triggers:
+    - trigger: state
+      entity_id: sensor.paperless_ngx_documents_in_inbox
+  conditions:
+    - >
+      {{ trigger.from_state is not none
+         and trigger.to_state is not none
+         and trigger.to_state.state | int(0)
+         > trigger.from_state.state | int(0) }}
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: "A new document is available."
+{% endexample %}
+
 {% enddetails %}
 
 ## Data updates
