@@ -453,7 +453,7 @@ Data for an installed Enphase Enpower off-grid enabling switch is available in v
 
 #### Enpower select entities
 
-- **Enpower <abbr title="Enpower serial number">SN</abbr> Storage mode**: Current configured storage mode, `Full backup`, `Self consumption`, `Savings mode`. Changing the selection, in the UI or in an [action](#action-selectselect), will update the setting in the Envoy. Also see limitations, [No battery controls](#no-battery-controls).
+- **Enpower <abbr title="Enpower serial number">SN</abbr> Storage mode**: Current configured storage mode, `Full backup`, `Self consumption`, `Savings mode`. Changing the selection, in the UI or in an [action](#action-selectselect_option), will update the setting in the Envoy. Also see limitations, [No battery controls](#no-battery-controls).
 
 #### Enpower sensor entities
 
@@ -691,7 +691,9 @@ target:
   entity_id:
     - switch.enpower_12345678901001_grid_enabled
 data: {}
+```
 
+```yaml
 action: switch.turn_on
 data: {}
 target:
@@ -719,7 +721,7 @@ data:
   value: "25"
 ```
 
-### Action `select.select`
+### Action `select.select_option`
 
 This action changes the:
 
@@ -729,7 +731,7 @@ This action changes the:
 | Data attribute | Optional | Description |
 | - | - | - |
 | `entity_id` | no | Name(s) of entities. For example, `select.nc2_generator_action`. |
-| `option` | no | For relay modes: `powered`, `not_powered`, `schedule`, `none`. <br> For storage modes: `backup`, `self_consumption`, `savings` |
+| `option` | no | For the relay mode: `standard`, `battery`. <br> For the grid, microgrid, and generator actions: `powered`, `not_powered`, `schedule`, `none`. <br> For the storage mode: `backup`, `self_consumption`, `savings` |
 
 Example:
 
@@ -740,7 +742,9 @@ target:
     - select.nc2_generator_action
 data:
   option: not_powered
+```
 
+```yaml
 action: select.select_option
 target:
   entity_id:
