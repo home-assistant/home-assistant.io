@@ -8,7 +8,7 @@ The **Freebox** {% term integration %} allows you to observe and control [Freebo
 
 There is currently support for the following device types within Home Assistant:
 
-- [Sensor](#sensor) with metrics for connection speed, internal temperature, free partition space, missed calls, and LAN ports
+- [Sensor](#sensor) with metrics for connection speed, internal temperature, free partition space, missed calls, LAN ports, and Wi-Fi clients
 - [Binary sensor](#binary-sensor) for monitoring RAID array health and LAN port links
 - [Device tracker](#presence-detection) for connected devices
 - [Switch](#switch) to control Wi-Fi
@@ -82,6 +82,9 @@ The monitored metrics are:
 - Number of missed calls
 - Link speed of each LAN port, in Mbit/s
 - Receive and transmit rates of each LAN port, in kB/s (disabled by default)
+- Number of clients connected to each Wi-Fi network
+
+There is one Wi-Fi client sensor for each network and band. Sensors for new networks are added automatically.
 
 ## Binary sensor
 
