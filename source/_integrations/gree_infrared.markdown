@@ -98,8 +98,11 @@ The following examples show how to automate a Gree air conditioner. For more ide
 
 ### Automation: Cooling the bedroom before bedtime
 
-- **Trigger**: Time: 21:30
-- **Condition**: Numeric state: **Home** zone is above 0
+- **Trigger**: Time
+  - **At time**: 21:30
+- **Condition**: Numeric state
+  - **Entity**: Home (`zone.home`)
+  - **Above**: 0
 - **Action**: Set thermostat target temperature
   - **Target**: Gree AC (`climate.gree_ac`)
   - **Temperature**: 24
@@ -183,7 +186,7 @@ remote_receiver:
 
 ### The air conditioner does not respond to commands
 
-If the climate entity changes in Home Assistant but your air conditioner does not react, the infrared signal is probably not reaching the unit. Make sure the infrared emitter points at the receiver window of the unit and that nothing blocks the path between them. For more steps, refer to [The device does not respond to commands](/integrations/infrared/#the-device-does-not-respond-to-commands).
+If the climate entity changes in Home Assistant but your air conditioner does not react, the infrared signal is probably not reaching the unit. Make sure the infrared emitter points at the receiver window of the unit and that nothing blocks the path between them. For more steps, refer to [The device does not respond to commands](/connectivity/infrared/#the-device-does-not-respond-to-commands).
 
 If the unit reacts to most commands but not to one mode, your model probably does not have that mode. Check your remote or the manual of your unit.
 

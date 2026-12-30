@@ -16,6 +16,10 @@
     "modbus"
   ],
   "platforms": [
-    "sensor"
+    "binary_sensor",
+    "number",
+    "select",
+    "sensor",
+    "switch"
   ]
 }

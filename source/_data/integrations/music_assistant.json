@@ -21,9 +21,9 @@
     "media_player",
     "number",
     "select",
+    "sensor",
     "switch",
-    "text",
-    "time"
+    "text"
   ],
   "discovery": [
     "zeroconf"

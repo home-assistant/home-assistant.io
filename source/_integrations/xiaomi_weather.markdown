@@ -67,7 +67,8 @@ At 07:00, check whether your Xiaomi Weather entity's condition is **Rainy** and 
 
 Go to {% my automations title="**Settings** > **Automations & scenes**" %} and create an automation with these settings:
 
-- **Trigger**: Time: 07:00
+- **Trigger**: Time
+  - **At time**: 07:00
 - **Condition**: State
   - **Entity**: Your Xiaomi Weather entity
   - **State**: Rainy

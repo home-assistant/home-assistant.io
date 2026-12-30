@@ -1,10 +1,10 @@
 ---
-description: Integration to control Edifier speakers using an infrared transmitter.
+description: Integration to control Edifier speakers using an infrared emitter.
 ha_release: 2026.7
 ha_domain: edifier_infrared
 ---
 
-The **Edifier Infrared** {% term integration %} lets you control an Edifier speaker using any infrared transmitter previously configured in Home Assistant.
+The **Edifier Infrared** {% term integration %} lets you control an Edifier speaker using any infrared emitter previously configured in Home Assistant.
 
 Because the integration communicates over infrared, it operates in a one-way, fire-and-forget fashion: commands are sent to the speaker but there is no feedback channel to confirm the current state. The integration therefore uses assumed states.
 
@@ -19,8 +19,8 @@ For example, you can use an ESPHome device with an IR LED pointed at your Edifie
 {% configuration_basic %}
 Speaker model or remote profile:
   description: The Edifier speaker model or remote profile to control. Pick the option that best matches your hardware so the integration uses the right IR command set. Some options correspond to shared remote profiles rather than exact speaker model names.
-IR transmitter:
-  description: The infrared transmitter entity to use for sending commands. This must be an entity provided by a hardware integration (such as ESPHome) that has already been set up with an IR transmitter.
+Infrared emitter:
+  description: The infrared emitter entity to use for sending commands. This must be an entity provided by a hardware integration (such as ESPHome) that has already been set up with an IR emitter.
 {% endconfiguration_basic %}
 
 ## Supported devices
@@ -35,12 +35,14 @@ The integration supports the following Edifier speaker models and remote profile
 - R1855DB
 - R2000DB
 - R2730DB
+- RC1000W
 - RC10D1
 - RC13D
 - RC17A
 - RC20G
 - RC31A
 - RC80B
+- S1000W
 - S3000 Pro
 - S360DB
 
@@ -69,6 +71,7 @@ Some models also provide button entities for functionality that is not exposed b
 - **Optical**: Switches the speaker to its optical input.
 - **Coaxial**: Switches the speaker to its coaxial input.
 - **Optical / Coaxial**: Toggles between the optical and coaxial inputs.
+- **Wi-Fi**: Switches the speaker to its Wi-Fi input.
 - **Classic EQ**, **Dynamic EQ**, **Monitor EQ**, and **Vocal EQ**: Select the corresponding equalizer preset.
 - **FX on** and **FX off**: Turn the speaker's sound effects on or off.
 

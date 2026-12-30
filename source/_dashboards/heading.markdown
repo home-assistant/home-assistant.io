@@ -8,14 +8,13 @@ related:
     title: Card actions
   - docs: /dashboards/cards/
     title: Dashboard cards
+  - docs: /dashboards/content/
+    title: Card content
 ---
 
 The Heading card structures your dashboard by providing title, icon and navigation. This card supports [actions](/dashboards/actions/).
 
-<p class='img'>
-  <img src='/images/dashboards/heading_card.png' alt='Screenshot of heading cards'>
-  Screenshot of heading cards with entity badges and a button badge.
-</p>
+{% include dashboard/demo.html demo="heading_top" caption="Heading cards with entity badges and a button badge." %}
 
 ```yaml
 type: heading
@@ -64,7 +63,7 @@ The following badge types are available for heading cards:
 
 ### Entity badge
 
-The Entity badge allows you to display the state of an entity in the heading card.
+The entity badge shows information about an entity in the heading card, such as its state, name, or an attribute.
 
 ```yaml
 type: entity
@@ -80,10 +79,11 @@ entity:
   required: true
   description: Entity ID.
   type: string
-name:
+content:
   required: false
-  description: Overwrites the entity name. The name will be only displayed if `state_content` includes `name` token.
-  type: string
+  description: Text of the badge. Can be a string or a list of content parts. Set it to `false` to show only the icon. See [Card content](/dashboards/content/).
+  type: [string, list, boolean]
+  default: Depends on the entity type.
 icon:
   required: false
   description: Overwrites the entity icon.
@@ -98,16 +98,6 @@ show_icon:
   description: Show the icon
   type: boolean
   default: "true"
-show_state:
-  required: false
-  description: Show the state.
-  type: boolean
-  default: "false"
-state_content:
-  required: false
-  description: >
-    Content to display for the state. Can be `state`, `name`, `last_changed`, `last_updated`, or any attribute of the entity. Can be either a string with a single item, or a list of string items. Default depends on the entity domain.
-  type: [string, list]
 tap_action:
   required: false
   description: Action taken on card tap. See [action documentation](/dashboards/actions/#tap-action). By default, it will do nothing.
