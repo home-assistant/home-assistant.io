@@ -4,9 +4,9 @@ ha_release: 2027.1
 ha_domain: zendure
 ---
 
-The **Zendure** {% term integration %} lets you monitor [Zendure](https://zendure.com/) home energy storage systems, such as the SolarFlow 5 Max, directly over your local network.
-It reads the battery level and the solar, grid, battery, and home power flows of the device.
-You can use it to track your battery in the [energy dashboard](/home-energy-management/), or to start automations based on the battery level.
+The **Zendure** {% term integration %} lets you monitor and control [Zendure](https://zendure.com/) home energy storage systems, such as the SolarFlow 5 Max, directly over your local network.
+It reads the battery level and the solar, grid, battery, and home power flows of the device, and lets you adjust power and charge limits.
+You can use it to track your battery in the [energy dashboard](/home-energy-management/), adjust power limits, or start automations based on the battery level.
 
 All communication stays on your local network. The integration does not use the Zendure cloud and does not need a Zendure account or app token.
 
@@ -55,6 +55,12 @@ The integration also provides the following binary sensors. A binary sensor is o
 - **Reverse flow**: whether the device detects power flowing in the reverse direction.
 - **Battery calibration**: whether the device is calibrating the battery level (state of charge).
 
+The integration provides the following configuration numbers for adjusting device limits. A number entity is only added when the device reports the setting.
+
+- **Output limit**: maximum power (in W) the device delivers to your home. Ranges from 0 W up to the device's current **Maximum output power**.
+- **Input limit**: maximum power (in W) the device draws to charge. Ranges from 0 W up to the device's current **Maximum charge power**.
+- **Charge limit**: target maximum battery charge level (from 70% to 100%, in 1% steps).
+
 The following diagnostic sensors are also available:
 
 - **Temperature**: the device temperature.
@@ -64,8 +70,7 @@ The following diagnostic sensors are also available:
 
 ## Known limitations
 
-- **No authentication on the local interface**: any device on your network can read the Zendure device's data, not only Home Assistant. Keep the device on a trusted network, or on a separate network (VLAN) that only Home Assistant can reach.
-- **Read-only**: the integration does not change settings on the device yet. Use the Zendure app for that.
+- **No authentication on the local interface**: any device on your network can read and change settings on the Zendure device, not only Home Assistant. Keep the device on a trusted network, or on a separate network (VLAN) that only Home Assistant can reach.
 - **No automatic discovery**: you add the device with its IP address or hostname.
 - **No firmware updates**: the integration does not update the device firmware. Use the Zendure app.
 
