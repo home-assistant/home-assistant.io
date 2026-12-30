@@ -86,9 +86,13 @@ The button platform provides the following functionality:
 
 The `whirlpool` climate platform integrates Whirlpool air conditioning systems into Home Assistant, allowing control of the appliance through the user interface. The current inside temperature is also displayed on the thermostat card.
 
+On supported air conditioners, select **Auto** on the thermostat card to use Whirlpool's 6th Sense mode. The air conditioner chooses when to heat, cool, or run the fan. Home Assistant shows **Auto** as long as 6th Sense is active.
+
+To set a target temperature, switch to **Heat** or **Cool**. You can also use the **Set temperature** action to select one of these modes and set the temperature in a single step.
+
 The following actions are also available:
 
-- [**set_hvac_mode**](/integrations/climate/#action-set-hvac-mode) (`off`, `heat`, `cool`, `fan_only`)
+- [**set_hvac_mode**](/integrations/climate/#action-set-hvac-mode) (`off`, `heat`, `cool`, `fan_only`, and `auto` on supported models)
 - [**target temperature**](/integrations/climate/#action-set-temperature)
 - [**turn on/off**](/integrations/climate/#action-turn-on)
 - [**fan mode**](/integrations/climate/#action-set-fan-mode) (`low`, `medium`, `high`)
