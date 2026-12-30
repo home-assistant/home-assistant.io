@@ -187,7 +187,7 @@ If the client connects to your Plex server again later, Home Assistant adds it b
 
 Clients like Plex Web share a single **Plex Client Service** device. You can delete it when none of those clients are connected.
 
-You cannot delete the Plex server device itself. To remove a Plex server, [delete the integration entry](/common-tasks/general/#removing-an-integration-instance) instead.
+You cannot delete the Plex server device itself. To remove a Plex server, [delete the integration entry](/common-tasks/general/integrations/#removing-an-integration-instance) instead.
 
 ### Playing Plex media in automations
 
