@@ -22,8 +22,8 @@ The device must be connected to the same network as Home Assistant. On first sta
 Devices on your network are discovered automatically. If yours is not discovered, add the integration manually and enter its address.
 
 {% configuration_basic %}
-IP Address:
-  description: "The local IP address of your Altruist device. You can find it in your router, or use the device's `.local` name."
+Host:
+  description: "The IP address or hostname of your Altruist device on your local network. You can find the IP address in your router."
 {% endconfiguration_basic %}
 
 ## Available sensors
@@ -47,13 +47,40 @@ The integration {% term polling polls %} the Altruist sensor every 15 seconds.
 
 ## Troubleshooting
 
-### The device is not discovered
+{% details "The device is not discovered" %}
 
-Make sure the device and Home Assistant are on the same network segment and that multicast (mDNS) traffic is not blocked. You can always add the device manually by its IP address.
+### Symptom: Home Assistant doesn't find the device
 
-### Some sensors are unavailable
+The device is connected to your network, but Home Assistant doesn't show it as discovered.
 
-Readings appear only for sensors that are fitted in your device. Some sensors need a few minutes after power-on before they report values.
+#### Description
+
+Home Assistant discovers Altruist devices with mDNS (service type `_altruist._tcp`). This only works when multicast traffic can travel between the device and Home Assistant.
+
+#### Resolution
+
+1. Make sure the device and Home Assistant are on the same network.
+2. Make sure your network doesn't block multicast (mDNS) traffic.
+3. If the device still isn't discovered, add the integration manually and enter the IP address of the device.
+
+{% enddetails %}
+
+{% details "A sensor is missing" %}
+
+### Symptom: Not all sensors are shown
+
+Some of the sensors in the list of available sensors don't show up for your device.
+
+#### Description
+
+Home Assistant only adds sensors that the device reports when the integration starts. The device doesn't report sensors it doesn't have, and some sensors need a few minutes after the device is powered on.
+
+#### Resolution
+
+1. Check that your device has the sensor.
+2. Wait a few minutes after you power on the device, and then reload the integration.
+
+{% enddetails %}
 
 ## Removing the integration
 
