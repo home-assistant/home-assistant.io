@@ -197,7 +197,8 @@ These examples show how to open apps, switch channels, and send remote commands 
 
 This automation opens the YouTube app on the Bravia TV every evening.
 
-- **Trigger**: Time: 19:00
+- **Trigger**: Time
+  - **At time**: 19:00
 - **Action**: Play specified media
   - **Target**: Bravia TV media player
   - **Media content ID**: `YouTube`
@@ -226,8 +227,10 @@ automation: |
 
 This automation switches the Bravia TV to channel 11 on weekday mornings.
 
-- **Trigger**: Time: 07:00
-- **Condition**: Time: Monday through Friday
+- **Trigger**: Time
+  - **At time**: 07:00
+- **Condition**: Time
+  - **Days of the week**: Monday, Tuesday, Wednesday, Thursday, Friday
 - **Action**: Play specified media
   - **Target**: Bravia TV media player
   - **Media content ID**: `11`
@@ -264,7 +267,8 @@ automation: |
 
 This automation opens the Bravia TV home screen, waits briefly, and then sends the `Down` command.
 
-- **Trigger**: Time: 20:00
+- **Trigger**: Time
+  - **At time**: 20:00
 - **Action**: Send remote command
   - **Target**: Bravia TV remote
   - **Command**: `Home`

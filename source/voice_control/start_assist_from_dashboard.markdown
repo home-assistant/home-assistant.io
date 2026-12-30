@@ -32,7 +32,7 @@ If you are using Home Assistant in kiosk mode, for example if you have a tablet 
 6. In **Name**, select **+ Add** and enter a name for the card, such as *Assist - listen*.
 7. Select an icon from the **Icon** dropdown list, such as `mdi:account-tie-voice`.
 8. In the **Interactions** section:
-   - Select the desired tap behavior and, in the related dropdown list, select **Assist**.
+   - For the interaction you want, like **On tap**, select **Assist** in the dropdown list.
    - Select the assistant you want to use, for example **Home Assistant Link**, from the **Assistant** dropdown list.
      - You can use any assistant that you have previously set up.
      - If you have assistants in different languages, you can add a button for each of these languages.

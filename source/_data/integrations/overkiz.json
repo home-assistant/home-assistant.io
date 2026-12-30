@@ -3,7 +3,7 @@
   "name": "Overkiz",
   "integration_type": "hub",
   "codeowners": [
-    "@imicknl"
+    "@iMicknl"
   ],
   "config_flow": true,
   "iot_class": "local_polling",

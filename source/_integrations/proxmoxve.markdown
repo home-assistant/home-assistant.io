@@ -33,7 +33,7 @@ Port:
 Username:
   description: "Configured user to authenticate. Example: `hass`."
 Verify SSL certificate:
-  description: "Enable SSL certificate verification for secure connections."
+  description: "Checks that the TLS certificate of your Proxmox VE server is valid. Proxmox VE uses a self-signed certificate by default. If you have not installed a trusted certificate on your server, turn this option off."
 API token:
   description: "Enable to use an API token or leave disabled to authenticate with a password."
 Password:
@@ -68,12 +68,15 @@ For security, create a dedicated Proxmox VE user for Home Assistant and grant on
 Home Assistant only creates the entities your Proxmox VE user has privileges for. The privileges you need depend on what you want to do:
 
 - Monitor nodes, VMs, containers, and storages: the `PVEAuditor` role.
-- Start, stop, and restart VMs and containers: `VM.PowerMgmt`, included in the `PVEVMUser` role.
+- See whether the QEMU guest agent of a VM responds: `VM.GuestAgent.Audit` or `VM.GuestAgent.Unrestricted`. `VM.GuestAgent.Audit` is included in the `PVEAuditor` role.
+- Start, stop, shut down, and restart VMs and containers: `VM.PowerMgmt`, included in the `PVEVMUser` role.
 - Create snapshots: `VM.Snapshot`, included in the `PVEVMAdmin` role.
 - Restart and shut down nodes: `Sys.PowerMgmt`.
 - Show updates for nodes: `Sys.Modify`.
 
 With `PVEVMUser` or `PVEVMAdmin`, a node only shows its **Status** sensor and **Status** binary sensor. The other node entities need `Sys.Audit`, so to monitor nodes fully, assign these roles together with `PVEAuditor`. `Sys.PowerMgmt` and `Sys.Modify` are only included in the `Administrator` role. To use them without full access, create a custom role with only the privileges you need.
+
+Home Assistant checks the privileges again about every 15 minutes, and reloads the integration when they changed. Entities for privileges you added are created. Existing entities for privileges you removed become unavailable, but keep their settings, such as a changed entity ID or area, so they come back the same way when you add the privilege again.
 
 ### Create a Home Assistant group
 
@@ -167,9 +170,14 @@ Some entities are not enabled by default. You can enable them from the device pa
 - **Disk usage** and **Max disk usage**: Disk space in use and total disk space of the node/VM/LXC.
 - **Memory usage** and **Memory usage percentage**: The amount of memory in use, and the percentage of memory in use, on the node/VM/LXC.
 - **Max memory usage**: Total amount of memory of the node/VM/LXC.
-- **Network input** and **Network output**: Amount of incoming and outgoing network traffic since the VM/LXC started.
-- **Status** (node): Shows whether the node is **Online** or **Offline**.
-- **Status** (VM/LXC): Shows whether the VM/LXC is **Running**, **Stopped**, or **Suspended**.
+- **Swap usage** and **Swap usage percentage**: The amount of swap in use, and the percentage of swap in use, on the LXC. The percentage shows **Unknown** if no swap is assigned to the LXC.
+- **Max swap usage**: Total amount of swap assigned to the LXC.
+- Network traffic:
+  - Node: **Network input rate** and **Network output rate** show the incoming and outgoing network traffic of the node, averaged per minute. Only the physical network interfaces of the node count, so traffic between VMs/LXCs on the same node is not included.
+  - VM/LXC: **Network input** and **Network output** show the amount of incoming and outgoing network traffic since the VM/LXC started.
+- **Status**:
+  - Node: Shows whether the node is **Online** or **Offline**.
+  - VM/LXC: Shows whether the VM/LXC is **Running**, **Stopped**, or **Suspended**.
 - **Uptime**: Time since the node/VM/LXC started.
 - **Last backup** and **Backup duration**: Time and duration of the last backup on the node. Shows **Unknown** if no backups exist.
 - **Used storage**: Space in use on a storage.
@@ -180,6 +188,7 @@ Some entities are not enabled by default. You can enable them from the device pa
 ### Binary sensors
 
 - **Backup status**: for the node. Shows **Problem** if the last backup was not successful, for example because it failed or was canceled, and **OK** if it was successful or no backup exists.
+- **Guest agent**: for each VM with the QEMU guest agent enabled in Proxmox VE. Shows **Connected** if the agent in the VM responds, and **Disconnected** if the VM is running but its agent does not respond, for example because the guest operating system hangs. Unavailable while the VM is stopped. The sensor is added when you enable the agent of a VM, and removed when you disable it.
 - **Status**: for each node/VM/LXC. Shows **Running** if the node is online or the VM/LXC is running, and **Not running** for any other state.
 - **Storage active**: for each storage. Shows **Active** if the storage is available on the node, or **Inactive** if it is not.
 - **Storage enabled**: for each storage. Shows **Enabled** if the storage is enabled in Proxmox VE, or **Disabled** if it is not.
@@ -196,14 +205,14 @@ Buttons are only created when the Proxmox VE user has the required privileges (s
 - **Stop all**: Stops all VMs and LXCs known on a node.
 - **Suspend all**: Suspends all VMs on a node.
 - **Restart**: Restarts a node/VM/LXC.
-- **Shut down**: Shuts a node/VM down.
+- **Shut down**: Shuts a node/VM/LXC down.
 - **Pause**: Pauses a VM; only available to VMs.
 - **Suspend**: Suspends a VM to disk (hibernation); only available to VMs.
 - **Resume**: Resumes a paused VM; only available to VMs.
 - **Reset**: Resets a VM; only available to VMs.
 
 {% note %}
-**Restart** and **Shut down** stop a system cleanly. **Restart** shuts a VM or LXC down and then starts it again. **Shut down** on a VM sends an ACPI shutdown event to the guest operating system. On a node, these buttons restart or shut down the host.
+**Restart** and **Shut down** stop a system cleanly. **Restart** shuts a VM or LXC down and then starts it again. **Shut down** on a VM sends an ACPI shutdown event to the guest operating system; on an LXC, it shuts the container down cleanly. On a node, these buttons restart or shut down the host.
 **Stop** ends a running VM or LXC immediately. It is like pulling the power plug of a running computer and may damage data.
 {% endnote %}
 
@@ -216,15 +225,16 @@ For each node in your Proxmox VE environment, the update entity shows whether th
 - See at a glance on a dashboard whether your nodes, VMs, and containers are running, and how much CPU and memory they use.
 - Get notified when a storage is almost full, or when a VM or container is running low on memory.
 - Get notified when a backup fails, or when a node has updates available.
+- Detect a VM that is running but no longer responds, and reset it automatically.
 - Shut down non-essential VMs when your uninterruptible power supply (UPS) switches to battery, and start them again when the power is back.
 - Start a VM only when you need it, such as a game server, and shut it down again at night.
 - Create a snapshot of a VM or container on a schedule, so you can go back to an earlier state if something goes wrong.
 
-## Data updates
-
-Data is {% term polling polled %} from devices every 60 seconds.
-
 ## Proxmox VE automation examples
+
+Use the sensors and buttons of your Proxmox VE nodes and virtual machines to get alerts and to automate maintenance. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
 
 ### Automation: Alert for offline VM
 
@@ -248,6 +258,35 @@ automation: |
       target:
         entity_id: notify.notifier
 {% endexample %}
+
+### Automation: Reset a VM that stopped responding
+
+This example automation resets a VM when its guest agent has not responded for 5 minutes while the VM is running. It uses the **Guest agent** binary sensor and the **Reset** button, which needs `VM.PowerMgmt`.
+
+{% example %}
+automation: |
+  alias: "Proxmox reset unresponsive database VM"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.databaseserver_guest_agent
+      from: "on"
+      to: "off"
+      for:
+        minutes: 5
+  actions:
+    - action: button.press
+      target:
+        entity_id: button.databaseserver_reset
+    - action: notify.send_message
+      data:
+        message: "The Database Server VM stopped responding and was reset."
+      target:
+        entity_id: notify.notifier
+{% endexample %}
+
+{% caution %}
+**Reset** restarts the VM immediately, like pressing the reset button of a computer, and may damage data. Only use it for a VM that no longer responds.
+{% endcaution %}
 
 ### Automation: Alert for a failed backup
 
@@ -289,6 +328,10 @@ automation: |
 Home Assistant does not remove snapshots. Each time the automation runs, it adds a new snapshot, named `homeassistant_snapshot_` followed by the date and time in UTC. Snapshots take up space on the storage of the VM, so remove old snapshots regularly in Proxmox VE: select the VM, open **Snapshots**, select the snapshot, and select **Remove**.
 {% endcaution %}
 
+## Data updates
+
+Data is {% term polling polled %} from devices every 60 seconds.
+
 ## Known limitations
 
 - The integration connects to a single host. In a cluster, all nodes are reported through that host, but if that host is down, all entities become unavailable.
@@ -298,6 +341,8 @@ Home Assistant does not remove snapshots. Each time the automation runs, it adds
 - Snapshots created with the **Create snapshot** button are not removed automatically. VM snapshots do not include the RAM state.
 - Not all storage types and data are fully available through the Proxmox VE API.
 - The **Suspend all** button requires Proxmox VE 8.1 or later.
+- The **Guest agent** binary sensor requires Proxmox VE 9 or later, and is only available for VMs with the QEMU guest agent enabled in Proxmox VE. If the agent is enabled but not installed or not running in the VM, the sensor shows **Disconnected**. Containers do not have a guest agent.
+- If you remove `VM.GuestAgent.Audit` for a VM that has a **Guest agent** binary sensor, the sensor is not removed. Once the integration has reloaded, the sensor is unavailable and you can remove it from the device page.
 - Authentication with an API token requires Proxmox VE 6.2 or later.
 
 ## Troubleshooting
@@ -307,7 +352,8 @@ Home Assistant does not remove snapshots. Each time the automation runs, it adds
 Home Assistant only creates entities your Proxmox VE user has privileges for. For example, with only the `PVEVMUser` role, a node shows just its **Status** sensor and **Status** binary sensor.
 
 1. Check the privileges of your user against [Choose the right role](#choose-the-right-role), and add what is missing in Proxmox VE.
-2. Home Assistant reads the privileges when the integration starts. Go to {% my integrations title="**Settings** > **Devices & services**" %}, select **Proxmox VE**, and reload the integration.
+   - If you use an API token with **Privilege Separation** enabled, the token does not get the privileges of its user. Add the missing privileges to the token itself in the Proxmox VE web interface: select **Datacenter**, open **Permissions**, and select **Add** > **API Token Permission**.
+2. Home Assistant notices the new privileges within about 15 minutes and reloads the integration. To use them right away, go to {% my integrations title="**Settings** > **Devices & services**" %}, select **Proxmox VE**, and reload the integration.
 
 {% enddetails %}
 

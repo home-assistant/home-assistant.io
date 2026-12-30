@@ -25,7 +25,7 @@ This integration allows:
   - Say the ABC
   - Sing happy birthday
   - What does the elephant say?
-- Having a conversation with Google Assistant in [Assist](/voice_control/) via voice or text, with native audio input and audio output.
+- Having a conversation with Google Assistant in [Assist](/voice_control/), by voice or text, and hearing its spoken answers.
 
 <lite-youtube videoid="a-Is8GtLJCs" videotitle="Controlling Google Home With Home Assistant!" posterquality="maxresdefault"></lite-youtube>
 
@@ -126,7 +126,9 @@ The easiest way to check if the integration is working is to check [My Google Ac
 
 ## Limitations/known issues
 
-- The Google Assistant SDK API often omits text responses and delivers responses as audio. When using the [`google_assistant_sdk.send_text_command`](/actions/google_assistant_sdk.send_text_command/) action, provide a `media_player` entity to hear feedback. When using the [conversation agent](#conversation-agent) in Assist with audio output, Google Assistant's spoken response plays natively without a `media_player` entity.
+- The Google Assistant SDK API often returns responses only as audio, without text.
+  - When you use the [`google_assistant_sdk.send_text_command`](/actions/google_assistant_sdk.send_text_command/) action, select a media player to hear the response.
+  - When you talk to the [conversation agent](#conversation-agent) in Assist, you hear the response without a media player.
 - Multiple Google accounts are not supported.
 - If you see the issued commands in [My Google Activity](https://myactivity.google.com/myactivity), the integration is working fine. If the commands don't have the expected outcome, don't open an issue in the Home Assistant Core project or the [underlying library](https://github.com/tronikos/gassist_text). You should instead report the issue directly to Google [here](https://github.com/googlesamples/assistant-sdk-python/issues). Examples of known Google Assistant API issues:
   - Media playback commands (other than play news, play podcast, play white noise, or play rain sounds) don't work.
@@ -171,23 +173,23 @@ data:
 
 ## Conversation agent
 
-The **Google Assistant SDK** {% term "conversation agent" %} supports native audio input and audio output directly in [Assist](/voice_control/).
-Once the integration is set up, **Google Assistant SDK** is automatically available as a standalone {% term assistant %} without needing separate {% term "speech-to-text" %} or {% term "text-to-speech" %} engines.
-It supports voice-to-voice conversations, text input with spoken audio output, and text chat.
-Multi-turn follow-up conversations are also supported: when Google Assistant asks a follow-up question, Assist continues listening for your reply within the same conversation context.
+The **Google Assistant SDK** {% term "conversation agent" %} can listen and speak by itself in [Assist](/voice_control/).
+Once the integration is set up, **Google Assistant SDK** is available as an {% term assistant %} without separate {% term "speech-to-text" %} or {% term "text-to-speech" %} engines.
+You can talk to it and hear its answers, type to it and hear its answers, or chat with it in text.
+When Google Assistant asks a follow-up question, Assist keeps listening for your answer.
 
 You can use it in the following ways:
 
 - Select **Google Assistant SDK** as the **Assistant** on {% term "voice satellites" %}, such as [Home Assistant Voice Preview Edition](/voice-pe/) or [ESPHome](/integrations/esphome/) devices, to talk directly with Google Assistant and hear its spoken responses.
 - Select the Assist icon at the top right of your dashboard, or open Assist in the {% term "Home Assistant Companion app" %}, and choose **Google Assistant SDK** to converse by voice or text.
-- Call the `conversation.process` action in automations or scripts.
+- Use the [Process conversation](/actions/conversation.process/) action in automations or scripts.
 
 ![Screenshot Conversation](/images/integrations/google_assistant_sdk/conversation.png)
 
 {% note %}
-The Google Assistant API often omits display text from responses, in which case text chat displays `<empty response>`.
-When you use Assist with audio output, Google Assistant's spoken audio response still plays natively.
-For these responses, Google Assistant returns HTML instead of plain text, and Home Assistant integrations are [not allowed](https://github.com/home-assistant/architecture/blob/master/adr/0004-webscraping.md) to parse HTML.
+The Google Assistant API often leaves out the text of a response. In a text chat, these responses show as `<empty response>`.
+Google Assistant returns HTML instead of plain text for these responses, and Home Assistant integrations are [not allowed](https://github.com/home-assistant/architecture/blob/master/adr/0004-webscraping.md) to read HTML.
+When you talk to Google Assistant in Assist, you still hear its spoken answer.
 {% endnote %}
 
 ## Removing the integration

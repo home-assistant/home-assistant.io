@@ -3,7 +3,7 @@
   "name": "eQ-3 Bluetooth Smart Thermostats",
   "integration_type": "device",
   "codeowners": [
-    "@eulemitkeule",
+    "@EuleMitKeule",
     "@dbuezas"
   ],
   "config_flow": true,

@@ -3,7 +3,7 @@
   "name": "Indevolt",
   "integration_type": "device",
   "codeowners": [
-    "@xirt",
+    "@Xirt",
     "@INDEVOLT",
     "@indevolt-y"
   ],

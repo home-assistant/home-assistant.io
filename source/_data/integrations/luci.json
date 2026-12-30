@@ -3,7 +3,8 @@
   "name": "OpenWrt (luci)",
   "integration_type": "hub",
   "codeowners": [
-    "@mzdrale"
+    "@mzdrale",
+    "@kristbaum"
   ],
   "config_flow": true,
   "iot_class": "local_polling",

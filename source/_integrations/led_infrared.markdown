@@ -52,6 +52,12 @@ This integration supports many branded and unbranded LED bulbs, lamps, and LED s
 
 {% enddetails %}
 
+{% details "6-key remote" %}
+
+![6-key remote](/images/integrations/led_infrared/6-key.png)
+
+{% enddetails %}
+
 ## Prerequisites
 
 {% include integrations/infrared_controlled.md %}
@@ -81,8 +87,8 @@ A light entity is created when an infrared emitter is configured.
 
 - **Light**
   - **Description**: Represents the LED device and allows it to be controlled using infrared (IR) commands.
-  - **Supported features**: Turn on, turn off, and select effects.
-  - **Available effects**: Depend on the capabilities of the configured IR remote.
+  - **Supported features**: Turn on and turn off. Selecting effects is also supported if the configured IR remote has effects.
+  - **Available effects**: Depend on the capabilities of the configured IR remote. The 6-key remote has no effects.
 
 ### Buttons
 
@@ -104,15 +110,19 @@ A light entity is created when an infrared emitter is configured.
 
 - **Timer 4h**
   - **Description**: Enables the timer, turning the light on for 4 hours and off for 20 hours in a repeating 24-hour cycle.
-  - **Available for**: 10-key remote
+  - **Available for**: 6-key remote, 10-key remote
 
 - **Timer 6h**
   - **Description**: Enables the timer, turning the light on for 6 hours and off for 18 hours in a repeating 24-hour cycle.
-  - **Available for**: 10-key remote
+  - **Available for**: 6-key remote, 10-key remote
 
 - **Timer 8h**
   - **Description**: Enables the timer, turning the light on for 8 hours and off for 16 hours in a repeating 24-hour cycle.
-  - **Available for**: 10-key remote
+  - **Available for**: 6-key remote, 10-key remote
+
+- **Timer 10h**
+  - **Description**: Enables the timer, turning the light on for 10 hours and off for 14 hours in a repeating 24-hour cycle.
+  - **Available for**: 6-key remote
 
 - **Quick**
   - **Description**: Increases the speed of the currently selected dynamic effect.
