@@ -324,7 +324,6 @@ We welcome the following new integrations in this release:
 
 Existing {% term integrations %} keep getting better too. Here are some of the noteworthy improvements in this release:
 
-- **[MQTT]** can connect directly to a broker on the same machine, through a Unix socket instead of the network. Thanks, [@jbouwh]!
 - **[Tuya]** can start the cleaning cycle of your litter box, set the size of your ice cubes, and tell your EV charger to charge or discharge. Thermostats show the temperature and humidity of their external {% term sensor %}, and energy meters show the energy per channel. You can also set the Eco mode of a thermostat, and the lowest and highest temperature it accepts. Thanks, [@Mephisto090], [@hagerf], [@RayHu0], and [@XiyeNishino]!
 - **[ESPHome]** {% term covers %} can now use the device's own way to toggle, and can stop their tilt halfway. Thanks, [@felipecrs] and [@piitaya]!
 - **[Shelly]** devices that work as a Bluetooth proxy can now filter which Bluetooth messages (advertisements) they pass on. That saves a lot of traffic if you have many proxies, or a slow connection. The Plug PM Gen3 gained a setting for what its LED shows. Thanks, [@epcodijk] and [@thecode]!
@@ -458,7 +457,6 @@ Existing {% term integrations %} keep getting better too. Here are some of the n
 [LG webOS TV]: /integrations/webostv
 [LiteLLM]: /integrations/litellm
 [llama.cpp]: /integrations/llama_cpp
-[MQTT]: /integrations/mqtt
 [Music Assistant]: /integrations/music_assistant
 [OpenAI]: /integrations/openai_conversation
 [Opower]: /integrations/opower
@@ -679,7 +677,6 @@ There is even more packed into this release. Here are some of the other changes 
 - **See the run that went wrong.** Home Assistant keeps the traces of the last few runs of each {% term automation %}, so you can look back at what happened. If an automation runs often, the trace you needed was usually already gone. Traces are now kept per result, so a failed run is no longer pushed out by the ones that went fine. From [this WTH](https://community.home-assistant.io/t/wth-cant-trace-view-be-easier-when-it-gets-triggered-lots-of-times/802505). Thanks, [@karwosts]!
 - **Turn off a whole group of automations.** Group your automations by {% term category %}, {% term area %}, or state, and enable or disable all of them at once from the menu of the group. Christmas lights, see you next year. 🎄 Thanks, [@luismanuel001]!
 - **Clearer blueprint errors.** When a {% term blueprint %} input has a problem, the error now shows at that input. Thanks, [@emontnemery]!
-- **See why an entity isn't available.** The {% term "more info dialog" %} of an unavailable {% term entity %} now explains why: it's disabled, its {% term integration %} can't connect, or it doesn't exist anymore. It also tells you what you can do about it. Thanks, [@wendevlin]!
 - **Get directions.** The menu of the {% term "more info dialog" %} has a **Directions** option for everything that has a location, like a person or a {% term zone %}. It opens the route in a maps app or on a map website. Thanks, [@nachogarcia]!
 - **Louder voice replies.** The replies of a {% term "voice satellite" %} were a lot quieter than music at the same volume. They are now louder, so you can hear the answer without turning up the music. Thanks, [@marcelveldt]!
 - **"Mmhmm?"** If you use the [next generation of voice](/integrations/voice_support/) preview and pause after the wake word, {% term Assist %} now lets you know it's listening. Thanks, [@synesthesiam]!
@@ -693,7 +690,6 @@ There is even more packed into this release. Here are some of the other changes 
 - **Sunrise and sunset for Times of the Day.** You can now let a [Times of the Day](/integrations/tod/) helper start or end at sunrise or sunset from the UI. Thanks, [@andrew-codechimp]!
 - **Your own date format.** Your profile now lets you build your own date format, including `YYYY-MM-DD`. From [this WTH](https://community.home-assistant.io/t/wth-is-iso-8601-date-format-not-available/1033577). Thanks, [@gjohansson-ST]!
 - **Clean up old database files.** If Home Assistant can't read its database file, it sets the file aside and starts a new one. Those old files can take up gigabytes without you knowing. A repair now tells you about them, and can delete them for you. Thanks, [@erwindouna]!
-- **Diagrams in the Markdown card.** The [Markdown card](/dashboards/markdown/) can now draw diagrams that you describe in text, using [Mermaid](https://mermaid.js.org/). With a {% term template %}, your diagram can show live {% term states %}. Thanks, [@timmo001]!
 - **Occupancy for your areas.** You can now pick one occupancy sensor for each {% term area %}, next to the temperature and humidity sensors. Nothing uses it yet, as this is preparation for later releases. Thanks, [@matthiasdebaat] and [@nathanlburns]!
 
 ### A friendlier schedule editor
@@ -751,6 +747,16 @@ The {% my tools_states title="**States** tool" %} shows the state and attributes
 
 Thanks, [@timmo001]!
 
+### See why an entity isn't available
+
+Sometimes an {% term entity %} isn't available: it's disabled, its {% term integration %} can't connect, or it doesn't exist anymore. Before, the {% term "more info dialog" %} only showed grayed-out controls or a short warning. It now explains what's going on and what you can do about it, like enabling the entity again.
+
+If Home Assistant knows, you also see how long the entity has been unavailable, and its last known {% term state %}.
+
+<img src='/images/blog/2027-01/unavailable-entity.png' alt='Screenshot of the more info dialog of a key light that is not available. It says that the Elgato Light integration cannot connect right now and keeps trying. Below that are the reason, that it became unavailable 2 hours ago, and that its last known state is on. A button opens the integration.' class='no-shadow' />
+
+Thanks, [@wendevlin]!
+
 ### New tile card features
 
 The tile card got two new features. The first is a progress bar for your timers, so you can see how much time is left. Thanks, [@Jump-333]!
@@ -758,6 +764,14 @@ The tile card got two new features. The first is a progress bar for your timers,
 The second lets you set a time on the card itself, like when the heating should start or your alarm goes off, without opening a dialog. Thanks, [@timmo001]!
 
 <img src='/images/blog/2027-01/tile-features.png' alt='Screenshot of a dashboard with two tile cards. The first is a pasta timer with a progress bar that is a little over half full. The second is a wake-up time, with the hour and the minutes in two menus.' class='no-shadow' />
+
+### Diagrams in the Markdown card
+
+The [Markdown card](/dashboards/markdown/) can now draw diagrams. You describe the diagram in text, using [Mermaid](https://mermaid.js.org/), and the card draws it for you. With a {% term template %}, your diagram can show live {% term states %}, like the temperatures of your heating.
+
+<img src='/images/blog/2027-01/markdown-diagram.png' alt='Screenshot of the editor of a Markdown card. On the left is the text that describes the diagram. On the right is the diagram: a heat pump of 48 °C leads to a water tank of 46 °C, which leads to the floor heating of 31 °C and the shower of 39 °C.' class='no-shadow' />
+
+Thanks, [@timmo001]!
 
 ### Find integrations that work with Home Assistant
 
