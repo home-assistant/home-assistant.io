@@ -46,9 +46,9 @@ If the credentials for your router change later, Home Assistant asks you to ente
 
 For each device it finds on the router, the integration creates a {% term "device tracker" %} entity that shows whether the device is home or away. Each entity also exposes the device's IP address, hostname, and MAC address.
 
-Home Assistant checks which devices your router reports as reachable in its IPv4 neighbor table (ARP table). A DHCP lease alone doesn't make a device appear home.
+Home Assistant checks the IPv4 neighbor table (ARP table) of the router you configured. It uses the device's MAC address to identify it and checks reachability when the router provides that information. A DHCP lease alone doesn't make a device appear home.
 
-If you use multiple Wi-Fi access points, a device connected to another access point can still appear home as long as the router you configured reports its MAC address as reachable.
+With multiple Wi-Fi access points, you only need to configure the central router if it reports each device's MAC address. The device doesn't need to connect to the router's own Wi-Fi. If the router only sees the access point's MAC address, Home Assistant can't distinguish the devices behind it.
 
 When the router stops reporting a device, the entity changes to away at the next poll. It keeps its last known IP address and hostname.
 
