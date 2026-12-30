@@ -4,9 +4,9 @@ ha_release: 2027.1
 ha_domain: zendure
 ---
 
-The **Zendure** {% term integration %} lets you monitor [Zendure](https://zendure.com/) home energy storage systems, such as the SolarFlow 2400 AC+, directly over your local network.
-It reads the battery level and the solar, grid, battery, and home power flows of the device.
-You can use it to track your battery in the [energy dashboard](/home-energy-management/), or to start automations based on the battery level.
+The **Zendure** {% term integration %} lets you monitor and control [Zendure](https://zendure.com/) home energy storage systems, such as the SolarFlow 5 Max, directly over your local network.
+It reads the battery level and the solar, grid, battery, and home power flows of the device, and lets you change operating modes.
+You can use it to track your battery in the [energy dashboard](/home-energy-management/), switch operating modes, or start automations based on the battery level.
 
 All communication stays on your local network. The integration does not use the Zendure cloud and does not need a Zendure account or app token.
 
@@ -14,8 +14,7 @@ All communication stays on your local network. The integration does not use the 
 
 The following devices are known to be supported by the integration:
 
-- SolarFlow 2400 AC+
-- SolarFlow 5000 Max Pro
+- SolarFlow 5 Max
 
 Other Zendure models are not supported yet. Adding an unsupported model fails with an "unsupported device" error.
 
@@ -49,6 +48,12 @@ The integration provides the following sensors for the device. A sensor is only 
 - **Battery state**: **Charging**, **Discharging**, or **Standby**.
 - **Remaining discharge time**.
 
+The integration provides the following select entities for changing device operating modes. A select entity is only added when the device reports the corresponding property.
+
+- **AC mode**: switches the AC operating mode between **Input** and **Output**.
+- **Off-grid mode**: sets the off-grid socket mode to **Normal**, **Eco**, or **Off** (configuration entity).
+- **Grid feed-in**: sets the grid feed-in mode to **Disabled**, **Allowed**, or **Forbidden** (configuration entity).
+
 The following diagnostic sensors are also available:
 
 - **Temperature**: the device temperature.
@@ -58,8 +63,7 @@ The following diagnostic sensors are also available:
 
 ## Known limitations
 
-- **No authentication on the local interface**: any device on your network can read the Zendure device's data, not only Home Assistant. Keep the device on a trusted network, or on a separate network (VLAN) that only Home Assistant can reach.
-- **Read-only**: the integration does not change settings on the device yet. Use the Zendure app for that.
+- **No authentication on the local interface**: any device on your network can read and change settings on the Zendure device, not only Home Assistant. Keep the device on a trusted network, or on a separate network (VLAN) that only Home Assistant can reach.
 - **No automatic discovery**: you add the device with its IP address or hostname.
 - **No firmware updates**: the integration does not update the device firmware. Use the Zendure app.
 
