@@ -1,28 +1,7 @@
 ---
-title: Vodafone Station
 description: Instructions on how to integrate Vodafone Station routers into Home Assistant.
-ha_category:
-  - Button
-  - Image
-  - Presence detection
-  - Sensor
-  - Switch
 ha_release: 2023.9
 ha_domain: vodafone_station
-ha_config_flow: true
-ha_codeowners:
-  - '@paoloantinori'
-  - '@chemelli74'
-ha_iot_class: Local Polling
-ha_platforms:
-  - button
-  - device_tracker
-  - diagnostics
-  - image
-  - sensor
-  - switch
-ha_integration_type: hub
-ha_quality_scale: platinum
 ---
 
 The **Vodafone Station** {% term integration %} allows you to control your [Vodafone Station](https://www.vodafone.it/privati/area-supporto/assistenza-dispositivi/vodafone-station.html) based router.
@@ -87,29 +66,59 @@ There is support for the following platform types within Home Assistant:
 - **Sensor** - external IP address, uptime, firmware, resources and network monitors.
 - **Switch** - enable/disable main and guest Wi-Fi.
 
-## Examples
+## Vodafone Station automation examples
 
-### Automation: reconnect / get new IP every night
+Use the Vodafone Station entities to manage your router and the devices connected to it. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
-```yaml
-automation:
-- alias: "Reconnect Vodafone Station (Fiber)"
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Reconnecting the fiber connection every night
+
+Reconnect the fiber connection every night at 05:00, for example to get a new IP address.
+
+- **Trigger**: Time
+  - **At time**: `05:00`
+- **Action**: Press button
+  - **Target**: Vodafone Station (xxxx) Fiber reconnect (`button.vodafone_station_xxxx_fiber_reconnect`)
+
+{% details "YAML example for reconnecting the fiber connection every night" %}
+
+Replace the entity ID with the one of your Vodafone Station Fiber reconnect button. In the entity ID, `xxxx` is the serial number of your Vodafone Station.
+
+{% example %}
+automation: |
+  alias: "Reconnect Vodafone Station (Fiber)"
   triggers:
     - trigger: time
       at: "05:00:00"
   actions:
     - action: button.press
       target:
-        entity_id: button.vodafone_station_xxxx_reconnect_fiber
-```
+        entity_id: button.vodafone_station_xxxx_fiber_reconnect
+{% endexample %}
 
-### Automation: notify connected device not home
+{% enddetails %}
 
-```yaml
-automation:
-- alias: "Apple TV disconnect"
+### Automation: Notifying when a device disconnects
+
+Send a notification when your Apple TV is no longer connected to the Vodafone Station.
+
+- **Trigger**: State changed
+  - **Entity**: Your Apple TV (`device_tracker.appletv`)
+  - **To**: Away
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Message**: `TV lost network connection.`
+
+{% details "YAML example for a notification when a device disconnects" %}
+
+Replace the entity IDs with the ones of your device tracker and notification device.
+
+{% example %}
+automation: |
+  alias: "Apple TV disconnect"
   triggers:
-    - platform: state
+    - trigger: state
       entity_id: device_tracker.appletv
       to: "not_home"
   actions:
@@ -117,16 +126,31 @@ automation:
       target:
         entity_id: notify.my_device
       data:
-        message: "TV lost network connection"
-```
+        message: "TV lost network connection."
+{% endexample %}
 
-### Automation: notify router CPU usage too high
+{% enddetails %}
 
-```yaml
-automation:
-- alias: "Vodafone Station CPU high cpu usage"
+### Automation: Notifying when the router CPU usage is high
+
+Send a notification when the CPU usage of the router rises above 80%.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Vodafone Station (xxxx) CPU usage (`sensor.vodafone_station_xxxx_cpu_usage`)
+  - **Above**: `80`
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Message**: `Router CPU above 80%.`
+
+{% details "YAML example for a notification when the router CPU usage is high" %}
+
+Replace the entity IDs with the ones of your Vodafone Station CPU usage sensor and notification device. In the entity ID, `xxxx` is the serial number of your Vodafone Station.
+
+{% example %}
+automation: |
+  alias: "Vodafone Station high CPU usage"
   triggers:
-    - platform: numeric_state
+    - trigger: numeric_state
       entity_id: sensor.vodafone_station_xxxx_cpu_usage
       above: 80
   actions:
@@ -135,7 +159,9 @@ automation:
         entity_id: notify.my_device
       data:
         message: "Router CPU above 80%."
-```
+{% endexample %}
+
+{% enddetails %}
 
 ## Data updates
 

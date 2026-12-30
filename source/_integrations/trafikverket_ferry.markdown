@@ -1,25 +1,14 @@
 ---
-title: Trafikverket Ferry
-description: Instructions how to integrate Trafikverket Ferry within Home Assistant.
-ha_category:
-  - Sensor
-  - Transport
+description: Instructions on how to integrate Trafikverket Ferry within Home Assistant.
 ha_release: 2022.5
-ha_iot_class: Cloud Polling
-ha_config_flow: true
-ha_codeowners:
-  - '@gjohansson-ST'
 ha_domain: trafikverket_ferry
-ha_platforms:
-  - sensor
-ha_integration_type: service
 ---
 
 Retrieve ferry departure information from [Trafikverket](https://www.trafikverket.se/).
 
 ## Prerequisites
 
-Please click [here](https://api.trafikinfo.trafikverket.se/) and register to obtain the API key.
+To get an API key, [register on the Trafikverket open data portal](https://data.trafikverket.se/).
 
 {% include integrations/config_flow.md %}
 
@@ -33,7 +22,7 @@ Please click [here](https://api.trafikinfo.trafikverket.se/) and register to obt
 ## Sensors
 
 - Departure date and time by made selections.
-- Departure sensor for following two departures after next (disabled by default)
+- Departure sensor for following two departures after next ([disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity))
 - Departure harbor.
 - Destination harbor.
 - Modified time (this sensor is deactivated as standard).
@@ -43,3 +32,11 @@ Other information provided by Trafikverket related to the specific departure is 
 ## Ferry harbour names
 
 Click [here](https://www.trafikverket.se/trafikinformation/vag/?TrafficType=personalTraffic&map=1/373767.82/6890962.41/&Layers=Ferries%2b) to see examples of harbor names, use city name as harbor, as for example "Ekerö", "Svanesund".
+
+## Removing the integration
+
+This integration follows standard integration removal. No extra steps are required.
+
+{% include integrations/remove_device_service.md %}
+
+If you no longer use the API key for anything else, you can also remove it from the [Trafikverket open data portal](https://data.trafikverket.se/).

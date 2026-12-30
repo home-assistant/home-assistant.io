@@ -1,22 +1,7 @@
 ---
-title: Fressnapf Tracker
 description: Instructions on how to integrate Fressnapf GPS Trackers into Home Assistant.
-ha_category:
-  - Presence detection
-ha_iot_class: Cloud Polling
 ha_release: 2026.1
-ha_config_flow: true
-ha_codeowners:
-  - '@eifinger'
 ha_domain: fressnapf_tracker
-ha_platforms:
-  - binary_sensor
-  - device_tracker
-  - light
-  - sensor
-  - switch
-ha_integration_type: hub
-ha_quality_scale: bronze
 ---
 
 The **Fressnapf Tracker** {% term integration %} allows you to integrate [Fressnapf GPS Trackers](https://tracker.fressnapf.de/) into Home Assistant.
@@ -39,6 +24,14 @@ The **Fressnapf Tracker** integration provides the following entities.
   - **Description**: Allows you to turn on the flashlight of the tracker to help locate your pet in the dark.
 - **Sleep mode**
   - **Description**: Allows you to control the sleep mode of the tracker to conserve battery.
+- **Last seen**
+  - **Description**: Shows when the tracker was last seen.
+- **Seen recently**
+  - **Description**: Indicates whether the tracker has moved recently. You can only turn on the **Flashlight** while this is on.
+- **Subscription end**
+  - **Description**: Shows when the subscription of the tracker ends.
+
+**Battery**, **Charging status**, **Last seen**, **Seen recently**, and **Subscription end** are diagnostic entities. You find them under **Diagnostic** on the device page of the tracker.
   
 ## Prerequisites
 

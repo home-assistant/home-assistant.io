@@ -1,0 +1,259 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getComponentPreviews } from "../../lib/component-previews.mjs";
+import PreviewDemo from "../../lib/PreviewDemo.astro";
+
+// Tiled browser for the Astro components built during the migration.
+// Every src/components/**/<Name>.fixtures.mjs file is discovered
+// automatically and rendered as a tile, one demo per variant, using
+// the sibling <Name>.astro component (see src/lib/component-previews.mjs
+// and astro/README.md). Each tile links to a full-screen stage where
+// the variants render at true viewport width.
+//
+// Components use viewport media queries, so a tile that is much
+// narrower than the window shows the wrong layout and overflows. Every
+// tile therefore takes a full row of a page that runs at the full
+// window width, so a demo is only a gutter short of the viewport the
+// component is laid out for. Fixtures marked `wide: true` (header,
+// footer) also drop the demo padding and render edge to edge.
+// Components used inside a section (a card, a label, a button) set
+// `width` in their fixtures instead: their demos keep that width and
+// sit side by side, rather than stretching across the window.
+//
+// An index at the top lists every component by folder, with a link to
+// its tile.
+// This page is a development aid: it is only reachable through
+// /astro-preview/ and is excluded from the Jekyll/Astro route parity
+// checks.
+const entries = getComponentPreviews();
+const groups = [...new Set(entries.map((entry) => entry.group))].map(
+  (group) => ({
+    group,
+    id: group.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
+    entries: entries.filter((entry) => entry.group === group),
+  }),
+);
+---
+
+<Base title="Component preview" wide>
+  <p>
+    Every component in <code>astro/src/components/</code> with a
+    <code>.fixtures.mjs</code> file next to it shows up here
+    automatically, one demo per variant.
+  </p>
+  {
+    entries.length === 0 ? (
+      <p class="empty">
+        No component fixtures yet. Add a component together with a
+        <code>&lt;Name&gt;.fixtures.mjs</code> file to see it here.
+      </p>
+    ) : (
+      <>
+        <nav class="index" id="index" aria-label="Components">
+          {groups.map(({ group, id, entries }) => (
+            <div>
+              <p class="index-group">
+                <a href={`#${id}`}>{group}</a>
+              </p>
+              <ul>
+                {entries.map(({ slug, name }) => (
+                  <li>
+                    <a href={`#${slug}`}>{name}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </nav>
+        {groups.map(({ group, id, entries }) => (
+          <div class="group">
+            <h2 id={id}>{group}</h2>
+            <div class="tiles">
+              {entries.map(({ slug, name, description, wide, width, variants, Component, path }) => (
+                <section
+                  id={slug}
+                  class:list={["tile", { wide }]}
+                  style={width ? `--demo-width: ${width}` : undefined}
+                >
+                  <header>
+                    <h3>
+                      <a href={`${slug}/`}>{name}</a>
+                    </h3>
+                    {description && <p>{description}</p>}
+                  </header>
+                  {Component ? (
+                    <div class:list={["variants", { sized: width }]}>
+                      {variants.map((variant) => (
+                        <div class:list={["variant", { dark: variant.dark }]}>
+                          <h4>{variant.name}</h4>
+                          <div class="demo">
+                            <PreviewDemo Component={Component} variant={variant} />
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <p class="error">
+                      No <code>{path.split("/").pop()}</code> component found
+                      next to this fixtures file.
+                    </p>
+                  )}
+                  <footer>
+                    <code>{path}</code>
+                    <span>
+                      <a href="#index">All components ↑</a>
+                      <a href={`${slug}/`}>Full screen ↗</a>
+                    </span>
+                  </footer>
+                </section>
+              ))}
+            </div>
+          </div>
+        ))}
+      </>
+    )
+  }
+</Base>
+
+<style>
+  .empty {
+    border: 1px dashed #9ca3af;
+    border-radius: 6px;
+    color: #4b5563;
+    padding: 2rem;
+    text-align: center;
+  }
+  .error {
+    color: #b91c1c;
+    padding: 0.5rem 0.75rem;
+  }
+  .index {
+    background: #f9fafb;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    display: grid;
+    gap: 1rem 2rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+    margin-bottom: 2rem;
+    padding: 1rem 1.25rem;
+  }
+  .index-group {
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin: 0 0 0.25rem;
+  }
+  .index ul {
+    font-size: 0.85rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .index li {
+    padding: 0.1rem 0;
+  }
+  .index a {
+    color: inherit;
+  }
+  .group + .group {
+    margin-top: 2.5rem;
+  }
+  .group > h2 {
+    font-size: 1.25rem;
+    margin: 0 0 0.75rem;
+    scroll-margin-top: 1rem;
+  }
+  .tiles {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .tile {
+    scroll-margin-top: 1rem;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    /* Clip the variants to the rounded corners. */
+    overflow: hidden;
+  }
+  .tile header {
+    background: #f9fafb;
+    border-bottom: 1px solid #d1d5db;
+    padding: 0.5rem 0.75rem;
+  }
+  .tile header h3 {
+    font-size: 1rem;
+    margin: 0;
+  }
+  .tile header p {
+    color: #4b5563;
+    font-size: 0.85rem;
+    margin: 0.25rem 0 0;
+  }
+  .variant {
+    border-bottom: 1px solid #e5e7eb;
+  }
+  .variant:last-of-type {
+    border-bottom: 0;
+  }
+  /* Components with a fixture `width`: each variant keeps that width,
+     and as many as fit sit side by side. */
+  .variants.sized {
+    align-items: start;
+    display: grid;
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(min(100%, var(--demo-width)), var(--demo-width))
+    );
+  }
+  .variants.sized .variant {
+    border-bottom: 1px solid #e5e7eb;
+    border-right: 1px solid #e5e7eb;
+  }
+  .variant h4 {
+    color: #4b5563;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    margin: 0;
+    padding: 0.5rem 0.75rem 0;
+    text-transform: uppercase;
+  }
+  .variant .demo {
+    /* Horizontal scroll instead of spilling into the next tile. */
+    overflow-x: auto;
+    padding: 0.75rem;
+  }
+  .variant.dark {
+    /* Variants meant for dark backgrounds (fixture `dark: true`): the
+       whole variant, title included, renders on black. */
+    background: #000;
+  }
+  .variant.dark h4 {
+    color: #9ca3af;
+  }
+  .tile.wide .demo {
+    /* Full-width components render edge to edge, as on a page. */
+    overflow: visible;
+    padding: 0;
+  }
+  .tile footer {
+    border-top: 1px solid #d1d5db;
+    color: #4b5563;
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 0.75rem;
+    gap: 0.25rem 0.75rem;
+    justify-content: space-between;
+    padding: 0.35rem 0.75rem;
+  }
+  .tile footer span {
+    display: flex;
+    gap: 0.75rem;
+  }
+  .tile header h3 a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .tile header h3 a:hover {
+    text-decoration: underline;
+  }
+</style>

@@ -1,27 +1,10 @@
 ---
-title: Elgato Light
 description: Instructions on how to integrate an Elgato Light with Home Assistant.
-ha_category:
-  - Light
 ha_release: 0.104
-ha_iot_class: Local Polling
-ha_config_flow: true
-ha_codeowners:
-  - '@frenck'
 ha_domain: elgato
-ha_zeroconf: true
-ha_platforms:
-  - button
-  - diagnostics
-  - light
-  - sensor
-  - switch
-ha_integration_type: device
 related:
   - docs: /docs/configuration/troubleshooting/#debug-logs-and-diagnostics
     title: Debug logs and diagnostics
-ha_quality_scale: platinum
-ha_dhcp: true
 ---
 
 The **Elgato Light** {% term integration %} lets you control [Elgato](https://www.elgato.com/) LED lighting devices locally over your network. Elgato Lights are designed for streamers, content creators, and home studio setups, and are commonly used on platforms like YouTube and Twitch.
@@ -75,57 +58,120 @@ The integration creates a light entity for each Elgato Light device. You can con
   - **Description**: Restarts the Elgato Light device.
   - **Entity category**: Configuration
 
+### Numbers
+
+- **Power-on brightness**
+  - **Description**: The brightness the light uses when it powers on, as a percentage. Only applied when **Power-on behavior** is set to **Use defaults**.
+  - **Entity category**: Configuration
+
+- **Power-on color temperature**
+  - **Description**: The color temperature the light uses when it powers on. Only applied when **Power-on behavior** is set to **Use defaults**. Shows as unknown on a light configured to power on to a color instead of a color temperature.
+  - **Entity category**: Configuration
+
+### Selects
+
+- **Power-on behavior**
+  - **Description**: What the light does when it regains power. **Restore last state** returns it to how it was before it lost power. **Use defaults** applies the stored power-on brightness and color temperature instead.
+
 ### Sensors
 
 - **Battery**
   - **Description**: The current battery level of your Elgato Key Light Mini, as a percentage. Only available on Key Light Mini.
+
+- **Wi-Fi signal strength**
+  - **Description**: How good the connection to your Wi-Fi network is, as a percentage. Useful for tracking down a device that keeps becoming unavailable.
+  - **Entity category**: Diagnostic
+
+- **Wi-Fi RSSI**
+  - **Description**: The same signal in dBm, the unit the device itself reports. [Disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
+  - **Entity category**: Diagnostic
 
 ### Switches
 
 - **Studio mode**
   - **Description**: Toggles studio mode on the Key Light Mini. When studio mode is enabled, the device bypasses the battery and runs directly from the power adapter. Only available on Key Light Mini.
 
+### Updates
+
+- **Firmware**
+  - **Description**: The firmware on your Elgato Light, and whichever version Elgato currently ships for it. Installing takes about a minute, during which the light restarts.
+  - **Entity category**: Configuration
+
 {% include integrations/actions.md %}
 
-## Examples
+## Elgato Light automation examples
 
-### Turn on lights when streaming software starts
+Use your Elgato lights and sensors in automations, for example to light your stream or to warn you about a low battery. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
-Automatically turn on your Elgato Key Light when OBS (or any other streaming software) starts streaming, using an entity exposed by an OBS integration:
+{% include docs/paste_yaml_tip.md %}
 
-```yaml
-alias: "Turn on key light when streaming"
-triggers:
-  - trigger: state
-    entity_id: binary_sensor.obs_streaming
-    to: "on"
-actions:
-  - action: light.turn_on
-    target:
-      entity_id: light.elgato_key_light
-    data:
-      brightness_pct: 80
-      color_temp_kelvin: 5600
-```
+### Automation: Turn on lights when streaming software starts
 
-### Low battery notification for Key Light Mini
+Automatically turn on your Elgato Key Light when OBS (or any other streaming software) starts streaming, using an entity exposed by an OBS integration.
 
-Send a mobile notification when the Key Light Mini battery drops below 20%:
+- **Trigger**: State changed
+  - **Entity**: OBS streaming (`binary_sensor.obs_streaming`)
+  - **To**: On
+- **Action**: Turn on light
+  - **Target**: Elgato Key Light (`light.elgato_key_light`)
+  - **Brightness**: 80%
+  - **Color temperature**: 5600 K
 
-```yaml
-alias: "Key Light Mini low battery"
-triggers:
-  - trigger: numeric_state
-    entity_id: sensor.elgato_key_light_mini_battery
-    below: 20
-actions:
-  - action: notify.send_message
-    target:
-      entity_id: notify.my_device
-    data:
-      title: "Key Light Mini"
-      message: "Battery is below 20%."
-```
+{% details "YAML example for turning on the key light when streaming" %}
+
+Replace the entity IDs with the ones of your streaming software entity and Elgato light.
+
+{% example %}
+automation: |
+  alias: "Turn on key light when streaming"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.obs_streaming
+      to: "on"
+  actions:
+    - action: light.turn_on
+      target:
+        entity_id: light.elgato_key_light
+      data:
+        brightness_pct: 80
+        color_temp_kelvin: 5600
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Low battery notification for Key Light Mini
+
+Send a mobile notification when the Key Light Mini battery drops below 20%.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Elgato Key Light Mini Battery (`sensor.elgato_key_light_mini_battery`)
+  - **Below**: `20`
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: `Key Light Mini`
+  - **Message**: `Battery is below 20%.`
+
+{% details "YAML example for a low battery notification" %}
+
+Replace the entity IDs with the ones of your Key Light Mini battery sensor and notification device.
+
+{% example %}
+automation: |
+  alias: "Key Light Mini low battery"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.elgato_key_light_mini_battery
+      below: 20
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        title: "Key Light Mini"
+        message: "Battery is below 20%."
+{% endexample %}
+
+{% enddetails %}
 
 ## Data updates
 
@@ -136,6 +182,8 @@ The integration polls the Elgato Light device every 10 seconds over the local ne
 - The integration communicates with the Elgato Light device over the local network. If the device is not reachable, its entities become unavailable.
 - Color control is only available on devices that support it, such as the Light Strip. Color temperature and brightness are available on all supported models.
 - The battery level sensor and studio mode switch are only available on the Key Light Mini, as other models do not have a built-in battery.
+- The power-on settings are stored on the device itself, so they also apply when the light is switched on at the wall rather than through Home Assistant.
+- Elgato does not publish firmware separately; it ships inside the Elgato Control Center application. Home Assistant reads the firmware from the copy Elgato publishes, so checking for updates needs an internet connection. Everything else in this integration works entirely on your local network.
 
 ## Troubleshooting
 

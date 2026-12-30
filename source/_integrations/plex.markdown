@@ -1,25 +1,8 @@
 ---
-title: Plex Media Server
 description: Instructions on how to integrate Plex into Home Assistant.
-ha_category:
-  - Button
-  - Media player
-  - Sensor
-  - Update
 featured: true
 ha_release: 0.7.4
-ha_iot_class: Local Push
-ha_config_flow: true
-ha_codeowners:
-  - '@jjlawren'
 ha_domain: plex
-ha_platforms:
-  - button
-  - media_player
-  - sensor
-  - update
-ha_zeroconf: true
-ha_integration_type: service
 ---
 
 The **Plex Media Server** {% term integration %} allows you to connect Home Assistant to a [Plex Media Server](https://plex.tv). Once configured, actively streaming [Plex Clients](https://www.plex.tv/apps-devices/) show up as [media players](/integrations/media_player/) and report playback status and library sizes via [sensors](/integrations/sensor/) in Home Assistant. Media players will allow you to control media playback and see the current playing item.
@@ -75,52 +58,10 @@ The library sensors show a count of items in each library. Depending on the libr
 
 In addition to the item count, the last added media item (movie, album, or episode) and a timestamp showing when it was added are also provided with each library sensor.
 
-### Automation: notify when new media is added
-
-You can use the `last_added_item` attribute on library sensors to notify you when new media has been added.
-
-To create this automation from the UI:
-
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Select **Create automation** > **Create new automation**.
-3. Add three **State** triggers:
-   - **Entity**: Movies library sensor, for example `sensor.plex_library_movies`
-   - **Entity**: Music library sensor, for example `sensor.plex_library_music`
-   - **Entity**: TV shows library sensor, for example `sensor.plex_library_tv_shows`
-4. In the **Then do** section, select **Add action**.
-5. Select **Send a notification message**.
-   - **Target**: My Device (`notify.my_device`)
-6. Enter the notification title and message.
-7. Select **Save**.
-
-{% details "YAML example for a new media notification" %}
-
-{% example %}
-automation: |
-  alias: "Notify when Plex adds new media"
-  triggers:
-    - trigger: state
-      entity_id: sensor.plex_library_movies
-      id: movie
-    - trigger: state
-      entity_id: sensor.plex_library_music
-      id: album
-    - trigger: state
-      entity_id: sensor.plex_library_tv_shows
-      id: episode
-  actions:
-    - action: notify.send_message
-      target:
-        entity_id: notify.my_device
-      data:
-        title: "New {{ trigger.id }} added"
-        message: "{{ trigger.to_state.attributes.last_added_item }}"
-{% endexample %}
-
-{% enddetails %}
+You can use the `last_added_item` attribute on library sensors to get notified when new media has been added, like the [automation that notifies when new media is added](#automation-notify-when-new-media-is-added).
 
 {% important %}
-The library sensors are disabled by default, but can be enabled via the Plex integration page. After the sensors are enabled, you may need to add a new item to your library before the last added media attribute is populated.
+The library sensors are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity), but can be enabled via the Plex integration page. After the sensors are enabled, you may need to add a new item to your library before the last added media attribute is populated.
 {% endimportant %}
 
 ## Button
@@ -135,9 +76,9 @@ To create this script from the UI:
 
 1. Go to {% my scripts title="**Settings** > **Automations & scenes**" %}.
 2. Select **Create script**.
-3. Add a **Select source** action for your TV media player and select **Plex** as the source.
+3. Add a **Select media player source** action for your TV media player and select **Plex** as the source.
 4. Add a wait until the TV media player turns on.
-5. Add a **Press** action for the Plex scan clients button.
+5. Add a **Press button** action for the Plex scan clients button.
    - **Target**: Scan clients Plex (`button.scan_clients_plex`)
 6. Add a wait template that checks whether the Plex media player is available.
 7. Add a **Play specified media** action for the Plex media player.
@@ -210,7 +151,7 @@ The `media_content_id` value can be a JSON payload that identifies the Plex medi
 
 - `library_name`: The Plex library to search. Required for most searches.
 - `shuffle`: Shuffles the playback order of the media. Use `true` to enable it.
-- `resume`: Resumes playback at the last partially watched position if available. Otherwise, playback starts from the beginning.
+- `resume`: Resumes playback at the last partially watched position if available. Otherwise, playback starts from the beginning. For a TV show, playback starts with the show's On Deck episode in Plex. This is the episode you were watching, at the position where you stopped, or else the next unwatched episode. If the show has no On Deck episode, playback starts from the first episode.
 - `offset`: The playback start position in seconds.
 - `allow_multiple`: Allows multiple matches in a search and enqueues all found items for playback. Use `true` to enable it.
 - `username`: The local Plex user account to use. This is only needed when the Plex server has multiple users and you want to play media for a specific user.
@@ -392,6 +333,55 @@ action: |
 {% enddetails %}
 
 {% include integrations/actions.md %}
+
+## Plex Media Server automation examples
+
+Use the library sensors to keep up with what is new on your Plex server. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: notify when new media is added
+
+Send a notification with the title of the item when new media is added to your movies, music, or TV shows library.
+
+- **Trigger**: State changed
+  - **Entity**: Plex Library Movies (`sensor.plex_library_movies`)
+  - **Trigger ID**: `movie`
+- **Trigger**: State changed
+  - **Entity**: Plex Library Music (`sensor.plex_library_music`)
+  - **Trigger ID**: `album`
+- **Trigger**: State changed
+  - **Entity**: Plex Library TV shows (`sensor.plex_library_tv_shows`)
+  - **Trigger ID**: `episode`
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title** and **Message**: The templates from the YAML example, which show the type and title of the new item
+
+{% details "YAML example for a new media notification" %}
+
+{% example %}
+automation: |
+  alias: "Notify when Plex adds new media"
+  triggers:
+    - trigger: state
+      entity_id: sensor.plex_library_movies
+      id: movie
+    - trigger: state
+      entity_id: sensor.plex_library_music
+      id: album
+    - trigger: state
+      entity_id: sensor.plex_library_tv_shows
+      id: episode
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        title: "New {{ trigger.id }} added"
+        message: "{{ trigger.to_state.attributes.last_added_item }}"
+{% endexample %}
+
+{% enddetails %}
 
 ## Notes
 

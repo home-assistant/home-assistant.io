@@ -1,8 +1,6 @@
 ---
 title: "Notify using TTS"
 description: "Instructions on how to set up a Notify integration using TTS action and media_player within Home Assistant."
-ha_category:
-  - Notifications
 ha_release: 0.117
 ha_iot_class: Local Push
 ha_quality_scale: internal
@@ -21,7 +19,7 @@ In your {% term "`configuration.yaml`" %} file type:
 notify:
   - platform: tts
     name: in_the_living_room
-    entity_id: tts.google_en_com
+    entity_id: tts.google_translate_en_com
     media_player: media_player.living_room
 ```
 

@@ -1,23 +1,10 @@
 ---
-title: Egardia
 description: Instructions on how to set up Egardia / Woonveilig within Home Assistant.
-ha_category:
-  - Alarm
-  - Binary sensor
-  - Hub
 ha_release: 0.65
-ha_iot_class: Local Polling
-ha_codeowners:
-  - '@jeroenterheerdt'
 ha_domain: egardia
-ha_platforms:
-  - alarm_control_panel
-  - binary_sensor
-ha_integration_type: integration
 related:
   - docs: /docs/configuration/
     title: Configuration file
-ha_quality_scale: legacy
 ---
 
 The **Egardia** {% term integration %} enables the ability to control an [Egardia](https://egardia.com/)/[Woonveilig](https://woonveilig.nl) control panel. These alarm panels are known under different brand names across the world, including Woonveilig in the Netherlands. This was tested on the WL-1716, GATE-01, GATE-02 and GATE-03 versions of the Egardia/Woonveilig platform. Not only will you integrate your alarm control panel, supported sensors (door contacts at this moment) will be added automatically.
@@ -113,9 +100,9 @@ There seem to be multiple versions of software running on GATE-02 devices; we ha
    ```yaml
    # Example configuration.yaml entry
    egardia:
-   host: YOUR_HOST
-   username: YOUR_USERNAME
-   password: YOUR_PASSWORD
+     host: YOUR_HOST
+     username: YOUR_USERNAME
+     password: YOUR_PASSWORD
      report_server_enabled: true
      report_server_port: PORT_OF_EGARDIASERVER (optional, defaults to 52010)
      report_server_codes:

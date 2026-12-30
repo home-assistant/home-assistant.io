@@ -1,20 +1,16 @@
 ---
-title: Twilio SMS
 description: Instructions on how to add Twilio SMS notifications to Home Assistant.
-ha_category:
-  - Notifications
 ha_release: '0.20'
 ha_domain: twilio_sms
-ha_iot_class: Cloud Push
-ha_platforms:
-  - notify
-ha_integration_type: integration
-ha_quality_scale: legacy
 ---
 
 The **Twilio SMS** {% term integration %} enables sending notifications via SMS, powered by [Twilio](https://twilio.com).
 
-The requirement is that you have set up [Twilio](/integrations/twilio/).
+
+## Prerequisites
+
+- Set up the [Twilio](/integrations/twilio/) integration first.
+- If you plan to send messages to US recipients, review [Twilio's messaging registration requirements](https://www.twilio.com/docs/messaging/compliance/a2p-10dlc) before you set up this integration. Twilio does not accept personal-use messaging programs, such as messages only to yourself, family, or friends, for A2P 10DLC registration or Toll-Free Verification. For details, see [Twilio's personal-use limitation](https://www.twilio.com/docs/api/errors/30532).
 
 ## Configuration
 
@@ -48,21 +44,41 @@ Media can be included with messages by setting the optional `media_url` variable
 
 [mms]: https://www.twilio.com/docs/sms/send-messages#include-media-in-your-messages
 
-```yaml
-# Example automation notification entry
-automation:
-  - alias: "The sun has set"
-    triggers:
-      - trigger: sun
-        event: sunset
-    actions:
-      - action: notify.twilio_sms
+## Twilio SMS automation examples
+
+Use the Twilio SMS notifier to send text messages from your automations. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Sending a text message when the sun sets
+
+Send a text message with an image to two phone numbers when the sun sets.
+
+- **Trigger**: Sunset
+- **Action**: Send a notification with twilio_sms
+  - **Message**: `The sun has set`
+  - **Target**: `+14151234567` and `+15105555555`
+  - **Data**: `media_url` with the address of the image
+
+{% details "YAML example for sending a text message when the sun sets" %}
+
+Replace `twilio_sms` with the name of your notifier, the phone numbers with the ones to send the message to, and `https://example.com/images/sunset.png` with the address of your image.
+
+{% example %}
+automation: |
+  alias: "The sun has set"
+  triggers:
+    - trigger: sun.sunset
+  actions:
+    - action: notify.twilio_sms
+      data:
+        message: "The sun has set"
+        target:
+          - "+14151234567"
+          - "+15105555555"
         data:
-          message: "The sun has set"
-          target:
-            - '+14151234567'
-            - '+15105555555'
-          data:
-            media_url:
-              - "https://www.home-assistant.io/images/supported_brands/home-assistant.png"
-```
+          media_url:
+            - "https://example.com/images/sunset.png"
+{% endexample %}
+
+{% enddetails %}

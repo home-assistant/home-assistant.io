@@ -1,31 +1,7 @@
 ---
-title: LCN
 description: Instructions on how to integrate LCN components with Home Assistant.
-ha_category:
-  - Binary sensor
-  - Climate
-  - Cover
-  - Hub
-  - Light
-  - Scene
-  - Sensor
-  - Switch
 ha_release: 0.85
-ha_iot_class: Local Polling
-ha_codeowners:
-  - '@alengwenus'
 ha_domain: lcn
-ha_platforms:
-  - binary_sensor
-  - climate
-  - cover
-  - light
-  - scene
-  - sensor
-  - switch
-ha_config_flow: true
-ha_integration_type: hub
-ha_quality_scale: silver
 ---
 
 The **LCN** {% term integration %} for Home Assistant allows you to connect to [LCN](https://www.lcn.eu/) hardware devices.
@@ -98,7 +74,7 @@ From the LCN Configuration Panel, you can configure your LCN modules, groups, an
 
 ### Configuring devices
 
-You can add and remove modules and groups directly from the configuration panel. Once added, they will appear in Home Assistant as devices, which can be used to trigger [specific actions](#actions) within scripts or automations. For examples, refer to the [Performing actions](/docs/scripts/perform-actions/) page.
+You can add and remove modules and groups directly from the configuration panel. Once added, they will appear in Home Assistant as devices, which can be used to trigger [specific actions](#actions) within scripts or automations. For examples, refer to [Actions in automations and scripts](/docs/automation/action/).
 
 The **Modules / Groups** tab provides an overview of your configured LCN modules and groups, showing their name, ID, and segment ID. The LCN Configuration Panel attempts to derive names from the LCN modules; if a module has no name or is part of a group, a standard name is assigned.
 
@@ -252,13 +228,10 @@ This example shows how the `event_data` can be extracted and used in a condition
 Trigger on a transponder event and ensure that the received code is in the given list:
 
 ```yaml
-automation:
-  triggers:
-    - trigger: event
-      event_type: lcn_transponder
-  conditions: "{{ trigger.event.data.code in ['aabbcc', 'ddeeff', '112233'] }}"
-  actions:
-    ...
+triggers:
+  - trigger: event
+    event_type: lcn_transponder
+conditions: "{{ trigger.event.data.code in ['aabbcc', 'ddeeff', '112233'] }}"
 ```
 
 Further examples can be found in the [event section](#events).
@@ -333,15 +306,14 @@ The trigger will fire if any key on the remote control with code *123abc* is `hi
 receiver hardware is connected to module 7 in segment 0.
 
 ```yaml
-automation:
-  triggers:
-    - trigger: event
-      event_type: lcn_transmitter
-      event_data:
-        segment_id: 0
-        module_id: 7
-        code: 123abc
-        action: hit
+triggers:
+  - trigger: event
+    event_type: lcn_transmitter
+    event_data:
+      segment_id: 0
+      module_id: 7
+      code: 123abc
+      action: hit
 ```
 
 ### Event: `lcn_transponder`
@@ -358,12 +330,11 @@ The trigger will fire if the transponder with code *123abc* was detected at
 any hardware module.
 
 ```yaml
-automation:
-  triggers:
-    - trigger: event
-      event_type: lcn_transponder
-      event_data:
-        code: 123abc
+triggers:
+  - trigger: event
+    event_type: lcn_transponder
+    event_data:
+      code: 123abc
 ```
 
 ### Event: `lcn_fingerprint`
@@ -380,12 +351,11 @@ The trigger will fire if the fingerprint with code *123abc* was detected at
 any hardware module.
 
 ```yaml
-automation:
-  triggers:
-    - trigger: event
-      event_type: lcn_fingerprint
-      event_data:
-        code: 123abc
+triggers:
+  - trigger: event
+    event_type: lcn_fingerprint
+    event_data:
+      code: 123abc
 ```
 
 ### Event: `lcn_codelock`
@@ -402,12 +372,11 @@ The trigger will fire if the code lock with code *123abc* was activated at
 any hardware module.
 
 ```yaml
-automation:
-  triggers:
-    - trigger: event
-      event_type: lcn_codelock
-      event_data:
-        code: 123abc
+triggers:
+  - trigger: event
+    event_type: lcn_codelock
+    event_data:
+      code: 123abc
 ```
 
 ### Event: `lcn_send_keys`
@@ -425,13 +394,12 @@ The trigger will fire if the PCHK host receives a command that issues a `hit` of
 key `a1`.
 
 ```yaml
-automation:
-  triggers:
-    - trigger: event
-      event_type: lcn_send_keys
-      event_data:
-        key: a1
-        action: hit
+triggers:
+  - trigger: event
+    event_type: lcn_send_keys
+    event_data:
+      key: a1
+      action: hit
 ```
 
 ## Device triggers

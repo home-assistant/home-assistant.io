@@ -1,20 +1,7 @@
 ---
-title: PEGELONLINE
 description: Instructions on how to integrate PEGELONLINE measurements into Home Assistant.
-ha_category:
-  - Environment
-  - Sensor
 ha_release: 2023.8
-ha_config_flow: true
-ha_iot_class: Cloud Polling
 ha_domain: pegel_online
-ha_platforms:
-  - diagnostics
-  - sensor
-ha_codeowners:
-  - '@mib1185'
-ha_integration_type: service
-ha_quality_scale: platinum
 ---
 
 This {% term integration %} uses the data from the German Federal Waterways and Shipping Administration (_Wasserstraßen- und Schifffahrtsverwaltung des Bundes_) [PEGELONLINE](https://www.pegelonline.wsv.de/) to provide different [sensors](#sensors), based on the available data of the selected measurement station.
@@ -60,30 +47,45 @@ The following {% term sensors %} are created, based on the capabilities of the s
 | Water temperature | °C |
 | Water volume flow | m³/s |
 
-## Usage example
+## PEGELONLINE automation examples
 
-### Flood alert level notification
+Use the PEGELONLINE sensors to keep an eye on the water level of your local river. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
-Create an automation to get notified, when your local river reaches a specific flood alert level.
+{% include docs/paste_yaml_tip.md %}
 
-```yaml
-mode: single
-triggers:
-  - trigger: numeric_state
-    entity_id:
-      - sensor.dresden_elbe_water_level
-    above: 500
-actions:
-  - action: notify.persistent_notification
-    metadata: {}
-    data:
-      message: Flood alert level 2 reached!
-```
+### Automation: Notifying at a flood alert level
+
+Get notified when your local river reaches a specific flood alert level.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: DRESDEN ELBE Water level (`sensor.dresden_elbe_water_level`)
+  - **Above**: `500`
+- **Action**: Send a persistent notification
+  - **Message**: `Flood alert level 2 reached!`
+
+{% details "YAML example for a flood alert level notification" %}
+
+Replace the entity ID with the one of your measurement station's water level sensor.
+
+{% example %}
+automation: |
+  alias: "Flood alert level 2"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.dresden_elbe_water_level
+      above: 500
+  actions:
+    - action: notify.persistent_notification
+      data:
+        message: "Flood alert level 2 reached!"
+{% endexample %}
+
+{% enddetails %}
 
 ## Troubleshooting
 
 In any case, when reporting an issue, please enable [debug logging](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics), restart the integration, and as soon as the issue reoccurs stop the debug logging again (_download of debug log file will start automatically_). Further _if still possible_, please also download the [diagnostics](/integrations/diagnostics) data. If you have collected the debug log and the diagnostics data, provide them with the issue report.
 
-## Remove the integration
+## Removing the integration
 
 {% include integrations/remove_device_service.md %}

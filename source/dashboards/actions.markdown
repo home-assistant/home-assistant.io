@@ -24,6 +24,7 @@ Some cards have support for tap actions. These actions define what will happen w
 
 Actions can be enabled on the following cards:
 
+- [Alert](/dashboards/alert/)
 - [Button](/dashboards/button/)
 - [Entities](/dashboards/entities/)
 - [Gauge](/dashboards/gauge/)
@@ -37,6 +38,31 @@ Actions can be enabled on the following cards:
 - [Shortcut](/dashboards/shortcut/)
 - [Tile](/dashboards/tile/)
 - [Weather forecast](/dashboards/weather-forecast/)
+
+## Choosing what happens when you interact with a card
+
+1. In the card editor, open **Interactions**.
+2. Find the interaction you want to change, like **On tap**, **On hold**, or **On double tap**.
+   - Some cards have their own interactions, like **On card tap** and **On icon tap** on the tile card.
+   - To learn when an interaction happens, select the info {% icon "mdi:information-outline" %} button next to its name.
+3. Select what should happen, like **Toggle** or **Navigate**.
+4. Select **Save**.
+
+## Performing an action from a card
+
+1. In the card editor, open **Interactions**. For the interaction you want, select **Perform action**.
+2. Select **Add action**.
+   - The **Add action** dialog lists only the actions you can perform from a dashboard.
+   - If the card has an entity or an area, it's already selected on the **By target** tab.
+   - To use an action you copied in an automation or script, select **Paste action**. This works only for actions without templates.
+3. Select the action.
+   - The **Add action** dialog closes, and a dialog to edit the action opens.
+4. In the edit dialog, fill in the action's fields, and then close the edit dialog.
+   - Your changes apply right away, so the edit dialog has no **Save** button.
+   - The action shows below the interaction, with its targets.
+   - To change the action, select it.
+   - To run, replace, copy, or delete the action, use its three dots {% icon "mdi:dots-vertical" %} menu.
+5. Select **Save**.
 
 ## Tap action
 
@@ -65,7 +91,7 @@ tap_action:
       default: none
     navigation_replace:
       required: false
-      description: "Whether to replace the current page in the the history with the new URL when the `action` is defined as `navigate`"
+      description: "Whether to replace the current page in the history with the new URL when the `action` is defined as `navigate`"
       type: boolean
       default: none
     url_path:
@@ -137,7 +163,7 @@ hold_action:
       default: none
     navigation_replace:
       required: false
-      description: "Whether to replace the current page in the the history with the new URL when the `action` is defined as `navigate`"
+      description: "Whether to replace the current page in the history with the new URL when the `action` is defined as `navigate`"
       type: boolean
       default: none
     url_path:
@@ -209,7 +235,7 @@ double_tap_action:
       default: none
     navigation_replace:
       required: false
-      description: "Whether to replace the current page in the the history with the new URL when the `action` is defined as `navigate`"
+      description: "Whether to replace the current page in the history with the new URL when the `action` is defined as `navigate`"
       type: boolean
       default: none
     url_path:
@@ -330,4 +356,4 @@ hold_action:
 
 ## Limitations
 
-It is not possible to use templates for actions. But calling a [script](/docs/scripts/) is a good alternative.
+It is not possible to use templates for actions. But calling a [script](/docs/script/) is a good alternative.

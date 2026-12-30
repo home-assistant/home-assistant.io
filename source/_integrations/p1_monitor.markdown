@@ -1,18 +1,7 @@
 ---
-title: P1 Monitor
 description: Instructions on how to integrate P1 Monitor within Home Assistant.
-ha_category:
-  - Energy
 ha_release: 2021.9
-ha_iot_class: Local Polling
-ha_config_flow: true
-ha_codeowners:
-  - '@klaasnicolaas'
 ha_domain: p1_monitor
-ha_platforms:
-  - diagnostics
-  - sensor
-ha_integration_type: device
 ---
 
 The **P1 Monitor** {% term integration %} allows you to gather data from your [P1 Monitor](https://www.ztatz.nl/p1-monitor/) device and use it in Home Assistant.
@@ -82,6 +71,48 @@ You can use the rates set in P1 Monitor for your calculations in Home Assistant.
 - Gas Consumption Price
 - Energy Consumption Price Low/High
 - Energy Production Price Low/High
+
+## P1 Monitor automation examples
+
+Use the P1 Monitor sensors to get notified about your energy use. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Notifying about high power consumption
+
+Send a notification when P1 Monitor reports more than 4 kW of power consumption for two minutes.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: SmartMeter Power consumption (`sensor.smartmeter_power_consumption`)
+  - **Above**: `4000`
+  - **For at least**: 2 minutes
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Message**: `P1 Monitor reports sustained power consumption above 4 kW.`
+
+{% details "YAML example for a high power consumption notification" %}
+
+Replace the entity IDs with the ones of your P1 Monitor power consumption sensor and notification device.
+
+{% example %}
+automation: |
+  alias: "P1 Monitor high power consumption"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.smartmeter_power_consumption
+      above: 4000
+      for:
+        minutes: 2
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: >
+          P1 Monitor reports sustained power consumption above 4 kW.
+{% endexample %}
+
+{% enddetails %}
 
 ## Removing the integration
 

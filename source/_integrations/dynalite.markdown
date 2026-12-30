@@ -1,22 +1,7 @@
 ---
-title: Philips Dynalite
 description: Instructions on setting up Philips Dynalite within Home Assistant.
-ha_category:
-  - Cover
-  - Hub
-  - Light
-  - Switch
-ha_iot_class: Local Push
 ha_release: 0.106
-ha_codeowners:
-  - '@ziv1234'
-ha_config_flow: true
 ha_domain: dynalite
-ha_platforms:
-  - cover
-  - light
-  - switch
-ha_integration_type: integration
 ---
 
 Philips Dynalite support is integrated into Home Assistant as a hub that can drive the light, switch, and cover platforms. 
@@ -42,6 +27,17 @@ Additionally, each area can have one or more presets that determine the behavior
 Since Philips Dynalite has virtually no auto-discover capabilities, once it is added via the UI, it needs to be configured via Dynalite panel. Note that the panel is only available to "admin" level users.
 
 There are global setup parameters and advanced parameters that should normally be left as is. The most important part is defining the areas. Each area normally corresponds to a room or function. They have to be added manually via the UI and match the setup of the existing dynalite installation.
+
+## Changing the gateway's address
+
+If the IP address or port of your Dynalite gateway changes, or you replace it with another gateway on the same Dynalite network, you can update the address without removing the integration.
+Your areas, presets, and entities are kept.
+
+1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select the **Philips Dynalite** integration card.
+2. Next to the gateway, select the three dots {% icon "mdi:dots-vertical" %} menu, then select **Reconfigure**.
+3. Enter the new host and port, then select **Submit**.
+
+If the gateway's host changed, also update any automations and scripts that set the `host` field in a `dynalite_preset` or `dynalite_packet` event trigger, or in a Dynalite action. If only the port changed, you don't need to update them.
 
 ## Initial configuration and discovery
 

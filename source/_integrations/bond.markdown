@@ -1,32 +1,7 @@
 ---
-title: Bond
 description: Instructions on setting up Bond Bridge within Home Assistant.
-ha_category:
-  - Button
-  - Cover
-  - Fan
-  - Hub
-  - Light
-  - Switch
-ha_iot_class: Local Push
 ha_release: 0.113
 ha_domain: bond
-ha_codeowners:
-  - '@bdraco'
-  - '@prystupa'
-  - '@joshs85'
-  - '@marciogranzotto'
-ha_config_flow: true
-ha_zeroconf: true
-ha_platforms:
-  - button
-  - cover
-  - diagnostics
-  - fan
-  - light
-  - switch
-ha_integration_type: hub
-ha_dhcp: true
 ---
 
 The **Bond** {% term integration %} allows you to control appliances through your [Bond Bridge](https://bondhome.io/). Duplicates your RF remote control.
@@ -36,6 +11,7 @@ Supported devices (see Requirements section below):
 - Ceiling fans
 - Shades
 - Fireplaces
+- Lights
 
 ## Tested Bond devices
 
@@ -52,11 +28,30 @@ To use Bond controlled devices in your installation, add your Bond hub host and 
 
 {% include integrations/config_flow.md %}
 
+{% configuration_basic %}
+Host:
+  description: "The IP address of your Bond hub. Home Assistant doesn't ask for it when it discovers the hub on your network."
+Access token:
+  description: "The local access token of your Bond hub. If Home Assistant discovers the hub shortly after the hub is powered on, it reads the token from the hub and doesn't ask for it."
+{% endconfiguration_basic %}
+
 ## Requirements
 
 This integration supports Bond bridges with firmware v2.10.x and up.
 Bond bridges with firmware v2.9.x and lower will **not** work correctly. Please
 upgrade your firmware from Bond app before adding this integration.
+
+## Lights
+
+Bond lights support the features their device advertises:
+
+- On/off for every light
+- Brightness for dimmable lights
+- Color temperature for lights that support it
+- Color (hue and saturation) for lights that support the Bond color feature, such as RGB light controllers
+
+Bond does not report whether a light that supports both color and color temperature is showing a color or a white temperature.
+Home Assistant shows the mode it last set, and keeps it across restarts.
 
 ## BPUP support (Push updates)
 
@@ -64,3 +59,9 @@ Firmware version 2.10.8 or newer is required for push updates. The integration
 will fallback to polling for 2.10.x versions lower than .8
 
 {% include integrations/actions.md %}
+
+## Removing the integration
+
+This integration follows standard integration removal. No extra steps are required.
+
+{% include integrations/remove_device_service.md %}

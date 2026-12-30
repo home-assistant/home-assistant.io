@@ -1,21 +1,7 @@
 ---
-title: NINA
 description: Instructions on how to set up NINA warnings in Home Assistant.
-ha_category:
-  - Binary sensor
-  - Sensor
 ha_release: 2022.2
-ha_iot_class: Cloud Polling
-ha_config_flow: true
-ha_codeowners:
-  - '@DeerMaximum'
 ha_domain: nina
-ha_platforms:
-  - binary_sensor
-  - diagnostics
-  - sensor
-ha_integration_type: service
-ha_quality_scale: silver
 ---
 
 The [NINA](https://www.bbk.bund.de/DE/Warnung-Vorsorge/Warn-App-NINA/warn-app-nina_node.html) {% term integration %} displays warnings from the [Bundesamt für Bevölkerungsschutz und Katastrophenhilfe](https://www.bbk.bund.de/) in Germany.
@@ -29,25 +15,17 @@ Use case: Make your home react to official warnings. For example, you can turn o
 {% configuration_basic %}
 City/county:
   description: "City/county to receive warnings for. Grouped for better searchability."
-Maximum warnings:
-  description: "Maximum warnings fetched per city/county"
-Affected area filter:
-  description: "Whitelist regex to filter warnings based on affected areas. For details see below."
-Headline blocklist:
-  description: "Blacklist regex to filter warning based on headlines. For details see below."
 {% endconfiguration_basic %}
 
 {% include integrations/option_flow.md %}
 
 {% configuration_basic %}
-City/county:
-  description: "City/county to receive warnings for. Grouped for better searchability."
 Maximum warnings:
-  description: "Maximum warnings fetched per city/county"
+  description: "Maximum warnings fetched per city/county."
 Affected area filter:
   description: "Whitelist regex to filter warnings based on affected areas. For details see below."
 Headline blocklist:
-  description: "Blacklist regex to filter warning based on headlines. For details see below."
+  description: "Blacklist regex to filter warnings based on headlines. For details see below."
 {% endconfiguration_basic %}
 
 ## Filter
@@ -92,7 +70,7 @@ This integration provides the following entities for each warning slot.
 
 - **Affected areas**:
   - **Description**: Areas affected by the warning.
-  - **Remarks**: Shortened to 250 chars. To get all areas please use the `nina.get_affected_areas` action.
+  - **Remarks**: Shortened to 250 characters. To get all areas, use the [Get warning details](#action-get-warning-details) action (`nina.get_details`).
 - **Expires**:
   - **Description**: Expiration timestamp of the warning.
 - **Headline**:
@@ -157,30 +135,53 @@ The response data is an object containing all the warning data. Returns `null` w
 }
 ```
 
-## Examples
+## NINA automation examples
 
-{% details "Example usage" %}
-{% raw %}
+Use the NINA warning sensors and the [Get warning details](#action-get-warning-details) action to get notified about warnings for your region. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
-```yaml
-alias: "Notify on NINA warning with full affected areas"
-description: "When a NINA warning becomes active, fetch the full list of affected areas and send a notification."
-triggers:
-  - trigger: state
-    entity_id: binary_sensor.nina_warning_1
-    to: "on"
-actions:
-  - action: nina.get_details
-    target:
-      entity_id: binary_sensor.nina_warning_1
-    response_variable: warning_data
-  - action: notify.mobile_app
-    data:
-      title: "NINA warning active"
-      message: "Affected areas: {{ warning_data['binary_sensor.nina_warning_1']['affected_areas'] }}"
-```
+{% include docs/paste_yaml_tip.md %}
 
-{% endraw %}
+### Automation: Notifying on a warning with all affected areas
+
+When a NINA warning becomes active, get the full list of affected areas and send it in a notification.
+
+- **Trigger**: State changed
+  - **Entity**: Your region Warning 1 (`binary_sensor.berlin_warning_1`)
+  - **To**: On
+- **Action**: Get warning details
+  - **Target**: Your region Warning 1 (`binary_sensor.berlin_warning_1`)
+  - **Response variable**: `warning_data`
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: `NINA warning active`
+  - **Message**: The affected areas, using the template from the YAML example
+
+{% details "YAML example for a notification on a warning with all affected areas" %}
+
+Replace the entity IDs with the ones of your NINA warning binary sensor and notification device.
+
+{% example %}
+automation: |
+  alias: "Notify on NINA warning with full affected areas"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.berlin_warning_1
+      to: "on"
+  actions:
+    - action: nina.get_details
+      target:
+        entity_id: binary_sensor.berlin_warning_1
+      response_variable: warning_data
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        title: "NINA warning active"
+        message: >
+          Affected areas:
+          {{ warning_data[trigger.entity_id]['affected_areas'] }}
+{% endexample %}
+
 {% enddetails %}
 
 ## Data updates

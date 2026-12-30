@@ -1,19 +1,7 @@
 ---
-title: Smart Meter B Route
 description: Integrate your Smart Meter using B Route.
-ha_category:
-  - Energy
-  - Sensor
 ha_release: '2025.10'
-ha_iot_class: Local Polling
-ha_codeowners:
-  - '@SeraphicRav'
 ha_domain: route_b_smart_meter
-ha_platforms:
-  - sensor
-ha_config_flow: true
-ha_integration_type: device
-ha_quality_scale: bronze
 ---
 
 The **Smart Meter B Route** {% term integration %} allows you to access the data of your smart meter using the B Route protocol.
@@ -37,6 +25,15 @@ Ensure that your power supply is not a bulk power supply for an apartment buildi
     - If you are renting but do not have a smart meter equipped, you will need to contact your house management company, as the installation is free but may require permission.
 
 {% include integrations/config_flow.md %}
+
+{% configuration_basic %}
+Device:
+  description: "The Wi-SUN USB dongle, chosen from the USB serial devices Home Assistant finds. A dongle that Home Assistant discovered is already selected."
+B Route ID:
+  description: "The B Route ID from your utility company. See [Obtaining B Route credentials](#obtaining-b-route-credentials)."
+Password:
+  description: "The B Route password from your utility company."
+{% endconfiguration_basic %}
 
 ### Signal reach
 
@@ -69,7 +66,7 @@ By default, the data you get is the total consumption since an unknown date in t
 
 To get your monthly cost data, you can use the [template sensor](/integrations/template/) {% term integration %} along with the [utility_meter](/integrations/utility_meter/) {% term integration %}. You will need to know your electricity rate (cost per kWh) to calculate the cost. For instance, if you are using Tokyo Gas and have a price depending on your usage, you can use the following template with a unit of measurement set to your currency per kWh (for example, JPY/kWh) and the appropriate sensor name:
 
-```yaml
+```jinja2
 {% raw %}
 {% set consumption = states('sensor.tokyo_gas_electricity_monthly_consumption') | float(0) %}
 {% if consumption < 120 %}
@@ -81,6 +78,10 @@ To get your monthly cost data, you can use the [template sensor](/integrations/t
 {% endif %}
 {% endraw %}
 ```
+
+## Data updates
+
+The integration {% term polling polls %} the smart meter every 5 minutes.
 
 ## Removing the {% term integration %}
 

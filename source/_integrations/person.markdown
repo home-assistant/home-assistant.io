@@ -1,13 +1,7 @@
 ---
-title: Person
 description: Instructions on how to set up people tracking within Home Assistant.
-ha_category:
-  - Presence detection
 ha_release: 0.88
-ha_quality_scale: internal
 ha_domain: person
-ha_iot_class: Calculated
-ha_integration_type: system
 related:
   - docs: /integrations/device_tracker/
     title: Device tracker
@@ -15,7 +9,13 @@ related:
     title: Zone
 ---
 
-The **Person** {% term integration %} allows connecting [device tracker](/integrations/device_tracker/) entities to one or more person entities. You can use person entities with [zones](/integrations/zone/) to create automations that react when someone enters or leaves a place. The state updates of a connected device tracker set the state of the person. When you use multiple device trackers, the state of the person is determined in this order:
+The **Person** {% term integration %} allows connecting [device tracker](/integrations/device_tracker/) entities to one or more person entities. You can use person entities with [zones](/integrations/zone/) to create automations that react when someone enters or leaves a place. The state updates of a connected device tracker set the state of the person. For the order in which Home Assistant uses multiple device trackers, refer to [How Home Assistant decides the state of a person](#how-home-assistant-decides-the-state-of-a-person).
+
+You can manage persons {% my people title="via the UI from the person page inside the configuration panel" %} or via YAML in your {% term "`configuration.yaml`" %} file.
+
+## How Home Assistant decides the state of a person
+
+When you use multiple device trackers, the state of the person is determined in this order:
 
 1. If one or more [connection trackers](/integrations/device_tracker/#connection-trackers) are connected, the tracker most recently updated will be used.
 2. If there are [position trackers](/integrations/device_tracker/#position-trackers), the most recently updated tracker will be used.
@@ -35,13 +35,11 @@ In short, when you're at home, your position is determined first by connection t
 
 In addition to the state, the person will have the state attributes `latitude`, `longitude`, `gps_accuracy` and `in_zones` copied from the source device tracker.
 
-You can manage persons {% my people title="via the UI from the person page inside the configuration panel" %} or via YAML in your {% term "`configuration.yaml`" %} file.
-
 ## Triggers
 
 Person entities work with the [Zone entered](/triggers/zone.entered/) and [Zone left](/triggers/zone.left/) triggers, so you can run automations when a person enters or leaves a zone. This is useful for presence automations such as turning on lights when you arrive home or sending a notification when someone leaves a place.
 
-You can also use a [state trigger](/triggers/state/) to react to the state of a person entity, such as `home`, `not_home`, or the name of a zone.
+You can also use a [State changed trigger](/triggers/state/) to react to the state of a person entity, such as `home`, `not_home`, or the name of a zone.
 
 ## Adding a person to Home Assistant
 
@@ -54,9 +52,11 @@ If you have administrator rights, you can add other persons to Home Assistant an
    - If they cannot sign in, they do not get a user account and cannot do much with Home Assistant.
    - They cannot have their own dashboard, for example.
    - But they can still be used for device tracking, show up on a map, and be included in automations.
-5. If they can sign in, turn on **Allow login**. This opens the **Add user** dialog, where you fill in the user information.
+5. If they can sign in, turn on **Allow login**.
+   - If there are user accounts that are not linked to a person yet, the **Select user account** dialog opens. To use one of these accounts, select it and continue with step 6. For more information, refer to [linking an existing user account to a person](#linking-an-existing-user-account-to-a-person). To create a new account, select **Create a new username**.
+   - If you select **Create a new username**, the **Add user** dialog opens, where you fill in the user information.
    - Check if the username is correct. Home Assistant suggests one based on the person name, but the two do not have to be identical.
-     - The username must be lowercase and contain no spaces.
+     - The username must be lowercase and contain no spaces. For details, refer to [Username format](/docs/configuration/user-configuration/#username-format).
      - The username is required to sign in.
      - The person name is the name displayed in the UI.
    - Enter a password, confirm it, and store it in a safe location.
@@ -67,24 +67,45 @@ If you have administrator rights, you can add other persons to Home Assistant an
 6. If you have already set up devices for [presence detection](/getting-started/presence-detection/), select the devices that belong to this person.
 7. To save the person, select **Add**.
 
-### Adding a device tracker to an existing person
+## Adding a device tracker to an existing person
 
-If you set up a new presence detection integration after creating a person, add the new device tracker to that person.
+When you sign in to the Home Assistant Companion app with a user account that is linked to a person, Home Assistant adds the device tracker of the phone to that person for you.
+This device tracker is a [position tracker](/integrations/device_tracker/#position-trackers), because it reports the location of the phone.
+Add all other device trackers to the person yourself.
+This includes device trackers from other presence detection integrations.
+It also includes the device tracker of an app that was signed in with a user account that is not linked to a person.
+An example of a device tracker from another integration is a [connection tracker](/integrations/device_tracker/#connection-trackers) from your router.
 
 1. Go to {% my people title="**Settings** > **People**" %} and select the person.
 2. Under **Select the devices that belong to this person**, select **Add entity**.
+   - If the person has no device trackers yet, there is no **Add entity** button. Select the field instead.
 3. Select the device tracker entity you want to add.
 4. Select **Save**.
 
-### Customizing the picture for a person
+## Linking an existing user account to a person
+
+If someone already has a user account, for example because you created it on the **Users** tab, you can link that account to a person. This way, the person can sign in with their existing login, and you do not need to create a new user account.
+
+1. Go to {% my people title="**Settings** > **People**" %}.
+2. Select the person, or select **Add person** to create a new one.
+3. Turn on **Allow login**.
+4. In the **Select user account** dialog, select the user account.
+   - The list shows only user accounts that are not linked to a person yet.
+   - If there are no such accounts, the **Add user** dialog opens instead, so you can create a new account.
+5. If you are adding a new person, select **Add** to save the person.
+   - For an existing person, the user account is linked right away.
+
+## Customizing the picture for a person
 
 To upload a picture in the frontend, open a person's page, select an image file or drag and drop one into the input field, and then crop it.
+
+You can also change your own picture and name from your user profile. For the steps, refer to [Changing your name and picture](/docs/configuration/user-configuration/#changing-your-name-and-picture).
 
 <lite-youtube videoid="rOlRnwaaT7Y" videotitle="Changing a profile picture" posterquality="maxresdefault"></lite-youtube>
 
 See the documentation about [hosting files](/integrations/http/#hosting-files) for more information about the `www` folder.
 
-## Configuring the `person` integration via the Home Assistant configuration panel
+## Enabling the person integration
 
 This integration is enabled by default, unless you've disabled or removed the [`default_config:`](/integrations/default_config/) line from your configuration. If that is the case, enable it manually by adding the following to your configuration:
 

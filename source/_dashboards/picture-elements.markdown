@@ -23,6 +23,30 @@ The cards allow you to position icons or text and even buttons on an image based
 
 {% include dashboard/edit_dashboard.md %}
 
+## Positioning elements in the card editor
+
+In the preview of the card configuration dialog, you can move elements on the image instead of typing their position:
+
+- To open the settings of an element, select it. The selected element is outlined.
+- To move an element, drag it. Elements that cover more than half of the image, like a floor plan overlay, can only be dragged after you select them. This way, you don't move them by accident.
+- To move the selected element to a specific spot, select that spot on the image.
+
+The center of the element stays on the image while you move it. The position in **Style** is updated in percent, rounded to one decimal:
+
+- If the element is placed from the right or bottom edge of the image with `right` or `bottom`, those values are updated. This is common on dashboards for right-to-left languages.
+- Otherwise, the `left` and `top` values are updated. New elements also use `left` and `top`.
+
+You can't move an element in the preview if its style:
+
+- Sets both `left` and `right`, or both `top` and `bottom`
+- Uses `inset`
+- Has a `left`, `right`, `top`, or `bottom` value that isn't a percentage, like `20px` or a `calc()` value
+- Uses a `position` other than `absolute`
+
+Other style properties, such as `font-size: 20px` or `color`, don't stop you from moving the element.
+
+You also can't move a [conditional element](#conditional-element) in the preview. To move the elements inside it, change their style in YAML.
+
 ## YAML configuration
 
 The following YAML options are available when you use YAML mode or just prefer to use YAML in the code editor in the UI.
@@ -49,6 +73,18 @@ camera_view:
   description: '"live" will show the live view if `stream` is enabled.'
   default: auto
   type: string
+entity:
+  required: false
+  description: Entity whose state is used for `state_image` and `state_filter`.
+  type: string
+state_image:
+  required: false
+  description: '[State-based images](#how-to-use-state_image). Requires `entity`.'
+  type: map
+aspect_ratio:
+  required: false
+  description: 'Forces the height of the image to be a ratio of the width. Valid formats: Height percentage value (`23%`) or ratio expressed with colon or "x" separator (`16:9` or `16x9`). For a ratio, the second element can be omitted and will default to "1" (`1.78` equals `1.78:1`). For details, refer to [Image size](#image-size).'
+  type: string
 elements:
   required: true
   description: List of elements.
@@ -74,6 +110,26 @@ dark_mode_filter:
   description: "This CSS filter is used when the dark mode is activated."
   type: string
 {% endconfiguration %}
+
+### Image size
+
+The image always fills the full width of the card. By default, the height follows the image's proportions, so the whole image is shown.
+
+To give the card a fixed shape, add `aspect_ratio` at the top level of the card configuration, next to `image`. If the image has a different shape, its edges are cropped to fill the card. This card has no `fit_mode` option. To show the whole image, leave out `aspect_ratio`.
+
+Element positions are relative to the card, not the image. If you add or change `aspect_ratio` on a card that already has elements, check their positions, because the cropped image no longer lines up with them in the same way.
+
+```yaml
+type: picture-elements
+image: /local/floorplan.png
+aspect_ratio: "16:9"
+elements:
+  - type: state-icon
+    entity: light.living_room
+    style:
+      top: 50%
+      left: 50%
+```
 
 ## Elements
 
@@ -396,7 +452,7 @@ elements:
 ### Custom elements
 
 The process for creating and referencing custom elements is the same as for custom cards.
-Please see the [developer documentation](https://developers.home-assistant.io/docs/frontend/custom-ui/custom-card)
+Please see the [developer documentation](https://contributors.home-assistant.io/frontend/custom-ui/card/)
 for more information.
 
 {% configuration %}

@@ -1,21 +1,7 @@
 ---
-title: Powerfox Cloud
 description: Instructions on how to integrate Powerfox Cloud within Home Assistant.
-ha_category:
-  - Energy
-  - Sensor
 ha_release: 2025.1
-ha_iot_class: Cloud Polling
-ha_config_flow: true
-ha_codeowners:
-  - '@klaasnicolaas'
 ha_domain: powerfox
-ha_platforms:
-  - diagnostics
-  - sensor
-ha_integration_type: hub
-ha_quality_scale: silver
-ha_zeroconf: true
 ---
 
 The **Powerfox Cloud** {% term integration %} allows you to gather data from your [Poweropti](https://shop.powerfox.energy/collections/frontpage) devices, by using their cloud API and fetching the data in Home Assistant.
@@ -59,33 +45,50 @@ The integration polls the Powerfox cloud every 10 seconds. Power, heat, and wate
 
 This integration does not provide additional actions.
 
-## Examples
+## Powerfox Cloud automation examples
 
-### Get alerted when power usage spikes
+Use the Poweropti sensors to keep an eye on sudden peaks in your electricity usage. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
-Use this automation to keep an eye on sudden peaks in your electricity usage. When the Powerfox sensor reports more than 4 kW for two minutes, Home Assistant sends a notification so you can react quickly (for example by switching off large loads).
+{% include docs/paste_yaml_tip.md %}
 
-{% details "Example YAML automation" %}
-```yaml
-alias: "Powerfox high usage alert"
-description: "Notify me when the Powerfox meter reports sustained high power draw."
-triggers:
-  - trigger: numeric_state
-    entity_id: sensor.poweropti_power
-    above: 4000
-    for:
-      minutes: 2
-actions:
-  - action: notify.send_message
-    target:
-      entity_id: notify.my_device
-    data:
-      title: "High consumption detected"
-      message: "Powerfox currently reports {{ states('sensor.poweropti_power') }} W."
-```
+### Automation: Getting alerted when power usage spikes
+
+When the Powerfox sensor reports more than 4 kW for two minutes, Home Assistant sends a notification so you can react quickly (for example, by switching off large loads).
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Your Poweropti Power (`sensor.poweropti_power`)
+  - **Above**: `4000`
+  - **For at least**: 2 minutes
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: `High consumption detected`
+  - **Message**: The current power usage, using the template from the YAML example
+
+{% details "YAML example for a power usage spike alert" %}
+
+Replace the entity IDs with the ones of your Poweropti power sensor and notification device, and change the threshold to fit your installation.
+
+{% example %}
+automation: |
+  alias: "Powerfox high usage alert"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.poweropti_power
+      above: 4000
+      for:
+        minutes: 2
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        title: "High consumption detected"
+        message: >
+          Powerfox currently reports
+          {{ states('sensor.poweropti_power') }} W.
+{% endexample %}
+
 {% enddetails %}
-
-Replace the threshold value, and the `notify` target with the entities that exist in your installation.
 
 ## Supported functionality
 
@@ -138,7 +141,7 @@ FLOW data is exposed via the Powerfox report endpoint and provides daily/hourly 
 - **Average consumption energy today (kWh)**: Average hourly energy consumption observed so far today.
 - **Maximum gas cost today (€)**: Highest hourly gas cost observed so far today.
 
-The energy-based variants are disabled by default in the entity registry. Enable them if you have a gas-to-kWh conversion configured in Powerfox.
+The energy-based variants are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) in the entity registry. Enable them if you have a gas-to-kWh conversion configured in Powerfox.
 
 ## Troubleshooting
 

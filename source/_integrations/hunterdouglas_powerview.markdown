@@ -1,33 +1,7 @@
 ---
-title: Hunter Douglas PowerView
 description: Instructions on how to set up Hunter Douglas PowerView scenes within Home Assistant.
-ha_category:
-  - Button
-  - Cover
-  - Number
-  - Scene
-  - Select
-  - Sensor
 ha_release: 0.15
 ha_domain: hunterdouglas_powerview
-ha_iot_class: Local Polling
-ha_config_flow: true
-ha_codeowners:
-  - '@bdraco'
-  - '@kingy444'
-  - '@trullock'
-ha_homekit: true
-ha_platforms:
-  - button
-  - cover
-  - diagnostics
-  - number
-  - scene
-  - select
-  - sensor
-ha_zeroconf: true
-ha_dhcp: true
-ha_integration_type: hub
 ---
 
 The **Hunter Douglas PowerView** {% term integration %} allows you to integrate your [Hunter Douglas PowerView](https://www.hunterdouglas.com/smart-automation) devices in Home Assistant. The product is also known by the brand name Luxaflex Powerview in Europe and Australia [as explained on their website](https://www.hunterdouglasgroup.com/worldwide-offices/), however this integration should work for both brands.
@@ -56,7 +30,7 @@ This will result in the shade positioning displayed within Home Assistant being 
 {% note %}
 Calling the update entity action (`homeassistant.update_entity`) on a shade entity will trigger the hub to awaken a shade and report its current position.
 
-[An example automation is available](#force-update-shade-position) below for mains powered shades. While the automation will work for battery-powered shades, it will quickly drain the batteries for these devices.
+[An example automation is available](#automation-forcing-an-update-of-the-shade-positions) for mains powered shades. While the automation will work for battery-powered shades, it will quickly drain the batteries for these devices.
 {% endnote %}
 
 ### Generation 3
@@ -218,36 +192,65 @@ Gen 3 Only.
 
 Velocity controls the speed of the shade. The default speed from Hunter Douglas is 0; setting this higher will increase the speed of the shade.
 
-## Example Automations
+## Hunter Douglas PowerView automation examples
 
-### Calling a Powerview Scene
+Use your PowerView scenes and shade entities to move your shades at set times. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
-``` yaml
-alias: "Blinds closed at night"
-triggers:
-  - trigger: time
-    at: "18:00:00"
-actions:
-  - action: scene.turn_on
-    target:
-      entity_id: scene.10877
-```
+{% include docs/paste_yaml_tip.md %}
 
-### Force Update Shade Position
+### Automation: Activating a PowerView scene
 
-This automation is not recommended for battery-powered shades.
+Activate a PowerView scene that closes the blinds every evening at 18:00.
 
-``` yaml
-alias: "Force Update"
-description: "Update the position of defined shades"
-triggers:
-  - trigger: time_pattern
-    hours: 1
-actions:
-  - action: homeassistant.update_entity
-    target:
-      entity_id:
-        - cover.family_right
-        - cover.family_left
-        - cover.kitchen_roller
-```
+- **Trigger**: Time
+  - **At time**: `18:00`
+- **Action**: Activate scene
+  - **Target**: Your PowerView scene (`scene.10877`)
+
+{% details "YAML example for activating a PowerView scene" %}
+
+Replace the entity ID with the one of your PowerView scene.
+
+{% example %}
+automation: |
+  alias: "Close the blinds at night"
+  triggers:
+    - trigger: time
+      at: "18:00:00"
+  actions:
+    - action: scene.turn_on
+      target:
+        entity_id: scene.10877
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Forcing an update of the shade positions
+
+Update the position of your shades every night at 01:00. Avoid this automation for battery-powered shades.
+
+- **Trigger**: Time pattern
+  - **Hours**: `1`
+- **Action**: Update entity
+  - **Entities to update**: Family right (`cover.family_right`), Family left (`cover.family_left`), and Kitchen roller (`cover.kitchen_roller`)
+
+{% details "YAML example for forcing an update of the shade positions" %}
+
+Replace the entity IDs with the ones of your shades.
+
+{% example %}
+automation: |
+  alias: "Update the shade positions"
+  triggers:
+    - trigger: time_pattern
+      hours: 1
+  actions:
+    - action: homeassistant.update_entity
+      target:
+        entity_id:
+          - cover.family_right
+          - cover.family_left
+          - cover.kitchen_roller
+{% endexample %}
+
+{% enddetails %}

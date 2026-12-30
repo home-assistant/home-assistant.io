@@ -1,25 +1,12 @@
 ---
-title: Flipr
 description: Instructions on how to integrate your Flipr device within Home Assistant.
-ha_category:
-  - Sensor
 ha_release: 2021.8
-ha_iot_class: Cloud Polling
-ha_config_flow: true
-ha_codeowners:
-  - '@cnico'
 ha_domain: flipr
-ha_platforms:
-  - binary_sensor
-  - select
-  - sensor
-  - switch
-ha_integration_type: hub
 ---
 
 Go flipr company sells smart pool monitor and management devices. The Flipr and Flipr Hub devices publish data to the cloud via Wi-Fi and SigFox.
 This {% term integration %} gives you access on Home Assistant to the information measured by your Flipr with the same data as the vendor's smartphone application.
-This {% term integration %} gives you also access to the Flipr Hub to control your pool equipments like pump, heater, and light.
+This {% term integration %} also gives you access to the Flipr Hub to control your pool equipment, such as a pump, a heater, and a light.
 
 There is currently support for the following device types within Home Assistant:
 

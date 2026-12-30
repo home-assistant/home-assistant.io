@@ -1,42 +1,7 @@
 ---
-title: Home Connect
 description: Instructions on how to set up the Home Connect integration within Home Assistant.
-ha_category:
-  - Binary sensor
-  - Button
-  - Climate
-  - Fan
-  - Hub
-  - Image
-  - Light
-  - Number
-  - Select
-  - Sensor
-  - Switch
-ha_iot_class: Cloud Push
 ha_release: '0.110'
 ha_domain: home_connect
-ha_quality_scale: platinum
-ha_codeowners:
-  - '@DavidMStraub'
-  - '@Diegorro98'
-  - '@MartinHjelmare'
-ha_config_flow: true
-ha_platforms:
-  - binary_sensor
-  - button
-  - climate
-  - diagnostics
-  - fan
-  - image
-  - light
-  - number
-  - select
-  - sensor
-  - switch
-ha_integration_type: hub
-ha_zeroconf: true
-ha_dhcp: true
 ---
 
 The **Home Connect** {% term integration %} allows users to integrate their home appliances supporting the Home Connect standard for Bosch and Siemens using the [official cloud API](https://developer.home-connect.com).
@@ -96,18 +61,6 @@ Internal examples: `http://192.168.0.2:8123/auth/external/callback`, `http://hom
 {% include integrations/config_flow.md %}
 
 The integration configuration will ask for the *Client ID* and *Client Secret* created above. See [Application Credentials](/integrations/application_credentials) for more details.
-
-During setup, you will also be asked whether you want to enable the `Images` scope. Enabling this scope allows Home Assistant to retrieve images from appliances that have cameras. See [Image entities](#image) to see what entities could be created if the scope is enabled.
-To use this feature, the scope must first be enabled in the Home Connect developer portal application.
-<p class='img'><img src='/images/integrations/home_connect/granted_scopes_w_image_scope.png' alt="Table of granted scopes for a Home Connect application.">
-The `Images` scope is enabled because it has a checkmark in the **Images** column.
-</p>
-
-{% note %}
-
-You might need to contact Home Connect support to enable the `Images` scope for your application.
-
-{% endnote %}
 
 ## Supported functionality
 
@@ -213,21 +166,6 @@ You might need to contact Home Connect support to enable the `Images` scope for 
   - **Description**: Controls the fan speed of air conditioner appliances.
   - **Availability**: Air conditioner
   - **Controls**: fan speed percentage, fan speed mode
-
-{% enddetails %}
-
-### Image
-
-{% important %}
-
- Image entities do not update automatically. Use the [update entity](/actions/homeassistant.update_entity/) action targeting one of the appliance's image entities to update all image entities for that appliance.
-
-{% endimportant %}
-
-{% details "List of image entities" %}
-
-- **Door right camera**
-- **Interior right camera**
 
 {% enddetails %}
 
@@ -915,6 +853,14 @@ Both entities can use these options, but the availability of these will depend o
 This sensor will be available only if the program is running
 {% endnote %}
 
+- **Program running time**:
+  - **Description**: Represents how long the current program has been running, in minutes, as reported by the appliance. The time while the program is paused isn't counted. The appliance reports the running time about once per minute.
+  - **Availability**: Hood, Oven
+
+{% note %}
+This sensor is only available while a program is running or paused.
+{% endnote %}
+
 - **Program progress**:
   - **Description**: Represents the progress of the program.
   - **Availability**: Coffee maker, Hood, Oven, Warming drawer, Dishwasher, Dryer, Washer, Washer dryer
@@ -942,7 +888,7 @@ This sensor will be available only if the program is running
     </details>
 - **Door state**:
   - **Description**: Represents the current state of the door.
-  - **Availability**: Oven, Dishwasher, Dryer, Washer, Washer dryer, Freezer, Fridge freezer, Refrigerator, Wine cooler
+  - **Availability**: Oven, Dishwasher, Dryer, Washer, Washer dryer, Freezer, Fridge freezer, Refrigerator, Wine cooler. On freezers, fridge freezers, refrigerators, and wine coolers that report their compartment doors, this sensor is disabled by default because it may not follow the doors: use their door [binary sensors](#binary-sensor) instead.
   - <details>
     <summary><b>Options:</b> (click to view)</summary>
 
@@ -1019,7 +965,7 @@ It is not recommended to use the **Current cavity temperature** sensor because t
 #### Event sensors
 
 {% important %}
-The integration adds all the event sensors supported by the appliance type, but they are disabled by default because not every appliance supports all of them.
+The integration adds all the event sensors supported by the appliance type, but they are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) because not every appliance supports all of them.
 {% endimportant %}
 
 {% details "Event sensor options" %}
@@ -1225,63 +1171,92 @@ Some devices only have the state `on` and turn off is not supported by the appli
 
 {% include integrations/actions.md %}
 
-## Automation examples
+## Home Connect automation examples
 
-Get started with these automation examples
+Use your Home Connect appliances in automations, for example to get notified when a program ends. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
-### Send a notification when the appliance ends the program
+{% include docs/paste_yaml_tip.md %}
 
-{% details "Example YAML configuration" %}
+### Automation: Send a notification when the appliance ends the program
 
-```yaml
-alias: "Notify when program ends"
-triggers:
-  - trigger: state
-    entity_id:
-      - sensor.appliance_operation_state
-    to: finished
-actions:
-  - action: notify.notify
-    data:
-      message: "The appliance has finished the program."
-```
+Send a notification when the appliance has finished its program.
+
+- **Trigger**: State changed
+  - **Entity**: Appliance Operation state (`sensor.appliance_operation_state`)
+  - **To**: Finished
+- **Action**: Send a notification
+  - **Message**: `The appliance has finished the program.`
+
+{% details "YAML example for a program end notification" %}
+
+Replace the entity ID with the one of your appliance's operation state sensor.
+
+{% example %}
+automation: |
+  alias: "Notify when program ends"
+  triggers:
+    - trigger: state
+      entity_id: sensor.appliance_operation_state
+      to: "finished"
+  actions:
+    - action: notify.notify
+      data:
+        message: "The appliance has finished the program."
+{% endexample %}
+
 {% enddetails %}
 
-### Start a program when electricity is cheap
+### Automation: Start a program when electricity is cheap
 
-Because electricity is typically cheaper at night, this automation will activate the silent mode when starting the program at night.
+Start the dishwasher when the electricity price is `0.10` and the dishwasher door is closed. Because electricity is typically cheaper at night, the program starts with silent mode on at night.
 
-{% details "Example YAML configuration" %}
+- **Trigger**: State changed
+  - **Entity**: Electricity price (`sensor.electricity_price`)
+  - **To**: `0.10`
+- **Condition**: State
+  - **Entity**: Dishwasher Door (`sensor.dishwasher_door`)
+  - **State**: Closed
+- **Action**: If-then
+  - **If**: Time, after `22:00` and before `06:00`
+  - **Then**: Set program and options, with the device ID of your dishwasher, affects to Active program, the program Eco 50ºC, and Silence on demand on
+  - **Else**: Set program and options, with the device ID of your dishwasher, affects to Active program, and the program Eco 50ºC
 
-```yaml
-alias: "Start program when electricity is cheap"
-triggers:
-  - trigger: state
-    entity_id: sensor.electricity_price
-    to: "0.10"
-conditions:
-  - condition: state
-    entity_id: sensor.diswasher_door
-    state: closed
-actions:
-  - if:
-      - condition: time
-        after: '22:00:00'
-        before: '06:00:00'
-    then:
-      - action: home_connect.set_program_and_options
-        data:
-          device_id: "your_device_id"
-          affects_to: "active_program"
-          program: "dishcare_dishwasher_program_eco_50"
-          dishcare_dishwasher_option_silence_on_demand: true
-    else:
-      - action: home_connect.set_program_and_options
-        data:
-          device_id: "your_device_id"
-          affects_to: "active_program"
-          program: "dishcare_dishwasher_program_eco_50"
-```
+{% details "YAML example for starting a program when electricity is cheap" %}
+
+Replace the entity IDs with the ones of your electricity price sensor and dishwasher door sensor, and `your_device_id` with the device ID of your dishwasher.
+To find the device ID, go to {% my devices title="**Settings** > **Devices & services** > **Devices**" %} and select your dishwasher: the device ID is the last part of the page address.
+
+{% example %}
+automation: |
+  alias: "Start program when electricity is cheap"
+  triggers:
+    - trigger: state
+      entity_id: sensor.electricity_price
+      to: "0.10"
+  conditions:
+    - condition: state
+      entity_id: sensor.dishwasher_door
+      state: "closed"
+  actions:
+    - if:
+        - condition: time
+          after: "22:00:00"
+          before: "06:00:00"
+      then:
+        - action: home_connect.set_program_and_options
+          data:
+            device_id: "your_device_id"
+            affects_to: "active_program"
+            program: "dishcare_dishwasher_program_eco_50"
+            dishcare_dishwasher_option_silence_on_demand: true
+      else:
+        - action: home_connect.set_program_and_options
+          data:
+            device_id: "your_device_id"
+            affects_to: "active_program"
+            program: "dishcare_dishwasher_program_eco_50"
+{% endexample %}
+
 {% enddetails %}
 
 ## Data updates
@@ -1317,19 +1292,6 @@ To solve the above issue, follow these steps:
     ![Application credential list](/images/integrations/application_credentials/application-credentials.png)
 3. Select the three dots {% icon "mdi:dots-vertical" %} menu from the application credentials you created for the Home Connect integration and select **Delete**.
 4. Add the Home Connect integration again under {% my integrations title="**Settings** > **Devices & services**" %}
-
-#### Symptom: Account linking rejected: invalid_scope
-
-##### Description
-
-The Home Connect integration was initially configured with the Images scope, but that scope is not enabled in the Home Connect developer portal for the application credentials used by the integration.
-
-##### Solution
-
-You can resolve this in one of two ways:
-
-1. Enable the `Images` scope in the Home Connect developer portal for the application used by the integration. You might need to contact Home Connect support to enable this scope for your application.
-2. Set up the Home Connect integration again, and do not enable the `Images` scope during configuration.
 
 ### Missing options at the "active program" and "selected program" entities
 

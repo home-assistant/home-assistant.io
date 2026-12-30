@@ -114,7 +114,7 @@ This is a great fit with the values of the [Open Home Foundation](https://www.op
 
 ### A sneak peek at what's coming
 
-You may have caught a glimpse of where this is heading at the [State of the Open Home 2026](https://www.youtube.com/watch?v=XyAL1to3Lm4&t=5193s). [Nabu Casa](https://www.nabucasa.com) is a commercial partner of the [Open Home Foundation](https://www.openhomefoundation.org/), running [Home Assistant Cloud](/cloud/) and producing devices like the [Home Assistant Green](/green/) and the [Home Assistant Voice Preview Edition](/voice-pe/). They've been working on a new device, currently going by the codename _Project Blast_, that brings infrared and radio frequency capabilities together in a single, polished package. The new Radio frequency platform in this release is part of the foundation that makes products like that possible. Stay tuned. 👀
+You may have caught a glimpse of where this is heading at the [State of the Open Home 2026](https://www.youtube.com/watch?v=XyAL1to3Lm4&t=5193s). [Nabu Casa](https://www.nabucasa.com) is a commercial partner of the [Open Home Foundation](https://www.openhomefoundation.org/), running [Home Assistant Link](/cloud/) (formerly known as Home Assistant Cloud) and producing devices like the [Home Assistant Green](/green/) and the [Home Assistant Voice Preview Edition](/voice-pe/). They've been working on a new device, currently going by the codename _Project Blast_, that brings infrared and radio frequency capabilities together in a single, polished package. The new Radio frequency platform in this release is part of the foundation that makes products like that possible. Stay tuned. 👀
 
 If this tickles your interest, watch Carl from Nabu Casa explain what's coming in this segment of the State of the Open Home 2026. 📺
 
@@ -296,7 +296,7 @@ We welcome the following new integrations in this release:
   Integrate your Eurotronic Comet Blue (and similar) Bluetooth radiator thermostats with Home Assistant. Read thermostat status and adjust temperatures locally, without a hub or cloud connection. Compatible thermostats include Sygonix HT100 BT, Xavax Hama, and Lidl Silvercrest RT2000BT.
 
 - **[Fumis]**, added by [@frenck] — launching at 🏆 platinum quality  
-  Bring your Fumis-based pellet stove into Home Assistant through the Fumis online service. Monitor your room temperature, set a comfortable target temperature, and turn your stove on or off. Pellet stoves, pellet boilers, and hybrid wood and pellet stoves equipped with a Fumis WiRCU Wi-Fi module are sold under many different brands, including Austroflamm, Eco Spar, HAAS+SOHN, and Heta.
+  Bring your Fumis-based pellet stove into Home Assistant through the Fumis online service. Monitor your room temperature, set a comfortable target temperature, and turn your stove on or off. Pellet stoves, pellet boilers, and hybrid wood and pellet stoves equipped with a Fumis WiRCU Wi-Fi module are sold under many different brands, including Austroflamm, EcoSpar, HAAS+SOHN, and Heta.
 
 - **[Honeywell String Lights]**, added by [@balloob]  
   Control your Honeywell radio frequency (RF) remote-controlled string lights from Home Assistant. Uses the new [Radio frequency](#radio-frequency-joins-infrared-as-a-first-class-citizen) entity platform, so you'll need a compatible sub-GHz RF transmitter (for example, an ESPHome device) to send commands.

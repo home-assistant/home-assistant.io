@@ -1,23 +1,7 @@
 ---
-title: SABnzbd
 description: Instructions on how to integrate SABnzbd with Home Assistant.
-ha_category:
-  - Downloading
-  - Sensor
 ha_release: 0.7
-ha_config_flow: true
-ha_iot_class: Local Polling
-ha_codeowners:
-  - '@shaiu'
-  - '@jpbede'
 ha_domain: sabnzbd
-ha_platforms:
-  - binary_sensor
-  - button
-  - number
-  - sensor
-ha_integration_type: service
-ha_quality_scale: bronze
 ---
 
 The **SABnzbd** {% term integration %} allows you to monitor and control your downloads with [SABnzbd](https://sabnzbd.org) from within Home Assistant and set up automations based on download status and activity.
@@ -70,65 +54,117 @@ This integration creates the following sensors to monitor your SABnzbd instance:
 - **Status**: The current status of SABnzbd (such as Idle, Downloading, or Paused)
 - **Speed**: The current download speed in MB/s
 - **Queue**: The total size of the download queue in GB
-- **Left**: The remaining size of the download queue in GB
-- **Disk**: The total disk size at SABnzbd's download location in GB
-- **Disk free**: The available disk space at SABnzbd's download location in GB
+- **Left to download**: The remaining size of the download queue in GB
+- **Total disk space**: The total disk size at SABnzbd's download location in GB
+- **Free disk space**: The available disk space at SABnzbd's download location in GB
 - **Queue count**: The number of items in the download queue
 - **Total**: Total GB downloaded since SABnzbd was last restarted
 
 ### Numbers
 
-- **Speed limit**: Set the download speed limit (as a percentage of your configured maximum speed).
+- **Speedlimit**: Set the download speed limit (as a percentage of your configured maximum speed).
 
-## Examples
+## SABnzbd automation examples
 
-### Basic download monitoring automation
+Use the SABnzbd entities to keep track of your downloads and to control them. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
-This automation sends a notification when a download completes:
+{% include docs/paste_yaml_tip.md %}
 
-```yaml
-- alias: "SABnzbd download complete"
+### Automation: Notifying when downloads finish
+
+Send a notification when SABnzbd has finished downloading.
+
+- **Trigger**: State changed
+  - **Entity**: Your SABnzbd Status (`sensor.sabnzbd_status`)
+  - **From**: `Downloading`
+  - **To**: `Idle`
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: `Download complete`
+  - **Message**: `SABnzbd has finished downloading and extracting files.`
+
+{% details "YAML example for a notification when downloads finish" %}
+
+Replace the entity IDs with the ones of your SABnzbd Status sensor and notification device.
+
+{% example %}
+automation: |
+  alias: "SABnzbd download complete"
   triggers:
     - trigger: state
       entity_id: sensor.sabnzbd_status
-      to: "Idle"
       from: "Downloading"
+      to: "Idle"
   actions:
     - action: notify.send_message
       target:
         entity_id: notify.my_device
       data:
-        title: "Download Complete"
-        message: "SABnzbd has finished downloading and extracting files"
-```
+        title: "Download complete"
+        message: "SABnzbd has finished downloading and extracting files."
+{% endexample %}
 
-### Disk space warning
+{% enddetails %}
 
-Get notified when your download drive is running low on space:
+### Automation: Warning when disk space runs low
 
-```yaml
-- alias: "SABnzbd low disk space warning"
+Send a notification when the free space on your download drive drops below 10 GB.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Your SABnzbd Free disk space (`sensor.sabnzbd_free_disk_space`)
+  - **Below**: `10`
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: `Low disk space`
+  - **Message**: The free disk space, using the template from the YAML example
+
+{% details "YAML example for a low disk space warning" %}
+
+Replace the entity IDs with the ones of your SABnzbd Free disk space sensor and notification device.
+
+{% example %}
+automation: |
+  alias: "SABnzbd low disk space warning"
   triggers:
     - trigger: numeric_state
-      entity_id: sensor.sabnzbd_disk_free
+      entity_id: sensor.sabnzbd_free_disk_space
       below: 10
   actions:
     - action: notify.send_message
       target:
         entity_id: notify.my_device
       data:
-        title: "Low Disk Space"
-        message: "Download drive has less than {{ states('sensor.sabnzbd_disk_free') }} GB free"
-        data:
-          priority: high
-```
+        title: "Low disk space"
+        message: >
+          The download drive has only
+          {{ states('sensor.sabnzbd_free_disk_space') }} GB free.
+{% endexample %}
 
-### Bandwidth management during streaming
+{% enddetails %}
 
-Automatically pause downloads when your media players are active:
+### Automation: Pausing downloads while you watch TV
 
-```yaml
-- alias: "Pause downloads during movie time"
+Pause downloads when your TV starts playing.
+
+- **Trigger**: State changed
+  - **Entity**: Living room TV (`media_player.living_room_tv`)
+  - **To**: Playing
+- **Condition**: State
+  - **Entity**: Your SABnzbd Status (`sensor.sabnzbd_status`)
+  - **State**: `Downloading`
+- **Action**: Press button
+  - **Target**: Your SABnzbd Pause (`button.sabnzbd_pause`)
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Message**: `Downloads paused for movie time.`
+
+{% details "YAML example for pausing downloads while you watch TV" %}
+
+Replace the entity IDs with the ones of your TV, your SABnzbd entities, and notification device.
+
+{% example %}
+automation: |
+  alias: "Pause downloads during movie time"
   triggers:
     - trigger: state
       entity_id: media_player.living_room_tv
@@ -145,14 +181,38 @@ Automatically pause downloads when your media players are active:
       target:
         entity_id: notify.my_device
       data:
-        message: "Downloads paused for movie time"
+        message: "Downloads paused for movie time."
+{% endexample %}
 
-- alias: "Resume downloads after movie time"
+{% enddetails %}
+
+### Automation: Resuming downloads after you watch TV
+
+Resume the paused downloads 5 minutes after your TV stops playing.
+
+- **Trigger**: State changed
+  - **Entity**: Living room TV (`media_player.living_room_tv`)
+  - **From**: Playing
+  - **For at least**: 5 minutes
+- **Condition**: State
+  - **Entity**: Your SABnzbd Status (`sensor.sabnzbd_status`)
+  - **State**: `Paused`
+- **Action**: Press button
+  - **Target**: Your SABnzbd Resume (`button.sabnzbd_resume`)
+
+{% details "YAML example for resuming downloads after you watch TV" %}
+
+Replace the entity IDs with the ones of your TV and your SABnzbd entities.
+
+{% example %}
+automation: |
+  alias: "Resume downloads after movie time"
   triggers:
     - trigger: state
       entity_id: media_player.living_room_tv
       from: "playing"
-      for: "00:05:00"
+      for:
+        minutes: 5
   conditions:
     - condition: state
       entity_id: sensor.sabnzbd_status
@@ -161,37 +221,71 @@ Automatically pause downloads when your media players are active:
     - action: button.press
       target:
         entity_id: button.sabnzbd_resume
-```
+{% endexample %}
 
-### Smart scheduling with speed limits
+{% enddetails %}
 
-Reduce download speed during peak hours and increase it during off-peak hours:
+### Automation: Lowering the download speed during peak hours
 
-```yaml
-- alias: "SABnzbd peak hours speed limit"
+Reduce the download speed to 30% during peak hours, from 18:00.
+
+- **Trigger**: Time
+  - **At time**: `18:00`
+- **Action**: Set number value
+  - **Target**: Your SABnzbd Speedlimit (`number.sabnzbd_speedlimit`)
+  - **Value**: `30`
+
+{% details "YAML example for lowering the download speed during peak hours" %}
+
+Replace the entity ID with the one of your SABnzbd Speedlimit entity.
+
+{% example %}
+automation: |
+  alias: "SABnzbd peak hours speed limit"
   triggers:
     - trigger: time
       at: "18:00:00"
   actions:
     - action: number.set_value
       target:
-        entity_id: number.sabnzbd_speed_limit
+        entity_id: number.sabnzbd_speedlimit
       data:
         value: 30
+{% endexample %}
 
-- alias: "SABnzbd off-peak full speed"
+{% enddetails %}
+
+### Automation: Downloading at full speed outside peak hours
+
+Set the download speed back to 100% at 23:00, when peak hours are over.
+
+- **Trigger**: Time
+  - **At time**: `23:00`
+- **Action**: Set number value
+  - **Target**: Your SABnzbd Speedlimit (`number.sabnzbd_speedlimit`)
+  - **Value**: `100`
+
+{% details "YAML example for downloading at full speed outside peak hours" %}
+
+Replace the entity ID with the one of your SABnzbd Speedlimit entity.
+
+{% example %}
+automation: |
+  alias: "SABnzbd off-peak full speed"
   triggers:
     - trigger: time
       at: "23:00:00"
   actions:
     - action: number.set_value
       target:
-        entity_id: number.sabnzbd_speed_limit
+        entity_id: number.sabnzbd_speedlimit
       data:
         value: 100
-```
+{% endexample %}
 
-### Dashboard card example
+{% enddetails %}
+
+## Creating a SABnzbd dashboard card
 
 Create a comprehensive SABnzbd monitoring card for your dashboard:
 
@@ -205,7 +299,7 @@ entities:
     name: Download speed
   - entity: sensor.sabnzbd_queue_count
     name: Items in queue
-  - entity: sensor.sabnzbd_left
+  - entity: sensor.sabnzbd_left_to_download
     name: Remaining
   - type: divider
   - entity: button.sabnzbd_pause
@@ -213,9 +307,9 @@ entities:
   - entity: button.sabnzbd_resume
     name: Resume downloads
   - type: divider
-  - entity: sensor.sabnzbd_disk_free
+  - entity: sensor.sabnzbd_free_disk_space
     name: Free space
-  - entity: number.sabnzbd_speed_limit
+  - entity: number.sabnzbd_speedlimit
     name: Speed limit
 ```
 

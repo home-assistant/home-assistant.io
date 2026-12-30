@@ -1,23 +1,17 @@
 ---
-title: Schluter
 description: Instructions on how to integrate your Schluter DITRA-HEAT-E-WiFi thermostat into Home Assistant.
-ha_category:
-  - Climate
 ha_release: 0.108
-ha_iot_class: Cloud Polling
 ha_domain: schluter
-ha_codeowners:
-  - '@prairieapps'
-ha_platforms:
-  - climate
-ha_integration_type: integration
 related:
   - docs: /docs/configuration/
     title: Configuration file
-ha_quality_scale: legacy
 ---
 
 The **Schluter** {% term integration %} allows you to integrate your [Schluter-DITRA-HEAT-E-WiFi](https://www.schluter.com/schluter-us/en_US/ditra-heat-wifi) electric floor heating thermostat in Home Assistant.
+
+{% important %}
+This integration only connects to the Schluter service at `ditra-heat-e-wifi.schluter.com`, which is used for North American accounts. Thermostats registered with a different regional Schluter service, such as the one used in Europe, don't work with this integration.
+{% endimportant %}
 
 {% important %}
 You will need to create a Schluter DITRA-HEAT account and register your thermostat with it. This can be done via the thermostat touchscreen, where an email will be sent to you to confirm your account.

@@ -1,32 +1,19 @@
 ---
-title: Google Drive
 description: Instructions on how to use Google Drive in Home Assistant.
-ha_category:
-  - Backup
-ha_iot_class: Cloud Polling
 ha_release: '2025.2'
-ha_config_flow: true
 ha_domain: google_drive
-ha_codeowners:
-  - '@tronikos'
-ha_integration_type: service
-ha_quality_scale: platinum
-google_dev_console_link: https://console.developers.google.com/start/api?id=drive
 api: Google Drive API
-api_link: https://console.developers.google.com/start/api?id=drive
+api_link: https://console.cloud.google.com/apis/library/drive.googleapis.com
 related:
-  - docs: /common-tasks/general/#backups
+  - docs: /common-tasks/general/backups/
     title: Creating backups in Home Assistant
   - url: https://drive.google.com
     title: Google Drive
-  - url: https://console.developers.google.com/start/api?id=drive
-    title: Google Developer Console
-ha_platforms:
-  - diagnostics
-  - sensor
+  - url: https://console.cloud.google.com/apis/library/drive.googleapis.com
+    title: Google Cloud console
 ---
 
-This {% term integration %} allows you to connect your [Google Drive](https://drive.google.com) with [Home Assistant Backups](/common-tasks/general/#backups).
+This {% term integration %} allows you to connect your [Google Drive](https://drive.google.com) with [Home Assistant Backups](/common-tasks/general/backups/).
 
 When you set up this integration, your Google Drive will have a new folder called `Home Assistant` where all the backups will be stored. A separate folder is created for each of your Home Assistant instances. You can rename this folder to whatever you like in Google Drive at any point in time. If you delete the folder, it will automatically be re-created as long as you have the {% term integration %} enabled.
 
@@ -52,43 +39,60 @@ The integration provides the following sensors, which are updated every 6 hours:
 
 - **Total available storage**: The storage limit, if applicable. This will be unknown if the user has unlimited storage.
 - **Used storage**: The total storage usage across all Google services.
-- **Used storage in Drive**: The usage by all files in Google Drive. This entity is disabled by default.
+- **Used storage in Drive**: The usage by all files in Google Drive. This entity is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
 - **Used storage in Drive Trash**: The usage by trashed files in Google Drive. This entity is disabled by default.
 - **Total size of backups**: The sum of the size of all backups for the current Home Assistant's installation.
 
 For users that are part of an organization with pooled storage, information about the available storage and used storage across all services is for the organization, rather than the individual user.
 
-## Examples
+## Google Drive automation examples
 
-Get started with these automation examples.
+Use the Google Drive storage sensors to know when your drive is filling up. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
-### Send alert when drive is near storage limit
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Send alert when drive is near storage limit
 
 Send an alert when the drive usage is close to the storage limit and needs clean up.
 
-{% details "Example YAML configuration" %}
+- **Trigger**: Template
+  - **Value template**: The template from the YAML example, which is true when more than 90% of the storage is used
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: `Google Account is almost full!`
+  - **Message**: The used and total storage, using the template from the YAML example
 
-Create an automation with the following code. Remember to replace `your_email_gmail_com` with the actual ID of your sensors (found in **Settings** > **Devices & services** > **Entities**) and replace `notify.my_device` with your actual notifier.
+{% details "YAML example for a storage limit alert" %}
 
-```yaml
-alias: Alert when Google Account is close to storage limit
-description: Send notification to phone when drive needs clean up.
-triggers:
-  - trigger: template
-    value_template: >
-      {% set used = states('sensor.your_email_gmail_com_used_storage') | float(0) %}
-      {% set total = states('sensor.your_email_gmail_com_total_available_storage') | float(0) %}
-      {{ used > (total * 0.9) }}
-actions:
-  - action: notify.send_message
-    target:
-      entity_id: notify.my_device
-    data:
-      title: Google Account is almost full!
-      message: >
-        Google Account has used up {{ states('sensor.your_email_gmail_com_used_storage') }}GB of {{
-        states('sensor.your_email_gmail_com_total_available_storage') | float }}GB.
-```
+Replace `your_email_gmail_com` with the ID of your sensors (found in {% my entities title="**Settings** > **Devices & services** > **Entities**" %}), and the notify entity ID with the one of your notification device.
+
+{% example %}
+automation: |
+  alias: "Alert when Google Account is close to storage limit"
+  description: "Send notification to phone when drive needs clean up."
+  triggers:
+    - trigger: template
+      value_template: >
+        {% set used = states('sensor.your_email_gmail_com_used_storage')
+           | float(0) %}
+        {% set total =
+           states('sensor.your_email_gmail_com_total_available_storage')
+           | float(0) %}
+        {{ used > (total * 0.9) }}
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        title: "Google Account is almost full!"
+        message: >
+          {% set used = states('sensor.your_email_gmail_com_used_storage') %}
+          {% set total =
+             states('sensor.your_email_gmail_com_total_available_storage')
+             | float %}
+          Google Account has used up {{ used }}GB of {{ total }}GB.
+{% endexample %}
+
 {% enddetails %}
 
 ## Removing the integration

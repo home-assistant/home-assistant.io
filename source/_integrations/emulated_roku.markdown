@@ -1,13 +1,7 @@
 ---
-title: Emulated Roku
 description: Instructions on how to set up Emulated Roku within Home Assistant.
-ha_category:
-  - Hub
 ha_release: 0.86
-ha_iot_class: Local Push
-ha_config_flow: true
 ha_domain: emulated_roku
-ha_integration_type: integration
 related:
   - docs: /docs/configuration/
     title: Configuration file
@@ -109,31 +103,49 @@ Available key codes |
 `Enter`
 `PowerOff`
 
-## Automations
-
-The following is an example implementation of an automation:
-```yaml
-# Example automation
-- id: amp_volume_up
-  alias: "Increase amplifier volume"
-  triggers:
-  - trigger: event
-    event_type: roku_command
-    event_data:
-      source_name: Home Assistant
-      type: keypress
-      key: Fwd
-  actions:
-  - action: media_player.volume_up
-    target:
-      entity_id: media_player.amplifier
-```
-
 ### Video tutorial
 
 This comprehensive video tutorial explains how events work in Home Assistant and how you can set up Emulated Roku to control a media player using a physical remote control.
 
 <lite-youtube videoid="nDHh1OjyuMA" videotitle="Event Triggers Unveiled: Control the Home Assistant Media Player with Your Remote Control!" posterquality="maxresdefault"></lite-youtube>
+
+## Emulated Roku automation examples
+
+Use the `roku_command` events to control your devices with a remote. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Increase the amplifier volume
+
+Turn up the volume of your amplifier when you press the `Fwd` key on the remote.
+
+- **Trigger**: Manual event received
+  - **Event type**: `roku_command`
+  - **Event data**: `source_name: Home Assistant`, `type: keypress`, and `key: Fwd`
+- **Action**: Turn up media player volume
+  - **Target**: Amplifier (`media_player.amplifier`)
+
+{% details "YAML example for increasing the amplifier volume" %}
+
+Replace the entity ID with the one of your media player, and `Home Assistant` with the name of your emulated Roku instance.
+
+{% example %}
+automation: |
+  alias: "Increase amplifier volume"
+  triggers:
+    - trigger: event
+      event_type: roku_command
+      event_data:
+        source_name: "Home Assistant"
+        type: keypress
+        key: Fwd
+  actions:
+    - action: media_player.volume_up
+      target:
+        entity_id: media_player.amplifier
+{% endexample %}
+
+{% enddetails %}
 
 ## Troubleshooting
 

@@ -1,17 +1,7 @@
 ---
-title: Google Maps Travel Time
 description: Instructions on how to add Google Maps travel time to Home Assistant.
-ha_category:
-  - Transport
-ha_iot_class: Cloud Polling
 ha_release: 0.19
-ha_config_flow: true
 ha_domain: google_travel_time
-ha_platforms:
-  - sensor
-ha_codeowners:
-  - '@eifinger'
-ha_integration_type: service
 ---
 
 The **Google Maps Travel Time** {% term integration %} provides travel time from the [Google Maps Routes API](https://developers.google.com/maps/documentation/routes/overview).
@@ -20,15 +10,20 @@ The **Google Maps Travel Time** {% term integration %} provides travel time from
 
 You need to register for an API key by following the instructions [here](https://developers.google.com/maps/documentation/routes/get-api-key-v2). You only need to turn on the Routes API.
 
-Google requires billing to be enabled (and a valid credit card loaded) to access Google Maps APIs. The integration consumes the Compute Routes Pro API providing 5,000 free requests per month. The sensor will update the travel time every 10 minutes, making approximately 144 calls per day. Note that at this rate, using more than 1 sensor will exceed the free credit limit. As the update frequency cannot be decreased, if you require more frequent data updates, consider triggering on-demand updates (see the automation example below).
+Google requires billing to be enabled (and a valid credit card loaded) to access Google Maps APIs.
 
-A quota can be set against the API to avoid exceeding the free credit amount. Set the 'Elements per day' to a limit of 161 or less. Details on how to configure a quota can be found [here](https://developers.google.com/maps/documentation/routes/report-monitor#quotas).
+By default, the integration requests traffic-aware routing, which triggers use of the Compute Routes Pro SKU (5,000 free requests per month). The sensor will update the travel time every 10 minutes, making approximately 144 calls per day. Note that at this rate, using more than 1 sensor will exceed the free credit limit. As the update frequency cannot be decreased, if you require more frequent data updates, consider triggering on-demand updates (see the automation example below).
+
+The integration also supports routing without considering live traffic. These requests are billed as Compute Routes Essentials, which provides 10,000 free requests per month. To use this for a sensor, go to {% my integrations title="**Settings** > **Devices & services**" %}, select the **Google Maps Travel Time** integration, select **Configure**, and set **Travel routing preference** to **Traffic-unaware**. For action calls, set **Travel routing preference** in the [Get travel times](/actions/google_travel_time.get_travel_times/) action.
+
+A quota can be set against the API to limit costs. Set the 'quota per day' to a limit of 161 or less to avoid exceeding the free credit for Pro, or 322 if using only Essentials. Details on how to configure a quota can be found [here](https://developers.google.com/maps/documentation/routes/report-monitor#quotas).
 
 {% include integrations/config_flow.md %}
 
 Notes:
 
 - Origin and Destination can be the address or the GPS coordinates of the location (GPS coordinates have to be separated by a comma). You can also enter an entity ID that provides this information in its state, an entity ID with latitude and longitude attributes, or zone friendly name (case sensitive).
+- When selecting a **Travel routing preference** of **Traffic-aware** or **Traffic-unaware**, the **Traffic model** must not be specified.
 
 {% include integrations/actions.md %}
 
@@ -65,11 +60,41 @@ Destination: Eddies House
 
 Using automatic polling can lead to calls that exceed your API limit, especially when you are tracking multiple travel times using the same API key. To use more granular polling, disable automated polling.
 
-You can use the `homeassistant.update_entity` action to update the sensor on-demand. For example, if you want to update `sensor.morning_commute` every 2 minutes on weekday mornings, you can use the following automation:
+You can use the `homeassistant.update_entity` action to update the sensor on-demand. For example, to update `sensor.morning_commute` every 2 minutes on weekday mornings, see the [Google Maps Travel Time automation examples](#google-maps-travel-time-automation-examples).
 
-```yaml
-- alias: "Commute - Update morning commute sensor"
-  initial_state: "on"
+For more detailed steps on how to define a custom polling interval, follow the procedure below.
+
+### Defining a custom polling interval
+
+{% include common-tasks/define_custom_polling.md %}
+
+## Google Maps Travel Time automation examples
+
+Use an automation to update your travel time sensors only when you need them. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Update the morning commute sensor
+
+Update `sensor.morning_commute` every 2 minutes between 08:00 and 11:00 on weekdays. Turn off the default polling first, as described in [Defining a custom polling interval](#defining-a-custom-polling-interval).
+
+- **Trigger**: Time pattern
+  - **Minutes**: `/2`
+- **Condition**: Time
+  - **After**: `08:00`
+  - **Before**: `11:00`
+- **Condition**: Time
+  - **Weekdays**: Monday, Tuesday, Wednesday, Thursday, and Friday
+- **Action**: Update entity
+  - **Entities to update**: Morning commute (`sensor.morning_commute`)
+
+{% details "YAML example for updating the morning commute sensor" %}
+
+Replace the entity ID with the one of your travel time sensor.
+
+{% example %}
+automation: |
+  alias: "Commute - Update morning commute sensor"
   triggers:
     - trigger: time_pattern
       minutes: "/2"
@@ -88,10 +113,6 @@ You can use the `homeassistant.update_entity` action to update the sensor on-dem
     - action: homeassistant.update_entity
       target:
         entity_id: sensor.morning_commute
-```
+{% endexample %}
 
-For more detailed steps on how to define a custom polling interval, follow the procedure below.
-
-### Defining a custom polling interval
-
-{% include common-tasks/define_custom_polling.md %}
+{% enddetails %}

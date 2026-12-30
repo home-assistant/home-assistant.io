@@ -1,14 +1,7 @@
 ---
-title: RESTful Command
 description: Instructions on how to integrate REST commands into Home Assistant.
-ha_category:
-  - Automation
 ha_release: 0.36
-ha_iot_class: Local Push
 ha_domain: rest_command
-ha_integration_type: integration
-ha_codeowners:
-  - '@jpbede'
 ---
 
 This {% term integration %} can expose regular REST commands as actions. Actions can be called from a [script] or in [automation].
@@ -88,7 +81,9 @@ service_name:
       default: false
 {% endconfiguration %}
 
-## Examples
+{% include integrations/actions.md %}
+
+## Creating REST commands
 
 ### Basic example which uses PUT method and payload encoded as form data
 
@@ -127,7 +122,7 @@ rest_command:
 ### Using REST command Response in automations
 
 REST commands provide an action response in a dictionary containing `status` (containing the HTTP response code), `content` containing the response body as text or JSON and `headers` containing the response headers.
-This response can be accessed in automations using [`response_variable`](/docs/scripts/perform-actions#use-templates-to-handle-response-data).
+This response can be accessed in automations using [`response_variable`](/docs/automation/action/#action-response-data).
 
 The following example shows how the REST command response may be used in automations. In this case, checking the [Traefik API](https://doc.traefik.io/traefik/operations/api/) for errors.
 
@@ -206,19 +201,40 @@ Call the new action from [Tools](/docs/tools/dev-tools/) in the sidebar with som
 }
 ```
 
-### Using a REST command as an action in an automation
+## RESTful Command automation examples
 
-```yaml
-automation:
-- alias: "Arrive at Work"
+Use your REST commands as actions in automations. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Setting your Slack status when you arrive at work
+
+Set your Slack status with the `my_request` command from [Using templates to change the payload based on entities](#using-templates-to-change-the-payload-based-on-entities) when you arrive at work.
+The command gets the `status` and `emoji` values as variables, which you can only set in YAML mode.
+
+- **Trigger**: Zone entered
+  - **Target**: My device (`device_tracker.my_device`)
+  - **Zone**: Work (`zone.work`)
+- **Action**: my_request
+
+{% details "YAML example for setting your Slack status when you arrive at work" %}
+
+Replace the entity IDs with the ones of your device tracker and work zone, and `rest_command.my_request` with your REST command.
+
+{% example %}
+automation: |
+  alias: "Arrive at work"
   triggers:
-    - trigger: zone
-      entity_id: device_tracker.my_device
-      zone: zone.work
-      event: enter
+    - trigger: zone.entered
+      target:
+        entity_id: device_tracker.my_device
+      options:
+        zone: zone.work
   actions:
     - action: rest_command.my_request
       data:
-        status: "At Work"
+        status: "At work"
         emoji: ":calendar:"
-```
+{% endexample %}
+
+{% enddetails %}

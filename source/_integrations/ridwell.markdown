@@ -1,20 +1,7 @@
 ---
-title: Ridwell
 description: Instructions on how to set up the Ridwell
-ha_category:
-  - Sensor
 ha_release: 2021.12
-ha_iot_class: Cloud Polling
 ha_domain: ridwell
-ha_codeowners:
-  - '@bachya'
-ha_config_flow: true
-ha_platforms:
-  - calendar
-  - diagnostics
-  - sensor
-  - switch
-ha_integration_type: service
 ---
 
 The **Ridwell** {% term integration %} allows users to track waste recycling pickups scheduled with [Ridwell](https://www.ridwell.com).
@@ -82,7 +69,7 @@ all_day: true
 start_time: 2024-07-26 00:00:00
 end_time: 2024-07-27 00:00:00
 location: 
-description: Pickup types: Light Bulbs (quantity: 1), Hand Tools (quantity: 1), Batteries (quantity: 1), Threads (quantity: 1), Plastic Film (quantity: 1)
+description: "Pickup types: Light Bulbs (quantity: 1), Hand Tools (quantity: 1), Batteries (quantity: 1), Threads (quantity: 1), Plastic Film (quantity: 1)"
 friendly_name: Ridwell
 ```
 

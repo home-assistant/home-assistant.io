@@ -1,21 +1,10 @@
 ---
-title: UniFi AP
 description: Instructions on how to use a UniFi AP as a device tracker.
-ha_category:
-  - Presence detection
-ha_iot_class: Local Polling
-ha_config_flow: true
 ha_release: 0.59
 ha_domain: unifi_direct
-ha_platforms:
-  - device_tracker
-ha_integration_type: device
-ha_codeowners:
-  - '@tofuSCHNITZEL'
 related:
   - docs: /integrations/device_tracker/
     title: Device tracker
-ha_quality_scale: legacy
 ---
 
 This {% term integration %} allows you to detect presence by looking at devices connected to a [UniFi AP](https://www.ui.com/products/#unifi). This device tracker differs from [Ubiquiti UniFi](/integrations/unifi) because it doesn't require the UniFi Network application.
@@ -40,16 +29,6 @@ Port:
   description: "The SSH port of your UniFi AP (default: 22)."
 {% endconfiguration_basic %}
 
-## Migrating from YAML configuration
-
-If you previously configured the integration through `configuration.yaml`:
-
-1. Set up the integration through the UI to provide your credentials.
-2. Remove the `unifi_direct` entry under `device_tracker:` from your `configuration.yaml` file.
-3. Restart Home Assistant.
-
-A repair issue in {% my integrations title="**Settings** > **Devices & services**" %} will guide you through the same steps.
-
 ## Supported functionality
 
 The integration creates a {% term "device tracker" %} entity for each device known to your UniFi AP.
@@ -71,4 +50,3 @@ If the setup fails or the integration stops working, check the following:
 This integration follows standard integration removal.
 
 {% include integrations/remove_device_service.md %}
-

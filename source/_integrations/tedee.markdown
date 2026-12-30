@@ -1,24 +1,7 @@
 ---
-title: Tedee
 description: Instructions on how to integrate your Tedee lock with Home Assistant.
 ha_release: 2024.2
-ha_category:
-  - Binary sensor
-  - Lock
-  - Sensor
-ha_iot_class: Local Push
-ha_config_flow: true
 ha_domain: tedee
-ha_platforms:
-  - binary_sensor
-  - diagnostics
-  - lock
-  - sensor
-ha_codeowners:
-  - '@patrickhilker'
-  - '@zweckj'
-ha_integration_type: hub
-ha_quality_scale: platinum
 ---
 
 This {% term integration %} interacts with your [Tedee](https://tedee.com) locks by communicating with the Tedee bridge through HTTP. The integration will communicate with your lock locally.
@@ -62,7 +45,7 @@ This integration supports
 - **Charging**: indicates whether the battery is currently charging.
 - **Pullspring enabled**: indicates whether the pull spring setting is enabled.
 - **Semi locked**: indicates whether the lock is in a "semi-locked" position. "Semi-locked" means the lock has been turned manually and is between its normal end positions. The lock itself will be unavailable in this position.
-- **Lock uncalibrated** (disabled by default): Shows when the lock is in an "uncalibrated state".
+- **Lock uncalibrated** ([disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)): Shows when the lock is in an "uncalibrated state".
 - **Connectivity**: indicates whether the lock is currently connected to the bridge.
 
 {% note %}
@@ -79,31 +62,39 @@ The integration currently offers two sensors: A **battery** sensor, indicating t
 - Control your lock from smart home panels
 - Get alerts when battery is low
 
-## Automations
+## Tedee automation examples
 
-Get started quickly with these automation examples.
+Use your Tedee lock together with the presence of the people in your home. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
-### Automatically lock the door when the last person leaves home
+{% include docs/paste_yaml_tip.md %}
 
-{% details "Example YAML configuration" %}
+### Automation: Locking the door when the last person leaves home
 
-```yaml
-alias: Lock door when last person leaves
-description: Lock the door when last person leaves the home
-mode: single
-triggers:
-  - trigger: state
-    entity_id:
-      - zone.home
-    to: "0"
-conditions: []
-actions:
-  - action: lock.lock
-    metadata: {}
-    data: {}
-    target:
-      entity_id: lock.lock_a1b2
-```
+Lock the door when nobody is home anymore.
+
+- **Trigger**: State changed
+  - **Entity**: Home (`zone.home`)
+  - **To**: `0`
+- **Action**: Lock lock
+  - **Target**: Your lock (`lock.lock_a1b2`)
+
+{% details "YAML example for locking the door when the last person leaves home" %}
+
+Replace the entity ID with the one of your Tedee lock.
+
+{% example %}
+automation: |
+  alias: "Lock door when last person leaves"
+  triggers:
+    - trigger: state
+      entity_id: zone.home
+      to: "0"
+  actions:
+    - action: lock.lock
+      target:
+        entity_id: lock.lock_a1b2
+{% endexample %}
+
 {% enddetails %}
 
 ## Known Limitations

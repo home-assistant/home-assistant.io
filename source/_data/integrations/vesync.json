@@ -1,0 +1,41 @@
+{
+  "domain": "vesync",
+  "name": "VeSync",
+  "integration_type": "hub",
+  "codeowners": [
+    "@markperdue",
+    "@webdjoe",
+    "@TheGardenMonkey",
+    "@cdnninja",
+    "@iprak",
+    "@SapuSeven",
+    "@KindOfNerdy"
+  ],
+  "config_flow": true,
+  "iot_class": "cloud_polling",
+  "quality_scale": "silver",
+  "categories": [
+    "climate.air_purifiers_humidifiers",
+    "plugs_switches",
+    "appliances_cleaning.cooking"
+  ],
+  "connectivity": [
+    "cloud"
+  ],
+  "platforms": [
+    "binary_sensor",
+    "button",
+    "diagnostics",
+    "fan",
+    "humidifier",
+    "light",
+    "number",
+    "select",
+    "sensor",
+    "switch",
+    "update"
+  ],
+  "discovery": [
+    "dhcp"
+  ]
+}

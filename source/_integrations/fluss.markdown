@@ -1,21 +1,7 @@
 ---
-title: Fluss+
 description: Instructions on how to integrate Fluss+ devices within Home Assistant.
-ha_category:
-  - Button
-  - Cover
 ha_release: 2026.1
-ha_iot_class: Cloud Polling
-ha_codeowners:
-  - '@fluss'
-  - '@Marcello17'
 ha_domain: fluss
-ha_config_flow: true
-ha_platforms:
-  - button
-  - cover
-ha_integration_type: integration
-ha_quality_scale: bronze
 ---
 
 The **Fluss+** {% term integration %} allows you to control [Fluss+](https://fluss.io/) devices through Home Assistant. Fluss turns your phone into a remote key that can open your garage, your gate, your door or even the parking at your office - giving you complete control. The Home Assistant integration allows you to trigger Fluss+ devices via Wi-Fi to open or close a connected motor device.
@@ -26,14 +12,14 @@ The **Fluss+** {% term integration %} allows you to control [Fluss+](https://flu
 - A Fluss+ device [claimed](https://support.fluss.io/portal/en/kb/articles/claiming-a-fluss) and [connected to Wi-Fi](https://support.fluss.io/portal/en/kb/articles/how-to-connect-the-fluss-to-wi-fi).
 - An [API key](https://support.fluss.io/portal/en/kb/articles/how-to-get-an-api-key-on-fluss-plus) for your Fluss+ device.
 - A [Home Assistant instance](/installation/) set up and running.
-- _(Optional)_ [Remote access](/cloud/) to reach your Fluss+ device from anywhere.
+- _(Optional)_ [Remote access](/link/) to reach your Fluss+ device from anywhere.
 
 {% important %}
 Enabling remote access to your Home Assistant instance—via port forwarding, tunnels, DuckDNS, or any other method—exposes your system to the internet. It increases the risk of unauthorized access, security breaches, or compromise of connected devices, including your Fluss+ controls.
 
 We are not responsible for any security issues, data loss, unauthorized control of your devices, property damage, personal injury, or other consequences that may result from improper configuration, vulnerabilities, weak credentials, or external attacks.
 
-Set up remote access only if you fully understand the risks and have implemented strong security measures, such as HTTPS, multi-factor authentication, IP banning, regular updates, and preferably a VPN or [Home Assistant Cloud](/cloud/) instead of direct exposure.
+Set up remote access only if you fully understand the risks and have implemented strong security measures, such as HTTPS, multi-factor authentication, IP banning, regular updates, and preferably a VPN or [Home Assistant Link](/link/) instead of direct exposure.
 
 Proceed entirely at your own risk. If in doubt, keep Home Assistant local-only and avoid exposing it remotely.
 {% endimportant %}
@@ -60,7 +46,46 @@ If you don't have a sensor installed yet and would like to see the open or close
 
 ## Data updates
 
-The integration {% term polling polls %} the Fluss+ cloud API every 30 minutes for updated device status. After you open or close a cover, the integration also schedules an additional status refresh, so the entity state catches up without waiting for the next scheduled poll. This ensures the entity reflects its new position without waiting for the next scheduled poll.
+The integration {% term polling polls %} the Fluss+ cloud API every 30 minutes for updated device status. After you open or close a cover, the integration also schedules an additional status refresh, so the entity reflects its new position without waiting for the next scheduled poll.
+
+
+## Troubleshooting
+
+{% details "The cover is unavailable or missing, but the button works" %}
+
+### Symptom: The cover is unavailable or missing, but the button still works
+
+The cover entity of a Fluss+ device is unavailable or doesn't exist, while its button is available.
+
+#### Description
+
+The Fluss+ cloud API refused the status request, for example because your account reached its API usage limit for the current billing cycle.
+The integration keeps running, so the buttons stay available. Without a status, the cover can't show a position, so it becomes unavailable. If Home Assistant couldn't read the status when it started, the cover isn't created until a status request succeeds.
+
+#### Resolution
+
+1. Check the API usage of your Fluss+ account for the current billing cycle.
+2. Wait. The integration requests the status again every 30 minutes, and the cover becomes available as soon as a request succeeds.
+
+If the limit is reached, pressing a button shows the error that the Fluss+ API returns.
+
+{% enddetails %}
+
+{% details "Home Assistant asks you to reauthenticate" %}
+
+### Symptom: Home Assistant asks you to reauthenticate
+
+In {% my integrations title="**Settings** > **Devices & services**" %}, the Fluss+ integration asks you to reauthenticate.
+
+#### Description
+
+The Fluss+ cloud API rejected your API key.
+
+#### Resolution
+
+Follow the prompt and enter a valid [API key](https://support.fluss.io/portal/en/kb/articles/how-to-get-an-api-key-on-fluss-plus).
+
+{% enddetails %}
 
 ## Removing the integration
 

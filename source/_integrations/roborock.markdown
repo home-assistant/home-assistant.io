@@ -1,37 +1,7 @@
 ---
-title: Roborock
 description: Instructions on how to integrate Roborock vacuums into Home Assistant
-ha_category:
-  - Binary sensor
-  - Button
-  - Image
-  - Number
-  - Select
-  - Sensor
-  - Switch
-  - Time
-  - Vacuum
-ha_iot_class: Local Polling
 ha_release: 2023.5
-ha_config_flow: true
-ha_codeowners:
-  - '@Lash-L'
-  - '@allenporter'
 ha_domain: roborock
-ha_platforms:
-  - binary_sensor
-  - button
-  - diagnostics
-  - image
-  - number
-  - select
-  - sensor
-  - switch
-  - time
-  - vacuum
-ha_integration_type: hub
-ha_quality_scale: silver
-ha_dhcp: true
 ---
 
 The **Roborock** {% term integration %} allows you to connect your [Roborock](https://us.roborock.com/pages/robot-vacuum-cleaner) robotic vacuums to your Home Assistant. Roborock vacuums are
@@ -164,6 +134,10 @@ The vacuum entity holds the ability to control most things the vacuum can do, su
 - **Selected map**
   - **Description**: Choose the map that is loaded on the vacuum.
 
+- **Cleaning cycles**
+  - **Description**: Sets how many times the vacuum cleans each area (1x or 2x).
+  - **Availability**: For Q7 series vacuums.
+
 - **Empty mode**
   - **Description**: You can set the "empty mode" setting including Max, Light, Balanced, and Smart.
   - **Availability**: For vacuum equipped with an auto-empty dock
@@ -286,7 +260,11 @@ The vacuum entity holds the ability to control most things the vacuum can do, su
 
 #### Button
 
-There are currently four buttons that allow you to reset the various maintenance items on your vacuum. Pressing the button cannot be undone. For this reason, the buttons are disabled by default to make sure they are not pressed unintentionally.
+- **Resolve dock error**
+  - **Availability**: Enabled by default on supported docks that provide a **Dock error** sensor.
+  - **Description**: After fixing the cause of a dock error, such as refilling an empty clean water tank, press this button to acknowledge the current dock error. Home Assistant then refreshes the dock status. If no dock error is reported, pressing the button shows an error and sends no command. Whether an interrupted cleaning job resumes depends on the device. The button only acknowledges dock errors.
+
+The following maintenance buttons allow you to reset the various maintenance items on your vacuum. Pressing a maintenance button cannot be undone. For this reason, the maintenance buttons are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) to make sure they are not pressed unintentionally.
 
 - **Reset sensor consumable**
   - **Description**: The sensors on your vacuum are expected to be cleaned after 30 hours of use.
@@ -347,6 +325,134 @@ Roborock Zeo One currently exposes some entities through an MQTT connection - it
 
 {% include integrations/actions.md %}
 
+## Roborock automation examples
+
+Use your Roborock vacuum together with the rest of your home, like your alarm system or kitchen appliances. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Cleaning when you leave the house
+
+Instead of scheduling your vacuum to run at a fixed time when you might be home or on a work call, start a full clean the moment your alarm system is armed to **Armed away**.
+
+{% warning %}
+Running a robot vacuum while your alarm system is armed can falsely trigger motion sensors (PIRs) and cause accidental alarms. Only use this automation if your motion sensors are pet-immune, positioned out of the vacuum's path, or if you can reliably verify your home's security remotely (for example, with security cameras) to confirm if a burglary is occurring before emergency services are dispatched.
+{% endwarning %}
+
+- **Trigger**: State changed
+  - **Entity**: Home alarm (`alarm_control_panel.home_alarm`)
+  - **To**: Armed away
+- **Condition**: State
+  - **Entity**: Roborock S8 (`vacuum.roborock_s8`)
+  - **State**: Docked
+- **Action**: Start vacuum cleaner
+  - **Target**: Roborock S8 (`vacuum.roborock_s8`)
+
+{% details "YAML example for cleaning the house after the alarm is set to armed away" %}
+
+Replace the entity IDs with the ones of your alarm panel and Roborock vacuum.
+
+{% example %}
+automation: |
+  alias: "Vacuum: Clean when house is empty"
+  triggers:
+    - trigger: state
+      entity_id: alarm_control_panel.home_alarm
+      to: "armed_away"
+  conditions:
+    - condition: state
+      entity_id: vacuum.roborock_s8
+      state: "docked"
+  actions:
+    - action: vacuum.start
+      target:
+        entity_id: vacuum.roborock_s8
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Cleaning the kitchen after cooking
+
+Cooking often leaves crumbs or spills near the stove. Send your Roborock to the kitchen to tidy up 1 minute after your smart stove or oven is turned off.
+
+- **Trigger**: State changed
+  - **Entity**: Smart hob Power (`switch.smart_hob_power`)
+  - **From**: On
+  - **To**: Off
+  - **For at least**: 1 minute
+- **Condition**: State
+  - **Entity**: Roborock S8 (`vacuum.roborock_s8`)
+  - **State**: Docked
+- **Action**: Clean area with vacuum cleaner
+  - **Target**: Roborock S8 (`vacuum.roborock_s8`)
+  - **Areas**: Kitchen
+
+{% details "YAML example for cleaning the kitchen after the hob is turned off for a minute" %}
+
+Replace the entity IDs with the ones of your stove switch and Roborock vacuum, and `kitchen` with the ID of your kitchen area.
+
+{% example %}
+automation: |
+  alias: "Vacuum: Clean kitchen after cooking"
+  triggers:
+    - trigger: state
+      entity_id: switch.smart_hob_power
+      from: "on"
+      to: "off"
+      for:
+        minutes: 1
+  conditions:
+    - condition: state
+      entity_id: vacuum.roborock_s8
+      state: "docked"
+  actions:
+    - action: vacuum.clean_area
+      target:
+        entity_id: vacuum.roborock_s8
+      data:
+        cleaning_area_id: kitchen
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Cleaning rooms more than once
+
+Send the vacuum to clean some rooms three times every day at 10:00. To find the ID numbers of your rooms, use the [Get maps](/actions/roborock.get_maps/) action.
+
+- **Trigger**: Time
+  - **At time**: `10:00`
+- **Action**: Send command to vacuum cleaner
+  - **Target**: Roborock S8 (`vacuum.roborock_s8`)
+  - **Command**: `app_segment_clean`
+  - **Parameters**: A list with one item. Enter it in YAML mode, as shown in the example. The item has two keys:
+    - `segments`: The ID numbers of the rooms to clean.
+    - `repeat`: The number of passes, from 1 to 3.
+
+{% details "YAML example for cleaning two rooms three times" %}
+
+Replace the entity ID with the one of your Roborock vacuum, and `16` and `17` with the room IDs from the Get maps action.
+
+{% example %}
+automation: |
+  alias: "Vacuum: Clean rooms three times"
+  triggers:
+    - trigger: time
+      at: "10:00:00"
+  actions:
+    - action: vacuum.send_command
+      target:
+        entity_id: vacuum.roborock_s8
+      data:
+        command: app_segment_clean
+        params:
+          - segments:
+              - 16
+              - 17
+            repeat: 3
+{% endexample %}
+
+{% enddetails %}
+
 ## Removing the integration
 
 This integration follows standard integration removal. No extra steps are required.
@@ -385,6 +491,8 @@ We are working on adding a lot of features to the core integration. We have reve
 Roborock vacuums do not support cleaning in a specific room order.
 {% endnote %}
 
+To clean rooms more than once, see the [automation that cleans rooms more than once](#automation-cleaning-rooms-more-than-once).
+
 ## Known limitations
 
 ### The vacuum supports polling only
@@ -395,6 +503,10 @@ The Roborock integration polls your robot vacuum every 30 seconds with no push-b
 
 Despite this integration's IoT class being local polling, cloud access is required for it to work just like any other cloud based integration.
 
+### Area cleaning has no option for the number of passes
+
+The [Clean area with vacuum cleaner](/actions/vacuum.clean_area/) action and **Cleaning by area** do not let you choose how many times the vacuum cleans each room. To clean rooms more than once, send the `app_segment_clean` command with its `repeat` option instead. See the [automation that cleans rooms more than once](#automation-cleaning-rooms-more-than-once).
+
 ### Rate limiting on the cloud API
 
 The Roborock cloud allows a certain number of requests to its cloud, until it decides to ban your IP address. To counter this, there is rate limiting built into the Python package that this integration is built on. This is to try to help prevent your instance from overwhelming the Roborock servers and resulting in any kind of IP ban.
@@ -403,7 +515,7 @@ The Roborock cloud allows a certain number of requests to its cloud, until it de
 
 If your vacuum runs out of battery, hibernates or shutsdown, then Home Assistant may contact the cloud API. If you have a script that automatically reloads the integration if it goes unavailable, then you are frequently reloading and that causes rate limits.
 
-Home Assistant actions like [`get vacuum current position`](#action-get-vacuum-current-position) use the cloud API and may trigger a rate limit if used frequently
+Home Assistant actions like [`get vacuum current position`](/actions/roborock.get_vacuum_current_position/) use the cloud API and may trigger a rate limit if used frequently
 
 #### Symptoms
 
@@ -450,76 +562,3 @@ We recommend using the "Auto" setting for your region. If that doesn't work beca
 1. If you ever accidentally created a Roborock account in the wrong Roborock server region, delete it using the Roborock App.
 2. The Roborock server region for your account may not always be associated with your actual country. While setting up the integration, you may select the Roborock server region that you want to sign in with, with four available options: US, EU, RU, or CN, and you may need to try a different region than the one you expect. Most users outside of Russia or China are in the US and EU Roborock server regions.
 3. The "Region" that is shown in the app is actually the country your account is registered to. It does not always match the region the integration is looking for.
-
-## Roborock integration automations
-
-The Roborock integration allows for direct control of your vacuum, but its true potential is unlocked when connected to the broader Home Assistant ecosystem.
-
-### Automation: clean when leaving the house
-
-Instead of scheduling your vacuum to run at a fixed time when you might be home or on a work call, you can trigger a full clean automatically the moment your alarm system is armed to "Away."
-
-{% warning %}
-Running a robot vacuum while your alarm system is armed can falsely trigger motion sensors (PIRs) and cause accidental alarms. Only use this automation if your motion sensors are pet-immune, positioned out of the vacuum's path, or if you can reliably verify your home's security remotely (e.g., via security cameras) to confirm if a burglary is occurring before emergency services are dispatched.
-{% endwarning %}
-
-- **Trigger**: `alarm_control_panel.home_alarm` gets set to `"armed_away"`.
-- **Conditions**: `vacuum.roborock_s8` is `"docked"`.
-- **Actions**: `vacuum.start` to start the robot vacuum to clean the house while everyone is away.
-
-{% details "YAML example for cleaning the house after the alarm is set to armed away" %}
-
-```yaml
-alias: "Vacuum: Clean when house is empty"
-description: "Triggers a full clean when the house alarm is armed to away."
-trigger:
-  - platform: state
-    entity_id: alarm_control_panel.home_alarm
-    to: "armed_away"
-condition:
-  - condition: state
-    entity_id: vacuum.roborock_s8
-    state: "docked"
-action:
-  - service: vacuum.start
-    target:
-      entity_id: vacuum.roborock_s8
-mode: single
-```
-
-{% enddetails %}
-
-### Automation: post-cooking kitchen cleanup
-
-Cooking often leaves crumbs or spills near the stove. You can automate your Roborock to head straight to the kitchen to tidy up when your smart stove or oven is turned off.
-
-- **Trigger**: `switch.smart_hob_power` gets switched to `"off"` for a minute.
-- **Conditions**: `vacuum.roborock_s8` is `"docked"`.
-- **Actions**: `vacuum.clean_area` with `cleaning_area_id: kitchen` to start the robot vacuum to clean kitchen after cooking is done.
-
-{% details "YAML example for cleaning the kitchen after the hob is turned off for a minute" %}
-
-```yaml
-alias: "Vacuum: Clean kitchen after cooking"
-description: "Sends the vacuum to the kitchen zone 1 minute after the stovetop turns off."
-mode: single
-trigger:
-  - platform: state
-    entity_id: switch.smart_hob_power
-    from: "on"
-    to: "off"
-    for:
-      minutes: 1 minute
-condition:
-  - condition: state
-    entity_id: vacuum.roborock_s8
-    state: "docked"
-action:
-  - service: vacuum.clean_area
-    target:
-      entity_id: vacuum.roborock_s8
-    data:
-      cleaning_area_id: kitchen
-```
-
-{% enddetails %}

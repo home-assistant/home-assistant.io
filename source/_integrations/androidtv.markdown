@@ -1,21 +1,7 @@
 ---
-title: Android Debug Bridge
 description: Instructions on how to integrate Android and Fire TV devices into Home Assistant.
-ha_category:
-  - Media player
-  - Remote
 ha_release: 0.7.6
-ha_config_flow: true
-ha_iot_class: Local Polling
-ha_codeowners:
-  - '@JeffLIrion'
-  - '@ollo69'
 ha_domain: androidtv
-ha_platforms:
-  - diagnostics
-  - media_player
-  - remote
-ha_integration_type: device
 ---
 
 The **Android Debug Bridge** {% term integration %} allows you to control an Android device or [Amazon Fire TV](https://www.amazon.com/b/?node=8521791011) device.
@@ -50,8 +36,8 @@ Retrieve the running apps as the list of sources:
   description: "Whether or not to retrieve the running apps as the list of sources. If this option is checked, the running apps will be retrieved and used as the sources. If not, there will be only one source: the current app."
 Exclude apps with unknown name:
   description: "Exclude app with unknown name from the source list. If this option is checked, then only apps configured in `Configured Application List` option will be listed among the sources."
-Use screen capture for album art:
-  description: "Determines if album art should be pulled from what is shown on screen."
+Interval in minutes between screen capture for album art:
+  description: "How often, in minutes, to take a screen capture of the device and show it as album art. A new screen capture is also taken when the app in the foreground changes. Screen captures can slow down some devices. Set to 0 to turn them off. Defaults to 5, and the maximum is 15."
 ADB shell turn off command:
   description: "ADB shell command to override default turn off command. Leave empty to use default."
 ADB shell turn on command:
@@ -98,13 +84,42 @@ If the setup for your Android or Fire TV device fails, then there is probably an
 
 7. If you are using the [Python ADB implementation](#1-python-adb-implementation) approach, as mentioned above, there may be some issues with newer devices. In this case, you should use the [ADB server](#2-adb-server) approach instead.
 
+{% details "The device only offers wireless debugging" %}
+
+Some devices with newer Android versions only offer **Wireless debugging** instead of ADB on port 5555. The connection port shown on that screen is not 5555, and it can change. To switch such a device to port 5555, use a computer with [Android SDK Platform Tools](https://developer.android.com/tools/releases/platform-tools) installed:
+
+1. On the device, turn on **Wireless debugging**.
+2. Select **Pair device with pairing code**. Run the following command with the address shown there, and enter the pairing code when prompted:
+
+   ```bash
+   adb pair <ip>:<pairing_port>
+   ```
+
+3. Go back to the main **Wireless debugging** screen. It shows an address with a different port. Connect to that address:
+
+   ```bash
+   adb connect <ip>:<port>
+   ```
+
+4. Switch ADB to port 5555. Unlike **Wireless debugging**, the connection on port 5555 isn't encrypted, so only use it on a network you trust:
+
+   ```bash
+   adb -s <ip>:<port> tcpip 5555
+   ```
+
+5. In Home Assistant, set up the integration with the device's IP address and port 5555.
+
+Behavior varies between devices and software versions, and you may need to repeat these steps after the device restarts. For more information, see the [Android Debug Bridge documentation](https://developer.android.com/tools/adb).
+
+{% enddetails %}
+
 ## Device Unavailable
 
 Some devices, such as the Insignia F30 series, disappear from the network when they are turned off. This can be seen as the device becoming unavailable in Home Assistant (logs show TCP timeout errors), disappearing from the network, and not responding to ping. Often, this is for approximately 50 minutes out of each hour when turned off. This can be fixed by opening the Settings app on the device and using "Display & Sounds" -> "Power Controls" -> "Voice Commands When TV Screen is Off". Change this value to "On" and accept the warning about increased power consumption. This will cause the device to always remain listening on the network so that it can be turned on via Home Assistant. Note that after being unplugged or losing power, the device will need to be manually turned on once before this setting takes effect again.
 
 ## Launching and stopping apps
 
-The `media_player.select_source` action allows you to launch an app on your device. Provide the app ID as the `source`. You can also stop an app by prefixing the app ID with a `!`. For example, you could define [scripts](/docs/scripts) to start and stop Netflix as follows:
+The `media_player.select_source` action allows you to launch an app on your device. Provide the app ID as the `source`. You can also stop an app by prefixing the app ID with a `!`. For example, you could define [scripts](/docs/script/) to start and stop Netflix as follows:
 
 ```yaml
 start_netflix:

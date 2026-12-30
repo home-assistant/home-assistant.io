@@ -1,26 +1,10 @@
 ---
-title: Amcrest
 description: Instructions on how to integrate Amcrest (or Dahua) IP cameras within Home Assistant.
-ha_category:
-  - Binary sensor
-  - Camera
-  - Hub
-  - Sensor
-ha_iot_class: Local Polling
 ha_release: 0.49
 ha_domain: amcrest
-ha_platforms:
-  - binary_sensor
-  - camera
-  - sensor
-  - switch
-ha_codeowners:
-  - '@flacjacket'
-ha_integration_type: integration
 related:
   - docs: /docs/configuration/
     title: Configuration file
-ha_quality_scale: legacy
 ---
 
 The **Amcrest** {% term integration %} allows you to integrate your [Amcrest](https://amcrest.com/) or Dahua IP camera or doorbell in Home Assistant.
@@ -359,25 +343,47 @@ amcrest:
       - ptz_preset
 ```
 
-## Example automation to detect button presses on AD110 and AD410 doorbells
+## Amcrest automation examples
 
-Using this {% term trigger %} in an {% term automation %} will allow you to detect the press of the doorbell call button and create automations based upon it.
+Use the events of your Amcrest doorbell in automations. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
-```yaml
-# Example automations.yaml entry
-alias: "Doorbell Pressed"
-description: "Trigger when Amcrest Button Press Event Fires"
-triggers:
-  - trigger: event
-    event_type: amcrest
-    event_data:
-      event: "CallNoAnswered"
-      payload:
-        action: "Start"
-actions:
-  - type: flash
-    entity_id: light.living_room
-    domain: light
-```
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Detect button presses on AD110 and AD410 doorbells
+
+This {% term automation %} detects when someone presses the doorbell call button, and flashes a light.
+
+- **Trigger**: Manual event received
+  - **Event type**: `amcrest`
+  - **Event data**: `event: CallNoAnswered` and `payload` with `action: Start`
+- **Action**: Turn on light
+  - **Target**: Living room (`light.living_room`)
+  - **Flash**: Short
+
+{% details "YAML example for a doorbell press" %}
+
+Replace `light.living_room` with the entity ID of the light you want to flash.
+
+<!-- textlint-disable terminology -->
+{% example %}
+automation: |
+  alias: "Doorbell pressed"
+  triggers:
+    - trigger: event
+      event_type: amcrest
+      event_data:
+        event: "CallNoAnswered"
+        payload:
+          action: "Start"
+  actions:
+    - action: light.turn_on
+      target:
+        entity_id: light.living_room
+      data:
+        flash: short
+{% endexample %}
+<!-- textlint-enable terminology -->
+
+{% enddetails %}
 
 To check if your Amcrest camera is supported/tested, visit the [supportability matrix](https://github.com/tchellomello/python-amcrest#supportability-matrix) link from the `python-amcrest` project.

@@ -1,21 +1,10 @@
 ---
-title: LG TV via Serial
 description: Instructions on how to integrate LG TVs via their RS-232 serial port into Home Assistant.
-ha_category:
-  - Media player
-ha_iot_class: Local Polling
 ha_release: 2026.6
-ha_codeowners:
-  - '@balloob'
-ha_config_flow: true
 ha_domain: lg_tv_rs232
-ha_platforms:
-  - media_player
-ha_integration_type: device
-ha_quality_scale: silver
 ---
 
-The **LG TV via Serial** {% term integration %} lets you control LG TVs by connecting to their RS-232 serial port. By connecting the TV to your Home Assistant server using a serial (RS-232) cable, an ESPHome-based serial proxy, or a USB-to-serial adapter, you get local control of the TV.
+The **LG TV via Serial** {% term integration %} lets you control LG TVs by connecting to their RS-232 serial port. Because Home Assistant talks straight to the TV, control is local, fast, and works on TVs without smart features or a network connection.
 
 Controlling a TV via RS-232 is more reliable and responsive than using the TV's network or IR interfaces, and it works even when the TV is in standby. It also allows you to control TVs that do not have smart features or network connectivity.
 
@@ -35,7 +24,8 @@ Most LG TVs sold starting roughly 2008, as well as LG commercial signage display
 
 ## Prerequisites
 
-- A physical serial connection between your TV and the system running Home Assistant. This can be a direct serial (RS-232) cable, a USB-to-serial adapter, or an [ESPHome](/integrations/esphome/)-based serial proxy.
+{% include integrations/serial_connected.md %}
+
 - LG TVs use a null-modem (cross-over) cable: the TX and RX lines must be swapped.
 - **RS-232C Control** must be enabled on the TV. On many LG models this option lives in a hidden service (`InStart`) menu. Consult your TV's documentation.
 
@@ -43,7 +33,7 @@ Most LG TVs sold starting roughly 2008, as well as LG commercial signage display
 
 {% configuration_basic %}
 Port:
-    description: "The serial port the TV is connected to. This can be a local device path or a remote serial proxy URL. For example, `/dev/ttyUSB0` (USB adapter), `socket://192.168.1.100:2000` (network proxy), or `socket://esphome-device.local:6638` (ESPHome)."
+    description: "The serial port the TV is connected to. Select it from the list of ports that Home Assistant found, which includes the ports shared by your serial proxies. For a port on another system, select **Enter manually** and enter its URL, such as `socket://192.168.1.100:2000`."
 Set ID:
     description: "The set ID configured on the TV (1-99). Leave this at the default of `1` for a single TV. When multiple TVs are daisy-chained on the same RS-232 bus, give each set a unique ID and add a separate entry for each."
 {% endconfiguration_basic %}
@@ -61,52 +51,83 @@ For supported TVs, you can use Home Assistant to:
 - Mute and unmute the TV.
 - Select the input source.
 
+## LG TV via Serial automation examples
+
+Use the media player to tie the TV into the rest of your home. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Turning the TV off when everyone leaves home
+
+Turn off the TV when nobody is home anymore.
+
+- **Trigger**: State changed
+  - **Entity**: Home (`zone.home`)
+  - **To**: `0`
+- **Action**: Turn off media player
+  - **Target**: Your TV (`media_player.lg_tv`)
+
+{% details "YAML example for turning the TV off when everyone leaves home" %}
+
+Replace the entity ID with the one of your TV.
+
+{% example %}
+automation: |
+  alias: "Turn off the living room TV when away"
+  triggers:
+    - trigger: state
+      entity_id: zone.home
+      to: "0"
+  actions:
+    - action: media_player.turn_off
+      target:
+        entity_id: media_player.lg_tv
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Switching to the HDMI input when starting movie night
+
+Turn on the TV and switch it to HDMI 1 when you turn on a movie night toggle helper.
+
+- **Trigger**: State changed
+  - **Entity**: Movie night (`input_boolean.movie_night`)
+  - **To**: On
+- **Action**: Turn on media player
+  - **Target**: Your TV (`media_player.lg_tv`)
+- **Action**: Select media player source
+  - **Target**: Your TV (`media_player.lg_tv`)
+  - **Source**: HDMI 1
+
+{% details "YAML example for switching to the HDMI input" %}
+
+Replace the entity IDs with the ones of your toggle helper and TV.
+
+{% example %}
+automation: |
+  alias: "Movie night switches the TV to HDMI 1"
+  triggers:
+    - trigger: state
+      entity_id: input_boolean.movie_night
+      to: "on"
+  actions:
+    - action: media_player.turn_on
+      target:
+        entity_id: media_player.lg_tv
+    - action: media_player.select_source
+      target:
+        entity_id: media_player.lg_tv
+      data:
+        source: hdmi1
+{% endexample %}
+
+{% enddetails %}
+
 ## Data updates
 
 LG TVs do not report changes on their own over RS-232, so Home Assistant {% term polling polls %} the TV every 5 seconds for its power state, input source, volume, and mute state. Changes made with the TV's own remote are picked up at the next poll.
 
 While the TV is in standby it only answers the power query. Other attributes, such as volume and input source, are populated once the TV is on.
-
-## Automation examples
-
-The real power of this integration is tying the TV into the rest of your home.
-
-{% include docs/paste_yaml_tip.md %}
-
-### Turn the TV off when everyone leaves home
-
-```yaml
-automation:
-  - alias: "Turn off the living room TV when away"
-    triggers:
-      - trigger: state
-        entity_id: zone.home
-        to: "0"
-    actions:
-      - action: media_player.turn_off
-        target:
-          entity_id: media_player.lg_tv
-```
-
-### Switch to the HDMI input when starting movie night
-
-```yaml
-automation:
-  - alias: "Movie night switches the TV to HDMI 1"
-    triggers:
-      - trigger: state
-        entity_id: input_boolean.movie_night
-        to: "on"
-    actions:
-      - action: media_player.turn_on
-        target:
-          entity_id: media_player.lg_tv
-      - action: media_player.select_source
-        target:
-          entity_id: media_player.lg_tv
-        data:
-          source: "HDMI 1"
-```
 
 ## Known limitations
 

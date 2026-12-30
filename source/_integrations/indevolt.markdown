@@ -1,27 +1,7 @@
 ---
-title: Indevolt
 description: Instructions on how to integrate your Indevolt device with Home Assistant.
 ha_release: 2026.3
-ha_category:
-  - Energy
-  - Sensor
-ha_iot_class: Local Polling
-ha_codeowners:
-  - '@xirt'
-ha_platforms:
-  - binary_sensor
-  - button
-  - diagnostics
-  - number
-  - select
-  - sensor
-  - switch
 ha_domain: indevolt
-ha_integration_type: device
-ha_dhcp: true
-ha_zeroconf: true
-ha_quality_scale: platinum
-ha_config_flow: true
 ---
 
 The **Indevolt** {% term integration %} enables direct local communication between Home Assistant and your [Indevolt](https://www.indevolt.com/) energy storage devices.
@@ -132,6 +112,7 @@ The following button entity allows triggering device actions directly from Home 
 - Main battery serial number
 - Main battery cycle count
 - Main battery SOC (%)
+- Main battery <abbr title="State of Health">SOH</abbr> (%)
 - Main battery temperature (°C)
 - Main battery MOS temperature (°C)
 - Main battery voltage (V)
@@ -139,6 +120,7 @@ The following button entity allows triggering device actions directly from Home 
 - Battery pack 1-5 serial number
 - Battery pack 1-5 cycle count
 - Battery pack 1-5 SOC (%)
+- Battery pack 1-5 <abbr title="State of Health">SOH</abbr> (%)
 - Battery pack 1-5 temperature (°C)
 - Battery pack 1-5 MOS temperature (°C)
 - Battery pack 1-5 voltage (V)
@@ -160,15 +142,15 @@ In addition to the read-only sensors listed above, the Indevolt integration also
 
 {% include integrations/actions.md %}
 
-## Examples
+## Indevolt automation examples
 
-### Setting emergency SOC based on forecasted minimum temperatures
+### Automation: Setting emergency SOC based on forecasted minimum temperatures
 
-{% my blueprint_import badge blueprint_url="https://www.home-assistant.io/blueprints/integrations/indevolt_manage_auto_emergency_soc.yml" %}
+{% blueprint_example blueprint="indevolt/manage_auto_emergency_soc.yaml" %}
 
-### Dynamically control battery discharge based on battery state, grid import/export and solar production
+### Automation: Dynamically control battery discharge based on battery state, grid import/export and solar production
 
-{% my blueprint_import badge blueprint_url="https://www.home-assistant.io/blueprints/integrations/indevolt_smart_discharge.yml" %}
+{% blueprint_example blueprint="indevolt/smart_discharge.yaml" %}
 
 ## Data updates
 

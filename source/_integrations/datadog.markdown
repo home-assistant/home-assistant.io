@@ -1,16 +1,10 @@
 ---
-title: Datadog
 description: Send data and events to Datadog.
-ha_category:
-  - History
-ha_iot_class: Local Push
 ha_release: 0.45
 ha_domain: datadog
-ha_integration_type: service
 related:
   - docs: /docs/configuration/
     title: Configuration file
-ha_config_flow: true
 ---
 
 The **Datadog** {% term integration %} sends all state changes to [Datadog](https://www.datadoghq.com/) using a [Datadog Agent](https://docs.datadoghq.com/guides/basic_agent_usage/).
@@ -33,8 +27,6 @@ You need to have a Datadog agent installed in a network accessible by Home Assis
 
 In the [Datadog Agent configuration](https://github.com/DataDog/datadog-agent/blob/main/pkg/config/config_template.yaml#L2203-L2207), you must enable [DogStatsD](https://docs.datadoghq.com/developers/dogstatsd/) non-local traffic to allow StatsD data collection from outside `localhost`.
 
-## Configuration
-
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
@@ -46,6 +38,13 @@ prefix:
   description: Metric prefix to use.
 rate:
   description: The sample rate of UDP packets sent to Datadog.
+{% endconfiguration_basic %}
+
+{% include integrations/option_flow.md %}
+
+{% configuration_basic %}
+Resend unchanged states:
+  description: Send the current state of every entity to Datadog once a minute, even if it hasn't changed. This prevents gaps in graphs and false "no data" alerts for values that rarely change. It's off by default, because sending more data can increase your Datadog usage.
 {% endconfiguration_basic %}
 
 ## Removing the integration

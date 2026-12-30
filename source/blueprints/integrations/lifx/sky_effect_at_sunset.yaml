@@ -1,0 +1,64 @@
+blueprint:
+  name: Play a LIFX sunset when the sun sets
+  description: >
+    Play the Sunset effect on a LIFX matrix light, such as a Ceiling, Mirror,
+    Luna, or Tube, when the sun sets.
+
+    The sunset plays once across the duration you choose. To end it early,
+    use the LIFX **Stop effect** action.
+  domain: automation
+  author: Djelibeybi
+  homeassistant:
+    min_version: 2027.1.0
+
+  input:
+    lifx_lights:
+      name: LIFX lights
+      description: >
+        The lights that play the sunset. Only LIFX matrix lights running
+        firmware 4.0 or later support this effect, such as the Ceiling,
+        Mirror, Luna, Tube, and E26 Candle Color.
+      selector:
+        target:
+          entity:
+            - integration: lifx
+              domain: light
+
+    duration:
+      name: Duration
+      description: How long the sunset takes to play once.
+      default: 1800
+      selector:
+        number:
+          min: 1
+          max: 86400
+          unit_of_measurement: seconds
+          mode: box
+
+    power_off:
+      name: Power off
+      description: Turn the lights off when the sunset ends.
+      default: true
+      selector:
+        boolean:
+
+    sunset_offset:
+      name: Sunset offset
+      description: >
+        How long to wait after sunset before the effect starts. Use a
+        negative value, such as -00:30:00, to start the effect before sunset.
+      default: "00:00:00"
+      selector:
+        text:
+
+triggers:
+  - trigger: sun
+    event: sunset
+    offset: !input sunset_offset
+
+actions:
+  - action: lifx.effect_sunset
+    target: !input lifx_lights
+    data:
+      duration: !input duration
+      power_off: !input power_off

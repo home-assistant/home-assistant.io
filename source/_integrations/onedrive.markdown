@@ -1,27 +1,15 @@
 ---
-title: OneDrive
 description: Instructions on how to set up OneDrive to be used with backups.
 ha_release: 2025.2
-ha_category:
-  - Backup
-ha_iot_class: Cloud Polling
-ha_config_flow: true
 ha_domain: onedrive
-ha_codeowners:
-  - '@zweckj'
-ha_integration_type: service
 related:
-  - docs: /common-tasks/general/#backups
+  - docs: /common-tasks/general/backups/
     title: Backups
-ha_quality_scale: platinum
-ha_platforms:
-  - diagnostics
-  - sensor
 ---
 
-This {% term integration %} allows you to use [OneDrive](https://www.microsoft.com/en-us/microsoft-365/onedrive/online-cloud-storage) for [Home Assistant Backups](/common-tasks/general/#backups) as well as uploading generic files to your OneDrive.
+This {% term integration %} allows you to use [OneDrive](https://www.microsoft.com/en-us/microsoft-365/onedrive/online-cloud-storage) for [Home Assistant Backups](/common-tasks/general/backups/) as well as uploading generic files to your OneDrive.
 
-Backup encryption is enabled by default and can be disabled as shown in the [backup documentation](/common-tasks/general/#to-define-the-backup-location-for-automatic-backups).
+Backup encryption is enabled by default and can be disabled as shown in the [backup documentation](/common-tasks/general/backups/#to-define-the-backup-location-for-automatic-backups).
 
 Backups will be created in a folder called `Home Assistant\backups_<id>` in the `App Folder` of your OneDrive by default.
 `id` is part of your Home Assistant instance's unique id to allow backups from multiple instances to the same OneDrive account.
@@ -79,7 +67,7 @@ The integration will request the following permissions on your OneDrive for the 
 
 The integration provides the following sensors, which are updated every 5 minutes:
 
-- **Total available storage**: The total size of your drive (disabled by default)
+- **Total available storage**: The total size of your drive ([disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity))
 - **Used storage**: The amount of storage you have used up
 - **Remaining storage**: The amount of storage that is left in your drive
 - **Drive state**: Calculated state of your drive, based on the storage left. Possible values: `Normal`, `Nearing limit`, `Critical`, `Exceeded`
@@ -90,43 +78,58 @@ A drive that is in **Drive state** `Exceeded` will be automatically frozen (mean
 
 {% include integrations/actions.md %}
 
-## Automations
+## OneDrive automation examples
 
-Get started with these automation examples.
+Use the OneDrive sensors to keep an eye on the storage of your drive. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
-### Send alert when drive is near storage limit
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Sending an alert when the drive is near its storage limit
 
 Send an alert when the drive usage is close to the storage limit and needs cleanup.
 
-{% details "Example YAML configuration" %}
+- **Trigger**: State changed
+  - **Entity**: My Drive Drive state (`sensor.my_drive_drive_state`)
+  - **From**: Normal
+  - **To**: Nearing limit
+- **Trigger**: State changed
+  - **Entity**: My Drive Drive state (`sensor.my_drive_drive_state`)
+  - **From**: Nearing limit
+  - **To**: Critical
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: `OneDrive is almost full!`
+  - **Message**: The used, total, and remaining storage, using the template from the YAML example
 
-```yaml
-alias: Alert when OneDrive is close to storage limit
-description: Send notification to phone when drive needs cleanup.
-triggers:
-  - trigger: state
-    entity_id:
-      - sensor.my_drive_drive_state
-    from: "normal"
-    to: "nearing"
-  - trigger: state
-    entity_id:
-      - sensor.my_drive_drive_state
-    from: "nearing"
-    to: "critical"
-actions:
-  - action: notify.send_message
-    target:
-      entity_id: notify.my_device
-    data:
-      title: OneDrive is almost full!
-      message: >
-        OneDrive has used up {{ states('sensor.my_drive_used_storage') }} of {{
-        states('sensor.my_drive_total_available') }}GB.  Only {{ states('sensor.my_drive_remaining_storage') }}GB remaining.
-mode: single
-```
+{% details "YAML example for an alert when the drive is near its storage limit" %}
+
+Replace the entity IDs with the ones of your OneDrive sensors and notification device.
+
+{% example %}
+automation: |
+  alias: "Alert when OneDrive is close to storage limit"
+  triggers:
+    - trigger: state
+      entity_id: sensor.my_drive_drive_state
+      from: "normal"
+      to: "nearing"
+    - trigger: state
+      entity_id: sensor.my_drive_drive_state
+      from: "nearing"
+      to: "critical"
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        title: "OneDrive is almost full!"
+        message: >
+          OneDrive has used up {{ states('sensor.my_drive_used_storage') }}
+          of {{ states('sensor.my_drive_total_available_storage') }}GB.
+          Only {{ states('sensor.my_drive_remaining_storage') }}GB remaining.
+{% endexample %}
+
 {% enddetails %}
-
 
 ## Getting application credentials
 

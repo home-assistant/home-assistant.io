@@ -1,15 +1,7 @@
 ---
-title: Envertech EVT800
 description: Instructions on how to connect your Envertech EVT800 device to Home Assistant.
-ha_iot_class: Local Push
-ha_category:
-  - Energy
-ha_config_flow: true
 ha_release: 2026.7
-ha_codeowners:
-  - '@daniel-bergmann-00'
 ha_domain: envertech_evt800
-ha_integration_type: integration
 ---
 
 The **Envertech EVT800** {% term integration %} allows you to integrate [Envertech EVT800](https://www.envertec.com/products/microinverter/66.html/) solar inverters in Home Assistant.
@@ -129,6 +121,7 @@ This integration establishes a persistent TCP connection with the EVT800 in **TC
 - The integration does not support any actions for the device.
   - To execute any actions on the inverter, use the official EnverBridge or EnverView mobile app.
 - Requires sufficient solar input for operation. The inverter is not reachable at night or in low-light conditions.
+- The integration provides the power of each MPPT channel separately, not as a combined total. To get a total, add a [Combine the state of several sensors](/integrations/min_max/) helper that sums **DC Power MPPT 1** and **DC Power MPPT 2**.
 
 ## Troubleshooting
 

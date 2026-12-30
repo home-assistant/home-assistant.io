@@ -1,22 +1,7 @@
 ---
-title: Novy Cooker Hood
 description: Instructions on how to integrate Novy cooker hoods into Home Assistant.
-ha_category:
-  - Fan
-  - Light
-  - Radio Frequency
 ha_release: 2026.5
-ha_iot_class: Assumed State
-ha_config_flow: true
-ha_codeowners:
-  - '@piitaya'
 ha_domain: novy_cooker_hood
-ha_platforms:
-  - diagnostics
-  - fan
-  - light
-ha_integration_type: device
-ha_quality_scale: gold
 ---
 
 The **Novy Cooker Hood** {% term integration %} lets you control the light and extractor of a [Novy](https://www.novy.com/) cooker hood over 433.92&nbsp;MHz radio, through a compatible RF transmitter. You can automatically run the extractor when the hob is in use, for example at 50%, as soon as a smart plug reports power draw, and switch the light by voice through Assist, which is handy when your hands are full in the kitchen.
@@ -50,8 +35,11 @@ The **Novy Cooker Hood** integration provides the following entities. State is a
 
 ## Prerequisites
 
-1. Set up a hardware integration (for example, [ESPHome](/integrations/esphome/) or [Broadlink](/integrations/broadlink/)) that provides a [Radio Frequency](/integrations/radio_frequency/) {% term entity %} supporting 433.92&nbsp;MHz <abbr title="On-Off Keying">OOK</abbr> transmissions.
-2. Identify the pairing code of your hood. New hoods are paired with code 1; if yours was changed, follow the button combination in your Novy manual to read it back. The remote's green LED flashes once for code 1, twice for code 2, and so on up to 10.
+{% include integrations/radio_frequency_controlled.md %}
+
+The transmitter must support 433.92&nbsp;MHz <abbr title="On-Off Keying">OOK</abbr> transmissions. For example, you can use an [ESPHome](/integrations/esphome/) or [Broadlink](/integrations/broadlink/) device.
+
+You also need the pairing code of your hood. New hoods are paired with code 1; if yours was changed, follow the button combination in your Novy manual to read it back. The remote's green LED flashes once for code 1, twice for code 2, and so on up to 10.
 
 {% include integrations/config_flow.md %}
 
@@ -67,14 +55,36 @@ Code:
 Home Assistant then toggles the light on and off so you can confirm the code. Select **Finish** if the light reacted, or **Retry** to try another code.
 
 
-## Examples
+## Novy Cooker Hood automation examples
 
-### Set the extractor speed to 50% when the hob is in use
+Use the Novy Cooker Hood fan to let the hood follow your cooking. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Setting the extractor speed to 50% when the hob is in use
 
 Use a hob smart plug to turn the extractor on at 50% when cooking starts and off a few minutes after it ends.
 
-```yaml
-- alias: "Hood follows the hob"
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Your hob power sensor (`sensor.hob_power`)
+  - **Above**: `50`
+  - **Trigger ID**: `hob_on`
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Your hob power sensor (`sensor.hob_power`)
+  - **Below**: `10`
+  - **For at least**: 5 minutes
+  - **Trigger ID**: `hob_off`
+- **Action**: Choose
+  - **Option 1**: Triggered by `hob_on`, then Turn on fan, with the target Novy Cooker Hood (`fan.novy_cooker_hood`) and **Percentage** `50`
+  - **Option 2**: Triggered by `hob_off`, then Turn off fan, with the target Novy Cooker Hood (`fan.novy_cooker_hood`)
+
+{% details "YAML example for setting the extractor speed when the hob is in use" %}
+
+Replace `sensor.hob_power` with your hob's activity entity, and adjust the thresholds for your appliance. Replace the fan entity ID with the one of your hood.
+
+{% example %}
+automation: |
+  alias: "Hood follows the hob"
   triggers:
     - trigger: numeric_state
       entity_id: sensor.hob_power
@@ -104,9 +114,9 @@ Use a hob smart plug to turn the extractor on at 50% when cooking starts and off
             - action: fan.turn_off
               target:
                 entity_id: fan.novy_cooker_hood
-```
+{% endexample %}
 
-Replace `sensor.hob_power` with your hob's activity entity, and adjust the thresholds for your appliance.
+{% enddetails %}
 
 ## Data updates
 

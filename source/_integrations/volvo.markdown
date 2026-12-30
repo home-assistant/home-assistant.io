@@ -1,28 +1,7 @@
 ---
-title: Volvo
 description: Instructions on setting up Volvo within Home Assistant.
 ha_release: 2025.8
-ha_iot_class: Cloud Polling
-ha_codeowners:
-  - '@thomasddn'
 ha_domain: volvo
-ha_integration_type: device
-ha_config_flow: true
-ha_category:
-  - Binary sensor
-  - Button
-  - Car
-  - Device tracker
-  - Lock
-  - Sensor
-ha_platforms:
-  - binary_sensor
-  - button
-  - device_tracker
-  - diagnostics
-  - lock
-  - sensor
-ha_quality_scale: platinum
 related:
   - url: https://developer.volvocars.com/
     title: Volvo developer portal
@@ -67,7 +46,7 @@ To avoid hitting request limits, **create one API application per vehicle** you 
 {% note %}
 Home Assistant will use account linking provided by Nabu Casa for authenticating with Volvo. This service is **provided for free**, does not require a Nabu Casa subscription, and is the preferred way of using this integration.
 
-Read the "**Using custom application credentials**"-section if you have the [cloud integration](/integrations/cloud) disabled.
+Read the "Using custom application credentials" section if you have the [Home Assistant Link integration](/integrations/cloud/) disabled.
 {% endnote %}
 
 {% details "Using custom application credentials" icon="mdi:account-key" %}
@@ -92,6 +71,11 @@ For this to work, you'll need to configure [My Home Assistant](https://my.home-a
 {% enddetails %}
 
 {% include integrations/config_flow.md %}
+
+You're redirected to Volvo's sign-in page.
+
+- If the sign-in page shows **Remember me**, select it. This keeps you signed in for up to three months.
+- Sign in with the same Volvo account you use with your vehicle.
 
 {% configuration_basic %}
 API key:
@@ -232,35 +216,54 @@ Go to Volvo's developer portal to view [the list of supported models](https://de
 
 {% include integrations/actions.md %}
 
-## Examples
+## Volvo automation examples
 
-### Notify if doors are left open
+Use the Volvo entities to keep an eye on the safety and status of your vehicle. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
-Send a notification to your mobile phone if at least one door is open for 5 minutes.
+{% include docs/paste_yaml_tip.md %}
 
-```yaml
-alias: Notify me if doors are left open for 5 minutes
-triggers:
-  - trigger: state
-    entity_id:
-      - binary_sensor.volvo_YOUR_MODEL_door_front_left
-      - binary_sensor.volvo_YOUR_MODEL_door_front_right
-      - binary_sensor.volvo_YOUR_MODEL_door_rear_left
-      - binary_sensor.volvo_YOUR_MODEL_door_rear_right
-      - binary_sensor.volvo_YOUR_MODEL_tailgate
-    to: "on"
-    for:
-      minutes: 5
-actions:
-  - action: notify.mobile_app_phone_john_doe
-    data:
+### Automation: Notifying when doors are left open
+
+Send a notification when one of the doors or the tailgate stays open for five minutes.
+
+- **Trigger**: State changed
+  - **Entity**: Door front left (`binary_sensor.volvo_your_model_door_front_left`), Door front right (`binary_sensor.volvo_your_model_door_front_right`), Door rear left (`binary_sensor.volvo_your_model_door_rear_left`), Door rear right (`binary_sensor.volvo_your_model_door_rear_right`), and Tailgate (`binary_sensor.volvo_your_model_tailgate`) binary sensors of your Volvo
+  - **To**: Open
+  - **For at least**: 5 minutes
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Message**: `A Volvo door or the tailgate has been left open for five minutes.`
+
+{% details "YAML example for a notification when doors are left open" %}
+
+Replace the entity IDs with the ones of your Volvo and notification device. In the entity IDs, replace `your_model` with the model of your car.
+
+{% example %}
+automation: |
+  alias: "Notify if Volvo doors are left open"
+  triggers:
+    - trigger: state
+      entity_id:
+        - binary_sensor.volvo_your_model_door_front_left
+        - binary_sensor.volvo_your_model_door_front_right
+        - binary_sensor.volvo_your_model_door_rear_left
+        - binary_sensor.volvo_your_model_door_rear_right
+        - binary_sensor.volvo_your_model_tailgate
+      to: "on"
+      for:
+        minutes: 5
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
       data:
-        url: /lovelace/volvo
-      title: 🚘 Volvo
-      message: "You've left some doors open."
-```
+        message: >
+          A Volvo door or the tailgate has been left open for five minutes.
+{% endexample %}
 
-### Estimated charging finish time
+{% enddetails %}
+
+## Calculating the estimated charging finish time
 
 The Volvo API only provides an estimated charging time (in minutes). To calculate the finish time, you can create a **Template sensor** helper with the template below.
 
@@ -295,7 +298,13 @@ Every poll operation accounts for about a dozen calls (depends on model).
 
 ## Known limitations
 
+### Volvo app comparison
+
 The official Volvo app has access to a more feature-rich API. As a result, this integration cannot provide live updates, display tire pressure values, start air purifying, schedule climatization, show climatization status, and so on.
+
+### Token lifetime
+
+Volvo tokens can be refreshed for up to three months. After that, you need to reauthenticate. The integration notifies you when reauthentication is required.
 
 ## Troubleshooting
 

@@ -2,10 +2,11 @@
 title: "Get travel times"
 action: waze_travel_time.get_travel_times
 domain: waze_travel_time
+response: required
 description: "Retrieves route alternatives and travel times between two locations."
 ---
 
-The **Get travel times** action retrieves route alternatives and travel times between two locations.
+The **Waze Travel Time: Get travel times** action retrieves route alternatives and travel times between two locations.
 
 This is useful when you want an automation or script to look up live travel times on demand, for example to decide when to leave or to find the exact street names along a route.
 
@@ -52,6 +53,9 @@ Avoid roads needing a vignette / subscription?:
   required: false
 Avoid ferries?:
   description: Avoid ferries. Defaults to off.
+  required: false
+Avoid highways?:
+  description: Avoid highways. Defaults to off.
   required: false
 Streets to include:
   description: One or more exact street names that must be part of the selected route. The match is case-sensitive and must include spaces and special characters.
@@ -141,6 +145,12 @@ avoid_ferries:
   required: false
   type: boolean
   default: false
+avoid_highways:
+  description: >
+    Avoid highways.
+  required: false
+  type: boolean
+  default: false
 incl_filter:
   description: >
     One or more exact street names that must be part of the selected
@@ -170,6 +180,8 @@ base_coordinates:
 {% endoptions_yaml %}
 
 ## Response data
+
+{% include actions/response.md %}
 
 The action returns a `routes` list. Each route includes:
 

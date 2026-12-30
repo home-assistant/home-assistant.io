@@ -1,18 +1,7 @@
 ---
-title: NZBGet
 description: Instructions on how to integrate NZBGet within Home Assistant.
-ha_category:
-  - Downloading
-ha_iot_class: Local Polling
 ha_release: 0.17
-ha_config_flow: true
-ha_codeowners:
-  - '@chriscla'
 ha_domain: nzbget
-ha_platforms:
-  - sensor
-  - switch
-ha_integration_type: service
 ---
 
 The **NZBGet** {% term integration %} allows you to monitor and control your downloads with [NZBGet](https://nzbget.net/) from within Home Assistant. It also allows you to set up automation based on the information.
@@ -35,7 +24,7 @@ This integration will create these sensors:
 - `nzbget_size`: Amount of data downloaded since server start in MB.
 - `nzbget_speed_limit`: Download queue speed limit in MB/s.
 
-## Event automation
+## Download events
 
 The NZBGet integration continuously monitors nzbget's download history. When a download completes, an event usable for automation is triggered on the Home Assistant Bus.
 
@@ -45,20 +34,47 @@ Possible events are:
 
 The event includes the name, category, and status of the downloaded nzb.
 
-Example automation to send a Telegram message on a completed download:
+{% include integrations/actions.md %}
 
-```yaml
-- alias: "Completed Torrent"
+## NZBGet automation examples
+
+Use the NZBGet download events to get notified when downloads complete. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Notifying on a completed download
+
+Send a Telegram message when a download in the `tv` category completes.
+
+- **Trigger**: Manual event received
+  - **Event type**: `nzbget_download_complete`
+  - **Event data**: `category: tv`
+- **Action**: Send a notification message
+  - **Target**: Your Telegram chat (`notify.telegram_bot_chat`)
+  - **Title**: `Download completed!`
+  - **Message**: The name of the download, using the template from the YAML example
+
+{% details "YAML example for a notification on a completed download" %}
+
+Replace the entity ID with the one of your [Telegram bot notify entity](/integrations/telegram_bot/#notifiers).
+
+<!-- textlint-disable terminology -->
+{% example %}
+automation: |
+  alias: "Completed download"
   triggers:
     - trigger: event
       event_type: nzbget_download_complete
       event_data:
         category: tv
   actions:
-    - action: notify.telegram_notifier
+    - action: notify.send_message
+      target:
+        entity_id: notify.telegram_bot_chat
       data:
         title: "Download completed!"
-        message: "{{trigger.event.data.name}}"
-```
+        message: "{{ trigger.event.data.name }}"
+{% endexample %}
+<!-- textlint-enable terminology -->
 
-{% include integrations/actions.md %}
+{% enddetails %}

@@ -56,7 +56,7 @@ host:
 ## Good to know
 
 - Leave the host empty to test every configured server at once.
-- This action is most useful when you've set a long scan interval and want a fresh result without waiting for the next automatic test.
+- This action is most useful when you want to update results at a custom interval.
 
 {% include actions/try_it.md %}
 
@@ -66,7 +66,9 @@ host:
 
 When the router comes back online, run an iperf3 speed test so you have a fresh measurement of the connection.
 
-- **Trigger**: Router connectivity sensor turns on
+- **Trigger**: State changed
+  - **Entity**: Router online sensor
+  - **To**: On
 - **Action**: Iperf3: Speedtest
 
 {% details "YAML example for testing after a router reboot" %}

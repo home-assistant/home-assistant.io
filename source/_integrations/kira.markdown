@@ -1,18 +1,7 @@
 ---
-title: Kira
 description: Instructions on how to integrate Keene Electronics IR over IP modules (Kira) into Home Assistant.
-ha_category:
-  - Hub
-  - Remote
-  - Sensor
 ha_release: 0.45
-ha_iot_class: Local Push
 ha_domain: kira
-ha_platforms:
-  - remote
-  - sensor
-ha_integration_type: integration
-ha_quality_scale: legacy
 ---
 
 The **Kira** {% term integration %} is the main integration to integrate Keene Electronics IR over IP [Kira](https://k2audio.co.uk/collections/ip-and-internet-control) modules with Home Assistant.
@@ -94,7 +83,7 @@ If no sensors or remotes are specified, a sensor with default values will be add
 
 ### Entities
 
-Restart Home Assistant and you should now have an entity called `kira_remote` (or whatever you called it). To check, go to {% my developer_states title="**Settings** > **Tools** > **States**" %} and start to type “kira” within the entity list.
+Restart Home Assistant and you should now have an entity called `kira_remote` (or whatever you called it). To check, go to {% my tools_states title="**Settings** > **Tools** > **States**" %} and start to type “kira” within the entity list.
 
 <p class='img'>
   <img src='/images/integrations/kira/kira_states.png' />
@@ -155,9 +144,9 @@ Using the number 1 button from a Panasonic DVD player:
 ```yaml
 # Example kira_codes.yaml entry
 - name: PanaOne
-code: "K 2432 0D31 06EB 0196 01F3 0194 0538 01B4 01D3 01B4 01D1 01B4 01D3 01B4 01D3 01B3 01D3 01B3 01D3 01B4 01D3 01B3 01D3 01B3 01D3 01B4 01D3 01B3 01D3 01B4 0518 01B4 01D3 01B3 01D3 01B4 01D1 01B7 01D1 01B7 01D1 01B4 01D3 01B4 0518 01B4 01D3 01B4 01D1 01B7 0518 01B4 01D3 01B3 01D3 01B4 01D1 01B7 01D1 01B4 01D3 01B4 01D1 01B7 01D1 01B7 01D1 01B4 01D3 01B4 01D1 01B7 01D1 01B4 01D3 01B4 0518 01B4 01D3 01B4 01D1 01B7 01D1 01B7 01D1 01B4 01D3 01B4 01D1 01B7 01D1 01B4 01D3 01B4 01D1 01B7 01D1 01B4 0518 01B7 2000"
-device: DVD
-type: kira
+  code: "K 2432 0D31 06EB 0196 01F3 0194 0538 01B4 01D3 01B4 01D1 01B4 01D3 01B4 01D3 01B3 01D3 01B3 01D3 01B4 01D3 01B3 01D3 01B3 01D3 01B4 01D3 01B3 01D3 01B4 0518 01B4 01D3 01B3 01D3 01B4 01D1 01B7 01D1 01B7 01D1 01B4 01D3 01B4 0518 01B4 01D3 01B4 01D1 01B7 0518 01B4 01D3 01B3 01D3 01B4 01D1 01B7 01D1 01B4 01D3 01B4 01D1 01B7 01D1 01B7 01D1 01B4 01D3 01B4 01D1 01B7 01D1 01B4 01D3 01B4 0518 01B4 01D3 01B4 01D1 01B7 01D1 01B7 01D1 01B4 01D3 01B4 01D1 01B7 01D1 01B4 01D3 01B4 01D1 01B7 01D1 01B4 0518 01B7 2000"
+  device: DVD
+  type: kira
 ```
 
 Go to "Configuration" and select "Scripts" and click to add a new script. This is an example using the Panasonic code above.
@@ -199,40 +188,13 @@ If the Kira module is to used in conjunction with another module be for IR over 
 
 Note that once you changed the COMPUTER IP you will longer be able to use the Kira utiltiy on your PC to capture IR codes.
 
-Next within Home Assistant go to {% my developer_states title="**Settings** > **Tools** > **States**" %} and scroll down the list until you see `sensor.kira_(whatever you called it)`. Aim your remote at the Kira device and press the buttons you stored the code for. If all is well you should see the state change to match the name you gave to the code.
+Next within Home Assistant go to {% my tools_states title="**Settings** > **Tools** > **States**" %} and scroll down the list until you see `sensor.kira_(whatever you called it)`. Aim your remote at the Kira device and press the buttons you stored the code for. If all is well you should see the state change to match the name you gave to the code.
 
 <p class='img'>
   <img src='/images/integrations/kira/kira_sensor_states.png' />
 </p>
 
-Example automation using these IR codes to toggle a Sonoff plug.
-
-```yaml
-# Example kira_sensor
-- alias: "Panasonic on"
-  description: "Turn on sonoff s20 relay"
-  triggers:
-    - trigger: state
-      entity_id: sensor.kira_wireless
-      to: "PanaOne"
-  actions:
-    - device_id: 3628b4f34df943b3b721ead954cf3ca7
-      domain: switch
-      entity_id: switch.plug2_relay
-      type: turn_on
-
-- alias: "Panaxonic off"
-  description: "Turn off sonoff s20 relay"
-  triggers:
-    - trigger: state
-      entity_id: sensor.kira_wireless
-      to: "PanaTwo"
-  actions:
-    - device_id: 3628b4f34df943b3b721ead954cf3ca7
-      domain: switch
-      entity_id: switch.plug2_relay
-      type: turn_off
-```
+To use these IR codes to turn a plug on and off, see the [Kira automation examples](#kira-automation-examples).
 
 ### Code types
 
@@ -243,3 +205,67 @@ When creating an entry in `kira_codes.yaml`, a few different kinds of codes can 
 - **nec**: If the device uses NEC IR codes and the manufacturer has published them, they can be used here.
 
 **NOTE**: NEC codes by themselves contain enough information to recognize an IR sequence, but not enough to reconstruct it. Codes of this type are receive-only (usable by sensors but not remotes).
+
+## Kira automation examples
+
+Use the IR codes your Kira sensor receives to control other devices. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Turning on a plug with an IR code
+
+Turn on a Sonoff S20 plug when the Kira sensor receives the `PanaOne` code from the number 1 button of the remote.
+
+- **Trigger**: State changed
+  - **Entity**: Your Kira sensor (`sensor.kira_wireless`)
+  - **To**: `PanaOne`
+- **Action**: Turn on switch
+  - **Target**: Your plug (`switch.plug2_relay`)
+
+{% details "YAML example for turning on a plug with an IR code" %}
+
+Replace the entity IDs with the ones of your Kira sensor and plug, and `PanaOne` with the name of your IR code.
+
+{% example %}
+automation: |
+  alias: "Panasonic on"
+  triggers:
+    - trigger: state
+      entity_id: sensor.kira_wireless
+      to: "PanaOne"
+  actions:
+    - action: switch.turn_on
+      target:
+        entity_id: switch.plug2_relay
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Turning off a plug with an IR code
+
+Turn off the Sonoff S20 plug when the Kira sensor receives the `PanaTwo` code from the number 2 button of the remote.
+
+- **Trigger**: State changed
+  - **Entity**: Your Kira sensor (`sensor.kira_wireless`)
+  - **To**: `PanaTwo`
+- **Action**: Turn off switch
+  - **Target**: Your plug (`switch.plug2_relay`)
+
+{% details "YAML example for turning off a plug with an IR code" %}
+
+Replace the entity IDs with the ones of your Kira sensor and plug, and `PanaTwo` with the name of your IR code.
+
+{% example %}
+automation: |
+  alias: "Panasonic off"
+  triggers:
+    - trigger: state
+      entity_id: sensor.kira_wireless
+      to: "PanaTwo"
+  actions:
+    - action: switch.turn_off
+      target:
+        entity_id: switch.plug2_relay
+{% endexample %}
+
+{% enddetails %}

@@ -1,15 +1,7 @@
 ---
-title: Liebherr
 description: Instructions on how to integrate Liebherr SmartDevice appliances into Home Assistant.
 ha_release: 2026.3
-ha_iot_class: Cloud Polling
-ha_codeowners:
-  - '@mettolen'
 ha_domain: liebherr
-ha_integration_type: hub
-ha_zeroconf: true
-ha_config_flow: true
-ha_quality_scale: platinum
 related:
   - url: https://home.liebherr.com/
     title: Liebherr
@@ -17,23 +9,6 @@ related:
     title: Liebherr SmartDevice appliances
   - url: https://developer.liebherr.com/apis/smartdevice-homeapi/
     title: Liebherr SmartDevice HomeAPI
-  - docs: /common-tasks/general/#defining-a-custom-polling-interval
-    title: Defining a custom polling interval
-ha_category:
-  - Cover
-  - Light
-  - Number
-  - Select
-  - Sensor
-  - Switch
-ha_platforms:
-  - cover
-  - diagnostics
-  - light
-  - number
-  - select
-  - sensor
-  - switch
 ---
 
 The **Liebherr** {% term integration %} allows you to control and monitor [Liebherr](https://home.liebherr.com/) SmartDevice refrigerators and freezers via the cloud-based [SmartDevice HomeAPI](https://developer.liebherr.com/apis/smartdevice-homeapi/). With this integration, you can monitor temperatures, adjust cooling settings, and create automations to alert you when temperatures exceed safe food storage thresholds.
@@ -161,64 +136,67 @@ These switches apply to the entire appliance:
 - **PartyMode**: A 24-hour convenience setting that prepares the appliance for entertaining by maximizing cooling performance. It automatically activates SuperCool for rapid chilling of drinks and SuperFrost for freezing food, while boosting ice production if available.
 - **NightMode**: Optimizes kitchen tranquility by silencing all appliance sounds, halting the IceMaker, and dimming interior LED lighting to a soft glow.
 
-## Automations
+## Liebherr automation examples
 
-Examples of automations you can create using the Liebherr integration.
+Use the Liebherr switches to change the settings of your appliance on a schedule. You can import this example as a blueprint, or create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
-### Night mode schedule
+{% include docs/paste_yaml_tip.md %}
 
-Schedule your Liebherr appliance to automatically enable night mode at bedtime and disable it in the morning for quieter overnight operation.
+### Automation: Night mode schedule
+
+Turn on night mode at bedtime and turn it off in the morning for quieter overnight operation.
 
 <!-- markdownlint-disable MD034 -->
 {% my blueprint_import badge blueprint_url="https://community.home-assistant.io/t/liebherr-night-mode-schedule/997705" %}
 <!-- markdownlint-enable MD034 -->
 
-{% details "Example YAML configuration" %}
+- **Trigger**: Time
+  - **At time**: `22:00`
+  - **Trigger ID**: `night_mode_on`
+- **Trigger**: Time
+  - **At time**: `07:00`
+  - **Trigger ID**: `night_mode_off`
+- **Action**: Choose
+  - **Option 1**: Triggered by `night_mode_on`, then Turn on switch, with the target My fridge NightMode (`switch.my_fridge_night_mode`)
+  - **Option 2**: Triggered by `night_mode_off`, then Turn off switch, with the target My fridge NightMode (`switch.my_fridge_night_mode`)
 
-```yaml
-alias: "Liebherr Night Mode Schedule"
-description: >-
-  Automatically enable night mode at bedtime and disable it in the morning for
-  quieter overnight operation.
-triggers:
-  - trigger: time
-    at: "22:00:00"
-    id: night_mode_on
-  - trigger: time
-    at: "07:00:00"
-    id: night_mode_off
-actions:
-  - choose:
-      - conditions:
-          - condition: trigger
-            id: night_mode_on
-        sequence:
-          - action: switch.turn_on
-            target:
-              entity_id: switch.my_fridge_night_mode
-      - conditions:
-          - condition: trigger
-            id: night_mode_off
-        sequence:
-          - action: switch.turn_off
-            target:
-              entity_id: switch.my_fridge_night_mode
-mode: single
-```
+{% details "YAML example for a night mode schedule" %}
+
+Replace the entity ID with the one of your appliance.
+
+{% example %}
+automation: |
+  alias: "Liebherr night mode schedule"
+  triggers:
+    - trigger: time
+      at: "22:00:00"
+      id: night_mode_on
+    - trigger: time
+      at: "07:00:00"
+      id: night_mode_off
+  actions:
+    - choose:
+        - conditions:
+            - condition: trigger
+              id: night_mode_on
+          sequence:
+            - action: switch.turn_on
+              target:
+                entity_id: switch.my_fridge_night_mode
+        - conditions:
+            - condition: trigger
+              id: night_mode_off
+          sequence:
+            - action: switch.turn_off
+              target:
+                entity_id: switch.my_fridge_night_mode
+{% endexample %}
 
 {% enddetails %}
 
 ## Data updates
 
-The **Liebherr** integration {% term polling polls %} data from the SmartDevice HomeAPI cloud service every 1 minute.
-
-If you have more than 2 devices, it is recommended to increase the polling interval to avoid hitting API rate limits.
-
-{% details "Defining a custom polling interval" %}
-
-{% include common-tasks/define_custom_polling.md %}
-
-{% enddetails %}
+The **Liebherr** integration refreshes the appliance list every 5 minutes to discover added or removed appliances. Appliance state updates, such as temperatures and operating modes, arrive independently in real time from the SmartDevice HomeAPI cloud service.
 
 ## Known limitations
 

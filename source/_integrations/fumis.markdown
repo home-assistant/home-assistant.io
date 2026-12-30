@@ -1,25 +1,7 @@
 ---
-title: Fumis
 description: Instructions on how to integrate your Fumis-based pellet stove with Home Assistant.
 ha_release: 2026.5
-ha_category:
-  - Climate
-ha_iot_class: Cloud Polling
-ha_config_flow: true
 ha_domain: fumis
-ha_platforms:
-  - binary_sensor
-  - button
-  - climate
-  - diagnostics
-  - number
-  - sensor
-  - switch
-ha_codeowners:
-  - '@frenck'
-ha_integration_type: device
-ha_quality_scale: platinum
-ha_dhcp: true
 ---
 
 The **Fumis** {% term integration %} connects your pellet stove to Home Assistant through the Fumis online service. Fumis, by [ATech Electronics](https://www.atech.si/) in Slovenia, makes the combustion controllers found in pellet stoves from many different manufacturers. The Fumis WiRCU Wi-Fi module connects your stove to the internet, making it possible to monitor and control your stove from anywhere.
@@ -36,7 +18,7 @@ Any pellet stove, pellet boiler, or hybrid wood and pellet stove equipped with a
   - [Clou Duo](https://www.austroflamm.com/en/our-stoves/hybrid-stoves/clou-duo-170) (hybrid wood and pellet stove)
   - [MO DUO](https://www.austroflamm.com/en/our-stoves/hybrid-stoves/mo-duo-pellet-67666) (hybrid wood and pellet stove)
   - Polly 2.0 (pellet stove)
-- [Eco Spar](https://ecospar.com.mk/)
+- [EcoSpar](https://ecospar.com.mk/)
   - [Auriga](https://ecospar.com.mk/product/aurega/) (pellet boiler)
   - Solara (pellet stove)
   - Tukana (pellet stove)
@@ -111,7 +93,7 @@ The integration provides sensors that give you insight into your stove's operati
 - **Misfires**: Number of failed ignition attempts.
 - **Time to service**: Hours remaining until the next scheduled maintenance.
 
-Some additional sensors are available but disabled by default because they are primarily useful for troubleshooting: fan speeds, Wi-Fi RSSI, and combustion chamber pressure. You can enable them from the entity settings if needed.
+Some additional sensors are available but [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) because they are primarily useful for troubleshooting: fan speeds, Wi-Fi RSSI, and combustion chamber pressure. You can enable them from the entity settings if needed.
 
 #### Binary sensors
 
@@ -159,16 +141,32 @@ The error sensor shows the currently active error on your stove. When an error o
 - **Fuel ignition timeout** (E114): The fuel did not ignite in time. The burning pot may be empty, or the pellet tank needs refilling.
 - **General error** (E115): A general error has occurred. Contact your service technician.
 
-## Examples
+{% include integrations/triggers.md %}
 
-Your pellet stove works with all the features Home Assistant has to offer. Here are a couple of automation examples to get you started. You could also combine your stove with presence detection to heat only when someone is home, pair it with a weather forecast to prepare for cold nights, or use voice commands to adjust the temperature from the couch.
+## Fumis automation examples
 
-### Warming up your home in the morning
+Your pellet stove works with all the features Home Assistant has to offer. You could combine your stove with presence detection to heat only when someone is home, pair it with a weather forecast to prepare for cold nights, or use voice commands to adjust the temperature from the couch. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
-Nobody likes stepping out of bed into a cold house. With this automation, your stove starts warming up your living room before your alarm goes off, so your home is already cozy when you start your day.
+{% include docs/paste_yaml_tip.md %}
 
-```yaml
-- alias: "Warm up the living room in the morning"
+### Automation: Warming up your home in the morning
+
+Nobody likes stepping out of bed into a cold house. Your stove starts warming up your living room before your alarm goes off, so your home is already cozy when you start your day.
+
+- **Trigger**: Time
+  - **At time**: `06:30`
+- **Action**: Set thermostat target temperature
+  - **Target**: Pellet stove (`climate.pellet_stove`)
+  - **Target temperature**: `22`
+  - **HVAC mode**: Heat
+
+{% details "YAML example for warming up your home in the morning" %}
+
+Replace the entity ID with the one of your stove.
+
+{% example %}
+automation: |
+  alias: "Warm up the living room in the morning"
   triggers:
     - trigger: time
       at: "06:30:00"
@@ -179,14 +177,26 @@ Nobody likes stepping out of bed into a cold house. With this automation, your s
       data:
         temperature: 22
         hvac_mode: heat
-```
+{% endexample %}
 
-### Turning off the stove at bedtime
+{% enddetails %}
+
+### Automation: Turning off the stove at bedtime
 
 Save energy and enjoy peace of mind by having your stove turn off automatically each evening. No more wondering whether you forgot to turn off the stove before going to sleep.
 
-```yaml
-- alias: "Turn off the stove at bedtime"
+- **Trigger**: Time
+  - **At time**: `22:00`
+- **Action**: Turn off thermostat
+  - **Target**: Pellet stove (`climate.pellet_stove`)
+
+{% details "YAML example for turning off the stove at bedtime" %}
+
+Replace the entity ID with the one of your stove.
+
+{% example %}
+automation: |
+  alias: "Turn off the stove at bedtime"
   triggers:
     - trigger: time
       at: "22:00:00"
@@ -194,14 +204,27 @@ Save energy and enjoy peace of mind by having your stove turn off automatically 
     - action: climate.turn_off
       target:
         entity_id: climate.pellet_stove
-```
+{% endexample %}
 
-### Turning off the stove when everyone leaves
+{% enddetails %}
 
-Why heat an empty house? This automation turns off your stove when the last person leaves home, saving pellets and energy while you're away.
+### Automation: Turning off the stove when everyone leaves
 
-```yaml
-- alias: "Turn off the stove when nobody is home"
+Why heat an empty house? Turn off your stove when the last person leaves home, saving pellets and energy while you're away.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Home (`zone.home`)
+  - **Below**: `1`
+- **Action**: Turn off thermostat
+  - **Target**: Pellet stove (`climate.pellet_stove`)
+
+{% details "YAML example for turning off the stove when everyone leaves" %}
+
+Replace the entity ID with the one of your stove.
+
+{% example %}
+automation: |
+  alias: "Turn off the stove when nobody is home"
   triggers:
     - trigger: numeric_state
       entity_id: zone.home
@@ -210,14 +233,29 @@ Why heat an empty house? This automation turns off your stove when the last pers
     - action: climate.turn_off
       target:
         entity_id: climate.pellet_stove
-```
+{% endexample %}
 
-### Getting a notification when fuel is running low
+{% enddetails %}
 
-Never run out of pellets unexpectedly. This automation sends you a notification when the fuel level drops below 20%, giving you plenty of time to refill the hopper.
+### Automation: Getting a notification when fuel is running low
 
-```yaml
-- alias: "Notify when pellet fuel is running low"
+Never run out of pellets unexpectedly. Get a notification when the fuel level drops below 20%, giving you plenty of time to refill the hopper.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Pellet stove Fuel level (`sensor.pellet_stove_fuel_level`)
+  - **Below**: `20`
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: `Pellet stove`
+  - **Message**: `Fuel level is running low. Time to refill the hopper.`
+
+{% details "YAML example for a low fuel notification" %}
+
+Replace the entity IDs with the ones of your stove's fuel level sensor and notification device.
+
+{% example %}
+automation: |
+  alias: "Notify when pellet fuel is running low"
   triggers:
     - trigger: numeric_state
       entity_id: sensor.pellet_stove_fuel_level
@@ -229,7 +267,9 @@ Never run out of pellets unexpectedly. This automation sends you a notification 
       data:
         title: "Pellet stove"
         message: "Fuel level is running low. Time to refill the hopper."
-```
+{% endexample %}
+
+{% enddetails %}
 
 ## Data updates
 

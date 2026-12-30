@@ -1,34 +1,7 @@
 ---
-title: Insteon
 description: Instructions on how to set up an Insteon Modem (PLM or Hub) locally within Home Assistant.
-ha_category:
-  - Binary sensor
-  - Climate
-  - Cover
-  - Fan
-  - Hub
-  - Light
-  - Lock
-  - Sensor
-  - Switch
-ha_iot_class: Local Push
 ha_release: 0.39
 ha_domain: insteon
-ha_codeowners:
-  - '@teharris1'
-  - '@ssyrell'
-  - '@connorgallopo'
-ha_config_flow: true
-ha_platforms:
-  - binary_sensor
-  - climate
-  - cover
-  - fan
-  - light
-  - lock
-  - switch
-ha_integration_type: hub
-ha_dhcp: true
 ---
 
 {% important %}
@@ -91,11 +64,94 @@ In order for any two Insteon devices to talk with one another, they must be link
 
 ### Managing Insteon scenes
 
-Insteon scenes can be created, changed, or deleted using the **Scenes** tab of the [Insteon configuration panel](#insteon-configuration-panel). To control an Insteon scene, see [Controlling Insteon scenes](#controlling-insteon-scenes) below.
+An Insteon scene controls several Insteon devices together, with settings you choose for each device. For example, a scene can dim some lights and turn others off.
+
+Use the **Insteon Scenes** tab of the [Insteon configuration panel](#insteon-configuration-panel) to create and manage scenes. You can choose between two scene types:
+
+- **Home Assistant Only**: Control the scene from Home Assistant.
+- **Device + Home Assistant**: Also control the scene directly from Insteon switches, keypad buttons, or remotes. These physical controls continue to work when Home Assistant is not running.
+
+<p class='img'>
+<img src='/images/integrations/insteon/scene-controllers.png' alt='Scene editor with the Evening scene assigned to the Living room area and controlled by keypad button A.'>
+Choose an area and add physical controllers for a scene.
+</p>
+
+#### Creating or editing a scene
+
+1. Open the **Insteon Scenes** tab and select **Add scene**, or select an existing scene to edit it.
+2. Enter a **Scene name**. Optionally, select an **Area** to place the scene's automatically created switch in that area. Use this switch to [control the scene from Home Assistant](#controlling-insteon-scenes).
+3. Under **Scene controllers**, choose a **Scene type**. For **Device + Home Assistant**, select a **Controller device** and **Controller button**, then select **Add controller**. Repeat to add more physical controls for the same scene.
+4. Under **Devices**, select **Add device**. The device picker lets you search for devices and shows them grouped by area.
+5. Set what each device should do when the scene turns on, directly on its card:
+   - For dimmable lights, set **On level** (brightness) and **Ramp rate** (how quickly the light reaches that brightness).
+   - For on/off devices, choose **On** or **Off**.
+   - For fans, choose a speed.
+   - For locks, choose **Locked** or **Unlocked**.
+   - For devices with several outputs, such as keypads, select the outputs or buttons to include.
+6. Select **Save scene**. Writing the settings to the modem and devices can take a minute or two.
+
+<p class='img'>
+<img src='/images/integrations/insteon/scene-devices.png' alt='Scene device cards showing a reading lamp at 40 percent brightness, a table lamp set to off, and a ceiling fan set to low.'>
+Set each device's brightness, ramp rate, on/off state, or fan speed directly in the editor.
+</p>
+
+To remove a device or controller from the scene, select the trash {% icon "mdi:delete" %} icon next to it, then save. To delete the whole scene, open its three dots {% icon "mdi:dots-vertical" %} menu and select **Delete scene**. Deleting a scene also removes its scene links from the modem and devices.
+
+{% note %}
+Before saving or deleting a scene with battery-powered controllers, wake those devices and read their complete [All-Link Databases](#device-all-link-database). If the editor reports that a scene was not fully written, some devices may already have changed. Follow the message in the editor, then save again or retry deletion.
+{% endnote %}
+
+#### Physical controller behavior
+
+Controller buttons also respond when Home Assistant or another controller turns the scene on or off. For example, a keypad button's light follows the scene.
+
+When you press a controller button, the light wired to that controller uses the controller's local brightness and ramp rate settings. The scene editor does not change those local settings. When Home Assistant or another controller activates the scene, that light uses its scene settings if you included it under **Devices**; otherwise, it uses its local settings.
+
+#### Importing existing device scenes
+
+If you already linked devices using their physical buttons or by editing their All-Link Databases, you can import those scenes into the editor.
+
+1. Read the participating devices' complete [All-Link Databases](#device-all-link-database).
+2. In the [Insteon configuration panel](#insteon-configuration-panel), select **Utilities** > **Import device scenes**.
+3. Select **Import** next to a scene marked **Ready to import**.
+4. Enter a **Scene name** and select **Import**.
+
+Existing device links are kept, and Home Assistant control is added. The imported scene opens in the editor, where you can adjust its settings and assign an area.
+
+### Controlling Insteon scenes
+
+For manual control from Home Assistant, use the scene's switch. Home Assistant automatically creates a switch for each Insteon scene. Assign an **Area** in the scene editor to organize that switch with the room's other controls. You can also add the switch to a dashboard. Turning it on applies the scene's saved device settings; turning it off turns the scene off.
+
+#### Scene switch state
+
+The switch shows the scene's last on/off activity, not whether every device currently matches the scene's settings:
+
+- When you turn the scene on or off from Home Assistant, the switch updates accordingly.
+- For device-controlled scenes, pressing any controller button also updates the switch. Controllers that report their current state, such as keypad buttons, keep the switch in sync with that state.
+- For scenes without a controller that reports its state, including scenes controlled only by battery-powered remotes, the switch remembers the last scene command or button press. Home Assistant restores its last known state after a restart. Until a state is known, it can show as unknown.
+
+Changing an individual light does not necessarily change the scene switch. For example, the switch can stay on after you adjust a light's brightness separately.
+
+#### Automating scene control
+
+For automated control in automations and scripts, use the [**Scene on**](/actions/insteon.scene_on/) action to turn a scene on and the [**Scene off**](/actions/insteon.scene_off/) action to turn it off. Both take the Insteon scene number, shown in the **Scene** column of the **Insteon Scenes** tab. These actions remain available for existing automations; you do not need to replace them with switch actions.
+
+### Device overview
+
+Selecting a device from the list of devices in the [Insteon configuration panel](#insteon-configuration-panel) opens the **Overview** tab for that device.
+
+The tab shows the device's buttons arranged as they are on the device itself. Select a button to see the links stored on the device for that button, listed under **Controls** and **Controlled by**. Records that are not tied to a button are grouped under **Other links**. The **All-Link Database** tab lists every record.
+
+Two warnings can appear for the selected button. Each offers an **Add default links** action, which writes the missing links to the device and to the modem:
+
+- **Home Assistant has no control link to this device**: the device does not store a responder record pointing at the modem, so Home Assistant cannot control it.
+- **Home Assistant is not notified when this button is used**: the device does not store a controller record for this button pointing at the modem, so the modem is not told when the button is used.
+
+For the modem itself, the tab lists the Insteon scenes it holds and the number of devices Home Assistant can control.
 
 ### Device properties
 
-Insteon device properties, such as the LED brightness, can be managed using the Insteon configuration panel. To see the available properties of a device, select the device from the list of devices in the Insteon configuration panel. This will display the list of available properties for the specific device on the **Properties** tab. Each device type will have a different set of properties and not all devices have properties.
+Insteon device properties, such as the LED brightness, can be managed using the Insteon configuration panel. To see the available properties of a device, select the device from the list of devices in the Insteon configuration panel, then select the **Properties** tab. Each device type will have a different set of properties and not all devices have properties.
 
 - **Read device properties**:  Reads the properties from the device.
 - **Change device properties**: Allows you to select a specific property from a list of properties and edit the property values. This does not write the change to the device.
@@ -130,10 +186,8 @@ Editing a device's All-Link Database can cause the device to become unresponsive
 - **Change the modem connection**: Reconfigure the modem connection information such as USB port or Hub IP address.
 - **Configure device overrides**: Add or remove device overrides. See [Device overrides](#device-overrides) below.
 - **Delete device**: Delete an Insteon device from the network using the device's Insteon address.
-
-## Controlling Insteon scenes
-
-Insteon scenes are controlled through automations and scripts. Use the [Scene on](/actions/insteon.scene_on/) action to turn a scene on and the [Scene off](/actions/insteon.scene_off/) action to turn it off. Both take the Insteon group or scene number.
+- **Missing modem links**: Read every device's link database and list the devices Home Assistant cannot control, and the buttons whose use is not reported to Home Assistant.
+- **Import device scenes**: Find scenes created outside Home Assistant and [import them into the scene editor](#importing-existing-device-scenes).
 
 ## Events and Mini-Remotes
 
@@ -146,45 +200,90 @@ Mini-Remote devices do not appear as Home Assistant entities, they generate even
   - **address**: (required) The Insteon device address in lower case without dots (e.g., 1a2b3c)
   - **button**: (Optional) The button id in lower case. For a 4-button remote the values are a to d. For an 8 button remote the values are `a` to `h`. For a one-button remote this field is not used.
 
-This allows the mini-remotes to be configured as triggers for automations. Here is an example of how to use these events for automations:
-
-```yaml
-automation:
-  # 4 or 8 button remote with button c pressed
-  - alias: "Turn a light on"
-    triggers:
-      - trigger: event
-        event_type: insteon.button_on
-        event_data:
-          address: 1a2b3c
-          button: c
-    conditions:
-      - condition: state
-        entity_id: light.some_light
-        state: "off"
-    actions:
-      - action: light.turn_on
-        target:
-          entity_id: light.some_light
-
-  # single button remote
-  - alias: "Turn a light off"
-    triggers:
-      - trigger: event
-        event_type: insteon.button_off
-        event_data:
-          address: 1a2b3c
-    conditions:
-      - condition: state
-        entity_id: light.some_light
-        state: "on"
-    actions:
-      - action: light.turn_off
-        target:
-          entity_id: light.some_light
-```
+This allows the Mini-Remotes to be configured as triggers for automations. For examples, see the [Insteon automation examples](#insteon-automation-examples).
 
 {% include integrations/actions.md %}
+
+## Insteon automation examples
+
+Use the events of your Mini-Remotes to control your lights. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Turning on a light with a Mini-Remote button
+
+Turn on a light when you press button C on a 4-button or 8-button Mini-Remote, if the light is off.
+
+- **Trigger**: Manual event received
+  - **Event type**: `insteon.button_on`
+  - **Event data**: `address: 1a2b3c` and `button: c`
+- **Condition**: State
+  - **Entity**: Some light (`light.some_light`)
+  - **State**: Off
+- **Action**: Turn on light
+  - **Target**: Some light (`light.some_light`)
+
+{% details "YAML example for turning on a light with a Mini-Remote button" %}
+
+Replace `1a2b3c` with the address of your Mini-Remote, and the entity ID with the one of your light.
+
+{% example %}
+automation: |
+  alias: "Turn on a light with a Mini-Remote"
+  triggers:
+    - trigger: event
+      event_type: insteon.button_on
+      event_data:
+        address: 1a2b3c
+        button: c
+  conditions:
+    - condition: state
+      entity_id: light.some_light
+      state: "off"
+  actions:
+    - action: light.turn_on
+      target:
+        entity_id: light.some_light
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Turning off a light with a single-button Mini-Remote
+
+Turn off a light when a single-button Mini-Remote sends an off command, if the light is on.
+
+- **Trigger**: Manual event received
+  - **Event type**: `insteon.button_off`
+  - **Event data**: `address: 1a2b3c`
+- **Condition**: State
+  - **Entity**: Some light (`light.some_light`)
+  - **State**: On
+- **Action**: Turn off light
+  - **Target**: Some light (`light.some_light`)
+
+{% details "YAML example for turning off a light with a single-button Mini-Remote" %}
+
+Replace `1a2b3c` with the address of your Mini-Remote, and the entity ID with the one of your light.
+
+{% example %}
+automation: |
+  alias: "Turn off a light with a Mini-Remote"
+  triggers:
+    - trigger: event
+      event_type: insteon.button_off
+      event_data:
+        address: 1a2b3c
+  conditions:
+    - condition: state
+      entity_id: light.some_light
+      state: "on"
+  actions:
+    - action: light.turn_off
+      target:
+        entity_id: light.some_light
+{% endexample %}
+
+{% enddetails %}
 
 ## Device overrides
 
