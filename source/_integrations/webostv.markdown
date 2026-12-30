@@ -185,7 +185,9 @@ target:
 data:
   media_content_id: 1
   media_content_type: "channel"
+```
 
+```yaml
 # Example action entry in script to switch to channel including 'TF1' in its name
 action: media_player.play_media
 target:
