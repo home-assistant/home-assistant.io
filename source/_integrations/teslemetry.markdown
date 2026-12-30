@@ -110,11 +110,6 @@ A paired energy site also gets two diagnostic sensors for its Powerwalls: **Ener
 Tesla's cloud doesn't report these values, so unlike the other **Local** entities, both are created for every paired energy site.
 They stay unavailable until Home Assistant first reads them from your Powerwall, and whenever your Powerwall can't be reached.
 
-A paired energy site also gets a **Powerwall** device for the paired Powerwall and a **Powerwall expansion** device for each of its expansion packs.
-Each device shows the energy stored in that unit and its full capacity.
-Each sensor is only created when your Powerwall reports its value.
-For the full list, see the [Powerwall entity table](#powerwall).
-
 {% note %}
 Removing the Teslemetry integration doesn't revoke the access key from your Powerwall system, so other apps or integrations using the same key keep working.
 {% endnote %}
@@ -466,7 +461,7 @@ Only vehicle controls send commands over Bluetooth. While a paired vehicle that 
 ### Powerwall
 
 These entities only exist for energy sites paired for [local Powerwall control](#local-powerwall-control).
-**Powerwall** and **Powerwall expansion** devices have the same sensors.
+The paired Powerwall and each of its expansion packs have their own device with these sensors.
 
 |Domain|Name|Enabled|Data|
 |---|---|---|---|
