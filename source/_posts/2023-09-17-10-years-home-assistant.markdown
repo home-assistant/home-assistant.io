@@ -14,7 +14,7 @@ TL; DR:
 
 - Home Assistant is 10 years old and the second most active open source project on GitHub.
 - Nabu Casa is 5 years old. There are no investors and development of Home Assistant is sustainable.
-- Home Assistant Cloud now supports custom domains for remote connections.
+- Home Assistant Link (formerly known as Home Assistant Cloud) now supports custom domains for remote connections.
 - The Open Home vision is updated and is now about privacy, choice and sustainability.
 - The Home Assistant logo has been streamlined and refined, yet remains familiar. [Learn more here.][logo-blog]
 - Home Assistant Green is a new $99 hub and the easiest way to get started for people new to the Home Assistant ecosystem. [Learn more here.][green-blog]
@@ -70,9 +70,9 @@ When Home Assistant turned five, [we launched Nabu Casa](/blog/2018/09/17/thinki
 
 Home Assistant is the 2nd most active open source project on GitHub ([source](https://octoverse.github.com/2022/state-of-open-source)). Running a project this large requires a lot of administration, processes, structure and maintenance. This is provided by full-time Nabu Casa employees so that contributors can focus on the fun part: building Home Assistant.
 
-Nabu Casa offers a service called [Home Assistant Cloud](https://www.nabucasa.com). It’s a cloud extension for your local Home Assistant instance that allows you to access it remotely via an end-to-end encrypted connection, use state of the art text-to-speech system for notifications and integrate with voice assistants.
+Nabu Casa offers a service called [Home Assistant Link](https://www.nabucasa.com). It’s a cloud extension for your local Home Assistant instance that allows you to access it remotely via an end-to-end encrypted connection, use state of the art text-to-speech system for notifications and integrate with voice assistants.
 
-Today we’re launching an often requested feature for Home Assistant Cloud: support for custom domains. [Check out the docs on how to get started.](https://www.nabucasa.com/config/remote/#using-a-custom-domain)
+Today we’re launching an often requested feature for Home Assistant Link: support for custom domains. [Check out the docs on how to get started.](https://www.nabucasa.com/config/remote/#using-a-custom-domain)
 
 ## The Open Home
 

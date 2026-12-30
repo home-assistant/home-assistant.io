@@ -6,7 +6,7 @@ ha_domain: imou
 
 The **Imou** {% term integration %} connects to the [Imou Open Platform](https://open.imoulife.com) using your App ID and App secret. Devices linked to your platform account are discovered automatically.
 
-Channel devices expose **Live view SD** and **Live view HD** camera entities. Depending on what the cloud API reports for each device, the integration also creates alarm control panel, button, switch, siren, select, binary sensor, and sensor entities. See [Supported functionality](#supported-functionality) for the full list.
+Channel devices expose **Live view SD** and **Live view HD** camera entities. Depending on what the cloud API reports for each device, the integration also creates alarm control panel, button, light, switch, siren, select, binary sensor, and sensor entities. See [Supported functionality](#supported-functionality) for the full list.
 
 ## Use cases
 
@@ -14,13 +14,16 @@ Channel devices expose **Live view SD** and **Live view HD** camera entities. De
 - See whether a camera, gateway, or plug is online, sleeping, or upgrading.
 - Arm or disarm a supported gateway.
 - Turn a supported plug on or off, and read its power use.
+- Turn a supported color bulb on or off, and set its brightness, color, or scene.
 - Get a notification when a supported door or window contact opens.
 
 ## Supported devices
 
-The integration supports Imou cameras, gateways, plugs, and sensors that are already on your Imou Open Platform account and reported by the cloud API. It does not add a device that Home Assistant only saw on the local network.
+The integration supports Imou cameras, gateways, plugs, color bulbs, and sensors that are already on your Imou Open Platform account and reported by the cloud API. It does not add a device that Home Assistant only saw on the local network.
 
 Which entities appear depends on the device. For example, pan and tilt buttons are created only when the device supports them, and a battery sensor appears only when the device reports a battery level.
+
+Multi-channel devices (such as dual-lens cameras and NVRs) and accessories paired to a gateway are grouped under their parent device in Home Assistant.
 
 Add or remove devices in the Imou Open Platform or the Imou app. Home Assistant picks up the change on the next refresh. See [Data updates](#data-updates).
 
@@ -117,10 +120,22 @@ Device settings (**Configuration** category):
 - **Alarm-linked siren**: Link the device siren to alarm events on supported models.
 - **Alarm-linked white light**: Link the white light to alarm events on supported models.
 - **Flip image**: Flip the camera image vertically on supported models.
+- **PIR detection**: Toggle PIR detection on supported cameras (same control as in the Imou app).
 - **Pet detection**: Toggle pet detection on supported cameras.
 - **Prompt sound**: Toggle prompt sounds on supported models.
 - **Smart tracking**: Toggle smart tracking on supported cameras.
 - **Wide dynamic range**: Toggle wide dynamic range on supported cameras.
+
+### Lights
+
+On a supported color bulb, the integration exposes a **Light** entity.
+
+- Turn the bulb on or off.
+- Set brightness.
+- Set a white color temperature, or a color.
+- Choose a scene: Daylight, Night light, Movie, Relax, Romantic, Party, Christmas, Halloween, or Wake up.
+
+The camera **White light** switch is separate. It turns the camera illuminator on or off.
 
 ### Siren
 
@@ -172,15 +187,9 @@ When the cloud API reports that a measurement is supported for a device, the int
 
 Battery, storage used, and status sensors are shown under **Diagnostic** on the device page. Other sensors appear under **Sensors**.
 
-## Data updates
+## Imou automation examples
 
-The integration {% term polling polls %} the Imou cloud every 2 minutes. Each poll refreshes the device list and the status of devices already on the account.
-
-- A device you add in the Imou app or Open Platform is added on the next poll, including its entities.
-- A device you remove from the account is removed from Home Assistant, including its entities.
-- A command, such as a switch, button, select, siren, or alarm control panel action, is sent immediately. Measurements such as battery, power, and online status update on the next poll.
-
-## Examples
+Use the camera and sensor entities to get notified when something needs your attention. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
 {% include docs/paste_yaml_tip.md %}
 
@@ -242,6 +251,14 @@ automation: |
 
 {% enddetails %}
 
+## Data updates
+
+The integration {% term polling polls %} the Imou cloud every 2 minutes. Each poll refreshes the device list and the status of devices already on the account.
+
+- A device you add in the Imou app or Open Platform is added on the next poll, including its entities.
+- A device you remove from the account is removed from Home Assistant, including its entities.
+- A command, such as a light, switch, button, select, siren, or alarm control panel action, is sent immediately. Measurements such as battery, power, and online status update on the next poll.
+
 ## Security and privacy considerations
 
 This integration communicates with Imou cloud services. Device control commands are sent through Imou servers. Review Imou's [privacy policy](https://open.imoulife.com/book/http/privacy.html) and terms of service before proceeding.
@@ -271,6 +288,10 @@ Live view needs the device to be online and Home Assistant to reach the Imou clo
 ### A button is unavailable
 
 Buttons are unavailable when a device is offline or no longer on your account. Ensure the device has power and network connectivity and appears online in the Imou app.
+
+### A light is unavailable
+
+The light is unavailable when the bulb is offline or no longer on your account. Ensure the bulb appears online in the Imou app.
 
 ### A switch is unavailable
 

@@ -78,6 +78,15 @@ Button entities are created when an infrared emitter is configured. Each button 
 - **Info**, **Guide**
 - **0** through **9**
 
+Many LG remotes do not have the following keys, so these buttons are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity). Enable the ones your remote has.
+
+- **TV**, **TV/PC**
+- **Channel list**, **Favorite**, **Flashback**, **Program guide**, **Live menu**, **Dash**
+- **App**, **My apps**, **Recent**, **User guide**
+- **Picture mode**, **Sound mode**, **AV mode**, **3D**, **Picture-in-picture**
+- **Audio description**, **Teletext option**, **SIMPLINK**
+- **Record**, **Sleep**, **Auto config**
+
 #### Events
 
 An event entity is created when an infrared receiver is configured. It fires an event each time an LG TV remote command is received, so you can use the remote to trigger automations in Home Assistant.
@@ -85,14 +94,15 @@ An event entity is created when an infrared receiver is configured. It fires an 
 - **Received command**
   - **Description**: Fires when a command from an LG TV remote is decoded from the infrared receiver. The fired event type matches the button pressed on the remote.
   - **Event types**:
-    - Navigation: `back`, `exit`, `guide`, `home`, `info`, `list`, `menu`, `nav_down`, `nav_left`, `nav_right`, `nav_up`, `ok`, `settings`
-    - Inputs and channels: `channel_down`, `channel_up`, `hdmi_1`, `hdmi_2`, `hdmi_3`, `hdmi_4`, `input`
-    - Playback: `fast_forward`, `pause`, `play`, `rewind`, `stop`
-    - Volume and audio: `mute`, `sap`, `subtitle`, `text`, `volume_down`, `volume_up`
+    - Navigation: `app`, `back`, `down`, `exit`, `guide`, `home`, `info`, `left`, `list`, `live_menu`, `menu`, `my_apps`, `ok`, `recent`, `right`, `settings`, `up`, `user_guide`
+    - Inputs and channels: `channel_down`, `channel_list`, `channel_up`, `dash`, `favorite`, `flashback`, `hdmi_1`, `hdmi_2`, `hdmi_3`, `hdmi_4`, `input`, `program_guide`, `tv`, `tv_pc`
+    - Playback: `fast_forward`, `pause`, `play`, `record`, `rewind`, `stop`
+    - Volume and audio: `audio_description`, `mute`, `sap`, `sound_mode`, `subtitle`, `text`, `text_option`, `volume_down`, `volume_up`
     - Power: `power`, `power_off`, `power_on`
     - Number keys: `num_0` through `num_9`
     - Color buttons: `blue`, `green`, `red`, `yellow`
-    - Other LG commands: `aspect`, `ez_adjust`, `in_start`
+    - Picture: `aspect`, `av_mode`, `picture_mode`, `pip`, `three_d`
+    - Other LG commands: `auto_config`, `ez_adjust`, `in_start`, `simplink`, `sleep`
     - `unknown` for any LG command that is not recognized
   - **Remarks**: Only commands using the LG infrared address are processed. Signals from other remotes are ignored.
 
@@ -288,7 +298,7 @@ automation: |
 
 ### The TV, home theater, or air conditioner does not respond to commands
 
-If the entity changes in Home Assistant but your device does not react, the infrared signal is probably not reaching the device. Make sure the infrared emitter points at the receiver window of the device and that nothing blocks the path between them. For more steps, refer to [The device does not respond to commands](/integrations/infrared/#the-device-does-not-respond-to-commands).
+If the entity changes in Home Assistant but your device does not react, the infrared signal is probably not reaching the device. Make sure the infrared emitter points at the receiver window of the device and that nothing blocks the path between them. For more steps, refer to [The device does not respond to commands](/connectivity/infrared/#the-device-does-not-respond-to-commands).
 
 If your air conditioner reacts to most commands but not to one mode or button, your model probably does not have that feature. Check your remote or the manual of your unit.
 
@@ -296,8 +306,8 @@ If your air conditioner reacts to most commands but not to one mode or button, y
 
 The event entity only fires for commands it receives from an LG TV remote. Signals from other remotes, including universal remotes set to another brand, are ignored.
 
-1. Make sure you selected an infrared receiver for the TV during setup. You can't add one later. Remove the TV from the integration and add it again with the receiver selected.
-2. Check that the infrared receiver entity updates when you press a button. If it does not, refer to [An infrared receiver does not pick up signals](/integrations/infrared/#an-infrared-receiver-does-not-pick-up-signals).
+1. Make sure the TV has an infrared receiver selected. If it does not, add one by [reconfiguring the integration](#reconfiguring-the-integration).
+2. Check that the infrared receiver entity updates when you press a button. If it does not, refer to [An infrared receiver does not pick up signals](/connectivity/infrared/#an-infrared-receiver-does-not-pick-up-signals).
 
 ### Reporting an issue
 

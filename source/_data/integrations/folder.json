@@ -4,7 +4,6 @@
   "integration_type": "service",
   "config_flow": true,
   "iot_class": "local_polling",
-  "quality_scale": "legacy",
   "categories": [
     "computers_network.monitoring"
   ],

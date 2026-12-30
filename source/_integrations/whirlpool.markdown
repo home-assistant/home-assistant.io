@@ -20,11 +20,25 @@ Washers:
 
 - Whirlpool WTW6120HW2
 - Whirlpool WTW8127LW1
+- Whirlpool WFW5720RR0
+- Maytag MFW7020RF0
 - Maytag MHW8630HW0
+- Maytag MTW7205RF1
+- Maytag MTW7205RR0
 
 Dryers:
 
 - Whirlpool WGD8127LW3
+- Maytag MED6205RW0
+- Maytag MED7205RW0
+- Maytag MGD7020RF0
+- Maytag MGD7205RR0
+- Maytag YMED7205RF0
+
+Ovens and ranges:
+
+- Whirlpool 859991569260
+- Whirlpool WFE975H0HZ
 
 ## Prerequisites
 

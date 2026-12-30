@@ -1,26 +1,26 @@
 ---
 title: "Remote access to Home Assistant"
-description: "There are different ways to reach your Home Assistant from outside your home network. The recommended option is Home Assistant Cloud, which works without exposing anything to the internet."
+description: "There are different ways to reach your Home Assistant from outside your home network. The recommended option is Home Assistant Link, which works without exposing anything to the internet."
 related:
   - docs: /docs/configuration/securing/
     title: Securing your instance
   - url: https://www.nabucasa.com/config/remote/
-    title: Home Assistant Cloud - remote access
+    title: Home Assistant Link - remote access
 ---
 
 By default, you can only reach your Home Assistant from your local network, which keeps things private and secure. If you want to reach it from outside your home, for example to control your devices while you are at work or on holiday, you have a few options.
 
-The easiest and safest option for most people is [Home Assistant Cloud](/cloud/). Other options are listed further down for those who prefer to set things up themselves.
+The easiest and safest option for most people is [Home Assistant Link](/link/). Other options are listed further down for those who prefer to set things up themselves.
 
 {% tip %}
 Before exposing Home Assistant to the internet, follow the [securing checklist](/docs/configuration/securing/).
 {% endtip %}
 
-## Home Assistant Cloud
+## Home Assistant Link
 
-[Home Assistant Cloud](https://www.nabucasa.com) gives you remote access to your Home Assistant from anywhere, without opening any ports on your router and without exposing your home network to the internet. After you sign in, setup takes a single toggle in the user interface.
+[Home Assistant Link](https://www.nabucasa.com) gives you remote access to your Home Assistant from anywhere, without opening any ports on your router and without exposing your home network to the internet. After you sign in, setup takes a single toggle in the user interface.
 
-A unique remote URL is generated for you, and all traffic between your device and your home is encrypted automatically. Your Home Assistant Cloud subscription also helps fund the development of Home Assistant itself.
+A unique remote URL is generated for you, and all traffic between your device and your home is encrypted automatically. Your Home Assistant Link subscription also helps fund the development of Home Assistant itself.
 
 ## VPN
 
@@ -64,5 +64,19 @@ To set the URL under which your Home Assistant can be accessed from outside your
 
 1. Go to {% my network title="**Settings** > **System** > **Network**" %}.
 2. Under **Home Assistant URL**, in the **Internet** field, enter the external URL that you previously set up for your instance.
-    - If you use Home Assistant Cloud, you can turn on **Use Home Assistant Cloud** instead, and your Nabu Casa URL is used automatically.
+    - If you use Home Assistant Link, you can turn on **Use Home Assistant Link** instead, and your Nabu Casa URL is used automatically.
 3. Select **Save**.
+
+## Sharing remote access with household members
+
+Everyone in your household can use their own phone or browser to access the same Home Assistant. They do not need a separate Home Assistant installation, remote URL, or Home Assistant Link subscription.
+
+To give someone access:
+
+1. On your own device, go to {% my people title="**Settings** > **People**" %} and create a [user account](/docs/configuration/user-configuration/) for them. To do this, turn on **Allow login** when you add or edit a person.
+2. Make sure **Local access only** is turned off for their account. Otherwise, they can only sign in from your home network.
+3. On their phone, install the [Home Assistant Companion app](https://companion.home-assistant.io/docs/getting_started/). If they use a browser, skip this step.
+4. In the app or browser, connect to your Home Assistant with its external URL. If you use Home Assistant Link, this is your Nabu Casa URL.
+5. Sign in with the username and password of their own Home Assistant account, not with your Nabu Casa account.
+
+What each person can do depends on whether their account is an administrator. For details, refer to [People and user configuration](/docs/configuration/user-configuration/).

@@ -4,9 +4,21 @@ ha_release: 0.96
 ha_domain: vallox
 ---
 
-The **Vallox** {% term integration %} lets you control any Vallox ventilation unit that is supported by the [vallox_websocket_api](https://github.com/yozik04/vallox_websocket_api) (follow the link for a list of supported units).
+The **Vallox** {% term integration %} connects Home Assistant to the residential ventilation units of [Vallox](https://www.vallox.com/en/), a manufacturer of ventilation systems. You can control the unit and its presets, and monitor values such as air temperatures, humidity, and the remaining filter life.
+
+For a list of supported units, refer to the [vallox_websocket_api](https://github.com/yozik04/vallox_websocket_api#supported-units) library.
+
+## Prerequisites
+
+1. Connect your Vallox unit to your network with a cable.
+2. Find the IP address of the unit, for example in the list of connected devices on your router.
 
 {% include integrations/config_flow.md %}
+
+{% configuration_basic %}
+Host:
+  description: "The hostname or IP address of your Vallox unit. You can find it, for example, in the list of connected devices on your router."
+{% endconfiguration_basic %}
 
 ## Platforms
 
@@ -28,7 +40,10 @@ The switch platform allows you to lock the heat recovery bypass.
 
 ### Number
 
-The number platform gives you control over the supply air temperatures.
+The number platform lets you change settings that the unit stores for the **Home**, **Away**, and **Boost** presets.
+
+- **Fan speed (Home)**, **Fan speed (Away)**, and **Fan speed (Boost)**: The fan speed of the preset, from 1 to 100%.
+- **Supply air temperature (Home)**, **Supply air temperature (Away)**, and **Supply air temperature (Boost)**: The target temperature of the supply air, from 5 to 25 °C.
 
 ### Date
 
@@ -48,4 +63,16 @@ The presets of the **Vallox** fan {% term entity %} are the ventilation modes of
 
 The unit doesn't report which modes it supports, so the fan always lists all six presets.
 
+To activate **Boost**, **Fireplace / Custom**, or **Extra** for a set time or without a time limit, use the [Set preset mode with duration](/actions/vallox.set_preset_mode_with_duration/) action.
+
 {% include integrations/actions.md %}
+
+## Data updates
+
+The integration {% term polling polls %} the Vallox unit every 60 seconds.
+
+## Removing the integration
+
+This integration follows standard integration removal. No extra steps are required.
+
+{% include integrations/remove_device_service.md %}

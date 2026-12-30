@@ -1,8 +1,12 @@
 {
   "domain": "snmp",
   "name": "SNMP",
+  "integration_type": "hub",
+  "codeowners": [
+    "@IsaccoBenedetti"
+  ],
+  "config_flow": true,
   "iot_class": "local_polling",
-  "quality_scale": "legacy",
   "categories": [
     "computers_network.monitoring",
     "presence_location.network_presence"

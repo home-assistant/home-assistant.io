@@ -36,7 +36,7 @@ Offline mode:
 
 By default, this integration will receive push updates from the cloud about its general status. If that is not possible it will query the cloud every 15 seconds for an update of general machine information, every 15 minutes for new statistics, every 30 minutes for updated schedules and every 8 hours for a firmware update.
 
-If your host has access to a Bluetooth adapter and your machine is within range, the integration can request updates through Bluetooth. The integration will always try to send commands over Bluetooth first. If the machine is turned on, the Bluetooth connection will be held active to enable real-time updates for the **Brewing active** sensor.
+If your host has access to a Bluetooth adapter and your machine is within range, the integration can request updates through Bluetooth. The integration will always try to send commands over Bluetooth first. If the machine is turned on, the Bluetooth connection will be held active to enable real-time updates for the **Brewing active** sensor. The connection is kept when the machine goes to standby. Use the **Disconnect Bluetooth** button to release it, and **Connect Bluetooth** to connect again.
 
 There is also a "Bluetooth only" mode. This Bluetooth mode starts automatically if internet access is not available, or when you enable the **Offline mode** option.
 In **offline mode**, most entities will become unavailable. Only those marked with <iconify-icon inline title="Bluetooth" icon="material-symbols:bluetooth"></iconify-icon> in the table below ([Available platforms & entities](#available-platforms--entities)) will remain available. While in **offline mode**, Home Assistant requests an update from your machine every 60 seconds.
@@ -51,6 +51,8 @@ In **offline mode**, most entities will become unavailable. Only those marked wi
 | Button name | Description | Available for machines | Controllable through |
 |-------------|-------------| ---------------------- | -------------------- |
 | **Start backflush** | Starts the backflush process on your machine. You got 15 seconds to turn the paddle after activation. | `all` | {% icon "material-symbols:cloud-outline" title="La Marzocco Cloud" %} | 
+| **Connect Bluetooth** | Connects to your machine over Bluetooth right away, after you disconnected it or a connection attempt failed. | `all` | <iconify-icon inline title="Bluetooth" icon="material-symbols:bluetooth"></iconify-icon> |
+| **Disconnect Bluetooth** | Releases the Bluetooth connection. It stays disconnected until you turn the machine on again or press **Connect Bluetooth**. | `all` | <iconify-icon inline title="Bluetooth" icon="material-symbols:bluetooth"></iconify-icon> |
 
 
 ## Numbers
@@ -117,6 +119,23 @@ In **offline mode**, most entities will become unavailable. Only those marked wi
 The integration exposes a {% term calendar %} for the machine's auto-on/off schedule. It only displays the schedule; you can't make changes to the schedule from the calendar.
 The schedule will be displayed recurrently: If you set the machine to start up on Mondays at 8:00 and shut down at 9:00, you will get events for all Mondays in your calendar. On days when you have the auto on/off feature disabled, you will not get an event in the calendar. Also, if you have the auto on/off feature disabled globally (for example, through the switch "Auto on/off"), there will be no events in the calendar.
 
+## Water heater
+
+| Water heater name | Description | Available for machines | Controllable through | Remarks |
+|-------------------|-------------| ---------------------- | -------------------- | ------- |
+| **Coffee boiler** | Shows the current temperature of the coffee boiler and lets you set its target temperature | `all` | {% icon "material-symbols:cloud-outline" title="La Marzocco Cloud" %} <iconify-icon inline title="Bluetooth" icon="material-symbols:bluetooth"></iconify-icon> | Only created when the machine is set up with Bluetooth |
+| **Steam boiler** | Shows the current temperature of the steam boiler and lets you set its target temperature | `GS3 AV`, `GS3 MP` | {% icon "material-symbols:cloud-outline" title="La Marzocco Cloud" %} <iconify-icon inline title="Bluetooth" icon="material-symbols:bluetooth"></iconify-icon> | Only created when the machine is set up with Bluetooth |
+
+The current temperature is only shown while the machine is turned on and connected over Bluetooth, as it is sent over the Bluetooth connection that is held active for real-time updates (see [Data updates](#data-updates)). The target temperature and the operation mode stay available without it.
+
+The operation mode of a water heater shows the mode of the machine, or **Off** while its boiler is turned off:
+
+| Machine mode | Operation mode |
+|--------------|----------------|
+| Brewing mode | Electric |
+| Eco mode | Eco |
+| Standby | Off |
+
 ## Supported devices
 
 Currently, only devices from the **"Home"** range are supported:
@@ -133,39 +152,50 @@ Currently, only devices from the **"Home"** range are supported:
 - Control your smart coffee scales (tare/timer start) when a brew starts.
 - Turn on lights next to the machine while a brew is running.
 
-## Automations
+## La Marzocco automation examples
 
-Get started with these automation examples.
+Use the La Marzocco switches to prepare your machine the way you like it. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
-### Turn steamboiler on when machine is turned on
+{% include docs/paste_yaml_tip.md %}
 
-I often drink milk beverages in the morning and espresso in the afternoon, but forget to re-enable the steamboiler again, so this automation ensures that the steam boiler is always turned on, when the machine is turned on.
+### Automation: Turning on the steam boiler when the machine turns on
 
-{% details "Example YAML configuration" %}
+Make sure the steam boiler is on whenever the machine turns on. This helps if you turn off the steam boiler for espresso in the afternoon but want it back for milk drinks the next morning.
 
-```yaml
-alias: Turn steamboiler on when machine is turned on
-description: Ensure the steamboiler is on, when the machine gets turned on
-triggers:
-  - trigger: state
-    entity_id:
-      - switch.mr000000
-    from: "off"
-    to: "on"
-conditions:
-  - condition: state
-    entity_id: switch.mr000000_steam_boiler
-    state: "off"
-actions:
-  - action: switch.turn_on
-    target:
+- **Trigger**: State changed
+  - **Entity**: Your machine (`switch.mr000000`)
+  - **From**: Off
+  - **To**: On
+- **Condition**: State
+  - **Entity**: Your machine Steam boiler (`switch.mr000000_steam_boiler`)
+  - **State**: Off
+- **Action**: Turn on switch
+  - **Target**: Your machine Steam boiler (`switch.mr000000_steam_boiler`)
+
+{% details "YAML example for turning on the steam boiler" %}
+
+Replace the entity IDs with the ones of your machine.
+
+{% example %}
+automation: |
+  alias: "Turn on the steam boiler when the machine turns on"
+  triggers:
+    - trigger: state
+      entity_id: switch.mr000000
+      from: "off"
+      to: "on"
+  conditions:
+    - condition: state
       entity_id: switch.mr000000_steam_boiler
-    data: {}
-mode: single
+      state: "off"
+  actions:
+    - action: switch.turn_on
+      target:
+        entity_id: switch.mr000000_steam_boiler
+{% endexample %}
 
-```
 {% enddetails %}
-  
+
 ## Known Limitations
 
 - Only La Marzocco native app accounts are supported, social logins (Google, Apple & WeChat) are not supported

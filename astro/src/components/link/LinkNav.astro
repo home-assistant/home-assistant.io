@@ -1,0 +1,299 @@
+---
+// Product bar of the Home Assistant Link page: "Home Assistant Link",
+// links to the page's sections and a "Get Link" button. Ported as is
+// from the Link concept artifact:
+//   - Place it first in the page, before the hero. It sticks to the top
+//     of the window and overlaps the hero (a negative margin as tall as
+//     the bar, `--nav-h`, measured by the script), transparent until
+//     the page scrolls, then frosted white with a hairline (is-stuck).
+//   - Below $connect-desk the links fold into a menu behind a round HA
+//     Blue button; the "Get Link" button stays. The menu comes after
+//     the button in the page, so the keyboard reaches its links
+//     straight after opening it.
+// The page's site header should scroll away (Site's `stickyHeader`
+// off), so only this bar stays on top.
+import Button from "../Button.astro";
+
+interface Link {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  links: Link[];
+  ctaHref: string;
+  ctaLabel: string;
+}
+
+const { links, ctaHref, ctaLabel } = Astro.props;
+---
+
+<div class="nav-bar" data-link-nav>
+  <div class="nav-bar__inner">
+    <a class="nav-bar__logo" href="#top" aria-label="Home Assistant Link, back to top">
+      <span class="ha">Home Assistant</span>{" "}<span class="product">Link</span>
+    </a>
+    <div class="nav-bar__mobile">
+      <Button href={ctaHref}>{ctaLabel}</Button>
+      <button
+        class="menu-btn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="link-nav-links"
+        aria-label="Open menu"
+      >
+        <span>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M3 18V16H21V18H3ZM3 13V11H21V13H3ZM3 8V6H21V8H3Z" fill="#002E3E" />
+          </svg>
+        </span>
+      </button>
+    </div>
+    <nav aria-label="Page">
+      <ul class="nav-links" id="link-nav-links">
+        {
+          links.map(({ label, href }) => (
+            <li>
+              <a class="link" href={href}>
+                {label}
+              </a>
+            </li>
+          ))
+        }
+        <li class="nav-links__cta">
+          <Button href={ctaHref}>{ctaLabel}</Button>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<script>
+  // The menu button opens and closes the folded links; choosing a link
+  // or pressing Escape closes them. The links come right after the
+  // button in the page, so Tab moves from the button into the menu.
+  const button = document.querySelector<HTMLButtonElement>(".menu-btn");
+  const links = document.getElementById("link-nav-links");
+  const setOpen = (open: boolean) => {
+    button?.setAttribute("aria-expanded", String(open));
+    button?.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    links?.classList.toggle("is-open", open);
+  };
+  const isOpen = () => button?.getAttribute("aria-expanded") === "true";
+  button?.addEventListener("click", () => setOpen(!isOpen()));
+  links?.querySelectorAll("a").forEach((link) =>
+    link.addEventListener("click", () => setOpen(false)),
+  );
+  document
+    .querySelector("[data-link-nav]")
+    ?.addEventListener("keydown", (event) => {
+      if ((event as KeyboardEvent).key !== "Escape" || !isOpen()) return;
+      setOpen(false);
+      button?.focus();
+    });
+
+  // Measure the bar (--nav-h: the hero starts under it) and frost it
+  // once it sticks to the top of the window.
+  const bar = document.querySelector<HTMLElement>("[data-link-nav]");
+  if (bar) {
+    const measure = () =>
+      document.documentElement.style.setProperty(
+        "--nav-h",
+        `${bar.offsetHeight}px`,
+      );
+    const stick = () =>
+      bar.classList.toggle(
+        "is-stuck",
+        window.scrollY > 0 && bar.getBoundingClientRect().top <= 0.5,
+      );
+    addEventListener("scroll", stick, { passive: true });
+    addEventListener("resize", () => {
+      measure();
+      stick();
+    });
+    measure();
+    stick();
+  }
+</script>
+
+<style lang="scss">
+  @use "../../styles/breakpoints";
+  @use "../../styles/layout";
+
+  .nav-bar {
+    background: transparent;
+    backdrop-filter: none;
+    border-bottom: 1px solid transparent;
+    margin-bottom: calc(var(--nav-h, 5.4375rem) * -1);
+    position: sticky;
+    top: 0;
+    transition:
+      background 0.25s,
+      border-color 0.25s,
+      backdrop-filter 0.25s;
+    z-index: 50;
+  }
+
+  .nav-bar.is-stuck {
+    backdrop-filter: blur(8px);
+    background: rgb(255 255 255 / 92%);
+    border-bottom-color: var(--color-banner-stroke);
+  }
+
+  .nav-bar__inner {
+    @include layout.container;
+    align-items: center;
+    display: flex;
+    gap: var(--space-medium);
+    justify-content: space-between;
+    min-height: 4rem;
+    padding-block: var(--space-medium);
+
+    @media only screen and (min-width: breakpoints.$lap) {
+      gap: var(--space-xlarge);
+    }
+
+    @media only screen and (min-width: breakpoints.$connect-desk) {
+      min-height: 5rem;
+      padding-block: var(--space-large);
+    }
+  }
+
+  .nav-bar__logo {
+    color: var(--color-ink);
+    font-family: var(--font-heading);
+    font-size: var(--font-size-xlarge);
+    line-height: 1.1;
+    min-width: 0;
+    text-decoration: none;
+
+    /* On the narrowest phones (under 360px) the name breaks onto two
+       lines rather than pushing the buttons off the screen. */
+
+    .ha {
+      font-weight: 600;
+    }
+
+    .product {
+      font-weight: 300;
+    }
+
+    @media only screen and (min-width: breakpoints.$connect-desk) {
+      font-size: var(--font-size-heading);
+    }
+  }
+
+  .nav-bar__mobile {
+    align-items: center;
+    display: flex;
+    gap: var(--space-small);
+
+    @media only screen and (min-width: breakpoints.$connect-desk) {
+      display: none;
+    }
+  }
+
+  .menu-btn {
+    align-items: center;
+    background: var(--color-ha-blue);
+    border: 0;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    display: inline-flex;
+    height: 2rem;
+    justify-content: center;
+    padding: var(--space-xsmall);
+    width: 2rem;
+
+    span {
+      align-items: center;
+      display: flex;
+      height: 1.5rem;
+      justify-content: center;
+      padding: 0.1875rem;
+      width: 1.5rem;
+    }
+
+    svg {
+      display: block;
+      height: 1.125rem;
+      width: 1.125rem;
+    }
+  }
+
+  /* Folded: the links drop down under the bar from the menu button. */
+  nav {
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 100%;
+
+    @media only screen and (min-width: breakpoints.$connect-desk) {
+      position: static;
+    }
+  }
+
+  .nav-links {
+    align-items: stretch;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-banner-stroke);
+    display: none;
+    flex-direction: column;
+    gap: 0;
+    list-style: none;
+    margin: 0;
+    padding: var(--space-small) var(--layout-gutter) var(--space-large);
+
+    &.is-open {
+      display: flex;
+    }
+
+    li {
+      border-bottom: 1px solid var(--color-banner-stroke);
+    }
+
+    @media only screen and (min-width: breakpoints.$connect-desk) {
+      align-items: center;
+      background: none;
+      border-bottom: 0;
+      display: flex;
+      flex-direction: row;
+      gap: var(--space-xlarge);
+      padding: 0;
+
+      li {
+        border-bottom: 0;
+      }
+    }
+  }
+
+  .link {
+    color: var(--color-ink);
+    display: block;
+    font-family: var(--font-heading);
+    font-size: var(--font-size-large);
+    font-weight: 500;
+    line-height: 1;
+    padding-block: var(--space-large);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--color-ha-blue-dark);
+    }
+
+    @media only screen and (min-width: breakpoints.$connect-desk) {
+      display: inline;
+      font-size: var(--font-size-medium);
+      padding-block: 0;
+    }
+  }
+
+  .nav-links__cta {
+    display: none;
+    padding: var(--space-xsmall);
+
+    @media only screen and (min-width: breakpoints.$connect-desk) {
+      display: list-item;
+    }
+  }
+</style>

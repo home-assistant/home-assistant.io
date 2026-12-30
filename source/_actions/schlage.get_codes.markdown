@@ -156,6 +156,10 @@ Each window in a multi_recurring schedule uses the same fields as a recurring sc
 
 Recurring and multi_recurring schedules are configured through the Schlage app and cannot be set through Home Assistant service actions.
 
+## Good to know
+
+- Only administrators can run this action. Automations can still run it, but a script started by a non-admin user can't.
+
 {% include actions/try_it.md %}
 
 {% include actions/stuck.md %}

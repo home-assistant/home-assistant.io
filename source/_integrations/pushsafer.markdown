@@ -60,7 +60,7 @@ Message to one device with formatted text and image from an external URL.
 actions:
   - action: notify.notify
     data:
-      title: "Test to 1 device with image from an url"
+      title: "Test to 1 device with image from a URL"
       message: "Attention [i]italic[/i] Text[br][url=https://www.home-assistant.io/]Testlink[/url]"
       data:
         icon: "14"
@@ -82,7 +82,7 @@ actions:
     data:
       title: "Test to 3 devices with local image"
       message: "Attention [i]italic[/i] Text[br][url=https://www.home-assistant.io/]Testlink[/url]"
-      target: ["1111","2222","gs3333"],
+      target: ["1111", "2222", "gs3333"]
       data:
         icon: "20"
         iconcolor: "#FF00FF"
@@ -98,7 +98,7 @@ actions:
         answer: "1"
         answeroptions: "yes|no|maybe"
         answerforce: "1"
-        picture1: {
+        picture1:
           path: "C:\\Users\\Kevin\\AppData\\Roaming\\.homeassistant\\image-760-testimage.jpg"
 ```
 

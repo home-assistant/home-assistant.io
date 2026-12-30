@@ -84,7 +84,7 @@ If your system has a Wi-Fi adapter, Home Assistant can connect to your network o
    - If there is no tab for a Wi-Fi interface, Home Assistant didn't find a Wi-Fi adapter on your device.
 3. Expand **Wi-Fi**, and then select **Search networks**.
 4. From the list, select your Wi-Fi network.
-5. Select the security type of your network, **Open**, **WEP**, or **WPA-PSK**, and enter the **Wi-Fi password**.
+5. Select the security type of your network, **Open**, **WEP**, **WPA-PSK**, or **WPA3-SAE**, and enter the **Wi-Fi password**.
 6. Select **Save**.
    - Home Assistant warns that you might lose the connection.
 7. To open Home Assistant, use the address that your router assigned to the Wi-Fi interface, or the hostname, for example, `homeassistant.local`. Keep `http://` or `https://`, and the port.
@@ -127,6 +127,8 @@ At the `ha >` prompt, you enter the commands directly. You don't need to type `h
      ```bash
      network update wlan0 --wifi-mode infrastructure --wifi-ssid "MyWiFi" --wifi-auth wpa-psk --wifi-psk "password" --ipv4-method auto
      ```
+
+     If your network uses WPA3-Personal (SAE), use `--wifi-auth sae` instead.
 
    - To change the hostname, enter `host options --hostname kitchen`.
 

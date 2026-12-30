@@ -49,39 +49,71 @@ Integration encryption key:
     for the ETHM-1 Plus module. Leave empty if not using an encrypted connection.
 {% endconfiguration_basic %}
 
+### Automatic discovery
+
+During initial setup, Home Assistant checks the connection and then scans for configured partitions, zones assigned to a partition, and configured outputs.
+
+- **Partitions** are added as alarm control panel entities.
+- **Zones** are added as generic binary sensors, with temperature sensing turned off.
+- **Outputs** are added as switches for the **MONO Switch**, **BI Switch**, **Shutter Up**, and **Shutter Down** functions. Other outputs are added as read-only binary sensors.
+
+Home Assistant shows scan progress and, when the scan succeeds, adds all results as subentries. It uses the names reported by the panel when available. If the scan fails or finds nothing, the **Continue without discovery results** step lets you finish setup without adding any resources from the scan.
+
 {% include integrations/option_flow.md %}
 
 {% configuration_basic %}
 Code:
-  description: The 4- to 16-digit user code configured on the alarm panel. The integration uses this code to toggle switchable outputs. Leave the field empty if you do not need to control switchable outputs.
+  description: The 4- to 16-digit user code configured on the alarm panel. The integration uses this code to toggle switchable outputs and to set the panel clock. Leave the field empty if you do not need either.
 {% endconfiguration_basic %}
 
 ## Configuring partitions, zones, and outputs
 
-After setting up the connection details, you can configure partitions, zones, and outputs as **Subentries** on the {% my integration domain="satel_integra" title="**Satel Integra**" %} integration page.
+If discovery didn't find a resource or you add resources to the panel after setup, run rediscovery or add the resource manually.
 
-A list of all partition, zone, and output IDs can be acquired by running the DLOADX program and connecting to your alarm.
-To create the respective entities, select the **Add partition**, **Add zone**, **Add output**, or **Add switchable output** buttons. Follow the instructions in the UI to set up the individual entities.
-**Result**: Each partition will have its own alarm panel. Each zone and output will have a binary sensor, and a switch will be created for each switchable output. Sensors will be created for each zone that has temperature sensor support enabled.
+### Rediscovering resources
 
-Having configured the zones and the outputs, you can use them for automation, such as to react on the movement in your bedroom.
-For example:
+1. Open the {% my integration domain="satel_integra" title="**Satel Integra**" %} integration page.
+2. On the integration entry, open the three dots {% icon "mdi:dots-vertical" %} menu and select **Reconfigure**.
+3. Select **Rediscover resources**.
 
-```yaml
-  alias: "Flick the input switch when movement in bedroom detected"
-  triggers:
-    - trigger: state
-      entity_id: "binary_sensor.bedroom"
-      to: "on"
-  actions:
-    - action: input_boolean.turn_on
-      target:
-        entity_id: input_boolean.movement_detected
-```
+Home Assistant scans for the same resources as during initial setup and adds only those that are not already configured. Existing names and settings are preserved, including whether an output is configured as a switch or a read-only binary sensor. Resources that are no longer found are not removed.
+
+If new resources are added, the integration reloads to make them available. If the scan fails or all resources are already configured, no changes are made.
+
+If Home Assistant can't connect to the alarm panel, check the connection settings and try again.
+
+To update the host, port, or integration encryption key instead, select **Change connection settings** from the **Reconfigure** menu.
+
+### Adding resources manually
+
+On the {% my integration domain="satel_integra" title="**Satel Integra**" %} integration page, select **Add partition**, **Add zone**, **Add output**, or **Add switchable output** and follow the on-screen instructions. You can look up the partition, zone, or output number in DLOADX.
+
+Result: Each partition has its own alarm panel. Each zone has a main binary sensor for its violation state, plus **Tamper**, **Bypass**, **Alarm**, **Alarm memory**, **Tamper alarm**, and **Tamper alarm memory** binary sensors that are disabled by default. Each output has a binary sensor, and each switchable output has a switch. Each zone with temperature sensor support enabled also gets a sensor.
+
+Having configured the zones and the outputs, you can use them in automations, such as to react to movement in your bedroom. For an example, see the [Satel Integra automation examples](#satel-integra-automation-examples).
 
 ## Supported functionality
 
 ### Binary sensors
+
+#### Zone sensors
+
+Each configured zone has a main binary sensor named after the zone. It reports whether the panel detects a zone violation, such as motion or an open door. If you select a sensor type when configuring the zone, Home Assistant uses that type to display its state. A zone violation is not the same as a triggered alarm.
+
+Each zone also has the following additional binary sensors:
+
+- **Tamper**: Whether the panel reports a tamper condition for the zone.
+- **Bypass**: Whether the panel reports that the zone is bypassed. This sensor only reports the bypass status; it cannot bypass or unbypass the zone.
+- **Alarm**: Whether the zone is currently causing an alarm. Use it to tell which zone triggered the alarm.
+- **Alarm memory**: Whether the panel remembers an alarm from the zone. It stays on after the alarm ends, until the panel clears its alarm memory.
+- **Tamper alarm**: Whether the zone is currently causing a tamper alarm. Use it to tell which zone triggered a tamper alarm.
+- **Tamper alarm memory**: Whether the panel remembers a tamper alarm from the zone. It stays on after the tamper alarm ends, until the panel clears its alarm memory.
+
+{% tip %}
+The **Tamper**, **Bypass**, **Alarm**, **Alarm memory**, **Tamper alarm**, and **Tamper alarm memory** sensors are disabled by default. See [Enabling and disabling entities](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) to enable them.
+{% endtip %}
+
+#### System status sensors
 
 - **Service mode**: Whether the panel is in service mode, activated during maintenance. Use it to pause automations while the panel is under maintenance.
 - **System trouble**: Whether any system trouble is active on the alarm panel.
@@ -91,6 +123,8 @@ For example:
 {% tip %}
 The individual trouble sensors are disabled by default. See [Enabling and disabling entities](/docs/configuration/customizing-devices/#disabling-or-enabling-an-entity) to enable them.
 {% endtip %}
+
+{% details "Individual trouble sensors" %}
 
 - **Panel AC trouble**: Whether the panel has lost its AC power supply.
 - **Panel battery trouble**: Whether there is a fault with the panel backup battery.
@@ -112,6 +146,70 @@ The individual trouble sensors are disabled by default. See [Enabling and disabl
 - **Telephone line no signal trouble**: Whether there is no signal detected on the telephone line.
 - **Telephone line voltage or auxiliary processor trouble**: Whether there is a telephone line voltage fault or an auxiliary processor fault, depending on the panel model.
 - **Monitoring station {number} trouble**: Whether there is a trouble communicating with the specified monitoring station (stations 1–2).
+
+{% enddetails %}
+
+{% include integrations/actions.md %}
+
+## Satel Integra automation examples
+
+Use your alarm zones and outputs to react to what happens in your home. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Turning on a helper when there is movement in the bedroom
+
+Turn on a toggle {% term helper %} when the bedroom zone detects movement. This example uses a zone with the **Motion** zone type. The **Movement detected** toggle is a helper that you create separately under {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %}.
+
+- **Trigger**: State changed
+  - **Entity**: Bedroom (`binary_sensor.bedroom`)
+  - **To**: Detected
+- **Action**: Turn on input boolean
+  - **Target**: Movement detected (`input_boolean.movement_detected`)
+
+{% details "YAML example for turning on a helper when there is movement in the bedroom" %}
+
+Replace the entity IDs with the ones of your zone and toggle helper.
+
+{% example %}
+automation: |
+  alias: "Flick the input switch when movement in bedroom detected"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.bedroom
+      to: "on"
+  actions:
+    - action: input_boolean.turn_on
+      target:
+        entity_id: input_boolean.movement_detected
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Keeping the panel clock in sync
+
+The clock of an alarm panel can drift over time, and the panel uses it for the times in its event log. This automation sets the panel clock to your Home Assistant time every night.
+
+- **Trigger**: Time
+  - **At time**: `04:00`
+- **Action**: Set date & time
+  - **Config entry**: Your Satel Integra alarm panel
+
+{% details "YAML example for syncing the panel clock every night" %}
+
+{% example %}
+automation: |
+  alias: "Sync Satel alarm panel clock"
+  triggers:
+    - trigger: time
+      at: "04:00:00"
+  actions:
+    - action: satel_integra.set_date_time
+      data:
+        config_entry_id: a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4
+{% endexample %}
+
+{% enddetails %}
 
 ## Removing the integration
 

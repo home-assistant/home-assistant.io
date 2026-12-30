@@ -57,19 +57,23 @@ When you restart Home Assistant, make sure the TV is turned on and connected to 
 
 ### Example `turn_on_action`
 
-This example uses a `turn_on_action`, to turn on the TV using a magic wake on
-LAN packet. This example requires the [Wake on LAN](/integrations/wake_on_lan)
-integration to be set up.
+This example sets up two TVs. Each TV is a separate list item with its own
+settings. The living room TV uses a `turn_on_action` to turn on the TV using a
+magic wake on LAN packet. This example requires the
+[Wake on LAN](/integrations/wake_on_lan) integration to be set up. The bedroom
+TV has no `turn_on_action`, so a power key signal is sent to it instead.
 
 ```yaml
-# Example turn_on_action configuration.yaml entry with Wake-on-LAN
+# Example configuration.yaml entry with two TVs and a Wake-on-LAN turn_on_action
 panasonic_viera:
-  host: YOUR_TV_IP
-  name: Living Room TV
-  turn_on_action:
-    - action: wake_on_lan.send_magic_packet
-      data:
-        mac: "AA:BB:CC:DD:99:1A"
+  - host: LIVING_ROOM_TV_IP
+    name: Living Room TV
+    turn_on_action:
+      - action: wake_on_lan.send_magic_packet
+        data:
+          mac: "AA:BB:CC:DD:99:1A"
+  - host: BEDROOM_TV_IP
+    name: Bedroom TV
 ```
 
 ### Example `play_media` script
@@ -163,3 +167,25 @@ The list with all known valid keys can be found [here](https://github.com/floria
 - TX-65HZ1500
 
 If your model is not on the list, give it a test. If everything works correctly, then add it to the list on [GitHub](https://github.com/home-assistant/home-assistant.io/blob/current/source/_integrations/panasonic_viera.markdown).
+
+## Troubleshooting
+
+{% details "The TV did not confirm a command" %}
+
+### Symptom
+
+When you send a command, Home Assistant shows **The TV did not confirm the command**.
+
+#### Description
+
+Home Assistant did not receive confirmation from the TV.
+The TV may have acted on the command. A failed command alone does not mean the TV is off.
+
+#### Resolution
+
+1. Check the TV screen before you try the command again.
+2. If you changed the input, check which input the TV is using.
+   On TVs that report their current input, Home Assistant updates the source the next time it checks the TV.
+3. If the error continues, check that the TV is on and connected to your network.
+
+{% enddetails %}
