@@ -322,10 +322,16 @@ Many users tried to factory reset their Insteon Hub when the Insteon app stopped
 
 Once your devices are linked to the Hub again they will appear in Home Assistant automatically.
 
+## Removing a device
+
+To remove an Insteon device, open its three dots {% icon "mdi:dots-vertical" %} menu, either on its device page or in the device list of the Insteon integration, and select **Remove device**. This removes the device from Home Assistant and removes the links between the device and the modem, so the device doesn't come back after a restart. The modem itself can't be removed.
+
+Links to the device stored in other Insteon devices are left in place. To remove those as well, use **Delete device** in the [Insteon configuration panel](#insteon-configuration-panel) and choose to remove all references to the device.
+
 ## Removing the integration
 
 This integration follows standard integration removal.
 
 {% include integrations/remove_device_service.md %}
 
-Removing the integration does not change the Insteon network itself. Devices stay linked to the modem and keep working with their existing links. If you are retiring the modem, use the **Delete device** function in the Insteon panel for each device first. This removes the links to the modem stored in each device and needs the modem still connected. Factory resetting the modem is not enough: it only clears the modem's own link database, and the records stored in your devices keep pointing at it.
+Removing the integration does not change the Insteon network itself. Devices stay linked to the modem and keep working with their existing links. If you are retiring the modem, [remove each device](#removing-a-device) first. This removes the links to the modem stored in each device and needs the modem still connected. Factory resetting the modem is not enough: it only clears the modem's own link database, and the records stored in your devices keep pointing at it.
