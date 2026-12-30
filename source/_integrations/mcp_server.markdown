@@ -192,6 +192,19 @@ http_headers = { "Home-Assistant-Device-Id" = "<device_id>" }
 
 4. In your web browser, log in to your Home Assistant instance.
 
+### Example: GitHub Copilot app
+
+1. Install the [GitHub Copilot app](https://docs.github.com/en/copilot/get-started/quickstart-copilot-app) and sign in.
+2. In the sidebar, select **Customize**.
+3. Select **MCP**, and then add a custom server.
+4. Enter the following details:
+   - **Name**: `home-assistant`
+   - **Type**: Select **HTTP**.
+   - **URL**: Paste your MCP server URL.
+5. In the **Customize** view, select **Installed**.
+6. Next to `home-assistant`, select **Sign in**.
+7. In your web browser, log in to your Home Assistant instance.
+
 ## Supported functionality
 
 ### Tools

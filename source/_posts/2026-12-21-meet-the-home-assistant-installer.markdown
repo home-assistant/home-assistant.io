@@ -8,10 +8,10 @@ author: Franck Nijhof
 comments: true
 categories:
   - Announcements
-og_image: /images/blog/2026-12-home-assistant-installer/art.webp
+og_image: /images/blog/2026-12-home-assistant-installer/hero.webp
 ---
 
-<img src="/images/blog/2026-12-home-assistant-installer/art.webp" alt="Meet the Home Assistant Installer" style="border: 0;box-shadow: none;">
+<img src="/images/blog/2026-12-home-assistant-installer/hero.webp" alt="Meet the Home Assistant Installer" style="border: 0;box-shadow: none;">
 
 **TL;DR:** Today we’re releasing the Home Assistant Installer: a free, open source app for Windows, macOS, and Linux that installs Home Assistant on your own hardware – a Raspberry Pi, mini PC, Proxmox server, or virtual machine on your Mac. Pick what you have, start the install, and it guides you all the way to your first login. [Download it here](/installer/).
 

@@ -526,6 +526,9 @@ join: ',' | split: ',' -%}
       document.querySelector('.filters-count').textContent = filterCount ? `(${filterCount})` : '';
 
       searchElsewhereEl.hidden = !state.search;
+      searchElsewhereEl.querySelector('a').search = state.search
+        ? new URLSearchParams({ search: state.search }).toString()
+        : '';
 
       // The list, once the integrations are in.
       if (!noResultsEl) return;

@@ -54,8 +54,8 @@ Password:
   description: "The password for the username above."
 Port:
   description: "The port the RouterOS API listens on. The default is `8728`. If you use SSL, the default `api-ssl` port is `8729`."
-Verify SSL certificate:
-  description: "When enabled, the SSL certificate presented by the router is verified. Disable this if you use a self-signed certificate."
+Uses an SSL certificate:
+  description: "When enabled, Home Assistant connects over SSL. This requires [a certificate on your router](#use-a-certificate), which can be self-signed, because Home Assistant doesn't verify it. When disabled, the connection isn't encrypted, and your password is sent unencrypted."
 {% endconfiguration_basic %}
 
 ## Configuration options
@@ -297,7 +297,7 @@ Home Assistant can't set up the integration and shows a connection or authentica
 
 1. Make sure the RouterOS API service is enabled and reachable on the configured port, as described under [Prerequisites](#prerequisites).
 2. Make sure the username and password are correct and that the user has at least the `read`, `api`, and `test` [privileges](#the-user-privileges-in-routeros).
-3. If you use the `api-ssl` service, make sure **Verify SSL certificate** matches your certificate setup.
+3. If you use the `api-ssl` service, make sure **Uses an SSL certificate** is turned on and [a certificate is set up on your router](#use-a-certificate).
 
 {% enddetails %}
 
