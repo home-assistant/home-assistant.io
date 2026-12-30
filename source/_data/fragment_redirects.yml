@@ -478,6 +478,12 @@
   restoring-the-sidebar-to-its-defaults: /dashboards/customizing-the-sidebar/#resetting-the-sidebar-to-its-defaults
 "/integrations/llm/":
   what-the-home-assistant-ai-tools-can-reach: /integrations/llm/#what-the-home-assistant-ai-tools-can-do
+"/integrations/lametric/":
+  notify-entity: /integrations/lametric/#notifications
+  legacy-notify-action: /actions/lametric.send_message/#options-in-yaml
+  examples: /integrations/lametric/#lametric-automation-examples
+  notify-on-arrival: /integrations/lametric/#automation-notifying-on-arrival
+  doorbell-notification-with-sound: /integrations/lametric/#automation-showing-a-doorbell-notification-with-sound
 "/getting-started/concepts-terminology/":
   devices: /getting-started/concepts-terminology/#devices-and-services
 "/getting-started/automation/":
