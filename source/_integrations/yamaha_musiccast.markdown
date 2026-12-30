@@ -99,6 +99,12 @@ The following entities will be added, if they are supported by the MusicCast dev
 The following entities will be added, if they are supported by the MusicCast device:
 - Audio format (diagnostic, zone level)
   - The format of the audio signal the zone is playing, for example, PCM
+- Bit depth (diagnostic, zone level)
+  - The bit depth of the audio signal the zone is playing. It is unknown if the device doesn't report it. This entity is disabled by default
+- Bitrate (diagnostic, zone level)
+  - The bitrate of the audio signal the zone is playing. It is unknown if the device doesn't report it. This entity is disabled by default
+- Sample rate (diagnostic, zone level)
+  - The sample rate of the audio signal the zone is playing
 - Wi-Fi signal (diagnostic, device level)
   - The strength of the Wi-Fi connection. This entity is disabled by default
 
