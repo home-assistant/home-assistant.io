@@ -180,9 +180,11 @@ Muting works on every source, including the TV on a physical input, where pausin
 - **Trigger**: State changed
   - **Entity**: Phone Phone state (`sensor.phone_phone_state`)
   - **To**: `ringing`
+  - **Trigger ID**: `call`
 - **Trigger**: State changed
   - **Entity**: Doorbell (`binary_sensor.doorbell`)
   - **To**: On
+  - **Trigger ID**: `doorbell`
 - **Condition**: State
   - **Entity**: Stereo hub (`media_player.stereo_hub`)
   - **Attribute**: Muted
