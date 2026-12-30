@@ -239,3 +239,44 @@ _These steps require that `tcpdump` is installed on your Home Assistant device, 
 ### Cleanup
 
 When you're done troubleshooting, remember to reset your logging configuration and delete any capture files that contain sensitive information.
+
+## Removing the integration
+
+This integration follows standard integration removal.
+
+{% include integrations/remove_device_service.md %}
+
+### Removing the account from your OpenWrt device
+
+After you delete the integration, you can also remove the `hass` user and its permissions from your OpenWrt device.
+Skip these steps if something else, such as another Home Assistant installation, still uses this account.
+
+1. Connect to your OpenWrt device over SSH as `root`.
+2. Remove the ACL file, and its line in `/etc/sysupgrade.conf`:
+
+   ```bash
+   rm /usr/share/rpcd/acl.d/hass.json
+   sed -i '\|^/usr/share/rpcd/acl.d/hass.json$|d' /etc/sysupgrade.conf
+   ```
+
+3. Remove the login from `/etc/config/rpcd`:
+
+   ```bash
+   login=$(uci show rpcd | sed -n "s/\.username='hass'$//p" | head -n 1)
+   [ -n "$login" ] && uci delete "$login" && uci commit rpcd
+   ```
+
+4. Remove the `hass` user:
+
+   ```bash
+   sed -i '/^hass:/d' /etc/passwd /etc/shadow
+   ```
+
+5. Restart the service. This also ends all open sessions, so you might need to log in to the OpenWrt web interface again.
+
+   ```bash
+   /etc/init.d/rpcd restart
+   ```
+
+If you have multiple OpenWrt devices, repeat these steps on each of them.
+Keep the packages you installed for this integration, because the OpenWrt web interface uses some of them too.
