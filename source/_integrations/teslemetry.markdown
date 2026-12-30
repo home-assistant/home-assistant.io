@@ -161,6 +161,7 @@ The new sensor doesn't add the unmeasured solar back, so it shows 0, not your ac
 
 These are the entities available in the Teslemetry integration. Not all entities are enabled by default, and not all values are always available.
 Entities in the device tracker platform specifically require the `Vehicle location` scope, and will appear unavailable otherwise.
+The Supercharger sensors require the `Vehicle Charging Management` scope. All except **Supercharger energy** are only created after the vehicle's first Supercharger session. Sessions billed by the minute have no energy value, so **Supercharger energy** doesn't include them.
 The **Charge on solar** switch and **Charge on solar lower limit** number are part of a Labs preview feature and only appear once you enable it, as described in [Charge on solar](#charge-on-solar) below.
 The **Enable keep accessory power** and **Disable keep accessory power** buttons are only created for vehicles on firmware 2025.38 or newer. The **Start battery preconditioning** and **Stop battery preconditioning** buttons are only created for vehicles on firmware 2026.44 or newer.
 
@@ -491,21 +492,6 @@ If you disable the Labs preview feature, or the `Vehicle commands` scope is no l
 
 The **Passenger climate** entity controls the front passenger temperature. Its **Sync with driver** preset sets the passenger temperature to the driver temperature, and its **Split** preset lets you set a separate passenger temperature. Tesla does not report whether the front temperatures are synced, so the preset shows **Sync with driver** whenever both temperatures are equal. While the passenger temperature is split, changing the **Climate** temperature keeps the passenger temperature.
 
-## Supercharger history
-
-The Supercharger history sensors show the energy and cost of charging each vehicle at Superchargers.
-They are only created when your Teslemetry account has granted the `Vehicle Charging Management` scope.
-
-- **Supercharger energy**: The total energy of all sessions billed in kWh. Sessions billed by the minute aren't included.
-- **Supercharger cost**: The total cost of all sessions, including tax. Each currency the vehicle was billed in has its own sensor, such as **Supercharger cost (USD)**.
-- **Last Supercharger session**: When the most recent session ended.
-- **Last Supercharger energy**: The energy of the most recent session. It's unknown if the session was billed by the minute.
-- **Last Supercharger cost**: The cost of the most recent session, including tax. It's unknown until Tesla bills the session, or if the session was billed in more than one currency.
-- **Last Supercharger location**: The name of the Supercharger site of the most recent session.
-
-Every vehicle has the **Supercharger energy** sensor. The others are created after the vehicle's first Supercharger session.
-If the history can't be read, the sensors are unavailable until the next successful read.
-
 ## Energy dashboard
 
 The Tesla Fleet API only provides power data for Powerwall and Solar products. This means they cannot be used on the energy dashboard directly.
@@ -645,7 +631,7 @@ Teslemetry delivers data by streaming or polling, depending on the product. The 
 - **Polling**: the value comes from Teslemetry's cached vehicle data.
 - **Both**: the value can arrive by streaming or polling, depending on the vehicle and its configuration.
 - **Local**: the value is polled directly from your Powerwall over your local network. These entities only exist for energy sites paired for [local Powerwall control](#local-powerwall-control).
-- **History**: the value is read from your [Supercharger history](#supercharger-history) when Home Assistant starts, and every 6 hours.
+- **History**: the value is read from Tesla's Supercharger history when Home Assistant starts, and every 6 hours.
 - **—** (em dash): the entity does not report data. Buttons send commands, so they have no data source.
 
 ### Vehicle data
