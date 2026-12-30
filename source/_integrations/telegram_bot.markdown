@@ -68,9 +68,9 @@ If you are using the *Reverse proxy* or *Direct* method, please ensure that your
 
 If you plan to use the `Webhooks` platform, you will need to allow Telegram to connect to your Home Assistant using one of the following methods:
 
-#### Home Assistant Cloud
+#### Home Assistant Link
 
-If you have a Home Assistant Cloud subscription, you can [enable remote access](https://support.nabucasa.com/hc/articles/26474279202973#to-activate-remote-access-from-outside-your-network) to your Home Assistant.
+If you have a Home Assistant Link subscription, you can [enable remote access](https://support.nabucasa.com/hc/articles/26474279202973#to-activate-remote-access-from-outside-your-network) to your Home Assistant.
 
 #### Reverse proxy
 
@@ -112,7 +112,7 @@ Proxy URL:
 ### Webhooks configuration
 
 {% note %}
-If you are using Home Assistant Cloud, you must include `127.0.0.1` in the **Trusted networks** field because the IP address of incoming requests is not forwarded to your Home Assistant.
+If you are using Home Assistant Link, you must include `127.0.0.1` in the **Trusted networks** field because the IP address of incoming requests is not forwarded to your Home Assistant.
 {% endnote %}
 
 {% note %}
@@ -222,28 +222,7 @@ text: "<caption of the file, if available>"
 user_id: "<id of the sender>"
 ```
 
-Example automation:
-
-```yaml
-triggers:
-  - trigger: state
-    entity_id:
-      - event.bot_update_event # Replace with your telegram bot event entity
-conditions:
-  - condition: state
-    entity_id: event.bot_update_event # Replace with your telegram bot event entity
-    attribute: event_type
-    state: telegram_attachment
-actions:
-  - action: notify.persistent_notification
-    data:
-      message: >-
-        Received a file.
-        MIME type   : {{ trigger.to_state.attributes.file_mime_type }}
-        Size (bytes): {{ trigger.to_state.attributes.file_size }}
-        File ID     : {{ trigger.to_state.attributes.file_id }} 
-        File name   : {{ trigger.to_state.attributes.file_name }}
-```
+For an example, see the [automation that shows received files in a notification](#automation-showing-received-files-in-a-notification).
 
 ### Event: Callback query received
 
@@ -277,26 +256,7 @@ message: "<message origin of the action callback>"
 user_id: "<id of the sender>"
 ```
 
-Example automation:
-
-```yaml
-triggers:
-  - trigger: state
-    entity_id:
-      - event.bot_update_event # Replace with your telegram bot event entity
-conditions:
-  - condition: state
-    entity_id: event.bot_update_event # Replace with your telegram bot event entity
-    attribute: event_type
-    state: telegram_callback
-actions:
-  - action: notify.persistent_notification
-    data:
-      message: >-
-        Received callback query.
-        Callback ID   : {{ trigger.to_state.attributes.id }}
-        Callback query: {{ trigger.to_state.attributes.data }}
-```
+For an example, see the [automation that shows callback queries in a notification](#automation-showing-callback-queries-in-a-notification).
 
 ### Event: Command received
 
@@ -326,26 +286,7 @@ reply_to_message_id: "<id of the message being replied to, if applicable>"
 user_id: "<id of the sender>"
 ```
 
-Example automation:
-
-```yaml
-triggers:
-  - trigger: state
-    entity_id:
-      - event.bot_update_event # Replace with your telegram bot event entity
-conditions:
-  - condition: state
-    entity_id: event.bot_update_event # Replace with your telegram bot event entity
-    attribute: event_type
-    state: telegram_command
-actions:
-  - action: notify.persistent_notification
-    data:
-      message: >-
-        Received command.
-        Command: {{ trigger.to_state.attributes.command }}
-        Args   : {{ trigger.to_state.attributes.args }}
-```
+For an example, see the [automation that shows received commands in a notification](#automation-showing-received-commands-in-a-notification).
 
 ### Event: Text received
 
@@ -373,28 +314,7 @@ text: "<the text received>"
 user_id: "<id of the sender>"
 ```
 
-Example automation:
-
-```yaml
-triggers:
-  - trigger: state
-    entity_id:
-      - event.bot_update_event # Replace with your telegram bot event entity
-conditions:
-  - condition: state
-    entity_id: event.bot_update_event # Replace with your telegram bot event entity
-    attribute: event_type
-    state: telegram_text
-actions:
-  - action: notify.persistent_notification
-    data:
-      message: >-
-        Message received.
-        Chat ID   : {{ trigger.to_state.attributes.chat_id }}
-        First name: {{ trigger.to_state.attributes.from_first }}
-        Last name : {{ trigger.to_state.attributes.from_last }}
-        Message   : {{ trigger.to_state.attributes.text }}
-```
+For an example, see the [automation that shows received text messages in a notification](#automation-showing-received-text-messages-in-a-notification).
 
 ### Event: Message sent
 
@@ -421,204 +341,34 @@ message_thread_id: "<message thread id>"
 
 `message_tag` and `message_thread_id` are only included when the action that sent the message set them.
 
-Example automation:
+For an example, see the [automation that shows sent messages in a notification](#automation-showing-sent-messages-in-a-notification).
 
-```yaml
-triggers:
-  - trigger: state
-    entity_id:
-      - event.bot_update_event # Replace with your telegram bot event entity
-conditions:
-  - condition: state
-    entity_id: event.bot_update_event # Replace with your telegram bot event entity
-    attribute: event_type
-    state: telegram_sent
-actions:
-  - action: notify.persistent_notification
-    data:
-      message: >-
-        Bot sent a message.
-        Chat ID   : {{ trigger.to_state.attributes.chat_id }}
-        Message ID: {{ trigger.to_state.attributes.message_id }}
-        
-```
+## Sending and editing messages
 
-### Sample automations with inline keyboards and callback queries
+The following examples show actions you can use in an automation or script to send, edit, and delete messages.
 
-A quick example to show some of the callback capabilities of inline keyboards with a dumb automation consisting in a simple repeater of normal text that presents an inline keyboard with 3 buttons: 'EDIT', 'NO' and 'REMOVE BUTTON':
-
-- Pressing 'EDIT' changes the sent message.
-- Pressing 'NO' only shows a brief notification (answering the callback query).
-- Pressing 'REMOVE BUTTON' changes the inline keyboard removing that button.
-
-Text repeater:
-
-```yaml
-alias: Telegram bot that repeats text
-triggers:
-  - trigger: state
-    entity_id:
-      - event.bot_update_event # Replace with your telegram bot event entity
-conditions:
-  - condition: state
-    entity_id: event.bot_update_event # Replace with your telegram bot event entity
-    attribute: event_type
-    state: telegram_text
-actions:
-  - action: telegram_bot.send_message
-    data:
-      message: "You said: {{ trigger.to_state.attributes.text }}"
-      title: "*Dumb automation*"
-      disable_notification: true
-      inline_keyboard:
-        - Edit message:/edit_msg, Don't:/do_nothing
-        - Remove this button:/remove_button
-```
-
-Message editor:
-
-```yaml
-alias: Telegram bot that edits the last sent message
-description: ""
-triggers:
-  - trigger: state
-    entity_id:
-      - event.bot_update_event # Replace with your telegram bot event entity
-conditions:
-  - condition: state
-    entity_id: event.bot_update_event # Replace with your telegram bot event entity
-    attribute: event_type
-    state: telegram_callback
-  - condition: state
-    entity_id: event.bot_update_event # Replace with your telegram bot event entity
-    attribute: command
-    state: /edit_msg
-actions:
-  - action: telegram_bot.answer_callback_query
-    data:
-      show_alert: true
-      message: Editing the message!
-      callback_query_id: "{{ trigger.to_state.attributes.id }}"
-  - action: telegram_bot.edit_message
-    data:
-      inline_keyboard:
-        - Edit message:/edit_msg, Don't:/do_nothing
-        - Remove this button:/remove_button
-      message_id: "{{ trigger.to_state.attributes.message.message_id }}"
-      chat_id: "{{ trigger.to_state.attributes.chat_id }}"
-      title: "*Message edit*"
-      message: >-
-        Callback received from {{ trigger.to_state.attributes.from_first }}.
-        Message id: {{ trigger.to_state.attributes.message.message_id }}.
-        Data: {{ trigger.to_state.attributes.data|replace("_", "\_") }}
-```
-
-Keyboard editor:
-
-```yaml
-alias: Telegram bot that edits the keyboard
-triggers:
-  - trigger: state
-    entity_id:
-      - event.bot_update_event # Replace with your telegram bot event entity
-conditions:
-  - condition: state
-    entity_id: event.bot_update_event # Replace with your telegram bot event entity
-    attribute: event_type
-    state: telegram_callback
-  - condition: state
-    entity_id: event.bot_update_event # Replace with your telegram bot event entity
-    attribute: command
-    state: /remove_button
-actions:
-  - action: telegram_bot.answer_callback_query
-    data:
-      callback_query_id: "{{ trigger.to_state.attributes.id }}"
-      message: Callback received for editing the inline keyboard!
-      show_alert: false
-  - action: telegram_bot.edit_replymarkup
-    data:
-      inline_keyboard:
-        - Edit message:/edit_msg, Don't:/do_nothing
-      chat_id: "{{ trigger.to_state.attributes.chat_id }}"
-      message_id: last
-```
-
-Only acknowledges the 'NO' answer:
-
-```yaml
-alias: Telegram bot that simply acknowledges
-triggers:
-  - trigger: state
-    entity_id:
-      - event.bot_update_event # Replace with your telegram bot event entity
-conditions:
-  - condition: state
-    entity_id: event.bot_update_event # Replace with your telegram bot event entity
-    attribute: event_type
-    state: telegram_callback
-  - condition: state
-    entity_id: event.bot_update_event # Replace with your telegram bot event entity
-    attribute: command
-    state: /do_nothing
-actions:
-  - action: telegram_bot.answer_callback_query
-    data:
-      message: OK, you said no!
-      callback_query_id: "{{ trigger.to_state.attributes.id }}"
-```
-
-### Sample automation to receive `chat_id` and `message_id` identifiers of sent messages
-
-The following sample automation stores the `chat_id` and `message_id` of the last sent message using input entities.
-These attributes can then be used in other **Telegram bot** actions.
-
-```yaml
-alias: Notifications about messages sent by Telegram bot
-triggers:
-  - trigger: state
-    entity_id:
-      - event.bot_update_event # Replace with your telegram bot event entity
-conditions:
-  - condition: state
-    entity_id: event.bot_update_event # Replace with your telegram bot event entity
-    attribute: event_type
-    state: telegram_sent
-actions:
-  - action: input_number.set_value
-    data_template:
-      value: "{{ trigger.to_state.attributes.chat_id }}"
-    target:
-      entity_id: input_number.chat_id # Replace with your input entity
-  - action: input_number.set_value
-    data_template:
-      value: "{{ trigger.to_state.attributes.message_id }}"
-    target:
-      entity_id: input_number.message_id # Replace with your input entity
-```
-
-## Example: send_message with formatted Text
+### Formatting the message text
 
 ```yaml
 actions:
   - action: telegram_bot.send_message
     data:
-      title: Example Message
+      title: Example message
       message: 'Message with *BOLD*, _ITALIC_ and `MONOSPACE` Text'
 ```
 
-## Example: send_message with message tag
+### Tagging a message
 
 ```yaml
 actions:
   - action: telegram_bot.send_message
     data:
-      title: Example Message
+      title: Example message
       message: "Message with tag"
       message_tag: "example_tag"
 ```
 
-## Example: send_message with disabled webpage preview
+### Disabling the webpage preview
 
 ```yaml
 actions:
@@ -630,7 +380,7 @@ actions:
       disable_web_page_preview: true
 ```
 
-## Example: send_message then edit it after a delay
+### Editing a message after a delay
 
 ```yaml
 actions:
@@ -647,38 +397,11 @@ actions:
       message_id: "{{ response.chats[0].message_id }}"
 ```
 
-## Example: send_message to a topic within a group
+### Deleting a message after a delay
+
+The message is deleted from every chat it was sent to.
 
 ```yaml
-actions:
-  - action: telegram_bot.send_message
-    data:
-      message: "Message to a topic"
-      message_thread_id: 123
-```
-
-## Example: send_media_group
-
-The following example sends a photo and a video as one album to the allowed chat of a specific bot notify entity.
-A media group must contain between 2 and 10 items. To learn how the action determines the chat, refer to [Recipients of send actions](#recipients-of-send-actions).
-
-```yaml
-actions:
-  - action: telegram_bot.send_media_group
-    data:
-      entity_id: notify.telegram_bot_chat # Replace with your notify entity
-      media:
-        - url: https://example/image.jpg
-          caption: My album
-          media_type: photo
-        - url: https://example/video.mp4
-          media_type: video
-```
-
-## Example: automation to send a message and delete after a delay
-
-```yaml
-alias: telegram send message and delete
 actions:
   - action: telegram_bot.send_message
     data:
@@ -695,45 +418,620 @@ actions:
       for_each: "{{ response.chats }}"
 ```
 
-## Example: Multi-step automation that reports progress using draft messages
+### Sending a message to a topic within a group
 
 ```yaml
-triggers:
-  - trigger: state
-    entity_id:
-      - event.bot_update_event # Replace with your Telegram bot event entity
-conditions:
-  - condition: state
-    entity_id: event.bot_update_event # Replace with your Telegram bot event entity
-    attribute: text
-    state: "Start morning routine"
 actions:
-  - action: telegram_bot.send_message_draft
-    data:
-      draft_id: 1
-      message: "_Opening shades..._"
-      chat_id: "{{ trigger.to_state.attributes.chat_id }}"
-      message_thread_id: "{{ trigger.to_state.attributes.message_thread_id }}"
-  - action: cover.open_cover
-    target:
-      entity_id: cover.bedroom
-  - action: telegram_bot.send_message_draft
-    data:
-      draft_id: 1
-      message: "_Adjusting thermostat..._"
-      chat_id: "{{ trigger.to_state.attributes.chat_id }}"
-      message_thread_id: "{{ trigger.to_state.attributes.message_thread_id }}"
-  - action: climate.set_temperature
-    target:
-      entity_id: climate.bedroom
-    data:
-      temperature: 24
   - action: telegram_bot.send_message
     data:
-      message: "Done!"
-      chat_id: "{{ trigger.to_state.attributes.chat_id }}"
-      message_thread_id: "{{ trigger.to_state.attributes.message_thread_id }}"
+      message: "Message to a topic"
+      message_thread_id: 123
 ```
+
+### Sending photos and videos as an album
+
+The following example sends a photo and a video as one album to the allowed chat of a specific bot notify entity. Replace `notify.telegram_bot_chat` with your notify entity.
+A media group must contain between 2 and 10 items. To learn how the action determines the chat, refer to [Recipients of send actions](#recipients-of-send-actions).
+
+```yaml
+actions:
+  - action: telegram_bot.send_media_group
+    data:
+      entity_id: notify.telegram_bot_chat
+      media:
+        - url: https://example/image.jpg
+          caption: My album
+          media_type: photo
+        - url: https://example/video.mp4
+          media_type: video
+```
+
+## Telegram bot automation examples
+
+Use the Telegram bot event entity to react to the messages, commands, and files your bot receives, and the Telegram bot actions to answer them. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Showing received files in a notification
+
+Create a persistent notification with the details of each file the bot receives. For all the attributes of this event, see [Event: Attachment received](#event-attachment-received).
+
+- **Trigger**: State changed
+  - **Entity**: Your bot Update event (`event.bot_update_event`)
+  - **From**: Is not Unknown and Unavailable
+- **Condition**: State
+  - **Entity**: Your bot Update event (`event.bot_update_event`)
+  - **Attribute**: Event type
+  - **State**: Attachment received
+- **Action**: Send a persistent notification
+  - **Message**: The file details, using the template from the YAML example
+
+{% details "YAML example for showing received files in a notification" %}
+
+Replace the entity ID with the one of your Telegram bot event entity.
+
+{% example %}
+automation: |
+  alias: "Show received files"
+  triggers:
+    - trigger: state
+      entity_id: event.bot_update_event
+      not_from:
+        - "unknown"
+        - "unavailable"
+  conditions:
+    - condition: state
+      entity_id: event.bot_update_event
+      attribute: event_type
+      state: "telegram_attachment"
+  actions:
+    - action: notify.persistent_notification
+      data:
+        message: >
+          Received a file.
+          MIME type: {{ trigger.to_state.attributes.file_mime_type }}
+          Size (bytes): {{ trigger.to_state.attributes.file_size }}
+          File ID: {{ trigger.to_state.attributes.file_id }}
+          File name: {{ trigger.to_state.attributes.file_name }}
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Showing callback queries in a notification
+
+Create a persistent notification for each callback query from an inline keyboard button. For all the attributes of this event, see [Event: Callback query received](#event-callback-query-received).
+
+- **Trigger**: State changed
+  - **Entity**: Your bot Update event (`event.bot_update_event`)
+  - **From**: Is not Unknown and Unavailable
+- **Condition**: State
+  - **Entity**: Your bot Update event (`event.bot_update_event`)
+  - **Attribute**: Event type
+  - **State**: Callback query received
+- **Action**: Send a persistent notification
+  - **Message**: The callback ID and query, using the template from the YAML example
+
+{% details "YAML example for showing callback queries in a notification" %}
+
+Replace the entity ID with the one of your Telegram bot event entity.
+
+{% example %}
+automation: |
+  alias: "Show callback queries"
+  triggers:
+    - trigger: state
+      entity_id: event.bot_update_event
+      not_from:
+        - "unknown"
+        - "unavailable"
+  conditions:
+    - condition: state
+      entity_id: event.bot_update_event
+      attribute: event_type
+      state: "telegram_callback"
+  actions:
+    - action: notify.persistent_notification
+      data:
+        message: >
+          Received callback query.
+          Callback ID: {{ trigger.to_state.attributes.id }}
+          Callback query: {{ trigger.to_state.attributes.data }}
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Showing received commands in a notification
+
+Create a persistent notification for each command the bot receives. For all the attributes of this event, see [Event: Command received](#event-command-received).
+
+- **Trigger**: State changed
+  - **Entity**: Your bot Update event (`event.bot_update_event`)
+  - **From**: Is not Unknown and Unavailable
+- **Condition**: State
+  - **Entity**: Your bot Update event (`event.bot_update_event`)
+  - **Attribute**: Event type
+  - **State**: Command received
+- **Action**: Send a persistent notification
+  - **Message**: The command and its arguments, using the template from the YAML example
+
+{% details "YAML example for showing received commands in a notification" %}
+
+Replace the entity ID with the one of your Telegram bot event entity.
+
+{% example %}
+automation: |
+  alias: "Show received commands"
+  triggers:
+    - trigger: state
+      entity_id: event.bot_update_event
+      not_from:
+        - "unknown"
+        - "unavailable"
+  conditions:
+    - condition: state
+      entity_id: event.bot_update_event
+      attribute: event_type
+      state: "telegram_command"
+  actions:
+    - action: notify.persistent_notification
+      data:
+        message: >
+          Received command.
+          Command: {{ trigger.to_state.attributes.command }}
+          Args: {{ trigger.to_state.attributes.args }}
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Showing received text messages in a notification
+
+Create a persistent notification for each text message the bot receives. For all the attributes of this event, see [Event: Text received](#event-text-received).
+
+- **Trigger**: State changed
+  - **Entity**: Your bot Update event (`event.bot_update_event`)
+  - **From**: Is not Unknown and Unavailable
+- **Condition**: State
+  - **Entity**: Your bot Update event (`event.bot_update_event`)
+  - **Attribute**: Event type
+  - **State**: Text message received
+- **Action**: Send a persistent notification
+  - **Message**: The chat ID, the name of the sender, and the message, using the template from the YAML example
+
+{% details "YAML example for showing received text messages in a notification" %}
+
+Replace the entity ID with the one of your Telegram bot event entity.
+
+{% example %}
+automation: |
+  alias: "Show received text messages"
+  triggers:
+    - trigger: state
+      entity_id: event.bot_update_event
+      not_from:
+        - "unknown"
+        - "unavailable"
+  conditions:
+    - condition: state
+      entity_id: event.bot_update_event
+      attribute: event_type
+      state: "telegram_text"
+  actions:
+    - action: notify.persistent_notification
+      data:
+        message: >
+          Message received.
+          Chat ID: {{ trigger.to_state.attributes.chat_id }}
+          First name: {{ trigger.to_state.attributes.from_first }}
+          Last name: {{ trigger.to_state.attributes.from_last }}
+          Message: {{ trigger.to_state.attributes.text }}
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Showing sent messages in a notification
+
+Create a persistent notification for each message the bot sends. For all the attributes of this event, see [Event: Message sent](#event-message-sent).
+
+- **Trigger**: State changed
+  - **Entity**: Your bot Update event (`event.bot_update_event`)
+  - **From**: Is not Unknown and Unavailable
+- **Condition**: State
+  - **Entity**: Your bot Update event (`event.bot_update_event`)
+  - **Attribute**: Event type
+  - **State**: Message sent
+- **Action**: Send a persistent notification
+  - **Message**: The chat ID and message ID, using the template from the YAML example
+
+{% details "YAML example for showing sent messages in a notification" %}
+
+Replace the entity ID with the one of your Telegram bot event entity.
+
+{% example %}
+automation: |
+  alias: "Show sent messages"
+  triggers:
+    - trigger: state
+      entity_id: event.bot_update_event
+      not_from:
+        - "unknown"
+        - "unavailable"
+  conditions:
+    - condition: state
+      entity_id: event.bot_update_event
+      attribute: event_type
+      state: "telegram_sent"
+  actions:
+    - action: notify.persistent_notification
+      data:
+        message: >
+          Bot sent a message.
+          Chat ID: {{ trigger.to_state.attributes.chat_id }}
+          Message ID: {{ trigger.to_state.attributes.message_id }}
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Repeating text messages with an inline keyboard
+
+Repeat each text message the bot receives, with an inline keyboard of three buttons: **Edit message**, **Don't**, and **Remove this button**. The next three automations handle these buttons:
+
+- Pressing **Edit message** changes the sent message.
+- Pressing **Don't** only shows a brief notification (answering the callback query).
+- Pressing **Remove this button** changes the inline keyboard, removing that button.
+
+To learn which chat the bot sends the message to, refer to [Recipients of send actions](#recipients-of-send-actions).
+
+- **Trigger**: State changed
+  - **Entity**: Your bot Update event (`event.bot_update_event`)
+  - **From**: Is not Unknown and Unavailable
+- **Condition**: State
+  - **Entity**: Your bot Update event (`event.bot_update_event`)
+  - **Attribute**: Event type
+  - **State**: Text message received
+- **Action**: Send message
+  - **Message**: The received text, using the template from the YAML example
+  - **Title**: `*Text repeater*`
+  - **Disable notification**: On
+  - **Inline keyboard**: `Edit message:/edit_msg, Don't:/do_nothing` and `Remove this button:/remove_button`
+
+{% details "YAML example for repeating text messages with an inline keyboard" %}
+
+Replace the entity ID with the one of your Telegram bot event entity.
+
+{% example %}
+automation: |
+  alias: "Telegram bot that repeats text"
+  triggers:
+    - trigger: state
+      entity_id: event.bot_update_event
+      not_from:
+        - "unknown"
+        - "unavailable"
+  conditions:
+    - condition: state
+      entity_id: event.bot_update_event
+      attribute: event_type
+      state: "telegram_text"
+  actions:
+    - action: telegram_bot.send_message
+      data:
+        message: "You said: {{ trigger.to_state.attributes.text }}"
+        title: "*Text repeater*"
+        disable_notification: true
+        inline_keyboard:
+          - "Edit message:/edit_msg, Don't:/do_nothing"
+          - "Remove this button:/remove_button"
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Editing a message from an inline keyboard button
+
+Change the message when someone presses the **Edit message** button from the [automation that repeats text messages](#automation-repeating-text-messages-with-an-inline-keyboard).
+
+- **Trigger**: State changed
+  - **Entity**: Your bot Update event (`event.bot_update_event`)
+  - **From**: Is not Unknown and Unavailable
+- **Condition**: State
+  - **Entity**: Your bot Update event (`event.bot_update_event`)
+  - **Attribute**: Event type
+  - **State**: Callback query received
+- **Condition**: State
+  - **Entity**: Your bot Update event (`event.bot_update_event`)
+  - **Attribute**: Received command
+  - **State**: `/edit_msg`
+- **Action**: Answer callback query
+  - **Show alert**: On
+  - **Message**: `Editing the message!`
+  - **Callback query ID**: The ID of the callback query, using the template from the YAML example
+- **Action**: Edit message
+  - **Inline keyboard**: `Edit message:/edit_msg, Don't:/do_nothing` and `Remove this button:/remove_button`
+  - **Message ID**, **Chat ID**, and **Message**: The templates from the YAML example
+  - **Title**: `*Message edit*`
+
+{% details "YAML example for editing a message from an inline keyboard button" %}
+
+Replace the entity ID with the one of your Telegram bot event entity.
+
+{% example %}
+automation: |
+  alias: "Telegram bot that edits the last sent message"
+  triggers:
+    - trigger: state
+      entity_id: event.bot_update_event
+      not_from:
+        - "unknown"
+        - "unavailable"
+  conditions:
+    - condition: state
+      entity_id: event.bot_update_event
+      attribute: event_type
+      state: "telegram_callback"
+    - condition: state
+      entity_id: event.bot_update_event
+      attribute: command
+      state: "/edit_msg"
+  actions:
+    - action: telegram_bot.answer_callback_query
+      data:
+        show_alert: true
+        message: "Editing the message!"
+        callback_query_id: "{{ trigger.to_state.attributes.id }}"
+    - action: telegram_bot.edit_message
+      data:
+        inline_keyboard:
+          - "Edit message:/edit_msg, Don't:/do_nothing"
+          - "Remove this button:/remove_button"
+        message_id: "{{ trigger.to_state.attributes.message.message_id }}"
+        chat_id: "{{ trigger.to_state.attributes.chat_id }}"
+        title: "*Message edit*"
+        message: >
+          Callback received from {{ trigger.to_state.attributes.from_first }}.
+          Message id: {{ trigger.to_state.attributes.message.message_id }}.
+          Data: {{ trigger.to_state.attributes.data | replace('_', '\_') }}
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Removing a button from an inline keyboard
+
+Remove the **Remove this button** button from the inline keyboard when someone presses it, in the [automation that repeats text messages](#automation-repeating-text-messages-with-an-inline-keyboard).
+
+- **Trigger**: State changed
+  - **Entity**: Your bot Update event (`event.bot_update_event`)
+  - **From**: Is not Unknown and Unavailable
+- **Condition**: State
+  - **Entity**: Your bot Update event (`event.bot_update_event`)
+  - **Attribute**: Event type
+  - **State**: Callback query received
+- **Condition**: State
+  - **Entity**: Your bot Update event (`event.bot_update_event`)
+  - **Attribute**: Received command
+  - **State**: `/remove_button`
+- **Action**: Answer callback query
+  - **Callback query ID**: The ID of the callback query, using the template from the YAML example
+  - **Message**: `Callback received for editing the inline keyboard!`
+- **Action**: Edit reply markup
+  - **Inline keyboard**: `Edit message:/edit_msg, Don't:/do_nothing`
+  - **Chat ID**: The chat, using the template from the YAML example
+  - **Message ID**: `last`
+
+{% details "YAML example for removing a button from an inline keyboard" %}
+
+Replace the entity ID with the one of your Telegram bot event entity.
+
+{% example %}
+automation: |
+  alias: "Telegram bot that edits the keyboard"
+  triggers:
+    - trigger: state
+      entity_id: event.bot_update_event
+      not_from:
+        - "unknown"
+        - "unavailable"
+  conditions:
+    - condition: state
+      entity_id: event.bot_update_event
+      attribute: event_type
+      state: "telegram_callback"
+    - condition: state
+      entity_id: event.bot_update_event
+      attribute: command
+      state: "/remove_button"
+  actions:
+    - action: telegram_bot.answer_callback_query
+      data:
+        callback_query_id: "{{ trigger.to_state.attributes.id }}"
+        message: "Callback received for editing the inline keyboard!"
+    - action: telegram_bot.edit_replymarkup
+      data:
+        inline_keyboard:
+          - "Edit message:/edit_msg, Don't:/do_nothing"
+        chat_id: "{{ trigger.to_state.attributes.chat_id }}"
+        message_id: last
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Acknowledging an inline keyboard button
+
+Only show a brief notification when someone presses the **Don't** button, in the [automation that repeats text messages](#automation-repeating-text-messages-with-an-inline-keyboard).
+
+- **Trigger**: State changed
+  - **Entity**: Your bot Update event (`event.bot_update_event`)
+  - **From**: Is not Unknown and Unavailable
+- **Condition**: State
+  - **Entity**: Your bot Update event (`event.bot_update_event`)
+  - **Attribute**: Event type
+  - **State**: Callback query received
+- **Condition**: State
+  - **Entity**: Your bot Update event (`event.bot_update_event`)
+  - **Attribute**: Received command
+  - **State**: `/do_nothing`
+- **Action**: Answer callback query
+  - **Message**: `OK, you said no!`
+  - **Callback query ID**: The ID of the callback query, using the template from the YAML example
+
+{% details "YAML example for acknowledging an inline keyboard button" %}
+
+Replace the entity ID with the one of your Telegram bot event entity.
+
+{% example %}
+automation: |
+  alias: "Telegram bot that acknowledges"
+  triggers:
+    - trigger: state
+      entity_id: event.bot_update_event
+      not_from:
+        - "unknown"
+        - "unavailable"
+  conditions:
+    - condition: state
+      entity_id: event.bot_update_event
+      attribute: event_type
+      state: "telegram_callback"
+    - condition: state
+      entity_id: event.bot_update_event
+      attribute: command
+      state: "/do_nothing"
+  actions:
+    - action: telegram_bot.answer_callback_query
+      data:
+        message: "OK, you said no!"
+        callback_query_id: "{{ trigger.to_state.attributes.id }}"
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Storing the IDs of sent messages
+
+Store the `chat_id` and `message_id` of the last sent message, so you can use them in other **Telegram bot** actions. **Chat ID** and **Message ID** are number {% term helper %}s that you create separately under {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %}. Set their minimum and maximum wide enough for Telegram IDs: chat IDs are large numbers, and group chat IDs are negative.
+
+- **Trigger**: State changed
+  - **Entity**: Your bot Update event (`event.bot_update_event`)
+  - **From**: Is not Unknown and Unavailable
+- **Condition**: State
+  - **Entity**: Your bot Update event (`event.bot_update_event`)
+  - **Attribute**: Event type
+  - **State**: Message sent
+- **Action**: Set input number value
+  - **Target**: Chat ID (`input_number.chat_id`)
+  - **Value**: The chat ID, using the template from the YAML example
+- **Action**: Set input number value
+  - **Target**: Message ID (`input_number.message_id`)
+  - **Value**: The message ID, using the template from the YAML example
+
+{% details "YAML example for storing the IDs of sent messages" %}
+
+Replace the entity IDs with the ones of your Telegram bot event entity and number helpers.
+
+{% example %}
+automation: |
+  alias: "Notifications about messages sent by Telegram bot"
+  triggers:
+    - trigger: state
+      entity_id: event.bot_update_event
+      not_from:
+        - "unknown"
+        - "unavailable"
+  conditions:
+    - condition: state
+      entity_id: event.bot_update_event
+      attribute: event_type
+      state: "telegram_sent"
+  actions:
+    - action: input_number.set_value
+      target:
+        entity_id: input_number.chat_id
+      data:
+        value: "{{ trigger.to_state.attributes.chat_id }}"
+    - action: input_number.set_value
+      target:
+        entity_id: input_number.message_id
+      data:
+        value: "{{ trigger.to_state.attributes.message_id }}"
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Reporting progress with draft messages
+
+When you send **Start morning routine** to the bot, open the bedroom shades and set the bedroom temperature. Draft messages show the progress in the chat, and a message says when the routine is done.
+
+- **Trigger**: State changed
+  - **Entity**: Your bot Update event (`event.bot_update_event`)
+  - **From**: Is not Unknown and Unavailable
+- **Condition**: State
+  - **Entity**: Your bot Update event (`event.bot_update_event`)
+  - **Attribute**: Received text/caption
+  - **State**: `Start morning routine`
+- **Action**: Send message draft
+  - **Draft ID**: `1`
+  - **Message**: `_Opening shades..._`
+  - **Chat ID** and **Message thread ID**: The templates from the YAML example
+- **Action**: Open cover
+  - **Target**: Bedroom (`cover.bedroom`)
+- **Action**: Send message draft
+  - **Draft ID**: `1`
+  - **Message**: `_Adjusting thermostat..._`
+  - **Chat ID** and **Message thread ID**: The templates from the YAML example
+- **Action**: Set thermostat target temperature
+  - **Target**: Bedroom (`climate.bedroom`)
+  - **Target temperature**: `24`
+- **Action**: Send message
+  - **Message**: `Done!`
+  - **Chat ID** and **Message thread ID**: The templates from the YAML example
+
+{% details "YAML example for reporting progress with draft messages" %}
+
+Replace the entity IDs with the ones of your Telegram bot event entity, shades, and thermostat.
+
+{% example %}
+automation: |
+  alias: "Morning routine with progress messages"
+  triggers:
+    - trigger: state
+      entity_id: event.bot_update_event
+      not_from:
+        - "unknown"
+        - "unavailable"
+  conditions:
+    - condition: state
+      entity_id: event.bot_update_event
+      attribute: text
+      state: "Start morning routine"
+  actions:
+    - action: telegram_bot.send_message_draft
+      data:
+        draft_id: 1
+        message: "_Opening shades..._"
+        chat_id: "{{ trigger.to_state.attributes.chat_id }}"
+        message_thread_id: >
+          {{ trigger.to_state.attributes.message_thread_id }}
+    - action: cover.open_cover
+      target:
+        entity_id: cover.bedroom
+    - action: telegram_bot.send_message_draft
+      data:
+        draft_id: 1
+        message: "_Adjusting thermostat..._"
+        chat_id: "{{ trigger.to_state.attributes.chat_id }}"
+        message_thread_id: >
+          {{ trigger.to_state.attributes.message_thread_id }}
+    - action: climate.set_temperature
+      target:
+        entity_id: climate.bedroom
+      data:
+        temperature: 24
+    - action: telegram_bot.send_message
+      data:
+        message: "Done!"
+        chat_id: "{{ trigger.to_state.attributes.chat_id }}"
+        message_thread_id: >
+          {{ trigger.to_state.attributes.message_thread_id }}
+{% endexample %}
+
+{% enddetails %}
 
 ## Known limitations
 

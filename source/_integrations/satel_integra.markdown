@@ -62,26 +62,29 @@ After setting up the connection details, you can configure partitions, zones, an
 
 A list of all partition, zone, and output IDs can be acquired by running the DLOADX program and connecting to your alarm.
 To create the respective entities, select the **Add partition**, **Add zone**, **Add output**, or **Add switchable output** buttons. Follow the instructions in the UI to set up the individual entities.
-**Result**: Each partition will have its own alarm panel. Each zone and output will have a binary sensor, and a switch will be created for each switchable output. Sensors will be created for each zone that has temperature sensor support enabled.
 
-Having configured the zones and the outputs, you can use them for automation, such as to react on the movement in your bedroom.
-For example:
+Result: Each partition will have its own alarm panel. Each zone will have a main binary sensor for its violation state, plus **Tamper** and **Bypass** binary sensors that are disabled by default. Each output will have a binary sensor, and a switch will be created for each switchable output. Sensors will be created for each zone that has temperature sensor support enabled.
 
-```yaml
-  alias: "Flick the input switch when movement in bedroom detected"
-  triggers:
-    - trigger: state
-      entity_id: "binary_sensor.bedroom"
-      to: "on"
-  actions:
-    - action: input_boolean.turn_on
-      target:
-        entity_id: input_boolean.movement_detected
-```
+Having configured the zones and the outputs, you can use them in automations, such as to react to movement in your bedroom. For an example, see the [Satel Integra automation examples](#satel-integra-automation-examples).
 
 ## Supported functionality
 
 ### Binary sensors
+
+#### Zone sensors
+
+Each configured zone has a main binary sensor named after the zone. It reports whether the panel detects a zone violation, such as motion or an open door. The sensor uses the type selected when configuring the zone, such as motion or door, to display its state. A zone violation is not the same as a triggered alarm.
+
+Each zone also has the following additional binary sensors:
+
+- **Tamper**: Whether the panel reports a tamper condition for the zone.
+- **Bypass**: Whether the panel reports that the zone is bypassed. This sensor only reports the bypass status; it cannot bypass or unbypass the zone.
+
+{% tip %}
+The **Tamper** and **Bypass** sensors are disabled by default. See [Enabling and disabling entities](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) to enable them.
+{% endtip %}
+
+#### System status sensors
 
 - **Service mode**: Whether the panel is in service mode, activated during maintenance. Use it to pause automations while the panel is under maintenance.
 - **System trouble**: Whether any system trouble is active on the alarm panel.
@@ -91,6 +94,8 @@ For example:
 {% tip %}
 The individual trouble sensors are disabled by default. See [Enabling and disabling entities](/docs/configuration/customizing-devices/#disabling-or-enabling-an-entity) to enable them.
 {% endtip %}
+
+{% details "Individual trouble sensors" %}
 
 - **Panel AC trouble**: Whether the panel has lost its AC power supply.
 - **Panel battery trouble**: Whether there is a fault with the panel backup battery.
@@ -112,6 +117,43 @@ The individual trouble sensors are disabled by default. See [Enabling and disabl
 - **Telephone line no signal trouble**: Whether there is no signal detected on the telephone line.
 - **Telephone line voltage or auxiliary processor trouble**: Whether there is a telephone line voltage fault or an auxiliary processor fault, depending on the panel model.
 - **Monitoring station {number} trouble**: Whether there is a trouble communicating with the specified monitoring station (stations 1–2).
+
+{% enddetails %}
+
+## Satel Integra automation examples
+
+Use your alarm zones and outputs to react to what happens in your home. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Turning on a helper when there is movement in the bedroom
+
+Turn on a toggle {% term helper %} when the bedroom zone detects movement. This example uses a zone with the **Motion** zone type. The **Movement detected** toggle is a helper that you create separately under {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %}.
+
+- **Trigger**: State changed
+  - **Entity**: Bedroom (`binary_sensor.bedroom`)
+  - **To**: Detected
+- **Action**: Turn on input boolean
+  - **Target**: Movement detected (`input_boolean.movement_detected`)
+
+{% details "YAML example for turning on a helper when there is movement in the bedroom" %}
+
+Replace the entity IDs with the ones of your zone and toggle helper.
+
+{% example %}
+automation: |
+  alias: "Flick the input switch when movement in bedroom detected"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.bedroom
+      to: "on"
+  actions:
+    - action: input_boolean.turn_on
+      target:
+        entity_id: input_boolean.movement_detected
+{% endexample %}
+
+{% enddetails %}
 
 ## Removing the integration
 

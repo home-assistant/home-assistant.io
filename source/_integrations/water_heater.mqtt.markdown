@@ -292,7 +292,7 @@ mqtt:
         - "performance"
       mode_state_topic: "basement/boiler/mode"
       mode_command_topic: "basement/boiler/mode/set"
-      mode_command_template: "{{ value if value=="off" else "on" }}"
+      mode_command_template: "{{ value if value == 'off' else 'on' }}"
       temperature_state_topic: "basement/boiler/temperature"
       temperature_command_topic: "basement/boiler/temperature/set"
       current_temperature_topic: "basement/boiler/current_temperature"

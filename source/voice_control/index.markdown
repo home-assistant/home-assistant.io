@@ -11,7 +11,7 @@ related:
   - docs: /voice_control/best_practices/
     title: Best practices with Assist
   - url: https://www.nabucasa.com/config/assist/
-    title: Home Assistant Cloud
+    title: Home Assistant Link
   - url: https://support.nabucasa.com/hc/categories/24451727188125
     title: Voice Preview Edition
 ---
@@ -30,10 +30,10 @@ When you configure voice assistant hardware made for Home Assistant, it will use
 
 Our recommended voice assistant hardware is the [Home Assistant Voice Preview Edition](/voice-pe/).
 
-In case your hardware does not support our wizard, do not worry. Here are two detailed guides based on how you plan to process your voice (Locally, or using Home Assistant Cloud voice services)
+In case your hardware does not support our wizard, do not worry. Here are two detailed guides based on how you plan to process your voice (Locally, or using Home Assistant Link voice services)
 
 - [I plan to process my voice locally](/voice_control/voice_remote_local_assistant/)
-- [I plan to use Home Assistant Cloud](/voice_control/voice_remote_cloud_assistant/) (recommended as it is the simplest)
+- [I plan to use Home Assistant Link](/voice_control/voice_remote_cloud_assistant/) (recommended as it is the simplest)
 
 ## How Assist works
 
@@ -41,7 +41,7 @@ When you talk or type to Assist, an [assistant](#assistants) handles your reques
 
 ### Assistants
 
-An assistant is a setup of Assist with its own name, language, and [conversation agent](#conversation-agents). An assistant can also use {% term "speech-to-text" %} to understand spoken requests, and {% term "text-to-speech" %} to reply out loud. For example, [Home Assistant Cloud](/voice_control/voice_remote_cloud_assistant/) provides both. You can also [run both locally](/voice_control/voice_remote_local_assistant/), on your own hardware. You can set up several assistants under {% my voice_assistants title="**Settings** > **Voice assistants**" %}. For example, you can have one assistant in English and one in German.
+An assistant is a setup of Assist with its own name, language, and [conversation agent](#conversation-agents). An assistant can also use {% term "speech-to-text" %} to understand spoken requests, and {% term "text-to-speech" %} to reply out loud. For example, [Home Assistant Link](/voice_control/voice_remote_cloud_assistant/) provides both. You can also [run both locally](/voice_control/voice_remote_local_assistant/), on your own hardware. You can set up several assistants under {% my voice_assistants title="**Settings** > **Voice assistants**" %}. For example, you can have one assistant in English and one in German.
 
 ### Conversation agents
 
@@ -49,7 +49,7 @@ A conversation agent understands your request and decides what to do. The [built
 
 [AI integrations](/integrations/category/ai_voice/ai_models/) add conversation agents that use AI. For example, [OpenAI](/integrations/openai_conversation/) and [Ollama](/integrations/ollama/) add them. These conversation agents understand more freely worded requests, and they can use {% term "AI tools" %}. For example, with AI tools, a conversation agent can tell you the temperature in the living room. For the AI tools that Home Assistant provides, refer to the [LLM integration](/integrations/llm/).
 
-If you turn on **Prefer handling commands locally** in the assistant, the built-in conversation agent tries each command first. Only commands that it doesn't understand go to the AI conversation agent.
+If you turn on **Prefer handling commands locally** in the assistant, the built-in conversation agent tries each command first. Only commands that it doesn't understand go to the AI conversation agent. A question about the state of your home also goes to the AI conversation agent if the built-in conversation agent finds no entities for it. For example, "Are any lights on in the kitchen?" when no lights in the kitchen are exposed to Assist.
 
 ### Voice satellites
 
@@ -181,7 +181,7 @@ Assist aims to support more languages than other voice assistants, but this is s
 		</div>
 		<div class="supported-card cloud check" data-state="-1">
 			<div class="heading">
-				<span>Home Assistant Cloud</span>
+				<span>Home Assistant Link</span>
 			</div>
 			<div class="state-bar">
 				<span></span><span></span><span></span>

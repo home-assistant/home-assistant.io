@@ -12,14 +12,8 @@ Because the integration communicates over infrared, it operates in a one-way, fi
 
 The integration supports:
 
-- Samsung TVs that can be controlled via the standard Samsung infrared protocol (such as the QE43Q60DAUXXU).
+- Samsung TVs that can be controlled via the standard Samsung infrared protocol, such as the QE43Q60DAUXXU.
 - Samsung air conditioners that use the Samsung AC 0292 infrared protocol.
-
-{% details "Example compatible TV remotes" %}
-
-![Samsung BN59-01315Q TV remote](/images/integrations/samsung_infrared/samsung-bn59-01315q.jpg)
-
-{% enddetails %}
 
 ## Prerequisites
 
@@ -82,13 +76,18 @@ Available when **TV** is selected as the device type.
 
 ## Use cases
 
-The integration can be used to:
- - Add an IR-controlled air conditioner to a climate schedule.
- - Turn off a TV or air conditioner when nobody is in the room.
- - Control an older TV or air conditioner that does not have smart functionality.
- - Avoid the need to connect your TV to the internet if you are concerned about privacy.
+You can use the integration to:
+
+- Add an air conditioner with an infrared remote to a climate schedule.
+- Turn off a TV or air conditioner when nobody is in the room.
+- Control an older TV or air conditioner that doesn't have smart features.
+- Control your TV without connecting it to the internet.
 
 ## Samsung Infrared automation examples
+
+The integration can be used to manually control a device (using buttons on a dashboard or voice commands) or automatically issue commands using automations.
+
+{% include docs/paste_yaml_tip.md %}
 
 ### Automation: Turn off the TV when nobody is in the same room
 
@@ -100,38 +99,37 @@ If you pair the Samsung Infrared integration with a smart plug with power monito
 - **Condition**: Power value (above 10 W for at least 1 minute)
   - **Target**: TV power sensor
 - **Action**: Turn off media player
-  - **Target**: Samsung TV media player
-
-{% include docs/paste_yaml_tip.md %}
+  - **Target**: Samsung TV (`media_player.samsung_tv`)
 
 {% details "YAML example for turning off the TV when the room is empty" %}
 
 {% example %}
-alias: "Turn TV off if the room is empty"
-triggers:
-  - trigger: occupancy.cleared
-    target:
-      entity_id: binary_sensor.living_room_occupancy
-    options:
-      for:
-        minutes: 15
-conditions:
-  - condition: power.is_value
-    target:
-      entity_id: sensor.tv_power
-    options:
-      behavior: any
-      for: '00:01:00'
-      threshold:
-        type: above
-        value:
-          active_choice: number
-          number: 10
-          unit_of_measurement: W
-actions:
-  - action: media_player.turn_off
-    target:
-      entity_id: media_player.samsung_tv
+automation: |
+  alias: "Turn TV off if the room is empty"
+  triggers:
+    - trigger: occupancy.cleared
+      target:
+        entity_id: binary_sensor.living_room_occupancy
+      options:
+        for:
+          minutes: 15
+  conditions:
+    - condition: power.is_value
+      target:
+        entity_id: sensor.tv_power
+      options:
+        behavior: any
+        for: "00:01:00"
+        threshold:
+          type: above
+          value:
+            active_choice: number
+            number: 10
+            unit_of_measurement: W
+  actions:
+    - action: media_player.turn_off
+      target:
+        entity_id: media_player.samsung_tv
 {% endexample %}
 
 {% enddetails %}
@@ -140,27 +138,23 @@ actions:
 
 You could also configure an automation to turn a TV on in the morning.
 
- - **Trigger**: Time: It is 9:00 am
+- **Trigger**: Time
+  - **At time**: 09:00
 - **Action**: Turn on media player
+  - **Target**: Samsung TV (`media_player.samsung_tv`)
 
 {% details "YAML example for turning on the TV at 09:00 every day" %}
 
 {% example %}
-triggers:
-  - trigger: time
-    at: '09:00:00'
-    weekday:
-      - mon
-      - tue
-      - wed
-      - thu
-      - fri
-      - sat
-      - sun
-actions:
-  - action: media_player.turn_on
-    target:
-      entity_id: media_player.samsung_tv
+automation: |
+  alias: "Turn on the TV in the morning"
+  triggers:
+    - trigger: time
+      at: "09:00:00"
+  actions:
+    - action: media_player.turn_on
+      target:
+        entity_id: media_player.samsung_tv
 {% endexample %}
 
 {% enddetails %}
