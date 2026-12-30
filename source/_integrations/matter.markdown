@@ -399,6 +399,16 @@ Whether the vehicle actually discharges also depends on the vehicle, the charger
 
 ## Electricity tariffs
 
+Some electricity meters report the periods of your electricity tariff, such as peak and off-peak hours. If a Matter device reports this, Home Assistant creates the following sensors:
+
+- **Current tariff period**: The name of the tariff period that applies now.
+- **Current tariff period start time**: The date and time when the current tariff period started.
+- **Next tariff period**: The name of the tariff period that comes next.
+
+The device provides the names of the periods, so they can be in a different language than Home Assistant. If you use a period name in an automation, enter it exactly as the sensor shows it.
+
+The device also decides when a period changes. A sensor is **Unknown** when the device doesn't report the matching information.
+
 Some electricity meters can switch a load, such as a water heater, on and off with the tariff. If a Matter device reports this, Home Assistant creates a **Required auxiliary load state** sensor. It shows the state that the current tariff period requires for auxiliary load switch 1:
 
 - **On**: The load should be on.
