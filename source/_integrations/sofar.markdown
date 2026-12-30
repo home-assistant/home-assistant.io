@@ -329,7 +329,6 @@ A PV inverter switches off when there's no sunlight, so its entities are unavail
 - Serial connections use 8 data bits, no parity, and 1 stop bit (8N1), which is what Sofar inverters use on their RS485 port. Only the baud rate can be changed.
 - Data logger sticks that speak Solarman V5 on port `8899` instead of Modbus TCP, such as the LSW-3 Wi-Fi stick shipped with many Sofar inverters, aren't supported. Instead, wire the inverter's RS485 terminals to a Modbus TCP bridge, a USB-to-RS485 adapter on your Home Assistant host, or an ESPHome serial proxy.
 - Older-generation models in the `I1`, `J1`, and `J2` families can have a third PV input. The older register map only reports the first two, so the third string has no sensors, and **PV power total** leaves it out. **Active power output** still includes it.
-- Older-generation inverters can miss requests when they share an RS485 bus with other Modbus devices. A request that comes right after another device's reply goes unanswered, so the sensors can become unavailable for a while. If this happens, connect the older-generation inverter to an RS485 bus of its own.
 
 ## Troubleshooting
 
