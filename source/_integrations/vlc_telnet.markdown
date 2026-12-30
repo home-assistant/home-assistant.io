@@ -15,17 +15,13 @@ Consider to set the locale to `en_US` before starting VLC.
 
 {% include integrations/config_flow.md %}
 
-## Actions
+## Playing media
 
 When using the `media_player.play_media` action, only the "music" media type is supported for now.
 
-The [Play specified media](/actions/media_player.play_media/) action supports these **Enqueue** options:
-
-- **Play** (`play`): Adds the media to the end of the VLC playlist and plays it now. This is also what happens when you don't set the option.
-- **Add to queue** (`add`): Adds the media to the end of the VLC playlist without starting playback.
-- **Play now and clear queue** (`replace`): Clears the VLC playlist and plays the media.
-
-The **Play next** (`next`) option is not supported and gives an error.
+The [Play specified media](/actions/media_player.play_media/) action supports the `play`, `add`, and `replace` enqueue options.
+The `next` option is not supported.
+If you don't set `enqueue`, the media is added to the end of the VLC playlist and played right away.
 
 ## VLC app for Home Assistant
 
