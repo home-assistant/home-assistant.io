@@ -16,7 +16,8 @@
   ],
   "platforms": [
     "climate",
-    "diagnostics"
+    "diagnostics",
+    "sensor"
   ],
   "discovery": [
     "dhcp"
