@@ -311,6 +311,10 @@ Only vehicle controls send commands over Bluetooth. While a paired vehicle that 
 |Sensor|HVAC power state|No|Streaming|No|
 |Sensor|Ideal battery range|No|Both|No|
 |Sensor|Inside temperature|Yes|Both|No|
+|Sensor|Last Supercharger cost|Yes|History|No|
+|Sensor|Last Supercharger energy|Yes|History|No|
+|Sensor|Last Supercharger location|Yes|History|No|
+|Sensor|Last Supercharger session|Yes|History|No|
 |Sensor|Left temperature request|No|Streaming|No|
 |Sensor|Lifetime energy gained regen|No||No|
 |Sensor|Miles since reset|No||No|
@@ -353,6 +357,8 @@ Only vehicle controls send commands over Bluetooth. While a paired vehicle that 
 |Sensor|Shift state|No|Both|No|
 |Sensor|Speed|No|Both|No|
 |Sensor|State of charge at arrival|No|Both|No|
+|Sensor|Supercharger cost (currency)|Yes|History|No|
+|Sensor|Supercharger energy|Yes|History|No|
 |Sensor|Time at arrival|Yes|Both|No|
 |Sensor|Time at full charge|Yes|Both|No|
 |Sensor|Time to arrival|Yes|Both|No|
@@ -484,6 +490,21 @@ If you disable the Labs preview feature, or the `Vehicle commands` scope is no l
 ## Passenger climate
 
 The **Passenger climate** entity controls the front passenger temperature. Its **Sync with driver** preset sets the passenger temperature to the driver temperature, and its **Split** preset lets you set a separate passenger temperature. Tesla does not report whether the front temperatures are synced, so the preset shows **Sync with driver** whenever both temperatures are equal. While the passenger temperature is split, changing the **Climate** temperature keeps the passenger temperature.
+
+## Supercharger history
+
+The Supercharger history sensors show the energy and cost of charging each vehicle at Superchargers.
+They are only created when your Teslemetry account has granted the `Vehicle Charging Management` scope.
+
+- **Supercharger energy**: The total energy of all sessions billed in kWh. Sessions billed by the minute aren't included.
+- **Supercharger cost**: The total cost of all sessions, including tax. Each currency the vehicle was billed in has its own sensor, such as **Supercharger cost (USD)**.
+- **Last Supercharger session**: When the most recent session ended.
+- **Last Supercharger energy**: The energy of the most recent session. It's unknown if the session was billed by the minute.
+- **Last Supercharger cost**: The cost of the most recent session, including tax. It's unknown until Tesla bills the session, or if the session was billed in more than one currency.
+- **Last Supercharger location**: The name of the Supercharger site of the most recent session.
+
+Every vehicle has the **Supercharger energy** sensor. The others are created after the vehicle's first Supercharger session.
+If the history can't be read, the sensors keep their last values.
 
 ## Energy dashboard
 
@@ -624,6 +645,7 @@ Teslemetry delivers data by streaming or polling, depending on the product. The 
 - **Polling**: the value comes from Teslemetry's cached vehicle data.
 - **Both**: the value can arrive by streaming or polling, depending on the vehicle and its configuration.
 - **Local**: the value is polled directly from your Powerwall over your local network. These entities only exist for energy sites paired for [local Powerwall control](#local-powerwall-control).
+- **History**: the value is read from your [Supercharger history](#supercharger-history) when Home Assistant starts, and every 6 hours.
 - **—** (em dash): the entity does not report data. Buttons send commands, so they have no data source.
 
 ### Vehicle data
