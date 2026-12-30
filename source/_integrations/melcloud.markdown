@@ -176,7 +176,7 @@ When the air conditioner starts cooling, let the vanes swing from side to side, 
   - **Entity**: Living room thermostat
   - **Attribute**: HVAC action
   - **To**: Cooling
-- **Action**: MELCloud: Set vane horizontal
+- **Action**: Set vane horizontal
   - **Target**: Living room air conditioner (`climate.living_room`)
   - **Position**: `swing`
 
@@ -207,7 +207,7 @@ Warm air rises. When the air conditioner starts heating, let the vanes swing up 
 - **Trigger**: State changed
   - **Entity**: Living room air conditioner (`climate.living_room`)
   - **To**: Heat
-- **Action**: MELCloud: Set vane vertical
+- **Action**: Set vane vertical
   - **Target**: Living room air conditioner (`climate.living_room`)
   - **Position**: `swing`
 

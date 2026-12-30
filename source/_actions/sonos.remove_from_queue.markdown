@@ -63,39 +63,53 @@ queue_position:
 
 ### Automation: remove a song from the queue once it finishes playing
 
-This automation removes each song from the queue right after it has played, so the queue empties out as you listen:
+This automation removes each song from the queue right after it has played, so the queue empties out as you listen.
 
-```yaml
-alias: "Remove last played song from queue"
-triggers:
-  - trigger: state
-    entity_id: media_player.kitchen
-  - trigger: state
-    entity_id: media_player.bathroom
-  - trigger: state
-    entity_id: media_player.move
-conditions:
-  # Only act on the coordinator speaker
-  - "{{ state_attr(trigger.entity_id, 'group_members')[0] == trigger.entity_id }}"
-  # Only when moving from one queue position to another
-  - >-
-    {{
-      'queue_position' in trigger.from_state.attributes
-      and 'queue_position' in trigger.to_state.attributes
-    }}
-  # Only when moving forward in the queue
-  - >-
-    {{
-      trigger.from_state.attributes.queue_position
-      < trigger.to_state.attributes.queue_position
-    }}
-actions:
-  - action: sonos.remove_from_queue
-    target:
-      entity_id: "{{ trigger.entity_id }}"
-    data:
-      queue_position: "{{ trigger.from_state.attributes.queue_position }}"
-```
+- **Trigger**: State changed
+  - **Entity**: Kitchen, Bathroom, and Move
+- **Condition**: Template, the speaker is the group coordinator
+- **Condition**: Template, the speaker moved from one queue position to another
+- **Condition**: Template, the speaker moved forward in the queue
+- **Action**: Sonos: Remove from queue
+  - **Target**: The speaker that triggered the automation
+  - **Queue position**: The position of the song that just finished
+
+{% details "YAML example for removing a song from the queue once it finishes playing" %}
+
+{% example %}
+automation: |
+  alias: "Remove last played song from queue"
+  triggers:
+    - trigger: state
+      entity_id:
+        - media_player.kitchen
+        - media_player.bathroom
+        - media_player.move
+  conditions:
+    - >-
+      {{
+        state_attr(trigger.entity_id, 'group_members')[0]
+        == trigger.entity_id
+      }}
+    - >-
+      {{
+        'queue_position' in trigger.from_state.attributes
+        and 'queue_position' in trigger.to_state.attributes
+      }}
+    - >-
+      {{
+        trigger.from_state.attributes.queue_position
+        < trigger.to_state.attributes.queue_position
+      }}
+  actions:
+    - action: sonos.remove_from_queue
+      target:
+        entity_id: "{{ trigger.entity_id }}"
+      data:
+        queue_position: "{{ trigger.from_state.attributes.queue_position }}"
+{% endexample %}
+
+{% enddetails %}
 
 {% include actions/stuck.md %}
 

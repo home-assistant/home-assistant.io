@@ -13,7 +13,7 @@ related:
     title: Backup emergency kit
 ---
 
-The **Backup** {% term integration %} creates and restores backups across all [installation types](/installation/#about-installation-types).
+The **Backup** {% term integration %} creates and restores backups across all [installation types](/installation/how-home-assistant-runs/#installation-types).
 
 To learn how to create and restore a backup, refer to the backup section under [common tasks](/common-tasks/general/backups/).
 
@@ -82,6 +82,10 @@ The date and time of the last automatic backup that Home Assistant created succe
 The size of the last successful automatic backup, as it was created. You can use it to follow how the size of your backups changes over time, for example after changing what is included in them.
 
 ## Backup automation examples
+
+Use the backup event entity to react when a backup finishes or fails. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
 
 ### Automation: Get notified when a backup fails
 

@@ -537,7 +537,7 @@ automation:
       event_type: homekit_state_change
       event_data:
         entity_id: cover.garage_door
-        action: open_cover
+        service: open_cover
   actions:
     - action: persistent_notification.create
       data:
@@ -716,7 +716,7 @@ A motion sensor can be linked via the `linked_motion_sensor` configuration setti
 
 #### Doorbell button notifications
 
-A doorbell sensor can be linked via the `linked_doorbell_sensor` configuration setting to enable motion notifications.
+A doorbell sensor can be linked via the `linked_doorbell_sensor` configuration setting to enable doorbell notifications.
 
 #### HomeKit stalls or devices respond slowly with many cameras
 

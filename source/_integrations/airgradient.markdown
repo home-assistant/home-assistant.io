@@ -122,36 +122,48 @@ The integration checks for firmware updates every hour.
 This integration does not provide additional actions. All actions available
 for this integration are provided by their respective entities.
 
-## Examples
+## AirGradient automation examples
 
-The following examples show how to use the AirGradient integration in Home
-Assistant automations. These examples are just a starting point, and you can
-use them as inspiration to create your own automations.
+Use the AirGradient sensors to keep an eye on your indoor air quality. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
-### Notify when the CO2 level is too high
+{% include docs/paste_yaml_tip.md %}
 
-The following example sends a notification to your mobile device when the CO2 level exceeds 1000 ppm.
+### Automation: Notify when the CO2 level is too high
 
+Send a notification to your mobile device when the CO2 level is above 1000 ppm.
 
-```yaml
-automation:
-  - alias: "Notify when CO2 level is too high"
-    triggers:
-      - trigger: numeric_state
-        entity_id: sensor.airgradient_carbon_dioxide
-        above: 1000
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: AirGradient Carbon dioxide (`sensor.airgradient_carbon_dioxide`)
+  - **Above**: `1000`
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: High CO2 level alert
+  - **Message**: The CO2 level, using the template from the YAML example
 
-    actions:
-      - action: notify.send_message
-        target:
-          entity_id: notify.my_device
-        data:
-          title: "High CO2 Level Alert"
-          message: >
-            The CO2 level is too high at {{ states('sensor.airgradient_carbon_dioxide') }} ppm.
-            Please consider ventilating the room.
-```
+{% details "YAML example for a high CO2 notification" %}
 
+Replace the entity IDs with the ones of your AirGradient device and notification device.
+
+{% example %}
+automation: |
+  alias: "Notify when CO2 level is too high"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.airgradient_carbon_dioxide
+      above: 1000
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        title: "High CO2 level alert"
+        message: >
+          The CO2 level is too high at
+          {{ states('sensor.airgradient_carbon_dioxide') }} ppm.
+          Consider ventilating the room.
+{% endexample %}
+
+{% enddetails %}
 
 ## Known limitations
 

@@ -23,7 +23,7 @@ Ubiquiti UISP products cannot be managed from their popular [UniFi](/integration
 
 ## Prerequisites
 
-This integration supports devices running airOS 6 or 8, and airMAX GigaBeam devices running GigaBeam firmware 1.x. The device must already be set up using your browser or the UISP app.
+This integration supports devices running airOS 6 or 8, airMAX GigaBeam devices running GigaBeam firmware 1.x, and Wave devices. The device must already be set up using your browser or the UISP app.
 
 {% include integrations/config_flow.md %}
 
@@ -52,6 +52,12 @@ Do you have a device that works? We’d love to hear [your experience](#feedback
 
 For the extra entities on these devices, see [GigaBeam](#gigabeam).
 
+### UISP Wave
+
+- Wave Nano running firmware 4.1
+
+For the entities on these devices, see [Wave](#wave).
+
 ## Operating roles
 
 Depending on the device's placement, it will be configured as either an 'Access Point' (AP) acting as the central device or a 'Station' connecting as a client. An AP can have multiple stations connected to it, whereas a station typically connects to only a single AP.
@@ -74,7 +80,7 @@ The choice between Bridge and Router mode depends on the network architecture an
 
 ### Reboot
 
-[Disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity), can be enabled to provide a button to reboot the device.
+[Disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity), can be enabled to provide a button to reboot the device. Not currently available for Wave devices.
 
 ## Sensor
 
@@ -132,9 +138,29 @@ The following sensors are [disabled by default](/docs/configuration/customizing-
 - **5 GHz download capacity** and **5 GHz upload capacity**: The estimated link capacity of the 5 GHz backup radio.
 - **Time since NTP sync**: How long ago the device clock was last synchronized with its <abbr title="Network Time Protocol">NTP</abbr> server, according to the device's own clock. A large value means the device hasn't synchronized recently, for example because it can't reach its NTP server. A negative value means the device clock moved backward after the last synchronization, so the clock is wrong. A wrong clock also affects the availability values the device reports.
 
+## Wave
+
+Like the GigaBeam, a Wave device has a 60 GHz radio for the main link and a 5 GHz radio as backup. Only point-to-point links are supported at this time.
+
+Wave devices provide the entities described under [GigaBeam](#gigabeam), except **60 GHz signal-to-noise ratio** and **Time since NTP sync**. They also provide [throughput sensors](#throughput-receive-and-throughput-transmit) and the following entities.
+
+### 60 GHz download link score and 60 GHz upload link score
+
+The quality of the 60 GHz link in each direction, as rated by the device, from 0% to 100%. Download is the direction from the access point to the station, on both devices.
+
+### Additional Wave sensors
+
+The following sensors are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) and can be enabled when needed:
+
+- **60 GHz remote signal**: The strength of this device's 60 GHz signal, as received by the remote device.
+- **60 GHz radiated power**: The effective power (<abbr title="Equivalent Isotropically Radiated Power">EIRP</abbr>) the 60 GHz radio transmits with, including the antenna gain.
+- **Temperature**: The temperature of the device's processor.
+
 ## Update
 
-Firmware updates are supported for devices running firmware v8. Firmware updates for GigaBeam devices are not supported. A link to the release notes is provided, and we strongly recommend reviewing them to avoid unforeseen consequences. Starting an update from Home Assistant will download the available firmware and begin installation on the device.
+Firmware updates are supported for devices running firmware v8. Firmware updates for GigaBeam and Wave devices are not supported at this time. A link to the release notes is provided, and we strongly recommend reviewing them to avoid unforeseen consequences. Starting an update from Home Assistant will download the available firmware and begin installation on the device.
+
+Once a day, Home Assistant asks the device whether new firmware is available. The device then checks Ubiquiti's firmware server. If the device can't reach that server, for example because it has no internet access, the update entity is unavailable. The device's other entities keep working.
 
 {% important %}
 Updating firmware will interrupt connectivity. Always review the release notes to confirm compatibility and follow any upgrade order that Ubiquiti recommends for your local and remote devices.
@@ -151,32 +177,42 @@ Device data is polled every 60 seconds. Firmware availability is checked once pe
 
 As both stations need to maintain <abbr title="Line-of-Sight">LoS</abbr> between each other, the greater their distance, the more likely something will occasionally obstruct the path. A construction site crane might be in the way, or your local window cleaners might have slightly tapped your Access Point, causing its antenna to become misaligned. While the link might still be operational, it will definitely not be providing the capacity it had before. This automation example will notify you of an unexpected change in your link's capacity bandwidth.
 
-This automation triggers when either the download or upload capacity reported by your NanoStation drops significantly below its expected performance level.
+This automation notifies you when the download or upload capacity of your NanoStation stays below 360 Mbit/s for 5 minutes.
 
-```yaml
-automation:
-  alias: 'UISP NanoStation Link Capacity Warning'
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: NanoStation 5AC access point Download capacity (`sensor.nanostation_5ac_access_point_download_capacity`) and NanoStation 5AC access point Upload capacity (`sensor.nanostation_5ac_access_point_upload_capacity`)
+  - **Below**: 360
+  - **For at least**: 5 minutes
+- **Action**: Send a notification message
+  - **Target**: Notifier (`notify.notifier`)
+  - **Message**: Point-to-point capacity loss, check your wireless links
+
+{% details "YAML example for detecting link degradation" %}
+
+Replace the entity IDs with the ones of your device and notifier.
+
+{% example %}
+automation: |
+  alias: "NanoStation link capacity warning"
   triggers:
-  - trigger: numeric_state
-    entity_id:
-      - sensor.nanostation_5ac_access_point_download_capacity
-      - sensor.nanostation_5ac_access_point_upload_capacity
-    for:
-      hours: 0
-      minutes: 5
-      seconds: 0
-    above: 360000
-  conditions: []
+    - trigger: numeric_state
+      entity_id:
+        - sensor.nanostation_5ac_access_point_download_capacity
+        - sensor.nanostation_5ac_access_point_upload_capacity
+      below: 360
+      for:
+        minutes: 5
   actions:
     - action: notify.send_message
-      metadata: {}
-      data:
-        message: "Point-to-Point capacity loss, please check your wireless links"
       target:
         entity_id: notify.notifier
-```
+      data:
+        message: "Point-to-point capacity loss, check your wireless links"
+{% endexample %}
 
-The above currently caters for a 25% degradation of 450 Mbit/s. If you want to consider your actual capacity in a dynamic approach, we suggest looking into the [Statistics](/integrations/statistics/) integration.
+{% enddetails %}
+
+The above caters for a 20% degradation of 450 Mbit/s. If you want to consider your actual capacity in a dynamic approach, we suggest looking into the [Statistics](/integrations/statistics/) integration.
 
 ### Automation: Detect a GigaBeam running without backup
 

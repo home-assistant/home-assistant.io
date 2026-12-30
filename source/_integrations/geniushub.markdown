@@ -72,10 +72,34 @@ Such entities will report back their primary state and `assigned_zone`. If the H
 
 There are three `Sensor` entities that will indicate the number of **Errors**, **Warnings** and **Information** issues.
 
-Each such entity has a state attribute that will contain a list of any such issues which can be used in automations and so on. For example:
+Each such entity has a state attribute that will contain a list of any such issues, which can be used in automations. For examples, see the [Genius Hub automation examples](#genius-hub-automation-examples).
 
-```yaml
-- alias: "GeniusHub Error Alerts"
+{% include integrations/actions.md %}
+
+## Genius Hub automation examples
+
+Use the Genius Hub issue sensors and binary sensors to keep an eye on your heating. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Send an alert on Genius Hub errors
+
+Send a notification with the list of errors when the Genius Hub reports one or more errors.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Errors (`sensor.geniushub_errors`)
+  - **Above**: `0`
+- **Action**: Send a notification with pushbullet_notifier
+  - **Title**: `Genius Hub has errors`
+  - **Message**: The number and list of errors, using the template from the YAML example
+
+{% details "YAML example for a Genius Hub error alert" %}
+
+Replace `notify.pushbullet_notifier` with your own notify action.
+
+{% example %}
+automation: |
+  alias: "Genius Hub error alerts"
   triggers:
     - trigger: numeric_state
       entity_id: sensor.geniushub_errors
@@ -84,28 +108,44 @@ Each such entity has a state attribute that will contain a list of any such issu
     - action: notify.pushbullet_notifier
       data:
         title: "Genius Hub has errors"
-        message: >-
-          Genius Hub has the following {{ states('sensor.geniushub_errors') }} errors:
+        message: >
+          Genius Hub has the following
+          {{ states('sensor.geniushub_errors') }} errors:
           {{ state_attr('sensor.geniushub_errors', 'error_list') }}
-```
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Send an alert when the central heating changes state
 
 This alert may be useful to see if the CH is being turned on while you're on a holiday!
 
-```yaml
-- alias: "GeniusHub CH State Change Alert"
+- **Trigger**: State changed
+  - **Entity**: Your receiver (`binary_sensor.dual_channel_receiver_2_1`)
+- **Action**: Send a notification with pushbullet_notifier
+  - **Title**: `Warning: CH state change!`
+  - **Message**: The old and new state, using the template from the YAML example
+
+{% details "YAML example for a central heating state change alert" %}
+
+Replace the entity ID with the one of your receiver, and `notify.pushbullet_notifier` with your own notify action.
+
+{% example %}
+automation: |
+  alias: "Genius Hub CH state change alert"
   triggers:
     - trigger: state
       entity_id: binary_sensor.dual_channel_receiver_2_1
   actions:
     - action: notify.pushbullet_notifier
       data:
-        title: "Warning: CH State Change!"
-        message: >-
+        title: "Warning: CH state change!"
+        message: >
           {{ trigger.to_state.attributes.friendly_name }} has changed
           from {{ trigger.from_state.state }} to {{ trigger.to_state.state }}.
-```
+{% endexample %}
 
-{% include integrations/actions.md %}
+{% enddetails %}
 
 ## State attributes
 

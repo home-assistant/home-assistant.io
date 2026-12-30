@@ -109,145 +109,170 @@ scene:
       input_number.example_number: 13
 ```
 
-## Automation examples
+## Input number automation examples
 
-Here's an example of `input_number` being used as a trigger in an automation.
+Use a number helper as a trigger, or use its value in the actions of an automation. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
-```yaml
-# Example configuration.yaml entry using 'input_number' as a trigger in an automation
-input_number:
-  bedroom_brightness:
-    name: Brightness
-    initial: 254
-    min: 0
-    max: 254
-    step: 1
+{% include docs/paste_yaml_tip.md %}
 
-automation:
-  - alias: "Bedroom Light - Adjust Brightness"
-    triggers:
-      - trigger: state
-        entity_id: input_number.bedroom_brightness
-    actions:
-      - action: light.turn_on
-        target:
-          entity_id: light.bedroom
-        data:
-          brightness: "{{ trigger.to_state.state | int }}"
-```
+### Automation: Adjusting the brightness with a number helper
 
-Another code example using `input_number`, this time being used in an action in an automation.
+Set the brightness of the bedroom light each time you change a number helper. The helper in this example is named **Brightness** and goes from 0 to 254, in steps of 1.
 
-```yaml
-# Example configuration.yaml entry using 'input_number' in an action in an automation
-input_select:
-  scene_bedroom:
-    name: Scene
-    options:
-      - Select
-      - Concentrate
-      - Energize
-      - Reading
-      - Relax
-      - 'OFF'
-    initial: "Select"
+- **Trigger**: State changed
+  - **Entity**: Brightness (`input_number.bedroom_brightness`)
+- **Action**: Turn on light
+  - **Target**: Bedroom (`light.bedroom`)
+  - **Brightness value**: The value of the helper, using the template from the YAML example
 
-input_number:
-  bedroom_brightness:
-    name: Brightness
-    initial: 254
-    min: 0
-    max: 254
-    step: 1
+{% details "YAML example for adjusting the brightness with a number helper" %}
 
-automation:
-  - alias: "Bedroom Light - Custom"
-    triggers:
-      - trigger: state
-        entity_id: input_select.scene_bedroom
-        to: "CUSTOM"
-    actions:
-      - action: light.turn_on
-        target:
-          entity_id: light.bedroom
-        data:
-          brightness: "{{ states('input_number.bedroom_brightness') | int }}"
-```
+Replace the entity IDs with the ones of your number helper and light.
 
-Example of `input_number` being used in a bidirectional manner, both being set by and controlled by an MQTT action in an automation.
+{% example %}
+automation: |
+  alias: "Adjust the bedroom light brightness"
+  triggers:
+    - trigger: state
+      entity_id: input_number.bedroom_brightness
+  actions:
+    - action: light.turn_on
+      target:
+        entity_id: light.bedroom
+      data:
+        brightness: "{{ trigger.to_state.state | int }}"
+{% endexample %}
 
-```yaml
-# Example configuration.yaml entry using 'input_number' in an action in an automation
-input_number:
-  target_temp:
-    name: Target Heater Temperature Slider
-    min: 1
-    max: 30
-    step: 1
-    unit_of_measurement: step  
-    icon: mdi:target
+{% enddetails %}
 
-# This automation script runs when a value is received via MQTT on retained topic: setTemperature
-# It sets the value slider on the GUI. This slides also had its own automation when the value is changed.
-automation:
-  - alias: "Set temp slider"
-    triggers:
-      - trigger: mqtt
-        topic: "setTemperature"
-    actions:
-      - action: input_number.set_value
-        target:
-          entity_id: input_number.target_temp
-        data:
-          value: "{{ trigger.payload }}"
+### Automation: Using the value of a number helper in an action
 
-# This second automation script runs when the target temperature slider is moved.
-# It publishes its value to the same MQTT topic it is also subscribed to.
-  - alias: "Temp slider moved"
-    triggers:
-      - trigger: state
+Turn on the bedroom light with the brightness from a number helper when you select **Custom** in a dropdown helper. The number helper in this example is named **Brightness** and goes from 0 to 254, in steps of 1. The dropdown helper is named **Scene** and has a **Custom** option.
+
+- **Trigger**: State changed
+  - **Entity**: Scene (`input_select.scene_bedroom`)
+  - **To**: Custom
+- **Action**: Turn on light
+  - **Target**: Bedroom (`light.bedroom`)
+  - **Brightness value**: The value of the number helper, using the template from the YAML example
+
+{% details "YAML example for using the value of a number helper in an action" %}
+
+Replace the entity IDs with the ones of your dropdown helper, number helper, and light.
+
+{% example %}
+automation: |
+  alias: "Set a custom bedroom light brightness"
+  triggers:
+    - trigger: state
+      entity_id: input_select.scene_bedroom
+      to: "Custom"
+  actions:
+    - action: light.turn_on
+      target:
+        entity_id: light.bedroom
+      data:
+        brightness: "{{ states('input_number.bedroom_brightness') | int }}"
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Setting a number helper from MQTT
+
+Set a number helper to the value received on the retained MQTT topic `setTemperature`. Together with the next automation, the helper is both set by and controls the MQTT topic. The helper in this example is named **Target Heater Temperature Slider** and goes from 1 to 30, in steps of 1.
+
+- **Trigger**: MQTT
+  - **Topic**: `setTemperature`
+- **Action**: Set input number value
+  - **Target**: Target Heater Temperature Slider (`input_number.target_temp`)
+  - **Value**: The payload of the MQTT message, using the template from the YAML example
+
+{% details "YAML example for setting a number helper from MQTT" %}
+
+Replace the entity ID with the one of your number helper, and `setTemperature` with your MQTT topic.
+
+<!-- textlint-disable terminology -->
+{% example %}
+automation: |
+  alias: "Set the temperature slider from MQTT"
+  triggers:
+    - trigger: mqtt
+      topic: "setTemperature"
+  actions:
+    - action: input_number.set_value
+      target:
         entity_id: input_number.target_temp
-    actions:
-      - action: mqtt.publish
-        data:
-          topic: "setTemperature"
-          retain: true
-          payload: "{{ states('input_number.target_temp') | int }}"
-```
+      data:
+        value: "{{ trigger.payload }}"
+{% endexample %}
+<!-- textlint-enable terminology -->
 
-Here's an example of `input_number` being used as a delay in an automation.
+{% enddetails %}
 
-```yaml
-# Example configuration.yaml entry using 'input_number' as a delay in an automation
-input_number:
-  minutes:
-    name: minutes
-    icon: mdi:clock-start
-    initial: 3
-    min: 0
-    max: 6
-    step: 1
-    
-  seconds:
-    name: seconds
-    icon: mdi:clock-start
-    initial: 30
-    min: 0
-    max: 59
-    step: 10
-    
-automation:
-  - alias: "turn something off after x time after turning it on"
-    triggers:
-      - trigger: state
+### Automation: Publishing the value of a number helper to MQTT
+
+When you move the slider of the number helper, publish its value to the same MQTT topic that the previous automation subscribes to.
+
+- **Trigger**: State changed
+  - **Entity**: Target Heater Temperature Slider (`input_number.target_temp`)
+- **Action**: Publish
+  - **Topic**: `setTemperature`
+  - **Retain**: On
+  - **Payload**: The value of the helper, using the template from the YAML example
+
+{% details "YAML example for publishing the value of a number helper to MQTT" %}
+
+Replace the entity ID with the one of your number helper, and `setTemperature` with your MQTT topic.
+
+{% example %}
+automation: |
+  alias: "Publish the temperature slider to MQTT"
+  triggers:
+    - trigger: state
+      entity_id: input_number.target_temp
+  actions:
+    - action: mqtt.publish
+      data:
+        topic: "setTemperature"
+        retain: true
+        payload: "{{ states('input_number.target_temp') | int }}"
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Using number helpers as a delay
+
+Turn off a switch some time after it turns on. Two number helpers set the delay: **Minutes** goes from 0 to 6, and **Seconds** goes from 0 to 59, in steps of 10.
+
+- **Trigger**: State changed
+  - **Entity**: Something (`switch.something`)
+  - **To**: On
+- **Action**: Delay
+  - **Duration**: The minutes and seconds from the helpers, using the templates from the YAML example
+- **Action**: Turn off switch
+  - **Target**: Something (`switch.something`)
+
+{% details "YAML example for using number helpers as a delay" %}
+
+Replace the entity IDs with the ones of your switch and number helpers.
+
+{% example %}
+automation: |
+  alias: "Turn off something after a delay"
+  triggers:
+    - trigger: state
+      entity_id: switch.something
+      to: "on"
+  actions:
+    - delay:
+        minutes: "{{ states('input_number.minutes') | int }}"
+        seconds: "{{ states('input_number.seconds') | int }}"
+    - action: switch.turn_off
+      target:
         entity_id: switch.something
-        to: "on"
-    actions:
-      - delay: "00:{{ states('input_number.minutes') | int }}:{{ states('input_number.seconds') | int }}"
-      - action: switch.turn_off
-        target:
-          entity_id: switch.something
-```
+{% endexample %}
+
+{% enddetails %}
 
 ## Troubleshooting
 

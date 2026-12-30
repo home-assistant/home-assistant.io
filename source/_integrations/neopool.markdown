@@ -33,6 +33,8 @@ The integration supports any pool controller built on the NeoPool / Sugar Valley
 - **Sugar Valley**: Hidrolife, Aquascenic, Oxilife, Bionet
 - **Brilix** (Albixon), **Bayrol**, **Certikin**, **Poolstar**, **GrupAquadirect**, **Pentair**, **ProducPool**, **Pool Technologie**, **Kripsol**, and other regional rebrands of the same control system
 
+If you have a **Bayrol** controller, check that your model uses the NeoPool / Sugar Valley platform and exposes the standard NeoPool Modbus registers.
+
 The Modbus protocol implemented here follows the official _NeoPool Control System MODBUS Register description_ documentation by Sugar Valley.
 
 ## Prerequisites
@@ -238,7 +240,7 @@ automation: |
 
 {% enddetails %}
 
-Replace `abc123device456` with the device ID of your controller. If you only have one NeoPool controller, you can leave the `device_id` out of both actions. Raise or lower the `120` in the template to change how much drift you tolerate before the clock is corrected.
+Replace `abc123device456` with the device ID of your controller. To find the device ID, go to {% my devices title="**Settings** > **Devices & services** > **Devices**" %} and select your controller: the device ID is the last part of the page address. If you only have one NeoPool controller, you can leave the `device_id` out of both actions. Raise or lower the `120` in the template to change how much drift you tolerate before the clock is corrected.
 
 ## Data updates
 

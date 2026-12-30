@@ -255,7 +255,7 @@ state_stopped:
   type: string
   default: stopped
 state_topic:
-  description: The MQTT topic subscribed to receive cover state messages. State topic can only read a (`open`, `opening`, `closed`, `closing` or `stopped`) state. A "None" payload resets to an `unknown` state. An empty payload is ignored.
+  description: The MQTT topic subscribed to receive cover state messages. State topic can only read an (`open`, `opening`, `closed`, `closing` or `stopped`) state. A "None" payload resets to an `unknown` state. An empty payload is ignored.
   required: false
   type: string
 tilt_command_template:
@@ -432,7 +432,7 @@ mqtt:
       position_template: "{{ value.y }}"
       tilt_command_topic: "living-room-cover/tilt"
       tilt_status_topic: "living-room-cover/tilt-state"
-      tilt_status_template: "{{ value_json["PWM"]["PWM1"] }}"
+      tilt_status_template: "{{ value_json['PWM']['PWM1'] }}"
       tilt_min: 0
       tilt_max: 180
       tilt_start_angle: -90
@@ -595,7 +595,7 @@ mqtt:
             "tilt_position": {{ new_tilt_position }}
           }
         {% endif %}
-    tilt_command_template: >-
+      tilt_command_template: >-
         {% set position = state_attr(entity_id, "current_position") %}
         {% set tilt = state_attr(entity_id, "current_tilt_position") %}
         {% set movement = (tilt_position - tilt) / 100 * tilt_max %}

@@ -106,7 +106,22 @@ To download the emergency kit again, or to show or change your encryption key, u
 You might need a backup in case your system has crashed. If you only store backups on the device itself, you won't be able to access them easily. It is recommended to keep a copy on another system (outside of Home Assistant) and ideally also one off-site.
 
 {% note %}
-You will find an overview of integrations which provide a backup location [here](/integrations/#backup).
+The following integrations provide a backup location:
+
+- [AWS S3](/integrations/aws_s3/)
+- [Azure Storage](/integrations/azure_storage/)
+- [Backblaze B2](/integrations/backblaze_b2/)
+- [Cloudflare R2](/integrations/cloudflare_r2/)
+- [Dropbox](/integrations/dropbox/)
+- [Google Drive](/integrations/google_drive/)
+- [Home Assistant Link](/integrations/cloud/)
+- [IDrive e2](/integrations/idrive_e2/)
+- [OneDrive](/integrations/onedrive/)
+- [OneDrive for Business](/integrations/onedrive_for_business/)
+- [Seafile](/integrations/seafile/)
+- [SFTP Storage](/integrations/sftp_storage/)
+- [Synology DSM](/integrations/synology_dsm/)
+- [WebDAV](/integrations/webdav/)
 {% endnote %}
 
 ### About the backup storage on Home Assistant Link
@@ -321,6 +336,14 @@ If the restore doesn't start because of one of these conditions, refer to [The r
    - Your current system will be overwritten with the parts that you choose to restore.
    - If you want to restore the complete configuration with all directories and apps, select everything.
    - If you only want to restore specific elements, only select the folders and apps you want to restore.
+   - The list only shows the parts that are in this backup:
+     - **Settings and history** contains the Home Assistant settings and the history of your sensors. If the backup doesn't contain the history, this option is called **Settings**. The version next to it is the Home Assistant version that created the backup.
+     - **Share folder** is the `share` folder. Apps often use it for custom or older configurations.
+     - **Local apps folder** contains the files of apps that you created yourself.
+     - With **SSL certificates**, you restore the `ssl` folder, which contains your SSL certificates. When you create a backup, they're part of the Home Assistant settings.
+     - **Media** is the `media` folder, for example, with camera recordings.
+     - Under **Apps**, the list shows the apps in the backup. Each app is restored together with its data. You can select each app separately.
+   - For more details, see [What a backup contains and where it’s stored](#what-a-backup-contains-and-where-its-stored).
    - On {% term "Home Assistant Operating System" %}, the network storage from the backup is restored too. If this system already has a network storage with the same name, the one from the backup replaces it.
 4. Select **Restore**.
    - Result: The **Restore backup** dialog opens.
