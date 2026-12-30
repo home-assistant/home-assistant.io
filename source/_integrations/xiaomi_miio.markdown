@@ -34,10 +34,14 @@ For network requirements and possible solutions, see the [python-miio troublesho
 
 {% include integrations/config_flow.md %}
 
-During setup, enter your Xiaomi Home account credentials and select the server region you use in the Xiaomi Home app.
+During setup, choose how to log in to your Xiaomi Home account:
+
+- **QR code**: Scan the QR code with the Xiaomi Home app and approve the login, then submit the form. Home Assistant does not receive your password, and all server regions are searched for your devices.
+- **Xiaomi account credentials or manual setup**: Enter your Xiaomi Home account credentials and select the server region you use in the Xiaomi Home app.
+
 Home Assistant retrieves your device's connection information and API token, then connects to the device over your local network.
 
-If you cannot use your Xiaomi Home account, select **Configure manually (not recommended)**.
+If you cannot use your Xiaomi Home account, choose **Xiaomi account credentials or manual setup**, then select **Configure manually (not recommended)**.
 You need the device's IP address and 32-character API token.
 For instructions on finding the API token, refer to [Retrieving the access token](#retrieving-the-access-token).
 
@@ -71,12 +75,14 @@ The integration cannot complete these steps, so it reports a failed login.
 
 #### Resolution
 
-Set up the device manually:
+Log in with a QR code instead: when you add or reauthenticate the device, choose **QR code**.
+
+If that does not work, set up the device manually:
 
 1. Retrieve the device's token with the [Xiaomi Cloud Tokens Extractor](#xiaomi-cloud-tokens-extractor).
-2. During setup, select **Configure manually (not recommended)**, then enter the device's IP address and token.
+2. During setup, choose **Xiaomi account credentials or manual setup**, select **Configure manually (not recommended)**, then enter the device's IP address and token.
 
-Gateways that retrieve their subdevices through Xiaomi Home, such as `lumi.gateway.mieu01`, cannot retrieve subdevices this way.
+Gateways that retrieve their subdevices through Xiaomi Home, such as `lumi.gateway.mieu01`, cannot retrieve subdevices with a QR code or with manual setup. They need your account credentials.
 
 {% enddetails %}
 
@@ -151,7 +157,7 @@ The Xiaomi Home {% term integration %} allows you to control the gateway and its
 Some gateways, such as `lumi.gateway.mieu01`, cannot retrieve connected subdevices locally.
 To add their subdevices, use the Xiaomi Home service.
 
-1. During setup, provide your Xiaomi Home account credentials.
+1. During setup, choose **Xiaomi account credentials or manual setup** and provide your Xiaomi Home account credentials.
 2. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
 3. Select **Xiaomi Home**, then select the cogwheel {% icon "mdi:cog-outline" %} (**Configure**) next to your gateway.
 4. Turn on **Use Xiaomi Home service to get connected subdevices**, then select **Submit**.
