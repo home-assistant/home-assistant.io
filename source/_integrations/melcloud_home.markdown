@@ -146,8 +146,12 @@ Here are a few ideas to get you started.
 
 Turn off the air conditioning when a window has been open for 2 minutes, so you don't cool or heat the outdoors.
 
-- **Trigger**: Entity: the window sensor turns on, for 2 minutes
-- **Action**: Climate: turn off the air conditioning
+- **Trigger**: State changed
+  - **Entity**: Living room window (`binary_sensor.living_room_window`)
+  - **To**: Open
+  - **For at least**: 2 minutes
+- **Action**: Turn off thermostat
+  - **Target**: Living room AC (`climate.living_room_ac`)
 
 {% details "YAML example for turning off the air conditioning when a window opens" %}
 
@@ -172,8 +176,13 @@ automation: |
 
 Get a notification on your phone when a unit reports an error.
 
-- **Trigger**: Entity: the **Error** binary sensor of the unit turns on
-- **Action**: Notifications: send a notification message to your phone
+- **Trigger**: State changed
+  - **Entity**: Living room AC Error (`binary_sensor.living_room_ac_error`)
+  - **To**: Problem
+- **Action**: Send a notification message
+  - **Target**: My phone (`notify.my_phone`)
+  - **Title**: Air conditioning
+  - **Message**: The living room air conditioning reported an error. Check the MELCloud Home app for details.
 
 {% details "YAML example for a notification when a unit reports an error" %}
 

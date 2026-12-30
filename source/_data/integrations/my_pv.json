@@ -3,12 +3,12 @@
   "name": "my-PV",
   "integration_type": "device",
   "codeowners": [
-    "@my-pv",
+    "@my-PV",
     "@rrooggiieerr"
   ],
   "config_flow": true,
   "iot_class": "local_polling",
-  "quality_scale": "silver",
+  "quality_scale": "platinum",
   "categories": [
     "energy.solar_batteries",
     "climate.water_heaters",

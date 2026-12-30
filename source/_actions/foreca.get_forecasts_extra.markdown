@@ -2,6 +2,7 @@
 title: "Get extra forecast values"
 action: foreca.get_forecasts_extra
 domain: foreca
+response: required
 description: "Retrieves Foreca forecast values that the standard forecast has no place for, such as precipitation type, snow, solar radiation, sunshine, sunrise, and the range of the daily forecast."
 ---
 
@@ -59,6 +60,8 @@ type:
 
 ## Response data
 
+{% include actions/response.md %}
+
 The response is a mapping of the targeted weather entities, each containing a `forecast` field. The `forecast` field is a list with one entry per hour or day, matching the entries of `weather.get_forecasts`. Values are in the weather entity's units. A value that the forecast doesn't include is `null`, so check for it before using the value in a calculation or a comparison.
 
 Each hourly entry includes:
@@ -68,6 +71,7 @@ Each hourly entry includes:
 - `snow_accumulation`: the thickness of snow falling during the hour that ends at `datetime`, in the precipitation unit.
 - `snow_depth`: the snow depth on the ground, in the precipitation unit.
 - `solar_radiation`: the ground-level solar radiation, in W/m².
+- `symbol`: Foreca's code for the weather, such as `d421`. [Foreca's symbol codes](https://developer.foreca.com/resources) explain it.
 - `thunderstorm_probability`: the probability of thunder, in percent.
 - `visibility`: the visibility, in the visibility unit.
 
@@ -83,6 +87,7 @@ Each daily entry includes:
 - `sunshine_duration`: the hours of sunshine.
 - `solar_radiation_sum`: the solar energy reaching the ground over the day, in Wh/m².
 - `sunrise` and `sunset`: the times of sunrise and sunset, in UTC.
+- `symbol`: Foreca's code for the day's weather, such as `d300`.
 - `confidence`: how confident Foreca is in the forecast: `good`, `normal`, or `low`.
 - `temperature_ensemble` and `templow_ensemble`: the spread of the maximum and minimum temperature across the scenarios of Foreca's ensemble forecast. The keys `p000`, `p025`, `p050`, `p075`, and `p100` are the lowest value, the lower quartile, the median, the upper quartile, and the highest value.
 - `precipitation_ensemble`: the spread of the day's precipitation across the scenarios, in the precipitation unit. The keys `p010` to `p090` are the 10th, 25th, 50th, 75th, and 90th percentiles.
@@ -105,6 +110,7 @@ output: |
         solar_radiation_sum: 921
         sunrise: "2026-11-06T05:54:46+00:00"
         sunset: "2026-11-06T14:11:42+00:00"
+        symbol: d300
         confidence: good
         temperature_ensemble:
           p000: 3.69

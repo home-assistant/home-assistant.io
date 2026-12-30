@@ -23,6 +23,7 @@ The following printers are known to work:
 - HP Color LaserJet M255dw
 - HP ENVY Photo 7830 All-in-One
 - HP OfficeJet Pro 9022e
+- HP Smart Tank 580-590 series
 
 Which sensors are created depends on the printer model. For example, a printer without a scanner or fax does not get the scanner or fax sensors.
 
@@ -62,6 +63,9 @@ Some entities are disabled by default. To use them, [enable them](/docs/configur
 - **Cyan level**, **Magenta level**, **Yellow level**, **Black level**, **Tri-color level**
   - **Description**: Estimated ink or toner remaining in the cartridge as a percentage.
   - **Remarks**: One sensor is created for each cartridge the printer reports. Tri-color is used for combined cyan, magenta, and yellow cartridges. While a cartridge is removed, its sensors show as unavailable.
+- **Cyan tank level**, **Magenta tank level**, **Yellow tank level**, **Black tank level**
+  - **Description**: Estimated ink remaining in the refillable ink tank as a percentage.
+  - **Remarks**: Only created for printers with refillable ink tanks, such as HP Smart Tank printers. One sensor is created for each tank the printer reports.
 - **Cyan pages remaining**, **Magenta pages remaining**, **Yellow pages remaining**, **Black pages remaining**, **Tri-color pages remaining**
   - **Description**: Estimated number of pages the cartridge can still print.
   - **Remarks**: Only created when the printer reports this estimate. Many inkjet printers don't.
@@ -103,6 +107,22 @@ Some entities are disabled by default. To use them, [enable them](/docs/configur
   - **Description**: Total number of pages copied.
 - **Faxed pages**
   - **Description**: Total number of pages faxed.
+
+### Binary sensors
+
+- **Ethernet**
+  - **Description**: Whether the printer's wired network port is connected. Shown as diagnostic information on the device page.
+- **Wi-Fi**
+  - **Description**: Whether the printer is connected to a Wi-Fi network. Shown as diagnostic information on the device page.
+- **USB**
+  - **Description**: Whether a computer is connected to the printer's USB port. Shown as diagnostic information on the device page.
+  - **Remarks**: Disabled by default.
+- **Cloud registered**
+  - **Description**: Whether the printer is registered with HP's cloud printing service. Shown as diagnostic information on the device page.
+- **Cloud services**
+  - **Description**: Whether HP's cloud services are turned on in the printer. Shown as diagnostic information on the device page.
+
+Which binary sensors are created depends on what the printer reports. For example, a printer without a wired network port does not get the **Ethernet** sensor.
 
 ## HP Printer automation examples
 

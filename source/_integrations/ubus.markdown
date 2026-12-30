@@ -7,17 +7,19 @@ related:
     title: Configuration file
 ---
 
-This is a presence detection scanner for [OpenWrt](https://openwrt.org/) using [ubus](https://openwrt.org/docs/techref/ubus). It scans for changes in `hostapd.*`, which will detect and report changes in client devices connected to the access point on the OpenWrt device.
+The **OpenWrt (ubus)** {% term integration %} detects which devices are connected to the Wi-Fi of your [OpenWrt](https://openwrt.org/) device, so you can tell who is home.
+It reads the Wi-Fi clients of the device's own access points through [ubus](https://openwrt.org/docs/techref/ubus), the OpenWrt system bus.
 
 {% important %}
 The integration should be configured on OpenWrt devices providing wireless access points, not on devices acting only as routers.
 {% endimportant %}
 
-Before this scanner can be used, you have to install the ubus RPC packages on OpenWrt (versions older than 18.06.x do not require the `uhttpd-mod-ubus` package):
+These instructions are for OpenWrt 25.12 and newer.
+Before you add the integration, install the ubus RPC packages on your OpenWrt device:
 
 ```bash
 apk update
-apk add rpcd-mod-file uhttpd-mod-ubus
+apk add rpcd-mod-file rpcd-mod-iwinfo rpcd-mod-luci uhttpd-mod-ubus
 ```
 
 Add a new system user `hass` (or do it in any other way that you prefer):
@@ -51,10 +53,13 @@ Then, create an ACL file at `/usr/share/rpcd/acl.d/hass.json` for the user `hass
     "read": {
       "ubus": {
         "hostapd.*": ["get_clients"],
+        "iwinfo": ["assoclist"],
+        "luci-rpc": ["getHostHints", "getDHCPLeases"],
         "uci": ["get"],
         "dhcp": ["ipv4leases"],
         "file": ["read"]
       },
+      "uci": ["dhcp"],
       "file": {
         "/tmp/dhcp.leases": ["read"]
       }
@@ -64,7 +69,8 @@ Then, create an ACL file at `/usr/share/rpcd/acl.d/hass.json` for the user `hass
 }
 ```
 
-_Check your lease file path:_ The entry `/tmp/dhcp.leases` is the OpenWrt default for dnsmasq. If you have a custom configuration, run `uci get dhcp.@dnsmasq[0].leasefile` on your device. Should it return a different path, then you must update the `hass.json` file above to match it, or client device names will not be correctly resolved. This step can be ignored if dnsmasq is disabled on your device.
+If you created this file from an earlier version of these instructions, your setup keeps working.
+To let Home Assistant find names for more of your devices, install the packages listed above, replace the content of the file, and restart the services.
 
 Restart the services.
 
@@ -72,11 +78,13 @@ Restart the services.
 # /etc/init.d/rpcd restart && /etc/init.d/uhttpd restart
 ```
 
-Check if the `file` namespace is registered with the RPC server.
+Check if the `file`, `iwinfo`, and `luci-rpc` namespaces are registered with the RPC server.
 
 ```bash
-# ubus list | grep file
+# ubus list | grep -xE "file|iwinfo|luci-rpc"
 file
+iwinfo
+luci-rpc
 ```
 
 {% tip %}
@@ -87,50 +95,35 @@ If not already done, add the ACL file path to `/etc/sysupgrade.conf` so that the
 ```
 {% endtip %}
 
-Now that the device setup is finished, add the password for the `hass` account created in a previous step to your [`secrets.yaml`](/docs/configuration/secrets/) file.
+{% include integrations/config_flow.md %}
 
-```yaml
-hass_password: "YOUR_HASS_PASSWORD"
-```
-
-Add the following to your {% term "`configuration.yaml`" %} file.
-{% include integrations/restart_ha_after_config_inclusion.md %}
-
-```yaml
-# Example configuration.yaml entry
-device_tracker:
-  - platform: ubus
-    host: OPENWRT_IP_ADDRESS
-    username: hass
-    password: !secret hass_password
-  # If you configured multiple OpenWrt devices, add a separate entry for each device.
-  - platform: ubus
-    host: OPENWRT_IP_ADDRESS_2
-    username: hass
-    password: !secret hass_password
-```
-
-{% configuration %}
-host:
+{% configuration_basic %}
+Host:
   description: The IP address of your OpenWrt device, for example, `192.168.1.1`.
-  required: true
-  type: string
-username:
+Username:
   description: The username for the account you created on your OpenWrt device. Use the dedicated `hass` user rather than `root` to follow the principle of least privilege.
-  required: true
-  type: string
-password:
+Password:
   description: The password for the user above.
-  required: true
-  type: string
-dhcp_software:
-  description: "The DHCP software used in your OpenWrt device: `dnsmasq`, `odhcpd`, or `none`. Use `none` if neither service is used on the device, for example, if it's a bridged access point."
-  required: false
-  default: dnsmasq
-  type: string
-{% endconfiguration %}
+Uses an SSL certificate:
+  description: Connects to your OpenWrt device over HTTPS instead of HTTP. By default, off.
+Verify SSL certificate:
+  description: Checks the SSL certificate of your OpenWrt device when you connect over HTTPS. OpenWrt uses a self-signed certificate by default, so you might need to turn this off. By default, on.
+{% endconfiguration_basic %}
 
-See the [device tracker integration page](/integrations/device_tracker/) for instructions on how to configure the people to be tracked.
+If you configured multiple OpenWrt devices, add the integration once for each device.
+
+If you set up this integration in YAML before, Home Assistant imports that configuration automatically. You can then remove the `ubus` entries from your {% term "`configuration.yaml`" %} file.
+
+## Tracking people
+
+The integration creates a device tracker entity for each client device it sees on your OpenWrt device. These entities are disabled by default.
+
+To track a person with one of these devices:
+
+1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select **OpenWrt (ubus)**.
+2. Select the device you want to track, then [enable](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) its device tracker entity.
+3. Go to {% my people title="**Settings** > **People**" %}, select the person, and add the device tracker entity with **Pick device to track**.
+4. Select **Save**.
 
 ## Troubleshooting
 

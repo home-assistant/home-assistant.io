@@ -10,7 +10,7 @@ The **Teslemetry** {% term integration %} exposes various commands and sensors f
 
 You must have a [Teslemetry](https://teslemetry.com) account with active subscription.
 
-The [virtual key](https://teslemetry.com/docs/topics/virtualkey) is Teslemetry's public key, installed in your vehicle through the Tesla app. It is required for fleet telemetry (live streaming) and signed vehicle commands. Since nearly all vehicles support both, nearly all customers need it: if your vehicle supports the virtual key, install it as a standard setup step. Vehicles without virtual-key support are the exception. They still work with Teslemetry at reduced capability—data by polling instead of streaming, and commands unsigned where Tesla permits.
+The [virtual key](https://teslemetry.com/docs/topics/virtualkey) is Teslemetry's public key, installed in your vehicle through the Tesla app. It is required for fleet telemetry (live streaming) and signed vehicle commands. Since nearly all vehicles support both, nearly all customers need it: if your vehicle supports the virtual key, install it as a standard setup step. Until the key is installed on such a vehicle, Home Assistant shows a repair issue, the vehicle's data does not update, and its commands fail. Once the key is installed, streaming starts without reloading the integration. Vehicles without virtual-key support are the exception. They still work with Teslemetry at reduced capability—data by polling instead of streaming, and commands unsigned where Tesla permits.
 
 {% include integrations/config_flow.md %}
 
@@ -20,7 +20,7 @@ By default, Teslemetry sends every vehicle command through the cloud. If Home As
 
 ### Requirements
 
-- A Bluetooth adapter available to Home Assistant, such as a built-in adapter or a [Bluetooth proxy](/integrations/bluetooth/#remote-adapters-bluetooth-proxies).
+- A Bluetooth adapter available to Home Assistant, such as a built-in adapter or a [Bluetooth proxy](/connectivity/bluetooth/#remote-adapters-bluetooth-proxies).
 - The vehicle must be within Bluetooth range of that adapter while you set up pairing.
 - The vehicle must support Tesla's vehicle command protocol. Vehicles that don't, such as certain pre-2021 Model S and Model X vehicles, are not listed when you add a local vehicle.
 
@@ -37,6 +37,17 @@ Bluetooth control is opt-in and set up per vehicle. You add each vehicle you wan
 You only need to do this once per vehicle. If Home Assistant's key is later removed from the vehicle's key list, the next time you add the vehicle, Home Assistant asks you to tap a key card again.
 
 When the vehicle is within Bluetooth range, its commands use the local connection first, with an automatic fallback to the cloud when needed. This can make commands like locking, unlocking, or flashing the lights feel noticeably faster. When the vehicle is away, its commands use the cloud, and it switches back to Bluetooth on its own when it returns.
+
+### Re-approving the Bluetooth key
+
+If the vehicle stops accepting Home Assistant's key, for example because the key was removed from the vehicle's **Locks** screen, its commands keep working through the cloud and Home Assistant raises a repair for that vehicle. To fix it:
+
+1. Go to {% my repairs title="**Settings** > **System** > **Repairs**" %} and select the **Re-approve the Bluetooth key** repair for the vehicle.
+2. Make sure the vehicle is within Bluetooth range, then select **Submit**. Home Assistant checks the key over Bluetooth, which works even while the vehicle is asleep. If the vehicle accepts the key again, the repair is resolved.
+3. If the vehicle still rejects the key, Home Assistant continues into the vehicle's Bluetooth reconfiguration. Select **Submit** to look for the vehicle over Bluetooth.
+4. When prompted, select **Submit**, then approve Home Assistant's virtual key by placing your key card against the center console card reader of the vehicle.
+
+You can also start the reconfiguration yourself: go to {% my integrations title="**Settings** > **Devices & services**" %}, select the **Teslemetry** integration, and on the vehicle's Bluetooth entry, select the cogwheel {% icon "mdi:cog-outline" %} (**Reconfigure local vehicle**).
 
 ### Bluetooth connectivity sensors
 
@@ -57,6 +68,8 @@ To fully revoke Home Assistant's access:
 
 If you use other apps that also connect to the vehicle over a virtual key, they'll appear in the same list, so make sure you remove the correct one.
 
+If you remove the key from the vehicle but keep the vehicle's Bluetooth pairing in Home Assistant, Home Assistant raises a repair the next time a command is rejected over Bluetooth. Remove the vehicle's pairing from the Teslemetry integration as well to stop using Bluetooth for it.
+
 ## Local Powerwall control
 
 By default, Teslemetry sends energy site commands through the cloud. If your energy site includes a Powerwall 2 or Powerwall 3, you can pair Home Assistant with your Powerwall so it can send commands directly over your local network. Local commands are faster. Home Assistant automatically falls back to the cloud whenever the local connection isn't available, so your existing cloud-based energy entities keep working.
@@ -76,18 +89,71 @@ To pair your Powerwall or Backup Gateway:
 3. Under **Energy site**, choose the site whose Powerwall you want to control over your local network, then continue.
 4. On the **Approve the local access key** step, flick the On/Off switch on your primary Powerwall off and back on to approve Home Assistant's access, then continue. You only need to do this once.
 5. On the **Connect to your Powerwall system** step, confirm the local network address that Home Assistant discovered, or edit it if needed, and enter your Powerwall's Wi-Fi password in the **Password** field. Only the last 5 characters are needed - find them on the QR label behind the front cover of your Powerwall 3, or behind the Backup Gateway door on Powerwall 2.
+   If your site has a Backup Gateway 1, Home Assistant asks for its full gateway password instead.
 
 Once paired, Home Assistant stores your Powerwall's address and password and sends energy commands to it directly, falling back to the cloud automatically whenever your Powerwall can't be reached.
 
+If the saved address later reaches a different Powerwall system, for example, after your router gives that address to another device, Home Assistant first tries to find your Powerwall at its new address and saves that address automatically.
+If it can't find your Powerwall, Home Assistant sends the commands for that energy site through the cloud and shows the **Local control unavailable** repair.
+To fix it, go to {% my repairs title="**Settings** > **System** > **Repairs**" %}, select the repair, and enter the current address of your Powerwall.
+To keep this from happening again, give your Powerwall a fixed address on your router.
+
 A paired energy site also gets extra entities that are only available from your Powerwall over your local network, such as **Grid OK** and **Contactor closed**. They are marked **Local** in the [energy site entity table](#energy-sites). Each one is only created when your Powerwall reports its value, and it becomes unavailable while your Powerwall can't be reached. If your Powerwall can't be reached when Home Assistant starts, these entities are still created and stay unavailable, then update on their own once your Powerwall responds, with no reload needed.
 
-The [Dispatch battery power](/actions/teslemetry.dispatch_battery_power/) action, which charges or discharges the Powerwall at a set power for a set time, and the [Resume battery operation](/actions/teslemetry.resume_battery_operation/) action, which returns it to its normal operation early, work for any energy site with a Powerwall. On a paired energy site, they are sent directly to your Powerwall first, and through Teslemetry whenever your Powerwall can't be reached.
+The [Dispatch battery power](/actions/teslemetry.dispatch_battery_power/) action, which charges or discharges the Powerwall at a set power for a set time, and the [Resume battery operation](/actions/teslemetry.resume_battery_operation/) action, which returns it to its normal operation early, work for any energy site with a Powerwall. On a paired energy site whose Powerwall runs firmware older than 27.2, they are sent directly to your Powerwall first, and through Teslemetry whenever your Powerwall can't be reached. Powerwall firmware 27.2 and later only accepts these actions through Teslemetry, which needs Remote Services turned on for the energy site in the Tesla app. If Remote Services is off, the action fails and Home Assistant shows a repair asking you to turn it on. The repair clears once a battery action succeeds.
 
 A paired energy site also gets the voltage and current of each solar string connected to your primary Powerwall 3, such as **PV string A voltage** and **PV string A current**. Like the other **Local** entities, each one is only created when your Powerwall reports its value.
+
+A paired energy site also gets two diagnostic sensors for its Powerwalls: **Energy left**, the energy stored in them, and **Total pack energy**, their total capacity. **Total pack energy** is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
+Tesla's cloud doesn't report these values, so unlike the other **Local** entities, both are created for every paired energy site.
+They stay unavailable until Home Assistant first reads them from your Powerwall, and whenever your Powerwall can't be reached.
 
 {% note %}
 Removing the Teslemetry integration doesn't revoke the access key from your Powerwall system, so other apps or integrations using the same key keep working.
 {% endnote %}
+
+### Load power with solar your Powerwall doesn't measure
+
+While Home Assistant reads your Powerwall over your local network, the **Load power** sensor doesn't count solar that your Powerwall doesn't measure, such as solar from a separate SMA or SunPower inverter.
+**Load power** then reads lower than your home's actual usage, and it goes below 0 when that solar produces more than your home uses.
+The cloud values don't go below 0, so you only see negative values from a [paired energy site](#setting-up-local-control).
+
+Some services, such as PVOutput, reject negative usage values.
+For those, you can create a sensor that stays at 0 or above.
+
+#### Keeping load power at 0 or above
+
+This creates a [template sensor](/integrations/template/) that shows your **Load power** value, or 0 while that value is negative.
+
+1. Go to {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %} and select **Create helper**.
+2. Select **Template**, then select **Sensor**.
+3. In **Name**, enter a name for the new sensor, such as `Home load power for PVOutput`.
+4. In **State**, enter the following template. Replace `sensor.home_load_power` with the entity ID of your **Load power** sensor.
+
+   {% raw %}
+
+   ```jinja
+   {{ [states('sensor.home_load_power') | float, 0] | max }}
+   ```
+
+   {% endraw %}
+
+5. In **Unit of measurement**, select the unit your **Load power** sensor shows, such as **kW**.
+6. In **Device class**, select **Power**, and in **State class**, select **Measurement**.
+7. Open **Additional options**. In **Availability**, enter the following template with the same entity ID. The new sensor is then unavailable while **Load power** has no value.
+
+   {% raw %}
+
+   ```jinja
+   {{ has_value('sensor.home_load_power') }}
+   ```
+
+   {% endraw %}
+
+8. Select **Submit**, then select **Finish**.
+
+Use the new sensor wherever a negative value isn't accepted.
+The new sensor doesn't add the unmeasured solar back, so it shows 0, not your actual usage, while **Load power** is negative.
 
 ## Entities
 
@@ -120,6 +186,7 @@ Only vehicle controls send commands over Bluetooth. While a paired vehicle that 
 |Binary sensor|Charge enable request|No|Streaming|No|
 |Binary sensor|Charge port cold weather mode|No|Streaming|No|
 |Binary sensor|Charger has multiple phases|No|Both|No|
+|Binary sensor|Charging|Yes|Both|No|
 |Binary sensor|Dashcam|No|Polling|No|
 |Binary sensor|DC DC|No|Streaming|No|
 |Binary sensor|Defrost for preconditioning|No|Streaming|No|
@@ -178,6 +245,7 @@ Only vehicle controls send commands over Bluetooth. While a paired vehicle that 
 |Button|Wake|Yes|—|Yes|
 |Climate|Cabin overheat protection|Yes|Both|Yes|
 |Climate|Climate|Yes|Both|Yes|
+|Climate|Passenger climate|No|Both|Yes|
 |Cover|Charge port door|Yes|Both|Yes|
 |Cover|Frunk|Yes|Both|Yes|
 |Cover|Sunroof|No|Polling|Yes|
@@ -203,6 +271,7 @@ Only vehicle controls send commands over Bluetooth. While a paired vehicle that 
 |Select|Seat heater third row left|No|Polling|Yes|
 |Select|Seat heater third row right|No|Polling|Yes|
 |Select|Steering wheel heater|Yes|Both|Yes|
+|Sensor|AC charging energy in|No|Streaming|No|
 |Sensor|Battery level|Yes|Both|No|
 |Sensor|Battery range|Yes|Polling|No|
 |Sensor|BMS state|No|Streaming|No|
@@ -334,6 +403,7 @@ Only vehicle controls send commands over Bluetooth. While a paired vehicle that 
 |Sensor|Consumer imported from generator|No|Polling|
 |Sensor|Consumer imported from grid|No|Polling|
 |Sensor|Consumer imported from solar|No|Polling|
+|Sensor|Energy left|Yes|Local|
 |Sensor|Generator exported|Yes|Polling|
 |Sensor|Generator power|No|Polling|
 |Sensor|Grid exported|Yes|Polling|
@@ -365,6 +435,7 @@ Only vehicle controls send commands over Bluetooth. While a paired vehicle that 
 |Sensor|Solar generated|Yes|Polling|
 |Sensor|Solar power|Yes|Polling|
 |Sensor|Solar RGM power|No|Local|
+|Sensor|Total pack energy|No|Local|
 |Sensor|Version|Yes|Polling|
 |Sensor|VPP backup reserve|Yes|Polling|
 |Switch|Allow charging from grid|Yes|Polling|
@@ -403,6 +474,10 @@ There's no separate upper limit entity for charge on solar. It reuses the vehicl
 
 If you disable the Labs preview feature, or the `Vehicle commands` scope is no longer granted, both entities are removed until they become available again.
 
+## Passenger climate
+
+The **Passenger climate** entity controls the front passenger temperature. Its **Sync with driver** preset sets the passenger temperature to the driver temperature, and its **Split** preset lets you set a separate passenger temperature. Tesla does not report whether the front temperatures are synced, so the preset shows **Sync with driver** whenever both temperatures are equal. While the passenger temperature is split, changing the **Climate** temperature keeps the passenger temperature.
+
 ## Energy dashboard
 
 The Tesla Fleet API only provides power data for Powerwall and Solar products. This means they cannot be used on the energy dashboard directly.
@@ -410,6 +485,129 @@ The Tesla Fleet API only provides power data for Powerwall and Solar products. T
 Energy flows can be calculated from `Battery power` and `Grid power` sensors using a [Template Sensor](/integrations/template/) to separate the positive and negative values into positive import and export values.
 The `Load power`, `Solar power`, and the templated sensors can then use a [Riemann Sum](/integrations/integration/) to convert their instant power (kW) values into cumulative energy values (kWh),
 which then can be used within the energy dashboard.
+If your **Load power** sensor can go negative, use a sensor that [keeps load power at 0 or above](#keeping-load-power-at-0-or-above) instead.
+
+## Teslemetry automation examples
+
+Use the Teslemetry entities to control your Tesla vehicle together with the rest of your home. For example, you can:
+
+- Automate your vehicle's charging current or state based on excess solar production to maximize renewable energy usage.
+- Use calendar events or time-based triggers to precondition your vehicle's cabin temperature before you depart.
+- Automatically open your garage door when you approach your home while navigating.
+
+Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Charging from solar power
+
+Start charging your vehicle at 16 A when your solar panels produce more than 3000 W.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Home Solar power (`sensor.home_solar_power`)
+  - **Above**: `3000`
+- **Action**: Turn on switch
+  - **Target**: My Tesla Charge (`switch.my_tesla_charge`)
+- **Action**: Set number value
+  - **Target**: My Tesla Charge current (`number.my_tesla_charge_current`)
+  - **Value**: `16`
+
+{% details "YAML example for charging from solar power" %}
+
+Replace the entity IDs with the ones of your solar power sensor and your vehicle.
+
+{% example %}
+automation: |
+  alias: "Charge Tesla from solar"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.home_solar_power
+      above: 3000
+  actions:
+    - action: switch.turn_on
+      target:
+        entity_id: switch.my_tesla_charge
+    - action: number.set_value
+      target:
+        entity_id: number.my_tesla_charge_current
+      data:
+        value: 16
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Preconditioning the vehicle before calendar events
+
+Turn on the climate of your vehicle 15 minutes before an event in your work calendar starts.
+
+- **Trigger**: Calendar
+  - **Event**: Event start
+  - **Offset**: 15 minutes before
+  - **Entity**: Work (`calendar.work`)
+- **Action**: Turn on thermostat
+  - **Target**: My Tesla Climate (`climate.my_tesla_climate`)
+
+{% details "YAML example for preconditioning the vehicle before calendar events" %}
+
+Replace the entity IDs with the ones of your calendar and your vehicle.
+
+{% example %}
+automation: |
+  alias: "Precondition for work"
+  triggers:
+    - trigger: calendar
+      event: start
+      offset: "-00:15:00"
+      entity_id: calendar.work
+  actions:
+    - action: climate.turn_on
+      target:
+        entity_id: climate.my_tesla_climate
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Opening the garage door when you arrive
+
+Open your garage door when your vehicle is close to home. This uses the **Distance to arrival** sensor, so it only works while you are navigating to your home, even if you don't need the directions.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: My Tesla Distance to arrival (`sensor.my_tesla_distance_to_arrival`)
+  - **Above**: `0`
+  - **Below**: `1`
+- **Condition**: Is in zone
+  - **Target**: My Tesla Route (`device_tracker.my_tesla_route`)
+  - **Zone**: Home (`zone.home`)
+- **Action**: Open cover
+  - **Target**: Garage door (`cover.garage_door`)
+- **Mode**: Restart
+
+{% details "YAML example for opening the garage door when you arrive" %}
+
+Replace the entity IDs with the ones of your vehicle and garage door, and `1` with the distance to your home at which the door should open. The distance uses the unit that the sensor shows.
+
+{% example %}
+automation: |
+  alias: "Teslemetry garage door opener"
+  mode: restart
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.my_tesla_distance_to_arrival
+      above: 0
+      below: 1
+  conditions:
+    - condition: zone.in_zone
+      target:
+        entity_id: device_tracker.my_tesla_route
+      options:
+        zone: zone.home
+  actions:
+    - action: cover.open_cover
+      target:
+        entity_id: cover.garage_door
+{% endexample %}
+
+{% enddetails %}
 
 ## Data updates
 
@@ -454,115 +652,10 @@ If your Teslemetry authentication token becomes invalid or expires, Home Assista
 
 Timeouts can occur due to connection issues between Home Assistant, Teslemetry, Tesla, or the vehicle itself (e.g., the vehicle is in an area with poor cellular reception). These are often temporary. If timeouts persist, please contact `support@teslemetry.com`.
 
-## Examples
+### Streaming allowance exceeded
 
-### Common use cases
+Each Teslemetry plan includes a streaming allowance for each vehicle. If the streaming configuration Home Assistant requests for a vehicle is over that allowance, Teslemetry refuses it, and Home Assistant raises a repair issue that names the vehicle. The streaming values in the refused configuration do not update. To fix it, do at least one of the following, then reload the integration:
 
--   **Solar Charging:** Automate your vehicle's charging current or state based on excess solar production to maximize renewable energy usage.
--   **Smart Preconditioning:** Use calendar events or time-based triggers to precondition your vehicle's cabin temperature before you depart.
--   **Automatic Garage Door:** Automatically open your garage door when you approach your home while navigating.
-
-### Automations
-
-**Automate charging based on solar production**
-
-```yaml
-automation:
-  - alias: "Charge Tesla from Solar"
-    trigger:
-      - trigger: numeric_state
-        entity_id: sensor.home_solar_power
-        above: 3000
-    actions:
-      - action: switch.turn_on
-        target:
-          entity_id: switch.my_tesla_charge
-      - action: number.set_value
-        target:
-          entity_id: number.my_tesla_charge_current
-        data:
-          value: 16
-```
-
-**Precondition vehicle before calendar events**
-
-```yaml
-automation:
-  - alias: "Precondition for Work"
-    trigger:
-      - trigger: calendar
-        event: start
-        offset: "-00:15:00"
-        entity_id: calendar.work
-    actions:
-      - action: climate.turn_on
-        target:
-          entity_id: climate.my_tesla_climate
-```
-
-### Blueprints
-
-**Open Garage Door based on Navigation**
-
-Uses the distance to arrival sensor to accurately know when you're close to a specific location (such as your home), and open a garage door, or other cover entity. Requires you to be navigating to your intended destination, even if you don't need the directions.
-
-```yaml
-blueprint:
-  name: Teslemetry Garage Door Opener
-  author: Brett Adams
-  description: Opens a garage door when your Tesla is approaching
-  domain: automation
-  input:
-    distance_to_arrival_entity:
-      name: Distance to arrival entity
-      selector:
-        entity:
-          filter:
-            - integration: teslemetry
-              domain: sensor
-              device_class: distance
-    distance_to_arrival:
-      name: Distance to arrival value to trigger open
-      selector:
-        number:
-          min: 0
-          max: 100
-          step: any
-          mode: box
-    route_entity:
-      name: Route entity
-      selector:
-        entity:
-          filter:
-            - integration: teslemetry
-              domain: device_tracker
-    route_zone:
-      name: Route destination
-      selector:
-        entity:
-          filter:
-            - domain: zone
-    cover_entity:
-      name: Garage door entity
-      selector:
-        entity:
-          filter:
-            - domain: cover
-trigger:
-  - trigger: numeric_state
-    entity_id:
-      - !input distance_to_arrival_entity
-    below: !input distance_to_arrival
-    above: 0
-condition:
-  - condition: zone.in_zone
-    target:
-      entity_id: !input route_entity
-    options:
-      zone: !input route_zone
-actions:
-  - action: cover.open_cover
-    target:
-      entity_id: !input cover_entity
-mode: restart
-```
+- Disable the entities of that vehicle you do not need, so that Home Assistant stops requesting their fields.
+- On the **Fields** page for the vehicle in the [Teslemetry Console](https://teslemetry.com/console), remove fields or raise their **Minimum Interval Seconds**. Home Assistant requests a removed field again while its entity is enabled.
+- Move the vehicle to a higher Teslemetry plan.
