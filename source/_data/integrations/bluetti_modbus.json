@@ -15,7 +15,13 @@
     "modbus"
   ],
   "platforms": [
+    "binary_sensor",
     "diagnostics",
+    "number",
+    "select",
     "sensor"
+  ],
+  "discovery": [
+    "zeroconf"
   ]
 }

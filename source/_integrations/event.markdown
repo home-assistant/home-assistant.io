@@ -42,7 +42,7 @@ For buttons and doorbells, Home Assistant has standard event types. If the integ
 
 ## Device class
 
-The device class tells Home Assistant what kind of signal an event entity reports, such as a doorbell press. Home Assistant uses the device class to choose the icon, the default name, and readable names for the [event types](#event-types), such as **Ring**. Google Assistant, Alexa, and Apple Home use the device class to recognize doorbells.
+The device class tells Home Assistant what kind of signal an event entity reports, such as a doorbell press. Home Assistant uses the device class to choose the icon, the default name, and readable names for the [event types](#event-types), such as **Ring**. Google Home, Alexa, and Apple Home use the device class to recognize doorbells.
 
 The integration that provides the event entity sets the device class. When you create an event entity yourself with a [template helper](/integrations/template/), you choose the device class.
 
@@ -70,6 +70,10 @@ Each item shows the name you see in the Home Assistant interface, followed by th
 
 ## Event automation examples
 
+Use event entities to react to button presses, doorbell rings, and other events from your devices. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
 ### Automation: send a notification when the doorbell rings
 
 Use this automation to get a message on your phone whenever someone presses the doorbell.
@@ -79,25 +83,26 @@ Use this automation to get a message on your phone whenever someone presses the 
   - **Event type**: Ring
 - **Action**: Send a notification message
   - **Target**: My Device (`notify.my_device`)
+  - **Message**: `Someone is at the front door.`
 
 {% details "YAML example for a doorbell ring notification" %}
 
 {% example %}
 automation: |
-  - alias: "Notify me when the doorbell rings"
-    triggers:
-      - trigger: event.received
-        target:
-          entity_id: event.front_door_doorbell
-        options:
-          event_type:
-            - ring
-    actions:
-      - action: notify.send_message
-        target:
-          entity_id: notify.my_device
-        data:
-          message: "Someone is at the front door."
+  alias: "Notify me when the doorbell rings"
+  triggers:
+    - trigger: event.received
+      target:
+        entity_id: event.front_door_doorbell
+      options:
+        event_type:
+          - ring
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: "Someone is at the front door."
 {% endexample %}
 
 {% enddetails %}
@@ -110,23 +115,24 @@ Use this automation to activate a scene when a remote control button is pressed 
   - **Target**: Living room remote (`event.living_room_remote_on_button`)
   - **Event type**: Double press
 - **Action**: Activate scene
+  - **Target**: Living room movie (`scene.living_room_movie`)
 
 {% details "YAML example for activating a scene on a remote double press" %}
 
 {% example %}
 automation: |
-  - alias: "Activate movie scene on remote double press"
-    triggers:
-      - trigger: event.received
-        target:
-          entity_id: event.living_room_remote_on_button
-        options:
-          event_type:
-            - double_short_release
-    actions:
-      - action: scene.turn_on
-        target:
-          entity_id: scene.living_room_movie
+  alias: "Activate movie scene on remote double press"
+  triggers:
+    - trigger: event.received
+      target:
+        entity_id: event.living_room_remote_on_button
+      options:
+        event_type:
+          - double_short_release
+  actions:
+    - action: scene.turn_on
+      target:
+        entity_id: scene.living_room_movie
 {% endexample %}
 
 {% enddetails %}

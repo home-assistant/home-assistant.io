@@ -32,6 +32,7 @@ You must have a developer account to distribute the data.
    - **Application name**: [any name]
    - **Application description**: [any description]
    - **Registered URLs**: `https://my.home-assistant.io/redirect/oauth`
+     - Keep this URL when My Home Assistant is enabled, even if you access Home Assistant through a local IP address.
      - Do not test this URL. It won't work at this stage. It will be set up once you install the integration in Home Assistant.
    - **Change logo**: Optional
 6. **Save** your changes.
@@ -44,8 +45,11 @@ If you don't have [My Home Assistant](/integrations/my) on your installation,
 you can use `<HOME_ASSISTANT_URL>/auth/external/callback` as the redirect URI
 instead.
 
-The `<HOME_ASSISTANT_URL>` must be the same as used during the configuration/
-authentication process.
+Before starting setup or reauthentication, open Home Assistant using `<HOME_ASSISTANT_URL>` in your browser. The address must match the one registered with Withings, including `https://`, the hostname, and any port number.
+
+For example, if you registered `https://home.example.com/auth/external/callback`, start setup from `https://home.example.com`.
+
+Home Assistant uses your browser address to generate this callback. Opening Home Assistant through a local IP address generates an IP-based callback instead. Changing the **Internet** or **Local network** URL under {% my network title="**Settings** > **System** > **Network**" %} does not change this sign-in callback. The [webhook URL](#how-the-webhook-url-is-determined) used for data updates is separate.
 
 Withings will validate (with HTTP HEAD) these requirements each time you save your Withings developer account. When these checks fail, the Withings UI is not always clear about why.
 
@@ -110,6 +114,23 @@ Workout {% term calendar %} and the workout and activity sensors show if the lat
 The **Basal metabolic rate** sensor shows your estimated daily energy requirement at rest in kilocalories per day (kcal/day). It is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) and is created only when Withings returns this measurement.
 
 Withings lists basal metabolic rate as requiring its Advanced Biomarkers API plan. See [Withings' available health data](https://developer.withings.com/developer-guide/v3/data-api/all-available-health-data/) for supported devices and API availability.
+
+### Metabolic age
+
+The **Metabolic age** sensor shows the metabolic age that Withings estimates for you, in years. It is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) and is created only when Withings returns this measurement. To find out which devices measure it, see [Withings' available health data](https://developer.withings.com/developer-guide/v3/data-api/all-available-health-data/).
+
+### Sleep sensors that are disabled by default
+
+The following sleep sensors show data from your last night's sleep. They are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity). Like all sleep sensors, they are only created if there is sleep data from the last day.
+
+- **Total sleep time**: How long you slept, in hours.
+- **Time in bed**: How long you were in bed, in hours.
+- **Awake after sleep onset**: How long you were awake after you first fell asleep, in hours.
+- **Sleep efficiency**: How much of your time in bed you slept, in percent.
+- **REM sleep phases**: How many REM sleep phases you had.
+- **Out of bed count**: How many times you got out of bed.
+- **Heart rate variability at sleep start** and **Heart rate variability at sleep end**: Your average heart rate variability at the start and at the end of the night, in milliseconds.
+- **Apnea-hypopnea index**: How many times per hour your breathing stopped or became very shallow while you slept, in events per hour. Withings only provides this value in some regions and for some devices. If Withings has no value for the night, the sensor shows **Unknown**.
 
 ## Removing the integration
 

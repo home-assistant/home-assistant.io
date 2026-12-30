@@ -8,7 +8,7 @@ The **HomematicIP Cloud** {% term integration %} connects Home Assistant to the 
 
 ## Supported devices
 
-The integration works with Homematic IP devices that are paired with a Homematic IP access point or a Home Control Unit (`HmIP-HCU1`). The lists below group the devices by the type of entity they create. A single physical device often creates entities of several types: a wall thermostat appears under *Climate*, *Sensors*, and *Binary sensors*. If your device isn't listed, see [Report a new device or a missing value](#report-a-new-device-or-a-missing-value).
+The integration works with Homematic IP devices that are paired with a Homematic IP access point or a Home Control Unit (`HmIP-HCU1`). The lists below group the devices by the type of entity they create. A single physical device often creates entities of several types: a wall thermostat appears under *Climate*, *Sensors*, and *Binary sensors*. If your device isn't listed, see [troubleshooting](#troubleshooting).
 
 Groups you set up in the Homematic IP app appear as well: heating groups as climate entities, switching groups as switches, shutter groups as covers, and security groups as binary sensors.
 
@@ -18,14 +18,14 @@ Groups you set up in the Homematic IP app appear as well: heating groups as clim
 
 ### Binary sensors
 
-- Access point cloud connection and arming blocked (`HmIP-HAP`, `HmIP-HAP-B1`)
+- Access point cloud connection and arming blocked (`HmIP-HAP`, `HmIP-HAP-B1`, `HmIP-HAP2`)
 - Window and door contacts, including the rotary handle sensor (`HmIP-SWDO`, `HmIP-SWDO-PL`, `HmIP-SWDO-I`, `HmIP-SWDM`, `HmIP-SWDM-B2`, `HmIP-SRH`)
 - Contact interfaces (`HmIP-FCI1`, `HmIP-FCI6`, `HmIP-SCI`)
 - Smoke detectors (`HmIP-SWSD`, `HmIP-SWSD-2`)
 - Motion and presence sensors (`HmIP-SMI`, `HmIP-SMI55`, `HmIPW-SMI55`, `HmIP-SMO`, `HmIP-SMO-A`, `HmIP-SMO230-A`, `HmIP-SPI`, `HmIPW-SPI`)
 - Acceleration, tilt, and vibration sensors (`HmIP-SAM`, `HmIP-STV`, `ELV-SH-CTV`, `ELV-SH-TACO`)
 - Rain sensor (`HmIP-SRD`)
-- Water sensor (`HmIP-SWD`)
+- Water sensors (`HmIP-SWD`, `ELV-SH-CWD`)
 - Storm, sunshine, and rain of the weather sensors (`HmIP-SWO-B`, `HmIP-SWO-PL`, `HmIP-SWO-PR`)
 - Water alarm of the water stop and supply unit (`HmIP-WSS`, `HmIP-WSS-GB`)
 - Pluggable power supply monitoring (`HmIP-PMFS`)
@@ -40,7 +40,7 @@ Groups you set up in the Homematic IP app appear as well: heating groups as clim
 - Wall-mounted garage door controller (`HmIP-WGC`)
 - Full Flush Lock Controller door opener (`HmIP-FLC`)
 - Full Flush Door Controller door opener (`HmIP-FDC`)
-- Identify, which makes the device signal its location, on devices that support it
+- Identify, which makes the device signal its location, on devices that support it. Not available while Home Assistant has the restricted user role in the Homematic IP app. After changing the role, reload the integration.
 
 ### Climate
 
@@ -62,6 +62,7 @@ Floor heating actuators are operated through the climate group (`HMIP-FAL230-C6`
 ### Events
 
 - Button presses of remote controls, wall-mounted buttons, and other devices with push-buttons (`HmIP-RC8`, `HmIP-MOD-RC8`, `HmIP-WRC2`, `HmIPW-WRC2`, `HmIP-WRC6`, `HmIP-WRC6-230`, `HmIPW-WRC6`, `HmIP-WRCC2`, `HmIP-WRCR`, `HmIP-BRC2`, `HmIP-KRC4`, `HmIP-KRCA`, `HmIP-KRC-K`, `HmIP-DBB`, `HmIP-WGC`, `HmIP-WGS`, `HmIP-SMI55`, `ELV-SH-CRC`), see [Button events](#button-events)
+- Button presses of contact interfaces and wired input modules with inputs set to push-button mode in the Homematic IP app (`HmIP-FCI1`, `HmIP-FCI6`, `HmIPW-DRI16`, `HmIPW-DRI32`), see [Button events](#button-events)
 - Doorbell events for devices that expose a `DOOR_BELL_INPUT` channel, like `HmIP-DSD-PCB` and `HmIP-DBB`
 
 ### Fans
@@ -72,7 +73,7 @@ Floor heating actuators are operated through the climate group (`HMIP-FAL230-C6`
 
 - Dimming actuators (`HmIP-BDT`, `HmIP-FDT`, `HmIP-PDT`, `HmIP-DRDI3`)
 - Universal dimmer with push-button (`HmIP-UDI-PB2`)
-- Light strip and RGBW controllers (`HmIP-LSC`, `HmIP-RGBW`)
+- Light strip and RGBW controllers (`HmIP-LSC`, `HmIP-RGBW`); the `HmIP-LSC` also supports color temperature
 - Switch actuators with signal lamp or meter (`HmIP-BSL`, `HmIP-BSM`)
 - Status lights of wall-mounted remote controls (`HmIP-WRC6-230`, `HmIPW-WRC6`)
 - Light of the combination signalling device (`HmIP-MP3P`)
@@ -86,7 +87,8 @@ The Full Flush Lock Controller (`HmIP-FLC`) has no lock entity. Its lock state i
 
 ### Sensors
 
-- Access point duty cycle (`HmIP-HAP`, `HmIP-HAP-B1`)
+- Access point duty cycle (`HmIP-HAP`, `HmIP-HAP-B1`, `HmIP-HAP2`)
+- Access point client role, the role of Home Assistant in the Homematic IP user management, shown after setup or a reauthentication (`HmIP-HAP`, `HmIP-HAP-B1`, `HmIP-HAP2`)
 - Wall thermostats (`HmIP-WTH`, `HmIP-WTH-1`, `HmIP-WTH-2`, `HmIP-WTH-B`, `HmIPW-WTH`, `HmIP-BWTH`, `HmIP-WGT`, `HmIP-WGT-A`, `HmIP-WGTC`, `ALPHA-IP-RBG`, `ALPHA-IP-RBGa`)
 - Radiator thermostats (`HmIP-eTRV`, `HmIP-eTRV-2`, `HmIP-eTRV-3`, `HmIP-eTRV-C`, `HmIP-eTRV-CL`, `HmIP-eTRV-E`, `HmIP-eTRV-F`)
 - Temperature and humidity sensors (`HmIP-STH`, `HmIP-STHD`, `HmIP-STHO`, `HmIP-STHO-A`, `ELV-SH-CTH`)
@@ -99,7 +101,8 @@ The Full Flush Lock Controller (`HmIP-FLC`) has no lock entity. Its lock state i
 - Tilt angle and tilt state of the tilt and vibration sensors (`HmIP-STV`, `ELV-SH-CTV`, `ELV-SH-TACO`)
 - Power and energy of switch actuators with a meter (`HmIP-PSM`, `HmIP-PSM-CH`, `HmIP-PSM-IT`, `HmIP-PSM-UK`, `HmIP-PSM-PE`, `HmIP-PSMCO`, `HmIP-BSM`, `HmIP-BSM-I`, `HmIP-FSM`, `HmIP-FSM16`, `HmIP-USBSM`)
 - Energy and gas meter interface (`HmIP-ESI`)
-- Floor heating actuators, valve positions (`HMIP-FAL230-C6`, `HMIP-FAL230-C10`, `HMIP-FAL24-C6`, `HMIP-FAL24-C10`, `HMIP-FALMOT-C8`, `HMIP-FALMOT-C12`, `HmIPW-FALMOT-C12`)
+- Floor heating actuators, valve positions and valve adaptation state (`HmIP-FAL230-C6`, `HmIP-FAL230-C10`, `HmIP-FAL24-C6`, `HmIP-FAL24-C10`, `HmIP-FALMOT-C8`, `HmIP-FALMOT-C12`, `HmIPW-FALMOT-C12`)
+- Valve state of motorized floor heating actuators (`HmIP-FALMOT-C8`, `HmIP-FALMOT-C12`, `HmIPW-FALMOT-C12`)
 - Smoke detector dirt level (`HmIP-SWSD-2`)
 - Fine dust sensor (`HmIP-SFD`)
 - Soil moisture sensor (`ELV-SH-SMSI`)
@@ -193,7 +196,7 @@ To arm the alarm system anyway, use the [`homematicip_cloud.arm_anyway`](/action
 
 To control the `HmIP-DLD` door lock drive or the door openers of the `HmIP-FLC` and `HmIP-FDC`, allow Home Assistant to do so under **Access Control** in the Homematic IP app.
 
-The door opener is a button entity. If the access authorization has a PIN, use the `homematicip_cloud.pull_latch` action with its `pin` field instead, because the button cannot pass a PIN.
+The door opener is a button entity. If the access authorization has a PIN, use the [`homematicip_cloud.pull_latch`](/actions/homematicip_cloud.pull_latch/) action with its `pin` field instead, because the button cannot pass a PIN.
 
 ### Button events
 
@@ -360,24 +363,84 @@ The cloud limits how many requests an IP address may send. If it throttles your 
 - Presses of buttons that are directly paired to an actuator do not reach Home Assistant.
 - There is no double-press event. A double press arrives as two `short_release` events.
 
-## Report a new device or a missing value
+## Troubleshooting
 
-If a device shows up in the Homematic IP app but not in Home Assistant, or a value is missing, the [homematicip Python library](https://github.com/hahn-th/homematicip-rest-api) that the integration uses most likely does not support it yet.
+{% details "Setup doesn't continue after you press the button" %}
+
+### Symptom: Setup keeps waiting for the access point
+
+You pressed the button on the access point, but setup doesn't continue.
+
+#### Description
+
+If your installation has more than one access point, for example, an HmIP-HAP and an HmIPW-DRAP, only the primary access point can register with Home Assistant. The primary access point's LED is blue, and the other access points' LEDs are turquoise. The primary access point isn't always the HmIP-HAP.
+
+#### Resolution
+
+1. During setup, enter the primary access point's SGTIN under **Access point ID (SGTIN)**, then press the button on that access point.
+2. If the colors are hard to tell apart, try setting up the other access point.
+
+{% enddetails %}
+
+{% details "Can't control a lock or door opener" %}
+
+### Symptom: A lock or door opener does not react
+
+The device shows its state in Home Assistant, but nothing happens when you lock, unlock, or open it.
+
+#### Resolution
+
+1. Allow Home Assistant to control the device under **Access Control** in the Homematic IP app, see [door locks and door openers](#door-locks-and-door-openers).
+2. For the `HmIP-DLD`, also make sure that no PIN is set.
+
+{% enddetails %}
+
+{% details "All entities are unavailable" %}
+
+### Symptom: All HomematicIP Cloud entities are unavailable
+
+The entities of all your Homematic IP devices are unavailable at the same time.
+
+#### Description
+
+Home Assistant has lost the connection to the Homematic IP cloud.
+
+#### Resolution
+
+1. Check whether the Homematic IP app still reaches your devices.
+2. If the setup shows that the cloud is throttling your IP address, wait until the time in the message has passed. Home Assistant then reconnects by itself.
+
+{% enddetails %}
+
+{% details "A device or a value is missing" %}
+
+### Symptom: A device or value from the Homematic IP app is missing
+
+A device shows up in the Homematic IP app but not in Home Assistant, or a value is missing.
+
+#### Description
+
+The [homematicip Python library](https://github.com/hahn-th/homematicip-rest-api) that the integration uses most likely does not support it yet. Support for a device lands in the library first and reaches Home Assistant with a later release.
+
+#### Resolution
 
 1. Go to {% my integrations title="**Settings** > **Devices & services**" %}, open the **HomematicIP Cloud** integration, and select **Download diagnostics**. Device IDs, labels, locations, and tokens are replaced with placeholders, so you can share the file publicly.
 2. Open a [new issue](https://github.com/hahn-th/homematicip-rest-api/issues/new) on the library repository, name the device model and what you use it for, and attach the diagnostics file.
 
-Support for a device lands in the library first and reaches Home Assistant with a later release.
+{% enddetails %}
 
-## Troubleshooting
+### Create a debug log
 
-### Home Assistant cannot control a lock or door opener
+A debug log helps when you report a problem. If the integration is already set up, [enable debug logging](/docs/configuration/troubleshooting/#enabling-debug-logging) on its page.
 
-Allow Home Assistant to control the device under **Access Control** in the Homematic IP app. For the `HmIP-DLD`, also make sure that no PIN is set.
+If the problem happens during setup, there is no integration page yet. Before you start the setup, use the [Actions tab](/docs/tools/dev-tools/#actions-tab) in **Settings** > **Tools** to call the [`logger.set_level`](/actions/logger.set_level/) action, and download the log from {% my logs title="**Settings** > **System** > **Logs**" %} afterwards. The log level returns to normal after the next restart of Home Assistant.
 
-### All entities are unavailable
-
-Home Assistant has lost the connection to the Homematic IP cloud. Check whether the Homematic IP app still reaches your devices. If the setup shows that the cloud is throttling your IP address, wait until the time in the message has passed, Home Assistant then reconnects by itself.
+```yaml
+action: logger.set_level
+data:
+  homeassistant.components.homematicip_cloud: debug
+  homematicip: debug
+```
 
 ## Removing the integration
 

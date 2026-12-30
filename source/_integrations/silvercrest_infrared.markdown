@@ -1,22 +1,10 @@
 ---
-title: SilverCrest Infrared
 description: Integration to control SilverCrest infrared devices using an infrared emitter, and to use their remote in automations with an infrared receiver.
 ha_release: 2026.11
-ha_iot_class: Assumed state
-ha_codeowners:
-  - '@tr4nt0r'
 ha_domain: silvercrest_infrared
-ha_integration_type: device
-ha_categories:
-  - climate.fans_ventilation
-ha_config_flow: true
-ha_platforms:
-  - button
-  - event
-ha_quality_scale: bronze
 ---
 
-The **SilverCrest Infrared** {% term integration %} lets you control SilverCrest infrared devices with any infrared emitter previously configured in Home Assistant. With an infrared receiver, you can also use the device's remote to trigger automations.
+The **SilverCrest Infrared** {% term integration %} lets you control SilverCrest infrared devices with any infrared emitter previously configured in Home Assistant. With an infrared receiver, you can also use the device's remote to trigger automations. [SilverCrest](https://my-silvercrest.com) is a Lidl brand for household appliances and consumer electronics. The product range includes kitchen appliances, electronics, and smart home devices.
 
 Because the integration communicates over infrared, it operates in a one-way, fire-and-forget fashion: commands are sent to the device, but there is no feedback channel to confirm its current state. The integration therefore uses assumed states.
 
@@ -180,7 +168,7 @@ You press a button in Home Assistant, but the device does not respond.
    Home Assistant.
 2. Make sure the emitter is pointed at the device's infrared receiver and has
    a clear line of sight. For more details, see [About device placement and
-   coverage](/integrations/infrared/#about-device-placement-and-coverage).
+   coverage](/connectivity/infrared/#about-device-placement-and-coverage).
 
 {% enddetails %}
 
@@ -200,7 +188,7 @@ more information, see [Multiple fans](#multiple-fans).
 
 {% enddetails %}
 
-For additional troubleshooting steps and guidance, see the [infrared troubleshooting](/integrations/infrared/#troubleshooting) section.
+For additional troubleshooting steps and guidance, see the [infrared troubleshooting](/connectivity/infrared/#troubleshooting) section.
 
 If you need to report an issue, enable [debug logging](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics), then reload the integration. Reproduce the issue, then disable debug logging. The debug log file will download automatically.
 

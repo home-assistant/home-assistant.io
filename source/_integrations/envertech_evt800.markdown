@@ -121,6 +121,7 @@ This integration establishes a persistent TCP connection with the EVT800 in **TC
 - The integration does not support any actions for the device.
   - To execute any actions on the inverter, use the official EnverBridge or EnverView mobile app.
 - Requires sufficient solar input for operation. The inverter is not reachable at night or in low-light conditions.
+- The integration provides the power of each MPPT channel separately, not as a combined total. To get a total, add a [Combine the state of several sensors](/integrations/min_max/) helper that sums **DC Power MPPT 1** and **DC Power MPPT 2**.
 
 ## Troubleshooting
 

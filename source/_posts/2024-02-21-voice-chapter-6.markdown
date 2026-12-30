@@ -115,7 +115,7 @@ Our community [language leaders](https://developers.home-assistant.io/docs/voice
 
 ## Thank you
 
-Thank you to the Home Assistant community for subscribing to [Home Assistant Cloud][nabucasa] to support voice and development of Home Assistant, ESPHome and other projects in general.
+Thank you to the Home Assistant community for subscribing to [Home Assistant Link][nabucasa] (formerly known as Home Assistant Cloud) to support voice and development of Home Assistant, ESPHome and other projects in general.
 
 Thanks to our language leaders for extending the sentence support to all the various languages.
 

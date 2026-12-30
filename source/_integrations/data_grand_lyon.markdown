@@ -184,7 +184,11 @@ Alert text is published in French by the transport operator.
 The integration reports the alert type exactly as TCL publishes it. TCL labels roughly three alerts in four as a disruption, including a single stop being moved for months, so the label alone doesn't tell you how badly your journey is affected. Read the alert to judge. To react only to some causes, check the `Cause:` line of the event description, for example, with a template condition on `trigger.calendar_event.description`.
 {% endnote %}
 
-## Automation examples
+## Data Grand Lyon automation examples
+
+Use the transit sensors and the alert calendar to plan your trips. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
 
 ### Automation: Refresh data more frequently during a time window
 
@@ -194,8 +198,9 @@ Get fresher upcoming-departure data before your commute without raising the poll
 
 ### Automation: Get notified when a traffic alert starts on your line
 
-- **Trigger**: Calendar event started
-  - **Calendar**: Line C3 alerts
+- **Trigger**: Calendar
+  - **Event**: Event start
+  - **Entity**: Line C3 alerts (`calendar.line_c3_alerts`)
 - **Action**: Send a notification
   - **Message**: The summary of the alert
 

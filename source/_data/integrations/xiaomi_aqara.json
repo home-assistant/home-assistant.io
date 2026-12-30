@@ -3,7 +3,7 @@
   "name": "Xiaomi Gateway (Aqara)",
   "integration_type": "hub",
   "codeowners": [
-    "@danielhiversen",
+    "@Danielhiversen",
     "@syssi"
   ],
   "config_flow": true,

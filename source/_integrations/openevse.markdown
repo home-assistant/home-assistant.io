@@ -141,53 +141,76 @@ Home Assistant only enables or disables solar divert mode. It does not send sola
 
 ## OpenEVSE automation examples
 
+Use the charger entities to keep track of your car and to adjust charging to your electricity tariff. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
 ### Automation: Notify when your car is plugged in
 
 This automation sends a notification whenever a vehicle is connected to the charger.
 
+- **Trigger**: State changed
+  - **Entity**: OpenEVSE Vehicle connected (`binary_sensor.openevse_vehicle_connected`)
+  - **From**: Off
+  - **To**: On
+- **Action**: Send a notification via mobile_app_my_phone
+  - **Title**: `EV plugged in`
+  - **Message**: `Your car is now connected to the charger.`
+
+{% details "YAML example for notifying when your car is plugged in" %}
+
 {% example %}
-automation:
-  - alias: "Notify when EV is plugged in"
-    triggers:
-      - trigger: state
-        entity_id: binary_sensor.openevse_vehicle_connected
-        from: "off"
-        to: "on"
-    actions:
-      - action: notify.mobile_app_my_phone
-        data:
-          title: "EV plugged in"
-          message: "Your car is now connected to the charger."
+automation: |
+  alias: "Notify when EV is plugged in"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.openevse_vehicle_connected
+      from: "off"
+      to: "on"
+  actions:
+    - action: notify.mobile_app_my_phone
+      data:
+        title: "EV plugged in"
+        message: "Your car is now connected to the charger."
 {% endexample %}
+
+{% enddetails %}
 
 ### Automation: Lower the charge rate during peak hours
 
 This automation reduces the charge rate to 10A between 5 PM and 9 PM, then returns it to 32A afterwards. Adjust the times and current values to match your electricity tariff and your charger’s limits.
 
-{% example %}
-automation:
-  - alias: "OpenEVSE peak rate"
-    triggers:
-      - trigger: time
-        at: "17:00:00"
-    actions:
-      - action: number.set_value
-        target:
-          entity_id: number.openevse_charge_rate
-        data:
-          value: 10
+- **Trigger**: Time
+  - **At time**: `17:00:00`
+  - **Trigger ID**: `peak`
+- **Trigger**: Time
+  - **At time**: `21:00:00`
+  - **Trigger ID**: `off_peak`
+- **Action**: Set number value
+  - **Target**: OpenEVSE Charge rate (`number.openevse_charge_rate`)
+  - **Value**: The template from the YAML example, which sets 10 at the start of the peak hours and 32 at the end
 
-  - alias: "OpenEVSE off-peak rate"
-    triggers:
-      - trigger: time
-        at: "21:00:00"
-    actions:
-      - action: number.set_value
-        target:
-          entity_id: number.openevse_charge_rate
-        data:
-          value: 32
+{% details "YAML example for lowering the charge rate during peak hours" %}
+
+{% example %}
+automation: |
+  alias: "OpenEVSE peak rate"
+  triggers:
+    - trigger: time
+      at: "17:00:00"
+      id: peak
+    - trigger: time
+      at: "21:00:00"
+      id: off_peak
+  actions:
+    - action: number.set_value
+      target:
+        entity_id: number.openevse_charge_rate
+      data:
+        value: "{{ 10 if trigger.id == 'peak' else 32 }}"
 {% endexample %}
+
+{% enddetails %}
 
 ## Energy dashboard
 

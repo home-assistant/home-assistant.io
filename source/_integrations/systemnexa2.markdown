@@ -78,6 +78,122 @@ Host:
   - **Description**: Controls whether the onboard LED should be lit at any time.
   - **Available for devices**: all
 
+## System Nexa 2 automation examples
+
+Use the System Nexa 2 switches and settings together with the rest of your home. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Turning off the LEDs at night
+
+Turn off the indicator LEDs of your bedroom devices at 22:00, so they do not light up the bedroom at night.
+
+- **Trigger**: Time
+  - **At time**: `22:00`
+- **Action**: Turn off switch
+  - **Target**: Bedroom switch LED (`switch.bedroom_switch_led`) and Bedroom dimmer LED (`switch.bedroom_dimmer_led`)
+
+{% details "YAML example for turning off the LEDs at night" %}
+
+Replace the entity IDs with the ones of the LED switches of your devices.
+
+{% example %}
+automation: |
+  alias: "Turn off bedroom device LEDs at night"
+  triggers:
+    - trigger: time
+      at: "22:00:00"
+  actions:
+    - action: switch.turn_off
+      target:
+        entity_id:
+          - switch.bedroom_switch_led
+          - switch.bedroom_dimmer_led
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Turning on the LEDs in the morning
+
+Turn the indicator LEDs of your bedroom devices back on at 07:00.
+
+- **Trigger**: Time
+  - **At time**: `07:00`
+- **Action**: Turn on switch
+  - **Target**: Bedroom switch LED (`switch.bedroom_switch_led`) and Bedroom dimmer LED (`switch.bedroom_dimmer_led`)
+
+{% details "YAML example for turning on the LEDs in the morning" %}
+
+Replace the entity IDs with the ones of the LED switches of your devices.
+
+{% example %}
+automation: |
+  alias: "Turn on bedroom device LEDs in morning"
+  triggers:
+    - trigger: time
+      at: "07:00:00"
+  actions:
+    - action: switch.turn_on
+      target:
+        entity_id:
+          - switch.bedroom_switch_led
+          - switch.bedroom_dimmer_led
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Preheating the car on cold mornings
+
+Start the car heater at 06:30 on weekdays when the outdoor temperature is below 5 °C, and turn it off again after 30 minutes.
+
+- **Trigger**: Time
+  - **At time**: `06:30`
+- **Condition**: Numeric state
+  - **Entity**: Outdoor temperature (`sensor.outdoor_temperature`)
+  - **Below**: `5`
+- **Condition**: Time
+  - **Days of the week**: Monday, Tuesday, Wednesday, Thursday, and Friday
+- **Action**: Turn on switch
+  - **Target**: Garage car heater Relay (`switch.garage_car_heater_relay`)
+- **Action**: Wait for time to pass (delay)
+  - **Duration**: 30 minutes
+- **Action**: Turn off switch
+  - **Target**: Garage car heater Relay (`switch.garage_car_heater_relay`)
+
+{% details "YAML example for preheating the car on cold mornings" %}
+
+Replace the entity IDs with the ones of your outdoor temperature sensor and the relay of your car heater.
+
+{% example %}
+automation: |
+  alias: "Preheat car on cold mornings"
+  triggers:
+    - trigger: time
+      at: "06:30:00"
+  conditions:
+    - condition: numeric_state
+      entity_id: sensor.outdoor_temperature
+      below: 5
+    - condition: time
+      weekday:
+        - mon
+        - tue
+        - wed
+        - thu
+        - fri
+  actions:
+    - action: switch.turn_on
+      target:
+        entity_id: switch.garage_car_heater_relay
+    - delay:
+        minutes: 30
+    - action: switch.turn_off
+      target:
+        entity_id: switch.garage_car_heater_relay
+{% endexample %}
+
+{% enddetails %}
+
 ## Known limitations
 
 Currently this integration does not support the following functionality:
@@ -93,69 +209,6 @@ Currently this integration does not support the following functionality:
 ## Data updates
 
 **System Nexa 2** devices push data directly to Home Assistant, enabling immediate updates for device state changes such as relay state and settings (433 MHz, cloud access, physical button, and LED).
-
-## Examples
-
-### Turn off LEDs at night
-
-Automatically turn off device indicator LEDs during nighttime to reduce light pollution in bedrooms.
-
-```yaml
-automation:
-  - alias: "Turn off bedroom device LEDs at night"
-    triggers:
-      - trigger: time
-        at: "22:00:00"
-    actions:
-      - action: switch.turn_off
-        target:
-          entity_id:
-            - switch.bedroom_switch_led
-            - switch.bedroom_dimmer_led
-
-  - alias: "Turn on bedroom device LEDs in morning"
-    triggers:
-      - trigger: time
-        at: "07:00:00"
-    actions:
-      - action: switch.turn_on
-        target:
-          entity_id:
-            - switch.bedroom_switch_led
-            - switch.bedroom_dimmer_led
-```
-
-### Car heater automation based on temperature
-
-Start the car heater automatically before your morning commute when outdoor temperature is low.
-
-```yaml
-automation:
-  - alias: "Preheat car on cold mornings"
-    triggers:
-      - trigger: time
-        at: "06:30:00"
-    conditions:
-      - condition: numeric_state
-        entity_id: sensor.outdoor_temperature
-        below: 5
-      - condition: time
-        weekday:
-          - mon
-          - tue
-          - wed
-          - thu
-          - fri
-    actions:
-      - action: switch.turn_on
-        target:
-          entity_id: switch.garage_car_heater
-      - delay:
-          minutes: 30
-      - action: switch.turn_off
-        target:
-          entity_id: switch.garage_car_heater
-```
 
 ## Troubleshooting
 
