@@ -8,8 +8,36 @@ The **Synology DSM** {% term integration %} provides access to various statistic
 
 {% include integrations/config_flow.md %}
 
+{% configuration_basic %}
+Host:
+  description: "The hostname or IP address of your Synology NAS. For example: `192.168.1.100` or `diskstation`."
+Port:
+  description: "The port of the DSM web interface. Leave empty to use the default port (`5000`, or `5001` when using SSL)."
+Username:
+  description: "The DSM user Home Assistant uses to connect. The user must be a member of the administrators group."
+Password:
+  description: "The password of the DSM user."
+Uses an SSL certificate:
+  description: Connect to DSM over HTTPS.
+Verify SSL certificate:
+  description: "Verify the SSL certificate of the NAS. Disable this when the NAS uses a self-signed certificate."
+{% endconfiguration_basic %}
+
+{% include integrations/option_flow.md %}
+
+{% configuration_basic %}
+Path:
+    description: "Define the path in the selected shared folder. It will be created automatically if it does not exist."
+Shared folder:
+    description: "Select the shared folder where Home Assistant backups should be stored."
+Monitor external USB drives:
+    description: "Create sensors for external USB drives connected to the NAS. Turn this off to let external USB drives hibernate, as querying them wakes them up."
+Quality level of camera snapshots:
+    description: "The quality of the snapshots taken from Surveillance Station cameras (0: high, 1: medium, 2: low)."
+{% endconfiguration_basic %}
+
 {% warning %}
-This sensor will wake up your Synology NAS if it's in hibernation mode.
+This integration will wake up your Synology NAS if it's in hibernation mode.
 
 The default polling interval is 15 minutes. You can also [define a custom polling interval](/common-tasks/general/#defining-a-custom-polling-interval) if needed.
 
@@ -128,13 +156,15 @@ For each camera added in [Surveillance Station](https://www.synology.com/surveil
 
 ## Buttons
 
-### Button `reboot`
+### Restart
 
-Reboot the NAS.
+Restarts the NAS.
 
-### Button `shutdown`
+### Shut down
 
-Shutdown the NAS.
+Shuts down the NAS.
+
+To restart or shut down the NAS from an automation or a script, target the button entity with the [**Press button**](/actions/button.press/) action.
 
 ## Selects
 
@@ -143,6 +173,22 @@ Shutdown the NAS.
 - **Fan speed mode**
   - **Description**: The mode of the system fan speed, if your NAS supports it.
   - **Options**: Low-Power mode (_only supported on some devices_), Quiet mode, Cool mode, Full-speed mode.
+
+## Updates
+
+### DSM update
+
+Entity showing the installed DSM version and the latest version available for your NAS, with a link to the release notes.
+
+### Package updates
+
+An entity is created for each package installed on the NAS and named after the package, like **Audio Station update**. It shows the installed version and the latest version available in Package Center. Where available, it includes the release notes and a link to the full release notes on the Synology website. Packages that Package Center doesn't list are not included. Entities are added automatically for packages you install later, and the entity of a package you uninstall becomes unavailable.
+
+The latest version is unknown if the NAS can't load the Package Center catalog, for example without internet access, or if the package isn't in it, such as packages from other sources.
+
+{% note %}
+The update entities are read-only. Installing updates from Home Assistant isn't supported, so they don't appear under **Settings** > **Updates**. You can still see them on the device page and use them in automations.
+{% endnote %}
 
 ## Media source
 

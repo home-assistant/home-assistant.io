@@ -78,7 +78,7 @@ Top P:
 Store requests and responses in OpenAI:
   description: If enabled, OpenAI stores requests and responses and you can view them in your OpenAI dashboard logs. Disabled by default.
 Service tier:
-  description: The available service tiers are Auto, Standard, Flex, and Priority. Flex tier offers lower costs in exchange for slower response times, which can be useful for background automations. [Priority processing](https://openai.com/api-priority-processing/) delivers significantly lower and more consistent latency than the Standard tier at a higher price. Auto is the default value, which uses the [project settings](https://platform.openai.com/settings/organization/projects). See the [Pricing](https://developers.openai.com/api/docs/pricing) for details on the supported models. When the selected tier is unavailable due to capacity or ramp rate limits, the request is processed at the Standard tier, and you are charged the Standard tier price.
+  description: The available service tiers are Auto, Standard, Flex, Priority, and Ultrafast. Flex tier offers lower costs in exchange for slower response times, which can be useful for background automations. [Priority processing](https://openai.com/api-priority-processing/) delivers significantly lower and more consistent latency than the Standard tier at a higher price. Auto is the default value, which uses the [project settings](https://platform.openai.com/settings/organization/projects). [Ultrafast mode](https://developers.openai.com/api/docs/guides/ultrafast-mode) is the fastest service tier and has separate rate limits and an even higher price. See the [Pricing](https://developers.openai.com/api/docs/pricing) for details on the supported models. If the Flex or Priority tier is unavailable, the request goes to the Standard tier. You will then be charged the Standard tier price. The Ultrafast tier will first try to downgrade to the Priority tier.
 Pro mode:
   description: Perform more model work to improve reliability on difficult tasks and return a single final answer. Enable it when quality matters more than latency and token usage. Pro mode aggregates the model work performed to produce the final answer and bills those tokens at the selected model’s standard token rates. Pro mode performs more model work than standard mode, increasing token usage and cost. This parameter is only applicable to GPT-5.6 and above; existing Pro model IDs keep their current behavior and pricing.
 Enable web search:
@@ -114,13 +114,12 @@ The Text-to-speech (TTS) subentries have the following configuration options:
 
 {% configuration_basic %}
 Instructions:
-  description: Instructions for the AI on how it should read your text. You can prompt the model to control aspects of speech, including accent, emotional range, intonation, impressions, speed of speech, tone, whispering, and more. Templates are not supported here.
+  description: Describe in plain text how you want the voice to sound. For example, you can ask it to speak calmly or to whisper.
+Model:
+  description: The Realtime model with audio output support to use for TTS. Leave this field empty to use the default.
 Speed:
-  description: Additionally adjust the speed of the generated speech. Accepts values between 0.25 and 4.0, where 1.0 is the default speed.
-
+  description: Set the speaking speed from 0.25 to 1.5 times normal speed. The default is 1.0.
 {% endconfiguration_basic %}
-
-Text-to-speech always uses the `gpt-4o-mini-tts` model.
 
 The AI task evaluation subentries have the following configuration options:
 
@@ -135,7 +134,7 @@ You can use the OpenAI integration to [talk to Super Mario and, if desired, have
 
 ## Known limitations
 
-- Some older models are not supported, for example, `o1-mini`, `o1-preview`, and the realtime preview models. If you select one of them, Home Assistant shows **This model is not supported, please select a different model**.
+- Some models are not supported, for example, `chat-latest`. If you select one of them, Home Assistant shows **This model is not supported, please select a different model**.
 
 ## Troubleshooting
 

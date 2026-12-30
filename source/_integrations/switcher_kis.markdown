@@ -28,6 +28,7 @@ The following devices are known to be supported by the integration:
 - Switcher Light SL02
 - Switcher Light SL02 Mini
 - Switcher Light SL03
+- Switcher Light SL04
 - Switcher Heater
 
 ## Prerequisites
@@ -43,6 +44,7 @@ To enhance security, certain Switcher devices require a token for operation. The
 - Switcher Light SL02
 - Switcher Light SL02 Mini
 - Switcher Light SL03
+- Switcher Light SL04
 - Switcher Heater
 
 To integrate your token-based Switcher devices with Home Assistant, you'll need the following information:
@@ -89,21 +91,16 @@ For Switcher light control devices (Switcher Runner S11, Switcher Runner S12, an
 
 ### Sensors
 
-For Switcher power control devices (Switcher Power Plug, Switcher Touch, Switcher V2/V4, Switcher Mini, Switcher Heater) the integration provides the following sensors:
-| Sensor Name         | Description                                            | Example           |
-| ------------------- | ------------------------------------------------------ | ----------------- |
-| `Auto Shutdown`*    | The auto shutdown time limit configured on the device  | 01:30:00          |
-| `Remaining Time`*   | Time remaining to shutdown (auto or timer)             | 01:29:41          |
-| `Electric Current`  | The electric current in amps                           | 12.5 A            |
-| `Power Consumption` | The power consumption in watts                         | 2756 W            |
+For Switcher power control devices (Switcher Power Plug, Switcher Touch, Switcher V2/V4, Switcher Mini, Switcher Heater), the integration provides the following sensors:
 
-*Currently not supported for Switcher Power Plug
+- **Shutdown time**: The date and time when the device will turn off, either by auto shutdown or by a timer. The sensor is **Unknown** when no timer is running. Not available for Switcher Power Plug.
+- **Auto-off**: The auto shutdown time limit configured on the device, shown in minutes by default. This sensor is disabled by default. Not available for Switcher Power Plug.
+- **Electric current**: The electric current in amperes, for example 12.5 A.
+- **Power consumption**: The power consumption in watts, for example 2756 W.
 
-For Switcher Breeze the integration provides the following sensor:
-| Sensor Name           | Description                                            | Example           |
-| --------------------- | ------------------------------------------------------ | ----------------- |
-| `Current temperature` | The current temperature in celsius                     | 25.0 °C           |
+For Switcher Breeze, the integration provides the following sensor:
 
+- **Current temperature**: The current temperature in degrees Celsius, for example 25.0 °C.
 
 ### Switches
 
@@ -123,7 +120,9 @@ Switcher devices work well with automations. Here are a few ideas to get you sta
 
 Have hot water ready in the morning, without leaving the water heater on all night. On weekdays at 6:00, this automation turns on the water heater for 45 minutes. The water heater then turns itself off.
 
-- **Trigger**: Time: at 06:00 on weekdays
+- **Trigger**: Time
+  - **At time**: 06:00
+  - **Days of the week**: Monday, Tuesday, Wednesday, Thursday, and Friday
 - **Action**: Turn on with timer
   - **Target**: Water heater (`switch.switcher_kis_boiler`)
   - **Timer**: 45
@@ -156,7 +155,7 @@ automation: |
 
 Close the shutters when the sun goes down.
 
-- **Trigger**: Sun: at sunset
+- **Trigger**: Sunset
 - **Action**: Close cover
   - **Target**: Living room shutter (`cover.living_room_shutter`)
 
@@ -180,7 +179,8 @@ automation: |
 
 Start cooling the bedroom before you go to bed. Every day at 21:30, this automation sets the air conditioner to cool to 24 °C.
 
-- **Trigger**: Time: at 21:30
+- **Trigger**: Time
+  - **At time**: 21:30
 - **Action**: Set thermostat target temperature
   - **Target**: Bedroom air conditioner (`climate.bedroom_air_conditioner`)
   - **Temperature**: 24
@@ -211,9 +211,16 @@ If the Switcher Breeze misses a command from the air conditioner's own remote, t
 
 Adjust the power thresholds to match your air conditioner. Choose a turn-off threshold below the power the air conditioner uses when only the fan is running, so the state does not change while the air conditioner pauses cooling.
 
-- **Triggers**:
-  - Numeric state: Air conditioner power above 30 W for 2 minutes, with the trigger ID `on`
-  - Numeric state: Air conditioner power below 10 W for 5 minutes, with the trigger ID `off`
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Air conditioner power (`sensor.air_conditioner_power`)
+  - **Above**: 30
+  - **For at least**: 2 minutes
+  - **Trigger ID**: `on`
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Air conditioner power (`sensor.air_conditioner_power`)
+  - **Below**: 10
+  - **For at least**: 5 minutes
+  - **Trigger ID**: `off`
 - **Action**: Choose
   - **Option 1**: Triggered by `on`
     - **Action**: Press button
@@ -260,6 +267,35 @@ automation: |
 
 {% enddetails %}
 
+### Show the remaining time as a countdown
+
+The **Shutdown time** sensor shows when the device will turn off. If you prefer a countdown in `HH:MM:SS` format, you can create a [template sensor](/integrations/template/) based on the **Shutdown time** sensor. The example below updates every 5 seconds and shows `00:00:00` when no timer is running. Replace `sensor.water_heater_shutdown_time` with the entity ID of your **Shutdown time** sensor.
+
+Add the following to your {% term "`configuration.yaml`" %}:
+
+{% include integrations/restart_ha_after_config_inclusion.md %}
+
+```yaml
+template:
+  - triggers:
+      - trigger: time_pattern
+        seconds: "/5"
+      - trigger: state
+        entity_id: sensor.water_heater_shutdown_time
+    sensor:
+      - name: "Water heater remaining time"
+        unique_id: water_heater_remaining_time
+        icon: mdi:av-timer
+        state: >
+          {% set entity = 'sensor.water_heater_shutdown_time' %}
+          {% set s = 0 %}
+          {% if has_value(entity) %}
+            {% set left = states(entity) | as_datetime - now() %}
+            {% set s = [left.total_seconds() | int, 0] | max %}
+          {% endif %}
+          {{ '%02d:%02d:%02d' % (s // 3600, s % 3600 // 60, s % 60) }}
+```
+
 ## Data updates
 
 Switcher devices push their state to Home Assistant. Each device broadcasts its current status on the local network every few seconds, and the integration updates the entities as soon as a broadcast is received. There is no polling.
@@ -271,7 +307,7 @@ If Home Assistant does not receive a broadcast from a device for 30 seconds, the
 - The integration relies on broadcasts from the Switcher devices, so Home Assistant and the devices need to be on the same local network. If they are on different networks, like separate VLANs or subnets, you need to forward the broadcast traffic between them. For details, see [Devices are not discovered or become unavailable](#devices-are-not-discovered-or-become-unavailable).
 - The Switcher Breeze picks up commands from the air conditioner's own remote to keep its state up to date. If it misses a command, for example because the remote was not pointed toward it, the state in Home Assistant can go out of sync. Use the **Assume on** and **Assume off** buttons to correct it. To correct it automatically, see [Keep the air conditioner state in sync using a power sensor](#automation-keep-the-air-conditioner-state-in-sync-using-a-power-sensor).
 - The Switcher Breeze climate entity is only created if the integration supports the air conditioner remote selected in the Switcher app. If the remote is not supported, a warning is logged and no climate entity is created.
-- The **Set auto-off** and **Turn on with timer** actions, and the **Auto Shutdown** and **Remaining Time** sensors, are not available for the Switcher Power Plug.
+- The **Set auto-off** and **Turn on with timer** actions, and the **Shutdown time** and **Auto-off** sensors, are not available for the Switcher Power Plug.
 - Switcher lights can only be turned on and off. Brightness and color control are not supported.
 - The integration does not support changing device settings that are only available in the Switcher app, like schedules.
 

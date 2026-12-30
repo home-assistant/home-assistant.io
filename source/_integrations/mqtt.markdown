@@ -60,6 +60,7 @@ Your first step to get MQTT and Home Assistant working is to choose a broker.
 
 The easiest option is to install the official Mosquitto Broker app for Home Assistant (formerly known as Mosquitto Broker add-on). You can choose to set up and configure this app automatically when you set up the MQTT integration. Home Assistant will automatically generate and assign a safe username and password, and no further attention is required. This also works if you have already set up this app yourself in advance.
 You can set up additional logins for your MQTT devices and services using the [Mosquitto app configuration](https://my.home-assistant.io/redirect/supervisor_addon/?addon=core_mosquitto).
+Home Assistant can also connect to the Mosquitto app through a Unix socket instead of the network. See [Connecting through a Unix socket](#connecting-through-a-unix-socket).
 
 {% important %}
 When MQTT is set up with the official Mosquitto MQTT broker app, the broker's credentials are generated and kept secret. If the official Mosquitto MQTT broker needs to be re-installed, make sure you save a copy of the app user options, like the additional logins. After re-installing the app, the MQTT integration will automatically update the new password for the re-installed broker. It will then reconnect automatically.
@@ -82,11 +83,17 @@ There are [at least two](https://issues.apache.org/jira/browse/AMQ-6360) [issues
 
 MQTT broker settings are configured when the MQTT integration is first set up and can be changed later if needed.
 
-Add the MQTT integration, then provide your broker's hostname (or IP address) and port and (if required) the username and password that Home Assistant should use. To change the settings later, follow these steps:
+Add the MQTT integration. On Home Assistant OS, first select **Manually enter the MQTT broker connection details**. Then choose how Home Assistant connects to your broker:
+
+- **Over the network (hostname or IP address)**: Provide your broker's hostname (or IP address), optionally the port (default `1883`), and (if required) the username and password that Home Assistant should use.
+- **Through a unix socket**: Provide the path of the Unix socket of your broker and (if required) the username and password that Home Assistant should use. See [Connecting through a Unix socket](#connecting-through-a-unix-socket).
+
+To change the settings later, follow these steps:
 
 1. Go to **{% my integrations title="Settings > Devices & services" %}**.
 2. Select the MQTT integration.
-3. Reconfigure the MQTT broker settings via {% my integrations title="**Settings** > **Devices & services**" %}, select {% icon "mdi:dots-vertical" %}, and select **Reconfigure**.
+3. Select {% icon "mdi:dots-vertical" %} **Menu**, and then select **Reconfigure**.
+4. Select **Over the network (hostname or IP address)** or **Through a unix socket**. The configured option is marked with a check mark (✓). During an automatic fallback to the network, the Unix socket stays marked, because it is still the configured option.
 
 MQTT subentries can also be reconfigured. Additional entities can be added, or an entity can be removed from the sub entry. Each MQTT subentry holds one MQTT device. The MQTT device must have at least one entity.
 
@@ -96,7 +103,7 @@ If you experience an error message like `Failed to connect due to exception: [SS
 
 ### Other broker configuration settings
 
-Additional broker configuration options include setting a custom client ID, configuring a client certificate and key for authentication, and enabling TLS validation of the broker's certificate to ensure a secure connection. To access these settings, open the MQTT broker settings, and expand **Other settings**.
+Additional broker configuration options include setting a custom client ID, configuring a client certificate and key for authentication, and enabling TLS validation of the broker's certificate to ensure a secure connection. To access these settings, open the MQTT broker settings, and expand **Other settings**. The client certificate, TLS, and WebSocket settings are only available when Home Assistant connects over the network. The client ID and keep alive settings are also available when Home Assistant connects through a Unix socket.
 
 #### Alternative client ID
 
@@ -109,6 +116,7 @@ The time in seconds between sending keep alive messages for this client. The def
 #### Broker certificate validation
 
 To enable a secure connection to the broker, the broker certificate should be validated. If your broker uses a trusted certificate, then choose **Auto**. This validates the broker certificate against the bundled certificate authority (CA) certificates. If a self-signed certificate is used, select **Custom**. A custom PEM- or DER-encoded CA certificate can be uploaded. Select **Next** to show the control to upload the CA certificate.
+Instead of uploading the CA certificate, you can enter the path to a PEM-encoded CA certificate file in **Custom CA certificate file path**, for example `/ssl/mqtt_ca.crt`. You cannot upload a CA certificate and enter a file path at the same time.
 If the server certificate does not match the hostname then validation will fail. To allow a connection without the verification of the hostname, turn the **Ignore broker certificate validation** switch on.
 
 #### MQTT Protocol
@@ -119,6 +127,28 @@ Home Assistant requires that your broker supports MQTT protocol version `5`. Mos
 
 With a secure broker connection, it is possible to use a client certificate for authentication. To set the client certificate and private key, turn on the option **Use a client certificate** and select **Next** to reveal file upload controls. A client certificate and the corresponding private key must be uploaded together. Both client certificate and private key must be either PEM- or DER-encoded. If the private key is encrypted with a password, ensure you supply the correct password when uploading the client certificate and key files.
 
+Instead of uploading the client certificate and private key, you can load them from files. Enter the paths in **Client certificate file path** and **Private key file path**, for example `/ssl/mqtt_client.crt` and `/ssl/mqtt_client.key`. Loading certificates from files makes it easier to renew them, as you only need to replace the files. Keep the following in mind:
+
+- The files must be PEM-encoded, and the private key file must not be encrypted with a password.
+- The file paths must be absolute, for example `/ssl/mqtt_client.crt`.
+- For each certificate or key, either upload a file or enter a file path, not both.
+- The client certificate and private key must both be uploaded, or both be loaded from files.
+- The client certificate and private key files are only used when **Use a client certificate** is turned on. The CA certificate file is only used when **Broker certificate validation** is set to **Custom**.
+- The files are loaded when MQTT is set up. A renewed certificate is used after MQTT is reloaded or Home Assistant is restarted. If the files cannot be loaded when MQTT is set up, for example while they are being renewed, Home Assistant retries setting up MQTT.
+
+To learn how to create client certificates and set up the Mosquitto broker to require them, see [Setting up client certificate authentication](#setting-up-client-certificate-authentication).
+
+#### Client certificate expiry
+
+Home Assistant checks when the loaded client certificate expires, when MQTT is set up and once a day after that. If the client certificate expires within 30 days, or within the last third of its validity for certificates that are valid for a shorter time, a [repair issue](/integrations/repairs/) is created:
+
+- If the client certificate was uploaded, upload a renewed client certificate and private key by reconfiguring the MQTT broker settings.
+- If the client certificate is loaded from a file, and a renewed certificate is installed in that file, the repair offers to reload MQTT, so the renewed certificate is used.
+- If the client certificate is loaded from a file, but no renewed certificate is installed yet, replace the client certificate and private key files with renewed ones.
+- If the installed client certificate, private key, or CA certificate file cannot be loaded, or the client certificate and private key do not match, the repair tells you which file has a problem. MQTT keeps using the certificate that was loaded, but might not start correctly after a restart until the files are fixed. The files are checked once a day. To check them right away after fixing them, reload the MQTT integration.
+
+Because the check runs once a day, certificates that are valid for less than 3 days can expire before a repair issue is created. If you use such short-lived certificates, reload the MQTT integration after each renewal, for example with an automation.
+
 #### Using WebSockets as transport
 
 You can select `websockets` as the transport method if your MQTT broker supports it. When you select `websockets` and select **Next**, you will be able to add a WebSockets path (default is `/`) and WebSockets headers (optional). The target WebSockets URI `ws://{broker}:{port}{ws_path}` is built with the `broker`, `port`, and `ws_path` (WebSocket path) settings.
@@ -127,6 +157,159 @@ To configure the WebSocket's headers, supply a valid JSON dictionary string. For
 {% note %}
 A configured client certificate will only be active if broker certificate validation is enabled.
 {% endnote %}
+
+### Connecting through a Unix socket
+
+Instead of connecting over the network, Home Assistant can connect to the MQTT broker through a Unix socket. The broker must listen on a Unix socket, and Home Assistant must be able to access the socket file.
+
+To connect through a Unix socket, add the MQTT integration or reconfigure it as described in [Broker configuration](#broker-configuration), and select **Through a unix socket**. Then enter the following:
+
+- **Socket path**: The absolute path of the Unix socket of your broker, as seen from Home Assistant, for example `/share/core-mosquitto/mosquitto.sock`.
+- **Username** and **Password**: The login that Home Assistant uses to connect to the broker, if required.
+- **Other settings** (optional): A custom [client ID](#alternative-client-id) and the [keep alive](#keep-alive) time. To access these settings, expand **Other settings**.
+
+If no Unix socket is found at the path you entered, Home Assistant shows an error. Check that the path is correct and absolute, and that the socket is accessible to Home Assistant.
+
+Connections through a Unix socket do not use TLS, a client certificate, or WebSockets. The host, port, TLS, and WebSocket settings are kept, and are used again when you switch back to a connection over the network, but they are ignored as long as the Unix socket is in use.
+
+To switch back to a connection over the network, reconfigure the MQTT broker settings and select **Over the network (hostname or IP address)**.
+
+#### Turning on the Unix socket in the Mosquitto broker app
+
+The Mosquitto broker app has an optional **Unix socket** option, which is turned off by default. When you turn it on, the app creates a Unix socket at `/share/<app hostname>/mosquitto.sock` in addition to its network ports. For the official Mosquitto broker app, the socket is `/share/core-mosquitto/mosquitto.sock`. Home Assistant sees the same path.
+
+{% warning %}
+Every app with write access to the `share` folder can replace the socket and capture the login of a client that connects through it. Only turn on the **Unix socket** option if you trust all apps that have this access.
+{% endwarning %}
+
+1. Go to {% my supervisor_addon title="**Settings** > **Apps** > **Mosquitto broker**" addon="core_mosquitto" %} and select the **Configuration** tab.
+2. Turn on **Show unused optional configuration options**. The **Unix socket** option is hidden until it is set.
+3. Turn on the **Unix socket** option.
+4. Save the configuration and restart the app.
+
+Keep the following in mind:
+
+- The app needs read and write access to the `share` folder to create the socket.
+- The socket is owned by `root` and the `root` group, and is readable and writable by both. Other users cannot connect. Home Assistant Core runs as `root`, so it can connect. Apps that run as another user and are not in the `root` group cannot connect through the socket.
+- Connections through the socket use the same logins as the network ports.
+
+#### Connecting to the Unix socket of the Mosquitto broker app
+
+When the app offers a Unix socket that Home Assistant can reach, the automatic setup of the MQTT integration and the discovery of the app ask how Home Assistant connects. Select **Through the unix socket (recommended)** to use the socket, or **Over the network**. Existing MQTT integration entries are not converted automatically. To use the Unix socket for an existing entry, reconfigure the MQTT broker settings and select **Through a unix socket**.
+
+If the MQTT integration already connects to the Mosquitto broker app over the network, and the app offers a Unix socket, Home Assistant shows the repair **The Mosquitto broker app offers a unix socket** when the MQTT integration is set up. Open {% my repairs title="**Settings** > **System** > **Repairs**" %} and select **Submit** to connect through the Unix socket. The network settings are kept, so Home Assistant connects over the network if the Unix socket is not available. Home Assistant only shows this repair if the host, port, and username of the MQTT broker settings match the Mosquitto broker app. For other entries, for example an entry that uses an additional login of the app, reconfigure the MQTT broker settings manually.
+
+#### Adding a Unix socket listener to a standalone Mosquitto broker
+
+If you run Mosquitto yourself, add a Unix socket listener to your Mosquitto configuration. Mosquitto creates the socket file when it starts:
+
+```text
+listener 1883 localhost
+listener 0 /path/to/mosquitto.sock
+protocol mqtt
+```
+
+Adding a `listener` line disables the default listener of Mosquitto, which accepts connections on port `1883` from the local machine only. The `listener 1883 localhost` line in the example keeps that behavior. If your existing listener uses another port or address, use those values instead. If your configuration has the global options `port` or `bind_address`, remove them and move their values into the `listener` line. If your configuration already has `listener` lines, keep them and only add the Unix socket listener.
+
+As soon as a `listener` is defined, Mosquitto 2.x no longer allows anonymous connections by default. If your broker used the default listener without authentication settings, configure authentication first, for example with a `password_file`. Otherwise both your existing clients and the connection through the Unix socket are rejected. Use the same authentication settings as for your other listeners. Restart Mosquitto to apply the changes. Then enter the path of the socket as **Socket path** in the MQTT broker settings.
+
+Home Assistant must be able to read and write the socket path. If Home Assistant runs in a container, make the path available to the container, for example by mounting the folder that contains the socket as a shared volume in both containers, and enter the path as seen from Home Assistant.
+
+#### Fallback to the network connection
+
+If Home Assistant cannot connect through the Unix socket of the Mosquitto broker app, Home Assistant connects over the network instead, as long as the broker is reachable that way. The saved hostname must match the hostname advertised by the Mosquitto broker app. Home Assistant then checks whether it can connect using the saved port and login. Entries created by the app setup or discovery, and entries that were switched from the network to the Unix socket, have these settings. An entry that was set up manually with only a socket path has no hostname, so it has no fallback. If the broker rejects the login through the Unix socket, Home Assistant asks you to reauthenticate instead.
+
+The broker settings are not changed. Home Assistant keeps checking the Unix socket, and switches back as soon as it can connect through it. After a restart, Home Assistant always tries the Unix socket first.
+
+This happens, for example, when the **Unix socket** option of the app is turned off. This is also the default after the app is reinstalled, so turn the option on again after you reinstall the app. If the app no longer offers a Unix socket, Home Assistant creates the repair **The MQTT unix socket is not available**. Open {% my repairs title="**Settings** > **System** > **Repairs**" %} and select **Submit** to make the connection over the network permanent. Submitting the repair replaces the saved hostname, port, username, and password with the values the Mosquitto broker app reports. If you use a custom login or another port, for example a TLS port, do not submit the repair. Reconfigure the network connection instead, as described in [Broker configuration](#broker-configuration). If you turn on the **Unix socket** option again instead, Home Assistant switches back to the Unix socket and removes the repair.
+
+### Setting up client certificate authentication
+
+With client certificate authentication, the MQTT broker only accepts clients that present a certificate signed by a certificate authority (CA) that the broker trusts. Public certificate authorities, like Let's Encrypt, do not issue client certificates. You create your own CA, and use it to sign a certificate for the broker and a certificate for Home Assistant.
+
+The steps below use [OpenSSL](https://www.openssl.org/). You can run the commands on your computer, or on your Home Assistant system using the [Terminal & SSH app](https://my.home-assistant.io/redirect/supervisor_addon/?addon=core_ssh).
+
+#### Creating the certificates
+
+1. Create the CA certificate and its private key. The CA certificate is valid for 10 years.
+
+   ```bash
+   openssl req -x509 -newkey rsa:4096 -sha256 -days 3650 -nodes \
+     -keyout mqtt_ca.key -out mqtt_ca.crt -subj "/CN=MQTT CA"
+   ```
+
+   Keep `mqtt_ca.key` in a safe place, and do not copy it to your MQTT broker or to Home Assistant. You need it to sign renewed certificates.
+
+2. Create the certificate for the MQTT broker. The certificate must include the hostname that Home Assistant uses to connect to the broker. When you use the Mosquitto broker app, Home Assistant connects to `core-mosquitto`. Add other hostnames or IP addresses of your broker to `subjectAltName` if other clients connect to the broker using TLS, for example `DNS:homeassistant.local,IP:192.168.1.10`.
+
+   ```bash
+   openssl req -newkey rsa:2048 -nodes -keyout mqtt_server.key \
+     -out mqtt_server.csr -subj "/CN=core-mosquitto"
+   printf "subjectAltName=DNS:core-mosquitto\nextendedKeyUsage=serverAuth\n" > mqtt_server.ext
+   openssl x509 -req -in mqtt_server.csr -CA mqtt_ca.crt -CAkey mqtt_ca.key \
+     -CAcreateserial -sha256 -days 365 -extfile mqtt_server.ext -out mqtt_server.crt
+   ```
+
+3. Create the client certificate for Home Assistant. The private key is not encrypted, so Home Assistant can load it from a file.
+
+   ```bash
+   openssl req -newkey rsa:2048 -nodes -keyout mqtt_client.key \
+     -out mqtt_client.csr -subj "/CN=homeassistant"
+   printf "extendedKeyUsage=clientAuth\n" > mqtt_client.ext
+   openssl x509 -req -in mqtt_client.csr -CA mqtt_ca.crt -CAkey mqtt_ca.key \
+     -CAcreateserial -sha256 -days 365 -extfile mqtt_client.ext -out mqtt_client.crt
+   ```
+
+4. Copy `mqtt_ca.crt`, `mqtt_server.crt`, `mqtt_server.key`, `mqtt_client.crt`, and `mqtt_client.key` to the `ssl` folder of your Home Assistant system, for example using the [Samba share app](https://my.home-assistant.io/redirect/supervisor_addon/?addon=core_samba).
+
+#### Setting up the Mosquitto broker app
+
+1. Open the [Mosquitto broker app configuration](https://my.home-assistant.io/redirect/supervisor_addon/?addon=core_mosquitto) and go to the **Configuration** tab.
+2. Set the following options:
+
+   ```yaml
+   certfile: mqtt_server.crt
+   keyfile: mqtt_server.key
+   cafile: mqtt_ca.crt
+   require_certificate: true
+   ```
+
+3. Save the configuration and restart the app.
+
+With `require_certificate` turned on, clients that connect on the encrypted ports (by default `8883`, and `8884` for WebSockets) must present a client certificate signed by your CA, and must also log in with a username and password. Unencrypted connections on ports `1883` and `1884` are not affected. To stop exposing the unencrypted ports on your network, remove these ports in the **Network** section of the app configuration. Home Assistant and other apps can still connect to the unencrypted ports internally.
+
+#### Setting up a standalone Mosquitto broker
+
+If you run Mosquitto yourself, copy `mqtt_ca.crt`, `mqtt_server.crt`, and `mqtt_server.key` to your broker, for example to `/etc/mosquitto/certs/`, and add a TLS listener to your Mosquitto configuration:
+
+```text
+listener 8883
+cafile /etc/mosquitto/certs/mqtt_ca.crt
+certfile /etc/mosquitto/certs/mqtt_server.crt
+keyfile /etc/mosquitto/certs/mqtt_server.key
+require_certificate true
+use_identity_as_username true
+```
+
+With `use_identity_as_username`, Mosquitto uses the common name (CN) of the client certificate, `homeassistant` in this example, as the username, and no password is needed. Make sure the certificate for the broker includes the hostname that Home Assistant uses to connect to the broker. Restart Mosquitto to apply the changes.
+
+#### Setting up Home Assistant
+
+1. Go to **{% my integrations title="Settings > Devices & services" %}**.
+2. Select the MQTT integration.
+3. Select {% icon "mdi:dots-vertical" %} **Menu**, select **Reconfigure**, and then select **Over the network (hostname or IP address)**.
+4. Set **Port** to `8883`. When you use the Mosquitto broker app, keep `core-mosquitto` as **Broker**, and keep the username and password.
+5. Expand **Other settings**, and set the following:
+   - **Broker certificate validation**: **Custom**
+   - **Custom CA certificate file path**: `/ssl/mqtt_ca.crt`
+   - **Use a client certificate**: on
+   - **Client certificate file path**: `/ssl/mqtt_client.crt`
+   - **Private key file path**: `/ssl/mqtt_client.key`
+6. Select **Submit**.
+
+#### Renewing the client certificate
+
+The client certificate in this example is valid for one year. Before it expires, create a renewed client certificate by repeating step 3 of [Creating the certificates](#creating-the-certificates), using the same CA. Then replace `mqtt_client.crt` and `mqtt_client.key` in the `ssl` folder. When the loaded certificate expires within 30 days, Home Assistant detects the renewed certificate, and a [repair issue](#client-certificate-expiry) offers to reload MQTT. You can also reload the MQTT integration yourself to use the renewed certificate right away. The certificate for the broker must be renewed in the same way: repeat step 2, replace `mqtt_server.crt` and `mqtt_server.key` on your broker, and restart the broker.
 
 ## Configure MQTT options
 
@@ -209,6 +392,50 @@ For reading all messages sent on the topic `homeassistant` to a broker running o
 mosquitto_sub -h 127.0.0.1 -v -t "homeassistant/#"
 ```
 
+## MQTT map
+
+The MQTT map shows how your MQTT devices and entities are set up, where their configuration comes from, and which topics they use. It helps to find out why an MQTT item does not work as expected, for example, when an entity listens to the wrong topic or was set up by an unexpected source.
+
+To open the map, go to {% my config_mqtt title="**Settings** > **Devices & services** > **MQTT** > **Configure**" %} and select **Show map** in the **My network** card.
+
+The broker is at the root of the map. Below the broker are the sources that set up MQTT items:
+
+- **YAML**: items from your YAML configuration.
+- **Added in the UI**: devices added as an MQTT subentry in the UI.
+- **Other discovered**: discovered items without [origin](#discovery-messages) information.
+- One node for each discovery origin, for example, a bridge that sends the discovery messages for its devices.
+
+Each source links to its devices. Child devices and devices that set `via_device` are shown below their parent device. A device links to its entities, device triggers, and tags, and these link to the topics they subscribe or publish to. Entities and tag scanners without a device are grouped under **No linked device**.
+
+### Using the map
+
+- Select a node to focus on it. Everything that is not linked to it fades.
+- Entities, device triggers, and tags are hidden in the legend by default. When you focus on a device, its entities, device triggers, and tags are shown. When you focus on an entity, device trigger, or tag, only that item is shown with its topics.
+- Use the bar under the focused node to show its configuration with **Show configuration**, the more info dialog of an entity with **Show more info**, or the page of a device with **Go to device**.
+- Use the search field to find nodes, **Filters** next to it to show only some sources, and the legend to show or hide types of nodes.
+- Use **Tree view** to switch between the graph and a tree from left to right.
+
+### Configuration of an item
+
+The configuration panel shows the configuration of the selected item for each source that sets it up. What it shows depends on the item:
+
+- An entity from [single component discovery](#single-component-discovery-payload) shows its discovery payload as JSON, with the discovery topic and the origin. You can switch it to YAML.
+- An entity from YAML, a subentry, or device discovery shows its configuration as YAML, under the `mqtt` key and its platform key. An entity from YAML can only be matched to its configuration when it has a `unique_id`.
+- A discovered device trigger or tag shows its discovery payload, with the discovery topic and the origin.
+- A device from [device discovery](#device-discovery-payload) shows its device discovery payload with the discovery topic. The payload is built again from all its components, so it can differ from the payload the device sent: abbreviations and `~` are expanded, and the shared options are part of each component.
+- A device that was discovered with its entities shows the device part of their configuration as YAML.
+- For a device from YAML, the panel refers to the YAML configuration of its entities. For a device from a subentry, select **Reconfigure device** to change it in the UI.
+
+### Messages of a topic
+
+Select a topic to see its messages. The panel first shows the last 10 messages that Home Assistant kept for the topic, then new messages while it is open. You can format a JSON payload and see which values changed since the previous message.
+
+A device trigger only receives messages while an automation uses it.
+
+{% important %}
+The configuration and payloads are shown as they are, without redaction. They can contain sensitive information, such as passwords or tokens. Be careful when you share a screenshot or a copied configuration or payload.
+{% endimportant %}
+
 ## Naming of MQTT Entities
 
 For every configured MQTT entity Home Assistant automatically assigns a unique `entity_id`. If the `unique_id` option is configured, you can change the `entity_id` after creation, and the changes are stored in the Entity Registry. The `entity_id` is generated when an item is loaded the first time.
@@ -249,7 +476,7 @@ When the `child_device` of an entity is added, changed, or removed, the entity i
 
 When the `identifiers` of an existing MQTT device are used for a child device, the existing device is converted into a child device. It keeps its device ID, so automations that use the device keep working. If the existing device is still in use as a regular device, the conversion fails. An entity with that child device is then not added, and an error is logged. With a discovery update, the update is canceled, the entity keeps its current configuration and device, and a warning is logged. In that case, update the configuration of all items that use the device, and reload the MQTT integration.
 
-A child device can't be moved to another parent device. When the parent device of a child device changes, the same happens as when a conversion fails. To move a child device to another parent device, remove the child device in Home Assistant, and reload the MQTT integration. The child device is then added again with its new parent device, and keeps its device ID. With single component discovery, removing the child device can also clear the discovery payloads of its entities. The publisher then has to send them again.
+A child device can't be moved to another parent device. When a child device's parent changes, the same thing happens as when a conversion fails. To move a child device to another parent device, remove the child device in Home Assistant, and reload the MQTT integration. The child device is then added again with its new parent device and keeps its device ID. With device discovery, removing the child device keeps the device discovery payload that has the new parent device, even if that payload has other components. With single component discovery, removing the child device can also clear the discovery payloads of its entities. The publisher then has to send them again.
 
 ### Device configuration in YAML
 
@@ -363,7 +590,7 @@ In the example below, each switch is linked to a child device of the power strip
 }
 ```
 
-A component can be moved between the device and its child devices, or between child devices, by moving it to another `components` mapping with the same component ID. To remove a component of a child device, send the component with only its `platform` option, as for the other components.
+A component can be moved between the device and its child devices, or between child devices, by moving it to another `components` mapping with the same component ID. To remove a component of a child device, omit it from the device discovery payload, as for the other components. To remove a child device, omit it from `child_devices`. Its components are removed with it, unless they were moved to another device in the same payload. See [removing components with device discovery](#removing-components-with-device-discovery).
 
 ### Device configuration with single component discovery
 
@@ -608,88 +835,59 @@ To see what each abbreviation stands for, refer to the [list of supported abbrev
 
 The component IDs under the `components` (`cmps`) key, including those of the child devices, are used as part of the discovery identification and must be unique within the payload. A `platform` (`p`) config option is required for each component config that is added to identify the component platform. Also required is a `unique_id` for entity-based components.
 
-To remove the components, publish an empty (retained) string payload to the discovery topic. This will remove all components of the device, including disabled entities, and clear the published discovery payload. It will also remove the device entry if there are no further references to it. Removing the device in Home Assistant also clears the published device discovery payload.
-
-Removing a child device in Home Assistant only removes the child device and its entities, and the parent device when it has no other components or child devices left. The published device discovery payload is not cleared, so the child device and its components are added again when a new device discovery payload is received. To prevent this, remove the child device from the device discovery payload.
-
-An empty config can be published as an update to remove a single component from the device discovery. Note that adding the `platform` (`p`) option is still required.
-
-```json
-{
-  "dev": {
-    "ids": "ea334450945afc",
-    "name": "Kitchen",
-    "mf": "Bla electronics",
-    "mdl": "xya",
-    "sw": "1.0",
-    "sn": "ea334450945afc",
-    "hw": "1.0rev2"
-  },
-  "o": {
-    "name":"bla2mqtt",
-    "sw": "2.1",
-    "url": "https://bla2mqtt.example.com/support"
-  },
-  "cmps": {
-    "some_unique_component_id1": {
-      "p": "sensor",
-      "device_class":"temperature",
-      "unit_of_measurement":"°C",
-      "value_template":"{% raw %}{{ value_json.temperature}}{% endraw %}",
-      "unique_id":"temp01ae_t"
-    },
-    "some_unique_id2": {
-      "p": "sensor"
-    }
-  },
-  "state_topic":"sensorBedroom/state",
-  "qos": 2
-}
-```
-
-This will explicitly remove the humidity sensor and its entry.
-
-After removing a component, you should send another update with the removed component omitted from the configuration. This ensures that Home Assistant has the most up-to-date device configuration. For example:
-
-```json
-{
-  "dev": {
-    "ids": "ea334450945afc",
-    "name": "Kitchen",
-    "mf": "Bla electronics",
-    "mdl": "xya",
-    "sw": "1.0",
-    "sn": "ea334450945afc",
-    "hw": "1.0rev2"
-  },
-  "o": {
-    "name":"bla2mqtt",
-    "sw": "2.1",
-    "url": "https://bla2mqtt.example.com/support"
-  },
-  "cmps": {
-    "some_unique_component_id1": {
-      "p": "sensor",
-      "device_class":"temperature",
-      "unit_of_measurement":"°C",
-      "value_template":"{% raw %}{{ value_json.temperature}}{% endraw %}",
-      "unique_id":"temp01ae_t"
-    }
-  },
-  "state_topic":"sensorBedroom/state",
-  "qos": 2
-}
-```
-
-To remove a single component that was discovered through device discovery, use its device discovery topic. An empty payload published to its old single component discovery topic, for example after a [migration to device discovery](#migration-from-single-component-to-device-discovery), does not remove it.
-
-When an entity that was discovered through device discovery is removed from Home Assistant, the device discovery payload is not cleared, as that would remove all components of the device. The entity will be added again when a device discovery payload is received that still contains the component. To prevent this, disable the entity instead, or remove the component from the device discovery payload as described above.
-
 <div class='note warning'>
 
 A component config part in a device discovery payload must have the `platform` (`p`) option set with the name of the `component` and also must have at least one component specific config option. Entity components must have set the `unique_id` option and have a `device` context. The component IDs must be unique across the device and its child devices.
 
 </div>
+
+##### Removing components with device discovery
+
+To remove the components, publish an empty (retained) string payload to the discovery topic. This will remove all components of the device, including disabled entities, and clear the published discovery payload. It will also remove the device entry if there are no further references to it. Removing the device in Home Assistant also clears all device discovery payloads that describe the device. A device that also has entities from YAML or from an MQTT device configured in the UI is kept. Only its components from device discovery are removed, and an error names the entities that keep the device.
+
+A device discovery payload describes the desired state of the device. When an update omits a component or a child device that was discovered before, Home Assistant removes it, including disabled entities. The device, and the child devices that are still in the payload, keep their device ID. To remove the humidity sensor from the example above, publish the payload without it:
+
+```json
+{
+  "dev": {
+    "ids": "ea334450945afc",
+    "name": "Kitchen",
+    "mf": "Bla electronics",
+    "mdl": "xya",
+    "sw": "1.0",
+    "sn": "ea334450945afc",
+    "hw": "1.0rev2"
+  },
+  "o": {
+    "name":"bla2mqtt",
+    "sw": "2.1",
+    "url": "https://bla2mqtt.example.com/support"
+  },
+  "cmps": {
+    "some_unique_component_id1": {
+      "p": "sensor",
+      "device_class":"temperature",
+      "unit_of_measurement":"°C",
+      "value_template":"{% raw %}{{ value_json.temperature}}{% endraw %}",
+      "unique_id":"temp01ae_t"
+    }
+  },
+  "state_topic":"sensorBedroom/state",
+  "qos": 2
+}
+```
+
+{% warning %}
+Components omitted from a device discovery payload are removed by comparing the payload with the configuration Home Assistant already knows. If a payload with omitted components is published while Home Assistant is stopped or restarting, the removed components are not cleaned up and their entities remain in the entity registry. Remove them manually.
+{% endwarning %}
+
+A child device is removed when it is omitted from `child_devices`, or listed without components. When a payload has no components left, the device is removed as well, if there are no further references to it.
+
+To remove a single component that was discovered through device discovery, use its device discovery topic. An empty payload published to its old single component discovery topic, for example after a [migration to device discovery](#migration-from-single-component-to-device-discovery), does not remove it.
+
+When an entity that was discovered through device discovery is removed from Home Assistant, the device discovery payload is not cleared, as that would remove all components of the device. The entity will be added again when a device discovery payload is received that still contains the component. To prevent this, disable the entity instead, or remove the component from the device discovery payload as described above.
+
+Removing a child device in Home Assistant removes the child device and its entities, and the parent device when it has no other components or child devices left. The device discovery payloads that describe only that child device are cleared, so it is not added again unless the application publishes it again. When a device discovery payload that describes the child device also has other components, the child device is not removed. Home Assistant then shows an error with the topic and the application that publishes it. In that case, configure the application to remove the child device from the device discovery payload.
 
 ##### Migration from single component to device discovery
 
@@ -918,6 +1116,7 @@ support_url:
     'bri_tpl':             'brightness_template',
     'bri_val_tpl':         'brightness_value_template',
     'cdevs':               'child_devices',
+    'clsd_tilt_pos':       'closed_tilt_positions',
     'clr_temp_cmd_tpl':    'color_temp_command_template',
     'clr_temp_cmd_t':      'color_temp_command_topic',
     'clr_temp_k':           'color_temp_kelvin',
@@ -1009,6 +1208,7 @@ support_url:
     'o':                   'origin',
     'off_dly':             'off_delay',
     'on_cmd_type':         'on_command_type',
+    'open_tilt_pos':       'open_tilt_position',
     'ops':                 'options',
     'opt':                 'optimistic',
     'osc_cmd_t':           'oscillation_command_topic',
@@ -1137,15 +1337,15 @@ support_url:
     'temp_stat_t':         'temperature_state_topic',
     'temp_stat_tpl':       'temperature_state_template',
     'temp_unit':           'temperature_unit',
-    'tilt_clsd_val':       'tilt_closed_value',
     'tilt_cmd_t':          'tilt_command_topic',
     'tilt_cmd_tpl':        'tilt_command_template',
+    'tilt_end_ang':        'tilt_end_angle',
     'tilt_max':            'tilt_max',
     'tilt_min':            'tilt_min',
-    'tilt_opnd_val':       'tilt_opened_value',
     'tilt_opt':            'tilt_optimistic',
     'tilt_status_t':       'tilt_status_topic',
     'tilt_status_tpl':     'tilt_status_template',
+    'tilt_strt_ang':       'tilt_start_angle',
     'tit':                 'title',
     'trns':                'transition',
     'tz':                  'timezone',

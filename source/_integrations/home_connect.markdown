@@ -853,6 +853,14 @@ Both entities can use these options, but the availability of these will depend o
 This sensor will be available only if the program is running
 {% endnote %}
 
+- **Program running time**:
+  - **Description**: Represents how long the current program has been running, in minutes, as reported by the appliance. The time while the program is paused isn't counted. The appliance reports the running time about once per minute.
+  - **Availability**: Hood, Oven
+
+{% note %}
+This sensor is only available while a program is running or paused.
+{% endnote %}
+
 - **Program progress**:
   - **Description**: Represents the progress of the program.
   - **Availability**: Coffee maker, Hood, Oven, Warming drawer, Dishwasher, Dryer, Washer, Washer dryer
@@ -880,7 +888,7 @@ This sensor will be available only if the program is running
     </details>
 - **Door state**:
   - **Description**: Represents the current state of the door.
-  - **Availability**: Oven, Dishwasher, Dryer, Washer, Washer dryer, Freezer, Fridge freezer, Refrigerator, Wine cooler
+  - **Availability**: Oven, Dishwasher, Dryer, Washer, Washer dryer, Freezer, Fridge freezer, Refrigerator, Wine cooler. On freezers, fridge freezers, refrigerators, and wine coolers that report their compartment doors, this sensor is disabled by default because it may not follow the doors: use their door [binary sensors](#binary-sensor) instead.
   - <details>
     <summary><b>Options:</b> (click to view)</summary>
 
@@ -1163,63 +1171,92 @@ Some devices only have the state `on` and turn off is not supported by the appli
 
 {% include integrations/actions.md %}
 
-## Automation examples
+## Home Connect automation examples
 
-Get started with these automation examples
+Use your Home Connect appliances in automations, for example to get notified when a program ends. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
-### Send a notification when the appliance ends the program
+{% include docs/paste_yaml_tip.md %}
 
-{% details "Example YAML configuration" %}
+### Automation: Send a notification when the appliance ends the program
 
-```yaml
-alias: "Notify when program ends"
-triggers:
-  - trigger: state
-    entity_id:
-      - sensor.appliance_operation_state
-    to: finished
-actions:
-  - action: notify.notify
-    data:
-      message: "The appliance has finished the program."
-```
+Send a notification when the appliance has finished its program.
+
+- **Trigger**: State changed
+  - **Entity**: Appliance Operation state (`sensor.appliance_operation_state`)
+  - **To**: Finished
+- **Action**: Send a notification
+  - **Message**: `The appliance has finished the program.`
+
+{% details "YAML example for a program end notification" %}
+
+Replace the entity ID with the one of your appliance's operation state sensor.
+
+{% example %}
+automation: |
+  alias: "Notify when program ends"
+  triggers:
+    - trigger: state
+      entity_id: sensor.appliance_operation_state
+      to: "finished"
+  actions:
+    - action: notify.notify
+      data:
+        message: "The appliance has finished the program."
+{% endexample %}
+
 {% enddetails %}
 
-### Start a program when electricity is cheap
+### Automation: Start a program when electricity is cheap
 
-Because electricity is typically cheaper at night, this automation will activate the silent mode when starting the program at night.
+Start the dishwasher when the electricity price is `0.10` and the dishwasher door is closed. Because electricity is typically cheaper at night, the program starts with silent mode on at night.
 
-{% details "Example YAML configuration" %}
+- **Trigger**: State changed
+  - **Entity**: Electricity price (`sensor.electricity_price`)
+  - **To**: `0.10`
+- **Condition**: State
+  - **Entity**: Dishwasher Door (`sensor.dishwasher_door`)
+  - **State**: Closed
+- **Action**: If-then
+  - **If**: Time, after `22:00` and before `06:00`
+  - **Then**: Set program and options, with the device ID of your dishwasher, affects to Active program, the program Eco 50ºC, and Silence on demand on
+  - **Else**: Set program and options, with the device ID of your dishwasher, affects to Active program, and the program Eco 50ºC
 
-```yaml
-alias: "Start program when electricity is cheap"
-triggers:
-  - trigger: state
-    entity_id: sensor.electricity_price
-    to: "0.10"
-conditions:
-  - condition: state
-    entity_id: sensor.diswasher_door
-    state: closed
-actions:
-  - if:
-      - condition: time
-        after: '22:00:00'
-        before: '06:00:00'
-    then:
-      - action: home_connect.set_program_and_options
-        data:
-          device_id: "your_device_id"
-          affects_to: "active_program"
-          program: "dishcare_dishwasher_program_eco_50"
-          dishcare_dishwasher_option_silence_on_demand: true
-    else:
-      - action: home_connect.set_program_and_options
-        data:
-          device_id: "your_device_id"
-          affects_to: "active_program"
-          program: "dishcare_dishwasher_program_eco_50"
-```
+{% details "YAML example for starting a program when electricity is cheap" %}
+
+Replace the entity IDs with the ones of your electricity price sensor and dishwasher door sensor, and `your_device_id` with the device ID of your dishwasher.
+To find the device ID, go to {% my devices title="**Settings** > **Devices & services** > **Devices**" %} and select your dishwasher: the device ID is the last part of the page address.
+
+{% example %}
+automation: |
+  alias: "Start program when electricity is cheap"
+  triggers:
+    - trigger: state
+      entity_id: sensor.electricity_price
+      to: "0.10"
+  conditions:
+    - condition: state
+      entity_id: sensor.dishwasher_door
+      state: "closed"
+  actions:
+    - if:
+        - condition: time
+          after: "22:00:00"
+          before: "06:00:00"
+      then:
+        - action: home_connect.set_program_and_options
+          data:
+            device_id: "your_device_id"
+            affects_to: "active_program"
+            program: "dishcare_dishwasher_program_eco_50"
+            dishcare_dishwasher_option_silence_on_demand: true
+      else:
+        - action: home_connect.set_program_and_options
+          data:
+            device_id: "your_device_id"
+            affects_to: "active_program"
+            program: "dishcare_dishwasher_program_eco_50"
+{% endexample %}
+
 {% enddetails %}
 
 ## Data updates

@@ -73,6 +73,14 @@ This integration supports the following actions (see [Climate](/integrations/cli
 
 For the stoves that support it, this integration provides a Silent button to trigger the silent mode.
 
+## Cover
+
+For stoves that support it, this integration provides a cover entity to open and close the motorized door.
+
+## Light
+
+For stoves that support it, this integration provides a Light entity to turn the stove's light on and off.
+
 ## Numbers
 
 When the appliance supports it, the Palazzetti integration offers control over the following elements:
@@ -141,30 +149,40 @@ Fuel Sensors:
 - Get alerts when the pellet level is low or empty, or on stove errors.
 - Auto start or stop the stove based on presence.
 
-## Automations
+## Palazzetti automation examples
 
-Get started quickly with these automation examples.
+Use the Palazzetti climate entity to control your stove automatically. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
-### Automatically lower the temperature when the last person leaves home
+{% include docs/paste_yaml_tip.md %}
 
-{% details "Example YAML configuration" %}
+### Automation: Lowering the temperature when the last person leaves home
 
-```yaml
-alias: "Lower the temperature when last person leaves"
-description: "Lower the temperature when last person leaves the home"
-mode: single
-triggers:
-  - trigger: state
-    entity_id:
-      - zone.home
-    to: 0
-actions:
-  - action: climate.set_temperature
-    data:
-      temperature: 16
-    target:
-      entity_id: climate.my_stove
-```
+Lower the target temperature of the stove to 16 degrees when nobody is home anymore.
+
+- **Trigger**: Zone occupancy cleared
+  - **Zone**: Home (`zone.home`)
+- **Action**: Set thermostat target temperature
+  - **Target**: Your stove (`climate.my_stove`)
+  - **Target temperature**: `16`
+
+{% details "YAML example for lowering the temperature when the last person leaves home" %}
+
+Replace the entity ID with the one of your Palazzetti stove.
+
+{% example %}
+automation: |
+  alias: "Lower the temperature when last person leaves"
+  triggers:
+    - trigger: zone.occupancy_cleared
+      options:
+        zone: zone.home
+  actions:
+    - action: climate.set_temperature
+      target:
+        entity_id: climate.my_stove
+      data:
+        temperature: 16
+{% endexample %}
 
 {% enddetails %}
 
@@ -174,9 +192,8 @@ The Palazzetti integration {% term polling polls %} the device for new data ever
 
 ## Known limitations
 
-This integration does **not** yet support the following features and sensors:
-
-- Light and Door entities on stove models equipped with them.
+- **Target temperature step**: The target temperature is always set in `1 °C` increments, following the standard Palazzetti Connection Box API. Even when using a third-party bridge such as WPalaControl on stove models that accept `0.2 °C` increments, fractional temperature steps are not supported because this capability is not discoverable through the API.
+- **Built-in schedules and timers**: Configuring or managing the stove's internal heating schedules and timers is not supported; use Home Assistant automations instead.
 
 ## Troubleshooting
 

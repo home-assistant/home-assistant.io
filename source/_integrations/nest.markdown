@@ -743,6 +743,25 @@ To repair the subscriber:
   2. In Home Assistant, go to **{% my integrations title="Settings > Devices & services" %} > Nest**, open the integration entry menu, and select **Reconfigure** to select or create a Pub/Sub topic and subscription.
   3. (Optional) To prevent future expirations, go to your [Google Cloud Console Pub/Sub subscription page](https://console.cloud.google.com/cloudpubsub/subscription/list) and edit the Pub/Sub subscription created by Nest to not expire by default.
 
+{% details "Reconfigure fails with a 401 error when creating a Pub/Sub subscription" %}
+
+### Symptom: Reconfigure fails with a 401 error when creating a Pub/Sub subscription
+
+#### Description
+
+When you run **Reconfigure** and select a new Pub/Sub topic, Home Assistant attempts to create a new Pub/Sub subscription automatically if you do not select an existing one. If your account lacks permission for automatic subscription creation, the step fails with a `401` error.
+
+#### Resolution
+
+Create a **Pull** subscription on the new topic in Google Cloud Console first, then select it during reconfiguration:
+
+  1. Go to the [Google Cloud Console Pub/Sub subscription page](https://console.cloud.google.com/cloudpubsub/subscription/list) in your Google Cloud project.
+  2. Select **Create subscription**, enter a **Subscription ID**, choose your new Pub/Sub topic, keep **Delivery type** set to **Pull**, and select **Create**.
+  3. Return to Home Assistant, go to **{% my integrations title="Settings > Devices & services" %} > Nest**, open the integration entry menu, and select **Reconfigure**.
+  4. Select the new Pub/Sub topic, then select the **Pull** subscription you just created when prompted to choose a subscription.
+
+{% enddetails %}
+
 ### Nest integration data issues
 
 #### Symptom: Not receiving camera motion and person events
@@ -780,7 +799,7 @@ Changes for things like sensors or thermostat temperature set points should be i
   2. Click the Home Assistant device access project
   3. Verify the *Pub/Sub topic* is *Enabled*. If not, follow the integration configuration instructions.
   4. If the Pub/Sub topic starts with `projects/<your cloud project>/topics/home-assistant-` then you are using a topic created by Home Assistant. You may follow the steps in the next section to verify the topic.
-  5. If the Pub/Sub topic starts with `projects/sdm-prod/topics`, you are using a legacy Google-hosted topic. Google will stop publishing events to these topics on November 30, 2026. To migrate, go to **{% my integrations title="Settings > Devices & services" %} > Nest**, open the integration entry menu, and select **Reconfigure**. Select **Create new topic** (or choose an existing topic in your Google Cloud project), then follow the on-screen instructions to disable the legacy topic and enable events with the new topic in the Device Access Console before creating a new subscription. For more information, refer to Google's [event migration instructions](https://developers.google.com/nest/device-access/subscribe-to-events#enable_events).
+  5. If the Pub/Sub topic starts with `projects/sdm-prod/topics`, you are using a legacy Google-hosted topic. Google will stop publishing events to these topics on November 30, 2026. To migrate, go to **{% my integrations title="Settings > Devices & services" %} > Nest**, open the integration entry menu, and select **Reconfigure**. Select **Create new topic** (or choose an existing topic in your Google Cloud project), then follow the on-screen instructions to disable the legacy topic and enable events with the new topic in the Device Access Console before creating a new subscription. If **Reconfigure** fails with a `401` error when creating the subscription, create a **Pull** subscription on the new topic first in the [Google Cloud Console Pub/Sub subscription page](https://console.cloud.google.com/cloudpubsub/subscription/list), then run **Reconfigure** again and select that existing subscription. For more information, refer to Google's [event migration instructions](https://developers.google.com/nest/device-access/subscribe-to-events#enable_events).
 
 - **(Optional) Verify topic message publishing.**
 

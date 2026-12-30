@@ -2,7 +2,7 @@
   "domain": "adax",
   "name": "Adax",
   "codeowners": [
-    "@danielhiversen",
+    "@Danielhiversen",
     "@lazytarget"
   ],
   "config_flow": true,

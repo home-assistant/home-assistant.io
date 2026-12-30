@@ -36,8 +36,20 @@ Port:
 {% endconfiguration_basic %}
 
 {% note %}
-If your player gets a new IP address, Home Assistant updates it automatically when it discovers the player again. If you added the player manually because it is not discovered, give the player a fixed IP address in your router.
+If your player gets a new IP address, Home Assistant updates it automatically when it discovers the player again. If you added the player manually because it is not discovered, give the player a fixed IP address in your router, or [reconfigure](#reconfiguration) it with its new address.
 {% endnote %}
+
+## Reconfiguration
+
+If the IP address of a player changes and Home Assistant does not discover the player again, you can update its address without removing and adding it again:
+
+1. Go to {% my integration domain="bluesound" title="**Settings** > **Devices & services** > **Bluesound**" %}.
+2. Next to the player, select the three dots {% icon "mdi:dots-vertical" %} menu, then select **Reconfigure**.
+3. Enter the new hostname or IP address of the player and select **Submit**.
+
+The new address must belong to the same player. If it belongs to a different player, the reconfiguration is aborted.
+
+The port can't be changed this way, because Home Assistant uses the port to identify the player.
 
 ## Supported functionality
 
@@ -220,8 +232,13 @@ Home Assistant can't reach the player on its IP address and port. This happens w
 #### Resolution
 
 1. Make sure the player is plugged in and connected to your network.
-2. If you added the player manually, check that its IP address has not changed. Give the player a fixed IP address in your router, so that its address stays the same.
+2. If you added the player manually, check that its IP address has not changed. If it has, [reconfigure](#reconfiguration) the player with its new address. Give the player a fixed IP address in your router, so that its address stays the same.
 3. Make sure port `11000` on the player is reachable from Home Assistant.
+
+If none of the topics above solve your problem, [report the issue](/help/reporting_issues/) and attach the [diagnostics](/integrations/diagnostics/) of the affected player.
+The file contains the IP address and port of the player, its model and grouping, what it is playing, and its presets and inputs.
+The MAC address of the player and the URLs of its stream, presets, and inputs are redacted.
+Review the file before you share it.
 
 ## Removing the integration
 

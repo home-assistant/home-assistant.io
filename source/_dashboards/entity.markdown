@@ -11,15 +11,12 @@ related:
   - docs: /dashboards/cards/
     title: Dashboard cards
   - docs: /dashboards/naming/
-    title: Card naming
+    title: Entity and card naming
 ---
 
 The entity card gives you a quick overview of your entity's state.
 
-<p class='img'>
-  <img src='/images/dashboards/entity_card.png' alt='Screenshot of the entity card'>
-  Screenshot of the Entity card.
-</p>
+{% include dashboard/demo.html demo="entity_top" caption="Entity cards." %}
 
 {% include dashboard/edit_dashboard.md %}
 
@@ -40,9 +37,9 @@ entity:
   type: string
 name:
   required: false
-  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [naming documentation](/dashboards/naming/).
+  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [Entity and card naming](/dashboards/naming/).
   type: [string, map, list]
-  default: Entity name.
+  default: "[Default name of the entity](/dashboards/naming/#default-name)"
 icon:
   required: false
   description: Overwrites icon.

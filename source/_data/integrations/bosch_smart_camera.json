@@ -15,7 +15,13 @@
     "cloud"
   ],
   "platforms": [
+    "button",
     "camera",
-    "diagnostics"
+    "diagnostics",
+    "light",
+    "number",
+    "sensor",
+    "switch",
+    "update"
   ]
 }

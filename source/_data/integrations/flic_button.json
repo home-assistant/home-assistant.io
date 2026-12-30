@@ -16,7 +16,8 @@
   ],
   "platforms": [
     "event",
-    "number"
+    "number",
+    "sensor"
   ],
   "discovery": [
     "bluetooth"

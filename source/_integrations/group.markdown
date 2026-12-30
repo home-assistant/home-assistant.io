@@ -82,6 +82,11 @@ In short, when any group member entity is `open`, the group will also be `open`.
 - Otherwise, the group state is `open` if at least one group member is `open`.
 - Otherwise, the group state is `closed`.
 
+A cover group offers every speed that at least one of its members offers.
+When you use the **Open cover**, **Close cover**, or **Set cover position** action with a speed, members that offer that speed move at that speed.
+All other members move at their own default speed, and the action doesn't fail.
+Speed names are specific to each integration, so a member that uses a different name for a similar speed also moves at its default speed.
+
 ### Event groups
 
 - The group state is `unavailable` if all group members are `unavailable`.
@@ -137,6 +142,7 @@ In short, when any group member entity is `unlocked`, the group will also be `un
       - if at least one member has a numeric state: calculated according to the `type`
       - otherwise: set to `unknown`
 - The variable `ignore_non_numeric` can be combined with the type `first_available` to always take the first available numeric state from a group.
+- The type `stdev` calculates the sample standard deviation, which needs at least two numeric states. With fewer, a group that is not `unavailable` has the state `unknown`, whatever `ignore_non_numeric` is set to.
 
 ## Managing groups
 
@@ -209,6 +215,7 @@ Example YAML configuration of a cover group:
 cover:
   - platform: group
     name: "Window Covers"
+    device_class: window
     entities:
       - cover.hall_window
       - cover.living_room_window
@@ -345,7 +352,7 @@ unit_of_measurement:
   type: string
   required: false
 device_class:
-  description: Only available for `binary-sensor` or `sensor` group. Set the device class according to available options for [binary sensors](/integrations/binary_sensor/#device-class) or [sensors](/integrations/sensor/#device-class) respectively.
+  description: Only available for `binary_sensor`, `cover`, and `sensor` groups. Set the device class according to the available options for [binary sensors](/integrations/binary_sensor/#device-class), [covers](/integrations/cover/#list-of-available-device-classes), or [sensors](/integrations/sensor/#device-class). A cover group doesn't take its device class from its members. If you don't set one, the cover group has no device class. For a cover group created in the UI, you can [change the device class](/integrations/cover/#changing-the-device-class-of-a-cover) in the entity settings.
   type: string
   required: false
 state_class:

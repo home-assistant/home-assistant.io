@@ -70,6 +70,9 @@ Entity names come from myUplink, for example "Room temperature (BT50)".
 
 ### Selects
 
+- **Smart home mode**
+  - **Description**: The system's smart home mode: Default, Normal, Away, Vacation, or Home.
+  - **Remarks**: There is one for each myUplink system that reports a smart home mode, on its first device. What each mode does depends on the model. On some heat pumps, Vacation lowers the heating, while on others the mode changes without a visible effect. After you change the mode, myUplink can take up to 30 minutes to report it. Until then, the select shows the mode you chose.
 - Data points with a list of options that you can change.
 
 ### Sensors
@@ -96,30 +99,53 @@ Common use cases include:
 - **Automation**: Adjust the temperature curve offset during holiday mode
 - **Analytics**: View long-term statistics and graphs for the relevant sensors
 
-## Example
+{% include integrations/actions.md %}
 
-Automation that will send a notification to a smartphone when the hot water reserve is getting low. In this example a temperature below 42°C in the middle of the water tank will trigger the notification. Note that actual entity name varies between models of heat pumps. You will have to adapt the yaml code to your own installation.
+## myUplink automation examples
 
-```yaml
-automation:
-  - alias: "Notify on low hot water reserve"
-    triggers:
-      - trigger: numeric_state
-        entity_id:
-          - sensor.your_pump_hot_water_charging_bt6
-        below: 42
-    actions:
-      - action: notify.send_message
-        target:
-          entity_id: notify.my_device
-        data:
-          message: "Hot water reserve is getting low."
-          title: "Water heater"
-```
+Use the myUplink sensors to get notified about your heat pump. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Notifying on low hot water reserve
+
+Send a notification to your phone when the hot water reserve is getting low. In this example, a temperature below 42°C in the middle of the water tank triggers the notification.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Your heat pump hot water sensor (`sensor.your_pump_hot_water_charging_bt6`)
+  - **Below**: `42`
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: `Water heater`
+  - **Message**: `Hot water reserve is getting low.`
+
+{% details "YAML example for a notification on low hot water reserve" %}
+
+Replace the entity IDs with the ones of your hot water temperature sensor and notification device. The name of this sensor differs between heat pump models.
+
+{% example %}
+automation: |
+  alias: "Notify on low hot water reserve"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.your_pump_hot_water_charging_bt6
+      below: 42
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: "Hot water reserve is getting low."
+        title: "Water heater"
+{% endexample %}
+
+{% enddetails %}
 
 ## Data updates
 
 The integration will poll the API for data every 60 seconds. This polling interval is designed to work within the rate limits of myUplink APIs while providing timely updates.
+
+A device that is added to your myUplink account later, such as a new control module, is added to Home Assistant with the next update. You don't need to reload the integration.
 
 ## Known limitations
 
