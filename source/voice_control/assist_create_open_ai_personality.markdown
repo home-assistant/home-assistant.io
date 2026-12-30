@@ -2,11 +2,11 @@
 title: "Create a personality with AI"
 related:
   - docs: /voice_control/voice_remote_cloud_assistant/
-    title: Cloud Assistant pipeline
+    title: Assistant with Home Assistant Link
   - docs: /voice_control/voice_remote_local_assistant/
     title: Local Assistant pipeline
   - url: https://www.nabucasa.com
-    title: Home Assistant Cloud
+    title: Home Assistant Link
   - docs: /integrations/google_generative_ai_conversation/
     title: Google Generative AI integration
   - docs: /integrations/openai_conversation/
@@ -72,7 +72,7 @@ To create an assistant with an AI personality:
    - If you turn it off, the built-in **Home Assistant** conversation agent doesn't handle your commands. They go to your AI conversation agent. The answer takes longer, but the character answers. For example, turn it off if your personality is Santa Claus and should never break character.
    - Your [sentence triggers](/triggers/conversation/) run first, whether this setting is turned on or off. If a command matches a sentence trigger, your automation handles it. The command then doesn't go to your AI conversation agent.
 6. To talk to the character by voice, under **Speech-to-text** and **Text-to-speech**, select the engines that turn your voice into text and the answer into speech.
-   - Your AI conversation agent doesn't turn speech into text or text into speech. The engines that you select here do that. For example, if you have a Home Assistant Cloud subscription, select **Home Assistant Cloud**.
+   - Your AI conversation agent doesn't turn speech into text or text into speech. The engines that you select here do that. For example, if you have a Home Assistant Link subscription, select **Home Assistant Link**.
    - Under **Text-to-speech**, you can select a voice that fits the character.
 7. Select **Create**.
 8. To test the assistant, on the **Assist** card, select the three dots {% icon "mdi:dots-vertical" %} menu of the new assistant, and then select **Start conversation**.

@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "2026.8: Approachable by design"
-description: "A more approachable Home Assistant: less technical jargon, easier web server settings, a redesigned Home Assistant Cloud page, simpler entity ID renaming, cleaner device management, more triggers and conditions, and new integrations!"
+description: "A more approachable Home Assistant: less technical jargon, easier web server settings, a redesigned Home Assistant Link page, simpler entity ID renaming, cleaner device management, more triggers and conditions, and new integrations!"
 date: 2026-08-05 00:00:00
 date_formatted: "August 5, 2026"
 author: Ashley Abbott
@@ -50,7 +50,7 @@ Enjoy the release!
 - [Less "advanced", more approachable](#less-advanced-more-approachable)
   - [Describing the feature, not the user](#describing-the-feature-not-the-user)
   - [Just Tools, no developer required](#just-tools-no-developer-required)
-- [Home Assistant Cloud, now easier to explore](#home-assistant-cloud-now-easier-to-explore)
+- [Home Assistant Link, now easier to explore](#home-assistant-link-now-easier-to-explore)
 - [Your entity IDs, your choice](#your-entity-ids-your-choice)
 - [A cleaner way to handle your devices](#a-cleaner-way-to-handle-your-devices)
 - [We can't stop adding triggers and conditions](#we-cant-stop-adding-triggers-and-conditions)
@@ -132,17 +132,17 @@ A big thank you to everyone who helped comb through and clean this up! 👏
 
 In the same spirit, **Developer Tools** is now simply **Tools**. It has always been a useful spot for everyone, whether you are checking the {% term state %} of your {% term "device" "devices" %}, testing a {% term template %}, or reloading part of your setup, and you never needed to be a developer to use it. The shorter name matches how people actually use it, and feels a little friendlier to open.
 
-## Home Assistant Cloud, now easier to explore
+## Home Assistant Link, now easier to explore
 
-[Home Assistant Cloud](/integrations/cloud/) by [Nabu Casa](https://www.nabucasa.com/) is how many people add remote access, fast and private voice, encrypted {% term backups %}, and more to their home, all while supporting the project at the same time. Until now, everything it offers lived on a single long page of switches and settings. This release gives that page a proper redesign.
+[Home Assistant Link](/integrations/cloud/) (formerly known as Home Assistant Cloud) by [Nabu Casa](https://www.nabucasa.com/) is how many people add remote access, fast and private voice, encrypted {% term backups %}, and more to their home, all while supporting the project at the same time. Until now, everything it offers lived on a single long page of switches and settings. This release gives that page a proper redesign.
 
 The main page is now a clean overview. Each feature (remote access, backups, voice assistants, the companion app, and more) has its own space, so you can see what you have turned on at a glance. The settings for each one move onto their own page, which keeps the overview tidy and makes every feature easier to understand on its own.
 
-The bigger change is for anyone just getting started. There is now a guided setup that walks you through Home Assistant Cloud step by step, instead of leaving you to find your way around a wall of options. If it is not a good moment, you can put it off and pick it up again later.
+The bigger change is for anyone just getting started. There is now a guided setup that walks you through Home Assistant Link step by step, instead of leaving you to find your way around a wall of options. If it is not a good moment, you can put it off and pick it up again later.
 
 <div>
-  <img src='/images/blog/2026-08/cloud_page_top.png' alt='Screenshot of the top of the redesigned Home Assistant Cloud page, showing the overview with each cloud feature in its own space.' class='no-shadow' style='display: block; margin: 0;' />
-  <img src='/images/blog/2026-08/cloud_page_bottom.png' alt='Screenshot of the lower part of the redesigned Home Assistant Cloud page, showing more cloud features and their settings.' class='no-shadow' style='display: block; margin: 0;' />
+  <img src='/images/blog/2026-08/cloud_page_top.png' alt='Screenshot of the top of the redesigned Home Assistant Link page, showing the overview with each cloud feature in its own space.' class='no-shadow' style='display: block; margin: 0;' />
+  <img src='/images/blog/2026-08/cloud_page_bottom.png' alt='Screenshot of the lower part of the redesigned Home Assistant Link page, showing more cloud features and their settings.' class='no-shadow' style='display: block; margin: 0;' />
 </div>
 
 A big thank you to [@klejejs](https://github.com/klejejs) for this redesign!

@@ -154,6 +154,9 @@ On the device page, the **Minimum charge level** and **Target charge level** num
   - **Description**: The total distance traveled by the vehicle
 - **Outside temperature**
   - **Description**: The temperature outside the vehicle
+- **Inside temperature**
+  - **Description**: The temperature inside the vehicle.
+  - **Remarks**: Updated only when the vehicle sends data, for example at the end of a trip, so the value can be outdated while the vehicle is parked.
 - **HVAC SoC threshold**
   - **Description**: The minimum battery <abbr title="state of charge">SoC</abbr>, in %, needed to start the air conditioning remotely
 - **Front left tyre pressure**, **Front right tyre pressure**, **Rear left tyre pressure**, and **Rear right tyre pressure**
@@ -212,7 +215,7 @@ Start the air conditioning at 19°C at 7:30 on weekdays, so the cabin is comfort
 - **Trigger**: Time
   - **At time**: `07:30:00`
   - **Days of the week**: Monday, Tuesday, Wednesday, Thursday, and Friday
-- **Action**: Renault: Start A/C
+- **Action**: Start A/C
   - **Vehicle**: `abcde1234567890abcde1234567890ab`
   - **Temperature**: `19`°C
 

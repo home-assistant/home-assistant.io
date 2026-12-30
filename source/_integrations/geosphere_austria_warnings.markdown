@@ -68,9 +68,13 @@ Both sensors provide the following attributes:
 
 When there is no warning, the sensor state is **No warning** and these attributes are not set.
 
-## Automation examples
+To get every warning with its full text, impacts, and recommendations, use the [Get warnings](/actions/geosphere_austria_warnings.get_warnings/) action.
 
-The real power of this integration is to allow the creation of automations based on official weather warnings.
+{% include integrations/actions.md %}
+
+## GeoSphere Austria Warnings automation examples
+
+Use the official weather warnings to get notified and to prepare before a warning starts. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
 {% include docs/paste_yaml_tip.md %}
 

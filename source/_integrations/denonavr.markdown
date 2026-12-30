@@ -134,7 +134,7 @@ zone3:
 update_audyssey:
   description: Specifies if Audyssey settings should be updated. This can take up to 10 seconds for some receivers.
 use_telnet:
-  description: Specifies if a telnet connection should be used to receive device status updates. Using telnet provides realtime updates (local push) for many values but each receiver is limited to a single connection. If you enable this setting, no other connection to your device can be made via telnet. This will be set to true for new installations of the integration but false for existing installs to prevent compatibility issues.
+  description: Specifies if a telnet connection should be used to receive device status updates. Using telnet provides realtime updates (local push) for many values, but each receiver is limited to a single connection. While enabled, other applications or controllers that use Telnet—such as the Audyssey MultEQ app—cannot connect to the receiver. This is enabled by default for new installations.
 {% endconfiguration_basic %}
 
 A few notes:
@@ -146,6 +146,30 @@ A few notes:
 - Sound mode: The command to set a specific sound mode is different from the value of the current sound mode reported by the receiver (sound_mode_raw). There is a key-value structure (sound_mode_dict) that matches the raw sound mode to one of the possible commands to set a sound mode (for instance {'MUSIC':['PLII MUSIC']}. If you get a "Not able to match sound mode" warning, please open an issue on the [denonavr library](https://github.com/ol-iver/denonavr), stating which raw sound mode could not be matched so it can be added to the matching dictionary. You can find the current raw sound mode under {% my tools_states title="**Settings** > **Tools** > **States**" %}.
 
 {% include integrations/actions.md %}
+
+## Troubleshooting
+
+{% details "Audyssey MultEQ app fails to discover receiver or upload calibration" %}
+
+### Symptom: Calibration app fails with connection or upload errors
+
+When using a companion configuration app such as the Audyssey MultEQ app, automatic receiver discovery fails, or uploading calibration profiles fails (for example, with `Communication Error (1)`).
+
+#### Description
+
+Most Denon and Marantz receivers accept only one active Telnet connection on TCP port `23` at a time. Because Home Assistant enables **Use Telnet connection** by default on new installations and keeps that connection open continuously, configuration apps that rely on Telnet are refused by the receiver.
+
+#### Resolution
+
+Temporarily free the receiver's Telnet connection while running the calibration app:
+
+1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select **Denon AVR Network Receivers**.
+2. Open **Configure** {% icon "mdi:cog-outline" %} on the receiver entry, turn off **Use Telnet connection**, and select **Submit**.
+   - Alternatively, temporarily select the three dots {% icon "mdi:dots-vertical" %} menu on the integration entry and select **Disable**.
+3. Complete your calibration and upload in the Audyssey MultEQ app.
+4. Return to Home Assistant and turn **Use Telnet connection** back on (or select **Enable** on the integration entry).
+
+{% enddetails %}
 
 ## Removing the integration
 

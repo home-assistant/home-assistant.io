@@ -73,37 +73,91 @@ The `notify` platform allows you to send notifications to an LG webOS TV. Each T
 This notification action takes the following options:
 
 - `message`: The message to display on the TV.
-- `icon`: An optional icon to show with the notification. In YAML, pass it inside the nested `data:` block, as shown in the example below.
-
-```yaml
-automation:
-  - alias: "Front door motion"
-    triggers:
-      - trigger: state
-        entity_id: binary_sensor.front_door_motion
-        to: "on"
-    actions:
-      - action: notify.livingroom_tv
-        data:
-          message: "Movement detected: Front Door"
-          data:
-            icon: "/home/homeassistant/images/doorbell.png"
-```
+- `icon`: An optional icon to show with the notification. In YAML, pass it inside the nested `data:` block, as in the [automation that shows a notification on the TV](#automation-showing-a-notification-on-the-tv-when-there-is-motion).
 
 {% important %}
 The icon has to be a local file accessible by Home Assistant, not a web URL. The icon does not need to be accessible by the TV. The integration sends the icon to the TV encoded inside the notification message.
 {% endimportant %}
 
+## LG webOS TV automation examples
+
+Use your LG webOS TV together with the rest of your home. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Showing a notification on the TV when there is motion
+
+Show a notification with an icon on the TV when there is motion at the front door. For the options of the notification, see [Notifications](#notifications).
+
+- **Trigger**: State changed
+  - **Entity**: Front door motion (`binary_sensor.front_door_motion`)
+  - **To**: Detected
+- **Action**: Send a notification with livingroom_tv
+  - **Message**: `Movement detected: Front Door`
+  - **Data**: `icon` with the path to the icon image
+
+{% details "YAML example for showing a notification on the TV when there is motion" %}
+
+Replace the entity ID with the one of your motion sensor, `livingroom_tv` with the name of your TV, and the icon path with the path to your own image.
+
+{% example %}
+automation: |
+  alias: "Front door motion"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.front_door_motion
+      to: "on"
+  actions:
+    - action: notify.livingroom_tv
+      data:
+        message: "Movement detected: Front Door"
+        data:
+          icon: "/home/homeassistant/images/doorbell.png"
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Switching to YouTube when the TV turns on
+
+Switch the TV to YouTube right after it turns on, whether you turn it on with the TV remote or with Wake-on-LAN. To find the names of the sources your TV offers, see [Finding the available sources](#finding-the-available-sources).
+
+- **Trigger**: State changed
+  - **Entity**: Your LG webOS TV (`media_player.lg_webos_tv`)
+  - **To**: On
+- **Action**: Select media player source
+  - **Target**: Your LG webOS TV (`media_player.lg_webos_tv`)
+  - **Source**: `YouTube`
+
+{% details "YAML example for switching to YouTube when the TV turns on" %}
+
+Replace the entity ID with the one of your TV, and `YouTube` with the source you want.
+
+{% example %}
+automation: |
+  alias: "Switch TV source to YouTube by default"
+  triggers:
+    - trigger: state
+      entity_id: media_player.lg_webos_tv
+      to: "on"
+  actions:
+    - action: media_player.select_source
+      target:
+        entity_id: media_player.lg_webos_tv
+      data:
+        source: "YouTube"
+{% endexample %}
+
+{% enddetails %}
+
 ## Data updates
 
 LG webOS TV devices are automatically pushing data to Home Assistant.
 
-## Switching source with automation
+## Finding the available sources
 
-Imagine you want your LG TV to automatically switch to a specific source when it turns on. Below is a simple automation example that launches `YouTube` after the TV is switched on.
-It leverages `select_source` action from the [Media player](/integrations/media_player/) integration to launch a specific app installed on your LG TV.
+The `select_source` action of the [Media player](/integrations/media_player/) integration can launch a specific app installed on your LG TV.
 
-To find available sources for your TV
+To find the available sources for your TV:
 
 1. Go to {% my tools_states title="**Settings** > **Tools** > **States**" %}.
 2. Find your TV's media_player entity.
@@ -113,27 +167,7 @@ To find available sources for your TV
 Source list example: `source_list: ARD Mediathek, Apps, HDMI 1, Home Dashboard, JBL Bar 1300, Media Player, Netflix, Prime Video, Public Value, Spotify - Music and Podcasts, Timer, Web Browser, YouTube, ZDFmediathek`
 {% endtip %}
 
-The automation can be created entirely through the Home Assistant UI. When setting it up, you'll only need to manually enter the source name (for example, "YouTube") in the action configuration. Below is the YAML code generated as a result:
-
-```yml
-alias: Switch TV source to YouTube by Default
-description: 'Regardless if started from TV remote or via wake-on-lan, the TV will switch to YouTube right after it is on'
-triggers:
-  - device_id: <TV DEVICE ID>
-    domain: media_player
-    entity_id: <TV MEDIA PLAYER ENTITY ID>
-    type: turned_on
-    trigger: device
-conditions: []
-actions:
-  - action: media_player.select_source
-    metadata: {}
-    data:
-      source: YouTube
-    target:
-      device_id: <TV DEVICE ID>
-mode: single
-```
+For an automation that switches to a source when the TV turns on, see the [automation that switches to YouTube when the TV turns on](#automation-switching-to-youtube-when-the-tv-turns-on).
 
 ## Change channel through play_media action
 

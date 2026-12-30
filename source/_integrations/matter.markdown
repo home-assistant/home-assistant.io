@@ -212,6 +212,16 @@ Home Assistant, as a Matter controller, only supports **control** of Matter devi
 
 How you add a bridge to Home Assistant depends on the device. Check the documentation of that device for the specific steps. In case of SwitchBot&nbsp;Hub&nbsp;2, for example, you need to enable the Matter-paring mode within the app. It then gives you a pairing code and tells you to set the actual device into pairing mode. You can then add that bridge device to Home Assistant as a Matter device. There is no guarantee that all the devices from that ecosystem can be used in Home Assistant. SwitchBot Hub 2 V1.5, for example, allows you to use curtain, lock, and blind via Matter, but not light.
 
+#### Suggested areas for bridged devices
+
+If your bridge groups its devices into rooms (for example, in the Philips Hue app), Home Assistant uses that grouping to suggest an area for each bridged device the first time it is added. This only happens when a device is created in Home Assistant for the first time, so:
+
+- Devices you already have won't be moved into an area automatically.
+- Moving a device to another room in the bridge's app afterward does not move it to a different area in Home Assistant.
+- A device the bridge adds later only gets an area if it was already placed in a room on the bridge by the time Home Assistant creates it.
+
+You can always change or remove the suggested area afterward; Home Assistant never overrides an area you have already assigned yourself.
+
 #### When not to use a bridge
 
 In some cases, bridging devices into Home Assistant via Matter might not bring you benefits. So far, the Philips Hue Bridge, for example, supports Matter, but Matter only supports a limited set of features. The native Home Assistant integration of Philips Hue comes with a wide variety of features. It also runs locally. You would not gain anything by adding your Philips Hue devices to Home Assistant via Matter bridging. On the contrary, you would lose some of the features.
@@ -271,6 +281,20 @@ This section provides a bit more information on some of the categories:
 **Network name**: Name of the network the device joined when it was commissioned.
 
 **IP addresses**: Typically more than one IPv6 address is shown: link local, unique local, and global unicast. In some cases a device also supports IPv4. In that case there will also be listed an IPv4 address here.
+
+## Devices with several outlets
+
+Some Matter devices, such as power strips and dual plugs, have several outlets.
+Home Assistant shows each outlet as a separate [child device](/docs/configuration/customizing-entities/#parent-and-child-devices) when one set of labels reported by the device gives every outlet a different name, such as Top and Bottom.
+When the device cannot supply distinct names for all outlets from a single set of labels, Home Assistant groups the outlets on the main device.
+This feature applies to plug-in outlets on devices connected directly to Home Assistant through Matter.
+
+When Home Assistant can link a power or energy sensor to a single outlet, the sensor appears on that outlet's child device.
+Sensors that measure the whole device or several outlets together stay on the main device.
+
+You can rename each child device and assign it to its own {% term area %}.
+By default, the full entity name starts with the parent device's name.
+If you assign the child device directly to an area, Home Assistant leaves out the parent device's name.
 
 ## Talking through a Matter camera
 
@@ -523,3 +547,23 @@ The initial {% term commissioning %} keeps failing, you experience issues with d
 3. Investigate your network topology.
    - For instance, a setting on your router or Wi-Fi access point to "optimize" multicast traffic can harm the (discovery) traffic from Matter devices. Keep this in mind when you experience issues trying to add or control Matter devices.
    - To avoid issues, try to keep your network topology as simple and flat as possible.
+
+{% details "Commissioning times out on a host with more than one network interface" %}
+
+### Symptom: Commissioning a Matter device fails after a long wait
+
+Your Home Assistant host is connected to the same LAN through more than one network interface, for example Ethernet and Wi-Fi.
+Commissioning a Matter device fails after a long wait, or devices that were added successfully become unavailable because their <abbr title="Certificate Authenticated Session Establishment">CASE</abbr> sessions time out.
+
+#### Description
+
+The Matter Server app sends its <abbr title="multicast Domain Name System">mDNS</abbr> and Matter traffic over one primary network interface. When several interfaces are connected to the same network, the app can pick a different interface than the one your Matter devices and the {% term "Thread border router" %} can reach.
+The replies then never arrive.
+The Matter Server app logs the interface it uses at startup: `Using 'INTERFACE_NAME' as primary network interface.`
+
+#### Resolution
+
+- If you use Home Assistant OS with the Matter Server app, connect the host to the network through a single interface. Go to {% my network title="**Settings** > **System** > **Network**" %}, select the interface you don't want to use, and set **IPv4** and **IPv6** to **Disabled**. Then restart the Matter Server app and check its log to confirm it uses the interface you expect.
+- If you run the Matter Server in a container, set the primary interface with the `--primary-interface INTERFACE` command line option or the `PRIMARY_INTERFACE` environment variable, for example `eth0`. For details, refer to the [Matter Server Docker documentation](https://github.com/matter-js/matterjs-server/blob/main/docs/docker.md).
+
+{% enddetails %}

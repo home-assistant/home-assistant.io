@@ -9,8 +9,6 @@ related:
 
 The **QR Code** {% term integration %} enables QR code recognition from cameras.
 
-To get this running, please install `zbar-tools` (Ubuntu 18.04)
-
 ## Configuration
 
 To enable this, add the following lines to your {% term "`configuration.yaml`" %} file.
@@ -40,21 +38,40 @@ source:
       type: string
 {% endconfiguration %}
 
-## Basic example
+## QR Code automation examples
 
-An automation using this integration could look like this:
+Use the QR codes your camera sees to control your home. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
-```yaml
-automation:
-  - alias: "Catch QR code and arm the alarm system"
-    triggers:
-      - trigger: state
-        entity_id: image_processing.qr_front_door
-        to: ARM_QR_CODE_VALUE
-    actions:
-      - action: alarm_control_panel.alarm_arm_away
-        target:
-          entity_id: alarm_control_panel.home_alarm
-        data:
-          code: MY_ALARM_CODE
-```
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Arming the alarm with a QR code
+
+Arm the alarm system when the camera sees a specific QR code.
+
+- **Trigger**: State changed
+  - **Entity**: QR door (`image_processing.qr_door`)
+  - **To**: `ARM_QR_CODE_VALUE`
+- **Action**: Arm alarm away
+  - **Target**: Home alarm (`alarm_control_panel.home_alarm`)
+  - **Code**: `MY_ALARM_CODE`
+
+{% details "YAML example for arming the alarm with a QR code" %}
+
+Replace the entity IDs with the ones of your QR code entity and alarm panel, `ARM_QR_CODE_VALUE` with the text in your QR code, and `MY_ALARM_CODE` with your alarm code.
+
+{% example %}
+automation: |
+  alias: "Catch QR code and arm the alarm system"
+  triggers:
+    - trigger: state
+      entity_id: image_processing.qr_door
+      to: "ARM_QR_CODE_VALUE"
+  actions:
+    - action: alarm_control_panel.alarm_arm_away
+      target:
+        entity_id: alarm_control_panel.home_alarm
+      data:
+        code: "MY_ALARM_CODE"
+{% endexample %}
+
+{% enddetails %}

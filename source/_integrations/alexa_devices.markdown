@@ -21,6 +21,8 @@ There is support for the following device families within Home Assistant:
 - **Amazon Fire TV Stick**
 - **Amazon Fire Tablet**
 - **Amazon Air Quality Monitor**
+- **Amazon Smart Plug**
+- **Amazon Smart Thermostat**
 - **Third-party devices** with built-in Alexa capabilities.
 
 {% warning %}
@@ -64,62 +66,7 @@ Audio files must meet certain criteria on size, bit and sample rates and must be
 
 Amazon provide a set of [sounds you can use](https://developer.amazon.com/en-US/docs/alexa/custom-skills/ask-soundlibrary.html) which contains the markup you will need for that clip.
 
-{% enddetails %}
-
-## Sensors
-
-The integration creates sensor entities when the connected device exposes that information. Not every device supports every sensor.
-
-### Alarm, timer, and reminder sensors
-
-All Alexa-enabled devices have timestamp sensors that show the next scheduled alarm, timer, and reminder along with their labels.
-
-### Environmental and device sensors
-
-- **Temperature**
-- **Illuminance**
-- **Wi-Fi and Bluetooth connectivity**
-
-#### Air Quality Monitor sensors
-
-- **Particulate Matter** - 10 μm & 2.5 μm
-- **Carbon Monoxide**
-- **Volatile Organic Compounds Index**
-- **Air Quality Index**
-
-## Supported functionality
-
-In addition to sensors, you can use the following entities:
-
-- **Button** - Execute Alexa routines, restart the device
-- **Light** - Echo Glow on/off, brightness, color, and light modes such as **Campfire** or **Disco** as effects
-- **Media Player** - Play audio/video from several sources
-- **Notify** - Speak and Announce notifications
-- **Select** - Select Drop In status
-- **Switch** - Do not disturb
-- **To-do list** - Shopping, to-do, and custom lists.
-
-## Examples
-
-### Send announcement when you arrive home
-
-```yaml
-automation:
-- alias: "Alexa Announce"
-  id: "alexa_announce"
-  triggers:
-    - trigger: state
-      entity_id: person.simone
-      to: "home"
-  actions:
-    - action: notify.send_message
-      data:
-        message: Welcome home Simone
-      target:
-        entity_id: notify.echo_dot_living_room_announce
-```
-
-### Using advanced markup in a notification
+For example:
 
 ```yaml
 action: notify.send_message
@@ -147,9 +94,46 @@ target:
   entity_id: notify.study_dot_speak
 ```
 
-### Create a "Last Called" sensor
+{% enddetails %}
 
-The integration exposes an event entity for each Alexa device that records voice interactions. Each voice interaction updates the corresponding event entity with details such as the recognized intent, the spoken command, and Alexa's reply. When Alexa's Voice ID recognizes the speaker, the event also includes the person's first name and type (for example, `ADULT` or `CHILD`). The following state-based template sensor tracks the Alexa device that most recently received a voice command and exposes related entities and attributes for use in automations.
+## Sensors
+
+The integration creates sensor entities when the connected device exposes that information. Not every device supports every sensor.
+
+### Alarm, timer, and reminder sensors
+
+All Alexa-enabled devices have timestamp sensors that show the next scheduled alarm, timer, and reminder along with their labels. These sensors will show as unavailable if there is no next scheduled event.
+
+### Environmental and device sensors
+
+- **Temperature**
+- **Illuminance**
+- **Wi-Fi and Bluetooth connectivity**
+
+#### Air Quality Monitor sensors
+
+- **Particulate Matter** - 10 μm & 2.5 μm
+- **Carbon Monoxide**
+- **Volatile Organic Compounds Index**
+- **Air Quality Index**
+
+## Supported functionality
+
+In addition to sensors, you can use the following entities:
+
+- **Button** - Execute Alexa routines, restart the device
+- **Climate** - Amazon Smart Thermostat HVAC mode (heat, cool, heat/cool, and off), target temperature, target temperature range in heat/cool mode, and fan mode (on, auto, and circulate)
+- **Light** - Echo Glow on/off, brightness, color, and light modes such as **Campfire** or **Disco** as effects
+- **Media Player** - Play audio/video from several sources
+- **Notify** - Speak and Announce notifications
+- **Number** - Brightness controls on Amazon Smart Thermostat
+- **Select** - Select Drop In status
+- **Switch** - Do not disturb, Amazon Smart Plug, AQM LED
+- **To-do list** - Shopping, to-do, and custom lists.
+
+## Creating a "Last Called" sensor
+
+The integration exposes an event entity for each Alexa device that records voice interactions. Each voice interaction updates the corresponding event entity with details such as the recognized intent, the spoken command, and Alexa's reply. When Alexa's Voice ID recognizes the speaker, the event also includes the person's first name and type (for example, `ADULT` or `CHILD`). The following state-based template sensor tracks the Alexa device that most recently received a voice command and exposes related entities and attributes for use in automations. For an automation that uses it, see [Reply on the last Alexa device used](#automation-reply-on-the-last-alexa-device-used).
 
 {% details "Template sensor" %}
 
@@ -257,46 +241,100 @@ template:
 
 This sensor automatically tracks all Alexa devices in the integration and does not require any changes when devices are added, removed, or renamed.
 
-#### Attributes
+### Attributes
 
 The sensor exposes `media_player`, `notify_speak`, `notify_announce`, `voice_command`, `voice_reply`, `person_first_name`, `person_type`, and device metadata `device_id`, `serial_number`, and `event_entity` as attributes for use in automations. The `person_first_name` and `person_type` attributes are only populated when Alexa's Voice ID recognizes the speaker.
 
-{% details "Example: Reply to the last Alexa device used" %}
+## Alexa Devices automation examples
 
-```yaml
-automation:
-  - alias: Notify using the last Alexa device
-    triggers:
-      - trigger: state
-        entity_id: binary_sensor.motion
-        to: "on"
-    actions:
-      - action: notify.send_message
-        target:
-          entity_id: >
-            {{ state_attr('sensor.alexa_devices_last_called', 'notify_speak') }}
-        data:
-          message: Motion detected
-```
+Use your Echo devices to greet you or to announce what happens at home. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Send an announcement when you arrive home
+
+Announce a welcome message on your Echo device when you arrive home.
+
+- **Trigger**: State changed
+  - **Entity**: Simone (`person.simone`)
+  - **To**: Home
+- **Action**: Send a notification message
+  - **Target**: Echo Dot living room announce (`notify.echo_dot_living_room_announce`)
+  - **Message**: Welcome home, Simone
+
+{% details "YAML example for an arrival announcement" %}
+
+Replace the entity IDs with the ones of your person and Echo device.
+
+{% example %}
+automation: |
+  alias: "Alexa announce"
+  triggers:
+    - trigger: state
+      entity_id: person.simone
+      to: "home"
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.echo_dot_living_room_announce
+      data:
+        message: "Welcome home, Simone"
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Reply on the last Alexa device used
+
+Announce motion on the Alexa device you used last. This example needs the ["Last Called" sensor](#creating-a-last-called-sensor).
+
+- **Trigger**: State changed
+  - **Entity**: Motion (`binary_sensor.motion`)
+  - **To**: Detected
+- **Action**: Send a notification message
+  - **Target**: The `notify_speak` entity of the last called sensor, using the template from the YAML example
+  - **Message**: Motion detected
+
+{% details "YAML example for replying on the last Alexa device used" %}
+
+Replace `binary_sensor.motion` with the entity ID of your motion sensor.
+
+{% example %}
+automation: |
+  alias: "Notify using the last Alexa device"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.motion
+      to: "on"
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: >
+          {{ state_attr('sensor.alexa_devices_last_called', 'notify_speak') }}
+      data:
+        message: "Motion detected"
+{% endexample %}
+
 {% enddetails %}
 
 ## Data updates
 
-This integration {% term polling polls %} Amazon for sensor data every five minutes by default. It checks for new devices at startup and then once every 24 hours.
+This integration uses a mix of real-time push events and {% term polling polling %} Amazon for data. It checks for new devices at startup and then once every 24 hours.
 
-The following items are updated through push events, so changes appear in Home Assistant without waiting for the polling interval:
+Where possible updates are applied as soon as Amazon sends updates but the following entities are updated by {% term polling polling %} every five minutes by default:
 
-- To-do and shopping lists
-- Voice interaction history
-- Volume
-- Media state
-- Do not disturb status
-- Light state
+- Communication settings
+- Connectivity
+- HVAC primary heater, cooler and fan stages
+- Illuminance
+- Motion Sensor
 
 ## Known limitations
 
 - This integration requires multi-factor authentication using an authentication app (such as Microsoft Authenticator). To enable MFA, in your Amazon account settings, select **Login & Security** > **2-step verification** > **Backup methods** > **Add new app**. See [Amazon's documentation](https://www.amazon.com/gp/help/customer/display.html?nodeId=G9MX9LXNWXFKMJYU) for more information.
+- Media playback on speaker groups is inconsistent. If you swap between media playback on a speaker group and a device within the group this can result in the wrong media item being shown.
 - Reminders may not be added to the sensor if the configured account is linked to an Alexa Household.
+- The thermostat cannot change its HVAC mode and target temperature in the same action. To change both, use two actions: first set the HVAC mode, then set the temperature.
+- The thermostat does not report whether it is currently heating or cooling.
 - You might see `Failed to refresh communications settings` warnings in the logs. These are caused by Amazon rate limiting connections, and the cause is under investigation. When this happens, the communication, drop-in, and announcement settings might be out of date. These settings rarely change, so you can safely ignore these warnings.
 
 ## Troubleshooting
@@ -326,8 +364,6 @@ To test this, open your local Amazon shopping site in a private browser window a
 Some sensors, particularly illuminance and motion sensors, show stale data.
 
 ##### Description
-
-Amazon sometimes only sends sensor updates when it detects that the sensor is used in Alexa.
 
 Amazon sometimes only sends sensor updates when it detects that the sensor is used in Alexa.
 

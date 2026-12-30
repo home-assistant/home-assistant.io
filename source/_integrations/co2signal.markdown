@@ -66,7 +66,7 @@ The integration creates two sensors for each configured location:
 - **Carbon intensity**: Shows the carbon intensity of electricity production in your area, measured in gCO2eq/kWh (grams of CO2 equivalent per kilowatt-hour).
 - **Fossil fuel percentage**: Shows what percentage of the electricity grid currently relies on fossil fuels for production.
 
-## Examples
+## Showing carbon intensity on your dashboards
 
 ### Creating a dashboard card
 
@@ -83,38 +83,6 @@ severity:
   yellow: 150
   red: 300
 ```
-
-### Automation example: Run appliances when carbon intensity is low
-
-This automation starts your dishwasher when the carbon intensity drops below a specific threshold:
-
-```yaml
-alias: "Run Dishwasher at Low Carbon Intensity"
-description: "Starts the dishwasher when carbon intensity is low"
-trigger:
-  - trigger: numeric_state
-    entity_id: sensor.electricity_maps_carbon_intensity
-    below: 100
-    for:
-      minutes: 10
-condition:
-  - condition: time
-    after: "22:00:00"
-    before: "06:00:00"
-  - condition: state
-    entity_id: binary_sensor.dishwasher_ready
-    state: "on"
-actions:
-  - action: switch.turn_on
-    target:
-      entity_id: switch.dishwasher
-  - action: notify.send_message
-    target:
-      entity_id: notify.my_device
-    data:
-      message: "Dishwasher started during low carbon intensity period ({{ states('sensor.electricity_maps_carbon_intensity') }} gCO2eq/kWh)"
-```
-
 
 ### Creating a history graph to track changes
 
@@ -142,6 +110,68 @@ To view this information:
 If you don't see the carbon information in your Energy Dashboard:
 1. Make sure the Electricity Maps integration is properly set up and working.
 2. Verify that you have energy monitoring configured in Home Assistant.
+
+## Electricity Maps automation examples
+
+Use the carbon intensity of your electricity grid to run appliances when the power is cleanest. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Run appliances when carbon intensity is low
+
+Start your dishwasher at night when the carbon intensity has been below 100 gCO2eq/kWh for 10 minutes, and send a notification.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Electricity Maps Carbon intensity (`sensor.electricity_maps_carbon_intensity`)
+  - **Below**: `100`
+  - **For at least**: 10 minutes
+- **Condition**: Time
+  - **After**: `22:00`
+  - **Before**: `06:00`
+- **Condition**: State
+  - **Entity**: Dishwasher ready (`binary_sensor.dishwasher_ready`)
+  - **State**: On
+- **Action**: Turn on switch
+  - **Target**: Dishwasher (`switch.dishwasher`)
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Message**: The carbon intensity, using the template from the YAML example
+
+{% details "YAML example for running the dishwasher at low carbon intensity" %}
+
+Replace the entity IDs with the ones of your Electricity Maps sensor, dishwasher, and notification device.
+
+{% example %}
+automation: |
+  alias: "Run dishwasher at low carbon intensity"
+  description: "Starts the dishwasher when carbon intensity is low"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.electricity_maps_carbon_intensity
+      below: 100
+      for:
+        minutes: 10
+  conditions:
+    - condition: time
+      after: "22:00:00"
+      before: "06:00:00"
+    - condition: state
+      entity_id: binary_sensor.dishwasher_ready
+      state: "on"
+  actions:
+    - action: switch.turn_on
+      target:
+        entity_id: switch.dishwasher
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: >
+          Dishwasher started during low carbon intensity period
+          ({{ states('sensor.electricity_maps_carbon_intensity') }} gCO2eq/kWh)
+{% endexample %}
+
+{% enddetails %}
 
 ## Data updates
 
