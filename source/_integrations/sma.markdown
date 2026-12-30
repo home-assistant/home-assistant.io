@@ -16,7 +16,7 @@ When Home Assistant discovers a new SMA device, or when you manually add one, th
 - **Host**: the hostname or IP address (if discovered via DHCP, this field will not be displayed as it's known via discovery)
 - Use SSL certificate
 - Verify SSL certificate
-- **Group**: choose either **User** or **Installer** (default: **User**). This is the user group you sign in with on the web interface of the device, not a username. Ask your installer if you’re unsure which to use
+- **Group**: choose either **user** or **installer** (default: **user**). This is the user group you sign in with on the web interface of the device, not a username. Ask your installer if you’re unsure which to use
 - **Password**: use your password or ask your installer the default password that has been set up
 
 ## Reconfiguration
