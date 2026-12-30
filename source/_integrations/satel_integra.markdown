@@ -72,8 +72,6 @@ If discovery didn't find a resource or you add resources to the panel after setu
 
 ### Rediscovering resources
 
-Before rediscovering resources, make sure the integration is running and connected to the alarm panel.
-
 1. Open the {% my integration domain="satel_integra" title="**Satel Integra**" %} integration page.
 2. On the integration entry, open the three dots {% icon "mdi:dots-vertical" %} menu and select **Reconfigure**.
 3. Select **Rediscover resources**.
@@ -81,6 +79,8 @@ Before rediscovering resources, make sure the integration is running and connect
 Home Assistant scans for the same resources as during initial setup and adds only those that are not already configured. Existing names and settings are preserved, including whether an output is configured as a switch or a read-only binary sensor. Resources that are no longer found are not removed.
 
 If new resources are added, the integration reloads to make them available. If the scan fails or all resources are already configured, no changes are made.
+
+If Home Assistant can't connect to the alarm panel, check the connection settings and try again.
 
 To update the host, port, or integration encryption key instead, select **Change connection settings** from the **Reconfigure** menu.
 
