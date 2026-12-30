@@ -1,19 +1,7 @@
 ---
-title: qBittorrent
 description: Instructions on how to integrate qBittorrent sensors within Home Assistant.
-ha_categories:
-  - computers_network.nas_servers
 ha_release: 0.84
-ha_config_flow: true
-ha_iot_class: Local Polling
 ha_domain: qbittorrent
-ha_codeowners:
-  - '@geoffreylagaisse'
-  - '@finder39'
-ha_platforms:
-  - sensor
-  - switch
-ha_integration_type: service
 ---
 
 The **qBittorrent** {% term integration %} allows you to monitor your downloads with [qBittorrent](https://www.qbittorrent.org/) from within Home Assistant and setup automations based on the information.
@@ -39,6 +27,7 @@ The qBittorrent integration will add the following sensors:
 - `sensor.qbittorrent_alltime_download`: The total amount of downloaded data.
 - `sensor.qbittorrent_global_ratio`: The global share ratio (disabled by default).
 - `sensor.qbittorrent_all_torrents`: The current total torrents in qBittorrent.
+- `sensor.qbittorrent_completed_torrents`: The number of torrents that have finished downloading, including torrents that are seeding, stopped, queued for upload, or being checked.
 - `sensor.qbittorrent_active_torrents`: The current active torrents in qBittorrent.
 - `sensor.qbittorrent_inactive_torrents`: The current inactive torrents in qBittorrent.
 - `sensor.qbittorrent_paused_torrents`: The current paused torrents in qBittorrent.

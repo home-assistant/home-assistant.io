@@ -1,12 +1,7 @@
 ---
-title: Search
 description: Internal search module for Home Assistant.
 ha_release: 0.105
-ha_codeowners:
-  - '@home-assistant/core'
 ha_domain: search
-ha_quality_scale: internal
-ha_integration_type: system
 ---
 
 The **Search** {% term integration %} is an internally used integration by the
@@ -19,7 +14,7 @@ This integration allows the internals of Home Assistant to search for
 relations between things like areas, devices, entities, configuration entries,
 [scenes](/integrations/scene/), [scripts](/integrations/script/) and [automations](/integrations/automation/).
 
-Currently these relations are displayed on the "Related" tab in more info dialogs, and on Device info pages.
+Currently these relations are displayed on the "Related" tab in {% term "more info dialogs" %}, and on Device info pages.
 
 The search integration is automatically loaded with the Home Assistant frontend
 and does not need to be configured separately.

@@ -1,14 +1,9 @@
 ---
-title: Media player
 description: Control and automate your TVs, speakers, and other media players in Home Assistant.
 ha_release: 0.7
 ha_categories:
   - media_entertainment
-ha_quality_scale: internal
 ha_domain: media_player
-ha_codeowners:
-  - '@home-assistant/core'
-ha_integration_type: entity
 related:
   - docs: /docs/configuration/customizing-entities/
     title: Customizing devices
@@ -87,7 +82,8 @@ automation: |
 
 At bedtime, check whether the bedroom speaker is still playing, and send a notification if it is.
 
-- **Trigger**: Time: 23:00
+- **Trigger**: Time
+  - **At time**: 23:00
 - **Condition**: Media player is playing
   - **Target**: Bedroom speaker
 - **Action**: Send a notification message
@@ -118,7 +114,7 @@ automation: |
 
 ## Device class
 
-The device class tells Home Assistant what kind of media player an entity is, such as a TV or a speaker. Home Assistant uses the device class to choose the icon. Google Assistant, Alexa, and Apple Home use the device class to decide what kind of device to show.
+The device class tells Home Assistant what kind of media player an entity is, such as a TV or a speaker. Home Assistant uses the device class to choose the icon. Google Home, Alexa, and Apple Home use the device class to decide what kind of device to show.
 
 The integration that provides the media player sets the device class.
 

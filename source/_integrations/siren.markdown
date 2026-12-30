@@ -1,13 +1,7 @@
 ---
-title: Siren
 description: Instructions on how to set up siren devices within Home Assistant.
 ha_release: '2021.8'
 ha_domain: siren
-ha_quality_scale: internal
-ha_codeowners:
-  - '@home-assistant/core'
-  - '@raman325'
-ha_integration_type: entity
 ---
 
 The **Siren** {% term integration %} lets you control siren and chime devices and build automations around when they turn on or off.
@@ -72,11 +66,13 @@ automation: |
 
 If you want a siren to stop after a set time, you can check whether it is still on before turning it off. This automation checks every minute and turns off the patio siren after it has stayed on for 5 minutes.
 
-- **Trigger**: Time pattern: Every minute
+- **Trigger**: Time pattern
+  - **Minutes**: `/1`
 - **Condition**: Siren is on
   - **Target**: Patio siren
   - **For at least**: 00:05:00
 - **Action**: Turn off siren
+  - **Target**: Patio siren
 
 {% details "YAML example for turning off a siren after 5 minutes" %}
 

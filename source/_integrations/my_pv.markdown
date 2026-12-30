@@ -1,27 +1,7 @@
 ---
-title: my-PV
 description: Instructions on how to integrate my-PV devices into Home Assistant.
-ha_categories:
-  - climate.water_heaters
-  - energy.solar_batteries
 ha_release: '2026.10'
-ha_iot_class: Local Polling
-ha_codeowners:
-  - '@my-pv'
-  - '@rrooggiieerr'
 ha_domain: my_pv
-ha_platforms:
-  - button
-  - number
-  - select
-  - sensor
-  - switch
-  - water_heater
-ha_integration_type: device
-ha_config_flow: true
-ha_dhcp: true
-ha_zeroconf: true
-ha_quality_scale: bronze
 ---
 
 The **my-PV** {% term integration %} lets you control and monitor devices made by [my-PV](https://www.my-pv.com/) from Home Assistant. my-PV builds power electronics that turn surplus solar electricity into heat, for example by driving a heating element in a hot water tank.
@@ -81,9 +61,17 @@ Which entities are created depends on your device model, its firmware, and how i
 
 When the device is configured for hot water heating and has a temperature sensor connected, a [water heater](/integrations/water_heater/) entity is created. It provides:
 
-- **Current temperature**: The temperature measured by the first temperature sensor.
-- **Target temperature**: The hot water target temperature. The minimum, maximum, and step size are taken from the device's own configuration.
+- **Current temperature**: The temperature measured by the temperature sensor.
+- **Target temperature**: The hot water target temperature.
 - **Operation mode**: `Off` or `Electric`. You can also use the turn on and turn off actions.
+
+### Climate
+
+When the device is configured for space heating and has a temperature sensor connected, a [climate](/integrations/climate/) entity is created. It provides:
+
+- **Current temperature**: The temperature measured by the temperature sensor.
+- **Target temperature**: The space target temperature.
+- **HVAC mode**: `Off` or `Heat`. You can also use the turn on and turn off actions.
 
 ### Switches
 
@@ -99,10 +87,6 @@ When the device is configured for hot water heating and has a temperature sensor
 - **Boost target temperature**: The temperature the hot water is heated to during boost.
 - **Minimum hysteresis**: How far the temperature has to drop below the target temperature before heating starts again. Disabled by default.
 - **Maximum hysteresis**: How far the temperature has to rise above the target temperature before heating stops. Disabled by default.
-
-### Buttons
-
-- **Restart**: Restarts the my-PV device.
 
 ### Sensors
 
@@ -121,9 +105,17 @@ The following diagnostic sensors are disabled by default:
 - **Uptime**
 - **Wi-Fi signal strength**
 
-## Examples
+### Buttons
 
-Here are a few ideas to get you started. Replace the entity IDs with those of your own devices.
+- **Restart**: Restarts the my-PV device.
+
+### Updates
+
+- **Firmware**: Shows the firmware version installed on the device and the latest version available for it. When a newer version is available, you can install it from Home Assistant. While the update is being installed, the entity shows its progress. The device checks for new firmware about once a day. This entity is only created when the device reports both its installed and its latest firmware version.
+
+## my-PV automation examples
+
+Use your my-PV water heater to store surplus solar power as heat, and to save energy while you are away. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples. Replace the entity IDs with those of your own devices.
 
 {% include docs/paste_yaml_tip.md %}
 
@@ -131,10 +123,13 @@ Here are a few ideas to get you started. Replace the entity IDs with those of yo
 
 On sunny days, there is often more solar power than you need. By raising the target temperature around noon, your hot water tank stores more of that energy as heat. This example uses a weather entity, so you need a weather integration set up in Home Assistant.
 
-- **Trigger**: Time: at 12:00
-- **Condition**: Entity state: your weather entity is `Sunny`
-- **Action**: Water heater: Set target temperature
-  - **Target**: your my-PV water heater
+- **Trigger**: Time
+  - **At time**: `12:00:00`
+- **Condition**: State
+  - **Entity**: Home (`weather.home`)
+  - **State**: Sunny
+- **Action**: Set water heater target temperature
+  - **Target**: my-PV AC THOR 9s (`water_heater.my_pv_ac_thor_9s`)
   - **Temperature**: 65
 
 The temperature is in the unit your Home Assistant uses. This example assumes Celsius. If your Home Assistant uses Fahrenheit, use 149 instead. Make sure the value is within your device's temperature range.
@@ -167,11 +162,13 @@ automation: |
 
 When you go on holiday, there is no need to keep your hot water tank warm. This example uses a toggle {% term helper %} to tell Home Assistant you are away. To create one, go to **Settings** > **Devices & services** > **Helpers**, select **Create helper** > **Toggle**, and name it, for example, `Vacation mode`. Turn the toggle on when you leave.
 
-- **Trigger**: Entity state: `Vacation mode` changes to `On`
-- **Action**: Water heater: Turn off
-  - **Target**: your my-PV water heater
+- **Trigger**: State changed
+  - **Entity**: Vacation mode (`input_boolean.vacation_mode`)
+  - **To**: On
+- **Action**: Turn off water heater
+  - **Target**: my-PV AC THOR 9s (`water_heater.my_pv_ac_thor_9s`)
 
-To turn heating back on when you return, create a second automation that triggers when `Vacation mode` changes to `Off` and uses the **Water heater: Turn on** action on your my-PV water heater.
+To turn heating back on when you return, create a second automation that triggers when `Vacation mode` changes to `Off` and uses the **Turn on water heater** action on your my-PV water heater.
 
 {% details "YAML example for turning off hot water heating while you are away" %}
 
@@ -194,11 +191,21 @@ automation: |
 
 The **my-PV** integration {% term polling polls %} the device every 5 seconds. If the device reports that it is receiving too many requests, the integration keeps the last known values and slows down polling to every 10 seconds.
 
+## Reconfiguration
+
+If the IP address or hostname of your device changes, you can update it without removing the integration. If the device is discovered on a new IP address, Home Assistant updates it automatically.
+
+To change it manually:
+
+1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select the **my-PV** integration.
+2. Next to the entry, select the three dots {% icon "mdi:dots-vertical" %} menu and then select **Reconfigure**.
+3. Enter the new IP address or hostname. If the device asks for a password that Home Assistant does not have yet, you are asked to enter it.
+
+The new address must belong to the same device. If you enter the address of another my-PV device, reconfiguration stops with a message that the serial number does not match.
+
 ## Known limitations
 
-- The water heater entity only supports hot water heating. Other operating modes of my-PV devices, such as room heating, are not available as a water heater.
-- Entities are created when the integration is set up. If you change the configuration of the device, for example by connecting an extra temperature sensor, reload the integration to update the entities.
-- The IP address or hostname cannot be changed through the UI. If the device is discovered on a new IP address, Home Assistant updates it automatically. Otherwise, remove the integration and add it again.
+- Entities are created when the integration is set up. If you change the configuration of the device, for example by connecting an extra temperature sensor or switching between hot water and space heating, reload the integration to update the entities.
 
 ## Troubleshooting
 
@@ -220,6 +227,14 @@ The device limits how often it accepts requests. Wait a few seconds and try agai
 ### An entity is missing
 
 Entities are only created for values your device reports. Check the configuration in the web interface of your my-PV device, then reload the integration. Some diagnostic entities are disabled by default and need to be enabled first.
+
+### The device is unavailable
+
+If Home Assistant loses the connection to the device, its entities become unavailable. They become available again as soon as the device responds. Check that the device is powered on and still has the same IP address. If the address has changed, update it as described under [Reconfiguration](#reconfiguration).
+
+### Reporting an issue
+
+When you report an issue, include the diagnostics of the integration. Go to {% my integrations title="**Settings** > **Devices & services**" %}, select the **my-PV** integration, select the three dots {% icon "mdi:dots-vertical" %} menu next to the entry, and then select **Download diagnostics**. The password, IP address, MAC address, and serial number are removed from the diagnostics file.
 
 ## Removing the integration
 

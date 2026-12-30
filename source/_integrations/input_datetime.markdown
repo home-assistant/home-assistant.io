@@ -1,14 +1,7 @@
 ---
-title: Input Datetime
 description: Instructions on how to integrate the Input Datetime integration into Home Assistant.
-ha_categories:
-  - helpers.store_value
 ha_release: 0.55
-ha_quality_scale: internal
-ha_codeowners:
-  - '@home-assistant/core'
 ha_domain: input_datetime
-ha_integration_type: helper
 ---
 
 The **Input Datetime** {% term integration %} lets you create a date and time {% term helper %}: an entity that stores a date, a time, or both, which you can set yourself. Because the value is not tied to a physical device, you can use it as an adjustable date or time setting for your automations, scripts, and dashboards. For example, you can create a date and time helper to store a wake-up time, a target date, or the moment an automation should run.
@@ -88,23 +81,7 @@ If you set a valid value for `initial`, this integration will start with the sta
 
 {% include integrations/actions.md %}
 
-## Examples
-
-The following example shows the usage of the `input_datetime` as a trigger in an
-automation:
-
-```yaml
-# Example configuration.yaml entry
-# Turns on bedroom light at the time specified.
-automation:
-  triggers:
-    - trigger: time
-      at: input_datetime.bedroom_alarm_clock_time
-  actions:
-    - action: light.turn_on
-      target:
-        entity_id: light.bedroom
-```
+## Setting the date and time
 
 To dynamically set the `input_datetime` you can call
 `input_datetime.set_datetime`. The values for `date`, `time` and/or `datetime` must be in a certain format for the call to be successful. See the [Set input datetime value](/actions/input_datetime.set_datetime/) action for the expected formats.
@@ -156,6 +133,39 @@ If you have a `datetime` object, you can use its `timestamp` method. Or, if you 
   data:
     timestamp: "{{ now().timestamp() }}"
 ```
+
+## Input Datetime automation examples
+
+Use a date and/or time helper as the time of a trigger, so you can change when an automation runs without editing it. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Turning on a light at the time of a helper
+
+Turn on the bedroom light at the time set in a date and/or time helper.
+
+- **Trigger**: Time
+  - **At time**: Bedroom alarm clock time (`input_datetime.bedroom_alarm_clock_time`)
+- **Action**: Turn on light
+  - **Target**: Bedroom (`light.bedroom`)
+
+{% details "YAML example for turning on a light at the time of a helper" %}
+
+Replace the entity IDs with the ones of your date and/or time helper and light.
+
+{% example %}
+automation: |
+  alias: "Turn on the bedroom light at the alarm time"
+  triggers:
+    - trigger: time
+      at: input_datetime.bedroom_alarm_clock_time
+  actions:
+    - action: light.turn_on
+      target:
+        entity_id: light.bedroom
+{% endexample %}
+
+{% enddetails %}
 
 ## Troubleshooting
 

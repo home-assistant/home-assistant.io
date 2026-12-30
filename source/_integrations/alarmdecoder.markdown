@@ -1,17 +1,7 @@
 ---
-title: AlarmDecoder
 description: Instructions on how to integrate a DSC/Honeywell alarm panel with Home Assistant using an AlarmDecoder device.
-ha_categories:
-  - security_safety.alarm_systems
 ha_release: 0.43
-ha_iot_class: Local Push
 ha_domain: alarmdecoder
-ha_config_flow: true
-ha_platforms:
-  - alarm_control_panel
-  - binary_sensor
-  - sensor
-ha_integration_type: device
 ---
 
 The **AlarmDecoder** {% term integration %} will allow Home Assistant users who own either a DSC or Honeywell alarm panel to leverage their alarm system and its sensors to provide Home Assistant with rich information about their homes. Connectivity between Home Assistant and the alarm panel is accomplished through a device produced by Nu Tech Software Solutions, known as the AlarmDecoder. The AlarmDecoder devices provide a serial, TCP/IP socket or USB interface to the alarm panel, where it emulates an alarm keypad.
@@ -111,37 +101,37 @@ Alongside these, the **AlarmDecoder** {% term integration %} supports the standa
 Using a combination of the available {% term actions %} and attributes, you can create switch templates.
 
 ```yaml
-- platform: template
-  switches:
-    alarm_chime:
-      friendly_name: Chime
-      value_template: "{{ is_state_attr('alarm_control_panel.alarm_panel', 'chime', true) }}"
-      turn_on:
-        - condition: state
-          entity_id: alarm_control_panel.alarm_panel
-          attribute: chime
-          state: false
-        - action: alarmdecoder.alarm_toggle_chime
-          target:
+# Example configuration.yaml entry
+template:
+  - switch:
+      - name: "Chime"
+        unique_id: alarm_chime
+        state: >
+          {{ is_state_attr('alarm_control_panel.alarm_panel', 'chime', true) }}
+        turn_on:
+          - condition: state
             entity_id: alarm_control_panel.alarm_panel
-          data:
-            code: !secret alarm_code
-      turn_off:
-        - condition: state
-          entity_id: alarm_control_panel.alarm_panel
-          attribute: chime
-          state: true
-        - action: alarmdecoder.alarm_toggle_chime
-          target:
+            attribute: chime
+            state: false
+          - action: alarmdecoder.alarm_toggle_chime
+            target:
+              entity_id: alarm_control_panel.alarm_panel
+            data:
+              code: !secret alarm_code
+        turn_off:
+          - condition: state
             entity_id: alarm_control_panel.alarm_panel
-          data:
-            code: !secret alarm_code
-      icon_template: >-
-        {% if is_state_attr('alarm_control_panel.alarm_panel', 'chime', true) %}
-          mdi:bell-ring
-        {% else %}
-          mdi:bell-off
-        {% endif %}
+            attribute: chime
+            state: true
+          - action: alarmdecoder.alarm_toggle_chime
+            target:
+              entity_id: alarm_control_panel.alarm_panel
+            data:
+              code: !secret alarm_code
+        icon: >
+          {{ 'mdi:bell-ring'
+             if is_state_attr('alarm_control_panel.alarm_panel', 'chime', true)
+             else 'mdi:bell-off' }}
 ```
 
 

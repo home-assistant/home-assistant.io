@@ -1,21 +1,7 @@
 ---
-title: Mastodon
 description: Instructions on how to add Mastodon posts and account statistics to Home Assistant.
-ha_categories:
-  - news_social_media
 ha_release: 0.67
-ha_codeowners:
-  - '@fabaff'
-  - '@andrew-codechimp'
 ha_domain: mastodon
-ha_iot_class: Cloud Polling
-ha_platforms:
-  - binary_sensor
-  - diagnostics
-  - sensor
-ha_integration_type: service
-ha_config_flow: true
-ha_quality_scale: gold
 ---
 
 The **Mastodon** {% term integration %} uses [Mastodon](https://joinmastodon.org/) to post status updates, get account statistics, and mute accounts.
@@ -72,7 +58,7 @@ Sensors are updated once an hour.
 
 {% include integrations/actions.md %}
 
-## Examples
+## Posting to Mastodon
 
 {% details "Example status post action" %}
 
@@ -113,7 +99,7 @@ actions:
     data:
       config_entry_id: YOUR_MASTODON_CONFIG_ENTITY_ID
       status: "{{ toot }}"
-      idempotency_key: {{ toot | md5 }}
+      idempotency_key: "{{ toot | md5 }}"
 ```
 
 {% enddetails %}
@@ -149,47 +135,67 @@ This will post a status to Mastodon that includes an image, with a description, 
 
 {% enddetails %}
 
-{% details "Example of muting an account you follow while you are on holiday" %}
+## Mastodon automation examples
 
-This automation will look for an event in your calendar and mute the specified account while the event is active, and unmute at the end of the event.
+Use the Mastodon actions to post, mute, and unmute from your automations. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
-```yaml
-alias: Mastodon mute example
-description: "Mute a Mastodon account while a calendar event is active"
-triggers:
-  - trigger: calendar.event_started
-    target:
-      entity_id: calendar.YOUR_CALENDAR
-    id: start
-  - trigger: calendar.event_ended
-    target:
-      entity_id: calendar.YOUR_CALENDAR
-    id: end
-actions:
-  - choose:
-      - conditions:
-          - condition: trigger
-            id:
-              - start
-        sequence:
-          - action: mastodon.mute_account
-            data:
-              config_entry_id: YOUR_MASTODON_CONFIG_ENTITY_ID
-              account_name: "@commute-news@mytown.online"
-      - conditions:
-          - condition: trigger
-            id:
-              - end
-        sequence:
-          - action: mastodon.unmute_account
-            data:
-              config_entry_id: YOUR_MASTODON_CONFIG_ENTITY_ID
-              account_name: "@commute-news@mytown.online"
-```
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Muting an account while you are on holiday
+
+Mute an account you follow while an event in your calendar is active, and unmute it when the event ends.
+
+- **Trigger**: Calendar event started
+  - **Target**: Holidays (`calendar.holidays`)
+  - **Trigger ID**: `start`
+- **Trigger**: Calendar event ended
+  - **Target**: Holidays (`calendar.holidays`)
+  - **Trigger ID**: `end`
+- **Action**: Choose
+  - **Option 1**: Triggered by `start`, then Mute account
+    - **Mastodon instance**: Your Mastodon account
+    - **Account name**: `@commute-news@mytown.online`
+  - **Option 2**: Triggered by `end`, then Unmute account
+    - **Mastodon instance**: Your Mastodon account
+    - **Account name**: `@commute-news@mytown.online`
+
+{% details "YAML example for muting an account while you are on holiday" %}
+
+Replace the entity ID with the one of your calendar, `YOUR_CONFIG_ENTRY_ID` with the config entry ID of your Mastodon account (in the UI, select it in **Mastodon instance**), and the account name with the account you want to mute.
+
+{% example %}
+automation: |
+  alias: "Mute a Mastodon account during holidays"
+  triggers:
+    - trigger: calendar.event_started
+      target:
+        entity_id: calendar.holidays
+      id: start
+    - trigger: calendar.event_ended
+      target:
+        entity_id: calendar.holidays
+      id: end
+  actions:
+    - choose:
+        - conditions:
+            - condition: trigger
+              id: start
+          sequence:
+            - action: mastodon.mute_account
+              data:
+                config_entry_id: YOUR_CONFIG_ENTRY_ID
+                account_name: "@commute-news@mytown.online"
+        - conditions:
+            - condition: trigger
+              id: end
+          sequence:
+            - action: mastodon.unmute_account
+              data:
+                config_entry_id: YOUR_CONFIG_ENTRY_ID
+                account_name: "@commute-news@mytown.online"
+{% endexample %}
 
 {% enddetails %}
-
-For more on how to use notifications in your automations, please see the [getting started with automation page](/getting-started/automation/).
 
 ## Known limitations
 

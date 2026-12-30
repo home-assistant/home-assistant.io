@@ -1,26 +1,7 @@
 ---
-title: WiZ
 description: Instructions on setting up WiZ within Home Assistant.
-ha_categories:
-  - lighting.bulbs_lamps
-  - plugs_switches
-ha_iot_class: Local Push
 ha_release: '2022.3'
-ha_dhcp: true
-ha_config_flow: true
-ha_codeowners:
-  - '@sbidy'
-  - '@arturpragacz'
 ha_domain: wiz
-ha_platforms:
-  - binary_sensor
-  - diagnostics
-  - fan
-  - light
-  - number
-  - sensor
-  - switch
-ha_integration_type: device
 ---
 
 The **WiZ** {% term integration %} allows you to control your WiZ lights and smart sockets.
@@ -64,15 +45,16 @@ If you have further questions, please have a look at the [WiZ Support Page](http
 
 ### Enable local connectivity
 
-The {% term integration %} needs to communicate locally with the WiZ device. This setting **Allow local communication** can be disabled or enabled in WiZ app.
-This setting should be enabled by default.
+The {% term integration %} needs to communicate locally with the WiZ device. Local communication is turned on by default, but you can turn it on or off in the WiZ app.
 
-Steps to enable:
+To turn on local communication:
 
 1. Open the WiZ app on your phone.
-2. Click on the settings menu in the upper-left corner.
-3. Scroll down to the security settings.
-4. Enable the switch **Allow local communication**.
+2. Open the settings menu in the upper-right corner.
+3. Select **Security**.
+4. Turn on **Allow local** and **Allow all controls**.
+
+In older versions of the WiZ app, the settings menu is in the upper-left corner, and the switch is called **Allow local communication**.
 
 ### Occupancy sensors
 

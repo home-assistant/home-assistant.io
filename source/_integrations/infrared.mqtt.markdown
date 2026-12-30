@@ -10,8 +10,7 @@ The **MQTT Infrared** {% term integration %} allows you to integrate infrared em
 
 ## Configuration
 
-To use an MQTT infrared entity in your installation, [add an MQTT device as a subentry](/integrations/mqtt/#configuration), or add the following to your {% term "`configuration.yaml`" %} file.
-{% include integrations/restart_ha_after_config_inclusion.md %}
+{% include integrations/mqtt_config_methods.md item="infrared entity" platform="infrared" subentry=false %}
 
 The MQTT infrared platform supports a configuration schema for infrared emitter and receiver devices.
 
@@ -24,8 +23,6 @@ mqtt:
       schema: emitter
       command_topic: command-topic
 ```
-
-Alternatively, a more advanced approach is to set it up via [MQTT discovery](/integrations/mqtt/#mqtt-discovery).
 
 {% configuration %}
 availability:
@@ -76,59 +73,7 @@ default_entity_id:
   description: Use `default_entity_id` instead of name for automatic generation of the entity ID. For example, `infrared.foobar`. When used without a `unique_id`, the entity ID will update during restart or reload if the entity ID is available.  If the entity ID already exists, it will be created with a number appended. When used with a `unique_id`, the `default_entity_id` is only used when the entity is added for the first time. When set, this overrides a user-customized entity ID if the entity was deleted and added again.
   required: false
   type: string
-device:
-  description: "Device information for this infrared entity. Used to link the entity to a device in the [device registry](https://contributors.home-assistant.io/core/integrations/device-registry/). Only works when [`unique_id`](#unique_id) is set. At least one of `identifiers` or `connections` is required to identify the device."
-  required: false
-  type: map
-  keys:
-    configuration_url:
-      description: 'A link to the webpage that can manage the configuration of this device. Can be either an `http://`, `https://` or an internal `homeassistant://` URL.'
-      required: false
-      type: string
-    connections:
-      description: 'A list of device connections to the outside world, each specified as a tuple of `[connection_type, connection_identifier]`. For example, the MAC address of a network interface: `"connections": [["mac", "02:5b:26:a8:dc:12"]]`.'
-      required: false
-      type: list
-    hw_version:
-      description: The hardware version of the device.
-      required: false
-      type: string
-    identifiers:
-      description: 'A list of IDs that uniquely identify the device. For example, a serial number.'
-      required: false
-      type: [list, string]
-    manufacturer:
-      description: The manufacturer of the device.
-      required: false
-      type: string
-    model:
-      description: The model of the device.
-      required: false
-      type: string
-    model_id:
-      description: The model identifier of the device.
-      required: false
-      type: string
-    name:
-      description: The name of the device.
-      required: false
-      type: string
-    serial_number:
-      description: "The serial number of the device."
-      required: false
-      type: string
-    suggested_area:
-      description: 'Suggest an area if the device isn’t in one yet.'
-      required: false
-      type: string
-    sw_version:
-      description: The firmware version of the device.
-      required: false
-      type: string
-    via_device:
-      description: 'Identifier of a device that routes messages between this device and Home Assistant. Examples of such devices are hubs, or parent devices of a sub-device. This is used to show device topology in Home Assistant.'
-      required: false
-      type: string
+{% include integrations/mqtt_device.md %}
 enabled_by_default:
   description: Controls whether this entity is enabled by default. When set to `true`, the entity is enabled and usable immediately. When set to `false`, Home Assistant adds the entity as disabled. A disabled entity has no state, and you can't use it in automations or dashboards until you [enable it](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
   required: false
@@ -215,8 +160,6 @@ mqtt:
       state_topic: state-topic
 ```
 
-Alternatively, a more advanced approach is to set it up via [MQTT discovery](/integrations/mqtt/#mqtt-discovery).
-
 {% configuration %}
 availability:
   description: A list of MQTT topics subscribed to receive availability (online/offline) updates. Must not be used together with `availability_topic`.
@@ -258,59 +201,7 @@ default_entity_id:
   description: Use `default_entity_id` instead of name for automatic generation of the entity ID. For example, `infrared.foobar`. When used without a `unique_id`, the entity ID will update during restart or reload if the entity ID is available.  If the entity ID already exists, it will be created with a number appended. When used with a `unique_id`, the `default_entity_id` is only used when the entity is added for the first time. When set, this overrides a user-customized entity ID if the entity was deleted and added again.
   required: false
   type: string
-device:
-  description: "Device information for this infrared entity. Used to link the entity to a device in the [device registry](https://contributors.home-assistant.io/core/integrations/device-registry/). Only works when [`unique_id`](#unique_id) is set. At least one of `identifiers` or `connections` is required to identify the device."
-  required: false
-  type: map
-  keys:
-    configuration_url:
-      description: 'A link to the webpage that can manage the configuration of this device. Can be either an `http://`, `https://` or an internal `homeassistant://` URL.'
-      required: false
-      type: string
-    connections:
-      description: 'A list of device connections to the outside world, each specified as a tuple of `[connection_type, connection_identifier]`. For example, the MAC address of a network interface: `"connections": [["mac", "02:5b:26:a8:dc:12"]]`.'
-      required: false
-      type: list
-    hw_version:
-      description: The hardware version of the device.
-      required: false
-      type: string
-    identifiers:
-      description: 'A list of IDs that uniquely identify the device. For example, a serial number.'
-      required: false
-      type: [list, string]
-    manufacturer:
-      description: The manufacturer of the device.
-      required: false
-      type: string
-    model:
-      description: The model of the device.
-      required: false
-      type: string
-    model_id:
-      description: The model identifier of the device.
-      required: false
-      type: string
-    name:
-      description: The name of the device.
-      required: false
-      type: string
-    serial_number:
-      description: "The serial number of the device."
-      required: false
-      type: string
-    suggested_area:
-      description: 'Suggest an area if the device isn’t in one yet.'
-      required: false
-      type: string
-    sw_version:
-      description: The firmware version of the device.
-      required: false
-      type: string
-    via_device:
-      description: 'Identifier of a device that routes messages between this device and Home Assistant. Examples of such devices are hubs, or parent devices of a sub-device. This is used to show device topology in Home Assistant.'
-      required: false
-      type: string
+{% include integrations/mqtt_device.md %}
 enabled_by_default:
   description: Controls whether this entity is enabled by default. When set to `true`, the entity is enabled and usable immediately. When set to `false`, Home Assistant adds the entity as disabled. A disabled entity has no state, and you can't use it in automations or dashboards until you [enable it](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
   required: false
@@ -432,7 +323,7 @@ An example message that is sent when a command is issued:
 }
 ```
 
-## Examples
+## Setting up MQTT infrared entities
 
 ### Manual configuration example
 
@@ -472,29 +363,48 @@ mqtt:
 
 Some Tuya based IR blasters will support MQTT discovery for an infrared emitter and receiver through Zigbee2MQTT. Note that the IR receiver will only when the device is in learning mode. Most times you can enable learning mode continuously by turning on learning mode every 15 seconds, of after an infrared signal was received.
 
-Example automation, to turn on learning mode for Tuya IR blasters via Zigbee2MQTT:
+To turn on learning mode for Tuya IR blasters through Zigbee2MQTT, see the [automation that activates infrared learning mode](#automation-activating-infrared-learning-mode).
 
-{% raw %}
+## MQTT Infrared automation examples
 
-```yaml
-alias: Activate infrared learning mode
-description: ""
-triggers:
-  - trigger: time_pattern
-    seconds: /15
-  - trigger: mqtt
-    options:
-      topic: zigbee2mqtt/irhub
-      payload: true
-      value_template: "{{ iif(value_json.learned_ir_timings, true, false) }}"
-conditions: []
-actions:
-  - action: button.press
-    metadata: {}
-    target:
-      entity_id: button.irhub_switch_learn_ir_code
-    data: {}
-mode: single
-```
+Use the buttons of your IR blaster to keep its infrared receiver ready to learn new signals. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
-{% endraw %}
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Activating infrared learning mode
+
+Turn on learning mode for a Tuya IR blaster in Zigbee2MQTT every 15 seconds, and each time the blaster has learned an infrared signal.
+
+- **Trigger**: Time pattern
+  - **Seconds**: `/15`
+- **Trigger**: MQTT
+  - **Topic**: `zigbee2mqtt/irhub`
+  - **Payload**: `true`
+  - **Value template**: The template from the YAML example, which checks for learned infrared timings
+- **Action**: Press button
+  - **Target**: Your IR blaster's learn IR code button (`button.irhub_switch_learn_ir_code`)
+
+{% details "YAML example for activating infrared learning mode" %}
+
+Replace `zigbee2mqtt/irhub` with the topic of your IR blaster, and the entity ID with the one of its learning mode button.
+
+<!-- textlint-disable terminology -->
+{% example %}
+automation: |
+  alias: "Activate infrared learning mode"
+  triggers:
+    - trigger: time_pattern
+      seconds: "/15"
+    - trigger: mqtt
+      options:
+        topic: zigbee2mqtt/irhub
+        payload: true
+        value_template: "{{ iif(value_json.learned_ir_timings, true, false) }}"
+  actions:
+    - action: button.press
+      target:
+        entity_id: button.irhub_switch_learn_ir_code
+{% endexample %}
+<!-- textlint-enable terminology -->
+
+{% enddetails %}

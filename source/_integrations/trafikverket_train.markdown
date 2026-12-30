@@ -1,17 +1,7 @@
 ---
-title: Trafikverket Train
 description: Instructions on how to integrate Trafikverket Train within Home Assistant.
-ha_categories:
-  - vehicles_transport.public_transport
 ha_release: 0.96
-ha_iot_class: Cloud Polling
-ha_config_flow: true
-ha_codeowners:
-  - '@gjohansson-ST'
 ha_domain: trafikverket_train
-ha_platforms:
-  - sensor
-ha_integration_type: service
 ---
 
 Retrieve train departure information from [Trafikverket](https://www.trafikverket.se/).
@@ -48,3 +38,11 @@ Please click [here](https://data.trafikverket.se/) and register to obtain the AP
 ## Train station names
 
 Click [here](https://www.trafikverket.se/trafikinformation/tag/?ArrDep=departure&) to see examples of train station names.
+
+## Removing the integration
+
+This integration follows standard integration removal. No extra steps are required.
+
+{% include integrations/remove_device_service.md %}
+
+If you no longer use the API key for anything else, you can also remove it from the [Trafikverket open data portal](https://data.trafikverket.se/).

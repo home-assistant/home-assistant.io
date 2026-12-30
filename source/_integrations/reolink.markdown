@@ -1,31 +1,7 @@
 ---
-title: Reolink
 description: Instructions on how to integrate Reolink devices (NVR/cameras) into Home Assistant.
-ha_categories:
-  - security_safety.cameras
-  - security_safety.doorbells_intercoms
-ha_iot_class: Local Push
 ha_release: 2023.1
 ha_domain: reolink
-ha_codeowners:
-  - '@starkillerOG'
-ha_config_flow: true
-ha_platforms:
-  - binary_sensor
-  - button
-  - camera
-  - diagnostics
-  - light
-  - number
-  - select
-  - sensor
-  - siren
-  - switch
-  - time
-  - update
-ha_integration_type: hub
-ha_dhcp: true
-ha_quality_scale: platinum
 related:
   - docs: /dashboards/picture-glance/#creating-a-card-to-control-the-camera
     title: Controlling the camera from the dashboard
@@ -96,6 +72,16 @@ This integration creates a few camera entities, one for each stream type with di
 The Fluent stream camera entity is enabled by default; the other streams are disabled by default.
 The Snapshots stream provides a sequence of image snapshots giving very low latency at the cost of a very low frame rate; this can be used when the RTMP/RTSP/FLV video stream has too much lag.
 Dual lens cameras provide additional streams for the second lens.
+
+#### Two-way audio
+
+If the camera model supports two-way audio ([see specifications of the camera model on Reolink.com](#tested-models)), you can talk through the camera from the live view of the camera entity in Home Assistant.
+
+Two-way audio has the following requirements:
+
+- The **Two-way audio** preview feature is enabled in {% my labs title="**Settings** > **System** > **Labs**" %}. For more information, see [Home Assistant Labs](/integrations/labs/).
+- The **Protocol** option of the integration is set to <abbr title="real-time streaming protocol">RTSP</abbr>.
+- Home Assistant is opened over HTTPS, because browsers only allow microphone access over a secure connection.
 
 ### Binary sensors
 
@@ -390,6 +376,14 @@ If the camera supports recording to an SD card or NVR/Hub ([see specifications o
 In the sidebar, select "Media" > "Reolink" and select the **camera** of which you want to see recordings. Optionally, select if you want a high or low **resolution** stream and select the recording **date**. Here, all available video files of that day will be shown.
 Recordings up to 1 month old can be viewed in Home Assistant.
 
+### Child devices
+
+Some dual-lens cameras with separate detection for each lens are added with a [child device](/docs/configuration/customizing-entities/#parent-and-child-devices) for each lens.
+Entities that apply to a single lens belong to the child device of that lens, such as its camera streams, motion and AI detection sensors, and privacy mask switch.
+Other entities, such as the settings that apply to the whole camera, stay on the main device.
+Home Assistant shows the entities of a child device with the name of the parent device in front.
+To tell the lenses apart, you can [rename a child device](/docs/configuration/customizing-entities/#renaming-a-device).
+
 {% include integrations/actions.md %}
 
 ## Works with Home Assistant certified devices
@@ -442,6 +436,7 @@ The following models have been tested and confirmed to work with a direct link t
 - [RLC-840A](https://reolink.com/product/rlc-840a/)
 - [RLC-843A](https://reolink.com/product/rlc-843a/)
 - [RLC-1212A](https://reolink.com/product/rlc-1212a/)
+- [RLC-1240A](https://reolink.com/product/rlc-1240a/)
 - [RLN8-410 NVR](https://reolink.com/product/rln8-410/)
 - [RLN16-410 NVR](https://reolink.com/product/rln16-410/)
 - [RLN36 NVR](https://reolink.com/product/rln36/)
@@ -683,7 +678,7 @@ Prerequisites:
 
   Select **Add Condition** again > **Other conditions** > **Template**. Then, under **Value template**, type the following:
 
-```yaml
+```jinja2
 {{as_timestamp(now()) - as_timestamp(state_attr('automation.reolink_push', 'last_triggered'), 0) > 30}}
 ```
 
@@ -830,7 +825,7 @@ Prerequisites:
 
 ## Known limitations
 
-- 2-way audio or Text-to-speech is not available in the Reolink Home Assistant integration.
+- Text-to-speech is not available in the Reolink Home Assistant integration.
 - The 4K camera streams are H265 encoded, support for playing H265 encoding in browsers (such as Chrome, Firefox, Edge, or Safari) is still very limited, therefore the 4K clear stream may not play in all browsers or on all phones in the Home Assistant Companion app. By default only the lower resolution Fluent camera entity is enabled in Home Assistant. This Fluent stream is H264 encoded and will play on any browser or phone.
 
 ## Troubleshooting
@@ -890,6 +885,7 @@ Battery cameras only support `Webhook push`; they do not support ONVIF or pollin
 - The battery camera runs a firmware version that supports webhooks. Make sure the camera is updated to the [latest firmware](https://reolink.com/download-center/). For all battery cameras listed under [Tested directly connected models](#tested-directly-connected-models), a firmware version that supports webhook push is available. If the firmware does not support webhooks, a warning `does not support webhooks, no motion/AI push updates` is shown in the Home Assistant logs. In that case, connecting the battery camera through a Reolink Home Hub or NVR is an alternative to receive motion/AI events.
 - A (local) address at which Home Assistant is reachable is configured under **Home Assistant URL** in the {% my network title="network settings" %}.
 - The battery camera can reach Home Assistant on that address. Network restrictions, such as a VLAN or firewall between the Reolink device and Home Assistant, must allow this traffic.
+- If the **Home Assistant URL** is an HTTPS address, TLS 1.2 is accepted on that address. Reolink battery cameras only support TLS 1.2 for webhook push and cannot connect to a server that only accepts TLS 1.3. When using the SSL certificate of Home Assistant itself, set the **SSL profile** to **Intermediate v6** under {% my network title="**Settings** > **System** > **Network**" %} > **HTTP server**. For more information, see the [HTTP server settings](/integrations/http/#http-server-settings). When using a reverse proxy, such as NGINX, allow TLS 1.2 in the configuration of the reverse proxy.
 
 ONVIF push has the following network configuration requirements:
 
