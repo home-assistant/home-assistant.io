@@ -504,7 +504,7 @@ They are only created when your Teslemetry account has granted the `Vehicle Char
 - **Last Supercharger location**: The name of the Supercharger site of the most recent session.
 
 Every vehicle has the **Supercharger energy** sensor. The others are created after the vehicle's first Supercharger session.
-If the history can't be read, the sensors keep their last values.
+If the history can't be read, the sensors are unavailable until the next successful read.
 
 ## Energy dashboard
 
