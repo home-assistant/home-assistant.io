@@ -16,17 +16,16 @@ Requires Airthings hardware and a valid Airthings Dashboard login.
 
 Airthings API setup (needed to acquire the required ID and Secret for the Home Assistant Airthings Integration).
 
-1. Visit the [Airthings API Documentation Dashboard](https://consumer-api-doc.airthings.com/dashboard)
-2. Click on "Login with Airthings".
-3. Click on "Create new application".
-4. Name your API connection (e.g. "Home Assistant").
-5. Give the connection an accurate description.
-6. Set Enabled to "on".
-7. Click on "Create".
+1. Go to the [Airthings API dashboard](https://consumer-api-doc.airthings.com/dashboard).
+2. Select **Login with Airthings** and log in with your Airthings account.
+3. Select **Create new application**.
+4. Enter a name, for example, `Home Assistant`, and a description.
+5. Turn on **Enabled**.
+6. Select **Create**.
+7. In the list of applications, select the pencil icon next to your new application.
+8. Copy the **Client ID** and **Client Secret**.
 
-Upon saving, your new application will appear. Edit it again (clicking on the pencil icon) and copy the generated "Client ID" and "Client Secret".
-
-Visit your Home Assistant. The Airthings integration can now be activated using the generated ID and secret that you have just created.
+When you set up the integration in Home Assistant, enter the client ID as the **ID** and the client secret as the **Secret**.
 
 {% include integrations/config_flow.md %}
 
