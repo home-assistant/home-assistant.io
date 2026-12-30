@@ -111,7 +111,7 @@ When the last person leaves home, put the heating system into **Away** mode so i
 - **Trigger**: State changed
   - **Entity**: Home zone
   - **To**: 0
-- **Action**: Honeywell Evohome/TCC (International): Set system mode, with mode Away
+- **Action**: Set system mode, with mode Away
   - **Target**: My home (`climate.my_home`)
 
 {% details "YAML example for switching to Away mode" %}

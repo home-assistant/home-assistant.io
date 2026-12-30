@@ -86,7 +86,7 @@ When your off-peak electricity rate begins, override the hot water on for two ho
 - **Trigger**: State changed
   - **Entity**: Off peak tariff sensor
   - **To**: On
-- **Action**: Honeywell Evohome/TCC (International): Set DHW override
+- **Action**: Set DHW override
   - **Target**: Dhw controller water heater
   - **State**: On
   - **Duration**: `02:00`

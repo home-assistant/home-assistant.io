@@ -83,7 +83,7 @@ duration:
 Half an hour before the weekday alarm, override the bathroom zone to a comfortable temperature, then let it return to its schedule.
 
 - **Trigger**: Time, 06:00 on weekdays
-- **Action**: Honeywell Evohome/TCC (International): Set zone override
+- **Action**: Set zone override
   - **Target**: Bathroom thermostat
   - **Setpoint**: `21`
   - **Duration**: `01:00`
