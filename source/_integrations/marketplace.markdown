@@ -97,8 +97,8 @@ Repositories that recently joined the catalog are marked as new. To clear that m
 
 What happens next depends on the type:
 
-- **Integration**: When Home Assistant can load it immediately, the integration setup page opens after the installation is complete. If you close it, add the integration later under {% my integrations title="**Settings** > **Devices & services**" %}. Some integrations can only load after a restart, for example when they use YAML configuration. A repair under {% my repairs title="**Settings** > **System** > **Repairs**" %} reminds you when a restart is needed and can restart Home Assistant for you.
-- **Dashboard**: Reload your browser to load the new dashboard resource. If your configuration folder did not contain a `www` folder when Home Assistant started, a repair asks you to restart Home Assistant first.
+- **Integration**: When Home Assistant can load it immediately, the integration setup page opens after the installation is complete. If you close it, add the integration later under {% my integrations title="**Settings** > **Devices & services**" %}. Some integrations can only load after a restart, for example when they use YAML configuration. A [notice](/integrations/homeassistant/#restart-and-reboot-required) at the top of the **Settings** page tells you when a restart is needed. Select **Restart** in the notice to restart Home Assistant.
+- **Dashboard**: Reload your browser to load the new dashboard resource. If your configuration folder did not contain a `www` folder when Home Assistant started, a notice at the top of the **Settings** page asks you to restart Home Assistant first.
 - **Theme** and **Template**: Home Assistant reloads these automatically, and they are ready to use.
 
 ### Installing another version
@@ -121,7 +121,7 @@ For each installed repository, the Marketplace creates an [update entity](/integ
 
 The Marketplace checks the catalog for new versions every 6 hours. If it cannot reach the catalog or GitHub for a repository that you added from a link, the affected update entities are unavailable until the Marketplace can reach it again. Installed content keeps working in the meantime.
 
-After you update an integration, restart Home Assistant to apply the update. A repair reminds you and can restart Home Assistant for you.
+After you update an integration, restart Home Assistant to apply the update. A [notice](/integrations/homeassistant/#restart-and-reboot-required) at the top of the **Settings** page reminds you, and lists the integrations that wait for the restart. When you update several integrations, one restart applies all of the updates.
 
 By default, the Marketplace offers stable releases only. To also get pre-releases of a repository, enable its **Pre-release** switch. You can find it on the repository's Marketplace device page, under {% my integration domain="marketplace" title="**Settings** > **Devices & services** > **Marketplace**" %}. The **Pre-release** entity is disabled by default. Enable the entity, then turn on the switch.
 
@@ -172,7 +172,7 @@ automation: |
 
 The Marketplace deletes the installed files. For a dashboard card, it also removes its dashboard resource unless you manage resources in YAML. In that case, remove the resource from your YAML configuration.
 
-When an integration that you uninstall is still running, a repair under {% my repairs title="**Settings** > **System** > **Repairs**" %} asks you to restart Home Assistant and can do that for you.
+When an integration that you uninstall is still running, a notice at the top of the **Settings** page asks you to restart Home Assistant.
 
 An integration cannot be uninstalled while it is still configured in Home Assistant. Its setup uses the files that the Marketplace installed. Without those files, the integration would fail to load and leave its devices and entities behind. The Marketplace shows the existing integration setups. Select **View integration** to remove the integration setup yourself, or **Delete and uninstall** to remove the setup and uninstall the integration in one step. The Marketplace asks you to confirm because removing the setup also deletes its devices and entities.
 
@@ -284,7 +284,7 @@ The following HACS features and paths change in the Marketplace:
 The update entities keep their entity IDs, so automations and dashboards that use them keep working. References to HACS itself change:
 
 - **Templates**: Templates that look up entities by the HACS integration must use the Marketplace integration name instead. A template that uses `integration_entities('hacs')` finds nothing. Use `integration_entities('marketplace')` instead.
-- **Restart after an update**: HACS stored restart information in the `release_summary` attribute of its update entities. The Marketplace creates a repair under {% my repairs title="**Settings** > **System** > **Repairs**" %} instead. The attribute remains empty.
+- **Restart after an update**: HACS stored restart information in the `release_summary` attribute of its update entities. The Marketplace shows a notice at the top of the **Settings** page instead. The attribute remains empty. To act on a pending restart in your automations, use the [Restart required](/triggers/homeassistant.restart_required/) trigger.
 - **WebSocket API for custom tools**: Tools that call HACS `hacs/` commands, such as `hacs/repositories/list`, receive an unknown command. The Marketplace provides its own commands under `marketplace/`, with a different command format.
 - **Links and icons**: Links to the integration page of HACS, and the `hacs:hacs` icon on dashboards, now lead to and show the Marketplace.
 - **Custom integrations that use HACS data**: HACS is removed when Home Assistant first starts after the update. Custom integrations that read the `hacs.*` files in `.storage`, use `hass.data["hacs"]`, or listen to `hacs_dispatch_*` signals no longer find that data. Marketplace update entities provide the same installed-version and latest-version information.
