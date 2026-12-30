@@ -78,7 +78,7 @@ A binary sensor is not imported in the following cases. The repair issue then sa
 
 - Its `id` is not four bytes long.
 - The EnOcean hub is not set up.
-- Another binary sensor with the same `id` but a different `device_class` has already been imported. A device can only be set up once. Such a binary sensor keeps working from YAML until the YAML configuration is removed.
+- Another binary sensor with the same `id` but a different `device_class` has already been imported. A device can only be set up once, so Home Assistant no longer creates an entity for this binary sensor.
 
 The YAML configuration that is imported looks like this:
 
