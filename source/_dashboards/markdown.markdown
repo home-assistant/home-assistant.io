@@ -213,7 +213,7 @@ Here's an example creating a status notification with an icon and multi-line tex
   </table>
 ```
 
-## Mermaid Diagrams
+## Mermaid diagrams
 
 You can also add diagrams to a Markdown card. Use them to visualize things like workflows, connections between devices, or processes.
 
