@@ -161,6 +161,7 @@ The new sensor doesn't add the unmeasured solar back, so it shows 0, not your ac
 
 These are the entities available in the Teslemetry integration. Not all entities are enabled by default, and not all values are always available.
 Entities in the device tracker platform specifically require the `Vehicle location` scope, and will appear unavailable otherwise.
+The **AC charging power** sensor shows the AC power that the vehicle draws while charging, in kW. The **Charger power** sensor covers both AC and DC charging.
 The **Charge on solar** switch and **Charge on solar lower limit** number are part of a Labs preview feature and only appear once you enable it, as described in [Charge on solar](#charge-on-solar) below.
 The **Enable keep accessory power** and **Disable keep accessory power** buttons are only created for vehicles on firmware 2025.38 or newer. The **Start battery preconditioning** and **Stop battery preconditioning** buttons are only created for vehicles on firmware 2026.44 or newer.
 
@@ -276,6 +277,7 @@ Only vehicle controls send commands over Bluetooth. While a paired vehicle that 
 |Select|Seat heater third row right|No|Polling|Yes|
 |Select|Steering wheel heater|Yes|Both|Yes|
 |Sensor|AC charging energy in|No|Streaming|No|
+|Sensor|AC charging power|No|Streaming|No|
 |Sensor|Battery level|Yes|Both|No|
 |Sensor|Battery range|Yes|Polling|No|
 |Sensor|BMS state|No|Streaming|No|
