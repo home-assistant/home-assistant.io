@@ -102,6 +102,8 @@ A paired energy site also gets extra entities that are only available from your 
 
 The [Dispatch battery power](/actions/teslemetry.dispatch_battery_power/) action, which charges or discharges the Powerwall at a set power for a set time, and the [Resume battery operation](/actions/teslemetry.resume_battery_operation/) action, which returns it to its normal operation early, work for any energy site with a Powerwall. On a paired energy site whose Powerwall runs firmware older than 27.2, they are sent directly to your Powerwall first, and through Teslemetry whenever your Powerwall can't be reached. Powerwall firmware 27.2 and later only accepts these actions through Teslemetry, which needs Remote Services turned on for the energy site in the Tesla app. If Remote Services is off, the action fails and Home Assistant shows a repair asking you to turn it on. The repair clears once a battery action succeeds.
 
+The **Grid export limit** and **Grid import limit** numbers set the most power, in kW, that your site may send to or draw from the grid, and the **Solar curtailment** switch sets whether your Powerwall may reduce solar production to stay within the export limit. On a paired energy site, they're sent directly to your Powerwall, whatever firmware it runs. Otherwise, they're sent through Teslemetry, so they only appear on an energy site with local control or that Teslemetry is paired with. The **Solar curtailment** switch also needs an energy site that reports solar. A limit shows as unknown when no limit is set on your Powerwall. The **Solar curtailment** state is read from your Powerwall, so it's unknown on an energy site without local control.
+
 A paired energy site also gets the voltage and current of each solar string connected to your primary Powerwall 3, such as **PV string A voltage** and **PV string A current**. Like the other **Local** entities, each one is only created when your Powerwall reports its value.
 
 A paired energy site also gets two diagnostic sensors for its Powerwalls: **Energy left**, the energy stored in them, and **Total pack energy**, their total capacity. **Total pack energy** is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
@@ -394,6 +396,8 @@ Only vehicle controls send commands over Bluetooth. While a paired vehicle that 
 |Calendar|Buy tariff|Yes|Polling|
 |Calendar|Sell tariff|Yes|Polling|
 |Number|Backup reserve|Yes|Polling|
+|Number|Grid export limit|Yes|Polling|
+|Number|Grid import limit|Yes|Polling|
 |Number|Off grid reserve|Yes|Polling|
 |Select|Allow export|Yes|Polling|
 |Select|Operation mode|Yes|Polling|
@@ -439,6 +443,7 @@ Only vehicle controls send commands over Bluetooth. While a paired vehicle that 
 |Sensor|Version|Yes|Polling|
 |Sensor|VPP backup reserve|Yes|Polling|
 |Switch|Allow charging from grid|Yes|Polling|
+|Switch|Solar curtailment|Yes|Polling|
 |Switch|Storm watch|Yes|Polling|
 
 ### Wall connector
