@@ -134,7 +134,7 @@ automation: |
       id: music
   conditions:
     - condition: template
-      value_template: "{{ trigger.from_state.attributes.source is defined }}"
+      value_template: "{{ trigger.from_state is not none and trigger.from_state.attributes.source is defined }}"
   actions:
     - action: select.select_option
       target:
