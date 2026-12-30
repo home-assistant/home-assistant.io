@@ -1,7 +1,7 @@
 {
   "domain": "google_wifi",
   "name": "Google Wifi",
-  "integration_type": "hub",
+  "integration_type": "device",
   "codeowners": [
     "@EReaso"
   ],
