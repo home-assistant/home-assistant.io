@@ -63,7 +63,7 @@ Home Assistant shows scan progress and, when the scan succeeds, adds all results
 
 {% configuration_basic %}
 Code:
-  description: The 4- to 16-digit user code configured on the alarm panel. The integration uses this code to toggle switchable outputs. Leave the field empty if you do not need to control switchable outputs.
+  description: The 4- to 16-digit user code configured on the alarm panel. The integration uses this code to toggle switchable outputs and to set the panel clock. Leave the field empty if you do not need either.
 {% endconfiguration_basic %}
 
 ## Configuring partitions, zones, and outputs
@@ -149,9 +149,11 @@ The individual trouble sensors are disabled by default. See [Enabling and disabl
 
 {% enddetails %}
 
+{% include integrations/actions.md %}
+
 ## Satel Integra automation examples
 
-Use your alarm zones and outputs to react to what happens in your home. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+Use your alarm zones and outputs to react to what happens in your home. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
 {% include docs/paste_yaml_tip.md %}
 
@@ -180,6 +182,31 @@ automation: |
     - action: input_boolean.turn_on
       target:
         entity_id: input_boolean.movement_detected
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Keeping the panel clock in sync
+
+The clock of an alarm panel can drift over time, and the panel uses it for the times in its event log. This automation sets the panel clock to your Home Assistant time every night.
+
+- **Trigger**: Time
+  - **At time**: `04:00`
+- **Action**: Set date & time
+  - **Config entry**: Your Satel Integra alarm panel
+
+{% details "YAML example for syncing the panel clock every night" %}
+
+{% example %}
+automation: |
+  alias: "Sync Satel alarm panel clock"
+  triggers:
+    - trigger: time
+      at: "04:00:00"
+  actions:
+    - action: satel_integra.set_date_time
+      data:
+        config_entry_id: a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4
 {% endexample %}
 
 {% enddetails %}
