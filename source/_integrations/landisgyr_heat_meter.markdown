@@ -57,21 +57,7 @@ Polling is by default done only once per day (and once right after adding the in
 
 ### Polling manually (optional)
 
-For detailed control on when the device is polled, disable the default polling for this integration and create an automation that will update one of the entities (the other entities will be updated as well)
-
-If you're comfortable with YAML, this code could be used:
-
-```yaml
-alias: Heat Meter update
-triggers:
-  - minutes: "/10"
-    trigger: time_pattern
-actions:
-  - target:
-      entity_id: sensor.heat_meter_heat_usage_gj  # If your device reports MWh this will be heat_meter_heat_usage_mwh
-    action: homeassistant.update_entity
-mode: single
-```
+For detailed control on when the device is polled, disable the default polling for this integration and create an automation that will update one of the entities (the other entities will be updated as well). For an example, see the [Landis+Gyr Heat Meter automation examples](#landisgyr-heat-meter-automation-examples).
 
 For more detailed steps on how to define a custom polling interval, follow the procedure below.
 
@@ -108,3 +94,36 @@ serial_proxy:
     name: "Heat meter IR cable"
     port_type: TTL
 ```
+
+## Landis+Gyr Heat Meter automation examples
+
+Use an automation to decide when the heat meter is read. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Polling the heat meter every 10 minutes
+
+Update the heat meter entities every 10 minutes. Updating one entity updates the other entities as well. Turn off the default polling first, as described in [Defining a custom polling interval](#defining-a-custom-polling-interval).
+
+- **Trigger**: Time pattern
+  - **Minutes**: `/10`
+- **Action**: Update entity
+  - **Entities to update**: Heat usage GJ (`sensor.heat_meter_heat_usage_gj`)
+
+{% details "YAML example for polling the heat meter every 10 minutes" %}
+
+Replace the entity ID with the one of your heat meter. If your device reports MWh, the entity ID ends in `heat_usage_mwh` instead.
+
+{% example %}
+automation: |
+  alias: "Heat Meter update"
+  triggers:
+    - trigger: time_pattern
+      minutes: "/10"
+  actions:
+    - action: homeassistant.update_entity
+      target:
+        entity_id: sensor.heat_meter_heat_usage_gj
+{% endexample %}
+
+{% enddetails %}

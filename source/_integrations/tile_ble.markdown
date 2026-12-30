@@ -1,20 +1,7 @@
 ---
-title: Tile BLE
 description: Instructions on how to track your Tile Bluetooth trackers locally with Home Assistant.
 ha_release: 2026.12
-ha_categories:
-  - presence_location.trackers
-ha_iot_class: Local Push
-ha_config_flow: true
-ha_codeowners:
-  - "@joostlek"
 ha_domain: tile_ble
-ha_integration_type: device
-ha_platforms:
-  - button
-  - device_tracker
-  - sensor
-ha_quality_scale: bronze
 related:
   - docs: /integrations/tile/
     title: Tile

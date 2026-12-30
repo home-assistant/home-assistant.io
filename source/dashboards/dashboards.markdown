@@ -8,6 +8,8 @@ related:
     title: History integration
   - docs: /integrations/todo/
     title: To-do list integration
+  - docs: /docs/energy/
+    title: Home energy management
   - docs: /dashboards/views/
     title: Views
   - docs: /dashboards/iframe/
@@ -27,38 +29,26 @@ Under {% my lovelace_dashboards title="**Settings** > **Dashboards**" %}, you ca
 Screenshot of the Dashboard list.
 </p>
 
-## Home Assistant built-in dashboards
+## Dashboards that Home Assistant creates for you
 
-Home Assistant provides built-in dashboards out of the box.
-You can't delete built-in dashboards, and you can edit built-in dashboards only to a limited degree.
-In the dashboard list, the **Type** column shows **Built-in** for these dashboards.
-
-### Dashboards shown in the sidebar by default
-
-The following dashboards are shown in the sidebar by default:
-
-- [Overview dashboard](#overview-dashboard)
-- [Activity dashboard](#activity-dashboard)
-- Energy dashboard
-- [History dashboard](#history-dashboard)
-- [Map dashboard](#map-dashboard)
-- [To-do lists dashboard](#to-do-lists-dashboard)
-
-The **Overview** dashboard is shown in the sidebar only while it is set as your default dashboard.
-If you set another dashboard as default, that dashboard appears in the sidebar instead.
-
-The **Map** dashboard is an exception.
-Home Assistant provides the **Map** dashboard out of the box, but you can rename or delete the dashboard like your own dashboards, so the **Type** column shows **User created**.
-To change the cards, [take control](#taking-control-of-a-generated-dashboard) of the **Map** dashboard.
+Home Assistant creates several dashboards for you.
+Under {% my lovelace_dashboards title="**Settings** > **Dashboards**" %}, the **Type** column shows **Built-in** for some of the dashboards that Home Assistant provides.
+Every other dashboard in the list has the type **User created**.
+The **Map** dashboard is one of them.
+It is created when you set up Home Assistant for the first time but it has type **User created**.
 
 <p class='img'>
 <img src='/images/dashboards/dashboards-out-of-the-box.png' alt='Screenshot of the dashboard list on a new installation'>
 Screenshot of the Dashboard list on a new installation.
 </p>
 
-### Dashboards only shown in the dashboard list by default
+### Built-in dashboards
 
-Some built-in dashboards are not shown in the sidebar by default, but are listed under {% my lovelace_dashboards title="**Settings** > **Dashboards**" %}:
+The built-in dashboards are **Overview**, **Energy**, **Lights**, **Security**, **Climate**, and **Maintenance**.
+You can't delete built-in dashboards, and you can edit built-in dashboards only to a limited degree.
+For more information about the **Overview** and **Energy** dashboards, refer to [Overview dashboard](#overview-dashboard) and [Energy dashboard](#energy-dashboard).
+
+The other built-in dashboards show the following:
 
 - The **Lights** dashboard shows your {% term lights %}, grouped by {% term floors %} and {% term areas %}.
 - The **Security** dashboard shows your security-related {% term devices %}, grouped by floors and areas.
@@ -67,7 +57,27 @@ Some built-in dashboards are not shown in the sidebar by default, but are listed
 - The **Maintenance** dashboard shows your battery {% term entities %}, grouped by floors and areas.
   Low batteries are highlighted, so you can spot the batteries that need attention at a glance.
 
-Not all of the predefined dashboards are listed under {% my lovelace_dashboards title="**Settings** > **Dashboards**" %}. The **Activity** and **History** dashboards for example are powered by their respective integrations.
+### Dashboards from integrations
+
+Integrations provide the **Activity**, **History**, and **To-do lists** dashboards.
+These dashboards are not listed under {% my lovelace_dashboards title="**Settings** > **Dashboards**" %}.
+For more information, refer to [Activity dashboard](#activity-dashboard), [History dashboard](#history-dashboard), and [To-do lists dashboard](#to-do-lists-dashboard).
+
+### Dashboards shown in the sidebar by default
+
+The following dashboards are shown in the sidebar by default:
+
+- [Overview dashboard](#overview-dashboard)
+- [Activity dashboard](#activity-dashboard)
+- [Energy dashboard](#energy-dashboard)
+- [History dashboard](#history-dashboard)
+- [Map dashboard](#map-dashboard)
+- [To-do lists dashboard](#to-do-lists-dashboard)
+
+The **Overview** dashboard is shown in the sidebar only while it is set as your default dashboard.
+If you set another dashboard as default, that dashboard appears in the sidebar instead.
+
+The **Lights**, **Security**, **Climate**, and **Maintenance** dashboards are not shown in the sidebar by default, but are listed under {% my lovelace_dashboards title="**Settings** > **Dashboards**" %}.
 
 ### Overview dashboard
 
@@ -163,9 +173,24 @@ The predefined **History** dashboard is powered by the [History integration](/in
 
 The predefined **Activity** dashboard is powered by the [Activity integration](/integrations/logbook/). To control which events to show or filter out, refer to the documentation of the Activity integration.
 
+### Energy dashboard
+
+The predefined **Energy** dashboard shows how much energy your home consumes, stores, and produces, where it is used, and what it costs.
+Home Assistant generates the dashboard from the energy sources and devices you add under {% my config_energy title="**Settings** > **Dashboards** > **Energy**" %}.
+A setup wizard helps you get started, and you can add more devices at any time.
+
+The dashboard has a tab for each utility you track, such as **Electricity**, **Gas**, or **Water**.
+The **Summary** tab brings them together, and the **Now** tab shows the power your home uses and produces right now.
+
+<img class="no-shadow" src='/images/dashboards/energy-dashboard.png' alt='Electricity tab of the Energy dashboard, with tabs for Summary, Electricity, Gas, Water, and Now, an electricity usage graph, an energy distribution card, and gauges'>
+
+For more details, refer to [Home energy management](/docs/energy/).
+
 ### Map dashboard
 
 The predefined **Map** dashboard is populated by the [Map card](/dashboards/map/). On top of the map, you can see your [people, devices, and zones](/dashboards/map/#people-devices-and-zones-in-a-panel-view), and their recent activity.
+
+To change the cards, [take control](#taking-control-of-a-generated-dashboard) of the **Map** dashboard.
 
 You can edit this dashboard like any other dashboard. For example, you can edit the [view](/dashboards/views/) to use the **Sidebar** instead of the default **Panel** view type if you like. The **People**, **Devices**, and **Zones** tabs are only available in the **Panel** view type, so they are no longer shown when you switch. To change the look of the map, such as its **Map style**, edit the map card and expand **Appearance**.
 

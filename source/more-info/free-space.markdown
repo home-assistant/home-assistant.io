@@ -23,7 +23,9 @@ There are several things you can do to free up some space:
 
 ## Viewing the available disk space
 
-Follow these steps to check the available free disk space.
+If you use {% term "Home Assistant Container" %}, check the free disk space with your operating system's tools. Before Home Assistant 2026.12, the **Storage** page was unavailable on installations without the Supervisor. From 2026.12 onward, it shows only the **Database** card on those installations.
+
+If you use {% term "Home Assistant Operating System" %} or another installation with the Supervisor, follow these steps to check the available disk space.
 
 1. Go to {% my storage title="**Settings** > **System** > **Storage**" %}.
 2. Under **Disk metrics**, hover over the status bar to view the details.
@@ -31,14 +33,13 @@ Follow these steps to check the available free disk space.
 
    ![Screenshot of the "Move datadisk" feature](/images/screenshots/storage_view_free-diskspace.png)
 
-The **Disk metrics** and **Additional storage** cards are only shown on installations with the Supervisor, such as {% term "Home Assistant Operating System" %}. On other installation types, such as {% term "Home Assistant Container" %}, the **Storage** page shows only the **Database** card. To check the free disk space there, use the tools of your operating system.
-
 ## Cleaning the database
 
 The Home Assistant database can become very large. Follow these steps to reduce the size of the database.
 
+The **Database** card is available on all installation types starting with Home Assistant 2026.12. If you use an earlier version, go directly to step 2.
+
 1. To see what uses the most space in the database, go to {% my storage title="**Settings** > **System** > **Storage**" %}.
-   - The **Database** card is available on all installation types.
    - On the **Database** card, select **Calculate**. This can take a while on a large database.
    - The card shows the size of the database, its tables, and which entities and statistics use the most space. Sizes are estimates, especially on MariaDB and MySQL.
    - To find a specific entity, use **Search entities**. To change the settings of an entity, select it in the list.

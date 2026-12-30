@@ -442,7 +442,7 @@ The Z-Wave integration provides several special entities, some of which are avai
 ### Entities available for every Z-Wave device
 
 1. **Node status** sensor: This sensor shows the node status for a given Z-Wave device. The sensor is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity). The available node statuses are explained in the [Z-Wave JS documentation](https://zwave-js.github.io/node-zwave-js/#/api/node?id=status). They can be used in state change automations. For example to ping a device when it is dead, or refresh values when it wakes up.
-2. **Ping** button: This button can be pressed to ping a device. It is an alternative to the `zwave_js.ping` action.
+2. **Ping** button: Press this button to ping a device. In an automation or script, use the [Press button](/actions/button.press/) action and select the device's **Ping** button as the target.
 3. **Adapter/node statistics** sensors: Z-Wave JS collects statistics about communications between [nodes](https://zwave-js.github.io/node-zwave-js/#/api/node?id=quotstatistics-updatedquot) and the [adapter](https://zwave-js.github.io/node-zwave-js/#/api/controller?id=quotstatistics-updatedquot). The statistics can be used to troubleshoot RF issues in your environment. These statistics are available in the network configuration and device info panels. But they are also available as sensors which are disabled by default.
 
 ### Conditional entities
@@ -675,21 +675,7 @@ Value Updated example:
 }
 ```
 
-This event can be used to trigger a refresh of values when the new state needs to be retrieved. Here's an example automation:
-
-```yaml
-triggers:
-  - trigger: event
-    event_type: zwave_js_value_updated
-    event_data:
-      entity_id: switch.in_wall_dual_relay_switch
-actions:
-  - action: zwave_js.refresh_value
-    data:
-      entity_id:
-        - switch.in_wall_dual_relay_switch_2
-        - switch.in_wall_dual_relay_switch_3
-```
+This event can be used to trigger a refresh of values when the new state needs to be retrieved, like in the [automation that refreshes related switch entities](#automation-refreshing-related-switch-entities).
 
 <a id="automations"></a>
 <a id="zwave_jsvalue_updated"></a>
@@ -702,6 +688,44 @@ actions:
 {% include integrations/conditions.md %}
 
 {% include integrations/actions.md %}
+
+## Z-Wave automation examples
+
+Use the Z-Wave JS events to react to what your devices report. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Refreshing related switch entities
+
+Refresh the values of the second and third switch entities of an in-wall dual relay switch when Z-Wave JS reports a value update for its main switch entity. For the data of this event, see [Value updated events](#value-updated-events).
+
+- **Trigger**: Manual event received
+  - **Event type**: `zwave_js_value_updated`
+  - **Event data**: `entity_id: switch.in_wall_dual_relay_switch`
+- **Action**: Refresh values
+  - **Entities**: In-wall dual relay switch 2 (`switch.in_wall_dual_relay_switch_2`) and In-wall dual relay switch 3 (`switch.in_wall_dual_relay_switch_3`)
+
+{% details "YAML example for refreshing related switch entities" %}
+
+Replace the entity IDs with the ones of your Z-Wave switches.
+
+{% example %}
+automation: |
+  alias: "Refresh the other relays of the switch"
+  triggers:
+    - trigger: event
+      event_type: zwave_js_value_updated
+      event_data:
+        entity_id: switch.in_wall_dual_relay_switch
+  actions:
+    - action: zwave_js.refresh_value
+      data:
+        entity_id:
+          - switch.in_wall_dual_relay_switch_2
+          - switch.in_wall_dual_relay_switch_3
+{% endexample %}
+
+{% enddetails %}
 
 ## Setting up a Z-Wave server without using the Z-Wave JS app
 

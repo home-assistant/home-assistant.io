@@ -1,29 +1,7 @@
 ---
-title: Electrolux
 description: Instructions on how to set up the Electrolux official integration within Home Assistant.
 ha_release: 2026.12
-ha_iot_class: Cloud Push
-ha_codeowners:
-  - '@electrolux-oss'
 ha_domain: electrolux
-ha_integration_type: hub
-ha_config_flow: true
-ha_categories:
-  - appliances_cleaning
-  - climate
-ha_platforms:
-  - binary_sensor
-  - button
-  - climate
-  - fan
-  - humidifier
-  - light
-  - number
-  - select
-  - sensor
-  - switch
-  - vacuum
-ha_quality_scale: bronze
 related:
   - url: https://developer.electrolux.one/documentation
     title: Electrolux Group for Developers documentation

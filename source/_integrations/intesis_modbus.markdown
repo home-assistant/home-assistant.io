@@ -1,18 +1,7 @@
 ---
-title: Intesis Modbus
 description: Instructions on how to integrate air conditioners connected to an Intesis Modbus gateway into Home Assistant.
 ha_release: 2026.12
 ha_domain: intesis_modbus
-ha_categories:
-  - climate.heat_pumps_air_conditioning
-ha_iot_class: Local Polling
-ha_codeowners:
-  - '@TimoPtr'
-ha_config_flow: true
-ha_integration_type: device
-ha_platforms:
-  - climate
-ha_quality_scale: bronze
 related:
   - url: https://www.intesis.com
     title: Intesis
@@ -88,7 +77,8 @@ Here is an idea to get you started.
 
 Heating a room less at night saves energy. This automation lowers the target temperature of the air conditioner every evening.
 
-- **Trigger**: Time: at 22:00
+- **Trigger**: Time
+  - **At time**: 22:00
 - **Action**: Set thermostat target temperature
   - **Target**: Living room air conditioner (`climate.living_room_air_conditioner`)
   - **Target temperature**: 18

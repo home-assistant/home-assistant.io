@@ -13,7 +13,7 @@ To create, store, download, or restore a backup, refer to [Backups](/common-task
 
 ## Integrations
 
-To add an integration, add another instance of an integration, or remove an integration instance, refer to [Integrations](/common-tasks/general/integrations/).
+To add an integration, add another instance of an integration, remove an integration instance, or find integrations by connection or IoT class, refer to [Integrations](/common-tasks/general/integrations/).
 
 ## Defining a custom polling interval
 

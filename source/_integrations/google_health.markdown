@@ -129,9 +129,13 @@ The real power of this integration is automating your home environment or notifi
 
 Send a notification in the evening if you have not met your daily step goal.
 
-- **Trigger**: Time: 20:00 (8:00 PM)
-- **Condition**: Numeric state: steps sensor is below your goal (for example, 10,000 steps)
-- **Action**: Send a notification to your mobile phone
+- **Trigger**: Time
+  - **At time**: 20:00
+- **Condition**: Numeric state
+  - **Entity**: Google Health Steps (`sensor.google_health_steps`)
+  - **Below**: 10000
+- **Action**: Send a notification via mobile_app_your_phone
+  - **Message**: The template from the YAML example, which includes your step count
 
 {% details "YAML example for step goal reminder" %}
 
@@ -160,9 +164,13 @@ automation: |
 
 Notify you if your daily resting heart rate goes above a certain threshold (for example, 80 bpm), which could indicate fatigue or stress.
 
-- **Trigger**: State changed: resting heart rate sensor state changes
-- **Condition**: Numeric state: resting heart rate is above 80 bpm
-- **Action**: Send a notification
+- **Trigger**: State changed
+  - **Entity**: Google Health Resting heart rate (`sensor.google_health_resting_heart_rate`)
+- **Condition**: Numeric state
+  - **Entity**: Google Health Resting heart rate (`sensor.google_health_resting_heart_rate`)
+  - **Above**: 80
+- **Action**: Send a notification via mobile_app_your_phone
+  - **Message**: The template from the YAML example, which includes your resting heart rate
 
 {% details "YAML example for resting heart rate alert" %}
 

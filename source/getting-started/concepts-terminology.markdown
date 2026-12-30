@@ -2,9 +2,9 @@
 title: "Concepts and terminology"
 description: "The core concepts behind Home Assistant: integrations, devices, entities, areas, automations, and people."
 ---
-Home Assistant is built around a small set of building blocks: integrations, devices, entities, areas, automations, scripts, scenes, and people.
+Home Assistant is built around a set of building blocks: integrations, devices and services, entities, areas, zones, automations, scripts, scenes, apps, and people.
 
-![How the building blocks relate. An integration provides devices or services, and entities. A device or service is placed in an area and contains one or more entities. An entity can override the area of its device or service. Automations, scripts, and scenes use entities, devices, and areas. Dashboards show entities, often grouped by area.](/images/getting-started/concept-map.svg)
+![How integrations, devices, entities, areas, and the other building blocks relate.](/images/getting-started/concept-map.svg)
 
 ## Integrations
 

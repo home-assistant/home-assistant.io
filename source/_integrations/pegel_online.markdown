@@ -47,25 +47,40 @@ The following {% term sensors %} are created, based on the capabilities of the s
 | Water temperature | °C |
 | Water volume flow | m³/s |
 
-## Usage example
+## PEGELONLINE automation examples
 
-### Flood alert level notification
+Use the PEGELONLINE sensors to keep an eye on the water level of your local river. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
-Create an automation to get notified, when your local river reaches a specific flood alert level.
+{% include docs/paste_yaml_tip.md %}
 
-```yaml
-mode: single
-triggers:
-  - trigger: numeric_state
-    entity_id:
-      - sensor.dresden_elbe_water_level
-    above: 500
-actions:
-  - action: notify.persistent_notification
-    metadata: {}
-    data:
-      message: Flood alert level 2 reached!
-```
+### Automation: Notifying at a flood alert level
+
+Get notified when your local river reaches a specific flood alert level.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: DRESDEN ELBE Water level (`sensor.dresden_elbe_water_level`)
+  - **Above**: `500`
+- **Action**: Send a persistent notification
+  - **Message**: `Flood alert level 2 reached!`
+
+{% details "YAML example for a flood alert level notification" %}
+
+Replace the entity ID with the one of your measurement station's water level sensor.
+
+{% example %}
+automation: |
+  alias: "Flood alert level 2"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.dresden_elbe_water_level
+      above: 500
+  actions:
+    - action: notify.persistent_notification
+      data:
+        message: "Flood alert level 2 reached!"
+{% endexample %}
+
+{% enddetails %}
 
 ## Troubleshooting
 

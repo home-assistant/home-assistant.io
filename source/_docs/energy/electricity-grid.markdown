@@ -25,9 +25,11 @@ The best way to get this data is directly from your electricity meter that sits 
 
 #### Connect using a P1 port
 
-The P1 port is a standardized port in the Netherlands, Belgium and Luxembourg. A P1 reader can connect to this port and receive real-time information.
+The P1 port is a standardized port in the Netherlands, Belgium, Luxembourg, Sweden and Norway. A P1 reader can connect to this port and receive real-time information.
 
 We have worked with creator [Marcel Zuidwijk](https://www.zuidwijk.com) to develop [SlimmeLezer+](https://www.zuidwijk.com/product/slimmelezer-plus/). It's an affordable P1 reader powered by [ESPHome](https://esphome.io) that will seamlessly integrate this information in Home Assistant. It is being sold on [his website](https://www.zuidwijk.com/product/slimmelezer-plus/) and the firmware is open source [on GitHub](https://github.com/zuidwijk/dsmr).
+
+For specific information about connecting to meters in Norway and Sweden, see [hanporten.se](https://hanporten.se/).
 
 ![Photo of SlimmeLezer attached to a smart electricity meter](/images/docs/energy/slimmelezer.jpg)
 

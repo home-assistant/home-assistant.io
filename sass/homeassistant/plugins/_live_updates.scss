@@ -1,0 +1,187 @@
+// Live blog posts (see plugins/live_updates.rb): the status pill, the note
+// at the top of the post, the timeline of updates and the latest update on
+// the blog list.
+
+$live-yellow: #ffd502;
+$live-black: #1d2126;
+$live-white: #f2f4f9;
+$live-grey: #6e7191;
+$live-green: #528c77;
+$live-line: #e3e6ee;
+
+.live-status {
+  align-items: center;
+  background: $live-black;
+  border-radius: 999px;
+  color: $live-white;
+  display: inline-flex;
+  font-size: 13px;
+  font-weight: 700;
+  gap: 8px;
+  line-height: 1.4;
+  margin: 0 0 12px;
+  padding: 4px 12px 4px 10px;
+
+  .live-status-dot {
+    background: $live-yellow;
+    border-radius: 50%;
+    height: 8px;
+    width: 8px;
+  }
+
+  &.live-status-resolved {
+    background: $live-white;
+    color: $live-black;
+
+    .live-status-dot {
+      background: $live-green;
+    }
+  }
+}
+
+.live-notice {
+  align-items: flex-start;
+  background: $live-white;
+  border-radius: 12px;
+  display: flex;
+  gap: 12px;
+  margin: 0 0 28px;
+  padding: 14px 16px;
+
+  iconify-icon {
+    flex: none;
+    font-size: 20px;
+    margin-top: 2px;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  a {
+    font-weight: 600;
+  }
+
+  &.live-notice-resolved iconify-icon {
+    color: $live-green;
+  }
+}
+
+.live-timeline-title {
+  margin-top: 1.5em;
+}
+
+.live-timeline {
+  margin: 0 0 1.5em;
+  position: relative;
+
+  // The line that joins the updates, through the middle of each dot.
+  &::before {
+    background: $live-line;
+    bottom: 12px;
+    content: "";
+    left: 4px;
+    position: absolute;
+    top: 12px;
+    width: 1px;
+  }
+}
+
+.live-update {
+  padding: 0 0 28px 28px;
+  position: relative;
+  scroll-margin-top: calc(var(--header-height, 68px) + var(--alert-banner-offset, 0px) + 16px);
+
+  &:last-child {
+    padding-bottom: 0;
+  }
+
+  // The dot on the line, centered on the first line of the time.
+  &::before {
+    background: $live-grey;
+    border-radius: 50%;
+    content: "";
+    height: 9px;
+    left: 0;
+    position: absolute;
+    top: 8px;
+    width: 9px;
+  }
+
+  // The newest update.
+  &:first-child::before {
+    background: $live-black;
+  }
+
+  &:target .live-update-card {
+    border-color: $live-grey;
+  }
+}
+
+.live-update-when {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-bottom: 8px;
+
+  time {
+    font-weight: 700;
+  }
+
+  .live-update-link {
+    color: $live-grey;
+    font-size: 14px;
+    margin-left: auto;
+  }
+}
+
+.live-update-card {
+  border: 1px solid $live-line;
+  border-radius: 12px;
+  padding: 16px 18px;
+
+  // A short heading, in sentence case, not the post's larger heading style.
+  .live-update-title {
+    font-size: 1.1em;
+    font-weight: 700;
+    letter-spacing: normal;
+    line-height: 1.4;
+    margin: 0 0 6px;
+    text-transform: none;
+  }
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+// Raise specificity above the post and listing link styles
+// (`article.post a`, `article.listing a`), which underline every link.
+article.listing a.live-latest,
+article.post a.live-latest,
+.live-latest {
+  background: $live-white;
+  border-radius: 10px;
+  color: $live-black;
+  display: block;
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  text-decoration: none;
+
+  &:hover {
+    color: $live-black;
+    text-decoration: none;
+  }
+
+  .live-latest-when {
+    color: $live-black;
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .live-latest-title {
+    font-weight: 600;
+  }
+}

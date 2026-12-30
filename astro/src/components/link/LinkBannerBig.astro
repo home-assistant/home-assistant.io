@@ -4,8 +4,9 @@
 // Home Foundation logos, a heading and a paragraph (the default slot)
 // on the other, on HA White. Ported as is from the Link concept
 // artifact ("Banner Big" in the marketing design system). The media
-// runs the full height of the banner, edge to edge; it sits above the
-// text on tablets and below it on phones.
+// runs the full height of the banner, edge to edge, beside the text
+// from $connect-desk; it sits above the text on tablets and below it on
+// phones.
 import nabuCasa from "../../assets/collaboration/nabu-casa-dark.svg";
 import openHomeFoundation from "../../assets/brands/open-home-foundation-lockup-inline-monochrome-light.svg";
 
@@ -44,88 +45,113 @@ const { title } = Astro.props;
   </div>
 </div>
 
-<style>
+<style lang="scss">
+  @use "../../styles/breakpoints";
+
   .banner-big {
-    display: flex;
-    flex-wrap: wrap;
     align-items: center;
+    background: var(--color-surface-light);
+    border-radius: var(--radius-medium);
+    display: flex;
+    flex-direction: column-reverse;
+    flex-wrap: wrap;
+    gap: var(--space-xlarge) var(--space-xxlarge);
     justify-content: center;
-    gap: 20px 40px;
-    padding: 40px;
-    border-radius: var(--r-m);
-    background: var(--ha-white);
     overflow: hidden;
+    padding: var(--space-xxlarge) var(--space-xlarge);
+
+    @media only screen and (min-width: breakpoints.$tab) {
+      flex-direction: row;
+      padding: var(--space-xxlarge);
+    }
   }
+
+  /* The media runs into the banner's padding: below the text on
+     phones, above it on tablets, top to bottom beside it on desktops. */
   .banner-big__media {
-    flex: 0 0 448px;
-    max-width: 100%;
     align-self: stretch;
-    margin: -40px 0;
+    height: 18.75rem;
+    margin: 0 0 calc(var(--space-xxlarge) * -1);
+    max-width: 100%;
     position: relative;
-    min-height: 330px;
+    width: 100%;
+
+    @media only screen and (min-width: breakpoints.$tab) {
+      flex-basis: 100%;
+      margin: calc(var(--space-xxlarge) * -1) 0 0;
+    }
+
+    @media only screen and (min-width: breakpoints.$connect-desk) {
+      flex: 0 0 28rem;
+      height: auto;
+      margin: calc(var(--space-xxlarge) * -1) 0;
+      min-height: 20.625rem;
+      width: auto;
+    }
   }
+
   .paragraph {
-    flex: 1 1 400px;
     display: flex;
+    flex: none;
     flex-direction: column;
-    max-width: 652px;
+    gap: var(--space-large);
+    max-width: 40.75rem;
+
+    @media only screen and (min-width: breakpoints.$tab) {
+      flex: 1 1 20rem;
+      gap: 0;
+    }
   }
+
   .paragraph__logos {
+    align-items: center;
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 14px;
+    gap: var(--space-medium);
   }
+
   .nabu-casa,
   .ohf {
-    height: 17px;
+    display: block;
+    height: 1.0625rem;
+    max-width: 100%;
     width: auto;
   }
+
   .paragraph__title {
-    padding: 12px 0;
-    font-size: var(--h3);
-    letter-spacing: var(--h34-ls);
+    color: var(--color-ink);
+    font-family: var(--font-heading);
+    font-size: var(--font-size-xlarge);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin: 0;
+    padding-block: var(--space-small);
+
+    @media only screen and (min-width: breakpoints.$tab) {
+      font-size: var(--font-size-heading);
+      padding-block: var(--space-medium);
+    }
   }
+
   .paragraph__body {
-    padding: 4px 0;
-    font-size: var(--body-m);
-    line-height: 1.3;
-    color: var(--text-body);
+    color: var(--color-ink-muted);
     display: grid;
-    gap: 12px;
-  }
-  .paragraph__body :global(a) {
-    color: var(--text-display);
-  }
-  @media (min-width: 768px) and (max-width: 1047px) {
-    .banner-big__media {
-      flex-basis: 100%;
-      margin: -40px 0 0;
-      height: 300px;
-      min-height: 0;
+    font-size: var(--font-size-medium);
+    gap: var(--space-medium);
+    line-height: 1.3;
+    padding-block: var(--space-xsmall);
+
+    @media only screen and (min-width: breakpoints.$tab) {
+      font-size: var(--font-size-large);
     }
-  }
-  @media (max-width: 767px) {
-    .banner-big {
-      flex-direction: column-reverse;
-      padding: 40px 20px;
-      border-radius: var(--r-s);
+
+    :global(p) {
+      margin: 0;
     }
-    .banner-big__media {
-      flex-basis: auto;
-      width: 100%;
-      margin: 0 0 -40px;
-      height: 300px;
-    }
-    .paragraph {
-      flex: none;
-      gap: 16px;
-    }
-    .paragraph__title {
-      padding: 8px 0;
-    }
-    .paragraph__body {
-      font-size: 14px;
+
+    :global(a) {
+      color: var(--color-ink);
     }
   }
 </style>

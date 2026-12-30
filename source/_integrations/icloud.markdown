@@ -46,9 +46,47 @@ Use your regular Apple Account password when setting up the integration. If Appl
 
 If you do not receive a verification code, select **Request a new verification code** in the verification step to ask Apple to send another code.
 
-## In case of troubleshooting
+## Troubleshooting
 
-Delete the integration's configuration (most likely in `/config/.storage/icloud`), then retry.
+{% details "Failed to verify verification code: You must accept the updated terms of service to continue" %}
+
+### Symptom: Verification fails with `Set --accept-terms to accept them`
+
+When trying to authenticate or verify a two-factor verification code, you see an error similar to:
+
+```text
+Failed to verify verification code: You must accept the updated terms of service to continue. Set --accept-terms to accept them.
+```
+
+#### Description
+
+Apple has updated its iCloud Terms and Conditions for your Apple Account. Until those terms are accepted, Apple blocks third-party iCloud clients—including Home Assistant's iCloud integration—from completing authentication.
+
+#### Resolution
+
+To resolve this issue:
+
+1. Open [iCloud.com](https://www.icloud.com/) in a web browser (or open iCloud settings on an Apple device signed in with the same Apple Account).
+2. Sign in with your Apple Account and accept the updated iCloud Terms and Conditions when prompted.
+3. Return to Home Assistant and retry setting up or reauthenticating the iCloud integration.
+
+{% enddetails %}
+
+{% details "General connection or setup issues" %}
+
+### Symptom: Connection or authentication continues to fail
+
+When trying to set up or reconnect the iCloud integration, authentication or data updates fail repeatedly even after verifying your Apple Account credentials and two-factor verification code.
+
+#### Description
+
+Cached iCloud session files stored in Home Assistant's configuration directory can become stale or corrupted, preventing the integration from completing setup or maintaining a valid session.
+
+#### Resolution
+
+Delete the integration's stored configuration files (typically located in `/config/.storage/icloud`), restart Home Assistant, and retry setting up the integration.
+
+{% enddetails %}
 
 ## Configuration options
 

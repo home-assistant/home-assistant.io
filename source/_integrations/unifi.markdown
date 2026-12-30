@@ -29,7 +29,7 @@ It is recommended to run latest stable versions of UniFi Network and UniFi OS.
 {% important %}
 **Early Access and Release Candidate versions are not supported by Home Assistant.**
 
-Using Early Access Release Candidate versions of UniFi Network or UniFi OS can bring unexpected changes. If you choose to opt into either the Early Access or the Release Candidate release channel and anything breaks in Home Assistant, you will need to wait until that version goes to the official Stable Release channel before it is expected to work.
+Using Early Access or Release Candidate versions of UniFi Network or UniFi OS can bring unexpected changes. If you choose to opt into either the Early Access or the Release Candidate release channel and anything breaks in Home Assistant, you will need to wait until that version goes to the official Stable Release channel before it is expected to work.
 {% endimportant %}
 
 ### Local user
@@ -351,3 +351,30 @@ logger:
     aiounifi: debug
     homeassistant.components.unifi: debug
 ```
+
+## Troubleshooting
+
+{% details "Home Assistant can't connect to UniFi Network with Verify SSL enabled" %}
+
+### Symptom: Home Assistant can't connect to UniFi Network
+
+The Home Assistant logs show a certificate verification error.
+
+#### Description
+
+Home Assistant needs to trust the certificate that UniFi Network presents.
+The certificate must also cover the address you enter in **Host**.
+For example, a certificate issued only for `unifi.example.com` won't work if you enter the console's IP address.
+
+#### Resolution
+
+1. Check which hostname the certificate covers.
+   If your console uses a self-signed certificate that Home Assistant doesn't trust, install and activate a trusted certificate on the console.
+2. Make sure the hostname resolves to the console's local IP address from Home Assistant.
+   If needed, add a record to your local DNS server.
+3. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select **UniFi Network**.
+4. Open the three dots {% icon "mdi:dots-vertical" %} menu next to the affected entry and select **Reconfigure**.
+5. Enter the hostname in **Host**, enable **Verify SSL**, and submit the form.
+6. Check that the integration connects and that your UniFi Network entities update.
+
+{% enddetails %}

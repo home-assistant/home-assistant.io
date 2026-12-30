@@ -81,23 +81,6 @@ On the desired event, you should be able to specify blocks of time for when you 
 
 Note: Remember to complete the schedule assignment steps above for each event type you registered. If you are configuring HTTP Call(s) schedules for registered RFID tags, you will have to enable/configure the schedule for each RFID tag.
 
-## Automation example
-
-The example automation below shows how to turn on a light when somebody presses the DoorBird call button:
-
-```yaml
-- alias: "Doorbird Ring"
-  triggers:
-    - trigger: state
-      entity_id: event.doorbird_driveway_gate_somebody_pressed_the_button
-  actions:
-    - action: light.turn_on
-      target:
-        entity_id: light.side_entry_porch
-```
-
-You can also create automation actions based on the DoorBird RFID scanner being successfully triggered (configured per RFID tag) and motion events.
-
 ## Camera
 
 The `doorbird` camera platform provides an entity for the live video from your DoorBird device.
@@ -122,3 +105,36 @@ The `doorbird` button platform provides an entity for each connected relay, an e
 ## Event
 
 The `doorbird` event platform provides an entity for each doorbell or motion event with a configured HTTP(S) call in the [schedule](#schedules).
+
+## DoorBird automation examples
+
+Use the DoorBird events to act when somebody is at your door. You can also create automations based on the DoorBird RFID scanner being successfully triggered (configured per RFID tag) and on motion events. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Turn on a light when somebody presses the call button
+
+Turn on the porch light when somebody presses the DoorBird call button.
+
+- **Trigger**: State changed
+  - **Entity**: DoorBird Driveway gate Somebody pressed the button (`event.doorbird_driveway_gate_somebody_pressed_the_button`)
+- **Action**: Turn on light
+  - **Target**: Side entry porch (`light.side_entry_porch`)
+
+{% details "YAML example for turning on a light when the doorbell rings" %}
+
+Replace the entity IDs with the ones of your DoorBird event and light.
+
+{% example %}
+automation: |
+  alias: "DoorBird ring"
+  triggers:
+    - trigger: state
+      entity_id: event.doorbird_driveway_gate_somebody_pressed_the_button
+  actions:
+    - action: light.turn_on
+      target:
+        entity_id: light.side_entry_porch
+{% endexample %}
+
+{% enddetails %}

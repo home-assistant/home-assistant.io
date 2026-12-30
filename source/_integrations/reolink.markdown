@@ -678,7 +678,7 @@ Prerequisites:
 
   Select **Add Condition** again > **Other conditions** > **Template**. Then, under **Value template**, type the following:
 
-```yaml
+```jinja2
 {{as_timestamp(now()) - as_timestamp(state_attr('automation.reolink_push', 'last_triggered'), 0) > 30}}
 ```
 
@@ -885,6 +885,7 @@ Battery cameras only support `Webhook push`; they do not support ONVIF or pollin
 - The battery camera runs a firmware version that supports webhooks. Make sure the camera is updated to the [latest firmware](https://reolink.com/download-center/). For all battery cameras listed under [Tested directly connected models](#tested-directly-connected-models), a firmware version that supports webhook push is available. If the firmware does not support webhooks, a warning `does not support webhooks, no motion/AI push updates` is shown in the Home Assistant logs. In that case, connecting the battery camera through a Reolink Home Hub or NVR is an alternative to receive motion/AI events.
 - A (local) address at which Home Assistant is reachable is configured under **Home Assistant URL** in the {% my network title="network settings" %}.
 - The battery camera can reach Home Assistant on that address. Network restrictions, such as a VLAN or firewall between the Reolink device and Home Assistant, must allow this traffic.
+- If the **Home Assistant URL** is an HTTPS address, TLS 1.2 is accepted on that address. Reolink battery cameras only support TLS 1.2 for webhook push and cannot connect to a server that only accepts TLS 1.3. When using the SSL certificate of Home Assistant itself, set the **SSL profile** to **Intermediate v6** under {% my network title="**Settings** > **System** > **Network**" %} > **HTTP server**. For more information, see the [HTTP server settings](/integrations/http/#http-server-settings). When using a reverse proxy, such as NGINX, allow TLS 1.2 in the configuration of the reverse proxy.
 
 ONVIF push has the following network configuration requirements:
 

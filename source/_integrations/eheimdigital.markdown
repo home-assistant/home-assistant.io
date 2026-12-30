@@ -165,32 +165,41 @@ Currently, the following devices and entities are supported:
 
 - **System LED brightness**: Controlling the brightness of the system LED
 
-## Automations
+## EHEIM Digital automation examples
 
-### Send a notification when the filter has an error
+Use the EHEIM Digital sensors to keep an eye on your aquarium equipment. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
-You can set up an automation to notify you when the filter has an error. This example uses the `notify.notify` service to send a notification:
+{% include docs/paste_yaml_tip.md %}
 
-{% details "Example automation to notify about filter errors" %}
+### Automation: Send a notification when the filter has an error
 
-```yaml
-alias: Notify about filter error
-description: "This automation sends a notification when the filter has an error."
-mode: single
-triggers:
-  - trigger: state
-    entity_id:
-      - sensor.aquarienfilter_error_code
-    to:
-      - rotor_stuck
-      - air_in_filter
-conditions: []
-actions:
-  - action: notify.notify
-    metadata: {}
-    data:
-      title: The filter has a problem!
-```
+Send a notification when the filter reports that the rotor is stuck or that there is air in the filter.
+
+- **Trigger**: State changed
+  - **Entity**: Aquarienfilter Error code (`sensor.aquarienfilter_error_code`)
+  - **To**: Rotor stuck and Air in filter
+- **Action**: Send a notification
+  - **Message**: `The filter has a problem!`
+
+{% details "YAML example for a filter error notification" %}
+
+Replace the entity ID with the one of your filter.
+
+{% example %}
+automation: |
+  alias: "Notify about filter error"
+  description: "Send a notification when the filter has an error."
+  triggers:
+    - trigger: state
+      entity_id: sensor.aquarienfilter_error_code
+      to:
+        - rotor_stuck
+        - air_in_filter
+  actions:
+    - action: notify.notify
+      data:
+        message: "The filter has a problem!"
+{% endexample %}
 
 {% enddetails %}
 
