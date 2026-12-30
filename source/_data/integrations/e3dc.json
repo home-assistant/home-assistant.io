@@ -14,7 +14,8 @@
   "platforms": [
     "binary_sensor",
     "diagnostics",
-    "sensor"
+    "sensor",
+    "switch"
   ],
   "discovery": [
     "zeroconf"

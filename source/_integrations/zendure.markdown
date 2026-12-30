@@ -48,6 +48,13 @@ The integration provides the following sensors for the device. A sensor is only 
 - **Battery state**: **Charging**, **Discharging**, or **Standby**.
 - **Remaining discharge time**.
 
+The integration also provides the following binary sensors. A binary sensor is only added when the device reports the value.
+
+- **Battery heating**: whether the device is heating the battery to keep it within its working temperature range.
+- **Bypass**: whether the device is in bypass mode and passes input power straight through instead of routing it through the battery.
+- **Reverse flow**: whether the device detects power flowing in the reverse direction.
+- **Battery calibration**: whether the device is calibrating the battery level (state of charge).
+
 The integration provides the following configuration numbers for adjusting device limits. A number entity is only added when the device reports the setting.
 
 - **Output limit**: maximum power (in W) the device delivers to your home. Ranges from 0 W up to the device's current **Maximum output power**.

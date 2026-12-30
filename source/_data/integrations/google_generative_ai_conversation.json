@@ -4,7 +4,7 @@
   "integration_type": "service",
   "codeowners": [
     "@tronikos",
-    "@ivanlh"
+    "@IvanLH"
   ],
   "config_flow": true,
   "iot_class": "cloud_polling",
@@ -19,6 +19,7 @@
     "ai_task",
     "conversation",
     "diagnostics",
+    "sensor",
     "stt",
     "tts"
   ]

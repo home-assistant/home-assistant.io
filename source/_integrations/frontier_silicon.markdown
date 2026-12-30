@@ -33,22 +33,6 @@ The default PIN for Frontier Silicon-based devices is 1234. You can set the PIN 
 
 {% include integrations/config_flow.md %}
 
-In case your device (friendly name) is called *badezimmer*, an example automation can look something like this:
-
-```yaml
-# Example configuration.yaml automation
-alias: "Bathroom Motion Detected"
-triggers:
-  - trigger: state
-    entity_id: binary_sensor.motion_sensor_166d0001171111
-    from: "off"
-    to: "on"
-actions:
-  - action: media_player.turn_on
-    target:
-      entity_id: "media_player.badezimmer"
-```
-
 ## Screenshots:
 
 Overview DAB+ (Badezimmer) and Spotify (Küche):
@@ -60,6 +44,43 @@ Overview of the info dialog:
 <p class='img'>
 <img src='/images/screenshots/frontier_silicon_info_dialog.png' />
 </p>
+
+## Frontier Silicon automation examples
+
+Use your internet radio in automations, for example to start the music when you walk into a room. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Turn on the bathroom radio on motion
+
+Turn on the radio when motion is detected in the bathroom. In this example, the radio's friendly name is *badezimmer*.
+
+- **Trigger**: State changed
+  - **Entity**: Motion sensor (`binary_sensor.motion_sensor_166d0001171111`)
+  - **From**: Clear
+  - **To**: Detected
+- **Action**: Turn on media player
+  - **Target**: Badezimmer (`media_player.badezimmer`)
+
+{% details "YAML example for turning on the radio on motion" %}
+
+Replace the entity IDs with the ones of your motion sensor and radio.
+
+{% example %}
+automation: |
+  alias: "Bathroom motion detected"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.motion_sensor_166d0001171111
+      from: "off"
+      to: "on"
+  actions:
+    - action: media_player.turn_on
+      target:
+        entity_id: media_player.badezimmer
+{% endexample %}
+
+{% enddetails %}
 
 ## Removing the integration
 

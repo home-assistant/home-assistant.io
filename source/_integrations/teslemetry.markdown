@@ -108,6 +108,49 @@ A paired energy site also gets the voltage and current of each solar string conn
 Removing the Teslemetry integration doesn't revoke the access key from your Powerwall system, so other apps or integrations using the same key keep working.
 {% endnote %}
 
+### Load power with solar your Powerwall doesn't measure
+
+While Home Assistant reads your Powerwall over your local network, the **Load power** sensor doesn't count solar that your Powerwall doesn't measure, such as solar from a separate SMA or SunPower inverter.
+**Load power** then reads lower than your home's actual usage, and it goes below 0 when that solar produces more than your home uses.
+The cloud values don't go below 0, so you only see negative values from a [paired energy site](#setting-up-local-control).
+
+Some services, such as PVOutput, reject negative usage values.
+For those, you can create a sensor that stays at 0 or above.
+
+#### Keeping load power at 0 or above
+
+This creates a [template sensor](/integrations/template/) that shows your **Load power** value, or 0 while that value is negative.
+
+1. Go to {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %} and select **Create helper**.
+2. Select **Template**, then select **Sensor**.
+3. In **Name**, enter a name for the new sensor, such as `Home load power for PVOutput`.
+4. In **State**, enter the following template. Replace `sensor.home_load_power` with the entity ID of your **Load power** sensor.
+
+   {% raw %}
+
+   ```jinja
+   {{ [states('sensor.home_load_power') | float, 0] | max }}
+   ```
+
+   {% endraw %}
+
+5. In **Unit of measurement**, select the unit your **Load power** sensor shows, such as **kW**.
+6. In **Device class**, select **Power**, and in **State class**, select **Measurement**.
+7. Open **Additional options**. In **Availability**, enter the following template with the same entity ID. The new sensor is then unavailable while **Load power** has no value.
+
+   {% raw %}
+
+   ```jinja
+   {{ has_value('sensor.home_load_power') }}
+   ```
+
+   {% endraw %}
+
+8. Select **Submit**, then select **Finish**.
+
+Use the new sensor wherever a negative value isn't accepted.
+The new sensor doesn't add the unmeasured solar back, so it shows 0, not your actual usage, while **Load power** is negative.
+
 ## Entities
 
 These are the entities available in the Teslemetry integration. Not all entities are enabled by default, and not all values are always available.
@@ -139,6 +182,7 @@ Only vehicle controls send commands over Bluetooth. While a paired vehicle that 
 |Binary sensor|Charge enable request|No|Streaming|No|
 |Binary sensor|Charge port cold weather mode|No|Streaming|No|
 |Binary sensor|Charger has multiple phases|No|Both|No|
+|Binary sensor|Charging|Yes|Both|No|
 |Binary sensor|Dashcam|No|Polling|No|
 |Binary sensor|DC DC|No|Streaming|No|
 |Binary sensor|Defrost for preconditioning|No|Streaming|No|
@@ -435,6 +479,129 @@ The Tesla Fleet API only provides power data for Powerwall and Solar products. T
 Energy flows can be calculated from `Battery power` and `Grid power` sensors using a [Template Sensor](/integrations/template/) to separate the positive and negative values into positive import and export values.
 The `Load power`, `Solar power`, and the templated sensors can then use a [Riemann Sum](/integrations/integration/) to convert their instant power (kW) values into cumulative energy values (kWh),
 which then can be used within the energy dashboard.
+If your **Load power** sensor can go negative, use a sensor that [keeps load power at 0 or above](#keeping-load-power-at-0-or-above) instead.
+
+## Teslemetry automation examples
+
+Use the Teslemetry entities to control your Tesla vehicle together with the rest of your home. For example, you can:
+
+- Automate your vehicle's charging current or state based on excess solar production to maximize renewable energy usage.
+- Use calendar events or time-based triggers to precondition your vehicle's cabin temperature before you depart.
+- Automatically open your garage door when you approach your home while navigating.
+
+Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Charging from solar power
+
+Start charging your vehicle at 16 A when your solar panels produce more than 3000 W.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Home Solar power (`sensor.home_solar_power`)
+  - **Above**: `3000`
+- **Action**: Turn on switch
+  - **Target**: My Tesla Charge (`switch.my_tesla_charge`)
+- **Action**: Set number value
+  - **Target**: My Tesla Charge current (`number.my_tesla_charge_current`)
+  - **Value**: `16`
+
+{% details "YAML example for charging from solar power" %}
+
+Replace the entity IDs with the ones of your solar power sensor and your vehicle.
+
+{% example %}
+automation: |
+  alias: "Charge Tesla from solar"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.home_solar_power
+      above: 3000
+  actions:
+    - action: switch.turn_on
+      target:
+        entity_id: switch.my_tesla_charge
+    - action: number.set_value
+      target:
+        entity_id: number.my_tesla_charge_current
+      data:
+        value: 16
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Preconditioning the vehicle before calendar events
+
+Turn on the climate of your vehicle 15 minutes before an event in your work calendar starts.
+
+- **Trigger**: Calendar
+  - **Event**: Event start
+  - **Offset**: 15 minutes before
+  - **Entity**: Work (`calendar.work`)
+- **Action**: Turn on thermostat
+  - **Target**: My Tesla Climate (`climate.my_tesla_climate`)
+
+{% details "YAML example for preconditioning the vehicle before calendar events" %}
+
+Replace the entity IDs with the ones of your calendar and your vehicle.
+
+{% example %}
+automation: |
+  alias: "Precondition for work"
+  triggers:
+    - trigger: calendar
+      event: start
+      offset: "-00:15:00"
+      entity_id: calendar.work
+  actions:
+    - action: climate.turn_on
+      target:
+        entity_id: climate.my_tesla_climate
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Opening the garage door when you arrive
+
+Open your garage door when your vehicle is close to home. This uses the **Distance to arrival** sensor, so it only works while you are navigating to your home, even if you don't need the directions.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: My Tesla Distance to arrival (`sensor.my_tesla_distance_to_arrival`)
+  - **Above**: `0`
+  - **Below**: `1`
+- **Condition**: Is in zone
+  - **Target**: My Tesla Route (`device_tracker.my_tesla_route`)
+  - **Zone**: Home (`zone.home`)
+- **Action**: Open cover
+  - **Target**: Garage door (`cover.garage_door`)
+- **Mode**: Restart
+
+{% details "YAML example for opening the garage door when you arrive" %}
+
+Replace the entity IDs with the ones of your vehicle and garage door, and `1` with the distance to your home at which the door should open. The distance uses the unit that the sensor shows.
+
+{% example %}
+automation: |
+  alias: "Teslemetry garage door opener"
+  mode: restart
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.my_tesla_distance_to_arrival
+      above: 0
+      below: 1
+  conditions:
+    - condition: zone.in_zone
+      target:
+        entity_id: device_tracker.my_tesla_route
+      options:
+        zone: zone.home
+  actions:
+    - action: cover.open_cover
+      target:
+        entity_id: cover.garage_door
+{% endexample %}
+
+{% enddetails %}
 
 ## Data updates
 
@@ -486,116 +653,3 @@ Each Teslemetry plan includes a streaming allowance for each vehicle. If the str
 - Disable the entities of that vehicle you do not need, so that Home Assistant stops requesting their fields.
 - On the **Fields** page for the vehicle in the [Teslemetry Console](https://teslemetry.com/console), remove fields or raise their **Minimum Interval Seconds**. Home Assistant requests a removed field again while its entity is enabled.
 - Move the vehicle to a higher Teslemetry plan.
-
-## Examples
-
-### Common use cases
-
--   **Solar Charging:** Automate your vehicle's charging current or state based on excess solar production to maximize renewable energy usage.
--   **Smart Preconditioning:** Use calendar events or time-based triggers to precondition your vehicle's cabin temperature before you depart.
--   **Automatic Garage Door:** Automatically open your garage door when you approach your home while navigating.
-
-### Automations
-
-**Automate charging based on solar production**
-
-```yaml
-automation:
-  - alias: "Charge Tesla from Solar"
-    trigger:
-      - trigger: numeric_state
-        entity_id: sensor.home_solar_power
-        above: 3000
-    actions:
-      - action: switch.turn_on
-        target:
-          entity_id: switch.my_tesla_charge
-      - action: number.set_value
-        target:
-          entity_id: number.my_tesla_charge_current
-        data:
-          value: 16
-```
-
-**Precondition vehicle before calendar events**
-
-```yaml
-automation:
-  - alias: "Precondition for Work"
-    trigger:
-      - trigger: calendar
-        event: start
-        offset: "-00:15:00"
-        entity_id: calendar.work
-    actions:
-      - action: climate.turn_on
-        target:
-          entity_id: climate.my_tesla_climate
-```
-
-### Blueprints
-
-**Open Garage Door based on Navigation**
-
-Uses the distance to arrival sensor to accurately know when you're close to a specific location (such as your home), and open a garage door, or other cover entity. Requires you to be navigating to your intended destination, even if you don't need the directions.
-
-```yaml
-blueprint:
-  name: Teslemetry Garage Door Opener
-  author: Brett Adams
-  description: Opens a garage door when your Tesla is approaching
-  domain: automation
-  input:
-    distance_to_arrival_entity:
-      name: Distance to arrival entity
-      selector:
-        entity:
-          filter:
-            - integration: teslemetry
-              domain: sensor
-              device_class: distance
-    distance_to_arrival:
-      name: Distance to arrival value to trigger open
-      selector:
-        number:
-          min: 0
-          max: 100
-          step: any
-          mode: box
-    route_entity:
-      name: Route entity
-      selector:
-        entity:
-          filter:
-            - integration: teslemetry
-              domain: device_tracker
-    route_zone:
-      name: Route destination
-      selector:
-        entity:
-          filter:
-            - domain: zone
-    cover_entity:
-      name: Garage door entity
-      selector:
-        entity:
-          filter:
-            - domain: cover
-trigger:
-  - trigger: numeric_state
-    entity_id:
-      - !input distance_to_arrival_entity
-    below: !input distance_to_arrival
-    above: 0
-condition:
-  - condition: zone.in_zone
-    target:
-      entity_id: !input route_entity
-    options:
-      zone: !input route_zone
-actions:
-  - action: cover.open_cover
-    target:
-      entity_id: !input cover_entity
-mode: restart
-```
