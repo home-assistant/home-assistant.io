@@ -95,7 +95,8 @@ To enable the entity:
 The event has these attributes:
 
 - `event_type`: Always `received`, shown as **Received** in the UI.
-- `sms_id`: The ID of the message on the router.
+- `sms_id`: The ID of the message on the router. For a long message, it's the first ID in `sms_ids`. It's `None` if `sms_ids` is empty.
+- `sms_ids`: The IDs of all the parts of the message, to use with the **Delete SMS** and **Mark SMS as read** actions. A short message has one ID. The list only includes parts that are still among the messages read at the latest check, so it can be empty.
 - `phone`: The sender of the message.
 - `content`: The text of the message.
 - `date`: The date and time of the message, as reported by the router.
@@ -148,8 +149,10 @@ automation: |
 
 - Home Assistant checks for new messages every 30 seconds.
 - Messages that arrive while Home Assistant isn't running, or before the first check after a start, don't trigger the event.
-- Only the 20 newest messages are read at each check. If more messages arrive between two checks, some don't trigger the event.
-- A long SMS that the router stores in several parts triggers one event for each part.
+- Only the 20 newest messages are read at each check, and each part of a long message counts. If more arrive between two checks, some don't trigger the event.
+- A long SMS that the router stores in several parts triggers one event with the full text. Home Assistant waits until a check finds no new parts, which delays the event by about 30 seconds. Other messages aren't delayed.
+- The parts of a long SMS are matched by sender and date. A part that arrives after the event triggers another event.
+- If you reload the integration or restart Home Assistant while it's waiting for parts, that message doesn't trigger the event.
 
 ## Tested devices
 

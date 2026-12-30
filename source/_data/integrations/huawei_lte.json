@@ -18,6 +18,7 @@
     "button",
     "device_tracker",
     "diagnostics",
+    "event",
     "notify",
     "select",
     "sensor",

@@ -3,7 +3,7 @@
   "name": "iskra",
   "integration_type": "hub",
   "codeowners": [
-    "@iskramis"
+    "@Iskramis"
   ],
   "config_flow": true,
   "iot_class": "local_polling",

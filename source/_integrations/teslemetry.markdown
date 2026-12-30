@@ -100,9 +100,15 @@ To keep this from happening again, give your Powerwall a fixed address on your r
 
 A paired energy site also gets extra entities that are only available from your Powerwall over your local network, such as **Grid OK** and **Contactor closed**. They are marked **Local** in the [energy site entity table](#energy-sites). Each one is only created when your Powerwall reports its value, and it becomes unavailable while your Powerwall can't be reached. If your Powerwall can't be reached when Home Assistant starts, these entities are still created and stay unavailable, then update on their own once your Powerwall responds, with no reload needed.
 
-The [Dispatch battery power](/actions/teslemetry.dispatch_battery_power/) action, which charges or discharges the Powerwall at a set power for a set time, and the [Resume battery operation](/actions/teslemetry.resume_battery_operation/) action, which returns it to its normal operation early, work for any energy site with a Powerwall. On a paired energy site, they are sent directly to your Powerwall first, and through Teslemetry whenever your Powerwall can't be reached.
+The [Dispatch battery power](/actions/teslemetry.dispatch_battery_power/) action, which charges or discharges the Powerwall at a set power for a set time, and the [Resume battery operation](/actions/teslemetry.resume_battery_operation/) action, which returns it to its normal operation early, work for any energy site with a Powerwall. On a paired energy site whose Powerwall runs firmware older than 27.2, they are sent directly to your Powerwall first, and through Teslemetry whenever your Powerwall can't be reached. Powerwall firmware 27.2 and later only accepts these actions through Teslemetry, which needs Remote Services turned on for the energy site in the Tesla app. If Remote Services is off, the action fails and Home Assistant shows a repair asking you to turn it on. The repair clears once a battery action succeeds.
+
+The **Grid export limit** and **Grid import limit** numbers set the most power, in kW, that your site may send to or draw from the grid, and the **Solar curtailment** switch sets whether your Powerwall may reduce solar production to stay within the export limit. On a paired energy site, they're sent directly to your Powerwall, whatever firmware it runs. Otherwise, they're sent through Teslemetry, so they only appear on an energy site with local control or that Teslemetry is paired with. The **Solar curtailment** switch also needs an energy site that reports solar. A limit shows as unknown when no limit is set on your Powerwall. The **Solar curtailment** state is read from your Powerwall, so it's unknown on an energy site without local control.
 
 A paired energy site also gets the voltage and current of each solar string connected to your primary Powerwall 3, such as **PV string A voltage** and **PV string A current**. Like the other **Local** entities, each one is only created when your Powerwall reports its value.
+
+A paired energy site also gets two diagnostic sensors for its Powerwalls: **Energy left**, the energy stored in them, and **Total pack energy**, their total capacity. **Total pack energy** is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
+Tesla's cloud doesn't report these values, so unlike the other **Local** entities, both are created for every paired energy site.
+They stay unavailable until Home Assistant first reads them from your Powerwall, and whenever your Powerwall can't be reached.
 
 {% note %}
 Removing the Teslemetry integration doesn't revoke the access key from your Powerwall system, so other apps or integrations using the same key keep working.
@@ -156,7 +162,7 @@ The new sensor doesn't add the unmeasured solar back, so it shows 0, not your ac
 These are the entities available in the Teslemetry integration. Not all entities are enabled by default, and not all values are always available.
 Entities in the device tracker platform specifically require the `Vehicle location` scope, and will appear unavailable otherwise.
 The **Charge on solar** switch and **Charge on solar lower limit** number are part of a Labs preview feature and only appear once you enable it, as described in [Charge on solar](#charge-on-solar) below.
-The **Enable keep accessory power** and **Disable keep accessory power** buttons are only created for vehicles on firmware 2025.38 or newer.
+The **Enable keep accessory power** and **Disable keep accessory power** buttons are only created for vehicles on firmware 2025.38 or newer. The **Start battery preconditioning** and **Stop battery preconditioning** buttons are only created for vehicles on firmware 2026.44 or newer.
 
 ### Vehicles
 
@@ -182,6 +188,7 @@ Only vehicle controls send commands over Bluetooth. While a paired vehicle that 
 |Binary sensor|Charge enable request|No|Streaming|No|
 |Binary sensor|Charge port cold weather mode|No|Streaming|No|
 |Binary sensor|Charger has multiple phases|No|Both|No|
+|Binary sensor|Charging|Yes|Both|No|
 |Binary sensor|Dashcam|No|Polling|No|
 |Binary sensor|DC DC|No|Streaming|No|
 |Binary sensor|Defrost for preconditioning|No|Streaming|No|
@@ -237,6 +244,8 @@ Only vehicle controls send commands over Bluetooth. While a paired vehicle that 
 |Button|Honk horn|Yes|—|Yes|
 |Button|Keyless driving|Yes|—|Yes|
 |Button|Play fart|Yes|—|Yes|
+|Button|Start battery preconditioning|Yes|—|Yes|
+|Button|Stop battery preconditioning|Yes|—|Yes|
 |Button|Wake|Yes|—|Yes|
 |Climate|Cabin overheat protection|Yes|Both|Yes|
 |Climate|Climate|Yes|Both|Yes|
@@ -389,6 +398,8 @@ Only vehicle controls send commands over Bluetooth. While a paired vehicle that 
 |Calendar|Buy tariff|Yes|Polling|
 |Calendar|Sell tariff|Yes|Polling|
 |Number|Backup reserve|Yes|Polling|
+|Number|Grid export limit|Yes|Polling|
+|Number|Grid import limit|Yes|Polling|
 |Number|Off grid reserve|Yes|Polling|
 |Select|Allow export|Yes|Polling|
 |Select|Operation mode|Yes|Polling|
@@ -398,6 +409,7 @@ Only vehicle controls send commands over Bluetooth. While a paired vehicle that 
 |Sensor|Consumer imported from generator|No|Polling|
 |Sensor|Consumer imported from grid|No|Polling|
 |Sensor|Consumer imported from solar|No|Polling|
+|Sensor|Energy left|Yes|Local|
 |Sensor|Generator exported|Yes|Polling|
 |Sensor|Generator power|No|Polling|
 |Sensor|Grid exported|Yes|Polling|
@@ -429,9 +441,11 @@ Only vehicle controls send commands over Bluetooth. While a paired vehicle that 
 |Sensor|Solar generated|Yes|Polling|
 |Sensor|Solar power|Yes|Polling|
 |Sensor|Solar RGM power|No|Local|
+|Sensor|Total pack energy|No|Local|
 |Sensor|Version|Yes|Polling|
 |Sensor|VPP backup reserve|Yes|Polling|
 |Switch|Allow charging from grid|Yes|Polling|
+|Switch|Solar curtailment|Yes|Polling|
 |Switch|Storm watch|Yes|Polling|
 
 ### Wall connector
@@ -644,6 +658,12 @@ If your Teslemetry authentication token becomes invalid or expires, Home Assista
 ### Timeouts
 
 Timeouts can occur due to connection issues between Home Assistant, Teslemetry, Tesla, or the vehicle itself (e.g., the vehicle is in an area with poor cellular reception). These are often temporary. If timeouts persist, please contact `support@teslemetry.com`.
+
+### Insufficient Teslemetry credits
+
+If Teslemetry rejects a command because your account doesn't have enough command credits, the command fails with the message "Your Teslemetry account does not have enough command credits. Purchase more credits to continue controlling your vehicles." Home Assistant also creates a repair issue named **Insufficient Teslemetry credits**, which names your Teslemetry account and links to the credits page in the Teslemetry console. You can find it under {% my repairs title="**Settings** > **System** > **Repairs**" %}.
+
+To fix it, add credits to your account in the Teslemetry console. You do not need to do anything in Home Assistant. The repair is removed automatically when Teslemetry reports that your account has enough credits again. Reloading the integration or restarting Home Assistant does not remove the repair earlier.
 
 ### Streaming allowance exceeded
 

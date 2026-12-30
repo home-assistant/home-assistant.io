@@ -60,7 +60,7 @@ TOTP is _time based_ so it relies on your Home Assistant clock being accurate. I
 
 ### Notify multi-factor authentication module
 
-The Notify MFA module uses the [notify integration](/integrations/notify/) to send you an [HMAC-based One-Time Password](https://en.wikipedia.org/wiki/HMAC-based_One-time_Password_algorithm). It is typically sent to your phone, but can be sent to any destination supported by a `notify` action. You use this password to log in.
+The Notify MFA module uses the [notify integration](/integrations/notify/) to send you an [HMAC-based One-Time Password](https://en.wikipedia.org/wiki/HMAC-based_One-time_Password_algorithm). It is typically sent to your phone, but can be sent to any notify {% term entity %}, or to any destination supported by a legacy `notify` action. You can select more than one notify entity. You use this password to log in.
 
 #### Setting up MFA notify
 
@@ -71,16 +71,16 @@ homeassistant:
   auth_mfa_modules:
     - type: notify
       include:
-        - notify_entity
+        - my_phone
 ```
 
 {% configuration %}
 exclude:
-  description: The list of notifying entities you want to exclude.
+  description: The list of notify entities and legacy `notify` actions that can't be selected. An entry here also applies when the same name is in `include`. Use the name without `notify.`, for example, `my_phone` for `notify.my_phone`.
   required: false
   type: list
 include:
-  description: The list of notifying entities you want to include.
+  description: The list of notify entities and legacy `notify` actions that can be selected. Use the name without `notify.`, for example, `my_phone` for `notify.my_phone`. If you don't set this option, all of them can be selected, except the ones in `exclude`.
   required: false
   type: list
 message:
@@ -101,12 +101,16 @@ homeassistant:
 
 After restarting Home Assistant, go to {% my profile_security title="**User profile** > **Security**" %}. In the **Multi-factor authentication modules** section, under **Notify one-time password**, select **Enable**.
 
-Try logging out, then logging in again. You will be asked for the six-digit one-time password that was sent to your notify entity. Enter the password to log in.
+Select one or more notify entities under **Notify entities**, a legacy `notify` action under **Notification service**, or both. Home Assistant sends a one-time password to everything you selected, and the next screen lists where it was sent. Only the destinations in that list are saved, so check that nothing is missing. Then, enter the password to finish the setup.
+
+If a notify entity is missing from **Notify entities**, or you don't see that field, check the `include` and `exclude` options. The {% term "entity ID" %} can be different from the name of the legacy action it replaces. If you use `include`, add the part of the entity ID after `notify.` to it.
+
+Try logging out, then logging in again. You will be asked for the six-digit one-time password that was sent to the destinations saved during setup. Enter the password to log in.
 
 If the validation failed, a new one-time password will be sent again.
 
 {% note %}
-The Notify MFA module can't tell if the one-time password was delivered successfully. If you don't get the notification, you won't be able to log in.
+The Notify MFA module can't tell if the one-time password was delivered successfully. If you don't get the notification, you won't be able to log in. To lower that risk, select more than one destination.
 {% endnote %}
 
 #### Disabling MFA notify

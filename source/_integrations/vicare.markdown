@@ -66,6 +66,8 @@ Each heating circuit also has an **Operating mode** select that offers all opera
 
 The `climate.set_temperature` action changes the temperature of the active program: the reduced or normal temperature, following your schedule, or the temperature of the preset if one is active. The presets *eco* and *comfort* are the Viessmann programs of the same name and end after 8 hours. Eco lowers the target temperature by 3 °C, and comfort heats to a temperature you configure. Number entities set the temperatures for the reduced, normal, and comfort programs, as well as the slope and shift of the heating curve.
 
+Devices that support extended heating also have an **Extended heating** switch per heating circuit, which keeps the last scheduled heating program active past its scheduled end time.
+
 The holiday programs appear as **Holiday** and **Holiday at home** binary sensors, with sensors for their start and end dates. The [Schedule holiday](/actions/vicare.schedule_holiday/) action schedules one, and the [Cancel holiday](/actions/vicare.cancel_holiday/) action cancels it.
 
 ### Hot water
@@ -89,6 +91,14 @@ Ventilation units appear as fans with their speeds and presets. Their quickmodes
 Sensors and binary sensors cover temperatures, pressures, energy and gas consumption, compressor and burner states, and more, depending on what your device reports.
 
 The rooms of a ViCare room control appear as separate devices named **Room 0**, **Room 1**, and so on, each with a temperature and a humidity sensor and a **Window** and a **Condensation risk** binary sensor. The Viessmann API does not provide the room names, so rename the devices and assign them to areas as needed.
+
+Rooms that report their heating setpoints also have the following diagnostic sensors:
+
+- **Comfort heating temperature**: the target temperature set for the comfort level
+- **Normal heating temperature**: the target temperature set for the normal level
+- **Reduced heating temperature**: the target temperature set for the reduced level
+
+These sensors are read-only. To change the temperatures, use the ViCare app.
 
 Vitoset Aqua water softeners have the following sensors:
 

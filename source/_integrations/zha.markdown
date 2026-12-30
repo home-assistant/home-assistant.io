@@ -502,10 +502,10 @@ The list of ZHA limitations may not be exhaustive.
 
 - Home Assistant's user interface does not currently support scanning a QR code for Zigbee 3.0 secure provisioning for device pre-commissioning in ZHA's UI (instead, you currently need to use the `zha.permit` action with the qr_code parameter).
 
-**ZHA does _not_ currently support devices that can only use:**
+**ZHA does _not_ support devices that only use the Zigbee Smart Energy (ZSE) profile:**
 
-- The ZSE ("Zigbee Smart Energy") profile:
-  - This is due to the "Zigbee SE" specification not being part of the standard Zigbee 3.0 specification and thus not implemented in most of the Zigbee protocol stacks that are commonly available Zigbee Coordinator radio adapters and modules.
+- This includes many utility smart meters and in-home displays.
+- Zigbee Smart Energy is a separate specification that isn't part of Zigbee 3.0. It requires a certificate for each device, and the Zigbee stacks on most coordinators don't support it.
 
 {% enddetails %}
 
@@ -551,19 +551,18 @@ If your Zigbee device pairs/joins successfully with the ZHA {% term integration 
    To submit a device support request for a new custom ZHA device handler, see [ZHA device handlers](#zha-device-handlers).
 
 #### ZHA device handlers
-For devices that do not follow the standard defined in the CSA's ZCL (Zigbee Cluster Library), the ZHA {% term integration %} relies on a project called "[ZHA Device Handlers (also known as "zha-quirk")](https://github.com/zigpy/zha-device-handlers)".
 
-The project contains device-specific Python scripts called "quirks" that can resolve compliance and interoperability issues by implementing on-the-fly conversion of custom Zigbee configurations or by implementing manufacturer-specific features for specific devices.
+For Zigbee devices that do not fully follow the Zigbee Cluster Library (ZCL) specification from CSA, or Zigbee devices that implement manufacturer-specific features, ZHA depends on the companion project [ZHA Device Handlers (also known as "zha-quirks")](https://github.com/zigpy/zha-device-handlers).
 
-Other Zigbee gateway solutions have similar concepts of using custom handlers/converters for non-standard devices, such as Zigbee2MQTT (and IoBroker) using [zigbee-herdsman converters](https://www.zigbee2mqtt.io/advanced/support-new-devices/01_support_new_devices.html).
+The ZHA Device Handlers project, commonly referred to as "quirks", contains device-specific Python modules that customize how ZHA represents and interacts with a Zigbee device. Other Zigbee gateways use similar concepts, for example Zigbee2MQTT uses [zigbee-herdsman converters](https://www.zigbee2mqtt.io/advanced/support-new-devices/01_support_new_devices.html).
 
-If you do not want to create a "quirk" yourself, you can submit a "device support request" as a new issue to the [ZHA Device Handlers project repository on GitHub](https://github.com/zigpy/zha-device-handlers/issues).
+If your device is not exposing all expected features as entities and you cannot create a quirk yourself, submit a device support request as a new issue in the [ZHA Device Handlers repository on GitHub](https://github.com/zigpy/zha-device-handlers/issues).
 
 {% details "To submit a new device support request:" %}
 
 {% note %}
 
-Without device support requests, the community of volunteer developers may not be aware that your specific Zigbee device is not working correctly in ZHA.
+Without device support requests, the community of volunteer developers may not be aware that your specific Zigbee device is not working correctly in ZHA or is missing entities.
 
 The project relies on volunteers; submitting a new device support request does not guarantee that someone will develop a custom quirk for ZHA. 
 
@@ -576,7 +575,6 @@ The project relies on volunteers; submitting a new device support request does n
     - You may also need to actively help in further testing or provide additional information to the volunteering developers.
 
 {% enddetails %}
-
 
 ### Zigbee interference avoidance and network range/coverage optimization
 

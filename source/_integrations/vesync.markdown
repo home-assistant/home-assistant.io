@@ -116,7 +116,7 @@ The main entity of each device, such as the fan, humidifier, light, or outlet sw
 ### Air fryers
 
 Each air fryer is added as a device with the following entities.
-On air fryers with two baskets, the button, number, select, and sensor entities are created once per basket, and their names start with **Basket 1** or **Basket 2**. The exception is **End basket sync**, which acts on both baskets.
+On air fryers with two baskets, the button, number, select, and sensor entities are created once per basket, and their names start with **Basket 1** or **Basket 2**. The exceptions are **End basket sync**, which acts on both baskets, and **Active basket**, which covers the whole air fryer.
 
 #### Binary sensors
 
@@ -154,6 +154,11 @@ On air fryers with two baskets, the button, number, select, and sensor entities 
 
 #### Sensors
 
+- **Active basket**
+  - **Description**: The basket that is in use. The value is unknown when the air fryer is idle.
+  - **Values**: Basket 1, Basket 2, Both baskets, GrandZone
+  - **Available for**: Air fryers with two baskets.
+  - **Remarks**: GrandZone is the single large basket you get on the Twinfry when you remove the divider. While GrandZone is cooking, the **Basket 1** sensors show its status, temperature, and time.
 - **Cooking status**
   - **Description**: The current state of the air fryer.
   - **Values**: Appointing, Cooking, Cooking finished, Cooking stopped, Drawer pulled out, Hold, Preheating, Preheating finished, Preheating stopped, Ready, Standby
@@ -396,6 +401,7 @@ You can use the energy sensors in the [energy dashboard](/docs/energy/).
 The integration {% term polling polls %} the VeSync cloud every 60 seconds.
 Weekly, monthly, and yearly outlet energy use is fetched every 6 hours, and firmware information is checked when the integration starts and then every 24 hours.
 New devices added to your VeSync account are picked up once an hour and added to Home Assistant automatically.
+Devices removed from your account are removed from Home Assistant during the same hourly check. If the VeSync cloud returns an empty device list, no devices are removed.
 
 ## Known limitations
 

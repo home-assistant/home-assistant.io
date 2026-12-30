@@ -107,6 +107,7 @@ In addition to the certified devices, the following devices are also supported:
 - [Relay Switch 1PM](https://www.switch-bot.com/products/switchbot-relay-switch-1pm)
 - [Plug Mini EU](https://www.switch-bot.com/products/switchbot-plug-mini-eu)
 - Plug Mini IT (W1197)
+- Outdoor Plug EU (W1186)
 - [Relay Switch 2PM](https://www.switch-bot.com/products/switchbot-relay-switch-2pm)
 
 ### Cover
@@ -134,9 +135,11 @@ In addition to the certified devices, the following devices are also supported:
 
 - [Lock (WoLock)](https://switch-bot.com/pages/switchbot-lock)
 - [Lock Lite (WoLockLite)](https://www.switchbot.jp/products/switchbot-lock-lite)
+- Lock Ultra Max
 - Lock Vision
 - Lock Vision Pro
 - Lock Pro Wifi
+- Lock Nano
 
 ### Humidifiers
 
@@ -182,6 +185,8 @@ In addition to the certified devices, the following devices are also supported:
 ### Buttons
 
 - [Art Frame](https://www.switch-bot.com/products/switchbot-ai-art-frame)
+- Art Frame 2 (W1176)
+- E Ink Photo Magnet (W1218)
 
 ### Keypads
 
@@ -201,7 +206,7 @@ In addition to the certified devices, the following devices are also supported:
 
 ### Plugs and switches
 
-Switch entities are added for Bot, Plug Mini, and Relay Switch.
+Switch entities are added for Bot, Plug Mini, and Relay Switch. A Bot can be added as a button entity instead. See the [Bot](#bot) options.
 
 #### Bot
 
@@ -215,6 +220,16 @@ Features:
 
 Attributes:
 - `Switch mode`: Specifies the mode of the device. If `true`, the device is in Pull/Retract mode for toggle switches otherwise the device is in momentary switch mode.
+
+Options:
+
+By default, the Bot is added as a switch entity. A Bot in press mode (momentary switch mode) has no on/off state, so the switch only shows the last command that was sent. For such a Bot, you can use a button entity that presses the Bot instead of the switch entity.
+
+1. To use a button instead of a switch, go to {% my integrations title="**Settings** > **Devices & services**" %} and select **SwitchBot Bluetooth**.
+2. Under **Integration entries**, find the Bot and select **Configure**.
+3. In the **Options** dialog, enable **Use a button instead of a switch**. This option is disabled by default.
+
+After you save the options, the integration reloads and the Bot has a button entity instead of a switch entity. The switch entity and the **Reverse on/off directions** entity are removed. Disabling the option removes the button entity and adds both entities again.
 
 ##### Reverse on/off directions
 
@@ -249,6 +264,17 @@ Features:
 - get voltage
 - get current
 - get electricity consumption
+
+#### Outdoor Plug EU
+
+This is an encrypted device with one switch and separate consumption and production measurements.
+
+Features:
+
+- Turn on or off
+- Monitor voltage
+- Monitor consumption current, power, and energy
+- Monitor production current, power, and energy
 
 #### Relay Switch 1
 
@@ -676,6 +702,12 @@ Features:
 
 Note: The integration currently only uses the primary lock state; in dual lock mode, not all things might work properly.
 
+#### Lock Nano
+
+This is an encrypted device. To set it up, follow [Adding encrypted SwitchBot devices](#adding-encrypted-switchbot-devices).
+
+Lock Nano supports locking, unlocking, battery level, charging status, calibration status, the auto-lock paused status, and the unlocked timeout alarm. Its Bluetooth advertisements do not provide door open or closed status, so this model has no door sensor entity.
+
 #### Lock
 
 This is an encrypted device.
@@ -732,6 +764,24 @@ Options:
 1. To enable nightlatch operation mode, go to {% my integrations title="**Settings** > **Devices & services**" %}.
 2. Under **Integration entries**, find the lock and select **Configure**.
 3. In the **Options** dialog, configure the nightlatch operation mode.
+
+#### Lock Ultra Max
+
+This is an encrypted device. To set it up, follow [Adding encrypted SwitchBot devices](#adding-encrypted-switchbot-devices).
+
+Features:
+
+- Lock or unlock
+- View the door open or closed state
+- View the battery level
+
+Options:
+
+1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select **SwitchBot Bluetooth**.
+2. Find the lock and select the cogwheel {% icon "mdi:cog-outline" %}.
+3. If your lock uses nightlatch operation mode, but Home Assistant does not detect it, turn on **Force Nightlatch operation mode**.
+   - Result: Unlocking the lock no longer pulls back the latch. To also pull back the latch, use the [Open lock](/actions/lock.open/) action.
+4. Select **Submit**.
 
 #### Lock Lite
 
@@ -952,11 +1002,13 @@ Features:
 
 ### Buttons
 
-button entities are added for art frame.
+A Bot can also be added as a button entity. See the [Bot](#bot) options.
 
-This is an encrypted device.
+Art Frame, Art Frame 2, and E Ink Photo Magnet provide buttons to display the next, previous, or a random image.
 
-Note: Users need to preset images in the app.
+These are encrypted devices.
+
+Add images in the SwitchBot app before using the image buttons. For Art Frame 2 and E Ink Photo Magnet, the random image button selects from stored user images.
 
 Features:
 - next image

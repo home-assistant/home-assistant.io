@@ -25,7 +25,7 @@ Groups you set up in the Homematic IP app appear as well: heating groups as clim
 - Motion and presence sensors (`HmIP-SMI`, `HmIP-SMI55`, `HmIPW-SMI55`, `HmIP-SMO`, `HmIP-SMO-A`, `HmIP-SMO230-A`, `HmIP-SPI`, `HmIPW-SPI`)
 - Acceleration, tilt, and vibration sensors (`HmIP-SAM`, `HmIP-STV`, `ELV-SH-CTV`, `ELV-SH-TACO`)
 - Rain sensor (`HmIP-SRD`)
-- Water sensor (`HmIP-SWD`)
+- Water sensors (`HmIP-SWD`, `ELV-SH-CWD`)
 - Storm, sunshine, and rain of the weather sensors (`HmIP-SWO-B`, `HmIP-SWO-PL`, `HmIP-SWO-PR`)
 - Water alarm of the water stop and supply unit (`HmIP-WSS`, `HmIP-WSS-GB`)
 - Pluggable power supply monitoring (`HmIP-PMFS`)
