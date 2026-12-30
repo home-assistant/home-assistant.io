@@ -211,8 +211,10 @@ A region's name matches only a whole area name in MeteoAlarm's feed. Earlier ver
 
 #### Resolution
 
-1. Select the repair issue. It lists the areas whose names contain your region's name, from the warnings seen so far.
-2. Select the area you mean. The entry now uses that area, and its sensor keeps its entity ID. To keep your region's name as it is, select that name instead.
+1. Select the repair issue, then choose how to fix it:
+   - **Pick an area**: lists the areas whose names contain your region's name, from the warnings seen so far. Select the area you mean, or select your region's name to keep it as it is.
+   - **Use my home location instead**: opens a form with your home location filled in. Check it, then submit the form to get the warnings for the areas that contain it.
+2. The entry now uses that area or location, and its sensor keeps its entity ID.
 3. To get warnings for more than one of the areas, add the others as new regions.
 
 If the repair says the area is already configured, another entry already uses that area. Remove one of the two entries, then select the repair issue again.
