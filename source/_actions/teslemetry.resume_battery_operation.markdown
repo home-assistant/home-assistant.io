@@ -53,6 +53,7 @@ device_id:
 
 ## Good to know
 
+- If the energy site isn't paired for local control, Teslemetry must be paired with your Powerwall in the Teslemetry console. Until it is, the action is refused. To fix this, see [Troubleshooting](/integrations/teslemetry/#troubleshooting).
 - You don't need this action for a dispatch to end. When its duration ends, the Powerwall returns to its normal operation by itself.
 - Calling it when no dispatch is active does nothing.
 

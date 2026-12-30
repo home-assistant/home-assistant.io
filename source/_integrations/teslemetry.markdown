@@ -568,6 +568,28 @@ The **Energy delivered** sensor of each Wall Connector is the energy it delivere
 
 ## Troubleshooting
 
+{% details "Teslemetry is not paired with the Powerwall system" %}
+
+### Symptom
+
+The **Dispatch battery power** or **Resume battery operation** action fails with an error saying that Teslemetry is not paired with the Powerwall system for your energy site.
+Home Assistant also shows a repair named **Pair Teslemetry with the Powerwall system**, followed by the name of the energy site.
+
+#### Description
+
+Without [local control](#local-powerwall-control), these actions are sent through Teslemetry.
+Your Powerwall only accepts them from Teslemetry once Teslemetry is paired with it.
+
+#### Resolution
+
+1. Go to {% my repairs title="**Settings** > **System** > **Repairs**" %} and select the repair for your energy site.
+2. Open the link to the Teslemetry console, and follow the prompts to pair Teslemetry with your Powerwall.
+3. Return to the repair and select **Submit**. Home Assistant checks the pairing, and the repair is resolved.
+
+If your Powerwall runs firmware older than 27.2, you can [set up local control](#setting-up-local-control) instead.
+
+{% enddetails %}
+
 ### Invalid tokens
 
 If your Teslemetry authentication token becomes invalid or expires, Home Assistant will prompt you to re-authenticate. This typically involves signing in again via the integration's configuration flow.

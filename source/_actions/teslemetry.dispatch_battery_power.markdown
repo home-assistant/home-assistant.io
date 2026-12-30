@@ -79,6 +79,7 @@ duration:
 - Your Powerwall still applies its own backup reserve and grid limits, so the battery power it actually reaches can be lower than requested.
 - The action needs Powerwall firmware that supports battery dispatch. On older firmware, the action fails with an error saying so.
 - If your Powerwall rejects the request over your local network, Home Assistant shows the error and doesn't send the request again through Teslemetry.
+- If the energy site isn't paired for local control, Teslemetry must be paired with your Powerwall in the Teslemetry console. Until it is, the action is refused. To fix this, see [Troubleshooting](/integrations/teslemetry/#troubleshooting).
 
 {% include actions/try_it.md %}
 
