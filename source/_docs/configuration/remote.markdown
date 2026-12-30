@@ -75,8 +75,8 @@ To give someone access:
 
 1. On your own device, go to {% my people title="**Settings** > **People**" %} and create a [user account](/docs/configuration/user-configuration/) for them. To do this, turn on **Allow login** when you add or edit a person.
 2. Make sure **Local access only** is turned off for their account. Otherwise, they can only sign in from your home network.
-3. On their phone, install the [Home Assistant Companion app](https://companion.home-assistant.io/docs/getting_started/).
-4. In the app, connect to your Home Assistant with its external URL. If you use Home Assistant Link, this is your Nabu Casa URL.
+3. On their phone, install the [Home Assistant Companion app](https://companion.home-assistant.io/docs/getting_started/). If they use a browser, skip this step.
+4. In the app or browser, connect to your Home Assistant with its external URL. If you use Home Assistant Link, this is your Nabu Casa URL.
 5. Sign in with the username and password of their own Home Assistant account, not with your Nabu Casa account.
 
 What each person can do depends on whether their account is an administrator. For details, refer to [People and user configuration](/docs/configuration/user-configuration/).
