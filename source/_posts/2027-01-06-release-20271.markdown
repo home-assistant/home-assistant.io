@@ -257,6 +257,8 @@ There is no dedicated page for schedules yet. You set them with three new {% ter
 - [**Set year day schedule**](/actions/matter.set_year_day_schedule/) lets someone in once, between two dates and times.
 - [**Set holiday schedule**](/actions/matter.set_holiday_schedule/) changes how the lock itself behaves while you're on vacation.
 
+Matching **Get** and **Clear** actions let you look up a schedule or remove it again.
+
 <img src='/images/blog/2027-01/matter-lock-schedule.webp' alt='Screenshot of the Set week day schedule action in the Actions tool. The target is the front door lock, and the schedule lets the third user in on Fridays from 9:00 to 12:00.' class='no-shadow' />
 
 The lock stores the schedules and checks them against its own clock, so you don't need an automation to turn a code on and off. Not every lock supports schedules, and some support only one or two of the three types. The [**Get lock info**](/actions/matter.get_lock_info/) action tells you what yours can do.
@@ -350,7 +352,7 @@ Existing {% term integrations %} keep getting better too. Here are some of the n
 - **[Google Assistant]** can show cameras that stream over WebRTC, and knows about your occupancy and motion sensors. Thanks, [@javitonino]!
 - **[VeSync]** devices you add to your account now show up in Home Assistant automatically. And if you change your mind about finishing both baskets of your air fryer at the same time, there's a button for that. 🍟 Thanks, [@KindOfNerdy]!
 - Solar and batteries: **[Enphase Envoy]** controls a standby generator, and **[Growatt]** supports MAX inverters. **[GoodWe Inverter]** can fast charge your battery, for example when energy is cheap. **[Teslemetry]** shows how much energy is in each Powerwall, and lets you limit what goes to and from the grid. **[Sofar]** supports older solar inverters. Thanks, [@catsmanac], [@hasan2733], [@dexterxx-pl], [@Bre77], and [@arturmietek]!
-- **[Proxmox VE]** can shut down a container properly, instead of stopping it abruptly, and shows the network traffic of each node. Thanks, [@CoMPaTech]!
+- **[Proxmox VE]** can shut down a container properly, instead of stopping it abruptly, shows the network traffic of each node, and tells you whether the guest agent in a VM is responding. Thanks, [@CoMPaTech]!
 - **[Xiaomi Miio]** supports the Xiaomi Smart Space Heater S and 1S. Thanks, [@jjprz]!
 - **[KNX]** puts the {% term entities %} it suggests in the right {% term area %}, based on the building structure in your ETS project. It also supports date and time sensors. Thanks, [@Ecronika] and [@farmio]!
 - **[Viessmann ViCare]** can schedule your holiday program, for example from your {% term calendar %}, and read and change the hot water schedule. Each heating circuit is now a {% term device %} of its own, so you can put it in the right {% term area %}. Thanks, [@lackas] and [@languitar]!
@@ -686,6 +688,7 @@ There is even more packed into this release. Here are some of the other changes 
 - **More filters.** Last release, you could filter on items without an area. Now you can also find everything without a {% term device %}, {% term label %}, {% term category %}, or blueprint. Thanks, [@lexpostma] and [@marcinbauer-ohf]!
 - **Marketplace pages in your language.** If the maker of a {% term "custom integration" %} has translated its description (the README), you now see it in the language of your Home Assistant. You can also filter on how an integration connects, like Zigbee or Bluetooth. Thanks, [@alexhass] and [@balloob]!
 - **Icons and pictures from a template.** {% term template "Template" %} {% term helpers %} you create in the UI can now have a template for their icon and picture. Before, you needed {% term YAML %} for that. Thanks, [@Petro31]!
+- **The previous state in trigger-based templates.** Trigger-based [template](/integrations/template/#template-and-action-variables) entities can now use `this` in their own variables, for example to keep the previous state as an attribute. Thanks, [@Petro31]!
 - **Easier periods for History Stats.** To see how long the TV was on today, the [History Stats](/integrations/history_stats/) {% term helper %} now lets you pick **Today**, **Yesterday**, or a rolling window, without writing {% term templates %}. Thanks, [@karwosts]!
 - **Sunrise and sunset for Times of the Day.** You can now let a [Times of the Day](/integrations/tod/) helper start or end at sunrise or sunset from the UI. Thanks, [@andrew-codechimp]!
 - **Your own date format.** Your profile now lets you build your own date format, including `YYYY-MM-DD`. From [this WTH](https://community.home-assistant.io/t/wth-is-iso-8601-date-format-not-available/1033577). Thanks, [@gjohansson-ST]!
@@ -1092,9 +1095,9 @@ Google Wifi no longer uses the {% term YAML %} `monitored_conditions` list. All 
 
 {% details "Govee lights local" %}
 
-Govee Light Local now creates one config entry per light. Lights you have already set up are migrated automatically and keep their devices and entities.
+Govee lights local now creates one config entry per light. Lights you have already set up are migrated automatically and keep their devices and entities.
 
-New lights are no longer added automatically. To add one, add the Govee Light Local integration again: Home Assistant scans the network and lets you pick a light that is not set up yet. Each light then has its own entry, so you can disable, reload, or remove it on its own.
+New lights are no longer added automatically. To add one, add the Govee lights local integration again: Home Assistant scans the network and lets you pick a light that is not set up yet. Each light then has its own entry, so you can disable, reload, or remove it on its own.
 
 ([@Galorhallen] - [#193486]) ([Govee lights local documentation])
 
@@ -1289,7 +1292,7 @@ The `?ign_set_control` option in the `device` string is no longer supported. Rem
 
 {% details "LIFX" %}
 
-A LIFX light running a sky effect now reports its effect as `effect_clouds`, `effect_sunrise`, or `effect_sunset` instead of `effect_sky`, and `effect_sky` is no longer in the light's effect list. Update any trigger, condition, or {% term template %} that compares a LIFX light's effect with `effect_sky` to use the name of the sky effect you run. Starting the effect with `lifx.effect_sky`, or with `light.turn_on` and `effect: effect_sky`, keeps working until 2027.7.0.
+A LIFX light running a sky effect now reports its effect as `effect_clouds`, `effect_sunrise`, or `effect_sunset` instead of `effect_sky`, and `effect_sky` is no longer in the light's effect list. Update any trigger, condition, or {% term template %} that compares a LIFX light's effect with `effect_sky` to use the name of the sky effect you run. Starting the effect with `lifx.effect_sky`, or with `light.turn_on` and `effect: effect_sky`, keeps working until 2027.7.
 
 ([@Djelibeybi] - [#195465]) ([LIFX documentation])
 
