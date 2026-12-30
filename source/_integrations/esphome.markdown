@@ -122,6 +122,7 @@ ESPHome can retrieve the state of Home Assistant entities using the [Native API]
 An ESPHome device can ask you to choose Home Assistant {% term entities %}, for example the door sensor of a gate.
 The device asks in its [setup wizard](https://esphome.io/components/api/#wizard).
 You see each page of the wizard as a row in the setup checklist of the device, unless one page is all there is to set up.
+A page with nothing to show gets no row, for example one with only the Bluetooth or Sendspin switch, which is in a row of its own.
 Home Assistant stores your choice and sends it to the device every time the device connects, and again when you change it.
 The device doesn't keep the choice when it restarts.
 
@@ -150,8 +151,8 @@ You can leave an input empty, but a row only gets a check mark once every input 
 
 To change a choice, select **Set up** again and choose another entity.
 If you clear an input, Home Assistant can't tell the device to forget the choice, so the device keeps using the old entity until it restarts.
-If you change the entity ID of a chosen entity or delete it, Home Assistant keeps the old entity ID and doesn't tell you.
-Choose the right entity in the picker.
+If you change the entity ID of a chosen entity or delete it, Home Assistant keeps the old entity ID and doesn't warn you.
+To fix it, select **Set up** again and choose an entity where the picker shows **Unknown entity selected**.
 
 ### Home Assistant actions
 
