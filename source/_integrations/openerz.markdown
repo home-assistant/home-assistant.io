@@ -1,41 +1,44 @@
 ---
-description: Instructions on how to integrate a OpenERZ API for Zurich city waste disposal with Home Assistant
+description: Instructions on how to integrate the OpenERZ waste collection calendar for the city of Zurich with Home Assistant.
 ha_release: 0.109
 ha_domain: openerz
 related:
-  - docs: /docs/configuration/
-    title: Configuration file
+  - url: https://openerz.metaodi.ch/
+    title: OpenERZ
 ---
 
-The **Open ERZ** {% term integration %} uses [OpenERZ](http://openerz.metaodi.ch/) API to access data from Entsorgung und Recycling Zürich (ERZ). It reports the next pickup date for the specified zip and waste type.
+The **Open ERZ** {% term integration %} uses the [OpenERZ](https://openerz.metaodi.ch/) API to get the waste collection calendar of Entsorgung + Recycling Zürich (ERZ). Each configuration creates one sensor that shows the date of the next pickup of the configured type of waste at the configured postcode. For example, you can get a notification the evening before the paper is collected.
 
-## Configuration
+{% include integrations/config_flow.md %}
 
-To enable this {% term integration %} in your installation, add the following to your {% term "`configuration.yaml`" %} file.
-{% include integrations/restart_ha_after_config_inclusion.md %}
+{% configuration_basic %}
+Postcode:
+  description: "The postcode of your home address."
+Waste type:
+  description: "The type of waste collection to track: **Cardboard**, **Mobile recycling center**, **Organic waste**, **Paper**, **Special waste**, or **Waste**. The default is **Waste**."
+{% endconfiguration_basic %}
 
-```yaml
-# Example configuration.yaml entry
-sensor:
-  - platform: openerz
-    zip: 8001
-    waste_type: cardboard
-```
+## Supported functionality
 
-Available (and tested) waste types are: `paper`, `cardboard`, `waste`, `cargotram`, `etram`, `organic` and `textile`.
+The integration creates one sensor for each configured postcode and waste type.
 
-{% configuration %}
-name:
-  description: The name to be used when displaying this sensor.
-  required: false
-  type: string
-zip:
-  description: Postcode of the pickup location.
-  required: true
-  type: string
-waste_type:
-  description: Type of waste to be collected.
-  required: true
-  type: string
-  default: waste
-{% endconfiguration %}
+### Sensors
+
+- **Paper 8001** (by default named after the waste type and the postcode)
+  - **Description**: The date of the next pickup, for example **2026-12-08**.
+  - **Remarks**: **Unknown** if there is no pickup in the next 365 days.
+
+## Data updates
+
+The **Open ERZ** integration {% term polling polls %} the OpenERZ API every 12 hours.
+
+## Known limitations
+
+- The integration only supports the postcodes of the city of Zurich.
+- <abbr title="Entsorgung + Recycling Zürich">ERZ</abbr> publishes the calendar for the next year toward the end of the year. Until it is published, the sensor state can be **Unknown** even if pickups take place.
+- For **Mobile recycling center** and **Special waste**, the date is the next stop assigned to your postcode. Note that this stop can be in a neighboring district.
+- If the OpenERZ API cannot be reached or returns an error, the sensor becomes **Unavailable** until the next successful update. If this happens when Home Assistant starts, the integration retries the setup later.
+
+## Removing the integration
+
+{% include integrations/remove_device_service.md %}
