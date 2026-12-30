@@ -2184,7 +2184,7 @@ Sensors are read-only entities. To write to the KNX bus, configure a [KNX Number
 Sensor entities can be created from the frontend in the KNX panel or via YAML.
 
 Sensors support the numeric and text data point types (DPT) listed in the [value types table](#value-types).
-In addition, sensors support the following data point types for dates and modes.
+In addition, sensors support the following date and enum data point types.
 
 | KNX DPT | type                 | Sensor state                                         |
 | ------: | -------------------- | ---------------------------------------------------- |
@@ -2230,7 +2230,7 @@ state_address:
   required: true
   type: [string, list]
 type:
-  description: A type from the [value types table](/integrations/knx/#value-types) below or one of the date and mode types listed above must be defined. The DPT of the group address should match the expected KNX DPT to be parsed correctly.
+  description: A type from the [value types table](/integrations/knx/#value-types) below or one of the date and enum types listed above must be defined. The DPT of the group address should match the expected KNX DPT to be parsed correctly.
   required: true
   type: [string, integer]
 sync_state:
@@ -2251,15 +2251,15 @@ always_callback:
   type: boolean
   default: false
 state_class:
-  description: Overrides the DPT's default [state_class](/integrations/sensor/#state-class).
+  description: Overrides the DPT's default [state_class](/integrations/sensor/#state-class). Not available for the date and enum types.
   required: false
   type: string
 device_class:
-  description: Overrides the DPT's default [device class](/integrations/sensor#device-class), changing the device state and icon that is displayed on the frontend.
+  description: Overrides the DPT's default [device class](/integrations/sensor#device-class), changing the device state and icon that is displayed on the frontend. Not available for the date and enum types.
   required: false
   type: string
 unit_of_measurement:
-  description: Overrides the DPT's default native unit of measurement. The unit must be one of the [units listed for the selected device class](/integrations/sensor/#list-of-available-device-classes).
+  description: Overrides the DPT's default native unit of measurement. The unit must be one of the [units listed for the selected device class](/integrations/sensor/#list-of-available-device-classes). Not available for the date and enum types.
   required: false
   type: string
 {% endconfiguration %}
