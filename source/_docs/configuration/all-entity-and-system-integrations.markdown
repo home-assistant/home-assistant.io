@@ -102,6 +102,12 @@ Search the following list to find the documentation of an entity integration, a 
     noResults.style.display = visibleCount === 0 ? '' : 'none';
   }
 
+  var initialSearch = new URLSearchParams(location.search).get('search');
+  if (initialSearch) {
+    searchEl.value = initialSearch;
+    applyFilter();
+  }
+
   var debounceTimer;
   searchEl.addEventListener('input', function () {
     clearTimeout(debounceTimer);
