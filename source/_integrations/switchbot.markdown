@@ -721,9 +721,11 @@ Features:
 
 Options:
 
-1. To configure nightlatch operation mode, go to {% my integrations title="**Settings** > **Devices & services**" %}.
-2. Under **Integration entries**, find the lock and select **Configure**.
-3. In the **Options** dialog, configure the nightlatch operation mode.
+1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select **SwitchBot Bluetooth**.
+2. Find the lock and select the cogwheel {% icon "mdi:cog-outline" %}.
+3. If your lock uses nightlatch operation mode, but Home Assistant does not detect it, turn on **Force Nightlatch operation mode**.
+   - Result: Unlocking the lock no longer pulls back the latch. To also pull back the latch, use the [Open lock](/actions/lock.open/) action.
+4. Select **Submit**.
 
 #### Lock Lite
 
