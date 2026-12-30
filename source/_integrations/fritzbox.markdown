@@ -118,6 +118,8 @@ Further there are additional {% term sensor %} and {% term "binary sensor" %} en
 - Summer mode
 - Temperature
 
+If you use a separate window sensor, you can let the thermostat know that a window is open or closed with the [Notify open window](/actions/fritzbox.set_window_open/) and [Notify closed window](/actions/fritzbox.set_window_close/) actions.
+
 ### Other devices
 
 Event based devices like motion detection sensors or window/door contacts or buttons (_for example, [FRITZ!Smart Control 350][fritzdect_350] or the [FRITZ!Smart Control 440][fritzdect_440]_) cannot be controlled or used via this integration, but their sensors can still be integrated.
@@ -143,6 +145,8 @@ The availability of these {% term sensor %} and {% term "binary sensor" %} entit
 [fritzdect_440]: https://fritz.com/en/products/fritz-smart-control-350-20003119
 [fritz_smart_gateway]: https://fritz.com/en/products/fritz-smart-gateway-20003012
 [rademacher_rollotron_dect_1213]: https://www.rademacher.de/shop/rollladen-sonnenschutz/elektrischer-gurtwickler/rollotron-dect-1213
+
+{% include integrations/actions.md %}
 
 ## FRITZ!SmartHome automation examples
 
