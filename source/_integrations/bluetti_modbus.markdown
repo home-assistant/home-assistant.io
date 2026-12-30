@@ -228,6 +228,10 @@ If setup or a later poll cannot reach the device, work through the following ste
 
 About once an hour, the device drops its Modbus connection or answers a request with a damaged reply. The integration retries at once and reconnects if needed. If that still fails, the entities show as unavailable until the next poll, 15 seconds later. No action is needed.
 
+### Entities are unavailable for hours while off-grid
+
+When the power station runs off-grid with its AC output turned off, it shuts down by itself after about 4 hours without activity, for example at night. This is normal behavior, and the device has no setting to disable it. The entities are unavailable until the power station is on again, for example when the solar panels start producing in the morning.
+
 ### The device is not a supported model
 
 Setup stops with this error when the device at that address does not report itself as a Balco 260. Check the address and device ID, and see [Supported devices](#supported-devices).
