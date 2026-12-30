@@ -29,4 +29,4 @@ You can set a personalized greeting for the assistant assigned to your VoIP devi
    - Leave the field blank to keep the default behavior.
 3. Select **Update**.
 
-When you call the assistant, Home Assistant speaks the greeting once using the selected text-to-speech voice, then listens for your first request. The greeting also appears at the start of a new conversation in the web Assist chat. Existing feedback tones and outgoing announcements are unchanged.
+When you call an assistant with a text-to-speech engine configured, Home Assistant speaks the greeting once using the selected voice, then listens for your first request. Without a text-to-speech engine, the call proceeds directly to listening. The greeting also appears at the start of a new conversation in the web Assist chat. Existing feedback tones and outgoing announcements are unchanged.
