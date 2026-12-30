@@ -167,3 +167,25 @@ The list with all known valid keys can be found [here](https://github.com/floria
 - TX-65HZ1500
 
 If your model is not on the list, give it a test. If everything works correctly, then add it to the list on [GitHub](https://github.com/home-assistant/home-assistant.io/blob/current/source/_integrations/panasonic_viera.markdown).
+
+## Troubleshooting
+
+{% details "The TV did not confirm a command" %}
+
+### Symptom
+
+When you send a command, Home Assistant shows **The TV did not confirm the command**.
+
+#### Description
+
+Home Assistant did not receive confirmation from the TV.
+The TV may have acted on the command. A failed command alone does not mean the TV is off.
+
+#### Resolution
+
+1. Check the TV screen before you try the command again.
+2. If you changed the input, check which input the TV is using.
+   On TVs that report their current input, Home Assistant updates the source the next time it checks the TV.
+3. If the error continues, check that the TV is on and connected to your network.
+
+{% enddetails %}

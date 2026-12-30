@@ -208,7 +208,8 @@ Devices to track:
   description: "Which devices this OpenWrt device reports. Select **All devices on the network** for your main router, or **Only devices connected to this device's Wi-Fi** for an access point. For details, see [Devices to track](#devices-to-track)."
 {% endconfiguration_basic %}
 
-If you configured multiple OpenWrt devices, add the integration once for each device.
+If you have multiple OpenWrt devices, add the integration once for each device.
+Your phone or other device then keeps a single device tracker while it moves between their access points.
 
 If you set up this integration in YAML before, Home Assistant imports that configuration automatically. You can then remove the `ubus` entries from your {% term "`configuration.yaml`" %} file.
 
@@ -232,6 +233,17 @@ To track a person with one of these devices:
 2. Select the device you want to track, then [enable](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) its device tracker entity.
 3. Go to {% my people title="**Settings** > **People**" %}, select the person, and add the device tracker entity with **Pick device to track**.
 4. Select **Save**.
+
+## Multiple OpenWrt devices
+
+Home Assistant treats all OpenWrt devices you add as one location:
+
+- A tracked device is **Home** while at least one of your OpenWrt devices sees it.
+- A tracked device is **Away** when none of them sees it.
+- A tracked device is **Unavailable** when none of them sees it, but Home Assistant can't reach at least one of them. The device could still be connected there.
+
+If you have OpenWrt devices in different places, such as your home and a vacation home, a device connected at either place is reported as **Home**.
+To use the integration for presence detection, only keep the OpenWrt devices of one location enabled.
 
 ## Known limitations
 
@@ -298,7 +310,7 @@ If you find that this never creates `known_devices.yaml`, or if you need more in
 
 3. In another window, observe the logs.
 
-    - If using an {% term "Home Assistant Supervisor" %} based installation, such as the
+    - If using a {% term "Home Assistant Supervisor" %} based installation, such as the
     {% term "Home Assistant Operating System" %}, log in through the [SSH add-on](/common-tasks/os/#installing-and-using-the-ssh-app) and run the following command:
 
       ```bash

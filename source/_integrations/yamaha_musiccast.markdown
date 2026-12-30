@@ -10,6 +10,13 @@ Supported devices are listed on their [site](https://usa.yamaha.com/products/con
 
 {% include integrations/config_flow.md %}
 
+{% include integrations/option_flow.md %}
+
+{% configuration_basic %}
+Displayed sources:
+  description: The sources that appear in the source list of this receiver's media players. By default, every source the receiver reports is selected. Unselect a source to hide it from the source list. A hidden source is still reported correctly if it's the currently active one; it's only removed from the list of selectable sources.
+{% endconfiguration_basic %}
+
 ## Grouping functionality
 
 The Yamaha MusicCast {% term integration %} implements the grouping actions. There are some limitations in the MusicCast system for grouping:
@@ -86,6 +93,14 @@ The following entities will be added, if they are supported by the MusicCast dev
   - Some devices support compressed audio for groups
 - Link Audio Quality (configuration, zone level)
   - Set the audio quality for grouped speakers
+
+### Sensor entities
+
+The following entities will be added, if they are supported by the MusicCast device:
+- Audio format (diagnostic, zone level)
+  - The format of the audio signal the zone is playing, for example, PCM
+- Wi-Fi signal (diagnostic, device level)
+  - The strength of the Wi-Fi connection. This entity is disabled by default
 
 ### Switch entities
 

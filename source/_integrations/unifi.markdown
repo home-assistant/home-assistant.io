@@ -55,7 +55,7 @@ There is currently support for the following device types within Home Assistant:
 - [Image](#image)
 - [Light](#light)
 - [Presence detection](#presence-detection)
-- [Actions](#actions)
+- [Actions](#list-of-actions)
 - [Switch](#switch)
 - [Sensor](#sensor)
 - [Firewall policy schedules](#firewall-policy-schedules)
@@ -265,6 +265,15 @@ Get entities reporting receiving and transmitting bandwidth per port. These sens
 ### Port link speed sensor
 
 Get entities reporting the link negotiation speed for network device ports. These sensors show the connection speed in megabits per second (Mbit/s) at which each port negotiated its link. Entities are disabled by default.
+
+### Wireless uplink sensors
+
+Get entities reporting the Wi-Fi uplink of devices that connect to the network wirelessly, such as mesh access points and Device Bridges. These sensors are only created for devices that report this data.
+
+- **Uplink RX rate** and **Uplink TX rate**: The link rate of the wireless uplink in megabits per second (Mbit/s). Entities are disabled by default.
+- **Uplink MLO links**: The number of active Wi-Fi 7 Multi-Link Operation (MLO) links, for example, 2 for a 5 GHz and a 6 GHz link. This sensor is only created for devices that report MLO links.
+
+If the number of MLO links goes down, for example, from 2 to 1, the device has lost one of its bands and its uplink is slower. You can use this sensor in an automation to send a notification, or to press the [**Restart UniFi device**](#restart-unifi-device) button of the device.
 
 ### Speedtest sensors
 

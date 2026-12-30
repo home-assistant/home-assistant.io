@@ -502,10 +502,10 @@ The list of ZHA limitations may not be exhaustive.
 
 - Home Assistant's user interface does not currently support scanning a QR code for Zigbee 3.0 secure provisioning for device pre-commissioning in ZHA's UI (instead, you currently need to use the `zha.permit` action with the qr_code parameter).
 
-**ZHA does _not_ currently support devices that can only use:**
+**ZHA does _not_ support devices that only use the Zigbee Smart Energy (ZSE) profile:**
 
-- The ZSE ("Zigbee Smart Energy") profile:
-  - This is due to the "Zigbee SE" specification not being part of the standard Zigbee 3.0 specification and thus not implemented in most of the Zigbee protocol stacks that are commonly available Zigbee Coordinator radio adapters and modules.
+- This includes many utility smart meters and in-home displays.
+- Zigbee Smart Energy is a separate specification that isn't part of Zigbee 3.0. It requires a certificate for each device, and the Zigbee stacks on most coordinators don't support it.
 
 {% enddetails %}
 

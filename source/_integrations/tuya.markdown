@@ -21,13 +21,13 @@ If you have Bluetooth devices, add them to the app through a Tuya Bluetooth or m
 
 ### Obtaining User Code for sign-in
 
-To sign-in, you will need to get your **User Code** from the Smart Life /
-Tuya Smart app. You can find it by opening the app and:
+To find your user code, open the Smart Life or Tuya Smart app.
 
 1. On the tab bar, select **Me**.
 2. Select the **⚙️ (gear)** icon in the top-right corner.
 3. Tap **Account and Security**.
-4. At the bottom, **User Code** will be shown; you need to when setting up this integration.
+4. Find **User Code** at the bottom of the screen.
+   When you set up Tuya in Home Assistant, enter the code exactly as shown.
 
 {% include integrations/config_flow.md %}
 
@@ -46,6 +46,19 @@ After adding new devices to your Tuya account through the Smart Life or Tuya Sma
 3. Click the three dots menu
 4. Select **Reload**
 
+## Supported functionality
+
+The entities you get depend on the type of device and on what the device reports to the Tuya cloud. The following list shows some of the supported devices and isn't complete:
+
+- **Air conditioners**: Climate controls, and **Eco mode** and **Sleep** switches on models that support them.
+- **Cameras**: Live view and camera controls. Pet feeders with a camera can also have a **Food level** sensor, and **Feed blocked** and **Food stuck** binary sensors.
+- **Circuit breakers, electricity meters, and power clamps**: Power, energy, voltage, and current sensors. Some models also have a **Leakage current** sensor, and binary sensors for faults, such as **Overcurrent** and **Short circuit**.
+- **EV chargers**: **Status** sensor, **Charging mode** select, and **Charging current** number.
+- **Fresh air ventilators**: Fan controls, for example for the TION Breezer.
+- **Presence sensors**: Occupancy, and a **Fall** binary sensor on models that can detect a fall.
+- **Standing desks**: **Height** number, and **Level** and **Up/Down** selects.
+- **Vibration sensors**: Vibration, and a **Drop** binary sensor on models that can detect a drop.
+
 ## Child devices
 
 Tuya devices with more than one channel, such as multi-gang switches, power strips, water valve controllers, and energy meters, are added with a [child device](/docs/configuration/customizing-entities/#parent-and-child-devices) for each channel, named `Channel 1`, `Channel 2`, and so on.
@@ -60,6 +73,31 @@ Tuya supports scenes in their app. These allow triggering some of the more compl
 {% include integrations/actions.md %}
 
 ## Troubleshooting
+
+{% details "I can't find where to update my Tuya password in Home Assistant" %}
+
+### Symptom
+
+You changed your password in the Smart Life or Tuya Smart app, but there's no password field in the Tuya integration settings.
+
+#### Description
+
+Home Assistant uses your user code and a QR code to connect to Tuya.
+You don't need to update your app password in Home Assistant.
+
+#### Resolution
+
+If Home Assistant asks you to reauthenticate, make sure you're signed in to the same account in the Smart Life or Tuya Smart app.
+
+1. Go to {% my repairs title="**Settings** > **System** > **Repairs**" %} and select the issue for your Tuya account.
+2. Follow the prompts to get a QR code.
+   If Home Assistant asks for your [user code](#obtaining-user-code-for-sign-in), enter it exactly as shown in the app before selecting **Submit**.
+3. Use the app to scan the QR code and complete the sign-in.
+4. Return to Home Assistant and select **Submit**.
+
+If Home Assistant asks you to [reauthenticate after every reload](#integration-requires-re-authenticating-after-every-integration-reload), you may need to accept Tuya's updated terms and conditions.
+
+{% enddetails %}
 
 ### Unsupported device or missing device functionality
 
@@ -99,7 +137,7 @@ Feeders are dependent on [tuya-device-handlers](https://github.com/home-assistan
 
 #### Resolution
 
-Open a issue to [tuya-device-handlers](https://github.com/home-assistant-libs/tuya-device-handlers) with information provided from QueryThingsDataModel API result from iot.tuya.com (under Cloud / API Explorer / Device Control).
+Open an issue to [tuya-device-handlers](https://github.com/home-assistant-libs/tuya-device-handlers) with information provided from QueryThingsDataModel API result from iot.tuya.com (under Cloud / API Explorer / Device Control).
 
 ### Bluetooth device is unavailable
 

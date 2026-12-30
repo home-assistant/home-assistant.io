@@ -34,6 +34,7 @@ The {% term entities %} have the same name as the device by default. To change t
 The {% term entities %} are divided into the following subdomains:
 
 - [Binary sensor](#binary-sensor)
+- [Button](#button)
 - [Climate](#climate)
 - [Fan](#fan)
 - [Infrared](#infrared)
@@ -51,6 +52,12 @@ The {% term entities %} are divided into the following subdomains:
 The `binary_sensor` {% term entity %} shows the status of the heating output of a Broadlink thermostat. When the heating output is on, the entity is on. Home Assistant creates this entity automatically when you configure a thermostat.
 
 A LIFAair LAM05 also creates a **Purifier online** diagnostic binary sensor. This entity is on when a paired LIFAair air purifier is connected to the monitor.
+
+## Button
+
+The **Sync time** `button` {% term entity %} sets the clock of a Broadlink thermostat to the local time of Home Assistant. Home Assistant creates this entity automatically when you configure a thermostat.
+
+The thermostat uses its own clock for its weekly schedule. This clock can drift by some minutes each day, and it does not change for daylight saving time. If the clock is incorrect, the heating schedule starts at the wrong time. Push the button to correct the clock.
 
 ## Climate
 

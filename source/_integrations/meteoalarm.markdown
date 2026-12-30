@@ -172,6 +172,7 @@ Replace `binary_sensor.meteoalarm` with your sensor's entity ID, and `notify.my_
 - The sensor shows one warning, the most severe one. When several warnings are current at once, use the [`meteoalarm.get_warnings`](/actions/meteoalarm.get_warnings/) action to get them all.
 - The sensor is on from when a warning is published until it expires, which can be before the weather is expected. Some weather services, such as AEMET in Spain, publish warnings a day or two ahead. Use the `onset` attribute to see when the weather is expected to start.
 - A location only gets the warnings from the feed of the country you chose. Near a border, add a second location or region for the neighboring country.
+- A location can get fewer warnings than a region, because a warning may cover only part of a region. For example, the Met Office in the UK draws the area of each warning on a map, so an ice warning that names North West England may cover Carlisle but not Manchester.
 - Not every country uses the same region names or codes in its feed, and some feeds keep warnings for a while after they expire.
 
 ## Troubleshooting
@@ -211,8 +212,10 @@ A region's name matches only a whole area name in MeteoAlarm's feed. Earlier ver
 
 #### Resolution
 
-1. Select the repair issue. It lists the areas whose names contain your region's name, from the warnings seen so far.
-2. Select the area you mean. The entry now uses that area, and its sensor keeps its entity ID. To keep your region's name as it is, select that name instead.
+1. Select the repair issue, then choose how to fix it:
+   - **Pick an area**: lists the areas whose names contain your region's name, from the warnings seen so far. Select the area you mean, or select your region's name to keep it as it is.
+   - **Use my home location instead**: opens a form with your home location filled in. Check it, then submit the form to get the warnings for the areas that contain it.
+2. The entry now uses that area or location, and its sensor keeps its entity ID.
 3. To get warnings for more than one of the areas, add the others as new regions.
 
 If the repair says the area is already configured, another entry already uses that area. Remove one of the two entries, then select the repair issue again.

@@ -50,10 +50,21 @@ This integration provides the following binary sensors:
 | --------------------- | ------------------------------------------------ |
 | AC Power              | Whether the device is on AC power                |
 | Battery Is Charging   | Whether the battery is charging                  |
+| Busy                  | Whether a service, timer, or check is busy       |
 | Camera In Use         | Whether the camera/webcam is in use              |
 | Session lock          | Whether the user's session is Locked or Unlocked |
 | Pending Reboot        | Whether a reboot is pending                      |
 | New Version Available | Whether a new version is available               |
+
+The **Busy** binary sensor needs System Bridge 5.31.0 or later, with at least one [services provider](https://system-bridge.timmo.dev/features/services/) set up on the computer.
+Home Assistant adds it once the computer has a provider, and removes it when the computer has none.
+The sensor is unavailable while Home Assistant can't tell whether the computer is busy:
+
+- while any provider fails
+- while a provider reports something System Bridge can't use, unless something else is busy
+- after Home Assistant starts or reconnects, until System Bridge next reports
+
+System Bridge reads the providers once a minute, so the sensor can take up to a minute to change.
 
 ## Sensors
 

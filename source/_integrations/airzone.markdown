@@ -67,6 +67,8 @@ For each Airzone zone (thermostat) a *climate entity* is created.
 
 *Child zones* can only enable/disable the current HVAC mode selected on the corresponding *parent zone*. Attempting to change the HVAC mode on a *child zone* will result on a Home Assistant error.
 
+Zones that support more than one heating stage have the *preset modes* `air`, `radiant`, and `combined`, which select the stage used for heating. The same setting is available in the **Heat Stage** select.
+
 ## Select
 
 For each Airzone system (HVAC machine), the following *selects* are created:
