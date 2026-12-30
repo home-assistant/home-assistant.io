@@ -67,6 +67,7 @@ Then, create an ACL file at `/usr/share/rpcd/acl.d/hass.json` for the user `hass
       "file": {
         "/tmp/dhcp.leases": ["read"],
         "/sbin/ip -4 neigh show": ["exec"],
+        "/sbin/ip -6 neigh show": ["exec"],
         "/usr/libexec/aioubus-arp-scan": ["exec"]
       }
     },
@@ -234,7 +235,7 @@ To track a person with one of these devices:
 
 ## Known limitations
 
-- Devices that only use IPv6 are found on the Wi-Fi of the OpenWrt device, but not on the rest of the network.
+- Devices that only use IPv6 and aren't on the Wi-Fi of an OpenWrt device you added are reported as **Away** when they are idle. `arp-scan` only finds devices that use IPv4.
 - A device with a fixed IP address that the router has never seen is only found once it exchanges data with the router.
 - Devices behind a second router with its own network are not found.
 
