@@ -66,3 +66,17 @@ To set the URL under which your Home Assistant can be accessed from outside your
 2. Under **Home Assistant URL**, in the **Internet** field, enter the external URL that you previously set up for your instance.
     - If you use Home Assistant Link, you can turn on **Use Home Assistant Link** instead, and your Nabu Casa URL is used automatically.
 3. Select **Save**.
+
+## Sharing remote access with household members
+
+Everyone in your household can use their own phone or browser to access the same Home Assistant. They do not need a separate Home Assistant installation, remote URL, or Home Assistant Link subscription.
+
+To give someone access:
+
+1. On your own device, go to {% my people title="**Settings** > **People**" %} and create a [user account](/docs/configuration/user-configuration/) for them. To do this, turn on **Allow login** when you add or edit a person.
+2. Make sure **Local access only** is turned off for their account. Otherwise, they can only sign in from your home network.
+3. On their phone, install the [Home Assistant Companion app](https://companion.home-assistant.io/docs/getting_started/). If they use a browser, skip this step.
+4. In the app or browser, connect to your Home Assistant with its external URL. If you use Home Assistant Link, this is your Nabu Casa URL.
+5. Sign in with the username and password of their own Home Assistant account, not with your Nabu Casa account.
+
+What each person can do depends on whether their account is an administrator. For details, refer to [People and user configuration](/docs/configuration/user-configuration/).
