@@ -19,44 +19,55 @@ You need to enable telnet on your router if you choose to use `protocol: telnet`
 
 ### Sensors configuration
 
-These sensors are automatically created and associated to the router device:
+The **Devices connected** sensor is enabled by default with all connection protocols.
+It shows how many devices are connected to your router.
+If you use HTTP or HTTPS, **Last boot** is also enabled by default and shows when your router last restarted.
 
-- Connected devices sensor
-- Download sensor (unit_of_measurement: Gigabyte - *Daily accumulation*)
-- Download Speed sensor (unit_of_measurement: Mbit/s)
-- Upload sensor (unit_of_measurement: Gigabyte - *Daily accumulation*)
-- Upload Speed sensor (unit_of_measurement: Mbit/s)
-- Load average sensors (1min, 5min, 15min)
-- Temperature sensors (2 GHz, 5 GHz, 6 GHz, CPU). Only temperature sensors available on your router will be created.
+All other supported sensors are disabled by default.
+You can [enable individual sensors](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) on your router's device page in Home Assistant.
 
-If the integration is configured to use the http(s) protocol, also the following sensors will be available:
+All connection protocols support the following measurements, depending on your router:
 
-- CPU usage sensors (percentage for total and single core)
-- Memory usage sensor (percentage)
-- Free memory sensor (Megabyte)
-- Memory used sensor (Megabyte)
-- Last boot sensor (Timestamp)
-- Uptime sensor (HH:MM:SS)
+- Download and upload totals (GB)
+- Download and upload speeds (Mbit/s)
+- Average load over 1, 5, and 15 minutes
+- CPU temperature and temperatures of the 2.4 GHz and 5 GHz radios
 
-By default, the integration will create **enabled** Device Tracker entities for devices that HA already knows about via some other integration. The ASUSWRT integration will create **disabled** device_tracker entities for other devices on the network, and the user can enable them manually in the Home Assistant GUI: go to Settings > Devices & services > Entities. Filter on Integrations = ASUSWRT. Filter on Status = Disabled. Now you should see the disabled device_tracker entities and you can enable them one at a time as desired.
+With HTTP or HTTPS, you can also enable these sensors if your router supports them:
+
+- CPU usage, both overall and per core (%)
+- Memory usage (%) and free and used memory (MB)
+- Uptime
+- Temperatures of the second 5 GHz radio and the 6 GHz radio
+
+### Device trackers
+
+The **Devices connected** sensor counts devices even if their device trackers are disabled.
+New ASUSWRT device trackers are disabled by default, even for devices that Home Assistant already knows about.
+To track an individual device, go to {% my entities title="**Settings** > **Devices & services** > **Entities**" %}.
+In **Filters**, under **Status**, select **Disabled**, then [enable the device tracker](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
 
 {% include integrations/option_flow.md %}
+
+The following options are available with all connection protocols:
+
 {% configuration_basic %}
 Consider home:
-  description: Number of seconds that must elapse before considering a disconnected device `not at home`.
+  description: How many seconds Home Assistant waits after the router last sees a device before marking it as away. The default is 180 seconds.
 Track unknown:
-  description: Enable this option to track also devices that do not have a name. Name will be replaced by mac address.
-Interface:
-  description: The interface that you want statistics from (e.g. eth0,eth1 etc).
-Dnsmasq:
-  description: The location in the router of the `dnsmasq.leases` file.
-Require IP:
-  description: If devices must have IP (this option is available only for access point mode).
+  description: Create trackers for unnamed devices. Home Assistant uses the MAC address to name the tracker. This option is off by default.
 {% endconfiguration_basic %}
 
-{% note %}
-If you don't want to automatically track new detected device, disable the integration system option `Enable new added entities`
-{% endnote %}
+The following options are available only with SSH or Telnet:
+
+{% configuration_basic %}
+Interface:
+  description: The network interface to use for traffic statistics. The default is `eth0`.
+Dnsmasq:
+  description: The directory on the router that contains `dnsmasq.leases`. The default is `/var/lib/misc`.
+Require IP:
+  description: Only available in access point mode. When enabled, devices must have an IP address to be tracked. This option is on by default.
+{% endconfiguration_basic %}
 
 ## Padavan custom firmware (The rt-n56u project)
 
