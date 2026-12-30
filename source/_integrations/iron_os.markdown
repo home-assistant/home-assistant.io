@@ -22,6 +22,12 @@ The IronOS integration lets you monitor and control your smart soldering iron fr
 
 The IronOS integration requires your device to be within Bluetooth range of Home Assistant, which must be equipped with a [Bluetooth adapter](/integrations/bluetooth/). If the device is out of range, an [ESPHome Bluetooth proxy](https://esphome.io/projects/?type=bluetooth) can be placed within range. In this case, a Bluetooth adapter on Home Assistant is not required.
 
+Starting with IronOS v2.23, Bluetooth is turned off by default. To turn it on:
+
+1. On the soldering iron, open the settings menu.
+2. Go to **Advanced settings**.
+3. Turn on **Bluetooth**.
+
 Home Assistant will detect nearby IronOS devices. Discovered devices will show up on {% my integrations title="Settings > Devices & services" %} in the discovered section.
 
 {% include integrations/config_flow.md %}
