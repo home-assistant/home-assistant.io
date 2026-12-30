@@ -77,12 +77,15 @@ The estimate assumes a steady cooking temperature. Opening the lid, changing the
 **Target temperature**: The target temperature of the given temperature probe. Set value to 0 to disable target alarm.
 **Minimum temperature**: The minimum temperature the grill probe is allowed to reach. Set value to 0 to disable target alarm.
 **Maximum temperature**: The maximum temperature the grill probe is allowed to reach. Set value to 0 to disable target alarm.
+**Ambient target temperature**: The target temperature of the ambient sensor, on devices that have one. Set value to 0 to disable target alarm.
+**Ambient minimum temperature**: The minimum temperature the ambient sensor is allowed to reach. Set value to 0 to disable target alarm.
+**Ambient maximum temperature**: The maximum temperature the ambient sensor is allowed to reach. Set value to 0 to disable target alarm.
 **Timer**: A countdown timer, in minutes, for the given probe. The device sounds an alarm when it reaches zero. Set value to 0 to stop the timer.
 **Alarm interval**: The interval in minutes between successive alarms.
 
 {% tip %}
 
-**Target temperature** and the **Minimum temperature** / **Maximum temperature** are exclusive, and will disable the other setting when set on same probe.
+**Target temperature** and the **Minimum temperature** / **Maximum temperature** are exclusive, and will disable the other setting when set on same probe. The same applies to the ambient settings.
 
 {% endtip %}
 
