@@ -124,7 +124,9 @@ Once the Home Assistant Container is running, Home Assistant should be accessibl
 
 ### Exposing devices
 
-In order to use Zigbee or other integrations that require access to devices, you need to map the appropriate device into the container. Ensure the user that is running the container has the correct privileges to access the `/dev/tty*` file, then add the device mapping to your container instructions:
+In order to use Zigbee, RS-232, or other integrations that require access to serial devices, you need to map the appropriate device into the container. Ensure the user that is running the container has the correct privileges to access the host serial device, then add the device mapping to your container instructions and recreate the container so the mapping takes effect.
+
+For USB-to-serial adapters, paths such as `/dev/ttyUSB0` can change after a host reboot. Instead, check `/dev/serial/by-id/` on the host and map the persistent symlink into a `/dev/...` path inside the container (mapping to `/dev/serial/by-id/...` inside the container may not work, so map to `/dev/<device-name>`). For built-in serial ports without a `by-id` link, map the host device directly (for example, `/dev/ttyS0:/dev/ttyS0`).
 
 {% tabbed_block %}
 
@@ -132,7 +134,7 @@ In order to use Zigbee or other integrations that require access to devices, you
   content: |
 
     ```bash
-    docker run ... --device /dev/ttyUSB0:/dev/ttyUSB0 ...
+    docker run ... --device /dev/serial/by-id/usb-example-device:/dev/ttyUSB0 ...
     ```
 
 - title: Docker Compose
@@ -143,7 +145,7 @@ In order to use Zigbee or other integrations that require access to devices, you
       homeassistant:
         ...
         devices:
-          - /dev/ttyUSB0:/dev/ttyUSB0
+          - /dev/serial/by-id/usb-example-device:/dev/ttyUSB0
     ```
 
 {% endtabbed_block %}

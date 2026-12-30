@@ -165,6 +165,7 @@ You look for the port that your device is connected to, but it is not listed. Th
 Home Assistant lists a port only while it can find it. A port that no {% term integration %} uses is not listed while it is unavailable. How Home Assistant finds a port depends on how it is connected:
 
 - A port on a [USB-to-serial adapter](#usb-to-serial-adapter) is found when the adapter is plugged in.
+- If you run **Home Assistant Container**, host serial ports (such as built-in `/dev/ttyS*` ports or persistent `/dev/serial/by-id/...` symlinks) are unavailable inside the container unless they are mapped into the container configuration and the container is recreated.
 - A port that a [serial proxy](#serial-proxy) shares is found only while the ESPHome device is online.
 - A port on a [serial device server](#serial-device-server) is never found automatically. When you set up an integration, it is never in the list of ports. In the **Serial** panel, it is listed only after an integration that you added in the UI uses it. If such a port is only used by Modbus, it is not listed at all. This is different from a local port, which is listed under **Available** in that case.
 
@@ -172,8 +173,10 @@ Home Assistant lists a port only while it can find it. A port that no {% term in
 
 1. To look for ports again, select **Refresh** {% icon "mdi:refresh" %} in the top right corner of the **Serial** panel.
 2. If you use a USB-to-serial adapter, make sure it is plugged in. Then, select **Refresh** again.
-3. If you use a serial proxy, make sure the ESPHome device is powered on and connected to your network.
-4. If you use a serial device server, you do not need the port to be listed. Select **Enter manually** during integration setup and enter the URL of the port, such as `socket://192.168.1.10:4001`.
+3. If you run **Home Assistant Container**, [expose the host serial device](/installation/linux/#exposing-devices) in your container configuration and recreate the container (for example, `docker compose up -d`). Map persistent `/dev/serial/by-id/...` host links to a `/dev/<device-name>` path inside the container so port renumbering on host reboot does not break the integration.
+   - If the mapped device is not shown in the integration setup list, select **Enter manually** and enter the container-side `/dev/<device-name>` path.
+4. If you use a serial proxy, make sure the ESPHome device is powered on and connected to your network.
+5. If you use a serial device server, you do not need the port to be listed. Select **Enter manually** during integration setup and enter the URL of the port, such as `socket://192.168.1.10:4001`.
 
 {% enddetails %}
 
