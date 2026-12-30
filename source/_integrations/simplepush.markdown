@@ -34,11 +34,11 @@ Send a notification with a title and event.
 
 ```yml
 - action: notify.simplepush
+  data:
+    title: "This is the title"
+    message: "This is the message"
     data:
-      title: "This is the title"
-      message: "This is the message"
-      data:
-        event: "event"
+      event: "event"
 ```
 
 Send a notification with four attachments defined by their URL.
@@ -46,13 +46,13 @@ Attachments can be images, GIFs or video files.
 
 ```yml
 - action: notify.simplepush
+  data:
+    message: "This is the message"
     data:
-      message: "This is the message"
-      data:
-        attachments:
-          - image: "https://upload.wikimedia.org/wikipedia/commons/e/ee/Sample_abc.jpg"
-          - image: "https://upload.wikimedia.org/wikipedia/commons/d/d3/Newtons_cradle_animation_book_2.gif"
-          - video: "http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
-          - video: "http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4"
-            thumbnail: "http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/ForBiggerEscapes.jpg"
+      attachments:
+        - image: "https://upload.wikimedia.org/wikipedia/commons/e/ee/Sample_abc.jpg"
+        - image: "https://upload.wikimedia.org/wikipedia/commons/d/d3/Newtons_cradle_animation_book_2.gif"
+        - video: "http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
+        - video: "http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4"
+          thumbnail: "http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/ForBiggerEscapes.jpg"
 ```

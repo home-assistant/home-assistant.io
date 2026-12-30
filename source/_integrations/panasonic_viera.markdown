@@ -57,19 +57,23 @@ When you restart Home Assistant, make sure the TV is turned on and connected to 
 
 ### Example `turn_on_action`
 
-This example uses a `turn_on_action`, to turn on the TV using a magic wake on
-LAN packet. This example requires the [Wake on LAN](/integrations/wake_on_lan)
-integration to be set up.
+This example sets up two TVs. Each TV is a separate list item with its own
+settings. The living room TV uses a `turn_on_action` to turn on the TV using a
+magic wake on LAN packet. This example requires the
+[Wake on LAN](/integrations/wake_on_lan) integration to be set up. The bedroom
+TV has no `turn_on_action`, so a power key signal is sent to it instead.
 
 ```yaml
-# Example turn_on_action configuration.yaml entry with Wake-on-LAN
+# Example configuration.yaml entry with two TVs and a Wake-on-LAN turn_on_action
 panasonic_viera:
-  host: YOUR_TV_IP
-  name: Living Room TV
-  turn_on_action:
-    - action: wake_on_lan.send_magic_packet
-      data:
-        mac: "AA:BB:CC:DD:99:1A"
+  - host: LIVING_ROOM_TV_IP
+    name: Living Room TV
+    turn_on_action:
+      - action: wake_on_lan.send_magic_packet
+        data:
+          mac: "AA:BB:CC:DD:99:1A"
+  - host: BEDROOM_TV_IP
+    name: Bedroom TV
 ```
 
 ### Example `play_media` script

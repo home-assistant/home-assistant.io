@@ -42,7 +42,7 @@ There are four different view types:
 ## Adding a view to a dashboard
 
 {% note %}
-You can't add views to the built-in dashboards **Activity**, **Climate**, **Energy**, **History**, **Lights**, **Maintenance**, **Overview**, **Security**, and **To-do lists**. To create your own views, [create a new dashboard](/dashboards/dashboards/#creating-a-new-dashboard), [add the cards you want](/dashboards/cards/#adding-cards-to-your-dashboard), and add a view.
+You can't add views to the built-in dashboards **Climate**, **Energy**, **Lights**, **Maintenance**, **Overview**, and **Security**, or to the **Activity**, **History**, and **To-do lists** dashboards from integrations. To create your own views, [create a new dashboard](/dashboards/dashboards/#creating-a-new-dashboard), [add the cards you want](/dashboards/cards/#adding-cards-to-your-dashboard), and add a view.
 {% endnote %}
 
 1. To add a view to your dashboard, in the top right corner, select the pencil icon.
@@ -68,6 +68,17 @@ You can't add views to the built-in dashboards **Activity**, **Climate**, **Ener
 5. On the **Badges** tab, select the entities you want to be represented by a badge.
     - Sidebar and panel views do not support badges.
 6. By default, the new view is visible to all users. On the **Visibility** tab, you can disable the view for specific users.
+
+## Reordering views
+
+You can change the order of the view tabs of a dashboard. For example, you can move the view you use most to the first place.
+
+1. Open the dashboard. In the top right of the screen, select **Edit dashboard** {% icon "mdi:pencil" %}.
+   - On a narrow screen, such as a phone, this option might be under **Menu** {% icon "mdi:dots-vertical" %}.
+2. Drag the tab of a view to its new place.
+   - On a touch screen, the selected tab has a drag handle {% icon "mdi:drag-horizontal-variant" %}. Drag the tab by its handle. To drag another tab, press and hold it first.
+   - With a keyboard, move the focus to the tab. To move it one place earlier, press <kbd>Alt</kbd>+<kbd>↑</kbd>. To move it one place later, press <kbd>Alt</kbd>+<kbd>↓</kbd>.
+3. Select **Done**.
 
 ## Migrating a view into a sections view
 
@@ -283,7 +294,7 @@ frontend:
 
 ## Subview
 
-A "View" can be marked as "Subview". Subviews won’t show up in the navigation bar on top of the sidebar. Subviews can, for instance, be used to show detailed information; you could link to this subview from a page with a clean look with only basic information (by using [cards that support the `navigate` action](/dashboards/actions)). Think of a view with a few thermostats and a subview with status information on the heating/cooling device.
+A "View" can be marked as "Subview". Subviews won’t show up as tabs in the navigation bar at the top of the dashboard. Subviews can, for instance, be used to show detailed information; you could link to this subview from a page with a clean look with only basic information (by using [cards that support the `navigate` action](/dashboards/actions)). Think of a view with a few thermostats and a subview with status information on the heating/cooling device.
 
 When on the subview, the navigation bar only shows the name of the subview and a back button (no icon is shown).
 By default, clicking on back button will navigate to the previous view but a custom back path (`back_path`) can be set.

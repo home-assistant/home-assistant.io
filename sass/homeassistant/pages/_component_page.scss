@@ -919,6 +919,12 @@ a.option-card:hover {
     }
   }
 
+  .search-elsewhere {
+    margin: 8px 0 24px;
+    color: $gray;
+    font-size: 15px;
+  }
+
   .results-count {
     margin-left: auto;
     color: $gray;
@@ -949,6 +955,12 @@ a.option-card:hover {
       margin: 0 auto 24px;
       color: $gray;
       font-size: 17px;
+    }
+
+    .empty-state-marketplace {
+      max-width: 520px;
+      margin: 24px auto 0;
+      color: $gray;
     }
   }
 

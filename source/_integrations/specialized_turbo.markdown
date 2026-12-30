@@ -183,12 +183,30 @@ The **Specialized Turbo** integration provides 26 sensor entities.
   - **Description**: Total ride energy in kilocalories
   - **Remarks**: Disabled by default
 
-## Automation examples
+## Specialized Turbo automation examples
 
-### Notify when the battery is fully charged
+Use the battery sensors of your bike to know when it is ready to ride, or due for a service. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
-```yaml
-- alias: "Bike battery full"
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Notifying when the battery is fully charged
+
+Send a notification when the battery of your bike is fully charged.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Your bike Battery (`sensor.specialized_turbo_battery`)
+  - **Above**: `99`
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Message**: `Your bike is fully charged.`
+
+{% details "YAML example for a notification when the battery is fully charged" %}
+
+Replace the entity IDs with the ones of your bike's Battery sensor and notification device.
+
+{% example %}
+automation: |
+  alias: "Bike battery full"
   triggers:
     - trigger: numeric_state
       entity_id: sensor.specialized_turbo_battery
@@ -199,14 +217,28 @@ The **Specialized Turbo** integration provides 26 sensor entities.
         entity_id: notify.my_device
       data:
         message: "Your bike is fully charged."
-```
+{% endexample %}
 
-### Warn when battery health decreases
+{% enddetails %}
 
-{% raw %}
+### Automation: Warning when the battery health decreases
 
-```yaml
-- alias: "Bike battery health warning"
+Send a notification when the battery health of your bike drops below 80%.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Your bike Battery health (`sensor.specialized_turbo_battery_health`)
+  - **Below**: `80`
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Message**: The battery health, using the template from the YAML example
+
+{% details "YAML example for a battery health warning" %}
+
+Replace the entity IDs with the ones of your bike's Battery health sensor and notification device.
+
+{% example %}
+automation: |
+  alias: "Bike battery health warning"
   triggers:
     - trigger: numeric_state
       entity_id: sensor.specialized_turbo_battery_health
@@ -218,13 +250,11 @@ The **Specialized Turbo** integration provides 26 sensor entities.
       data:
         message: >
           Bike battery health is at
-          {{ states(
-            'sensor.specialized_turbo_battery_health'
-          ) }}%.
+          {{ states('sensor.specialized_turbo_battery_health') }}%.
           Consider scheduling a service.
-```
+{% endexample %}
 
-{% endraw %}
+{% enddetails %}
 
 ## Data updates
 
@@ -243,17 +273,19 @@ If the connection stops, the entities become unavailable. The integration reconn
 - **Encrypted setup**: Account key retrieval requires internet access during setup or reauthentication.
 - **Bluetooth proxies**: Some ESPHome proxies cannot complete operating-system pairing requests.
 
-## Move from the HACS integration
+## Move from the custom integration
 
-The Core integration uses the same domain and entity unique IDs as the HACS integration.
+The built-in integration uses the same domain and entity unique IDs as the custom integration from the Marketplace (formerly known as HACS).
 
-1. Update the HACS integration to version 0.6.0 or later.
+1. Update the custom integration to version 0.6.0 or later.
 2. Restart Home Assistant.
-3. Remove the Specialized Turbo custom integration files from HACS.
+3. Delete the `specialized_turbo` folder from the `custom_components` folder in your configuration folder. Do not uninstall the integration from the Marketplace, because the Marketplace only uninstalls it together with its configuration entry.
 4. Do not delete the Specialized Turbo configuration entry.
 5. Restart Home Assistant with a version that includes the Core integration.
 
 Home Assistant keeps the configuration entry, the encrypted bike key, and the entity registry entries.
+
+The Marketplace can still list the custom integration as installed. Do not install updates for it from the Marketplace, because that installs the custom integration again and replaces the built-in integration.
 
 ## Privacy
 

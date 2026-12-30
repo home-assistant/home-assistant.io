@@ -125,14 +125,13 @@ include:
       description: The list of domains to be included in recording to InfluxDB.
       required: false
 tags:
-  type: [string, list]
+  type: map
   description: Tags to mark the data.
-  default: 0
+  required: false
 tags_attributes:
   type: [string, list]
-  description: The list of attribute names which should be reported as tags and not fields to InfluxDB. For example, if set to `friendly_name`, it will be possible to group by entities' friendly names as well, in addition to their ids.
+  description: The list of attribute names which should be reported as tags and not fields to InfluxDB. For example, if set to `device_class`, you can group or filter by device class, such as all temperature sensors, in addition to entity IDs.
   required: false
-  default: 0
 ignore_attributes:
   type: [string, list]
   description: The list of attribute names to ignore when reporting to InfluxDB. This can be used to filter out attributes that either don't change or don't matter to you to reduce the amount of data stored in InfluxDB. Please be aware of the underlying InfluxDB mechanism that converts non-string attributes to strings and adds a `_str` suffix to the attribute name in this case. It means that when you want to ignore, for example, the `icon_str` attribute that shows in your InfluxDB instance, you need to provide `icon` to `ignore_attributes`.
@@ -228,7 +227,7 @@ influxdb:
   tags:
     source: HA
   tags_attributes:
-    - friendly_name
+    - device_class
   default_measurement: units
   exclude:
     entities:
@@ -555,6 +554,25 @@ Note that when working with Flux queries, the resultset is broken into tables, y
 This is more tables compared to 1.x queries, where you have one table per `unit_of_measurement` across all entities. You can still create aggregate metrics across multiple sensors. As shown above, use the [keep](https://docs.influxdata.com/flux/v0/stdlib/universe/keep/) or [drop](https://docs.influxdata.com/flux/v0/stdlib/universe/drop/) filters. When you remove key columns, InfluxDB merges tables that share a schema for `_value` into one.
 
 ## Querying your data in Influx
+
+Each data point is tagged with the `domain` and the `entity_id` of its entity.
+The `entity_id` tag holds the part of the entity ID after the dot, such as `multi_sensor_battery_level`.
+To find the data of an entity in InfluxDB or in tools like Grafana, filter on both the `domain` and `entity_id` tags instead of the `friendly_name` attribute.
+The `friendly_name` changes when you rename the entity or its device, while the entity ID stays the same.
+
+If you want a readable name of your own that stays the same, add a custom attribute to the entity with [`customize`](/integrations/homeassistant/#editing-entity-settings-in-yaml), and add that attribute to `tags_attributes`.
+For example:
+
+```yaml
+homeassistant:
+  customize:
+    sensor.multi_sensor_temperature:
+      influx_name: "Outdoor temperature"
+
+influxdb:
+  tags_attributes:
+    - influx_name
+```
 
 ### Sensors
 

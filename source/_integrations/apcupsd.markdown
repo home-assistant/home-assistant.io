@@ -304,25 +304,43 @@ Some sensors are [disabled by default](/docs/configuration/customizing-entities/
   - **Available for machines**: all
   - **Remarks**: Disabled by default.
 
-## Examples
+## APC UPS Daemon automation examples
+
+Use the UPS sensors to get notified about problems with your power. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
 
 ### Automation: Notify when UPS load is high
 
-This example sends a notification when the UPS load rises above 80%.
+Send a notification when the UPS load rises above 80%.
 
-```yaml
-alias: "APC UPS load high notification"
-triggers:
-  - trigger: numeric_state
-    entity_id: sensor.apc_ups_load
-    above: 80
-actions:
-  - action: notify.send_message
-    target:
-      entity_id: notify.my_device
-    data:
-      message: "APC UPS load is above 80%."
-```
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: APC UPS Load (`sensor.apc_ups_load`)
+  - **Above**: `80`
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Message**: APC UPS load is above 80%.
+
+{% details "YAML example for a high UPS load notification" %}
+
+Replace the entity IDs with the ones of your UPS and notification device.
+
+{% example %}
+automation: |
+  alias: "APC UPS load high notification"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.apc_ups_load
+      above: 80
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: "APC UPS load is above 80%."
+{% endexample %}
+
+{% enddetails %}
 
 ## Data updates
 

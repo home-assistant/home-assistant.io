@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 656" width="1020" height="656" font-family="'Instrument Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+  <title>How the Local Push, Local Polling, Cloud Push, and Cloud Polling IoT classes differ</title>
+  <desc>In all four classes, Home Assistant sends commands. With Local Push, Home Assistant sends commands directly to the device or service, and the device or service sends changes right away. With Local Polling, Home Assistant sends commands directly and asks for the state at regular intervals, and the device or service answers with the state. With Cloud Push, Home Assistant sends commands to the cloud, which is someone else's server on the internet, and the cloud sends changes right away. With Cloud Polling, Home Assistant sends commands to the cloud and asks the cloud for the state at regular intervals, and the cloud answers with the state. In both cloud classes, data and commands travel between the cloud and the device in your home.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5e5e5e"/>
+    </marker>
+    <style>
+      .title { font-family: Figtree, 'Helvetica Neue', Arial, sans-serif; font-size: 18px; font-weight: 700; fill: #202020; text-anchor: middle; }
+      .desc { font-size: 13px; fill: #363636; text-anchor: middle; }
+      .rel { font-size: 13px; fill: #363636; text-anchor: middle; paint-order: stroke; stroke: #f3f3f3; stroke-width: 5px; stroke-linejoin: round; }
+      .group { font-family: Figtree, 'Helvetica Neue', Arial, sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.5px; fill: #7a7a7a; }
+      .line { stroke: #5e5e5e; stroke-width: 2; fill: none; }
+      .connect { fill: #fff0e4; stroke: #f36d00; stroke-width: 2; }
+      .model { fill: #eff9fe; stroke: #18bcf2; stroke-width: 2; }
+      .outside { fill: #ffffff; stroke: #5e5e5e; stroke-width: 2; }
+    </style>
+  </defs>
+
+  <rect width="1020" height="656" fill="#ffffff"/>
+
+
+  <!-- Local Push -->
+  <rect x="20" y="20" width="980" height="145" rx="16" fill="#f3f3f3" stroke="#b1b1b1" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text class="group" x="38" y="43">LOCAL PUSH</text>
+  <rect class="connect" x="45" y="52" width="200" height="100" rx="12"/>
+  <text class="title" x="145" y="88">Home Assistant</text>
+  <text class="desc" x="145" y="114">Shows a change</text>
+  <text class="desc" x="145" y="132">right away</text>
+  <rect class="model" x="775" y="52" width="200" height="100" rx="12"/>
+  <text class="title" x="875" y="98">Device or service</text>
+  <text class="desc" x="875" y="124">In your home</text>
+  <path class="line" d="M245,88 H772" marker-end="url(#arrow)"/>
+  <text class="rel" x="510" y="80">sends commands</text>
+  <path class="line" d="M775,122 H248" marker-end="url(#arrow)"/>
+  <text class="rel" x="510" y="114">sends changes right away</text>
+
+  <!-- Local Polling -->
+  <rect x="20" y="177" width="980" height="145" rx="16" fill="#f3f3f3" stroke="#b1b1b1" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text class="group" x="38" y="200">LOCAL POLLING</text>
+  <rect class="connect" x="45" y="209" width="200" height="100" rx="12"/>
+  <text class="title" x="145" y="245">Home Assistant</text>
+  <text class="desc" x="145" y="271">Shows a change the</text>
+  <text class="desc" x="145" y="289">next time it asks</text>
+  <rect class="model" x="775" y="209" width="200" height="100" rx="12"/>
+  <text class="title" x="875" y="255">Device or service</text>
+  <text class="desc" x="875" y="281">In your home</text>
+  <path class="line" d="M245,231 H772" marker-end="url(#arrow)"/>
+  <text class="rel" x="510" y="223">sends commands</text>
+  <path class="line" d="M245,261 H772" marker-end="url(#arrow)"/>
+  <text class="rel" x="510" y="253">asks at regular intervals</text>
+  <path class="line" d="M775,291 H248" marker-end="url(#arrow)"/>
+  <text class="rel" x="510" y="283">answers with the state</text>
+
+  <!-- Cloud Push -->
+  <rect x="20" y="334" width="980" height="145" rx="16" fill="#f3f3f3" stroke="#b1b1b1" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text class="group" x="38" y="357">CLOUD PUSH</text>
+  <rect class="connect" x="45" y="366" width="200" height="100" rx="12"/>
+  <text class="title" x="145" y="402">Home Assistant</text>
+  <text class="desc" x="145" y="428">Shows a change</text>
+  <text class="desc" x="145" y="446">right away</text>
+  <rect class="model" x="775" y="366" width="200" height="100" rx="12"/>
+  <text class="title" x="875" y="412">Device</text>
+  <text class="desc" x="875" y="438">In your home</text>
+  <rect class="outside" x="420" y="366" width="200" height="100" rx="12"/>
+  <text class="title" x="520" y="402">Cloud</text>
+  <text class="desc" x="520" y="428">Someone else's server</text>
+  <text class="desc" x="520" y="446">on the internet</text>
+  <path class="line" d="M623,416 H772" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text class="rel" x="698" y="406">data and commands</text>
+  <path class="line" d="M245,402 H417" marker-end="url(#arrow)"/>
+  <text class="rel" x="333" y="394">sends commands</text>
+  <path class="line" d="M420,436 H248" marker-end="url(#arrow)"/>
+  <text class="rel" x="333" y="428">sends changes right away</text>
+
+  <!-- Cloud Polling -->
+  <rect x="20" y="491" width="980" height="145" rx="16" fill="#f3f3f3" stroke="#b1b1b1" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text class="group" x="38" y="514">CLOUD POLLING</text>
+  <rect class="connect" x="45" y="523" width="200" height="100" rx="12"/>
+  <text class="title" x="145" y="559">Home Assistant</text>
+  <text class="desc" x="145" y="585">Shows a change the</text>
+  <text class="desc" x="145" y="603">next time it asks</text>
+  <rect class="model" x="775" y="523" width="200" height="100" rx="12"/>
+  <text class="title" x="875" y="569">Device</text>
+  <text class="desc" x="875" y="595">In your home</text>
+  <rect class="outside" x="420" y="523" width="200" height="100" rx="12"/>
+  <text class="title" x="520" y="559">Cloud</text>
+  <text class="desc" x="520" y="585">Someone else's server</text>
+  <text class="desc" x="520" y="603">on the internet</text>
+  <path class="line" d="M623,573 H772" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text class="rel" x="698" y="563">data and commands</text>
+  <path class="line" d="M245,545 H417" marker-end="url(#arrow)"/>
+  <text class="rel" x="333" y="537">sends commands</text>
+  <path class="line" d="M245,575 H417" marker-end="url(#arrow)"/>
+  <text class="rel" x="333" y="567">asks at regular intervals</text>
+  <path class="line" d="M420,605 H248" marker-end="url(#arrow)"/>
+  <text class="rel" x="333" y="597">answers with the state</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpiOWJmMzliYy1iMDQ4LTQ4N2ItYTZlMi0xMzlhM2U1YTkwYWQAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaEirJWNraEn1RgeH1ypDWT8AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDozMTA3OGVkZC0xOTE5LTQxYjItODE0NC00YjBlNzcwOGU3OWZscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoejIzRqGFhavV0J7QpbY4YAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggAfMcxaVTAqKbq4sgQWjW84NZi6M1vfsUYy8GWoGhuOmkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaNEmkRiZftuyRkNXxx+b4fcAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIHP/G+svXWPrOw3Y32tNW83ccRNdZrNKo0PKoipSjCWvZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GRrXZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmI5YmYzOWJjLWIwNDgtNDg3Yi1hNmUyLTEzOWEzZTVhOTBhZC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmU3ZTkwZjhmLTYwMGQtNDlkYy04OTJhLWJmYWEyMzAwYzFmZHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAB8xzFpVMCopuriyBBaNbzg1mLozW9+xRjLwZagaG46aJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggYBjE5ylvYUSkdkqTu7CmT/jCSU8soSBnsCMXon6PCUGiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggnpFfYIWvX7hLGML+L/t2qBPMHhA27og40dCt+FA/lX10Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQBfCeEgwd36/vnfjAKtlXlVckBFpIGVPEZUOkj2U94Tx6v3e2jl70Ak5i7F9f+vJqdUjiqjC3Dx+T+E0v4ADtaA=</c2pa:manifest></metadata></svg>

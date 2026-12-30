@@ -14,7 +14,7 @@ It can interface with the heating system over Boiler-System-Bus, Local Process B
 
 For authentication, HTTP authentication using a username and password or using a passkey is supported. Use either one.
 
-If your heating system exposes more than one heating circuit, Home Assistant discovers the available circuits automatically during setup. The integration creates one main BSB-LAN device for shared entities, and adds each detected heating circuit as its own sub-device so you can control each zone independently.
+If your heating system exposes more than one heating circuit, Home Assistant discovers the available circuits automatically during setup. The integration creates one main BSB-LAN device for shared entities, and adds each detected heating circuit as its own device, connected through the main BSB-LAN device, so you can control each zone independently.
 
 If your heating system changes later, for example after you enable an extra circuit in the controller, run the integration's reconfigure flow to let Home Assistant discover the updated circuit list.
 
@@ -25,6 +25,7 @@ Depending on your system and the available heating circuits, the following entit
 - Button
 - Climate
 - Diagnostics
+- Number
 - Sensor
 - Water heater
 
@@ -32,9 +33,9 @@ Depending on your system and the available heating circuits, the following entit
 
 The integration groups entities by device in Home Assistant:
 
-- The main BSB-LAN device contains shared entities, like the **Sync time** button and temperature sensors.
-- Each detected heating circuit appears as a sub-device under the main BSB-LAN device.
-- If your system supports domestic hot water, it can also appear as its own sub-device.
+- The main BSB-LAN device contains shared entities, like the **Sync time** button and the outside temperature sensor.
+- Each detected heating circuit appears as its own device, connected through the main BSB-LAN device, with its climate entity and temperature sensor.
+- If your system supports domestic hot water, it can also appear as its own device, connected through the main BSB-LAN device.
 
 ### Buttons
 
@@ -46,18 +47,44 @@ The **Sync time** button appears under the **Configuration** section of the devi
 
 - Home Assistant creates one climate entity for each detected heating circuit.
 - These appear in Home Assistant as **Heating circuit 1** and **Heating circuit 2**, depending on what your system exposes.
-- Each heating circuit is grouped under its own sub-device on the BSB-LAN device page.
+- Each heating circuit has its own device, connected through the main BSB-LAN device.
+
+The target temperature is the setpoint the controller uses right now. The mode and preset set which setpoint that is:
+
+- **Auto**: The heating circuit follows its time program. The preset shows whether the comfort or reduced level is in effect.
+- **Heat** with the **Comfort** preset: The heating circuit heats to the comfort setpoint until you change the mode or preset.
+- **Heat** with the **Eco** preset: The heating circuit heats to the reduced setpoint until you change the mode or preset.
+- **Off**: The heating circuit only heats to protect against frost. Selecting a preset switches it to **Heat**.
+
+In **Auto** mode, selecting a preset overrides the time program until its next switch point.
+
+In **Heat** mode, changing the target temperature changes the comfort setpoint, or the reduced setpoint when the **Eco** preset is active. In **Auto** and **Off** modes, the controller decides the setpoint, so changing the target temperature has no effect. To change the temperatures that **Auto** mode uses, change the [comfort and reduced temperatures](#numbers) of the heating circuit.
+
+Presets aren't available for controllers connected over PPS.
 
 ### Water heater
 
 - If your heating system exposes domestic hot water controls, Home Assistant creates a water heater entity for it.
-- The water heater entity is grouped under its own sub-device on the BSB-LAN device page.
+- The water heater entity has its own device, connected through the main BSB-LAN device.
+- The target temperature is the hot water setpoint the controller uses right now, the nominal or the reduced one depending on its release program. Changing it changes that setpoint.
+- When the water heater is off, the target temperature shows the frost protection setpoint, and changing it does nothing.
+
+### Numbers
+
+Home Assistant creates number entities for the setpoints of each heating circuit and of the domestic hot water. They appear under the **Configuration** section of the heating circuit or domestic hot water device page.
+
+- **Comfort temperature** and **Reduced temperature**: the setpoints a heating circuit uses during the comfort and reduced periods of its time program.
+- **Nominal temperature** and **Reduced temperature**: the setpoints of the domestic hot water.
+
+You can change a setpoint at any time, even when the controller is not using it right now. The reduced setpoint can't be higher than the comfort or nominal one, so Home Assistant refuses a change that would break this order.
+
+A number entity only appears if your controller exposes that setpoint.
 
 ### Sensors
 
 The following sensors are available, depending on your heating system:
 
-- Inside temperature
+- Temperature, one for each heating circuit
 - Outside temperature
 - Total Energy (disabled by default)
 
@@ -69,13 +96,10 @@ The **Total Energy** sensor is not real-time. It updates in 1 kWh steps, so the 
 
 {% include integrations/actions.md %}
 
-## Examples
-
-The following examples show how to use the BSB-LAN integration actions in Home Assistant automations.
-
-### Setting a weekday and weekend schedule
+## Setting a weekday and weekend schedule
 
 This example sets different schedules for weekdays and weekends. Each day can have multiple time slots.
+Replace `abc123device456` with the device ID of your BSB-LAN device. To find the device ID, go to {% my devices title="**Settings** > **Devices & services** > **Devices**" %} and select your BSB-LAN device: the device ID is the last part of the page address.
 
 ```yaml
 action: bsblan.set_hot_water_schedule
@@ -115,99 +139,6 @@ data:
       end_time: "22:00:00"
 ```
 
-### Seasonal schedule automation
-
-This example automatically adjusts the hot water schedule based on the season.
-
-
-```yaml
-automation:
-  - alias: "Set hot water schedule - winter"
-    triggers:
-      - trigger: state
-        entity_id: sensor.season
-        to: winter
-    actions:
-      - action: bsblan.set_hot_water_schedule
-        target:
-          device_id: "{{ device_id('water_heater.bsblan_hot_water') }}"
-        data:
-          monday_slots:
-            - start_time: "05:00:00"
-              end_time: "08:30:00"
-            - start_time: "16:00:00"
-              end_time: "23:00:00"
-          tuesday_slots:
-            - start_time: "05:00:00"
-              end_time: "08:30:00"
-            - start_time: "16:00:00"
-              end_time: "23:00:00"
-          wednesday_slots:
-            - start_time: "05:00:00"
-              end_time: "08:30:00"
-            - start_time: "16:00:00"
-              end_time: "23:00:00"
-          thursday_slots:
-            - start_time: "05:00:00"
-              end_time: "08:30:00"
-            - start_time: "16:00:00"
-              end_time: "23:00:00"
-          friday_slots:
-            - start_time: "05:00:00"
-              end_time: "08:30:00"
-            - start_time: "16:00:00"
-              end_time: "23:00:00"
-          saturday_slots:
-            - start_time: "07:00:00"
-              end_time: "23:00:00"
-          sunday_slots:
-            - start_time: "07:00:00"
-              end_time: "23:00:00"
-
-  - alias: "Set hot water schedule - summer"
-    triggers:
-      - trigger: state
-        entity_id: sensor.season
-        to: summer
-    actions:
-      - action: bsblan.set_hot_water_schedule
-        target:
-          device_id: "{{ device_id('water_heater.bsblan_hot_water') }}"
-        data:
-          monday_slots:
-            - start_time: "06:00:00"
-              end_time: "07:00:00"
-            - start_time: "18:00:00"
-              end_time: "20:00:00"
-          tuesday_slots:
-            - start_time: "06:00:00"
-              end_time: "07:00:00"
-            - start_time: "18:00:00"
-              end_time: "20:00:00"
-          wednesday_slots:
-            - start_time: "06:00:00"
-              end_time: "07:00:00"
-            - start_time: "18:00:00"
-              end_time: "20:00:00"
-          thursday_slots:
-            - start_time: "06:00:00"
-              end_time: "07:00:00"
-            - start_time: "18:00:00"
-              end_time: "20:00:00"
-          friday_slots:
-            - start_time: "06:00:00"
-              end_time: "07:00:00"
-            - start_time: "18:00:00"
-              end_time: "20:00:00"
-          saturday_slots:
-            - start_time: "08:00:00"
-              end_time: "21:00:00"
-          sunday_slots:
-            - start_time: "08:00:00"
-              end_time: "21:00:00"
-```
-
-
 For more documentation of the BSBLan device, check the [manual](https://docs.bsb-lan.de).
 
 To see a more detailed listing of the reported systems which are successfully used with BSB-LAN, please follow the corresponding link:
@@ -215,3 +146,137 @@ To see a more detailed listing of the reported systems which are successfully us
 [Supported heating systems](https://docs.bsb-lan.de/supported_heating_systems.html)
 
 The integration is tested with the stable firmware version `5.0.16-20250525002819`. A newer firmware version may not work because the API could have changed. For autodiscovery, use the latest release: [release 5.0](https://github.com/fredlcore/bsb-lan/releases/tag/v5.0).
+
+## BSB-LAN automation examples
+
+Use the BSB-LAN actions to adjust your heating system to the season. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Set the winter hot water schedule
+
+When the season changes to winter, set the hot water schedule for the winter months.
+
+- **Trigger**: State changed
+  - **Entity**: Season (`sensor.season`)
+  - **To**: Winter
+- **Action**: Set hot water schedule
+  - **Device**: Your BSB-LAN device, using the template from the YAML example
+  - **Monday time slots** to **Sunday time slots**: The time slots from the YAML example
+
+{% details "YAML example for the winter hot water schedule" %}
+
+Replace `water_heater.bsblan_hot_water` with the entity ID of your BSB-LAN water heater.
+
+{% example %}
+automation: |
+  alias: "Set hot water schedule - winter"
+  triggers:
+    - trigger: state
+      entity_id: sensor.season
+      to: "winter"
+  actions:
+    - action: bsblan.set_hot_water_schedule
+      target:
+        device_id: "{{ device_id('water_heater.bsblan_hot_water') }}"
+      data:
+        monday_slots:
+          - start_time: "05:00:00"
+            end_time: "08:30:00"
+          - start_time: "16:00:00"
+            end_time: "23:00:00"
+        tuesday_slots:
+          - start_time: "05:00:00"
+            end_time: "08:30:00"
+          - start_time: "16:00:00"
+            end_time: "23:00:00"
+        wednesday_slots:
+          - start_time: "05:00:00"
+            end_time: "08:30:00"
+          - start_time: "16:00:00"
+            end_time: "23:00:00"
+        thursday_slots:
+          - start_time: "05:00:00"
+            end_time: "08:30:00"
+          - start_time: "16:00:00"
+            end_time: "23:00:00"
+        friday_slots:
+          - start_time: "05:00:00"
+            end_time: "08:30:00"
+          - start_time: "16:00:00"
+            end_time: "23:00:00"
+        saturday_slots:
+          - start_time: "07:00:00"
+            end_time: "23:00:00"
+        sunday_slots:
+          - start_time: "07:00:00"
+            end_time: "23:00:00"
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Set the summer hot water schedule
+
+When the season changes to summer, set the hot water schedule for the summer months.
+
+- **Trigger**: State changed
+  - **Entity**: Season (`sensor.season`)
+  - **To**: Summer
+- **Action**: Set hot water schedule
+  - **Device**: Your BSB-LAN device, using the template from the YAML example
+  - **Monday time slots** to **Sunday time slots**: The time slots from the YAML example
+
+{% details "YAML example for the summer hot water schedule" %}
+
+Replace `water_heater.bsblan_hot_water` with the entity ID of your BSB-LAN water heater.
+
+{% example %}
+automation: |
+  alias: "Set hot water schedule - summer"
+  triggers:
+    - trigger: state
+      entity_id: sensor.season
+      to: "summer"
+  actions:
+    - action: bsblan.set_hot_water_schedule
+      target:
+        device_id: "{{ device_id('water_heater.bsblan_hot_water') }}"
+      data:
+        monday_slots:
+          - start_time: "06:00:00"
+            end_time: "07:00:00"
+          - start_time: "18:00:00"
+            end_time: "20:00:00"
+        tuesday_slots:
+          - start_time: "06:00:00"
+            end_time: "07:00:00"
+          - start_time: "18:00:00"
+            end_time: "20:00:00"
+        wednesday_slots:
+          - start_time: "06:00:00"
+            end_time: "07:00:00"
+          - start_time: "18:00:00"
+            end_time: "20:00:00"
+        thursday_slots:
+          - start_time: "06:00:00"
+            end_time: "07:00:00"
+          - start_time: "18:00:00"
+            end_time: "20:00:00"
+        friday_slots:
+          - start_time: "06:00:00"
+            end_time: "07:00:00"
+          - start_time: "18:00:00"
+            end_time: "20:00:00"
+        saturday_slots:
+          - start_time: "08:00:00"
+            end_time: "21:00:00"
+        sunday_slots:
+          - start_time: "08:00:00"
+            end_time: "21:00:00"
+{% endexample %}
+
+{% enddetails %}
+
+## Data updates
+
+The integration {% term polling polls %} the BSB-LAN device every 12 seconds for state and sensor values, and every 5 minutes for the domestic hot water settings. Each schedule is read at startup and again after Home Assistant writes that schedule.
