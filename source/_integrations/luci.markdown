@@ -12,7 +12,7 @@ This integration works with routers running OpenWrt that have the LuCI web inter
 
 The RPC package, `luci-mod-rpc`, is available for OpenWrt 25.12 and older.
 OpenWrt 26 no longer includes it, so this integration doesn't work with OpenWrt 26.
-The [OpenWrt (ubus)](/integrations/ubus/) integration is an alternative, but it only tracks Wi-Fi clients connected to the router's own access points.
+The [OpenWrt (ubus)](/integrations/ubus/) integration is an alternative. To track all devices on your network with it, select **All devices on the network** when you add your router.
 
 ## Prerequisites
 
@@ -97,7 +97,7 @@ OpenWrt 26 no longer includes the package.
   - **While adding the integration or entering new credentials**: Submit the form again.
   - **On an integration that was already set up**: Go to {% my integrations title="**Settings** > **Devices & services**" %} and select **OpenWrt (luci)**. Next to the entry, select **Menu** {% icon "mdi:dots-vertical" %} > **Reload**.
   - **In a YAML configuration**: Restart Home Assistant.
-- **OpenWrt 26**: Use the [OpenWrt (ubus)](/integrations/ubus/) integration instead. It only tracks Wi-Fi clients connected to the router's own access points, so check that it finds the devices you need before you [remove this integration](#removing-the-integration).
+- **OpenWrt 26**: Use the [OpenWrt (ubus)](/integrations/ubus/) integration instead. To track all devices on your network, select **All devices on the network** when you add your router. Check that it finds the devices you need before you [remove this integration](#removing-the-integration).
 
 {% enddetails %}
 
