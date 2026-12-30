@@ -58,7 +58,12 @@ This integration provides the following binary sensors:
 
 The **Busy** binary sensor needs System Bridge 5.31.0 or later, with at least one [services provider](https://system-bridge.timmo.dev/features/services/) set up on the computer.
 Home Assistant adds it once the computer has a provider, and removes it when the computer has none.
-The sensor is unavailable while any provider fails, and after Home Assistant starts or reconnects until System Bridge next reports, because Home Assistant can't tell whether the computer is busy.
+The sensor is unavailable while Home Assistant can't tell whether the computer is busy:
+
+- while any provider fails
+- while a provider reports something System Bridge can't use, unless something else is busy
+- after Home Assistant starts or reconnects, until System Bridge next reports
+
 System Bridge reads the providers once a minute, so the sensor can take up to a minute to change.
 
 ## Sensors
