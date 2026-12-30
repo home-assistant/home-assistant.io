@@ -58,7 +58,7 @@ But it’s not just about adding devices to a list – our community is the engi
 
 While there are already certified water shutoff devices in the program, stove shutoffs are a first, bringing a brand-new category of safety tech to Home Assistant users. It’s exactly the kind of innovation we love to see: more ways for our community to manage their smart homes, on their own terms.
 
-That expansion is core to what the <a href="https://www.openhomefoundation.org/" target="_blank" rel="noopener">Open Home Foundation</a> – which operates the Works with Home Assistant program – is about: keeping smart homes local, private, and safe. If you’d like to see more safety-focused partners like FireAvert join the program, consider subscribing to [Home Assistant Cloud](/cloud/) or buying official hardware like the [Home Assistant Connect ZWA-2](/connect/zwa-2/). Every bit of support helps us expand and maintain the program for all ⚒️.
+That expansion is core to what the <a href="https://www.openhomefoundation.org/" target="_blank" rel="noopener">Open Home Foundation</a> – which operates the Works with Home Assistant program – is about: keeping smart homes local, private, and safe. If you’d like to see more safety-focused partners like FireAvert join the program, consider subscribing to [Home Assistant Link](/cloud/) (formerly known as Home Assistant Cloud) or buying official hardware like the [Home Assistant Connect ZWA-2](/connect/zwa-2/). Every bit of support helps us expand and maintain the program for all ⚒️.
 
 ## Geared up and ready to respond
 

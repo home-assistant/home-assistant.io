@@ -13,11 +13,13 @@ With this action, you can pan, tilt, or zoom your Amcrest or Dahua camera, as lo
 
 {% include actions/ui_header.md %}
 
+Prerequisites: You must have at least one camera configured with the built-in [Amcrest](/integrations/amcrest/) integration in your {% term "`configuration.yaml`" %} file.
+
 To use this action in an automation or script:
 
 1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger.
+2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
+3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
 4. In the **Then do** section, select **Add action**.
 5. From the search box, search for and select **Amcrest: PTZ control**.
 6. In **Entity**, select the camera you want to control.
@@ -66,6 +68,11 @@ travel_time:
 {% include actions/targets.md domain="camera" entity_type="Amcrest camera" %}
 
 In the UI, this action has an **Entity** field instead of targets. There, you can select one camera. To use a device, an area, a floor, or a label as the target, select the three dots menu {% icon "mdi:dots-vertical" %} on the action, and then select **Edit in YAML**.
+
+## Good to know
+
+- **Amcrest: PTZ control** only appears in the UI when at least one camera is configured with the built-in [Amcrest](/integrations/amcrest/) integration in your {% term "`configuration.yaml`" %} file.
+- If you added your Amcrest or Dahua camera through another integration, such as [ONVIF](/integrations/onvif/) or a third-party custom integration, **Amcrest: PTZ control** is not available. Use the PTZ action provided by that integration instead.
 
 {% include actions/try_it.md %}
 

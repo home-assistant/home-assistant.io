@@ -81,6 +81,10 @@ forecast_time_ref: '2020-08-20T19:25:00+00:00'
 
 The state is the highest alert level for the department of the city: `green`, `yellow`, `orange` or `red`. Home Assistant shows it in your language. The attributes give the alert level for each type of weather event, such as wind, rain or thunderstorms. They come from Météo-France and are in French.
 
+Only the phenomena that Météo-France currently monitors for the department are exposed as attributes. Some are seasonal or only apply to certain departments, so an attribute can be missing entirely: for example, `Canicule` (heatwave) is only published from June 1 to September 15, and `Grand-froid` (extreme cold) only in winter. Possible attributes are `Vent violent`, `Pluie-inondation`, `Orages`, `Inondation`, `Neige-verglas`, `Canicule`, `Grand-froid`, `Avalanches` and `Vagues-submersion`.
+
+If you use these attributes in templates, provide a default value for when the attribute is absent, for example: `{{ state_attr('sensor.paris_weather_alert', 'Canicule') or 'Hors saison' }}`.
+
 ## Data updates
 
 The integration {% term polling polls %} Météo-France for new data:

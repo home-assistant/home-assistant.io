@@ -71,27 +71,50 @@ Both the standard actions and the UPB actions that take a `transition` or a `rat
 - 22.5 up to 45 minutes: 30 minutes
 - 45 minutes or more: 1 hour
 
-## Examples
+## Universal Powerline Bus (UPB) automation examples
 
-```yaml
-#automation:
+Use the UPB events to react when a link changes in your UPB network. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
-- alias: "Specific scene activated"
-  description: "Trigger when scene 9 on network 42 is activated"
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Notifying when a UPB scene is activated
+
+Create a notification when scene 9 on UPB network 42 is activated.
+
+- **Trigger**: Manual event received
+  - **Event type**: `upb.scene_changed`
+  - **Event data**: `command: activated` and `address: "42_9"`
+- **Action**: Create persistent notification
+  - **Title**: `Scene activated`
+  - **Message**: The command and address from the event, using the template from the YAML example
+
+{% details "YAML example for a notification when a UPB scene is activated" %}
+
+Replace `42_9` with the address of your UPB link (see [Events](#events)).
+
+{% example %}
+automation: |
+  alias: "Specific scene activated"
   triggers:
     - trigger: event
       event_type: upb.scene_changed
       event_data:
-        command: activated
+        command: "activated"
         address: "42_9"
   actions:
     - action: persistent_notification.create
       data:
-        title: "Scene Activated"
+        title: "Scene activated"
         message: >
-          Activated scene 9 on network 42: {{trigger.event.data.command}}, {{trigger.event.data.address}}
+          Activated scene 9 on network 42:
+          {{ trigger.event.data.command }}, {{ trigger.event.data.address }}
+{% endexample %}
 
-```
+{% enddetails %}
+
+## Creating scripts for UPB scenes and lights
+
+You can also control UPB scenes and lights from scripts. The following scripts activate and deactivate two UPB scenes, and fade a light to 75% over 10 seconds.
 
 ```yaml
 #script:

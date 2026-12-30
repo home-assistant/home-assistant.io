@@ -17,6 +17,7 @@
     "network"
   ],
   "platforms": [
+    "binary_sensor",
     "select",
     "sensor",
     "switch"

@@ -120,46 +120,7 @@ The HVAC mode and preset are linked, so a change to one updates the other:
 
 - **Disable global overrides**: Per zone. This configuration entity controls whether the zone reacts to the hub's **Global override** selector. When turned on, the zone ignores the global override and keeps following its own week profile and presets; when off, the zone follows the global override. This mirrors the **Disable global overrides** setting for the zone in the Nobø Energy mobile app.
 
-## Examples
-
-A few practical ways to use the integration:
-
-- Activate away mode when nobody is home: use a state change on your home and away group or a person {% term entity %} as the trigger, and have the automation select **Away** on the global override selector. When someone returns, change the global override back to **None** to follow the normal week profiles again.
-- Preheat before arrival: when you start the drive to a cabin, set the relevant zones to preset **Comfort**. On arrival, switch them back to preset **None** to let the week profile take over again.
-- Pause heating when the heat pump can carry the load: when your heat pump is producing enough heat, switch the Nobø zones to preset **Eco** to avoid double-heating. Switch back to **None** when the heat pump stops.
-- Show room temperatures on a dashboard: add the temperature sensors from your Nobø Switches to a dashboard alongside your other room sensors to keep an eye on every zone at a glance.
-
-### Following presence with the global override
-
-This pair of automations sets the global override to **Away** when everyone leaves home, and clears it again when the first person returns so every zone goes back to its normal week profile. Replace `group.family` with your own presence group or person {% term entity %}, and `select.my_eco_hub_global_override` with the name of your hub's global override selector.
-
-{% example %}
-automation: |
-  - alias: "Nobø: set away when everyone leaves"
-    triggers:
-      - trigger: state
-        entity_id: group.family
-        from: "home"
-    actions:
-      - action: select.select_option
-        target:
-          entity_id: select.my_eco_hub_global_override
-        data:
-          option: "away"
-  - alias: "Nobø: clear away when someone comes home"
-    triggers:
-      - trigger: state
-        entity_id: group.family
-        to: "home"
-    actions:
-      - action: select.select_option
-        target:
-          entity_id: select.my_eco_hub_global_override
-        data:
-          option: "none"
-{% endexample %}
-
-### Turning a zone fully off
+## Turning a zone fully off
 
 The Nobø system does not expose an off preset, because the away preset doubles as frost protection and is fixed at 7°C. To turn a zone fully off, for example outside of the heating season or while a cabin is empty for a longer time, use a dedicated week profile:
 
@@ -181,6 +142,82 @@ action: |
 The climate entity for the zone shows HVAC mode **Off** while the active week profile keeps the zone off. On/off receivers in the zone are switched off, and heaters with their own thermostat are no longer driven by the hub.
 
 For more background on week profiles, see the [Nobø Ecohub manual](https://help.nobo.no/en/user-manual/before-you-start/what-is-a-weekly-program/).
+
+## Nobø Ecohub automation examples
+
+A few practical ways to use the integration:
+
+- Activate away mode when nobody is home: use a state change on your home and away group or a person {% term entity %} as the trigger, and have the automation select **Away** on the global override selector. When someone returns, change the global override back to **None** to follow the normal week profiles again.
+- Preheat before arrival: when you start the drive to a cabin, set the relevant zones to preset **Comfort**. On arrival, switch them back to preset **None** to let the week profile take over again.
+- Pause heating when the heat pump can carry the load: when your heat pump is producing enough heat, switch the Nobø zones to preset **Eco** to avoid double-heating. Switch back to **None** when the heat pump stops.
+
+Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Setting away when everyone leaves
+
+Set the global override to **Away** when everyone leaves home.
+
+- **Trigger**: State changed
+  - **Entity**: Family (`group.family`)
+  - **From**: Home
+- **Action**: Select option
+  - **Target**: My Eco Hub Global override (`select.my_eco_hub_global_override`)
+  - **Option**: Away
+
+{% details "YAML example for setting away when everyone leaves" %}
+
+Replace `group.family` with your own presence group or person {% term entity %}, and `select.my_eco_hub_global_override` with the global override selector of your hub.
+
+{% example %}
+automation: |
+  alias: "Nobø: set away when everyone leaves"
+  triggers:
+    - trigger: state
+      entity_id: group.family
+      from: "home"
+  actions:
+    - action: select.select_option
+      target:
+        entity_id: select.my_eco_hub_global_override
+      data:
+        option: "away"
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Clearing away when someone comes home
+
+Clear the global override when the first person returns, so every zone goes back to its normal week profile.
+
+- **Trigger**: State changed
+  - **Entity**: Family (`group.family`)
+  - **To**: Home
+- **Action**: Select option
+  - **Target**: My Eco Hub Global override (`select.my_eco_hub_global_override`)
+  - **Option**: None
+
+{% details "YAML example for clearing away when someone comes home" %}
+
+Replace `group.family` with your own presence group or person {% term entity %}, and `select.my_eco_hub_global_override` with the global override selector of your hub.
+
+{% example %}
+automation: |
+  alias: "Nobø: clear away when someone comes home"
+  triggers:
+    - trigger: state
+      entity_id: group.family
+      to: "home"
+  actions:
+    - action: select.select_option
+      target:
+        entity_id: select.my_eco_hub_global_override
+      data:
+        option: "none"
+{% endexample %}
+
+{% enddetails %}
 
 ## Data updates
 

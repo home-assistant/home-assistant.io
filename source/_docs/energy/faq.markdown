@@ -39,6 +39,44 @@ If you are using a third-party device (for example, not reading directly from yo
 
 To accomplish this, you can use the [utility_meter integration](/integrations/utility_meter/). With this integration you define as many tariffs as required by your utility provider.
 
+## Adding fixed costs, like a standing charge
+
+Some costs on your bill don't depend on how much you use. Examples are a daily standing charge, a monthly network fee, or a yearly connection fee. Add them as fixed costs, so the costs in the energy dashboard match your bill.
+
+1. Go to {% my config_energy title="**Settings** > **Dashboards** > **Energy**" %}.
+2. Open the **Electricity**, **Gas**, or **Water** tab. The **Fixed costs** card is shown once the tab has a grid connection, a gas source, or a water source.
+3. Select **Add fixed cost**.
+4. Enter a **Name** and choose the **Period**: **Every day**, **Every month**, or **Every year**.
+5. Under **Amount**, choose how to set the amount:
+   - **Use a fixed amount**: Enter the amount in your currency. Use a negative amount for a rebate or a credit.
+   - **Use an entity with the current amount**: Select an entity whose state is the amount for each period. Its unit must be your currency, or your currency per period, such as `EUR/day` for a daily cost.
+6. Select **Save**.
+
+You can add several fixed costs to each tab, for example a daily standing charge and a monthly fee.
+
+### When fixed costs are added
+
+The amount is added once at the start of each period, in the time zone of Home Assistant: at midnight for a daily cost, on the first day of the month for a monthly cost, and on January 1 for a yearly cost. When you add a fixed cost, the amount for the current period is added right away.
+
+- If you change the amount, the new amount is used from the next period. Costs that were already added keep the old amount.
+- If Home Assistant was not running at the start of a period, the missed amounts are added when it starts again.
+- If the amount comes from an entity that has no valid number, or the wrong unit, at the start of a period, the amount is added as soon as the entity reports a valid amount.
+## Power measurement sign conventions
+
+When you add a power sensor to a **Grid** or **Home battery storage** source, Home Assistant needs to know how your sensor represents the direction of flow. You set this with the **Type of power measurement** option in the source's configuration dialog.
+
+Three options are available:
+
+- **Standard**: a single sensor that uses positive and negative values for the two directions of flow. Home Assistant expects these signs:
+  - For a **grid** source, positive values mean energy imported from the grid, and negative values mean energy exported to the grid.
+  - For a **home battery** source, positive values mean the battery is discharging, and negative values mean the battery is charging.
+- **Inverted**: the same as **Standard**, but with the signs reversed. Select this when your device reports the opposite sign, for example a battery that reports charging as a positive value. Using this option avoids having to create a template sensor to invert the value.
+- **Two sensors**: two separate sensors that both report positive values, one for each direction of flow. For a battery, you select a separate charge power and discharge power sensor. For a grid source, you select separate import and export power sensors.
+
+If you set up a battery with **Separately for grid, solar and home**, you don't use this setting. Each direction has its own power sensor that reports positive values. For details, see [power sensors for each direction](/docs/energy/battery/#power-sensors-for-each-direction).
+
+This setting applies only to the real-time power sensor. For grid and battery energy (in kWh), you add separate non-negative sensors for each direction of flow: import and export, or charge and discharge.
+
 ## Setting up a dedicated solar export connection in the Energy dashboard
 
 If you have a solar installation with a dedicated grid connection that is used only for exporting production—separate from the main household consumption grid connection—you can configure the energy dashboard as follows:
