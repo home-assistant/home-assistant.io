@@ -45,7 +45,6 @@ Replace the entity IDs with the ones of your hour of free power start sensor and
 {% example %}
 automation: |
   alias: "Turn on expensive heat pump"
-  description: "Turn on the heat pump when the hour of free power starts"
   triggers:
     - trigger: time
       at: sensor.hour_of_free_power_start
@@ -73,7 +72,6 @@ Replace the entity IDs with the ones of your hour of free power end sensor and h
 {% example %}
 automation: |
   alias: "Turn off expensive heat pump"
-  description: "Turn off the heat pump when the hour of free power ends"
   triggers:
     - trigger: time
       at: sensor.hour_of_free_power_end

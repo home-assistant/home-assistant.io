@@ -182,6 +182,7 @@ If daylight is enough for the room, this automation turns off the office lamp wh
 
 - **Trigger**: Blind opened
   - **Target**: Office blind
+- **Condition**: Sun is up
 - **Action**: Turn off light
   - **Target**: Office lamp
 

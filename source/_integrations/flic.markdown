@@ -117,24 +117,29 @@ automation: |
 
 ### Automation: Send a notification on every click
 
-To help detect and debug flic button clicks, send a notification on every click type of every button. This example uses the [HTML5 push notification platform](/integrations/html5). Visit the [notification integration page](/integrations/notify/) for more information on setting up notifications.
+To help detect and debug flic button clicks, send a notification on every click type of every button. Visit the [notification integration page](/integrations/notify/) for more information on setting up notifications.
 
 - **Trigger**: Manual event received
   - **Event type**: `flic_click`
-- **Action**: Send a notification with html5
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
   - **Title**: `Flic click`
   - **Message**: The button name and click type, using the template from the YAML example
 
 {% details "YAML example for a notification on every click" %}
 
+Replace `notify.my_device` with the entity ID of your notification device.
+
 {% example %}
 automation: |
-  alias: "Flic HTML5 notification on every click"
+  alias: "Flic notification on every click"
   triggers:
     - trigger: event
       event_type: flic_click
   actions:
-    - action: notify.html5
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
       data:
         title: "Flic click"
         message: >

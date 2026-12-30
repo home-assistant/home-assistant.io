@@ -124,9 +124,10 @@ automation: |
       data:
         title: "OneDrive is almost full!"
         message: >
-          OneDrive has used up {{ states('sensor.my_drive_used_storage') }}
-          of {{ states('sensor.my_drive_total_available_storage') }}GB.
-          Only {{ states('sensor.my_drive_remaining_storage') }}GB remaining.
+          OneDrive has used up
+          {{ states('sensor.my_drive_used_storage') }} GiB
+          of {{ states('sensor.my_drive_total_available_storage') }} GiB.
+          Only {{ states('sensor.my_drive_remaining_storage') }} GiB remaining.
 {% endexample %}
 
 {% enddetails %}

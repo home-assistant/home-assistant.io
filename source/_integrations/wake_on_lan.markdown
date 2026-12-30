@@ -206,7 +206,7 @@ Start your computer a few minutes before you begin to work, so it is ready when 
 
 - **Trigger**: Time
   - **At time**: `08:25:00`
-  - **Days of the Week**: Monday through Friday
+  - **Days of the week**: Monday, Tuesday, Wednesday, Thursday, and Friday
 - **Action**: Press button
   - **Target**: Office computer (`button.office_computer`)
 

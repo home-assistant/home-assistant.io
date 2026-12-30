@@ -70,15 +70,13 @@ A calendar {% term entity %} can also be used to automate based on its state, bu
 An example of a calendar {% term trigger %} in YAML:
 
 ```yaml
-automation:
-  - triggers:
-    - trigger: calendar
-      # Possible values: start, end
-      event: start
-      # The calendar entity_id
-      entity_id: calendar.personal
-      # Optional time offset to fire a set time before or after event start/end
-      offset: -00:15:00
+- trigger: calendar
+  # Possible values: start, end
+  event: start
+  # The calendar entity_id
+  entity_id: calendar.personal
+  # Optional time offset to fire a set time before or after event start/end
+  offset: -00:15:00
 ```
 
 Calendar triggers should not generally use automation mode `single` to ensure the trigger can fire when multiple events start at the same time. For example, use `queued` or `parallel` instead. Note that calendars are read once every 15 minutes. When testing, make sure you do not plan events less than 15 minutes away from the current time, or your {% term trigger %} might not fire.

@@ -207,10 +207,11 @@ Use the ntfy event entities to react to the notifications you receive. Create an
 
 Send a notification to your phone when a notification with a priority above 4 arrives on your ntfy topic.
 
-- **Trigger**: Numeric state crossed threshold
+- **Trigger**: State changed
   - **Entity**: mytopic (`event.mytopic`)
-  - **Attribute**: Priority
-  - **Above**: 4
+  - **From**: Is not Unknown and Unavailable
+- **Condition**: Template
+  - **Value template**: The template from the YAML example, which only continues when the priority is above 4
 - **Action**: Send a notification message
   - **Target**: My Device (`notify.my_device`)
   - **Message**: Received new ntfy notification
@@ -221,11 +222,14 @@ Send a notification to your phone when a notification with a priority above 4 ar
 automation: |
   alias: "Forward high-priority ntfy notifications"
   triggers:
-    - trigger: numeric_state
+    - trigger: state
       entity_id:
         - event.mytopic
-      attribute: priority
-      above: 4
+      not_from:
+        - "unknown"
+        - "unavailable"
+  conditions:
+    - "{{ trigger.to_state.attributes.priority | int(0) > 4 }}"
   actions:
     - action: notify.send_message
       target:

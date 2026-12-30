@@ -86,22 +86,18 @@ Get notified when it's time to go grocery shopping. A notification is sent when 
   - **Above**: `0`
   - **Trigger ID**: `shopping is urgent`
 - **Action**: Choose
-  - **Option 1**: Triggered by `shopping list too long`, then Send a notification with the title `Shopping needed soon 🛒` and the message from the YAML example
-  - **Option 2**: Triggered by `shopping is urgent`, then Send a notification with the title `🚨 Time to go shopping! 🛒` and the message from the YAML example
+  - **Option 1**: Triggered by `shopping list too long`, then Send a notification message to My Device (`notify.my_device`) with the title `Shopping needed soon 🛒` and the message from the YAML example
+  - **Option 2**: Triggered by `shopping is urgent`, then Send a notification message to My Device (`notify.my_device`) with the title `🚨 Time to go shopping! 🛒` and the message from the YAML example
 - **Action**: Wait for time to pass (delay)
   - **Duration**: 1 hour
 
 {% details "YAML example for a grocery shopping reminder" %}
 
-Replace the entity IDs with the ones of your Bring! shopping list and its urgent items sensor.
+Replace the entity IDs with the ones of your Bring! shopping list, its urgent items sensor, and your notification device.
 
 {% example %}
 automation: |
   alias: "Bring!: Grocery shopping reminder"
-  description: >
-    Get notified when it's time to go grocery shopping. A notification is sent
-    when your shopping list reaches a set threshold or when urgent items are
-    added.
   triggers:
     - trigger: numeric_state
       entity_id: todo.shopping_list
@@ -117,7 +113,9 @@ automation: |
             - condition: trigger
               id: "shopping list too long"
           sequence:
-            - action: notify.notify
+            - action: notify.send_message
+              target:
+                entity_id: notify.my_device
               data:
                 title: "Shopping needed soon 🛒"
                 message: >
@@ -127,10 +125,13 @@ automation: |
             - condition: trigger
               id: "shopping is urgent"
           sequence:
-            - action: notify.notify
+            - action: notify.send_message
+              target:
+                entity_id: notify.my_device
               data:
                 title: "🚨 Time to go shopping! 🛒"
-                message: "Urgent groceries needed! Grab your shopping bag and go!"
+                message: >
+                  Urgent groceries needed! Grab your shopping bag and go!
     - delay:
         hours: 1
 {% endexample %}

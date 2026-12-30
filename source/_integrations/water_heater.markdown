@@ -79,7 +79,7 @@ automation: |
 
 ### Automation: enable away mode only when the target temperature is already low
 
-When everybody leaves home, enable away mode only if the target temperature is already below your normal daytime setting.
+When Alex leaves home, enable away mode only if the target temperature is already below your normal daytime setting.
 
 - **Trigger**: State changed
   - **Entity**: Alex (`person.alex`)

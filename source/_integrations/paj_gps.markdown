@@ -62,7 +62,7 @@ Use your PAJ GPS trackers to react when a car arrives or a tracker needs chargin
 Open the garage door when a car with a PAJ GPS device enters your home zone.
 
 - **Trigger**: Zone entered
-  - **Target**: Car tracker (`person.car_tracker`)
+  - **Target**: Car tracker (`device_tracker.car_tracker`)
   - **Zone**: Home (`zone.home`)
 - **Action**: Press button
   - **Target**: Garage door open (`button.garage_door_open`)
@@ -75,7 +75,7 @@ automation: |
   triggers:
     - trigger: zone.entered
       target:
-        entity_id: person.car_tracker
+        entity_id: device_tracker.car_tracker
       options:
         zone: zone.home
   actions:

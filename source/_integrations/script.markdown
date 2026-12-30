@@ -202,34 +202,22 @@ script: |
 In YAML, when you run the script itself, every value in the `data` of the action becomes a variable in the script, even if the script has no field for it:
 
 {% example %}
-automation: |
-  triggers:
-    - trigger: light.turned_on
-      target:
-        entity_id: light.bedroom
-  actions:
-    - action: script.notify_pushover
-      data:
-        title: "State change"
-        message: "The light is on!"
+action: |
+  action: script.wake_up
+  data:
+    minutes: 10
 {% endexample %}
 
 With [**Turn on script**](/actions/script.turn_on/), put the values under `variables`:
 
 {% example %}
-automation: |
-  triggers:
-    - trigger: light.turned_on
-      target:
-        entity_id: light.bedroom
-  actions:
-    - action: script.turn_on
-      target:
-        entity_id: script.notify_pushover
-      data:
-        variables:
-          title: "State change"
-          message: "The light is on!"
+action: |
+  action: script.turn_on
+  target:
+    entity_id: script.wake_up
+  data:
+    variables:
+      minutes: 10
 {% endexample %}
 
 <a id="waiting-for-a-script-to-complete"></a>

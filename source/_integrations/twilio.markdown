@@ -91,6 +91,8 @@ Show a persistent notification with the sender, the text, and all event data whe
 
 - **Trigger**: Manual event received
   - **Event type**: `twilio_data_received`
+- **Condition**: Template
+  - **Value template**: The template from the YAML example, which only continues when the event has a message text
 - **Action**: Define variables
   - **Variables**: `sender` and `message`, using the templates from the YAML example
 - **Action**: Send a persistent notification
@@ -104,6 +106,8 @@ automation: |
   triggers:
     - trigger: event
       event_type: twilio_data_received
+  conditions:
+    - "{{ trigger.event.data.Body is defined }}"
   actions:
     - variables:
         sender: "{{ trigger.event.data.From }}"

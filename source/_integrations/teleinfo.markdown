@@ -169,7 +169,7 @@ automation: |
 
 ### Automation: Notifying about tomorrow's Tempo color
 
-Send a notification with the Tempo color of the next day, every day at 18:00, once the color is known. The **Tomorrow color** sensor is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity), so enable it first.
+Send a notification with the Tempo color of the next day, every day at 18:00, if the color is already known. The **Tomorrow color** sensor is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity), so enable it first.
 
 - **Trigger**: Time
   - **At time**: `18:00`

@@ -77,14 +77,7 @@ The inverter sends new data to the cloud every 5 minutes, so a shorter interval 
 
 This integration does not provide additional actions.
 
-## Sunsynk automation examples
-
-The sensors of this integration are useful in the energy dashboard and in automations.
-Here are a few ideas to get you started.
-
-{% include docs/paste_yaml_tip.md %}
-
-### Energy dashboard
+## Using the sensors in the energy dashboard
 
 Use these sensors in the [energy dashboard](/docs/energy/):
 
@@ -95,6 +88,13 @@ Use these sensors in the [energy dashboard](/docs/energy/):
 | Solar production                 | Solar energy total      |
 | Energy going into the battery    | Battery: Charge total    |
 | Energy coming out of the battery | Battery: Discharge total |
+
+## Sunsynk automation examples
+
+The sensors of this integration are useful in the energy dashboard and in automations.
+Here are a few ideas to get you started.
+
+{% include docs/paste_yaml_tip.md %}
 
 ### Automation: Notify when the battery is low
 

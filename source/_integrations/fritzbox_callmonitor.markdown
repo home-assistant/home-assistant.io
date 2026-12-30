@@ -42,13 +42,14 @@ Send a notification whenever the sensor's state changes. You will get notified b
 
 - **Trigger**: State changed
   - **Entity**: Phone (`sensor.phone`)
-- **Action**: Send a notification
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
   - **Title**: `Phone`
   - **Message**: The call details, using the template from the YAML example
 
 {% details "YAML example for call notifications" %}
 
-Replace `sensor.phone` with the entity ID of your call monitor sensor.
+Replace the entity IDs with the ones of your call monitor sensor and notification device.
 
 {% example %}
 automation: |
@@ -57,7 +58,9 @@ automation: |
     - trigger: state
       entity_id: sensor.phone
   actions:
-    - action: notify.notify
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
       data:
         title: "Phone"
         message: >

@@ -247,7 +247,7 @@ Turn off a switch some time after it turns on. Two number helpers set the delay:
 - **Trigger**: State changed
   - **Entity**: Something (`switch.something`)
   - **To**: On
-- **Action**: Delay
+- **Action**: Wait for time to pass (delay)
   - **Duration**: The minutes and seconds from the helpers, using the templates from the YAML example
 - **Action**: Turn off switch
   - **Target**: Something (`switch.something`)

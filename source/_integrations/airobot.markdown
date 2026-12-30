@@ -160,21 +160,19 @@ Use the Airobot sensors to get alerts about your indoor climate. Create an autom
 
 ### Automation: Air quality alert
 
-Send a notification when the air quality exceeds a specified threshold.
+Send a notification when the carbon dioxide level exceeds a specified threshold.
 
 <!-- markdownlint-disable MD034 -->
 {% my blueprint_import badge blueprint_url="https://community.home-assistant.io/t/air-quality-alert-notification-airobot/994072" %}
 <!-- markdownlint-enable MD034 -->
 
 - **Trigger**: Numeric state crossed threshold
-  - **Entity**: Airobot Air quality (`sensor.airobot_air_quality`)
+  - **Entity**: Airobot Carbon dioxide (`sensor.airobot_carbon_dioxide`)
   - **Above**: `1000`
-- **Condition**: Template
-  - **Value template**: The template from the YAML example, which only continues when the value is rising
 - **Action**: Send a notification message
   - **Target**: My Device (`notify.my_device`)
   - **Title**: Poor air quality
-  - **Message**: The area name, current air quality value, and threshold, using the template from the YAML example
+  - **Message**: The area name, current carbon dioxide level, and threshold, using the template from the YAML example
 
 {% details "YAML example for an air quality alert" %}
 
@@ -185,14 +183,8 @@ automation: |
   alias: "Airobot air quality alert"
   triggers:
     - trigger: numeric_state
-      entity_id: sensor.airobot_air_quality
+      entity_id: sensor.airobot_carbon_dioxide
       above: 1000
-  conditions:
-    - >
-      {{
-        trigger.from_state.state | float(0)
-        < trigger.to_state.state | float(0)
-      }}
   actions:
     - action: notify.send_message
       target:
@@ -200,8 +192,8 @@ automation: |
       data:
         title: "Poor air quality"
         message: >
-          Air quality in {{ area_name(trigger.entity_id) }} is
-          {{ trigger.to_state.state }}
+          Carbon dioxide in {{ area_name(trigger.entity_id) }} is
+          {{ trigger.to_state.state }} ppm
           (threshold: {{ trigger.above | int }})
 {% endexample %}
 

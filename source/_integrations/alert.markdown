@@ -286,7 +286,12 @@ alert:
       - mobile_app_kristen
     data:
       tag: garage-door
+      actions:
+        - action: ACKNOWLEDGE_GARAGE
+          title: Acknowledge
 ```
+
+The `actions` entry adds an **Acknowledge** button to the notification. To acknowledge the alert from that button, use an automation like [Acknowledge an alert from a phone notification](#automation-acknowledge-an-alert-from-a-phone-notification).
 
 [template]: /docs/templating/
 

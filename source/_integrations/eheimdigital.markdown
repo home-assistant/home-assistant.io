@@ -178,17 +178,17 @@ Send a notification when the filter reports that the rotor is stuck or that ther
 - **Trigger**: State changed
   - **Entity**: Aquarienfilter Error code (`sensor.aquarienfilter_error_code`)
   - **To**: Rotor stuck and Air in filter
-- **Action**: Send a notification
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
   - **Message**: `The filter has a problem!`
 
 {% details "YAML example for a filter error notification" %}
 
-Replace the entity ID with the one of your filter.
+Replace the entity IDs with the ones of your filter and notification device.
 
 {% example %}
 automation: |
   alias: "Notify about filter error"
-  description: "Send a notification when the filter has an error."
   triggers:
     - trigger: state
       entity_id: sensor.aquarienfilter_error_code
@@ -196,7 +196,9 @@ automation: |
         - rotor_stuck
         - air_in_filter
   actions:
-    - action: notify.notify
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
       data:
         message: "The filter has a problem!"
 {% endexample %}

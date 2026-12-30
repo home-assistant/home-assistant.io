@@ -101,12 +101,18 @@ Use your solar production to run a load, or get a notification when the grid goe
 
 Use your solar production while it is high. This automation turns on a water heater once the solar panels have produced more than 1500 W for 10 minutes, and turns it off once production has stayed below 800 W for 10 minutes.
 
-- **Trigger**: Numeric state: **Total PV input power** above 1500 for 10 minutes
-  - **Trigger ID**: high
-- **Trigger**: Numeric state: **Total PV input power** below 800 for 10 minutes
-  - **Trigger ID**: low
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Balco 260 Total PV input power (`sensor.balco_260_total_pv_input_power`)
+  - **Above**: `1500`
+  - **For at least**: 10 minutes
+  - **Trigger ID**: `high`
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Balco 260 Total PV input power (`sensor.balco_260_total_pv_input_power`)
+  - **Below**: `800`
+  - **For at least**: 10 minutes
+  - **Trigger ID**: `low`
 - **Action**: If-then
-  - **If**: Triggered by high
+  - **If**: Triggered by `high`
   - **Then**: Turn on switch
     - **Target**: Water heater (`switch.water_heater`)
   - **Else**: Turn off switch
@@ -152,8 +158,10 @@ automation: |
 
 Know when the grid goes down. This automation sends a notification when the inverter starts to run off-grid. It skips a change from unavailable, so a short connection drop during an outage does not send the notification again. An outage that starts while the power station is unavailable is not reported either.
 
-- **Trigger**: State: **Inverter status** changes to Off-grid or Off-grid (abnormal)
-  - **From (exclude)**: Off-grid, Off-grid (abnormal), Unavailable, Unknown
+- **Trigger**: State changed
+  - **Entity**: Balco 260 Inverter status (`sensor.balco_260_inverter_status`)
+  - **From**: Is not Off-grid, Off-grid (abnormal), Unavailable, and Unknown
+  - **To**: Off-grid and Off-grid (abnormal)
 - **Action**: Send a notification message
   - **Target**: My phone (`notify.my_phone`)
   - **Message**: The power station is running off-grid.

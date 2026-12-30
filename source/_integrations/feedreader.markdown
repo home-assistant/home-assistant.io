@@ -125,7 +125,8 @@ automation: |
         title: "New Home Assistant Podcast available"
         message: >
           New podcast available -
-          {{ as_timestamp(now()) | timestamp_custom('%I:%M:%S %p %d%b%Y', true) }}
+          {{ as_timestamp(now())
+             | timestamp_custom('%I:%M:%S %p %d%b%Y', true) }}
         notification_id: "{{ trigger.event.data.title }}"
 {% endexample %}
 

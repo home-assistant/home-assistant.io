@@ -880,7 +880,7 @@ Play the sound of a dog barking on the gateway when you hold down the button. Th
 
 - **Trigger**: Manual event received
   - **Event type**: `xiaomi_aqara.click`
-  - **Event data**: `entity_id: binary_sensor.switch_158d000xxxxxc2` and `click_type: long_click_press`
+  - **Event data**: `entity_id: binary_sensor.switch_158d000xxxxxd3` and `click_type: long_click_press`
 - **Action**: Play ringtone
   - **Gateway MAC**: `xxxxxxxxxxxx`
   - **Ringtone ID**: `8`
@@ -897,7 +897,7 @@ automation: |
     - trigger: event
       event_type: xiaomi_aqara.click
       event_data:
-        entity_id: binary_sensor.switch_158d000xxxxxc2
+        entity_id: binary_sensor.switch_158d000xxxxxd3
         click_type: "long_click_press"
   actions:
     - action: xiaomi_aqara.play_ringtone
@@ -915,7 +915,7 @@ Stop the ringtone on the gateway when you press the button once.
 
 - **Trigger**: Manual event received
   - **Event type**: `xiaomi_aqara.click`
-  - **Event data**: `entity_id: binary_sensor.switch_158d000xxxxxc2` and `click_type: single`
+  - **Event data**: `entity_id: binary_sensor.switch_158d000xxxxxd3` and `click_type: single`
 - **Action**: Stop ringtone
   - **Gateway MAC**: `xxxxxxxxxxxx`
 
@@ -930,7 +930,7 @@ automation: |
     - trigger: event
       event_type: xiaomi_aqara.click
       event_data:
-        entity_id: binary_sensor.switch_158d000xxxxxc2
+        entity_id: binary_sensor.switch_158d000xxxxxd3
         click_type: "single"
   actions:
     - action: xiaomi_aqara.stop_ringtone
@@ -946,7 +946,7 @@ Toggle the living room lamp when you press the button twice.
 
 - **Trigger**: Manual event received
   - **Event type**: `xiaomi_aqara.click`
-  - **Event data**: `entity_id: binary_sensor.switch_158d000xxxxxc2` and `click_type: double`
+  - **Event data**: `entity_id: binary_sensor.switch_158d000xxxxxd3` and `click_type: double`
 - **Action**: Toggle light
   - **Target**: Living room lamp (`light.living_room_lamp`)
 
@@ -961,7 +961,7 @@ automation: |
     - trigger: event
       event_type: xiaomi_aqara.click
       event_data:
-        entity_id: binary_sensor.switch_158d000xxxxxc2
+        entity_id: binary_sensor.switch_158d000xxxxxd3
         click_type: "double"
   actions:
     - action: light.toggle

@@ -45,7 +45,7 @@ automation: |
   alias: "Notify when water level is below 15 meters from ground surface"
   triggers:
     - trigger: numeric_state
-      entity_id: sensor.water_level
+      entity_id: sensor.well_level_from_top
       below: -15.0
   actions:
     - action: notify.send_message

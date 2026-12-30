@@ -84,7 +84,7 @@ Update `sensor.morning_commute` every 2 minutes between 08:00 and 11:00 on weekd
   - **After**: `08:00`
   - **Before**: `11:00`
 - **Condition**: Time
-  - **Weekdays**: Monday, Tuesday, Wednesday, Thursday, and Friday
+  - **Days of the week**: Monday, Tuesday, Wednesday, Thursday, and Friday
 - **Action**: Update entity
   - **Entities to update**: Morning commute (`sensor.morning_commute`)
 
