@@ -101,9 +101,9 @@ homeassistant:
 
 After restarting Home Assistant, go to {% my profile_security title="**User profile** > **Security**" %}. In the **Multi-factor authentication modules** section, under **Notify one-time password**, select **Enable**.
 
-Select one or more notify entities, a notification service, or both. A notification service is a legacy `notify` action. Home Assistant sends a one-time password to everything you selected. Enter it to finish the setup.
+Under **Notify entities**, select one or more notify entities. You can also select a legacy `notify` action under **Notification service**. Home Assistant sends a one-time password to everything you selected, and the next screen lists where it was sent. Only the destinations in that list are saved, so check that nothing is missing. Then, enter the password to finish the setup.
 
-If a notify entity is missing from the list, check the `include` and `exclude` options. An entity can have a different name than the legacy action it replaces, so you may need to add its name to `include`.
+If a notify entity is missing from the list, check the `include` and `exclude` options. The entity ID can be different from the name of the legacy action it replaces, so you may need to add it to `include`.
 
 Try logging out, then logging in again. You will be asked for the six-digit one-time password that was sent to the destinations you selected. Enter the password to log in.
 
