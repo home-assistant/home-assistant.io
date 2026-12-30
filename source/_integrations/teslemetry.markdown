@@ -104,7 +104,13 @@ The [Dispatch battery power](/actions/teslemetry.dispatch_battery_power/) action
 
 The **Grid export limit** and **Grid import limit** numbers set the most power, in kW, that your site may send to or draw from the grid, and the **Solar curtailment** switch sets whether your Powerwall may reduce solar production to stay within the export limit. On a paired energy site, they're sent directly to your Powerwall, whatever firmware it runs. Otherwise, they're sent through Teslemetry, so they only appear on an energy site with local control or that Teslemetry is paired with. The **Solar curtailment** switch also needs an energy site that reports solar. A limit shows as unknown when no limit is set on your Powerwall. The **Solar curtailment** state is read from your Powerwall, so it's unknown on an energy site without local control.
 
-A paired energy site also gets the voltage and current of each solar string connected to your primary Powerwall 3, such as **PV string A voltage** and **PV string A current**. Like the other **Local** entities, each one is only created when your Powerwall reports its value.
+A paired energy site also gets the voltage, current, and state of each solar string connected to your primary Powerwall 3, such as **PV string A voltage**, **PV string A current**, and **PV string A state**.
+A string's state is **Active**, **Active (parallel)**, or **Standby**.
+The **PV power** sensor shows the total solar power of that Powerwall 3.
+Like the other **Local** entities, each one is only created when your Powerwall reports its value.
+
+A paired energy site also gets three diagnostic sensors for the grid settings stored on your Powerwall: **Grid code**, the grid connection standard it is set to, **Country**, and **Distributor**, your electricity network company.
+They are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity), and are removed if you remove local control from the energy site.
 
 A paired energy site also gets two diagnostic sensors for its Powerwalls: **Energy left**, the energy stored in them, and **Total pack energy**, their total capacity. **Total pack energy** is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
 Tesla's cloud doesn't report these values, so unlike the other **Local** entities, both are created for every paired energy site.
@@ -409,9 +415,12 @@ Only vehicle controls send commands over Bluetooth. While a paired vehicle that 
 |Sensor|Consumer imported from generator|No|Polling|
 |Sensor|Consumer imported from grid|No|Polling|
 |Sensor|Consumer imported from solar|No|Polling|
+|Sensor|Country|No|Local|
+|Sensor|Distributor|No|Local|
 |Sensor|Energy left|Yes|Local|
 |Sensor|Generator exported|Yes|Polling|
 |Sensor|Generator power|No|Polling|
+|Sensor|Grid code|No|Local|
 |Sensor|Grid exported|Yes|Polling|
 |Sensor|Grid exported from battery|No|Polling|
 |Sensor|Grid exported from generator|No|Polling|
@@ -425,17 +434,24 @@ Only vehicle controls send commands over Bluetooth. While a paired vehicle that 
 |Sensor|Island status|Yes|Polling|
 |Sensor|Load power|Yes|Polling|
 |Sensor|Percentage charged|Yes|Polling|
+|Sensor|PV power|Yes|Local|
 |Sensor|PV string A current|Yes|Local|
+|Sensor|PV string A state|Yes|Local|
 |Sensor|PV string A voltage|Yes|Local|
 |Sensor|PV string B current|Yes|Local|
+|Sensor|PV string B state|Yes|Local|
 |Sensor|PV string B voltage|Yes|Local|
 |Sensor|PV string C current|Yes|Local|
+|Sensor|PV string C state|Yes|Local|
 |Sensor|PV string C voltage|Yes|Local|
 |Sensor|PV string D current|Yes|Local|
+|Sensor|PV string D state|Yes|Local|
 |Sensor|PV string D voltage|Yes|Local|
 |Sensor|PV string E current|Yes|Local|
+|Sensor|PV string E state|Yes|Local|
 |Sensor|PV string E voltage|Yes|Local|
 |Sensor|PV string F current|Yes|Local|
+|Sensor|PV string F state|Yes|Local|
 |Sensor|PV string F voltage|Yes|Local|
 |Sensor|Solar exported|No|Polling|
 |Sensor|Solar generated|Yes|Polling|
@@ -639,6 +655,8 @@ The integration does not wake a sleeping vehicle to fetch data. Updates pause un
 Energy site live status, site information, tariffs, and energy history arrive through the Teslemetry data stream. If you've paired a Powerwall for [local control](#local-powerwall-control), Home Assistant also reads its live values directly over your local network every 5 seconds, and its backup reserve and operation mode every 30 seconds. Whenever your Powerwall can't be reached, Home Assistant uses the cloud values instead. Entity availability still follows the Teslemetry data stream.
 
 For an energy site paired for [local Powerwall control](#local-powerwall-control), the local status entities marked **Local**, such as **Grid OK**, are polled from your Powerwall's status every 10 seconds. The solar string entities, such as **PV string A voltage**, are polled from your Powerwall every 30 seconds.
+
+The **PV power** sensor is also polled from your Powerwall every 30 seconds, and the **Grid code**, **Country**, and **Distributor** sensors every 10 minutes.
 
 The **Energy delivered** sensor of each Wall Connector is the energy it delivered on the current day, in the site's time zone. Teslemetry streams it while a Wall Connector at the site is charging, and once more after charging stops. A charging session counts on the day it started, so a session that continues past midnight adds to the previous day.
 
