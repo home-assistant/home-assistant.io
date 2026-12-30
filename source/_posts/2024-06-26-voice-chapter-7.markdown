@@ -37,11 +37,11 @@ In our [Chapter 6 Livestream](https://www.youtube.com/live/NQIv3nsu7dE?si=9RZy-L
 
 We are proud to announce that microWakeWord has become a collaboration partner of the [Open Home Foundation](https://www.openhomefoundation.org/) (OHF). The foundation owns and supports Home Assistant, ESPHome, and our Text-to-Speech engine, Piper. The collaboration partner status recognizes microWakeWord as an important technology for the Open Home.
 
-Nabu Casa, the company behind Home Assistant Cloud, has no investors and its sole purpose is to serve the Open Home Foundation. The money it earns is used to hire developers to work on Home Assistant and other Open Home projects. They have been a driving force behind voice development and are building their own [ESPHome-based voice hardware](/blog/2024/06/12/roadmap-2024h1/#current-priority-2-make-assist-easier-to-start-with), to allow anyone to enjoy a privacy-focused voice assistant.
+Nabu Casa, the company behind Home Assistant Link (formerly known as Home Assistant Cloud), has no investors and its sole purpose is to serve the Open Home Foundation. The money it earns is used to hire developers to work on Home Assistant and other Open Home projects. They have been a driving force behind voice development and are building their own [ESPHome-based voice hardware](/blog/2024/06/12/roadmap-2024h1/#current-priority-2-make-assist-easier-to-start-with), to allow anyone to enjoy a privacy-focused voice assistant.
 
 Kevin's contributions have already been incredibly valuable to our work with Voice. That's why we're super stoked to announce that Kevin has joined Nabu Casa, where he will initially focus on microWakeWord and voice handling in ESPHome.
 
-To support this work on Home Assistant, ESPHome, voice assistants, and more, consider subscribing to [Home Assistant Cloud](https://www.nabucasa.com/).
+To support this work on Home Assistant, ESPHome, voice assistants, and more, consider subscribing to [Home Assistant Link](https://www.nabucasa.com/).
 
 ### 3x wake words and 2x accuracy <!-- omit in toc -->
 

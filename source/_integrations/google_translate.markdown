@@ -1,20 +1,16 @@
 ---
-title: Google Translate text-to-speech
 description: Instructions on how to set up Google Translate text-to-speech with Home Assistant.
-ha_categories:
-  - ai_voice.speech
 ha_release: 0.35
-ha_iot_class: Cloud Push
 ha_domain: google_translate
-ha_platforms:
-  - tts
-ha_config_flow: true
-ha_integration_type: service
 ---
 
 The **Google Translate text-to-speech** {% term integration %} uses the unofficial [Google Translate text-to-speech engine](https://translate.google.com/) to read text with natural-sounding voices. Despite the name, the integration only does text-to-speech and does not translate the messages you send to it.
 
 {% include integrations/config_flow.md %}
+
+During onboarding, Home Assistant sets up this integration for you, with English (`en`) and the `com` top-level domain.
+To add another language or dialect, [add another service](/common-tasks/general/integrations/#adding-another-instance-of-an-integration).
+You can add one service for each combination of language and top-level domain.
 
 {% details "Supported languages" %}
 
@@ -112,7 +108,7 @@ You can also use supported BCP 47 tags or the 2-2 digit format for your supporte
 
 ## Using Google Translate text-to-speech in automations
 
-To play a message with Google Translate text-to-speech from an automation or a script, use the [**Speak**](/actions/tts.speak/) action and select your Google Translate text-to-speech entity as the target. The entity is named for the language and top-level domain you created it with, for example `tts.google_en_com`.
+To play a message with Google Translate text-to-speech from an automation or a script, use the [**Speak**](/actions/tts.speak/) action and select your Google Translate text-to-speech entity as the target. The entity is named for the language and top-level domain you created it with, for example `tts.google_translate_en_com`. If you set up Google Translate text-to-speech before Home Assistant 2024.9, the entity ID is `tts.google_en_com`.
 
 To use this action from an automation or a script:
 

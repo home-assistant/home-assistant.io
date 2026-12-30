@@ -1,34 +1,20 @@
 ---
-title: Samsung Smart TV
 description: Instructions on how to integrate a Samsung Smart TV into Home Assistant.
-ha_categories:
-  - media_entertainment.tv_streaming
 ha_release: 0.13
-ha_iot_class: Local Push
-ha_config_flow: true
-ha_codeowners:
-  - '@chemelli74'
 ha_domain: samsungtv
-ha_ssdp: true
-ha_platforms:
-  - diagnostics
-  - media_player
-  - remote
-ha_zeroconf: true
-ha_dhcp: true
-ha_integration_type: device
-ha_quality_scale: gold
 ---
 
 The **Samsung Smart TV** {% term integration %} allows you to control a [Samsung Smart TV](https://www.samsung.com/uk/tvs/all-tvs/).
 
+Use cases: turn the TV off when everyone leaves home, pause playback when the doorbell rings, switch to a streaming app or HDMI input from a dashboard, or send remote key sequences from an automation.
+
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
-  host:
-    description: The IP address of the TV.
-  name:
-    description: The friendly name of the TV.
+Host:
+  description: The hostname or IP address of the TV.
+PIN:
+  description: "The PIN displayed on your TV. Only asked for TVs that use the encrypted protocol (some H and J series models). On other models, accept the authorization popup on the TV instead."
 {% endconfiguration_basic %}
 
 ## Supported devices
@@ -51,8 +37,8 @@ The Samsung Smart TV integration provides the following entities and functionali
 - **Volume control**: Adjust volume and mute/unmute
 - **Channel selection**: Change channels directly by number
 - **Source selection**: Switch between TV, HDMI inputs, and applications
-- **Playback control**: Play, pause, stop, and fast forward media
-- **Media information**: Display current channel, source, and playback metadata
+- **Playback control**: Play and pause media
+- **Next and previous track**: Sent to the TV as channel up and channel down
 
 ### Remote
 
@@ -66,32 +52,55 @@ The Samsung Smart TV integration provides the following entities and functionali
 
 {% include integrations/triggers.md %}
 
+## Samsung Smart TV automation examples
+
+Use the **Device is requested to turn on** trigger to decide how your TV turns on. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Turning on the TV with Wake on LAN
+
+Turn on the TV with a magic packet when you turn on the TV from Home Assistant. This example uses the [Wake on LAN](/integrations/wake_on_lan/) integration, so set that up first.
+
+- **Trigger**: Device
+  - **Device**: Your Samsung TV
+  - **Trigger**: Device is requested to turn on
+- **Action**: Send magic packet
+  - **MAC address**: `aa:bb:cc:dd:ee:ff`
+
+{% details "YAML example for turning on the TV with Wake on LAN" %}
+
+Replace `YOUR_TV_DEVICE_ID` with the device ID of your TV, and `aa:bb:cc:dd:ee:ff` with the MAC address of your TV. To find the device ID, go to {% my devices title="**Settings** > **Devices & services** > **Devices**" %} and select your TV: the device ID is the last part of the page address.
+
+<!-- textlint-disable terminology -->
+{% example %}
+automation: |
+  alias: "Turn on living room TV with Wake on LAN"
+  triggers:
+    - trigger: device
+      device_id: YOUR_TV_DEVICE_ID
+      domain: samsungtv
+      type: samsungtv.turn_on
+  actions:
+    - action: wake_on_lan.send_magic_packet
+      data:
+        mac: "aa:bb:cc:dd:ee:ff"
+{% endexample %}
+<!-- textlint-enable terminology -->
+
+{% enddetails %}
+
 ## Data updates
 
-The **SamsungTV** integration uses a local REST API with a WebSocket notification channel for immediate state information for media metadata, playback progress, volume level, and other state information.
-For older TV models that still use the legacy bridge implementation (internally called `SamsungTvBridge`), the integration polls the TV every 10 seconds to retrieve the latest state information.
+The integration polls every TV every 10 seconds to check if it is on. Depending on the model, it uses the local REST API, the WebSocket connection, or the legacy remote connection.
+If the TV supports UPnP, volume level and mute state are pushed to Home Assistant through UPnP events.
 
 ### Turn on action
 
 If the integration knows the MAC address of the TV from discovery, it will attempt to wake it using wake on LAN when calling turn on. Wake on LAN must be enabled on the TV for this to work. If the TV is connected to a smart strip or requires a more complex turn-on process, a `turn_on` action can be provided that will take precedence over the built-in wake on LAN functionality.
 
 You can create an automation from the user interface, from the device create a new automation and select the  **Device is requested to turn on** automation.
-Automations can also be created using an automation action:
-
-```yaml
-# Example configuration.yaml entry
-wake_on_lan: # enables `wake_on_lan` integration
-
-automation:
-  - alias: "Turn On Living Room TV with WakeOnLan"
-    triggers:
-      - trigger: samsungtv.turn_on
-        entity_id: media_player.samsung_smart_tv
-    actions:
-      - action: wake_on_lan.send_magic_packet
-        data:
-          mac: aa:bb:cc:dd:ee:ff
-```
+For an example that uses Wake on LAN, see the [automation that turns on the TV with Wake on LAN](#automation-turning-on-the-tv-with-wake-on-lan).
 
 Any other [actions](/docs/automation/action/) to power on the device can be configured.
 

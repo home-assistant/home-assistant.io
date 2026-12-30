@@ -1,23 +1,7 @@
 ---
-title: MELCloud
 description: MELCloud integration
-ha_categories:
-  - climate.heat_pumps_air_conditioning
 ha_release: 0.106
-ha_iot_class: Cloud Polling
-ha_config_flow: true
 ha_domain: melcloud
-ha_platforms:
-  - binary_sensor
-  - climate
-  - diagnostics
-  - number
-  - select
-  - sensor
-  - water_heater
-ha_integration_type: device
-ha_codeowners:
-  - '@erwindouna'
 ---
 
 The **MELCloud** {% term integration %} integrates Mitsubishi Electric's [MELCloud](https://www.melcloud.com/) enabled devices into Home Assistant.
@@ -192,7 +176,7 @@ When the air conditioner starts cooling, let the vanes swing from side to side, 
   - **Entity**: Living room thermostat
   - **Attribute**: HVAC action
   - **To**: Cooling
-- **Action**: MELCloud: Set vane horizontal
+- **Action**: Set vane horizontal
   - **Target**: Living room air conditioner (`climate.living_room`)
   - **Position**: `swing`
 
@@ -223,7 +207,7 @@ Warm air rises. When the air conditioner starts heating, let the vanes swing up 
 - **Trigger**: State changed
   - **Entity**: Living room air conditioner (`climate.living_room`)
   - **To**: Heat
-- **Action**: MELCloud: Set vane vertical
+- **Action**: Set vane vertical
   - **Target**: Living room air conditioner (`climate.living_room`)
   - **Position**: `swing`
 

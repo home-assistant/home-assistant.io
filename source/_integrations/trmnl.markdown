@@ -1,21 +1,7 @@
 ---
-title: TRMNL
 description: Instructions on how to integrate TRMNL with Home Assistant.
-ha_categories:
-  - productivity_information
 ha_release: 2026.4
-ha_iot_class: Cloud Polling
-ha_config_flow: true
-ha_codeowners:
-  - '@joostlek'
 ha_domain: trmnl
-ha_platforms:
-  - diagnostics
-  - sensor
-  - switch
-  - time
-ha_integration_type: hub
-ha_quality_scale: platinum
 ---
 
 The **TRMNL** {% term integration %} allows you to monitor your [TRMNL](https://usetrmnl.com/) e-paper (e-ink) displays in Home Assistant. TRMNL devices are low-power e-ink displays that show content such as calendars, weather, and custom dashboards at a glance.
@@ -63,31 +49,43 @@ The **TRMNL** integration provides the following entities for each TRMNL device 
 - **Sleep start time**: The time at which the device enters sleep mode.
 - **Sleep end time**: The time at which the device wakes up from sleep mode.
 
-## Examples
+## TRMNL automation examples
 
-### Send a notification when the battery is low
+Use the TRMNL sensors to keep your device running. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
-This automation sends a notification to your phone when the battery level of your TRMNL device drops below 20%.
+{% include docs/paste_yaml_tip.md %}
 
-{% details "Example YAML configuration" %}
+### Automation: Notifying when the battery is low
 
-```yaml
-alias: "Notify when TRMNL battery is low"
-description: >
-  Send a notification when the TRMNL battery level
-  drops below 20%.
-triggers:
-  - trigger: numeric_state
-    entity_id: sensor.your_trmnl_battery
-    below: 20
-actions:
-  - action: notify.send_message
-    target:
-      entity_id: notify.my_device
-    data:
-      title: "TRMNL battery low"
-      message: "Your TRMNL battery is below 20%. Time to charge it."
-```
+Send a notification to your phone when the battery level of your TRMNL device drops below 20%.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Your TRMNL Battery (`sensor.your_trmnl_battery`)
+  - **Below**: `20`
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: `TRMNL battery low`
+  - **Message**: `Your TRMNL battery is below 20%. Time to charge it.`
+
+{% details "YAML example for a notification when the battery is low" %}
+
+Replace the entity IDs with the ones of your TRMNL battery sensor and notification device.
+
+{% example %}
+automation: |
+  alias: "Notify when TRMNL battery is low"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.your_trmnl_battery
+      below: 20
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        title: "TRMNL battery low"
+        message: "Your TRMNL battery is below 20%. Time to charge it."
+{% endexample %}
 
 {% enddetails %}
 

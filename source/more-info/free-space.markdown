@@ -23,11 +23,13 @@ There are several things you can do to free up some space:
 
 ## Viewing the available disk space
 
-Follow these steps to check the available free disk space.
+If you use {% term "Home Assistant Container" %}, check the free disk space with your operating system's tools. Before Home Assistant 2026.12, the **Storage** page was unavailable on installations without the Supervisor. From 2026.12 onward, it shows only the **Database** card on those installations.
 
-1. Go to **{% my storage title="Settings > System > Storage" %}**.
-2. Under disk metrics, hover over the status bar to view the details.
-   - {% icon "mdi:information-outline" %} The **Network storage** section only shows if you have [added network storage](/common-tasks/os/#network-storage).
+If you use {% term "Home Assistant Operating System" %} or another installation with the Supervisor, follow these steps to check the available disk space.
+
+1. Go to {% my storage title="**Settings** > **System** > **Storage**" %}.
+2. Under **Disk metrics**, hover over the status bar to view the details.
+   - {% icon "mdi:information-outline" %} [Network storage](/common-tasks/os/#network-storage) and [local disks](/common-tasks/os/#local-disk-storage) that you have added are listed under **Additional storage**.
 
    ![Screenshot of the "Move datadisk" feature](/images/screenshots/storage_view_free-diskspace.png)
 
@@ -35,9 +37,13 @@ Follow these steps to check the available free disk space.
 
 The Home Assistant database can become very large. Follow these steps to reduce the size of the database.
 
-1. To view the size of the current database, go to {% my system_health title="**Settings** > **System** > **Repairs**" %}.
-   - Select the three dots {% icon "mdi:dots-vertical" %} menu and select **System information**.
-   - Scroll down to the **Recorder**, and check the **Estimated database size (MiB)**.
+The **Database** card is available on all installation types starting with Home Assistant 2026.12. If you use an earlier version, go directly to step 2.
+
+1. To see what uses the most space in the database, go to {% my storage title="**Settings** > **System** > **Storage**" %}.
+   - On the **Database** card, select **Calculate**. This can take a while on a large database.
+   - The card shows the size of the database, its tables, and which entities and statistics use the most space. Sizes are estimates, especially on MariaDB and MySQL.
+   - To find a specific entity, use **Search entities**. To change the settings of an entity, select it in the list.
+   - The card shows when the numbers were calculated. To update them, select **Recalculate**.
 2. [Purge the contents of the database](/integrations/recorder/#service-purge).
 3. To slow down the growth of the database, [filter](/integrations/recorder/#configure-filter) what you send to
 the database.

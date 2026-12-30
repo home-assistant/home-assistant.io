@@ -1,20 +1,7 @@
 ---
-title: Motionblinds
 description: Instructions on how to integrate Motionblinds from Coulisse B.V. into Home Assistant.
-ha_categories:
-  - blinds_curtains
-ha_iot_class: Local Push
 ha_release: 2020.12
 ha_domain: motion_blinds
-ha_codeowners:
-  - '@starkillerOG'
-ha_config_flow: true
-ha_platforms:
-  - button
-  - cover
-  - sensor
-ha_dhcp: true
-ha_integration_type: hub
 ---
 
 The **Motionblinds** {% term integration %} allows you to control [Motionblinds](https://motionblinds.com/) from [Coulisse B.V.](https://coulisse.com/).
@@ -34,7 +21,7 @@ Additionally the following brands have been reported to also work with this inte
 - [Gaviota](https://www.gaviotagroup.com/en/)
 - Havana Shade
 - [Heicko](https://heicko.de/en/tubular-motors/controls/e-smart-home/usb-smart-home-stick-bi-direktional-1-st.html)
-- [Hurrican Shutters Wholesale](https://www.hurricaneshutterswholesale.com/)
+- [Hurricane Shutters Wholesale](https://www.hurricaneshutterswholesale.com/)
 - [Inspired Shades](https://www.inspired-shades.com/)
 - [iSmartWindow](https://www.autoblinds.co.nz/)
 - [Kaiser Nienhaus](https://www.kaiser-nienhaus.de/)
@@ -113,12 +100,12 @@ In the Blindsgalore AMP app go to the home screen, go to settings (three bars in
 
 ### Connector app
 
- To get the API key ([iOS app](https://apps.apple.com/app/id1344058317), [Android app](https://play.google.com/store/apps/details?id=com.smarthome.app.connector)), follow these steps:
- 
-  1. In the left sidebar of the app, open the **Settings** {% icon "mdi:gear-outline" %} (gear icon). 
-  2. Select the **About** page of the Connector app.
-  3. Tap the screen 5 times while being on the **About** page. 
-      - This opens a window with the API key.
+To get the API key ([iOS app](https://apps.apple.com/app/id1344058317), [Android app](https://play.google.com/store/apps/details?id=com.smarthome.app.connector)), follow these steps:
+
+1. In the left sidebar of the app, open the **Settings** {% icon "mdi:gear-outline" %} (gear icon).
+2. Select the **About** page of the Connector app.
+3. Tap the screen 5 times while being on the **About** page.
+   - This opens a window with the API key.
 
 ### Avosdim app
 
@@ -174,6 +161,39 @@ Therefore it is always safe to use any of the actions in Home Assistant with the
 
 {% include integrations/actions.md %}
 
+## Motionblinds automation examples
+
+Use an automation to update your blinds on your own schedule. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Updating the blinds every minute
+
+Update the state of your blinds every minute, for when UDP multicast pushes do not work. Turn off the default polling first, as described in [Bypassing UDP multicast](#bypassing-udp-multicast). You only need one Motionblinds cover in the automation: the others update at the same time.
+
+- **Trigger**: Time pattern
+  - **Minutes**: `/1`
+- **Action**: Update entity
+  - **Entities to update**: Your Motionblinds cover (`cover.motion_shade`)
+
+{% details "YAML example for updating the blinds every minute" %}
+
+Replace the entity ID with the one of any of your Motionblinds covers.
+
+{% example %}
+automation: |
+  alias: "Motionblinds polling automation"
+  triggers:
+    - trigger: time_pattern
+      minutes: "/1"
+  actions:
+    - action: homeassistant.update_entity
+      target:
+        entity_id: cover.motion_shade
+{% endexample %}
+
+{% enddetails %}
+
 ## Troubleshooting
 
 ### Range of the gateway
@@ -200,6 +220,16 @@ For some routers "IGMP snooping" on the used wireless interface needs to be disa
 
 For Ubiquiti routers/access points the "Enable multicast enhancement (IGMPv3)" should be disabled.
 
+### Removing a stale device
+
+If a blind is removed from the gateway or the gateway is reset, its device entry may remain in Home Assistant. To remove the device entry:
+
+1. Go to {% my integration domain="motion_blinds" title="**Settings** > **Devices & services** > **Motionblinds**" %}.
+2. Open the device's info page.
+3. Select **Delete** from the device info menu.
+
+Only blinds that are no longer in the gateway's device list can be removed. The gateway itself and connected blinds cannot be removed.
+
 ### Bypassing UDP multicast
 
 If UDP Multicast does not work in your setup (due to network limitations), this integration can be used in local polling mode.
@@ -212,15 +242,4 @@ Now create an automation with as trigger a time pattern and select your desired 
 As the action select **Perform action** and select **Update entity**, select one of the Motionblinds covers as entity.
 You only have to create one automation with only one Motionblinds cover as entity, the rest will update at the same time.
 
-Example YAML automation for custom polling interval (every minute):
-
-```yaml
-alias: "Motionblinds polling automation"
-triggers:
-  - trigger: time_pattern
-    minutes: "/1"
-actions:
-  - action: homeassistant.update_entity
-    target:
-      entity_id: cover.motion_shade
-```
+For an example, see the [automation that updates the blinds every minute](#automation-updating-the-blinds-every-minute).

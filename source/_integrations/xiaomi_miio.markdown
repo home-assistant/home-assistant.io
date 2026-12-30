@@ -1,36 +1,7 @@
 ---
-title: Xiaomi Home
 description: Instructions on how to integrate Xiaomi devices using the Xiaomi Home integration within Home Assistant.
-ha_categories:
-  - hubs_protocols.smart_home_hubs
-  - climate.air_purifiers_humidifiers
-  - appliances_cleaning.cleaning
-ha_iot_class: Local Polling
 ha_release: 0.51
-ha_codeowners:
-  - '@rytilahti'
-  - '@syssi'
-  - '@starkillerOG'
 ha_domain: xiaomi_miio
-ha_config_flow: true
-ha_zeroconf: true
-ha_platforms:
-  - air_quality
-  - alarm_control_panel
-  - binary_sensor
-  - button
-  - device_tracker
-  - diagnostics
-  - fan
-  - humidifier
-  - light
-  - number
-  - remote
-  - select
-  - sensor
-  - switch
-  - vacuum
-ha_integration_type: hub
 ---
 
 The **Xiaomi Home** {% term integration %} supports the following devices:
@@ -85,6 +56,28 @@ API token:
 {% endconfiguration_basic %}
 
 ## Troubleshooting
+
+{% details "Signing in to the Xiaomi Home account fails" %}
+
+### Symptom: "Could not log in to Xiaomi Home, check the credentials."
+
+Setup or reauthentication fails with this message even though your username and password are correct.
+
+#### Description
+
+Xiaomi may ask for a CAPTCHA or a verification code when another application signs in to your account.
+The integration cannot complete these steps, so it reports a failed login.
+
+#### Resolution
+
+Set up the device manually:
+
+1. Retrieve the device's token with the [Xiaomi Cloud Tokens Extractor](#xiaomi-cloud-tokens-extractor).
+2. During setup, select **Configure manually (not recommended)**, then enter the device's IP address and token.
+
+Gateways that retrieve their subdevices through Xiaomi Home, such as `lumi.gateway.mieu01`, cannot retrieve subdevices this way.
+
+{% enddetails %}
 
 {% details "Devices on different subnets are not discovered" %}
 

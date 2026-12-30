@@ -1,18 +1,7 @@
 ---
-title: Sunsynk
 description: Instructions on how to integrate Sunsynk inverters within Home Assistant.
-ha_categories:
-  - energy.solar_batteries
 ha_release: '2026.10'
-ha_iot_class: Cloud Polling
-ha_config_flow: true
-ha_codeowners:
-  - '@jamesridgway'
 ha_domain: sunsynk
-ha_platforms:
-  - sensor
-ha_integration_type: hub
-ha_quality_scale: bronze
 ---
 
 The **Sunsynk** {% term integration %} gets data from the [Sunsynk](https://www.sunsynk.org) cloud and shows it in Home Assistant.
@@ -137,8 +126,18 @@ automation: |
 
 Turn on a water heater when the solar panels produce more than 3 kW for 10 minutes. Turn it off again when solar power drops below 1 kW.
 
-- **Trigger**: Numeric state: Solar power above 3000 for 10 minutes
-- **Action**: Turn on the water heater switch
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Inverter 1234567890 Solar power (`sensor.inverter_1234567890_solar_power`)
+  - **Above**: 3000
+  - **For at least**: 10 minutes
+  - **Trigger ID**: `on`
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Inverter 1234567890 Solar power (`sensor.inverter_1234567890_solar_power`)
+  - **Below**: 1000
+  - **For at least**: 10 minutes
+  - **Trigger ID**: `off`
+- **Action**: Turn on switch or Turn off switch, depending on the trigger ID, using the template from the YAML example
+  - **Target**: Water heater (`switch.water_heater`)
 
 {% details "YAML example for using excess solar power" %}
 

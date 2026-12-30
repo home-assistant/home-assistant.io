@@ -1,30 +1,9 @@
 ---
-title: HomeWizard
 description: Instructions on how to integrate HomeWizard into Home Assistant.
 ha_release: 2022.2
-ha_categories:
-  - energy.meters_monitoring
-  - water.meters_leak_detection
-  - plugs_switches
-ha_iot_class: Local Polling
-ha_config_flow: true
 ha_domain: homewizard
-ha_codeowners:
-  - '@DCSBL'
-  - '@lexpostma'
-ha_platforms:
-  - button
-  - diagnostics
-  - number
-  - select
-  - sensor
-  - switch
-ha_zeroconf: true
-ha_integration_type: device
-ha_quality_scale: platinum
 works_with:
   - local
-ha_dhcp: true
 ---
 
 Integration for the [HomeWizard](https://www.homewizard.com/) platform. It can collect data locally from HomeWizard products and create them as sensors in Home Assistant. Use this integration to monitor your energy, gas, and water usage to optimize your energy consumption. The information collected by this integration can be used by the [Energy dashboard](/home-energy-management).
@@ -226,8 +205,8 @@ It may happen that you can't find your devices or they won't show up in the inte
     - **Plug-In Battery**: Press the black touch button on the front of the device. You will hear a beep.
     - **kWh Meter**: Press and hold the button with the Wi‑Fi icon for two seconds. Release the button before the display shows "AP".
     - **Energy Socket** and **Watermeter**: they do not require this step.
-2. After pressing the button, you must select **Continue** within 30 seconds to complete the setup. 
-    - If the setup times out, you may need to press the button again.
+2. Setup continues automatically after you press the button. You have five minutes to press it.
+    - If you don't press the button in time, select **Submit** to try again.
     
 ## I can't find entities like voltage, current, or battery group charging strategy
 
