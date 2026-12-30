@@ -83,8 +83,6 @@ The controller has no battery entity.
 
 A battery is shown as normal unless the vendor reports that it is low. If a device has lost its connection, for example because its battery is empty, its battery may still be shown as normal.
 
-If the gateway or the controller has lost its connection, the state of every battery is unknown.
-
 ## Connections
 
 Lost connections are reported by these diagnostic **Binary sensor** entities:
