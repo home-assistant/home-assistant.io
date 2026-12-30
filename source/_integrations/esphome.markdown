@@ -141,6 +141,8 @@ The first time Home Assistant connects to a proxy, the device's YAML mode is hon
 
 ESPHome voice satellites that support Assist timers, such as [Home Assistant Voice Preview Edition](/voice-pe/), expose a [Timer list](/integrations/timer_list/) entity for their voice timers. You can view active timers and start, pause, add time to, or cancel them from a [timer list card](/dashboards/timer-list/) or in automations and scripts.
 
+Timers keep running in Home Assistant when the satellite disconnects, but the satellite misses any changes and finished timers during that time. They are not sent again when it reconnects.
+
 Voice timers are kept in memory only. Reloading the ESPHome integration clears active and paused timers on the satellite, and timers are also lost when Home Assistant restarts.
 
 ## Entity naming and IDs
