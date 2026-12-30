@@ -1,27 +1,7 @@
 ---
-title: Peblar
 description: Instructions on how to integrate Peblar Rocksolid EV Charger with Home Assistant.
-ha_categories:
-  - energy.ev_charging
 ha_release: 2025.1
-ha_iot_class: Local Polling
-ha_config_flow: true
-ha_codeowners:
-  - '@frenck'
 ha_domain: peblar
-ha_platforms:
-  - binary_sensor
-  - button
-  - diagnostics
-  - event
-  - number
-  - select
-  - sensor
-  - switch
-  - update
-ha_integration_type: device
-ha_zeroconf: true
-ha_quality_scale: platinum
 ---
 
 The **Peblar** {% term integration %} integrates the [Peblar Rocksolid EV Charger] into your smart home ecosystem. It enables real-time monitoring of charging status, tracking energy consumption, controlling charging behavior, and integrating EV charging data into the Home Assistant energy dashboard.
@@ -131,11 +111,14 @@ Home Assistant doesn't report a session that was already running when it started
 
 ### Numbers
 
-This integration provides a single number entity: **Charge limit**.
+This integration provides the following number entities.
 
-Using this entity, you can set the maximum current the charger can provide to your electric vehicle. The value of this entity is in amperes (A).
+- **Charge limit**: Using this entity, you can set the maximum current the charger can provide to your electric vehicle. The value of this entity is in amperes (A). The minimum value for this entity is 6 A, and the maximum value is depending on your charger's configuration. The value can be set in increments of 1 A.
 
-The minimum value for this entity is 6A, and the maximum value is depending on your charger's configuration. The value can be set in increments of 1A.
+Two more number entities configure the **Custom solar** charging mode. Both are a power on your grid connection in watts (W), where a negative value means power going out to the grid:
+
+- **Custom solar start threshold**: The net power at which charging starts. The charger's default is -1300 W, so charging begins once your house exports 1300 W, and stops again once it exports less than that. A value closer to zero starts earlier and takes some power from the grid. A positive value lets charging start while your house still draws from the grid, as long as that draw stays below the value you set.
+- **Custom solar grid target**: What the charger aims for on your connection once it is charging. A target of 0 W comes down to charging on your surplus and little else, a negative value keeps some power going out to the grid, and a positive value draws extra from it to charge faster. It is a target rather than a guarantee: the charger never delivers less than 6 A while charging, so with little or no surplus it draws from the grid whatever you set here.
 
 ### Selects
 
@@ -179,11 +162,11 @@ The following options are available:
 - **Fast solar** ({% term state %}: `fast_solar`): The charger will fast charge the electric vehicle with the overproduction of solar energy, but will also use grid power if the solar production is not sufficient.
 - **Smart solar** ({% term state %}: `smart_solar`): The charger will charge the electric vehicle with the overproduction of solar energy, but will also use grid power if the solar production is not sufficient.
 - **Pure solar** ({% term state %}: `pure_solar`): The charger will only charge the electric vehicle with the overproduction of solar energy.
-- **Custom solar** ({% term state %}: `custom_solar`): The charger will charge the electric vehicle on solar energy, using the thresholds and grid power target you set on the charger itself.
+- **Custom solar** ({% term state %}: `custom_solar`): The charger will charge the electric vehicle on solar energy, following the start threshold and grid power target you set yourself in **Custom solar start threshold** and **Custom solar grid target**.
 - **Scheduled** ({% term state %}: `scheduled`): The charger will charge the electric vehicle according to the schedule configured on the charger.
 
 {% note %}
-**Custom solar** is only offered by chargers running firmware 1.10 or later, and only when the charger has a power meter configured. The thresholds are set in the charger's web interface. Home Assistant selects the mode but doesn't change those settings.
+**Custom solar** is only offered by chargers running firmware 1.10 or later, and only when the charger has a power meter configured. The settings it runs on are the **Custom solar** entities described in [numbers](#numbers) and [switches](#switches).
 {% endnote %}
 
 ### Sensors
@@ -254,10 +237,12 @@ This integration provides the following switch entities:
 - **Charge**: This switch allows you to start or stop/pause the charging of your electric vehicle. This can be helpful if you want to temporarily stop charging your electric vehicle, for example, to avoid charging during expensive peak hours.
 - **Force single phase**: This switch can be used to force the charger to use a single phase for charging your electric vehicle. This can be useful if you want to limit your current draw from the charger to a single phase, for example, to prevent overloading your electrical installation.
 - **Keep socket locked**: When enabled, the cable stays locked in the charger. When disabled, the charger releases the cable once your vehicle is disconnected, so anyone can unplug it and take it with them. Turning this on while nothing is plugged in has no immediate effect: the charger locks the cable the next time one is inserted.
+- **Custom solar always charge**: When enabled, the **Custom solar** mode ignores its start threshold. Charging begins as soon as you plug in and follows the grid power target from the first second, with a minimum of 6 A.
 
 {% note %}
 - The **Force single phase** switch is only available if your charger is connected to multiple phases. If your charger is connected to a single-phase power source, this switch will not be created.
 - The **Keep socket locked** switch is only available on Peblar chargers that are equipped with a socket.
+- The **Custom solar always charge** switch entity is only available on chargers that support the **Custom solar** mode, which needs firmware 1.10 or later and a configured power meter. It can be set at any time, and takes effect whenever that mode is selected.
 {% endnote %}
 
 ### Updates
@@ -295,96 +280,137 @@ instantly.
 
 {% include integrations/actions.md %}
 
-## Examples
+## Peblar automation examples
 
-The following examples show how to use the Peblar integration in Home
-Assistant automations. These examples are just a starting point, and you can
-use them as inspiration to create your own automations.
+Use the Peblar entities to get notified about your charger. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
-Feel free to contribute more examples to this documentation ❤️. Have you created a useful automation with your Peblar charger? Consider contributing it to help other users get the most from their integration!
+{% include docs/paste_yaml_tip.md %}
 
-### Notify when a software update is available
+### Automation: Notifying when a software update is available
 
-The following example sends a notification to your mobile device when a software update becomes available for your Peblar charger.
+Send a notification to your mobile device when a software update becomes available for your Peblar charger.
 
-```yaml
-automation:
-  - alias: "Peblar software update available"
-    triggers:
-      - trigger: state
-        entity_id: update.peblar_firmware
-        from: "off"
-        to: "on"
+- **Trigger**: State changed
+  - **Entity**: Peblar EV Charger Firmware (`update.peblar_ev_charger_firmware`)
+  - **From**: Up-to-date
+  - **To**: Update available
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: `Peblar charger update available!`
+  - **Message**: `There is a software update available for your Peblar charger. Log in to the charger's local web interface to install the update.`
 
-    actions:
-      - action: notify.send_message
-        target:
-          entity_id: notify.my_device
-        data:
-          title: "Peblar charger update available!"
-          message: >
-            There is a software update available for your Peblar charger.
-            Please log in to the charger's local web interface to install
-            the update.
-```
+{% details "YAML example for a software update notification" %}
 
-### Automation: notify who started charging
+Replace the entity IDs with the ones of your Peblar firmware update entity and notification device.
 
-The following example sends a notification naming the person whose card started the charging session. The card names come from the charger's own authorization list.
+{% example %}
+automation: |
+  alias: "Peblar software update available"
+  triggers:
+    - trigger: state
+      entity_id: update.peblar_ev_charger_firmware
+      from: "off"
+      to: "on"
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        title: "Peblar charger update available!"
+        message: >
+          There is a software update available for your Peblar charger.
+          Log in to the charger's local web interface to install
+          the update.
+{% endexample %}
 
-```yaml
-automation:
-  - alias: "Peblar charging session started"
-    triggers:
-      - trigger: event.received
-        target:
-          entity_id: event.peblar_ev_charger_session_authorization
-        options:
-          event_type:
-            - session_authorized
+{% enddetails %}
 
-    actions:
-      - action: notify.send_message
-        target:
-          entity_id: notify.my_device
-        data:
-          title: "Charging started"
-          message: >
-            {{ state_attr('event.peblar_ev_charger_session_authorization', 'token') }}
-            started charging.
-```
+### Automation: Notifying who started charging
 
-### Notify when an issue is detected
+Send a notification naming the person whose card started the charging session. The card names come from the charger's own authorization list.
 
-The following example automation will send out a notification when the charger
-detects an error or raises a warning.
+- **Trigger**: Event received
+  - **Target**: Peblar EV Charger Session authorization (`event.peblar_ev_charger_session_authorization`)
+  - **Event type**: Session authorized
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: `Charging started`
+  - **Message**: The name of the card, using the template from the YAML example
 
-```yaml
-automation:
-  - alias: "Peblar issue detected"
-    triggers:
-      - trigger: state
-        entity_id:
-          - binary_sensor.peblar_active_error
-          - binary_sensor.peblar_active_warning
-        from: "off"
-        to: "on"
-      - trigger: state
-        entity_id: sensor.peblar_state
-        to:
-          - "error"
-          - "fault"
+{% details "YAML example for a notification about who started charging" %}
 
-    actions:
-      - action: notify.send_message
-        target:
-          entity_id: notify.my_device
-        data:
-          title: "Peblar charger issue detected!"
-          message: >
-            An issue with your Peblar charger has been detected.
-            Please check the charger's local web interface for more information.
-```
+Replace the entity IDs with the ones of your Peblar session authorization event entity and notification device.
+
+{% example %}
+automation: |
+  alias: "Peblar charging session started"
+  triggers:
+    - trigger: event.received
+      target:
+        entity_id: event.peblar_ev_charger_session_authorization
+      options:
+        event_type:
+          - session_authorized
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        title: "Charging started"
+        message: >
+          {{ state_attr('event.peblar_ev_charger_session_authorization',
+             'token') }} started charging.
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Notifying when an issue is detected
+
+Send a notification when the charger detects an error or raises a warning.
+
+- **Trigger**: State changed
+  - **Entity**: Peblar EV Charger Active errors (`binary_sensor.peblar_ev_charger_active_errors`) and Peblar EV Charger Active warnings (`binary_sensor.peblar_ev_charger_active_warnings`)
+  - **From**: OK
+  - **To**: Problem
+- **Trigger**: State changed
+  - **Entity**: Peblar EV Charger State (`sensor.peblar_ev_charger_state`)
+  - **To**: Error and Fault
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: `Peblar charger issue detected!`
+  - **Message**: `An issue with your Peblar charger has been detected. Check the charger's local web interface for more information.`
+
+{% details "YAML example for a notification when an issue is detected" %}
+
+Replace the entity IDs with the ones of your Peblar entities and notification device.
+
+{% example %}
+automation: |
+  alias: "Peblar issue detected"
+  triggers:
+    - trigger: state
+      entity_id:
+        - binary_sensor.peblar_ev_charger_active_errors
+        - binary_sensor.peblar_ev_charger_active_warnings
+      from: "off"
+      to: "on"
+    - trigger: state
+      entity_id: sensor.peblar_ev_charger_state
+      to:
+        - "error"
+        - "fault"
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        title: "Peblar charger issue detected!"
+        message: >
+          An issue with your Peblar charger has been detected.
+          Check the charger's local web interface for more information.
+{% endexample %}
+
+{% enddetails %}
 
 ## How this integration talks to your charger
 

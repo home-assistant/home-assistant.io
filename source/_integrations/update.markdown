@@ -1,13 +1,10 @@
 ---
-title: Update
 description: Instructions on how to use update entities with Home Assistant.
 ha_release: 2022.4
-ha_quality_scale: internal
 ha_domain: update
-ha_codeowners:
-  - '@home-assistant/core'
-ha_integration_type: entity
 related:
+  - docs: /common-tasks/general/updating/
+    title: Updating Home Assistant, apps, and devices
   - docs: /docs/configuration/customizing-entities/
     title: Customizing devices
   - docs: /dashboards/
@@ -47,6 +44,10 @@ information on the update state:
   and contains the actual version that was skipped.
 - `release_summary`: A summary of the release notes for the update available.
 - `release_url`: A link to the full release announcement for the update available.
+
+## Installing an update
+
+To install, skip, or check updates, refer to [Updating Home Assistant, apps, and devices](/common-tasks/general/updating/).
 
 ## Device class
 
@@ -114,7 +115,8 @@ automation: |
 If you prefer to install updates at a quieter time, this automation checks each
 evening whether an update is still available and starts the installation.
 
-- **Trigger**: Time: 21:00
+- **Trigger**: Time
+  - **At time**: 21:00
 - **Condition**: Update is available
   - **Target**: Office router update
 - **Action**: Install update

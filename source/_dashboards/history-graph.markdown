@@ -9,7 +9,7 @@ related:
   - docs: /dashboards/cards/
     title: Dashboard cards
   - docs: /dashboards/naming/
-    title: Card naming
+    title: Entity and card naming
 ---
 
 The history graph card allows you to display a graph for each of up to eight entities.
@@ -24,7 +24,7 @@ Screenshot of the history graph card, when the sensor has no `unit_of_measuremen
 Screenshot of the history graph card, when the sensor has a `unit_of_measurement` defined.
 </p>
 
-Only the y-axis and logarithmic scale settings can be configured via the user interface. To configure the other options for this card, you need to edit the YAML configuration.
+You can configure all options for this card in the card editor. To choose where entity names appear, turn on **Show entity names**. Then, under **Label position**, select **Beside the graph** or **Below each bar**. **Label position** appears only when at least one entity is shown as bars.
 
 {% include dashboard/edit_dashboard.md %}
 
@@ -55,6 +55,11 @@ show_names:
   description: If false, no entity names are shown in the card.
   type: boolean
   default: true
+label_position:
+  required: false
+  description: "Position of the entity names in timeline graphs. Can be `side` or `below`. With `side`, names are shown in a column next to the timeline. With `below`, each name is shown under its bar, like in the **History** panel, and each row takes more space. If you [resized the card](/dashboards/cards/#resizing-a-card), you might need to give it more rows. Has no effect when `show_names` is `false`."
+  type: string
+  default: side
 logarithmic_scale:
   required: false
   description: If true, numerical values on the Y-axis will be displayed with a logarithmic scale.
@@ -91,7 +96,7 @@ entity:
   type: string
 name:
   required: false
-  description: Overwrites friendly name. Can be a string, or a name configuration object. See [naming documentation](/dashboards/naming/).
+  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [Entity and card naming](/dashboards/naming/).
   type: [string, map, list]
 color:
   required: false
@@ -128,4 +133,18 @@ entities:
     name: "Lounge"
   - entity: sensor.attic_temperature
     name: "Attic"
+```
+
+Instead of typing a name for each entity, you can use a [name object](/dashboards/naming/#name-object) to build the name from the area, device, or entity. This example shows the area of each sensor in the legend, instead of the default name that starts with the device name. If you later rename an area, the legend updates automatically.
+
+```yaml
+type: history-graph
+title: "Humidity per room"
+entities:
+  - entity: sensor.living_room_sensor_humidity
+    name:
+      type: area
+  - entity: sensor.bedroom_sensor_humidity
+    name:
+      type: area
 ```

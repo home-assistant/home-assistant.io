@@ -1,47 +1,8 @@
 ---
-title: ESPHome
 description: Support for ESPHome devices using the native ESPHome API.
 featured: true
-ha_categories:
-  - diy_makers.boards_hardware
 ha_release: 0.85
-ha_iot_class: Local Push
-ha_config_flow: true
-ha_codeowners:
-  - '@jesserockz'
-  - '@kbx81'
-  - '@bdraco'
-  - '@arturpragacz'
 ha_domain: esphome
-ha_zeroconf: true
-ha_platforms:
-  - alarm_control_panel
-  - assist_satellite
-  - binary_sensor
-  - button
-  - camera
-  - climate
-  - cover
-  - date
-  - datetime
-  - diagnostics
-  - event
-  - fan
-  - light
-  - lock
-  - media_player
-  - number
-  - select
-  - sensor
-  - switch
-  - text
-  - time
-  - update
-  - valve
-  - water_heater
-ha_integration_type: device
-ha_dhcp: true
-ha_quality_scale: platinum
 ---
 
 ## Overview
@@ -76,20 +37,22 @@ For detailed information on configuring unsupported or custom devices, consult t
 
 ### Required manual input
 
-To configure an ESPHome device, enter the following information:
+When you manually add an ESPHome device, the first form asks for its host and port.
+Home Assistant then connects to the device and requests an encryption key in a separate step, if needed.
 
 {% configuration_basic %}
 
-host:
+Host:
   description: "IP address or hostname of the ESPHome device. <br> This will be pre-filled if the device was auto-discovered."
-port:
+Port:
   description: "Port used by the ESPHome native API (default: 6053). <br> This will be pre-filled if the device was auto-discovered."
-noise_psk:
-  description: "The pre-shared key used for encryption. <br> This is a 32‑byte base64‑encoded string. Leave blank if native encryption is not enabled."
-password:
-  description: "Device password (deprecated). <br> Use a Noise PSK (encryption key) instead – password support will be removed in a future release."
 
 {% endconfiguration_basic %}
+
+If the device requires encryption and Home Assistant cannot obtain a working key automatically, a separate form asks for the **Encryption key**.
+Enter the key from the device's ESPHome configuration under `api` > `encryption` > `key`.
+
+If setup stops with "Unable to connect to the ESPHome device" before asking for an encryption key, follow the [connection troubleshooting steps](#troubleshooting).
 
 For more information, see the [ESPHome Native API Component documentation](https://esphome.io/components/api/).
 
@@ -114,10 +77,10 @@ An ESPHome device can act as a remote adapter, also called a proxy. It picks up 
 
 An ESPHome device can provide capabilities to the following integrations:
 
-- **Bluetooth** integration: extends the range of Home Assistant, so that it can see and connect to Bluetooth devices all over your home. For more details, refer to the [Bluetooth](/integrations/bluetooth/#remote-adapters-bluetooth-proxies) integration.
+- **Bluetooth** integration: extends the range of Home Assistant, so that it can see and connect to Bluetooth devices all over your home. For more details, refer to the [Bluetooth](/connectivity/bluetooth/#remote-adapters-bluetooth-proxies) integration.
 - **Infrared** integration: sends commands to infrared-controlled devices, such as TVs and air conditioners, and receives signals from handheld remotes. For more details, refer to the [Infrared](/integrations/infrared/) integration.
-- **Radio frequency** integration: sends commands to devices that use sub-GHz radio frequencies, such as remote outlets and string lights. For more details, refer to the [Radio frequency](/integrations/radio_frequency/) integration.
-- **Serial** integration: shares one of the serial ports of the ESPHome device over your network, so that integrations can reach a serial-connected device such as an AV receiver or an energy meter. For more details, refer to the [Serial](/integrations/serial/) integration.
+- **Radio frequency** integration: sends commands to devices that use sub-GHz radio frequencies, such as remote outlets and string lights, and receives signals from devices such as handheld remotes and sensors. For more details, refer to the [Radio frequency](/integrations/radio_frequency/) integration.
+- **Serial** integration: shares one of the serial ports of the ESPHome device over your network, so that integrations can reach a serial-connected device such as an AV receiver or an energy meter. For more details, refer to [serial proxy](/connectivity/serial/#serial-proxy).
 
 Once you add the ESPHome device to Home Assistant, its proxy capabilities become available to the related integrations. You still need to configure the integration that uses the capability, such as selecting the shared serial port.
 
@@ -174,51 +137,104 @@ For ESPHome devices running the [Bluetooth proxy](https://esphome.io/components/
 
 The first time Home Assistant connects to a proxy, the device's YAML mode is honored if it was set to passive; otherwise the proxy starts in **Auto**. After that, the choice saved in Home Assistant takes ownership of the running mode and changing `bluetooth_proxy:` `mode:` in the device YAML no longer affects the running mode.
 
+### Voice timers
+
+ESPHome voice satellites that support Assist timers, such as [Home Assistant Voice Preview Edition](/voice-pe/), expose a [Timer list](/integrations/timer_list/) entity for their voice timers. You can view active timers and start, pause, add time to, or cancel them from a [timer list card](/dashboards/timer-list/) or in automations and scripts.
+
+Voice timers are kept in memory only. Reloading the ESPHome integration clears active and paused timers on the satellite, and timers are also lost when Home Assistant restarts.
+
 ## Entity naming and IDs
 
-- Entity name is a combination of the friendly name (or name if unset) and component name
-- Entity ID is derived from the entity name
-- Unicode characters in names are transliterated to their closest ASCII equivalents for compatibility
+By default, Home Assistant shows each entity of an ESPHome device with the device name, followed by the entity name:
 
-Example with `friendly_name` set:
+- The device name is the `friendly_name` from the `esphome:` block of the device configuration. If `friendly_name` isn't set, Home Assistant uses `name`.
+- The entity name is the `name` of the component, such as a sensor.
+- An entity without a name of its own, such as a component with `name: None`, is the main entity of the device. Home Assistant shows it with the device name only.
+
+To keep names short, follow the [recommendations on entity naming](/docs/configuration/customizing-entities/#recommendations-on-entity-naming-and-related-elements).
+Give the device a name for what it is, and set its location with the [`area`](https://esphome.io/components/esphome/#area-configuration) option instead of adding the room to the device name.
+When Home Assistant first adds the device, it assigns the device to that area, and creates the area if it doesn't exist yet.
+After that, you can change the area of the device in Home Assistant.
+
+Home Assistant generates the entity ID of a new entity from the [entity ID format](/docs/configuration/customizing-entities/#changing-the-entity-id-format-for-new-entities).
+By default, the entity ID of an entity on the ESPHome device combines the area, the device name, and the entity name.
+Unicode characters are transliterated to their closest ASCII equivalents.
+
+Example with `friendly_name` and `area` set:
 
 ```yaml
 esphome:
-   name: "livingroomdesk"
-   friendly_name: "Living room desk"
+  name: "desk"
+  friendly_name: "Desk"
+  area: "Living room"
 
 sensor:
-   name: "Temperature"
+  name: "Temperature"
 ```
 
-The entity will be named `Living room desk Temperature` and will default to having an entity ID of `sensor.living_room_desk_temperature`.
+The device is assigned to the `Living room` area.
+The entity is shown as `Desk Temperature`, and with the default entity ID format, its entity ID is `sensor.living_room_desk_temperature`.
 
 Example without `friendly_name` set:
 
 ```yaml
 esphome:
-   name: "livingroomdesk"
+  name: "desk"
+  area: "Living room"
 
 sensor:
-   name: "Temperature"
+  name: "Temperature"
 ```
 
-The entity will be named `livingroomdesk Temperature` and will default to having an entity ID of `sensor.livingroomdesk_temperature`.
+The entity is shown as `desk Temperature`, and with the default entity ID format, its entity ID is `sensor.living_room_desk_temperature`.
 
 Example with Unicode characters:
 
 ```yaml
 esphome:
-   name: "haloszoba-klima"
-   friendly_name: "Hálószoba klíma"
+  name: "klima"
+  friendly_name: "Klíma"
+  area: "Hálószoba"
 
 sensor:
-   name: "Árvíztűrő tükörfúrógép"
+  name: "Árvíztűrő tükörfúrógép"
 ```
 
-The entity will be named `Hálószoba klíma Árvíztűrő tükörfúrógép` and will default to having an entity ID of `sensor.haloszoba_klima_arvizturo_tukorfurogep`. Note how the Unicode characters are transliterated rather than replaced with underscores.
+The entity is shown as `Klíma Árvíztűrő tükörfúrógép`, and with the default entity ID format, its entity ID is `sensor.haloszoba_klima_arvizturo_tukorfurogep`.
+The Unicode characters are transliterated rather than replaced with underscores.
+
+### Sub-devices
+
+An ESPHome device can group its entities into [sub-devices](https://esphome.io/components/esphome/#sub-devices) with the `devices` option.
+Home Assistant adds each sub-device as a device of its own, depending on its `relation`:
+
+- `child`: The sub-device is a part of the ESPHome device, such as one zone of a controller. Home Assistant adds it as a [child device](/docs/configuration/customizing-entities/#parent-and-child-devices) of the ESPHome device. Its entities are shown with the name of the ESPHome device in front, unless the sub-device has its own area. The same applies to the default entity IDs of these entities.
+- `via`: The sub-device is a separate device that Home Assistant reaches through the ESPHome device, such as a sensor connected over radio frequency. Home Assistant adds it as a separate device connected through the ESPHome device.
+
+If you set `area_id` for a sub-device, Home Assistant assigns the sub-device to that area when it first adds it.
 
 ## Troubleshooting
+
+{% details "Unable to connect to the ESPHome device during setup" %}
+
+### Symptom
+
+After you enter **Host** and **Port**, setup reports "Unable to connect to the ESPHome device" and does not ask for an encryption key.
+
+#### Description
+
+Home Assistant must reach the device's native API before setup can continue.
+This error can occur when the address or port is incorrect, the device is unreachable, or its installed firmware does not enable the native API.
+
+#### Resolution
+
+1. Check that the device is powered on and connected to your network. Confirm its current IP address in your router or the ESPHome device logs, and use that address in **Host**.
+2. Check **Port**. The native API uses port `6053` by default. If you changed `api` > `port` in the device configuration, enter that port instead.
+3. If you manage the device's firmware, check that its ESPHome configuration includes the [native API component](https://esphome.io/components/api/). After adding or changing the `api` section, install the updated firmware on the device; saving the YAML file alone does not update the running firmware.
+4. If Home Assistant and the device are on separate networks, check that your network rules allow Home Assistant to connect to the device's API port over TCP.
+5. Retry setup. Once Home Assistant reaches the API, it can request the encryption key if it still needs it.
+
+{% enddetails %}
 
 ### Viewing live logs
 

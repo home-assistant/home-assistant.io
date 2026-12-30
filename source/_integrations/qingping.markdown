@@ -1,21 +1,7 @@
 ---
-title: Qingping
 description: Instructions on how to integrate Qingping devices into Home Assistant.
-ha_categories:
-  - sensors.temperature_humidity
-  - sensors.air_quality
-ha_bluetooth: true
 ha_release: 2022.9
-ha_iot_class: Local Push
-ha_codeowners:
-  - '@bdraco'
-  - '@tengfeili-qingping'
 ha_domain: qingping
-ha_config_flow: true
-ha_platforms:
-  - binary_sensor
-  - sensor
-ha_integration_type: device
 ---
 
 The **Qingping** {% term integration %} lets you monitor [Qingping](https://qingping.co/) environmental sensors directly over Bluetooth Low Energy. No cloud account or hub is required: the devices broadcast their readings and Home Assistant listens passively.
@@ -75,43 +61,78 @@ Depending on the model, the devices provide the following binary sensors:
 - **Door**: a door or window is open (CGH1).
 - **Problem**: the door has been left open (CGH1).
 
-## Examples
+## Qingping automation examples
 
-In the following examples, replace the entity names with those of your devices.
+Use the Qingping sensors to react to the air quality and to doors in your home. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
-### Turn on ventilation when the CO₂ level is high
+{% include docs/paste_yaml_tip.md %}
 
-```yaml
-automation:
-  - alias: Ventilate when CO₂ is high
-    triggers:
-      - trigger: numeric_state
-        entity_id: sensor.co2_temp_rh_1234_carbon_dioxide
-        above: 1000
-        for:
-          minutes: 5
-    actions:
-      - action: switch.turn_on
-        target:
-          entity_id: switch.ventilation
-```
+### Automation: Turning on ventilation when the CO₂ level is high
 
-### Get notified when a door is left open
+Turn on the ventilation when the CO₂ level stays above 1000 ppm for 5 minutes.
 
-```yaml
-automation:
-  - alias: Door left open
-    triggers:
-      - trigger: state
-        entity_id: binary_sensor.door_window_sensor_1234_door
-        to: "on"
-        for:
-          minutes: 10
-    actions:
-      - action: notify.notify
-        data:
-          message: The door has been open for 10 minutes
-```
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Your CO₂ sensor Carbon dioxide (`sensor.co2_temp_rh_1234_carbon_dioxide`)
+  - **Above**: `1000`
+  - **For at least**: 5 minutes
+- **Action**: Turn on switch
+  - **Target**: Ventilation (`switch.ventilation`)
+
+{% details "YAML example for turning on ventilation when the CO₂ level is high" %}
+
+Replace the entity IDs with the ones of your Qingping CO₂ sensor and ventilation switch.
+
+{% example %}
+automation: |
+  alias: "Ventilate when CO₂ is high"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.co2_temp_rh_1234_carbon_dioxide
+      above: 1000
+      for:
+        minutes: 5
+  actions:
+    - action: switch.turn_on
+      target:
+        entity_id: switch.ventilation
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Notifying when a door is left open
+
+Send a notification when a door has been open for 10 minutes.
+
+- **Trigger**: State changed
+  - **Entity**: Your door sensor Door (`binary_sensor.door_window_sensor_1234_door`)
+  - **To**: Open
+  - **For at least**: 10 minutes
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Message**: `The door has been open for 10 minutes.`
+
+{% details "YAML example for a notification when a door is left open" %}
+
+Replace the entity IDs with the ones of your Qingping door sensor and notification device.
+
+{% example %}
+automation: |
+  alias: "Door left open"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.door_window_sensor_1234_door
+      to: "on"
+      for:
+        minutes: 10
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: "The door has been open for 10 minutes."
+{% endexample %}
+
+{% enddetails %}
 
 ## Data updates
 

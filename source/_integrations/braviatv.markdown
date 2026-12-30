@@ -1,22 +1,7 @@
 ---
-title: Sony Bravia TV
 description: Instructions on how to integrate a Sony Bravia TV into Home Assistant.
-ha_categories:
-  - media_entertainment.tv_streaming
 ha_release: 0.23
-ha_iot_class: Local Polling
-ha_codeowners:
-  - '@bieniu'
-  - '@Drafteed'
 ha_domain: braviatv
-ha_config_flow: true
-ha_platforms:
-  - button
-  - diagnostics
-  - media_player
-  - remote
-ha_ssdp: true
-ha_integration_type: device
 ---
 
 The **Sony Bravia TV** {% term integration %} allows you to control a [Sony Bravia TV](https://www.sony.com/) from Home Assistant. You can turn the TV on and off, change the volume and the input source, open apps, switch TV channels, and send remote control commands, for example from a dashboard or an {% term automation %}.
@@ -212,7 +197,8 @@ These examples show how to open apps, switch channels, and send remote commands 
 
 This automation opens the YouTube app on the Bravia TV every evening.
 
-- **Trigger**: Time: 19:00
+- **Trigger**: Time
+  - **At time**: 19:00
 - **Action**: Play specified media
   - **Target**: Bravia TV media player
   - **Media content ID**: `YouTube`
@@ -241,8 +227,10 @@ automation: |
 
 This automation switches the Bravia TV to channel 11 on weekday mornings.
 
-- **Trigger**: Time: 07:00
-- **Condition**: Time: Monday through Friday
+- **Trigger**: Time
+  - **At time**: 07:00
+- **Condition**: Time
+  - **Days of the week**: Monday, Tuesday, Wednesday, Thursday, Friday
 - **Action**: Play specified media
   - **Target**: Bravia TV media player
   - **Media content ID**: `11`
@@ -279,7 +267,8 @@ automation: |
 
 This automation opens the Bravia TV home screen, waits briefly, and then sends the `Down` command.
 
-- **Trigger**: Time: 20:00
+- **Trigger**: Time
+  - **At time**: 20:00
 - **Action**: Send remote command
   - **Target**: Bravia TV remote
   - **Command**: `Home`

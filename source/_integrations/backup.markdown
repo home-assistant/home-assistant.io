@@ -1,19 +1,7 @@
 ---
-title: Backup
 description: Create and restore backups of your Home Assistant installation.
-ha_categories:
-  - computers_network
 ha_release: 2022.4
-ha_quality_scale: internal
 ha_domain: backup
-ha_codeowners:
-  - '@home-assistant/core'
-ha_iot_class: Calculated
-ha_platforms:
-  - diagnostics
-  - event
-  - sensor
-ha_integration_type: service
 related:
   - docs: /common-tasks/general/backups/
     title: Backups
@@ -25,7 +13,7 @@ related:
     title: Backup emergency kit
 ---
 
-The **Backup** {% term integration %} creates and restores backups across all [installation types](/installation/#about-installation-types).
+The **Backup** {% term integration %} creates and restores backups across all [installation types](/installation/how-home-assistant-runs/#installation-types).
 
 To learn how to create and restore a backup, refer to the backup section under [common tasks](/common-tasks/general/backups/).
 
@@ -89,7 +77,15 @@ The date and time of the last automatic backup that Home Assistant tried to crea
 
 The date and time of the last automatic backup that Home Assistant created successfully.
 
+### Last successful automatic backup size
+
+The size of the last successful automatic backup, as it was created. You can use it to follow how the size of your backups changes over time, for example after changing what is included in them.
+
 ## Backup automation examples
+
+Use the backup event entity to react when a backup finishes or fails. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
 
 ### Automation: Get notified when a backup fails
 

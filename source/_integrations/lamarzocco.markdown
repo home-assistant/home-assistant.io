@@ -1,28 +1,7 @@
 ---
-title: La Marzocco
 description: Instructions on how to integrate your La Marzocco coffee machine with Home Assistant.
 ha_release: 2024.2
-ha_categories:
-  - appliances_cleaning.cooking
-ha_iot_class: Cloud Push
-ha_config_flow: true
 ha_domain: lamarzocco
-ha_platforms:
-  - binary_sensor
-  - button
-  - calendar
-  - diagnostics
-  - number
-  - select
-  - sensor
-  - switch
-  - update
-ha_bluetooth: true
-ha_dhcp: true
-ha_codeowners:
-  - '@zweckj'
-ha_integration_type: device
-ha_quality_scale: platinum
 ---
 
 This {% term integration %} interacts with [La Marzocco](https://lamarzocco.com/it/en/) coffee machines through calls to the La Marzocco cloud API.
@@ -57,7 +36,9 @@ Offline mode:
 
 By default, this integration will receive push updates from the cloud about its general status. If that is not possible it will query the cloud every 15 seconds for an update of general machine information, every 15 minutes for new statistics, every 30 minutes for updated schedules and every 8 hours for a firmware update.
 
-If your host has access to a Bluetooth adapter and your machine is within range, the integration can request updates through Bluetooth. This Bluetooth mode starts automatically if internet access is not available, or when you enable the **offline mode** option.
+If your host has access to a Bluetooth adapter and your machine is within range, the integration can request updates through Bluetooth. The integration will always try to send commands over Bluetooth first. If the machine is turned on, the Bluetooth connection will be held active to enable real-time updates for the **Brewing active** sensor.
+
+There is also a "Bluetooth only" mode. This Bluetooth mode starts automatically if internet access is not available, or when you enable the **Offline mode** option.
 In **offline mode**, most entities will become unavailable. Only those marked with <iconify-icon inline title="Bluetooth" icon="material-symbols:bluetooth"></iconify-icon> in the table below ([Available platforms & entities](#available-platforms--entities)) will remain available. While in **offline mode**, Home Assistant requests an update from your machine every 60 seconds.
 
 # Available platforms & entities
@@ -99,9 +80,10 @@ In **offline mode**, most entities will become unavailable. Only those marked wi
 | Binary sensor name | Description | Available for machines |  Retrievable from | Remarks |
 |------------------- |-------------| ---------------------- | ----------------- | ------- |
 | **Water tank empty** | Indicates whether the water tank needs a refill. | `all` | {% icon "material-symbols:cloud-outline" title="La Marzocco Cloud" %} | - |
-| **Brewing active** | Is on if you are in the process of making coffee. | `all` | {% icon "material-symbols:cloud-outline" title="La Marzocco Cloud" %} | - |
+| **Brewing active** | Is on if you are in the process of making coffee. | `all` | {% icon "material-symbols:cloud-outline" title="La Marzocco Cloud" %} <iconify-icon inline title="Bluetooth" icon="material-symbols:bluetooth"></iconify-icon> | - |
 | **Backflush enabled** | Is on if you started the backflushing process. | `all` | {% icon "material-symbols:cloud-outline" title="La Marzocco Cloud" %}| - |
 | **WebSocket connected** | Track your connection to the cloud WebSocket for real time updates. | `all` | {% icon "material-symbols:cloud-outline" title="La Marzocco Cloud" %}| [Disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity). |
+| **Bluetooth connected** | Track your connection over Bluetooth for local updates. | `all` | <iconify-icon inline title="Bluetooth" icon="material-symbols:bluetooth"></iconify-icon> | [Disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity). |
 
 ## Sensors
 
@@ -151,39 +133,50 @@ Currently, only devices from the **"Home"** range are supported:
 - Control your smart coffee scales (tare/timer start) when a brew starts.
 - Turn on lights next to the machine while a brew is running.
 
-## Automations
+## La Marzocco automation examples
 
-Get started with these automation examples.
+Use the La Marzocco switches to prepare your machine the way you like it. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
-### Turn steamboiler on when machine is turned on
+{% include docs/paste_yaml_tip.md %}
 
-I often drink milk beverages in the morning and espresso in the afternoon, but forget to re-enable the steamboiler again, so this automation ensures that the steam boiler is always turned on, when the machine is turned on.
+### Automation: Turning on the steam boiler when the machine turns on
 
-{% details "Example YAML configuration" %}
+Make sure the steam boiler is on whenever the machine turns on. This helps if you turn off the steam boiler for espresso in the afternoon but want it back for milk drinks the next morning.
 
-```yaml
-alias: Turn steamboiler on when machine is turned on
-description: Ensure the steamboiler is on, when the machine gets turned on
-triggers:
-  - trigger: state
-    entity_id:
-      - switch.mr000000
-    from: "off"
-    to: "on"
-conditions:
-  - condition: state
-    entity_id: switch.mr000000_steam_boiler
-    state: "off"
-actions:
-  - action: switch.turn_on
-    target:
+- **Trigger**: State changed
+  - **Entity**: Your machine (`switch.mr000000`)
+  - **From**: Off
+  - **To**: On
+- **Condition**: State
+  - **Entity**: Your machine Steam boiler (`switch.mr000000_steam_boiler`)
+  - **State**: Off
+- **Action**: Turn on switch
+  - **Target**: Your machine Steam boiler (`switch.mr000000_steam_boiler`)
+
+{% details "YAML example for turning on the steam boiler" %}
+
+Replace the entity IDs with the ones of your machine.
+
+{% example %}
+automation: |
+  alias: "Turn on the steam boiler when the machine turns on"
+  triggers:
+    - trigger: state
+      entity_id: switch.mr000000
+      from: "off"
+      to: "on"
+  conditions:
+    - condition: state
       entity_id: switch.mr000000_steam_boiler
-    data: {}
-mode: single
+      state: "off"
+  actions:
+    - action: switch.turn_on
+      target:
+        entity_id: switch.mr000000_steam_boiler
+{% endexample %}
 
-```
 {% enddetails %}
-  
+
 ## Known Limitations
 
 - Only La Marzocco native app accounts are supported, social logins (Google, Apple & WeChat) are not supported

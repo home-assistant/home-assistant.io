@@ -1,31 +1,7 @@
 ---
-title: Netatmo
 description: Instructions on how to integrate Netatmo integration into Home Assistant.
-ha_categories:
-  - climate.thermostats_heating
-  - security_safety.cameras
-  - weather_alerts
 ha_release: '0.20'
-ha_iot_class: Cloud Polling
-ha_codeowners:
-  - '@cgtobi'
-ha_config_flow: true
 ha_domain: netatmo
-ha_homekit: true
-ha_platforms:
-  - binary_sensor
-  - button
-  - camera
-  - climate
-  - cover
-  - diagnostics
-  - fan
-  - light
-  - select
-  - sensor
-  - switch
-ha_integration_type: hub
-ha_quality_scale: bronze
 ---
 
 [Netatmo](https://www.netatmo.com/) is a smart home brand from the Legrand group that makes connected devices for the home, including weather stations, indoor and outdoor cameras, video doorbells, smart thermostats and radiator valves, air quality monitors, and Legrand and BTicino electrical products such as switches, dimmers, and power plugs.
@@ -81,7 +57,7 @@ Not all covers support this functionality, and we cannot automatically determine
 
 The `netatmo` camera platform is consuming the information provided by a [Netatmo Smart Indoor](https://www.netatmo.com/smart-indoor-camera), [Outdoor](https://www.netatmo.com/smart-outdoor-camera) and [Netatmo Smart Video Doorbell](https://www.netatmo.com/smart-video-doorbell) camera. This integration allows you to view the current live stream created by the camera (exception: video doorbell).
 
-The doorbell is currently not supported with the Home Assistant Cloud link mode (configured in the integration). Please use a [Netatmo dev account](#development--testing-with-your-own-client-id). Note that: if you have already created the Netatmo integration, you must remove it and configure it with the Netatmo dev account as explained in the previous link. Then you will see a Smart Doorbell device with a camera sensor.
+The doorbell is currently not supported with the Home Assistant Link mode (configured in the integration). Please use a [Netatmo dev account](#development--testing-with-your-own-client-id). Note that: if you have already created the Netatmo integration, you must remove it and configure it with the Netatmo dev account as explained in the previous link. Then you will see a Smart Doorbell device with a camera sensor.
 
 ## Climate
 
@@ -117,7 +93,7 @@ The Netatmo backend sends instant events to Home Assistant by using webhooks whi
 [Netatmo Smart Indoor Air Quality Monitor](https://www.netatmo.com/smart-indoor-air-quality-monitor) or [Netatmo Public Weather Stations](https://weathermap.netatmo.com/).
 
 {% warning %}
-Netatmo webhook events have known issues with Home Assistant Cloud Link.
+Netatmo webhook events have known issues with Home Assistant Link.
 It is therefore recommended to use [an individual development account](#development--testing-with-your-own-client-id).
 {% endwarning %}
 
@@ -127,86 +103,7 @@ Events coming in from Netatmo will be available as an event in Home Assistant an
 
 You can find the available event types at the [official Netatmo API documentation](https://dev.netatmo.com/apidocumentation/security#events).
 
-Example:
-
-```yaml
-# Example automation for webhooks based Netatmo events
-- alias: "Netatmo event example"
-  description: "Count all events pushed by the Netatmo API"
-  triggers:
-    - trigger: event
-      event_type: netatmo_event
-  actions:
-    - action: counter.increment
-      entity_id: counter.event_counter
-```
-
-Example:
-
-```yaml
-# Example automation for Netatmo Welcome
-- alias: "Motion at home"
-  description: "Motion detected at home"
-  triggers:
-    - trigger: event
-      event_type: netatmo_event
-      event_data:
-        type: movement
-  actions:
-    - action: persistent_notification.create
-      data:
-        message: >
-          {{ trigger.event.data["data"]["message"] }}  
-          at {{ trigger.event.data["data"]["home_name"] }}
-        title: "Netatmo event"
-```
-
-Example:
-
-```yaml
-# Example automation for Netatmo Presence
-- alias: "Motion at home"
-  description: "Motion detected at home"
-  triggers:
-    - trigger: event
-      event_type: netatmo_event
-      event_data:
-        type: human # other possible types: animal, vehicle
-  actions:
-    - action: persistent_notification.create
-      data:
-        message: >
-          {{ trigger.event.data["data"]["message"] }}  
-          at {{ trigger.event.data["data"]["home_name"] }}
-        title: Netatmo event
-```
-
-Example:
-
-```yaml
-# Example automation
-- alias: "Door or window open or movement"
-  description: "Notifies which door or window is open or was moved"
-  triggers:
-    - trigger: event
-      event_type: netatmo_event
-      event_data:
-        type: tag_open
-    - trigger: event
-      event_type: netatmo_event
-      event_data:
-        type: tag_big_move
-    - trigger: event
-      event_type: netatmo_event
-      event_data:
-        type: tag_small_move
-  actions:
-    - action: persistent_notification.create
-      data:
-        message: >
-          {{ trigger.event.data["data"]["message"] }}
-        title: "Netatmo event"
-```
+For examples, see the [Netatmo automation examples](#netatmo-automation-examples).
 
 ## Device triggers
 
@@ -230,6 +127,147 @@ The following device triggers are available:
   - Target temperature set manually
   - Has resumed its schedule
   - Switched to "{subtype}" (subtype: Schedule, Frost guard, or Away)
+
+## Netatmo automation examples
+
+Use the Netatmo webhook events to react to what your cameras and sensors detect. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Counting Netatmo events
+
+Count all events that the Netatmo API pushes to Home Assistant, with a [counter](/integrations/counter/) helper.
+
+- **Trigger**: Manual event received
+  - **Event type**: `netatmo_event`
+- **Action**: Increment counter
+  - **Target**: Event counter (`counter.event_counter`)
+
+{% details "YAML example for counting Netatmo events" %}
+
+Replace the entity ID with the one of your counter.
+
+{% example %}
+automation: |
+  alias: "Netatmo event example"
+  triggers:
+    - trigger: event
+      event_type: netatmo_event
+  actions:
+    - action: counter.increment
+      target:
+        entity_id: counter.event_counter
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Notifying on movement at home
+
+Create a notification when a Netatmo Smart Indoor Camera detects movement.
+
+- **Trigger**: Manual event received
+  - **Event type**: `netatmo_event`
+  - **Event data**: `type: movement`
+- **Action**: Create persistent notification
+  - **Title**: `Netatmo event`
+  - **Message**: The event message and home name, using the template from the YAML example
+
+{% details "YAML example for a notification on movement at home" %}
+
+{% example %}
+automation: |
+  alias: "Motion at home"
+  triggers:
+    - trigger: event
+      event_type: netatmo_event
+      event_data:
+        type: movement
+  actions:
+    - action: persistent_notification.create
+      data:
+        title: "Netatmo event"
+        message: >
+          {{ trigger.event.data.data.message }}
+          at {{ trigger.event.data.data.home_name }}
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Notifying when a person is detected outside
+
+Create a notification when a Netatmo Smart Outdoor Camera detects a person. To react to animals or vehicles instead, use the `animal` or `vehicle` type.
+
+- **Trigger**: Manual event received
+  - **Event type**: `netatmo_event`
+  - **Event data**: `type: human`
+- **Action**: Create persistent notification
+  - **Title**: `Netatmo event`
+  - **Message**: The event message and home name, using the template from the YAML example
+
+{% details "YAML example for a notification when a person is detected outside" %}
+
+{% example %}
+automation: |
+  alias: "Person detected outside"
+  triggers:
+    - trigger: event
+      event_type: netatmo_event
+      event_data:
+        type: human
+  actions:
+    - action: persistent_notification.create
+      data:
+        title: "Netatmo event"
+        message: >
+          {{ trigger.event.data.data.message }}
+          at {{ trigger.event.data.data.home_name }}
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Notifying when a door or window opens or moves
+
+Create a notification that says which door or window was opened or moved.
+
+- **Trigger**: Manual event received
+  - **Event type**: `netatmo_event`
+  - **Event data**: `type: tag_open`
+- **Trigger**: Manual event received
+  - **Event type**: `netatmo_event`
+  - **Event data**: `type: tag_big_move`
+- **Trigger**: Manual event received
+  - **Event type**: `netatmo_event`
+  - **Event data**: `type: tag_small_move`
+- **Action**: Create persistent notification
+  - **Title**: `Netatmo event`
+  - **Message**: The event message, using the template from the YAML example
+
+{% details "YAML example for a notification when a door or window opens or moves" %}
+
+{% example %}
+automation: |
+  alias: "Door or window open or movement"
+  triggers:
+    - trigger: event
+      event_type: netatmo_event
+      event_data:
+        type: tag_open
+    - trigger: event
+      event_type: netatmo_event
+      event_data:
+        type: tag_big_move
+    - trigger: event
+      event_type: netatmo_event
+      event_data:
+        type: tag_small_move
+  actions:
+    - action: persistent_notification.create
+      data:
+        title: "Netatmo event"
+        message: "{{ trigger.event.data.data.message }}"
+{% endexample %}
+
+{% enddetails %}
 
 ## Development / Testing with your own client ID
 

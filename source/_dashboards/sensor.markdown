@@ -9,7 +9,7 @@ related:
   - docs: /dashboards/cards/
     title: Dashboard cards
   - docs: /dashboards/naming/
-    title: Card naming
+    title: Entity and card naming
 ---
 
 The sensor card gives you a quick overview of a sensor's state with an optional graph to visualize change over time.
@@ -42,8 +42,13 @@ icon:
   type: string
 name:
   required: false
-  description: Overwrites friendly name. Can be a string, or a name configuration object. See [naming documentation](/dashboards/naming/).
+  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [Entity and card naming](/dashboards/naming/).
   type: [string, map, list]
+color: 
+  required: false 
+  description: Color of the icon and graph when the entity is active. Can be a theme color name (such as `primary`, `red`, or `teal`) or any CSS color code.
+  type: string 
+  default: state
 graph:
   required: false
   description: Type of graph (`none` or `line`).

@@ -1,16 +1,7 @@
 ---
-title: Remember The Milk
 description: Instructions on how to use Remember The Milk with Home Assistant.
-ha_categories:
-  - productivity_information.calendars_todos
-ha_iot_class: Cloud Polling
 ha_release: 0.57
 ha_domain: remember_the_milk
-ha_integration_type: service
-ha_config_flow: true
-ha_platforms:
-  - todo
-ha_quality_scale: legacy
 related:
   - docs: /integrations/todo
     title: To-do list integration documentation
@@ -18,8 +9,6 @@ related:
     title: List of to-do list integrations
   - docs: /dashboards/todo-list/
     title: To-do list card
-ha_codeowners:
-  - '@MartinHjelmare'
 ---
 
 The **Remember The Milk** {% term integration %} connects your [Remember The Milk](https://www.rememberthemilk.com) (<abbr title="Remember The Milk">RTM</abbr>) account to Home Assistant. Your RTM lists appear as [to-do lists](/integrations/todo/) in Home Assistant, so you can manage list items from the **To-do list** dashboard or the [**To-do list** card](/dashboards/todo-list/) and add tasks from automations. The integration supports connecting several Remember The Milk accounts.
@@ -73,31 +62,63 @@ Removing a list in Home Assistant also deletes it from your Remember The Milk ac
 
 {% include integrations/actions.md %}
 
-## Automation example
+## Remember The Milk automation examples
 
-Here's an example for an automation that creates a new task whenever `sensor.mysensor` is `on` and completes it when the sensor reports `off`. This way it reminds you to switch it off. By using the `entity_id` as ID for the task, you can use the same rule also for multiple sensors.
+These two automations work together: the first one creates a task whenever `sensor.mysensor` is `on`, and the second one completes it when the sensor reports `off`. This way, the task reminds you to switch it off. By using the `entity_id` as ID for the task, you can use the same rule also for multiple sensors. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using each of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Creating a task when a sensor turns on
+
+- **Trigger**: State changed
+  - **Entity**: My sensor (`sensor.mysensor`)
+  - **To**: On
+- **Action**: `remember_the_milk.my_rtm_username_create_task`
+  - **Name**: The template from the YAML example, with the entity ID of the sensor
+  - **ID**: The template from the YAML example, which uses the entity ID of the sensor
+
+{% details "YAML example for creating a task when a sensor turns on" %}
 
 {% example %}
 automation: |
-  alias: "Match fan to ceiling light"
-    - triggers:
-        - trigger: state
-          entity_id: sensor.mysensor
-          to: "on"
-      actions:
-        - action: remember_the_milk.my_rtm_username_create_task
-          data:
-            name: "Please switch off {{ trigger.entity_id }}"
-            id: "{{ trigger.entity_id }}"
-    - triggers:
-        - trigger: state
-          entity_id: sensor.mysensor
-          to: "off"
-      actions:
-        - action: remember_the_milk.my_rtm_username_complete_task
-          data:
-            id: "{{ trigger.entity_id }}"
+  alias: "Create a task when the sensor turns on"
+  triggers:
+    - trigger: state
+      entity_id: sensor.mysensor
+      to: "on"
+  actions:
+    - action: remember_the_milk.my_rtm_username_create_task
+      data:
+        name: "Switch off {{ trigger.entity_id }}"
+        id: "{{ trigger.entity_id }}"
 {% endexample %}
+
+{% enddetails %}
+
+### Automation: Completing the task when the sensor turns off
+
+- **Trigger**: State changed
+  - **Entity**: My sensor (`sensor.mysensor`)
+  - **To**: Off
+- **Action**: `remember_the_milk.my_rtm_username_complete_task`
+  - **ID**: The template from the YAML example, which uses the entity ID of the sensor
+
+{% details "YAML example for completing the task when the sensor turns off" %}
+
+{% example %}
+automation: |
+  alias: "Complete the task when the sensor turns off"
+  triggers:
+    - trigger: state
+      entity_id: sensor.mysensor
+      to: "off"
+  actions:
+    - action: remember_the_milk.my_rtm_username_complete_task
+      data:
+        id: "{{ trigger.entity_id }}"
+{% endexample %}
+
+{% enddetails %}
 
 ## Removing the integration
 

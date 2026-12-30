@@ -1,20 +1,7 @@
 ---
-title: RDW
 description: Instructions on how to integrate RDW vehicle information with Home Assistant.
-ha_categories:
-  - vehicles_transport.cars_evs
 ha_release: 2021.12
-ha_iot_class: Cloud Polling
-ha_config_flow: true
-ha_codeowners:
-  - '@frenck'
-  - '@joostlek'
 ha_domain: rdw
-ha_platforms:
-  - binary_sensor
-  - diagnostics
-  - sensor
-ha_integration_type: service
 ---
 
 The **RDW** {% term integration %} connects with the [RDW](https://www.rdw.nl) (Netherlands Vehicle Authority) open data service to retrieve and monitor information about your Dutch registered vehicles in Home Assistant. RDW is the government organization responsible for vehicle registration, licensing, supervision, and enforcement in the Netherlands.
@@ -53,27 +40,46 @@ The **RDW** integration provides the following entities for your vehicle:
 - **APK expiration**: The date when your vehicle's periodic technical inspection (APK) expires.
 - **Ascription date**: The date when your vehicle was registered to its current owner.
 
-## Examples
+## RDW automation examples
 
-### Creating a vehicle recall alert automation
+Use the RDW binary sensors to stay informed about your vehicle. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
-This automation sends you an important notification when the RDW reports a safety recall for your vehicle:
+{% include docs/paste_yaml_tip.md %}
 
-```yaml
-automation:
-  - alias: "Vehicle recall alert"
-    triggers:
-      - trigger: state
-        entity_id: binary_sensor.rdw_ab123c_pending_recall
-        to: "on"
-    actions:
-      - action: notify.send_message
-        target:
-          entity_id: notify.my_device
-        data:
-          title: "Vehicle recall alert"
-          message: "Your vehicle has a pending safety recall. Please contact your dealer."
-```
+### Automation: Sending a vehicle recall alert
+
+Send a notification when the RDW reports a safety recall for your vehicle.
+
+- **Trigger**: State changed
+  - **Entity**: Your vehicle Pending recall (`binary_sensor.skoda_ab123c_pending_recall`)
+  - **To**: Problem
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: `Vehicle recall alert`
+  - **Message**: `Your vehicle has a pending safety recall. Contact your dealer.`
+
+{% details "YAML example for a vehicle recall alert" %}
+
+Replace the entity IDs with the ones of your vehicle's Pending recall binary sensor and notification device. The entity ID starts with the brand and license plate of your vehicle.
+
+{% example %}
+automation: |
+  alias: "Vehicle recall alert"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.skoda_ab123c_pending_recall
+      to: "on"
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        title: "Vehicle recall alert"
+        message: >
+          Your vehicle has a pending safety recall. Contact your dealer.
+{% endexample %}
+
+{% enddetails %}
 
 ## Data updates
 

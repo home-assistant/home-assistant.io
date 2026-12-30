@@ -1,21 +1,7 @@
 ---
-title: Onkyo
 description: Instructions on how to integrate Onkyo and some Pioneer receivers into Home Assistant.
-ha_categories:
-  - media_entertainment.speakers_audio
-ha_codeowners:
-  - '@arturpragacz'
-  - '@eclair4151'
-ha_config_flow: true
 ha_domain: onkyo
-ha_integration_type: device
-ha_iot_class: Local Push
-ha_platforms:
-  - media_player
-  - switch
 ha_release: 0.17
-ha_ssdp: true
-ha_quality_scale: bronze
 ---
 
 The **Onkyo** {% term integration %} allows you to control [Onkyo](https://www.onkyo.com) and [Integra](http://www.integrahometheater.com) (from 2011 onward) and also [Pioneer](https://www.pioneerelectronics.com) (from 2016 onward) receivers using Home Assistant.
@@ -87,6 +73,26 @@ script:
 Network receivers from Onkyo and Integra are supported starting with models from the year 2011. Pioneer network receivers are supported starting with models from 2016.
 
 ## Troubleshooting
+
+{% details "The receiver disconnects repeatedly" %}
+
+### Symptom: The receiver disconnects from Home Assistant repeatedly
+
+The logs may show `Disconnect detected` with an `IncompleteReadError` from `aioonkyo.receiver`.
+
+#### Description
+
+Some receivers, including the TX-RZ30, allow only one eISCP connection per host.
+When another program on the Home Assistant host opens a connection to the receiver, the receiver can close the integration's existing connection.
+Programs on other computers in your network are not affected and can stay connected at the same time.
+
+#### Resolution
+
+1. Check for other programs on the Home Assistant host that connect to the receiver on TCP port `60128`. These can include custom integrations, `shell_command` or `command_line` scripts, and apps or containers using host networking.
+2. Stop or disable those additional connections and use the Onkyo integration to control the receiver.
+3. Check whether the receiver stays connected and the disconnect warnings stop. If they continue, check the receiver's network connection and power cycle it.
+
+{% enddetails %}
 
 ### No entities created
 

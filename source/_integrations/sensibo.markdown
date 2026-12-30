@@ -1,31 +1,7 @@
 ---
-title: Sensibo
 description: Instructions on how to integrate Sensibo A/C controller into Home Assistant.
-ha_categories:
-  - climate.heat_pumps_air_conditioning
-  - climate.air_purifiers_humidifiers
-  - sensors.air_quality
 ha_release: 0.44
-ha_iot_class: Cloud Polling
-ha_config_flow: true
-ha_codeowners:
-  - '@andrey-git'
-  - '@gjohansson-ST'
 ha_domain: sensibo
-ha_platforms:
-  - binary_sensor
-  - button
-  - climate
-  - diagnostics
-  - number
-  - select
-  - sensor
-  - switch
-  - update
-ha_homekit: true
-ha_dhcp: true
-ha_integration_type: hub
-ha_quality_scale: platinum
 ---
 
 The **Sensibo** {% term integration %} integrates [Sensibo](https://sensibo.com) devices into Home Assistant.
@@ -160,37 +136,29 @@ Depending on device support, some entities might not be available as the device 
 
 {% include integrations/actions.md %}
 
-## Examples
+## Sensibo automation examples
 
-### Template switch to turn HVAC device on or off
+Use the Sensibo actions to control your HVAC device from your automations. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
-A simple switch which has `heat` or `off` as mode.
+{% include docs/paste_yaml_tip.md %}
 
-```yaml
-switch:
-  - platform: template
-    switches:
-      ac:
-        friendly_name: "AC"
-        value_template: "{{ is_state('climate.ac', 'heat') }}"
-        turn_on:
-          action: climate.set_hvac_mode
-          target:
-            entity_id: climate.ac
-          data:
-            hvac_mode: "heat"
-        turn_off:
-          action: climate.set_hvac_mode
-          target:
-            entity_id: climate.ac
-          data:
-            hvac_mode: "off"
-```
+### Automation: Starting a 30-minute timer when you get home
 
-### Start the timer for 30 minutes when I get home
+Start a 30-minute timer on the HVAC device when you arrive home.
 
-```yaml
-automation:
+- **Trigger**: Zone entered
+  - **Target**: Me (`person.me`)
+  - **Zone**: Home (`zone.home`)
+- **Action**: Enable timer
+  - **Target**: Your HVAC device (`climate.hvac_device`)
+  - **Minutes**: `30`
+
+{% details "YAML example for starting a 30-minute timer when you get home" %}
+
+Replace the entity IDs with the ones of your person and Sensibo device.
+
+{% example %}
+automation: |
   alias: "Example timer"
   triggers:
     - trigger: zone.entered
@@ -200,22 +168,43 @@ automation:
         zone: zone.home
   actions:
     - action: sensibo.enable_timer
-      data:
-        minutes: 30
       target:
         entity_id: climate.hvac_device
-```
+      data:
+        minutes: 30
+{% endexample %}
 
-### Set a full state of the HVAC device at 6pm
+{% enddetails %}
 
-```yaml
-automation:
+### Automation: Setting the full state of the HVAC device at 18:00
+
+Set the mode, temperature, fan, swing, and light of the HVAC device in one action every day at 18:00.
+
+- **Trigger**: Time
+  - **At time**: `18:00`
+- **Action**: Set full state
+  - **Target**: Your HVAC device (`climate.hvac_device`)
+  - **HVAC mode**: Heat
+  - **Target temperature**: `23`
+  - **Fan mode**: `medium`
+  - **Swing mode**: `fixedMiddleTop`
+  - **Horizontal swing mode**: `fixedCenter`
+  - **Light**: Off
+
+{% details "YAML example for setting the full state of the HVAC device at 18:00" %}
+
+Replace the entity ID with the one of your Sensibo device, and the fan and swing modes with ones your device supports.
+
+{% example %}
+automation: |
   alias: "Example full state"
   triggers:
     - trigger: time
       at: "18:00:00"
   actions:
     - action: sensibo.full_state
+      target:
+        entity_id: climate.hvac_device
       data:
         mode: "heat"
         target_temperature: 23
@@ -223,8 +212,33 @@ automation:
         swing_mode: "fixedMiddleTop"
         horizontal_swing_mode: "fixedCenter"
         light: "off"
-      target:
-        entity_id: climate.hvac_device
+{% endexample %}
+
+{% enddetails %}
+
+## Turning the HVAC device on or off with a template switch
+
+A switch that sets the HVAC mode to `heat` or `off`.
+
+```yaml
+# Example configuration.yaml entry
+template:
+  - switch:
+      - name: "AC"
+        unique_id: ac_heat_switch
+        state: "{{ is_state('climate.ac', 'heat') }}"
+        turn_on:
+          - action: climate.set_hvac_mode
+            target:
+              entity_id: climate.ac
+            data:
+              hvac_mode: "heat"
+        turn_off:
+          - action: climate.set_hvac_mode
+            target:
+              entity_id: climate.ac
+            data:
+              hvac_mode: "off"
 ```
 
 ## Data fetching and limitations

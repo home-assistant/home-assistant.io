@@ -1,17 +1,7 @@
 ---
-title: Govee lights local
 description: Instructions on how to integrate Govee lights with Govee local API
-ha_categories:
-  - lighting
 ha_release: 2024.2
-ha_iot_class: Local Push
-ha_codeowners:
-  - '@Galorhallen'
 ha_domain: govee_light_local
-ha_config_flow: true
-ha_platforms:
-  - light
-ha_integration_type: integration
 ---
 
 Integrates [Govee](https://www.govee.com/) lights into Home Assistant using Local API control.
@@ -161,6 +151,7 @@ H61C2,
 H61C3,
 H61C5,
 H61D3,
+H61D4,
 H61D5,
 H61D6,
 H61E0,
@@ -293,6 +284,8 @@ H8630,
 H8811,
 H8840,
 H8841
+
+If your model isn't in this list, Home Assistant still adds it, but you can only turn it on and off. Brightness, color, and scenes are not available, and the log shows a warning that the device is not supported. This also applies to new versions of a listed model, such as the H805D. To get full support for your model, ask for it to be added in the [underlying library](https://github.com/Galorhallen/govee-local-api/issues).
 
 {% note %}
 Some scenes may not be supported from all devices. If you find a scene that's not working with a specific model, please open an issue at the [underlying library](https://github.com/Galorhallen/govee-local-api/issues)

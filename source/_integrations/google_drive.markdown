@@ -1,17 +1,7 @@
 ---
-title: Google Drive
 description: Instructions on how to use Google Drive in Home Assistant.
-ha_categories:
-  - computers_network.cloud_developer_tools
-  - productivity_information.documents_photos
-ha_iot_class: Cloud Polling
 ha_release: '2025.2'
-ha_config_flow: true
 ha_domain: google_drive
-ha_codeowners:
-  - '@tronikos'
-ha_integration_type: service
-ha_quality_scale: platinum
 api: Google Drive API
 api_link: https://console.cloud.google.com/apis/library/drive.googleapis.com
 related:
@@ -21,9 +11,6 @@ related:
     title: Google Drive
   - url: https://console.cloud.google.com/apis/library/drive.googleapis.com
     title: Google Cloud console
-ha_platforms:
-  - diagnostics
-  - sensor
 ---
 
 This {% term integration %} allows you to connect your [Google Drive](https://drive.google.com) with [Home Assistant Backups](/common-tasks/general/backups/).
@@ -58,37 +45,54 @@ The integration provides the following sensors, which are updated every 6 hours:
 
 For users that are part of an organization with pooled storage, information about the available storage and used storage across all services is for the organization, rather than the individual user.
 
-## Examples
+## Google Drive automation examples
 
-Get started with these automation examples.
+Use the Google Drive storage sensors to know when your drive is filling up. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
-### Send alert when drive is near storage limit
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Send alert when drive is near storage limit
 
 Send an alert when the drive usage is close to the storage limit and needs clean up.
 
-{% details "Example YAML configuration" %}
+- **Trigger**: Template
+  - **Value template**: The template from the YAML example, which is true when more than 90% of the storage is used
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: `Google Account is almost full!`
+  - **Message**: The used and total storage, using the template from the YAML example
 
-Create an automation with the following code. Remember to replace `your_email_gmail_com` with the actual ID of your sensors (found in **Settings** > **Devices & services** > **Entities**) and replace `notify.my_device` with your actual notifier.
+{% details "YAML example for a storage limit alert" %}
 
-```yaml
-alias: Alert when Google Account is close to storage limit
-description: Send notification to phone when drive needs clean up.
-triggers:
-  - trigger: template
-    value_template: >
-      {% set used = states('sensor.your_email_gmail_com_used_storage') | float(0) %}
-      {% set total = states('sensor.your_email_gmail_com_total_available_storage') | float(0) %}
-      {{ used > (total * 0.9) }}
-actions:
-  - action: notify.send_message
-    target:
-      entity_id: notify.my_device
-    data:
-      title: Google Account is almost full!
-      message: >
-        Google Account has used up {{ states('sensor.your_email_gmail_com_used_storage') }}GB of {{
-        states('sensor.your_email_gmail_com_total_available_storage') | float }}GB.
-```
+Replace `your_email_gmail_com` with the ID of your sensors (found in {% my entities title="**Settings** > **Devices & services** > **Entities**" %}), and the notify entity ID with the one of your notification device.
+
+{% example %}
+automation: |
+  alias: "Alert when Google Account is close to storage limit"
+  description: "Send notification to phone when drive needs clean up."
+  triggers:
+    - trigger: template
+      value_template: >
+        {% set used = states('sensor.your_email_gmail_com_used_storage')
+           | float(0) %}
+        {% set total =
+           states('sensor.your_email_gmail_com_total_available_storage')
+           | float(0) %}
+        {{ used > (total * 0.9) }}
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        title: "Google Account is almost full!"
+        message: >
+          {% set used = states('sensor.your_email_gmail_com_used_storage') %}
+          {% set total =
+             states('sensor.your_email_gmail_com_total_available_storage')
+             | float %}
+          Google Account has used up {{ used }}GB of {{ total }}GB.
+{% endexample %}
+
 {% enddetails %}
 
 ## Removing the integration

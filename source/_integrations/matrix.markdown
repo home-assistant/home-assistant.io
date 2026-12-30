@@ -1,20 +1,10 @@
 ---
-title: Matrix
 description: Matrix chatbot support
-ha_categories:
-  - messaging_notifications.chat_apps
-ha_iot_class: Cloud Push
 ha_release: 0.69
 ha_domain: matrix
-ha_platforms:
-  - notify
-ha_integration_type: integration
-ha_codeowners:
-  - '@PaarthShah'
 related:
   - docs: /docs/configuration/
     title: Configuration file
-ha_quality_scale: legacy
 ---
 
 This {% term integration %} allows you to send messages to matrix rooms, as well as to react to messages in matrix rooms. Reacting to commands is accomplished by firing an event when one of the configured commands is triggered.
@@ -174,58 +164,9 @@ notify:
   - name: matrix_notify
     platform: matrix
     default_room: "#hasstest:matrix.org"
-
-automation:
-  - alias: "Respond to !testword"
-    triggers:
-      - trigger: event
-        event_type: matrix_command
-        event_data:
-          command: testword
-    actions:
-      - action: notify.matrix_notify
-        data:
-          message: "It looks like you wrote !testword"
-
-  - alias: "Respond to an introduction"
-    triggers:
-      - trigger: event
-        event_type: matrix_command
-        event_data:
-          command: introduction
-    actions:
-      - action: notify.matrix_notify
-        data:
-          message: "Hello {{trigger.event.data.args['name']}}"
-
-  - alias: "Respond to a reaction in a thread"
-    triggers:
-      - trigger: event
-        event_type: matrix_command
-        event_data:
-          command: thumbsup
-    actions:
-      - action: notify.matrix_notify
-        data:
-          message: "I saw that {{trigger.event.data.args['reaction']}} -- glad you appreciated this!"
-          data:
-            thread_id: "{{trigger.event.data.thread_parent}}"
-
-  - alias: "React to a command"
-    triggers:
-      - trigger: event
-        event_type: matrix_command
-        event_data:
-          command: testword
-    actions:
-      - action: matrix.react
-        data:
-          reaction: "✅"
-          room: "{{trigger.event.data.room}}"
-          message_id: "{{trigger.event.data.event_id}}"
 ```
 
-This configuration will:
+Together with the [Matrix automation examples](#matrix-automation-examples), this configuration will:
 
 - Listen for "!testword" in the room "#someothertest:matrix.org" (and *only*) there. If such a message is encountered, it will answer with "It looks like you wrote !testword" into the "#hasstest:matrix.org" channel and also place a ✅ reaction on the original message.
 - Listen in both rooms for any message matching "My name is <any string>" and answer with "Hello <the string>" into "#hasstest:matrix.org".
@@ -278,6 +219,19 @@ actions:
         format: "html"
 ```
 
+### Room mentions
+
+Adding `@room` to a message does not guarantee an audible notification for everyone in the room.
+Matrix has legacy notification rules that can recognize this text, but notification behavior also depends on room permissions and each recipient's notification settings.
+
+The integration does not send the structured `m.mentions` metadata described in the [Matrix mention specification](https://spec.matrix.org/v1.16/client-server-api/#user-and-room-mentions).
+This applies to both `matrix.send_message` and the Matrix notification platform.
+The supported message options are `format`, `images`, and `thread_id`; adding `m.mentions` to `data` does not forward it to Matrix.
+Using HTML formatting does not enable structured mentions either.
+
+If messages arrive without an alert, check the bot's permission to notify the room and the receiving client's room notification and sound settings.
+Home Assistant cannot force a recipient's client to play a sound.
+
 ### Images in notification
 
 It is possible to send images with notifications. To do so, add a list of paths in the notification `data`.
@@ -326,6 +280,138 @@ data:
 
 {% include integrations/actions.md %}
 
+## Matrix automation examples
+
+Use the Matrix command events to respond to messages and reactions in your rooms. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Responding to a word command
+
+Answer in the default room when someone writes `!testword`.
+
+- **Trigger**: Manual event received
+  - **Event type**: `matrix_command`
+  - **Event data**: `command: testword`
+- **Action**: Send a notification with matrix_notify
+  - **Message**: `It looks like you wrote !testword`
+
+{% details "YAML example for responding to a word command" %}
+
+Replace `notify.matrix_notify` with the notify action of your Matrix notifier (see [Notifications](#notifications)).
+
+{% example %}
+automation: |
+  alias: "Respond to !testword"
+  triggers:
+    - trigger: event
+      event_type: matrix_command
+      event_data:
+        command: testword
+  actions:
+    - action: notify.matrix_notify
+      data:
+        message: "It looks like you wrote !testword"
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Responding to an introduction
+
+Greet someone by name when they write a message that matches the `introduction` expression command.
+
+- **Trigger**: Manual event received
+  - **Event type**: `matrix_command`
+  - **Event data**: `command: introduction`
+- **Action**: Send a notification with matrix_notify
+  - **Message**: A greeting with the name, using the template from the YAML example
+
+{% details "YAML example for responding to an introduction" %}
+
+Replace `notify.matrix_notify` with the notify action of your Matrix notifier (see [Notifications](#notifications)).
+
+{% example %}
+automation: |
+  alias: "Respond to an introduction"
+  triggers:
+    - trigger: event
+      event_type: matrix_command
+      event_data:
+        command: introduction
+  actions:
+    - action: notify.matrix_notify
+      data:
+        message: "Hello {{ trigger.event.data.args['name'] }}"
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Responding to a reaction in a thread
+
+Answer in a thread when someone reacts to a message with 👍.
+
+- **Trigger**: Manual event received
+  - **Event type**: `matrix_command`
+  - **Event data**: `command: thumbsup`
+- **Action**: Send a notification with matrix_notify
+  - **Message**: The reaction, using the template from the YAML example
+  - **Data**: `thread_id`, using the template from the YAML example
+
+{% details "YAML example for responding to a reaction in a thread" %}
+
+Replace `notify.matrix_notify` with the notify action of your Matrix notifier (see [Notifications](#notifications)).
+
+{% example %}
+automation: |
+  alias: "Respond to a reaction in a thread"
+  triggers:
+    - trigger: event
+      event_type: matrix_command
+      event_data:
+        command: thumbsup
+  actions:
+    - action: notify.matrix_notify
+      data:
+        message: >
+          I saw that {{ trigger.event.data.args['reaction'] }}
+          -- glad you appreciated this!
+        data:
+          thread_id: "{{ trigger.event.data.thread_parent }}"
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Reacting to a command
+
+Place a ✅ reaction on the message when someone writes `!testword`.
+
+- **Trigger**: Manual event received
+  - **Event type**: `matrix_command`
+  - **Event data**: `command: testword`
+- **Action**: React
+  - **Reaction**: `✅`
+  - **Room** and **Message ID**: The templates from the YAML example
+
+{% details "YAML example for reacting to a command" %}
+
+{% example %}
+automation: |
+  alias: "React to a command"
+  triggers:
+    - trigger: event
+      event_type: matrix_command
+      event_data:
+        command: testword
+  actions:
+    - action: matrix.react
+      data:
+        reaction: "✅"
+        room: "{{ trigger.event.data.room }}"
+        message_id: "{{ trigger.event.data.event_id }}"
+{% endexample %}
+
+{% enddetails %}
+
 ## Troubleshooting
 
 ### Home Assistant stopped sending Matrix messages
@@ -347,4 +433,4 @@ Normally, the integration then signs in again with the password. On a homeserver
 #### Resolution
 
 - If your homeserver allows password sign-in, check the `username` and `password` options in your {% term "`configuration.yaml`" %} file, then restart Home Assistant.
-- If your homeserver doesn't allow password sign-in, create a new access token and save it in `.matrix.conf`, as described in [Homeservers that don't allow password sign-in](#homeservers-that-dont-allow-password-sign-in).
+- If your homeserver doesn't allow password sign-in, create a new access token and save it in `.matrix.conf`, as described in [Setting up authentication with an access token](#setting-up-authentication-with-an-access-token).

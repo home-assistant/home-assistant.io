@@ -1,20 +1,7 @@
 ---
-title: Sleep as Android
 description: Instructions on how to integrate Sleep as Android with Home Assistant.
-ha_categories:
-  - health_wellbeing
-ha_iot_class: Local Push
 ha_release: 2025.9
-ha_config_flow: true
-ha_codeowners:
-  - '@tr4nt0r'
 ha_domain: sleep_as_android
-ha_integration_type: service
-ha_platforms:
-  - diagnostics
-  - event
-  - sensor
-ha_quality_scale: platinum
 ---
 
 The **Sleep as Android** {% term integration %} connects the Sleep as Android app to Home Assistant, allowing you to trigger automations based on alarm clock or sleep cycle events.
@@ -29,7 +16,7 @@ The Sleep as Android integration allows you to trigger sleep-related automations
 
 ## Prerequisites
 
-This integration uses webhooks to receive events from Sleep as Android. By default, webhook triggers can only be accessed from devices on the same network as Home Assistant. If you want to receive events while away from your home network, remote access must be enabled, either by adding a [remote URL](/docs/configuration/remote/) or via [Home Assistant Cloud](https://www.nabucasa.com/config/webhooks/).
+This integration uses webhooks to receive events from Sleep as Android. By default, webhook triggers can only be accessed from devices on the same network as Home Assistant. If you want to receive events while away from your home network, remote access must be enabled, either by adding a [remote URL](/docs/configuration/remote/) or via [Home Assistant Link](https://www.nabucasa.com/config/webhooks/).
 
 Steps to set up the integration:
 
@@ -41,7 +28,7 @@ Steps to set up the integration:
 {% note %}
 
 To receive updates from Sleep as Android while away from home, your Home Assistant instance must be remotely accessible.  
-You can enable this by configuring a remote URL for Home Assistant or by using Home Assistant Cloud.  
+You can enable this by configuring a remote URL for Home Assistant or by using Home Assistant Link.  
 
 When setting up the Sleep as Android integration, the webhook is created using your external or cloud URL if remote access is available at that time.  
 If your instance is not remotely accessible during setup, the webhook will use your internal URL instead.  
@@ -167,30 +154,6 @@ Events triggered when a specific sound is detected during sleep tracking.
 | `jet_lag_start` | Jet lag prevention started |
 | `jet_lag_stop`  | Jet lag prevention stopped |
 
-## Automation
-
-Here’s an example automation: when your Sleep as Android alarm starts ringing, your bedroom blinds will automatically open.
-
-```yaml
-alias: Open window blinds on Alarm
-triggers:
-  - trigger: state
-    entity_id:
-      - event.sleep_as_android_alarm_clock
-    attribute: event_type
-    to: alert_start
-    not_from: unavailable
-conditions:
-  - condition: state
-    entity_id: person.user1
-    state: home
-actions:
-  - action: cover.open_cover
-    target:
-      entity_id: cover.bedroom_blinds
-mode: single
-```
-
 ## Control Sleep as Android via Home Assistant
 
 The **Sleep as Android** app can be automated through its [Intent API](https://sleep.urbandroid.org/docs/devs/intent_api.html), allowing you to perform actions such as:
@@ -205,6 +168,51 @@ Thanks to the **Home Assistant Companion App for Android**, which supports [broa
 To make this even easier, you can import the following blueprint. It supports nearly all Sleep as Android actions, so you can automate your sleep routine without writing any custom scripts:
 
 {% blueprint_example blueprint="sleep_as_android/sleep_as_android_trigger_app_actions.yaml" %}
+
+## Sleep as Android automation examples
+
+Use the Sleep as Android events to start your day. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Opening the blinds when the alarm rings
+
+Open the bedroom blinds when your Sleep as Android alarm starts ringing, if you are home.
+
+- **Trigger**: Event received
+  - **Target**: Sleep as Android Alarm clock (`event.sleep_as_android_alarm_clock`)
+  - **Event type**: Alarm started
+- **Condition**: State
+  - **Entity**: User1 (`person.user1`)
+  - **State**: Home
+- **Action**: Open cover
+  - **Target**: Bedroom blinds (`cover.bedroom_blinds`)
+
+{% details "YAML example for opening the blinds when the alarm rings" %}
+
+Replace the entity IDs with the ones of your Sleep as Android alarm clock event, your person, and your blinds.
+
+{% example %}
+automation: |
+  alias: "Open window blinds on alarm"
+  triggers:
+    - trigger: event.received
+      target:
+        entity_id: event.sleep_as_android_alarm_clock
+      options:
+        event_type:
+          - alert_start
+  conditions:
+    - condition: state
+      entity_id: person.user1
+      state: "home"
+  actions:
+    - action: cover.open_cover
+      target:
+        entity_id: cover.bedroom_blinds
+{% endexample %}
+
+{% enddetails %}
 
 ## Data updates
 
