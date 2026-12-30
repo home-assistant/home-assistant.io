@@ -326,7 +326,8 @@ Close the water stop and supply unit as soon as a water sensor detects water, an
   - **Close valve**
     - **Target**: Your water stop and supply unit
   - **Send a notification message**
-    - **Target**: Your phone
+    - **Target**: My Device (`notify.my_device`)
+    - **Message**: `Water detected in the basement, the water supply is closed.`
 
 {% details "YAML example for shutting off the water on a leak" %}
 
@@ -343,7 +344,7 @@ automation: |
         entity_id: valve.water_stop
     - action: notify.send_message
       target:
-        entity_id: notify.mobile_app_phone
+        entity_id: notify.my_device
       data:
         message: "Water detected in the basement, the water supply is closed."
 {% endexample %}

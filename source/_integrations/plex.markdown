@@ -360,13 +360,19 @@ Use the library sensors to keep up with what is new on your Plex server. Create 
 Send a notification with the title of the item when new media is added to your movies, music, or TV shows library.
 
 - **Trigger**: State changed
-  - **Entity**: Plex Library Movies (`sensor.plex_library_movies`)
+  - **Entity**: Plex Library - Movies (`sensor.plex_library_movies`)
+  - **From**: Is not Unknown and Unavailable
+  - **To**: Is not Unknown and Unavailable
   - **Trigger ID**: `movie`
 - **Trigger**: State changed
-  - **Entity**: Plex Library Music (`sensor.plex_library_music`)
+  - **Entity**: Plex Library - Music (`sensor.plex_library_music`)
+  - **From**: Is not Unknown and Unavailable
+  - **To**: Is not Unknown and Unavailable
   - **Trigger ID**: `album`
 - **Trigger**: State changed
-  - **Entity**: Plex Library TV shows (`sensor.plex_library_tv_shows`)
+  - **Entity**: Plex Library - TV Shows (`sensor.plex_library_tv_shows`)
+  - **From**: Is not Unknown and Unavailable
+  - **To**: Is not Unknown and Unavailable
   - **Trigger ID**: `episode`
 - **Action**: Send a notification message
   - **Target**: My Device (`notify.my_device`)
@@ -380,12 +386,30 @@ automation: |
   triggers:
     - trigger: state
       entity_id: sensor.plex_library_movies
+      not_from:
+        - "unknown"
+        - "unavailable"
+      not_to:
+        - "unknown"
+        - "unavailable"
       id: movie
     - trigger: state
       entity_id: sensor.plex_library_music
+      not_from:
+        - "unknown"
+        - "unavailable"
+      not_to:
+        - "unknown"
+        - "unavailable"
       id: album
     - trigger: state
       entity_id: sensor.plex_library_tv_shows
+      not_from:
+        - "unknown"
+        - "unavailable"
+      not_to:
+        - "unknown"
+        - "unavailable"
       id: episode
   actions:
     - action: notify.send_message

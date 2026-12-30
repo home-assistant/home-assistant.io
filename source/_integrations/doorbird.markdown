@@ -45,7 +45,7 @@ See [Schedules](#schedules) section below for details on how to configure schedu
 
 Event names will be prefixed by `doorbird_devicename`. For example, the sample event `doorbell` for the device 'Driveway Gate' will be seen in Home Assistant as `doorbird_devicename_doorbell`. This is to prevent conflicts with other events.
 
-See [Automation Example](#automation-example) section below for details on how to use the event names in an automation.
+For an automation that uses a DoorBird event entity, see the [DoorBird automation examples](#doorbird-automation-examples).
 
 {% important %}
 Events other than `doorbell` and `motion` will not be received in Home Assistant until a schedule is defined via the DoorBird app.

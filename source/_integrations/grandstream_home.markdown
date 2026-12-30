@@ -78,73 +78,15 @@ An event entity holds the time of its last notification as its state, and the ty
 
 ### Setting up an automation for a notification
 
-Use the **Received something** trigger to react to a notification, and select the event types the automation should react to in that same trigger:
+Use the **Event received** trigger to react to a notification, and select the event types the automation should react to in that same trigger:
 
 1. Go to {% my automations title="**Settings** > **Automations & scenes**" %} and create an automation.
-2. In the **When** section, select **Add trigger** and choose **Received something**. Select the event entity, for example `event.gds3732_door_access`, and under **Event type** one or more of the event types of this page.
+2. In the **When** section, select **Add trigger** and choose **Event received**. Select the event entity, for example `event.gds3732_door_access`, and under **Event type** one or more of the event types of this page.
 3. Add the actions of your automation.
 
 The trigger runs once for every notification, even when the device reports the same event type twice in a row. The attributes of the notification are available through `trigger.to_state`.
 
-### Automation examples
-
-The following example reports who opened the door with an RFID card. The attributes of the notification are available through the trigger:
-
-```yaml
-automation:
-  - alias: "Announce who opened the door"
-    triggers:
-      - trigger: event.received
-        target:
-          entity_id: event.gds3732_door_access
-        options:
-          event_type:
-            - rfid
-    actions:
-      - action: notify.mobile_app_your_phone
-        data:
-          message: >-
-            {{ trigger.to_state.attributes.access_user_name | default("Someone") }}
-            opened the door
-```
-
-The keys of a device are reported by the `Key press` event entity. A GDS door station reports the doorbell key:
-
-```yaml
-automation:
-  - alias: "Flash the porch light when the doorbell is pressed"
-    triggers:
-      - trigger: event.received
-        target:
-          entity_id: event.gds3732_key_press
-        options:
-          event_type:
-            - doorbell
-    actions:
-      - action: light.turn_on
-        target:
-          entity_id: light.porch
-```
-
-The following example reports that the gate wired to digital input 1 opened. Replace `di_1_door_sensor_active` with `di_1_door_sensor_inactive` for the closing notification, or read the `active` attribute of the notification instead:
-
-```yaml
-automation:
-  - alias: "Notify when the gate opens"
-    triggers:
-      - trigger: event.received
-        target:
-          entity_id: event.gds3732_digital_input
-        options:
-          event_type:
-            - di_1_door_sensor_active
-    actions:
-      - action: persistent_notification.create
-        data:
-          message: >-
-            Digital input {{ trigger.to_state.attributes.port }} is
-            {{ "active" if trigger.to_state.attributes.active else "inactive" }}
-```
+For examples, see the [Grandstream Home automation examples](#grandstream-home-automation-examples).
 
 ### Door access
 
@@ -236,6 +178,116 @@ GDS door controllers expose up to three configurable digital inputs (DI 1–3). 
 The same event types exist for the other inputs, for example `di_2_alarm_active`. The third input is only available on models with three digital inputs.
 
 The event entity provides the `port`, `mode` and `active` attributes with the number of the input, its wiring mode and its state.
+
+## Grandstream Home automation examples
+
+The event entities let you react to what happens at your door. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Announce who opened the door
+
+Send a notification with the name of the user who opened the door with an RFID card. The name comes from the attributes of the notification, through the trigger.
+
+- **Trigger**: Event received
+  - **Target**: GDS3732 Door access (`event.gds3732_door_access`)
+  - **Event type**: RFID card access
+- **Action**: Send a notification via mobile_app_your_phone
+  - **Message**: The name of the user, using the template from the YAML example
+
+{% details "YAML example for announcing who opened the door" %}
+
+Replace the entity ID with the one of your door access event entity, and `mobile_app_your_phone` with your phone.
+
+{% example %}
+automation: |
+  alias: "Announce who opened the door"
+  triggers:
+    - trigger: event.received
+      target:
+        entity_id: event.gds3732_door_access
+      options:
+        event_type:
+          - rfid
+  actions:
+    - action: notify.mobile_app_your_phone
+      data:
+        message: >
+          {% set user = trigger.to_state.attributes.access_user_name %}
+          {{ user | default("Someone") }} opened the door
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Flash the porch light when the doorbell is pressed
+
+The keys of a device are reported by the **Key press** event entity. A GDS door station reports the doorbell key.
+
+- **Trigger**: Event received
+  - **Target**: GDS3732 Key press (`event.gds3732_key_press`)
+  - **Event type**: Doorbell pressed
+- **Action**: Turn on light
+  - **Target**: Porch (`light.porch`)
+  - **Flash**: Short
+
+{% details "YAML example for flashing the porch light" %}
+
+Replace the entity IDs with the ones of your key press event entity and your porch light.
+
+{% example %}
+automation: |
+  alias: "Flash the porch light when the doorbell is pressed"
+  triggers:
+    - trigger: event.received
+      target:
+        entity_id: event.gds3732_key_press
+      options:
+        event_type:
+          - doorbell
+  actions:
+    - action: light.turn_on
+      target:
+        entity_id: light.porch
+      data:
+        flash: short
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Notify when the gate opens
+
+Get a notification when the gate wired to digital input 1 opens. Use **Digital input 1 door sensor cleared** (`di_1_door_sensor_inactive`) for the closing notification, or read the `active` attribute of the notification instead.
+
+- **Trigger**: Event received
+  - **Target**: GDS3732 Digital input (`event.gds3732_digital_input`)
+  - **Event type**: Digital input 1 door sensor triggered
+- **Action**: Create persistent notification
+  - **Message**: The digital input and whether it is active, using the template from the YAML example
+
+{% details "YAML example for notifying when the gate opens" %}
+
+Replace the entity ID with the one of your digital input event entity.
+
+{% example %}
+automation: |
+  alias: "Notify when the gate opens"
+  triggers:
+    - trigger: event.received
+      target:
+        entity_id: event.gds3732_digital_input
+      options:
+        event_type:
+          - di_1_door_sensor_active
+  actions:
+    - action: persistent_notification.create
+      data:
+        message: >
+          {% set a = trigger.to_state.attributes %}
+          Digital input {{ a.port }} is
+          {{ "active" if a.active else "inactive" }}
+{% endexample %}
+
+{% enddetails %}
 
 ## Known limitations
 

@@ -257,7 +257,7 @@ automation: |
 
 ### Automation: run an appliance on surplus solar
 
-Appliances that don't care when they run are the cheapest way to use your own production instead of selling it. This automation starts the dishwasher once the inverter has been producing more than the house is using for 10 minutes, which is long enough to know it isn't a passing gap in the clouds.
+Appliances that don't care when they run are the cheapest way to use your own production instead of selling it. This automation starts the dishwasher once the inverter has been producing more than 1.5 kW above what the house is using for 10 minutes, which is long enough to know it isn't a passing gap in the clouds.
 
 - **Trigger**: Template, true while **PV power total** stays more than 1.5 kW above **Active power load system** for 10 minutes
 - **Action**: Turn on switch

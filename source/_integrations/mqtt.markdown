@@ -1867,18 +1867,6 @@ $ curl -X POST \
 Use as [`script`](/integrations/script/) in automations.
 
 ```yaml
-automation:
-  alias: "Send me a message when I get home"
-  triggers:
-    - trigger: state
-      entity_id: device_tracker.me
-      to: "home"
-  actions:
-    - action: script.notify_mqtt
-      data:
-        target: "me"
-        message: "I'm home"
-
 script:
   notify_mqtt:
     sequence:
@@ -1890,6 +1878,36 @@ script:
 ```
 
 {% include integrations/actions.md %}
+
+## MQTT automation examples
+
+Use the MQTT actions to publish messages from your automations. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Sending a message when you get home
+
+Run the [`notify_mqtt` script](#automations) when you get home, and pass it the topic and message to publish. Because the script gets these values as variables, the automation editor cannot show them as separate steps. Paste the YAML example to create this automation.
+
+{% details "YAML example for sending a message when you get home" %}
+
+Replace `device_tracker.me` with your device tracker, and the values of `target` and `message` with the topic (after `home/`) and the message you want to publish.
+
+{% example %}
+automation: |
+  alias: "Send me a message when I get home"
+  triggers:
+    - trigger: state
+      entity_id: device_tracker.me
+      to: "home"
+  actions:
+    - action: script.notify_mqtt
+      data:
+        target: "me"
+        message: "I'm home"
+{% endexample %}
+
+{% enddetails %}
 
 ## Logging
 

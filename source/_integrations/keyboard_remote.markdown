@@ -109,20 +109,31 @@ Use the Keyboard Remote events to control your home with a keyboard or remote. C
 
 ### Automation: Toggling a light with a key entity
 
-The following example toggles a light when the play/pause key of a remote is pressed. It uses the [key entity](#key-entities) of that key:
+Toggle a light when the play/pause key of a remote is pressed. It uses the [key entity](#key-entities) of that key.
 
-```yaml
-automation:
-  - alias: "Remote play/pause toggles the lamp"
-    triggers:
-      - trigger: button.pressed
-        target:
-          entity_id: event.media_remote_key_playpause
-    actions:
-      - action: light.toggle
-        target:
-          entity_id: light.living_room_lamp
-```
+- **Trigger**: Button pressed
+  - **Target**: Media remote KEY_PLAYPAUSE (`event.media_remote_key_playpause`)
+- **Action**: Toggle light
+  - **Target**: Living room lamp (`light.living_room_lamp`)
+
+{% details "YAML example for toggling a light with a key entity" %}
+
+Replace the entity IDs with the ones of your key entity and your light.
+
+{% example %}
+automation: |
+  alias: "Remote play/pause toggles the lamp"
+  triggers:
+    - trigger: button.pressed
+      target:
+        entity_id: event.media_remote_key_playpause
+  actions:
+    - action: light.toggle
+      target:
+        entity_id: light.living_room_lamp
+{% endexample %}
+
+{% enddetails %}
 
 ### Automation: Turning on all lights with a key
 

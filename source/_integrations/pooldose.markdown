@@ -297,11 +297,11 @@ Pause the dosing system when the pH level reaches dangerously high or low values
 - **Trigger**: Numeric state crossed threshold
   - **Entity**: Your PoolDose pH (`sensor.pool_device_ph`)
   - **Below**: `6.5`
-  - **Trigger ID**: `too_low`
+  - **Trigger ID**: `low`
 - **Trigger**: Numeric state crossed threshold
   - **Entity**: Your PoolDose pH (`sensor.pool_device_ph`)
   - **Above**: `8.0`
-  - **Trigger ID**: `too_high`
+  - **Trigger ID**: `high`
 - **Action**: Turn on switch
   - **Target**: Your PoolDose Pause dosing (`switch.pool_device_pause_dosing`)
 - **Action**: Send a notification message
@@ -320,11 +320,11 @@ automation: |
     - trigger: numeric_state
       entity_id: sensor.pool_device_ph
       below: 6.5
-      id: "too_low"
+      id: "low"
     - trigger: numeric_state
       entity_id: sensor.pool_device_ph
       above: 8.0
-      id: "too_high"
+      id: "high"
   actions:
     - action: switch.turn_on
       target:
@@ -335,7 +335,7 @@ automation: |
       data:
         title: "Pool dosing paused"
         message: >
-          Dosing paused - pH is {{ trigger.id }}:
+          Dosing paused - pH is too {{ trigger.id }}:
           {{ states('sensor.pool_device_ph') }}
 {% endexample %}
 

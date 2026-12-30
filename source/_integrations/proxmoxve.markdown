@@ -241,11 +241,24 @@ Use the sensors and buttons of your Proxmox VE nodes and virtual machines to get
 
 ### Automation: Alert for offline VM
 
-This example automation will alert you if a critical VM is  offline beyond a reasonable time.
+Get a notification when an important VM has been offline for 15 minutes.
+
+- **Trigger**: State changed
+  - **Entity**: databaseserver Status (`binary_sensor.databaseserver_status`)
+  - **From**: Running
+  - **To**: Not running
+  - **For at least**: 15 minutes
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Message**: The Database Server VM has been offline for over 15 minutes.
+
+{% details "YAML example for an offline VM alert" %}
+
+Replace the entity IDs with the ones of your VM and notification device.
 
 {% example %}
 automation: |
-  alias: "Proxmox Database VM Offline Alert"
+  alias: "Proxmox database VM offline alert"
   triggers:
     - trigger: state
       entity_id: binary_sensor.databaseserver_status
@@ -255,16 +268,32 @@ automation: |
         minutes: 15
   actions:
     - action: notify.send_message
-      metadata: {}
+      target:
+        entity_id: notify.my_device
       data:
         message: "The Database Server VM has been offline for over 15 minutes."
-      target:
-        entity_id: notify.notifier
 {% endexample %}
+
+{% enddetails %}
 
 ### Automation: Reset a VM that stopped responding
 
-This example automation resets a VM when its guest agent has not responded for 5 minutes while the VM is running. It uses the **Guest agent** binary sensor and the **Reset** button, which needs `VM.PowerMgmt`.
+Reset a VM when its guest agent has not responded for 5 minutes while the VM is running, and get a notification. It uses the **Guest agent** binary sensor and the **Reset** button, which needs `VM.PowerMgmt`.
+
+- **Trigger**: State changed
+  - **Entity**: databaseserver Guest agent (`binary_sensor.databaseserver_guest_agent`)
+  - **From**: Connected
+  - **To**: Disconnected
+  - **For at least**: 5 minutes
+- **Action**: Press button
+  - **Target**: databaseserver Reset (`button.databaseserver_reset`)
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Message**: The Database Server VM stopped responding and was reset.
+
+{% details "YAML example for resetting a VM that stopped responding" %}
+
+Replace the entity IDs with the ones of your VM and notification device.
 
 {% example %}
 automation: |
@@ -281,11 +310,13 @@ automation: |
       target:
         entity_id: button.databaseserver_reset
     - action: notify.send_message
+      target:
+        entity_id: notify.my_device
       data:
         message: "The Database Server VM stopped responding and was reset."
-      target:
-        entity_id: notify.notifier
 {% endexample %}
+
+{% enddetails %}
 
 {% caution %}
 **Reset** restarts the VM immediately, like pressing the reset button of a computer, and may damage data. Only use it for a VM that no longer responds.
@@ -293,7 +324,18 @@ automation: |
 
 ### Automation: Alert for a failed backup
 
-This example automation alerts you when the last backup on a node was not successful. It uses the **Backup status** binary sensor, which is not enabled by default.
+Get a notification when the last backup on a node was not successful. It uses the **Backup status** binary sensor, which is not enabled by default.
+
+- **Trigger**: State changed
+  - **Entity**: pve1 Backup status (`binary_sensor.pve1_backup_status`)
+  - **To**: Problem
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Message**: The last backup on Proxmox node pve1 has failed.
+
+{% details "YAML example for a failed backup alert" %}
+
+Replace the entity IDs with the ones of your node and notification device.
 
 {% example %}
 automation: |
@@ -304,15 +346,27 @@ automation: |
       to: "on"
   actions:
     - action: notify.send_message
+      target:
+        entity_id: notify.my_device
       data:
         message: "The last backup on Proxmox node pve1 has failed."
-      target:
-        entity_id: notify.notifier
 {% endexample %}
+
+{% enddetails %}
 
 ### Automation: Weekly snapshot of a VM
 
-This example automation creates a snapshot of a VM every Sunday night, so you can go back to an earlier state if something goes wrong.
+Create a snapshot of a VM early every Sunday morning, so you can go back to an earlier state if something goes wrong.
+
+- **Trigger**: Time
+  - **At time**: `03:00`
+  - **Days of the week**: Sunday
+- **Action**: Press button
+  - **Target**: databaseserver Create snapshot (`button.databaseserver_create_snapshot`)
+
+{% details "YAML example for a weekly snapshot of a VM" %}
+
+Replace the entity ID with the one of your VM.
 
 {% example %}
 automation: |
@@ -326,6 +380,8 @@ automation: |
       target:
         entity_id: button.databaseserver_create_snapshot
 {% endexample %}
+
+{% enddetails %}
 
 {% caution %}
 Home Assistant does not remove snapshots. Each time the automation runs, it adds a new snapshot, named `homeassistant_snapshot_` followed by the date and time in UTC. Snapshots take up space on the storage of the VM, so remove old snapshots regularly in Proxmox VE: select the VM, open **Snapshots**, select the snapshot, and select **Remove**.
