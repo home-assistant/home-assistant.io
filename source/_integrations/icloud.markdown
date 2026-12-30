@@ -19,6 +19,17 @@ It does require that your devices are registered with the [Find My](https://www.
 
 {% include integrations/config_flow.md %}
 
+{% configuration_basic %}
+Email:
+  description: The email address of your Apple Account.
+Main password (MFA):
+  description: Your regular Apple Account password. If Apple requires [two-factor authentication](#two-factor-authentication), Home Assistant asks for a verification code in the next step.
+With family:
+  description: Also add the devices of the members of your Apple Family Sharing group that you can see in Find My. Each family member's device gets the same entities as your own devices. Defaults to `false`, which means that only your own devices are added. You can only choose this when you add the integration. To change it later, remove the integration and add it again.
+Include completed reminders:
+  description: Fetch completed reminders as well as unfinished ones. Defaults to `false`. You can change this later in the [configuration options](#configuration-options).
+{% endconfiguration_basic %}
+
 {% warning %}
 You may receive recurring emails and notifications from Apple stating that someone has logged into your account if the integration is improperly configured. If this occurs, select `Don't Allow` on your iOS device and reconfigure the Integration Credentials when prompted.
 
@@ -35,9 +46,47 @@ Use your regular Apple Account password when setting up the integration. If Appl
 
 If you do not receive a verification code, select **Request a new verification code** in the verification step to ask Apple to send another code.
 
-## In case of troubleshooting
+## Troubleshooting
 
-Delete the integration's configuration (most likely in `/config/.storage/icloud`), then retry.
+{% details "Failed to verify verification code: You must accept the updated terms of service to continue" %}
+
+### Symptom: Verification fails with `Set --accept-terms to accept them`
+
+When trying to authenticate or verify a two-factor verification code, you see an error similar to:
+
+```text
+Failed to verify verification code: You must accept the updated terms of service to continue. Set --accept-terms to accept them.
+```
+
+#### Description
+
+Apple has updated its iCloud Terms and Conditions for your Apple Account. Until those terms are accepted, Apple blocks third-party iCloud clients—including Home Assistant's iCloud integration—from completing authentication.
+
+#### Resolution
+
+To resolve this issue:
+
+1. Open [iCloud.com](https://www.icloud.com/) in a web browser (or open iCloud settings on an Apple device signed in with the same Apple Account).
+2. Sign in with your Apple Account and accept the updated iCloud Terms and Conditions when prompted.
+3. Return to Home Assistant and retry setting up or reauthenticating the iCloud integration.
+
+{% enddetails %}
+
+{% details "General connection or setup issues" %}
+
+### Symptom: Connection or authentication continues to fail
+
+When trying to set up or reconnect the iCloud integration, authentication or data updates fail repeatedly even after verifying your Apple Account credentials and two-factor verification code.
+
+#### Description
+
+Cached iCloud session files stored in Home Assistant's configuration directory can become stale or corrupted, preventing the integration from completing setup or maintaining a valid session.
+
+#### Resolution
+
+Delete the integration's stored configuration files (typically located in `/config/.storage/icloud`), restart Home Assistant, and retry setting up the integration.
+
+{% enddetails %}
 
 ## Configuration options
 
@@ -97,6 +146,18 @@ The iCloud integration adds the following sensors for each device on your Apple 
 - **Last wiped**: When the device was last erased.
 
 The location sensors are only added for devices that report a location, and the lock, Lost Mode, and erase sensors only for devices that support those features. The **Floor**, **Last locked**, **Last lost**, and **Last wiped** entities are disabled by default.
+
+#### iCloud storage
+
+The integration also adds sensors for your Apple Account's iCloud storage:
+
+- **Total storage**: The total storage capacity available to your account.
+- **Used storage**: The amount of storage currently used.
+- **Available storage**: The remaining storage capacity.
+- **Storage usage**: The percentage of storage currently used.
+- **Storage by category**: The storage used by photos, backups, documents, mail, messages, and any other categories Apple reports.
+
+Storage sensors appear on your account device and update every hour. Category sensors are added when Apple first reports that category. If a category is missing from a later response, its value becomes unknown. If Apple does not return the required total and used storage values, or storage cannot be retrieved, all storage sensors become unavailable until the next successful update.
 
 ### To-do list
 

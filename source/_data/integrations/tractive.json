@@ -4,7 +4,6 @@
   "integration_type": "device",
   "codeowners": [
     "@Danielhiversen",
-    "@zhulik",
     "@bieniu"
   ],
   "config_flow": true,

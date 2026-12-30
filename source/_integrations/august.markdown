@@ -114,24 +114,43 @@ For locks that support the Yale Access system, the August integration can keep y
 - If you do not know which account has the offline keys, configure August integration with each different Owner account until you find the one that holds the keys. You may need to make a new owner account and grant the account access to your lock to force the keys to synchronize with the cloud service.
 - Ensure the lock is in range and discoverable by the [Yale Access Bluetooth integration](/integrations/yalexs_ble).
 
-## Presence detection with lock operation
+## August automation examples
 
-Using the lock operation sensors, you can detect when a user operates a lock and is physically present (not remote). The below automation example (added to `automations.yaml`) will trigger when the user named “John Doe” in August locks or unlocks the door from the keypad (if present), via Bluetooth from their phone, or by auto-unlock. The state of the sensor will be the name of the party operating the lock as returned by August.
+Use the lock operation sensors to act when someone operates your lock. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
+{% include docs/paste_yaml_tip.md %}
 
-```yaml
-- id: "1583706446906"
-  alias: "joe_doe_front_door_operate"
-  description: John Doe locks or unlocks the Front Door
+### Automation: Presence detection with lock operation
+
+This automation detects when someone operates the lock while physically present (not remotely). It triggers when the user named "John Doe" in August locks or unlocks the door from the keypad (if present), over Bluetooth from their phone, or by auto-unlock. The state of the sensor is the name of the party operating the lock as returned by August.
+
+- **Trigger**: State changed
+  - **Entity**: Front door Operator (`sensor.front_door_operator`)
+  - **To**: `John Doe`
+- **Condition**: Template
+  - **Value template**: The template from the YAML example, which only continues when the lock was not operated remotely
+- **Action**: Turn off camera
+  - **Target**: Inside (`camera.inside`)
+
+{% details "YAML example for presence detection with lock operation" %}
+
+Replace the entity IDs with the ones of your lock operator sensor and camera.
+
+{% example %}
+automation: |
+  alias: "John Doe front door operate"
+  description: "John Doe locks or unlocks the front door"
   triggers:
-  - trigger: state
-    entity_id: sensor.front_door_operator
-    to: "John Doe"
+    - trigger: state
+      entity_id: sensor.front_door_operator
+      to: "John Doe"
   conditions:
-  - condition: template
-    value_template: "{{ not state_attr('sensor.front_door_operator', 'remote') }}"
+    - >
+      {{ not state_attr('sensor.front_door_operator', 'remote') }}
   actions:
-  - action: camera.turn_off
-    entity_id: camera.inside
-    
-```
+    - action: camera.turn_off
+      target:
+        entity_id: camera.inside
+{% endexample %}
+
+{% enddetails %}

@@ -1,44 +1,84 @@
 ---
-description: Instructions on how to get weather warnings for a European region from MeteoAlarm in Home Assistant.
+description: Instructions on how to get weather warnings for a European location or region from MeteoAlarm in Home Assistant.
 ha_release: 0.93
 ha_domain: meteoalarm
 ---
 
-The **MeteoAlarm** {% term integration %} shows the weather warnings that national weather services in Europe publish on [MeteoAlarm](https://meteoalarm.org) (EUMETNET). It creates a binary sensor for a region you choose. The sensor is on while the region has a current warning, and its attributes describe the most severe one, such as its level, type, headline and instructions. You can use it to get notified about storms, heavy rain, heat, or snow, or to show warnings on a dashboard.
+The **MeteoAlarm** {% term integration %} shows the weather warnings that national weather services in Europe publish on [MeteoAlarm](https://meteoalarm.org) (EUMETNET). It creates a binary sensor for a location or a region you choose. The sensor is on while there's a current warning there, and its attributes describe the most severe one, such as its level, type, headline and instructions. You can use it to get notified about storms, heavy rain, heat, or snow, or to show warnings on a dashboard.
 
 The integration fetches each country's public MeteoAlarm feed every 5 minutes. No account or API key is needed.
 
+## Use cases
+
+- **Get notified about bad weather**: Send a warning's headline and instructions to your phone, or announce orange and red warnings on your speakers.
+- **Prepare for a storm**: Retract the awnings and charge your home battery when there's a wind warning, in case the power goes out.
+- **Keep the house cool**: Close the blinds in the morning when there's a high-temperature warning.
+- **Show the warnings on a dashboard**: List every current warning with the [`meteoalarm.get_warnings`](/actions/meteoalarm.get_warnings/) action.
+- **Keep an eye on other places**: Add your second home, your holiday destination, or the place where your family lives, in any country MeteoAlarm covers.
+
 ## Prerequisites
 
-You need the name of your region as MeteoAlarm uses it, or its EMMA_ID code:
+To get warnings for a location, such as your home, you don't need anything: you pick it on a map.
 
-- Open [MeteoAlarm](https://meteoalarm.org) and find your region on the map. Its name is shown when you select it.
-- Alternatively, look up the region's EMMA_ID code, such as `ES098` for Sierra Sur de Sevilla, with the [MeteoAlarm EMMA_ID region explorer](https://saratoga-weather.org/meteoalarm-map/).
+To get warnings for a region instead, you need its EMMA_ID code, or its name as MeteoAlarm uses it.
+An EMMA_ID identifies a MeteoAlarm warning region, not an address.
+It has five characters: the two-letter country code and three digits, such as `DK008` or `ES098`.
+
+To find the EMMA_ID code:
+
+1. Open the [MeteoAlarm EMMA_ID region explorer](https://saratoga-weather.org/meteoalarm-map/). Search for your address, or zoom in on your location.
+2. Hover over your area.
+   - The tooltip shows the code, for example **EMMA_ID: DK008**, and the region name next to **Name**.
+   - The coordinates next to **Center** are the center of the region. **LAT** and **LON** below the map show the position of your cursor. Neither is the code.
+3. Write down the code, or the region name.
+   - You enter it in the **Region** field when you add the integration.
 
 A code is the safest choice, because some regions have similar names. A name matches a whole region name, ignoring case, so "Ceuta" doesn't match "Costa - Ceuta".
 
 {% include integrations/config_flow.md %}
 
+When you add the integration, choose whether to get warnings for **A location** or for **A region name or code**. A location is the easiest choice: the sensor shows the warnings for the areas that contain it.
+
 {% configuration_basic %}
 Country:
-    description: "The country whose MeteoAlarm feed to use."
+    description: "The country whose MeteoAlarm feed to use. By default, this is the country of your Home Assistant, if MeteoAlarm covers it."
+Location:
+    description: "For a location: the place to get warnings for, on a map. By default, this is your home location."
 Region:
-    description: "The region's name as MeteoAlarm shows it, or its EMMA_ID code."
+    description: "For a region: the region's name as MeteoAlarm shows it, or its EMMA_ID code."
 Language:
     description: "The language for the warning texts. By default, this is the language of your Home Assistant. Not every country publishes warnings in every language. If a warning isn't available in your language, the text is shown in the first language the feed has."
 {% endconfiguration_basic %}
 
-Home Assistant checks that it can load the country's feed before it adds the region. It can't check the region itself, because MeteoAlarm's feeds only list regions that currently have a warning. If the sensor never turns on when MeteoAlarm shows a warning for your region, check the region name or code.
+Home Assistant checks that it can load the country's feed before it adds the location or region. It can't check a region name, because MeteoAlarm's feeds only list regions that currently have a warning. If the sensor never turns on when MeteoAlarm shows a warning for your region, check the region name or code.
 
-You can add several regions. Each combination of region and language can only be added once.
+For a location, Home Assistant downloads MeteoAlarm's area outlines when you add it, to find the areas that contain it, and keeps that short list. Many feeds give a warning's area only as a code, and this list is how a location matches those warnings.
+
+Home Assistant only reads the warnings of the country you choose. If the area outlines show that your location seems to be in another country, Home Assistant warns you before adding it. You can change the country or location, or use it anyway.
+
+The outlines are rough in places, so the warning can be wrong near a border. If you're sure the country is right, set up a region instead, because a location there may not get any warnings. Home Assistant can't check countries that have no areas in the outlines, or a location that is in no area.
+
+You can add several locations and regions, for example your home and a second home. Each location or region can be added once per language. A location added for your home location is named after your home, and its binary sensor is, for example, `binary_sensor.meteoalarm_home`.
+
+## Reconfiguration
+
+You can change an entry's location, region, country or language without removing it. You can also change from a region to a location, or back. The binary sensor and its history are kept.
+
+If you set up MeteoAlarm in YAML, remove it from your `configuration.yaml` file first. Otherwise, the old region is added again when Home Assistant restarts.
+
+1. Go to **Settings** > **Devices & services** and select the **MeteoAlarm** integration.
+2. Next to the entry, select the three dots menu, then select **Reconfigure**.
+3. Choose **A location** or **A region name or code**, change the values, and select **Submit**.
+
+The entry's name changes to match, unless you renamed it or it was imported from YAML.
 
 ## Supported functionality
 
 ### Binary sensor
 
-For each region, the integration creates a binary sensor:
+For each location or region, the integration creates a binary sensor:
 
-- **On**: the region has at least one current warning.
+- **On**: there's at least one current warning for the location or region.
 - **Off**: there's no current warning. A warning that has expired doesn't turn the sensor on, even if the feed still lists it.
 
 While the sensor is on, its attributes describe the most severe current warning. Warnings are ranked by their awareness level, then by severity. The attributes come from the warning's [CAP](https://en.wikipedia.org/wiki/Common_Alerting_Protocol) message and depend on the country, but usually include:
@@ -73,19 +113,23 @@ message_type: Alert
 attribution: Information provided by MeteoAlarm
 ```
 
+{% include integrations/actions.md %}
+
 ## Data updates
 
 The integration {% term polling polls %} the country's MeteoAlarm feed every 5 minutes. If MeteoAlarm can't be reached, the error is logged once and the sensor becomes unavailable until the next successful update. If MeteoAlarm can't be reached when Home Assistant starts, the integration retries the setup later.
 
+For a location, Home Assistant checks for newer area outlines at most once a month, and sooner when a warning has an area code it doesn't know yet.
+
 ## MeteoAlarm automation examples
 
-The binary sensor turns on when your region gets a warning, so you can use it to be told about new weather warnings. Here is an idea to get you started.
+The binary sensor turns on when your location or region gets a warning, so you can use it to be told about new weather warnings. Here is an idea to get you started.
 
 {% include docs/paste_yaml_tip.md %}
 
 ### Automation: Get notified about a new warning
 
-Get a notification on your phone when your region gets a weather warning, with its headline, description and timing.
+Get a notification on your phone when your location or region gets a weather warning, with its headline, description and timing.
 
 - **Trigger**: State changed
   - **Entity**: Your MeteoAlarm binary sensor
@@ -95,7 +139,7 @@ Get a notification on your phone when your region gets a weather warning, with i
   - **Target**: Your phone
   - **Title** and **Message**: Templates that read the sensor's `headline`, `description`, `onset` and `expires` attributes, as in the YAML example below.
 
-Using **From**: Off means you're notified when your region goes from no warnings to at least one. You aren't notified again for more warnings while the sensor is already on, or when the sensor comes back from unavailable while a warning is still current.
+Using **From**: Off means you're notified when your location or region goes from no warnings to at least one. You aren't notified again for more warnings while the sensor is already on, or when the sensor comes back from unavailable while a warning is still current.
 
 {% details "YAML example for a new warning notification" %}
 
@@ -125,9 +169,9 @@ Replace `binary_sensor.meteoalarm` with your sensor's entity ID, and `notify.my_
 
 ## Known limitations
 
-- The sensor shows one warning, the most severe one. When several warnings are current at once, the others aren't shown.
+- The sensor shows one warning, the most severe one. When several warnings are current at once, use the [`meteoalarm.get_warnings`](/actions/meteoalarm.get_warnings/) action to get them all.
 - The sensor is on from when a warning is published until it expires, which can be before the weather is expected. Some weather services, such as AEMET in Spain, publish warnings a day or two ahead. Use the `onset` attribute to see when the weather is expected to start.
-- Regions are matched by name or EMMA_ID code. Matching by location isn't supported yet.
+- A location only gets the warnings from the feed of the country you chose. Near a border, add a second location or region for the neighboring country.
 - Not every country uses the same region names or codes in its feed, and some feeds keep warnings for a while after they expire.
 
 ## Troubleshooting
@@ -187,8 +231,8 @@ MeteoAlarm's feeds only list regions that currently have a warning, so Home Assi
 
 #### Resolution
 
-1. Look up your region's EMMA_ID code, as described under [Prerequisites](#prerequisites).
-2. Remove the region and add it again with its EMMA_ID code.
+1. Find your region's EMMA_ID code with the steps under [Prerequisites](#prerequisites).
+2. Reconfigure the entry with its EMMA_ID code in the **Region** field, or change it to a location.
 
 {% enddetails %}
 

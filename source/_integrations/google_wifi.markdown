@@ -1,18 +1,7 @@
 ---
-title: Google Wifi
 description: Monitor the network status and firmware of a Google Wifi or OnHub router.
 ha_release: '0.50'
-ha_categories:
-  - computers_network.routers_network
-ha_iot_class: Local Polling
-ha_config_flow: true
-ha_codeowners:
-  - "@EReaso"
 ha_domain: google_wifi
-ha_integration_type: device
-ha_platforms:
-  - sensor
-ha_quality_scale: legacy
 ---
 
 The **Google Wifi** {% term integration %} lets you monitor the status of a [Google Wifi or OnHub router](https://support.google.com/googlenest/). It creates sensors for the router's connection status, IP address, firmware versions, and restart information.
@@ -54,3 +43,11 @@ The integration polls the router every 30 seconds.
 ## Known limitations
 
 The integration provides status sensors only. It does not provide controls for changing router settings.
+
+## Removing the integration
+
+This integration follows standard integration removal. There is nothing to remove on the router.
+
+If the `google_wifi` sensor platform is still in your {% term "`configuration.yaml`" %} file, remove it before you remove the integration. Otherwise, Home Assistant imports that entry when it starts and adds the integration again. See [Moving from YAML](#moving-from-yaml).
+
+{% include integrations/remove_device_service.md %}

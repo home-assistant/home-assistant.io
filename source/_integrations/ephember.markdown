@@ -2,7 +2,6 @@
 description: Instructions on how to integrate EPH Controls EMBER thermostats within Home Assistant.
 ha_release: 0.57
 ha_domain: ephember
-ha_config_flow: true
 ---
 
 The **EPH Controls** {% term integration %} lets you control [EPH Controls](https://emberapp.ephcontrols.com/) thermostats and hot water zones.
@@ -33,6 +32,15 @@ The supported operation modes map to the ON/OFF period selection of your timeswi
 - **Off** (`off`): The timeswitch is permanently off.
 
 If **All Day** is selected in the EMBER app, it shows as **Heat/Cool** in Home Assistant.
+
+### Boost
+
+Each zone has a **Boost** preset, which works like the boost button on your thermostat or programmer:
+
+- **Boost** (`boost`): Heats the zone for 1 hour at its boost temperature. The thermostat or programmer shows when the boost ends.
+- **None** (`none`): Ends the boost early.
+
+A boost started on a thermostat or in the EMBER app also shows as **Boost** in Home Assistant. The preset returns to **None** when the boost ends.
 
 ## Data updates
 

@@ -77,13 +77,14 @@ datetime:
 
 {% include actions/more_examples.md %}
 
-### Automation: keep the panel clock in sync
+### Automation: Keep the panel clock in sync
 
 The clock of an alarm panel can drift over time. This automation sets the panel clock to your Home Assistant time every night. Because no date and time are provided, the current Home Assistant time is used.
 
 - **Trigger**: Time
   - **At time**: `04:00`
 - **Action**: Set date & time
+  - **Config entry**: Your Satel Integra alarm panel
 
 {% details "YAML example for syncing the panel clock every night" %}
 
@@ -101,15 +102,16 @@ automation: |
 
 {% enddetails %}
 
-### Automation: correct the panel clock when mains power returns
+### Automation: Correct the panel clock when mains power returns
 
-After a long power outage, the panel can run on its backup battery and its clock can be off. This automation sets the panel clock to your Home Assistant time when the panel reports that its mains power is back. It uses the **Panel AC trouble** sensor, which is disabled by default; enable it first.
+After a long power outage, the panel can run on its backup battery and its clock can be off. This automation sets the panel clock to your Home Assistant time when the panel reports that its mains power is back. It uses the **Panel AC trouble** sensor, which is disabled by default. Enable it first.
 
-- **Trigger**: Entity state
+- **Trigger**: State changed
   - **Entity**: Panel AC trouble
   - **From**: On
   - **To**: Off
 - **Action**: Set date & time
+  - **Config entry**: Your Satel Integra alarm panel
 
 {% details "YAML example for correcting the panel clock when mains power returns" %}
 

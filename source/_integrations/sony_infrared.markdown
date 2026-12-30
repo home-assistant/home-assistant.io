@@ -1,5 +1,4 @@
 ---
-title: Sony Infrared
 description: Control a Sony device with an infrared emitter.
 ha_release: 2026.12
 ha_domain: sony_infrared
