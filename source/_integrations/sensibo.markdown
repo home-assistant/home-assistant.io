@@ -136,11 +136,89 @@ Depending on device support, some entities might not be available as the device 
 
 {% include integrations/actions.md %}
 
-## Examples
+## Sensibo automation examples
 
-### Template switch to turn HVAC device on or off
+Use the Sensibo actions to control your HVAC device from your automations. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
-A simple switch which has `heat` or `off` as mode.
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Starting a 30-minute timer when you get home
+
+Start a 30-minute timer on the HVAC device when you arrive home.
+
+- **Trigger**: Zone entered
+  - **Target**: Me (`person.me`)
+  - **Zone**: Home (`zone.home`)
+- **Action**: Enable timer
+  - **Target**: Your HVAC device (`climate.hvac_device`)
+  - **Minutes**: `30`
+
+{% details "YAML example for starting a 30-minute timer when you get home" %}
+
+Replace the entity IDs with the ones of your person and Sensibo device.
+
+{% example %}
+automation: |
+  alias: "Example timer"
+  triggers:
+    - trigger: zone.entered
+      target:
+        entity_id: person.me
+      options:
+        zone: zone.home
+  actions:
+    - action: sensibo.enable_timer
+      target:
+        entity_id: climate.hvac_device
+      data:
+        minutes: 30
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Setting the full state of the HVAC device at 18:00
+
+Set the mode, temperature, fan, swing, and light of the HVAC device in one action every day at 18:00.
+
+- **Trigger**: Time
+  - **At time**: `18:00`
+- **Action**: Set full state
+  - **Target**: Your HVAC device (`climate.hvac_device`)
+  - **HVAC mode**: Heat
+  - **Target temperature**: `23`
+  - **Fan mode**: `medium`
+  - **Swing mode**: `fixedMiddleTop`
+  - **Horizontal swing mode**: `fixedCenter`
+  - **Light**: Off
+
+{% details "YAML example for setting the full state of the HVAC device at 18:00" %}
+
+Replace the entity ID with the one of your Sensibo device, and the fan and swing modes with ones your device supports.
+
+{% example %}
+automation: |
+  alias: "Example full state"
+  triggers:
+    - trigger: time
+      at: "18:00:00"
+  actions:
+    - action: sensibo.full_state
+      target:
+        entity_id: climate.hvac_device
+      data:
+        mode: "heat"
+        target_temperature: 23
+        fan_mode: "medium"
+        swing_mode: "fixedMiddleTop"
+        horizontal_swing_mode: "fixedCenter"
+        light: "off"
+{% endexample %}
+
+{% enddetails %}
+
+## Turning the HVAC device on or off with a template switch
+
+A switch that sets the HVAC mode to `heat` or `off`.
 
 ```yaml
 # Example configuration.yaml entry
@@ -161,46 +239,6 @@ template:
               entity_id: climate.ac
             data:
               hvac_mode: "off"
-```
-
-### Start the timer for 30 minutes when I get home
-
-```yaml
-automation:
-  alias: "Example timer"
-  triggers:
-    - trigger: zone.entered
-      target:
-        entity_id: person.me
-      options:
-        zone: zone.home
-  actions:
-    - action: sensibo.enable_timer
-      data:
-        minutes: 30
-      target:
-        entity_id: climate.hvac_device
-```
-
-### Set a full state of the HVAC device at 6pm
-
-```yaml
-automation:
-  alias: "Example full state"
-  triggers:
-    - trigger: time
-      at: "18:00:00"
-  actions:
-    - action: sensibo.full_state
-      data:
-        mode: "heat"
-        target_temperature: 23
-        fan_mode: "medium"
-        swing_mode: "fixedMiddleTop"
-        horizontal_swing_mode: "fixedCenter"
-        light: "off"
-      target:
-        entity_id: climate.hvac_device
 ```
 
 ## Data fetching and limitations

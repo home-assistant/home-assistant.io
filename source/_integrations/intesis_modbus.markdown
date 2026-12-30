@@ -77,7 +77,8 @@ Here is an idea to get you started.
 
 Heating a room less at night saves energy. This automation lowers the target temperature of the air conditioner every evening.
 
-- **Trigger**: Time: at 22:00
+- **Trigger**: Time
+  - **At time**: 22:00
 - **Action**: Set thermostat target temperature
   - **Target**: Living room air conditioner (`climate.living_room_air_conditioner`)
   - **Target temperature**: 18

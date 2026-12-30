@@ -21,21 +21,10 @@ Next-generation voice is a preview feature in [Home Assistant Labs](/integration
 
 ## Prerequisites
 
-- A voice satellite that sends Home Assistant the audio from just before it woke up. The [Home Assistant Voice Preview Edition](/voice-pe/) needs the beta firmware for this. Refer to [Installing the beta firmware](#installing-the-beta-firmware-on-the-voice-preview-edition).
+- A voice satellite that sends Home Assistant the audio from just before it woke up. The [Home Assistant Voice Preview Edition](/voice-pe/) needs firmware 26.12.0 or later for this. To update the firmware, go to {% my integrations title="**Settings** > **Devices & services**" %}, open the device page of your Voice Preview Edition, and install the firmware update.
 - Wake words the app can verify. It currently verifies **Okay Nabu**, **Hey Jarvis**, and **Hey Mycroft**. Every wake word that is active on the satellite must be one of these. If a satellite also has another wake word active, for example a custom one, Home Assistant verifies none of its wake words.
 
 Satellites and wake words that are not supported keep working exactly as they do today, without the second opinion.
-
-### Installing the beta firmware on the Voice Preview Edition
-
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and open the device page of your Voice Preview Edition.
-2. Under **Configuration**, enable the **Beta firmware** switch. It is disabled by default. Refer to [enabling an entity](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
-   - You can recognize the switch by its test tube icon {% icon "mdi:test-tube" %}.
-3. Turn on the **Beta firmware** switch.
-   - Result: After a moment, the firmware update entity of the device offers the beta firmware.
-4. Under **Configuration**, select the firmware update entity.
-   - This entity doesn't have a name of its own, so it is listed with the name of your device. Its state is **Up-to-date** or **Update available**.
-5. Select **Update**.
 
 ## Turning on next-generation voice
 

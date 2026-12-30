@@ -456,23 +456,7 @@ Features:
 
 {% details "Syncing the device date and time with Home Assistant automatically" %} 
 
-The integration adds a **Sync date and time** button to the device's details page. You can set up your own automation that triggers that button regularly. That helps to mitigate the time drift on the device. Here's a simple example for `configuration.yaml`:
-
-```yaml
-automation:
-  - alias: "Daily SwitchBot CO2 Time Sync"
-    description: "Sync date and time sync for the Meter Pro CO2 every night."
-    trigger:
-    triggers:
-      - trigger: time
-        # Ensures the time is in sync after a DST (summer/winter) time change.
-        at: "03:00:00"
-    actions:
-      - action: button.press
-        target:
-          # Replace with your actual entity ID
-          entity_id: button.<your_device_name>_sync_date_and_time
-```
+The integration adds a **Sync date and time** button to the device's details page. You can set up your own automation that triggers that button regularly. That helps to mitigate the time drift on the device. For an example, see the [automation that syncs the date and time every night](#automation-syncing-the-date-and-time-every-night).
 {% enddetails %}
 
 #### Contact Sensor
@@ -956,6 +940,47 @@ Features:
 
 {% include integrations/actions.md %}
 
+## SwitchBot Bluetooth automation examples
+
+You can create all sort of automations using sensors as triggers and switches, shades, and lights as actions.
+
+- Turn on or turn off lights and switches when motion is detected.
+- Turn on or turn off the Bot to control a fan, AC remote, or circulator when temperature or humidity are too low.
+- Close the curtain when the temperature is too high.
+- Turn off Relay Switch when power consumption is too high.
+- Change the color of LED Strip Lights or Color Bulb or turn on the circulator using Bot or Relay Switch if carbon dioxide is too high.
+
+Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Syncing the date and time every night
+
+Press the **Sync date and time** button of your Meter Pro CO2 every night at 03:00. Syncing at night also puts the time right after a daylight saving time change.
+
+- **Trigger**: Time
+  - **At time**: `03:00`
+- **Action**: Press button
+  - **Target**: Your Meter Pro CO2 Sync date and time (`button.meter_pro_co2_sync_date_and_time`)
+
+{% details "YAML example for syncing the date and time every night" %}
+
+Replace the entity ID with the one of the **Sync date and time** button of your Meter Pro CO2. The entity ID starts with the name of your device.
+
+{% example %}
+automation: |
+  alias: "Daily SwitchBot CO2 time sync"
+  triggers:
+    - trigger: time
+      at: "03:00:00"
+  actions:
+    - action: button.press
+      target:
+        entity_id: button.meter_pro_co2_sync_date_and_time
+{% endexample %}
+
+{% enddetails %}
+
 ## Data updates
 
 SwitchBot devices use a [​​local push](/docs/configuration/iot-class/#local-push)​​ strategy to maintain real-time status updates. When devices detect state changes, they actively push updates to Home Assistant for immediate synchronization. For user-initiated actions through Home Assistant (for example, when turning a device on/off), the integration performs an additional proactive status fetch to ensure instant confirmation of the new state.
@@ -1001,18 +1026,6 @@ Possible custom integration conflict, using a different version of PySwitchbot; 
 {% details "No unconfigured devices found" %}
 Make sure your devices are powered on and are in range.
 {% enddetails %}
-
-## Examples
-
-### Automation ideas
-
-You can create all sort of automations using sensors as triggers and switches, shades, and lights as actions.
-
-- Turn on or turn off lights and switches when motion is detected.
-- Turn on or turn off the Bot to control a fan, AC remote, or circulator when temperature or humidity are too low.
-- Close the curtain when the temperature is too high.
-- Turn off Relay Switch when power consumption is too high.
-- Change the color of LED Strip Lights or Color Bulb or turn on the circulator using Bot or Relay Switch if carbon dioxide is too high.
 
 ## Removing the integration
 

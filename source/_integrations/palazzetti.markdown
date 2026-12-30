@@ -141,30 +141,40 @@ Fuel Sensors:
 - Get alerts when the pellet level is low or empty, or on stove errors.
 - Auto start or stop the stove based on presence.
 
-## Automations
+## Palazzetti automation examples
 
-Get started quickly with these automation examples.
+Use the Palazzetti climate entity to control your stove automatically. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
-### Automatically lower the temperature when the last person leaves home
+{% include docs/paste_yaml_tip.md %}
 
-{% details "Example YAML configuration" %}
+### Automation: Lowering the temperature when the last person leaves home
 
-```yaml
-alias: "Lower the temperature when last person leaves"
-description: "Lower the temperature when last person leaves the home"
-mode: single
-triggers:
-  - trigger: state
-    entity_id:
-      - zone.home
-    to: 0
-actions:
-  - action: climate.set_temperature
-    data:
-      temperature: 16
-    target:
-      entity_id: climate.my_stove
-```
+Lower the target temperature of the stove to 16 degrees when nobody is home anymore.
+
+- **Trigger**: Zone occupancy cleared
+  - **Zone**: Home (`zone.home`)
+- **Action**: Set thermostat target temperature
+  - **Target**: Your stove (`climate.my_stove`)
+  - **Target temperature**: `16`
+
+{% details "YAML example for lowering the temperature when the last person leaves home" %}
+
+Replace the entity ID with the one of your Palazzetti stove.
+
+{% example %}
+automation: |
+  alias: "Lower the temperature when last person leaves"
+  triggers:
+    - trigger: zone.occupancy_cleared
+      options:
+        zone: zone.home
+  actions:
+    - action: climate.set_temperature
+      target:
+        entity_id: climate.my_stove
+      data:
+        temperature: 16
+{% endexample %}
 
 {% enddetails %}
 

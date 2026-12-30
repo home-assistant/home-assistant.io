@@ -24,8 +24,7 @@ For more lists, add the [Local to-do](/integrations/local_todo/) integration, on
 
 Home Assistant fires a `shopping_list_updated` event when the list or an item on it changes.
 An automation can react to this event.
-For example, it can send a notification when someone adds an item to the list.
-When you select the notification in the [Home Assistant Companion app](https://companion.home-assistant.io/), it opens the list.
+For example, the [automation that notifies you about new items](#automation-notifying-when-an-item-is-added) sends a notification when someone adds an item to the list.
 
 The event has the following data:
 
@@ -43,18 +42,44 @@ The event has the following data:
   - `item.name`: The text of the item, for example `Milk`.
   - `item.complete`: `true` if the item is marked as complete, otherwise `false`.
 
-```yaml
-alias: "Notify on new shopping list item"
-triggers:
-  - trigger: event
-    event_type: shopping_list_updated
-    event_data:
-      action: "add"
-actions:
-  - action: notify.notify
-    data:
-      message: "{{ trigger.event.data.item.name }} has been added to the shopping list"
+## Shopping list automation examples
+
+Use the `shopping_list_updated` event to react to changes to your shopping list. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Notifying when an item is added
+
+Send a notification to your phone when someone adds an item to the shopping list. When you select the notification in the [Home Assistant Companion app](https://companion.home-assistant.io/), it opens the list.
+
+- **Trigger**: Manual event received
+  - **Event type**: `shopping_list_updated`
+  - **Event data**: `action: add`
+- **Action**: Send a notification via mobile_app_your_phone
+  - **Message**: The name of the item, using the template from the YAML example
+  - **Data**: `clickAction` and `url`, which open the shopping list
+
+{% details "YAML example for a notification when an item is added" %}
+
+Replace `notify.mobile_app_your_phone` with the notification action of your phone.
+
+{% example %}
+automation: |
+  alias: "Notify on new shopping list item"
+  triggers:
+    - trigger: event
+      event_type: shopping_list_updated
+      event_data:
+        action: "add"
+  actions:
+    - action: notify.mobile_app_your_phone
       data:
-        clickAction: "/todo?entity_id=todo.shopping_list"
-        url: "/todo?entity_id=todo.shopping_list"
-```
+        message: >
+          {{ trigger.event.data.item.name }} has been added to the shopping
+          list.
+        data:
+          clickAction: "/todo?entity_id=todo.shopping_list"
+          url: "/todo?entity_id=todo.shopping_list"
+{% endexample %}
+
+{% enddetails %}

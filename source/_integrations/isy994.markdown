@@ -64,24 +64,7 @@ You can use these entities directly as triggers in automations without needing t
 
 A Home Assistant `isy994_control` event is emitted for every "control" event in the ISY's device network (as long as the device has not been ignored or disabled in Home Assistant). This allows you to write automations that trigger based on events such as Insteon button presses. You can also trigger off of the unique Insteon/Zigbee/Z-Wave events, such as double-presses or long-holds.
 
-```yaml
-automation:
-  - alias: "turn off living room on double tap lightswitch"
-    triggers:
-      - trigger: event
-        event_type: isy994_control
-        event_data:
-          entity_id: light.lr_track_lights_front
-          control: "DFON"
-          value: 255
-          formatted: "On"
-          uom: "100"
-          prec: "0"
-    actions:
-      - action: light.turn_off
-        target:
-          entity_id: light.lr_track_lights_rear
-```
+For an example, see the [automation that turns off a light on a double tap](#automation-turning-off-a-light-on-a-double-tap).
 
 All `isy994_control` events will have an `entity_id` and `control` parameter in its `event_data`. You'll need to refer to ISY documentation for the list of every possible control type, but the common ones are:
 
@@ -190,3 +173,40 @@ The *actions* program indicates what should be performed for the following devic
 </p>
 
 The example program above shows how to control a legacy X10 device from Home Assistant using an ISY controller.
+
+## Universal Devices ISY/IoX automation examples
+
+Use the control events of your ISY/IoX devices to react to button presses. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Turning off a light on a double tap
+
+Turn off the rear track lights when you double-tap the switch of the front track lights.
+
+- **Trigger**: Manual event received
+  - **Event type**: `isy994_control`
+  - **Event data**: `entity_id: light.lr_track_lights_front` and `control: DFON`
+- **Action**: Turn off light
+  - **Target**: LR track lights rear (`light.lr_track_lights_rear`)
+
+{% details "YAML example for turning off a light on a double tap" %}
+
+Replace the entity IDs with the ones of your lights.
+
+{% example %}
+automation: |
+  alias: "Turn off the living room on a double tap"
+  triggers:
+    - trigger: event
+      event_type: isy994_control
+      event_data:
+        entity_id: light.lr_track_lights_front
+        control: "DFON"
+  actions:
+    - action: light.turn_off
+      target:
+        entity_id: light.lr_track_lights_rear
+{% endexample %}
+
+{% enddetails %}

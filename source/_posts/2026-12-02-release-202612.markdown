@@ -71,6 +71,7 @@ Enjoy the release!
   - [2026.12.1 - December 7](#2026121---december-7)
   - [2026.12.2 - December 10](#2026122---december-10)
   - [2026.12.3 - December 19](#2026123---december-19)
+  - [2026.12.4 - December 28](#2026124---december-28)
 - [Need help? Join the community](#need-help-join-the-community)
 - [Backward-incompatible changes](#backward-incompatible-changes)
 - [All changes](#all-changes)
@@ -1419,6 +1420,84 @@ Home Assistant used orjson to read and write JSON. Trail of Bits disclosed criti
 [@varunbhandarii]: https://github.com/varunbhandarii
 [@zubir2k]: https://github.com/zubir2k
 [@zweckj]: https://github.com/zweckj
+
+### 2026.12.4 - December 28
+
+- Use a progress task to wait for the Hue link button press ([@joostlek] - [#188710])
+- Fix Midea CA refrigerator humidity sensor ([@rokam] - [#199042])
+- Bump aioamazondevices to 18.3.1 ([@jamesonuk] - [#199199])
+- Fix event loop blocking in Open Router ([@bieniu] - [#199305])
+- Sync Music Assistant device name when a player is renamed on the server ([@m-u-xyz] - [#199304])
+- Retry Huawei LTE setup when the initial update times out ([@hod25] - [#199310])
+- Fix Electrolux number ZeroDivisionError for fixed temperature programs ([@juliangeiges] - [#199337])
+- Fix workday repair for a supported country that fails to load ([@gjohansson-ST] - [#199332])
+- Set up SmartThings color lights without a level on their component ([@zivgin] - [#196914])
+- Report a failed HP printer identity read as a communication error ([@chemelli74] - [#199331])
+- Skip ignored ONVIF event topics without logging ([@jterrace] - [#199136])
+- Fix airOS firmware update check only running at setup ([@CoMPaTech] - [#199200])
+- Keep FRITZ!Box Tools WoL buttons available when a data update fails ([@mib1185] - [#199208])
+- Keep the estimated Comelit cover position after an external stop ([@chemelli74] - [#199364])
+- Handle VOUCHER and unknown subscription types in Cookidoo ([@Yaraill] - [#198153])
+- Close the Hue bridge connection when the integration is unloaded ([@marcelveldt] - [#199725])
+- Bump total-connect-client to 2026.12 ([@austinmroczek] - [#199810])
+- Bump aiohue to 4.9.5 ([@marcelveldt] - [#199729])
+- Add missing pending discovery state to Hue Zigbee connectivity sensor ([@marcelveldt] - [#199722])
+- Add missing miele status codes ([@astrandb] - [#199926])
+- Close IMAP connections after failures and config checks ([@jbouwh] - [#199903])
+- Fix MQTT JSON light with color modes set up via the UI ([@jbouwh] - [#199974])
+- Retry rejected IMAP logins before starting reauthentication ([@jbouwh] - [#199901])
+- Keep LIFX firmware effects running when only the brightness changes ([@Djelibeybi] - [#200120])
+- Pin the Bluetooth test dependencies ([@rrooggiieerr] - [#199302])
+- Bump onvif_parsers to 3.5.0 ([@jterrace] - [#199122])
+- Bump plugwise to 1.17.0.1 ([@CoMPaTech] - [#199329])
+
+[#188710]: https://github.com/home-assistant/core/pull/188710
+[#196914]: https://github.com/home-assistant/core/pull/196914
+[#198153]: https://github.com/home-assistant/core/pull/198153
+[#199042]: https://github.com/home-assistant/core/pull/199042
+[#199122]: https://github.com/home-assistant/core/pull/199122
+[#199136]: https://github.com/home-assistant/core/pull/199136
+[#199199]: https://github.com/home-assistant/core/pull/199199
+[#199200]: https://github.com/home-assistant/core/pull/199200
+[#199208]: https://github.com/home-assistant/core/pull/199208
+[#199302]: https://github.com/home-assistant/core/pull/199302
+[#199304]: https://github.com/home-assistant/core/pull/199304
+[#199305]: https://github.com/home-assistant/core/pull/199305
+[#199310]: https://github.com/home-assistant/core/pull/199310
+[#199329]: https://github.com/home-assistant/core/pull/199329
+[#199331]: https://github.com/home-assistant/core/pull/199331
+[#199332]: https://github.com/home-assistant/core/pull/199332
+[#199337]: https://github.com/home-assistant/core/pull/199337
+[#199364]: https://github.com/home-assistant/core/pull/199364
+[#199722]: https://github.com/home-assistant/core/pull/199722
+[#199725]: https://github.com/home-assistant/core/pull/199725
+[#199729]: https://github.com/home-assistant/core/pull/199729
+[#199810]: https://github.com/home-assistant/core/pull/199810
+[#199901]: https://github.com/home-assistant/core/pull/199901
+[#199903]: https://github.com/home-assistant/core/pull/199903
+[#199926]: https://github.com/home-assistant/core/pull/199926
+[#199974]: https://github.com/home-assistant/core/pull/199974
+[#200120]: https://github.com/home-assistant/core/pull/200120
+[@CoMPaTech]: https://github.com/CoMPaTech
+[@Djelibeybi]: https://github.com/Djelibeybi
+[@Yaraill]: https://github.com/Yaraill
+[@astrandb]: https://github.com/astrandb
+[@austinmroczek]: https://github.com/austinmroczek
+[@bieniu]: https://github.com/bieniu
+[@chemelli74]: https://github.com/chemelli74
+[@gjohansson-ST]: https://github.com/gjohansson-ST
+[@hod25]: https://github.com/hod25
+[@jamesonuk]: https://github.com/jamesonuk
+[@jbouwh]: https://github.com/jbouwh
+[@joostlek]: https://github.com/joostlek
+[@jterrace]: https://github.com/jterrace
+[@juliangeiges]: https://github.com/juliangeiges
+[@m-u-xyz]: https://github.com/m-u-xyz
+[@marcelveldt]: https://github.com/marcelveldt
+[@mib1185]: https://github.com/mib1185
+[@rokam]: https://github.com/rokam
+[@rrooggiieerr]: https://github.com/rrooggiieerr
+[@zivgin]: https://github.com/zivgin
 
 ## Need help? Join the community
 

@@ -115,8 +115,13 @@ The routes in `served-routes.json`:
   [docs/connect-aux-2.md](docs/connect-aux-2.md).
 - `link/`: the Home Assistant Link landing page. Notes:
   [docs/link.md](docs/link.md).
+- `installer/`: the Home Assistant Installer download page
+  (`src/pages/installer/index.astro`). The release comes from
+  `source/_data/installer_data.json` (`rake installer_data`), read and
+  checked by `src/lib/installer.mjs`.
 
-`bio/`, `connect/aux-2/` and `link/` have no Jekyll version.
+`bio/`, `connect/aux-2/`, `link/` and `installer/` have no Jekyll
+version.
 
 Astro also builds the help pages (`src/pages/help/[...slug].astro`,
 from the `help` collection over `source/help/`), but they are not

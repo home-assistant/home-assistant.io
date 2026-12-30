@@ -107,33 +107,46 @@ The integration will prompt for the required passcodes, which depend on the pane
 Since the _Mode 2_ automation user has "superuser" privileges, it bypasses the regularly configured alarm pin: you will _not_ be prompted for a _User_ code when arming/disarming through the integration.
 {% endimportant %}
 
+## Bosch Alarm automation examples
+
+Use the sensors of your alarm panel to react to what happens in your home. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Turn on the light when you walk into a room
+
+Turn on the bedroom light when the bedroom sensor of your alarm panel detects someone.
+
+- **Trigger**: State changed
+  - **Entity**: Bosch Solution 3000 Bedroom (`binary_sensor.bosch_solution_3000_bedroom`)
+  - **To**: On
+- **Action**: Turn on light
+  - **Target**: Bedroom light (`light.bedroom_light`)
+
+{% details "YAML example for turning on the light" %}
+
+Replace the entity IDs with the ones of your alarm panel sensor and light.
+
+{% example %}
+automation: |
+  alias: "Turn on light when walking into room"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.bosch_solution_3000_bedroom
+      to: "on"
+  actions:
+    - action: light.turn_on
+      target:
+        entity_id: light.bedroom_light
+{% endexample %}
+
+{% enddetails %}
+
 ## Data updates
 
 The **Bosch Alarm** {% term integration %} fetches data from the device every 30 seconds.
 Newer devices and firmware revisions have the possibility to push data instead of needing to rely on {% term polling %}.
 At startup, the integration checks whether your panel supports push data updates and falls back to {% term polling %} if not.
-
-## Examples
-
-### Turning on lights when walking into a room
-
-
-```yaml
-automation:
-  - alias: "Turn on light when walking into room"
-    triggers:
-      - trigger: state
-        entity_id:
-          - binary_sensor.bosch_solution_3000_bedroom
-        to: "on"
-    actions:
-      - action: light.turn_on
-        target:
-          entity_id: light.bedroom_light
-
-
-```
-
 
 ## Reconfiguration
 
