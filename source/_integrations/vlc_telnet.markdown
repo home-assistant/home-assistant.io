@@ -19,6 +19,14 @@ Consider to set the locale to `en_US` before starting VLC.
 
 When using the `media_player.play_media` action, only the "music" media type is supported for now.
 
+The [Play specified media](/actions/media_player.play_media/) action supports these **Enqueue** options:
+
+- **Play** (`play`): Adds the media to the end of the VLC playlist and plays it now. This is also what happens when you don't set the option.
+- **Add to queue** (`add`): Adds the media to the end of the VLC playlist without starting playback.
+- **Play now and clear queue** (`replace`): Clears the VLC playlist and plays the media.
+
+The **Play next** (`next`) option is not supported and gives an error.
+
 ## VLC app for Home Assistant
 
 You can run a VLC Media Player on your Home Assistant installation using the official [VLC app](https://github.com/home-assistant/addons/blob/master/vlc/DOCS.md).
