@@ -182,6 +182,7 @@ Only vehicle controls send commands over Bluetooth. While a paired vehicle that 
 |Binary sensor|Charge enable request|No|Streaming|No|
 |Binary sensor|Charge port cold weather mode|No|Streaming|No|
 |Binary sensor|Charger has multiple phases|No|Both|No|
+|Binary sensor|Charging|Yes|Both|No|
 |Binary sensor|Dashcam|No|Polling|No|
 |Binary sensor|DC DC|No|Streaming|No|
 |Binary sensor|Defrost for preconditioning|No|Streaming|No|
