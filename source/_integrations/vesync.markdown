@@ -380,6 +380,7 @@ You can use the energy sensors in the [energy dashboard](/docs/energy/).
 The integration {% term polling polls %} the VeSync cloud every 60 seconds.
 Weekly, monthly, and yearly outlet energy use is fetched every 6 hours, and firmware information is checked when the integration starts and then every 24 hours.
 New devices added to your VeSync account are picked up once an hour and added to Home Assistant automatically.
+Devices removed from your account are removed from Home Assistant during the same hourly check. If the VeSync cloud returns an empty device list, no devices are removed.
 
 ## Known limitations
 
