@@ -124,15 +124,15 @@ social:
     account: "https://fosstodon.org/@homeassistant"
 
 # Home Assistant release details
-current_major_version: 2026
-current_minor_version: 12
-current_patch_version: 4
-date_released: 2026-12-28
+current_major_version: 2027
+current_minor_version: 1
+current_patch_version: 0
+date_released: 2027-01-06
 
 # Either # or the anchor link to latest release notes in the blog post.
 # Must be prefixed with a # and have double quotes around it.
 # Major release:
-patch_version_notes: "#2026124---december-28"
+patch_version_notes: ""
 # Minor release (Example #release-0431---april-25):
 
 # Set Front matter defaults
