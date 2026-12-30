@@ -36,10 +36,10 @@ Router:
   description: The router to get messages from.
   required: true
 Page:
-  description: The page of the inbox to get. Defaults to 1.
+  description: The page of the inbox to get. A long message split across two pages is returned in part on each. Defaults to 1.
   required: false
 Count:
-  description: The number of messages per page, up to 50. Defaults to 20.
+  description: The number of messages per page, up to 50. Each part of a long message counts, so fewer messages may be returned. Defaults to 20.
   required: false
 {% endoptions_ui %}
 
@@ -55,7 +55,7 @@ action: |
   response_variable: inbox
 {% endexample %}
 
-This stores the 20 newest messages in the `inbox` response variable.
+This stores up to 20 of the newest messages in the `inbox` response variable.
 
 ### Options in YAML
 
@@ -65,12 +65,12 @@ config_entry_id:
   required: true
   type: string
 page:
-  description: The page of the inbox to get.
+  description: The page of the inbox to get. A long message split across two pages is returned in part on each.
   required: false
   type: integer
   default: 1
 count:
-  description: The number of messages per page, from 1 to 50.
+  description: The number of messages per page, from 1 to 50. Each part of a long message counts, so fewer messages may be returned.
   required: false
   type: integer
   default: 20
@@ -82,15 +82,17 @@ count:
 
 The response contains a `messages` list. Each message has these values:
 
-- `sms_id`: The ID of the message.
+- `sms_id`: The ID of the message. For a long message, it's the first ID in `sms_ids`.
+- `sms_ids`: The IDs of the parts of the message found on this page. A short message has one ID.
 - `phone`: The sender of the message.
 - `content`: The text of the message. It can be empty.
 - `date`: The date and time of the message, as reported by the router.
-- `read`: Whether the message has been read.
+- `read`: Whether the message has been read. For a long message, all its parts must be read.
 
 ## Good to know
 
-- A long SMS that the router stores in several parts is listed as one message for each part.
+- A long SMS that the router stores in several parts is listed as one message with the full text. The parts are matched by sender and date.
+- If a long SMS is split across two pages, each page only has the text and IDs of its own parts. Get both pages to collect all of its `sms_ids`.
 - The router reuses the IDs of deleted messages. Use an ID soon after you get it.
 - One call returns one page. To get older messages, increase **Page**.
 

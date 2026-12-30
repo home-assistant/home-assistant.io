@@ -34,7 +34,7 @@ Router:
   description: The router that has the messages.
   required: true
 Message ID:
-  description: The ID of a message, or a list of IDs, as returned by the **Get SMS list** action.
+  description: The ID of a message, or a list of IDs, as returned by the **Get SMS list** action. For a long message, enter all of its `sms_ids`.
   required: true
 {% endoptions_ui %}
 
@@ -62,7 +62,7 @@ config_entry_id:
   required: true
   type: string
 sms_id:
-  description: The ID of a message, or a list of IDs.
+  description: The ID of a message, or a list of IDs. For a long message, pass all of its `sms_ids`.
   required: true
   type: [integer, list]
 {% endoptions_yaml %}
@@ -71,7 +71,7 @@ sms_id:
 
 - The router can report success for an ID that doesn't exist, so a wrong ID might not give an error.
 - The router reuses the IDs of deleted messages. An ID you saved earlier can point to a newer message.
-- A long SMS that the router stores in several parts has one ID for each part.
+- A long SMS that the router stores in several parts has one ID for each part. Passing only `sms_id` marks just the first part.
 - With a list of IDs, the action stops at the first error. Messages handled before the error stay marked as read.
 
 {% include actions/try_it.md %}
@@ -104,7 +104,8 @@ automation: |
       data:
         config_entry_id: "YOUR_HUAWEI_LTE_CONFIG_ENTRY_ID"
         sms_id: >
-          {{ inbox.messages | rejectattr('read') | map(attribute='sms_id') | list }}
+          {{ inbox.messages | rejectattr('read')
+          | map(attribute='sms_ids') | flatten }}
 {% endexample %}
 
 {% enddetails %}
@@ -141,7 +142,7 @@ automation: |
         config_entry_id: "YOUR_HUAWEI_LTE_CONFIG_ENTRY_ID"
         sms_id: >
           {{ inbox.messages | selectattr('phone', 'eq', 'YOUR_OPERATOR_SENDER')
-          | map(attribute='sms_id') | list }}
+          | map(attribute='sms_ids') | flatten }}
 {% endexample %}
 
 {% enddetails %}

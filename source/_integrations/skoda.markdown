@@ -19,7 +19,7 @@ Keep an eye on the mileage, fuel or battery level, and estimated driving range. 
 
 Track the battery's state of charge, electric range, charging power, charging state, and estimated time until fully charged. Get notified when charging starts, finishes, is unexpectedly interrupted, or fails with an error.
 
-Start or stop charging from Home Assistant, for example to charge only when electricity is cheap. You can also change the charge limit, for example to charge to 100 % only before a long trip. The integration cannot schedule charging.
+Start or stop charging from Home Assistant, for example to charge only when electricity is cheap. You can also change the charge limit, for example to charge to 100 % only before a long trip, or limit the AC charging current. The integration cannot schedule charging.
 
 ### Control climate and monitor auxiliary heating
 
@@ -74,6 +74,8 @@ The **Škoda** integration provides the following entities. The available entiti
 - **Air conditioning**: Whether the air conditioning is running.
 - **Auxiliary heating**: Whether the auxiliary heating is running, for equipped vehicles.
 - **Moving**: Whether the vehicle is moving, for vehicles that report their parking position.
+- **Front window heating** and **Rear window heating**: Whether the electric window heating is running. Not created if the vehicle reports that it doesn't have it.
+- **Battery care mode**: Whether battery care is turned on, for vehicles that support charging. Not created if the vehicle reports its charging settings without it.
 
 ### Climate
 
@@ -92,6 +94,14 @@ Numbers are only created for settings the vehicle supports changing remotely.
 - **Charge limit**: The battery level at which charging stops, from 50 to 100 % in steps of 10 %, for vehicles that support charging.
 
 The vehicle applies a new value with a short delay. After you change it, the number shows the requested value until the next data update reports the actual value.
+
+### Selects
+
+Selects are only created for settings the vehicle supports changing remotely.
+
+- **Maximum charging current**: The maximum AC charging current: 5, 10, 13, or 32 A, for vehicles that support charging and accept a maximum charging current in amperes. Vehicles that accept this setting don't get the **Reduced charging current** switch.
+
+The vehicle applies a new value with a short delay. After you change it, the select shows the requested value until the next data update reports the actual value.
 
 ### Sensors
 
@@ -112,6 +122,9 @@ The vehicle applies a new value with a short delay. After you change it, the num
 ### Diagnostic sensors
 
 - **Registration plate**: The vehicle's registration plate, if set in MyŠkoda.
+- **Last vehicle status report**: When the vehicle captured its reported status, such as the state of its lock, doors, windows, and trunk.
+- **Last charging report**: When the vehicle captured the reported charging data, for vehicles that support charging. Disabled by default.
+- **Last air conditioning report**: When the vehicle captured the reported air conditioning data, for vehicles that support remote climate control. Disabled by default.
 
 ### Switches
 
@@ -119,6 +132,9 @@ Switches are only created for commands the vehicle supports remotely.
 
 - **Charging**: Starts or stops charging. On while the vehicle is charging. Charging can only start while the charging cable is connected.
 - **Active ventilation**: Starts or stops active ventilation, for supported vehicles. On while the vehicle reports ventilation or preheating.
+- **Reduced charging current**: Sets the AC charging current to reduced when on, or to maximum when off, for vehicles that support charging and accept a reduced or maximum charging current. Vehicles that accept this setting don't get the **Maximum charging current** select.
+
+Each vehicle accepts only one of the two ways to set the charging current, and reports which one in its supported operations. Home Assistant creates the matching entity. If the vehicle doesn't report which one it accepts, neither entity is created. Both are configuration entities, so they are listed under **Configuration** on the device page.
 
 The vehicle applies a command with a short delay. After you switch it, the switch shows the requested state until the next data update reports the actual state.
 
@@ -176,11 +192,13 @@ automation: |
 
 The **Škoda** integration {% term polling polls %} the current vehicle status every 5 minutes.
 
+The data can be older than the last update, because it is the data the vehicle last reported. The **Last vehicle status report**, **Last charging report**, and **Last air conditioning report** sensors show when the vehicle captured it. If the vehicle does not report a valid time, the sensor shows as unknown. These sensors do not reflect commands: after you send one, an entity can show the requested value before the vehicle reports it.
+
 The Škoda public API enforces a rate limit per Vehicle Identification Number (VIN). If the limit is reached, the integration waits before attempting to retrieve data again.
 
 ## Known limitations
 
-- The integration can start and stop charging, active ventilation, and the air conditioning, and change the charge limit and the target cabin temperature. It cannot control auxiliary heating, schedule charging, or lock or unlock the vehicle.
+- The integration can start and stop charging, active ventilation, and the air conditioning, and change the charge limit, the AC charging current, and the target cabin temperature. It cannot schedule charging, lock or unlock the vehicle, or control auxiliary heating, window heating, or battery care.
 - Available sensors depend on the vehicle's model, powertrain, equipment, and the validity of Škoda Connect licenses.
 
 ## Troubleshooting

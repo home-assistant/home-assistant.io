@@ -4,13 +4,15 @@ ha_domain: libresync
 ha_release: '2026.11'
 ---
 
-The **LibreSync** {% term integration %} lets you control audio hubs built on the Libre Wireless LibreSync platform over your local network, such as the Platin Stereo Hub. It needs no cloud account, and the vendor's app is only needed for the hub's initial setup.
+The **LibreSync** {% term integration %} lets you control audio hubs built on the Libre Wireless LibreSync platform, such as the Platin Stereo Hub, over your local network. It does not need a cloud account. You only need the vendor's app to set up the hub and to create or edit its EQ presets.
 
 ## Use cases
 
+- Reduce bass at night with a softer EQ preset, and switch back to your regular preset in the morning.
+- Select a film EQ preset when the hub switches to the TV input, and a music preset when it switches back to streaming.
 - Show what the hub is playing, and from which source, on a dashboard.
 - Lower the volume in the evening from an automation.
-- Pause playback when a call comes in.
+- Mute the hub on any source, including the TV, when the phone rings or someone presses the doorbell.
 
 ## Supported devices
 
@@ -42,13 +44,108 @@ The hub is represented by a media player entity, which provides:
 
 - Playback state, including whether a physical input is carrying sound.
 - Source selection, from the list of inputs the hub reports.
-- Volume control.
+- Volume control and simulated mute (see [Known limitations](#known-limitations)).
 - Play, pause, stop, next track, and previous track, for content streamed to the hub.
 - Title, artist, album, artwork, duration, and position of the current track.
+
+### Selects
+
+- **EQ preset**: Selects one of the hub's three EQ presets, `1`, `2`, or `3`. Create and edit the presets in the vendor's app. Opening the app's EQ editor changes the state to `unknown` until one of the three presets is selected again.
 
 ## LibreSync automation examples
 
 {% include docs/paste_yaml_tip.md %}
+
+### Automation: Use a softer EQ preset at night
+
+Create a preset with less bass in the vendor's app, for example preset 3. This automation selects it at 22:00 and switches back to preset 1 at 07:00.
+
+- **Trigger**: Time
+  - **At time**: 22:00
+  - **Trigger ID**: `night`
+- **Trigger**: Time
+  - **At time**: 07:00
+  - **Trigger ID**: `morning`
+- **Action**: Select option
+  - **Target**: Stereo hub EQ preset (`select.stereo_hub_eq_preset`)
+  - **Option**: The template from the YAML example, which selects preset 3 at night and preset 1 in the morning
+
+{% details "YAML example for a softer EQ preset at night" %}
+
+{% example %}
+automation: |
+  alias: "Softer EQ preset at night"
+  triggers:
+    - trigger: time
+      at: "22:00:00"
+      id: night
+    - trigger: time
+      at: "07:00:00"
+      id: morning
+  actions:
+    - action: select.select_option
+      target:
+        entity_id: select.stereo_hub_eq_preset
+      data:
+        option: "{{ '3' if trigger.id == 'night' else '1' }}"
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Select the EQ preset by source
+
+This example selects preset 2, created for films, when the hub switches to the HDMI source, and preset 1 when it switches back to streaming. Use the source names your hub reports in the media player's source list. The condition keeps your preset when the hub only reconnects, without a change of source.
+
+- **Trigger**: State changed
+  - **Entity**: Stereo hub (`media_player.stereo_hub`)
+  - **Attribute**: Source
+  - **To**: HDMI
+  - **Trigger ID**: `film`
+- **Trigger**: State changed
+  - **Entity**: Stereo hub (`media_player.stereo_hub`)
+  - **Attribute**: Source
+  - **To**: Streaming
+  - **Trigger ID**: `music`
+- **Condition**: Template
+  - **Value template**: The template from the YAML example, which is true when the hub already had a source before the change
+- **Action**: Select option
+  - **Target**: Stereo hub EQ preset (`select.stereo_hub_eq_preset`)
+  - **Option**: The template from the YAML example, which selects preset 2 for HDMI and preset 1 for streaming
+- **Mode**: Queued
+
+{% details "YAML example for selecting the EQ preset by source" %}
+
+<!-- textlint-disable terminology -->
+
+{% example %}
+automation: |
+  alias: "EQ preset by source"
+  mode: queued
+  triggers:
+    - trigger: state
+      entity_id: media_player.stereo_hub
+      attribute: source
+      to: "hdmi"
+      id: film
+    - trigger: state
+      entity_id: media_player.stereo_hub
+      attribute: source
+      to: "streaming"
+      id: music
+  conditions:
+    - condition: template
+      value_template: "{{ trigger.from_state is not none and trigger.from_state.attributes.source is defined }}"
+  actions:
+    - action: select.select_option
+      target:
+        entity_id: select.stereo_hub_eq_preset
+      data:
+        option: "{{ '2' if trigger.id == 'film' else '1' }}"
+{% endexample %}
+
+<!-- textlint-enable terminology -->
+
+{% enddetails %}
 
 ### Automation: Lower the volume in the evening
 
@@ -76,43 +173,86 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Pause playback when a call comes in
+### Automation: Mute the hub for phone calls and the doorbell
 
-This example uses the phone state sensor of the Home Assistant Companion app for Android. Pausing works for content streamed to the hub, not for a physical input.
+Muting works on every source, including the TV on a physical input, where pausing does not. This example uses the phone state sensor of the Home Assistant Companion app for Android and a doorbell binary sensor. The hub stays muted until the call ends, for at most 1 hour, or for 1 minute after the doorbell. A hub that was already muted is left alone, and a call that starts during the doorbell minute does not extend it.
 
 - **Trigger**: State changed
   - **Entity**: Phone Phone state (`sensor.phone_phone_state`)
   - **To**: `ringing`
-- **Action**: Pause media
+  - **Trigger ID**: `call`
+- **Trigger**: State changed
+  - **Entity**: Doorbell (`binary_sensor.doorbell`)
+  - **To**: On
+  - **Trigger ID**: `doorbell`
+- **Condition**: State
+  - **Entity**: Stereo hub (`media_player.stereo_hub`)
+  - **Attribute**: Muted
+  - **State**: False
+- **Action**: Mute/unmute media player
   - **Target**: Stereo hub (`media_player.stereo_hub`)
+  - **Muted**: On
+- **Action**: If-then
+  - **If**: Triggered by `call`
+  - **Then**: Wait for a template, which waits until the phone is idle, for at most 1 hour
+  - **Else**: Wait for time to pass (delay) of 1 minute
+- **Action**: Mute/unmute media player
+  - **Target**: Stereo hub (`media_player.stereo_hub`)
+  - **Muted**: Off
 
-{% details "YAML example for pausing playback on an incoming call" %}
+{% details "YAML example for muting the hub for calls and the doorbell" %}
 
 {% example %}
 automation: |
-  alias: "Pause the hub on an incoming call"
+  alias: "Mute the hub for calls and the doorbell"
   triggers:
     - trigger: state
       entity_id: sensor.phone_phone_state
       to: "ringing"
+      id: call
+    - trigger: state
+      entity_id: binary_sensor.doorbell
+      to: "on"
+      id: doorbell
+  conditions:
+    - condition: state
+      entity_id: media_player.stereo_hub
+      attribute: is_volume_muted
+      state: false
   actions:
-    - action: media_player.media_pause
+    - action: media_player.volume_mute
       target:
         entity_id: media_player.stereo_hub
+      data:
+        is_volume_muted: true
+    - if:
+        - condition: trigger
+          id: call
+      then:
+        - wait_template: "{{ is_state('sensor.phone_phone_state', 'idle') }}"
+          timeout: "01:00:00"
+      else:
+        - delay: "00:01:00"
+    - action: media_player.volume_mute
+      target:
+        entity_id: media_player.stereo_hub
+      data:
+        is_volume_muted: false
 {% endexample %}
 
 {% enddetails %}
 
 ## Data updates
 
-The hub pushes changes to volume, source, playback state, and track information as they happen, so Home Assistant usually reflects them within a second. The integration also contacts the hub every 30 seconds, which is how it notices a hub that has lost power.
+The hub pushes changes to volume, source, playback state, track information, and the EQ preset as they happen, so Home Assistant usually reflects them within a second. The integration also contacts the hub every 30 seconds, which is how it notices a hub that has lost power.
 
 ## Known limitations
 
 - **No on/off control.** The hub's power button does not switch it off in the usual sense. It stops playback, and the hub switches itself back on as soon as something starts playing. The media player therefore has no on/off control.
-- **No mute control.** The hub has no mute command that works over the network. If the hub is muted with its remote or the vendor's app, Home Assistant shows it as muted.
+- **Mute is simulated.** The hub has no mute command that works over the network, so muting from Home Assistant sets the volume to zero and unmuting restores the previous volume. If the volume changes while the hub is muted, unmuting keeps the new volume. If the hub is muted with its remote or the vendor's app, Home Assistant shows it as muted but cannot unmute it.
 - Seeking, media browsing, speaker grouping, and multiroom are not supported.
-- EQ, room correction, and EQ presets are not supported.
+- Room correction and manual EQ are not supported.
+- You can only select EQ presets in Home Assistant. Create and edit them in the vendor's app.
 
 ## Troubleshooting
 

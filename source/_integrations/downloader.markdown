@@ -56,3 +56,5 @@ automation: |
 {% endexample %}
 
 {% enddetails %}
+
+To show a downloaded image in a notification on your TV, refer to [Automation: show an image from a remote server](/integrations/nfandroidtv/#automation-show-an-image-from-a-remote-server).

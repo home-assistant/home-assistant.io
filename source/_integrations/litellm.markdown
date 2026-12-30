@@ -25,7 +25,11 @@ URL:
   description: The base URL of your LiteLLM proxy, including the host and port. The integration automatically appends the OpenAI `/v1` path if it is missing.
 API key:
   description: An optional LiteLLM API key or virtual key. Leave it empty if your proxy does not require authentication.
+Custom HTTP headers:
+  description: "Optional HTTP headers to send with every request to the proxy, as name and value pairs. Use these to identify Home Assistant to your proxy or to a usage tracking service, for example `x-bf-dim-user: alice` for a Bifrost gateway."
 {% endconfiguration_basic %}
+
+To change the URL, API key, or custom HTTP headers later, go to {% my integrations title="**Settings** > **Devices & services**" %}, select the three dots {% icon "mdi:dots-vertical" %} menu on the LiteLLM integration entry, then select **Reconfigure**.
 
 ### Adding a conversation agent
 
@@ -42,9 +46,11 @@ Instructions:
    description: "Instruct how the LLM should respond. This field supports [templates](/docs/configuration/templating/)."
 AI tools:
    description: "**Device control** only accesses the entities you [expose](/voice_control/voice_remote_expose_devices/) to voice assistants. **Home Assistant** accesses everything and only works for administrators, not for voice satellites. For details, refer to [Sets of AI tools](/integrations/llm/#sets-of-ai-tools). Leave it empty if you do not want the agent to control Home Assistant."
+Reasoning effort:
+   description: "How much the model reasons before it answers. More reasoning can improve answers to difficult questions, but takes longer and uses more tokens. The default is **Proxy default**, which lets the proxy or model decide. The other choices are **None**, **Minimal**, **Low**, **Medium**, and **High**. Not every model supports every choice."
 {% endconfiguration_basic %}
 
-To change the model, instructions, or tools later, select the conversation agent and choose **Reconfigure conversation agent**.
+To change the model, instructions, reasoning effort, or tools later, select the conversation agent and choose **Reconfigure conversation agent**.
 
 ### Adding a speech-to-text service
 
