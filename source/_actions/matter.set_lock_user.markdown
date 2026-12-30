@@ -11,7 +11,11 @@ related_actions:
 
 Use this action to create or update a user on a Matter lock. A user is a person who can unlock the lock, and each user can have one or more credentials, such as a PIN code or an RFID tag.
 
-If you leave the user index empty, the lock automatically assigns the next available slot.
+To create a new user, leave **User index** empty.
+Home Assistant adds the user to the first free slot.
+To update an existing user, enter their slot number in **User index**.
+If the slot is empty, the action fails.
+When you update a user, any field you leave out keeps its current value.
 
 Your lock must support the Matter Door Lock cluster user management features for this action to work. Use the [Get lock info](/actions/matter.get_lock_info/) action to check what your lock supports.
 
@@ -32,7 +36,7 @@ To set a lock user from an automation or a script:
 
 {% options_ui %}
 User index:
-  description: The user slot index (1-based). Leave empty to let the lock find an available slot.
+  description: The slot of an existing user to update (1-based). Leave empty to create a new user in the first free slot.
   required: false
 User name:
   description: A name for the user.
@@ -83,7 +87,7 @@ action: |
 
 {% options_yaml %}
 user_index:
-  description: The user slot index (1-based). Omit this field to let the lock find an available slot.
+  description: The slot of an existing user to update (1-based). Omit this field to create a new user in the first free slot.
   required: false
   type: integer
 user_name:
