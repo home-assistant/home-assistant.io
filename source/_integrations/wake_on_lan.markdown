@@ -56,6 +56,8 @@ MAC address:
   description: "The MAC address of the device to wake up. For example, `00:01:02:03:04:05`."
 {% endconfiguration_basic %}
 
+The other fields in the form are optional. You can also change them after setup. For a description, refer to [Options](#options).
+
 ### Setting up a switch in YAML
 
 Setting up the integration from the UI gives you a [button](#button).
