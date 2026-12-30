@@ -2,7 +2,6 @@
 description: Instructions on how to integrate EPH Controls EMBER thermostats within Home Assistant.
 ha_release: 0.57
 ha_domain: ephember
-ha_config_flow: true
 ---
 
 The **EPH Controls** {% term integration %} lets you control [EPH Controls](https://emberapp.ephcontrols.com/) thermostats and hot water zones.

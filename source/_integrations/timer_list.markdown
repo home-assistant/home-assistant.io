@@ -1,13 +1,7 @@
 ---
-title: Timer list
 description: Manage multiple countdown timers in a timer list entity.
 ha_release: "2026.12"
 ha_domain: timer_list
-ha_integration_type: entity
-ha_quality_scale: internal
-ha_codeowners:
-  - '@home-assistant/core'
-  - '@synesthesiam'
 related:
   - docs: /integrations/timer/
     title: Timer helper
@@ -19,7 +13,7 @@ The **Timer list** {% term integration %} lets other integrations provide multip
 
 {% include integrations/building_block_integration.md %}
 
-Timer list does not create a list on its own. A providing integration supplies the list and manages when its timers finish. The existing [Timer helper](/integrations/timer/) remains separate. Assist timers are not converted to timer list entities by this integration.
+Timer list does not create a list on its own. A providing integration supplies the list and manages when its timers finish. The existing [Timer helper](/integrations/timer/) remains separate. Supported voice satellites, such as [ESPHome](/integrations/esphome/) voice satellites (including [Home Assistant Voice Preview Edition](/voice-pe/)), expose their voice timers through a timer list entity.
 
 ## Timer list states
 

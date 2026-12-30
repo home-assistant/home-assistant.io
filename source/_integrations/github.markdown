@@ -113,46 +113,71 @@ In addition to the entities for each tracked repository, the integration provide
 
 To use one of these sensors, go to {% my entities title="**Settings** > **Devices & services** > **Entities**" %} and select the entity. Select the cogwheel {% icon "mdi:cog-outline" %} and [enable it](https://www.home-assistant.io/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
 
-## Automation
+## GitHub automation examples
 
-Here are some small examples on how you can automate using the provided entities from this integration.
+Use the GitHub entities to follow what happens in your repositories. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
-{% note %}
-Remember that the action names and entity IDs used in these examples are examples as well,
-you need to replace it with actions and entities that you have in your installation.
-{% endnote %}
+{% include docs/paste_yaml_tip.md %}
 
-### Notify new releases
+### Automation: Notify new releases
 
-This example uses the [Latest release](#latest-release) entity provided by this integration, and a [notify](/integrations/notify) action,
+Send a notification when a new release is published, using the [Latest release](#latest-release) entity.
 
-```yaml
-triggers:
-  - trigger: state
-    entity_id: sensor.awesome_repository_latest_release
-actions:
-  - action: notify.notify
-    data:
-      title: "New github/repository release"
-      message: >-
-        Link to the new release:
-        https://github.com/github/repository/releases/{{ trigger.to_state.state }}
+- **Trigger**: State changed
+  - **Entity**: Awesome repository Latest release (`sensor.awesome_repository_latest_release`)
+- **Action**: Send a notification
+  - **Title**: `New github/repository release`
+  - **Message**: A link to the new release, using the template from the YAML example
 
-```
+{% details "YAML example for a new release notification" %}
 
-### Notify new stars
+Replace the entity ID with the one of your repository's sensor, and `github/repository` with the name of your repository.
 
-This example uses the [Stars](#diagnostic-entities) diagnostic entity provided by this integration, and a [notify](/integrations/notify) action,
+{% example %}
+automation: |
+  alias: "Notify new releases"
+  triggers:
+    - trigger: state
+      entity_id: sensor.awesome_repository_latest_release
+  actions:
+    - action: notify.notify
+      data:
+        title: "New github/repository release"
+        message: >
+          {% set tag = trigger.to_state.state %}
+          Link to the new release:
+          https://github.com/github/repository/releases/{{ tag }}
+{% endexample %}
 
-```yaml
-triggers:
-  - trigger: state
-    entity_id: sensor.awesome_repository_stars
-actions:
-  - action: notify.notify
-    data:
-      title: "New github/repository new star"
-      message: >-
-        github/repository was starred again!
-        Total stars are now: {{ trigger.to_state.state }}
-```
+{% enddetails %}
+
+### Automation: Notify new stars
+
+Send a notification when your repository gets a new star, using the [Stars](#diagnostic-entities) diagnostic entity.
+
+- **Trigger**: State changed
+  - **Entity**: Awesome repository Stars (`sensor.awesome_repository_stars`)
+- **Action**: Send a notification
+  - **Title**: `New github/repository new star`
+  - **Message**: The total number of stars, using the template from the YAML example
+
+{% details "YAML example for a new star notification" %}
+
+Replace the entity ID with the one of your repository's sensor, and `github/repository` with the name of your repository.
+
+{% example %}
+automation: |
+  alias: "Notify new stars"
+  triggers:
+    - trigger: state
+      entity_id: sensor.awesome_repository_stars
+  actions:
+    - action: notify.notify
+      data:
+        title: "New github/repository new star"
+        message: >
+          github/repository was starred again!
+          Total stars are now: {{ trigger.to_state.state }}
+{% endexample %}
+
+{% enddetails %}

@@ -1,20 +1,7 @@
 ---
-title: Nature Remo
 description: Instructions on how to integrate Nature Remo smart remote controllers with Home Assistant.
 ha_release: '2026.11'
-ha_categories:
-  - buttons_remotes
-  - energy.meters_monitoring
-  - sensors.temperature_humidity
-ha_iot_class: Cloud Polling
-ha_config_flow: true
 ha_domain: nature_remo
-ha_platforms:
-  - sensor
-ha_codeowners:
-  - '@tnj'
-ha_integration_type: hub
-ha_quality_scale: bronze
 ---
 
 The **Nature Remo** {% term integration %} connects the smart remote controllers made by [Nature](https://nature.global/) to Home Assistant through the [Nature Remo Cloud API](https://developer.nature.global/). The Remo series are infrared remote hubs with built-in environment sensors, popular for controlling air conditioners, TVs, and lights. The Remo E series is a separate product line: it has no infrared hardware and is instead an ECHONET Lite controller that reads and controls ECHONET Lite devices, most commonly a residential smart meter.
@@ -60,7 +47,9 @@ Remo E and Remo E lite expose their smart-meter readings, ready for the [energy 
 - **Imported energy**: the cumulative energy taken from the grid.
 - **Exported energy**: the cumulative energy fed back into the grid, for example from solar panels. Only created when the meter reports it.
 
-## Example automations
+## Nature Remo automation examples
+
+Use the sensors of your Nature Remo to react to the conditions in your room. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
 {% include docs/paste_yaml_tip.md %}
 

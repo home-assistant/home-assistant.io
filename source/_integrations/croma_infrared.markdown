@@ -1,18 +1,7 @@
 ---
-title: Croma Infrared
 description: Integration to control Croma TVs using an infrared emitter.
-ha_categories:
-  - media_entertainment.tv_streaming
 ha_release: '2026.12'
-ha_iot_class: Assumed State
-ha_codeowners:
-  - '@Dr-Blank'
 ha_domain: croma_infrared
-ha_config_flow: true
-ha_platforms:
-  - media_player
-ha_integration_type: device
-ha_quality_scale: bronze
 ---
 
 The **Croma Infrared** {% term integration %} lets you control a Croma Google TV using any infrared emitter previously configured in Home Assistant. Croma TVs are sold in India by Croma, the Tata Group electronics retailer.
@@ -77,8 +66,11 @@ Here are a few ideas to get you started.
 
 If the TV is still on late at night, turn it off.
 
-- **Trigger**: Time: 23:30
-- **Condition**: State: Croma TV is on
+- **Trigger**: Time
+  - **At time**: 23:30
+- **Condition**: State
+  - **Entity**: Croma TV (`media_player.croma_tv`)
+  - **State**: On
 - **Action**: Turn off media player
   - **Target**: Croma TV (`media_player.croma_tv`)
 
@@ -106,7 +98,9 @@ automation: |
 
 When someone presses the doorbell, pause what is playing so you don't miss anything.
 
-- **Trigger**: State: Doorbell (`binary_sensor.doorbell`) changes to on
+- **Trigger**: State changed
+  - **Entity**: Doorbell (`binary_sensor.doorbell`)
+  - **To**: On
 - **Action**: Pause media
   - **Target**: Croma TV (`media_player.croma_tv`)
 

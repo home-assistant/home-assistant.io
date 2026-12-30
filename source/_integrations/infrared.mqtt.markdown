@@ -323,7 +323,7 @@ An example message that is sent when a command is issued:
 }
 ```
 
-## Examples
+## Setting up MQTT infrared entities
 
 ### Manual configuration example
 
@@ -363,29 +363,48 @@ mqtt:
 
 Some Tuya based IR blasters will support MQTT discovery for an infrared emitter and receiver through Zigbee2MQTT. Note that the IR receiver will only when the device is in learning mode. Most times you can enable learning mode continuously by turning on learning mode every 15 seconds, of after an infrared signal was received.
 
-Example automation, to turn on learning mode for Tuya IR blasters via Zigbee2MQTT:
+To turn on learning mode for Tuya IR blasters through Zigbee2MQTT, see the [automation that activates infrared learning mode](#automation-activating-infrared-learning-mode).
 
-{% raw %}
+## MQTT Infrared automation examples
 
-```yaml
-alias: Activate infrared learning mode
-description: ""
-triggers:
-  - trigger: time_pattern
-    seconds: /15
-  - trigger: mqtt
-    options:
-      topic: zigbee2mqtt/irhub
-      payload: true
-      value_template: "{{ iif(value_json.learned_ir_timings, true, false) }}"
-conditions: []
-actions:
-  - action: button.press
-    metadata: {}
-    target:
-      entity_id: button.irhub_switch_learn_ir_code
-    data: {}
-mode: single
-```
+Use the buttons of your IR blaster to keep its infrared receiver ready to learn new signals. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
-{% endraw %}
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Activating infrared learning mode
+
+Turn on learning mode for a Tuya IR blaster in Zigbee2MQTT every 15 seconds, and each time the blaster has learned an infrared signal.
+
+- **Trigger**: Time pattern
+  - **Seconds**: `/15`
+- **Trigger**: MQTT
+  - **Topic**: `zigbee2mqtt/irhub`
+  - **Payload**: `true`
+  - **Value template**: The template from the YAML example, which checks for learned infrared timings
+- **Action**: Press button
+  - **Target**: Your IR blaster's learn IR code button (`button.irhub_switch_learn_ir_code`)
+
+{% details "YAML example for activating infrared learning mode" %}
+
+Replace `zigbee2mqtt/irhub` with the topic of your IR blaster, and the entity ID with the one of its learning mode button.
+
+<!-- textlint-disable terminology -->
+{% example %}
+automation: |
+  alias: "Activate infrared learning mode"
+  triggers:
+    - trigger: time_pattern
+      seconds: "/15"
+    - trigger: mqtt
+      options:
+        topic: zigbee2mqtt/irhub
+        payload: true
+        value_template: "{{ iif(value_json.learned_ir_timings, true, false) }}"
+  actions:
+    - action: button.press
+      target:
+        entity_id: button.irhub_switch_learn_ir_code
+{% endexample %}
+<!-- textlint-enable terminology -->
+
+{% enddetails %}

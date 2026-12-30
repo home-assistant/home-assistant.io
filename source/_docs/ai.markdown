@@ -116,7 +116,7 @@ Information about using AI in Home Assistant is spread over several parts of the
 
 ### Automations, scripts, and templates
 
-- [AI Task examples](/integrations/ai_task/#examples): Camera, weather, and notification examples.
+- [AI Task examples](/integrations/ai_task/#using-ai-tasks-in-templates-and-scripts): Camera, weather, and notification examples.
 - AI Task actions: [Generate data](/actions/ai_task.generate_data/), [Generate image](/actions/ai_task.generate_image/), [Evaluate](/actions/ai_task.evaluate/), and [Clear images](/actions/ai_task.clear_images/).
 - [Process conversation](/actions/conversation.process/): Sending text to a conversation agent.
 - [Start conversation on satellite](/actions/assist_satellite.start_conversation/): Letting a voice satellite speak first.

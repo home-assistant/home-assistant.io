@@ -39,22 +39,39 @@ Messages arriving in the modem inbox are sent as events of type `netgear_lte_sms
 
 {% include integrations/actions.md %}
 
-## Examples
+## NETGEAR LTE automation examples
 
-The following automation example processes incoming SMS messages with the [Conversation](/integrations/conversation/) integration and then deletes the message from the inbox.
+Use the SMS events to act on messages that arrive at your modem. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
-```yaml
-automation:
-  - alias: "SMS conversation"
-    triggers:
-      - trigger: event
-        event_type: netgear_lte_sms
-    actions:
-      - action: conversation.process
-        data:
-          text: "{{ trigger.event.data.message }}"
-      - action: netgear_lte.delete_sms
-        data:
-          host: "{{ trigger.event.data.host }}"
-          sms_id: "{{ trigger.event.data.sms_id }}"
-```
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Processing incoming SMS messages
+
+Process incoming SMS messages with the [Conversation](/integrations/conversation/) integration, and then delete the message from the inbox.
+
+- **Trigger**: Manual event received
+  - **Event type**: `netgear_lte_sms`
+- **Action**: Process conversation
+  - **Text**: The message, using the template from the YAML example
+- **Action**: Delete SMS
+  - **Host** and **SMS ID**: The templates from the YAML example
+
+{% details "YAML example for processing incoming SMS messages" %}
+
+{% example %}
+automation: |
+  alias: "SMS conversation"
+  triggers:
+    - trigger: event
+      event_type: netgear_lte_sms
+  actions:
+    - action: conversation.process
+      data:
+        text: "{{ trigger.event.data.message }}"
+    - action: netgear_lte.delete_sms
+      data:
+        host: "{{ trigger.event.data.host }}"
+        sms_id: "{{ trigger.event.data.sms_id }}"
+{% endexample %}
+
+{% enddetails %}

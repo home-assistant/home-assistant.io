@@ -21,7 +21,7 @@ Verify SSL:
 {% include integrations/option_flow.md %}
 
 {% configuration_basic %}
-Bluetooth scanner mode:
+Bluetooth scanning mode:
   description: "Pick how the Shelly scans for Bluetooth devices. <br> **Auto** is recommended for most setups. The Shelly listens passively and only briefly switches to active scanning when needed, saving around 95% of the scan related battery drain on your Bluetooth devices while still discovering devices and updates quickly. <br> **Active** continuously asks devices for full information. Updates are the fastest, but it uses more battery on the devices around you. <br> **Passive** only listens; never asks devices for extra information. Uses the least battery on your devices, but some details may be missing because some integrations need active scanning to work. <br> **Disabled** turns the Shelly Bluetooth scanner off."
 {% endconfiguration_basic %}
 
@@ -90,7 +90,7 @@ The following disabled by default entities {% term polling poll %} data from the
 
 ## Bluetooth Support
 
-Shelly Gen 2 and newer devices (excluding battery-powered models) can act as Bluetooth proxies, forwarding advertisement data. You can enable either active or passive listening through the device’s options flow.
+Shelly Gen 2 and newer devices (excluding battery-powered models) can act as Bluetooth proxies, forwarding advertisement data. To turn this on, set **Bluetooth scanning mode** to **Auto**, **Active**, or **Passive** in the integration options.
 
 {% tip %}
 Shelly devices do **not** support proxying active (GATT) connections.
@@ -217,6 +217,26 @@ Generation 2+ devices with a physical input provide an **Input lock** switch. Wh
 
 The switch is created for every switch or cover channel that supports it. This entity is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity). Changes made in the Shelly app or web interface are reflected in Home Assistant as well.
 
+## Switch usage counters
+
+Generation 2+ switch channels that report usage counters get the following diagnostic sensors:
+
+- **Total runtime**: How long the output has been on.
+- **Switching cycles**: How many times the output has been turned on.
+- **Runtime above power threshold**: How long the output has been on while its power was above the threshold set on the device.
+
+The runtime sensors show hours by default. The integration only creates the sensors that the device firmware reports. These entities are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
+
+## LED mode of plugs and power strips
+
+Generation 2+ plugs and power strips with LED settings provide an **LED mode** select entity. Use it to choose what the LED shows:
+
+- **Power consumption**: The LED shows the power consumption.
+- **Switch state**: The LED shows whether the output is on or off.
+- **Off**: The LED is off.
+
+Changes made in the Shelly app or web interface are reflected in Home Assistant without reloading the device.
+
 ## Media player entities
 
 Wall Display devices with firmware 2.2 or newer can function as media players. The integration creates media player entities for them.
@@ -340,35 +360,7 @@ The simplest way to create automations is to use the Home Assistant automation e
 3. In the Trigger dropdown menu, select `Button double clicked`.
 4. Set any conditions and actions to complete your automation.
 
-You can also create automations using YAML, for example:
-
-```yaml
-- alias: "Toggle living room light"
-  triggers:
-    - trigger: event
-      event_type: shelly.click
-      event_data:
-        device: shellyswitch25-AABBCC
-        channel: 1
-        click_type: single
-  actions:
-    - action: light.toggle
-      target:
-        entity_id: light.living_room
-
-- alias: "Toggle living room lamp"
-  triggers:
-    - trigger: event
-      event_type: shelly.click
-      event_data:
-        device: shellyswitch25-AABBCC
-        channel: 2
-        click_type: long
-  actions:
-    - action: light.toggle
-      target:
-        entity_id: light.lamp_living_room
-```
+For examples in YAML, see the [Shelly automation examples](#shelly-automation-examples).
 
 ### Possible values for `click_type`
 
@@ -435,6 +427,76 @@ Trigger reboot of device.
   - triggers the reboot
 
 {% include integrations/actions.md %}
+
+## Shelly automation examples
+
+Use the `shelly.click` events to control your home with the switches and buttons connected to your Shelly devices. To find the event data of your device, see [Listening for events](#listening-for-events). Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Toggling a light with a single press
+
+Toggle the living room light when you press the switch on the first channel once.
+
+- **Trigger**: Manual event received
+  - **Event type**: `shelly.click`
+  - **Event data**: `device: shellyswitch25-AABBCC`, `channel: 1`, and `click_type: single`
+- **Action**: Toggle light
+  - **Target**: Living room light (`light.living_room`)
+
+{% details "YAML example for toggling a light with a single press" %}
+
+Replace `shellyswitch25-AABBCC` with the name of your Shelly device from the event data, and the entity ID with the one of your light.
+
+{% example %}
+automation: |
+  alias: "Toggle living room light"
+  triggers:
+    - trigger: event
+      event_type: shelly.click
+      event_data:
+        device: shellyswitch25-AABBCC
+        channel: 1
+        click_type: single
+  actions:
+    - action: light.toggle
+      target:
+        entity_id: light.living_room
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Toggling a lamp with a long press
+
+Toggle the living room lamp when you press and hold the switch on the second channel.
+
+- **Trigger**: Manual event received
+  - **Event type**: `shelly.click`
+  - **Event data**: `device: shellyswitch25-AABBCC`, `channel: 2`, and `click_type: long`
+- **Action**: Toggle light
+  - **Target**: Living room lamp (`light.lamp_living_room`)
+
+{% details "YAML example for toggling a lamp with a long press" %}
+
+Replace `shellyswitch25-AABBCC` with the name of your Shelly device from the event data, and the entity ID with the one of your light.
+
+{% example %}
+automation: |
+  alias: "Toggle living room lamp"
+  triggers:
+    - trigger: event
+      event_type: shelly.click
+      event_data:
+        device: shellyswitch25-AABBCC
+        channel: 2
+        click_type: long
+  actions:
+    - action: light.toggle
+      target:
+        entity_id: light.lamp_living_room
+{% endexample %}
+
+{% enddetails %}
 
 ## Shelly Camera
 
