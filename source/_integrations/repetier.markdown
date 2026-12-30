@@ -84,8 +84,16 @@ Some sensors are disabled by default. To use them, enable them in Home Assistant
 ## Data updates
 
 This integration maintains a local WebSocket connection to your Repetier-Server instance to receive real-time push updates for temperatures, printer connectivity, and state changes.
-While a printer is printing or paused, the integration also refreshes job progress details every 30 seconds.
+While a printer is printing or paused, job progress details are refreshed on Repetier-Server's 30-second WebSocket timer event.
 If the connection to Repetier-Server is interrupted, entities become unavailable and the integration reconnects automatically with exponential backoff.
+
+## Migrating from YAML configuration
+
+If you previously configured this integration in {% term "`configuration.yaml`" %}, your servers are imported automatically into UI entries when Home Assistant starts, and a repair issue is created to remind you to remove the YAML configuration.
+
+The legacy `sensors.monitored_conditions` and `sensors.name` options are not imported, legacy sensor attributes are removed, and each printer is created as a device with new entity IDs. Update any dashboards or automations that reference the old sensor entity IDs or attributes.
+
+After confirming the import succeeded in {% my integrations title="**Settings** > **Devices & services**" %}, remove the `repetier:` block from {% term "`configuration.yaml`" %} and restart Home Assistant.
 
 ## Known limitations
 
