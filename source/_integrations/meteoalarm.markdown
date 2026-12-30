@@ -54,11 +54,23 @@ Home Assistant checks that it can load the country's feed before it adds the loc
 
 For a location, Home Assistant downloads MeteoAlarm's area outlines when you add it, to find the areas that contain it, and keeps that short list. Many feeds give a warning's area only as a code, and this list is how a location matches those warnings.
 
-Home Assistant only reads the warnings of the country you choose. If the area outlines show that your location seems to be in another country, Home Assistant warns you before adding it. You can change the country or location, or add it anyway.
+Home Assistant only reads the warnings of the country you choose. If the area outlines show that your location seems to be in another country, Home Assistant warns you before adding it. You can change the country or location, or use it anyway.
 
 The outlines are rough in places, so the warning can be wrong near a border. If you're sure the country is right, set up a region instead, because a location there may not get any warnings. Home Assistant can't check countries that have no areas in the outlines, or a location that is in no area.
 
 You can add several locations and regions, for example your home and a second home. Each location or region can be added once per language. A location added for your home location is named after your home, and its binary sensor is, for example, `binary_sensor.meteoalarm_home`.
+
+## Reconfiguration
+
+You can change an entry's location, region, country or language without removing it. You can also change from a region to a location, or back. The binary sensor and its history are kept.
+
+If you set up MeteoAlarm in YAML, remove it from your `configuration.yaml` file first. Otherwise, the old region is added again when Home Assistant restarts.
+
+1. Go to **Settings** > **Devices & services** and select the **MeteoAlarm** integration.
+2. Next to the entry, select the three dots menu, then select **Reconfigure**.
+3. Choose **A location** or **A region name or code**, change the values, and select **Submit**.
+
+The entry's name changes to match, unless you renamed it or it was imported from YAML.
 
 ## Supported functionality
 
@@ -220,7 +232,7 @@ MeteoAlarm's feeds only list regions that currently have a warning, so Home Assi
 #### Resolution
 
 1. Find your region's EMMA_ID code with the steps under [Prerequisites](#prerequisites).
-2. Remove the region and add it again with its EMMA_ID code in the **Region** field, or add a location instead.
+2. Reconfigure the entry with its EMMA_ID code in the **Region** field, or change it to a location.
 
 {% enddetails %}
 
