@@ -2183,6 +2183,22 @@ Sensors are read-only entities. To write to the KNX bus, configure a [KNX Number
 
 Sensor entities can be created from the frontend in the KNX panel or via YAML.
 
+Sensors support the numeric and text data point types (DPT) listed in the [value types table](#value-types).
+In addition, sensors support the following data point types for dates and modes.
+
+| KNX DPT | type                 | Sensor state                                         |
+| ------: | -------------------- | ---------------------------------------------------- |
+|  11.001 | date                 | Date                                                 |
+|  19.001 | datetime             | Date and time                                        |
+|  20.102 | hvac_mode            | Operating mode, such as comfort or standby           |
+|  20.105 | hvac_controller_mode | Controller mode, such as heat or cool                |
+|  20.107 | changeover_mode      | Changeover mode: auto, cooling only, or heating only |
+|  20.116 | enable_hc_stage      | Enabled heating or cooling stages                    |
+
+- KNX date and time values do not include a time zone. Home Assistant reads them as local time in the time zone of your Home Assistant instance.
+- If a device sends a date or a date and time that is marked as invalid or does not exist, the sensor state is unknown until the next valid value arrives.
+- For these data point types, Home Assistant sets the device class automatically. The device class, state class, and unit of measurement cannot be changed.
+
 {% details "Configuration of KNX sensor entities via YAML" %}
 
 ```yaml
@@ -2214,7 +2230,7 @@ state_address:
   required: true
   type: [string, list]
 type:
-  description: A type from the [value types table](/integrations/knx/#value-types) below must be defined. The DPT of the group address should match the expected KNX DPT to be parsed correctly.
+  description: A type from the [value types table](/integrations/knx/#value-types) below or one of the date and mode types listed above must be defined. The DPT of the group address should match the expected KNX DPT to be parsed correctly.
   required: true
   type: [string, integer]
 sync_state:
