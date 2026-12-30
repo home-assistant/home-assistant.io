@@ -182,11 +182,11 @@ content: >-
   center-image="https://brands.home-assistant.io/_/tuya/icon@2x.png"></ha-qr-code>
 ```
 
-## Presentation Tables
+## Presentation tables
 
 HTML tables with `role="presentation"` receive special styling optimized for layout purposes rather than data display. These tables are useful for creating structured layouts with icons, status information, and formatted content.
 
-### Default Styling
+### Default styling
 
 Tables marked with `role="presentation"` have:
 - No borders by default
@@ -213,7 +213,7 @@ Here's an example creating a status notification with an icon and multi-line tex
   </table>
 ```
 
-## Mermaid Diagrams
+## Mermaid diagrams
 
 You can also add diagrams to a Markdown card. Use them to visualize things like workflows, connections between devices, or processes.
 
