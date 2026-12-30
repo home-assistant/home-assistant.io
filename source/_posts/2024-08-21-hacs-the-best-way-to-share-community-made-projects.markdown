@@ -116,4 +116,4 @@ If you're a Home Assistant OS user here is the installation method (If you're no
 
 ## Conclusion <!-- omit from toc -->
 
-There are too many people to thank in this blog who have helped the development of HACS over the years.  Thanks for submitting your projects, reporting issues, fixing code, and just using this funny little side project. Most important to this all, thanks to [Home Assistant Cloud subscribers](https://www.nabucasa.com/). They made this update possible, not only do they pay my salary, but they also fund the Open Home Foundation, whose support was critical.
+There are too many people to thank in this blog who have helped the development of HACS over the years.  Thanks for submitting your projects, reporting issues, fixing code, and just using this funny little side project. Most important to this all, thanks to [Home Assistant Link subscribers](https://www.nabucasa.com/) (formerly known as Home Assistant Cloud). They made this update possible, not only do they pay my salary, but they also fund the Open Home Foundation, whose support was critical.

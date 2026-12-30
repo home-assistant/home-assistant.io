@@ -5,7 +5,7 @@ ha_domain: google_health
 api: Google Health API
 api_link: https://console.cloud.google.com/apis/library/health.googleapis.com
 related:
-  - url: https://developers.google.com/health-api
+  - url: https://developers.google.com/health
     title: Google Health API
   - url: https://console.cloud.google.com/apis/library/health.googleapis.com
     title: Google Cloud console
@@ -138,9 +138,13 @@ The real power of this integration is automating your home environment or notifi
 
 Send a notification in the evening if you have not met your daily step goal.
 
-- **Trigger**: Time: 20:00 (8:00 PM)
-- **Condition**: Numeric state: steps sensor is below your goal (for example, 10,000 steps)
-- **Action**: Send a notification to your mobile phone
+- **Trigger**: Time
+  - **At time**: 20:00
+- **Condition**: Numeric state
+  - **Entity**: Google Health Steps (`sensor.google_health_steps`)
+  - **Below**: 10000
+- **Action**: Send a notification via mobile_app_your_phone
+  - **Message**: The template from the YAML example, which includes your step count
 
 {% details "YAML example for step goal reminder" %}
 
@@ -169,9 +173,13 @@ automation: |
 
 Notify you if your daily resting heart rate goes above a certain threshold (for example, 80 bpm), which could indicate fatigue or stress.
 
-- **Trigger**: State changed: resting heart rate sensor state changes
-- **Condition**: Numeric state: resting heart rate is above 80 bpm
-- **Action**: Send a notification
+- **Trigger**: State changed
+  - **Entity**: Google Health Resting heart rate (`sensor.google_health_resting_heart_rate`)
+- **Condition**: Numeric state
+  - **Entity**: Google Health Resting heart rate (`sensor.google_health_resting_heart_rate`)
+  - **Above**: 80
+- **Action**: Send a notification via mobile_app_your_phone
+  - **Message**: The template from the YAML example, which includes your resting heart rate
 
 {% details "YAML example for resting heart rate alert" %}
 
@@ -266,6 +274,20 @@ This means the OAuth Consent Screen is misconfigured, or your authentication tok
 - Visit the Google Cloud OAuth [Audience](https://console.cloud.google.com/auth/audience) page, set **Publishing status** to **In production**, and reauthorize the integration in Home Assistant one more time to get a new token.
 - Leave **App logo** empty on the OAuth **Branding** page, because uploading a logo triggers Google's verification process.
 - See [Google Identity: Refresh token expiration](https://developers.google.com/identity/protocols/oauth2#expiration) for other reasons why your token may have expired.
+
+{% enddetails %}
+
+{% details "Step count is lower than in the Google Health app" %}
+
+### Symptom: Step totals do not match
+
+Your step count in Home Assistant is lower than the total in the Google Health app, even after your device has synced and the integration has updated.
+
+#### Description
+
+Home Assistant displays the daily step total returned by the Google Health API. Google [acknowledged reports of differences between the API and app in July 2026](https://support.google.com/googlehealth/thread/450893169/?hl=en&msgid=451074221). In a [November 2026 update](https://support.google.com/googlehealth/thread/476210586/?hl=en&msgid=476625119), Google confirmed that it was working to resolve these inconsistencies.
+
+As of November 10, 2026, no fix or Home Assistant workaround has been confirmed for this issue. Refreshing Home Assistant more often cannot recover steps omitted from Google's API response. Follow the linked Google discussion for updates.
 
 {% enddetails %}
 

@@ -1,19 +1,7 @@
 ---
-title: A Better Routeplanner (ABRP)
 description: Instructions on how to integrate A Better Routeplanner with Home Assistant.
-ha_categories:
-  - vehicles_transport.cars_evs
 ha_release: 2026.11
-ha_iot_class: Cloud Push
-ha_config_flow: true
-ha_codeowners:
-  - '@mtandersson'
 ha_domain: abrp
-ha_platforms:
-  - device_tracker
-  - sensor
-ha_integration_type: hub
-ha_quality_scale: bronze
 related:
   - docs: /integrations/tesla_fleet/
     title: Tesla Fleet
@@ -74,6 +62,8 @@ The device card shows a human-friendly vehicle name when ABRP has a catalog matc
 
 - **SoC**: Battery charge percentage. For details, refer to [State of charge and state of energy](#state-of-charge-and-state-of-energy).
 - **SoE**: Estimated battery energy, shown in kilowatt-hours (kWh) by default. For details, refer to [State of charge and state of energy](#state-of-charge-and-state-of-energy).
+- **AC charge limit**: Battery charge percentage at which the vehicle stops charging from an AC charger.
+- **DC charge limit**: Battery charge percentage at which the vehicle stops charging from a DC fast charger.
 - **Range**: Estimated remaining driving range.
 - **Power**: Current charging or discharging power.
 - **HVAC power**: Power used by heating and air conditioning.

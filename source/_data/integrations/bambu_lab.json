@@ -16,6 +16,9 @@
     "network"
   ],
   "platforms": [
+    "binary_sensor",
+    "button",
+    "camera",
     "diagnostics",
     "light",
     "sensor"

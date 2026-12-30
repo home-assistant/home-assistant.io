@@ -121,48 +121,64 @@ These settings are intended for technically experienced users and require carefu
 - **Save settings:** Saves the current configuration to apply it permanently. Use this after making changes to ensure they persist across device reboots.
 - **Restore default settings:** Resets all configuration options to their factory defaults. Note: This action cannot be undone, and all custom settings will be lost. To preserve custom settings, create a {% term scene %} before restoring defaults.
 
-## Automations
+## IronOS automation examples
 
-Get started with this automation example for IronOS with a ready-to-use blueprint!
+Use the IronOS sensors to control other devices while you solder. You can import this example as a ready-to-use blueprint, or create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
-### Soldering fume extractor automation
+{% include docs/paste_yaml_tip.md %}
 
-Automatically activate the fume extractor when soldering begins and deactivate it when the soldering iron is idle.
+### Automation: Soldering fume extractor
 
-{% my blueprint_import badge blueprint_url="<https://community.home-assistant.io/t/ironos-soldering-fume-extractor-automation-pinecil-v2/802156>" %}
+Turn on the fume extractor when soldering begins, and turn it off when the soldering iron is idle.
 
-{% details "Example YAML configuration" %}
+<!-- markdownlint-disable MD034 -->
+{% my blueprint_import badge blueprint_url="https://community.home-assistant.io/t/ironos-soldering-fume-extractor-automation-pinecil-v2/802156" %}
+<!-- markdownlint-enable MD034 -->
 
-```yaml
-triggers:
-  - trigger: state
-    entity_id: sensor.pinecil_operating_mode
-    to: soldering
-    id: start soldering
-    from:
-  - trigger: state
-    entity_id: sensor.pinecil_operating_mode
-    from: soldering
-    to: idle
-    id: stop soldering
-actions:
-  - if:
-      - condition: trigger
-        id:
-          - start soldering
-    then:
-      - action: switch.turn_on
-        target:
-          entity_id: switch.fume_extractor
-  - if:
-      - condition: trigger
-        id:
-          - stop soldering
-    then:
-      - action: switch.turn_off
-        target:
-          entity_id: switch.fume_extractor
-```
+- **Trigger**: State changed
+  - **Entity**: Pinecil Operating mode (`sensor.pinecil_operating_mode`)
+  - **To**: Soldering
+  - **Trigger ID**: `start soldering`
+- **Trigger**: State changed
+  - **Entity**: Pinecil Operating mode (`sensor.pinecil_operating_mode`)
+  - **From**: Soldering
+  - **To**: Idle
+  - **Trigger ID**: `stop soldering`
+- **Action**: If-then
+  - **If**: Triggered by `start soldering`
+  - **Then**: Turn on switch, with the target Fume extractor (`switch.fume_extractor`)
+  - **Else**: Turn off switch, with the target Fume extractor (`switch.fume_extractor`)
+
+{% details "YAML example for a soldering fume extractor" %}
+
+Replace the entity IDs with the ones of your soldering iron and fume extractor.
+
+{% example %}
+automation: |
+  alias: "Soldering fume extractor"
+  triggers:
+    - trigger: state
+      entity_id: sensor.pinecil_operating_mode
+      to: soldering
+      id: start soldering
+    - trigger: state
+      entity_id: sensor.pinecil_operating_mode
+      from: soldering
+      to: idle
+      id: stop soldering
+  actions:
+    - if:
+        - condition: trigger
+          id: start soldering
+      then:
+        - action: switch.turn_on
+          target:
+            entity_id: switch.fume_extractor
+      else:
+        - action: switch.turn_off
+          target:
+            entity_id: switch.fume_extractor
+{% endexample %}
 
 {% enddetails %}
 

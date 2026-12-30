@@ -19,7 +19,7 @@ This can be used to present statistics about Home Assistant sensors if used with
 To configure this sensor, define the sensor connection variables and a list of queries to your {% term "`configuration.yaml`" %} file. A sensor will be created for each query.
 
 To enable it, add the following lines to your {% term "`configuration.yaml`" %} file.
-{% include integrations/restart_ha_after_config_inclusion.md %}
+After changing the {% term "`configuration.yaml`" %} file, [restart Home Assistant](/docs/configuration/#reloading-the-configuration-to-apply-changes) to apply the changes. Sensors that you set up in YAML are listed on the {% my entities title="**Entities**" %} tab. The YAML setup doesn't add an entry for them on the integrations page.
 
 ```yaml
 # Example configuration.yaml
@@ -109,9 +109,11 @@ sql:
 ## Data updates
 
 By default, the integration executes the SQL query to update the sensor every 30 seconds.
-If you wish to update at a different interval, you can disable the automatic refresh in the integration’s system options (**Enable polling for updates**) and create your own automation with your desired frequency.
+If you set up the integration in the UI and want to update at a different interval, you can disable the automatic refresh in the integration’s system options (**Enable polling for changes**) and create your own automation with your desired frequency.
 
-For more detailed steps on how to define a custom interval, follow the procedure below.
+Sensors that you set up in YAML don't have an integration entry, so you can't turn off their default polling through **System options**.
+
+If you set up the integration in the UI, follow the procedure below for more detailed steps on how to define a custom interval.
 
 ### Defining a custom polling interval
 

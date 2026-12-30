@@ -5,7 +5,7 @@ domain: lifx
 description: "Start the firmware-based Morph effect on a matrix LIFX light, such as the LIFX Tile or Candle."
 related_actions:
   - lifx.effect_flame
-  - lifx.effect_sky
+  - lifx.effect_colorsweep
   - lifx.paint_theme
   - lifx.effect_stop
 ---
@@ -22,7 +22,7 @@ To start the Morph effect from an automation or a script:
 2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
 3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
 4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **LIFX: Morph effect**.
+5. From the search box, search for and select **Morph effect**.
 6. Select what you want to control. Under **By target** (see [Targets](#targets)), pick the area your LIFX lights are in (like your living room or bedroom). You can also select a floor, a device, a specific entity, or a label.
 7. Pick a value in **Theme**, or fill in **Palette** with your own colors. Use **Speed** to control how quickly the colors drift.
 8. Select **Save**.
@@ -110,7 +110,7 @@ The [Themes](/integrations/lifx/#themes) section of the LIFX integration page li
 Start a slow, warm Morph effect on the bedroom tiles at sunrise using your own palette of amber and gold.
 
 - **Trigger**: Sunrise
-- **Action**: LIFX: Morph effect
+- **Action**: Morph effect
   - **Target**: Bedroom tiles (`light.bedroom_tiles`)
   - **Speed**: `20` seconds
   - **Palette**: `[[40, 80, 60, 3500], [25, 90, 45, 2700], [55, 60, 70, 4000]]`
@@ -139,9 +139,9 @@ When someone rings the doorbell, run a fast, colorful Morph effect on the hallwa
 - **Trigger**: State changed
   - **Entity**: Doorbell sensor
   - **To**: On
-- **Action**: LIFX: Morph effect
+- **Action**: Morph effect
   - **Target**: Hallway tiles (`light.hallway_tiles`)
-- **Action**: LIFX: Stop effect
+- **Action**: Stop effect
   - **Target**: Hallway tiles (`light.hallway_tiles`)
 
 {% example %}
