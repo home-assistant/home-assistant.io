@@ -69,13 +69,14 @@ To set the URL under which your Home Assistant can be accessed from outside your
 
 ## Sharing remote access with household members
 
-Each household member can use their own phone or browser to access the same Home Assistant instance. They do not need a separate Home Assistant installation or a separate remote URL.
+Everyone in your household can use their own phone or browser to access the same Home Assistant. They do not need a separate Home Assistant installation, remote URL, or Home Assistant Link subscription.
 
 To give someone access:
 
-1. Create a [user account](/docs/configuration/user-configuration/) for them under **Settings** > **People**. You can create the account from the Users tab, or enable **Allow login** when adding a person.
-2. If they need to connect from outside your home network, make sure **Local access only** is turned off for their user account.
-3. Install the [Home Assistant Companion app](https://companion.home-assistant.io/docs/getting_started/) on their phone and connect it to your existing Home Assistant instance. Use the same external URL configured above, or select **Use Home Assistant Cloud** when applicable.
-4. Sign in with the username and password for their own Home Assistant account.
+1. On your own device, go to {% my people title="**Settings** > **People**" %} and create a [user account](/docs/configuration/user-configuration/) for them. To do this, turn on **Allow login** when you add or edit a person.
+2. Make sure **Local access only** is turned off for their account. Otherwise, they can only sign in from your home network.
+3. On their phone, install the [Home Assistant Companion app](https://companion.home-assistant.io/docs/getting_started/).
+4. In the app, connect to your Home Assistant with its external URL. If you use Home Assistant Link, this is your Nabu Casa URL.
+5. Sign in with the username and password of their own Home Assistant account, not with your Nabu Casa account.
 
-Each person signs in separately. Their permissions depend on whether their account is an administrator or a non-administrator user. For details, see [People and user configuration](/docs/configuration/user-configuration/).
+What each person can do depends on whether their account is an administrator. For details, refer to [People and user configuration](/docs/configuration/user-configuration/).
