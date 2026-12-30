@@ -186,6 +186,7 @@ In addition to the certified devices, the following devices are also supported:
 
 - [Art Frame](https://www.switch-bot.com/products/switchbot-ai-art-frame)
 - Art Frame 2 (W1176)
+- E Ink Photo Magnet (W1218)
 
 ### Keypads
 
@@ -1003,11 +1004,11 @@ Features:
 
 A Bot can also be added as a button entity. See the [Bot](#bot) options.
 
-Art Frame and Art Frame 2 provide buttons to display the next, previous, or a random image.
+Art Frame, Art Frame 2, and E Ink Photo Magnet provide buttons to display the next, previous, or a random image.
 
 These are encrypted devices.
 
-Add images in the SwitchBot app before using the image buttons. For Art Frame 2, the random image button selects from stored user images.
+Add images in the SwitchBot app before using the image buttons. For Art Frame 2 and E Ink Photo Magnet, the random image button selects from stored user images.
 
 Features:
 - next image
