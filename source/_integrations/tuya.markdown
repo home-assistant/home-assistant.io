@@ -46,6 +46,19 @@ After adding new devices to your Tuya account through the Smart Life or Tuya Sma
 3. Click the three dots menu
 4. Select **Reload**
 
+## Supported functionality
+
+The entities you get depend on the type of device and on what the device reports to the Tuya cloud. The following list shows some of the supported devices and isn't complete:
+
+- **Air conditioners**: Climate controls, and **Eco mode** and **Sleep** switches on models that support them.
+- **Cameras**: Live view and camera controls. Pet feeders with a camera can also have a **Food level** sensor, and **Feed blocked** and **Food stuck** binary sensors.
+- **Circuit breakers, electricity meters, and power clamps**: Power, energy, voltage, and current sensors. Some models also have a **Leakage current** sensor, and binary sensors for faults, such as **Overcurrent** and **Short circuit**.
+- **EV chargers**: **Status** sensor, **Charging mode** select, and **Charging current** number.
+- **Fresh air ventilators**: Fan controls, for example for the TION Breezer.
+- **Presence sensors**: Occupancy, and a **Fall** binary sensor on models that can detect a fall.
+- **Standing desks**: **Height** number, and **Level** and **Up/Down** selects.
+- **Vibration sensors**: Vibration, and a **Drop** binary sensor on models that can detect a drop.
+
 ## Child devices
 
 Tuya devices with more than one channel, such as multi-gang switches, power strips, water valve controllers, and energy meters, are added with a [child device](/docs/configuration/customizing-entities/#parent-and-child-devices) for each channel, named `Channel 1`, `Channel 2`, and so on.
