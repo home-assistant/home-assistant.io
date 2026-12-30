@@ -45,6 +45,23 @@ Remote path:
 
 If both `Password` and `Private Key File` are provided, service will try to log in with private key first, then fallback to password-based authentication if private key authentication fails.
 
+## Supported functionality
+
+Each entry you add becomes a backup location in Home Assistant. With this location, you can:
+
+- Store manual and automatic backups on the server.
+- See the backups that Home Assistant stored on the server.
+- Download a backup, or restore Home Assistant from it.
+- Delete a backup. Home Assistant also deletes old automatic backups from the server, if you set a limit on how many to keep.
+
+The integration doesn't add any entities or actions.
+
+## Use cases
+
+- **Keep a copy outside Home Assistant**: Store your backups on a NAS or another computer at home, so you can still restore if the disk in your Home Assistant system fails.
+- **Keep a copy away from home**: Store your backups on a rented server, or on a server at a friend's house, without using a cloud storage service.
+- **Store backups in more than one place**: Add the integration once for each server or folder, and select all of them as backup locations.
+
 ## Reconfiguration
 
 You can change the login without removing the integration. The host, port and remote path can't be changed, because they identify where your backups are stored. To use a different server or folder, add the integration again.
@@ -55,6 +72,14 @@ You can change the login without removing the integration. The host, port and re
 4. Select **Submit**.
 
 A new password or private key replaces both of the old ones. For example, if you enter only a password, the private key file the integration stored is removed.
+
+## Known limitations
+
+- The integration only shows backups that it uploaded itself. A backup file that you copy to the folder by hand isn't listed. To restore from such a file, [upload it to Home Assistant](/common-tasks/general/backups/) instead.
+- The remote folder isn't created for you. It must exist before you add the integration.
+- A private key that is protected by a passphrase can't be used.
+- The integration doesn't check the host key of the server, so it can't tell if another server answers at the same address. If you connect over the internet, consider using a VPN and turn on encryption for your backups.
+- If the connection is lost during an upload, the unfinished file stays on the server. Home Assistant doesn't list it, so you need to delete it yourself.
 
 ## Troubleshooting
 
