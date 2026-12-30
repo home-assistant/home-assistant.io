@@ -110,18 +110,43 @@ For locks that support the Yale Access system, the Yale integration can keep you
 
 ## Presence detection with lock operation
 
-Using the lock operation sensors, you can detect when a user operates a lock and is physically present (not remote). The below automation example (added to `automations.yaml`) will trigger when the user named “John Doe” in Yale locks or unlocks the door either from the keypad (if present), via Bluetooth from their phone, or by auto-unlock. The state of the sensor will be the name of the party operating the lock as returned by Yale.
+Using the lock operation sensors, you can detect when a user operates a lock and is physically present (not remote). The state of the sensor will be the name of the party operating the lock as returned by Yale.
 
-```yaml
-- alias: "John Doe locks or unlocks the Front Door"
+## Yale Home automation examples
+
+Use the lock operation sensors to react to who uses your locks. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Turning off the inside camera when John Doe uses the lock
+
+Turn off the inside camera when the user named “John Doe” in Yale locks or unlocks the front door from the keypad (if present), with Bluetooth from their phone, or with auto-unlock. The condition skips remote operations, so the automation only continues when John Doe is at the door.
+
+- **Trigger**: State changed
+  - **Entity**: Front Door Operator (`sensor.front_door_operator`)
+  - **To**: `John Doe`
+- **Condition**: Template
+  - **Value template**: The template from the YAML example, which only continues when the lock was not operated remotely
+- **Action**: Turn off camera
+  - **Target**: Inside (`camera.inside`)
+
+{% details "YAML example for turning off the inside camera when John Doe uses the lock" %}
+
+Replace the entity IDs with the ones of your lock operator sensor and camera, and `John Doe` with the name of the person as Yale shows it.
+
+{% example %}
+automation: |
+  alias: "John Doe locks or unlocks the front door"
   triggers:
     - trigger: state
       entity_id: sensor.front_door_operator
       to: "John Doe"
   conditions:
-    - condition: template
-      value_template: "{{ not state_attr('sensor.front_door_operator', 'remote') }}"
+    - "{{ not state_attr('sensor.front_door_operator', 'remote') }}"
   actions:
     - action: camera.turn_off
-      entity_id: camera.inside
-```
+      target:
+        entity_id: camera.inside
+{% endexample %}
+
+{% enddetails %}

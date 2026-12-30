@@ -230,6 +230,44 @@ For the description and the resolution, refer to [I see an "Already running" war
 
 {% enddetails %}
 
+{% details "Update entity action doesn't refresh an entity, and no error appears" %}
+
+#### Symptom
+
+You run the **Update entity** action, but the state of an entity doesn't change. The trace shows that the action ran, and the logs show no error.
+
+#### Description
+
+The entity most likely belongs to an integration that receives its data from the device or service instead of asking for it. This action can't refresh such an entity, so Home Assistant ignores the request.
+
+#### Resolution
+
+1. Check how the integration gets its data. For the steps, refer to [How this action works for polled and pushed entities](/actions/homeassistant.update_entity/#how-this-action-works-for-polled-and-pushed-entities).
+2. If the integration receives its data, remove the entity from the action. The entity updates whenever the device or service sends new data.
+3. If the integration asks for its data, wait at least 10 seconds and run the action again. Many integrations update their data at most once every 10 seconds, even when you request it more often.
+
+{% enddetails %}
+
+{% details "Update entity action logs: “Update for ... fails”" %}
+
+#### Symptom
+
+The logs show "Update for YOUR_ENTITY_ID fails", followed by a traceback that ends with "NotImplementedError: Update method not implemented". The automation continues, and the other entities in the action still update.
+
+#### Description
+
+The entity most likely belongs to an integration that receives its data instead of asking for it. It has no update function, so it can't refresh on request. Home Assistant logs the error and leaves the entity as it is.
+
+#### Resolution
+
+1. Go to {% my logs title="**Settings** > **System** > **Logs**" %} and note the entity name in the error.
+2. Remove that entity from the **Update entity** action.
+3. If the integration's page says it asks for its data, [report the issue](/help/reporting_issues/) for that integration. Include the log message.
+
+The error stops appearing after the next run of the automation, and the entity keeps updating whenever its integration receives new data.
+
+{% enddetails %}
+
 ## My automation stopped working after an update
 
 Use this section if an automation that used to work broke after you updated or restarted Home Assistant, or after you replaced or renamed a device.
@@ -601,7 +639,8 @@ An automation, a script, a scene, a person, an integration, or the device itself
      - **By** and the name of a person who changed it in the UI or the app.
      - **Via** and the name of an integration, for example, when a scene or an action changed it.
 3. If an automation or script caused the change, select **View trace** to see why it ran. **View trace** is only shown while Home Assistant still keeps the trace of that run.
-4. To see which automations, scripts, and scenes use the entity, in the dialog of the entity, select **Menu** {% icon "mdi:dots-vertical" %}, and then select **Related**.
+4. To see all actions that were performed around that time, and what performed them, go to {% my tools_action_history title="**Settings** > **Tools** > **Action history**" %} and select the date range.
+5. To see which automations, scripts, and scenes use the entity, in the dialog of the entity, select **Menu** {% icon "mdi:dots-vertical" %}, and then select **Related**.
 
 {% enddetails %}
 
@@ -619,6 +658,7 @@ Home Assistant didn't record what caused the change. Often, the change came from
 
 #### Resolution
 
+- Go to {% my tools_action_history title="**Settings** > **Tools** > **Action history**" %}, select a date range that includes the change, and check for actions that could have changed the device. If you don't find a matching action, continue with the checks below.
 - Check the device and the app of the manufacturer for schedules, scenes, or automations that control the device.
 - Check the documentation of the integration, and the logs under {% my logs title="**Settings** > **System** > **Logs**" %}, for changes that the integration made.
 

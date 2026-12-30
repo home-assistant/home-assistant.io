@@ -41,6 +41,8 @@ task :generate do
   abort("Generating alerts data failed") unless success
   success = system "rake version_data"
   abort("Generating version data failed") unless success
+  success = system "rake installer_data"
+  abort("Looking up the Home Assistant Installer failed") unless success
   success = system "rake language_scores_data"
   abort("Generating language scores data failed") unless success
   success = system "rake codeowners_data"
@@ -55,45 +57,49 @@ task :generate do
   abort("Generating WTH stats failed") unless success
   success = system "rake wth_forum_data"
   abort("Fetching WTH forum topics failed") unless success
-  success = system "jekyll build"
+  # Deploy previews also build future-dated posts, so a post can be
+  # reviewed at its final URL and date before it is published. Every
+  # other build, production included, keeps Jekyll's default of
+  # leaving them out until their date.
+  jekyll_build = "jekyll build"
+  jekyll_build += " --future" if ENV["CONTEXT"] == "deploy-preview"
+  success = system jekyll_build
   abort("Generating site failed") unless success
   # The Astro build runs on every deploy (see astro/README.md). Jekyll
-  # builds every route; the routes in astro/served-routes.json are then
-  # replaced with Astro's pages, and the whole Astro output is also
+  # builds its routes; the routes in astro/served-routes.json are then
+  # published from Astro's output, and the whole Astro output is also
   # browsable under the unlinked, noindexed /astro-preview/ path.
-  # Previews and CI abort on failure (that is what gates merges), while
-  # production deploys only warn: a failed Astro build then publishes
-  # Jekyll's version of the served routes instead of blocking the site.
+  # A served route does not need a Jekyll page: there is no fallback to
+  # Jekyll, so a failed Astro build fails every build, production
+  # included, rather than publishing the site without those pages.
   # pnpm comes from the root devDependencies (npx resolves it there),
   # since Node.js 25+ no longer bundles Corepack.
   astro_env = { "ASTRO_TELEMETRY_DISABLED" => "1" }
-  astro_success = system(astro_env, "npx pnpm install --frozen-lockfile", chdir: "astro") &&
-                  system(astro_env, "npx pnpm run build", chdir: "astro")
-  if ENV["CONTEXT"] == 'production'
-    puts "## WARNING: Astro build failed, continuing" unless astro_success
-  else
-    abort("Generating Astro site failed") unless astro_success
-  end
-  if astro_success
-    # Make the Astro output browsable at /astro-preview/ on every
-    # deploy, production included. It is not linked from anywhere and
-    # _headers marks the whole path noindex.
-    FileUtils.rm_rf("#{public_dir}astro-preview")
-    FileUtils.cp_r("astro/dist", "#{public_dir}astro-preview")
-    # Astro pages link their bundled stylesheets, scripts and images
-    # with root-absolute /_astro/ paths, which is where they belong
-    # once Astro serves real routes. Publish that directory at the
-    # site root too, or the preview pages lose their styles. The file
-    # names are content-hashed, so nothing can clash with Jekyll's
-    # output.
-    FileUtils.rm_rf("#{public_dir}_astro")
-    FileUtils.cp_r("astro/dist/_astro", "#{public_dir}_astro") if File.directory?("astro/dist/_astro")
-    # Serve the routes listed in astro/served-routes.json from Astro:
-    # their pages replace the ones Jekyll built at the same URL. If the
-    # Astro build failed (production only warns), Jekyll's pages stay.
-    JSON.parse(File.read("astro/served-routes.json")).each do |route|
-      FileUtils.cp("astro/dist/#{route}index.html", "#{public_dir}#{route}index.html")
-    end
+  success = system(astro_env, "npx pnpm install --frozen-lockfile", chdir: "astro") &&
+            system(astro_env, "npx pnpm run build", chdir: "astro")
+  abort("Generating Astro site failed") unless success
+  # Make the Astro output browsable at /astro-preview/ on every
+  # deploy, production included. It is not linked from anywhere and
+  # _headers marks the whole path noindex.
+  FileUtils.rm_rf("#{public_dir}astro-preview")
+  FileUtils.cp_r("astro/dist", "#{public_dir}astro-preview")
+  # Astro pages link their bundled stylesheets, scripts and images
+  # with root-absolute /_astro/ paths, which is where they belong
+  # once Astro serves real routes. Publish that directory at the
+  # site root too, or the preview pages lose their styles. The file
+  # names are content-hashed, so nothing can clash with Jekyll's
+  # output.
+  FileUtils.rm_rf("#{public_dir}_astro")
+  FileUtils.cp_r("astro/dist/_astro", "#{public_dir}_astro") if File.directory?("astro/dist/_astro")
+  # Serve the routes listed in astro/served-routes.json from Astro. If
+  # Jekyll also built a page at the route, Astro's page replaces it;
+  # if not, the route's directory is created. A served route that
+  # Astro did not build fails the build instead of turning into a 404.
+  JSON.parse(File.read("astro/served-routes.json")).each do |route|
+    astro_page = "astro/dist/#{route}index.html"
+    abort("Served route #{route} has no Astro page (#{astro_page})") unless File.file?(astro_page)
+    FileUtils.mkdir_p("#{public_dir}#{route}")
+    FileUtils.cp(astro_page, "#{public_dir}#{route}index.html")
   end
   if ENV["CONTEXT"] != 'production'
     File.open("#{public_dir}robots.txt", 'w') do |f|
@@ -131,6 +137,7 @@ task :preview, :listen do |t, args|
   system sass_compile
   system "rake analytics_data"
   system "rake version_data"
+  system "rake installer_data"
   system "rake language_scores_data"
   system "rake codeowners_data"
   system "rake alerts_data"
@@ -182,6 +189,86 @@ task :version_data do
 
   File.open("#{source_dir}/_data/version_data.json", "w") do |file|
     file.write(JSON.generate(remote_data))
+  end
+end
+
+desc "Look up the latest Home Assistant Installer release on GitHub"
+task :installer_data do
+  output_file = "#{source_dir}/_data/installer_data.json"
+  releases_page = "https://github.com/home-assistant/installer/releases"
+  download_prefix = "#{releases_page}/download/"
+
+  # The file of each download, found by the end of its asset name. The
+  # names carry the version, like Home.Assistant.Installer_1.0.0_x64-setup.exe,
+  # so they change with every release.
+  asset_suffixes = {
+    'windows' => '_x64-setup.exe',
+    'macos' => '_universal.dmg',
+    'linux' => '_amd64.AppImage',
+    'linux_deb' => '_amd64.deb',
+    'linux_rpm' => '.x86_64.rpm',
+  }
+
+  begin
+    uri = URI('https://api.github.com/repos/home-assistant/installer/releases')
+    uri.query = URI.encode_www_form(per_page: 20)
+    token = ENV['GITHUB_TOKEN'].to_s
+    response = nil
+    # Use the token when there is one. A token GitHub does not accept is
+    # not worth failing over, because the releases are public.
+    [token, ''].uniq.each do |bearer|
+      request = Net::HTTP::Get.new(uri)
+      request['Accept'] = 'application/vnd.github+json'
+      request['Authorization'] = "Bearer #{bearer}" unless bearer.empty?
+      response = Net::HTTP.start(uri.host, uri.port, use_ssl: true, open_timeout: 10, read_timeout: 20) do |http|
+        http.request(request)
+      end
+      break unless %w[401 403].include?(response.code)
+    end
+    raise "GitHub answered #{response.code}" unless response.is_a?(Net::HTTPSuccess)
+
+    # Prefer the newest stable release. Until there is one, the newest
+    # pre-release is the version to download, so the links switch to
+    # stable releases by themselves once the first one is out.
+    releases = JSON.parse(response.body).reject { |release| release['draft'] }
+    release = releases.find { |candidate| !candidate['prerelease'] } || releases.first
+    raise "no published release" if release.nil?
+
+    downloads = asset_suffixes.to_h do |platform, suffix|
+      asset = release['assets'].find { |candidate| candidate['name'].end_with?(suffix) }
+      raise "release #{release['tag_name']} has no #{suffix} file" if asset.nil?
+
+      # The URL ends up in _redirects, so only accept a download from
+      # the installer's own releases.
+      url = asset['browser_download_url'].to_s
+      raise "unexpected download URL #{url}" unless url.start_with?(download_prefix)
+
+      [platform, { 'url' => url, 'name' => asset['name'], 'size' => asset['size'] }]
+    end
+
+    installer = {
+      'version' => release['tag_name'],
+      'prerelease' => release['prerelease'],
+      'published_at' => release['published_at'],
+      'release_url' => release['html_url'],
+      'downloads' => downloads,
+    }
+    puts "## Found Home Assistant Installer #{installer['version']}"
+  rescue StandardError => e
+    # Never fail the build over the installer: every download then points
+    # at the releases page, where people can still pick the file.
+    warn "## Looking up the Home Assistant Installer failed, linking to the releases page. #{e}"
+    installer = {
+      'version' => nil,
+      'prerelease' => nil,
+      'published_at' => nil,
+      'release_url' => releases_page,
+      'downloads' => asset_suffixes.keys.to_h { |platform| [platform, { 'url' => releases_page }] },
+    }
+  end
+
+  File.open(output_file, "w") do |file|
+    file.write(JSON.generate(installer))
   end
 end
 

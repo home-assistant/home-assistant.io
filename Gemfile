@@ -1,13 +1,11 @@
 source 'https://rubygems.org'
 
-ruby '> 2.5.0'
-
 group :development do
   gem 'rake', '13.4.2'
   gem 'jekyll', '4.4.1'
   gem 'stringex', '2.8.6'
-  gem 'sass-embedded', '1.108.0'
-  gem 'rubocop', '1.92.2'
+  gem 'sass-embedded', '2.3.0'
+  gem 'rubocop', '1.93.0'
   gem 'ruby-lsp', '0.26.11'
   gem 'rackup', '2.3.1'
 end
@@ -19,9 +17,10 @@ group :jekyll_plugins do
   gem 'jekyll-toc', '0.19.0'
 end
 
-gem 'sinatra', '4.2.1'
-gem 'nokogiri', '1.19.7'
+gem 'sinatra', '4.2.2'
+gem 'nokogiri', '1.20.0'
 gem 'ostruct', '0.6.3'
+gem 'bigdecimal', '4.1.4'
 
 # Windows and JRuby does not include zoneinfo files, so bundle the tzinfo-data gem
 # and associated library
