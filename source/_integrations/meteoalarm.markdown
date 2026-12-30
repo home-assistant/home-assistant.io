@@ -172,6 +172,7 @@ Replace `binary_sensor.meteoalarm` with your sensor's entity ID, and `notify.my_
 - The sensor shows one warning, the most severe one. When several warnings are current at once, use the [`meteoalarm.get_warnings`](/actions/meteoalarm.get_warnings/) action to get them all.
 - The sensor is on from when a warning is published until it expires, which can be before the weather is expected. Some weather services, such as AEMET in Spain, publish warnings a day or two ahead. Use the `onset` attribute to see when the weather is expected to start.
 - A location only gets the warnings from the feed of the country you chose. Near a border, add a second location or region for the neighboring country.
+- A location can get fewer warnings than a region, because a warning may cover only part of a region. For example, the Met Office in the UK draws the area of each warning on a map, so an ice warning that names North West England may cover Carlisle but not Manchester.
 - Not every country uses the same region names or codes in its feed, and some feeds keep warnings for a while after they expire.
 
 ## Troubleshooting
