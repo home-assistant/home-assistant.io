@@ -220,11 +220,11 @@ For each node in your Proxmox VE environment, the update entity shows whether th
 - Start a VM only when you need it, such as a game server, and shut it down again at night.
 - Create a snapshot of a VM or container on a schedule, so you can go back to an earlier state if something goes wrong.
 
-## Data updates
-
-Data is {% term polling polled %} from devices every 60 seconds.
-
 ## Proxmox VE automation examples
+
+Use the sensors and buttons of your Proxmox VE nodes and virtual machines to get alerts and to automate maintenance. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
 
 ### Automation: Alert for offline VM
 
@@ -289,6 +289,10 @@ automation: |
 Home Assistant does not remove snapshots. Each time the automation runs, it adds a new snapshot, named `homeassistant_snapshot_` followed by the date and time in UTC. Snapshots take up space on the storage of the VM, so remove old snapshots regularly in Proxmox VE: select the VM, open **Snapshots**, select the snapshot, and select **Remove**.
 {% endcaution %}
 
+## Data updates
+
+Data is {% term polling polled %} from devices every 60 seconds.
+
 ## Known limitations
 
 - The integration connects to a single host. In a cluster, all nodes are reported through that host, but if that host is down, all entities become unavailable.
@@ -307,6 +311,7 @@ Home Assistant does not remove snapshots. Each time the automation runs, it adds
 Home Assistant only creates entities your Proxmox VE user has privileges for. For example, with only the `PVEVMUser` role, a node shows just its **Status** sensor and **Status** binary sensor.
 
 1. Check the privileges of your user against [Choose the right role](#choose-the-right-role), and add what is missing in Proxmox VE.
+   - If you use an API token with **Privilege Separation** enabled, the token does not get the privileges of its user. Add the missing privileges to the token itself in the Proxmox VE web interface: select **Datacenter**, open **Permissions**, and select **Add** > **API Token Permission**.
 2. Home Assistant reads the privileges when the integration starts. Go to {% my integrations title="**Settings** > **Devices & services**" %}, select **Proxmox VE**, and reload the integration.
 
 {% enddetails %}

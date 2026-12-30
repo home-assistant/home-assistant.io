@@ -121,7 +121,7 @@ On air fryers with two baskets, the button and sensor entities are created once 
 #### Binary sensors
 
 - **Sync baskets**
-  - **Description**: Shows whether both baskets use the same settings.
+  - **Description**: Shows whether both baskets are synced to finish at the same time.
   - **Available for**: Air fryers with two baskets.
 
 #### Buttons

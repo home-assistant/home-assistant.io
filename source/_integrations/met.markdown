@@ -54,7 +54,9 @@ Forecasts additionally include precipitation and precipitation probability.
 
 ## Data updates
 
-The integration {% term polling polls %} weather data every 55 to 65 minutes. The polling interval is randomized to spread load across the Met.no API.
+The integration {% term polling polls %} for new weather data every 55 to 65 minutes.
+The polling interval is randomized to spread load across the Met.no API.
+To limit the load further, a retrieved forecast is reused for at least 3 hours before a new one is requested.
 
 When you update your Home Assistant home location, the integration automatically refreshes the weather data for instances tracking the home location.
 

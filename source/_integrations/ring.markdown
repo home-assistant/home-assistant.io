@@ -107,6 +107,140 @@ Once you have enabled the [Ring integration](/integrations/ring), you can start 
 Once you have enabled the [Ring integration](/integrations/ring), you can start using the number platform.
 Currently, it supports showing and setting the volume of the doorbell/chime ring, intercom voice volume, and intercom microphone volume.
 
+## Ring automation examples
+
+Use the Ring entities to react to your doorbell and cameras. For example, you can:
+
+- Turn on motion detection for internal cameras when you leave home (with geofencing) and turn off when you get home.
+- Start a live feed on a device when the doorbell rings.
+- Turn up the volume on a digital chime when you are in the garden.
+
+Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Notifying when someone rings the doorbell
+
+Send a notification when someone presses the doorbell button.
+
+- **Trigger**: State changed
+  - **Entity**: Front door Ding (`event.front_door_ding`)
+  - **From**: Is not Unknown and Unavailable
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: `Front door ding`
+  - **Message**: `Front door ding`
+
+{% details "YAML example for a notification when someone rings the doorbell" %}
+
+Replace the entity IDs with the ones of your Ring doorbell event and notification device.
+
+{% example %}
+automation: |
+  alias: "Doorbell alerts"
+  triggers:
+    - trigger: state
+      entity_id: event.front_door_ding
+      not_from:
+        - "unknown"
+        - "unavailable"
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        title: "Front door ding"
+        message: "Front door ding"
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Saving the video when someone rings the doorbell
+
+Save the latest video of your Ring doorbell 5 minutes after someone rings it. This example uses the [Downloader](/integrations/downloader/) integration, so set that up first. The video is saved in the download folder as `<camera_name>/<camera_name>.mp4`.
+
+- **Trigger**: State changed
+  - **Entity**: Front door Ding (`event.front_door_ding`)
+  - **From**: Is not Unknown and Unavailable
+- **Action**: Wait for time to pass (delay)
+  - **Duration**: 5 minutes
+- **Action**: Download file
+  - **URL**: The video address of Front door Last recording (`camera.front_door_last_recording`), using the template from the YAML example
+  - **Subdirectory** and **Filename**: The camera name, using the templates from the YAML example
+  - **Overwrite**: On
+
+{% details "YAML example for saving the video when someone rings the doorbell" %}
+
+Replace the entity IDs with the ones of your Ring doorbell event and Last recording camera.
+
+{% example %}
+automation: |
+  alias: "Save the video when the doorbell is pushed"
+  triggers:
+    - trigger: state
+      entity_id: event.front_door_ding
+      not_from:
+        - "unknown"
+        - "unavailable"
+  actions:
+    - delay:
+        minutes: 5
+    - action: downloader.download_file
+      data:
+        overwrite: true
+        url: >
+          {{ state_attr('camera.front_door_last_recording', 'video_url') }}
+        subdir: >
+          {{ state_attr('camera.front_door_last_recording', 'friendly_name') }}
+        filename: >
+          {{ state_attr('camera.front_door_last_recording', 'friendly_name')
+          }}.mp4
+{% endexample %}
+
+To keep every video, add the date and time to the subdirectory and file name. With the following data, the video is saved as `<camera_name>/YYYY.MM/YYYY-MM-DD-at-HH-MM-SS.mp4`. You can change the date to your local format.
+
+```yaml
+data:
+  url: >
+    {{ state_attr('camera.front_door_last_recording', 'video_url') }}
+  subdir: >
+    {{ state_attr('camera.front_door_last_recording', 'friendly_name')
+    }}/{{ now().strftime('%Y.%m') }}
+  filename: "{{ now().strftime('%Y-%m-%d-at-%H-%M-%S') }}.mp4"
+```
+
+{% enddetails %}
+
+## Saving doorbell videos with a Python script
+
+Instead of an automation, you can save the latest video with a [Python script](/integrations/python_script). This also uses the [Downloader](/integrations/downloader/) integration.
+
+Enable `python_script` in your {% term "`configuration.yaml`" %} file first:
+
+```yaml
+python_script:
+```
+
+You can then use the following `python_script` to save the video file:
+
+```python
+# obtain ring doorbell camera object
+# replace the camera.front_door by your camera entity
+ring_cam = hass.states.get("camera.front_door_last_recording")
+
+subdir_name = f"ring_{ring_cam.attributes.get('friendly_name')}"
+
+# get video URL
+data = {
+    "url": ring_cam.attributes.get("video_url"),
+    "subdir": subdir_name,
+    "filename": ring_cam.attributes.get("friendly_name"),
+}
+
+# call downloader integration to save the video
+hass.services.call("downloader", "download_file", data)
+```
+
 ## Data updates
 
 The Ring cloud API is {% term polling polled %} for data updates every 60 seconds. When you make changes through Home Assistant (for example by switching motion detection on), the device's state is updated immediately rather than waiting for the next  {% term polling poll %}.
@@ -163,112 +297,6 @@ If alerts are still not working after Steps 1 and 2, try toggling the Motion War
 6. Turn it back on.
 
 This has successfully restored alerts for many users.
-
-## Examples
-
-### Automation ideas
-
-- Turn on motion detection for internal cameras when you leave home (with geofencing) and turn off when you get home.
-- Start a live feed on a device when the doorbell rings.
-- Turn up the volume on a digital chime when you are in the garden.
-
-### Setting up doorbell alerts
-
-You can set an automation up in the Home Assistant UI.
-
-1. Find the correct **event** entity under **Entity triggers**.
-2. For **From** choose the setting **Any state (ignoring attribute changes)**.
-3. Then add a **Send notification** action under **Notifications**.
-
-This will result in yaml similar to the following:
-
-```yaml
-alias: Doorbell alerts
-description: ""
-triggers:
-  - trigger: state
-    entity_id:
-      - event.front_door_ding
-    from: null
-conditions: []
-actions:
-  - device_id: internalhadeviceid
-    domain: mobile_app
-    type: notify
-    message: Front door ding
-    title: Front door ding
-mode: single
-```
-
-### Saving the videos captured by your Ring Door Bell
-
-You can save locally the latest video captured by your Ring Door Bell using the [downloader](/integrations/downloader) along with either an [automation](/integrations/automation) or [python_script](/integrations/python_script).
-First, enable the [downloader](/integrations/downloader) integration in your configuration by adding the following to your `configuration.yaml`.
-
-```yaml
-downloader:
-  download_dir: downloads
-```
-
-Then you can use the following automation, with the entities from your system, which will save the video file under `<config>/downloads/<camera_name>/<camera_name>.mp4`:
-
-```yaml
-automation:
-  alias: "Save the video when the doorbell is pushed"
-  triggers:
-  - trigger: state
-    entity_id: event.front_doorbell_ding
-    from: null
-  actions:
-  - delay:
-    hours: 0
-    minutes: 5
-    seconds: 0
-    milliseconds: 0
-  - action: downloader.download_file
-    data:
-      overwrite: true
-      url: "{{ state_attr('camera.front_door_last_recording', 'video_url') }}"
-      subdir: "{{state_attr('camera.front_door_last_recording', 'friendly_name')}}"
-      filename: "{{state_attr('camera.front_door_last_recording', 'friendly_name')}}.mp4"
-```
-
-You may consider some modifications in the subdirectory and the filename to suit your needs. For example, you can add the date and the time and extension to the downloaded file:
-
-```yaml
-    data:
-      url: "{{ state_attr('camera.front_door_last_recording', 'video_url') }}"
-      subdir: "{{ state_attr('camera.front_door_last_recording', 'friendly_name') }}/{{ now().strftime('%Y.%m') }}"
-      filename: "{{ now().strftime('%Y-%m-%d-at-%H-%M-%S') }}.mp4"
-```
-
-the above modification will save the video file under `<config>/downloads/<camera_name>/YYYY-MM/YYYY-MM-DD-at-HH-MM-SS.mp4`. You can change the date according to your localization format.
-
-If you want to use `python_script`, enable it your {% term "`configuration.yaml`" %} file first:
-
-```yaml
-python_script:
-```
-
-You can then use the following `python_script` to save the video file:
-
-```python
-# obtain ring doorbell camera object
-# replace the camera.front_door by your camera entity
-ring_cam = hass.states.get("camera.front_door_last_recording")
-
-subdir_name = f"ring_{ring_cam.attributes.get('friendly_name')}"
-
-# get video URL
-data = {
-    "url": ring_cam.attributes.get("video_url"),
-    "subdir": subdir_name,
-    "filename": ring_cam.attributes.get("friendly_name"),
-}
-
-# call downloader integration to save the video
-hass.services.call("downloader", "download_file", data)
-```
 
 ## Removing the integration
 

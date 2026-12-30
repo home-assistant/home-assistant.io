@@ -165,46 +165,71 @@ Climate entities are used to control target temperatures in refrigerators, freez
 
 {% include integrations/actions.md %}
 
-## Automation examples
+## Miele automation examples
 
-Get started with these automation examples
+Use the Miele sensors and actions to get notified about your appliances and start them at the right time. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
-### Send a notification when the appliance ends the program
+{% include docs/paste_yaml_tip.md %}
 
-{% details "Example YAML configuration" %}
+### Automation: Notifying when the appliance finishes its program
 
-```yaml
-alias: "Notify when program ends"
-triggers:
-  - trigger: state
-    entity_id:
-      - sensor.washing_machine
-    to: program_ended
-actions:
-  - action: notify.notify
-    data:
-      message: "The appliance has finished the program."
-```
+Send a notification when the washing machine has finished its program.
+
+- **Trigger**: State changed
+  - **Entity**: Washing machine (`sensor.washing_machine`)
+  - **To**: Program ended
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Message**: `The appliance has finished the program.`
+
+{% details "YAML example for a notification when the program ends" %}
+
+Replace the entity IDs with the ones of your appliance status sensor and notification device.
+
+{% example %}
+automation: |
+  alias: "Notify when program ends"
+  triggers:
+    - trigger: state
+      entity_id: sensor.washing_machine
+      to: "program_ended"
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: "The appliance has finished the program."
+{% endexample %}
+
 {% enddetails %}
 
-### Set program and start washing machine
+### Automation: Starting the washing machine early in the morning
 
-Load your washing machine and manually activate mobile start or remote control mode on the machine.
+Set the cottons program and start the washing machine at 04:00. Load your washing machine and manually activate mobile start or remote control mode on the machine first.
 
-{% details "Example YAML configuration" %}
+- **Trigger**: Time
+  - **At time**: `04:00`
+- **Action**: Set program
+  - **Device**: Washing machine
+  - **Program ID**: `1`
 
-```yaml
-alias: "Wash cottons early in the morning"
-description: "Set cottons program and start washing machine early in the morning"
-triggers:
-  - trigger: time
-    at: "04:00:00"
-actions:
-  - action: miele.set_program
-    data:
-      device_id: <Your washing machine's device_id>
-      program_id: 1
-```
+{% details "YAML example for starting the washing machine early in the morning" %}
+
+Replace `YOUR_WASHING_MACHINE_DEVICE_ID` with the device ID of your washing machine, and `1` with the ID of the program you want (see [Get programs](/actions/miele.get_programs/)). To find the device ID, go to {% my devices title="**Settings** > **Devices & services** > **Devices**" %} and select your washing machine: the device ID is the last part of the page address.
+
+{% example %}
+automation: |
+  alias: "Wash cottons early in the morning"
+  triggers:
+    - trigger: time
+      at: "04:00:00"
+  actions:
+    - action: miele.set_program
+      data:
+        device_id: YOUR_WASHING_MACHINE_DEVICE_ID
+        program_id: 1
+{% endexample %}
+
 {% enddetails %}
 
 ## Data updates

@@ -41,20 +41,7 @@ sandbox:
 
 Events coming in from Mailgun will be available as events in Home Assistant and are fired as `mailgun_message_received`. The [data specified by Mailgun](https://documentation.mailgun.com/en/latest/api-events.html#event-structure) will be available as the event data. You can use this event to trigger automations.
 
-You can then consume that information with the following automation:
-
-```yaml
-automation:
-  triggers:
-    - trigger: event
-      event_type: mailgun_message_received
-      event_data:
-        action: call_service
-  actions:
-    - action: light.turn_on
-      target:
-        entity_id: light.office
-```
+For an example, see the [automation that turns on a light when a message arrives](#automation-turning-on-a-light-when-a-message-arrives).
 
 ## Notifications
 
@@ -87,13 +74,60 @@ sender:
   type: string
 {% endconfiguration %}
 
-### Example automation
+## Mailgun automation examples
 
-The following automation reacts to an event by sending out an email with two attachments.
+Use the Mailgun events and notifications to react to incoming email and to send email. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
-```yaml
-# Example automation using Mailgun notifications
-automation:
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Turning on a light when a message arrives
+
+Turn on a light when Mailgun forwards a message with `action` set to `call_service` in its event data.
+
+- **Trigger**: Manual event received
+  - **Event type**: `mailgun_message_received`
+  - **Event data**: `action: call_service`
+- **Action**: Turn on light
+  - **Target**: Office (`light.office`)
+
+{% details "YAML example for turning on a light when a message arrives" %}
+
+Replace the entity ID with the one of your light.
+
+{% example %}
+automation: |
+  alias: "Turn on the office light on a Mailgun message"
+  triggers:
+    - trigger: event
+      event_type: mailgun_message_received
+      event_data:
+        action: call_service
+  actions:
+    - action: light.turn_on
+      target:
+        entity_id: light.office
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Sending an email with attachments
+
+Send an email with two images attached when an event is fired.
+
+- **Trigger**: Manual event received
+  - **Event type**: `SPECIAL_EVENT`
+- **Action**: Send a notification with mailgun
+  - **Title**: `Something special has happened`
+  - **Message**: `This is a test message from Home Assistant`
+  - **Data**: `images` with `/home/pi/pic_test1.png` and `/home/pi/pic_test2.png`
+
+{% details "YAML example for sending an email with attachments" %}
+
+Replace `SPECIAL_EVENT` with the event that should send the email, and the image paths with the paths of your images.
+
+{% example %}
+automation: |
+  alias: "Send an email with attachments"
   triggers:
     - trigger: event
       event_type: SPECIAL_EVENT
@@ -101,9 +135,11 @@ automation:
     - action: notify.mailgun
       data:
         title: "Something special has happened"
-        message: "This a test message from Home Assistant"
+        message: "This is a test message from Home Assistant"
         data:
           images:
             - /home/pi/pic_test1.png
             - /home/pi/pic_test2.png
-```
+{% endexample %}
+
+{% enddetails %}

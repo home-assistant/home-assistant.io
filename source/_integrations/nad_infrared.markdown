@@ -69,44 +69,50 @@ Each NAD device gets one media player entity. Its features depend on the device 
 
 ## NAD Infrared automation examples
 
-### Automation: Turn on the receiver and select an input
+Use the NAD Infrared media player to turn on your receiver together with your other devices. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
-This automation turns on the receiver and switches to Input 1 when the TV turns on.
+{% include docs/paste_yaml_tip.md %}
 
-To create this automation in the automation editor:
+### Automation: Turning on the receiver and selecting an input
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %} and select **Create automation** > **Create new automation**.
-2. Under **When**, add a **State** trigger for your TV's media player entity, with **To** set to **On**.
-3. Under **Then do**, add the **Media player: Turn on** action, and select the NAD receiver as the target.
-4. Add a **Wait for time to pass (delay)** action of 2 seconds, to give the receiver time to start up.
-5. Add the **Media player: Select source** action, select the NAD receiver as the target, and set **Source** to **Input 1**.
-6. Save the automation.
+Turn on the receiver and switch to Input 1 when the TV turns on. The delay gives the receiver time to start up.
 
-Alternatively, you can add the automation in YAML:
+- **Trigger**: State changed
+  - **Entity**: Living room TV (`media_player.living_room_tv`)
+  - **To**: On
+- **Action**: Turn on media player
+  - **Target**: NAD receiver (`media_player.nad_receiver`)
+- **Action**: Delay
+  - **Duration**: 2 seconds
+- **Action**: Select media player source
+  - **Target**: NAD receiver (`media_player.nad_receiver`)
+  - **Source**: Input 1
 
-{% raw %}
+{% details "YAML example for turning on the receiver and selecting an input" %}
 
-```yaml
-automation:
-  - alias: "Turn on NAD receiver with the TV"
-    triggers:
-      - trigger: state
-        entity_id: media_player.living_room_tv
-        to: "on"
-    actions:
-      - action: media_player.turn_on
-        target:
-          entity_id: media_player.nad_receiver
-      - delay:
-          seconds: 2
-      - action: media_player.select_source
-        target:
-          entity_id: media_player.nad_receiver
-        data:
-          source: input_1
-```
+Replace the entity IDs with the ones of your TV and NAD receiver.
 
-{% endraw %}
+{% example %}
+automation: |
+  alias: "Turn on NAD receiver with the TV"
+  triggers:
+    - trigger: state
+      entity_id: media_player.living_room_tv
+      to: "on"
+  actions:
+    - action: media_player.turn_on
+      target:
+        entity_id: media_player.nad_receiver
+    - delay:
+        seconds: 2
+    - action: media_player.select_source
+      target:
+        entity_id: media_player.nad_receiver
+      data:
+        source: input_1
+{% endexample %}
+
+{% enddetails %}
 
 ## Known limitations
 

@@ -216,34 +216,54 @@ Go to Volvo's developer portal to view [the list of supported models](https://de
 
 {% include integrations/actions.md %}
 
-## Examples
+## Volvo automation examples
 
-### Automation: Notify if doors are left open
+Use the Volvo entities to keep an eye on the safety and status of your vehicle. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
-This example sends a notification when one of the selected doors or the tailgate remains open for five minutes.
+{% include docs/paste_yaml_tip.md %}
 
-```yaml
-alias: "Notify if Volvo doors are left open"
-triggers:
-  - trigger: state
-    entity_id:
-      - binary_sensor.volvo_YOUR_MODEL_door_front_left
-      - binary_sensor.volvo_YOUR_MODEL_door_front_right
-      - binary_sensor.volvo_YOUR_MODEL_door_rear_left
-      - binary_sensor.volvo_YOUR_MODEL_door_rear_right
-      - binary_sensor.volvo_YOUR_MODEL_tailgate
-    to: "on"
-    for:
-      minutes: 5
-actions:
-  - action: notify.send_message
-    target:
-      entity_id: notify.my_device
-    data:
-      message: "A Volvo door or the tailgate has been left open for five minutes."
-```
+### Automation: Notifying when doors are left open
 
-### Estimated charging finish time
+Send a notification when one of the doors or the tailgate stays open for five minutes.
+
+- **Trigger**: State changed
+  - **Entity**: Door front left (`binary_sensor.volvo_your_model_door_front_left`), Door front right (`binary_sensor.volvo_your_model_door_front_right`), Door rear left (`binary_sensor.volvo_your_model_door_rear_left`), Door rear right (`binary_sensor.volvo_your_model_door_rear_right`), and Tailgate (`binary_sensor.volvo_your_model_tailgate`) binary sensors of your Volvo
+  - **To**: Open
+  - **For at least**: 5 minutes
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Message**: `A Volvo door or the tailgate has been left open for five minutes.`
+
+{% details "YAML example for a notification when doors are left open" %}
+
+Replace the entity IDs with the ones of your Volvo and notification device. In the entity IDs, replace `your_model` with the model of your car.
+
+{% example %}
+automation: |
+  alias: "Notify if Volvo doors are left open"
+  triggers:
+    - trigger: state
+      entity_id:
+        - binary_sensor.volvo_your_model_door_front_left
+        - binary_sensor.volvo_your_model_door_front_right
+        - binary_sensor.volvo_your_model_door_rear_left
+        - binary_sensor.volvo_your_model_door_rear_right
+        - binary_sensor.volvo_your_model_tailgate
+      to: "on"
+      for:
+        minutes: 5
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: >
+          A Volvo door or the tailgate has been left open for five minutes.
+{% endexample %}
+
+{% enddetails %}
+
+## Calculating the estimated charging finish time
 
 The Volvo API only provides an estimated charging time (in minutes). To calculate the finish time, you can create a **Template sensor** helper with the template below.
 

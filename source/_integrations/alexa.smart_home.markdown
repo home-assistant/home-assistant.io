@@ -682,7 +682,7 @@ Alexa supports the following utterances value for climate thermostat mode:
 
 Covers should be configured with the appropriate `device_class`.
 
-Covers with a `device_class` of `blind`, `shade`, `curtin` are shown as an Interior Blind in the Alexa App and Covers with a `window`, `awning`, or `shutter` will show as an Exterior Blind.
+Covers with a `device_class` of `blind`, `shade`, `curtain` are shown as an Interior Blind in the Alexa App and Covers with a `window`, `awning`, or `shutter` will show as an Exterior Blind.
 
 Covers with the `device_class` of `garage` are shown as a [Garage Door](#garage-doors) and support the Open by Voice PIN feature.
 
@@ -1144,7 +1144,7 @@ logger:
     homeassistant.components.alexa: debug
 ```
 
-If using Home Assistant Link you also need to debug `hass_nubucasa.iot`:
+If using Home Assistant Link you also need to debug `hass_nabucasa.iot`:
 
 ```yaml
 logger:

@@ -45,72 +45,88 @@ This integration follows standard integration removal. No extra steps are requir
 
 {% include integrations/remove_device_service.md %}
 
+## Qbus automation examples
+
+Use the Qbus scenes together with your other devices. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Activating a Qbus scene when the TV turns on
+
+Activate the **Watching TV** Qbus scene when you turn on your TV.
+
+- **Trigger**: State changed
+  - **Entity**: Your TV (`media_player.my_tv`)
+  - **From**: Off
+  - **To**: On
+- **Action**: Activate scene
+  - **Target**: CTD 000001 Watching TV (`scene.ctd_000001_watching_tv`)
+
+{% details "YAML example for activating a Qbus scene when the TV turns on" %}
+
+Replace the entity IDs with the ones of your TV and Qbus scene.
+
+{% example %}
+automation: |
+  alias: "Activate TV scene when turning on TV"
+  triggers:
+    - trigger: state
+      entity_id: media_player.my_tv
+      from: "off"
+      to: "on"
+  actions:
+    - action: scene.turn_on
+      target:
+        entity_id: scene.ctd_000001_watching_tv
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Playing music when a Qbus scene is activated
+
+Automations can also be triggered by Qbus scenes. Play the **Home Assistant Homies** playlist on the media player in the living room when the **Play music** Qbus scene is activated.
+The condition makes sure the automation does not run when Home Assistant restarts or when the integration reloads.
+
+- **Trigger**: State changed
+  - **Entity**: CTD 111111 Play music (`scene.ctd_111111_play_music`)
+- **Condition**: Template
+  - **Value template**: The template from the YAML example, which only continues when the scene changes from and to a known state
+- **Action**: Play specified media
+  - **Target**: Living room (`media_player.living_room`)
+  - **Media**: The playlist `Home Assistant Homies`
+  - **Enqueue**: Play now and clear queue
+
+{% details "YAML example for playing music when a Qbus scene is activated" %}
+
+Replace the entity IDs with the ones of your Qbus scene and media player, and the media with what you want to play.
+
+{% example %}
+automation: |
+  alias: "Play music in living room"
+  triggers:
+    - trigger: state
+      entity_id: scene.ctd_111111_play_music
+  conditions:
+    - >
+      {{ trigger.from_state is not none
+         and trigger.to_state is not none
+         and trigger.from_state.state not in ['unavailable', 'unknown']
+         and trigger.to_state.state not in ['unavailable', 'unknown'] }}
+  actions:
+    - action: media_player.play_media
+      target:
+        entity_id: media_player.living_room
+      data:
+        enqueue: replace
+        media_content_id: "Home Assistant Homies"
+        media_content_type: playlist
+{% endexample %}
+
+{% enddetails %}
+
 ## Data updates
 
 All data from **Qbus** entities are pushed to Home Assistant over MQTT.
-
-## Examples
-
-### Automation to activate Qbus scene
-
-This automation will activate the **Watching TV** Qbus scene when turning on your TV.
-
-Replace `media_player.my_tv` with your TV entity and `scene.ctd_000001_watching_tv` with your Qbus scene entity.
-
-```yaml
-alias: Activate TV scene when turning on TV
-description: ""
-mode: single
-triggers:
-  - entity_id:
-      - media_player.my_tv
-    from: "off"
-    to: "on"
-    trigger: state
-conditions: []
-actions:
-  - target:
-      entity_id: scene.ctd_000001_watching_tv
-    metadata: {}
-    alias: Activate TV scene
-    action: scene.turn_on
-    data: {}
-```
-
-### Qbus scene triggers media player
-
-Automations can also be triggered by Qbus scenes. The following automation will play the **Home Assistant Homies** playlist on the media player in the living room.
-
-An extra condition has been added to make sure the automation is not triggered when Home Assistant reboots or when the integration reloads.
-
-Replace `scene.ctd_111111_play_music` with your Qbus scene entity id, `media_player.living_room` with your media player entity id, and fill in the `data` element as desired.
-
-```yaml
-alias: Play music in living room
-description: ""
-mode: single
-triggers:
-  - trigger: state
-    entity_id:
-      - scene.ctd_111111_play_music
-    from: null
-    to: null
-conditions:
-  - condition: template
-    value_template: >-
-      {{ trigger.from_state is not none and trigger.from_state.state not in
-      ['unavailable', 'unknown'] and trigger.to_state is not none and
-      trigger.to_state.state not in ['unavailable', 'unknown'] }}
-actions:
-  - action: media_player.play_media
-    alias: Play media
-    target:
-      entity_id: media_player.living_room
-    data:
-      enqueue: replace
-      media_content_id: Home Assistant Homies
-      media_content_type: playlist
-```
 
 ## Known limitations
 

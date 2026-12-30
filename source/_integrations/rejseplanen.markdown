@@ -274,67 +274,77 @@ The sensors don't add extra state attributes.
 
 The integration polls departure data every 5 minutes by default. You can use automations to update the sensors more often at specific times. Before you do, turn off automatic updates so the default polling doesn't run in addition to your automation (see [Data updates](#data-updates)).
 
-The integration fetches the departures for all your stops in a single request, so refreshing one sensor refreshes every stop. The examples below therefore update a single sensor.
+The integration fetches the departures for all your stops in a single request, so refreshing one sensor refreshes every stop. The following examples therefore update a single sensor. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
-### Automation: More frequent updates during peak hours
+{% include docs/paste_yaml_tip.md %}
 
-This example updates the sensors every 2 minutes during the morning rush hour (7:00–9:00) and every minute during the last 5 minutes before a typical commute time.
+### Automation: Updating more often during peak hours
 
-- **Triggers**:
-  - Time pattern, every 2 minutes
-  - Time, at 08:55, 08:56, 08:57, 08:58, and 08:59
-- **Condition**: Time, between 07:00 and 09:00
-- **Action**: Home Assistant Core Integration: Update entity
+Update the sensors every 2 minutes during the morning rush hour (7:00–9:00), and every minute during the last 5 minutes before a typical commute time.
 
-{% details "YAML example: more frequent updates during peak hours" %}
+- **Trigger**: Time pattern
+  - **Minutes**: `/2`
+- **Trigger**: Time
+  - **At time**: `08:55`, `08:56`, `08:57`, `08:58`, and `08:59`
+- **Condition**: Time
+  - **After**: `07:00`
+  - **Before**: `09:00`
+- **Action**: Update entity
+  - **Entities to update**: My station Departing in (`sensor.my_station_departing_in`)
 
-```yaml
-automation:
-  - alias: "Peak hour frequent departure updates"
-    triggers:
-      - trigger: time_pattern
-        minutes: "/2"
-      - trigger: time
-        at:
-          - "08:55:00"
-          - "08:56:00"
-          - "08:57:00"
-          - "08:58:00"
-          - "08:59:00"
-    conditions:
-      - condition: time
-        after: "07:00:00"
-        before: "09:00:00"
-    actions:
-      - action: homeassistant.update_entity
-        data:
-          entity_id:
-            - sensor.my_station_departing_in
-```
+{% details "YAML example for updating more often during peak hours" %}
+
+Replace the entity ID with the one of a Rejseplanen sensor of your stop.
+
+{% example %}
+automation: |
+  alias: "Peak hour frequent departure updates"
+  triggers:
+    - trigger: time_pattern
+      minutes: "/2"
+    - trigger: time
+      at:
+        - "08:55:00"
+        - "08:56:00"
+        - "08:57:00"
+        - "08:58:00"
+        - "08:59:00"
+  conditions:
+    - condition: time
+      after: "07:00:00"
+      before: "09:00:00"
+  actions:
+    - action: homeassistant.update_entity
+      data:
+        entity_id: sensor.my_station_departing_in
+{% endexample %}
 
 {% enddetails %}
 
-### Automation: Update on demand with a button
+### Automation: Updating on demand with a button
 
-This example refreshes the departure data whenever you press a dashboard button. The button is an input button {% term helper %} that you create separately under {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %}. This example uses a helper with the entity ID `input_button.refresh_departures`.
+Refresh the departure data whenever you press a dashboard button. The button is an input button {% term helper %} that you create separately under {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %}. This example uses a helper named **Refresh departures**.
 
-- **Trigger**: The dashboard button is pressed
-- **Action**: Home Assistant Core Integration: Update entity
+- **Trigger**: State changed
+  - **Entity**: Refresh departures (`input_button.refresh_departures`)
+- **Action**: Update entity
+  - **Entities to update**: My station Departing in (`sensor.my_station_departing_in`)
 
-{% details "YAML example: update on demand with a button" %}
+{% details "YAML example for updating on demand with a button" %}
 
-```yaml
-automation:
-  - alias: "Refresh departures on button press"
-    triggers:
-      - trigger: state
-        entity_id: input_button.refresh_departures
-    actions:
-      - action: homeassistant.update_entity
-        data:
-          entity_id:
-            - sensor.my_station_departing_in
-```
+Replace the entity IDs with the ones of your input button helper and a Rejseplanen sensor of your stop.
+
+{% example %}
+automation: |
+  alias: "Refresh departures on button press"
+  triggers:
+    - trigger: state
+      entity_id: input_button.refresh_departures
+  actions:
+    - action: homeassistant.update_entity
+      data:
+        entity_id: sensor.my_station_departing_in
+{% endexample %}
 
 {% enddetails %}
 

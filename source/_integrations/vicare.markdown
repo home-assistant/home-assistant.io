@@ -119,7 +119,7 @@ Raise the hot water target to 60 °C when you feed more than 2 kW of solar power
 - **Trigger**: Numeric state crossed threshold
   - **Entity**: Your grid power sensor
   - **Below**: `-2000`
-  - **For**: 10 minutes
+  - **For at least**: 10 minutes
 - **Action**: Set water heater target temperature
   - **Target**: The **Domestic hot water** entity of your device
   - **Temperature**: `60`
@@ -151,7 +151,7 @@ Stop heating once it stays warm outside for a day, and keep the hot water runnin
 - **Trigger**: Numeric state crossed threshold
   - **Entity**: The **Outside temperature** sensor of your device
   - **Above**: `18`
-  - **For**: 24 hours
+  - **For at least**: 24 hours
 - **Action**: Select option
   - **Target**: The **Operating mode** select of your heating circuit
   - **Option**: **DHW only**
@@ -180,10 +180,10 @@ automation: |
 
 Get a notification when your heating has been unavailable in Home Assistant for an hour, for example because the gateway lost its connection.
 
-- **Trigger**: State
+- **Trigger**: State changed
   - **Entity**: The **Heating** climate entity of your device
   - **To**: Unavailable
-  - **For**: 1 hour
+  - **For at least**: 1 hour
 - **Action**: Send a notification message
   - **Target**: My Device (`notify.my_device`)
 
@@ -214,17 +214,17 @@ This automation saves the circulation schedule when everyone leaves, turns the p
 - **Trigger**: Numeric state crossed threshold
   - **Entity**: Home
   - **Below**: `1`
-- **Action**: Viessmann ViCare: Get circulation schedule
+- **Action**: Get circulation schedule
   - **Target**: Main water heater
   - **Response variable**: `saved`
-- **Action**: Viessmann ViCare: Set circulation schedule
+- **Action**: Set circulation schedule
   - **Target**: Main water heater
   - **Monday** to **Sunday**: selected, with no slots
 - **Action**: Wait for a trigger
   - **Trigger**: Numeric state crossed threshold
     - **Entity**: Home
     - **Above**: `0`
-- **Action**: Viessmann ViCare: Set circulation schedule
+- **Action**: Set circulation schedule
   - **Target**: Main water heater
   - **Data** (in YAML mode): the saved schedule of the water heater, as shown in the example YAML
 
@@ -271,8 +271,8 @@ This automation turns off the circulation pump on Saturday and Sunday every Frid
 
 - **Trigger**: Time
   - **At time**: `20:00:00`
-  - **Weekdays**: Friday
-- **Action**: Viessmann ViCare: Set circulation schedule
+  - **Days of the week**: Friday
+- **Action**: Set circulation schedule
   - **Target**: Main water heater
   - **Saturday** and **Sunday**: selected, with no slots
 
@@ -330,9 +330,12 @@ Viessmann does not accept the redirect URI that Home Assistant sends for your **
 
 #### Resolution
 
-1. If you used a **Client ID** from an older guide, create your own API client (see [prerequisites](#prerequisites)) and use its **Client ID**.
+1. If you used a **Client ID** from an older guide, create your own API client (see [prerequisites](#prerequisites)). If the integration is already set up, add the new **Client ID** to Home Assistant:
+   1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
+   2. In the top right corner, select the three dots {% icon "mdi:dots-vertical" %} menu and select **Application credentials**.
+   3. Select **Add application credential**, select **Viessmann ViCare** as the **Integration**, enter a **Name**, and enter the new **Client ID**. You can enter any value as the **Client Secret**.
 2. In the [Viessmann developer portal](https://app.developer.viessmann-climatesolutions.com), set the **Redirect URIs** of your API client to exactly `https://my.home-assistant.io/redirect/oauth` and save. It may take up to an hour to become active.
-3. Add or re-authenticate the integration again.
+3. Add or re-authenticate the integration again. If Home Assistant asks which credentials to use, select the new ones, which are last in the list.
 
 {% enddetails %}
 

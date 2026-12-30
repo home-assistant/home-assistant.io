@@ -47,7 +47,9 @@ Remo E and Remo E lite expose their smart-meter readings, ready for the [energy 
 - **Imported energy**: the cumulative energy taken from the grid.
 - **Exported energy**: the cumulative energy fed back into the grid, for example from solar panels. Only created when the meter reports it.
 
-## Example automations
+## Nature Remo automation examples
+
+Use the sensors of your Nature Remo to react to the conditions in your room. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
 {% include docs/paste_yaml_tip.md %}
 
