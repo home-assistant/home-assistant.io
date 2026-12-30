@@ -262,9 +262,9 @@ Each computer has a power {% term event %} {% term entity %}, such as `event.my_
 | ----- | ---------- | ---- |
 | **Sleeping** | `sleeping` | The computer is about to sleep. |
 | **Shutting down** | `shutting_down` | The computer is about to shut down or restart. Only Linux computers report this. |
-| **Resumed** | `resumed` | Home Assistant reconnected to the computer after it slept. This can be a little later than when the computer woke. |
+| **Resumed** | `resumed` | The computer woke from sleep. If Home Assistant had disconnected, it reports this when it reconnects, which can be a little later than when the computer woke. |
 
-**Resumed** doesn't fire if Home Assistant restarted while the computer was asleep.
+**Resumed** doesn't fire if the computer booted after losing power or restarting, or if Home Assistant restarted while the computer was asleep.
 
 For an example, see [turning off the desk light when the computer sleeps or shuts down](#automation-turn-off-the-desk-light-when-the-computer-sleeps-or-shuts-down).
 
