@@ -14,7 +14,7 @@ The integration has been tested with [NuHeat Signature](https://www.nuheat.com/p
 
 - A NuHeat account with your thermostats already connected and working in the NuHeat app.
 - An internet connection for Home Assistant and your thermostats.
-- An OAuth provider for NuHeat. We recommend Home Assistant Cloud account linking when available. You can also use your own Application Credentials.
+- An OAuth provider for NuHeat. We recommend Home Assistant Link account linking when available. You can also use your own Application Credentials.
 
 ### OAuth options
 
@@ -41,7 +41,7 @@ Home Assistant now reports **Chemelex / NuHeat** as the device manufacturer and 
 
 ## Supported functionality
 
-Home Assistant creates one climate entity for each thermostat found during setup. Reload the integration to discover thermostats added later. The entity provides the current temperature, target temperature, heating activity, operating mode, and supported presets. Temperatures use Home Assistant's configured temperature unit.
+Home Assistant creates one climate entity for each thermostat in your NuHeat account. Thermostats you add to your account later are added automatically with the next data update. The entity provides the current temperature, target temperature, heating activity, operating mode, and supported presets. Temperatures use Home Assistant's configured temperature unit.
 
 ### Operating modes
 
@@ -119,7 +119,7 @@ Sign in to the NuHeat account that contains the original thermostat. If validati
 
 ### Reconnection reports conflicting device records
 
-Reconnection stops before moving any entries when two device records share the same identity. Your devices and entities keep their existing IDs and associations.
+Reconnection stops before moving any entries when two device records share the same identity. Your devices and entities keep their existing IDs and associations. Check your existing NuHeat entries, remove the duplicate entry for the thermostat, and then reconnect.
 
 ## Removing the integration
 
