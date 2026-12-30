@@ -100,7 +100,7 @@ name:
   type: [string, map, list]
 color:
   required: false
-  description: Sets the line color for a numeric entity. Timeline graphs use colors to distinguish states and ignore this option. You can specify a color such as `red` (named color), `'#ff0000'` (hex format), or `rgb(255, 0, 0)` (RGB format).
+  description: Sets the color of a numeric entity in a line graph. Timeline graphs ignore this option and assign colors by state automatically. The card doesn't support a list of colors for individual states. You can specify a line color such as `red` (named color), `'#ff0000'` (hex format), or `rgb(255, 0, 0)` (RGB format).
   type: string
 {% endconfiguration %}
 
