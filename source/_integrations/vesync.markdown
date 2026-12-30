@@ -162,6 +162,12 @@ Each air purifier is added as a device with the following entities.
   - **Preset modes**: Depending on the model, Auto, Pet, Sleep, and Turbo.
   - **Remarks**: The fan entity also has the following attributes, if the device reports them: `mode`, `active_time`, `display_status`, `child_lock`, and `night_light`.
 
+#### Binary sensors
+
+- **Ambient light**
+  - **Description**: Shows whether the room is lit or dark. The value is unknown while light detection is off or when the reading is not recognized.
+  - **Available for**: Vital 200S and EverestAir.
+
 #### Buttons
 
 - **Reset filter**
