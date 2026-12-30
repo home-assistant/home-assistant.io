@@ -29,7 +29,7 @@ Only Broadlink thermostats have options.
 
 {% configuration_basic %}
 Keep the clock in sync:
-  description: "The thermostat uses its own clock for its weekly schedule. This clock can drift, and it does not change for daylight saving time. When you enable this option, Home Assistant sets the thermostat clock to the local time of Home Assistant. This occurs when the integration starts, every 30 minutes (on the hour and on the half hour), and when you change the time zone of Home Assistant. A daylight saving time change is applied at the next scheduled sync. This option is off by default."
+  description: "The thermostat uses its own clock for its weekly schedule. This clock can drift, and it does not change for daylight saving time. When you enable this option, Home Assistant sets the thermostat clock to the local time of Home Assistant. This occurs when the integration starts and every 30 minutes (on the hour and on the half hour). A change of daylight saving time or of the Home Assistant time zone is applied at the next scheduled sync. To set the clock immediately, press the **Sync time** button of the thermostat. This option is off by default."
 {% endconfiguration_basic %}
 
 ## Entities and subdomains
