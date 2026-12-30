@@ -162,7 +162,7 @@ The new sensor doesn't add the unmeasured solar back, so it shows 0, not your ac
 These are the entities available in the Teslemetry integration. Not all entities are enabled by default, and not all values are always available.
 Entities in the device tracker platform specifically require the `Vehicle location` scope, and will appear unavailable otherwise.
 The **Charge on solar** switch and **Charge on solar lower limit** number are part of a Labs preview feature and only appear once you enable it, as described in [Charge on solar](#charge-on-solar) below.
-The **Enable keep accessory power** and **Disable keep accessory power** buttons are only created for vehicles on firmware 2025.38 or newer.
+The **Enable keep accessory power** and **Disable keep accessory power** buttons are only created for vehicles on firmware 2025.38 or newer. The **Start battery preconditioning** and **Stop battery preconditioning** buttons are only created for vehicles on firmware 2026.44 or newer.
 
 ### Vehicles
 
@@ -244,6 +244,8 @@ Only vehicle controls send commands over Bluetooth. While a paired vehicle that 
 |Button|Honk horn|Yes|—|Yes|
 |Button|Keyless driving|Yes|—|Yes|
 |Button|Play fart|Yes|—|Yes|
+|Button|Start battery preconditioning|Yes|—|Yes|
+|Button|Stop battery preconditioning|Yes|—|Yes|
 |Button|Wake|Yes|—|Yes|
 |Climate|Cabin overheat protection|Yes|Both|Yes|
 |Climate|Climate|Yes|Both|Yes|
@@ -656,6 +658,12 @@ If your Teslemetry authentication token becomes invalid or expires, Home Assista
 ### Timeouts
 
 Timeouts can occur due to connection issues between Home Assistant, Teslemetry, Tesla, or the vehicle itself (e.g., the vehicle is in an area with poor cellular reception). These are often temporary. If timeouts persist, please contact `support@teslemetry.com`.
+
+### Insufficient Teslemetry credits
+
+If Teslemetry rejects a command because your account doesn't have enough command credits, the command fails with the message "Your Teslemetry account does not have enough command credits. Purchase more credits to continue controlling your vehicles." Home Assistant also creates a repair issue named **Insufficient Teslemetry credits**, which names your Teslemetry account and links to the credits page in the Teslemetry console. You can find it under {% my repairs title="**Settings** > **System** > **Repairs**" %}.
+
+To fix it, add credits to your account in the Teslemetry console. You do not need to do anything in Home Assistant. The repair is removed automatically when Teslemetry reports that your account has enough credits again. Reloading the integration or restarting Home Assistant does not remove the repair earlier.
 
 ### Streaming allowance exceeded
 
