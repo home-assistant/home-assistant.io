@@ -41,4 +41,4 @@ To avoid this, choose one of these options:
 - Rename the device to what the switch controls, for example _Lamp XYZ_, and give the entity a name that only adds what's missing, or no name.
 - Keep the device name and give the entity a short name for what's connected, for example _Lamp_. It's then shown as _Plug lamp XYZ Lamp_.
 
-For more about how names are built, see [Card naming](/dashboards/naming/#default-name).
+For more about how names are built, see [Entity and card naming](/dashboards/naming/#default-name).

@@ -3,7 +3,7 @@
 // web copy proposal" (December 2026).
 import type { ComparePoint } from "../../components/link/LinkCompare.astro";
 import type { SpecGroup } from "../../components/link/LinkSpecs.astro";
-import type { FaqItem } from "../../components/link/LinkFaq.astro";
+import type { FaqItem } from "../../components/Faq.astro";
 import type { IconName } from "../../lib/icons";
 
 // Where every "Get Link" and free trial button leads: Nabu Casa's

@@ -164,7 +164,7 @@ A voice satellite is in an area if the satellite or its device is assigned to th
 
 ## Timers
 
-Timers created with Assist are voice timers. They are separate from [Timer helper entities](/integrations/timer/) and do not create `timer.*` entities that you can use in dashboards, scripts, or automations.
+Timers created with Assist are voice timers. They are separate from [Timer helper](/integrations/timer/) entities (`timer.*`). On supported voice satellites, such as [ESPHome](/integrations/esphome/) voice satellites including [Home Assistant Voice Preview Edition](/voice-pe/), voice timers are exposed through a [Timer list](/integrations/timer_list/) entity that you can view and control in dashboards, scripts, and automations.
 
 A voice timer belongs to the {% term "voice satellite" %} where you start it. The voice satellite must support timers. For example, [Home Assistant Voice Preview Edition](/voice-pe/) supports them. The Assist dialog in Home Assistant doesn't. If you start a timer where timers aren't supported, Assist responds that the device doesn't support timers.
 

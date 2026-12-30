@@ -73,6 +73,18 @@ camera_view:
   description: '"live" will show the live view if `stream` is enabled.'
   default: auto
   type: string
+entity:
+  required: false
+  description: Entity whose state is used for `state_image` and `state_filter`.
+  type: string
+state_image:
+  required: false
+  description: '[State-based images](#how-to-use-state_image). Requires `entity`.'
+  type: map
+aspect_ratio:
+  required: false
+  description: 'Forces the height of the image to be a ratio of the width. Valid formats: Height percentage value (`23%`) or ratio expressed with colon or "x" separator (`16:9` or `16x9`). For a ratio, the second element can be omitted and will default to "1" (`1.78` equals `1.78:1`). For details, refer to [Image size](#image-size).'
+  type: string
 elements:
   required: true
   description: List of elements.
@@ -98,6 +110,26 @@ dark_mode_filter:
   description: "This CSS filter is used when the dark mode is activated."
   type: string
 {% endconfiguration %}
+
+### Image size
+
+The image always fills the full width of the card. By default, the height follows the image's proportions, so the whole image is shown.
+
+To give the card a fixed shape, add `aspect_ratio` at the top level of the card configuration, next to `image`. If the image has a different shape, its edges are cropped to fill the card. This card has no `fit_mode` option. To show the whole image, leave out `aspect_ratio`.
+
+Element positions are relative to the card, not the image. If you add or change `aspect_ratio` on a card that already has elements, check their positions, because the cropped image no longer lines up with them in the same way.
+
+```yaml
+type: picture-elements
+image: /local/floorplan.png
+aspect_ratio: "16:9"
+elements:
+  - type: state-icon
+    entity: light.living_room
+    style:
+      top: 50%
+      left: 50%
+```
 
 ## Elements
 

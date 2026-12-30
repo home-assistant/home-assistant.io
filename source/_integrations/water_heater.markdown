@@ -81,7 +81,9 @@ automation: |
 
 When everybody leaves home, enable away mode only if the target temperature is already below your normal daytime setting.
 
-- **Trigger**: State changed: Person changes to not_home
+- **Trigger**: State changed
+  - **Entity**: Alex (`person.alex`)
+  - **To**: Away
 - **Condition**: Water heater target temperature
   - **Target**: Utility room water heater
   - **Threshold type**: Below (50°C)

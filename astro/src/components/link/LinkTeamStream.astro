@@ -127,91 +127,112 @@ const photo = (name: string) => {
   }
 </script>
 
-<style>
+<style lang="scss">
+  @use "../../styles/a11y";
+
+  .sr-only {
+    @include a11y.visually-hidden;
+  }
+
   .ts-wrap,
   .team-stream {
+    inset: 0;
     position: absolute;
-    inset: 0;
   }
+
+  /* The gap between faces is also in the loop's keyframes (ts-up). */
   .team-stream {
-    inset: 0;
-    overflow: hidden;
+    --ts-gap: var(--space-small);
+
     display: flex;
-    gap: 10px;
-    padding: 0 4px;
+    gap: var(--ts-gap);
+    overflow: hidden;
+    padding: 0 var(--space-xsmall);
   }
+
   .ts-col {
     flex: 1 1 0;
     min-width: 0;
     position: relative;
   }
+
   .ts-track {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
     animation: ts-up var(--dur) linear infinite;
     animation-delay: var(--delay);
+    display: flex;
+    flex-direction: column;
+    gap: var(--ts-gap);
     will-change: transform;
   }
+
   .ts-set {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: var(--ts-gap);
   }
+
   .ts-face {
-    display: block;
-    width: 100%;
     aspect-ratio: 1;
-    height: auto;
     border-radius: 50%;
-    object-fit: cover;
-    box-shadow: 0 0 0 3px #fff;
+    box-shadow: 0 0 0 0.1875rem var(--color-surface);
     cursor: default;
+    display: block;
+    height: auto;
+    object-fit: cover;
     transition: transform 0.2s ease;
+    width: 100%;
+
+    &:hover {
+      transform: scale(1.06);
+    }
   }
-  .ts-face:hover {
-    transform: scale(1.06);
-  }
+
   .team-stream:hover .ts-track,
   .ts-wrap.is-paused .ts-track {
     animation-play-state: paused;
   }
+
   .ts-pause {
-    position: absolute;
-    right: 16px;
-    bottom: 16px;
-    z-index: 1;
-    display: inline-flex;
     align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    padding: 0;
+    background: var(--color-surface);
     border: 0;
     border-radius: 50%;
-    background: #fff;
-    color: #002e3e;
-    box-shadow: 0 4px 12px -4px #002e3e66;
-    font-size: 20px;
+    bottom: var(--space-large);
+    box-shadow: 0 0.25rem 0.75rem -0.25rem rgb(0 46 62 / 40%);
+    color: var(--color-ink);
     cursor: pointer;
+    display: inline-flex;
+    font-size: var(--font-size-xlarge);
+    height: 2.5rem;
+    justify-content: center;
+    padding: 0;
+    position: absolute;
+    right: var(--space-large);
+    width: 2.5rem;
+    z-index: 1;
+
+    &:hover {
+      background: var(--color-light-blue);
+    }
   }
-  .ts-pause:hover {
-    background: var(--light-blue);
-  }
+
   .ts-pause[aria-pressed="true"] :global(.ts-pause__pause),
   .ts-pause[aria-pressed="false"] :global(.ts-pause__play) {
     display: none;
   }
+
   @keyframes ts-up {
     from {
       transform: translateY(0);
     }
+
     to {
       /* One set and one gap: the track is four sets and three gaps,
          so that is a quarter of the track plus a quarter of a gap. */
-      transform: translateY(calc((-100% - 10px) / 4));
+      transform: translateY(calc((-100% - var(--ts-gap)) / 4));
     }
   }
+
   /* Pausing, not removing, the animation keeps each column at the
      offset its negative delay gives it, so the faces stay staggered. */
   @media (prefers-reduced-motion: reduce) {
@@ -219,12 +240,15 @@ const photo = (name: string) => {
       animation-play-state: paused;
       will-change: auto;
     }
+
     .ts-face {
       transition: none;
     }
+
     .ts-face:hover {
       transform: none;
     }
+
     .ts-pause {
       display: none;
     }
@@ -232,48 +256,54 @@ const photo = (name: string) => {
 
   /* The tooltip is added to the end of the page by the script. */
   :global(.ts-tip) {
-    position: fixed;
-    z-index: 60;
-    pointer-events: none;
-    transform: translate(-50%, calc(-100% - 10px));
-    background: #002e3e;
-    color: #fff;
-    border-radius: 8px;
-    padding: 8px 12px;
+    background: var(--color-ink);
+    border-radius: var(--radius-small);
+    box-shadow: 0 0.5rem 1.25rem -0.625rem rgb(0 46 62 / 60%);
+    color: var(--color-text-inverse);
     font-family: var(--font-heading);
-    text-align: center;
-    max-width: 240px;
-    box-shadow: 0 8px 20px -10px #002e3e99;
+    max-width: 15rem;
     opacity: 0;
+    padding: var(--space-small) var(--space-medium);
+    pointer-events: none;
+    position: fixed;
+    text-align: center;
+    transform: translate(-50%, calc(-100% - 0.625rem));
     transition: opacity 0.15s ease;
+    z-index: 60;
   }
+
   :global(.ts-tip.is-on) {
     opacity: 1;
   }
+
   :global(.ts-tip strong) {
     display: block;
+    font-size: var(--font-size-medium);
     font-weight: 600;
-    font-size: 14px;
     line-height: 1.2;
   }
+
   :global(.ts-tip span) {
+    color: var(--color-light-blue);
     display: block;
-    font-size: 12px;
+    font-size: var(--font-size-small);
     line-height: 1.3;
-    color: #ccf2ff;
-    margin-top: 2px;
+    margin-top: 0.125rem;
   }
+
   :global(.ts-tip span:empty) {
     display: none;
   }
+
+  /* The tooltip's arrow, pointing down at the face. */
   :global(.ts-tip)::after {
-    content: "";
-    position: absolute;
-    left: calc(50% - 5px);
-    bottom: -5px;
-    width: 10px;
-    height: 10px;
     background: inherit;
+    bottom: -0.3125rem;
+    content: "";
+    height: 0.625rem;
+    left: calc(50% - 0.3125rem);
+    position: absolute;
     transform: rotate(45deg);
+    width: 0.625rem;
   }
 </style>

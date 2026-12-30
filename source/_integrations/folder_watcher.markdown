@@ -23,7 +23,7 @@ Configured folders must be added to [allowlist_external_dirs](/integrations/home
 Pattern matching using [fnmatch](https://docs.python.org/3.6/library/fnmatch.html) can be used to limit filesystem monitoring to only files which match the configured patterns.
 As example to monitor specific file, as example YAML and text-files add `*.yaml` and `*.txt`.
 
-## Automations
+## Event entity attributes
 
 The attributes the event entities contain are:
 - `event_type`: matching the `event_type` of the filter (one of `created`, `moved`, `modified`, `deleted`, `closed`)
@@ -36,20 +36,41 @@ When the `event_type` is `moved`, the file details are for the source file and d
 - `dest_file`: The name of the moved file (e.g. "world.txt")
 - `dest_folder`: The folder moved path (e.g. "/hello")
 
-Automations can be triggered on file system events data using a template. The following automation will send a notification with the name and folder of new files added to that folder:
+## Folder watcher automation examples
 
-```yaml
-#Send notification for new image (including the image itself)
-automation:
-  alias: "New file alert"
+Use the folder watcher event entities to act on changes in your folders. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Send a notification for a new file
+
+Send a notification with the name and folder of new files added to the folder, including the file itself.
+
+- **Trigger**: State changed
+  - **Entity**: Your folder watcher event entity (`event.created`)
+- **Action**: Send a notification
+  - **Title**: `New image captured!`
+  - **Message** and **Data**: The templates from the YAML example
+
+{% details "YAML example for a new file notification" %}
+
+Replace the entity ID with the one of your folder watcher event entity.
+
+{% example %}
+automation: |
+  alias: "New file alert"
   triggers:
     - trigger: state
       entity_id: event.created
   actions:
     - action: notify.notify
       data:
-        title: New image captured!
-        message: "Created {{ trigger.to_state.attributes.file }} in {{ trigger.to_state.attributes.folder }}"
+        title: "New image captured!"
+        message: >
+          Created {{ trigger.to_state.attributes.file }}
+          in {{ trigger.to_state.attributes.folder }}
         data:
           file: "{{ trigger.to_state.attributes.file }}"
-```
+{% endexample %}
+
+{% enddetails %}

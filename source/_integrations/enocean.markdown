@@ -84,27 +84,7 @@ EnOcean binary sensors have no state, they only generate 'button_pressed' events
 - **which**: Always `0` when using the single rocket.  `0` or `1` when using the dual rocket switch.
 - **onoff**: `0` or `1` for either side of the rocket.
 
-## Automation example
-
-Sample automation to switch lights on and off:
-
-```yaml
-# Example automation to turn lights on/off on button release
-automation:
-  - alias: "Hall light switches"
-    triggers:
-      - trigger: event
-        event_type: button_pressed
-        event_data:
-          id: [0xYY, 0xYY, 0xYY, 0xYY]
-          pushed: 0
-    actions:
-      - action: "{% if trigger.event.data.onoff %} light.turn_on {% else %} light.turn_off {%endif %}"
-        target:
-          entity_id: "{% if trigger.event.data.which == 1 %} light.hall_left {% else %} light.hall_right {%endif %}"
-```
-
-You can find the `event_data` `id` by going to {% my tools_events title="**Settings** > **Tools** > **Events**" %} and listening to "button_pressed" events. Then hit a button on the device and you should see an event.
+You can find the `event_data` `id` by going to {% my tools_events title="**Settings** > **Tools** > **Events**" %} and listening to "button_pressed" events. Then hit a button on the device and you should see an event. For an automation that uses these events, see the [EnOcean automation examples](#enocean-automation-examples).
 
 ## Light
 
@@ -349,6 +329,41 @@ switch nodon01_1:
     name: enocean_nodon01_1
     channel: 1
 ```
+
+## EnOcean automation examples
+
+Use the `button_pressed` events of your EnOcean switches to control your lights. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Switch lights on and off with a rocker switch
+
+Switch two lights on and off when you release a button on a dual rocker switch. The `which` value of the event selects the light, and the `onoff` value turns it on or off. Because templates choose the action and the light, the automation editor cannot show these as separate steps. Paste the YAML example to create this automation.
+
+{% details "YAML example for switching lights with a rocker switch" %}
+
+Replace `0xYY` with the ID of your switch (see [Binary sensor](#binary-sensor)), and the entity IDs with the ones of your lights.
+
+{% example %}
+automation: |
+  alias: "Hall light switches"
+  triggers:
+    - trigger: event
+      event_type: button_pressed
+      event_data:
+        id: [0xYY, 0xYY, 0xYY, 0xYY]
+        pushed: 0
+  actions:
+    - action: >
+        {% if trigger.event.data.onoff %} light.turn_on
+        {% else %} light.turn_off {% endif %}
+      target:
+        entity_id: >
+          {% if trigger.event.data.which == 1 %} light.hall_left
+          {% else %} light.hall_right {% endif %}
+{% endexample %}
+
+{% enddetails %}
 
 ## Removing the integration
 

@@ -442,12 +442,23 @@ The Z-Wave integration provides several special entities, some of which are avai
 ### Entities available for every Z-Wave device
 
 1. **Node status** sensor: This sensor shows the node status for a given Z-Wave device. The sensor is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity). The available node statuses are explained in the [Z-Wave JS documentation](https://zwave-js.github.io/node-zwave-js/#/api/node?id=status). They can be used in state change automations. For example to ping a device when it is dead, or refresh values when it wakes up.
-2. **Ping** button: This button can be pressed to ping a device. It is an alternative to the `zwave_js.ping` action.
+2. **Ping** button: Press this button to ping a device. In an automation or script, use the [Press button](/actions/button.press/) action and select the device's **Ping** button as the target.
 3. **Adapter/node statistics** sensors: Z-Wave JS collects statistics about communications between [nodes](https://zwave-js.github.io/node-zwave-js/#/api/node?id=quotstatistics-updatedquot) and the [adapter](https://zwave-js.github.io/node-zwave-js/#/api/controller?id=quotstatistics-updatedquot). The statistics can be used to troubleshoot RF issues in your environment. These statistics are available in the network configuration and device info panels. But they are also available as sensors which are disabled by default.
 
 ### Conditional entities
 
 1. Button to **manually idle notifications**: Any Notification Command Class (CC) values on a device that have an idle state will get a corresponding button entity. This button entity can be used to manually idle a notification when it doesn't automatically clear on its own. A device can have multiple Notification CC values. For example one for detecting smoke and one for detecting carbon monoxide.
+
+## Child devices
+
+Some Z-Wave devices with several channels, such as a double wall switch or a power strip, are added with [child devices](/docs/configuration/customizing-entities/#parent-and-child-devices) for their channels.
+This happens when the device configuration in Z-Wave JS describes the channels of the device.
+Depending on that description, each channel gets its own child device, or channels that belong together share one child device, such as the channels of one clamp of an energy meter.
+Not every device with several channels gets child devices. If yours doesn't, all its channels' entities stay on the main device.
+
+Home Assistant shows the entities of a child device with the name of the parent device in front.
+To tell the channels apart, you can [rename a child device](/docs/configuration/customizing-entities/#renaming-a-device), for example to `Lamp`, or [assign it its own area](/docs/organizing/areas/#to-assign-a-device-to-an-area).
+When a child device has its own area, Home Assistant leaves out the name of the parent device.
 
 ## Features only available from the UI
 
@@ -664,21 +675,7 @@ Value Updated example:
 }
 ```
 
-This event can be used to trigger a refresh of values when the new state needs to be retrieved. Here's an example automation:
-
-```yaml
-triggers:
-  - trigger: event
-    event_type: zwave_js_value_updated
-    event_data:
-      entity_id: switch.in_wall_dual_relay_switch
-actions:
-  - action: zwave_js.refresh_value
-    data:
-      entity_id:
-        - switch.in_wall_dual_relay_switch_2
-        - switch.in_wall_dual_relay_switch_3
-```
+This event can be used to trigger a refresh of values when the new state needs to be retrieved, like in the [automation that refreshes related switch entities](#automation-refreshing-related-switch-entities).
 
 <a id="automations"></a>
 <a id="zwave_jsvalue_updated"></a>
@@ -691,6 +688,44 @@ actions:
 {% include integrations/conditions.md %}
 
 {% include integrations/actions.md %}
+
+## Z-Wave automation examples
+
+Use the Z-Wave JS events to react to what your devices report. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Refreshing related switch entities
+
+Refresh the values of the second and third switch entities of an in-wall dual relay switch when Z-Wave JS reports a value update for its main switch entity. For the data of this event, see [Value updated events](#value-updated-events).
+
+- **Trigger**: Manual event received
+  - **Event type**: `zwave_js_value_updated`
+  - **Event data**: `entity_id: switch.in_wall_dual_relay_switch`
+- **Action**: Refresh values
+  - **Entities**: In-wall dual relay switch 2 (`switch.in_wall_dual_relay_switch_2`) and In-wall dual relay switch 3 (`switch.in_wall_dual_relay_switch_3`)
+
+{% details "YAML example for refreshing related switch entities" %}
+
+Replace the entity IDs with the ones of your Z-Wave switches.
+
+{% example %}
+automation: |
+  alias: "Refresh the other relays of the switch"
+  triggers:
+    - trigger: event
+      event_type: zwave_js_value_updated
+      event_data:
+        entity_id: switch.in_wall_dual_relay_switch
+  actions:
+    - action: zwave_js.refresh_value
+      data:
+        entity_id:
+          - switch.in_wall_dual_relay_switch_2
+          - switch.in_wall_dual_relay_switch_3
+{% endexample %}
+
+{% enddetails %}
 
 ## Setting up a Z-Wave server without using the Z-Wave JS app
 

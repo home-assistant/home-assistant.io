@@ -121,7 +121,7 @@ On air fryers with two baskets, the button and sensor entities are created once 
 #### Binary sensors
 
 - **Sync baskets**
-  - **Description**: Shows whether both baskets use the same settings.
+  - **Description**: Shows whether both baskets are synced to finish at the same time.
   - **Available for**: Air fryers with two baskets.
 
 #### Buttons
@@ -140,6 +140,7 @@ On air fryers with two baskets, the button and sensor entities are created once 
   - **Values**: Appointing, Cooking, Cooking finished, Cooking stopped, Drawer pulled out, Hold, Preheating, Preheating finished, Preheating stopped, Ready, Standby
 - **Current temperature**
   - **Description**: The current temperature inside the air fryer. The value is unknown when the air fryer is off.
+  - **Remarks**: The Dual Blaze TwinFry 10-liter air fryer does not report its current temperature. Its **Current temperature** sensors remain unknown, even while cooking. Use **Cooking set temperature** to see the target temperature.
 - **Cooking set temperature**
   - **Description**: The target cooking temperature.
 - **Cooking set time**
