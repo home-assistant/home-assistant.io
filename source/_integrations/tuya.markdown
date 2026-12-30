@@ -142,16 +142,18 @@ This integration only communicates with the Tuya cloud. It doesn't use Home Assi
 2. If it's already connected through a gateway, make sure the gateway and device show as online in the app. 
 3. If they do and the entities are still unavailable, [open an issue](https://github.com/home-assistant/core/issues) and include the device diagnostics.
 
-### Scheduled actions fail with "The Tuya cloud rejected the command"
+{% details "The Tuya cloud rejected the command during a scheduled action" %}
 
-#### Symptom
+### Symptom
 
-Controlling a device manually works, but an automation that runs on a schedule fails with the error "The Tuya cloud rejected the command" (network error -9999999).
+You can control a device manually, but a scheduled automation fails with the error "The Tuya cloud rejected the command" (network error -9999999).
 
 #### Description
 
-This can happen when the automation is scheduled exactly on the hour or half hour, for example 23:00 or 9:30. Many scheduled actions around the world run at those same rounded times, and the Tuya cloud can reject commands at those peak moments.
+This error has been reported when an automation runs exactly on the hour or half hour, such as 23:00 or 09:30. The cause is still unknown.
 
 #### Resolution
 
-Schedule the automation a few minutes before or after the hour or half hour, for example 22:57 or 23:03 instead of 23:00.
+If the timing matches your automation, try moving it a few minutes earlier or later. For example, change 23:00 to 22:57 or 23:03, then check whether the next scheduled run succeeds.
+
+{% enddetails %}
