@@ -260,7 +260,7 @@ Get entities reporting the current memory utilization of a UniFi Network device.
 
 ### Port Bandwidth sensor
 
-Get entities reporting receiving and transmitting bandwidth per port. These sensors are disabled by default. To enable them, refer to the steps in the [configuration options](#configuration-options), expand **More options**, and enable **Bandwidth usage sensors for network clients**.
+Get entities reporting receiving and transmitting bandwidth per port. To add these sensors, refer to the steps in the [configuration options](#configuration-options), expand **More options**, and enable **Bandwidth usage sensors for network clients**. The sensors are added as disabled entities, so you also need to [enable](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) the ones you want to use.
 
 ### Port link speed sensor
 
