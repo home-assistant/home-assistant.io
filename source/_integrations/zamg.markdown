@@ -31,7 +31,7 @@ The weather entity combines the measurements of the station with the weather mod
 |Cloud Coverage|Forecast|Y|Cloud coverage in %|
 |Precipitation| |Y|Precipitation in the hour in mm|
 
-The forecast is updated every hour and covers about the next two days. It is available through the [`weather.get_forecasts`](/integrations/weather/#action-weatherget_forecasts) action. A daily forecast is not available.
+The forecast is updated every hour and covers about the next two days. It is available through the [`weather.get_forecasts`](/actions/weather.get_forecasts/) action. A daily forecast is not available.
 
 GeoSphere Austria's weather symbols don't distinguish day and night. The integration shows the condition **Clear, night** instead of **Sunny** when the forecast global radiation of the hour is 0. An hour with sunrise or sunset counts as daytime.
 
