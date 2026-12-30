@@ -41,7 +41,7 @@ Model:
 Instructions:
    description: "Instruct how the LLM should respond. This field supports [templates](/docs/configuration/templating/)."
 AI tools:
-   description: "**Device control** only accesses the entities you [expose](/voice_control/voice_remote_expose_devices/) to voice assistants. **Home Assistant** accesses everything and only works for administrators, not voice assistant devices. Leave it empty if you do not want the agent to control Home Assistant."
+   description: "**Device control** only accesses the entities you [expose](/voice_control/voice_remote_expose_devices/) to voice assistants. **Home Assistant** accesses everything and only works for administrators, not for voice satellites. For details, refer to [Sets of AI tools](/integrations/llm/#sets-of-ai-tools). Leave it empty if you do not want the agent to control Home Assistant."
 {% endconfiguration_basic %}
 
 To change the model, instructions, or tools later, select the conversation agent and choose **Reconfigure conversation agent**.
@@ -78,6 +78,8 @@ Model:
   description: "The model used to generate speech. The list is discovered from your LiteLLM proxy."
 Voice:
   description: "The voice to speak with. The list shows the OpenAI voices. For another backend, enter the voice name of that backend, for example `af_bella` for Kokoro."
+Preferred audio format:
+  description: "The audio format to request from the speech backend. Select a format the model supports. Some backends only accept a subset of formats. The default is `mp3`."
 {% endconfiguration_basic %}
 
 The service appears as a text-to-speech entity named after the model. Select it in an [Assist pipeline](/integrations/assist_pipeline/), or use it with the `tts.speak` action. To use a different voice for one message, set `voice` in the `options` of the action.

@@ -63,7 +63,7 @@ Thanks to all the companies providing the Home Assistant project with resources:
 
 Thanks to the Material Design Icons team for beautiful icons.
 
-Thanks to all the people who support Home Assistant by subscribing to Home Assistant Cloud.
+Thanks to all the people who support Home Assistant by subscribing to Home Assistant Link (formerly known as Home Assistant Cloud).
 
 Thanks to all the people who share the Home Assistant love.
 

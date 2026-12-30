@@ -10,9 +10,9 @@ Home Assistant has a vocabulary of its own. Most of it comes up in everyday use:
 
 {% for entry in entries %}
 
-{% assign first_letter = entry.term | slice: 0 %}
+{% assign first_letter = entry.term | slice: 0 | upcase %}
 {% if first_letter != current_letter %}
-{% assign current_letter = first_letter | upcase %}
+{% assign current_letter = first_letter %}
 
 ## {{ current_letter }}
 

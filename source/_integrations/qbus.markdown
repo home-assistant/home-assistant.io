@@ -33,7 +33,11 @@ There is currently support for the following **Qbus** products within Home Assis
 - **Climate**: manage thermostats by setting temperature and choosing presets.
 - **Cover**: operate covers with support for actions like open, close, stop, position adjustment, and tilt — depending on your setup.
   - The slats are closed at tilt position `0` and `100`, and open at `50`. [Toggle cover tilt](/actions/cover.toggle_cover_tilt/) opens the slats from both closed positions. [Close cover tilt](/actions/cover.close_cover_tilt/) moves them to `0`.
-- **Light**: control dimmer lights and multi-color lights, allowing both on/off functionality and brightness adjustment. Multi-color lights also support changing the color and applying effects.
+- **Light**: control dimmer, multi-color, and warm-white/cold-white lights.
+  - All support on/off and brightness adjustment.
+  - Multi-color lights also support changing the color.
+  - Warm-white/cold-white lights support adjusting the color temperature.
+  - Multi-color and warm-white/cold-white lights support effects if effects are configured on the Qbus output.
 - **Scene**: activate predefined scenes.
 - **Select**: select stepper values.
 - **Sensor**: display sensor values from devices like gauges, humidity sensors, thermostats, ventilation, and weather stations.
@@ -45,76 +49,100 @@ This integration follows standard integration removal. No extra steps are requir
 
 {% include integrations/remove_device_service.md %}
 
+## Qbus automation examples
+
+Use the Qbus scenes together with your other devices. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Activating a Qbus scene when the TV turns on
+
+Activate the **Watching TV** Qbus scene when you turn on your TV.
+
+- **Trigger**: State changed
+  - **Entity**: Your TV (`media_player.my_tv`)
+  - **From**: Off
+  - **To**: On
+- **Action**: Activate scene
+  - **Target**: CTD 000001 Watching TV (`scene.ctd_000001_watching_tv`)
+
+{% details "YAML example for activating a Qbus scene when the TV turns on" %}
+
+Replace the entity IDs with the ones of your TV and Qbus scene.
+
+{% example %}
+automation: |
+  alias: "Activate TV scene when turning on TV"
+  triggers:
+    - trigger: state
+      entity_id: media_player.my_tv
+      from: "off"
+      to: "on"
+  actions:
+    - action: scene.turn_on
+      target:
+        entity_id: scene.ctd_000001_watching_tv
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Playing music when a Qbus scene is activated
+
+Automations can also be triggered by Qbus scenes. Play the **Home Assistant Homies** playlist on the media player in the living room when the **Play music** Qbus scene is activated.
+The condition makes sure the automation does not run when Home Assistant restarts or when the integration reloads.
+
+- **Trigger**: State changed
+  - **Entity**: CTD 111111 Play music (`scene.ctd_111111_play_music`)
+- **Condition**: Template
+  - **Value template**: The template from the YAML example, which only continues when the scene changes from and to a known state
+- **Action**: Play specified media
+  - **Target**: Living room (`media_player.living_room`)
+  - **Media**: The playlist `Home Assistant Homies`
+  - **Enqueue**: Play now and clear queue
+
+{% details "YAML example for playing music when a Qbus scene is activated" %}
+
+Replace the entity IDs with the ones of your Qbus scene and media player, and the media with what you want to play.
+
+{% example %}
+automation: |
+  alias: "Play music in living room"
+  triggers:
+    - trigger: state
+      entity_id: scene.ctd_111111_play_music
+  conditions:
+    - >
+      {{ trigger.from_state is not none
+         and trigger.to_state is not none
+         and trigger.from_state.state not in ['unavailable', 'unknown']
+         and trigger.to_state.state not in ['unavailable', 'unknown'] }}
+  actions:
+    - action: media_player.play_media
+      target:
+        entity_id: media_player.living_room
+      data:
+        enqueue: replace
+        media_content_id: "Home Assistant Homies"
+        media_content_type: playlist
+{% endexample %}
+
+{% enddetails %}
+
 ## Data updates
 
 All data from **Qbus** entities are pushed to Home Assistant over MQTT.
 
-## Examples
-
-### Automation to activate Qbus scene
-
-This automation will activate the **Watching TV** Qbus scene when turning on your TV.
-
-Replace `media_player.my_tv` with your TV entity and `scene.ctd_000001_watching_tv` with your Qbus scene entity.
-
-```yaml
-alias: Activate TV scene when turning on TV
-description: ""
-mode: single
-triggers:
-  - entity_id:
-      - media_player.my_tv
-    from: "off"
-    to: "on"
-    trigger: state
-conditions: []
-actions:
-  - target:
-      entity_id: scene.ctd_000001_watching_tv
-    metadata: {}
-    alias: Activate TV scene
-    action: scene.turn_on
-    data: {}
-```
-
-### Qbus scene triggers media player
-
-Automations can also be triggered by Qbus scenes. The following automation will play the **Home Assistant Homies** playlist on the media player in the living room.
-
-An extra condition has been added to make sure the automation is not triggered when Home Assistant reboots or when the integration reloads.
-
-Replace `scene.ctd_111111_play_music` with your Qbus scene entity id, `media_player.living_room` with your media player entity id, and fill in the `data` element as desired.
-
-```yaml
-alias: Play music in living room
-description: ""
-mode: single
-triggers:
-  - trigger: state
-    entity_id:
-      - scene.ctd_111111_play_music
-    from: null
-    to: null
-conditions:
-  - condition: template
-    value_template: >-
-      {{ trigger.from_state is not none and trigger.from_state.state not in
-      ['unavailable', 'unknown'] and trigger.to_state is not none and
-      trigger.to_state.state not in ['unavailable', 'unknown'] }}
-actions:
-  - action: media_player.play_media
-    alias: Play media
-    target:
-      entity_id: media_player.living_room
-    data:
-      enqueue: replace
-      media_content_id: Home Assistant Homies
-      media_content_type: playlist
-```
-
 ## Known limitations
 
+### Firmware updates
+
 The integration does not provide a way to update the firmware on the devices. This can only be done with the configuration software System Manager.
+
+### Color temperature of warm-white/cold-white lights
+
+Qbus controls warm-white/cold-white lights by mixing the warm and cold white channels. The Qbus controller does not know the color temperature range of the connected LED strip, so Home Assistant assumes a typical range of 2700 K (warm white) to 6500 K (cold white). If your LED strip has a different range, the color temperature shown in Home Assistant may differ slightly from the actual light color.
+
+At the warmest setting, Home Assistant turns on only the first channel. At the coldest setting, it turns on only the second channel. If your LED strip has the warm and cold white channels wired the other way around, warm and cold are reversed in Home Assistant.
 
 ## Troubleshooting
 

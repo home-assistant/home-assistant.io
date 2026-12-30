@@ -30,31 +30,48 @@ To activate the call monitor on your FRITZ!Box, dial **#96\*5\*** from any phone
 
 If you want Home Assistant to resolve numbers to names based on your FRITZ!Box phone book, you have to configure the correct prefixes. Usually, you just need one single prefix, which equals your country calling code, e.g. `+49` for Germany or `+33` for France. Find the right prefix on [Wikipedia](https://en.wikipedia.org/wiki/List_of_country_calling_codes) and add it on the configurations page.
 
-## Examples
+## FRITZ!Box Call Monitor automation examples
 
-### Send notifications on state change
+Use the call monitor sensor to keep track of your phone calls. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
-This example shows how to send notifications whenever the sensor's state changes. You will get notified both when you receive a call and also when a call is placed.
+{% include docs/paste_yaml_tip.md %}
 
-```yaml
-# Example configuration.yaml entry.
-automation:
-  - alias: "Notify about phone state"
-    triggers:
-      - trigger: state
-        entity_id: sensor.phone
-    actions:
-      - action: notify.notify
-        data:
-          title: "Phone"
-          message: >-
-            {% if is_state("sensor.phone", "idle") %}
-              Phone is idle
-            {% elif is_state("sensor.phone", "dialing") %}
-              Calling {{ state_attr('sensor.phone', 'to_name') }} \({{ state_attr('sensor.phone', 'to') }}\)
-            {% elif is_state("sensor.phone", "ringing") %}
-              Incoming call from {{ state_attr('sensor.phone', 'from_name') }} \({{ state_attr('sensor.phone', 'from') }}\)
-            {% else %}
-              Talking to {{ state_attr('sensor.phone', 'with_name') }} \({{ state_attr('sensor.phone', 'with') }}\)
-            {% endif %}
-```
+### Automation: Send notifications on state change
+
+Send a notification whenever the sensor's state changes. You will get notified both when you receive a call and also when a call is placed.
+
+- **Trigger**: State changed
+  - **Entity**: Phone (`sensor.phone`)
+- **Action**: Send a notification
+  - **Title**: `Phone`
+  - **Message**: The call details, using the template from the YAML example
+
+{% details "YAML example for call notifications" %}
+
+Replace `sensor.phone` with the entity ID of your call monitor sensor.
+
+{% example %}
+automation: |
+  alias: "Notify about phone state"
+  triggers:
+    - trigger: state
+      entity_id: sensor.phone
+  actions:
+    - action: notify.notify
+      data:
+        title: "Phone"
+        message: >
+          {% set s = 'sensor.phone' %}
+          {% set a = states[s].attributes %}
+          {% if is_state(s, 'idle') %}
+            Phone is idle
+          {% elif is_state(s, 'dialing') %}
+            Calling {{ a['to_name'] }} ({{ a['to'] }})
+          {% elif is_state(s, 'ringing') %}
+            Incoming call from {{ a['from_name'] }} ({{ a['from'] }})
+          {% else %}
+            Talking to {{ a['with_name'] }} ({{ a['with'] }})
+          {% endif %}
+{% endexample %}
+
+{% enddetails %}

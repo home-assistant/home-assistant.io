@@ -198,6 +198,34 @@ To find a device or an entity, the conversation agent first uses **Search Home A
   - To do this yourself: Refer to [Changing the attributes of an entity](/docs/configuration/customizing-entities/#changing-the-attributes-of-an-entity).
 - **Remove entity** (`config__remove_entity`): Removes an entity that its integration no longer provides. For example, the entity of a device that you removed. It can't remove an entity that the integration still provides. Changes things.
   - To do this yourself: Under {% my entities title="**Settings** > **Devices & services** > **Entities**" %}, select the entity, and then select **Settings** {% icon "mdi:cog-outline" %} > **Delete**.
+- **Get entity details** (`config__get_entity_details`): Returns the device and the integration that an entity belongs to. It helps find out why an entity is unavailable or not working. For the entity, it returns the state, the area, and whether it's disabled or hidden. For the device, it returns the name, the manufacturer, the model, whether it's disabled, and how many of its other entities are available, unavailable, or disabled. For the integration, it returns the status, such as loaded or failed to set up, the reason for an error, and any open repair issues. If the device belongs to a different integration than the entity, it returns both integrations. It also explains why the entity has no state or no device. Only reads.
+  - To do this yourself: Under {% my entities title="**Settings** > **Devices & services** > **Entities**" %}, select the entity. Then select **Menu** {% icon "mdi:dots-vertical" %} > **Related** to find its device and integration. To find repair issues, go to {% my repairs title="**Settings** > **System** > **Repairs**" %}.
+
+#### Automation, script, scene, blueprint, and trace AI tools
+
+These AI tools only read data. They can't change, run, or turn on or off your automations, scripts, and scenes.
+
+- **List automations** (`automation__list_automations`): Lists your {% term automations %}, sorted by name. For each automation, it returns whether it's on or off, when it last triggered, and its description, area, category, and labels. An automation with an error in its configuration is unavailable. Only reads.
+  - To do this yourself: Go to {% my automations title="**Settings** > **Automations & scenes**" %}. The list shows your automations. For each automation, it shows when it last triggered and whether it's on or off.
+- **Get automation configuration** (`automation__get_config`): Returns the triggers, conditions, and actions of an automation. If the automation uses a [blueprint](/docs/automation/using_blueprints/), it returns which blueprint it uses and the inputs that you entered instead. To read the blueprint itself, the conversation agent uses **Get blueprint**. Only reads.
+  - To do this yourself: Refer to [Editing an automation in YAML](/docs/automation/editor/#editing-an-automation-in-yaml).
+- **List scripts** (`script__list_scripts`): Lists your {% term scripts %}, sorted by name. For each script, it returns whether it's running, when it last ran, and its description, area, category, and labels. A script with an error in its configuration is unavailable. Only reads.
+  - To do this yourself: Go to {% my scripts title="**Settings** > **Automations & scenes** > **Scripts**" %}. The list shows your scripts.
+- **Get script configuration** (`script__get_config`): Returns the fields and the actions of a script. If the script uses a blueprint, it returns which blueprint it uses and the inputs that you entered instead. Only reads.
+  - To do this yourself: Go to {% my scripts title="**Settings** > **Automations & scenes** > **Scripts**" %}, and open the script. Then, select **Menu** {% icon "mdi:dots-vertical" %} > **Edit in YAML**.
+- **List scenes** (`scene__list_scenes`): Lists your {% term scenes %}, sorted by name. For each scene, it returns when it was last activated, and its area, category, and labels. Only reads.
+  - To do this yourself: Go to {% my scenes title="**Settings** > **Automations & scenes** > **Scenes**" %}. The list shows your scenes. For each scene, it shows when it was last activated.
+- **Get scene configuration** (`scene__get_config`): Returns the state and the attributes that a scene sets on each entity. It only works for scenes that you created in Home Assistant, not for scenes that come from an integration. Only reads.
+  - To do this yourself: Refer to [Editing a scene in the YAML editor](/docs/scene/#editing-a-scene-in-the-yaml-editor).
+- **List blueprints** (`blueprint__list_blueprints`): Lists your blueprints, sorted by type and name. For each blueprint, it returns its type, such as automation or script, and its file path. The conversation agent uses both with **Get blueprint**. If the blueprint has them, it also returns its description, its author, and the address that you imported it from. For a blueprint that failed to load, it returns the error. Only reads.
+  - To do this yourself: Go to {% my blueprints title="**Settings** > **Automations & scenes** > **Blueprints**" %}. The list shows your blueprints. For each blueprint, it shows its type and file name.
+- **Get blueprint** (`blueprint__get_blueprint`): Returns the YAML of a blueprint. This includes its inputs, and the triggers, conditions, and actions that use them. Only reads.
+- **List traces** (`trace__list_traces`): Lists the stored traces of an automation or a script, newest first. For each trace, it returns when the run started and finished, how it ended, what triggered it, and any error. By default, Home Assistant keeps the last 5 traces for each way a run can end, such as finished or ended with an error. Only reads.
+  - Some triggers also store a trace when they notice a change but don't start the automation. In the UI, these traces are marked **Did not trigger**. The AI tool lists them too.
+  - An automation that you created in YAML needs an `id` for its traces to be stored. For details, refer to [Traces of automations created in YAML](/docs/automation/testing/#traces-of-automations-created-in-yaml).
+  - To do this yourself: Refer to [Viewing the traces of an automation](/docs/automation/testing/#viewing-the-traces-of-an-automation).
+- **Get trace** (`trace__get_trace`): Returns each step of one run of an automation or a script, in the order they ran. For each step, it returns the result, any error, and the variables that changed. This helps to find out why an automation didn't do what you expected. Only reads.
+  - To do this yourself: Refer to [Viewing the traces of an automation](/docs/automation/testing/#viewing-the-traces-of-an-automation).
 
 #### Automation, script, scene, blueprint, and trace AI tools
 

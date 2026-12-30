@@ -20,7 +20,9 @@ import "../styles/tokens.scss";
 
 // `image` is the page's social sharing picture (Jekyll's `og_image`).
 // `stickyHeader` off lets the site header scroll away with the page,
-// for pages with their own bar pinned at the top (ConnectNav).
+// for pages with their own bar pinned at the top (ConnectNav). A page
+// can add tags to the head, such as an image preload, with a
+// `slot="head"` element.
 const { title, description, image, noindex, stickyHeader = true } =
   Astro.props;
 ---
@@ -34,6 +36,7 @@ const { title, description, image, noindex, stickyHeader = true } =
       image={image}
       noindex={noindex}
     />
+    <slot name="head" />
   </head>
   <body>
     <div class:list={["masthead", { sticky: stickyHeader }]}>
