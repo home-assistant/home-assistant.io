@@ -59,25 +59,35 @@ Once you have the areas mapped, you can send your vacuum to clean specific areas
 
 {% include integrations/triggers_conditions_actions.md %}
 
-## Vacuum example automations
+## Vacuum automation examples
 
-Use the vacuum triggers, conditions, and actions together to turn automation ideas into reliable routines that fit your household.
-Start from one small pain point, then decide which vacuum signal kicks things off, which condition keeps it safe, and which action finishes the job.
+Use the vacuum triggers, conditions, and actions together to turn automation ideas into reliable routines that fit your household. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: Pause cleaning during meetings
+### Automation: Pausing cleaning during meetings
 
-When the vacuum starts a run during a scheduled meeting, pause it automatically so the call stays quiet, then send yourself a reminder to resume the job later.
+Pause the vacuum when it starts cleaning during a meeting, so the call stays quiet, and send yourself a reminder to resume the job later. In this example, a [binary sensor](/integrations/binary_sensor/) reports that a meeting is in progress.
 
-- **Trigger**: `vacuum.started_cleaning` for the office vacuum.
-- **Conditions**: A calendar or busy [sensor](/integrations/binary_sensor/) reports that a meeting is in progress, and `vacuum.is_cleaning` confirms the robot is still running.
-- **Actions**: `vacuum.pause` to stop the run, followed by a mobile notification that explains why the vacuum paused.
+- **Trigger**: Vacuum cleaner started cleaning
+  - **Target**: Office (`vacuum.office`)
+- **Condition**: State
+  - **Entity**: Meeting in progress (`binary_sensor.meeting_in_progress`)
+  - **State**: On
+- **Condition**: Vacuum cleaner is cleaning
+  - **Target**: Office (`vacuum.office`)
+- **Action**: Pause vacuum cleaner
+  - **Target**: Office (`vacuum.office`)
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Message**: `The office vacuum paused because a meeting started. Resume it when the call ends.`
 
-{% details "YAML example for pausing during meetings" %}
+{% details "YAML example for pausing cleaning during meetings" %}
 
-```yaml
-automation:
+Replace the entity IDs with the ones of your vacuum, meeting sensor, and notification device.
+
+{% example %}
+automation: |
   alias: "Mute vacuum during meetings"
   triggers:
     - trigger: vacuum.started_cleaning
@@ -98,7 +108,9 @@ automation:
       target:
         entity_id: notify.my_device
       data:
-        message: "The office vacuum paused because a meeting started. Resume it when the call ends."
-```
+        message: >
+          The office vacuum paused because a meeting started.
+          Resume it when the call ends.
+{% endexample %}
 
 {% enddetails %}

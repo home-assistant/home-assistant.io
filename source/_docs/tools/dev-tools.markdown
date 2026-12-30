@@ -47,7 +47,7 @@ For configuration changes to become effective, the configuration must be reloade
 
 ## States tab
 
-The **States** tab lists all your {% term entities %}, with their current {% term state %} and attributes. This is what Home Assistant sees at that moment.
+The **States** tab lists all your {% term entities %}, with their current {% term state %}. Select an entity to see all its details, including its attributes. This is what Home Assistant sees at that moment.
 
 You can also set the state of an entity here. This only changes what Home Assistant shows. It does not control the {% term device %}. For example, setting `light.bedroom` from `off` to `on` does not turn on the light. {% term Automations %} with a {% term trigger %} on that state change still start, though, which makes this useful for testing. The change is temporary: the next time the device reports its state, Home Assistant shows the real state again. To control a device, perform an {% term action %} in the [Actions tab](#actions-tab) instead.
 
@@ -56,12 +56,38 @@ You can also set the state of an entity here. This only changes what Home Assist
 The list can contain hundreds of {% term entities %}. To find the entity you are looking for, or to check which entities have a certain {% term state %} or attribute, filter the list. For example, you can show all {% term lights %} that are on, or all entities in one {% term area %}.
 
 1. Go to {% my tools_states title="**Settings** > **Tools** > **States**" %}.
-2. Optional: To show more columns, select **Device**, **Area**, or **Attributes** above the list. These options are not shown on narrow screens.
-3. In the filter field above a column, enter the text you are looking for.
-   - The filters are not case-sensitive and match any part of the text. To use a wildcard, enter `*`, for example, `office*light`.
-   - **Filter entities** matches the entity ID and the name of the entity.
-   - **Filter attributes** matches the names and the values of attributes. To filter for a specific attribute, enter its name and value separated by a colon. For example, `location:3` shows the entities with an attribute whose name contains `location` and whose value contains `3`.
-   - Result: The list only shows the entities that match all filters.
+2. To find an entity, enter part of its name, entity ID, state, device, area, or one of its attributes in the search field above the list.
+3. To narrow the list down, open **Filters** {% icon "mdi:filter-variant" %} and select what to show, such as areas, devices, entities, device classes, domains, integrations, labels, or states.
+   - To match any text instead of picking from the list, enter it in the filter's search field and select the option labeled **Match** followed by the text you entered. To use a wildcard, enter `*`, for example, `kitchen*`.
+   - Under **Attribute**, enter the name of an attribute. To filter for a specific value, enter the name and value separated by a colon. For example, `location:3` shows the entities with an attribute whose name contains `location` and whose value contains `3`.
+   - The **Attribute** filter is not case-sensitive and matches any part of the text. To use a wildcard, enter `*`, for example, `color*:hs`.
+   - Result: The list only shows the entities that match the search and all filters.
+4. Optional: To show, hide, or reorder columns, select **Customize table** {% icon "mdi:table-cog" %}.
+   - For example, show **Raw state** to see states as Home Assistant stores them, like `on` instead of **On**, or **Attributes** to see the attributes of each entity in the list.
+
+### Resizing columns
+
+When values are cut off, such as long attributes, you can make a column wider. Resizing columns isn't available on narrow screens, such as a phone.
+
+1. Go to {% my tools_states title="**Settings** > **Tools** > **States**" %}.
+2. Drag the handle at the end of a column's heading. With a mouse, the handle appears when you point to the column headings.
+   - You can't make a column narrower than its heading.
+   - To fit the column to the rows currently shown, double-click the handle.
+   - To resize without dragging, select the handle, then select **Wider**, **Narrower**, **Fit to content**, **Reset width**, or **Reset all widths**.
+   - To use the keyboard, press <kbd>Tab</kbd> until the handle has focus, then press <kbd>←</kbd> or <kbd>→</kbd>. Hold <kbd>Shift</kbd> for larger steps. To open the menu, press <kbd>Enter</kbd> or <kbd>Space</kbd>.
+   - Result: Home Assistant saves the column widths in this browser.
+
+To reset the column widths together with which columns are shown and their order, select **Customize table** {% icon "mdi:table-cog" %} > **Restore defaults**.
+
+### Viewing the details of an entity
+
+1. Go to {% my tools_states title="**Settings** > **Tools** > **States**" %}.
+2. In the list, select the entity.
+   - Result: A sidebar opens next to the list, with the entity ID, state, when the state last changed and updated, and all attributes of the entity. On a phone, it opens as a sheet from the bottom of the screen.
+3. Optional: To copy a value, select {% icon "mdi:content-copy" %} next to it.
+4. Optional: To see the details as YAML, select **YAML**. To copy all of them, select {% icon "mdi:content-copy" %} above the YAML.
+5. Optional: At the top of the sidebar, you can also select **Set state** {% icon "mdi:pencil" %}, **Copy entity ID** {% icon "mdi:content-copy" %}, **History** {% icon "mdi:history" %}, or **More info** {% icon "mdi:information-outline" %}.
+6. Optional: To make the sidebar wider or narrower, drag its edge.
 
 ### Setting the state of an entity
 
@@ -79,8 +105,8 @@ To avoid this:
 {% endnote %}
 
 1. Go to {% my tools_states title="**Settings** > **Tools** > **States**" %}.
-2. In the list, select the entity ID. Or, in the **Set state** section at the top, select **Select an entity** and choose the entity.
-   - Result: The **Set state** section shows the current state and attributes of the entity.
+2. In the list, select the entity. Then, at the top of the sidebar, select **Set state** {% icon "mdi:pencil" %}.
+   - Result: The sidebar shows the current state and attributes of the entity, ready to change.
 3. Under **State**, enter the new state. To test a trigger, reproduce the change it reacts to, as set in its **From** and **To** options. If the entity already has the new state, set it to a different state first. Setting the same state again is not a state change, so the trigger does not react.
 4. Optional: Under **State attributes (YAML, optional)**, change the attributes.
 5. Select **Set state**.
@@ -293,7 +319,7 @@ Use the **Statistics** tab to:
 - Find the statistics that an {% term integration %} created, for example, to use them in the Energy dashboard.
 - Fix an issue that stops Home Assistant from keeping statistics for an entity.
 - Correct a wrong value, for example, a spike in your energy use.
-- Delete statistics that you no longer need.
+- [Delete statistics](#deleting-statistics) that you no longer need, or [remove bad readings from a time range](#deleting-statistics-in-a-time-range).
 
 ### Fixing a statistics issue
 
@@ -366,11 +392,31 @@ To avoid this:
 4. Select **Delete selected statistics**, and then select **Delete**.
    - Result: The statistics are deleted from the database.
 
+### Deleting statistics in a time range
+
+Statistics of values such as temperature can't be adjusted, but you can delete statistics for a time range. Home Assistant deletes entire five-minute and hourly statistics periods that overlap the selected range, including periods that only partly overlap. Periods that do not overlap the range are kept.
+
+{% important %}
+**Risk of data loss**
+
+Deleted statistics can't be restored, except from a backup. Before you delete statistics, [create a backup](/common-tasks/general/backups/#creating-a-manual-backup) and make sure that you select the right statistics to delete.
+{% endimportant %}
+
+To delete statistics in a time range:
+
+1. Go to {% my tools_statistics title="**Settings** > **Tools** > **Statistics**" %}.
+2. In the row of the statistic, select **Delete statistics in a time range** {% icon "mdi:delete-clock" %}.
+   - Result: The **Delete statistics in a time range** dialog opens.
+3. Select the start and end time.
+   - The dialog shows a graph of the statistics in that range, so you can check them before you delete anything.
+4. Select **Delete**.
+   - Result: The statistics in the time range are deleted.
+
 ## Assist tab
 
 The **Assist** tab lets you test how Assist understands a sentence, without running anything. Home Assistant checks the sentence against the [built-in sentences](/voice_control/builtin_sentences/), your [custom sentences](/integrations/conversation/#adding-custom-sentences), and the [sentence triggers](/triggers/conversation/) of your {% term automations %}, and shows what matches. No {% term action %} runs, and no automation starts. Use it to find out why Assist doesn't understand a sentence, or to check a new sentence before you use it.
 
-The **Assist** tab only tests the built-in Home Assistant conversation agent. If your assistant uses another conversation agent, such as an AI agent, [test the sentence in the debug view](/voice_control/troubleshooting/#test-a-sentence-per-assistant-without-voice-while-executing-the-commands) instead.
+The **Assist** tab only tests the built-in Home Assistant conversation agent. If your assistant uses another conversation agent, such as an AI agent, [test the sentence in the debug view](/voice_control/troubleshooting/#testing-a-sentence-with-an-assistant) instead.
 
 ### Testing a sentence
 

@@ -2,7 +2,7 @@
   "domain": "mill",
   "name": "Mill",
   "codeowners": [
-    "@danielhiversen"
+    "@Danielhiversen"
   ],
   "config_flow": true,
   "iot_class": "local_polling",

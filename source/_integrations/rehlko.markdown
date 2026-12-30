@@ -85,6 +85,7 @@ Provides an indication of power source for the home.
 | `Generator` | Generator is providing power to the home. |
 | `Utility` | Utility power is providing power to the home. |
 
+{% include integrations/actions.md %}
 
 ## Tested generators
 
@@ -96,6 +97,10 @@ These are the generator models that have been tested:
 - [20RCA](https://www.kohlerhomeenergy.rehlko.com/products/home+generators/20rca)
 - [14RESA](https://www.kohler.com/content/dam/kohler-com-NA/Lifestyle/PDF/PDF-tp6803.pdf)
 - [30RCL](https://www.kohlerhomeenergy.rehlko.com/products/home+generators/30rcla)
+
+## Data updates
+
+The integration {% term polling polls %} the Rehlko cloud every 10 minutes.
 
 ## Removing the integration
 

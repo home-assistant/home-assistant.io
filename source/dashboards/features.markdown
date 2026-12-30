@@ -12,9 +12,7 @@ related:
 
 Some dashboard cards have support for features. These widgets add quick controls to the card. Supported features depend on the card and entity capabilities. Multiple features can be added to a single card.
 
-<p class='img'><img src='/images/dashboards/features/screenshot-tile-feature-grid.png' alt="Screenshot of tile cards with features.">
-Screenshot of tile cards with features.
-</p>
+{% include dashboard/demo.html demo="tile_feature_grid" caption="Tile cards with features." %}
 
 Features can be enabled on the following cards:
 
@@ -25,12 +23,12 @@ Features can be enabled on the following cards:
 
 ## Customizing features
 
-1. Edit the card and open the **Features** section.
+1. Edit the card and go to **Features**. On the tile and area cards, **Features** is on the **Essentials** tab.
 2. To add an additional feature to your card, select **Add feature**.
    - **Info**: The available options for a feature depend on the entity and type of feature.
      - For example, not all entities have a [toggle](#toggle) or a [counter-action](#counter-actions).
-3. On tile cards, you can adjust the feature position.
-   - Under **Features** > **Feature position**, select **Bottom** or **Inline**:
+3. On tile and area cards, you can adjust the feature position.
+   - On the **Appearance** tab, under **Structure** > **Features position**, select **Bottom** or **Inline**:
 
    ![Screen recording showing how you can now reorder the HVAC modes on the thermostat shown in a tile card.](/images/dashboards/features/tile-card-feature-position.png)
 
@@ -400,7 +398,7 @@ type:
 
 Widget that displays a dropdown with favorite positions for a [cover](/integrations/cover).
 
-You can customize favorites in a cover's **More info** dialog. To edit them, press and hold a favorite.
+You can customize favorites in a cover's {% term "more info dialog" %}. To edit them, press and hold a favorite.
 
 {% include dashboard/demo.html demo="feature_cover_position_favorite" caption="The tile card with the cover favorite positions feature." %}
 
@@ -438,7 +436,7 @@ type:
 
 Widget that displays a dropdown with favorite tilt positions for a [cover](/integrations/cover).
 
-You can customize favorites in a cover's **More info** dialog. To edit them, press and hold a favorite.
+You can customize favorites in a cover's {% term "more info dialog" %}. To edit them, press and hold a favorite.
 
 {% include dashboard/demo.html demo="feature_cover_tilt_favorite" caption="The tile card with the cover favorite tilt positions feature." %}
 
@@ -712,7 +710,7 @@ controls:
 
 Widget that displays a set of buttons to select a color for a [light](/integrations/light) from a list of favorites.
 
-You can customize favorites in a light's more-info dialog. The feature shows as many favorites as fit in the available width, following the favorites' sort order.
+You can customize favorites in a light's {% term "more info dialog" %}. The feature shows as many favorites as fit in the available width, following the favorites' sort order.
 
 {% include dashboard/demo.html demo="feature_light_color_favorites" caption="The tile card with the light color favorites feature." %}
 
@@ -1033,6 +1031,28 @@ style:
   default: buttons
 {% endconfiguration %}
 
+## Time
+
+Widget that displays hour and minute dropdowns to set the time for the [time](/integrations/time), [datetime](/integrations/datetime), and [input datetime](/integrations/input_datetime) entities. Input datetime entities need to include a time. When the time is shown in 12-hour format, an AM/PM dropdown is shown as well. For datetime and input datetime entities with a date, only the time changes and the date is kept.
+
+{% include dashboard/demo.html demo="feature_time" caption="The tile card with the time feature." %}
+
+```yaml
+features:
+  - type: "time-set"
+```
+
+{% configuration features %}
+type:
+  required: true
+  description: "`time-set`"
+  type: string
+time_format:
+  required: false
+  description: "The time format to show. It can be `language`, `system`, `12`, or `24`. Use `24` for times that are durations rather than a time of day. If not set, it follows the time format in your user profile."
+  type: string
+{% endconfiguration %}
+
 ## Timer actions
 
 Widget that displays buttons to start, pause, cancel, and finish a [timer](/integrations/timer). Buttons are only enabled when the action is valid for the current timer state. While the timer is running, the start button becomes a restart button, which restarts the timer with the duration it was last started with, ignoring the remaining time.
@@ -1064,7 +1084,7 @@ actions:
 
 Widget that displays the preset durations of a [timer](/integrations/timer). Selecting a preset starts the timer with that duration. Presets can be shown as a row of buttons or as a dropdown.
 
-Presets belong to the timer entity and are managed in its more info dialog, that you open by selecting the entity. Then go to **Menu** {% icon "mdi:dots-vertical" %} > **Edit presets** to add, edit, delete, or reorder them. A timer has no presets until you add some, and the widget is hidden while the list is empty.
+Presets belong to the timer entity and are managed in its {% term "more info dialog" %}, that you open by selecting the entity. Then go to **Menu** {% icon "mdi:dots-vertical" %} > **Edit presets** to add, edit, delete, or reorder them. A timer has no presets until you add some, and the widget is hidden while the list is empty.
 
 {% include dashboard/demo.html demo="feature_timer_presets" caption="The tile card with the timer presets feature." %}
 
@@ -1084,6 +1104,24 @@ style:
   description: "Which style of control to display. It can be either `buttons` or `dropdown`."
   type: string
   default: buttons
+{% endconfiguration %}
+
+## Timer progress
+
+Widget that displays the progress bar of a [timer](/integrations/timer).
+
+{% include dashboard/demo.html demo="feature_timer_progress" caption="The tile card with the timer progress feature." %}
+
+```yaml
+features:
+  - type: "timer-progress"
+```
+
+{% configuration features %}
+type:
+  required: true
+  description: "`timer-progress`"
+  type: string
 {% endconfiguration %}
 
 ## Toggle
@@ -1252,7 +1290,7 @@ type:
 
 Widget that displays a dropdown with favorite positions for a [valve](/integrations/valve).
 
-You can customize favorites in a valve's **More info** dialog. To edit them, press and hold a favorite.
+You can customize favorites in a valve's {% term "more info dialog" %}. To edit them, press and hold a favorite.
 
 {% include dashboard/demo.html demo="feature_valve_position_favorite" caption="The tile card with the valve favorite positions feature." %}
 

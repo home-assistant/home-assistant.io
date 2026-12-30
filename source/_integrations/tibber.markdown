@@ -10,7 +10,6 @@ If you have a [Tibber Pulse](https://tibber.com/no/store/produkt/pulse) or [Watt
 There is currently support for the following device types within Home Assistant:
 
 - [Binary sensor](#binary-sensor)
-- [Notifications](#notifications)
 - [Sensor](#sensor)
 
 ## Setup
@@ -30,23 +29,6 @@ Go to [developer.tibber.com/settings/accesstoken](https://developer.tibber.com/s
 6. Go to {% my application_credentials title="**Settings** > **Devices & services** > **Application credentials**" %}, add Tibber credentials, and paste your client ID and client secret.
 
 {% include integrations/config_flow.md %}
-
-## Notifications
-
-Tibber can send a notification by calling the [`notify.send_message` action](/integrations/notify/). It will send a notification to all devices registered in the Tibber account.
-
-To use notifications, please see the [getting started with automation page](/getting-started/automation/).
-
-### Send message
-
-```yaml
-actions:
-  - action: notify.send_message
-    data:
-      entity_id: notify.tibber
-      title: "Your title"
-      message: "This is a message for you!"
-```
 
 ## Sensor
 
@@ -111,27 +93,49 @@ The energy prices are exposed using an action that returns [response data](/docs
 
 {% include integrations/actions.md %}
 
-## Examples
+## Tibber automation examples
 
-In this section, you will find some real-life examples of how to use this sensor.
+Use the Tibber electricity price sensor to react to changing energy prices. The sensor has a `max_price` and `min_price` attribute, with the maximum and minimum price for the current day. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
-### Electricity price
+{% include docs/paste_yaml_tip.md %}
 
-The electricity price can be used to make automations. The sensor has a `max_price` and `min_price` attribute, with max and min price for the current day. Here is an example to get a notification when the price is above 90% of the maximum price for the day:
+### Automation: Notifying when the electricity price is high
 
-```yaml
-- alias: "Electricity price"
+Send a notification when the electricity price is above 90% of the maximum price for the day. The automation checks the price every hour, at 1 minute past the hour.
+
+- **Trigger**: Time pattern
+  - **Minutes**: `1`
+- **Condition**: Template
+  - **Value template**: The template from the YAML example, which only continues when the price is above 90% of the maximum price for the day
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: `Electricity price`
+  - **Message**: The current price, using the template from the YAML example
+
+{% details "YAML example for a notification when the electricity price is high" %}
+
+Replace the entity IDs with the ones of your Tibber electricity price sensor and notification device.
+
+{% example %}
+automation: |
+  alias: "Electricity price"
   triggers:
     - trigger: time_pattern
-      # Matches every hour at 1 minutes past whole
       minutes: 1
   conditions:
-    - condition: template
-      value_template: '{{ float(states('sensor.electricity_price_hamretunet_10')) > 0.9 * float(state_attr('sensor.electricity_price_hamretunet_10', 'max_price')) }}'
+    - >
+      {{ states('sensor.hamretunet_10_electricity_price') | float
+         > 0.9 * state_attr('sensor.hamretunet_10_electricity_price',
+                             'max_price') | float }}
   actions:
-   - action: notify.pushbullet
-     data:
-       title: "Electricity price"
-       target: "device/daniel_telefon_cat"
-       message: "The electricity price is now {{ states('sensor.electricity_price_hamretunet_10') }}"
-```
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        title: "Electricity price"
+        message: >
+          The electricity price is now
+          {{ states('sensor.hamretunet_10_electricity_price') }}.
+{% endexample %}
+
+{% enddetails %}

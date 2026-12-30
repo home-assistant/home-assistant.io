@@ -11,7 +11,7 @@ related:
   - docs: /dashboards/cards/
     title: Dashboard cards
   - docs: /dashboards/naming/
-    title: Card naming
+    title: Entity and card naming
 ---
 
 The picture entity card displays an entity in the form of an image. Instead of images from URL, it can also show the picture of `camera` entities.
@@ -73,7 +73,7 @@ fit_mode:
   default: cover
 name:
   required: false
-  description: Overwrites friendly name. Can be a string, or a name configuration object. See [naming documentation](/dashboards/naming/).
+  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [Entity and card naming](/dashboards/naming/).
   type: [string, map, list]
 show_name:
   required: false
@@ -121,6 +121,16 @@ Basic example:
 type: picture-entity
 entity: light.bed_light
 image: /local/bed_light.png
+```
+
+Set an `aspect_ratio` of 16:9 with `fit_mode: contain` to show the whole image inside the card area without cropping:
+
+```yaml
+type: picture-entity
+entity: light.bed_light
+image: /local/bed_light.png
+aspect_ratio: "16:9"
+fit_mode: contain
 ```
 
 Use an entity's `entity_picture` attribute to show an entity-provided image, like an update entity that shows a component logo:

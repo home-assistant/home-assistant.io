@@ -58,7 +58,7 @@ Use the **Hydrological alert** sensor to create a persistent notification with t
 - **Trigger**: State changed
   - **Target**: Your station's **Hydrological alert** sensor
   - **From**: No alert
-- **Action**: Persistent Notification: Create persistent notification
+- **Action**: Create persistent notification
   - **Title**: `Hydrological alert!`
   - **Message**: `{{ trigger.to_state.state }}, probability {{ trigger.to_state.attributes.probability }}%`
 

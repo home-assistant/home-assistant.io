@@ -35,7 +35,7 @@ For more information on gas metering hardware and integrations, see the [gas usa
 
 ## Devices with power (W) sensors
 
-Some smart devices, such as air conditioning, boilers, and others, may provide a power sensor, measured in Watts. You can use the [Integration (Riemann sum integral) integration](/integrations/integration/#energy) to calculate the energy your device is using. You can then use the energy sensor in the Energy Dashboard, as individual devices. You can add the power sensor directly if it has the appropriate attributes. For information on setting up an entity for use in the **Energy** dashboard, refer to the [energy FAQ](/docs/energy/faq/#troubleshooting-missing-entities).
+Some smart devices, such as air conditioning units and boilers, only provide a power sensor, measured in watts. You can add such a device to the **Energy** dashboard with its power sensor and create an energy sensor that calculates the energy from it. For details, refer to [Using a power sensor or a flow rate sensor](/docs/energy/faq/#using-a-power-sensor-or-a-flow-rate-sensor). If you want to choose the settings of that sensor yourself, create it first with the [Integration (Riemann sum integral) integration](/integrations/integration/#energy), and then add it as an individual device. For information on setting up an entity for use in the **Energy** dashboard, refer to [troubleshooting missing entities](/docs/energy/faq/#symptom-the-sensor-doesnt-appear-in-the-selection-list).
 
 <img src='/images/docs/energy/devices.png' alt='Graphic showing energy flowing from the home to individual devices.' style='border: 0;box-shadow: none; display: block; max-height: 400px; margin: 0 auto;'>
 
@@ -56,3 +56,20 @@ This hierarchical view helps you understand which devices are consuming energy, 
 {% important %}
 To set up a hierarchy, you must first add all related entities as individual devices in the energy dashboard. Only devices that are already listed under individual devices can be selected as "upstream device" for other devices.
 {% endimportant %}
+
+## Names of individual devices
+
+On the Energy dashboard, an individual device is shown with the name of the device its sensor belongs to.
+For a [child device](/docs/configuration/customizing-entities/#parent-and-child-devices), such as an outlet on a power strip, the name of the parent device comes first, unless the child device has its own area.
+If two individual devices would get the same name, for example, because you added two sensors of the same device, the entity name is added to tell them apart.
+A sensor that doesn't belong to a device is shown with its entity name. A statistic provided directly by an integration is shown with the statistic's name.
+
+To show a different name on the Energy dashboard, set a display name:
+
+1. Go to {% my config_energy title="**Settings** > **Dashboards** > **Energy**" %}.
+2. Under **Individual electrical devices**, **Individual water devices**, or **Individual gas devices**, select the device.
+3. Enter a **Display name**.
+   - If the field is empty, it shows the name that is used by default.
+4. Select **Save**.
+
+The display name doesn't rename the device or its entities.

@@ -165,7 +165,7 @@ entity:
   description: >
     When entity options are provided, the list of areas is filtered by areas
     that at least provide one entity that matches the given conditions. Can be
-    either a object or a list of object.
+    either an object or a list of objects.
   type: list
   required: false
   keys:
@@ -187,7 +187,7 @@ entity:
     device_class:
       description: >
         Limits the list of areas to areas that have entities with a certain
-        device class(es), for example, `motion` or `window`. Can be either a string
+        [device class](/integrations/homeassistant/#device-class), for example, `motion` or `window`. Can be either a string
         with a single device_class, or a list of string device_class to limit
         the selection to.
       type: [device_class, list]
@@ -398,6 +398,8 @@ max:
   required: false
 {% endconfiguration %}
 
+When `unit` is `kelvin`, `min` and `max` are the default slider bounds. They apply when no targeted entity reports `min_color_temp_kelvin` and `max_color_temp_kelvin`. Otherwise the slider uses the range those entities report.
+
 The output of this selector is the number representing the chosen color temperature for the unit used.
 
 ## Condition selector
@@ -406,7 +408,7 @@ The condition selector allows you to input one or more conditions.
 On the user interface, the condition part of the automation editor will be shown.
 The value of the input will contain a list of conditions.
 
-![Screenshot of an condition selector](/images/blueprints/selector-condition.png)
+![Screenshot of a condition selector](/images/blueprints/selector-condition.png)
 
 This selector does not have any other options; therefore, it only has its key.
 
@@ -596,8 +598,8 @@ entity:
       required: false
     device_class:
       description: >
-        Limits the list of devices to devices that have entities with a certain device
-        class(es), for example, `motion` or `window`. Can be either a string
+        Limits the list of devices to devices that have entities with a certain
+        [device class](/integrations/homeassistant/#device-class), for example, `motion` or `window`. Can be either a string
         with a single device_class, or a list of string device_class to limit
         the selection to.
       type: [device_class, list]
@@ -883,7 +885,7 @@ filter:
       required: false
     device_class:
       description: >
-        Limits the list of entities to entities that have a certain device class(es),
+        Limits the list of entities to entities that have a certain [device class](/integrations/homeassistant/#device-class),
         for example, `motion` or `window`. Can be either a string with a single device_class,
         or a list of string device_class to limit the selection to.
       type: [device_class, list]
@@ -1039,7 +1041,7 @@ entity:
     device_class:
       description: >
         When set, the list only includes floors that have entities with a certain
-        device class, for example, `motion` or `window`. Can be either a string
+        [device class](/integrations/homeassistant/#device-class), for example, `motion` or `window`. Can be either a string
         with a single device_class, or a list of string device_class to limit
         the selection.
       type: [device_class, list]
@@ -1159,7 +1161,7 @@ energy_saving
 
 The language selector allows a user to pick a language from a list of languages.
 
-![Screenshot of an language selector](/images/blueprints/selector-language.png)
+![Screenshot of a language selector](/images/blueprints/selector-language.png)
 
 ```yaml
 language:
@@ -1292,7 +1294,7 @@ Example output:
 
 ```yaml
 entity_id: media_player.living_room
-media_content_id: media-source://tts/cloud?message=TTS+Message&language=en-US&gender=female
+media_content_id: media-source://tts/cloud?message=TTS+Message&language=en-US
 media_content_type: provider
 metadata:
   title: TTS Message
@@ -1305,13 +1307,13 @@ metadata:
       media_content_id: media-source://tts
     - media_content_type: provider
       media_content_id: >-
-        media-source://tts/cloud?message=TTS+Message&language=en-US&gender=female
+        media-source://tts/cloud?message=TTS+Message&language=en-US
 ```
 
 Example output if accept filter is used. Note that the `entity_id` is not present:
 
 ```yaml
-media_content_id: media-source://tts/cloud?message=TTS+Message&language=en-US&gender=female
+media_content_id: media-source://tts/cloud?message=TTS+Message&language=en-US
 media_content_type: provider
 metadata:
   title: TTS Message
@@ -1324,7 +1326,7 @@ metadata:
       media_content_id: media-source://tts
     - media_content_type: provider
       media_content_id: >-
-        media-source://tts/cloud?message=TTS+Message&language=en-US&gender=female
+        media-source://tts/cloud?message=TTS+Message&language=en-US
 ```
 
 Example output when `multiple` is set to `true` (a list of media objects):
@@ -1667,7 +1669,7 @@ one or more can be selected.
 
 {% configuration state %}
 entity_id:
-  description: The entity ID of which an state can be selected from.
+  description: The entity ID of which a state can be selected from.
   type: string
   required: false
 hide_states:
@@ -1719,7 +1721,7 @@ multiple:
   required: false
 state_classes:
   description: >
-    Limits the selectable state classes to the state classes supplied. When not configured, all available state classes are selectable.
+    Limits the selectable [state classes](/integrations/sensor/#state-class) to the state classes supplied. When not configured, all available state classes are selectable.
   type: list
   required: false
 {% endconfiguration %}
@@ -1803,7 +1805,7 @@ entity:
       required: false
     device_class:
       description: >
-        Limits the targets to entities with a certain device class(es), for example,
+        Limits the targets to entities with a certain [device class](/integrations/homeassistant/#device-class), for example,
         `motion` or `window`. Can be either a string with a single device_class,
         or a list of string device_class to limit the selection to.
       type: [device_class, list]
@@ -1848,7 +1850,7 @@ target:
 
 The template selector can be used to input a Jinja2 template. This is useful when a fixed value is not enough and the input needs to reference entity states, respond to conditions, or perform calculations.
 
-![Screenshot of an template selector](/images/blueprints/selector-template.png)
+![Screenshot of a template selector](/images/blueprints/selector-template.png)
 
 This selector does not have any other options; therefore, it only has its key.
 
@@ -1954,7 +1956,7 @@ The triggers selector allows you to input one or more triggers.
 On the user interface, the trigger part of the automation editor is shown.
 The value of the input contains a list of triggers.
 
-![Screenshot of an trigger selector](/images/blueprints/selector-trigger.png)
+![Screenshot of a trigger selector](/images/blueprints/selector-trigger.png)
 
 This selector does not have any other options; therefore, it only has its key.
 

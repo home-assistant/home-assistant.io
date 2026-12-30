@@ -65,9 +65,9 @@ The integration mirrors all hardware and sensors that Libre Hardware Monitor sho
 
 If you do not require all sensors of a device, you can disable the corresponding entities in the UI.
 
-## Automation examples
+## Libre Hardware Monitor automation examples
 
-Below are example automations to get notified when something needs your attention.
+Use the hardware sensors to get notified when something on your computer needs your attention. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
 {% include docs/paste_yaml_tip.md %}
 

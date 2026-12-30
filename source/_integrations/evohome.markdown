@@ -2,9 +2,6 @@
 description: Instructions on how to integrate a Honeywell Evohome/TCC system with Home Assistant.
 ha_release: '0.80'
 ha_domain: evohome
-related:
-  - docs: /docs/configuration/
-    title: Configuration file
 ---
 
 The **Evohome** {% term integration %} links Home Assistant with all _non-US_ [Honeywell Total Connect Comfort (TCC)](https://international.mytotalconnectcomfort.com/Account/Login) CH/DHW systems, such as:
@@ -16,42 +13,33 @@ It does not support the home security functionality of TCC.
 
 It uses the [evohome-async](https://github.com/zxdavb/evohome-async) client library.
 
-For your system to be compatible with this integration, then you must be able to access it via [https://international.mytotalconnectcomfort.com/](https://international.mytotalconnectcomfort.com/) (note the 'international').
+## Prerequisites
 
-## Configuration
+1. Make sure you can sign in to your system at [international.mytotalconnectcomfort.com](https://international.mytotalconnectcomfort.com/).
+   - Note the _international_ in the address. Accounts that use the US Total Connect Comfort website are not supported.
+2. Make sure your account has at least one location with a heating system.
 
-To set up this integration, add the following to your {% term "`configuration.yaml`" %} file.
-{% include integrations/restart_ha_after_config_inclusion.md %}
+{% include integrations/config_flow.md %}
 
-```yaml
-# Example configuration.yaml entry
-evohome:
-  username: "YOUR_USERNAME"
-  password: "YOUR_PASSWORD"
-```
+{% configuration_basic %}
+Email:
+  description: "The email address that you use to sign in to the Total Connect Comfort website or app."
+Password:
+  description: "The password of your Total Connect Comfort account."
+{% endconfiguration_basic %}
 
-{% configuration %}
-username:
-  description: The username (email address) that has access to the [TCC](https://international.mytotalconnectcomfort.com/Account/Login) website.
-  required: true
-  type: string
-password:
-  description: The password corresponding to the above username.
-  required: true
-  type: string
-location_idx:
-  description: Used to select which location to use, if your login has access to more than one location. Multiple locations at one time are not officially supported.
-  required: false
-  type: integer
-  default: 0
-scan_interval:
-  description: How often updates are retrieved from the vendor's web servers. The minimum interval is 60 seconds.
-  required: false
-  type: integer
-  default: 300
-{% endconfiguration %}
+Home Assistant adds every location of your account that has a heating system.
+You can only add one Total Connect Comfort account.
 
-This is an IoT cloud-polling integration and the recommended minimum `scan_interval` is 180 seconds. Testing has indicated that this is a safe interval that - by itself - shouldn't cause you to be rate-limited by the vendor. There is little value in shorter intervals, as this integration will automatically force a refresh shortly after any configuration changes.
+### Changing the account credentials
+
+If the email address or password of your Total Connect Comfort account changes, you can update them without removing the integration:
+
+1. Go to {% my integrations title="**Settings** > **Devices & services**" %}, and select **Honeywell Total Connect Comfort (Europe)**.
+2. On the integration entry, select the three dots {% icon "mdi:dots-vertical" %} menu, and then select **Reconfigure**.
+3. Enter the new email address and password, and then select **Submit**.
+
+The new credentials must be for the same account. To use a different account, remove the integration, and then add it again.
 
 ## Locations and zones
 
@@ -60,25 +48,60 @@ TCC systems are implemented as a _location_, which consists of 1-12 _zones_ and,
 - The system location (for example, a house) is used for operating modes such as **Auto**, **AutoWithEco**, and **Away**.
 - Heating zones (for example, rooms) are used for the target temperature.
 
+Each location that has a heating system gets its own controller entity, zones, and buttons.
+
 ### Evohome
 
 Each heating zone is represented as a **Climate** entity that exposes the zone's operating mode, current temperature, and setpoint. Due to limitations with the vendor's public API, there is no cooling functionality.
 
-Each zone also provides a **Button** entity to clear any override and return the zone to Evohome's **FollowSchedule** mode.
+Each zone also provides a **Button** entity to clear any override and return the zone to Evohome's **FollowSchedule** mode, and **Binary sensor** entities for its [low batteries](#low-batteries) and [connections](#connections).
 
 The Evohome controller is also represented as a **Climate** entity that exposes the system's current operating mode. A controller has neither a current temperature nor a setpoint, but all **Climate** entities in Home Assistant are required to report a temperature, so this value is calculated as the average of all zones.
 
-The controller also provides a **Button** entity to reset the system mode. This returns the system to **AutoWithReset** when supported, or **Auto** when **AutoWithReset** is unsupported, and resets all zones and DHW to **FollowSchedule**.
+The controller also provides a **Button** entity to reset the system mode. This returns the system to **AutoWithReset** when supported, or **Auto** when **AutoWithReset** is unsupported, and resets all zones and DHW to **FollowSchedule**. It also has **Binary sensor** entities for the system's [connections](#connections).
 
 The DHW controller is represented as a **WaterHeater** entity which will report its current temperature and can be turned on or off. Due to limitations with the vendor's RESTful API, the setpoint is not reported and cannot be changed.
 
-If present, it also provides a **Button** entity to clear any DHW override and return the DHW controller to Evohome's **FollowSchedule** mode.
+If present, it also provides a **Button** entity to clear any DHW override and return the DHW controller to Evohome's **FollowSchedule** mode, and **Binary sensor** entities for a [low battery](#low-batteries) and its [connections](#connections).
 
 Note that support for schedules is limited. They cannot be changed, and there is no way to back up or restore that data. For that functionality, refer to the [evohome-async documentation](https://github.com/zxdavb/evohome-async).
 
 ### Round thermostat
 
 These systems use an internet gateway rather than an Evohome controller. They usually have only one Round Thermostat, although they can have two. Systems with one such thermostat will still appear as two **Climate** entities, one for system mode (Away, AutoWithEco, and similar modes), and another for the zone setpoint.
+
+## Low batteries
+
+Low batteries are reported by these diagnostic **Binary sensor** entities:
+
+- **Actuator battery** (zones): the battery of the zone's actuator, such as a radiator controller.
+- **Sensor battery** (zones and DHW): the battery of the device that measures the temperature.
+
+If one device is both the actuator and the sensor of a zone, such as a radiator controller, a low battery turns on both entities.
+
+The controller has no battery entity.
+
+A battery is shown as normal unless the vendor reports that it is low. If a device has lost its connection, for example because its battery is empty, its battery may still be shown as normal.
+
+## Connections
+
+Lost connections are reported by these diagnostic **Binary sensor** entities:
+
+- **Gateway connection** (controller): the connection of the internet gateway.
+- **Controller connection** (controller): the connection of the controller.
+- **Boiler connection** (controller): the connection of the boiler's relay.
+- **Heating valve connection** (controller): the connection of the central heating valve.
+- **Actuator connection** (zones and DHW): the connection of the actuator, such as a radiator controller.
+- **Sensor connection** (zones and DHW): the connection of the device that measures the temperature.
+
+A connection is shown as connected unless the vendor reports that it is lost, which can take some time. The vendor does not report which systems have a boiler relay or a heating valve, so these two entities are also shown as connected if your system does not have the device.
+
+The other devices are reached through the gateway, and then through the controller:
+
+- If the gateway has lost its connection, the state of all the other connections is unknown.
+- If the controller has lost its connection, the state of all the other connections, except the gateway's, is unknown.
+
+In both cases, the vendor keeps reporting the last known values. The climate and water heater entities stay available, but their temperatures may be out of date.
 
 ## Temperature precision
 
@@ -166,3 +189,50 @@ All Evohome entities may have faults, and these can be turned into sensors, or:
 ```
 
 {% endraw %}
+
+## Data updates
+
+The integration {% term polling polls %} the vendor's cloud service for updates every 5 minutes.
+After you make a change, such as setting a zone override or a system mode, the integration requests an update. Some changes only show at the next poll, after the vendor has applied them.
+
+{% include common-tasks/define_custom_polling.md %}
+
+Polling much more often than every 3 minutes can cause the vendor to rate-limit your account.
+
+{% details "Home Assistant asks you to reauthenticate" %}
+
+### Symptom: Home Assistant asks you to reauthenticate
+
+#### Description
+
+Total Connect Comfort refused the password of your account. This usually happens after you change the password in the Total Connect Comfort website or app.
+
+#### Resolution
+
+1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
+2. Find the request to reauthenticate **Honeywell Total Connect Comfort (Europe)**, and open it.
+3. Enter the current password of your account, and then select **Submit**.
+
+{% enddetails %}
+
+{% details "The account has no location with a heating system" %}
+
+### Symptom: The account has no location with a heating system
+
+#### Description
+
+The account signed in, but none of its locations has a heating system that the integration can control.
+
+#### Resolution
+
+1. Sign in to the [Total Connect Comfort website](https://international.mytotalconnectcomfort.com/).
+2. Check that your heating system is listed under a location of that account.
+   - If the system was shared with you, ask the account owner to check that it is still shared.
+
+{% enddetails %}
+
+## Removing the integration
+
+This integration follows standard integration removal. No extra steps are required.
+
+{% include integrations/remove_device_service.md %}

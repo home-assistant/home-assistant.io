@@ -99,6 +99,8 @@ const links = [
 </div>
 
 <script>
+  import { track } from "../lib/analytics";
+
   const messages = {
     helpful: "Thanks for letting us know! 🫶",
     not_helpful:
@@ -131,7 +133,7 @@ const links = [
       const button = (event.target as Element).closest<HTMLElement>("[data-rating]");
       if (!button) return;
       const value = button.dataset.rating as keyof typeof messages;
-      (window as any).plausible?.(events[value]);
+      track(events[value]);
       try {
         localStorage.setItem(storageKey, value);
       } catch {}

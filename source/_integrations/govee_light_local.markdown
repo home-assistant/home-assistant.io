@@ -4,11 +4,55 @@ ha_release: 2024.2
 ha_domain: govee_light_local
 ---
 
-Integrates [Govee](https://www.govee.com/) lights into Home Assistant using Local API control.
+The **Govee lights local** {% term integration %} controls [Govee](https://www.govee.com/) lights over your local network using the Govee LAN API. No cloud connection or Govee account is needed in Home Assistant.
 
-To enable local control on your Govee device, refer to the instructions available [here](https://app-h5.govee.com/user-manual/wlan-guide).
+Each light is added to Home Assistant as its own device, with one light entity.
+
+## Prerequisites
+
+- Enable **LAN Control** for each light in the Govee Home app. Refer to the [Govee LAN guide](https://app-h5.govee.com/user-manual/wlan-guide) for instructions.
+- The lights must be on the same network as Home Assistant. Home Assistant finds them using multicast, which usually does not cross VLANs or separate subnets.
+- UDP port 4002 must be free on the Home Assistant host. Only one application on the host can listen for Govee lights at a time.
 
 {% include integrations/config_flow.md %}
+
+{% configuration_basic %}
+Device:
+  description: "The light to set up. Home Assistant scans your network and lists the lights that answer and are not set up yet, with their model and IP address."
+{% endconfiguration_basic %}
+
+To add more lights, add the integration again for each light.
+
+If the IP address of a light changes, Home Assistant picks up the new address the next time the light answers a scan.
+
+## Upgrading from an earlier version
+
+Earlier versions used a single integration entry for all lights. After the update, that entry is converted automatically into one entry per light. Your devices, entities, and their names are kept, so automations and dashboards keep working.
+
+- A light that is offline during the update also gets its own entry. Home Assistant sets it up as soon as it answers.
+- New lights are no longer added automatically. To add one, add the integration again.
+
+## Troubleshooting
+
+{% details "No devices found on the network" %}
+
+- Check that **LAN Control** is turned on for the light in the Govee Home app. The option only appears for models that support it.
+- Make sure the light and Home Assistant are on the same network and that your router or access point does not block multicast traffic.
+- Make sure no other application on the Home Assistant host is using UDP port 4002.
+
+{% enddetails %}
+
+{% details "The light did not respond" %}
+
+Check that the light is powered and connected to Wi-Fi. Home Assistant keeps retrying and sets the light up as soon as it answers.
+
+{% enddetails %}
+
+## Removing the integration
+
+Each light has its own entry, so you can remove lights one at a time.
+
+{% include integrations/remove_device_service.md %}
 
 ## Supported devices
 
@@ -284,6 +328,8 @@ H8630,
 H8811,
 H8840,
 H8841
+
+If your model isn't in this list, Home Assistant still adds it, but you can only turn it on and off. Brightness, color, and scenes are not available, and the log shows a warning that the device is not supported. This also applies to new versions of a listed model, such as the H805D. To get full support for your model, ask for it to be added in the [underlying library](https://github.com/Galorhallen/govee-local-api/issues).
 
 {% note %}
 Some scenes may not be supported from all devices. If you find a scene that's not working with a specific model, please open an issue at the [underlying library](https://github.com/Galorhallen/govee-local-api/issues)
