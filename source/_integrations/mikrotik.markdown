@@ -54,8 +54,8 @@ Password:
   description: "The password for the username above."
 Port:
   description: "The port the RouterOS API listens on. The default is `8728`. If you use SSL, the default `api-ssl` port is `8729`."
-Verify SSL certificate:
-  description: "When enabled, the SSL certificate presented by the router is verified. Disable this if you use a self-signed certificate."
+Uses an SSL certificate:
+  description: "When enabled, Home Assistant connects over SSL. This requires [a certificate on your router](#use-a-certificate), which can be self-signed, because Home Assistant doesn't verify it. When disabled, the connection isn't encrypted, and your password is sent unencrypted."
 {% endconfiguration_basic %}
 
 ## Configuration options
