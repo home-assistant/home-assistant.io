@@ -134,6 +134,7 @@ In addition to the certified devices, the following devices are also supported:
 
 - [Lock (WoLock)](https://switch-bot.com/pages/switchbot-lock)
 - [Lock Lite (WoLockLite)](https://www.switchbot.jp/products/switchbot-lock-lite)
+- Lock Ultra Max
 - Lock Vision
 - Lock Vision Pro
 - Lock Pro Wifi
@@ -707,6 +708,24 @@ Options:
 1. To enable nightlatch operation mode, go to {% my integrations title="**Settings** > **Devices & services**" %}.
 2. Under **Integration entries**, find the lock and select **Configure**.
 3. In the **Options** dialog, configure the nightlatch operation mode.
+
+#### Lock Ultra Max
+
+This is an encrypted device. To set it up, follow [Adding encrypted SwitchBot devices](#adding-encrypted-switchbot-devices).
+
+Features:
+
+- Lock or unlock
+- View the door open or closed state
+- View the battery level
+
+Options:
+
+1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select **SwitchBot Bluetooth**.
+2. Find the lock and select the cogwheel {% icon "mdi:cog-outline" %}.
+3. If your lock uses nightlatch operation mode, but Home Assistant does not detect it, turn on **Force Nightlatch operation mode**.
+   - Result: Unlocking the lock no longer pulls back the latch. To also pull back the latch, use the [Open lock](/actions/lock.open/) action.
+4. Select **Submit**.
 
 #### Lock Lite
 
