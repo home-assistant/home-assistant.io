@@ -68,6 +68,7 @@ unlimited:
     minutes.
   required: false
   type: boolean
+  default: false
 {% endoptions_yaml %}
 
 {% include actions/try_it.md %}
