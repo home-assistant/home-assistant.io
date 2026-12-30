@@ -1,0 +1,2039 @@
+---
+layout: post
+title: "2027.1 Beta: The heat is on 🔥"
+description: "District heating and fixed costs in the Energy dashboard, a card editor that makes sense, one notice when a restart is needed, an AI assistant that does chores if you want it to, your MQTT setup on a map, scheduled access for Matter locks, and 4 new integrations!"
+date: 2026-12-30 00:00:00
+date_formatted: "January 6, 2027"
+author: Franck Nijhof
+author_twitter: frenck
+comments: true
+categories:
+  - Release-Notes
+  - Core
+og_image: /images/blog/2027-01/beta-social.png
+---
+
+<lite-youtube videoid="ZcfWzCxcbGg" videotitle="Home Assistant 2027.1 Release Party"></lite-youtube>
+
+{% note %}
+
+**Welcome to the beta release notes for Home Assistant 2027.1** 🎉
+
+<br />
+
+Please note that these release notes are a work in progress. 👷‍♀️ We will be
+completing them over the next couple of days. Not all features might be final
+yet, and some features _**may not** make it into the final release_.
+
+<br />
+
+**Want to help test the beta?** Awesome! ❤️ We have documented how you
+[can join our beta channel and install the beta here](/common-tasks/os/#running-a-beta-version).
+
+<br />
+
+While running the beta, we highly recommend joining our _#beta_ channel on
+the [Home Assistant Discord chat](/join-chat)! 💬 Most developers and beta
+testers are in this channel during the beta period to share experiences, ideas,
+and iterate over new features, fine-tuning them before the final release.
+It's a really fun place to hang out. 😎
+
+<br />
+
+**Reporting issues**: As this is a beta test, you might encounter unexpected
+behavior or issues. 🐞 We use the GitHub issue tracker to track beta issues.
+You can find our issue trackers and the reported issues during beta here:
+
+<br />
+
+- [Report(ed) beta **dashboards/UI/frontend** issues](https://github.com/home-assistant/frontend/milestone/152)
+- [Report(ed) beta **integrations/automations/backend/core** issues](https://github.com/home-assistant/core/milestone/853)
+- [Report(ed) beta **documentation** issues](https://github.com/home-assistant/home-assistant.io/milestone/158)
+
+🙏 When reporting issues, **make sure to mention the exact beta version you are
+running** in the issue description. This will help us identify and track the
+issue correctly. Read more about [reporting issues here](/help/reporting_issues/).
+
+<br />
+
+Issues introduced in the beta are processed with priority. 🔝
+
+{% endnote %}
+
+{% tip %}
+
+Don't forget to [join our release party live stream on YouTube](https://www.youtube.com/watch?v=ZcfWzCxcbGg) on January 6, 2027, at 20:00 GMT / 12:00 PT / 21:00 CET!
+
+{% endtip %}
+
+Home Assistant 2027.1! 🎉
+
+Happy New Year! 🎆 I hope you had a great time with the people around you, and that nobody rebuilt their entire setup on New Year's Eve. I did warn you. 😉
+
+January is the coldest month of the year around here, so let's start with the title. 🔥 If your home is connected to a district heating network, you have probably been telling your Energy dashboard a little lie: that your heat is gas. You can stop doing that, because [heat now has a place of its own](#heat-and-fixed-costs-in-the-energy-dashboard). The part of your energy bill that you pay even when everything is off now counts too.
+
+Then there is [the card editor](#a-better-card-editor). The people in our user research got lost in it. They couldn't find the options they needed, so we put them in a new order.
+
+I'm a little biased about the next one, because I helped build it: [one notice when a restart is needed](#one-notice-when-a-restart-is-needed). If you updated ten integrations from the Marketplace, you got ten repairs, all asking for the same restart. Now you get one notice, and a small {% term automation %} can do the restart while you sleep. 😴
+
+There's more: [an AI assistant that can take over some chores](#your-ai-assistant-looks-after-home-assistant), if you want it to, [a map of your whole MQTT setup](#see-your-whole-mqtt-setup-on-a-map), [guest access on a schedule for Matter locks](#guest-access-on-a-schedule-for-matter-locks), [a friendlier schedule editor](#a-friendlier-schedule-editor), [waiting in automations without templates](#waiting-in-automations-without-templates), and 4 new integrations! 🚀
+
+Enjoy the (beta) release!
+
+../Frenck
+
+<!--more-->
+
+- [Heat and fixed costs in the Energy dashboard](#heat-and-fixed-costs-in-the-energy-dashboard)
+  - [District heating](#district-heating)
+  - [Fixed costs](#fixed-costs)
+  - [More energy improvements](#more-energy-improvements)
+- [A better card editor](#a-better-card-editor)
+- [One notice when a restart is needed](#one-notice-when-a-restart-is-needed)
+- [Your AI assistant looks after Home Assistant](#your-ai-assistant-looks-after-home-assistant)
+  - [AI is optional](#ai-is-optional)
+- [See your whole MQTT setup on a map](#see-your-whole-mqtt-setup-on-a-map)
+- [Guest access on a schedule for Matter locks](#guest-access-on-a-schedule-for-matter-locks)
+  - [More for your Matter devices](#more-for-your-matter-devices)
+- [Integrations](#integrations)
+  - [New integrations](#new-integrations)
+  - [Noteworthy improvements to existing integrations](#noteworthy-improvements-to-existing-integrations)
+  - [Integration quality scale achievements](#integration-quality-scale-achievements)
+  - [Now available to set up from the UI](#now-available-to-set-up-from-the-ui)
+  - [Farewell to the following](#farewell-to-the-following)
+- [Other noteworthy changes](#other-noteworthy-changes)
+  - [A friendlier schedule editor](#a-friendlier-schedule-editor)
+  - [Waiting in automations without templates](#waiting-in-automations-without-templates)
+  - [Hide what you don't need](#hide-what-you-dont-need)
+  - [A new States tool](#a-new-states-tool)
+  - [New tile card features](#new-tile-card-features)
+  - [Find integrations that work with Home Assistant](#find-integrations-that-work-with-home-assistant)
+  - [Image collections](#image-collections)
+- [Need help? Join the community](#need-help-join-the-community)
+- [Backward-incompatible changes](#backward-incompatible-changes)
+- [All changes](#all-changes)
+
+_A huge thank you to all the contributors who made this release possible! And a special shout-out to [@frenck] and [@frenck] who helped write these release notes. Also, [@frenck], [@frenck], [@frenck], [@frenck], and [@frenck] for putting effort into tweaking its contents. Thanks to them, these release notes are in great shape. ❤️_  TODO: Who helped?
+
+[@frenck]: https://github.com/frenck
+
+## Heat and fixed costs in the Energy dashboard
+
+The [Energy dashboard](/docs/energy/) shows how much energy your home uses, and what you pay for it. Two things were missing: heat that comes from a district heating network, and costs that stay the same no matter how much you use.
+
+### District heating
+
+Not every home has its own boiler or heat pump. Many homes are connected to a district heating network, where a central plant heats the water for a whole neighborhood. The Energy dashboard had no place for that, so the usual workaround was to add your heat as gas.
+
+The Energy dashboard now has a **Heat** tab, next to electricity, gas, and water. It shows how much heat your home used and what it cost. Heat meters often count in gigajoules (GJ) or megawatt-hours (MWh). The dashboard converts that to kilowatt-hours (kWh) for you, the same unit as your electricity. The [documentation](/docs/energy/heat/) explains how to add your heat meter.
+
+If you used the gas workaround, Home Assistant helps you move. It asks you about each gas source that is measured in a unit of energy, like kWh. If the source is really heat, it's moved for you, including the history of your usage and costs. If it's really gas, say so, and it won't ask again.
+
+<img src='/images/blog/2027-01/temp-energy-heat.png' alt='Screenshot of the Heat tab of the Energy dashboard. A graph shows the heat used per hour for space heating and domestic hot water, with a total of 40.69 kWh. The totals table next to it shows the energy and the cost of each source.' class='no-shadow' />
+
+Thanks, [@cereal2nd], [@klaasnicolaas], and [@MindFreeze]!
+
+### Fixed costs
+
+Part of your energy bill doesn't depend on how much you use, like standing charges, network fees, and connection fees. The Energy dashboard didn't know about them, so its costs never matched your actual bill. Many of you asked for this, also during our [Month of "What the Heck?!"](/blog/2026/10/29/what-the-heck-2026-everyone-at-home-gets-a-say/) (WTH), where someone wondered why the [standing charge isn't included in the Energy dashboard](https://community.home-assistant.io/t/wth-standing-charge-not-included-in-the-energy-dashboard/1033784).
+
+You can now add fixed costs for electricity, gas, water, and heat in {% my config_energy title="**Settings** > **Dashboards** > **Energy**" %}. Enter the amount, or pick an {% term entity %} that has it, and choose whether you pay it every day, month, or year. Each fixed cost gets its own row in the totals table, and counts toward your total costs.
+
+The full amount is added at the start of each period, so a yearly fee shows up on January 1, instead of in small pieces throughout the year.
+
+<img src='/images/blog/2027-01/temp-energy-fixed-costs.png' alt='Screenshot of the dialog to add a fixed cost, with the name Gas standing charge, an entity with the current amount, and the period set to every day.' class='no-shadow' />
+
+Thanks, [@MindFreeze]!
+
+### More energy improvements
+
+The electricity graph already showed what you paid in the period you are looking at. The gas, water, and heat graphs now show their total cost too, with your fixed costs included. So if you want to know what last month's heating cost you, open the tab and read it from the corner of the graph.
+
+<img src='/images/blog/2027-01/temp-energy-costs.png' alt='Screenshot of the electricity, gas, and water graphs of the Energy dashboard. Each graph shows the total usage and the total cost of the day in its top right corner.' class='no-shadow' />
+
+The gas and water tabs also show graphs of your individual {% term devices %} now, like the electricity tab already did, and you get the same for heat. If you have a water meter on your shower, you can settle the discussion about who takes the longest one. 🚿
+
+Thanks, [@Jump-333], [@benep], and [@MindFreeze]!
+
+## A better card editor
+
+In the [user research for the card editor](https://github.com/OpenHomeFoundation/roadmap/issues/113), everyone we talked to got lost. They were happy with an option once they found it, but finding it took a lot of scrolling.
+
+We tested three ways to reorder the options, and chose the one that groups them by what you are trying to do. The editor now has four tabs:
+
+- **Essentials**: what the card shows, like the {% term entity %}, its name, and its features
+- **Appearance**: how it looks, like the icon, the color, and the way the content is arranged
+- **Layout**: how much space it takes on your dashboard
+- **Extras**: what happens when you tap the card, and when the card is visible
+
+<img src='/images/blog/2027-01/temp-card-editor.png' alt='Screenshot of the tile card editor with four tabs: Essentials, Appearance, Layout, and Extras. The Essentials tab is open and shows the entity, the primary information set to the brightness, the secondary information set to the device name, and a light brightness feature. On the right is a preview of the card.' class='no-shadow' />
+
+The editor has more improvements:
+
+- **Choose both lines of a tile card.** The first and the second line can each show a name, the {% term state %}, an attribute, your own text, or a mix of them. Drag the parts from one line to the other. If you leave a line empty, it's hidden.
+- **Clearer names for interactions.** A card and its icon can each do something different when you tap them, and it was hard to tell which option was for which. The options now have names like **On card tap** and **On icon tap**, and an info button that tells you what each one reacts to. Every action in the list has an icon now as well.
+- **Try an action before you use it.** If a card performs an {% term action %}, you can now run it from the editor to see if it does what you want. You can also copy it and paste it into another card, an {% term automation %}, or a {% term script %}.
+- **A bigger editor.** On larger screens, a new button next to the help button makes the editor bigger. You could already do that by selecting the title, but nobody knew. 😅
+- **See your gauge colors.** The list of gauge segments now shows the color of each segment, instead of only its name.
+
+The tile, area, and gauge cards are the first to get the new tabs. The other cards keep the editor you know for now. Nothing changes on your existing dashboards, and your {% term YAML %} stays valid.
+
+Thanks, [@piitaya], [@wendevlin], and [@pcan08], for building it! And thanks, [@laupalombi], for the research and product management, and [@mbb365], for the design. Also, thank you to everyone who took part in the research. ❤️
+
+[@laupalombi]: https://github.com/laupalombi
+[@mbb365]: https://github.com/mbb365
+
+## One notice when a restart is needed
+
+A {% term "custom integration" %} you update from the Marketplace only starts using its new version after a restart of Home Assistant. Until now, each update added its own repair to tell you that, even though one restart is enough for all of them.
+
+You now get a single notice at the top of {% my config title="**Settings**" %}. It tells you which integrations are waiting for a restart, and it has a button to do it right away. The notice stays there until you restart, so you can also do it later. If you want to restart right after an update, that takes one fewer step now.
+
+<img src='/images/blog/2027-01/temp-restart-required.png' alt='Screenshot of the Settings page. A notice at the top says: Restart Home Assistant to apply changes, requested by Spook, with a Restart button. The repairs and the list of settings are below it.' class='no-shadow' />
+
+Other restarts get a notice too:
+
+- **Integrations that can't {% term reload %}** used to tell you only once that they need a restart, or not at all. Now they show up in the notice too.
+- **System reboots**, like after an update of {% term "Home Assistant Operating System" %}, get the same kind of notice, with a reboot button.
+
+You can also automate this. The [**Restart required**](/triggers/homeassistant.restart_required/) and [**Host reboot required**](/triggers/homeassistant.host_reboot_required/) {% term triggers %} have been around since 2026.11, but they are more useful now that the Marketplace and your integrations use the same signal. For example, send a {% term notification %} to your phone when a restart is needed. Or run an automation every night that checks the [**Restart required**](/conditions/homeassistant.restart_required/) {% term condition %}, and restarts Home Assistant while everyone is asleep.
+
+Thanks, [@bramkragten], [@frenck], [@agners], and [@balloob]! And thanks, [@marcinbauer-ohf] and [@matthiasdebaat], for the design.
+
+## Your AI assistant looks after Home Assistant
+
+If you use an AI assistant with Home Assistant, you can now ask it to make a backup, and then tell you what's in tonight's updates.
+
+We're working hard to expand what AI can do in Home Assistant. In the last two releases, we gave your assistant the tools to troubleshoot and to help you set things up. In this release, it can do a lot more:
+
+- **Automations and dashboards.** It can now create, change, and delete {% term automations %}, {% term scripts %}, and {% term scenes %}. Before, it could only read and explain them. If you changed one yourself in the meantime, it won't overwrite your work. It can also create and delete dashboards, and add, change, or delete the views on them.
+- **Updates and backups.** It can make a {% term backup %}, list the updates that are waiting for you, and read their release notes. It can also see what you installed from the Marketplace, and what has an update.
+- **Finding problems.** It can read the logbook to find out what turned on a light, read the {% term diagnostics %} of a device or an integration, and turn on debug logging for a while. It can also check if Home Assistant sees a device on your network. If you use MQTT, it can listen to a topic to check if a device sends messages.
+- **Energy and statistics.** It can add your heat sources and fixed costs to the Energy dashboard, and fix wrong values in your {% term "long-term statistics" %}, like a sudden spike in your usage. It can also tell you which entities take up the most space in your database.
+- **Security.** It can show which users have multi-factor authentication turned on, find old sessions and access tokens, and sign them out. It can never sign out the owner, or the person it is talking to, so you can't lock yourself out.
+
+It can also help with smaller chores, like adding an event to your calendar, creating a timer or schedule {% term helper %}, or changing which entities you expose to your voice assistants. Before it renames or removes an {% term entity %}, it can look up what uses it. And like [KNX](/integrations/knx/) already did, the MQTT and LoRaWAN {% term integrations %} now have AI tools of their own.
+
+### AI is optional
+
+You decide if you use AI in Home Assistant, and what it can do:
+
+- {% term Assist %} has a built-in {% term "conversation agent" %} that works without AI and runs on your own hardware.
+- AI apps like ChatGPT and Claude connect through the [Model Context Protocol](/integrations/mcp_server/) (<abbr title="Model Context Protocol">MCP</abbr>) server, which is turned off by default. You can turn it on under {% my config_ai title="**Settings** > **System** > **AI**" %}. After that, an app that you connect can use all {% term "AI tools" %}, unless you limit which ones it gets or make the server read-only.
+- The [AI tools](/integrations/llm/) that manage Home Assistant are for administrators only. A new AI conversation agent doesn't have them until you select them.
+- You can use an AI model from a cloud provider, or run one on your own hardware, for example with [Ollama](/integrations/ollama/).
+
+The AI tools can change things without asking you first, so make a backup before you give your assistant a big job. If you use a cloud provider, everything the assistant reads goes to that provider. More passwords and keys in your logs and diagnostics are now hidden before the AI sees them, but some can still slip through.
+
+To see what you can ask, and how to set it up, read [Configuring Home Assistant with AI](/common-tasks/general/configuring-with-ai/). For all the ways to use AI, read [AI in Home Assistant](/docs/ai/).
+
+Thanks, [@gjohansson-ST], [@balloob], [@MindFreeze], [@MartinHjelmare], [@farmio], and [@jbouwh]! And thanks, [@nielsrowinbik], for the product management.
+
+## See your whole MQTT setup on a map
+
+With [MQTT](/integrations/mqtt/), your devices and Home Assistant exchange messages through a central broker. When something doesn't work, you want to know which device sends what, and on which topic (the address of a message). For that, you often had to install a separate tool.
+
+Zigbee, Z-Wave, and Matter already had a map of their network, and now MQTT gets one too. It starts at your broker, and goes from there to where your {% term devices %} come from, the devices themselves, their {% term entities %}, and the topics they use.
+
+- Select a device, and everything that isn't connected to it fades.
+- Select a topic to see its latest messages, and new ones as they arrive. It also shows what changed since the previous message.
+- See what a device told Home Assistant about itself, and on which topic.
+- Search the map, or show only what comes from one source, like Zigbee2MQTT.
+- Switch to a tree view if the graph gets too busy.
+
+<img src='/images/blog/2027-01/temp-mqtt-map.png' alt='Screenshot of the MQTT map. The broker is in the middle, connected to its sources, devices, and entities. A lamp from Zigbee2MQTT is selected, so its three topics are shown and everything else is faded. A panel on the right shows the configuration of the lamp.' class='no-shadow' />
+
+To open it, go to {% my config_mqtt title="**Settings** > **Devices & services** > **MQTT** > **Configure**" %} and select **Show map**. The map shows messages and configurations as they are, which can include passwords, so check your screenshots before you share them.
+
+Thanks, [@jbouwh]! And thanks, [@matthiasdebaat], for the help with the design.
+
+## Guest access on a schedule for Matter locks
+
+You could already manage the users and codes of a {% term Matter %} lock from Home Assistant. Now you can also set when someone can use their code, for example every Friday morning for the cleaner, or only this weekend for the house sitter.
+
+There is no dedicated page for schedules yet. You set them with three new {% term actions %}, which you can use in your {% term automations %} and {% term scripts %}, or run from {% my tools_actions title="**Settings** > **Tools** > **Actions**" %}:
+
+- [**Set week day schedule**](/actions/matter.set_week_day_schedule/) lets someone in every week, on the days and times you choose.
+- [**Set year day schedule**](/actions/matter.set_year_day_schedule/) lets someone in once, between two dates and times.
+- [**Set holiday schedule**](/actions/matter.set_holiday_schedule/) changes how the lock itself behaves while you're on vacation.
+
+<img src='/images/blog/2027-01/temp-placeholder-matter-lock-schedule.png' alt='Placeholder for a screenshot of the Set week day schedule action for a Matter lock.' class='no-shadow' />
+
+The lock stores the schedules and checks them against its own clock, so you don't need an automation to turn a code on and off. Not every lock supports schedules, and some support only one or two of the three types. The [**Get lock info**](/actions/matter.get_lock_info/) action tells you what yours can do.
+
+Thanks, [@lboue]! And thanks, [@mkerstner], for the product management.
+
+### More for your Matter devices
+
+Locks aren't the only Matter devices that can do more in this release:
+
+- **Thermostats** let you create, change, and remove presets. You can switch between the schedules stored on the thermostat, like using your weekend schedule on a day off, or hold a temperature for a while without touching the schedule. Which of these you can use depends on your thermostat. Thanks, [@lboue] and [@tomfrenzel]!
+- **EV chargers** that support it can send power from your parked car back to your home or the grid. You can also see how long a charging session took, and how much energy went into the car. Thanks, [@lboue]!
+- **Doorbells and remotes** report their presses in the new standard way. That means they work with the [button triggers](/blog/2026/12/02/release-202612/#buttons-that-do-more) we introduced last month, including double press and hold. Your existing automations keep working, but the old {% term "event entity" %} of a remote is deprecated. Thanks, [@lboue] and [@TheJulianJES]!
+- **Cameras** with a privacy mode get {% term switches %} to turn it on and off, one for the live view and one for recordings. Thanks, [@sfrnw]!
+- **TVs and displays** that support it can show a message from Home Assistant on their screen. "The laundry is done", right in the middle of your movie. This one is so new that it hasn't been tested on a real device yet. If you have one, let us know how it goes! Thanks, [@lboue]!
+
+[@agners]: https://github.com/agners
+[@balloob]: https://github.com/balloob
+[@benep]: https://github.com/benep
+[@bramkragten]: https://github.com/bramkragten
+[@jbouwh]: https://github.com/jbouwh
+[@Jump-333]: https://github.com/Jump-333
+[@klaasnicolaas]: https://github.com/klaasnicolaas
+[@marcinbauer-ohf]: https://github.com/marcinbauer-ohf
+[@matthiasdebaat]: https://github.com/matthiasdebaat
+[@MindFreeze]: https://github.com/MindFreeze
+[@mkerstner]: https://github.com/mkerstner
+[@pcan08]: https://github.com/pcan08
+[@piitaya]: https://github.com/piitaya
+[@sfrnw]: https://github.com/sfrnw
+[@TheJulianJES]: https://github.com/TheJulianJES
+[@tomfrenzel]: https://github.com/tomfrenzel
+[@wendevlin]: https://github.com/wendevlin
+
+## Integrations
+
+Thanks to our community for keeping pace with the new {% term integrations %} and improvements to existing ones! You're all awesome 🥰
+
+### New integrations
+
+We welcome the following new integrations in this release:
+
+- **[Bambu Lab]**, added by [@joostlek] and [@piitaya]  
+  Follow your Bambu Lab 3D printer over your local network. See how far along a print is, when it will be done, and how hot the nozzle and the bed are, or look inside with its camera. If you have an AMS, the unit that holds and switches your filament spools, you can see what is loaded in each slot, and the temperature and humidity inside. You can also get a {% term notification %} when a print finishes, or when the printer needs your attention. To pause, resume, or stop a print from Home Assistant, printers with recent firmware have to be in developer mode.
+
+- **[DVLA Vehicle Enquiry Service]**, added by [@jampez77]  
+  For everyone with a car in the UK: enter your registration number, and keep an eye on when your vehicle tax and MOT (the yearly safety test) run out. You don't need an account. With an {% term automation %}, Home Assistant can remind you a few weeks in advance.
+
+- **[Sony TV RS-232]**, added by [@bbangert]  
+  Control a Sony Bravia TV or professional display through its serial port. Turn it on and off, and change the volume, input, and sound mode, even if the TV isn't on your network. Most consumer models only listen and don't answer, so Home Assistant can't see what you do with the remote. If your TV is on your network, the [Sony Bravia TV](/integrations/braviatv/) integration can read its real {% term state %}.
+
+- **[Zendure]**, added by [@shinecodes-lala]  
+  Monitor and control your Zendure home battery over your local network, without an account. See the power flowing between your solar panels, battery, home, and the grid, and change the power and charge limits. It currently supports the SolarFlow 5 Max.
+
+[@bbangert]: https://github.com/bbangert
+[@jampez77]: https://github.com/jampez77
+[@joostlek]: https://github.com/joostlek
+[@shinecodes-lala]: https://github.com/shinecodes-lala
+[Bambu Lab]: /integrations/bambu_lab
+[DVLA Vehicle Enquiry Service]: /integrations/dvla
+[Sony TV RS-232]: /integrations/sony_tv_rs232
+[Zendure]: /integrations/zendure
+
+### Noteworthy improvements to existing integrations
+
+Existing {% term integrations %} keep getting better too. Here are some of the noteworthy improvements in this release:
+
+- **[MQTT]** can connect directly to a broker on the same machine, through a Unix socket instead of the network. Thanks, [@jbouwh]!
+- **[Tuya]** can start the cleaning cycle of your litter box, set the size of your ice cubes, and tell your EV charger to charge or discharge. Thermostats show the temperature and humidity of their external {% term sensor %}, and energy meters show the energy per channel. You can also set the Eco mode of a thermostat, and the lowest and highest temperature it accepts. Thanks, [@Mephisto090], [@hagerf], [@RayHu0], and [@XiyeNishino]!
+- **[ESPHome]** {% term covers %} can now use the device's own way to toggle, and can stop their tilt halfway. Thanks, [@felipecrs] and [@piitaya]!
+- **[Shelly]** devices that work as a Bluetooth proxy can now filter which Bluetooth messages (advertisements) they pass on. That saves a lot of traffic if you have many proxies, or a slow connection. The Plug PM Gen3 gained a setting for what its LED shows. Thanks, [@epcodijk] and [@thecode]!
+- **[Zigbee Home Automation]** now points out Zigbee routers, the devices that pass on messages for others, that still hold a spot for devices that left your network long ago. The devices you do have can't use those spots. You can find this on the **Network health** page. Thanks, [@hoizi89]!
+- **[Sonos]** Beam Ultra soundbars now have working speech enhancement settings, just like the Arc Ultra. Thanks, [@PeteRager]!
+- **[TP-Link Smart Home]** cameras get a button for each position you saved on the camera, so you can point it at the door with one tap. Thanks, [@mrwogu]!
+- **[LG webOS TV]** can now turn on your TV over the network with Wake-on-LAN, as long as that is enabled on the TV. Before, a TV that was off showed up as unavailable, unless you built an {% term automation %} to turn it on. If you have such an automation, it keeps working. Thanks, [@chicco-carone]!
+- **[Music Assistant]** has a sleep timer that stops the music after a while, or at the end of the chapter. You can also choose a sound preset for each player, change the playback speed of audiobooks and podcasts, and create playlists. Some of these need Music Assistant 2.11 or later. Thanks, [@fmunkes]!
+- **[Music Assistant]**, **[Plex]**, **[Jellyfin]**, and **[Squeezebox (Lyrion Music Server)]** now offer search on the first page of their media browser, so you don't have to go through folders to find an album. Thanks, [@balloob]!
+- **[Reolink]** now supports cameras with several lenses, like the OMVI 3i with its separate pan and tilt lens. Thanks, [@starkillerOG]!
+- **[Wyoming Protocol]** voice satellites now have a list of their voice timers. If you asked for a pasta timer in the kitchen, you can see it on your dashboard, and pause or cancel it there. Thanks, [@synesthesiam]!
+- **[FRITZ!Box Tools]** has an {% term action %} that returns how your mesh network is connected. **[FRITZ!SmartHome]** can tell a radiator thermostat that a window is open, for example based on your own window sensor. Thanks, [@Lamarqe] and [@kugel-]!
+- **[Z-Wave]** devices can opt in to beta firmware, one device at a time, and battery-powered devices let you change how often they wake up. You can also ask a device to report its current values, without having to interview the whole device again. Thanks, [@AlCalzone] and [@raman325]!
+- **[UniFi Network]** lets you turn the internet access of a whole network on and off. For example, turn it off for the kids' network at bedtime, while casting and printing keep working. You can also change the days, times, and dates of your firewall policy schedules, which were added last release. And your gateway can report the results of its speed tests. Thanks, [@dbl-0], [@bhamiltoncx], and [@apo-mak]!
+- **[Tasmota]** devices tell you when a firmware {% term update %} is available. Thanks, [@scop]!
+- AI: **[Google Gemini]** shows how many tokens you use. **[OpenAI]** supports GPT-6.3 Astra, and has an ultrafast mode. **[Anthropic]** gained a fast mode, **[llama.cpp]** can run AI tasks, and **[LiteLLM]** can search the web and lets you set how long a model thinks before it answers. Faster modes usually cost more, so check the prices first. Thanks, [@camann9], [@Shulyaka], [@partymola], [@JulienDeveaux], [@mjkl-gh], and [@Schnurzel700]!
+- **[Ring]** video intercoms got a live view, and cameras can show a snapshot before the recording is ready. Thanks, [@balloob]!
+- **[Broadlink]** can learn a radio frequency remote on a frequency you choose. This helps with remotes that stop sending while you hold the button. Thanks, [@DAB-LABS]!
+- **[SwitchBot Bluetooth]** supports the Keypad Touch, Lock Nano, Outdoor Plug EU, Art Frame 2, and E Ink Photo Magnet. A Bot that presses a button can now be a button in Home Assistant, instead of a switch that stays on forever. **[SwitchBot Cloud]** added the K11+ Pro robot vacuum, two new locks, and the AI Art Frame 2. Thanks, [@burgs], [@SebastianOehm], [@LaurensdeGraaff], [@XiaoLing-git], and [@Onero-testdev]!
+- **[WiZ]** lights with newer firmware only listen to commands that are signed with a key, so Home Assistant could see them but not control them. You can now enter that key, and [the documentation explains how to get it](/integrations/wiz/#signing-key-for-newer-firmware). Thanks, [@giovesoft]!
+- **[Xbox]** tells you when someone unlocks an achievement. Flash the lights. You've earned it. 🎮 Thanks, [@scardus]!
+- **[HP Printer]** shows the ink levels of Smart Tank printers, and the strength of the Wi-Fi signal. Thanks, [@chemelli74]!
+- **[Overkiz]** ovens let you set the cooking mode, the temperature, and the cooking time. Thanks, [@Mincka]!
+- **[Google Assistant]** can show cameras that stream over WebRTC, and knows about your occupancy and motion sensors. Thanks, [@javitonino]!
+- **[VeSync]** devices you add to your account now show up in Home Assistant automatically. And if you change your mind about finishing both baskets of your air fryer at the same time, there's a button for that. 🍟 Thanks, [@KindOfNerdy]!
+- Solar and batteries: **[Enphase Envoy]** controls a standby generator, and **[Growatt]** supports MAX inverters. **[GoodWe Inverter]** can fast charge your battery, for example when energy is cheap. **[Teslemetry]** shows how much energy is in each Powerwall, and lets you limit what goes to and from the grid. **[Sofar]** supports older solar inverters. Thanks, [@catsmanac], [@hasan2733], [@dexterxx-pl], [@Bre77], and [@arturmietek]!
+- **[Proxmox VE]** can shut down a container properly, instead of stopping it abruptly, and shows the network traffic of each node. Thanks, [@CoMPaTech]!
+- **[Xiaomi Miio]** supports the Xiaomi Smart Space Heater S and 1S. Thanks, [@jjprz]!
+- **[KNX]** puts the {% term entities %} it suggests in the right {% term area %}, based on the building structure in your ETS project. It also supports date and time sensors. Thanks, [@Ecronika] and [@farmio]!
+- **[Viessmann ViCare]** can schedule your holiday program, for example from your {% term calendar %}, and read and change the hot water schedule. Each heating circuit is now a {% term device %} of its own, so you can put it in the right {% term area %}. Thanks, [@lackas] and [@languitar]!
+- Energy meters and prices: **[DSMR Smart Meter]** supports meters in Lithuania and Switzerland, and **[Opower]** shows your usage within hours instead of days, for utilities that support it. **[EnergyZero]** shows gas prices with taxes included, and **[Zonneplan]** has an action that returns gas prices. Thanks, [@webmake], [@benrafshoon], [@nythtech-nl], and [@erwindouna]!
+- **[Apple iCloud]** shows how full your storage is, and what takes up the space. Thanks, [@michis0806]!
+- **[YoLink]** now supports more than one home. Thanks, [@colinsurprenant]!
+- **[Starlink]** shows why it isn't connected, like an obstruction or a dish that is still booting. It also shows how many GPS satellites it sees, and has new sensors for alerts. Thanks, [@timboothby]!
+- Electric cars: **[Škoda]** can set the charging current, and shows whether the charging cable is locked. **[E3/DC]** wallboxes let you allow charging, charge on solar only, or charge on a single phase. **[Fuelprices.dk]** now also shows the prices of charging stations in Denmark. Thanks, [@dvx76], [@radicalmachine], [@AlCalzone], and [@MTrab]!
+- **[Yale Access Bluetooth]** can tell you that the lock was used, and how: by hand, with a code, or with the app. This is off by default, because reading the lock's log removes it from the lock, so the Yale app won't show it anymore. Thanks, [@wbyoung]!
+- **[Bosch SHC]** now supports your Hue and LEDVANCE lights, and has a button to mute an alarm that is going off. Thanks, [@mosandlt]!
+- Weather: **[MeteoAlarm]** can be set up with just your location, instead of the exact name of your region, and an action returns all current warnings. **[Foreca Weather]** lets you pick the weather station, and **[GeoSphere Austria]** has an hourly forecast. Thanks, [@mastermc0], [@jjprz], [@EetuPelkonen], and [@killer0071234]!
+- **[Islamic Prayer Times]** has a calendar with all prayers, and sensors for the current and the next prayer. Thanks, [@farooqu]!
+- **[Honeywell Lyric]** thermostats can hold a temperature until a time you choose, and you can add more than one account. Thanks, [@timmo001]!
+- **[Huawei LTE]** routers can start an {% term automation %} when a text message comes in, and show more details about your 5G connection. Thanks, [@GhislainC] and [@testuser7]!
+- **[Devialet]** speakers can now play media from Home Assistant, and you can browse for it. Thanks, [@fwestenberg]!
+- **[EnOcean]** works with older USB dongles that use the ESP2 protocol, like the Eltako FAM-USB. You can also add your binary sensors from the UI now. Thanks, [@eltakoal]!
+- **[La Marzocco]** machines that are connected over Bluetooth now show their boilers as a water heater, with the live temperature. Thanks, [@zweckj]!
+- **[Bosch Alarm]** has a panic alarm button, and lets you leave a point, like a window you want to keep open at night, out of the alarm (bypass). Thanks, [@sanjay900]!
+- **[Intesis Modbus]** started last release with one brand. It now accepts the gateways of eight more: Daikin, Hisense, Hitachi, LG, Mitsubishi Electric, Panasonic, Samsung, and Toshiba. Those eight haven't been tested on real devices yet, so let us know how they work for you. Thanks, [@TimoPtr]!
+
+[@apo-mak]: https://github.com/apo-mak
+[@arturmietek]: https://github.com/arturmietek
+[@benrafshoon]: https://github.com/benrafshoon
+[@bhamiltoncx]: https://github.com/bhamiltoncx
+[@burgs]: https://github.com/burgs
+[@camann9]: https://github.com/camann9
+[@catsmanac]: https://github.com/catsmanac
+[@chicco-carone]: https://github.com/chicco-carone
+[@colinsurprenant]: https://github.com/colinsurprenant
+[@CoMPaTech]: https://github.com/CoMPaTech
+[@DAB-LABS]: https://github.com/DAB-LABS
+[@dbl-0]: https://github.com/dbl-0
+[@dexterxx-pl]: https://github.com/dexterxx-pl
+[@dvx76]: https://github.com/dvx76
+[@Ecronika]: https://github.com/Ecronika
+[@EetuPelkonen]: https://github.com/EetuPelkonen
+[@eltakoal]: https://github.com/eltakoal
+[@epcodijk]: https://github.com/epcodijk
+[@farooqu]: https://github.com/farooqu
+[@felipecrs]: https://github.com/felipecrs
+[@fmunkes]: https://github.com/fmunkes
+[@fwestenberg]: https://github.com/fwestenberg
+[@GhislainC]: https://github.com/GhislainC
+[@giovesoft]: https://github.com/giovesoft
+[@hagerf]: https://github.com/hagerf
+[@hasan2733]: https://github.com/hasan2733
+[@hoizi89]: https://github.com/hoizi89
+[@javitonino]: https://github.com/javitonino
+[@jjprz]: https://github.com/jjprz
+[@JulienDeveaux]: https://github.com/JulienDeveaux
+[@KindOfNerdy]: https://github.com/KindOfNerdy
+[@killer0071234]: https://github.com/killer0071234
+[@kugel-]: https://github.com/kugel-
+[@lackas]: https://github.com/lackas
+[@Lamarqe]: https://github.com/Lamarqe
+[@languitar]: https://github.com/languitar
+[@LaurensdeGraaff]: https://github.com/LaurensdeGraaff
+[@Mephisto090]: https://github.com/Mephisto090
+[@michis0806]: https://github.com/michis0806
+[@Mincka]: https://github.com/Mincka
+[@mjkl-gh]: https://github.com/mjkl-gh
+[@mosandlt]: https://github.com/mosandlt
+[@mrwogu]: https://github.com/mrwogu
+[@nythtech-nl]: https://github.com/nythtech-nl
+[@Onero-testdev]: https://github.com/Onero-testdev
+[@partymola]: https://github.com/partymola
+[@PeteRager]: https://github.com/PeteRager
+[@RayHu0]: https://github.com/RayHu0
+[@sanjay900]: https://github.com/sanjay900
+[@scop]: https://github.com/scop
+[@SebastianOehm]: https://github.com/SebastianOehm
+[@thecode]: https://github.com/thecode
+[@timboothby]: https://github.com/timboothby
+[@wbyoung]: https://github.com/wbyoung
+[@webmake]: https://github.com/webmake
+[@XiaoLing-git]: https://github.com/XiaoLing-git
+[@XiyeNishino]: https://github.com/XiyeNishino
+[@zweckj]: https://github.com/zweckj
+[Anthropic]: /integrations/anthropic
+[Apple iCloud]: /integrations/icloud
+[Bosch Alarm]: /integrations/bosch_alarm
+[Bosch SHC]: /integrations/bosch_shc
+[Broadlink]: /integrations/broadlink
+[Devialet]: /integrations/devialet
+[DSMR Smart Meter]: /integrations/dsmr
+[EnergyZero]: /integrations/energyzero
+[EnOcean]: /integrations/enocean
+[Enphase Envoy]: /integrations/enphase_envoy
+[ESPHome]: /integrations/esphome
+[Foreca Weather]: /integrations/foreca
+[FRITZ!Box Tools]: /integrations/fritz
+[FRITZ!SmartHome]: /integrations/fritzbox
+[GoodWe Inverter]: /integrations/goodwe
+[Google Assistant]: /integrations/google_assistant
+[GeoSphere Austria]: /integrations/zamg
+[Google Gemini]: /integrations/google_generative_ai_conversation
+[Growatt]: /integrations/growatt_server
+[HP Printer]: /integrations/hp_printer
+[Huawei LTE]: /integrations/huawei_lte
+[Islamic Prayer Times]: /integrations/islamic_prayer_times
+[Jellyfin]: /integrations/jellyfin
+[KNX]: /integrations/knx
+[La Marzocco]: /integrations/lamarzocco
+[LG webOS TV]: /integrations/webostv
+[LiteLLM]: /integrations/litellm
+[llama.cpp]: /integrations/llama_cpp
+[MQTT]: /integrations/mqtt
+[Music Assistant]: /integrations/music_assistant
+[OpenAI]: /integrations/openai_conversation
+[Opower]: /integrations/opower
+[Overkiz]: /integrations/overkiz
+[Plex]: /integrations/plex
+[Proxmox VE]: /integrations/proxmoxve
+[Reolink]: /integrations/reolink
+[Ring]: /integrations/ring
+[Shelly]: /integrations/shelly
+[Sofar]: /integrations/sofar
+[Sonos]: /integrations/sonos
+[Squeezebox (Lyrion Music Server)]: /integrations/squeezebox
+[SwitchBot Bluetooth]: /integrations/switchbot
+[SwitchBot Cloud]: /integrations/switchbot_cloud
+[Tasmota]: /integrations/tasmota
+[Teslemetry]: /integrations/teslemetry
+[TP-Link Smart Home]: /integrations/tplink
+[Tuya]: /integrations/tuya
+[UniFi Network]: /integrations/unifi
+[Viessmann ViCare]: /integrations/vicare
+[Wyoming Protocol]: /integrations/wyoming
+[WiZ]: /integrations/wiz
+[Xbox]: /integrations/xbox
+[Xiaomi Miio]: /integrations/xiaomi_miio
+[Yale Access Bluetooth]: /integrations/yalexs_ble
+[YoLink]: /integrations/yolink
+[Z-Wave]: /integrations/zwave_js
+[Zigbee Home Automation]: /integrations/zha
+[Zonneplan]: /integrations/zonneplan
+[Škoda]: /integrations/skoda
+
+### Integration quality scale achievements
+
+One thing we are incredibly proud of in Home Assistant is our [integration quality scale]. This scale helps us and our contributors to ensure integrations are of high quality, maintainable, and provide the best possible user experience.
+
+This release, we celebrate several {% term integrations %} that have improved their quality scale:
+
+- **20 integrations reached platinum** 🏆
+  - [A Better Routeplanner], thanks to [@mtandersson]
+  - [AnyList], thanks to [@BookCatKid]
+  - [Bluesound], thanks to [@LouisChrist]
+  - [E3/DC], thanks to [@AlCalzone]
+  - [ENGIE Belgium], thanks to [@DaanVervacke]
+  - [INDI Allsky], thanks to [@TN-1]
+  - [Intesis Modbus], thanks to [@TimoPtr]
+  - [iZone], thanks to [@Swamp-Ig]
+  - [Libre Hardware Monitor], thanks to [@Sab44]
+  - [London Air], thanks to [@MichaelMKKelly] and [@tr4nt0r]
+  - [MELCloud Home], thanks to [@erwindouna]
+  - [MeteoAlarm], thanks to [@mastermc0]
+  - [myUplink], thanks to [@astrandb] and [@Vortitron]
+  - [NINA], thanks to [@DeerMaximum]
+  - [Palazzetti], thanks to [@dotvav]
+  - [Roth Touchline], thanks to [@mnordseth]
+  - [SilverCrest Infrared], thanks to [@tr4nt0r]
+  - [System Bridge], thanks to [@timmo001]
+  - [Tractive], thanks to [@bieniu]
+  - [Velbus], thanks to [@cereal2nd]
+
+- **4 integrations reached gold** 🥇
+  - [Holiday], thanks to [@gjohansson-ST]
+  - [Image Collection], thanks to [@karwosts]
+  - [LibreSync], thanks to [@drsound]
+  - [Schlage], thanks to [@dknowles2]
+
+- **16 integrations reached silver** 🥈
+  - [Airthings BLE], thanks to [@LaStrada]
+  - [ecosmart], thanks to [@JamesFromIT]
+  - [Fuelprices.dk], thanks to [@MTrab]
+  - [Honeywell Total Connect Comfort (Europe)], thanks to [@zxdavb] and [@tr4nt0r]
+  - [IRM KMI Weather Belgium], thanks to [@YP30]
+  - [Karakeep], thanks to [@JamesFromIT]
+  - [LOQED Touch Smart Lock], thanks to [@mikewoudenberg]
+  - [Ridder HortiMaX Pro], thanks to [@JamesFromIT]
+  - [Starlink], thanks to [@mastermc0]
+  - [System monitor], thanks to [@gjohansson-ST]
+  - [TP-Link Omada], thanks to [@JamesFromIT]
+  - [Trimlight], thanks to [@JamesFromIT]
+  - [VeSync], thanks to [@cdnninja]
+  - [WeatherFlow], thanks to [@mikeodr]
+  - [Willow], thanks to [@JamesFromIT]
+  - [Xiaomi Weather], thanks to [@aryamangodara]
+
+- **5 integrations reached bronze** 🥉
+  - [Deutscher Wetterdienst (DWD) Weather Warnings], thanks to [@stephan192]
+  - [Emby], thanks to [@mezz64] and [@jpbede]
+  - [Honeywell Lyric], thanks to [@timmo001]
+  - [Trafikverket Ferry], thanks to [@Vortitron]
+  - [Trafikverket Train], thanks to [@Vortitron]
+
+This is a huge achievement for these integrations and their maintainers. The effort and dedication required to reach these quality levels is significant, as it involves extensive testing, documentation, error handling, and often complete rewrites of parts of the integration.
+
+A big thank you to all the contributors involved! 👏
+
+[integration quality scale]: /docs/quality_scale/
+[@AlCalzone]: https://github.com/AlCalzone
+[@aryamangodara]: https://github.com/aryamangodara
+[@astrandb]: https://github.com/astrandb
+[@bieniu]: https://github.com/bieniu
+[@BookCatKid]: https://github.com/BookCatKid
+[@cdnninja]: https://github.com/cdnninja
+[@cereal2nd]: https://github.com/cereal2nd
+[@DaanVervacke]: https://github.com/DaanVervacke
+[@DeerMaximum]: https://github.com/DeerMaximum
+[@drsound]: https://github.com/drsound
+[@dknowles2]: https://github.com/dknowles2
+[@dotvav]: https://github.com/dotvav
+[@erwindouna]: https://github.com/erwindouna
+[@gjohansson-ST]: https://github.com/gjohansson-ST
+[@JamesFromIT]: https://github.com/JamesFromIT
+[@karwosts]: https://github.com/karwosts
+[@LaStrada]: https://github.com/LaStrada
+[@LouisChrist]: https://github.com/LouisChrist
+[@mastermc0]: https://github.com/mastermc0
+[@MichaelMKKelly]: https://github.com/MichaelMKKelly
+[@mikeodr]: https://github.com/mikeodr
+[@mikewoudenberg]: https://github.com/mikewoudenberg
+[@mnordseth]: https://github.com/mnordseth
+[@mtandersson]: https://github.com/mtandersson
+[@MTrab]: https://github.com/MTrab
+[@Sab44]: https://github.com/Sab44
+[@stephan192]: https://github.com/stephan192
+[@Swamp-Ig]: https://github.com/Swamp-Ig
+[@timmo001]: https://github.com/timmo001
+[@testuser7]: https://github.com/testuser7
+[@Schnurzel700]: https://github.com/Schnurzel700
+[@TimoPtr]: https://github.com/TimoPtr
+[@TN-1]: https://github.com/TN-1
+[@tr4nt0r]: https://github.com/tr4nt0r
+[@Vortitron]: https://github.com/Vortitron
+[@YP30]: https://github.com/YP30
+[@zxdavb]: https://github.com/zxdavb
+[A Better Routeplanner]: /integrations/abrp
+[Airthings BLE]: /integrations/airthings_ble
+[AnyList]: /integrations/any_list
+[Bluesound]: /integrations/bluesound
+[Deutscher Wetterdienst (DWD) Weather Warnings]: /integrations/dwd_weather_warnings
+[E3/DC]: /integrations/e3dc
+[ecosmart]: /integrations/ecosmart
+[ENGIE Belgium]: /integrations/engie_be
+[Fuelprices.dk]: /integrations/fuelprices_dk
+[Holiday]: /integrations/holiday
+[Honeywell Lyric]: /integrations/lyric
+[Honeywell Total Connect Comfort (Europe)]: /integrations/evohome
+[Image Collection]: /integrations/collection_image
+[INDI Allsky]: /integrations/indi_allsky
+[Intesis Modbus]: /integrations/intesis_modbus
+[IRM KMI Weather Belgium]: /integrations/irm_kmi
+[iZone]: /integrations/izone
+[Karakeep]: /integrations/karakeep
+[Libre Hardware Monitor]: /integrations/libre_hardware_monitor
+[LibreSync]: /integrations/libresync
+[London Air]: /integrations/london_air
+[LOQED Touch Smart Lock]: /integrations/loqed
+[MELCloud Home]: /integrations/melcloud_home
+[MeteoAlarm]: /integrations/meteoalarm
+[myUplink]: /integrations/myuplink
+[NINA]: /integrations/nina
+[Palazzetti]: /integrations/palazzetti
+[Ridder HortiMaX Pro]: /integrations/hortimax
+[Roth Touchline]: /integrations/touchline
+[Schlage]: /integrations/schlage
+[SilverCrest Infrared]: /integrations/silvercrest_infrared
+[Starlink]: /integrations/starlink
+[System Bridge]: /integrations/system_bridge
+[System monitor]: /integrations/systemmonitor
+[TP-Link Omada]: /integrations/tplink_omada
+[Tractive]: /integrations/tractive
+[Trafikverket Ferry]: /integrations/trafikverket_ferry
+[Trafikverket Train]: /integrations/trafikverket_train
+[Trimlight]: /integrations/trimlight
+[Velbus]: /integrations/velbus
+[VeSync]: /integrations/vesync
+[WeatherFlow]: /integrations/weatherflow
+[Willow]: /integrations/willow
+[Xiaomi Weather]: /integrations/xiaomi_weather
+
+### Now available to set up from the UI
+
+While most {% term integrations %} can be set up directly from the Home Assistant user interface, some were only available using YAML configuration. We keep moving more integrations to the UI, making them more accessible for everyone to set up and use.
+
+The following integrations are now available via the Home Assistant UI:
+
+- **[Emby]**, done by [@jpbede]
+- **[Google Wifi]**, done by [@EReaso]
+- **[Honeywell Total Connect Comfort (Europe)]**, done by [@zxdavb]
+- **[Iperf3]**, done by [@tr4nt0r]
+- **[SNMP]**, done by [@IsaccoBenedetti]
+- **[Sony Projector]**, done by [@johnmschoonover]
+- **[Tank Utility]**, done by [@krismolendyke]
+- **[ZoneMinder]**, done by [@chemelli74]
+
+[@chemelli74]: https://github.com/chemelli74
+[@EReaso]: https://github.com/EReaso
+[@IsaccoBenedetti]: https://github.com/IsaccoBenedetti
+[@johnmschoonover]: https://github.com/johnmschoonover
+[@jpbede]: https://github.com/jpbede
+[@krismolendyke]: https://github.com/krismolendyke
+[Emby]: /integrations/emby
+[Google Wifi]: /integrations/google_wifi
+[Iperf3]: /integrations/iperf3
+[SNMP]: /integrations/snmp
+[Sony Projector]: /integrations/sony_projector
+[Tank Utility]: /integrations/tank_utility
+[ZoneMinder]: /integrations/zoneminder
+
+### Farewell to the following
+
+Time for a little cleaning. The following {% term "integration" "integrations" %} are no longer available as of this release:
+
+- **Brunt Blind Engine** has been removed. Brunt has ceased operations, and the cloud service the integration depended on is no longer available. Thanks, [@tr4nt0r]!
+
+## Other noteworthy changes
+
+There is even more packed into this release. Here are some of the other changes worth a mention:
+
+- **Faster dashboards.** When the state of an entity changes, only the cards that use it are updated, instead of the whole dashboard. Changes that arrive together are also handled together, and your dashboard no longer jumps around while cards are loading. Thanks, [@MindFreeze], [@felipecrs], and [@timmo001]!
+- **See the run that went wrong.** Home Assistant keeps the traces of the last few runs of each {% term automation %}, so you can look back at what happened. If an automation runs often, the trace you needed was usually already gone. Traces are now kept per result, so a failed run is no longer pushed out by the ones that went fine. From [this WTH](https://community.home-assistant.io/t/wth-cant-trace-view-be-easier-when-it-gets-triggered-lots-of-times/802505). Thanks, [@karwosts]!
+- **Turn off a whole group of automations.** Group your automations by {% term category %}, {% term area %}, or state, and enable or disable all of them at once from the menu of the group. Christmas lights, see you next year. 🎄 Thanks, [@luismanuel001]!
+- **Clearer blueprint errors.** When a {% term blueprint %} input has a problem, the error now shows at that input. Thanks, [@emontnemery]!
+- **See why an entity isn't available.** The {% term "more info dialog" %} of an unavailable {% term entity %} now explains why: it's disabled, its {% term integration %} can't connect, or it doesn't exist anymore. It also tells you what you can do about it. Thanks, [@wendevlin]!
+- **Get directions.** The menu of the {% term "more info dialog" %} has a **Directions** option for everything that has a location, like a person or a {% term zone %}. It opens the route in a maps app or on a map website. Thanks, [@nachogarcia]!
+- **Louder voice replies.** The replies of a {% term "voice satellite" %} were a lot quieter than music at the same volume. They are now louder, so you can hear the answer without turning up the music. Thanks, [@marcelveldt]!
+- **"Mmhmm?"** If you use the [next generation of voice](/integrations/voice_support/) preview and pause after the wake word, {% term Assist %} now lets you know it's listening. Thanks, [@synesthesiam]!
+- **Talk directly to an AI.** Some AI models understand speech and talk back by themselves, without a separate {% term STT "speech-to-text" %} and {% term TTS "text-to-speech" %} step. {% term Assist %} can now work with them. The first {% term "conversation agents" %} that support this come from the [Google Gemini](/integrations/google_generative_ai_conversation/) and [Google Assistant SDK](/integrations/google_assistant_sdk/) integrations. Thanks, [@synesthesiam], [@balloob], and [@tronikos]!
+- **See what depends on an integration.** The page of an {% term integration %} now lists the other integrations that use it. For example, if Frigate uses MQTT, Home Assistant warns you about that before you delete your last MQTT entry. Thanks, [@felipecrs]!
+- **Ignore all discovered devices.** If your neighbor's new speakers fill up your list of {% term discovery "discovered devices" %}, you can now ignore all of them at once. Thanks, [@Jump-333]!
+- **More filters.** Last release, you could filter on items without an area. Now you can also find everything without a {% term device %}, {% term label %}, {% term category %}, or blueprint. Thanks, [@lexpostma] and [@marcinbauer-ohf]!
+- **Marketplace pages in your language.** If the maker of a {% term "custom integration" %} has translated its description (the README), you now see it in the language of your Home Assistant. You can also filter on how an integration connects, like Zigbee or Bluetooth. Thanks, [@alexhass] and [@balloob]!
+- **Icons and pictures from a template.** {% term template "Template" %} {% term helpers %} you create in the UI can now have a template for their icon and picture. Before, you needed {% term YAML %} for that. Thanks, [@Petro31]!
+- **Easier periods for History Stats.** To see how long the TV was on today, the [History Stats](/integrations/history_stats/) {% term helper %} now lets you pick **Today**, **Yesterday**, or a rolling window, without writing {% term templates %}. Thanks, [@karwosts]!
+- **Sunrise and sunset for Times of the Day.** You can now let a [Times of the Day](/integrations/tod/) helper start or end at sunrise or sunset from the UI. Thanks, [@andrew-codechimp]!
+- **Your own date format.** Your profile now lets you build your own date format, including `YYYY-MM-DD`. From [this WTH](https://community.home-assistant.io/t/wth-is-iso-8601-date-format-not-available/1033577). Thanks, [@gjohansson-ST]!
+- **Clean up old database files.** If Home Assistant can't read its database file, it sets the file aside and starts a new one. Those old files can take up gigabytes without you knowing. A repair now tells you about them, and can delete them for you. Thanks, [@erwindouna]!
+- **Diagrams in the Markdown card.** The [Markdown card](/dashboards/markdown/) can now draw diagrams that you describe in text, using [Mermaid](https://mermaid.js.org/). With a {% term template %}, your diagram can show live {% term states %}. Thanks, [@timmo001]!
+- **Occupancy for your areas.** You can now pick one occupancy sensor for each {% term area %}, next to the temperature and humidity sensors. Nothing uses it yet, as this is preparation for later releases. Thanks, [@matthiasdebaat] and [@nathanlburns]!
+
+### A friendlier schedule editor
+
+If you wanted the same time block from Monday to Friday in a [schedule](/integrations/schedule/) {% term helper %}, you had to draw it five times.
+
+The new editor shows your week as a timeline, with one track for each day:
+
+- Tap a day to add a time block. Drag the block to move it, or drag its edges to make it longer or shorter.
+- Pick the days a block applies to, or copy a whole day to other days.
+- On a keyboard, select a block and use the arrow keys to move it, <kbd>Shift</kbd> and the arrow keys to change its end time, <kbd>Enter</kbd> to edit it, or <kbd>Delete</kbd> to delete it.
+
+If your schedule is defined in {% term YAML %}, you can now see its timeline as well. You still change it in YAML.
+
+<img src='/images/blog/2027-01/temp-schedule-editor.png' alt='Screenshot of the new schedule editor. On the right, a timeline from Monday to Sunday with a time block from 8:00 to 17:00 on Monday, Thursday, and Friday. On the left, the editor of the selected block, with the start and end time and the days it applies to.' class='no-shadow' />
+
+Thanks, [@zweckj]! And thanks, [@mbb365], for the design.
+
+### Waiting in automations without templates
+
+An automation can wait until a door closes, for example. If you wanted it to send you a message when that took too long, you needed an if-then block and a {% term template %} with a variable that nobody could remember.
+
+Now, if you set a timeout on **Wait for a trigger** or **Wait for a template**, you get two slots in the editor:
+
+- **On complete** runs when what you were waiting for happened.
+- **On timeout** runs when it took too long.
+
+Your existing {% term automations %} keep working the way they do now.
+
+<img src='/images/blog/2027-01/temp-wait-on-timeout.png' alt='Screenshot of the automation editor with a Wait for a template action that has a timeout of one minute. Below it are two slots, On complete and On timeout, each with its own action and an Add action button.' class='no-shadow' />
+
+Thanks, [@karwosts]! And thanks, [@nielsrowinbik], for helping to shape how it works.
+
+### Hide what you don't need
+
+The maintenance, climate, lights, and security pages are filled automatically. You can now hide the tiles you don't need there, like the battery level of an old remote.
+
+Select the pencil on one of those pages, and every tile gets an eye icon. Select it to hide the tile, or to show it again. Tiles you hide on the maintenance and security pages also disappear from the summary on your **Home** dashboard. Lights you hide no longer count as on, and no longer react to the buttons of their {% term area %} on the lights page.
+
+On the security page, you can now also change your favorites and active alerts on the page itself.
+
+<img src='/images/blog/2027-01/temp-security-edit-mode.png' alt='Screenshot of the security page in edit mode. Each tile has an eye icon. The tile of the freezer door has a dotted border and a crossed-out eye, because it is hidden. The Favorites and Active alerts sections have a pencil icon.' class='no-shadow' />
+
+Thanks, [@maartenla]!
+
+### A new States tool
+
+The {% my tools_states title="**States** tool" %} shows the state and attributes of every {% term entity %}. In a home with a few thousand entities, that was one very long page, so we rebuilt it from scratch:
+
+- Select an entity to open its details next to the list. There you can copy a value, look at the history, or set a {% term state %}.
+- Find an entity by its name, {% term area %}, {% term device %}, {% term integration %}, state, or attributes.
+- Choose which columns you see, and drag them to the width you want. Your choices and filters are still there when you come back.
+
+<img src='/images/blog/2027-01/temp-states-tool.png' alt='Screenshot of the new States tool. The list shows the entities that match a search for air quality, with columns for the name, entity ID, state, device, area, and attributes. The first entity is selected, and a sidebar shows its state, when it last changed, and its attributes.' class='no-shadow' />
+
+Thanks, [@timmo001]!
+
+### New tile card features
+
+The tile card got two new features. The first is a progress bar for your timers, so you can see how much time is left. Thanks, [@Jump-333]!
+
+<img src='/images/blog/2027-01/temp-timer-progress-bar.png' alt='Screenshot of a tile card of a running timer with 16 seconds left. A progress bar below it is a little over half full.' class='no-shadow' />
+
+The second lets you set a time on the card itself, like when the heating should start or your alarm goes off, without opening a dialog. Thanks, [@timmo001]!
+
+<img src='/images/blog/2027-01/temp-set-time-feature.png' alt='Screenshot of the settings of the time feature of a tile card, with the time format set to 24 hours. The preview shows a tile card with the hour and the minutes in two menus.' class='no-shadow' />
+
+### Find integrations that work with Home Assistant
+
+The **Add device or integration** dialog now has two new collections at the top of the list, which you could only find on our website before. **Works with Home Assistant** shows the brands that are part of our [certification program](https://works-with.home-assistant.io/). **Featured** shows the integrations we like to highlight.
+
+<img src='/images/blog/2027-01/temp-integration-collections.png' alt='Screenshot of the Add device or integration dialog. The menu on the left has Featured, Works with Home Assistant, and All integrations at the top of the Browse section, followed by the categories.' class='no-shadow' />
+
+Thanks, [@wendevlin]!
+
+### Image collections
+
+The [Image Collection](/integrations/collection_image/) {% term integration %} shows your own pictures, for example on an old tablet on the wall or a small e-paper display. It used to be called Collection image, and it's now a lot easier to use.
+
+Go to {% my media_browser title="**Media**" %}, open **Collections**, and create one from the pictures and folders you choose. Before, you could only pick entire folders. You can also change or delete a collection there. Deleting one doesn't touch the pictures themselves.
+
+<img src='/images/blog/2027-01/temp-image-collection.png' alt='Screenshot of an image collection called Weekend photos in the media browser, with three pictures. At the top is an Edit collection button, and the open menu has an option to delete the collection.' class='no-shadow' />
+
+Thanks, [@balloob]!
+
+[@alexhass]: https://github.com/alexhass
+[@lexpostma]: https://github.com/lexpostma
+[@luismanuel001]: https://github.com/luismanuel001
+[@maartenla]: https://github.com/maartenla
+[@marcelveldt]: https://github.com/marcelveldt
+[@nachogarcia]: https://github.com/nachogarcia
+[@nathanlburns]: https://github.com/nathanlburns
+[@nielsrowinbik]: https://github.com/nielsrowinbik
+[@Petro31]: https://github.com/Petro31
+[@tronikos]: https://github.com/tronikos
+
+## Need help? Join the community
+
+Home Assistant has a great community of users who are all more than willing to help each other out. So, join us!
+
+Our very active [Discord chat server](/join-chat) is an excellent place to be, and don't forget to join our amazing [forums](https://community.home-assistant.io/).
+
+Found a bug or issue? Please report it in our [issue tracker](https://github.com/home-assistant/core/issues) to get it fixed! Or check [our help page](/help) for guidance on more places you can go.
+
+Are you more into email? [Sign up for the Open Home Foundation Newsletter](/newsletter) to get the latest news about features, things happening in our community, and other projects that support the Open Home straight into your inbox.
+
+## Backward-incompatible changes
+
+We do our best to avoid making changes to existing functionality that might unexpectedly impact your Home Assistant installation. Unfortunately, sometimes it is inevitable.
+
+We always make sure to document these changes to make the transition as easy as possible for you. This release has the following backward-incompatible changes:
+
+{% details "Airly" %}
+
+The values of the `level` attribute for the `Common air quality index` sensor have changed so they can be translated:
+- from `very low` to `very_low`
+- from `very high` to `very_high`
+
+If you use these attribute values in automations, scripts, or {% term templates %}, update them to the new values.
+
+([@bieniu] - [#196953]) ([Airly documentation])
+
+[#196953]: https://github.com/home-assistant/core/pull/196953
+[Airly documentation]: /integrations/airly/
+
+{% enddetails %}
+
+{% details "Airobot" %}
+
+The Airobot **Device uptime** sensor now uses the `uptime` device class instead of `timestamp`. Its state is unchanged. Update anything that relies on the `device_class` attribute being `timestamp`.
+
+([@elupus] - [#198316]) ([Airobot documentation])
+
+[@elupus]: https://github.com/elupus
+[#198316]: https://github.com/home-assistant/core/pull/198316
+[Airobot documentation]: /integrations/airobot/
+
+{% enddetails %}
+
+{% details "Assist Satellite, Home Assistant Link, Timer list, and Wyoming Protocol" %}
+
+Reloading the Wyoming integration now clears its active and paused timers, because timers belong to the timer list entity. Avoid reloading while timers are running, or recreate them after the reload. Timers remain in memory only and are also lost on restart.
+
+([@synesthesiam] - [#193494]) ([Assist Satellite documentation]) ([Home Assistant Link documentation]) ([Timer list documentation]) ([Wyoming Protocol documentation])
+
+[@synesthesiam]: https://github.com/synesthesiam
+[#193494]: https://github.com/home-assistant/core/pull/193494
+[Assist Satellite documentation]: /integrations/assist_satellite/
+[Home Assistant Link documentation]: /integrations/cloud/
+[Timer list documentation]: /integrations/timer_list/
+[Wyoming Protocol documentation]: /integrations/wyoming/
+
+{% enddetails %}
+
+{% details "Azure DevOps" %}
+
+The Azure DevOps latest build sensor no longer has attributes. Use the separate latest build sensors instead: ID, reason, result, source branch, source version, queue time, start time, finish time, and URL. These sensors have been available since Home Assistant 2024.7. Some of them are disabled by default. You can enable them in the settings of the entity.
+
+The status, definition ID, and definition name attributes have no replacement.
+
+([@gjohansson-ST] - [#198108]) ([Azure DevOps documentation])
+
+[#198108]: https://github.com/home-assistant/core/pull/198108
+[Azure DevOps documentation]: /integrations/azure_devops/
+
+{% enddetails %}
+
+{% details "Belkin WeMo" %}
+
+Each outlet of a Digital Loggers power switch now has its own device in the Belkin WeMo integration, below a device for the power switch. Before, all outlets of a power switch shared one device, which was named after one of the outlets and hid the switch of that outlet.
+
+Actions and automations that target the device of the power switch, for example to turn all of its outlets on or off, no longer reach any outlet. Target the outlet devices or their switch entities instead, or put the outlets in an area or a label and target that. The new outlet devices take over the area, the labels, and the disabled state of the power switch device.
+
+([@ausil] - [#197563]) ([Belkin WeMo documentation])
+
+[@ausil]: https://github.com/ausil
+[#197563]: https://github.com/home-assistant/core/pull/197563
+[Belkin WeMo documentation]: /integrations/wemo/
+
+{% enddetails %}
+
+{% details "Bond" %}
+
+The names of some Bond entities change. In English, the names of buttons, up lights, and down lights now use sentence case, for example "Stop actions" instead of "Stop Actions". In other languages these names, and the name of a fireplace's light, can now be translated. If you renamed a Bond entity before Home Assistant 2026.11, its `friendly_name` attribute may now start with the device name.
+
+The {% term "entity IDs" %} of your existing entities do not change. If a {% term template %} or voice command uses one of these names, update it, or add the old name as an alias.
+
+([@briandconnelly] - [#199886]) ([Bond documentation])
+
+[@briandconnelly]: https://github.com/briandconnelly
+[#199886]: https://github.com/home-assistant/core/pull/199886
+[Bond documentation]: /integrations/bond/
+
+{% enddetails %}
+
+{% details "Brunt Blind Engine" %}
+
+Brunt has ceased operations and its cloud API is no longer available. The Brunt Blind Engine integration is therefore removed from Home Assistant.
+
+([@tr4nt0r] - [#197611]) ([Brunt Blind Engine documentation])
+
+[#197611]: https://github.com/home-assistant/core/pull/197611
+[Brunt Blind Engine documentation]: /integrations/brunt/
+
+{% enddetails %}
+
+{% details "CoolMasterNet" %}
+
+The CoolMaster climate entities no longer show fan speeds that the integration does not support. Support for these speeds was deprecated in Home Assistant 2026.3, and since then Home Assistant has logged a warning when a unit reported one.
+
+The fan mode now only shows low, medium, high, or auto. If your unit reports another speed, for example very low or top, the fan mode is empty. Update automations, scripts, and {% term templates %} that check for these speeds. You can still select the supported speeds.
+
+([@gjohansson-ST] - [#198156]) ([CoolMasterNet documentation])
+
+[#198156]: https://github.com/home-assistant/core/pull/198156
+[CoolMasterNet documentation]: /integrations/coolmaster/
+
+{% enddetails %}
+
+{% details "DLNA Digital Media Renderer, OwnTone, Denon HEOS, and Media player" %}
+
+The `media_player.play_media` action no longer accepts `true` or `false` for `enqueue`. Since Home Assistant 2022.6, these values have logged a deprecation warning. Update your automations and scripts: use `enqueue: add` instead of `enqueue: true`, and `enqueue: play` instead of `enqueue: false`.
+
+([@gjohansson-ST] - [#199018]) ([DLNA Digital Media Renderer documentation]) ([OwnTone documentation]) ([Denon HEOS documentation]) ([Media player documentation])
+
+[#199018]: https://github.com/home-assistant/core/pull/199018
+[DLNA Digital Media Renderer documentation]: /integrations/dlna_dmr/
+[OwnTone documentation]: /integrations/forked_daapd/
+[Denon HEOS documentation]: /integrations/heos/
+[Media player documentation]: /integrations/media_player/
+
+{% enddetails %}
+
+{% details "DSMR Smart Meter" %}
+
+The option to set the update interval of the DSMR integration has been removed. Every value your smart meter sends is now processed. Before, updates received between two intervals were dropped.
+
+Smart meters send updates often: every 5 to 10 seconds, and newer meters every second. This can make your Home Assistant database grow faster. If storage space is limited, consider keeping fewer days of history.
+
+([@tr4nt0r] - [#191776]) ([DSMR Smart Meter documentation])
+
+[#191776]: https://github.com/home-assistant/core/pull/191776
+[DSMR Smart Meter documentation]: /integrations/dsmr/
+
+{% enddetails %}
+
+{% details "Duotecno" %}
+
+Home Assistant now follows the unit configuration that your installer stored on the Duotecno gateway. Two kinds of units that had an entity before no longer get one:
+
+- Units that are hidden from the Duotecno apps. A unit is hidden when its name starts with a comma, or when "visible in apps" is turned off for it in the Duotecno configuration software.
+- Units that are missing from the configuration on the gateway, or that belong to a module that is disabled there, for example because the configuration wasn't updated after a module was added.
+
+If you use one of these entities in a dashboard or automation, it will stop working after this update. To get it back, make the unit visible (remove the comma at the start of its name, or turn on "visible in apps") or update the configuration on the gateway with the Duotecno configuration software, and then reload the Duotecno integration. Units you make visible will also show up in the Duotecno apps.
+
+([@coorenskevin] - [#198008]) ([Duotecno documentation])
+
+[@coorenskevin]: https://github.com/coorenskevin
+[#198008]: https://github.com/home-assistant/core/pull/198008
+[Duotecno documentation]: /integrations/duotecno/
+
+{% enddetails %}
+
+{% details "ecobee" %}
+
+The ecobee Volatile organic compounds (`VOC`) sensor now reports its unit of measurement as `ppb` (`volatile_organic_compounds_parts` device class) instead of `µg/m³` (`volatile_organic_compounds` device class) to match the values returned by the ecobee API.
+
+Existing {% term "entity IDs" %} and numerical state values are unchanged. However, because `µg/m³` and `ppb` are incompatible unit classes, Home Assistant will stop recording {% term "long-term statistics" %} for existing ecobee VOC sensors and show a unit mismatch issue until you resolve it. Go to {% my tools_statistics title="**Settings** > **Tools** > **Statistics**" %}, select **Fix issue** next to the ecobee VOC sensor, and update the unit of historical statistics to `ppb` without converting values. Update any automations or {% term templates %} that filter on `device_class: volatile_organic_compounds` or `unit_of_measurement: µg/m³`.
+
+([@don-petry] - [#198149]) ([ecobee documentation])
+
+[@don-petry]: https://github.com/don-petry
+[#198149]: https://github.com/home-assistant/core/pull/198149
+[ecobee documentation]: /integrations/ecobee/
+
+{% enddetails %}
+
+{% details "Emby" %}
+
+The default names of Emby media players no longer start with "Emby". For example, "Emby Living room TV" is now "Living room TV". Entity IDs stay the same, and media players you renamed yourself keep their name.
+
+Voice commands that use the old name, such as "pause Emby Living room TV", can stop working in Assist, Google Home, and Amazon Alexa. Templates and automations that use the old friendly name also need to be updated.
+
+Use the new name in your voice commands, or [add the old name as an alias](/voice_control/aliases/#adding-an-alias-of-an-entity) of the media player. Amazon Alexa only uses the first alias, so for Alexa, also turn off the default name in the **Aliases** list and move the old name to the top.
+
+Each Emby client is now its own device, and its media player takes the name of that device.
+
+([@jpbede] - [#199321]) ([Emby documentation])
+
+[#199321]: https://github.com/home-assistant/core/pull/199321
+[Emby documentation]: /integrations/emby/
+
+---
+
+The `media_season` and `media_episode` attributes of Emby media players are now strings, for example `"1"`, instead of numbers. `media_duration` and `media_position` are now whole seconds instead of fractions of a second.
+
+If a template or automation compares `media_season` or `media_episode` to a number, compare it to a string instead, or convert it with `| int`.
+
+([@mezz64] - [#200493]) ([Emby documentation])
+
+[@mezz64]: https://github.com/mezz64
+[#200493]: https://github.com/home-assistant/core/pull/200493
+
+{% enddetails %}
+
+{% details "EnOcean" %}
+
+EnOcean {% term binary_sensors "binary sensors" %} are now set up in the UI. Setting them up in {% term YAML %} is deprecated, and will stop working in Home Assistant 2027.7. Lights, sensors, and switches are not affected yet, so keep their YAML.
+
+Your binary sensors are imported automatically and keep their {% term "entity IDs" %}. A repair issue asks you to remove the entries with `platform: enocean` under `binary_sensor` from your {% term "`configuration.yaml`" %} file. To add a new one, select **Add device** on the EnOcean integration.
+
+If you have several binary sensors with the same `id` but a different device class, only one of them is imported, and you can't choose which one. The others stop working with this release. Each of them gets a repair issue that asks you to remove it from your YAML.
+
+([@eltakoal] - [#193972]) ([EnOcean documentation])
+
+[#193972]: https://github.com/home-assistant/core/pull/193972
+[EnOcean documentation]: /integrations/enocean/
+
+{% enddetails %}
+
+{% details "ESPHome and Radio frequency" %}
+
+Radio frequency receiver entities now only update their state (the last received timestamp) when an integration using the receiver recognizes the signal. Signals from unknown remotes, other devices, or noise no longer change the receiver state, so automations that trigger on any state change of a radio frequency receiver no longer fire for them.
+
+([@abmantis] - [#196465]) ([ESPHome documentation]) ([Radio frequency documentation])
+
+[@abmantis]: https://github.com/abmantis
+[#196465]: https://github.com/home-assistant/core/pull/196465
+[ESPHome documentation]: /integrations/esphome/
+[Radio frequency documentation]: /integrations/radio_frequency/
+
+{% enddetails %}
+
+{% details "Fast.com" %}
+
+A failed download test now makes the Fast.com sensors unavailable. Before, the download sensor reported `0`. If you have an automation that uses `0` to detect a failed test, change it to check for `unavailable` instead.
+
+([@roquerodrigo] - [#199486]) ([Fast.com documentation])
+
+[@roquerodrigo]: https://github.com/roquerodrigo
+[#199486]: https://github.com/home-assistant/core/pull/199486
+[Fast.com documentation]: /integrations/fastdotcom/
+
+{% enddetails %}
+
+{% details "Fibaro" %}
+
+The names of your Fibaro entities may change. Lights, locks, switches, thermostats, and covers now use the name of their device. Sensors, {% term binary_sensors "binary sensors" %}, and events use the name of their device, followed by what they measure or do, such as "Temperature" or "Button 1". The name of the room is no longer added in front.
+
+The {% term "entity IDs" %} of your existing entities stay the same. If a {% term template %} or voice command uses one of the old names, update it, or add the old name as an alias.
+
+([@rappenze] - [#195322]) ([Fibaro documentation])
+
+[@rappenze]: https://github.com/rappenze
+[#195322]: https://github.com/home-assistant/core/pull/195322
+[Fibaro documentation]: /integrations/fibaro/
+
+{% enddetails %}
+
+{% details "FRITZ!Box Tools" %}
+
+The `last_time_reachable` attribute of {% term "device tracker" %} entities is now only available while the device is away. While the device is home, the attribute is no longer present.
+
+If you use this attribute in {% term templates %} or automations, make sure they can handle it being missing. While the device is home, use the `home` state of the device tracker instead.
+
+([@mib1185] - [#196475]) ([FRITZ!Box Tools documentation])
+
+[@mib1185]: https://github.com/mib1185
+[#196475]: https://github.com/home-assistant/core/pull/196475
+[FRITZ!Box Tools documentation]: /integrations/fritz/
+
+{% enddetails %}
+
+{% details "Google Wifi" %}
+
+Google Wifi no longer uses the {% term YAML %} `monitored_conditions` list. All six sensors are created. A sensor you left out of that list will appear after upgrading, which can affect automations that expected it to be absent. The key is still accepted so existing YAML can be imported, and the list is ignored. Remove `monitored_conditions` from your configuration.
+
+([@EReaso] - [#194338]) ([Google Wifi documentation])
+
+[#194338]: https://github.com/home-assistant/core/pull/194338
+[Google Wifi documentation]: /integrations/google_wifi/
+
+{% enddetails %}
+
+{% details "Govee lights local" %}
+
+Govee Light Local now creates one config entry per light. Lights you have already set up are migrated automatically and keep their devices and entities.
+
+New lights are no longer added automatically. To add one, add the Govee Light Local integration again: Home Assistant scans the network and lets you pick a light that is not set up yet. Each light then has its own entry, so you can disable, reload, or remove it on its own.
+
+([@Galorhallen] - [#193486]) ([Govee lights local documentation])
+
+[@Galorhallen]: https://github.com/Galorhallen
+[#193486]: https://github.com/home-assistant/core/pull/193486
+[Govee lights local documentation]: /integrations/govee_light_local/
+
+{% enddetails %}
+
+{% details "HDMI-CEC" %}
+
+HDMI-CEC entities no longer have a `physical_address` attribute with the text `"None"` while the device's address is unknown. The attribute is left out until the address is known. If a {% term template %} compares it with `"None"`, use `state_attr(entity_id, "physical_address") is none` instead.
+
+([@Kjubikstronk] - [#199813]) ([HDMI-CEC documentation])
+
+[@Kjubikstronk]: https://github.com/Kjubikstronk
+[#199813]: https://github.com/home-assistant/core/pull/199813
+[HDMI-CEC documentation]: /integrations/hdmi_cec/
+
+{% enddetails %}
+
+{% details "Hikvision" %}
+
+Hikvision NVRs and DVRs whose events are all on channel 1 were set up as a single camera. They are now set up as recorders, like other NVRs: each channel gets its own device, linked to the recorder, and the recorder's other enabled channels get camera entities. Their snapshots and streams now use the recorder's own channel address, so a camera that showed no picture should now work.
+
+Existing entities keep their {% term "entity IDs" %}, but move from the recorder's device to its new "channel 1" device. Automations, scripts, and dashboards that target the old device, such as device triggers and actions, no longer reach them. Target the new channel device or the entity IDs instead. If the entities got their area from the old device, assign the new channel device to that area.
+
+([@mezz64] - [#199576]) ([Hikvision documentation])
+
+[#199576]: https://github.com/home-assistant/core/pull/199576
+[Hikvision documentation]: /integrations/hikvision/
+
+{% enddetails %}
+
+{% details "Home Assistant Core Integration" %}
+
+Since Home Assistant 2024.11, a repair issue has asked you to remove config entries that have the same unique ID as another config entry of the same integration.
+
+Home Assistant now does this automatically. Once it has started, it keeps one config entry from each group of duplicates and removes the others. The kept entry is chosen in this order: an entry that isn't ignored, then an enabled entry, then the most recently modified entry. If they are still tied, the entry that was stored last, usually the newest, is kept.
+
+The duplicates are removed the same way as when you delete them in the UI, including the integration's own cleanup. Devices and entities that belonged only to a removed config entry are removed too.
+
+Before that, Home Assistant saves the removed config entries, without their devices and entities, to `.storage/core.config_entries.unique_id_collisions.<timestamp>.json`. It logs a warning for each removed entry. A repair issue lists the removed entries and the backup file, and asks you to check that the remaining config entry of each listed integration still works as expected.
+
+If you need a removed config entry, set up the integration again. The backup file shows the data it was configured with.
+
+([@emontnemery] - [#191552]) ([Home Assistant Core Integration documentation])
+
+[@emontnemery]: https://github.com/emontnemery
+[#191552]: https://github.com/home-assistant/core/pull/191552
+[Home Assistant Core Integration documentation]: /integrations/homeassistant/
+
+{% enddetails %}
+
+{% details "Homematic" %}
+
+The `homematic.<name>` hub entity is removed. Use the service messages sensor of the hub instead, for example `sensor.ccu2_service_messages`. Its state is the number of service messages and its attributes are the system variables. Update {% term templates %}, automations, and dashboards that use the old entity.
+
+The `homematic.set_variable_value` action now takes the {% term "entity ID" %} of the service messages sensor in `entity_id`. The action fails if you use an old `homematic.<name>` entity ID.
+
+([@gjohansson-ST] - [#199036]) ([Homematic documentation])
+
+[#199036]: https://github.com/home-assistant/core/pull/199036
+[Homematic documentation]: /integrations/homematic/
+
+{% enddetails %}
+
+{% details "Honeywell Lyric" %}
+
+The **Device pairing enabled** {% term "binary sensor" %} of a Honeywell security gateway is removed. Home Assistant added the gateway as a thermostat by mistake, and the sensor was always on.
+
+If you use this binary sensor in an automation or a dashboard, remove it. You can then select **Remove device** on the gateway's device page, and the old sensor goes with it. The sensors of your thermostats stay.
+
+([@timmo001] - [#199669]) ([Honeywell Lyric documentation])
+
+[#199669]: https://github.com/home-assistant/core/pull/199669
+[Honeywell Lyric documentation]: /integrations/lyric/
+
+{% enddetails %}
+
+{% details "Honeywell Total Connect Comfort (Europe)" %}
+
+Evohome can now be set up in the UI. The {% term YAML %} configuration is imported automatically. Afterward, remove the `evohome:` key from your {% term "`configuration.yaml`" %} file. The YAML configuration is deprecated and will stop working in Home Assistant 2027.7.
+
+Two YAML options are no longer used:
+
+- **`scan_interval`**: the integration now polls every 5 minutes, which was already the default. Any other interval in the configuration is ignored. To poll at another interval, disable {% term polling %} for the integration, and use the `homeassistant.update_entity` action in an automation.
+
+- **`location_idx`**: every location of the account that has a heating system is now set up, not only the one that `location_idx` selected (by default, the first). If the account has more than one location, the entities of the others now appear too. You can disable any you don't want. If you set up those locations another way, such as with a {% term "custom integration" %}, remove that setup to avoid duplicates. The repair issue about the YAML configuration explains how to keep the {% term "entity IDs" %} of such a setup.
+
+([@zxdavb] - [#195576]) ([Honeywell Total Connect Comfort (Europe) documentation])
+
+[#195576]: https://github.com/home-assistant/core/pull/195576
+[Honeywell Total Connect Comfort (Europe) documentation]: /integrations/evohome/
+
+{% enddetails %}
+
+{% details "Infrared" %}
+
+Infrared receiver entities now only update their state (the last received timestamp) when an integration using the receiver recognizes the signal, for example the remote of a device set up with one of the infrared integrations. Signals from unknown remotes, other devices, or noise no longer change the receiver state, so automations that trigger on any state change of an infrared receiver no longer fire for them. To react to a specific remote, set up its device with the matching infrared integration and trigger on its entities instead.
+
+([@abmantis] - [#195653]) ([Infrared documentation])
+
+[#195653]: https://github.com/home-assistant/core/pull/195653
+[Infrared documentation]: /integrations/infrared/
+
+{% enddetails %}
+
+{% details "Insteon" %}
+
+Insteon switches, lights, fans, covers, locks, and thermostats now report an error when a command fails or times out. Before, a failed command looked successful.
+
+An automation or script now stops at a failed Insteon action. In rare cases, this also happens when the device did what you asked, but its confirmation got lost. If the remaining steps should run anyway, enable **Continue on error** on that action, or set `continue_on_error: true` in {% term YAML %}.
+
+([@fzidar] - [#199795]) ([Insteon documentation])
+
+[@fzidar]: https://github.com/fzidar
+[#199795]: https://github.com/home-assistant/core/pull/199795
+[Insteon documentation]: /integrations/insteon/
+
+{% enddetails %}
+
+{% details "Iperf3" %}
+
+The {% term YAML %} options `scan_interval`, `manual`, and `monitored_conditions` of Iperf3 are no longer used:
+
+- Iperf3 now runs a test every 60 minutes, even if you had set `manual: true`. To stop the scheduled tests, disable {% term polling %} for the integration.
+- All sensors are now created. Disable the ones you don't need.
+
+([@tr4nt0r] - [#197912]) ([Iperf3 documentation])
+
+[#197912]: https://github.com/home-assistant/core/pull/197912
+[Iperf3 documentation]: /integrations/iperf3/
+
+---
+
+The entity IDs of your Iperf3 sensors will likely change, because the sensors had no unique ID before. Check your automations, scripts, and dashboards, and update the entity IDs where needed.
+
+([@tr4nt0r] - [#198970]) ([Iperf3 documentation])
+
+[#198970]: https://github.com/home-assistant/core/pull/198970
+
+{% enddetails %}
+
+{% details "KNX" %}
+
+The tools that KNX offers to AI assistants (the KNX LLM API) are renamed: every tool name now starts with `knx__`, for example `knx__create_entity` instead of `create_entity` and `knx__list_devices` instead of `list_devices`.
+
+If you use the KNX tools from an MCP client or a {% term "conversation agent" %}, update anything that refers to a tool by name: saved tool approvals or allowlists in the MCP client, and custom prompts or instructions that mention a tool. The tools themselves, their parameters, and their results are unchanged.
+
+The prefix makes the tools recognizable as KNX tools in a tool list, and keeps their names the same no matter which other LLM APIs are served next to KNX.
+
+([@farmio] - [#198506]) ([KNX documentation])
+
+[@farmio]: https://github.com/farmio
+[#198506]: https://github.com/home-assistant/core/pull/198506
+[KNX documentation]: /integrations/knx/
+
+{% enddetails %}
+
+{% details "Kostal Plenticore Solar Inverter" %}
+
+The battery usage select of the Kostal Plenticore integration now uses new option values. Update automations and scripts that check its state or call `select.select_option` on it:
+
+- `None` is now `none`
+- `Battery:SmartBatteryControl:Enable` is now `smart_battery_control`
+- `Battery:TimeControl:Enable` is now `time_control`
+
+The inverter state and energy manager state sensors now report snake_case states, for example `feed_in` instead of `FeedIn` and `emergency_battery_charge` instead of `Emergency Battery Charge`. Energy manager values that were reported as `n/a` are now reported as unknown.
+
+The select is renamed from "Battery charging / usage mode" to "Battery usage", matching the Kostal web UI. Existing entities keep their {% term "entity ID" %}.
+
+([@Tra1n84] - [#198423]) ([Kostal Plenticore Solar Inverter documentation])
+
+[@Tra1n84]: https://github.com/Tra1n84
+[#198423]: https://github.com/home-assistant/core/pull/198423
+[Kostal Plenticore Solar Inverter documentation]: /integrations/kostal_plenticore/
+
+{% enddetails %}
+
+{% details "LaCrosse" %}
+
+The `?ign_set_control` option in the `device` string is no longer supported. Remove it from your configuration, as you most likely no longer need it. If you run into timing problems afterward, try a raw `socket://` connection instead.
+
+([@vipwolf] - [#200191]) ([LaCrosse documentation])
+
+[@vipwolf]: https://github.com/vipwolf
+[#200191]: https://github.com/home-assistant/core/pull/200191
+[LaCrosse documentation]: /integrations/lacrosse/
+
+{% enddetails %}
+
+{% details "LIFX" %}
+
+A LIFX light running a sky effect now reports its effect as `effect_clouds`, `effect_sunrise`, or `effect_sunset` instead of `effect_sky`, and `effect_sky` is no longer in the light's effect list. Update any trigger, condition, or {% term template %} that compares a LIFX light's effect with `effect_sky` to use the name of the sky effect you run. Starting the effect with `lifx.effect_sky`, or with `light.turn_on` and `effect: effect_sky`, keeps working until 2027.7.0.
+
+([@Djelibeybi] - [#195465]) ([LIFX documentation])
+
+[@Djelibeybi]: https://github.com/Djelibeybi
+[#195465]: https://github.com/home-assistant/core/pull/195465
+[LIFX documentation]: /integrations/lifx/
+
+{% enddetails %}
+
+{% details "London Air" %}
+
+Sensor {% term "entity IDs" %} changed. Each sensor is now named after its authority plus "Air Quality" and is grouped under a device per authority, so for example `sensor.merton` is now `sensor.merton_air_quality`. Update any automations, dashboards, scripts, or {% term templates %} that reference the old entity IDs. The previous entities cannot be migrated automatically (they had no unique ID) and will disappear after the upgrade.
+
+([@MichaelMKKelly] - [#195678]) ([London Air documentation])
+
+[#195678]: https://github.com/home-assistant/core/pull/195678
+[London Air documentation]: /integrations/london_air/
+
+{% enddetails %}
+
+{% details "Matter" %}
+
+The manufacturer-specific sensitivity select entities of the Aqara Door and Window Sensor P2, Aqara occupancy sensors, and Heiman occupancy sensors have been removed. The sensitivity number entity replaces them, and also supports devices with more than three levels.
+
+You probably already use the number entity, because the select was disabled by default. If you still use one of the select entities, switch your automations, scripts, and dashboards to the `number.*_sensitivity` entity of the device, and delete the old select entity.
+
+([@lboue] - [#196265]) ([Matter documentation])
+
+[@lboue]: https://github.com/lboue
+[#196265]: https://github.com/home-assistant/core/pull/196265
+[Matter documentation]: /integrations/matter/
+
+---
+
+Matter devices that expose several measurements or outlets as composed parts, such as a 3-phase energy meter or a multi-outlet strip behind a bridge, are now split into one child device per phase, channel, or outlet. For example, the Power sensor of the first phase of a Shelly Pro 3EM bridged by Matterbridge moves from the meter's device to a new "Phase 1" device, and is now named "Phase 1 Power" instead of `<device> Power (Phase A)`. The friendly names no longer include the name of the meter, so with two such meters both have a "Phase 1 Power".
+
+Entity IDs and unique IDs don't change. Automations, scripts, and dashboards that use these entities keep working. That includes device automations already set up on the original device, and actions that target the original device or its area.
+
+The `device_entities()` template function on the original device no longer returns the entities that moved. Use their entity IDs, or call `device_entities()` on the new child devices.
+
+([@lboue] - [#197539]) ([Matter documentation])
+
+[#197539]: https://github.com/home-assistant/core/pull/197539
+
+---
+
+Matter thermostats that have several presets of the same type (for example, two sleep presets), or a custom preset with the same name as a standard one, now show each preset under its own name. Previously, these presets shared one name, and only the last one listed by the thermostat could be selected.
+
+One preset keeps the plain name, such as `sleep`: the one built into the thermostat or, if there is none, the one with the lowest internal identifier. The others get a suffix, such as `sleep (Nap)`. As a result, the plain name can now select a different preset than before, and a preset that was reported as `sleep` can now be reported as `sleep (Nap)`.
+
+If your thermostat has such presets, check the `preset_modes` attribute of its climate entity in {% my tools_states title="**Settings** > **Tools** > **States**" %}. Then update the automations, scripts, and scenes that select a preset, or that use the `preset_mode` attribute in a trigger or condition, to use the name of the preset you want. Thermostats whose presets all have different names are not affected.
+
+([@lboue] - [#200510]) ([Matter documentation])
+
+[#200510]: https://github.com/home-assistant/core/pull/200510
+
+{% enddetails %}
+
+{% details "Mealie" %}
+
+The Mealie integration now requires Mealie 3.7.0 or newer. That version was released in December 2025. If you run an older version, update Mealie first.
+
+([@andrew-codechimp] - [#194776]) ([Mealie documentation])
+
+[@andrew-codechimp]: https://github.com/andrew-codechimp
+[#194776]: https://github.com/home-assistant/core/pull/194776
+[Mealie documentation]: /integrations/mealie/
+
+{% enddetails %}
+
+{% details "Mobile App" %}
+
+The `battery_level` attribute of the {% term "device tracker" %} entity has been removed. Use the battery level sensor provided by the {% term "Companion app" %} in your automations and scripts instead.
+
+([@freddie752] - [#198137]) ([Mobile App documentation])
+
+[@freddie752]: https://github.com/freddie752
+[#198137]: https://github.com/home-assistant/core/pull/198137
+[Mobile App documentation]: /integrations/mobile_app/
+
+{% enddetails %}
+
+{% details "Motionblinds" %}
+
+Motionblinds covers with the awning device class now have their position and open/close direction inverted, so they match how Home Assistant represents an awning: open means extended and closed means retracted.
+
+For these covers:
+
+- The state is now `open` when the awning is extended and `closed` when it is retracted (previously the other way around).
+- Position `100` is now fully extended and `0` fully retracted.
+- The open action extends the awning and the close action retracts it.
+- The `absolute_position` of the `motion_blinds.set_absolute_position` action is inverted in the same way.
+
+This applies to blinds that the Motionblinds gateway reports as an awning, and to any Motionblinds cover whose device class ("Show as") you changed to awning. If you changed a real awning to another device class, it keeps the regular direction.
+
+If you use Motionblinds awnings in automations, scripts, {% term scenes %}, or dashboards, swap open and close, and replace position values with `100 - position`.
+
+([@starkillerOG] - [#196362]) ([Motionblinds documentation])
+
+[@starkillerOG]: https://github.com/starkillerOG
+[#196362]: https://github.com/home-assistant/core/pull/196362
+[Motionblinds documentation]: /integrations/motion_blinds/
+
+---
+
+Motionblinds covers with slats that rotate 180° (such as venetian and vertical blinds) now describe their tilt position: the slats are open at a tilt position of 50, and closed at 0 and 100. Previously Home Assistant assumed these slats were open at 100.
+
+As a result, the `cover.open_cover_tilt` action now moves the slats of these blinds to tilt position 50 (slats horizontal) instead of 100. The `cover.toggle_cover_tilt` action and scenes that open the tilt follow the same position. `cover.close_cover_tilt` still closes the slats to tilt position 0, but no longer moves them when they are already closed at either end.
+
+The meaning of the tilt position values themselves does not change, so automations that use the `cover.set_cover_tilt_position` action with a number keep working as before. If you have automations or scripts that use `cover.open_cover_tilt` and rely on the slats ending up at 100, change them to use `cover.set_cover_tilt_position` with `tilt_position: 100`.
+
+Blinds with slats that rotate 90° and tilt-only blinds are not affected: they remain closed at 0 and open at 100.
+
+([@starkillerOG] - [#196427]) ([Motionblinds documentation])
+
+[#196427]: https://github.com/home-assistant/core/pull/196427
+
+{% enddetails %}
+
+{% details "my-PV" %}
+
+The target temperature for space heating on the my-PV AC•THOR now has to be between 10 and 65 °C. Before, it could be between 5 and 95 °C. Automations and scripts that set a target temperature outside this range will fail and need to be updated.
+
+([@rrooggiieerr] - [#200603]) ([my-PV documentation])
+
+[@rrooggiieerr]: https://github.com/rrooggiieerr
+[#200603]: https://github.com/home-assistant/core/pull/200603
+[my-PV documentation]: /integrations/my_pv/
+
+{% enddetails %}
+
+{% details "Netatmo" %}
+
+Netatmo cameras now report the state `idle` while monitoring is on. Before, they always reported `streaming`. If you use the `streaming` state in an automation, {% term template %}, or conditional card to check if monitoring is on, use the `monitoring` attribute instead.
+
+Netatmo cameras and doorbells also changed in these ways:
+
+- Doorbells can no longer be turned on or off from Home Assistant, as they don't support it. Their `monitoring` attribute is always `true`.
+- A camera is now unavailable when Netatmo reports it as unreachable or disconnected. The `alim_status` (power status) no longer affects this, nor whether the camera is on or off.
+- Snapshots and streams are no longer available while monitoring is off, or while the camera has a power problem.
+
+([@farkasdi] - [#169989]) ([Netatmo documentation])
+
+[@farkasdi]: https://github.com/farkasdi
+[#169989]: https://github.com/home-assistant/core/pull/169989
+[Netatmo documentation]: /integrations/netatmo/
+
+{% enddetails %}
+
+{% details "Nibe Heat Pump" %}
+
+Some Nibe entities changed type on certain heat pump models, which also gives them a new {% term "entity ID" %}. If you use one of these entities in your automations, scripts, or dashboards, update them:
+
+- **F730**: Holiday activated (48043) is now a switch instead of a select.
+- **F1355 and SMO 20**: Outdoor filter time (47377) is now a number instead of a select.
+- **VVM310 and VVM500**: Energy meter mode X22 (49288) and X23 (49287) are now selects instead of switches.
+- **S1156, S1256, S320, and S325**: External heating medium pump status (31067) is now a {% term "binary sensor" %} instead of a sensor.
+- **S320, S325, S330, and S332**: Reversing valve hot water (32197) is now a binary sensor instead of a sensor.
+- **S735 and S735C**: Compressor status (31101) is now a binary sensor instead of a sensor.
+- **VVM S320, VVM S325, and VVM S500**: Class 1 alarm (32196) is now a binary sensor instead of a sensor.
+
+([@elupus] - [#197562]) ([Nibe Heat Pump documentation])
+
+[#197562]: https://github.com/home-assistant/core/pull/197562
+[Nibe Heat Pump documentation]: /integrations/nibe_heatpump/
+
+{% enddetails %}
+
+{% details "Nintendo Switch parental controls" %}
+
+The `nintendo_parental_controls.add_bonus_time` action can now only be called by administrators. Someone who isn't an administrator and runs it directly, for example from a dashboard button or a script, now gets an "Unauthorized" error. Automations are not affected, and neither are scripts started by an administrator or by an automation. To let other people use it, run the action from an automation instead.
+
+([@theSiegs] - [#197223]) ([Nintendo Switch parental controls documentation])
+
+[@theSiegs]: https://github.com/theSiegs
+[#197223]: https://github.com/home-assistant/core/pull/197223
+[Nintendo Switch parental controls documentation]: /integrations/nintendo_parental_controls/
+
+{% enddetails %}
+
+{% details "NuHeat" %}
+
+Chemelex has retired the username and password API used by the NuHeat integration. To keep using your thermostats in Home Assistant, reconnect your existing NuHeat entry.
+
+Where available, we recommend Home Assistant Link account linking. Alternatively, you can configure local **Application credentials** using an OAuth client issued by Chemelex.
+
+1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and find your existing NuHeat entry.
+2. If the entry is disabled, enable it before reconnecting.
+3. Follow the reconnection prompt and sign in to the NuHeat account that owns your thermostats.
+
+If you use **Add integration** for an account that includes a thermostat configured through the old API, Home Assistant stops setup and asks you to reconnect the existing entry.
+
+During reconnection, Home Assistant merges the per-thermostat entries for the same NuHeat account into one entry and removes the redundant entries. Your device and {% term "entity IDs" %} are preserved.
+
+The reported manufacturer is now **Chemelex / NuHeat**. Home Assistant no longer reports **nVent Signature** as the model.
+
+The new **Off** mode puts the thermostat in Standby while keeping frost protection active.
+
+([@kilo-WATT] - [#176586]) ([NuHeat documentation])
+
+[@kilo-WATT]: https://github.com/kilo-WATT
+[#176586]: https://github.com/home-assistant/core/pull/176586
+[NuHeat documentation]: /integrations/nuheat/
+
+{% enddetails %}
+
+{% details "OpenAI" %}
+
+OpenAI {% term "text-to-speech" %} now uses the Realtime API. If you selected Fable, Nova, or Onyx in a voice assistant or automation, choose a supported voice such as Marin or Cedar. The maximum speech speed is now 1.5×. Home Assistant automatically reduces higher configured speeds to 1.5× during the upgrade.
+
+([@Shulyaka] - [#196853]) ([OpenAI documentation])
+
+[@Shulyaka]: https://github.com/Shulyaka
+[#196853]: https://github.com/home-assistant/core/pull/196853
+[OpenAI documentation]: /integrations/openai_conversation/
+
+{% enddetails %}
+
+{% details "OpenWrt (ubus)" %}
+
+All OpenWrt (ubus) routers you have set up are now treated as one location, so that a device keeps one tracker while it roams between access points. A device is home while any of these routers sees it.
+
+If you have set up routers in different places, such as your home and a holiday house, a device connected at either place is now reported as home. If you use such a setup for presence detection, only keep the routers of one location enabled.
+
+([@kristbaum] - [#199711]) ([OpenWrt (ubus) documentation])
+
+[@kristbaum]: https://github.com/kristbaum
+[#199711]: https://github.com/home-assistant/core/pull/199711
+[OpenWrt (ubus) documentation]: /integrations/ubus/
+
+{% enddetails %}
+
+{% details "Overkiz" %}
+
+The heat pump and electric booster operating time sensors now use hours as their unit. The device reports these values in hours, but Home Assistant read them as seconds. As a result, a sensor that showed its value in hours was 3,600 times too low.
+
+If you corrected for this in a {% term template %}, automation, or threshold, remove that correction. Entity IDs stay the same. Values that are already in your history are not corrected.
+
+([@gwadang] - [#197250]) ([Overkiz documentation])
+
+[@gwadang]: https://github.com/gwadang
+[#197250]: https://github.com/home-assistant/core/pull/197250
+[Overkiz documentation]: /integrations/overkiz/
+
+{% enddetails %}
+
+{% details "Panasonic Viera" %}
+
+Panasonic Viera now reports an error when the TV fails to confirm an input, volume, mute, remote key, or URL command. Previously, Home Assistant could treat a failed command as successful and show the wrong power state or input. Power commands are unchanged.
+
+If an automation or script should keep running when a TV command fails, enable **Continue on error** on that action or set `continue_on_error: true` in {% term YAML %}. Otherwise, later steps will stop on the error.
+
+If a key fails in a `remote.send_command` sequence, the remaining keys and repeats are skipped. **Continue on error** lets the next action run. It does not resume that sequence. Put independent keys in separate actions if they still need to run.
+
+([@aanvayy] - [#200418]) ([Panasonic Viera documentation])
+
+[@aanvayy]: https://github.com/aanvayy
+[#200418]: https://github.com/home-assistant/core/pull/200418
+[Panasonic Viera documentation]: /integrations/panasonic_viera/
+
+{% enddetails %}
+
+{% details "Philips Dynalite" %}
+
+If the connection to the Dynalite gateway is lost while commands are still waiting to be sent, commands that waited more than 10 seconds are no longer sent when it comes back. Before, they were all sent, however late, so a light could change or a lock could open long after someone asked for it. Home Assistant now asks the gateway for the real state instead.
+
+This includes the command that stops a time cover: the cover then opens or closes fully, and Home Assistant shows that. If the dropped command was to open or close a time cover, the position shown can be wrong until the cover is next fully opened or closed.
+
+Two actions can also behave differently in rare cases:
+
+- `dynalite.request_channel_level`: if the level of the same channel is set while the request is still waiting to be sent, the request is no longer sent, because its answer would be out of date. An automation that waits for the answer as a `dynalite_packet` event doesn't get one.
+- `dynalite.request_area_preset`: if it is called right after a preset was selected, and just after a reconnect, the `dynalite_preset` event can carry the preset from before the selection. This only happens when the gateway takes more than about 0.4 seconds to answer. The entity ends up with the right state.
+
+If an automation must be sure that something was switched, check its state after the gateway is available again, and repeat the action if needed.
+
+([@sdunster] - [#199713]) ([Philips Dynalite documentation])
+
+[@sdunster]: https://github.com/sdunster
+[#199713]: https://github.com/home-assistant/core/pull/199713
+[Philips Dynalite documentation]: /integrations/dynalite/
+
+---
+
+The `dynalite.request_area_preset` and `dynalite.request_channel_level` actions now fail with an error if there is no Dynalite gateway to send to. Before, they did nothing, without any message. This happens when `host` is not the address of a loaded gateway, and also when the gateway is only temporarily not loaded, for example because Home Assistant could not connect to it at startup.
+
+An automation or script now stops at such an action, while the steps after it used to run. If they must run anyway, add `continue_on_error: true` to the action. If you use `host`, check that it is the current address of your gateway.
+
+([@sdunster] - [#200393]) ([Philips Dynalite documentation])
+
+[#200393]: https://github.com/home-assistant/core/pull/200393
+
+{% enddetails %}
+
+{% details "Philips Hue" %}
+
+On V1 bridges (round shape), the `transition` of the **Philips Hue: Activate scene** action (`hue.hue_activate_scene`) is now in seconds, as documented. Before, the bridge received the value unchanged and read it in tenths of a second, so `transition: 30` gave a 3-second transition. If you raised a V1 transition tenfold to make up for this, divide it by 10. V2 bridges (square shape) are not affected.
+
+([@Rustam751] - [#193372]) ([Philips Hue documentation])
+
+[@Rustam751]: https://github.com/Rustam751
+[#193372]: https://github.com/home-assistant/core/pull/193372
+[Philips Hue documentation]: /integrations/hue/
+
+{% enddetails %}
+
+{% details "Plugwise" %}
+
+The temperature sensor of each Adam zone has been removed, because it duplicated a value you already have. Use the `current_temperature` attribute of the zone's climate entity instead, or the temperature sensor of a thermostat in that zone.
+
+([@bouwew] - [#193545]) ([Plugwise documentation])
+
+[@bouwew]: https://github.com/bouwew
+[#193545]: https://github.com/home-assistant/core/pull/193545
+[Plugwise documentation]: /integrations/plugwise/
+
+{% enddetails %}
+
+{% details "Recorder" %}
+
+The recorder statistics metadata no longer contains `has_mean`. Use `mean_type` instead. The `recorder/list_statistic_ids` and `recorder/get_statistics_metadata` WebSocket commands no longer return `has_mean`. The `recorder/import_statistics` WebSocket command rejects metadata that contains `has_mean`. `has_mean` was deprecated in Home Assistant 2025.11.
+
+([@gjohansson-ST] - [#199020]) ([Everything but the Kitchen Sink documentation]) ([Recorder documentation]) ([Sensor documentation])
+
+[#199020]: https://github.com/home-assistant/core/pull/199020
+[Everything but the Kitchen Sink documentation]: /integrations/kitchen_sink/
+[Recorder documentation]: /integrations/recorder/
+[Sensor documentation]: /integrations/sensor/
+
+---
+
+The `recorder/import_statistics` WebSocket command now requires `mean_type` and `unit_class` in the metadata. The `recorder/update_statistics_metadata` WebSocket command now requires `unit_class`. A command without these keys fails. Scripts and tools that call these commands must send the keys. Since Home Assistant 2025.11, the commands logged a warning when the keys were missing.
+
+([@gjohansson-ST] - [#199014]) ([Recorder documentation])
+
+[#199014]: https://github.com/home-assistant/core/pull/199014
+
+{% enddetails %}
+
+{% details "Roborock" %}
+
+The Empty mode select is no longer created for Roborock robots without a configurable emptying mode, such as the Q Revo and other robots that don't support dust collection settings. These robots never had an emptying mode to read or set. If you used this entity in automations or scripts, remove it.
+
+([@Allsimon] - [#200440]) ([Roborock documentation])
+
+[@Allsimon]: https://github.com/Allsimon
+[#200440]: https://github.com/home-assistant/core/pull/200440
+[Roborock documentation]: /integrations/roborock/
+
+{% enddetails %}
+
+{% details "Schlage" %}
+
+The `schlage.get_codes` action now returns the `start_datetime` and `end_datetime` of temporary schedules in ISO 8601 format with a time zone: the one configured in Home Assistant. Before, these values had no time zone.
+
+If your automations or {% term templates %} read these values with a fixed format, such as `strptime(..., '%Y-%m-%dT%H:%M:%S')`, use `as_datetime` instead. It accepts values with and without a time zone.
+
+In one rare case, a value still has no time zone: when a schedule created in the Schlage app falls within the hour that is skipped when daylight saving time starts.
+
+([@dknowles2] - [#200250]) ([Schlage documentation])
+
+[#200250]: https://github.com/home-assistant/core/pull/200250
+[Schlage documentation]: /integrations/schlage/
+
+{% enddetails %}
+
+{% details "Škoda" %}
+
+The log messages of the Škoda integration have changed. They no longer contain the full VIN, and the messages for failed updates have new texts.
+
+If you have an automation or a log filter that looks for the old text or the full VIN, update it. Match the logger `homeassistant.components.skoda.coordinator` instead, and the last 4 characters of the VIN if you have more than one vehicle.
+
+This was changed because people share their logs in public issues, and the VIN identifies their vehicle.
+
+([@radicalmachine] - [#199388]) ([Škoda documentation])
+
+[@radicalmachine]: https://github.com/radicalmachine
+[#199388]: https://github.com/home-assistant/core/pull/199388
+[Škoda documentation]: /integrations/skoda/
+
+{% enddetails %}
+
+{% details "SmartThings" %}
+
+SmartThings covers no longer have a `battery_level` attribute. Use the battery sensor entity of the device instead, in your automations, scripts, and {% term templates %}.
+
+([@gjohansson-ST] - [#198112]) ([SmartThings documentation])
+
+[#198112]: https://github.com/home-assistant/core/pull/198112
+[SmartThings documentation]: /integrations/smartthings/
+
+---
+
+Some older Samsung refrigerators and freezers (models `DONGLE_0280` and `DONGLE_0281`) now have one door sensor that works, instead of a separate one for each compartment. The separate sensors never received the state of the door.
+
+If you use one of the old door sensors in an automation or on a dashboard, replace it with the new one. The old entities can stay behind as unavailable, and you can delete them.
+
+([@LasseTheDude] - [#199190]) ([SmartThings documentation])
+
+[@LasseTheDude]: https://github.com/LasseTheDude
+[#199190]: https://github.com/home-assistant/core/pull/199190
+
+{% enddetails %}
+
+{% details "SNMP" %}
+
+The SNMP {% term "device tracker" %} is now set up through the UI instead of {% term "`configuration.yaml`" %}. The {% term YAML %} `device_tracker` platform keeps working until Home Assistant 2027.5 and shows a repair issue until it is removed. The `sensor` and `switch` platforms are not affected and stay in YAML for now.
+
+With the UI setup, the following changes:
+
+- Devices are tracked per SNMP device, by the one table that lists their MAC addresses. Each tracked MAC address becomes a device of its own, grouped under the SNMP device, so you can rename and organize it like any other device.
+- The tracked devices become entities that are disabled by default. Enable the ones you want to use under {% my entities title="**Settings** > **Devices & services** > **Entities**" %}.
+- The {% term "entity IDs" %} of the new entities differ from the IDs the YAML platform created from `known_devices.yaml`. You can rename them back to your old IDs, or update the automations, scripts, and dashboards that use them.
+- SNMP devices are polled every 30 seconds.
+
+To move from YAML to the UI:
+
+1. Remove the `snmp` device tracker from `configuration.yaml`.
+2. Open `known_devices.yaml` and delete the entries whose `mac` field is a device SNMP tracked (they also have `track: true`). The keys of the entries are device IDs, not MAC addresses, so match on the `mac` field. Leave the file in place if another device tracker still uses it.
+3. Restart Home Assistant.
+4. Add the integration: go to {% my integrations title="**Settings** > **Devices & services**" %} > **Add integration** > **SNMP**, enter the host, port, and SNMP version of the device, then its credentials. When asked for the **Base OID**, enter the OID of the table that lists the connected devices, for example `1.3.6.1.2.1.4.22.1.2`, the MAC address column of the ARP table.
+5. Enable the device tracker entities you want to use. To keep the entity IDs your automations already use, rename the entities to those IDs.
+
+To watch a different table of the same device later, open the SNMP integration entry, select its device tracker and use **Reconfigure**. The trackers of the previous table are kept, become `not_home`, and need to be deleted manually. A MAC address that comes back is tracked again.
+
+([@IsaccoBenedetti] - [#166207]) ([SNMP documentation])
+
+[#166207]: https://github.com/home-assistant/core/pull/166207
+[SNMP documentation]: /integrations/snmp/
+
+{% enddetails %}
+
+{% details "Sonarr" %}
+
+The Sonarr sensors no longer have attributes. Use the Sonarr actions instead. They return the same data:
+
+- Disk space sensor: `sonarr.get_diskspace`
+- Queue sensor: `sonarr.get_queue`
+- Shows sensor: `sonarr.get_series`
+- Upcoming sensor: `sonarr.get_upcoming`
+- Wanted sensor: `sonarr.get_wanted`
+
+The attributes of the Commands sensor have no replacement.
+
+([@gjohansson-ST] - [#198109]) ([Sonarr documentation])
+
+[#198109]: https://github.com/home-assistant/core/pull/198109
+[Sonarr documentation]: /integrations/sonarr/
+
+{% enddetails %}
+
+{% details "Template" %}
+
+The `as_timestamp` template function and filter now read a date/time without a time zone in the time zone configured in Home Assistant, the same as `as_local`, `as_utc`, and `today_at`. Before, they used the time zone of the system Home Assistant runs on. That can be a different one, for example in a container without `TZ` set.
+
+If you use `as_timestamp` on a date/time without a time zone, such as `as_timestamp(states('input_datetime.x'))` or the result of `strptime` without `%z`, and you added an offset to compensate, remove that offset. Date/times that include a time zone are not affected.
+
+([@raman325] - [#187676]) ([as_timestamp documentation])
+
+[@raman325]: https://github.com/raman325
+[#187676]: https://github.com/home-assistant/core/pull/187676
+[as_timestamp documentation]: /template-functions/as_timestamp/
+
+{% enddetails %}
+
+{% details "Teslemetry" %}
+
+The Teslemetry **Load power** sensor can now go below 0 on sites with a paired Powerwall and solar the Powerwall does not measure. If you need it to stay at 0 or above, such as for PVOutput, use the template sensor from the Teslemetry documentation.
+
+([@Bre77] - [#199760]) ([Teslemetry documentation])
+
+[@Bre77]: https://github.com/Bre77
+[#199760]: https://github.com/home-assistant/core/pull/199760
+[Teslemetry documentation]: /integrations/teslemetry/
+
+{% enddetails %}
+
+{% details "Tibber" %}
+
+The Tibber notify entity (`notify.tibber`) has been removed, because Tibber will remove the old API it uses. Automations and scripts that send a message to this entity with the `notify.send_message` action no longer work. Use another notification integration instead, for example the notifications of the {% term "Home Assistant Companion app" %}.
+
+([@Danielhiversen] - [#199119]) ([Tibber documentation])
+
+[@Danielhiversen]: https://github.com/Danielhiversen
+[#199119]: https://github.com/home-assistant/core/pull/199119
+[Tibber documentation]: /integrations/tibber/
+
+{% enddetails %}
+
+{% details "UniFi Network" %}
+
+The "Blocked" switch of UniFi clients was inverted: it was on while the client had network access and off while it was blocked. It is now on when the client is blocked, matching the name and the "Block" setting in UniFi Network, and `switch.turn_on` now blocks the client while `switch.turn_off` unblocks it.
+
+Swap on and off in automations, scripts, and dashboards that use the `switch.turn_on` or `switch.turn_off` action on a `switch.<client>_blocked` entity, or that use its state.
+
+([@giuliodali] - [#197923]) ([UniFi Network documentation])
+
+[@giuliodali]: https://github.com/giuliodali
+[#197923]: https://github.com/home-assistant/core/pull/197923
+[UniFi Network documentation]: /integrations/unifi/
+
+{% enddetails %}
+
+{% details "Vallox" %}
+
+The `fan_speed_home`, `fan_speed_away`, and `fan_speed_boost` attributes of the Vallox fan are deprecated and will be removed in Home Assistant 2027.7. Use the states of the **Fan speed (Home)**, **Fan speed (Away)**, and **Fan speed (Boost)** number entities instead, for example in {% term templates %}.
+
+([@andre-richter] - [#199218]) ([Vallox documentation])
+
+[@andre-richter]: https://github.com/andre-richter
+[#199218]: https://github.com/home-assistant/core/pull/199218
+[Vallox documentation]: /integrations/vallox/
+
+---
+
+A Vallox config entry now belongs to one specific ventilation unit, so that Home Assistant can't mix up two units or set up the same unit twice. If you have one unit that you never replaced or added twice, you don't need to do anything.
+
+An entry no longer loads, and shows an error, in these two cases:
+
+- **A different unit answers at the address of an existing entry.** If you replaced your unit, remove the entry and add the new unit. If your unit has a new address, reconfigure the entry. In the rare case that this is refused, give the unit its old address again, or remove the entry and add the unit again.
+- **You have two entries for the same unit.** Remove one of them. If you keep the one with the error, reload it afterward.
+
+If you replaced your unit in the past, its old device and the unavailable entities of that device are removed automatically. If you still use these entities in dashboards or automations, remove them there.
+
+([@andre-richter] - [#200062]) ([Vallox documentation])
+
+[#200062]: https://github.com/home-assistant/core/pull/200062
+
+{% enddetails %}
+
+{% details "Velbus" %}
+
+VMBDALI, VMBDALI-20, and VMB4LEDPWM-20 lights on a direct bus connection (USB, TCP, or TLS) now follow a logarithmic dimming curve, the same as in VelbusLink and Signum Manager. If your automations, scripts, or {% term scenes %} set a brightness for these lights, using `brightness_pct` or `brightness`, they are now noticeably brighter than before.
+
+Before, percentages were passed on linearly, so 50% gave only about 3% light output, and 80% about 25%.
+
+To keep the same light output, replace each old percentage with a new one. This {% term template %} does the conversion (set `old_pct`; for `brightness` values, divide by 2.55 first):
+
+{% raw %}
+
+```jinja
+{% set old_pct = 80 %}
+{% set raw = (old_pct * 254 / 100) | int %}
+{% set new_pct = [1, [100, (10 ** ((raw - 1) * 3 / 253 - 1)) | round] | min] | max if raw > 0 else 0 %}
+Old {{ old_pct }}% (raw {{ raw }}) -> New {{ new_pct }}%
+```
+
+{% endraw %}
+
+- The brightness Home Assistant reports for these lights changes in the same way, so also check conditions and triggers that compare brightness.
+- The lowest level Home Assistant can now set is about 1% light output, which is brighter than old settings of 33% or lower, so those can't be matched.
+- RGB and RGBW color lights on the VMB4LEDPWM-20 are not affected.
+
+([@cereal2nd] - [#200136]) ([Velbus documentation])
+
+[#200136]: https://github.com/home-assistant/core/pull/200136
+[Velbus documentation]: /integrations/velbus/
+
+{% enddetails %}
+
+{% details "VeSync" %}
+
+Setting a VeSync humidifier to sleep mode no longer turns off its display. If you want the display off as well, turn it off in the same automation or script.
+
+([@cdnninja] - [#195907]) ([VeSync documentation])
+
+[#195907]: https://github.com/home-assistant/core/pull/195907
+[VeSync documentation]: /integrations/vesync/
+
+---
+
+The VeSync **Energy use weekly** and **Energy use monthly** sensors no longer have a state class, so Home Assistant stops recording long-term statistics for them. On some plugs these values cover the last 7 or 30 days and can go down at any time, which made their statistics wrong.
+
+The sensors still show their current values. If you use either of them in the Energy dashboard, replace it with **Energy use today**. Home Assistant shows a repair issue for the affected sensors, where you can delete the old statistics.
+
+([@otuf] - [#199888]) ([VeSync documentation])
+
+[@otuf]: https://github.com/otuf
+[#199888]: https://github.com/home-assistant/core/pull/199888
+
+{% enddetails %}
+
+{% details "Waze Travel Time" %}
+
+Waze Travel Time now updates less often if you have many routes. Waze allows about 100 requests every two hours from one IP address, and the integration now stays below that limit by itself.
+
+With up to three routes, nothing changes: they still update every five minutes. With more routes, the time between updates gets longer. If you need a different interval, you can [define a custom polling interval](/integrations/waze_travel_time/#defining-a-custom-polling-interval).
+
+([@eifinger] - [#185599]) ([Waze Travel Time documentation])
+
+[@eifinger]: https://github.com/eifinger
+[#185599]: https://github.com/home-assistant/core/pull/185599
+[Waze Travel Time documentation]: /integrations/waze_travel_time/
+
+{% enddetails %}
+
+{% details "Whirlpool Appliances" %}
+
+Some ranges with a single oven showed up with a second, lower oven that does not exist. The entities of that lower oven are no longer provided. Remove them from any automations, scripts, or dashboards, and delete them from the entities page.
+
+Double ovens are normally not affected. In rare cases, if the number of ovens Home Assistant detected changed at some point, an oven entity can stop working. In that case, use the other entity for the same oven in your automations, scripts, and dashboards, and enable it if it's disabled.
+
+([@abmantis] - [#200192]) ([Whirlpool Appliances documentation])
+
+[#200192]: https://github.com/home-assistant/core/pull/200192
+[Whirlpool Appliances documentation]: /integrations/whirlpool/
+
+{% enddetails %}
+
+{% details "Whisker" %}
+
+The Whisker vacuum entity now reports `paused` when a cleaning cycle is paused. If you use the `error` state to detect paused cycles in an automation, update the trigger to use `paused`.
+
+([@sitapix] - [#199259]) ([Whisker documentation])
+
+[@sitapix]: https://github.com/sitapix
+[#199259]: https://github.com/home-assistant/core/pull/199259
+[Whisker documentation]: /integrations/litterrobot/
+
+{% enddetails %}
+
+{% details "WMS WebControl pro" %}
+
+Awnings connected through WMS WebControl pro now work like other awnings in Home Assistant: open (100%) means fully extended, and closed (0%) means fully retracted. Before, the integration reported them the other way around, because of how the frontend used to draw covers. The new cover card draws awnings correctly, so that is no longer needed.
+
+If your automations, scripts, {% term scenes %}, or template covers use the open and close actions, the open or closed state, or the position of these awnings, update them.
+
+([@cvk77] - [#197432]) ([WMS WebControl pro documentation])
+
+[@cvk77]: https://github.com/cvk77
+[#197432]: https://github.com/home-assistant/core/pull/197432
+[WMS WebControl pro documentation]: /integrations/wmspro/
+
+{% enddetails %}
+
+{% details "Xbox" %}
+
+The achievement details on the Xbox "Now playing" sensor are now plain numbers instead of text.
+
+- `achievements` (for example `57 / 121`) is replaced by `achievements_unlocked` (`57`) and `achievements_total` (`121`).
+- `gamerscore` (for example `1105 / 2500`) is replaced by `gamerscore_current` (`1105`) and `gamerscore_total` (`2500`).
+- `progress` keeps its name, but is now a number (`44`) instead of text (`44 %`).
+
+If you use these attributes in {% term templates %}, automations, or dashboards, update them to the new names. For example, {% raw %}`{{ state_attr('sensor.gamertag_now_playing', 'achievements') }}` becomes `{{ state_attr('sensor.gamertag_now_playing', 'achievements_unlocked') }} / {{ state_attr('sensor.gamertag_now_playing', 'achievements_total') }}`{% endraw %}.
+
+Numbers can be used straight away in templates, conditions, and graphs, without splitting text first.
+
+([@scardus] - [#196862]) ([Xbox documentation])
+
+[@scardus]: https://github.com/scardus
+[#196862]: https://github.com/home-assistant/core/pull/196862
+[Xbox documentation]: /integrations/xbox/
+
+{% enddetails %}
+
+{% details "Xiaomi BLE" %}
+
+The battery voltage sensor of the Mi Smart Safe Box no longer updates, because its value was an incorrect estimate. Use the battery percentage sensor in your automations instead.
+
+([@Ernst79] - [#199689]) ([Xiaomi BLE documentation])
+
+[@Ernst79]: https://github.com/Ernst79
+[#199689]: https://github.com/home-assistant/core/pull/199689
+[Xiaomi BLE documentation]: /integrations/xiaomi_ble/
+
+{% enddetails %}
+
+{% details "Z-Wave" %}
+
+The Z-Wave door lock "Current lock mode" select now only offers the modes the lock accepts as a target mode, and no longer offers "Unknown". When the lock reports a mode that isn't one of these options, such as "Unknown", the select state is now `unknown`. Update automations and scripts that select "Unknown" or a mode the lock can't be set to, or that check for these states.
+
+([@MartinHjelmare] - [#197429]) ([Z-Wave documentation])
+
+[@MartinHjelmare]: https://github.com/MartinHjelmare
+[#197429]: https://github.com/home-assistant/core/pull/197429
+[Z-Wave documentation]: /integrations/zwave_js/
+
+---
+
+With this release, you will need to update your zwave-js-server instance. You must use zwave-js-server 3.13.0 or greater (schema 53).
+
+- If you use the Z-Wave JS app, you need at least version [1.13.0](https://github.com/home-assistant/app-zwave-js/releases/tag/1.13.0).
+- If you use the Z-Wave JS UI Docker container, you need at least version [zwave-js/zwave-js-ui@v11.27.3 (release)](https://github.com/zwave-js/zwave-js-ui/releases/tag/v11.27.3).
+- If you run your own Docker container or some other installation method, you will need to update your zwave-js-server instance to at least [3.13.0](https://github.com/zwave-js/zwave-js-server/releases/tag/3.13.0).
+
+([@AlCalzone] - [#197702]) ([Z-Wave documentation])
+
+[#197702]: https://github.com/home-assistant/core/pull/197702
+
+---
+
+Home Assistant no longer migrates Z-Wave entity unique IDs from the formats used up to Home Assistant 2021.3.0. Nothing changes for Z-Wave entities whose device was ready while the Z-Wave JS integration was loaded and connected on Home Assistant 2021.3.1 or newer at least once.
+
+If you upgrade from an older version, first update to a release from 2021.3.1 up to 2026.12, with Z-Wave JS connected and the devices ready. Otherwise, those entities are created again as new entities with new entity IDs, and the old entities stay behind as unavailable. To restore them:
+
+1. Note the old entity IDs, and remove the old entities.
+2. Enable the new entities if they are disabled. If an old entity was disabled, disable the new one again, because new entities use the default setting.
+3. Rename the new entities to the old entity IDs.
+4. Edit device automations, conditions, and actions saved since mid-2023, and select the new entity. They store the registry ID of the old entity. Older ones store the entity ID, and work again after the rename.
+
+([@MartinHjelmare] - [#197959]) ([Z-Wave documentation])
+
+[#197959]: https://github.com/home-assistant/core/pull/197959
+
+---
+
+Home Assistant no longer migrates the unique IDs of Z-Wave JS statistics sensors from before Home Assistant 2024.10. Nothing changes if the Z-Wave JS integration was loaded and connected to the Z-Wave JS server at least once on Home Assistant 2024.10 or newer.
+
+If you upgrade from an older version, first update to a release from 2024.10 up to 2026.12, with Z-Wave JS connected. Otherwise, these statistics sensors are created again as new, disabled entities with new entity IDs, and the old entities stay behind as unavailable:
+
+- **Controller**: messages, dropped messages, NAK, CAN, timeout response, timeout callback, and background RSSI (channels 0 to 2)
+- **Node**: commands, dropped commands, timeout response, and last seen
+
+The "Last seen" sensor of a node was enabled by default from 2024.2 to 2025.8. If you last ran Z-Wave JS on 2024.2 to 2024.9, you typically have one for every device.
+
+To restore the sensors:
+
+1. Note the old entity IDs, and remove the old entities.
+2. Enable the new statistics sensors, and rename them to the old entity IDs.
+3. Edit device automations, conditions, and actions that use an old entity, and select the new entity. They store the registry ID of the entity, so renaming alone doesn't restore them.
+
+([@MartinHjelmare] - [#197960]) ([Z-Wave documentation])
+
+[#197960]: https://github.com/home-assistant/core/pull/197960
+
+---
+
+When a Z-Wave device reports a different manufacturer, product type, or product ID than before, for example after a failed node is replaced with another device, its old device in Home Assistant is now removed and a new device is created. Before, the old device was kept without a node until the next restart, and you couldn't delete it.
+
+The new device doesn't take over everything from the old one:
+
+- The new device and its endpoint child devices don't inherit the name, area, or labels of the old device and its child devices.
+- Entities that the new device also has keep their entity ID and customizations. Entities it doesn't have are removed.
+- Device triggers, conditions, and actions that use the old device stop working. Set them up again for the new device. An existing node status device trigger keeps firing until automations are reloaded or Home Assistant restarts, and then stops working too.
+
+If the original hardware is reported again, for example after poor radio reception made a device report wrong IDs, the original device and its child devices come back with their names and areas.
+
+([@MartinHjelmare] - [#198732]) ([Z-Wave documentation])
+
+[#198732]: https://github.com/home-assistant/core/pull/198732
+
+{% enddetails %}
+
+If you are a custom integration developer and want to learn about changes and new features available for your integration: Be sure to follow the [blog on our contributors site][contributors-blog]. The following changes are the most notable for this release:
+
+- [Deprecated platform constants](https://contributors.home-assistant.io/blog/2026/12/18/platform-constants/)
+- [Energy preferences WebSocket API changes](https://contributors.home-assistant.io/blog/2026/12/14/energy-preferences-websocket-api-changes/)
+- [Filter the Marketplace on connectivity](https://contributors.home-assistant.io/blog/2026/12/03/marketplace-connectivity/)
+- [Notify entity send message methods accept keyword arguments](https://contributors.home-assistant.io/blog/2026/12/18/notify-entity-kwargs/)
+- [OAuth 2.0 device authorization grant](https://contributors.home-assistant.io/blog/2026/12/09/oauth2-device-flow/)
+- [Radio frequency receiver signal callbacks now return a bool](https://contributors.home-assistant.io/blog/2026/12/17/radio-frequency-receiver-signal-callbacks/)
+- [Redact repair issue data in diagnostics](https://contributors.home-assistant.io/blog/2026/12/04/diagnostics-issues-to-redact/)
+- [Show action, trigger, and condition fields based on other fields](https://contributors.home-assistant.io/blog/2026/12/18/action-trigger-condition-fields-visible/)
+- [X-Ingress-Path is deprecated in favor of X-Forwarded-Prefix](https://contributors.home-assistant.io/blog/2026/12/09/ingress-path-deprecation/)
+
+[contributors-blog]: https://contributors.home-assistant.io/blog/
+
+## All changes
+
+Of course, there is a lot more in this release. You can find a list of all changes made here: [Full changelog for Home Assistant Core 2027.1](/changelogs/core-2027.1).
