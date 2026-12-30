@@ -38,7 +38,7 @@ Comparison of the plans is available [at this pricing page](https://ai.google.de
 Instructions:
   description: Instructions for the AI on how it should respond to your requests. It is written using [Home Assistant Templating](/docs/templating/).
 AI tools:
-  description: "**Device control** only accesses the entities you [expose](/voice_control/voice_remote_expose_devices/) to voice assistants. **Home Assistant** accesses everything and only works for administrators, not voice assistant devices."
+  description: "**Device control** only accesses the entities you [expose](/voice_control/voice_remote_expose_devices/) to voice assistants. **Home Assistant** accesses everything and only works for administrators, not for voice satellites. For details, refer to [Sets of AI tools](/integrations/llm/#sets-of-ai-tools)."
 Recommended settings:
   description: If enabled, the recommended model and settings are chosen.
 {% endconfiguration_basic %}
@@ -69,6 +69,25 @@ Enable Google Search tool:
 Temperature, top-p, and top-k apply to Gemini models with numeric versions before 3.6, except Gemini 3.5 Flash-Lite and Gemini 3.5 Transcribe. They also apply to Gemini Robotics-ER 1.6 and non-Gemini models. For other Gemini models, including the latest text aliases, the integration omits these settings from requests and uses the model defaults. Your saved values remain available when you switch back to a model that supports custom sampling. An unrecognized older Gemini model may use its defaults instead of your saved values.
 
 For text-to-speech, the same model-specific behavior applies to temperature. Thinking settings apply to supported text models. Switching models keeps your saved settings, while selecting the recommended settings resets the configurable options.
+
+## Supported functionality
+
+### Sensors
+
+Each conversation agent, live voice agent, AI task, speech-to-text, and text-to-speech subentry has the following sensors. They count the tokens that Google reports for its requests, so that you can follow your usage in Home Assistant, for example on a statistics card or in an automation.
+
+- **Input tokens**
+  - **Description**: Total number of tokens sent to the model. This includes tokens read from the cache and server-side tool results (such as Google Search grounding).
+- **Cached input tokens**
+  - **Description**: Number of input tokens served from [context caching](https://ai.google.dev/gemini-api/docs/caching). They are part of **Input tokens**.
+- **Output tokens**
+  - **Description**: Number of tokens generated in the model's response.
+- **Thought tokens**
+  - **Description**: Number of tokens the model used for internal reasoning ([thinking](https://ai.google.dev/gemini-api/docs/thinking)). They are not included in **Output tokens**.
+
+All of these sensors are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity). A sensor counts from the moment you enable it, and keeps its value when Home Assistant restarts. Requests made while the sensor was disabled are not counted.
+
+The sensors count tokens only. They don't calculate costs, because the price depends on the model and the service tier. To see what you are charged, check [Google AI Studio](https://aistudio.google.com/spend).
 
 ## Google Search
 

@@ -39,11 +39,15 @@ Organization:
 
 Each client gets its own device, named after the client and identified by its MAC address. Like other network-based trackers, new trackers are disabled until you enable them for the clients you want to follow.
 
-## Automation example
+## Meraki automation examples
 
-### Turn off the lights when everyone has left
+Use the device trackers to react when people come and go. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
-{% details "Example YAML configuration" %}
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Turn off the lights when everyone has left
+
+{% details "YAML example for turning off the lights when everyone has left" %}
 
 {% example %}
 automation: |

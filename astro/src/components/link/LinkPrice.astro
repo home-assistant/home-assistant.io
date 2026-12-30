@@ -1,0 +1,285 @@
+---
+// Price of Home Assistant Link: "Try it free for 31 days!", a Monthly /
+// Yearly toggle, the price in display type (US dollars and euros), the
+// free trial button and the price terms. Ported as is from the Link
+// concept artifact ("Price section" in the marketing design system).
+// Without the script the monthly price shows.
+import Button from "../Button.astro";
+
+interface Plan {
+  usd: string;
+  eur: string;
+}
+
+interface Props {
+  title: string;
+  month: Plan;
+  year: Plan;
+  ctaHref: string;
+  ctaLabel: string;
+  note: string;
+}
+
+const { title, month, year, ctaHref, ctaLabel, note } = Astro.props;
+const plans = [
+  { id: "month", per: "a month", ...month },
+  { id: "year", per: "a year", ...year },
+];
+---
+
+<div class="price-section" data-plan="month" id="price-section">
+  <p class="price-section__title">{title}</p>
+  <div class="price-toggle" role="group" aria-label="Billing period">
+    <button class="plan" id="plan-month" type="button" aria-pressed="true" aria-controls="price-section">Monthly</button>
+    <button class="plan" id="plan-year" type="button" aria-pressed="false" aria-controls="price-section">Yearly</button>
+  </div>
+  <div class="price-display" aria-live="polite">
+    {
+      plans.map(({ id, per, usd, eur }) => (
+        <div class:list={["price-plan", `price-plan--${id}`]}>
+          <p class="price-amount">
+            <span class="sr-only">
+              {usd} or {eur} {per}
+            </span>
+            <span aria-hidden="true">
+              {usd}
+              <span class="slash">/</span>
+              {eur}
+              <span class="star">*</span>
+            </span>
+          </p>
+          <p class="price-per" aria-hidden="true">
+            {per}
+          </p>
+        </div>
+      ))
+    }
+  </div>
+  <Button href={ctaHref}>{ctaLabel}</Button>
+  <div class="note-wrap">
+    <p class="note">*{note}</p>
+  </div>
+</div>
+
+<script>
+  // Monthly and Yearly switch the price shown (data-plan).
+  const section = document.getElementById("price-section");
+  section?.querySelectorAll(".price-toggle button").forEach((button) =>
+    button.addEventListener("click", () => {
+      section.setAttribute("data-plan", button.id.replace("plan-", ""));
+      section
+        .querySelectorAll(".price-toggle button")
+        .forEach((other) =>
+          other.setAttribute("aria-pressed", String(other === button)),
+        );
+    }),
+  );
+</script>
+
+<style lang="scss">
+  @use "../../styles/a11y";
+  @use "../../styles/breakpoints";
+
+  p {
+    margin: 0;
+  }
+
+  .sr-only {
+    @include a11y.visually-hidden;
+  }
+
+  .price-section {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    isolation: isolate;
+    position: relative;
+    text-align: center;
+  }
+
+  /* A blue glow behind the price, as on the Connect pages (AUX-2's
+     ConnectPrice). An ellipse that fits the section's height, so it
+     fades out before the edges and never spills onto the section
+     above. It grows slightly as the block scrolls into view
+     (revealAll in src/lib/motion.ts). */
+  .price-section::before {
+    background: radial-gradient(
+      ellipse closest-side,
+      rgb(24 188 242 / 30%),
+      rgb(24 188 242 / 10%) 55%,
+      transparent
+    );
+    content: "";
+    inset: 0 auto;
+    left: 50%;
+    pointer-events: none;
+    position: absolute;
+    transform: translateX(-50%);
+    transition: transform 1.5s ease-out;
+    width: min(100%, 44rem);
+    z-index: -1;
+  }
+
+  :global(html.js-reveal [data-reveal]:not(.is-in)) .price-section::before {
+    transform: translateX(-50%) scale(0.85);
+  }
+
+  .price-section__title {
+    color: var(--color-ink);
+    font-family: var(--font-heading);
+    font-size: var(--font-size-xlarge);
+    font-weight: 500;
+    line-height: 1.2;
+    padding-block: var(--space-small);
+
+    @media only screen and (min-width: breakpoints.$tab) {
+      font-size: var(--font-size-heading);
+      padding-block: var(--space-medium);
+    }
+  }
+
+  .price-toggle {
+    border-radius: var(--radius-pill);
+    box-shadow: inset 0 0 0 1px var(--color-banner-stroke);
+    display: inline-flex;
+    gap: var(--space-small);
+    margin: var(--space-medium) 0 0;
+    padding: var(--space-xsmall);
+  }
+
+  /* The two halves of the toggle: pills the size of the design
+     system's mobile call to action, navy when chosen. */
+  .plan {
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--radius-pill);
+    color: var(--color-ink);
+    cursor: pointer;
+    font-family: var(--font-heading);
+    font-size: var(--font-size-small);
+    font-weight: 600;
+    height: 2rem;
+    line-height: 1;
+    padding: 0 var(--space-large);
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease;
+
+    &:hover {
+      border-color: var(--color-ha-blue-dark);
+    }
+
+    &[aria-pressed="true"] {
+      background: var(--color-ink);
+      border-color: var(--color-ink);
+      color: var(--color-text-inverse);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-ha-blue-dark);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+
+    @media only screen and (min-width: breakpoints.$tab) {
+      font-size: var(--font-size-medium);
+      height: 2.375rem;
+      padding: 0 var(--space-xlarge);
+    }
+  }
+
+  .price-display {
+    display: grid;
+    padding-bottom: var(--space-medium);
+
+    @media only screen and (min-width: breakpoints.$tab) {
+      padding-bottom: var(--space-xlarge);
+    }
+  }
+
+  .price-plan {
+    grid-area: 1 / 1;
+    transition:
+      opacity 0.3s ease,
+      transform 0.3s ease;
+  }
+
+  [data-plan="month"] .price-plan--year,
+  [data-plan="year"] .price-plan--month {
+    opacity: 0;
+    transform: translateY(var(--space-small));
+    visibility: hidden;
+  }
+
+  /* The price in display type, as in ConnectPrice. */
+  .price-amount {
+    color: var(--color-ink);
+    font-family: var(--font-heading);
+    font-feature-settings:
+      "lnum" 1,
+      "pnum" 1;
+    font-size: var(--font-size-hero);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    padding-top: var(--space-xlarge);
+    white-space: nowrap;
+
+    @media only screen and (min-width: breakpoints.$tab) {
+      font-size: var(--font-size-display);
+    }
+  }
+
+  .slash {
+    opacity: 0.2;
+    padding-inline: 0.05em;
+  }
+
+  .star {
+    font-size: var(--font-size-xxlarge);
+    letter-spacing: 0;
+    margin-left: var(--space-xsmall);
+    vertical-align: top;
+
+    @media only screen and (min-width: breakpoints.$tab) {
+      font-size: 0.28em;
+    }
+  }
+
+  .price-per {
+    color: var(--color-ink-muted);
+    font-family: var(--font-heading);
+    font-size: var(--font-size-prose);
+    font-weight: 500;
+    padding-top: var(--space-xsmall);
+
+    @media only screen and (min-width: breakpoints.$tab) {
+      font-size: var(--font-size-xlarge);
+    }
+  }
+
+  .note-wrap {
+    padding-top: var(--space-xxlarge);
+  }
+
+  .note {
+    backdrop-filter: blur(2px);
+    background: rgb(197 198 201 / 20%);
+    border-radius: var(--radius-small);
+    color: var(--color-ink-muted);
+    font-size: var(--font-size-small);
+    line-height: 1.2;
+    max-width: 27.5rem;
+    padding: var(--space-large);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .price-plan {
+      transition: none;
+    }
+  }
+</style>

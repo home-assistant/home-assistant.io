@@ -188,7 +188,7 @@ alarm_control_panel:
       pending_time: 0
 ```
 
-Refer to the [Manual Alarm Control page](/integrations/manual#examples) for more real-life examples on how to use this panel.
+Refer to the [Manual Alarm Control page](/integrations/manual/#manual-alarm-control-panel-automation-examples) for more real-life examples on how to use this panel.
 
 ## MQTT control
 

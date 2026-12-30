@@ -161,6 +161,39 @@ Therefore it is always safe to use any of the actions in Home Assistant with the
 
 {% include integrations/actions.md %}
 
+## Motionblinds automation examples
+
+Use an automation to update your blinds on your own schedule. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Updating the blinds every minute
+
+Update the state of your blinds every minute, for when UDP multicast pushes do not work. Turn off the default polling first, as described in [Bypassing UDP multicast](#bypassing-udp-multicast). You only need one Motionblinds cover in the automation: the others update at the same time.
+
+- **Trigger**: Time pattern
+  - **Minutes**: `/1`
+- **Action**: Update entity
+  - **Entities to update**: Your Motionblinds cover (`cover.motion_shade`)
+
+{% details "YAML example for updating the blinds every minute" %}
+
+Replace the entity ID with the one of any of your Motionblinds covers.
+
+{% example %}
+automation: |
+  alias: "Motionblinds polling automation"
+  triggers:
+    - trigger: time_pattern
+      minutes: "/1"
+  actions:
+    - action: homeassistant.update_entity
+      target:
+        entity_id: cover.motion_shade
+{% endexample %}
+
+{% enddetails %}
+
 ## Troubleshooting
 
 ### Range of the gateway
@@ -209,15 +242,4 @@ Now create an automation with as trigger a time pattern and select your desired 
 As the action select **Perform action** and select **Update entity**, select one of the Motionblinds covers as entity.
 You only have to create one automation with only one Motionblinds cover as entity, the rest will update at the same time.
 
-Example YAML automation for custom polling interval (every minute):
-
-```yaml
-alias: "Motionblinds polling automation"
-triggers:
-  - trigger: time_pattern
-    minutes: "/1"
-actions:
-  - action: homeassistant.update_entity
-    target:
-      entity_id: cover.motion_shade
-```
+For an example, see the [automation that updates the blinds every minute](#automation-updating-the-blinds-every-minute).
