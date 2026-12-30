@@ -33,7 +33,7 @@ Konnected is another example of [ESPHome](/integrations/esphome/) (a project fro
 
 Creators can also use it to make pre-built, plug-and-play products that give users a really seamless experience. Devices are easily discovered and added to your Wi-Fi network and Home Assistant, along with a one-click update within Home Assistant. To learn more about how Konnected uses ESPHome, look out for Nate on the next [ESPHome live stream](https://www.youtube.com/watch?v=9YfRkqCdD4c) on October 14!
 
-Remember, the development of projects like ESPHome from the [Open Home Foundation](https://www.openhomefoundation.org/) is supported by [Home Assistant Cloud](/cloud/) subscribers and anyone who purchases Home Assistant hardware. While all of Konnected’s devices work locally, if you’re interested in remote access, allowing you to keep tabs on your home’s security when you’re out and about, check out [Home Assistant Cloud](/cloud/).
+Remember, the development of projects like ESPHome from the [Open Home Foundation](https://www.openhomefoundation.org/) is supported by [Home Assistant Link](/cloud/) (formerly known as Home Assistant Cloud) subscribers and anyone who purchases Home Assistant hardware. While all of Konnected’s devices work locally, if you’re interested in remote access, allowing you to keep tabs on your home’s security when you’re out and about, check out [Home Assistant Link](/cloud/).
 
 ## Devices
 
@@ -42,7 +42,7 @@ Remember, the development of projects like ESPHome from the [Open Home Foundatio
     The Konnected Smart Garage Door Opener blaQ
 </p>
 
-For anyone new to the Works with Home Assistant program, it’s a way for us to formally certify devices that have been tested by our team, and help you know what works great out of the box with Home Assistant. Any company joining also commits to providing long-term support and firmware updates. Works with Home Assistant is operated by the [Open Home Foundation](https://www.openhomefoundation.org/), and the support of [Home Assistant Cloud](/cloud/) subscribers funds this work. These items were all tested by members of the ESPHome team to see exactly how they function in their own homes.
+For anyone new to the Works with Home Assistant program, it’s a way for us to formally certify devices that have been tested by our team, and help you know what works great out of the box with Home Assistant. Any company joining also commits to providing long-term support and firmware updates. Works with Home Assistant is operated by the [Open Home Foundation](https://www.openhomefoundation.org/), and the support of [Home Assistant Link](/cloud/) subscribers funds this work. These items were all tested by members of the ESPHome team to see exactly how they function in their own homes.
 
 The Konnected certified devices are listed below:
 

@@ -12,10 +12,18 @@ The integration fetches each country's public MeteoAlarm feed every 5 minutes. N
 
 To get warnings for a location, such as your home, you don't need anything: you pick it on a map.
 
-To get warnings for a region instead, you need its name as MeteoAlarm uses it, or its EMMA_ID code:
+To get warnings for a region instead, you need its EMMA_ID code, or its name as MeteoAlarm uses it.
+An EMMA_ID identifies a MeteoAlarm warning region, not an address.
+It has five characters: the two-letter country code and three digits, such as `DK008` or `ES098`.
 
-- Open [MeteoAlarm](https://meteoalarm.org) and find your region on the map. Its name is shown when you select it.
-- Alternatively, look up the region's EMMA_ID code, such as `ES098` for Sierra Sur de Sevilla, with the [MeteoAlarm EMMA_ID region explorer](https://saratoga-weather.org/meteoalarm-map/).
+To find the EMMA_ID code:
+
+1. Open the [MeteoAlarm EMMA_ID region explorer](https://saratoga-weather.org/meteoalarm-map/). Search for your address, or zoom in on your location.
+2. Hover over your area.
+   - The tooltip shows the code, for example **EMMA_ID: DK008**, and the region name next to **Name**.
+   - The coordinates next to **Center** are the center of the region. **LAT** and **LON** below the map show the position of your cursor. Neither is the code.
+3. Write down the code, or the region name.
+   - You enter it in the **Region** field when you add the integration.
 
 A code is the safest choice, because some regions have similar names. A name matches a whole region name, ignoring case, so "Ceuta" doesn't match "Costa - Ceuta".
 
@@ -37,6 +45,10 @@ Language:
 Home Assistant checks that it can load the country's feed before it adds the location or region. It can't check a region name, because MeteoAlarm's feeds only list regions that currently have a warning. If the sensor never turns on when MeteoAlarm shows a warning for your region, check the region name or code.
 
 For a location, Home Assistant downloads MeteoAlarm's area outlines when you add it, to find the areas that contain it, and keeps that short list. Many feeds give a warning's area only as a code, and this list is how a location matches those warnings.
+
+Home Assistant only reads the warnings of the country you choose. If the area outlines show that your location seems to be in another country, Home Assistant warns you before adding it. You can change the country or location, or add it anyway.
+
+The outlines are rough in places, so the warning can be wrong near a border. If you're sure the country is right, set up a region instead, because a location there may not get any warnings. Home Assistant can't check countries that have no areas in the outlines, or a location that is in no area.
 
 You can add several locations and regions, for example your home and a second home. Each location or region can be added once per language. A location added for your home location is named after your home, and its binary sensor is, for example, `binary_sensor.meteoalarm_home`.
 
@@ -80,6 +92,8 @@ identifier: 2.49.0.0.578.0.NO.190502140112.2805_190502
 message_type: Alert
 attribution: Information provided by MeteoAlarm
 ```
+
+{% include integrations/actions.md %}
 
 ## Data updates
 
@@ -135,7 +149,7 @@ Replace `binary_sensor.meteoalarm` with your sensor's entity ID, and `notify.my_
 
 ## Known limitations
 
-- The sensor shows one warning, the most severe one. When several warnings are current at once, the others aren't shown.
+- The sensor shows one warning, the most severe one. When several warnings are current at once, use the [`meteoalarm.get_warnings`](/actions/meteoalarm.get_warnings/) action to get them all.
 - The sensor is on from when a warning is published until it expires, which can be before the weather is expected. Some weather services, such as AEMET in Spain, publish warnings a day or two ahead. Use the `onset` attribute to see when the weather is expected to start.
 - A location only gets the warnings from the feed of the country you chose. Near a border, add a second location or region for the neighboring country.
 - Not every country uses the same region names or codes in its feed, and some feeds keep warnings for a while after they expire.
@@ -197,8 +211,8 @@ MeteoAlarm's feeds only list regions that currently have a warning, so Home Assi
 
 #### Resolution
 
-1. Look up your region's EMMA_ID code, as described under [Prerequisites](#prerequisites).
-2. Remove the region and add it again with its EMMA_ID code, or add a location instead.
+1. Find your region's EMMA_ID code with the steps under [Prerequisites](#prerequisites).
+2. Remove the region and add it again with its EMMA_ID code in the **Region** field, or add a location instead.
 
 {% enddetails %}
 

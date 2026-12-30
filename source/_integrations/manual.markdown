@@ -102,22 +102,7 @@ The `manual_alarm_bad_code_attempt` event is fired when an attempt to change the
 - **target_state** (string): The attempted target state (for example, `disarmed`, `armed_away`, `armed_home`).
 - **user_id** (string): The user ID who initiated the action (if available).
 
-Example automation trigger:
-
-```yaml
-automation:
-  - alias: "Notify on invalid manual alarm code attempt"
-    trigger:
-      - trigger: event
-        event_type: manual_alarm_bad_code_attempt
-    actions:
-      - action: notify.your_notification_service # Replace with your actual notification service
-        data:
-          message: >
-            Invalid alarm code attempt for {{ trigger.event.data.entity_id }}
-            by user ID {{ trigger.event.data.user_id }}
-            while attempting to set state {{ trigger.event.data.target_state }}.
-```
+For an example, see the [automation that notifies on an invalid code attempt](#automation-notifying-on-an-invalid-code-attempt).
 
 ## State machine
 
@@ -156,7 +141,7 @@ garage door opens, but not for the "armed home" state.
 **trigger_time** is useful to disable the alarm when disarmed, but it can also
 be used for example to sound the siren for a shorter time during the night.
 
-## Examples
+## Setting up arming and entry delays
 
 In the configuration example below:
 
@@ -185,27 +170,78 @@ alarm_control_panel:
       delay_time: 0
 ```
 
-In the rest of this section, you find some real-life examples on how to use this panel.
+## Manual alarm control panel automation examples
 
-### Sensors
+Use your sensors to trigger the alarm, and get notified about what the alarm does. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
-Using sensors to trigger the alarm.
+{% include docs/paste_yaml_tip.md %}
 
-```yaml
-automation:
-- alias: 'Trigger alarm while armed away'
+### Automation: Notifying on an invalid code attempt
+
+Send a notification when someone enters an invalid code to arm or disarm the alarm.
+
+- **Trigger**: Manual event received
+  - **Event type**: `manual_alarm_bad_code_attempt`
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Message**: The alarm, user, and state, using the template from the YAML example
+
+{% details "YAML example for a notification on an invalid code attempt" %}
+
+Replace the entity ID with the one of your notification device.
+
+{% example %}
+automation: |
+  alias: "Notify on invalid manual alarm code attempt"
+  triggers:
+    - trigger: event
+      event_type: manual_alarm_bad_code_attempt
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: >
+          Invalid alarm code attempt for {{ trigger.event.data.entity_id }}
+          by user ID {{ trigger.event.data.user_id }}
+          while attempting to set state {{ trigger.event.data.target_state }}.
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Triggering the alarm while armed away
+
+Trigger the alarm when motion is detected or a door or window opens while the alarm is armed away.
+
+- **Trigger**: State changed
+  - **Entity**: Your motion sensors (`sensor.pir1` and `sensor.pir2`)
+  - **To**: `active`
+- **Trigger**: State changed
+  - **Entity**: Your door and window sensors (`sensor.door` and `sensor.window`)
+  - **To**: `open`
+- **Condition**: State
+  - **Entity**: Home Alarm (`alarm_control_panel.home_alarm`)
+  - **State**: Armed away
+- **Action**: Trigger alarm
+  - **Target**: Home Alarm (`alarm_control_panel.home_alarm`)
+
+{% details "YAML example for triggering the alarm while armed away" %}
+
+Replace the entity IDs with the ones of your sensors and alarm control panel, and the states with the ones your sensors report.
+
+{% example %}
+automation: |
+  alias: "Trigger alarm while armed away"
   triggers:
     - trigger: state
-      entity_id: sensor.pir1
+      entity_id:
+        - sensor.pir1
+        - sensor.pir2
       to: "active"
     - trigger: state
-      entity_id: sensor.pir2
-      to: "active"
-    - trigger: state
-      entity_id: sensor.door
-      to: "open"
-    - trigger: state
-      entity_id: sensor.window
+      entity_id:
+        - sensor.door
+        - sensor.window
       to: "open"
   conditions:
     - condition: state
@@ -215,87 +251,108 @@ automation:
     - action: alarm_control_panel.alarm_trigger
       target:
         entity_id: alarm_control_panel.home_alarm
-```
+{% endexample %}
 
-Sending a notification when the alarm is triggered.
+{% enddetails %}
 
-```yaml
-automation:
-  - alias: 'Send notification when alarm triggered'
-    triggers:
-      - trigger: state
+### Automation: Notifying when the alarm is triggered
+
+Send a notification when the alarm goes off.
+
+- **Trigger**: State changed
+  - **Entity**: Home Alarm (`alarm_control_panel.home_alarm`)
+  - **To**: Triggered
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Message**: `ALARM! The alarm has been triggered`
+
+{% details "YAML example for a notification when the alarm is triggered" %}
+
+Replace the entity IDs with the ones of your alarm control panel and notification device.
+
+{% example %}
+automation: |
+  alias: "Send notification when alarm triggered"
+  triggers:
+    - trigger: state
+      entity_id: alarm_control_panel.home_alarm
+      to: "triggered"
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: "ALARM! The alarm has been triggered"
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Disarming the alarm when the door is unlocked by keypad
+
+Disarm the alarm when the front door is unlocked with its keypad. Many Z-Wave locks report alarm type `19` when they are unlocked by keypad. The action uses the code from the [configuration example](#setting-up-arming-and-entry-delays).
+
+- **Trigger**: State changed
+  - **Entity**: Your front door lock alarm type sensor (`sensor.front_door_lock_alarm_type`)
+  - **To**: `19`
+- **Action**: Disarm alarm
+  - **Target**: Home Alarm (`alarm_control_panel.home_alarm`)
+  - **Code**: `1234`
+
+{% details "YAML example for disarming the alarm when the door is unlocked by keypad" %}
+
+Replace the entity IDs with the ones of your lock sensor and alarm control panel, and `1234` with your alarm code.
+
+{% example %}
+automation: |
+  alias: "Disarm alarm when door unlocked by keypad"
+  triggers:
+    - trigger: state
+      entity_id: sensor.front_door_lock_alarm_type
+      to: "19"
+  actions:
+    - action: alarm_control_panel.alarm_disarm
+      target:
         entity_id: alarm_control_panel.home_alarm
-        to: "triggered"
-    actions:
-      - action: notify.notify
-        data:
-          message: "ALARM! The alarm has been triggered"
-```
+      data:
+        code: "1234"
+{% endexample %}
 
-Disarming the alarm when the door is properly unlocked.
+{% enddetails %}
 
-```yaml
-automation:
-  - alias: 'Disarm alarm when door unlocked by keypad'
-    triggers:
-      - trigger: state
-        entity_id: sensor.front_door_lock_alarm_type
-        to: "19"
-        # many z-wave locks use Alarm Type 19 for 'Unlocked by Keypad'
-    actions:
-      - action: alarm_control_panel.alarm_disarm
-        target:
-          entity_id: alarm_control_panel.home_alarm
-```
+### Automation: Notifying when the alarm is armed, disarmed, or pending
 
-Sending a Notification when the Alarm is Armed (Away/Home), Disarmed and in Pending Status
+Send a notification with the new state and the time when the alarm is armed away or home, disarmed, or pending.
 
-```yaml
-- alias: 'Send notification when alarm is Disarmed'
+- **Trigger**: State changed
+  - **Entity**: Home Alarm (`alarm_control_panel.home_alarm`)
+  - **To**: Disarmed, Pending, Armed away, and Armed home
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Message**: The new state and the time, using the template from the YAML example
+
+{% details "YAML example for notifications when the alarm state changes" %}
+
+Replace the entity IDs with the ones of your alarm control panel and notification device.
+
+{% example %}
+automation: |
+  alias: "Send notification when alarm state changes"
   triggers:
     - trigger: state
       entity_id: alarm_control_panel.home_alarm
-      to: "disarmed"
+      to:
+        - "disarmed"
+        - "pending"
+        - "armed_away"
+        - "armed_home"
   actions:
-    - action: notify.notify
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
       data:
-        message: "ALARM! The alarm is Disarmed at {{ states('sensor.date_time') }}"
-```
-
-```yaml
-- alias: 'Send notification when alarm is in pending status'
-  triggers:
-    - trigger: state
-      entity_id: alarm_control_panel.home_alarm
-      to: "pending"
-  actions:
-    - action: notify.notify
-      data:
-        message: "ALARM! The alarm is in pending status at {{ states('sensor.date_time') }}"
-```
-
-```yaml
-- alias: 'Send notification when alarm is Armed in Away mode'
-  triggers:
-    - trigger: state
-      entity_id: alarm_control_panel.home_alarm
-      to: "armed_away"
-  actions:
-    - action: notify.notify
-      data:
-        message: "ALARM! The alarm is armed in Away mode {{ states('sensor.date_time') }}"
-```
-
-```yaml
-- alias: 'Send notification when alarm is Armed in Home mode'
-  triggers:
-    - trigger: state
-      entity_id: alarm_control_panel.home_alarm
-      to: "armed_home"
-  actions:
-    - action: notify.notify
-      data:
-        # Using multi-line notation allows for easier quoting
         message: >
-          ALARM! The alarm is armed in Home mode {{ states('sensor.date_time') }}
-```
+          ALARM! The alarm is {{ trigger.to_state.state }}
+          at {{ now().strftime('%H:%M') }}
+{% endexample %}
+
+{% enddetails %}

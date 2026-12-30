@@ -24,16 +24,35 @@ Along with the event the following payload parameters are available:
 | `url`  | The `url` that was requested.|                                                                                                                                      
 | `filename`    | The `name` of the file that was being downloaded.|
 
-#### Example automation:
+## Downloader automation examples
 
-```yaml
-- alias: "Download Failed Notification"
+Use the download status events to know when a download did not work. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Notify when a download fails
+
+Create a notification with the file name when a download fails.
+
+- **Trigger**: Manual event received
+  - **Event type**: `downloader_download_failed`
+- **Action**: Create persistent notification
+  - **Title**: Download failed
+  - **Message**: The file name, using the template from the YAML example
+
+{% details "YAML example for a failed download notification" %}
+
+{% example %}
+automation: |
+  alias: "Download failed notification"
   triggers:
     - trigger: event
       event_type: downloader_download_failed
   actions:
     - action: persistent_notification.create
       data:
+        title: "Download failed"
         message: "{{ trigger.event.data.filename }} download failed"
-        title: "Download Failed"
- ```
+{% endexample %}
+
+{% enddetails %}

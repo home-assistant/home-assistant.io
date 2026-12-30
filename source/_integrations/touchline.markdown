@@ -49,6 +49,7 @@ The controller is added to Home Assistant as a device, with its serial number an
 Each thermostat is added as a {% term climate %} {% term entity %}, which can:
 
 - Show the current temperature in the room.
+- Show whether the thermostat is heating or idle.
 - Set the target temperature.
 - Set a preset:
   - **None**: The thermostat keeps the target temperature.
@@ -57,6 +58,15 @@ Each thermostat is added as a {% term climate %} {% term entity %}, which can:
   - **Program 1**, **Program 2**, and **Program 3**: The thermostat follows one of the week programs that are stored on the controller.
 
 The only HVAC mode is **Heat**.
+
+### Sensor
+
+The controller device has an **Error** sensor that shows the error the controller reports:
+
+- **No error**
+- **High limit dew point**
+- **High limit supply water**
+- **RF communication interrupted**: The controller has lost contact with a thermostat, for example because its batteries are empty. The controller does not report which thermostat it is.
 
 ### Adding and removing thermostats
 
@@ -165,6 +175,7 @@ The integration {% term polling polls %} the controller every minute and reads t
 ## Known limitations
 
 - The integration only supports heating. Cooling is not available.
+- Whether a thermostat is heating is estimated by the library from the temperatures, and can differ from what the controller does.
 - The week programs can be selected, but not changed. Edit them on the controller.
 - The name of a thermostat is set on the controller. Change the name in Home Assistant if you want a different name there.
 - If you delete a thermostat in Home Assistant and later pair it with the controller again, reload the integration to add it back.
