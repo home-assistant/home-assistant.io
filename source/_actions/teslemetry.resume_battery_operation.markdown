@@ -55,7 +55,7 @@ device_id:
 
 - You don't need this action for a dispatch to end. When its duration ends, the Powerwall returns to its normal operation by itself.
 - Calling it when no dispatch is active does nothing.
-- Powerwall firmware 27.2 and later only accepts this action through Teslemetry, which needs Remote Services turned on for the energy site in the Tesla app.
+- Powerwall firmware 27.2 and later only accepts this action through Teslemetry, even if the energy site is paired for local control. This needs Teslemetry to be paired with your Powerwall in the Teslemetry console, and Remote Services turned on for the energy site in the Tesla app.
 
 {% include actions/try_it.md %}
 

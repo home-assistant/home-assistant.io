@@ -78,7 +78,7 @@ duration:
 - To end the dispatch before its duration ends, use the [Resume battery operation](/actions/teslemetry.resume_battery_operation/) action.
 - Your Powerwall still applies its own backup reserve and grid limits, so the battery power it actually reaches can be lower than requested.
 - The action needs Powerwall firmware that supports battery dispatch. On older firmware, the action fails with an error saying so.
-- Powerwall firmware 27.2 and later only accepts this action through Teslemetry, which needs Remote Services turned on for the energy site in the Tesla app.
+- Powerwall firmware 27.2 and later only accepts this action through Teslemetry, even if the energy site is paired for local control. This needs Teslemetry to be paired with your Powerwall in the Teslemetry console, and Remote Services turned on for the energy site in the Tesla app.
 - If your Powerwall rejects the request over your local network, Home Assistant shows the error and doesn't send the request again through Teslemetry.
 
 {% include actions/try_it.md %}
