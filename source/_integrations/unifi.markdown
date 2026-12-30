@@ -55,7 +55,7 @@ There is currently support for the following device types within Home Assistant:
 - [Image](#image)
 - [Light](#light)
 - [Presence detection](#presence-detection)
-- [Actions](#actions)
+- [Actions](#list-of-actions)
 - [Switch](#switch)
 - [Sensor](#sensor)
 - [Firewall policy schedules](#firewall-policy-schedules)
