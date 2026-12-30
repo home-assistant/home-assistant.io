@@ -44,60 +44,80 @@ The **Aladdin Connect** integration provides the following entities.
   - **Remarks**: [Disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity). To use this sensor, enable it manually from the entity's settings.
 
 
-## Examples
+## Aladdin Connect automation examples
 
-### Send a notification when the garage door is left open
+Use the Aladdin Connect garage door to get notified or to close the door automatically. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
-If someone leaves the garage door open for more than 10 minutes, this automation sends a notification to your phone.
+{% include docs/paste_yaml_tip.md %}
 
-{% details "Example YAML configuration" %}
+### Automation: Send a notification when the garage door is left open
 
+If someone leaves the garage door open for more than 10 minutes, send a notification to your phone.
 
-```yaml
-alias: "Notify when garage left open"
-description: >
-  Send a notification if the garage door stays open
-  for more than 10 minutes.
-triggers:
-  - trigger: state
-    entity_id: cover.garage_door
-    to: "open"
-    for:
-      minutes: 10
-actions:
-  - action: notify.send_message
-    target:
-      entity_id: notify.my_device
-    data:
-      title: "Garage door open"
-      message: "The garage door has been open for 10 minutes."
-```
+- **Trigger**: State changed
+  - **Entity**: Garage door (`cover.garage_door`)
+  - **To**: Open
+  - **For at least**: 10 minutes
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: Garage door open
+  - **Message**: The garage door has been open for 10 minutes.
+
+{% details "YAML example for a garage door notification" %}
+
+Replace the entity IDs with the ones of your garage door and notification device.
+
+{% example %}
+automation: |
+  alias: "Notify when garage left open"
+  triggers:
+    - trigger: state
+      entity_id: cover.garage_door
+      to: "open"
+      for:
+        minutes: 10
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        title: "Garage door open"
+        message: "The garage door has been open for 10 minutes."
+{% endexample %}
 
 {% enddetails %}
 
-### Close the garage door at night
+### Automation: Close the garage door at night
 
-This automation closes the garage door automatically at 10 PM if it happens to be open.
+Close the garage door at 10 PM if it is still open.
 
-{% details "Example YAML configuration" %}
+- **Trigger**: Time
+  - **At time**: `22:00`
+- **Condition**: State
+  - **Entity**: Garage door (`cover.garage_door`)
+  - **State**: Open
+- **Action**: Close cover
+  - **Target**: Garage door (`cover.garage_door`)
 
+{% details "YAML example for closing the garage door at night" %}
 
-```yaml
-alias: "Close garage door at night"
-description: >
-  Close the garage door at 10 PM if it is still open.
-triggers:
-  - trigger: time
-    at: "22:00:00"
-conditions:
-  - condition: state
-    entity_id: cover.garage_door
-    state: "open"
-actions:
-  - action: cover.close_cover
-    target:
+Replace the entity ID with the one of your garage door.
+
+{% example %}
+automation: |
+  alias: "Close garage door at night"
+  triggers:
+    - trigger: time
+      at: "22:00:00"
+  conditions:
+    - condition: state
       entity_id: cover.garage_door
-```
+      state: "open"
+  actions:
+    - action: cover.close_cover
+      target:
+        entity_id: cover.garage_door
+{% endexample %}
 
 {% enddetails %}
 

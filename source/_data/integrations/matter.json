@@ -24,6 +24,7 @@
     "fan",
     "light",
     "lock",
+    "notify",
     "number",
     "select",
     "sensor",

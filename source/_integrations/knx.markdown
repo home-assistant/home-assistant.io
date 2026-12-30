@@ -157,6 +157,20 @@ knx:
 
 Please see the dedicated platform sections below about how to configure them correctly.
 
+### Entity suggestions
+
+Instead of setting up every entity by hand, you can let the KNX panel suggest entities for your installation. Suggestions are based on [project data](#project-data). If the KNX integration doesn't have any yet, upload your ETS project file in the KNX panel first.
+
+To see the suggestions, go to **Entities** in the KNX panel and add an entity. On the page where you select the entity type, select **Show suggestions**. You can adjust the suggested names, select the suggestions you want, and create all of them at once.
+
+Suggestions come from three sources:
+
+- **Existing entities**: The configuration of an entity you already set up in the KNX panel, suggested for channels that are wired the same way on the same device and on identically programmed devices.
+- **Functional blocks**: Information about the channels of a device that newer KNX application programs provide.
+- **Building functions**: The functions you added to the rooms of the building structure in ETS, like lights, sun protection, heating, and sockets.
+
+If a suggestion uses group addresses that one of your entities already uses, the panel marks it and names that entity.
+
 ### Group addresses
 
 Group addresses are configured as strings or integers in the format "1/2/3" for 3-level GA-structure, "1/2" for 2-level GA-structure or "1" for free GA-structure.
@@ -275,7 +289,7 @@ States of diagnostic entities of the "KNX Interface" device are {% term polling 
 
 ## Project data
 
-Project data has the group addresses of your installation with their names and data point types, its devices, and its building structure. With it, the KNX integration decodes telegrams, names group addresses in the group monitor and in trigger data, and suggests entities. You can upload a project file in the KNX panel.
+Project data has the group addresses of your installation with their names and data point types, its devices, and its building structure. With it, the KNX integration decodes telegrams, names group addresses in the group monitor and in trigger data, and [suggests entities](#entity-suggestions). You can upload a project file in the KNX panel.
 
 ### Providing project data from another program
 
@@ -390,19 +404,17 @@ In addition to the [standard automation trigger data](/docs/automation/trigger-d
 
 For values that require project data: if the information was not found, or if no project file was provided, data will be set to `null`.
 
-#### Examples
+#### Trigger examples
 
-Example automation configuration
+Example trigger configuration, with a condition that uses the trigger data:
 
 ```yaml
-- alias: "Single group address trigger"
-  triggers:
-    - trigger: knx.telegram
-      destination: 1/2/3
-      group_value_read: false
-      outgoing: false
-  conditions: "{{ trigger.value == 0 }}"
-  actions: []
+triggers:
+  - trigger: knx.telegram
+    destination: 1/2/3
+    group_value_read: false
+    outgoing: false
+conditions: "{{ trigger.value == 0 }}"
 ```
 
 Example trigger data
@@ -472,9 +484,81 @@ Every telegram that matches an address pattern with its destination field will b
 
 {% include integrations/actions.md %}
 
+## KNX automation examples
+
+Use your KNX entities to react to presses on your KNX switches. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Toggling a light on a single press
+
+Toggle a light when the button of a KNX binary sensor named `Livingroom Switch` is pressed once. This needs `context_timeout` on the binary sensor, as described in [Counting presses](#counting-presses).
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Livingroom Switch (`binary_sensor.livingroom_switch`)
+  - **Attribute**: Counter
+  - **Above**: `0`
+  - **Below**: `2`
+- **Action**: Toggle light
+  - **Target**: Livingroom ceiling lamp (`light.livingroom_ceiling_lamp`)
+
+{% details "YAML example for toggling a light on a single press" %}
+
+Replace the entity IDs with the ones of your KNX binary sensor and light.
+
+{% example %}
+automation: |
+  alias: "Toggle the ceiling lamp on a single press"
+  triggers:
+    - trigger: numeric_state
+      entity_id: binary_sensor.livingroom_switch
+      attribute: counter
+      above: 0
+      below: 2
+  actions:
+    - action: light.toggle
+      target:
+        entity_id: light.livingroom_ceiling_lamp
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Toggling another light on a double press
+
+Toggle another light when the same button is pressed twice. This also needs `context_timeout` on the binary sensor.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Livingroom Switch (`binary_sensor.livingroom_switch`)
+  - **Attribute**: Counter
+  - **Above**: `1`
+  - **Below**: `3`
+- **Action**: Toggle light
+  - **Target**: Livingroom floor lamp (`light.livingroom_floor_lamp`)
+
+{% details "YAML example for toggling another light on a double press" %}
+
+Replace the entity IDs with the ones of your KNX binary sensor and light.
+
+{% example %}
+automation: |
+  alias: "Toggle the floor lamp on a double press"
+  triggers:
+    - trigger: numeric_state
+      entity_id: binary_sensor.livingroom_switch
+      attribute: counter
+      above: 1
+      below: 3
+  actions:
+    - action: light.toggle
+      target:
+        entity_id: light.livingroom_floor_lamp
+{% endexample %}
+
+{% enddetails %}
+
 ## KNX tools for AI conversation agents
 
-The KNX integration registers an <abbr title="Large Language Model">LLM</abbr> <abbr title="application programming interface">API</abbr> named **KNX**. It gives a conversation agent, and through the [Model Context Protocol](/integrations/mcp_server/) also an external <abbr title="Model Context Protocol">MCP</abbr> client, a set of tools to inspect your KNX installation, to interact with the bus, and to create and manage KNX entities.
+The KNX integration registers an <abbr title="Large Language Model">LLM</abbr> <abbr title="application programming interface">API</abbr> named **KNX**. It gives a conversation agent, and through the [Model Context Protocol](/integrations/mcp_server/) also an external <abbr title="Model Context Protocol">MCP</abbr> client, a set of tools to inspect your KNX installation, to interact with the bus, to create and manage KNX entities, and to send the states and attributes of your Home Assistant entities to the bus.
 
 With these tools, an agent can answer questions such as "Which device sent the last telegram to 1/2/3?", "What is connected to line 1.1?", or "What is the current temperature on 4/0/1?". None of this requires a Home Assistant {% term entity %} for the group address in question. An agent can also set up entities for you, for example "Create lights for all dimming channels in the living room".
 
@@ -484,9 +568,9 @@ With these tools, an agent can answer questions such as "Which device sent the l
 Only administrators can use the KNX tools.
 Requests from other users can't use them.
 The same applies to requests that are not associated with a user, such as requests from voice satellites.
-The tools include ones that write to the bus and ones that create, change, and delete entities and devices.
+The tools include ones that write to the bus and ones that create, change, and delete entities, devices, and entity exposures.
 
-Only enable the KNX API on agents you trust to write to the KNX bus and to add, change, and remove KNX entities and devices in Home Assistant.
+Only enable the KNX API on agents you trust to write to the KNX bus and to add, change, and remove KNX entities, devices, and entity exposures in Home Assistant.
 {% endimportant %}
 
 The KNX API is not used by default. Select it on the {% term integration %} that provides your conversation agent, such as [Anthropic](/integrations/anthropic/), [Google Generative AI](/integrations/google_generative_ai_conversation/), [OpenAI](/integrations/openai_conversation/), or [Ollama](/integrations/ollama/):
@@ -548,7 +632,7 @@ These tools set up and manage KNX entities the same way the KNX panel does.
 
 `list_entity_suggestions`, `get_entity_schema`, `validate_entity`, `create_entity`, and `create_device` create entities.
 An agent can create an entity from a suggestion.
-Suggestions are based on your project file and on the KNX entities you already have.
+[Suggestions](#entity-suggestions) are based on your project file and on the KNX entities you already have.
 An agent can also put a configuration together from the group addresses of your installation, or adjust a suggestion.
 `validate_entity` checks a configuration without creating anything.
 `create_device` adds a new Home Assistant {% term device %} that the agent can assign entities to, so entities that belong together are grouped.
@@ -570,6 +654,45 @@ You can edit or delete them there like any other.
 These tools don't send telegrams themselves.
 A new entity requests its state from the bus, like any other KNX entity that has a state address.
 
+#### Exposed entities
+
+These tools set up and manage [entity exposures](#entity-exposures) the same way the KNX panel does.
+An entity exposure sends the state or an attribute of a Home Assistant {% term entity %} to a KNX group address whenever it changes.
+
+`list_exposes` lists the exposed entities with the group addresses they are sent to.
+It shows for each group address whether it is configured in the KNX panel or in YAML.
+It doesn't include time and date exposures.
+`get_expose_config` returns the configuration of one entity: one set of options per group address, and your notes.
+
+`validate_expose` checks a configuration without storing it.
+`update_expose` creates an entity's exposures.
+If the entity already has exposures configured in the KNX panel, it replaces all of them.
+`delete_expose` stops exposing an entity and removes the configuration.
+It doesn't change the entity itself.
+The tools don't check whether the entity exists in Home Assistant.
+
+A configuration needs at least one group address with its <abbr title="data point type">DPT</abbr>.
+The other options are the same as in the KNX panel:
+
+- An attribute to send instead of the state
+- A value template
+- A default value
+- A cooldown
+- Periodic sending
+- Sending the value on start
+- Responding to read requests
+
+These tools can't read, change, or delete exposures configured in YAML.
+`get_expose_config` and `delete_expose` only work with entities that have exposures configured in the KNX panel.
+`validate_expose` and `update_expose` refuse a group address the entity is exposed to in YAML.
+An agent can still add a different group address for that entity.
+The exposures configured in YAML stay as they are.
+
+Exposures created by an agent show up in the KNX panel.
+You can edit or delete them there like any other.
+`update_expose` can send telegrams to your installation.
+When sending the value on start is turned on, the current value is sent as soon as the configuration is stored, and again every time the agent updates it.
+
 ### Read-only access for MCP clients
 
 When **Read-only** is turned on in the [Model Context Protocol](/integrations/mcp_server/) integration, its main URL only exposes the tools that don't change anything.
@@ -579,6 +702,7 @@ It leaves out these KNX tools:
 - `send_group_value_write`
 - `create_entity` and `create_device`
 - `update_entity`, `delete_entity`, and `delete_device`
+- `update_expose` and `delete_expose`
 
 The `/api/mcp/knx` URL ignores this option and always exposes all KNX tools.
 
@@ -879,34 +1003,9 @@ context_timeout:
 
 {% enddetails %}
 
-#### Automation example
+#### Counting presses
 
-Let's pretend you have configured a binary sensor with the name `Livingroom Switch` and you want to toggle a light when the button was pressed once and another light when the button was pressed twice.
-`context_timeout` has to be configured in order for this to work and the switch would have to send the same payloads on each press (`on` - `on` within the time window).
-
-```yaml
-automation:
-  - triggers:
-      - trigger: numeric_state
-        entity_id: binary_sensor.livingroom_switch
-        attribute: counter
-        above: 0
-        below: 2
-    actions:
-      - action: light.toggle
-        entity_id: light.livingroom_ceiling_lamp
-  - triggers:
-      - trigger: numeric_state
-        entity_id: binary_sensor.livingroom_switch
-        attribute: counter
-        above: 1
-        below: 3
-    actions:
-      - action: light.toggle
-        target:
-          entity_id:
-            - light.livingroom_floor_lamp
-```
+With `context_timeout` configured, the `counter` attribute counts multiple presses, such as a double press. For this to work, the switch has to send the same payloads on each press (`on` - `on` within the time window). For examples, see the automations that [toggle a light on a single press](#automation-toggling-a-light-on-a-single-press) and [toggle another light on a double press](#automation-toggling-another-light-on-a-double-press).
 
 ### Button
 

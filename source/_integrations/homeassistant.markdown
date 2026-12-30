@@ -154,7 +154,7 @@ If you prefer editing in YAML, you can define your general settings in the {% te
 
 {% configuration customize %}
 friendly_name:
-  description: Name of the entity as displayed in the UI.
+  description: "Sets the `friendly_name` state attribute of the entity. [Templates](/docs/templating/) and some integrations use this attribute. The UI shows this name only for entities without a [unique ID](/faq/unique_id/). To rename an entity that has a unique ID, use the UI instead, as described in [Changing the attributes of an entity](/docs/configuration/customizing-entities/#changing-the-attributes-of-an-entity)."
   required: false
   type: string
 entity_picture:
@@ -221,6 +221,7 @@ homeassistant:
 
   customize:
     # Add an entry for each entity that you want to overwrite.
+    # The UI shows friendly_name only for entities without a unique ID.
     thermostat.family_room:
       entity_picture: https://example.com/images/nest.jpg
       friendly_name: Nest
@@ -303,13 +304,11 @@ homeassistant:
 
 Some changes only take effect after Home Assistant restarts, like an update of a custom integration, or a setting that is only read at startup. On Home Assistant OS, some updates also need the system to reboot, like an update of Home Assistant OS itself.
 
-When that is the case, administrators see a bar at the top of the screen, saying Home Assistant needs to be restarted, or the system needs to be rebooted. A reboot restarts Home Assistant as well, so when both are pending, the bar only shows the reboot.
+When that is the case, administrators see a notice at the top of the {% my config title="**Settings**" %} page. For a restart, the notice also lists the integrations that requested it. A reboot restarts Home Assistant as well, so when both are pending, the notice only shows the reboot. The **Settings** item in the sidebar counts the notice too.
 
-- Select **Restart** or **Reboot** to open the restart dialog, where you confirm the restart or reboot.
-- Select **Later** to hide the bar for now. This hides it for every administrator, on every device. A hidden restart bar comes back once another integration asks for a restart. A hidden reboot bar only comes back once a new reboot is needed.
-- Under {% my config title="**Settings**" %}, the bar always shows. When it shows a restart, it also lists the integrations that requested it. The **Settings** item in the sidebar also counts it.
+To restart or reboot, select **Restart** or **Reboot** in the notice, then confirm.
 
-The restart or reboot stays pending until it is done, also when you select **Later**. To act on it in your automations, use the [Restart required](/triggers/homeassistant.restart_required/) and [Host reboot required](/triggers/homeassistant.host_reboot_required/) triggers, and the [Restart required](/conditions/homeassistant.restart_required/) and [Host reboot required](/conditions/homeassistant.host_reboot_required/) conditions.
+The notice stays until the restart or reboot is done. To act on it in your automations, use the [Restart required](/triggers/homeassistant.restart_required/) and [Host reboot required](/triggers/homeassistant.host_reboot_required/) triggers, and the [Restart required](/conditions/homeassistant.restart_required/) and [Host reboot required](/conditions/homeassistant.host_reboot_required/) conditions.
 
 ## Home Assistant Core automation examples
 
@@ -350,7 +349,7 @@ If you are about to restart or stop Home Assistant, this automation tells Home A
 
 - **Trigger**: Home Assistant
   - **Event**: Shutdown
-- **Action**: Home Assistant Core Integration: Save persistent states
+- **Action**: Save persistent states
 
 {% details "YAML example for saving persistent states before shutdown" %}
 

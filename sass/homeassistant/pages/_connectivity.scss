@@ -19,8 +19,11 @@
     font-weight: bold;
   }
 
+  // Fixed size, so the text doesn't shift while the icon loads.
   iconify-icon {
     flex: none;
+    width: 1em;
+    height: 1em;
     margin-top: 2px;
     font-size: 24px;
     color: $blueDark;

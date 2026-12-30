@@ -9,7 +9,7 @@ related:
   - docs: /dashboards/cards/
     title: Dashboard cards
   - docs: /dashboards/naming/
-    title: Card naming
+    title: Entity and card naming
 ---
 
 The statistic card allows you to display a statistical value for an entity.
@@ -42,9 +42,9 @@ stat_type:
   type: string
 name:
   required: false
-  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [naming documentation](/dashboards/naming/).
+  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [Entity and card naming](/dashboards/naming/).
   type: [string, map, list]
-  default: Entity name.
+  default: "[Default name of the entity](/dashboards/naming/#default-name), or the name of the external statistic"
 icon:
   required: false
   description: Overwrites icon.

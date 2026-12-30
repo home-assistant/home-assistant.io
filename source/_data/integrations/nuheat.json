@@ -1,7 +1,7 @@
 {
   "domain": "nuheat",
   "name": "NuHeat",
-  "integration_type": "device",
+  "integration_type": "hub",
   "codeowners": [
     "@tstabrawa"
   ],

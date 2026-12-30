@@ -9,6 +9,7 @@ import { createSideView } from "./side.js";
 import { createMarker } from "./scale.js";
 import { buzz } from "./haptics.js";
 import { render as R, camera as CAM, column as C, modes, styles, copy, peakKey, showText, showHeight, realHeight, allStyles, canvasLabel, events } from "./config.js";
+import { track } from "../../../analytics";
 
 import MODEL from "../../../../assets/connect/aux-2/a2.glb?url";
 import LEVELS from "../../../../assets/connect/aux-2/a2b.glb?url";
@@ -55,11 +56,6 @@ const writeStore = (data) => {
   try { localStorage.setItem(peakKey, JSON.stringify({ d, s: sign(d) })); } catch {}
 };
 
-const track = (name, props = {}) => {
-  try {
-    window.plausible?.(name, { props: Object.fromEntries(Object.entries(props).map(([k, v]) => [k, String(v)])) });
-  } catch {}
-};
 
 export async function mount(box, { video = null, model: modelUrl = MODEL, reducedMotion = false, holdGrid = false }) {
   const canvas = document.createElement("canvas");

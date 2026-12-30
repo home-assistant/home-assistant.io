@@ -46,7 +46,7 @@ To see each view type with real cards, select a tab in the dashboard below.
 ## Adding a view to a dashboard
 
 {% note %}
-You can't add views to the built-in dashboards **Activity**, **Climate**, **Energy**, **History**, **Lights**, **Maintenance**, **Overview**, **Security**, and **To-do lists**. To create your own views, [create a new dashboard](/dashboards/dashboards/#creating-a-new-dashboard), [add the cards you want](/dashboards/cards/#adding-cards-to-your-dashboard), and add a view.
+You can't add views to the built-in dashboards **Climate**, **Energy**, **Lights**, **Maintenance**, **Overview**, and **Security**, or to the **Activity**, **History**, and **To-do lists** dashboards from integrations. To create your own views, [create a new dashboard](/dashboards/dashboards/#creating-a-new-dashboard), [add the cards you want](/dashboards/cards/#adding-cards-to-your-dashboard), and add a view.
 {% endnote %}
 
 1. To add a view to your dashboard, in the top right corner, select the pencil icon.
@@ -298,7 +298,7 @@ frontend:
 
 ## Subview
 
-A "View" can be marked as "Subview". Subviews won’t show up in the navigation bar on top of the sidebar. Subviews can, for instance, be used to show detailed information; you could link to this subview from a page with a clean look with only basic information (by using [cards that support the `navigate` action](/dashboards/actions)). Think of a view with a few thermostats and a subview with status information on the heating/cooling device.
+A "View" can be marked as "Subview". Subviews won’t show up as tabs in the navigation bar at the top of the dashboard. Subviews can, for instance, be used to show detailed information; you could link to this subview from a page with a clean look with only basic information (by using [cards that support the `navigate` action](/dashboards/actions)). Think of a view with a few thermostats and a subview with status information on the heating/cooling device.
 
 When on the subview, the navigation bar only shows the name of the subview and a back button (no icon is shown).
 By default, clicking on back button will navigate to the previous view but a custom back path (`back_path`) can be set.

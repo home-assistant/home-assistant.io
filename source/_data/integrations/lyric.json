@@ -18,7 +18,8 @@
     "climate",
     "select",
     "sensor",
-    "switch"
+    "switch",
+    "time"
   ],
   "discovery": [
     "dhcp"
