@@ -83,7 +83,7 @@ count:
 The response contains a `messages` list. Each message has these values:
 
 - `sms_id`: The ID of the message. For a long message, it's the first ID in `sms_ids`.
-- `sms_ids`: The IDs of all the parts of the message. A short message has one ID.
+- `sms_ids`: The IDs of the parts of the message found on this page. A short message has one ID.
 - `phone`: The sender of the message.
 - `content`: The text of the message. It can be empty.
 - `date`: The date and time of the message, as reported by the router.
@@ -92,6 +92,7 @@ The response contains a `messages` list. Each message has these values:
 ## Good to know
 
 - A long SMS that the router stores in several parts is listed as one message with the full text. The parts are matched by sender and date.
+- If a long SMS is split across two pages, each page only has the text and IDs of its own parts. Get both pages to collect all of its `sms_ids`.
 - The router reuses the IDs of deleted messages. Use an ID soon after you get it.
 - One call returns one page. To get older messages, increase **Page**.
 
