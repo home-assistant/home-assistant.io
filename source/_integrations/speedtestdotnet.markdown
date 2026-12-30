@@ -36,46 +36,81 @@ sensors:
 This integration uses [speedtest-cli](https://github.com/sivel/speedtest-cli) to gather network performance data from Speedtest.net.
 Please be aware of the potential [inconsistencies](https://github.com/sivel/speedtest-cli#inconsistency) that this integration may display.
 
-## Examples
+## Speedtest.net automation examples
 
-In this section you will find some real-life examples of how to use this integration.
-### Using as a trigger in an automation
+Use the Speedtest.net sensors to see the health of your network connection at a glance. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
-```yaml
-# Example configuration.yaml entry
-automation:
-  - alias: Turn On Green Light When Download Speed Is Good
-    description: >-
-      This automation turns on the Yeelight bulb with a green color when the
-      download speed exceeds 10 megabits per second.
-      It ensures that the light is an indicator of the health of your
-      network connection.
-    triggers:
-      - trigger: template
-        value_template: "{{ states('sensor.speedtest_download') | float >= 10 }}"
-    actions:
-      - action: light.turn_on
-        target:
-          entity_id: light.yeelight_bulb
-        data:
-          rgb_color: [0, 100, 0]
+{% include docs/paste_yaml_tip.md %}
 
-  - alias: Turn On Red Light When Download Speed Is Poor
-    description: >-
-      This automation turns on the Yeelight bulb with a red color when the
-      download speed drops below 10 megabits per second.
-      It ensures that the light is an indicator of the health of your
-      network connection.
-    triggers:
-      - trigger: template
-        value_template: "{{ states('sensor.speedtest_download') | float < 10 }}"
-    actions:
-      - action: light.turn_on
-        target:
-          entity_id: light.yeelight_bulb
-        data:
-          rgb_color: [255, 0, 0]
-```
+### Automation: Turning a light green when the download speed is good
+
+Turn the light green when the download speed rises above 10 megabits per second.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: SpeedTest Download (`sensor.speedtest_download`)
+  - **Above**: `10`
+- **Action**: Turn on light
+  - **Target**: Yeelight bulb (`light.yeelight_bulb`)
+  - **Color**: Green (RGB `0, 100, 0`)
+
+{% details "YAML example for turning a light green when the download speed is good" %}
+
+Replace the entity IDs with the ones of your Speedtest.net Download sensor and light.
+
+{% example %}
+automation: |
+  alias: "Turn on green light when download speed is good"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.speedtest_download
+      above: 10
+  actions:
+    - action: light.turn_on
+      target:
+        entity_id: light.yeelight_bulb
+      data:
+        rgb_color:
+          - 0
+          - 100
+          - 0
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Turning a light red when the download speed is poor
+
+Turn the light red when the download speed drops below 10 megabits per second.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: SpeedTest Download (`sensor.speedtest_download`)
+  - **Below**: `10`
+- **Action**: Turn on light
+  - **Target**: Yeelight bulb (`light.yeelight_bulb`)
+  - **Color**: Red (RGB `255, 0, 0`)
+
+{% details "YAML example for turning a light red when the download speed is poor" %}
+
+Replace the entity IDs with the ones of your Speedtest.net Download sensor and light.
+
+{% example %}
+automation: |
+  alias: "Turn on red light when download speed is poor"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.speedtest_download
+      below: 10
+  actions:
+    - action: light.turn_on
+      target:
+        entity_id: light.yeelight_bulb
+      data:
+        rgb_color:
+          - 255
+          - 0
+          - 0
+{% endexample %}
+
+{% enddetails %}
 
 ## Notes
 

@@ -1,20 +1,7 @@
 ---
-title: Trimlight
 description: Instructions on how to control Trimlight Edge Pro lights in Home Assistant.
-ha_categories:
-  - lighting.led_strips_controllers
 ha_release: '2026.12'
-ha_iot_class: Local Polling
-ha_config_flow: true
-ha_codeowners:
-  - '@spdevpro'
-  - '@bsholy'
 ha_domain: trimlight
-ha_platforms:
-  - light
-ha_integration_type: device
-ha_quality_scale: bronze
-ha_zeroconf: true
 ---
 
 The **Trimlight** {% term integration %} lets you control [Trimlight](https://trimlight.com/) Edge Pro permanent lighting over your local network. For example, you can schedule your outdoor lights to turn off at bedtime.

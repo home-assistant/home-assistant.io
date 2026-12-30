@@ -20,6 +20,7 @@ Policy</a>.</p>
 
 export default {
   title: "Prose",
+  width: "52.5rem",
   description:
     "Article for rendered Markdown: title, lead paragraph, headings, " +
     "lists and links.",

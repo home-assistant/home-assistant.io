@@ -39,9 +39,14 @@ For each Airzone system (HVAC machine), the following *binary sensors* are creat
 
 For the Airzone WebServer, the following *binary sensors* are created:
 
-| Condition           | Description                        |
-| :------------------ | :--------------------------------- |
-| cloud_connected     | WebServer is connected to Airzone Cloud. Diagnostic sensor. |
+| Condition             | Description                                                 |
+| :-------------------- | :---------------------------------------------------------- |
+| cloud_connected       | WebServer is connected to Airzone Cloud. Diagnostic sensor. |
+| dhw_api_feature       | WebServer exposes DHW API feature. Diagnostic sensor.       |
+| iaq_api_feature       | WebServer exposes IAQ API feature. Diagnostic sensor.       |
+| systems_api_feature   | WebServer exposes Systems API feature. Diagnostic sensor.   |
+| webserver_api_feature | WebServer exposes WebServer API feature. Diagnostic sensor. |
+| mqtt_online           | WebServer is connected to MQTT. Diagnostic sensor.          |
 
 For each Airzone zone (thermostat), the following *binary sensors* are created:
 

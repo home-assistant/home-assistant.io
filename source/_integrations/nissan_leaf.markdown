@@ -98,22 +98,45 @@ You can use the `button.press` action to send a request to the Nissan servers to
 
 You can also use the `nissan_leaf.update` action to request an on-demand update. To update almost exclusively via the action set the `update_interval` to a high value in the integration configuration. The action requests the VIN number as described above.
 
-```yaml
-- id: update_when_driver_not_home
+## Nissan Leaf automation examples
+
+Use the Nissan Leaf actions to update your car's data when you need it. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Updating when the driver is not home
+
+Request an update every 30 minutes while the driver is away from home.
+
+- **Trigger**: Time pattern
+  - **Minutes**: `/30`
+- **Condition**: State
+  - **Entity**: Your driver (`device_tracker.drivername`)
+  - **State**: Away
+- **Action**: Update
+  - **VIN**: `1HGBH41JXMN109186`
+
+{% details "YAML example for updating when the driver is not home" %}
+
+Replace the entity ID with the one of the driver's device tracker, and `1HGBH41JXMN109186` with the VIN of your car.
+
+{% example %}
+automation: |
   alias: "Update when driver not home"
-  initial_state: on
   triggers:
     - trigger: time_pattern
       minutes: "/30"
   conditions:
     - condition: state
-      entity_id: device_tracker.drivername   # replace
+      entity_id: device_tracker.drivername
       state: "not_home"
   actions:
     - action: nissan_leaf.update
       data:
-        vin: "1HGBH41JXMN109186"             # replace
-```
+        vin: "1HGBH41JXMN109186"
+{% endexample %}
+
+{% enddetails %}
 
 ## Hints
 

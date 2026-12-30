@@ -25,7 +25,11 @@ URL:
   description: The base URL of your LiteLLM proxy, including the host and port. The integration automatically appends the OpenAI `/v1` path if it is missing.
 API key:
   description: An optional LiteLLM API key or virtual key. Leave it empty if your proxy does not require authentication.
+Custom HTTP headers:
+  description: "Optional HTTP headers to send with every request to the proxy, as name and value pairs. Use these to identify Home Assistant to your proxy or to a usage tracking service, for example `x-bf-dim-user: alice` for a Bifrost gateway."
 {% endconfiguration_basic %}
+
+To change the URL, API key, or custom HTTP headers later, go to {% my integrations title="**Settings** > **Devices & services**" %}, select the three dots {% icon "mdi:dots-vertical" %} menu on the LiteLLM integration entry, then select **Reconfigure**.
 
 ### Adding a conversation agent
 
@@ -41,7 +45,7 @@ Model:
 Instructions:
    description: "Instruct how the LLM should respond. This field supports [templates](/docs/configuration/templating/)."
 AI tools:
-   description: "**Device control** only accesses the entities you [expose](/voice_control/voice_remote_expose_devices/) to voice assistants. **Home Assistant** accesses everything and only works for administrators, not voice assistant devices. Leave it empty if you do not want the agent to control Home Assistant."
+   description: "**Device control** only accesses the entities you [expose](/voice_control/voice_remote_expose_devices/) to voice assistants. **Home Assistant** accesses everything and only works for administrators, not for voice satellites. For details, refer to [Sets of AI tools](/integrations/llm/#sets-of-ai-tools). Leave it empty if you do not want the agent to control Home Assistant."
 {% endconfiguration_basic %}
 
 To change the model, instructions, or tools later, select the conversation agent and choose **Reconfigure conversation agent**.
@@ -78,6 +82,8 @@ Model:
   description: "The model used to generate speech. The list is discovered from your LiteLLM proxy."
 Voice:
   description: "The voice to speak with. The list shows the OpenAI voices. For another backend, enter the voice name of that backend, for example `af_bella` for Kokoro."
+Preferred audio format:
+  description: "The audio format to request from the speech backend. Select a format the model supports. Some backends only accept a subset of formats. The default is `mp3`."
 {% endconfiguration_basic %}
 
 The service appears as a text-to-speech entity named after the model. Select it in an [Assist pipeline](/integrations/assist_pipeline/), or use it with the `tts.speak` action. To use a different voice for one message, set `voice` in the `options` of the action.
