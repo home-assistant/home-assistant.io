@@ -54,15 +54,15 @@ Each location that has a heating system gets its own controller entity, zones, a
 
 Each heating zone is represented as a **Climate** entity that exposes the zone's operating mode, current temperature, and setpoint. Due to limitations with the vendor's public API, there is no cooling functionality.
 
-Each zone also provides a **Button** entity to clear any override and return the zone to Evohome's **FollowSchedule** mode, and two **Binary sensor** entities for [low batteries](#low-batteries).
+Each zone also provides a **Button** entity to clear any override and return the zone to Evohome's **FollowSchedule** mode, and **Binary sensor** entities for its [low batteries](#low-batteries) and [connections](#connections).
 
 The Evohome controller is also represented as a **Climate** entity that exposes the system's current operating mode. A controller has neither a current temperature nor a setpoint, but all **Climate** entities in Home Assistant are required to report a temperature, so this value is calculated as the average of all zones.
 
-The controller also provides a **Button** entity to reset the system mode. This returns the system to **AutoWithReset** when supported, or **Auto** when **AutoWithReset** is unsupported, and resets all zones and DHW to **FollowSchedule**.
+The controller also provides a **Button** entity to reset the system mode. This returns the system to **AutoWithReset** when supported, or **Auto** when **AutoWithReset** is unsupported, and resets all zones and DHW to **FollowSchedule**. It also has **Binary sensor** entities for the system's [connections](#connections).
 
 The DHW controller is represented as a **WaterHeater** entity which will report its current temperature and can be turned on or off. Due to limitations with the vendor's RESTful API, the setpoint is not reported and cannot be changed.
 
-If present, it also provides a **Button** entity to clear any DHW override and return the DHW controller to Evohome's **FollowSchedule** mode, and a **Binary sensor** entity for a [low battery](#low-batteries).
+If present, it also provides a **Button** entity to clear any DHW override and return the DHW controller to Evohome's **FollowSchedule** mode, and **Binary sensor** entities for a [low battery](#low-batteries) and its [connections](#connections).
 
 Note that support for schedules is limited. They cannot be changed, and there is no way to back up or restore that data. For that functionality, refer to the [evohome-async documentation](https://github.com/zxdavb/evohome-async).
 
@@ -82,6 +82,28 @@ If one device is both the actuator and the sensor of a zone, such as a radiator 
 The controller has no battery entity.
 
 A battery is shown as normal unless the vendor reports that it is low. If a device has lost its connection, for example because its battery is empty, its battery may still be shown as normal.
+
+If the gateway or the controller has lost its connection, the state of every battery is unknown.
+
+## Connections
+
+Lost connections are reported by these diagnostic **Binary sensor** entities:
+
+- **Gateway connection** (controller): the connection of the internet gateway.
+- **Controller connection** (controller): the connection of the controller.
+- **Boiler connection** (controller): the connection of the boiler's relay.
+- **Heating valve connection** (controller): the connection of the central heating valve.
+- **Actuator connection** (zones and DHW): the connection of the actuator, such as a radiator controller.
+- **Sensor connection** (zones and DHW): the connection of the device that measures the temperature.
+
+A connection is shown as connected unless the vendor reports that it is lost, which can take some time. The vendor does not report which systems have a boiler relay or a heating valve, so these two entities are also shown as connected if your system does not have the device.
+
+The other devices are reached through the gateway, and then through the controller:
+
+- If the gateway has lost its connection, the state of all the other connections is unknown.
+- If the controller has lost its connection, the state of all the other connections, except the gateway's, is unknown.
+
+In both cases, the vendor keeps reporting the last known values. The climate and water heater entities stay available, but their temperatures may be out of date.
 
 ## Temperature precision
 
