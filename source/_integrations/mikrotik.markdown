@@ -297,7 +297,7 @@ Home Assistant can't set up the integration and shows a connection or authentica
 
 1. Make sure the RouterOS API service is enabled and reachable on the configured port, as described under [Prerequisites](#prerequisites).
 2. Make sure the username and password are correct and that the user has at least the `read`, `api`, and `test` [privileges](#the-user-privileges-in-routeros).
-3. If you use the `api-ssl` service, make sure **Verify SSL certificate** matches your certificate setup.
+3. If you use the `api-ssl` service, make sure **Uses an SSL certificate** is turned on and [a certificate is set up on your router](#use-a-certificate).
 
 {% enddetails %}
 
