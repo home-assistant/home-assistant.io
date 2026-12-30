@@ -7,12 +7,11 @@ related:
     title: Configuration file
 ---
 
-The **OpenWrt (ubus)** {% term integration %} detects which devices are connected to the Wi-Fi of your [OpenWrt](https://openwrt.org/) device, so you can tell who is home.
-It reads the Wi-Fi clients of the device's own access points through [ubus](https://openwrt.org/docs/techref/ubus), the OpenWrt system bus.
+The **OpenWrt (ubus)** {% term integration %} detects which devices are connected to your [OpenWrt](https://openwrt.org/) router or access point, so you can tell who is home.
+It can track all devices on your network, or only the devices on the Wi-Fi of the OpenWrt device itself.
+It reads them through [ubus](https://openwrt.org/docs/techref/ubus), the OpenWrt system bus.
 
-{% important %}
-The integration should be configured on OpenWrt devices providing wireless access points, not on devices acting only as routers.
-{% endimportant %}
+## Prerequisites
 
 These instructions are for OpenWrt 25.12 and newer.
 Before you add the integration, install the ubus RPC packages on your OpenWrt device:
@@ -54,14 +53,21 @@ Then, create an ACL file at `/usr/share/rpcd/acl.d/hass.json` for the user `hass
       "ubus": {
         "hostapd.*": ["get_clients"],
         "iwinfo": ["assoclist"],
-        "luci-rpc": ["getHostHints", "getDHCPLeases"],
+        "luci-rpc": [
+          "getHostHints",
+          "getDHCPLeases",
+          "getNetworkDevices",
+          "getBoardJSON"
+        ],
         "uci": ["get"],
         "dhcp": ["ipv4leases"],
-        "file": ["read"]
+        "file": ["read", "exec"]
       },
-      "uci": ["dhcp"],
+      "uci": ["dhcp", "firewall"],
       "file": {
-        "/tmp/dhcp.leases": ["read"]
+        "/tmp/dhcp.leases": ["read"],
+        "/sbin/ip -4 neigh show": ["exec"],
+        "/usr/libexec/aioubus-arp-scan": ["exec"]
       }
     },
     "write": {}
@@ -69,8 +75,8 @@ Then, create an ACL file at `/usr/share/rpcd/acl.d/hass.json` for the user `hass
 }
 ```
 
-If you created this file from an earlier version of these instructions, your setup keeps working.
-To let Home Assistant find names for more of your devices, install the packages listed above, replace the content of the file, and restart the services.
+If you created this file from an earlier version of these instructions, your setup keeps working for devices on the Wi-Fi of the OpenWrt device.
+To track all devices on your network and to find names for more of them, install the packages listed above, replace the content of the file, and restart the services.
 
 Restart the services.
 
@@ -95,6 +101,95 @@ If not already done, add the ACL file path to `/etc/sysupgrade.conf` so that the
 ```
 {% endtip %}
 
+### Setting up arp-scan on your main router
+
+To track all devices on your network, also set up `arp-scan`.
+It lets the router ask each device whether it is there.
+Without it, many idle devices are reported as **Away** while they are home.
+You don't need it on an access point where you only track the devices on its Wi-Fi.
+
+1. Install the package on your OpenWrt device. It needs about 220 KB of storage.
+
+   ```bash
+   apk add arp-scan
+   ```
+
+2. Create the script that Home Assistant uses to run `arp-scan`. The script only accepts the options needed to find devices, so the `hass` user can't use `arp-scan` for anything else.
+
+   {% details "Commands to create the script" %}
+
+   ```bash
+   cat > /usr/libexec/aioubus-arp-scan <<'WRAPPER'
+   #!/bin/sh
+   # arp-scan for the rpcd ACL group "aioubus", which may run this script but
+   # not arp-scan itself: arp-scan options such as -W write files as root.
+   # Accepts only what aioubus sends: "--version", or
+   # "-I <interface> -q -x --retry=<0-10> <IPv4 address>...".
+
+   refuse() {
+     echo "aioubus-arp-scan: $1" >&2
+     exit 2
+   }
+
+   ipv4() {
+     rest="$1."
+     n=0
+     while [ -n "$rest" ]; do
+       case "${rest%%.*}" in
+         [0-9] | [1-9][0-9] | 1[0-9][0-9] | 2[0-4][0-9] | 25[0-5]) ;;
+         *) return 1 ;;
+       esac
+       rest="${rest#*.}"
+       n=$((n + 1))
+     done
+     [ "$n" -eq 4 ]
+   }
+
+   [ -x /usr/bin/arp-scan ] || {
+     echo "aioubus-arp-scan: /usr/bin/arp-scan is not installed" >&2
+     exit 127
+   }
+
+   if [ "$#" -eq 1 ] && [ "$1" = --version ]; then
+     exec /usr/bin/arp-scan --version
+   fi
+
+   [ "$#" -ge 6 ] && [ "$1" = -I ] && [ "$3" = -q ] && [ "$4" = -x ] ||
+     refuse "unsupported arguments"
+   iface="$2"
+   case "$iface" in
+     [A-Za-z0-9_]*) ;;
+     *) refuse "invalid interface" ;;
+   esac
+   case "$iface" in
+     *[!A-Za-z0-9_.:@-]*) refuse "invalid interface" ;;
+   esac
+   [ "${#iface}" -le 15 ] || refuse "invalid interface"
+   case "$5" in
+     --retry=[0-9] | --retry=10) retry="${5#--retry=}" ;;
+     *) refuse "invalid retry" ;;
+   esac
+   shift 5
+   for ip in "$@"; do
+     ipv4 "$ip" || refuse "invalid address"
+   done
+
+   exec /usr/bin/arp-scan -I "$iface" -q -x "--retry=$retry" "$@"
+   WRAPPER
+   chmod 755 /usr/libexec/aioubus-arp-scan
+   ```
+
+   {% enddetails %}
+
+3. Keep the script when you upgrade your OpenWrt firmware:
+
+   ```bash
+   echo "/usr/libexec/aioubus-arp-scan" >> /etc/sysupgrade.conf
+   ```
+
+A firmware upgrade can remove the `arp-scan` package.
+If it does, install the package again.
+
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
@@ -108,11 +203,23 @@ Uses an SSL certificate:
   description: Connects to your OpenWrt device over HTTPS instead of HTTP. By default, off.
 Verify SSL certificate:
   description: Checks the SSL certificate of your OpenWrt device when you connect over HTTPS. OpenWrt uses a self-signed certificate by default, so you might need to turn this off. By default, on.
+Devices to track:
+  description: "Which devices this OpenWrt device reports. Select **All devices on the network** for your main router, or **Only devices connected to this device's Wi-Fi** for an access point. For details, see [Devices to track](#devices-to-track)."
 {% endconfiguration_basic %}
 
 If you configured multiple OpenWrt devices, add the integration once for each device.
 
 If you set up this integration in YAML before, Home Assistant imports that configuration automatically. You can then remove the `ubus` entries from your {% term "`configuration.yaml`" %} file.
+
+## Devices to track
+
+When you add an OpenWrt device, you choose which devices it reports:
+
+- **All devices on the network**: Reports the devices on the Wi-Fi of the OpenWrt device, and all other devices on its network. This includes devices connected by cable or through other access points of any brand, as long as they are in the same network. Use this for your main router.
+- **Only devices connected to this device's Wi-Fi**: Reports only the devices on the Wi-Fi of the OpenWrt device. Use this for an access point.
+
+OpenWrt devices that you added before this choice was available, or that were imported from YAML, only report the devices on their own Wi-Fi.
+To change what an OpenWrt device reports, delete its entry from the integration and add it again.
 
 ## Tracking people
 
@@ -125,7 +232,54 @@ To track a person with one of these devices:
 3. Go to {% my people title="**Settings** > **People**" %}, select the person, and add the device tracker entity with **Pick device to track**.
 4. Select **Save**.
 
+## Known limitations
+
+- Devices that only use IPv6 are found on the Wi-Fi of the OpenWrt device, but not on the rest of the network.
+- A device with a fixed IP address that the router has never seen is only found once it exchanges data with the router.
+- Devices behind a second router with its own network are not found.
+
 ## Troubleshooting
+
+{% details "Not allowed to read the clients on its network" %}
+
+### Symptom: "The account used for the router is not allowed to read the clients on its network"
+
+You see this message when you select **All devices on the network**.
+
+#### Description
+
+The `hass` user doesn't have all the permissions needed to track the whole network. This happens if you created the ACL file from an earlier version of these instructions.
+
+#### Resolution
+
+1. Replace the content of `/usr/share/rpcd/acl.d/hass.json` with the version in [Prerequisites](#prerequisites).
+2. Restart the services.
+3. In Home Assistant, select **Submit** again.
+
+{% enddetails %}
+
+{% details "Devices are away while they are home" %}
+
+### Symptom: A device is reported as away while it is home
+
+The device is on your network, but its device tracker changes to **Away** when you don't use the device.
+
+#### Description
+
+Phones and tablets save power by not answering the router while they are idle. This only affects devices that aren't on the Wi-Fi of an OpenWrt device you added. An OpenWrt access point knows which devices are connected to it, even when they are idle.
+
+#### Resolution
+
+1. Make sure `arp-scan` works on your main router. The following command should show its version:
+
+   ```bash
+   /usr/libexec/aioubus-arp-scan --version
+   ```
+
+   If it doesn't, follow [Setting up arp-scan on your main router](#setting-up-arp-scan-on-your-main-router). Home Assistant starts using `arp-scan` within about 10 minutes.
+2. If you have other access points that run OpenWrt, add the integration for each of them and select **Only devices connected to this device's Wi-Fi**.
+
+{% enddetails %}
 
 If you find that this never creates `known_devices.yaml`, or if you need more information on the communication chain between Home Assistant and OpenWrt, follow these steps to grab the packet stream and gain insight into what's happening.
 
