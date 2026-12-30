@@ -168,3 +168,5 @@ Another loop (DSMR class) is set up which reads the telegram queue, stores/cache
 **DSMR** meters typically push updates every 5 to 10 seconds. Newer devices commonly provide updates every second.
 
 Due to this high update frequency, the integration can generate a significant amount of data, increasing the size of the Home Assistant database and its disk space requirements. Before setting up the integration, ensure that sufficient storage is available.
+
+Automations triggered by these sensors can also run more often. If you don't need the history of some sensors, you can [exclude them from the recorder](/integrations/recorder/#configure-filter). Keep the sensors you use in the Energy dashboard, because it relies on their recorded statistics.
