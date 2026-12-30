@@ -156,6 +156,7 @@ Home Assistant adds a sensor when a service first appears, and removes it when t
 The states, from worst to best, are **Failed**, **Missing**, **Inactive**, **Stale**, **Degraded**, **Warning**, **Running**, **Paused**, and **OK**.
 **Stale** usually means the provider has started failing, so the last health it reported may be out of date.
 A service that was already **Failed**, **Missing**, or **Inactive** keeps that state instead.
+If a newer version of System Bridge reports a health that Home Assistant doesn't recognize yet, the sensor shows **Unknown**.
 
 A health sensor is unavailable while Home Assistant has no health for the service:
 
