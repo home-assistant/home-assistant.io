@@ -481,6 +481,7 @@ Only vehicle controls send commands over Bluetooth. While a paired vehicle that 
 These entities only exist for energy sites paired for [local Powerwall control](#local-powerwall-control).
 The paired Powerwall and each of its expansion packs have their own device with these sensors.
 The AC, **Battery power**, and firmware sensors are only available on the **Powerwall** device of a paired Powerwall 3.
+The **Percentage charged** sensor includes the reserve that the Tesla app leaves out, so it can read slightly higher than the app.
 
 |Domain|Name|Enabled|Data|
 |---|---|---|---|
@@ -493,6 +494,7 @@ The AC, **Battery power**, and firmware sensors are only available on the **Powe
 |Sensor|Energy remaining|Yes|Local|
 |Sensor|Full pack energy|Yes|Local|
 |Sensor|PCH firmware|No|Local|
+|Sensor|Percentage charged|Yes|Local|
 |Sensor|PWS firmware|No|Local|
 
 ### Metadata
