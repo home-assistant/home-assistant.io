@@ -1,26 +1,7 @@
 ---
-title: Škoda
 description: Instructions on setting up Škoda within Home Assistant.
 ha_release: '2026.11'
-ha_iot_class: Cloud Polling
-ha_codeowners:
-  - '@TomVSB'
-  - '@DavidMagyarics'
-  - '@dvx76'
 ha_domain: skoda
-ha_integration_type: device
-ha_config_flow: true
-ha_categories:
-  - vehicles_transport.cars_evs
-ha_platforms:
-  - binary_sensor
-  - climate
-  - device_tracker
-  - number
-  - select
-  - sensor
-  - switch
-ha_quality_scale: bronze
 related:
   - url: https://public.api.connect.skoda-auto.cz/docs
     title: Škoda public API documentation
@@ -89,9 +70,12 @@ The **Škoda** integration provides the following entities. The available entiti
 - **Hood**: Whether the hood is open.
 - **Lights**: Whether the lights are on.
 - **Charging cable**: Whether the charging cable is plugged in, for vehicles that support charging.
+- **Charging cable lock**: Whether the charging cable is unlocked, for vehicles that support charging. It can also show as unlocked when no cable is plugged in. Disabled by default.
 - **Air conditioning**: Whether the air conditioning is running.
 - **Auxiliary heating**: Whether the auxiliary heating is running, for equipped vehicles.
 - **Moving**: Whether the vehicle is moving, for vehicles that report their parking position.
+- **Front window heating** and **Rear window heating**: Whether the electric window heating is running. Not created if the vehicle reports that it doesn't have it.
+- **Battery care mode**: Whether battery care is turned on, for vehicles that support charging. Not created if the vehicle reports its charging settings without it.
 
 ### Climate
 
@@ -138,6 +122,9 @@ The vehicle applies a new value with a short delay. After you change it, the sel
 ### Diagnostic sensors
 
 - **Registration plate**: The vehicle's registration plate, if set in MyŠkoda.
+- **Last vehicle status report**: When the vehicle captured its reported status, such as the state of its lock, doors, windows, and trunk.
+- **Last charging report**: When the vehicle captured the reported charging data, for vehicles that support charging. Disabled by default.
+- **Last air conditioning report**: When the vehicle captured the reported air conditioning data, for vehicles that support remote climate control. Disabled by default.
 
 ### Switches
 
@@ -153,9 +140,7 @@ The vehicle applies a command with a short delay. After you switch it, the switc
 
 {% include integrations/actions.md %}
 
-## Examples
-
-### Showing the vehicle render on a dashboard
+## Showing the vehicle render on a dashboard
 
 The device tracker uses the render image of the vehicle as its picture, for example on the map. To show the full render image on a dashboard:
 
@@ -163,32 +148,57 @@ The device tracker uses the render image of the vehicle as its picture, for exam
 2. For **Entity**, select the device tracker of your vehicle.
 3. Turn on **Show entity picture**.
 
-### Getting notified when charging is interrupted
+## Škoda automation examples
+
+Use the Škoda sensors to keep an eye on your vehicle. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Notifying when charging is interrupted
 
 Send a notification if charging unexpectedly stops before the vehicle is fully charged.
 
-```yaml
-alias: Notify me if charging is interrupted
-triggers:
-  - trigger: state
-    entity_id: sensor.your_vehicle_charging_state
-    to: "charging_interrupted"
-actions:
-  - action: notify.mobile_app_phone_john_doe
-    data:
-      title: 🚘 Škoda
-      message: "Charging was interrupted."
-```
+- **Trigger**: State changed
+  - **Entity**: Your vehicle Charging state (`sensor.your_vehicle_charging_state`)
+  - **To**: Charging interrupted
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: `🚘 Škoda`
+  - **Message**: `Charging was interrupted.`
+
+{% details "YAML example for a notification when charging is interrupted" %}
+
+Replace the entity IDs with the ones of your vehicle's Charging state sensor and notification device.
+
+{% example %}
+automation: |
+  alias: "Notify me if charging is interrupted"
+  triggers:
+    - trigger: state
+      entity_id: sensor.your_vehicle_charging_state
+      to: "charging_interrupted"
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        title: "🚘 Škoda"
+        message: "Charging was interrupted."
+{% endexample %}
+
+{% enddetails %}
 
 ## Data updates
 
 The **Škoda** integration {% term polling polls %} the current vehicle status every 5 minutes.
 
+The data can be older than the last update, because it is the data the vehicle last reported. The **Last vehicle status report**, **Last charging report**, and **Last air conditioning report** sensors show when the vehicle captured it. If the vehicle does not report a valid time, the sensor shows as unknown. These sensors do not reflect commands: after you send one, an entity can show the requested value before the vehicle reports it.
+
 The Škoda public API enforces a rate limit per Vehicle Identification Number (VIN). If the limit is reached, the integration waits before attempting to retrieve data again.
 
 ## Known limitations
 
-- The integration can start and stop charging, active ventilation, and the air conditioning, and change the charge limit, the charging current, and the target cabin temperature. It cannot control auxiliary heating, schedule charging, or lock or unlock the vehicle.
+- The integration can start and stop charging, active ventilation, and the air conditioning, and change the charge limit, the AC charging current, and the target cabin temperature. It cannot schedule charging, lock or unlock the vehicle, or control auxiliary heating, window heating, or battery care.
 - Available sensors depend on the vehicle's model, powertrain, equipment, and the validity of Škoda Connect licenses.
 
 ## Troubleshooting

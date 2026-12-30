@@ -8,6 +8,7 @@
   ],
   "config_flow": true,
   "iot_class": "local_push",
+  "quality_scale": "bronze",
   "categories": [
     "weather_alerts"
   ],
@@ -15,6 +16,7 @@
     "network"
   ],
   "platforms": [
+    "diagnostics",
     "event",
     "sensor"
   ]

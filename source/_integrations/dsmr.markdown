@@ -4,13 +4,14 @@ ha_release: 0.34
 ha_domain: dsmr
 ---
 
-A sensor platform for Belgian, Dutch, Luxembourg and Swedish Smart Meters which comply to DSMR (Dutch Smart Meter Requirements), also known as 'Slimme meter' or 'P1 poort'. Swedish meters with a 'HAN port' are not supported by this integration.
+A sensor platform for Belgian, Dutch, Luxembourg, Swedish and Swiss smart meters which comply with DSMR (Dutch Smart Meter Requirements), as well as Lithuanian ESO and Iskra IE.x meters. These meters are also known as 'Slimme meter' or 'P1 poort'. Swedish meters with a 'HAN port' are not supported by this integration.
 
-- Currently support DSMR V2.2, V3, V4, V5, Belgian V5 variant, Luxembourg V5 variant (Smarty), Swedish V5 variant and the EasyMeter Q3D (Germany) through the [dsmr_parser](https://github.com/ndokter/dsmr_parser) module by Nigel Dokter.
+- Currently supports DSMR V2.2, V3, V4, V5, Belgian V5 variant, Luxembourg V5 variant (Smarty), Swedish V5 variant, Swiss V5 variant, Lithuanian ESO 5ESOLT variant, the Iskra IE.x variant and the EasyMeter Q3D (Germany) through the [dsmr_parser](https://github.com/ndokter/dsmr_parser) module by Nigel Dokter.
 - For official information about DSMR refer to: [DSMR Document](https://www.netbeheernederland.nl/dossiers/slimme-meter-15)
 - For official information about the P1 port refer to: [P1 Companion Standard](https://www.netbeheernederland.nl/sites/default/files/2024-02/dsmr_5.0.2_p1_companion_standard.pdf)
 - For unofficial hardware connection examples refer to: [Domoticx](http://domoticx.com/p1-poort-slimme-meter-hardware/)
 - For official information about the Swedish variant refer to: [Swedish specification](https://www.energiforetagen.se/globalassets/energiforetagen/det-erbjuder-vi/kurser-och-konferenser/elnat/branschrekommendation-lokalt-granssnitt-v2_0-201912.pdf).
+- For official information about the Lithuanian ESO P1 interface refer to: [ESO P1 interface](https://www.eso.lt/duk/p1-sasaja-196).
 - For official information about the E.ON Hungary variant refer to: [E.ON Hungary P1 port specification](https://www.eon.hu/content/dam/eon/eon-hungary/documents/Lakossagi/aram/muszaki-ugyek/P1_port_felhasznaloi_interfesz_felhasznaloi_tajekoztato_%2020240702.pdf)
 - For RFXCOM hardware, see [chapter 19 of the RFXtrx User Guide](https://rfxcom.com/download/RFXtrx_User_Guide.pdf) for supported P1 smart meter connection options.
 
@@ -24,6 +25,9 @@ A sensor platform for Belgian, Dutch, Luxembourg and Swedish Smart Meters which 
 - For Dutch meters, choose DSMR version `2.2`, `4`, or `5`
 - For Luxembourg meters, choose DSMR version `5L`
 - For Swedish meters, choose DSMR version `5S`
+- For Swiss meters, choose DSMR version `5SWISS`
+- For Lithuanian ESO meters, choose DSMR version `5ESOLT`
+- For Iskra IE.x meters, choose DSMR version `ISKRA_IE`
 - For EasyMeter Q3D, choose DSMR version `Q3D`
 - For E-ON Hungary meters (and for most of other Hungarian meters), choose DSMR version `5EONHU`
 
@@ -165,7 +169,7 @@ DSMR is a standard to which Dutch smartmeters must comply. It specifies that the
 
 The contents of this telegram differ between version but they generally consist of lines with 'obis' (Object Identification System, a numerical ID for a value) followed with the value and unit.
 
-Smart meters in Belgium, Luxembourg and Sweden provided telegrams with largely the same contents.
+Smart meters in Belgium, Luxembourg, Sweden and Switzerland provide telegrams with largely the same contents. The Lithuanian ESO 5ESOLT format is documented as a separate country-specific variant.
 
 This module sets up an asynchronous reading loop using the `dsmr_parser` module which waits for a complete telegram, parser it and puts it on an async queue as a dictionary of `obis`/object mapping. The numeric value and unit of each value can be read from the objects attributes. Because the `obis` are know for each DSMR version the Entities for this integration are create during bootstrap.
 

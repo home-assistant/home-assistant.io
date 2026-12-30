@@ -29,6 +29,7 @@ Tasmota Buttons, Fans, Lights, Relays, Sensors, Shutters, Switches and Cameras a
 - The camera functionality in ESP32 Tasmota devices with [tasmota32-webcam](https://templates.blakadder.com/ai-thinker_ESP32-CAM.html) firmware will be added as Home Assistant `Camera` entities. Note that this functionality is supported only when the Tasmota device and the Home Assistant server are on the same network.
 - The integration will also create up to eight Status Sensors, each one with a different information. All the Status Sensors are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
   ![iot](/images/integrations/tasmota/tasmota_status_sensors.png)
+- The integration adds an `update` entity for each Tasmota device that runs an official Tasmota release, version 14.0.0 or later. Self-built and development firmware don't get an update entity. The entity shows the installed firmware version and whether a newer Tasmota release is available. If one is available, you can read the release notes. Home Assistant checks for new releases once a day. You can't install the update from Home Assistant. To update the device, use its Tasmota web interface.
 
 {% include integrations/config_flow.md %}
 

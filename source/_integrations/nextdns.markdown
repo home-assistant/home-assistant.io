@@ -129,8 +129,6 @@ The **NextDNS** integration provides the following entities.
   - **Description**: Controls CNAME flattening
 - **Cryptojacking protection**
   - **Description**: Controls cryptojacking protection
-- **Domain generation algorithms protection**
-  - **Description**: Controls protection against domain generation algorithms
 - **DNS data exfiltration protection**
   - **Description**: Controls protection against data exfiltration over DNS
 - **DNS payload delivery protection**
@@ -139,14 +137,10 @@ The **NextDNS** integration provides the following entities.
   - **Description**: Controls DNS rebinding protection
 - **Google safe browsing**
   - **Description**: Controls Google Safe Browsing protection
-- **IDN homograph attacks protection**
-  - **Description**: Controls protection against IDN homograph attacks
 - **Logs**
   - **Description**: Controls log collection
 - **Force SafeSearch**
   - **Description**: Controls SafeSearch enforcement
-- **Typosquatting protection**
-  - **Description**: Controls protection against typosquatting domains
 - **Web3**
   - **Description**: Controls access to Web3 and crypto domains
 - **Force YouTube restricted mode**
@@ -347,7 +341,8 @@ Here are a few ideas to get you started.
 
 This automation turns on the **Block social networks** switch of the kids profile every evening.
 
-- **Trigger**: Time: 20:00
+- **Trigger**: Time
+  - **At time**: 20:00
 - **Action**: Turn on switch
   - **Target**: Block social networks (`switch.kids_block_social_networks`)
 
@@ -371,7 +366,8 @@ automation: |
 
 This automation turns off the **Block social networks** switch of the kids profile after school.
 
-- **Trigger**: Time: 16:00
+- **Trigger**: Time
+  - **At time**: 16:00
 - **Action**: Turn off switch
   - **Target**: Block social networks (`switch.kids_block_social_networks`)
 

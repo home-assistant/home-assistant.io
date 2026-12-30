@@ -27,7 +27,7 @@ Other smart devices run manufacturer-written software, which is tuned to work we
 
 That same spirit of openness carried over to last year’s Community Day, where IoTorero donated a stack of samples for attendees to try – a gesture we loved to see, and one that speaks to how seriously they take supporting our community 💪. It shows up in their approach to code, too: IoTorero maintain a public <a href="https://github.com/athom-tech/esp32-configs" target="_blank" rel="noopener noreferrer">GitHub repository</a> of configs for all their devices, free for anyone to learn from or build on.
 
-Speaking of community, the development of projects like ESPHome from the <a href="https://www.openhomefoundation.org/" target="_blank" rel="noopener noreferrer">Open Home Foundation</a> is supported by Home Assistant Cloud subscribers and anyone who purchases Home Assistant hardware. While all of IoTorero’s devices work locally, if you’re interested in remote access – for example to check your energy use or open the garage door from a distance – check out [Home Assistant Cloud](/cloud/).
+Speaking of community, the development of projects like ESPHome from the <a href="https://www.openhomefoundation.org/" target="_blank" rel="noopener noreferrer">Open Home Foundation</a> is supported by Home Assistant Link (formerly known as Home Assistant Cloud) subscribers and anyone who purchases Home Assistant hardware. While all of IoTorero’s devices work locally, if you’re interested in remote access – for example to check your energy use or open the garage door from a distance – check out [Home Assistant Link](/cloud/).
 
 ## Right on (Io)Time
 

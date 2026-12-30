@@ -247,7 +247,8 @@ automation: |
 
 If you use schedules to keep certain times interruption-free, you can start your robot vacuum only when both of those schedules are no longer active.
 
-- **Trigger**: Time: 14:00
+- **Trigger**: Time
+  - **At time**: 14:00
 - **Condition**: Schedule is off
   - **Target**: Quiet time schedule, Meeting schedule
   - **Condition passes if**: All

@@ -22,7 +22,7 @@ To paint a theme from an automation or a script:
 2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
 3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
 4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **LIFX: Paint theme**.
+5. From the search box, search for and select **Paint theme**.
 6. Select what you want to control. Under **By target** (see [Targets](#targets)), pick the area your LIFX lights are in (like your living room or bedroom). You can also select a floor, a device, a specific entity, or a label.
 7. Pick a value in **Theme**, or fill in **Palette** with your own colors. Use **Transition** to control how long the change takes.
 8. Select **Save**.
@@ -109,7 +109,7 @@ The [Themes](/integrations/lifx/#themes) section of the LIFX integration page li
 When the sun sets, ease the living room lights into the `warming` theme over ten seconds so the room shifts to an evening mood on its own.
 
 - **Trigger**: Sunset
-- **Action**: LIFX: Paint theme
+- **Action**: Paint theme
   - **Target**: Living room (`light.living_room`)
   - **Theme**: Warming
   - **Transition**: `10` seconds
@@ -135,7 +135,7 @@ When a person arrives home, paint your own two-color palette across the hallway 
 - **Trigger**: Zone entered
   - **Target**: Me
   - **Zone**: Home
-- **Action**: LIFX: Paint theme
+- **Action**: Paint theme
   - **Target**: Hallway (`light.hallway`)
   - **Palette**: `[[30, 70, 80, 3000], [200, 60, 60, 4000]]`
   - **Transition**: `3` seconds
