@@ -129,7 +129,7 @@ The Energy dashboard now has a **Heat** tab, next to electricity, gas, and water
 
 If you used the gas workaround, Home Assistant helps you move. It asks you about each gas source that is measured in a unit of energy, like kWh. If the source is really heat, it's moved for you, including the history of your usage and costs. If it's really gas, say so, and it won't ask again.
 
-<img src='/images/blog/2027-01/temp-energy-heat.png' alt='Screenshot of the Heat tab of the Energy dashboard. A graph shows the heat used per hour for space heating and domestic hot water, with a total of 40.69 kWh. The totals table next to it shows the energy and the cost of each source.' class='no-shadow' />
+<img src='/images/blog/2027-01/energy-heat.png' alt='Screenshot of the Heat tab of the Energy dashboard. A graph shows the heat used per hour for space heating and domestic hot water, with a total of 48.15 kWh and €5.30. The totals table below it shows the energy and the cost of each source.' class='no-shadow' />
 
 Thanks, [@cereal2nd], [@klaasnicolaas], and [@MindFreeze]!
 
@@ -141,7 +141,7 @@ You can now add fixed costs for electricity, gas, water, and heat in {% my confi
 
 The full amount is added at the start of each period, so a yearly fee shows up on January 1, instead of in small pieces throughout the year.
 
-<img src='/images/blog/2027-01/temp-energy-fixed-costs.png' alt='Screenshot of the dialog to add a fixed cost, with the name Gas standing charge, an entity with the current amount, and the period set to every day.' class='no-shadow' />
+<img src='/images/blog/2027-01/energy-fixed-costs.png' alt='Screenshot of the settings of a fixed cost, with the name Gas standing charge, an entity with the current amount, and the period set to every day.' class='no-shadow' />
 
 Thanks, [@MindFreeze]!
 
@@ -149,7 +149,7 @@ Thanks, [@MindFreeze]!
 
 The electricity graph already showed what you paid in the period you are looking at. The gas, water, and heat graphs now show their total cost too, with your fixed costs included. So if you want to know what last month's heating cost you, open the tab and read it from the corner of the graph.
 
-<img src='/images/blog/2027-01/temp-energy-costs.png' alt='Screenshot of the electricity, gas, and water graphs of the Energy dashboard. Each graph shows the total usage and the total cost of the day in its top right corner.' class='no-shadow' />
+<img src='/images/blog/2027-01/energy-costs.png' alt='Screenshot of the electricity, gas, water, and heat graphs of the Energy dashboard. Each graph shows the total usage and the total cost of the day in its top right corner.' class='no-shadow' />
 
 The gas and water tabs also show graphs of your individual {% term devices %} now, like the electricity tab already did, and you get the same for heat. If you have a water meter on your shower, you can settle the discussion about who takes the longest one. 🚿
 
@@ -166,7 +166,7 @@ We tested three ways to reorder the options, and chose the one that groups them 
 - **Layout**: how much space it takes on your dashboard
 - **Extras**: what happens when you tap the card, and when the card is visible
 
-<img src='/images/blog/2027-01/temp-card-editor.png' alt='Screenshot of the tile card editor with four tabs: Essentials, Appearance, Layout, and Extras. The Essentials tab is open and shows the entity, the primary information set to the brightness, the secondary information set to the device name, and a light brightness feature. On the right is a preview of the card.' class='no-shadow' />
+<img src='/images/blog/2027-01/card-editor.png' alt='Screenshot of the tile card editor with four tabs: Essentials, Appearance, Layout, and Extras. The Essentials tab is open and shows the entity, the primary information set to the entity name, the secondary information set to the brightness, and a light brightness feature. On the right is a preview of the card.' class='no-shadow' />
 
 The editor has more improvements:
 
@@ -189,7 +189,7 @@ A {% term "custom integration" %} you update from the Marketplace only starts us
 
 You now get a single notice at the top of {% my config title="**Settings**" %}. It tells you which integrations are waiting for a restart, and it has a button to do it right away. The notice stays there until you restart, so you can also do it later. If you want to restart right after an update, that takes one fewer step now.
 
-<img src='/images/blog/2027-01/temp-restart-required.png' alt='Screenshot of the Settings page. A notice at the top says: Restart Home Assistant to apply changes, requested by Spook, with a Restart button. The repairs and the list of settings are below it.' class='no-shadow' />
+<img src='/images/blog/2027-01/restart-required.png' alt='Screenshot of the Settings page. A notice at the top says: Restart Home Assistant to apply changes, requested by Spook, with a Restart button. The list of settings is below it.' class='no-shadow' />
 
 Other restarts get a notice too:
 
@@ -241,7 +241,7 @@ Zigbee, Z-Wave, and Matter already had a map of their network, and now MQTT gets
 - Search the map, or show only what comes from one source, like Zigbee2MQTT.
 - Switch to a tree view if the graph gets too busy.
 
-<img src='/images/blog/2027-01/temp-mqtt-map.png' alt='Screenshot of the MQTT map. The broker is in the middle, connected to its sources, devices, and entities. A lamp from Zigbee2MQTT is selected, so its three topics are shown and everything else is faded. A panel on the right shows the configuration of the lamp.' class='no-shadow' />
+<img src='/images/blog/2027-01/mqtt-map.png' alt='Screenshot of the MQTT map. The broker is connected to its sources, and those to their devices. A lamp from Zigbee2MQTT is selected, so its two topics are shown and everything that is not connected to it is faded. A panel on the right shows the configuration of the lamp.' class='no-shadow' />
 
 To open it, go to {% my config_mqtt title="**Settings** > **Devices & services** > **MQTT** > **Configure**" %} and select **Show map**. The map shows messages and configurations as they are, which can include passwords, so check your screenshots before you share them.
 
@@ -257,7 +257,7 @@ There is no dedicated page for schedules yet. You set them with three new {% ter
 - [**Set year day schedule**](/actions/matter.set_year_day_schedule/) lets someone in once, between two dates and times.
 - [**Set holiday schedule**](/actions/matter.set_holiday_schedule/) changes how the lock itself behaves while you're on vacation.
 
-<img src='/images/blog/2027-01/temp-placeholder-matter-lock-schedule.png' alt='Placeholder for a screenshot of the Set week day schedule action for a Matter lock.' class='no-shadow' />
+<img src='/images/blog/2027-01/matter-lock-schedule.png' alt='Screenshot of the Set week day schedule action in the Actions tool. The target is the front door lock, and the schedule lets the third user in on Fridays from 9:00 to 12:00.' class='no-shadow' />
 
 The lock stores the schedules and checks them against its own clock, so you don't need an automation to turn a code on and off. Not every lock supports schedules, and some support only one or two of the three types. The [**Get lock info**](/actions/matter.get_lock_info/) action tells you what yours can do.
 
@@ -708,7 +708,7 @@ The new editor shows your week as a timeline, with one track for each day:
 
 If your schedule is defined in {% term YAML %}, you can now see its timeline as well. You still change it in YAML.
 
-<img src='/images/blog/2027-01/temp-schedule-editor.png' alt='Screenshot of the new schedule editor. On the right, a timeline from Monday to Sunday with a time block from 8:00 to 17:00 on Monday, Thursday, and Friday. On the left, the editor of the selected block, with the start and end time and the days it applies to.' class='no-shadow' />
+<img src='/images/blog/2027-01/schedule-editor.png' alt='Screenshot of the new schedule editor for a heating schedule. On the right, a timeline from Monday to Sunday. The evening block of Monday is selected, and dashed blocks show that it is about to be added from Tuesday to Friday. On the left, the editor of the block, with the start and end time and the days it applies to.' class='no-shadow' />
 
 Thanks, [@zweckj]! And thanks, [@mbb365], for the design.
 
@@ -723,7 +723,7 @@ Now, if you set a timeout on **Wait for a trigger** or **Wait for a template**, 
 
 Your existing {% term automations %} keep working the way they do now.
 
-<img src='/images/blog/2027-01/temp-wait-on-timeout.png' alt='Screenshot of the automation editor with a Wait for a template action that has a timeout of one minute. Below it are two slots, On complete and On timeout, each with its own action and an Add action button.' class='no-shadow' />
+<img src='/images/blog/2027-01/wait-on-timeout.png' alt='Screenshot of the automation editor with a Wait for a trigger action that waits up to 10 minutes for the garage door to close. Below it are two slots. On complete turns off the hallway light, and On timeout sends a notification.' class='no-shadow' />
 
 Thanks, [@karwosts]! And thanks, [@nielsrowinbik], for helping to shape how it works.
 
@@ -735,7 +735,7 @@ Select the pencil on one of those pages, and every tile gets an eye icon. Select
 
 On the security page, you can now also change your favorites and active alerts on the page itself.
 
-<img src='/images/blog/2027-01/temp-security-edit-mode.png' alt='Screenshot of the security page in edit mode. Each tile has an eye icon. The tile of the freezer door has a dotted border and a crossed-out eye, because it is hidden. The Favorites and Active alerts sections have a pencil icon.' class='no-shadow' />
+<img src='/images/blog/2027-01/security-edit-mode.png' alt='Screenshot of the security page in edit mode. Each tile has an eye icon. The tile of the freezer door has a dotted border and a crossed-out eye, because it is hidden. The Favorites and Active alerts sections have a pencil icon.' class='no-shadow' />
 
 Thanks, [@maartenla]!
 
@@ -747,7 +747,7 @@ The {% my tools_states title="**States** tool" %} shows the state and attributes
 - Find an entity by its name, {% term area %}, {% term device %}, {% term integration %}, state, or attributes.
 - Choose which columns you see, and drag them to the width you want. Your choices and filters are still there when you come back.
 
-<img src='/images/blog/2027-01/temp-states-tool.png' alt='Screenshot of the new States tool. The list shows the entities that match a search for air quality, with columns for the name, entity ID, state, device, area, and attributes. The first entity is selected, and a sidebar shows its state, when it last changed, and its attributes.' class='no-shadow' />
+<img src='/images/blog/2027-01/states-tool.png' alt='Screenshot of the new States tool. The list shows the entities that match a search for living room, with columns for the name, state, device, and area. The floor lamp is selected, and a sidebar shows its state, device, area, and when it last changed.' class='no-shadow' />
 
 Thanks, [@timmo001]!
 
@@ -755,17 +755,15 @@ Thanks, [@timmo001]!
 
 The tile card got two new features. The first is a progress bar for your timers, so you can see how much time is left. Thanks, [@Jump-333]!
 
-<img src='/images/blog/2027-01/temp-timer-progress-bar.png' alt='Screenshot of a tile card of a running timer with 16 seconds left. A progress bar below it is a little over half full.' class='no-shadow' />
-
 The second lets you set a time on the card itself, like when the heating should start or your alarm goes off, without opening a dialog. Thanks, [@timmo001]!
 
-<img src='/images/blog/2027-01/temp-set-time-feature.png' alt='Screenshot of the settings of the time feature of a tile card, with the time format set to 24 hours. The preview shows a tile card with the hour and the minutes in two menus.' class='no-shadow' />
+<img src='/images/blog/2027-01/tile-features.png' alt='Screenshot of a dashboard with two tile cards. The first is a pasta timer with a progress bar that is a little over half full. The second is a wake-up time, with the hour and the minutes in two menus.' class='no-shadow' />
 
 ### Find integrations that work with Home Assistant
 
 The **Add device or integration** dialog now has two new collections at the top of the list, which you could only find on our website before. **Works with Home Assistant** shows the brands that are part of our [certification program](https://works-with.home-assistant.io/). **Featured** shows the integrations we like to highlight.
 
-<img src='/images/blog/2027-01/temp-integration-collections.png' alt='Screenshot of the Add device or integration dialog. The menu on the left has Featured, Works with Home Assistant, and All integrations at the top of the Browse section, followed by the categories.' class='no-shadow' />
+<img src='/images/blog/2027-01/integration-collections.png' alt='Screenshot of the Add device or integration dialog. The menu on the left has Featured, Works with Home Assistant, and All brands at the top of the Browse section. Works with Home Assistant is selected, and its brands are listed on the right.' class='no-shadow' />
 
 Thanks, [@wendevlin]!
 
@@ -775,7 +773,7 @@ The [Image Collection](/integrations/collection_image/) {% term integration %} s
 
 Go to {% my media_browser title="**Media**" %}, open **Collections**, and create one from the pictures and folders you choose. Before, you could only pick entire folders. You can also change or delete a collection there. Deleting one doesn't touch the pictures themselves.
 
-<img src='/images/blog/2027-01/temp-image-collection.png' alt='Screenshot of an image collection called Weekend photos in the media browser, with three pictures. At the top is an Edit collection button, and the open menu has an option to delete the collection.' class='no-shadow' />
+<img src='/images/blog/2027-01/image-collection.png' alt='Screenshot of an image collection called Weekend photos in the media browser, with three pictures. At the top is an Edit collection button, and the open menu has an option to delete the collection.' class='no-shadow' />
 
 Thanks, [@balloob]!
 
