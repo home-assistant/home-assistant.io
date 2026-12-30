@@ -74,7 +74,8 @@ This integration provides the following sensors:
 | Display Resolution Y      | Display resolution (down)                                         |
 | Display Refresh Rate      | Display refresh rate                                              |
 | Filesystem(s)             | Space used for each drive letter / filesystem mount               |
-| GPU Memory Free           | GPU memory free in GB                                             |
+| GPU Memory Free           | GPU memory free in MB                                             |
+| GPU Memory Usage          | GPU memory used percentage                                        |
 | GPU Usage %               | GPU usage percentage                                              |
 | Idle Time                 | Time since the user's last keyboard or mouse input                |
 | Kernel                    | Version information of the Kernel                                 |
@@ -83,7 +84,6 @@ This integration provides the following sensors:
 | Load Average (1 min)      | Load average over 1 minute                                        |
 | Power Usage               | Power usage in watts (if available)                               |
 | Memory Free               | Memory (RAM) free in GB                                           |
-| Memory Used               | Memory (RAM) used in GB                                           |
 | Memory Usage              | Memory (RAM) % used                                               |
 | Network Download Rate     | Total download rate System Bridge reports for the device          |
 | Network Upload Rate       | Total upload rate System Bridge reports for the device            |
@@ -112,8 +112,7 @@ These sensors are also available, but are not enabled by default:
 | GPU Fan Speed            | GPU fan speed in RPM                            |
 | GPU Fan Speed Percentage | GPU fan speed percentage                        |
 | GPU Memory Total         | Total GPU memory                                |
-| GPU Memory Used          | GPU memory used in GB                           |
-| GPU Memory Usage         | GPU memory used percentage                      |
+| GPU Memory Used          | GPU memory used in MB                           |
 | GPU Performance State    | GPU performance state, such as `P0`             |
 | GPU Power Limit          | GPU power limit in watts                        |
 | GPU Power Usage          | GPU power usage                                 |
@@ -124,6 +123,7 @@ These sensors are also available, but are not enabled by default:
 | Load CPU                 | Load percentage of each CPU core                |
 | Load Average (5 min)     | Load average over 5 minutes                     |
 | Load Average (15 min)    | Load average over 15 minutes                    |
+| Memory Used              | Memory (RAM) used in GB                         |
 | Swap Used                | Swap used in GB                                 |
 
 Load average sensors are only added on devices that report a load average.
