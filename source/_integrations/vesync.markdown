@@ -116,7 +116,7 @@ The main entity of each device, such as the fan, humidifier, light, or outlet sw
 ### Air fryers
 
 Each air fryer is added as a device with the following entities.
-On air fryers with two baskets, the button and sensor entities are created once per basket, and their names start with **Basket 1** or **Basket 2**.
+On air fryers with two baskets, the button and sensor entities are created once per basket, and their names start with **Basket 1** or **Basket 2**. The exception is **End basket sync**, which acts on both baskets.
 
 #### Binary sensors
 
@@ -132,6 +132,9 @@ On air fryers with two baskets, the button and sensor entities are created once 
 - **Pause cooking** and **Resume cooking**
   - **Description**: Pauses cooking, or resumes paused cooking with the remaining time.
   - **Available for**: Smart 3.7 and 5.8 Qt. Air Fryer and Turbo Tower Pro Smart Air Fryer.
+- **End basket sync**
+  - **Description**: Stops syncing the baskets. When both baskets are set to finish at the same time, the basket with the shorter cooking time waits before it starts. After you press this button, the waiting basket starts cooking right away with its full time.
+  - **Available for**: Turbo Tower Pro Smart Air Fryer.
 
 #### Sensors
 
