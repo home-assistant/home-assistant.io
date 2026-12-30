@@ -141,6 +141,7 @@ If you removed a power meter, an additional inverter, or a wallbox for good, you
 
 You can only delete the device while the power station doesn't report the part. You can't delete the power station device or **Inverter 1**.
 If the power station reports the part again later, its device comes back.
+
 ## Using the power station in the Energy dashboard
 
 The power station reports power, but no energy totals. The **Energy** dashboard can create the energy sensors from the power sensors. Those sensors start counting when you create them.
@@ -164,6 +165,19 @@ The power station reports power, but no energy totals. The **Energy** dashboard 
 4. Go to {% my config_energy title="**Settings** > **Dashboards** > **Energy**" %}.
 5. Under **Electricity grid**, select **Add grid connection**. Set **Type of power measurement** to **Two sensors**, select the grid import and export sensors, and select **Save**. Then select **Create** to create the energy sensors.
 6. Under **Home battery storage**, select **Add battery system**. Under **What does your battery measure?**, select **Only total in and out**. Set **Type of power measurement** to **Two sensors**, select the battery discharging and charging sensors, and select **Save**. Then select **Create** to create the energy sensors.
+
+If you have a wallbox, you can add it as an individual device to see how much energy it uses:
+
+1. Go to {% my config_energy title="**Settings** > **Dashboards** > **Energy**" %}.
+2. Under **Individual electrical devices**, select **Add device**.
+3. Under **Device power consumption**, select **Wallbox power**, and select **Save**.
+4. Select **Create** to create the energy sensor.
+
+If you have more than one wallbox, they count as one device, because **Wallbox power** is their total.
+
+{% important %}
+**House power** doesn't include the power of the wallbox. If you have a wallbox, don't use **House power** for **Home consumption**. If you leave **Home consumption** empty, the dashboard calculates it from the grid, solar, and battery sensors, and the wallbox is included.
+{% endimportant %}
 
 ## E3/DC automation examples
 
@@ -283,7 +297,7 @@ The integration polls the power station every 5 seconds. Every 10 minutes, it al
 
 ## Known limitations
 
-- The integration only reads from the power station. It can't change its settings or control the battery.
+- The integration can't control the battery. The wallbox switches are the only settings it can change.
 - The power station reports no energy counters. To track energy, for example in the Energy dashboard, create an [Integral](/integrations/integration/) helper from a power sensor.
 - **Wallbox power** and **Wallbox solar power** are the totals of all wallboxes. The power station reports no power per wallbox.
 - The power station only reports E3/DC's own wallboxes. A wallbox from another manufacturer doesn't show up.
