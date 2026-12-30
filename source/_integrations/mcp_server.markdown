@@ -175,13 +175,18 @@ Claude Code connects to MCP servers over HTTPS only. Use the MCP server URL of y
 
 4. In your web browser, log in to your Home Assistant instance.
 
-### Example: GitHub Copilot App
+### Example: GitHub Copilot app
 
-1. Install [GitHub Copilot](https://docs.github.com/de/copilot/get-started/quickstart-copilot-app) and log in.
-2. Go to **Customize** and click on **+ Add** -> **MCP Server...**
-3. Choose `home-assistant` as name and **HTTP** as type
-4. Add the URL `<your_mcp_server_url>` in the URL box
-5. Got to "Installed" (top left corner) in your **Customize** view and click on "Sign in" at your `home-assistant` MCP Server. 
+1. Install the [GitHub Copilot app](https://docs.github.com/en/copilot/get-started/quickstart-copilot-app) and sign in.
+2. In the sidebar, select **Customize**.
+3. Select **MCP**, and then add a custom server.
+4. Enter the following details:
+   - **Name**: `home-assistant`
+   - **Type**: Select **HTTP**.
+   - **URL**: Paste your MCP server URL.
+5. In the **Customize** view, select **Installed**.
+6. Next to `home-assistant`, select **Sign in**.
+7. In your web browser, log in to your Home Assistant instance.
 
 ## Supported functionality
 
