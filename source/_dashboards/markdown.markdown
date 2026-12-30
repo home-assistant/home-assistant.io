@@ -212,3 +212,23 @@ Here's an example creating a status notification with an icon and multi-line tex
     </tr>
   </table>
 ```
+
+## Mermaid Diagrams
+
+You can also add diagrams to a Markdown card. Use them to visualize things like workflows, connections between devices, or processes.
+
+To create a diagram, start a new code block with three backticks followed by mermaid (` ```mermaid `). Add your diagram below and close the block with another three backticks (` ``` `).
+
+To learn more about creating diagrams, visit the [Mermaid website](https://mermaid.js.org/intro/) or browse the [examples and diagram types](https://mermaid.js.org/intro/syntax-reference.html).
+
+Example:
+
+````markdown
+```mermaid
+flowchart TD
+    A[Motion detected] --> B{Away mode active?}
+    B -->|Yes| C[Send notification]
+    C --> D[Take snapshot]
+    B -->|No| E[Do nothing]
+```
+````
