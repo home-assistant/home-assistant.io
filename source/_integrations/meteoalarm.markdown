@@ -8,6 +8,14 @@ The **MeteoAlarm** {% term integration %} shows the weather warnings that nation
 
 The integration fetches each country's public MeteoAlarm feed every 5 minutes. No account or API key is needed.
 
+## Use cases
+
+- **Get notified about bad weather**: Send a warning's headline and instructions to your phone, or announce orange and red warnings on your speakers.
+- **Prepare for a storm**: Retract the awnings and charge your home battery when there's a wind warning, in case the power goes out.
+- **Keep the house cool**: Close the blinds in the morning when there's a high-temperature warning.
+- **Show the warnings on a dashboard**: List every current warning with the [`meteoalarm.get_warnings`](/actions/meteoalarm.get_warnings/) action.
+- **Keep an eye on other places**: Add your second home, your holiday destination, or the place where your family lives, in any country MeteoAlarm covers.
+
 ## Prerequisites
 
 To get warnings for a location, such as your home, you don't need anything: you pick it on a map.
