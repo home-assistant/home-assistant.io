@@ -54,7 +54,7 @@ Each location that has a heating system gets its own controller entity, zones, a
 
 Each heating zone is represented as a **Climate** entity that exposes the zone's operating mode, current temperature, and setpoint. Due to limitations with the vendor's public API, there is no cooling functionality.
 
-Each zone also provides a **Button** entity to clear any override and return the zone to Evohome's **FollowSchedule** mode.
+Each zone also provides a **Button** entity to clear any override and return the zone to Evohome's **FollowSchedule** mode, and two **Binary sensor** entities for [low batteries](#low-batteries).
 
 The Evohome controller is also represented as a **Climate** entity that exposes the system's current operating mode. A controller has neither a current temperature nor a setpoint, but all **Climate** entities in Home Assistant are required to report a temperature, so this value is calculated as the average of all zones.
 
@@ -62,13 +62,26 @@ The controller also provides a **Button** entity to reset the system mode. This 
 
 The DHW controller is represented as a **WaterHeater** entity which will report its current temperature and can be turned on or off. Due to limitations with the vendor's RESTful API, the setpoint is not reported and cannot be changed.
 
-If present, it also provides a **Button** entity to clear any DHW override and return the DHW controller to Evohome's **FollowSchedule** mode.
+If present, it also provides a **Button** entity to clear any DHW override and return the DHW controller to Evohome's **FollowSchedule** mode, and a **Binary sensor** entity for a [low battery](#low-batteries).
 
 Note that support for schedules is limited. They cannot be changed, and there is no way to back up or restore that data. For that functionality, refer to the [evohome-async documentation](https://github.com/zxdavb/evohome-async).
 
 ### Round thermostat
 
 These systems use an internet gateway rather than an Evohome controller. They usually have only one Round Thermostat, although they can have two. Systems with one such thermostat will still appear as two **Climate** entities, one for system mode (Away, AutoWithEco, and similar modes), and another for the zone setpoint.
+
+## Low batteries
+
+Low batteries are reported by these diagnostic **Binary sensor** entities:
+
+- **Actuator battery** (zones): the battery of the zone's actuator, such as a radiator controller.
+- **Sensor battery** (zones and DHW): the battery of the device that measures the temperature.
+
+If one device is both the actuator and the sensor of a zone, such as a radiator controller, a low battery turns on both entities.
+
+The controller has no battery entity.
+
+A battery is shown as normal unless the vendor reports that it is low. If a device has lost its connection, for example because its battery is empty, its battery may still be shown as normal.
 
 ## Temperature precision
 

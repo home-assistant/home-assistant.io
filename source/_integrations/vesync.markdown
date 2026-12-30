@@ -116,7 +116,7 @@ The main entity of each device, such as the fan, humidifier, light, or outlet sw
 ### Air fryers
 
 Each air fryer is added as a device with the following entities.
-On air fryers with two baskets, the button, number, select, and sensor entities are created once per basket, and their names start with **Basket 1** or **Basket 2**.
+On air fryers with two baskets, the button, number, select, and sensor entities are created once per basket, and their names start with **Basket 1** or **Basket 2**. The exception is **End basket sync**, which acts on both baskets.
 
 #### Binary sensors
 
@@ -132,6 +132,9 @@ On air fryers with two baskets, the button, number, select, and sensor entities 
 - **Pause cooking** and **Resume cooking**
   - **Description**: Pauses cooking, or resumes paused cooking with the remaining time.
   - **Available for**: Smart 3.7 and 5.8 Qt. Air Fryer and Turbo Tower Pro Smart Air Fryer.
+- **End basket sync**
+  - **Description**: Stops syncing the baskets. When both baskets are set to finish at the same time, the basket with the shorter cooking time waits before it starts. After you press this button, the waiting basket starts cooking right away with its full time.
+  - **Available for**: Turbo Tower Pro Smart Air Fryer.
 - **Send to fryer**
   - **Description**: Sends the selected cooking mode, temperature, and time to the air fryer. The air fryer shows the cook and starts when you press its start button.
   - **Remarks**: You can only send a cook while the basket is idle or has finished its cook. If the basket is cooking, paused, pulled out, or already waiting for the start button, stop the cook or put the basket back in first.
@@ -177,6 +180,12 @@ Each air purifier is added as a device with the following entities.
   - **Description**: Turns the air purifier on or off, and sets the fan speed and preset mode. When you set a speed, the air purifier switches to manual mode.
   - **Preset modes**: Depending on the model, Auto, Pet, Sleep, and Turbo.
   - **Remarks**: The fan entity also has the following attributes, if the device reports them: `mode`, `active_time`, `display_status`, `child_lock`, and `night_light`.
+
+#### Binary sensors
+
+- **Ambient light**
+  - **Description**: Shows whether the room is lit or dark. The value is unknown while light detection is off or when the reading is not recognized.
+  - **Available for**: Vital 200S and EverestAir.
 
 #### Buttons
 
