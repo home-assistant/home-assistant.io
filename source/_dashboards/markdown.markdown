@@ -219,6 +219,10 @@ You can also add diagrams to a Markdown card. Use them to visualize things like 
 
 To create a diagram, start a new code block with three backticks followed by mermaid (` ```mermaid `). Add your diagram below and close the block with another three backticks (` ``` `).
 
+{% note %}
+Mermaid uses double curly braces to create hexagons. However, these conflict with Home Assistant templates in a Markdown card, so hexagon shapes cannot be used.
+{% endnote %}
+
 To learn more about creating diagrams, visit the [Mermaid website](https://mermaid.js.org/intro/) or browse the [examples and diagram types](https://mermaid.js.org/intro/syntax-reference.html).
 
 Example:
