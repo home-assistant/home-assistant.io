@@ -668,7 +668,7 @@ The components are listed in the `components` mapping (abbreviated as `cmps`). C
 Supported shared options are:
 
 - The `availability` [options](/integrations/mqtt/#using-availability-topics).
-- The `origin` (required) [options](/integrations/mqtt/#adding-information-about-the-origin-of-a-discovery-message)
+- The `origin` (required) [options](#discovery-payload)
 - `command_topic`
 - `state_topic`
 - `qos`
