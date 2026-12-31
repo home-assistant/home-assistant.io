@@ -23,6 +23,7 @@
     "alarm_control_panel",
     "binary_sensor",
     "button",
+    "climate",
     "device_tracker",
     "diagnostics",
     "fan",

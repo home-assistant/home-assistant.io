@@ -1068,7 +1068,7 @@ source/_integrations/senz.markdown @milanmeu
 source/_integrations/serial.markdown @fabaff
 source/_integrations/seven_segments.markdown @fabaff
 source/_integrations/seventeentrack.markdown @shaiu
-source/_integrations/sfr_box.markdown @epenet
+source/_integrations/sfr_box.markdown @epenet @chpego
 source/_integrations/sftp_storage.markdown @maretodoric
 source/_integrations/sharkiq.markdown @JeffResc @funkybunch
 source/_integrations/shell_command.markdown @home-assistant/core
@@ -1145,6 +1145,7 @@ source/_integrations/sql.markdown @gjohansson-ST @dougiteixeira
 source/_integrations/squeezebox.markdown @rajlaud @pssc @peteS-UK
 source/_integrations/srp_energy.markdown @briglx @ammmze
 source/_integrations/starline.markdown @Anonym-tsk
+source/_integrations/starlink.markdown @mastermc0 @hoffmang9
 source/_integrations/statistics.markdown @ThomDietrich @gjohansson-ST
 source/_integrations/steam_online.markdown @tr4nt0r @tkdrob
 source/_integrations/steamist.markdown @bdraco
@@ -1615,6 +1616,8 @@ source/_actions/foscam.ptz_preset.markdown @Foscam-wangzhengyu
 source/_actions/fritz.dial.markdown @AaronDavidSchneider @chemelli74 @mib1185
 source/_actions/fritz.get_mesh_info.markdown @AaronDavidSchneider @chemelli74 @mib1185
 source/_actions/fritz.set_guest_wifi_password.markdown @AaronDavidSchneider @chemelli74 @mib1185
+source/_actions/fritzbox.set_window_close.markdown @mib1185 @flabbamann
+source/_actions/fritzbox.set_window_open.markdown @mib1185 @flabbamann
 source/_actions/frontend.reload_themes.markdown @home-assistant/frontend
 source/_actions/frontend.set_theme.markdown @home-assistant/frontend
 source/_actions/fully_kiosk.load_url.markdown @cgarwood
@@ -1892,14 +1895,25 @@ source/_actions/mastodon.unmute_account.markdown @fabaff @andrew-codechimp
 source/_actions/mastodon.update_profile.markdown @fabaff @andrew-codechimp
 source/_actions/matrix.react.markdown @PaarthShah
 source/_actions/matrix.send_message.markdown @PaarthShah
+source/_actions/matter.clear_holiday_schedule.markdown @home-assistant/matter
 source/_actions/matter.clear_lock_credential.markdown @home-assistant/matter
 source/_actions/matter.clear_lock_user.markdown @home-assistant/matter
+source/_actions/matter.clear_week_day_schedule.markdown @home-assistant/matter
+source/_actions/matter.clear_year_day_schedule.markdown @home-assistant/matter
+source/_actions/matter.get_holiday_schedule.markdown @home-assistant/matter
 source/_actions/matter.get_lock_credential_status.markdown @home-assistant/matter
 source/_actions/matter.get_lock_info.markdown @home-assistant/matter
 source/_actions/matter.get_lock_users.markdown @home-assistant/matter
+source/_actions/matter.get_thermostat_schedules.markdown @home-assistant/matter
+source/_actions/matter.get_week_day_schedule.markdown @home-assistant/matter
+source/_actions/matter.get_year_day_schedule.markdown @home-assistant/matter
+source/_actions/matter.set_holiday_schedule.markdown @home-assistant/matter
 source/_actions/matter.set_lock_credential.markdown @home-assistant/matter
 source/_actions/matter.set_lock_user.markdown @home-assistant/matter
+source/_actions/matter.set_thermostat_active_schedule.markdown @home-assistant/matter
 source/_actions/matter.set_thermostat_setpoint_hold.markdown @home-assistant/matter
+source/_actions/matter.set_week_day_schedule.markdown @home-assistant/matter
+source/_actions/matter.set_year_day_schedule.markdown @home-assistant/matter
 source/_actions/matter.water_heater_boost.markdown @home-assistant/matter
 source/_actions/mealie.add_ingredient.markdown @joostlek @andrew-codechimp
 source/_actions/mealie.delete_mealplan.markdown @joostlek @andrew-codechimp
@@ -1974,6 +1988,7 @@ source/_actions/music_assistant.move_queue_item.markdown @music-assistant @artur
 source/_actions/music_assistant.play_announcement.markdown @music-assistant @arturpragacz
 source/_actions/music_assistant.play_media.markdown @music-assistant @arturpragacz
 source/_actions/music_assistant.play_queue_item.markdown @music-assistant @arturpragacz
+source/_actions/music_assistant.remove_queue_item.markdown @music-assistant @arturpragacz
 source/_actions/music_assistant.search.markdown @music-assistant @arturpragacz
 source/_actions/music_assistant.set_sleep_timer.markdown @music-assistant @arturpragacz
 source/_actions/music_assistant.transfer_queue.markdown @music-assistant @arturpragacz
@@ -2124,6 +2139,7 @@ source/_actions/recorder.get_history.markdown @home-assistant/core
 source/_actions/recorder.get_statistics.markdown @home-assistant/core
 source/_actions/recorder.purge.markdown @home-assistant/core
 source/_actions/recorder.purge_entities.markdown @home-assistant/core
+source/_actions/rehlko.get_messages.markdown @bdraco @PeteRager
 source/_actions/remember_the_milk.complete_task.markdown @MartinHjelmare
 source/_actions/remember_the_milk.create_task.markdown @MartinHjelmare
 source/_actions/remote.delete_command.markdown @home-assistant/core
@@ -2152,6 +2168,7 @@ source/_actions/roborock.set_vacuum_goto_position.markdown @Lash-L @allenporter
 source/_actions/roborock.set_vacuum_zoned_cleaning.markdown @Lash-L @allenporter
 source/_actions/roku.search.markdown @ctalkington
 source/_actions/roon.transfer.markdown @pavoni
+source/_actions/satel_integra.set_date_time.markdown @Tommatheussen
 source/_actions/saunum.start_session.markdown @mettolen
 source/_actions/scene.apply.markdown @home-assistant/core
 source/_actions/scene.create.markdown @home-assistant/core
