@@ -62,7 +62,7 @@ These options are disabled by default and not required—only set them if specif
 
 {% configuration_basic %}
 Allow the device to perform Home Assistant actions:
-  description: "No/Yes <br> When enabled, ESPHome devices can perform Home Assistant actions, such as calling services or sending events. Only enable this if you trust the device."
+  description: "No/Yes <br> When enabled, ESPHome devices can perform Home Assistant actions. Only enable this if you trust the device. The device can send custom events and tag scans even when this option is off. Custom event names must start with `esphome.`."
 Subscribe to logs from the device:
   description: "No/Yes <br> When enabled, the device will send logs to Home Assistant and you can view them in the logs panel."
 {% endconfiguration_basic %}
