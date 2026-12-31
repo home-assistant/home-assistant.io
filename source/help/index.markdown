@@ -1,9 +1,18 @@
 ---
 title: "Get help with Home Assistant"
-description: "Get help with Home Assistant from the community forum, the Discord chat server, social channels, and the official issue trackers."
+description: "Get help with Home Assistant from troubleshooting guides, the community forum, the Discord chat server, social channels, and the official issue trackers."
 ---
 
 Home Assistant has one of the largest and most active smart home communities on the internet. Whether you have a question, need help with a setup, want to request a feature, or just want to say hi, there are plenty of places to get in touch.
+
+## Setup and sign-in troubleshooting
+
+If you just installed Home Assistant and can't open it in your browser or sign in, start with these guides:
+
+- [Onboarding Home Assistant](/getting-started/onboarding/): Open Home Assistant for the first time, create your owner account, and finish the initial setup.
+- [Troubleshooting installation problems](/installation/troubleshooting/): Fix connection issues when `http://homeassistant.local/` or `http://homeassistant.local:8123/` does not open, including how to find and use your device's IP address.
+- [Help, I'm locked out!](/docs/locked_out/): Regain access if you already created an account and forgot your username or password.
+- [General troubleshooting](/docs/troubleshooting_general/): Recover from configuration errors, recovery mode, or startup problems.
 
 ## Communication channels
 

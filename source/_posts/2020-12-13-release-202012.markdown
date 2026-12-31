@@ -42,7 +42,7 @@ Happy holidays, stay safe and for the last time this year: Enjoy the release!
   - [Sharing blueprints](#sharing-blueprints)
   - [Using blueprints](#using-blueprints)
   - [Creating blueprints](#creating-blueprints)
-- [New neural voices for Nabu Casa Cloud TTS](#new-neural-voices-for-nabu-casa-cloud-tts)
+- [New neural voices for Home Assistant Link TTS](#new-neural-voices-for-home-assistant-link-tts)
 - [Assign areas to entities and readable area IDs](#assign-areas-to-entities-and-readable-area-ids)
 - [Temporarily disable devices](#temporarily-disable-devices)
 - [Other noteworthy changes](#other-noteworthy-changes)
@@ -122,9 +122,9 @@ As the last step, be sure to [share your freshly created blueprint](/get-bluepri
 on the community on the [Blueprint Exchange](/get-blueprints), helping and and
 inspiring others.
 
-## New neural voices for Nabu Casa Cloud TTS
+## New neural voices for Home Assistant Link TTS
 
-If you have a [Nabu Casa Home Assistant Cloud][cloud] subscription, this release
+If you have a [Nabu Casa Home Assistant Link][cloud] (formerly known as Home Assistant Cloud) subscription, this release
 brings in some really nice goodness for you. The text-to-speech service offered
 by Nabu Casa has been extended and now supports a lot of new voices in many
 different languages.
@@ -133,7 +133,7 @@ This is a great alternative to, for example, the Google TTS integration. The
 resulting audio is absolutely stunning and the neural voices sound supernatural.
 
 This service is automatically enabled when you are signed in to your
-Nabu Casa cloud account and can be called using the [`tts.cloud_say`][cloud_say]
+Home Assistant Link account and can be called using the [`tts.cloud_say`][cloud_say]
 service in your automations.
 
 For example:

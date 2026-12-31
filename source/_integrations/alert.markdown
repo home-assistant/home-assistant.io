@@ -267,21 +267,7 @@ alert:
 This particular example relies on the `inline_keyboard` functionality of
 Telegram, where the user is presented with buttons to execute certain actions.
 
-Based on the example above you can make an automation to stop further messages,
-but you will still receive the done message.
-
-```yaml
-- alias: "Telegram callback to stop alerts for garage door"
-  triggers:
-    - trigger: event
-      event_type: telegram_callback
-      event_data:
-        data: "/garage_acknowledge"
-  actions:
-    - action: alert.turn_off
-      target:
-        entity_id: alert.garage_door
-```
+To stop further messages from the **Acknowledge** button, use an automation like [Stop alerts from a Telegram button](#automation-stop-alerts-from-a-telegram-button).
 
 Notifications sent to Home Assistant Companion apps support [replacing](https://companion.home-assistant.io/docs/notifications/notifications-basic/#replacing) and [clearing](https://companion.home-assistant.io/docs/notifications/notifications-basic/#replacing) notifications. To use these functions with alerts, set a `tag` in the message data, send `clear_notification` as the `done_message`, and use `mobile_app_*` as the notifier:
 
@@ -312,17 +298,19 @@ Alerts keep reminding you until a problem is solved. With the alert actions, you
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: acknowledge an alert from a phone notification
+### Automation: Acknowledge an alert from a phone notification
 
 Your alert sends a notification with an **Acknowledge** button to your phone. When you select the button, this automation acknowledges the alert, so you don't get more reminders.
 
 - **Trigger**: Manual event received
   - **Event type**: `mobile_app_notification_action`
   - **Event data**: `action: ACKNOWLEDGE_GARAGE`
-- **Action**: Alert: Turn off
-  - **Target**: Garage door alert
+- **Action**: Turn off
+  - **Target**: Garage door (`alert.garage_door`)
 
 {% details "YAML example for acknowledging an alert from a phone notification" %}
+
+Replace `alert.garage_door` with the entity ID of your alert.
 
 {% example %}
 automation: |
@@ -340,17 +328,49 @@ automation: |
 
 {% enddetails %}
 
-### Automation: turn the alert back on when you leave
+### Automation: Stop alerts from a Telegram button
+
+When you select the **Acknowledge** button in the Telegram message of the [Telegram example](#additional-parameters-for-notifiers), stop further messages. You still receive the done message.
+
+- **Trigger**: Manual event received
+  - **Event type**: `telegram_callback`
+  - **Event data**: `data: "/garage_acknowledge"`
+- **Action**: Turn off
+  - **Target**: Garage door (`alert.garage_door`)
+
+{% details "YAML example for stopping alerts from a Telegram button" %}
+
+Replace `alert.garage_door` with the entity ID of your alert.
+
+{% example %}
+automation: |
+  alias: "Telegram callback to stop alerts for garage door"
+  triggers:
+    - trigger: event
+      event_type: telegram_callback
+      event_data:
+        data: "/garage_acknowledge"
+  actions:
+    - action: alert.turn_off
+      target:
+        entity_id: alert.garage_door
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Turn the alert back on when you leave
 
 You acknowledged the garage door alert while you were home. When you leave, you want reminders again if the door is still open.
 
 - **Trigger**: Zone left
-  - **Target**: You
+  - **Target**: You (`person.you`)
   - **Zone**: Home
-- **Action**: Alert: Turn on
-  - **Target**: Garage door alert
+- **Action**: Turn on
+  - **Target**: Garage door (`alert.garage_door`)
 
 {% details "YAML example for turning an alert back on when you leave" %}
+
+Replace the entity IDs with the ones of your person and alert.
 
 {% example %}
 automation: |

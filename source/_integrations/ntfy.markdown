@@ -108,27 +108,7 @@ action: |
 
 An {% term event %} {% term entity %} is created for each configured topic. These entities subscribe to their respective topics and receive notifications from the **ntfy** service in real-time. Each event entity exposes the full contents of the notification through its attributes. These attributes include links, attachments, tags, and other metadata.
 
-You can use {% term event %} {% term entities %} in automations. For example, to trigger actions in Home Assistant, or to forward notifications to other devices for further processing or alerting.
-
-{% details "Example YAML configuration" %}
-
-{% example %}
-automation: |
-  triggers:
-    - trigger: numeric_state
-      entity_id:
-        - event.mytopic
-      attribute: priority
-      above: 4
-  actions:
-    - action: notify.send_message
-      target:
-        entity_id: notify.my_device
-      data:
-        message: "Received new ntfy notification"
-{% endexample %}
-
-{% enddetails %}
+You can use {% term event %} {% term entities %} in automations. For example, to trigger actions in Home Assistant, or to forward notifications to other devices for further processing or alerting, like the [automation that forwards high-priority notifications](#automation-forwarding-high-priority-notifications).
 
 ### Sensors
 
@@ -216,6 +196,45 @@ For self-hosted **ntfy** instances, Home Assistant creates an update entity that
 - Configured user with **administrator** privileges on the instance
 
 {% include integrations/actions.md %}
+
+## ntfy automation examples
+
+Use the ntfy event entities to react to the notifications you receive. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Forwarding high-priority notifications
+
+Send a notification to your phone when a notification with a priority above 4 arrives on your ntfy topic.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: mytopic (`event.mytopic`)
+  - **Attribute**: Priority
+  - **Above**: 4
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Message**: Received new ntfy notification
+
+{% details "YAML example for forwarding high-priority notifications" %}
+
+{% example %}
+automation: |
+  alias: "Forward high-priority ntfy notifications"
+  triggers:
+    - trigger: numeric_state
+      entity_id:
+        - event.mytopic
+      attribute: priority
+      above: 4
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: "Received new ntfy notification"
+{% endexample %}
+
+{% enddetails %}
 
 ## Data updates
 
