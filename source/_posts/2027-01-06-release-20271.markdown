@@ -688,7 +688,7 @@ Time for a little cleaning. The following {% term "integration" "integrations" %
 
 There is even more packed into this release. Here are some of the other changes worth a mention:
 
-- **Smoother dashboard loading.** Cards and badges now show loading placeholders sized to match their content, so your dashboard no longer jumps around while loading. Thanks, [@timmo001]!
+- **Smoother dashboard loading.** Cards and badges now show loading placeholders sized to match their content, so your dashboard no longer jumps around while loading. Thanks, [@felipecrs] and [@timmo001]!
 - **See the run that went wrong.** Home Assistant keeps the traces of the last few runs of each {% term automation %}, so you can look back at what happened. If an automation runs often, the trace you needed was usually already gone. Traces are now kept per result, so a failed run is no longer pushed out by the ones that went fine. From [this WTH](https://community.home-assistant.io/t/wth-cant-trace-view-be-easier-when-it-gets-triggered-lots-of-times/802505). Thanks, [@karwosts]!
 - **Turn off a whole group of automations.** Group your automations by {% term category %}, {% term area %}, or state, and enable or disable all of them at once from the menu of the group. Christmas lights, see you next year. 🎄 Thanks, [@luismanuel001]!
 - **Clearer blueprint errors.** When a {% term blueprint %} input has a problem, the error now shows at that input. Thanks, [@emontnemery]!
