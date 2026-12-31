@@ -86,7 +86,7 @@ Support LG Appliances as follows:
 
 ## Energy consumption
 
-Support energy consumption sensors for individual devices:
+The integration provides the following energy consumption sensors for devices that report their energy usage:
 
 - Energy last month (Wh): Energy usage last month.
 - Energy this month (Wh): Energy usage this month.
