@@ -25,7 +25,7 @@ Country:
 Province:
   description: "The province, state, or other region of the country. Some regions have extra or different holidays. Only shown if the selected country has regions."
 Only local holidays:
-  description: "Only includes the local holidays of the selected region, not the national holidays. Only shown if the selected country has regions, and has no effect if you don't select one. By default, off."
+  description: "Only includes the local holidays of the selected region, not the national holidays. Only shown if the selected country has regions. To turn it on, select a region. By default, off."
 Categories:
   description: "Additional holiday categories to include, such as bank or school holidays. Public holidays are always included. Only shown if the selected country has additional categories. For the categories each country supports, refer to the [holidays](https://pypi.org/project/holidays/) library."
 Include Sundays as holidays:
@@ -145,7 +145,7 @@ The holiday data is included in the integration, so no data is fetched from the 
 - The calendar is read-only. You cannot add, change, or remove holidays.
 - All holidays are all-day events. Holidays from the **Half day** category also show as all-day events.
 - Holidays on the same date share one event. The event title combines the holiday names, separated by a semicolon.
-- With **Only local holidays** on, a local holiday on the same date as a national holiday is still included, without the name of the national holiday. If a region uses another name for a national holiday, that day is considered a national holiday and is not included.
+- With **Only local holidays** on, a holiday is only left out if the country has a national holiday with the same name on the same date. A local holiday on the same date as a national holiday is still included. If a region uses another name for a national holiday, for example, Presidents' Day in Alaska, that holiday is included too.
 - The country of an existing entry cannot be changed. To show holidays for another country, add the integration again.
 - Holiday names use the system language of Home Assistant, set under **Settings** > **System** > **General**, if the country supports it. Otherwise, they use the main language of the country. The language you select in your user profile is not used. The language is set when the integration starts, so after you change the system language, reload the integration.
 - The name of the calendar is set in the system language when you add the integration. It does not change when you change the language later.
@@ -173,15 +173,15 @@ Check the [list of supported countries](https://holidays.readthedocs.io/en/lates
 
 ### Symptom: "Already configured"
 
-When you add the integration or change its settings, the form shows the message "Already configured. Only a single configuration for country/province/categories combination is possible."
+When you add the integration or change its settings, the form shows the message "Already configured. Only a single configuration for country/province/categories/options combination is possible."
 
 #### Description
 
-An entry with the same country, region, and categories already exists.
+An entry with the same country, region, categories, and options already exists.
 
 #### Resolution
 
-Use the existing entry, or select a different region or different categories.
+Use the existing entry, or select a different region, different categories, or different options.
 
 {% enddetails %}
 
@@ -232,8 +232,9 @@ Some holidays only apply to a region or to an additional category, such as bank 
 #### Resolution
 
 1. Check that you selected the correct region. To change it, use **Reconfigure** from the three dots {% icon "mdi:dots-vertical" %} menu on the entry.
-2. Check whether the holiday belongs to an additional category. To add categories, select **Configure** on the entry.
-3. If the holiday is still missing or wrong, report it in the [holidays library repository](https://github.com/vacanza/holidays/issues).
+2. If **Only local holidays** is on, the national holidays are not included. To include them, select **Configure** on the entry and turn it off.
+3. Check whether the holiday belongs to an additional category. To add categories, select **Configure** on the entry.
+4. If the holiday is still missing or wrong, report it in the [holidays library repository](https://github.com/vacanza/holidays/issues).
 
 {% enddetails %}
 
