@@ -8,12 +8,15 @@ The **London Air** {% term integration %} queries the [London air quality data f
 A {% term sensor %} is added for each London borough you select.
 The state of each sensor is the overall air quality in that borough.
 Use it to keep an eye on how the air quality in your borough changes over time.
+For each monitoring site in a borough, the integration also adds sensors for individual pollutants, such as nitrogen dioxide and PM2.5.
+These sensors are disabled by default.
 
 ## Use cases
 
 With the **London Air** integration, you can:
 
 - Track how the air quality in your borough changes over time.
+- Track individual pollutants, like nitrogen dioxide or PM2.5, at specific monitoring sites.
 - Get a {% term notification %} when the air quality turns poor.
 - Show the current air quality for your borough on a dashboard.
 
@@ -43,7 +46,20 @@ The **London Air** integration provides the following {% term entities %}.
 
 - **Air quality**
   - **Description**: The overall air quality band for a London borough: `Low`, `Moderate`, `High`, or `Very high`. One sensor is created for each selected borough.
-  - **Remarks**: The sensor state is `unknown` when the borough has no reporting monitoring sites. Per-pollutant details are available in the [Sensor attributes](#sensor-attributes) section.
+  - **Remarks**: The sensor state is `unknown` when the borough has no reporting monitoring sites. Per-pollutant details are available in the sensors listed below and the [Sensor attributes](#sensor-attributes) section.
+- **Carbon monoxide**, **Nitrogen dioxide**, **Ozone**, **Particulate matter 10**, **Particulate matter 2.5**, **Sulphur dioxide**
+  - **Description**: The numeric air quality index for that pollutant at a single monitoring site.
+  - **Remarks**: One sensor per pollutant per monitoring site. [Disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
+- **Carbon monoxide band**, **Nitrogen dioxide band**, **Ozone band**, **Particulate matter 10 band**, **Particulate matter 2.5 band**, **Sulphur dioxide band**
+  - **Description**: The air quality band for that pollutant at a single monitoring site: `Low`, `Moderate`, `High`, or `Very high`.
+  - **Remarks**: One sensor per pollutant per monitoring site. [Disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
+
+## Devices
+
+Home Assistant creates a {% term device %} for each London borough you track.
+Each monitoring site in a borough is a [child device](/docs/configuration/customizing-entities/#parent-and-child-devices) under the borough device, named after the site.
+The **Air quality** sensor is on the borough device, and the per-pollutant sensors are on their site's device.
+For example, a site named **Merton Road** in the borough of Merton appears as a child device under **Merton**, with sensors such as **Merton Road Nitrogen dioxide** and **Merton Road Nitrogen dioxide band**.
 
 ## London Air automation examples
 
@@ -113,10 +129,14 @@ automation: |
 
 The **London Air** integration {% term polling polls %} the data feed every 30 minutes.
 The feed is updated hourly, but the timing can vary.
+Site sensors are added and removed automatically as monitoring sites and pollutants appear in and disappear from the data feed.
 
 ## Sensor attributes
 
-A borough can have multiple monitoring sites at different geographical positions, and each site can monitor up to six kinds of pollutant: carbon monoxide (CO), nitrogen dioxide (NO2), ozone (O3), sulfur dioxide (SO2), and PM2.5 and PM10 particulates.
+The per-pollutant sensors cover the index and band for each pollutant at each site.
+The attributes provide the full details of the monitored sites, including a `summary` for each pollutant.
+
+A borough can have multiple monitoring sites at different geographical positions, and each site can monitor up to six kinds of pollutant: carbon monoxide (CO), nitrogen dioxide (NO2), ozone (O3), sulphur dioxide (SO2), and PM2.5 and PM10 particulates.
 The pollutants are described in the [API documentation](https://api.erg.ic.ac.uk/AirQuality/Information/Species/Json).
 
 The sensor exposes the details of the monitored sites through the `data` attribute.
@@ -130,28 +150,16 @@ The field `number_of_pollutants` states how many pollutants are monitored (of th
 To access the first pollutant in the list for site zero, use `state_attr('sensor.merton_air_quality', 'data')[0].pollutants[0]`.
 Each entry in `pollutants` is a dictionary with fields for the pollutant `code`, `description`, `index`, `quality`, and a `summary`.
 
-The examples use `sensor.merton_air_quality` and `sensor.westminster_air_quality` as placeholders. Replace them with the {% term "entity IDs" %} of your own borough sensors.
+The example uses `sensor.merton_air_quality` as a placeholder. Replace it with the {% term "entity ID" %} of your own borough sensor.
 
-[Template sensors](/integrations/template) can then be added to display these attributes, for example:
+[Template sensors](/integrations/template) can be added to display these attributes, for example:
 
 ```yaml
-# Example template sensors
+# Example template sensor
 template:
   - sensor:
     - name: "Updated"
       state: "{{ state_attr('sensor.merton_air_quality', 'updated') }}"
-    - name: "Merton PM10"
-      state: >
-        {{ state_attr('sensor.merton_air_quality', 'data')[0].pollutants
-           | selectattr('code', 'eq', 'PM10')
-           | map(attribute='summary')
-           | first }}
-    - name: "Westminster NO2"
-      state: >
-        {{ state_attr('sensor.westminster_air_quality', 'data')[0].pollutants
-           | selectattr('code', 'eq', 'NO2')
-           | map(attribute='summary')
-           | first }}
 ```
 
 ## Known limitations
@@ -168,7 +176,8 @@ template:
 
 ### Granularity
 
-- Each sensor reports one overall air quality band per borough. Per-pollutant details are only available in the sensor attributes.
+- The borough sensor reports one overall air quality band per borough.
+- Per-pollutant sensors are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
 
 ## Troubleshooting
 
