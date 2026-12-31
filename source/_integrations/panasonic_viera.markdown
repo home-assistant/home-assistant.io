@@ -42,7 +42,7 @@ Turn on the TV and wait for it to connect before selecting a named input.
 Some models do not support every input command.
 For manually named inputs, Home Assistant shows the last input it successfully requested.
 If you use the TV remote to switch inputs, the displayed name can differ from the input on the screen.
-After a restart or integration reload, the current input is unknown until you select one in Home Assistant.
+On TVs that don't report their inputs, the current input is unknown after a restart or integration reload until you select one in Home Assistant.
 
 ## Manual configuration
 
