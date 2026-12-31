@@ -85,7 +85,7 @@ MQTT broker settings are configured when the MQTT integration is first set up an
 Add the MQTT integration. On Home Assistant OS, first select **Manually enter the MQTT broker connection details**. Then choose how Home Assistant connects to your broker:
 
 - **Over the network (hostname or IP address)**: Provide your broker's hostname (or IP address), optionally the port (default `1883`), and (if required) the username and password that Home Assistant should use.
-- **Through a unix socket (experimental)**: Provide the path of the Unix socket of your broker and (if required) the username and password that Home Assistant should use. See [Connecting through a Unix socket](#connecting-through-a-unix-socket).
+- **Through a unix socket (experimental)**: Provide the path of the Unix socket of your broker and (if required) the username and password that Home Assistant should use. See [Connecting through a Unix socket](#connecting-through-a-unix-socket). The official Mosquitto broker app does not currently offer a Unix socket. To use the app, connect over the network.
 
 To change the settings later, follow these steps:
 
