@@ -15,3 +15,4 @@ Supported devices:
 ## Supported operations
 
 - These devices support mute, volume control, source selection and mode selection.
+- If your soundbar reports the night time setting, the integration adds a **Night time** switch that reduces bass for late-night listening.
