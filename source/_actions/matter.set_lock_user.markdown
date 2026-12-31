@@ -42,7 +42,7 @@ User name:
   description: A name for the user.
   required: false
 User type:
-  description: The type of user to create. See the list of user types below.
+  description: The type of user. See the list of user types below.
   required: false
 Credential rule:
   description: How many credentials the user must present to unlock, either single, dual, or tri.
@@ -95,7 +95,7 @@ user_name:
   required: false
   type: string
 user_type:
-  description: The type of user to create. See the list of user types above.
+  description: The type of user. See the list of user types above.
   required: false
   type: string
 credential_rule:
