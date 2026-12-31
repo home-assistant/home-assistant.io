@@ -88,7 +88,7 @@ The `whirlpool` climate platform integrates Whirlpool air conditioning systems i
 
 On supported air conditioners, select **Auto** on the thermostat card to use Whirlpool's 6th Sense mode. The air conditioner chooses when to heat, cool, or run the fan. Home Assistant shows **Auto** as long as 6th Sense is active.
 
-To set a target temperature, switch to **Heat** or **Cool**. You can also use the **Set temperature** action to select one of these modes and set the temperature in a single step.
+To set a target temperature, switch to **Heat** or **Cool**. You can also use the **Set thermostat target temperature** action to select one of these modes and set the temperature in a single step.
 
 The following actions are also available:
 
