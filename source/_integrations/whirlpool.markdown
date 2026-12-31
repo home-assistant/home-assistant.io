@@ -136,7 +136,7 @@ The `whirlpool` sensor platform integrates Whirlpool Washer and Dryer systems in
 For microwaves, the sensor platform provides:
 
 - **State**: The current cavity state, such as idle, cooking, paused, or completed
-- **End time**: The time when the current cook is expected to finish
+- **End time**: The expected finish time while a cook is running. The sensor is `unknown` until the first cook, and after a cook finishes it shows the completion time.
 
 ## Removing the integration
 
