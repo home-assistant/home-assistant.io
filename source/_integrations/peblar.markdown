@@ -97,7 +97,10 @@ documentation for information on how to do this.
 
 This integration provides a single event entity: **Session authorization**.
 
-It fires every time a charging session is started with an RFID card, and carries the following attributes:
+The event fires only when Home Assistant can match the RFID card that started a new charging session to an entry in the charger's RFID token list.
+If the list is empty or the card isn't on it, the charger can still accept the card, but Home Assistant won't report the event.
+
+The event includes the following attributes:
 
 - `token`: The name the card was given on the charger, so you can tell one person from another.
 - `session_number`: The charger's own number for the session, counting up with every session.
@@ -327,7 +330,8 @@ automation: |
 
 ### Automation: Notifying who started charging
 
-Send a notification naming the person whose card started the charging session. The card names come from the charger's own authorization list.
+Send a notification with the name of the RFID card that started the charging session.
+This automation only runs for cards on the charger's RFID token list.
 
 - **Trigger**: Event received
   - **Target**: Peblar EV Charger Session authorization (`event.peblar_ev_charger_session_authorization`)
