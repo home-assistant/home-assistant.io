@@ -462,6 +462,8 @@ The **Matter** integration creates entities based on the device types and featur
 
 - **Battery quantity**
   - **Description**: Shows how many batteries the device uses, if the device reports it.
+- **Current area**
+  - **Description**: Shows the name of the area a robot vacuum is currently working in, if the vacuum reports it. These are the areas set up in the vacuum's own app, not your Home Assistant areas. The sensor is **Unknown** when the vacuum isn't working or when the area has no name.
 
 {% include integrations/actions.md %}
 
