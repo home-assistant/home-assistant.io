@@ -45,25 +45,27 @@ API key:
 
 To change the API key later, go to {% my integrations title="**Settings** > **Devices & services**" %}, select the three dots {% icon "mdi:dots-vertical" %} menu on the **OVHcloud AI Endpoints** integration, and select **Reconfigure**.
 
-{% include integrations/option_flow.md %}
+## Configuration options
 
-The integration supports adding conversation agents and AI tasks as subentries, each with a model from the OVHcloud AI Endpoints catalog.
+You can add conversation agents and AI tasks to the integration. Each one uses a model from your OVHcloud AI Endpoints catalog.
+
 To add one, go to {% my integrations title="**Settings** > **Devices & services**" %}, open the **OVHcloud AI Endpoints** integration, and select **Add conversation agent** or **Add AI task**.
-Select the model you want to use. The list includes all models in the catalog, so choose one that supports chat completions.
-To change the model later, select **Reconfigure conversation agent** or **Reconfigure AI task** {% icon "mdi:cog-outline" %} in the row of the conversation agent or AI task.
+Select a model that supports chat completions.
 
-A conversation agent has the following configuration options:
+To change the settings later, select **Reconfigure conversation agent** or **Reconfigure AI task** {% icon "mdi:cog-outline" %} in the row of the conversation agent or AI task.
+The available options depend on the type of entry:
+
+- Conversation agents have **Model**, **Instructions**, and **AI tools** options.
+- AI tasks have a **Model** option.
 
 {% configuration_basic %}
 Model:
-  description: "The model used for the conversation agent. The list of available models is fetched directly from the OVHcloud AI Endpoints catalog. Refer to the [OVHcloud AI Endpoints documentation](https://endpoints.ai.cloud.ovh.net/) for details about each model."
+  description: "Required for conversation agents and AI tasks. Select a model from your OVHcloud AI Endpoints catalog. The list is retrieved from your account and is not filtered by model capabilities. Select a model that supports chat completions. For details about a model, refer to the [OVHcloud AI Endpoints documentation](https://endpoints.ai.cloud.ovh.net/)."
 Instructions:
-  description: "Instructions for the AI on how it should respond to your requests. It is written using [Home Assistant Templating](/docs/templating/)."
+  description: "Conversation agents only. Instructions for how the agent should respond to your requests. The field uses [Home Assistant templating](/docs/templating/) and defaults to Home Assistant's standard instruction template."
 AI tools:
-  description: "**Device control** only accesses the entities you [expose](/voice_control/voice_remote_expose_devices/) to voice assistants. **Home Assistant** accesses everything and only works for administrators, not for voice satellites. For details, refer to [Sets of AI tools](/integrations/llm/#sets-of-ai-tools)."
+  description: "Conversation agents only. Select the Home Assistant APIs the agent can use. **Device control** is selected by default. It only accesses entities you [expose](/voice_control/voice_remote_expose_devices/) to voice assistants. **Home Assistant** can access all entities and is available only to administrators, not voice satellites. The selected model must support tool calling to use AI tools. For details, refer to [Sets of AI tools](/integrations/llm/#sets-of-ai-tools)."
 {% endconfiguration_basic %}
-
-An AI task has only the **Model** option. The automation, script, or Home Assistant interface provides the task instructions.
 
 ## Supported functionality
 
