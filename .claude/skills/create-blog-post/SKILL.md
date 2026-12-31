@@ -1,16 +1,17 @@
 ---
 name: create-blog-post
-description: Use this if the user wants to convert a blog post from a Google Docs Markdown or HTML export to the format used in the Home Assistant website, or wants to publish an externally linked (crosspost) blog post that redirects to an article hosted on another site.
+description: Use this if the user wants to convert a blog post from a Google Docs Markdown or HTML export to the format used in the Home Assistant website, wants to publish an externally linked (crosspost) blog post that redirects to an article hosted on another site, or wants to put a security, emergency, or other site-wide banner or alert on the website, or post live updates about an ongoing incident.
 ---
 
 # Create Blog Post
 
 Convert a draft markdown file into a properly formatted Home Assistant blog post.
 
-There are two kinds of blog posts this skill handles:
+This skill handles these kinds of blog posts:
 
 - **Standard blog posts** — full content hosted on the Home Assistant website, converted from a Google Docs markdown draft. This is the default path, described in the sections below.
 - **Externally linked (crosspost) blog posts** — a short teaser that redirects readers to an article hosted on another site (for example, the Open Home Foundation blog). If the user asks to "publish a blog that is externally linked", "create a crosspost", "add an external blog post", or similar, follow the [Externally linked (crosspost) blog posts](#externally-linked-crosspost-blog-posts) section instead.
+- **Site-wide banners and live updates** — a banner across the top of every page is always turned on from a blog post, and that post can optionally be a live post with timestamped updates. If the user asks for a security, emergency, or other site-wide banner or alert, or for live updates on an incident, follow the [Site-wide banners and live updates](#site-wide-banners-and-live-updates) section.
 
 ## Usage
 
@@ -156,13 +157,23 @@ which cwebp || sudo apt-get install -y webp
 **Hero image (`art.*`):**
 
 - Find the `art` image in `create-blog-post/` (any extension: `.webp`, `.png`, `.jpg`, `.jpeg`)
-- If the source is already `.webp`, copy it to `source/images/blog/YYYY-MM-slug/art.webp`
-- If the source is any other format, convert to WebP: `cwebp -resize 1200 630 -q 85 input -o source/images/blog/YYYY-MM-slug/art.webp`
-- The OG image must be exactly 1200x630 pixels — the source image should already be this size, so use `-resize 1200 630` to ensure correctness
+- Prefer the original PNG export. If the source is a `.jpg`, `.jpeg`, or lossy `.webp` (`webpinfo` shows `Format: Lossy`), it has already lost quality: ask whether the original PNG is available
+- If the source is already `.webp` and is 1200x630, copy it to `source/images/blog/YYYY-MM-slug/art.webp` without re-encoding it
+- Otherwise, including for a `.webp` of any other size, convert to lossless WebP: `cwebp -lossless -z 9 input -o source/images/blog/YYYY-MM-slug/art.webp`. Do not use `-q 85` for the hero image: lossy compression leaves blur and halos around text, logos, and flat colors
+- Only if the lossless file is larger than 500 KB (usually because the art contains a photo), use `cwebp -q 95 -sharp_yuv` instead
+- The OG image must be exactly 1200x630 pixels. Add `-resize 1200 630` only if the source is larger and has the same aspect ratio. Never upscale a smaller image or stretch one with a different aspect ratio: ask for a new export instead
+- Compare the result with the source at full size, and check that text and logo edges are sharp
 - Replace `![][image1]` reference in "# Blog content" section with: `<img src="/images/blog/YYYY-MM-slug/art.webp" alt="Blog Title" style="border: 0;box-shadow: none;">`
 - CRITICAL: Use double quotes for all HTML attributes (prevents breaking on apostrophes in alt text)
 - Alt text uses the Social/OpenGraph title or blog title
 - No wrapper tags (no `<p>` tag)
+
+**Replacing the hero image of a published post:**
+
+- Get the original image and convert it as described above. Do not re-encode the published `.webp`
+- Save it under a new filename, such as `art-v2.webp`, because social platforms cache the OG image by URL
+- Update both `og_image` in the front matter and the hero `<img>` in the post
+- Remove the old file, and redirect its path to the new one in `source/_redirects`, under `# Other blog redirects`
 
 **Additional images (if any):**
 
@@ -273,6 +284,100 @@ This would create:
 
 - Only `www.home-assistant.io` and `home-assistant.io` stay as Markdown links
 - All other domains/subdomains → HTML `<a>` tags with `target="_blank" rel="noopener"`
+
+## Site-wide banners and live updates
+
+The banner across the top of every page is never added by editing the site's templates. It's always turned on from a blog post, and it links to that post. If someone asks to put a security, emergency, or other important banner or alert on the website, tell them:
+
+1. The banner comes from a blog post. They write a post explaining what's happening and what readers need to do, then add `sitewide_banner` to its front matter.
+2. For an ongoing event, such as a security incident, the post can optionally be a live post. Readers then see a timeline of updates that the team adds as the event develops.
+
+Then help them write or update the post. If they don't have a post yet, ask for the content, or offer to draft one for them to review. Don't publish a banner that links to a placeholder post.
+
+### Turn on the banner
+
+Add `sitewide_banner` to the post's front matter:
+
+```yaml
+sitewide_banner:
+  type: security
+  title: Critical security update
+  message: Update to Home Assistant 2026.12.2 or later.
+  until: 2027-01-15
+```
+
+- `type` (required): the banner's style. Only `security` is supported: HA Yellow with HA Black text, a warning icon, and a **More info** button. The build fails if the type is missing or unknown.
+- `title` (optional): the bold text at the start of the banner. Defaults to the post title. Keep it short, such as "Critical security update", because post titles are usually too long for a banner.
+- `message` (optional): one short sentence after the title that says what readers need to do. Use sentence case and end with a period.
+- `until` (optional): the last day the banner is shown, as `YYYY-MM-DD` in UTC. For example, for a banner that stays up for a week from a post dated December 11, use `until: 2026-12-17`. Without it, the banner stays until someone removes `sitewide_banner` from the post.
+
+`sitewide_banner: security` on its own also works, with the post title as the banner text.
+
+How the banner works:
+
+- The whole banner is one link to the post. On phones, it shows the full message over several lines rather than cutting it short.
+- Only one banner is shown at a time. If several posts have `sitewide_banner`, the post with the newest publish date wins. Live updates don't change which post that is.
+- The banner is set when the site is built. It appears or changes with the next deploy after the post is merged. A banner with `until` is left out of every build after that day, so it disappears with the first deploy after that day. The site deploys whenever a change is merged, which usually happens within hours. If the banner must be gone at a set time, trigger a deploy then.
+- Removing the banner is a separate step from resolving the event. After a security incident is resolved, people still need to update, so keep the banner up until most people have. Then remove `sitewide_banner` or set `until`.
+- Each click on the banner sends a **Site Banner** event to Plausible, with a `link` property set to the post's URL. This shows how much each banner is used.
+- The code is in `plugins/sitewide_banner.rb` and `source/_includes/site/alert_banner.html`, with styles in `sass/homeassistant/_overrides.scss` (`.alert-banner`). ESPHome and Music Assistant use the same banner design on their own sites.
+
+### Make the post a live post (optional)
+
+A live post is updated as an event develops. It suits security incidents and outages, where the team posts what they know and adds more as they learn it. Use it only when updates are expected. A one-off announcement is a normal post.
+
+1. Add `live: true` and `status: ongoing` to the front matter.
+2. Write the post as usual. The content outside the updates is the summary: what happened, who is affected, and what readers need to do. Keep it current as the event develops.
+3. Wrap each update in a `live_update` block, with its time in UTC and an optional short title:
+
+   ```liquid
+   {% live_update 2026-12-11T14:30:00Z title="Fix released" %}
+   Home Assistant **2026.12.2** is out with the fix.
+   {% endlive_update %}
+   ```
+
+   Anything that works in a post works inside an update: formatting, lists, links, images, code blocks, and My links.
+
+4. When the event is over, set `status: resolved` and add a final update that says so.
+
+How live posts work:
+
+- The updates show as a timeline below the summary, newest first. They can be written in any order in the file.
+- A **Live updates** pill shows above the title. A note above the timeline says the post will be updated as the event is ongoing. When the post is resolved, both change to say so.
+- Each update has its own link, such as `#update-20261211-143000`, so people can share a specific update.
+- The newest update sets the post's **Updated** date and moves the post up the blog list, where it shows the latest update's time and title. The post's URL, publish date, and place in the archives never change.
+- Times are always UTC. Write them as `YYYY-MM-DDTHH:MM:SSZ`. Each update needs its own time: the build stops if two updates in a post have the same time.
+- The code is in `plugins/live_updates.rb` and `source/_includes/blog/post/live.html`, with styles in `sass/homeassistant/plugins/_live_updates.scss`.
+
+### Example
+
+A security post with a banner and live updates:
+
+```markdown
+---
+layout: post
+title: "Critical security update in Home Assistant 2026.12.2"
+description: "Update to Home Assistant 2026.12.2 now to fix a critical vulnerability."
+date: 2026-12-11 00:00:01
+date_formatted: "December 11, 2026"
+author: Franck Nijhof
+comments: true
+categories:
+  - Public-Service-Announcement
+live: true
+status: ongoing
+sitewide_banner:
+  type: security
+  title: Critical security update
+  message: Update to Home Assistant 2026.12.2 or later.
+---
+
+Please update Home Assistant to 2026.12.2 now to fix a critical security vulnerability.
+
+{% live_update 2026-12-11T09:00:00Z title="Fix released" %}
+Home Assistant 2026.12.2 is out with the fix.
+{% endlive_update %}
+```
 
 ## Externally linked (crosspost) blog posts
 

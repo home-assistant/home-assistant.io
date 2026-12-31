@@ -8,7 +8,30 @@ This {% term integration %} allows you to add a [LibreNMS](https://www.librenms.
 
 ## Prerequisites
 
-You need to [obtain an API key (token)](https://docs.librenms.org/API/#tokens) for your LibreNMS instance.
+You need a LibreNMS [API token](https://docs.librenms.org/API/#tokens).
+A token has the same permissions as the LibreNMS user it belongs to.
+Create a dedicated LibreNMS user for Home Assistant with the **Global Read** role, so it can see all devices but can't change anything.
+A user with the **Normal User** role only sees the devices that are assigned to it.
+
+To create the token on LibreNMS 26.9.0 or later, run this command on the LibreNMS server as the `librenms` user. Replace `homeassistant` with the name of the user you created:
+
+```shell
+lnms api:token-create homeassistant
+```
+
+If you use the official LibreNMS Docker image, run this command from the folder that contains your compose file instead:
+
+```shell
+docker compose exec librenms lnms api:token-create homeassistant
+```
+
+Copy the token right away. LibreNMS shows it only once.
+
+For older versions, follow the [LibreNMS API documentation](https://docs.librenms.org/API/#tokens) to create a token in the LibreNMS web interface.
+
+{% important %}
+Keep the token private. Depending on your LibreNMS version, anyone who has it can also read the SNMP credentials of your devices.
+{% endimportant %}
 
 {% include integrations/config_flow.md %}
 
@@ -16,7 +39,7 @@ You need to [obtain an API key (token)](https://docs.librenms.org/API/#tokens) f
 URL:
   description: "The URL of your LibreNMS instance. For example `https://librenms.example.com`."
 API key:
-  description: "API key of your user account to connect to your LibreNMS instance."
+  description: "The API token you created for Home Assistant in LibreNMS."
 Verify SSL certificate:
   description: "Whether to verify the SSL certificate when SSL encryption is used to connect to your LibreNMS instance."
 {% endconfiguration_basic %}

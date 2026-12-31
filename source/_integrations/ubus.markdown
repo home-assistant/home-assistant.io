@@ -7,17 +7,19 @@ related:
     title: Configuration file
 ---
 
-This is a presence detection scanner for [OpenWrt](https://openwrt.org/) using [ubus](https://openwrt.org/docs/techref/ubus). It scans for changes in `hostapd.*`, which will detect and report changes in client devices connected to the access point on the OpenWrt device.
+The **OpenWrt (ubus)** {% term integration %} detects which devices are connected to the Wi-Fi of your [OpenWrt](https://openwrt.org/) device, so you can tell who is home.
+It reads the Wi-Fi clients of the device's own access points through [ubus](https://openwrt.org/docs/techref/ubus), the OpenWrt system bus.
 
 {% important %}
 The integration should be configured on OpenWrt devices providing wireless access points, not on devices acting only as routers.
 {% endimportant %}
 
-Before this scanner can be used, you have to install the ubus RPC packages on OpenWrt (versions older than 18.06.x do not require the `uhttpd-mod-ubus` package):
+These instructions are for OpenWrt 25.12 and newer.
+Before you add the integration, install the ubus RPC packages on your OpenWrt device:
 
 ```bash
 apk update
-apk add rpcd-mod-file uhttpd-mod-ubus
+apk add rpcd-mod-file rpcd-mod-iwinfo rpcd-mod-luci uhttpd-mod-ubus
 ```
 
 Add a new system user `hass` (or do it in any other way that you prefer):
@@ -51,6 +53,8 @@ Then, create an ACL file at `/usr/share/rpcd/acl.d/hass.json` for the user `hass
     "read": {
       "ubus": {
         "hostapd.*": ["get_clients"],
+        "iwinfo": ["assoclist"],
+        "luci-rpc": ["getHostHints", "getDHCPLeases"],
         "uci": ["get"],
         "dhcp": ["ipv4leases"],
         "file": ["read"]
@@ -65,7 +69,8 @@ Then, create an ACL file at `/usr/share/rpcd/acl.d/hass.json` for the user `hass
 }
 ```
 
-_Check your lease file path:_ The entry `/tmp/dhcp.leases` is the OpenWrt default for dnsmasq. If you have a custom configuration, run `uci get dhcp.@dnsmasq[0].leasefile` on your device. Should it return a different path, then you must update the `hass.json` file above to match it, or client device names will not be correctly resolved. This step can be ignored if dnsmasq is disabled on your device.
+If you created this file from an earlier version of these instructions, your setup keeps working.
+To let Home Assistant find names for more of your devices, install the packages listed above, replace the content of the file, and restart the services.
 
 Restart the services.
 
@@ -73,11 +78,13 @@ Restart the services.
 # /etc/init.d/rpcd restart && /etc/init.d/uhttpd restart
 ```
 
-Check if the `file` namespace is registered with the RPC server.
+Check if the `file`, `iwinfo`, and `luci-rpc` namespaces are registered with the RPC server.
 
 ```bash
-# ubus list | grep file
+# ubus list | grep -xE "file|iwinfo|luci-rpc"
 file
+iwinfo
+luci-rpc
 ```
 
 {% tip %}
@@ -101,11 +108,10 @@ Uses an SSL certificate:
   description: Connects to your OpenWrt device over HTTPS instead of HTTP. By default, off.
 Verify SSL certificate:
   description: Checks the SSL certificate of your OpenWrt device when you connect over HTTPS. OpenWrt uses a self-signed certificate by default, so you might need to turn this off. By default, on.
-DHCP software:
-  description: "The DHCP software used in your OpenWrt device: `dnsmasq`, `odhcpd`, or `none`. Use `none` if neither service is used on the device, for example, if it's a bridged access point."
 {% endconfiguration_basic %}
 
-If you configured multiple OpenWrt devices, add the integration once for each device.
+If you have multiple OpenWrt devices, add the integration once for each device.
+Your phone or other device then keeps a single device tracker while it moves between their access points.
 
 If you set up this integration in YAML before, Home Assistant imports that configuration automatically. You can then remove the `ubus` entries from your {% term "`configuration.yaml`" %} file.
 
@@ -119,6 +125,17 @@ To track a person with one of these devices:
 2. Select the device you want to track, then [enable](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) its device tracker entity.
 3. Go to {% my people title="**Settings** > **People**" %}, select the person, and add the device tracker entity with **Pick device to track**.
 4. Select **Save**.
+
+## Multiple OpenWrt devices
+
+Home Assistant treats all OpenWrt devices you add as one location:
+
+- A tracked device is **Home** while at least one of your OpenWrt devices sees it.
+- A tracked device is **Away** when none of them sees it.
+- A tracked device is **Unavailable** when none of them sees it, but Home Assistant can't reach at least one of them. The device could still be connected there.
+
+If you have OpenWrt devices in different places, such as your home and a vacation home, a device connected at either place is reported as **Home**.
+To use the integration for presence detection, only keep the OpenWrt devices of one location enabled.
 
 ## Troubleshooting
 
@@ -138,7 +155,7 @@ If you find that this never creates `known_devices.yaml`, or if you need more in
 
 3. In another window, observe the logs.
 
-    - If using an {% term "Home Assistant Supervisor" %} based installation, such as the
+    - If using a {% term "Home Assistant Supervisor" %} based installation, such as the
     {% term "Home Assistant Operating System" %}, log in through the [SSH add-on](/common-tasks/os/#installing-and-using-the-ssh-app) and run the following command:
 
       ```bash

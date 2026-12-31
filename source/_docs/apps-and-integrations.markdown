@@ -9,7 +9,10 @@ Integrations and apps both add features to Home Assistant, but they work differe
 
 An {% term integration %} runs inside Home Assistant. It connects Home Assistant to a device or a service, for example, to your lights, your vacuum cleaner, or a weather service. An integration can add devices and entities that you can use in your dashboards and automations.
 
-You add integrations under {% my integrations title="**Settings** > **Devices & services**" %}. Integrations are available on all installation types. For documentation on the integrations that come with Home Assistant, refer to the [list of integrations](/integrations/).
+You add integrations under {% my integrations title="**Settings** > **Devices & services**" %}.
+Integrations are available on all installation types.
+For documentation on the integrations that come with Home Assistant, refer to the [list of integrations](/integrations/).
+For documentation on the entity and system integrations, which provide building blocks and core features, refer to [Entity and system integrations](/docs/configuration/entity-and-system-integrations/).
 
 ## Custom integrations
 
@@ -27,4 +30,4 @@ Each app uses disk space, memory, and processor time on your system, so only ins
 
 Some integrations work together with an app. The documentation of the integration tells you if you need an app.
 
-If you use {% term "Home Assistant Container" %}, you can't install apps. Many apps are based on software that you can also run yourself, for example in its own container next to Home Assistant. If an integration needs that software, check the documentation of the integration for how to connect to it. To compare the installation types, refer to [About installation types](/installation/#about-installation-types).
+If you use {% term "Home Assistant Container" %}, you can't install apps. Many apps are based on software that you can also run yourself, for example in its own container next to Home Assistant. If an integration needs that software, check the documentation of the integration for how to connect to it. To compare the installation types, refer to [Installation types](/installation/how-home-assistant-runs/#installation-types).

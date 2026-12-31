@@ -111,7 +111,7 @@ When using `state_template`, if you use a template that depends on the current t
 
 The `browse_media_entity` parameter allows you to specify which media player will be used in media browser.
 
-## Usage examples
+## Combining your media players
 
 ### Chromecast & Kodi control with switches
 
@@ -174,7 +174,7 @@ In this example, a [Kodi Media Player](/integrations/kodi) runs in a CEC capable
 
 We store the state of the attached TV in an [input boolean](/integrations/input_boolean/), so we can differentiate the TV being on or off, while Kodi is always 'idle', and use the universal media player to render its state with a template. We now can differentiate between the 'idle' and the 'off' state (being the second when it is idle and the TV is off).
 
-Because the input boolean used to store the TV state is only changing when using the Home Assistant `turn_on` and `turn_off` actions, and Kodi could be controlled by so many ways, we also define some automations to update this Input Boolean when needed.
+Because the input boolean used to store the TV state is only changing when using the Home Assistant `turn_on` and `turn_off` actions, and Kodi could be controlled by so many ways, we also define some automations to update this Input Boolean when needed. For these automations, see the [Universal media player automation examples](#universal-media-player-automation-examples).
 
 The complete configuration is:
 
@@ -242,30 +242,6 @@ media_player:
           addonid: script.json-cec
           params:
             command: standby
-
-automation:
-  - alias: "Turn on the TV when Kodi is activated"
-    triggers:
-      - trigger: state
-        entity_id: media_player.kodi_tv
-        from: "off"
-        to: "playing"
-    actions:
-      - action: media_player.turn_on
-        target:
-          entity_id: media_player.kodi_tv
-
-  - alias: "Turn off the TV when Kodi is in idle > 15 min"
-    triggers:
-      - trigger: state
-        entity_id: media_player.kodi_tv
-        to: "idle"
-        for:
-          minutes: 15
-    actions:
-      - action: media_player.turn_off
-        target:
-          entity_id: media_player.kodi_tv
 ```
 
 ### Harmony remote example
@@ -385,3 +361,72 @@ media_player:
 ```
 
 {% include integrations/actions.md %}
+
+## Universal media player automation examples
+
+Use your universal media player to control the devices behind it. These examples use the Kodi TV player from [Kodi CEC-TV control](#kodi-cec-tv-control). Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Turning on the TV when Kodi starts playing
+
+Turn on the TV when Kodi starts playing while the TV is off.
+
+- **Trigger**: State changed
+  - **Entity**: Kodi TV (`media_player.kodi_tv`)
+  - **From**: Off
+  - **To**: Playing
+- **Action**: Turn on media player
+  - **Target**: Kodi TV (`media_player.kodi_tv`)
+
+{% details "YAML example for turning on the TV when Kodi starts playing" %}
+
+Replace the entity ID with the one of your universal media player.
+
+{% example %}
+automation: |
+  alias: "Turn on the TV when Kodi is activated"
+  triggers:
+    - trigger: state
+      entity_id: media_player.kodi_tv
+      from: "off"
+      to: "playing"
+  actions:
+    - action: media_player.turn_on
+      target:
+        entity_id: media_player.kodi_tv
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Turning off the TV when Kodi is idle
+
+Turn off the TV when Kodi has been idle for 15 minutes.
+
+- **Trigger**: State changed
+  - **Entity**: Kodi TV (`media_player.kodi_tv`)
+  - **To**: Idle
+  - **For at least**: 15 minutes
+- **Action**: Turn off media player
+  - **Target**: Kodi TV (`media_player.kodi_tv`)
+
+{% details "YAML example for turning off the TV when Kodi is idle" %}
+
+Replace the entity ID with the one of your universal media player.
+
+{% example %}
+automation: |
+  alias: "Turn off the TV when Kodi is idle for 15 minutes"
+  triggers:
+    - trigger: state
+      entity_id: media_player.kodi_tv
+      to: "idle"
+      for:
+        minutes: 15
+  actions:
+    - action: media_player.turn_off
+      target:
+        entity_id: media_player.kodi_tv
+{% endexample %}
+
+{% enddetails %}

@@ -29,7 +29,7 @@ It is recommended to run latest stable versions of UniFi Network and UniFi OS.
 {% important %}
 **Early Access and Release Candidate versions are not supported by Home Assistant.**
 
-Using Early Access Release Candidate versions of UniFi Network or UniFi OS can bring unexpected changes. If you choose to opt into either the Early Access or the Release Candidate release channel and anything breaks in Home Assistant, you will need to wait until that version goes to the official Stable Release channel before it is expected to work.
+Using Early Access or Release Candidate versions of UniFi Network or UniFi OS can bring unexpected changes. If you choose to opt into either the Early Access or the Release Candidate release channel and anything breaks in Home Assistant, you will need to wait until that version goes to the official Stable Release channel before it is expected to work.
 {% endimportant %}
 
 ### Local user
@@ -38,16 +38,16 @@ You need a local user created in your UniFi OS Console. Ubiquiti SSO cloud users
 
 1. Sign in to your UniFi OS device.
 2. Go to **People** from the left-hand side menu.
-3. Select **Create New**.
+3. Select **Add New Person** (or **Create New** on older UniFi OS versions).
 4. Fill in the user details:
-    - Add **Name**.
-    - Check **Admin**.
+    - Add a **Name**.
+    - Select **Admin**.
     - Set a username and password.
-    - Check **Restrict to local access only**.
-    - Uncheck **Use a pre-defined role**.
-    - Set the first privilege level (**Network**) to **Full Management**.
-    - Set the second privilege level (**OS Settings**) to **None**.
-5. In the bottom right, select **Create**.
+    - Select **Local Account Only** (or **Restrict to local access only** on older UniFi OS versions).
+    - Select **Admin Custom** (or clear **Use a pre-defined role**).
+    - Set the **Network** privilege level to **Full Admin** (or **Full Management**).
+    - Set the **Control Plane** (or **OS Settings**) privilege level to **None**.
+5. In the bottom right, select **Save** (or **Create**).
 
 There is currently support for the following device types within Home Assistant:
 
@@ -55,7 +55,7 @@ There is currently support for the following device types within Home Assistant:
 - [Image](#image)
 - [Light](#light)
 - [Presence detection](#presence-detection)
-- [Actions](#actions)
+- [Actions](#list-of-actions)
 - [Switch](#switch)
 - [Sensor](#sensor)
 - [Firewall policy schedules](#firewall-policy-schedules)
@@ -116,6 +116,18 @@ Create entities from network clients:
   description: "Select which network clients to create entities from."
 {% endconfiguration_basic %}
 
+## Child devices for switch ports and power outlets
+
+Each switch port with entities in Home Assistant has its own [child device](/docs/configuration/customizing-entities/#parent-and-child-devices) under the UniFi switch it belongs to.
+Depending on the port, its child device can include port and PoE controls, a PoE power cycle button, and sensors for bandwidth, link speed, and PoE power.
+
+Each outlet with entities in Home Assistant has its own child device under the UniFi device it belongs to, such as a power distribution unit or smart plug.
+The child device groups the outlet's switch and power sensor when those features are available.
+
+You can give each child device its own name and {% term area %}.
+By default, the full entity name starts with the parent device's name.
+If you assign the child device directly to an area, Home Assistant leaves out the parent device's name.
+
 ## Button
 
 The Button entities will only be available and usable if the integration has a UniFi Network account with administrator privileges.
@@ -165,7 +177,10 @@ Provides per-port PoE control. Entities are disabled by default. This feature re
 
 ### Port control
 
-Provides individual control to enable or disable switch ports. Entities are disabled by default. This feature requires admin privileges.
+Provides individual control to enable or disable switch ports.
+Entities are disabled by default.
+This feature requires admin privileges.
+These controls appear on the [port's child device](#child-devices-for-switch-ports-and-power-outlets).
 
 ### Control DPI Traffic Restrictions
 
@@ -216,6 +231,7 @@ Get entities reporting uptime per network client or UniFi Network device.
 ### Power Outlet sensor
 
 Get entities reporting the power utilization for outlets that support metrics (such as the AC outlets on the USP-PDU-Pro).
+The sensor appears on the [outlet's child device](#child-devices-for-switch-ports-and-power-outlets).
 
 ### UPS sensors
 
@@ -249,6 +265,27 @@ Get entities reporting receiving and transmitting bandwidth per port. These sens
 ### Port link speed sensor
 
 Get entities reporting the link negotiation speed for network device ports. These sensors show the connection speed in megabits per second (Mbit/s) at which each port negotiated its link. Entities are disabled by default.
+
+### Wireless uplink sensors
+
+Get entities reporting the Wi-Fi uplink of devices that connect to the network wirelessly, such as mesh access points and Device Bridges. These sensors are only created for devices that report this data.
+
+- **Uplink RX rate** and **Uplink TX rate**: The link rate of the wireless uplink in megabits per second (Mbit/s). Entities are disabled by default.
+- **Uplink MLO links**: The number of active Wi-Fi 7 Multi-Link Operation (MLO) links, for example, 2 for a 5 GHz and a 6 GHz link. This sensor is only created for devices that report MLO links.
+
+If the number of MLO links goes down, for example, from 2 to 1, the device has lost one of its bands and its uplink is slower. You can use this sensor in an automation to send a notification, or to press the [**Restart UniFi device**](#restart-unifi-device) button of the device.
+
+### Speedtest sensors
+
+Get entities reporting the result of the latest speed test that your UniFi gateway ran. The gateway device gets three sensors:
+
+- **Speedtest download**: The download speed in megabits per second (Mbit/s).
+- **Speedtest upload**: The upload speed in megabits per second (Mbit/s).
+- **Speedtest ping**: The latency in milliseconds (ms).
+
+The sensors show the same result as UniFi Network. Home Assistant doesn't start a speed test itself. The values change when the gateway completes a new test, for example, one you start in UniFi Network. While a test is running, the sensors keep the last completed result, or show `unknown` until the first completed result is available.
+
+The sensors report one result for the gateway. If your gateway has more than one WAN, the results are not shown per WAN. These sensors are disabled by default. To use them, [enable](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) the ones you need.
 
 ### Firewall policy schedule status sensor
 
@@ -387,3 +424,30 @@ logger:
     aiounifi: debug
     homeassistant.components.unifi: debug
 ```
+
+## Troubleshooting
+
+{% details "Home Assistant can't connect to UniFi Network with Verify SSL enabled" %}
+
+### Symptom: Home Assistant can't connect to UniFi Network
+
+The Home Assistant logs show a certificate verification error.
+
+#### Description
+
+Home Assistant needs to trust the certificate that UniFi Network presents.
+The certificate must also cover the address you enter in **Host**.
+For example, a certificate issued only for `unifi.example.com` won't work if you enter the console's IP address.
+
+#### Resolution
+
+1. Check which hostname the certificate covers.
+   If your console uses a self-signed certificate that Home Assistant doesn't trust, install and activate a trusted certificate on the console.
+2. Make sure the hostname resolves to the console's local IP address from Home Assistant.
+   If needed, add a record to your local DNS server.
+3. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select **UniFi Network**.
+4. Open the three dots {% icon "mdi:dots-vertical" %} menu next to the affected entry and select **Reconfigure**.
+5. Enter the hostname in **Host**, enable **Verify SSL**, and submit the form.
+6. Check that the integration connects and that your UniFi Network entities update.
+
+{% enddetails %}

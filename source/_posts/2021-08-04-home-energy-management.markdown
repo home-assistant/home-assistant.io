@@ -128,4 +128,4 @@ I want to give a special thanks to [Klaas Schoute](https://github.com/klaasnicol
 
 ### Support our work
 
-If you like what we’re doing and want to help fund our work, subscribe to [Home Assistant Cloud](https://www.nabucasa.com).
+If you like what we’re doing and want to help fund our work, subscribe to [Home Assistant Link](https://www.nabucasa.com) (formerly known as Home Assistant Cloud).

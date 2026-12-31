@@ -89,7 +89,6 @@ The following integrations are automatically discovered by the `zeroconf` integr
  - [Elexa Guardian](/integrations/guardian/)
  - [Elgato Light](/integrations/elgato/)
  - [Elmax](/integrations/elmax/)
- - [Enphase Envoy](/integrations/enphase_envoy/)
  - [ESPHome](/integrations/esphome/)
  - [Freebox](/integrations/freebox/)
  - [Google Cast](/integrations/cast/)

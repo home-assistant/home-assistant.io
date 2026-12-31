@@ -72,9 +72,9 @@ To get every warning with its full text, impacts, and recommendations, use the [
 
 {% include integrations/actions.md %}
 
-## Automation examples
+## GeoSphere Austria Warnings automation examples
 
-The real power of this integration is to allow the creation of automations based on official weather warnings.
+Use the official weather warnings to get notified and to prepare before a warning starts. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
 {% include docs/paste_yaml_tip.md %}
 
@@ -154,6 +154,43 @@ automation: |
           warning for Innsbruck starts at
           {{ state_attr('sensor.innsbruck_advance_warning_level', 'start')
              | as_datetime | as_local }}.
+{% endexample %}
+
+{% enddetails %}
+
+## Creating a sensor for specific warnings
+
+The **Active warning level** sensor only gives details about one warning at a time. To check for a specific type of warning, even when another warning ranks higher, create a [trigger-based template sensor](/integrations/template/#trigger-based-template-entities). You set this up in YAML, by adding it to your {% term "`configuration.yaml`" %} file.
+
+This example turns on a binary sensor while an orange or red warning for a storm or thunderstorm is active. Replace `sensor.vienna_active_warnings` with your own **Active warnings** sensor.
+
+{% details "YAML example for a storm warning sensor" %}
+
+{% example %}
+template: |
+  template:
+    - triggers:
+        - trigger: homeassistant
+          event: start
+        - trigger: time_pattern
+          minutes: "/5"
+        - trigger: state
+          entity_id: sensor.vienna_active_warnings
+      actions:
+        - action: geosphere_austria_warnings.get_warnings
+          data:
+            config_entry_id: >
+              {{ config_entry_id('sensor.vienna_active_warnings') }}
+          response_variable: warnings
+      binary_sensor:
+        - name: "Storm warning"
+          unique_id: storm_warning
+          device_class: safety
+          state: >
+            {{ warnings.active_warnings
+               | selectattr('type', 'in', ['storm', 'thunderstorm'])
+               | selectattr('level', 'in', ['orange', 'red'])
+               | list | count > 0 }}
 {% endexample %}
 
 {% enddetails %}

@@ -265,7 +265,7 @@ Use the blueprint to choose the lights, how long the sunset takes, whether the l
 Start a two-hour HEV cycle on a LIFX Clean light at 2 AM every night. The example runs from 2 AM to 4 AM, when rooms are most likely to be empty. If your schedule is different, adjust the start time. We strongly recommend running each cycle for at least two continuous hours.
 
 - **Trigger**: Time
-  - **At**: `02:00`
+  - **At time**: `02:00`
 - **Action**: Set HEV cycle state
   - **Target**: Bathroom (`light.bathroom`)
   - **Enable**: On
