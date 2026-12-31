@@ -107,13 +107,12 @@ In both cases, the vendor keeps reporting the last known values. The climate and
 
 Any other faults, such as a sensor failure or a boiler that needs a service, are reported by these diagnostic **Binary sensor** entities:
 
-- **Gateway problem** (controller): the internet gateway has a fault.
-- **Controller problem** (controller): the controller, or a device that it controls, such as the boiler, has a fault.
+- **Controller problem** (controller): the controller, the internet gateway, or a device that the controller manages, such as the boiler, has a fault.
 - **Problem** (zones and DHW): the zone or the DHW has a fault.
 
 These entities are on while the vendor reports a fault that is not a low battery or a lost connection with its own entity. The vendor does not publish a list of the possible faults, so the entities do not say which fault it is. To find out, look at the `status` attribute of the climate or water heater entity: the faults are listed under `activeFaults`, or `activeSystemFaults` for the controller and the gateway.
 
-If the gateway has lost its connection, the state of all the other problem entities is unknown. If the controller has lost its connection, the state of the problem entities of the zones and the DHW is unknown.
+If the gateway has lost its connection, the state of all the problem entities is unknown. If the controller has lost its connection, the state of the problem entities of the zones and the DHW is unknown.
 
 ## Temperature precision
 
