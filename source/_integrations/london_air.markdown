@@ -59,7 +59,7 @@ The **London Air** integration provides the following {% term entities %}.
 Home Assistant creates a {% term device %} for each London borough you track.
 Each monitoring site in a borough is a [child device](/docs/configuration/customizing-entities/#parent-and-child-devices) under the borough device, named after the site.
 The **Air quality** sensor is on the borough device, and the per-pollutant sensors are on their site's device.
-For example, the **Merton Road** site appears as a child device under **Merton**, with nitrogen dioxide index and band sensors. By default, Home Assistant includes the parent device name in child entity names, unless the child device has its own area.
+For example, the **Merton Road** site appears as a child device under **Merton**, with nitrogen dioxide index and band sensors. By default, Home Assistant includes the parent device name in child entity names, unless the child device has its own {% term area %}.
 
 ## London Air automation examples
 
