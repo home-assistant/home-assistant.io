@@ -78,6 +78,7 @@ Email providers may limit the number of reported emails. The number may be less 
 When a new message arrives within the defined search command scope, or the latest message is removed from it while another matching message remains, the IMAP integration sends a custom [event](/docs/automation/trigger/#event-trigger) for the message that is now the latest.
 You can use this event to trigger an automation.
 Removing an older message does not send an event.
+If no matching messages remain, no event is sent.
 It is also possible to use to create a template [`binary_sensor` or `sensor`](/integrations/template/#trigger-based-template-binary-sensors-buttons-numbers-selects-and-sensors) based the [event data](/docs/automation/trigger-data/#event-triggers).
 
 The table below shows what attributes come with `trigger.event.data`. The data is a dictionary that has the keys that are shown below.
