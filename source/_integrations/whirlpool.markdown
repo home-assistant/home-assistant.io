@@ -40,6 +40,10 @@ Ovens and ranges:
 - Whirlpool 859991569260
 - Whirlpool WFE975H0HZ
 
+Microwaves:
+
+- JennAir JMC6224HL
+
 ## Prerequisites
 
 - Valid Whirlpool (or related brand) account credentials.
@@ -75,12 +79,14 @@ This {% term integration %} maps appliances to entities in Home Assistant. A sin
 The binary sensor platform provides the following functionality:
 
 - state of the washer/dryer machine door (open/closed)
+- state of the microwave door (open/closed)
 
 ### Button
 
 The button platform provides the following functionality:
 
 - stop the current cooking program for an oven cavity
+- stop the current cooking program for a microwave
 
 ### Climate
 
@@ -99,6 +105,7 @@ The following actions are also available:
 The light platform provides the following functionality:
 
 - turn an oven cavity light on or off
+- turn a microwave cavity light on or off
 
 Ovens with two cavities have separate light entities for the upper and lower cavity.
 
@@ -125,6 +132,11 @@ The select platform provides the following entity for ovens:
 ### Sensor
 
 The `whirlpool` sensor platform integrates Whirlpool Washer and Dryer systems into Home Assistant, allowing views of the machine state, time remaining, and the "wash & go" tank fill status as sensors for each device.
+
+For microwaves, the sensor platform provides:
+
+- **State**: The current cavity state, such as idle, cooking, paused, or completed
+- **End time**: The time when the current cook is expected to finish
 
 ## Removing the integration
 
