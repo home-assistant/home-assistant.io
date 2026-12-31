@@ -35,7 +35,7 @@ The integration contacts No-IP every 5 minutes to update your hostname to your c
 ## Known limitations
 
 - The integration does not confirm your hostname, which No-IP requires periodically for free hostnames. You still need to do that manually.
-- To change the username or password, remove the hostname from the integration and add it again.
+- To change the hostname, username, or password, remove the hostname from the integration and add it again.
 
 ## Removing the integration
 
