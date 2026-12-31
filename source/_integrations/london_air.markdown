@@ -8,7 +8,7 @@ The **London Air** {% term integration %} queries the [London air quality data f
 A {% term sensor %} is added for each London borough you select.
 The state of each sensor is the overall air quality in that borough.
 Use it to keep an eye on how the air quality in your borough changes over time.
-For each monitoring site in a borough, the integration also adds sensors for individual pollutants, such as nitrogen dioxide and PM2.5.
+For each monitoring site that reports pollutants in a borough, the integration also adds sensors for individual pollutants, such as nitrogen dioxide and PM2.5.
 These sensors are disabled by default.
 
 ## Use cases
@@ -59,7 +59,7 @@ The **London Air** integration provides the following {% term entities %}.
 Home Assistant creates a {% term device %} for each London borough you track.
 Each monitoring site in a borough is a [child device](/docs/configuration/customizing-entities/#parent-and-child-devices) under the borough device, named after the site.
 The **Air quality** sensor is on the borough device, and the per-pollutant sensors are on their site's device.
-For example, a site named **Merton Road** in the borough of Merton appears as a child device under **Merton**, with sensors such as **Merton Road Nitrogen dioxide** and **Merton Road Nitrogen dioxide band**.
+For example, the **Merton Road** site appears as a child device under **Merton**, with nitrogen dioxide index and band sensors. By default, Home Assistant includes the parent device name in child entity names, unless the child device has its own area.
 
 ## London Air automation examples
 
