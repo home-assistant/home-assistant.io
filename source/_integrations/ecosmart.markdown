@@ -105,7 +105,7 @@ Get a message when the spot price stays above 40 cents per kWh for 10 minutes, s
 - **Trigger**: Numeric state crossed threshold
   - **Entity**: Spot price (`sensor.0000123456ab123_spot_price`)
   - **Above**: `40`
-  - **For**: 10 minutes
+  - **For at least**: 10 minutes
 - **Action**: Send a notification message
   - **Target**: My Device (`notify.my_device`)
   - **Message**: {% raw %}`The spot price is {{ states('sensor.0000123456ab123_spot_price') }} c/kWh.`{% endraw %}
@@ -141,7 +141,7 @@ Get a message every evening with the cheapest half hour in the price forecast, s
 
 - **Trigger**: Time
   - **At**: `18:00`
-- **Action**: ecosmart: Get price forecast
+- **Action**: Get price forecast
   - **Connection point**: Your connection point
   - **Response variable**: `forecast`
 - **Condition**: Template
