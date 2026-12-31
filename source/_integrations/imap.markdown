@@ -108,7 +108,12 @@ headers:
 custom:
   description: Holds the result of the custom event data [template](/docs/templating). All attributes are available as a variable in the template.
 initial:
-  description: Returns `True` if this is the initial event for the last message received. When a message within the search scope is removed and the last message received has not been changed, then an `imap_content` event is generated and the `initial` property is set to `False`. Note that if no `Message-ID` header was set on the triggering email, the `initial` property will always be set to `True`.
+  description: >-
+    The IMAP integration compares the `Message-ID` of the latest matching email with the last one it processed.
+    If the IDs match, `initial` is `false`. Otherwise, it's `true`.
+    After Home Assistant restarts, the integration no longer remembers the previous ID.
+    If the same email is still the latest match for your search, it can trigger your automation again even if you filter for `initial: true`.
+    If the email has no `Message-ID` header, `initial` is `false` when there's no previous ID to compare it with.
 parts:
   description: Returns a dictionary with the available parts in a multipart message. The keys of the dictionary can be used to pass via the `part` option to the `fetch` action to allow you to receive the content of a specific part of the message.
 uid:
