@@ -5,6 +5,7 @@ domain: dynalite
 description: "Asks a Dynalite area to report its currently selected preset."
 related_actions:
   - dynalite.request_channel_level
+  - dynalite.send_packet
 ---
 
 Use this action to send a command on the Dynalite network asking an area to report its currently selected preset. Normally, channel 1 is used, but some installations need a different channel for specific areas.

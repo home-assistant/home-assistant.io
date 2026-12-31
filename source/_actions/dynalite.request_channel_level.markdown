@@ -5,6 +5,7 @@ domain: dynalite
 description: "Asks a Dynalite channel to report its current level."
 related_actions:
   - dynalite.request_area_preset
+  - dynalite.send_packet
 ---
 
 Use this action to send a command on the Dynalite network asking a channel in an area to report its current level.
