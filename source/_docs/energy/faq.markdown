@@ -61,6 +61,21 @@ The amount is added once at the start of each period, in the time zone of Home A
 - If you change the amount, the new amount is used from the next period. Costs that were already added keep the old amount.
 - If Home Assistant was not running at the start of a period, the missed amounts are added when it starts again.
 - If the amount comes from an entity that has no valid number, or the wrong unit, at the start of a period, the amount is added as soon as the entity reports a valid amount.
+## Power measurement sign conventions
+
+When you add a power sensor to a **Grid** or **Home battery storage** source, Home Assistant needs to know how your sensor represents the direction of flow. You set this with the **Type of power measurement** option in the source's configuration dialog.
+
+Three options are available:
+
+- **Standard**: a single sensor that uses positive and negative values for the two directions of flow. Home Assistant expects these signs:
+  - For a **grid** source, positive values mean energy imported from the grid, and negative values mean energy exported to the grid.
+  - For a **home battery** source, positive values mean the battery is discharging, and negative values mean the battery is charging.
+- **Inverted**: the same as **Standard**, but with the signs reversed. Select this when your device reports the opposite sign, for example a battery that reports charging as a positive value. Using this option avoids having to create a template sensor to invert the value.
+- **Two sensors**: two separate sensors that both report positive values, one for each direction of flow. For a battery, you select a separate charge power and discharge power sensor. For a grid source, you select separate import and export power sensors.
+
+If you set up a battery with **Separately for grid, solar and home**, you don't use this setting. Each direction has its own power sensor that reports positive values. For details, see [power sensors for each direction](/docs/energy/battery/#power-sensors-for-each-direction).
+
+This setting applies only to the real-time power sensor. For grid and battery energy (in kWh), you add separate non-negative sensors for each direction of flow: import and export, or charge and discharge.
 
 ## Setting up a dedicated solar export connection in the Energy dashboard
 

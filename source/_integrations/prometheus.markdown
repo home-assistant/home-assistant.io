@@ -207,7 +207,19 @@ This use of `unless` (which can be slow to compute) is no longer necessary, but 
 
 Metrics are exported only for the following domains:
 
-`alarm_control_panel`, `automation`, `binary_sensor`, `climate`, `cover`, `counter`, `device_tracker`, `fan`, `geo_location`, `humidifier`, `input_boolean`, `input_number`, `light`, `lock`, `number`, `person`, `sensor`, `switch`, `update`, `water_heater`
+`alarm_control_panel`, `automation`, `binary_sensor`, `climate`, `cover`, `counter`, `device_tracker`, `fan`, `geo_location`, `humidifier`, `input_boolean`, `input_number`, `input_select`, `light`, `lock`, `number`, `person`, `select`, `sensor`, `switch`, `update`, `water_heater`
+
+## Metric labels
+
+The metrics of an entity include these labels:
+
+- `entity`: The entity ID, such as `sensor.outdoor_temperature`.
+- `domain`: The domain of the entity, such as `sensor`.
+- `friendly_name`: The `friendly_name` attribute of the entity.
+
+The `friendly_name` label changes when you rename the entity or its device, and Prometheus then stores the data as a new series.
+To identify an entity in queries and in tools like Grafana, use the `entity` label instead.
+Renaming the entity or its device doesn't change the entity ID.
 
 ## Info metrics
 

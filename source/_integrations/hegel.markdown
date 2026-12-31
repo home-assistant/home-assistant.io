@@ -70,39 +70,73 @@ Each Hegel model has specific input configurations that are automatically mapped
 - **H590**: XLR 1-2, Analog 1-2, BNC, Coaxial, Optical 1-3, USB, Network
 - **Röst**: Balanced, Analog 1-2, Coaxial, Optical 1-3, USB, Network
 
-## Using the integration
+## Hegel Amplifier automation examples
 
-### Automation examples
+Use your Hegel amplifier in automations, for example to turn it on with your TV or to set the volume per source. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
-**Turn on amplifier with TV:**
-```yaml
-automation:
-  - alias: "Turn on Hegel with TV"
-    trigger:
-      platform: state
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Turn on amplifier with TV
+
+Turn on the amplifier and select the **Optical 1** input when the TV turns on.
+
+- **Trigger**: State changed
+  - **Entity**: TV (`media_player.tv`)
+  - **To**: On
+- **Action**: Turn on media player
+  - **Target**: Hegel amplifier (`media_player.hegel_amplifier`)
+- **Action**: Select media player source
+  - **Target**: Hegel amplifier (`media_player.hegel_amplifier`)
+  - **Source**: `Optical 1`
+
+{% details "YAML example for turning on the amplifier with the TV" %}
+
+Replace the entity IDs with the ones of your TV and amplifier.
+
+{% example %}
+automation: |
+  alias: "Turn on Hegel with TV"
+  triggers:
+    - trigger: state
       entity_id: media_player.tv
       to: "on"
-    action:
-      - action: media_player.turn_on
-        target:
-          entity_id: media_player.hegel_amplifier
-      - action: media_player.select_source
-        target:
-          entity_id: media_player.hegel_amplifier
-        data:
-          source: "Optical 1"
-```
+  actions:
+    - action: media_player.turn_on
+      target:
+        entity_id: media_player.hegel_amplifier
+    - action: media_player.select_source
+      target:
+        entity_id: media_player.hegel_amplifier
+      data:
+        source: "Optical 1"
+{% endexample %}
 
-**Automatic volume adjustment for different sources:**
-```yaml
-automation:
-  - alias: "Adjust Hegel volume by source"
-    trigger:
-      platform: state
+{% enddetails %}
+
+### Automation: Automatic volume adjustment for different sources
+
+Set a different volume when you switch the amplifier to the **Network** or **Phono** source.
+
+- **Trigger**: State changed
+  - **Entity**: Hegel amplifier (`media_player.hegel_amplifier`)
+  - **Attribute**: Source
+- **Action**: Choose
+  - **Option 1**: State, Hegel amplifier source is `Network`, then Set media player volume, with the target Hegel amplifier (`media_player.hegel_amplifier`) and the level `0.6`
+  - **Option 2**: State, Hegel amplifier source is `Phono`, then Set media player volume, with the target Hegel amplifier (`media_player.hegel_amplifier`) and the level `0.4`
+
+{% details "YAML example for adjusting the volume by source" %}
+
+Replace the entity ID with the one of your amplifier.
+
+{% example %}
+automation: |
+  alias: "Adjust Hegel volume by source"
+  triggers:
+    - trigger: state
       entity_id: media_player.hegel_amplifier
       attribute: source
-    action:
-      choose:
+  actions:
+    - choose:
         - conditions:
             - condition: state
               entity_id: media_player.hegel_amplifier
@@ -125,26 +159,46 @@ automation:
                 entity_id: media_player.hegel_amplifier
               data:
                 volume_level: 0.4
-```
+{% endexample %}
 
-**Late night quiet mode:**
-```yaml
-automation:
-  - alias: "Hegel quiet mode at night"
-    trigger:
-      platform: time
+{% enddetails %}
+
+### Automation: Late night quiet mode
+
+At 22:00, lower the volume of the amplifier if it is on.
+
+- **Trigger**: Time
+  - **At time**: `22:00`
+- **Condition**: State
+  - **Entity**: Hegel amplifier (`media_player.hegel_amplifier`)
+  - **State**: On
+- **Action**: Set media player volume
+  - **Target**: Hegel amplifier (`media_player.hegel_amplifier`)
+  - **Level**: `0.3`
+
+{% details "YAML example for a late night quiet mode" %}
+
+Replace the entity ID with the one of your amplifier.
+
+{% example %}
+automation: |
+  alias: "Hegel quiet mode at night"
+  triggers:
+    - trigger: time
       at: "22:00:00"
-    condition:
-      condition: state
+  conditions:
+    - condition: state
       entity_id: media_player.hegel_amplifier
       state: "on"
-    action:
-      - action: media_player.volume_set
-        target:
-          entity_id: media_player.hegel_amplifier
-        data:
-          volume_level: 0.3
-```
+  actions:
+    - action: media_player.volume_set
+      target:
+        entity_id: media_player.hegel_amplifier
+      data:
+        volume_level: 0.3
+{% endexample %}
+
+{% enddetails %}
 
 ## Network configuration
 

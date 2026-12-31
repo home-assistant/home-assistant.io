@@ -140,25 +140,43 @@ To set this up:
 
 This creates a new sensor, e.g. `sensor.ohme_energy`, reporting cumulative energy in kWh.
 
-## Examples
+## Ohme automation examples
 
-### Automation: Notify when charger status changes
+Use the Ohme sensors to get notified about your charger. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
-This example sends a notification when the charger leaves the `unplugged` state.
+{% include docs/paste_yaml_tip.md %}
 
-```yaml
-alias: "Ohme charger status changed"
-triggers:
-  - trigger: state
-    entity_id: sensor.ohme_home_pro_status
-    from: "unplugged"
-actions:
-  - action: notify.send_message
-    target:
-      entity_id: notify.my_device
-    data:
-      message: "Vehicle plugged in."
-```
+### Automation: Notifying when the vehicle is plugged in
+
+Send a notification when the charger status changes from unplugged to any other status.
+
+- **Trigger**: State changed
+  - **Entity**: Ohme Home Pro Status (`sensor.ohme_home_pro_status`)
+  - **From**: Unplugged
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Message**: `Vehicle plugged in.`
+
+{% details "YAML example for a notification when the vehicle is plugged in" %}
+
+Replace the entity IDs with the ones of your Ohme status sensor and notification device.
+
+{% example %}
+automation: |
+  alias: "Ohme charger status changed"
+  triggers:
+    - trigger: state
+      entity_id: sensor.ohme_home_pro_status
+      from: "unplugged"
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: "Vehicle plugged in."
+{% endexample %}
+
+{% enddetails %}
 
 ## Troubleshooting
 

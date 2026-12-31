@@ -82,6 +82,78 @@ data:
   command: KEY_HOME
 ```
 
+## Samsung TV via ExLink automation examples
+
+Use the Samsung TV media player to tie your TV into the rest of your home. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Turning off the TV when everyone leaves home
+
+Turn off the TV when nobody is home anymore.
+
+- **Trigger**: State changed
+  - **Entity**: Home (`zone.home`)
+  - **To**: `0`
+- **Action**: Turn off media player
+  - **Target**: Your Samsung TV (`media_player.samsung_tv`)
+
+{% details "YAML example for turning off the TV when everyone leaves home" %}
+
+Replace the entity ID with the one of your Samsung TV.
+
+{% example %}
+automation: |
+  alias: "Turn off the living room TV when away"
+  triggers:
+    - trigger: state
+      entity_id: zone.home
+      to: "0"
+  actions:
+    - action: media_player.turn_off
+      target:
+        entity_id: media_player.samsung_tv
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Switching to the HDMI input when starting movie night
+
+Turn on the TV and switch it to HDMI 1 when you turn on movie night. **Movie night** is a toggle {% term helper %} that you create separately under {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %}.
+
+- **Trigger**: State changed
+  - **Entity**: Movie night (`input_boolean.movie_night`)
+  - **To**: On
+- **Action**: Turn on media player
+  - **Target**: Your Samsung TV (`media_player.samsung_tv`)
+- **Action**: Select media player source
+  - **Target**: Your Samsung TV (`media_player.samsung_tv`)
+  - **Source**: HDMI 1
+
+{% details "YAML example for switching to the HDMI input when starting movie night" %}
+
+Replace the entity IDs with the ones of your toggle helper and Samsung TV.
+
+{% example %}
+automation: |
+  alias: "Movie night switches the TV to HDMI 1"
+  triggers:
+    - trigger: state
+      entity_id: input_boolean.movie_night
+      to: "on"
+  actions:
+    - action: media_player.turn_on
+      target:
+        entity_id: media_player.samsung_tv
+    - action: media_player.select_source
+      target:
+        entity_id: media_player.samsung_tv
+      data:
+        source: "HDMI 1"
+{% endexample %}
+
+{% enddetails %}
+
 ## Data updates
 
 Samsung TVs do not report changes on their own over ExLink, so Home Assistant {% term polling polls %} the TV every 5 seconds for its power state, volume, mute state, and input source.
@@ -89,47 +161,6 @@ Samsung TVs do not report changes on their own over ExLink, so Home Assistant {%
 While the TV is in standby it does not answer status queries. This is treated as the TV being off (not unavailable), and the volume, mute, and input source controls are only offered once the TV is on.
 
 The active input source is only read back from the TV when a TV generation is selected during setup. Without it, the source shown reflects the last input Home Assistant selected, and changes made with the TV's own remote are not detected.
-
-## Automation examples
-
-The real power of this integration is tying the TV into the rest of your home.
-
-{% include docs/paste_yaml_tip.md %}
-
-### Turn the TV off when everyone leaves home
-
-```yaml
-automation:
-  - alias: "Turn off the living room TV when away"
-    triggers:
-      - trigger: state
-        entity_id: zone.home
-        to: "0"
-    actions:
-      - action: media_player.turn_off
-        target:
-          entity_id: media_player.samsung_tv
-```
-
-### Switch to the HDMI input when starting movie night
-
-```yaml
-automation:
-  - alias: "Movie night switches the TV to HDMI 1"
-    triggers:
-      - trigger: state
-        entity_id: input_boolean.movie_night
-        to: "on"
-    actions:
-      - action: media_player.turn_on
-        target:
-          entity_id: media_player.samsung_tv
-      - action: media_player.select_source
-        target:
-          entity_id: media_player.samsung_tv
-        data:
-          source: "HDMI 1"
-```
 
 ## Known limitations
 

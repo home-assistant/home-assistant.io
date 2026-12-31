@@ -2,9 +2,6 @@
 description: Instructions on how to connect your SAJ Solar Inverter to Home Assistant.
 ha_release: '0.100'
 ha_domain: saj
-related:
-  - docs: /docs/configuration/
-    title: Configuration file
 ---
 
 The **SAJ Solar Inverter** {% term integration %} polls a [SAJ](https://www.saj-electric.com/) solar inverter through its local web interface and presents the values as sensors in Home Assistant.

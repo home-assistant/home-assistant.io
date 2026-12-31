@@ -33,7 +33,7 @@ Port:
 Username:
   description: "Configured user to authenticate. Example: `hass`."
 Verify SSL certificate:
-  description: "Enable SSL certificate verification for secure connections."
+  description: "Checks that the TLS certificate of your Proxmox VE server is valid. Proxmox VE uses a self-signed certificate by default. If you have not installed a trusted certificate on your server, turn this option off."
 API token:
   description: "Enable to use an API token or leave disabled to authenticate with a password."
 Password:
@@ -69,12 +69,14 @@ Home Assistant only creates the entities your Proxmox VE user has privileges for
 
 - Monitor nodes, VMs, containers, and storages: the `PVEAuditor` role.
 - See whether the QEMU guest agent of a VM responds: `VM.GuestAgent.Audit` or `VM.GuestAgent.Unrestricted`. `VM.GuestAgent.Audit` is included in the `PVEAuditor` role.
-- Start, stop, and restart VMs and containers: `VM.PowerMgmt`, included in the `PVEVMUser` role.
+- Start, stop, shut down, and restart VMs and containers: `VM.PowerMgmt`, included in the `PVEVMUser` role.
 - Create snapshots: `VM.Snapshot`, included in the `PVEVMAdmin` role.
 - Restart and shut down nodes: `Sys.PowerMgmt`.
 - Show updates for nodes: `Sys.Modify`.
 
 With `PVEVMUser` or `PVEVMAdmin`, a node only shows its **Status** sensor and **Status** binary sensor. The other node entities need `Sys.Audit`, so to monitor nodes fully, assign these roles together with `PVEAuditor`. `Sys.PowerMgmt` and `Sys.Modify` are only included in the `Administrator` role. To use them without full access, create a custom role with only the privileges you need.
+
+Home Assistant checks the privileges again about every 15 minutes, and reloads the integration when they changed. Entities for privileges you added are created. Existing entities for privileges you removed become unavailable, but keep their settings, such as a changed entity ID or area, so they come back the same way when you add the privilege again.
 
 ### Create a Home Assistant group
 
@@ -159,6 +161,9 @@ To create a token:
 
 The integration creates a device for each node, VM, container, and storage, and adds new ones automatically. Each device page links to the matching page in the Proxmox VE web interface.
 
+VM and container devices include the MAC addresses of their network interfaces.
+This links them to the same device in other integrations that know it by its MAC address, such as a router or network scanner integration.
+
 Some entities are not enabled by default. You can enable them from the device page.
 
 ### Sensors
@@ -168,9 +173,14 @@ Some entities are not enabled by default. You can enable them from the device pa
 - **Disk usage** and **Max disk usage**: Disk space in use and total disk space of the node/VM/LXC.
 - **Memory usage** and **Memory usage percentage**: The amount of memory in use, and the percentage of memory in use, on the node/VM/LXC.
 - **Max memory usage**: Total amount of memory of the node/VM/LXC.
-- **Network input** and **Network output**: Amount of incoming and outgoing network traffic since the VM/LXC started.
-- **Status** (node): Shows whether the node is **Online** or **Offline**.
-- **Status** (VM/LXC): Shows whether the VM/LXC is **Running**, **Stopped**, or **Suspended**.
+- **Swap usage** and **Swap usage percentage**: The amount of swap in use, and the percentage of swap in use, on the LXC. The percentage shows **Unknown** if no swap is assigned to the LXC.
+- **Max swap usage**: Total amount of swap assigned to the LXC.
+- Network traffic:
+  - Node: **Network input rate** and **Network output rate** show the incoming and outgoing network traffic of the node, averaged per minute. Only the physical network interfaces of the node count, so traffic between VMs/LXCs on the same node is not included.
+  - VM/LXC: **Network input** and **Network output** show the amount of incoming and outgoing network traffic since the VM/LXC started.
+- **Status**:
+  - Node: Shows whether the node is **Online** or **Offline**.
+  - VM/LXC: Shows whether the VM/LXC is **Running**, **Stopped**, or **Suspended**.
 - **Uptime**: Time since the node/VM/LXC started.
 - **Last backup** and **Backup duration**: Time and duration of the last backup on the node. Shows **Unknown** if no backups exist.
 - **Used storage**: Space in use on a storage.
@@ -198,14 +208,14 @@ Buttons are only created when the Proxmox VE user has the required privileges (s
 - **Stop all**: Stops all VMs and LXCs known on a node.
 - **Suspend all**: Suspends all VMs on a node.
 - **Restart**: Restarts a node/VM/LXC.
-- **Shut down**: Shuts a node/VM down.
+- **Shut down**: Shuts a node/VM/LXC down.
 - **Pause**: Pauses a VM; only available to VMs.
 - **Suspend**: Suspends a VM to disk (hibernation); only available to VMs.
 - **Resume**: Resumes a paused VM; only available to VMs.
 - **Reset**: Resets a VM; only available to VMs.
 
 {% note %}
-**Restart** and **Shut down** stop a system cleanly. **Restart** shuts a VM or LXC down and then starts it again. **Shut down** on a VM sends an ACPI shutdown event to the guest operating system. On a node, these buttons restart or shut down the host.
+**Restart** and **Shut down** stop a system cleanly. **Restart** shuts a VM or LXC down and then starts it again. **Shut down** on a VM sends an ACPI shutdown event to the guest operating system; on an LXC, it shuts the container down cleanly. On a node, these buttons restart or shut down the host.
 **Stop** ends a running VM or LXC immediately. It is like pulling the power plug of a running computer and may damage data.
 {% endnote %}
 
@@ -223,11 +233,11 @@ For each node in your Proxmox VE environment, the update entity shows whether th
 - Start a VM only when you need it, such as a game server, and shut it down again at night.
 - Create a snapshot of a VM or container on a schedule, so you can go back to an earlier state if something goes wrong.
 
-## Data updates
-
-Data is {% term polling polled %} from devices every 60 seconds.
-
 ## Proxmox VE automation examples
+
+Use the sensors and buttons of your Proxmox VE nodes and virtual machines to get alerts and to automate maintenance. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
 
 ### Automation: Alert for offline VM
 
@@ -321,6 +331,12 @@ automation: |
 Home Assistant does not remove snapshots. Each time the automation runs, it adds a new snapshot, named `homeassistant_snapshot_` followed by the date and time in UTC. Snapshots take up space on the storage of the VM, so remove old snapshots regularly in Proxmox VE: select the VM, open **Snapshots**, select the snapshot, and select **Remove**.
 {% endcaution %}
 
+## Data updates
+
+Data is {% term polling polled %} from devices every 60 seconds.
+
+The MAC addresses of VMs and containers are read every hour, and when the integration starts or is reloaded.
+
 ## Known limitations
 
 - The integration connects to a single host. In a cluster, all nodes are reported through that host, but if that host is down, all entities become unavailable.
@@ -331,8 +347,10 @@ Home Assistant does not remove snapshots. Each time the automation runs, it adds
 - Not all storage types and data are fully available through the Proxmox VE API.
 - The **Suspend all** button requires Proxmox VE 8.1 or later.
 - The **Guest agent** binary sensor requires Proxmox VE 9 or later, and is only available for VMs with the QEMU guest agent enabled in Proxmox VE. If the agent is enabled but not installed or not running in the VM, the sensor shows **Disconnected**. Containers do not have a guest agent.
-- If you remove `VM.GuestAgent.Audit` for a VM that has a **Guest agent** binary sensor, the sensor is not removed. After you reload the integration, you can remove it from the device page.
+- If you remove `VM.GuestAgent.Audit` for a VM that has a **Guest agent** binary sensor, the sensor is not removed. Once the integration has reloaded, the sensor is unavailable and you can remove it from the device page.
 - Authentication with an API token requires Proxmox VE 6.2 or later.
+- The MAC addresses of a new VM or container, or of a changed network interface, can take up to an hour to show. To show them right away, reload the integration.
+- A MAC address that more than one VM or container has is not added, because it can't identify a single device.
 
 ## Troubleshooting
 
@@ -341,7 +359,8 @@ Home Assistant does not remove snapshots. Each time the automation runs, it adds
 Home Assistant only creates entities your Proxmox VE user has privileges for. For example, with only the `PVEVMUser` role, a node shows just its **Status** sensor and **Status** binary sensor.
 
 1. Check the privileges of your user against [Choose the right role](#choose-the-right-role), and add what is missing in Proxmox VE.
-2. Home Assistant reads the privileges when the integration starts. Go to {% my integrations title="**Settings** > **Devices & services**" %}, select **Proxmox VE**, and reload the integration.
+   - If you use an API token with **Privilege Separation** enabled, the token does not get the privileges of its user. Add the missing privileges to the token itself in the Proxmox VE web interface: select **Datacenter**, open **Permissions**, and select **Add** > **API Token Permission**.
+2. Home Assistant notices the new privileges within about 15 minutes and reloads the integration. To use them right away, go to {% my integrations title="**Settings** > **Devices & services**" %}, select **Proxmox VE**, and reload the integration.
 
 {% enddetails %}
 

@@ -78,11 +78,16 @@ The calendar shows each workday of this year and next year as an all-day event. 
 
 ## Workday automation examples
 
+Use the workday binary sensor to run automations only on workdays. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
 ### Automation: turn on the heater on workdays
 
 This automation turns on the heater at 08:00, but only on workdays.
 
-- **Trigger**: Time: 08:00
+- **Trigger**: Time
+  - **At time**: `08:00:00`
 - **Condition**: State
   - **Entity**: Workday sensor
   - **State**: On

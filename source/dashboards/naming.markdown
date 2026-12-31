@@ -1,16 +1,18 @@
 ---
-title: "Card naming"
-description: "Customize how entity names are displayed on dashboard cards."
+title: "Entity and card naming"
+description: "Learn how default entity names are built and how to customize how names are displayed on dashboard cards and badges."
 related:
   - docs: /dashboards/content/
     title: Card content
+  - docs: /docs/configuration/customizing-entities/
+    title: Customizing entities
   - docs: /dashboards/button/
     title: Button card
   - docs: /dashboards/entities/
     title: Entities card
 ---
 
-All dashboard cards and badges that use an entity support flexible name configuration. This allows you to display custom text, show contextual information like area or device names, or show only the entity name.
+Home Assistant builds each entity's default display name from its entity, device, and parent device names, and all dashboard cards and badges that use an entity support flexible name configuration. This allows you to display custom text, show contextual information such as area or device names, or show only the entity name.
 
 The name configuration helps you avoid redundant information (like repeating device names on every card) and create more contextual, easier-to-understand dashboards.
 
@@ -30,6 +32,8 @@ If the entity represents the main function of its device and you [turned on the 
 
 Some parts are left out when they would not help to identify the entity:
 
+- An entity without a device is shown by its own name.
+- Area and floor names are not added to the default name. To show them, use the name configuration described below.
 - If you assign the entity to an area directly, instead of letting it use the area of its device, the device name is left out.
   For example, the `Outdoor temperature` sensor of a device called `Heating controller` is shown as `Heating controller Outdoor temperature`.
   If you assign the sensor to your outdoor area, it's shown as `Outdoor temperature`. 
@@ -38,11 +42,19 @@ Some parts are left out when they would not help to identify the entity:
 To change the default name everywhere in Home Assistant, rename the entity or its device.
 To change the name only on one card or badge, set the name in the card or badge as described below.
 
+On the **Overview** dashboard and other dashboards that Home Assistant generates for you, you can't set names on individual cards.
+These dashboards show the default name of each entity. On cards that are grouped under their device, they show only the entity name.
+To set names on individual cards, use a dashboard you created.
+If you created it from a template, such as **Overview (Legacy)**, first [take control](/dashboards/dashboards/#taking-control-of-a-generated-dashboard) of it.
+After you take control, the dashboard no longer updates automatically, for example when you add new devices.
+
 ## Changing the name in the dashboard editor
 
 1. In the top-right corner of your dashboard, select **Edit dashboard** ({% icon "mdi:pencil" %}), then select {% icon "mdi:pencil" %} on the card or badge you want to change.
 2. If the editor has a **Content** section, expand it.
-3. In the **Name** field, build the name from its parts:
+3. If the card shows several entities, such as the [entities card](/dashboards/entities/), you set the name for each entity separately.
+   Select {% icon "mdi:pencil" %} next to the entity you want to rename.
+4. In the **Name** field, build the name from its parts:
    - To add a part, select **Add**, then select **Entity name**, **Device name**, **Parent device name**, **Area name**, or **Floor name**.
      Next to each option, you see the current value for the entity.
    - To add your own text, select **Add**, then select **Text**. Enter your text and select {% icon "mdi:check" %}.
@@ -51,7 +63,7 @@ To change the name only on one card or badge, set the name in the card or badge 
    - To remove a part, select its {% icon "mdi:close" %} button.
    - To use only your own name, remove the other parts and keep your text.
    - To go back to the default name, select **Restore default** ({% icon "mdi:restore" %}).
-4. Select **Save**.
+5. Select **Save**.
 
 You can also set the name in YAML, as described in the following sections.
 

@@ -41,7 +41,7 @@ Comparison of the plans is available [at this pricing page](https://ai.google.de
 Instructions:
   description: Instructions for the AI on how it should respond to your requests. It is written using [Home Assistant Templating](/docs/templating/).
 AI tools:
-  description: "**Device control** only accesses the entities you [expose](/voice_control/voice_remote_expose_devices/) to voice assistants. **Home Assistant** accesses everything and only works for administrators, not voice assistant devices."
+  description: "**Device control** only accesses the entities you [expose](/voice_control/voice_remote_expose_devices/) to voice assistants. **Home Assistant** accesses everything and only works for administrators, not for voice satellites. For details, refer to [Sets of AI tools](/integrations/llm/#sets-of-ai-tools)."
 Recommended settings:
   description: If enabled, the recommended model and settings are chosen.
 {% endconfiguration_basic %}
@@ -84,6 +84,25 @@ Name:
 Model:
   description: The decision model used to evaluate questions. Home Assistant lists available models from the Google Gemini API that support `createDecision`. The default is `gemini-decision-2` (`models/gemini-decision-2`), and you can also enter a custom model name with or without the `models/` prefix.
 {% endconfiguration_basic %}
+
+## Supported functionality
+
+### Sensors
+
+Each conversation agent, live voice agent, AI task, AI task evaluation, speech-to-text, and text-to-speech subentry has the following sensors. They count the tokens that Google reports for its requests, so that you can follow your usage in Home Assistant, for example on a statistics card or in an automation.
+
+- **Input tokens**
+  - **Description**: Total number of tokens sent to the model. This includes tokens read from the cache and server-side tool results (such as Google Search grounding).
+- **Cached input tokens**
+  - **Description**: Number of input tokens served from [context caching](https://ai.google.dev/gemini-api/docs/caching). They are part of **Input tokens**.
+- **Output tokens**
+  - **Description**: Number of tokens generated in the model's response.
+- **Thought tokens**
+  - **Description**: Number of tokens the model used for internal reasoning ([thinking](https://ai.google.dev/gemini-api/docs/thinking)). They are not included in **Output tokens**.
+
+All of these sensors are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity). A sensor counts from the moment you enable it, and keeps its value when Home Assistant restarts. Requests made while the sensor was disabled are not counted.
+
+The sensors count tokens only. They don't calculate costs, because the price depends on the model and the service tier. To see what you are charged, check [Google AI Studio](https://aistudio.google.com/spend).
 
 ## AI task evaluation
 

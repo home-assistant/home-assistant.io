@@ -1,0 +1,25 @@
+{% comment %}
+  Parts of a live blog post (see plugins/live_updates.rb).
+  Include with part="status" or "latest". The note above the updates is
+  added by the plugin.
+{% endcomment %}
+{% assign live_post = post %}
+{% assign live_part = include.part %}
+{% if live_post.live %}
+  {% assign live_resolved = false %}
+  {% if live_post.status == "resolved" %}{% assign live_resolved = true %}{% endif %}
+
+  {% if live_part == "status" %}
+    {% if live_resolved %}
+    <p class="live-status live-status-resolved"><span class="live-status-dot"></span>Resolved</p>
+    {% else %}
+    <p class="live-status"><span class="live-status-dot"></span>Live updates</p>
+    {% endif %}
+
+  {% elsif live_part == "latest" and live_post.updated_formatted %}
+    <a class="live-latest" href="{{ live_post.url }}#{{ live_post.live_latest_anchor }}">
+      <span class="live-latest-when">{% if live_resolved %}Final update{% else %}Latest update{% endif %} · {{ live_post.updated_formatted }}</span>
+      {% if live_post.live_latest_title %}<span class="live-latest-title">{{ live_post.live_latest_title | escape }}</span>{% endif %}
+    </a>
+  {% endif %}
+{% endif %}

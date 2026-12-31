@@ -46,6 +46,7 @@ Device names configured in the SwitchBot app are transferred into Home Assistant
 - [RGBICWW Floor Lamp](https://www.switch-bot.com/products/switchbot-rgbicww-floor-lamp)
 - [RGBICWW Strip Light](https://www.switch-bot.com/products/switchbot-rgbicww-strip-light)
 - [Ceiling Light / Ceiling Light Pro](https://www.switchbot.jp/pages/switchbot-ceiling-light) (Japan only)
+- [RGBICWW Ceiling Light](https://www.switch-bot.com/products/switchbot-rgbicww-ceiling-light)
 - [RGBIC Neon Rope Light](https://www.switch-bot.com/products/switchbot-rgbic-neon-rope-light)
 - [RGBIC Neon Wire Rope Light](https://www.switch-bot.com/products/switchbot-rgbic-neon-wire-rope-light)
 - [Candle Warmer Lamp](https://www.switch-bot.com/products/switchbot-candle-warmer-lamp)
@@ -57,6 +58,8 @@ Device names configured in the SwitchBot app are transferred into Home Assistant
 - [Lock Pro (WoLockPro)](https://www.switch-bot.com/pages/switchbot-lock-pro)
 - Lock Pro Wifi
 - Lock Lite
+- Lock Nano
+- UWB Lock
 - [Lock Ultra](https://www.switch-bot.com/products/switchbot-lock-ultra)
 - [Lock Ultra Max](https://www.switch-bot.com/products/switchbot-lock-ultra-max)
 - [Lock Vision](https://www.switch-bot.com/products/switchbot-lock-ultra-vision-combo)
@@ -75,11 +78,15 @@ Device names configured in the SwitchBot app are transferred into Home Assistant
 - [Climate Panel](https://www.switch-bot.com/products/switchbot-home-climate-panel)
 - [Presence Sensor](https://www.switch-bot.com/products/switchbot-presence-sensor)
 - Weather Station
+- [Keypad Touch](https://www.switch-bot.com/products/switchbot-keypad)
+- [Keypad Vision](https://www.switch-bot.com/products/switchbot-keypad-vision)
+- [Keypad Vision Pro](https://www.switch-bot.com/products/switchbot-keypad-vision-pro)
 
 ### Hubs
 
 - [Hub 2 (WoHub2)](https://switch-bot.com/pages/switchbot-hub-2) (currently only supports retrieving sensor data, does not yet support device control)
 - [Hub 3](https://www.switch-bot.com/products/switchbot-hub-3) (currently only supports retrieving sensor data, does not yet support device control)
+- [Hub 4](https://www.switch-bot.com/products/switchbot-hub-4) (supports retrieving sensor data)
 - IR appliances exposed through the different hubs:
   - ON/OFF for all appliance types except for *Others*
   - Change temperature and mode for *Air Conditioner*
@@ -111,7 +118,7 @@ Device names configured in the SwitchBot app are transferred into Home Assistant
 - [Air Purifier](https://www.switch-bot.com/products/switchbot-air-purifier)
 - [Air Purifier Table](https://www.switch-bot.com/products/switchbot-air-purifier-table)
 
-### Water heater
+### Climate
 
 - [Smart Radiator Thermostat](https://www.switch-bot.com/products/switchbot-smart-radiator-thermostat)
 
@@ -126,10 +133,10 @@ Device names configured in the SwitchBot app are transferred into Home Assistant
 #### Bot
 
 Features:
-- acted as a Switch in `switchMode` and `customizeMode`, as a Button in `pressMode`
-- turn on or off
-- press
-- get battery level
+- act as a button in `pressMode`
+- act as a switch in `switchMode`
+- expose two buttons, **Mode on** and **Mode off**, in `customizeMode` to trigger the configured actions
+- get battery level in all three modes
 
 #### Plug Mini
 
@@ -194,6 +201,10 @@ Features:
 - get battery level
 - get calibration state
 
+Curtain 3 and Curtain 4 also support choosing a speed when you open, close, or set the position of the curtain using Home Assistant actions.
+Select **Normal** or **Silent** in the **Speed** field.
+If you leave the speed unspecified, the curtain uses its default speed.
+
 #### Blind Tilt
 
 Features:
@@ -215,10 +226,8 @@ Features:
 #### Garage Door Opener
 
 Features:
-- open/close
-- set position
-- get position
-- get calibration state
+- open or close
+- get door open or closed state
 
 ### Sensors
 
@@ -301,6 +310,11 @@ Features:
 - get humidity
 - get battery level
 
+#### Keypad Touch, Keypad Vision, and Keypad Vision Pro
+
+Features:
+- get battery level
+
 ### Lights
 
 #### LED Strip Light 3
@@ -342,6 +356,21 @@ Features:
 - change brightness
 - change color temperature
 
+#### RGBICWW Ceiling Light
+
+Home Assistant creates two light entities for each RGBICWW Ceiling Light.
+You can control the main light and color light independently.
+
+- **Main light**
+  - turn on or off
+  - change brightness
+  - change color temperature from 2700 to 6500 K
+- **Color light**
+  - turn on or off
+  - change brightness
+  - change color
+  - select from 26 preset light effects
+
 #### RGBICWW Floor Lamp / RGBICWW Strip Light
 
 Features:
@@ -349,6 +378,7 @@ Features:
 - change brightness
 - change color
 - change color temperature
+- change light effect
 
 #### RGBIC Neon Rope Light / RGBIC Neon Wire Rope Light
 
@@ -356,6 +386,7 @@ Features:
 - turn on or off
 - change brightness
 - change color
+- change light effect
 
 #### Candle Warmer Lamp
 
@@ -370,13 +401,14 @@ Features:
 - change brightness
 - change color temperature
 - change color
+- change light effect
 
 ### Locks
 
 #### Lock
 
 Features:
-- Lock or unlock
+- lock or unlock
 - open or closed state
 - calibration state
 - get battery level
@@ -384,9 +416,26 @@ Features:
 #### Lock Pro
 
 Features:
-- Lock or unlock
+- lock or unlock
 - open or closed state
 - calibration state
+- get battery level
+
+#### Lock Nano
+
+Features:
+- lock, unlock, or unlatch
+- get lock state
+- get calibration state
+- get battery level
+
+#### UWB Lock
+
+Features:
+- lock, unlock, or unlatch
+- get lock state
+- get door open or closed state
+- get calibration state
 - get battery level
 
 ### Hubs
@@ -400,6 +449,14 @@ Features:
 - get humidity
 
 #### Hub 3
+
+Features:
+- get motion detection state
+- get temperature
+- get humidity
+- get light level
+
+#### Hub 4
 
 Features:
 - get motion detection state
@@ -433,15 +490,39 @@ Features:
 
 ### Fans
 
-#### Battery Circulator Fan / Circulator Fan / Standing Fan / Battery Circulator Fan 2 Pro
+#### Battery Circulator Fan
 
 Features:
-- turn on
-- turn off
-- set speed, only applicable for [direct mode]
-- set mode
-- get battery, only applicable for [Battery Circulator Fan / Standing Fan / Battery Circulator Fan 2 Pro]
-- set night light, only applicable for [Battery Circulator Fan / Standing Fan / Battery Circulator Fan 2 Pro]
+- turn on or off
+- change fan speed while the fan is on in direct mode
+- change wind mode (direct, natural, sleep, or baby)
+- get battery level
+- set the night light
+
+#### Circulator Fan
+
+Features:
+- turn on or off
+- change fan speed while the fan is on in direct mode
+- change wind mode (direct, natural, sleep, or baby)
+
+#### Standing Fan
+
+Features:
+- turn on or off
+- change fan speed while the fan is on in direct mode
+- change wind mode (direct, natural, sleep, or baby)
+- get battery level
+- set the night light
+
+#### Battery Circulator Fan 2 Pro
+
+Features:
+- turn on or off
+- change fan speed while the fan is on in direct mode
+- change wind mode (direct, natural, sleep, hurricane, or custom)
+- get battery level
+- set the night light
 
 
 #### Air Purifier
@@ -474,7 +555,7 @@ Features:
 - get battery
 
 
-### Water Heater
+### Climate
 
 #### Smart Radiator Thermostat
 

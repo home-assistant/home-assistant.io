@@ -112,8 +112,8 @@ to store backups on you local NAS, for example, in an unencrypted format.
 
 <img class="no-shadow" alt="Screenshot showing the backup locations, one location indicates that encryption has been turned off." src="/images/blog/2025-02/backups-encryption-turned-off.png" />
 
-There is one exception to this, which is [Home Assistant Cloud](/cloud). Backups
-stored in Home Assistant Cloud will always be encrypted, and encryption cannot
+There is one exception to this, which is [Home Assistant Link](/cloud) (formerly known as Home Assistant Cloud). Backups
+stored in Home Assistant Link will always be encrypted, and encryption cannot
 be turned off. At Nabu Casa, we take your privacy and security very seriously,
 and we never ever want to be able to access your data.
 
@@ -125,7 +125,7 @@ favorite archive tool.
 
 This works for all backups, regardless of the encryption settings of the
 location in which they are stored. For instance, if you download an encrypted
-backup from Home Assistant Cloud through the Home Assistant interface,
+backup from Home Assistant Link through the Home Assistant interface,
 it will decrypt the backup on the fly while you download it.
 
 ### Customize the time of your backups
