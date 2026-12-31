@@ -85,7 +85,83 @@ packet:
 
 The action fails with an error if the packet has the wrong length, a byte is out of range, the sync byte is not supported, the checksum is wrong, or no loaded gateway matches the host.
 
+## Good to know
+
+- Only administrators can call this action directly. Automations and scripts can use it.
+- Packet bytes must be whole numbers. If a template produces a decimal number, such as a temperature, add `| int` to it.
+
 {% include actions/try_it.md %}
+
+{% include actions/more_examples.md %}
+
+### Automation: show the climate target on the panels' setpoint display
+
+When the target temperature of the office thermostat changes, show it on the setpoint display of the panels in area 10.
+
+- **Trigger**: State changed
+  - **Entity**: Office thermostat (`climate.office`)
+  - **Attribute**: Target temperature
+- **Action**: Philips Dynalite: Send packet
+  - **Packet**: `[0x1C, 10, 0x0D, 0x48, "{{ trigger.to_state.attributes.temperature | int }}", 0, 0xFF]`
+
+{% details "YAML example for showing the climate target on the panels" %}
+
+{% example %}
+automation: |
+  alias: "Show office target on panels"
+  triggers:
+    - trigger: state
+      entity_id: climate.office
+      attribute: temperature
+  actions:
+    - action: dynalite.send_packet
+      data:
+        packet:
+          - 0x1C
+          - 10
+          - 0x0D
+          - 0x48
+          - "{{ trigger.to_state.attributes.temperature | int }}"
+          - 0
+          - 0xFF
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: repeat a panel's button press on a second gateway
+
+When a packet for area 20 arrives on one gateway, send the same packet on a second gateway.
+
+- **Trigger**: Manual event received
+  - **Event type**: `dynalite_packet`
+  - **Event data**: `host: 192.168.1.50`
+- **Condition**: Template
+  - **Value template**: `{{ trigger.event.data.packet[1] == 20 }}`
+- **Action**: Philips Dynalite: Send packet
+  - **Host**: `192.168.1.51`
+  - **Packet**: `{{ trigger.event.data.packet }}`
+
+{% details "YAML example for repeating a button press on a second gateway" %}
+
+{% example %}
+automation: |
+  alias: "Repeat area 20 packets on second gateway"
+  triggers:
+    - trigger: event
+      event_type: dynalite_packet
+      event_data:
+        host: 192.168.1.50
+  conditions:
+    - condition: template
+      value_template: "{{ trigger.event.data.packet[1] == 20 }}"
+  actions:
+    - action: dynalite.send_packet
+      data:
+        host: 192.168.1.51
+        packet: "{{ trigger.event.data.packet }}"
+{% endexample %}
+
+{% enddetails %}
 
 {% include actions/stuck.md %}
 
