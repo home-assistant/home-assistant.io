@@ -95,6 +95,7 @@ Enjoy the (beta) release!
 - [See your whole MQTT setup on a map](#see-your-whole-mqtt-setup-on-a-map)
 - [Guest access on a schedule for Matter locks](#guest-access-on-a-schedule-for-matter-locks)
   - [More for your Matter devices](#more-for-your-matter-devices)
+- [Faster dashboards](#faster-dashboards)
 - [Integrations](#integrations)
   - [New integrations](#new-integrations)
   - [Noteworthy improvements to existing integrations](#noteworthy-improvements-to-existing-integrations)
@@ -272,6 +273,20 @@ Locks aren't the only Matter devices that can do more in this release:
 - **Doorbells and remotes** report their presses in the new standard way. That means they work with the [button triggers](/blog/2026/12/02/release-202612/#buttons-that-do-more) we introduced last month, including double press and hold. Your existing automations keep working, but the old {% term "event entity" %} of a remote is deprecated. Thanks, [@lboue] and [@TheJulianJES]!
 - **Cameras** with a privacy mode get {% term switches %} to turn it on and off, one for the live view and one for recordings. Thanks, [@sfrnw]!
 - **TVs and displays** that support it can show a message from Home Assistant on their screen. "The laundry is done", right in the middle of your movie. This one is so new that it hasn't been tested on a real device yet. If you have one, let us know how it goes! Thanks, [@lboue]!
+
+## Faster dashboards
+
+Every time an {% term entity %} in your home changed its {% term state %}, Home Assistant used to notify the entire dashboard, even cards that had nothing to do with that entity. On a fast laptop with a small setup you might not notice, but on a wall display or a smart home with thousands of entities, dashboards could start to stutter and fall behind.
+
+In 2027.1, when an entity changes, only the cards and parts of the UI that actually use it are updated. Changes that arrive together are also handled together, and your dashboard no longer jumps around while cards are loading.
+
+We tested this on a Shelly Wall Display X2i with a simulated busy home sending frequent, random state updates across 512, 1,024, and 4,096 entities. With 4,096 entities, the dashboard stayed smooth at around 55 frames per second instead of dropping to 8, while using roughly a third less CPU.
+
+![Bar chart comparing dashboard frame rates in frames per second between Home Assistant 2026.12 and 2027.1 on a Shelly Wall Display X2i with built-in cards. At 512 entities, frame rate rises from 44.6 to 57.6 FPS; at 1,024 entities, from 41.2 to 57.2 FPS; and at 4,096 entities, from 8.1 to 55.1 FPS.](/images/blog/2027-01/faster-dashboards-fps.webp)
+
+All built-in cards benefit from this right away. Custom cards don't get the full optimization yet because they still rely on the old way of reading entity states, though they already run smoother because the rest of the dashboard does much less work. We plan to bring the full optimization to custom cards as well in a future release.
+
+Thanks, [@MindFreeze], [@felipecrs], and [@timmo001]!
 
 [@agners]: https://github.com/agners
 [@balloob]: https://github.com/balloob
@@ -673,7 +688,6 @@ Time for a little cleaning. The following {% term "integration" "integrations" %
 
 There is even more packed into this release. Here are some of the other changes worth a mention:
 
-- **Faster dashboards.** When the state of an entity changes, only the cards that use it are updated, instead of the whole dashboard. Changes that arrive together are also handled together, and your dashboard no longer jumps around while cards are loading. Thanks, [@MindFreeze], [@felipecrs], and [@timmo001]!
 - **See the run that went wrong.** Home Assistant keeps the traces of the last few runs of each {% term automation %}, so you can look back at what happened. If an automation runs often, the trace you needed was usually already gone. Traces are now kept per result, so a failed run is no longer pushed out by the ones that went fine. From [this WTH](https://community.home-assistant.io/t/wth-cant-trace-view-be-easier-when-it-gets-triggered-lots-of-times/802505). Thanks, [@karwosts]!
 - **Turn off a whole group of automations.** Group your automations by {% term category %}, {% term area %}, or state, and enable or disable all of them at once from the menu of the group. Christmas lights, see you next year. 🎄 Thanks, [@luismanuel001]!
 - **Clearer blueprint errors.** When a {% term blueprint %} input has a problem, the error now shows at that input. Thanks, [@emontnemery]!
