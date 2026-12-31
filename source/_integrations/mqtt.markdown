@@ -60,7 +60,6 @@ Your first step to get MQTT and Home Assistant working is to choose a broker.
 
 The easiest option is to install the official Mosquitto Broker app for Home Assistant (formerly known as Mosquitto Broker add-on). You can choose to set up and configure this app automatically when you set up the MQTT integration. Home Assistant will automatically generate and assign a safe username and password, and no further attention is required. This also works if you have already set up this app yourself in advance.
 You can set up additional logins for your MQTT devices and services using the [Mosquitto app configuration](https://my.home-assistant.io/redirect/supervisor_addon/?addon=core_mosquitto).
-Home Assistant can also connect to the Mosquitto app through a Unix socket instead of the network. See [Connecting through a Unix socket](#connecting-through-a-unix-socket).
 
 {% important %}
 When MQTT is set up with the official Mosquitto MQTT broker app, the broker's credentials are generated and kept secret. If the official Mosquitto MQTT broker needs to be re-installed, make sure you save a copy of the app user options, like the additional logins. After re-installing the app, the MQTT integration will automatically update the new password for the re-installed broker. It will then reconnect automatically.
@@ -86,14 +85,14 @@ MQTT broker settings are configured when the MQTT integration is first set up an
 Add the MQTT integration. On Home Assistant OS, first select **Manually enter the MQTT broker connection details**. Then choose how Home Assistant connects to your broker:
 
 - **Over the network (hostname or IP address)**: Provide your broker's hostname (or IP address), optionally the port (default `1883`), and (if required) the username and password that Home Assistant should use.
-- **Through a unix socket**: Provide the path of the Unix socket of your broker and (if required) the username and password that Home Assistant should use. See [Connecting through a Unix socket](#connecting-through-a-unix-socket).
+- **Through a unix socket (experimental)**: Provide the path of the Unix socket of your broker and (if required) the username and password that Home Assistant should use. See [Connecting through a Unix socket](#connecting-through-a-unix-socket).
 
 To change the settings later, follow these steps:
 
 1. Go to **{% my integrations title="Settings > Devices & services" %}**.
 2. Select the MQTT integration.
 3. Select {% icon "mdi:dots-vertical" %} **Menu**, and then select **Reconfigure**.
-4. Select **Over the network (hostname or IP address)** or **Through a unix socket**. The configured option is marked with a check mark (✓). During an automatic fallback to the network, the Unix socket stays marked, because it is still the configured option.
+4. Select **Over the network (hostname or IP address)** or **Through a unix socket (experimental)**. The configured option is marked with a check mark (✓).
 
 MQTT subentries can also be reconfigured. Additional entities can be added, or an entity can be removed from the sub entry. Each MQTT subentry holds one MQTT device. The MQTT device must have at least one entity.
 
@@ -162,9 +161,13 @@ A configured client certificate will only be active if broker certificate valida
 
 Instead of connecting over the network, Home Assistant can connect to the MQTT broker through a Unix socket. The broker must listen on a Unix socket, and Home Assistant must be able to access the socket file.
 
-To connect through a Unix socket, add the MQTT integration or reconfigure it as described in [Broker configuration](#broker-configuration), and select **Through a unix socket**. Then enter the following:
+{% important %}
+Support for Unix sockets is experimental and may change in a future release. For a stable setup, connect over the network.
+{% endimportant %}
 
-- **Socket path**: The absolute path of the Unix socket of your broker, as seen from Home Assistant, for example `/share/core-mosquitto/mosquitto.sock`.
+To connect through a Unix socket, add the MQTT integration or reconfigure it as described in [Broker configuration](#broker-configuration), and select **Through a unix socket (experimental)**. Then enter the following:
+
+- **Socket path**: The absolute path of the Unix socket of your broker, as seen from Home Assistant, for example `/path/to/mosquitto.sock`.
 - **Username** and **Password**: The login that Home Assistant uses to connect to the broker, if required.
 - **Other settings** (optional): A custom [client ID](#alternative-client-id) and the [keep alive](#keep-alive) time. To access these settings, expand **Other settings**.
 
@@ -173,31 +176,6 @@ If no Unix socket is found at the path you entered, Home Assistant shows an erro
 Connections through a Unix socket do not use TLS, a client certificate, or WebSockets. The host, port, TLS, and WebSocket settings are kept, and are used again when you switch back to a connection over the network, but they are ignored as long as the Unix socket is in use.
 
 To switch back to a connection over the network, reconfigure the MQTT broker settings and select **Over the network (hostname or IP address)**.
-
-#### Turning on the Unix socket in the Mosquitto broker app
-
-The Mosquitto broker app has an optional **Unix socket** option, which is turned off by default. When you turn it on, the app creates a Unix socket at `/share/<app hostname>/mosquitto.sock` in addition to its network ports. For the official Mosquitto broker app, the socket is `/share/core-mosquitto/mosquitto.sock`. Home Assistant sees the same path.
-
-{% warning %}
-Every app with write access to the `share` folder can replace the socket and capture the login of a client that connects through it. Only turn on the **Unix socket** option if you trust all apps that have this access.
-{% endwarning %}
-
-1. Go to {% my supervisor_addon title="**Settings** > **Apps** > **Mosquitto broker**" addon="core_mosquitto" %} and select the **Configuration** tab.
-2. Turn on **Show unused optional configuration options**. The **Unix socket** option is hidden until it is set.
-3. Turn on the **Unix socket** option.
-4. Save the configuration and restart the app.
-
-Keep the following in mind:
-
-- The app needs read and write access to the `share` folder to create the socket.
-- The socket is owned by `root` and the `root` group, and is readable and writable by both. Other users cannot connect. Home Assistant Core runs as `root`, so it can connect. Apps that run as another user and are not in the `root` group cannot connect through the socket.
-- Connections through the socket use the same logins as the network ports.
-
-#### Connecting to the Unix socket of the Mosquitto broker app
-
-When the app offers a Unix socket that Home Assistant can reach, the automatic setup of the MQTT integration and the discovery of the app ask how Home Assistant connects. Select **Through the unix socket (recommended)** to use the socket, or **Over the network**. Existing MQTT integration entries are not converted automatically. To use the Unix socket for an existing entry, reconfigure the MQTT broker settings and select **Through a unix socket**.
-
-If the MQTT integration already connects to the Mosquitto broker app over the network, and the app offers a Unix socket, Home Assistant shows the repair **The Mosquitto broker app offers a unix socket** when the MQTT integration is set up. Open {% my repairs title="**Settings** > **System** > **Repairs**" %} and select **Submit** to connect through the Unix socket. The network settings are kept, so Home Assistant connects over the network if the Unix socket is not available. Home Assistant only shows this repair if the host, port, and username of the MQTT broker settings match the Mosquitto broker app. For other entries, for example an entry that uses an additional login of the app, reconfigure the MQTT broker settings manually.
 
 #### Adding a Unix socket listener to a standalone Mosquitto broker
 
@@ -214,14 +192,6 @@ Adding a `listener` line disables the default listener of Mosquitto, which accep
 As soon as a `listener` is defined, Mosquitto 2.x no longer allows anonymous connections by default. If your broker used the default listener without authentication settings, configure authentication first, for example with a `password_file`. Otherwise both your existing clients and the connection through the Unix socket are rejected. Use the same authentication settings as for your other listeners. Restart Mosquitto to apply the changes. Then enter the path of the socket as **Socket path** in the MQTT broker settings.
 
 Home Assistant must be able to read and write the socket path. If Home Assistant runs in a container, make the path available to the container, for example by mounting the folder that contains the socket as a shared volume in both containers, and enter the path as seen from Home Assistant.
-
-#### Fallback to the network connection
-
-If Home Assistant cannot connect through the Unix socket of the Mosquitto broker app, Home Assistant connects over the network instead, as long as the broker is reachable that way. The saved hostname must match the hostname advertised by the Mosquitto broker app. Home Assistant then checks whether it can connect using the saved port and login. Entries created by the app setup or discovery, and entries that were switched from the network to the Unix socket, have these settings. An entry that was set up manually with only a socket path has no hostname, so it has no fallback. If the broker rejects the login through the Unix socket, Home Assistant asks you to reauthenticate instead.
-
-The broker settings are not changed. Home Assistant keeps checking the Unix socket, and switches back as soon as it can connect through it. After a restart, Home Assistant always tries the Unix socket first.
-
-This happens, for example, when the **Unix socket** option of the app is turned off. This is also the default after the app is reinstalled, so turn the option on again after you reinstall the app. If the app no longer offers a Unix socket, Home Assistant creates the repair **The MQTT unix socket is not available**. Open {% my repairs title="**Settings** > **System** > **Repairs**" %} and select **Submit** to make the connection over the network permanent. Submitting the repair replaces the saved hostname, port, username, and password with the values the Mosquitto broker app reports. If you use a custom login or another port, for example a TLS port, do not submit the repair. Reconfigure the network connection instead, as described in [Broker configuration](#broker-configuration). If you turn on the **Unix socket** option again instead, Home Assistant switches back to the Unix socket and removes the repair.
 
 ### Setting up client certificate authentication
 
