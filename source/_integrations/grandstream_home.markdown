@@ -192,12 +192,13 @@ Send a notification with the name of the user who opened the door with an RFID c
 - **Trigger**: Event received
   - **Target**: GDS3732 Door access (`event.gds3732_door_access`)
   - **Event type**: RFID card access
-- **Action**: Send a notification via mobile_app_your_phone
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
   - **Message**: The name of the user, using the template from the YAML example
 
 {% details "YAML example for announcing who opened the door" %}
 
-Replace the entity ID with the one of your door access event entity, and `mobile_app_your_phone` with your phone.
+Replace the entity IDs with the ones of your door access event entity and your notification entity.
 
 {% example %}
 automation: |
@@ -210,7 +211,9 @@ automation: |
         event_type:
           - rfid
   actions:
-    - action: notify.mobile_app_your_phone
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
       data:
         message: >
           {% set user = trigger.to_state.attributes.access_user_name %}
@@ -222,6 +225,8 @@ automation: |
 ### Automation: Flash the porch light when the doorbell is pressed
 
 The keys of a device are reported by the **Key press** event entity. A GDS door station reports the doorbell key.
+
+Pick a light that supports flashing. Home Assistant ignores **Flash** for a light that doesn't, and that light only turns on.
 
 - **Trigger**: Event received
   - **Target**: GDS3732 Key press (`event.gds3732_key_press`)

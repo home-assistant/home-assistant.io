@@ -331,6 +331,8 @@ Close the water stop and supply unit as soon as a water sensor detects water, an
 
 {% details "YAML example for shutting off the water on a leak" %}
 
+Replace the entity IDs with the ones of your water sensor, your water stop and supply unit, and your notification entity.
+
 {% example %}
 automation: |
   alias: "Shut off the water on a leak"

@@ -1887,7 +1887,7 @@ Use the MQTT actions to publish messages from your automations. Create an automa
 
 ### Automation: Sending a message when you get home
 
-Run the [`notify_mqtt` script](#automations) when you get home, and pass it the topic and message to publish. Because the script gets these values as variables, the automation editor cannot show them as separate steps. Paste the YAML example to create this automation.
+Run the [`notify_mqtt` script](#automations) when you get home, and pass it the topic and message to publish. Create the script first: the automation fails without it. Because the script gets these values as variables, the automation editor cannot show them as separate steps. Paste the YAML example to create this automation.
 
 {% details "YAML example for sending a message when you get home" %}
 

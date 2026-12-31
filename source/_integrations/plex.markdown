@@ -357,7 +357,7 @@ Use the library sensors to keep up with what is new on your Plex server. Create 
 
 ### Automation: notify when new media is added
 
-Send a notification with the title of the item when new media is added to your movies, music, or TV shows library.
+Send a notification with the title of the item when new media is added to your movies, music, or TV shows library. The condition checks that the number of items went up, so removing media doesn't send a notification.
 
 - **Trigger**: State changed
   - **Entity**: Plex Library - Movies (`sensor.plex_library_movies`)
@@ -374,6 +374,7 @@ Send a notification with the title of the item when new media is added to your m
   - **From**: Is not Unknown and Unavailable
   - **To**: Is not Unknown and Unavailable
   - **Trigger ID**: `episode`
+- **Condition**: Template, true when the new count is higher than the old one (see the YAML example)
 - **Action**: Send a notification message
   - **Target**: My Device (`notify.my_device`)
   - **Title** and **Message**: The templates from the YAML example, which show the type and title of the new item
@@ -411,6 +412,10 @@ automation: |
         - "unknown"
         - "unavailable"
       id: episode
+  conditions:
+    - condition: template
+      value_template: >
+        {{ trigger.to_state.state | int(0) > trigger.from_state.state | int(0) }}
   actions:
     - action: notify.send_message
       target:
