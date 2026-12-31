@@ -75,7 +75,8 @@ Email providers may limit the number of reported emails. The number may be less 
 
 ### Using events
 
-When a new message arrives or a message is removed within the defined search command scope, the `imap` integration will send a custom [event](/docs/automation/trigger/#event-trigger) that can be used to trigger an automation.
+When a new message arrives within the defined search command scope, or the latest message is removed from it, the `imap` integration will send a custom [event](/docs/automation/trigger/#event-trigger) for the message that is now the latest. This event can be used to trigger an automation.
+Removing an older message does not send an event.
 It is also possible to use to create a template [`binary_sensor` or `sensor`](/integrations/template/#trigger-based-template-binary-sensors-buttons-numbers-selects-and-sensors) based the [event data](/docs/automation/trigger-data/#event-triggers).
 
 The table below shows what attributes come with `trigger.event.data`. The data is a dictionary that has the keys that are shown below.
