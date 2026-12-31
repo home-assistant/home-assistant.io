@@ -61,10 +61,11 @@ The sensor names include the port name, such as **HDMI1**.
 The sensors are unavailable while the TV is off.
 
 - **HDMI1 signal**
-  - Shows **Connected** when the TV receives a video signal on HDMI1 and **Disconnected** otherwise.
+  - **Description** — Shows **Connected** when the TV receives a video signal on HDMI1 and **Disconnected** otherwise.
+  - **Remarks** — The sensor can show **Disconnected** even when the HDMI cable is plugged in.
 - **HDMI1 5v** (disabled by default)
-  - Shows **On** when the TV detects 5 V on HDMI1 and **Off** otherwise.
-  - You can [enable this diagnostic sensor](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) to check whether a device still supplies 5 V when it stops sending video.
+  - **Description** — Shows **On** when the TV detects 5 V on HDMI1 and **Off** otherwise.
+  - **Remarks** — You can [enable this diagnostic sensor](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) to check whether a device still supplies 5 V when it stops sending video.
 
 ### Media players
 
