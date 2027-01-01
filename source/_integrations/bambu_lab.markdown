@@ -51,7 +51,7 @@ Developer mode needs LAN only mode, which disconnects the printer from the Bambu
 You can turn on both in the network settings on the screen of the printer.
 Without developer mode, you can still see the status of the printer and control its light, but Home Assistant doesn't add the buttons.
 
-Some printers serve the video of their camera as a stream, which is turned off by default. To see the camera of such a printer in Home Assistant, turn on the video stream for your local network in the settings of the printer.
+Some printers serve the video of their camera as a stream, which is turned off by default. To see the camera of such a printer in Home Assistant, turn on the video stream for your local network in the settings of the printer. Depending on the printer, this setting is called **LAN Only Liveview** or **LAN Mode Liveview**. It does not turn on LAN only mode, and the printer stays connected to the Bambu Lab cloud.
 
 {% include integrations/config_flow.md %}
 
@@ -349,6 +349,7 @@ When the connection to the printer is lost, for example because the printer is t
 - You cannot start a print, and you cannot change the print speed, the fans, or the temperatures.
 - A printer with recent firmware only lets Home Assistant pause, resume, or stop a print while it is in developer mode.
 - The live video of a printer with a video stream might not play when you set up the printer with a hostname, like `printer.local`. Set up the printer with its IP address instead.
+- Some printers stop sending their video stream to Home Assistant while Bambu Studio or Bambu Handy shows the camera.
 - Home Assistant does not find printers on your network by itself yet. You enter the IP address and serial number yourself.
 - If the access code of the printer changes, the integration can no longer connect. Remove the printer from Home Assistant, and add it again with the new access code.
 - If the IP address of the printer changes, the integration can no longer connect. To prevent this, give the printer a fixed IP address in your router. Otherwise, remove the printer from Home Assistant, and add it again with the new address.
@@ -439,6 +440,7 @@ A printer with a video stream only serves it on your network when it is turned o
 1. If your printer has a video stream, turn it on in the settings of the printer, as described in the [prerequisites](#prerequisites).
    - Result: The camera becomes available right away.
 2. Make sure Home Assistant can reach the printer on TCP port 322 for a video stream, or on TCP port 6000 for images. If the printer is in a different network than Home Assistant, allow this port in your firewall.
+3. If your printer has a video stream, close Bambu Studio and Bambu Handy. Some printers stop sending the stream to Home Assistant while one of them shows the camera.
 
 {% enddetails %}
 
