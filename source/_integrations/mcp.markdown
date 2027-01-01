@@ -56,8 +56,10 @@ After that, you sign in to the service that provides the MCP server and give Hom
 {% include integrations/option_flow.md %}
 
 {% configuration_basic %}
-Enabled tools:
-  description: The tools of the MCP server that your conversation agents can use. All tools are enabled by default, including tools that the MCP server adds later. To turn off a tool for all conversation agents, clear its checkbox. If the MCP server renames a tool that you turned off, the tool is enabled again.
+Tool access:
+  description: Which tools of the MCP server your conversation agents can use. With **Don't allow selected tools**, they can use every tool except the ones you select. With **Only allow selected tools**, they can only use the ones you select. This also decides what happens when the MCP server adds or renames a tool. That tool isn't selected, so your conversation agents can use it with **Don't allow selected tools**, but not with **Only allow selected tools**. By default, no tools are turned off.
+Selected tools:
+  description: The tools that **Tool access** applies to. When you switch **Tool access**, you start with an empty selection. **Only allow selected tools** needs at least one tool.
 {% endconfiguration_basic %}
 
 ## Using the MCP tools in a conversation agent
@@ -85,7 +87,7 @@ Many MCP servers are made to run as a local command-line tool that AI software o
 
 [MCP Tools](https://modelcontextprotocol.io/docs/concepts/tools) let a conversation agent perform actions or look up information.
 The tools of the MCP server become AI tools for the conversation agents that you allow to use them.
-To turn off individual tools, refer to [Options](#options).
+To choose which tools your conversation agents can use, refer to [Options](#options).
 
 ### Authorization
 
