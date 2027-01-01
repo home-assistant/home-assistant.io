@@ -84,11 +84,18 @@ In **Continuous** mode, the Twist has no number entities. Its LED ring shows the
   - **Available for**: Flic 2, Flic Duo, and Flic Twist.
   - **Remarks**: [Disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
 
+- **Signal strength**
+  - **Description**: How strongly Home Assistant receives the button's Bluetooth advertisements, in dBm.
+  - **Available for**: Flic 2, Flic Duo, and Flic Twist.
+  - **Remarks**: [Disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity). A button normally stops advertising once it is connected, so while it is connected, the sensor keeps the value from before the connection. The sensor is unavailable when the button is neither connected nor advertising.
+
 ## Data updates
 
 Flic buttons push their events to Home Assistant over Bluetooth the moment they happen, so pushes, holds, and rotations are reported immediately. There is no {% term polling %} interval to configure.
 
 Battery sensors use the voltage read when the button connects or reconnects. They do not make additional Bluetooth requests. While the button is disconnected, the sensors are unavailable. They show a new measurement once the button reconnects.
+
+The signal strength sensor follows the advertisements of the button and updates at most once every 10 seconds.
 
 ## Known limitations
 
