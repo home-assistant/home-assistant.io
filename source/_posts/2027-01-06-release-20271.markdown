@@ -274,7 +274,7 @@ Locks aren't the only Matter devices that can do more in this release:
 - **EV chargers** that support it can send power from your parked car back to your home or the grid. You can also see how long a charging session took, and how much energy went into the car. Thanks, [@lboue]!
 - **Doorbells and remotes** report their presses in the new standard way. That means they work with the [button triggers](/blog/2026/12/02/release-202612/#buttons-that-do-more) we introduced last month, including double press and hold. Your existing automations keep working, but the old {% term "event entity" %} of a remote is deprecated. Thanks, [@lboue] and [@TheJulianJES]!
 - **Cameras** with a privacy mode get {% term switches %} to turn it on and off, one for the live view and one for recordings. Thanks, [@sfrnw]!
-- **TVs and displays** that support it can show a message from Home Assistant on their screen. "The laundry is done", right in the middle of your movie. This one is so new that it hasn't been tested on a real device yet. If you have one, let us know how it goes! Thanks, [@lboue]!
+- **TVs and displays** that support it can show a message from Home Assistant on their screen. "The laundry is done", right in the middle of your movie. This is part of the Matter standard, but we don't know of any manufacturer that supports it yet. Home Assistant follows the standard, so it's ready for the first devices that do. Thanks, [@lboue]!
 
 ## Faster dashboards
 
