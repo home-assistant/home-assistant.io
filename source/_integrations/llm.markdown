@@ -59,7 +59,6 @@ You don't need to set anything up for this.
 Conversation agents of the [Anthropic](/integrations/anthropic/) integration don't get these two tools.
 They get all the AI tools in the sets you selected, and use them directly.
 To let Claude search for the AI tools it needs, turn on [**Enable tool search tool**](/integrations/anthropic/#tools) in the settings of the conversation agent.
-Claude Haiku models don't have this option.
 
 {% term "AI apps" %} that connect through the [Model Context Protocol](/integrations/mcp_server/) integration aren't affected, and use the AI tools directly.
 
