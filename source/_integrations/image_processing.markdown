@@ -65,10 +65,10 @@ Image processing integrations process the image from a camera at a fixed period 
 
 ```yaml
 # Example configuration.yaml
-sensor:
+image_processing:
 - platform: _AN_IMAGE_PROCESSING_PLATFORM_
   scan_interval: 10000
-...
+
 automation:
 - alias: "Scan for faces when motion is detected"
   triggers:
@@ -79,7 +79,6 @@ automation:
     - action: image_processing.scan
       target:
         entity_id: image_processing.door
-...
 ```
 
 {% include integrations/actions.md %}

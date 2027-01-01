@@ -600,9 +600,6 @@ mqtt:
         {% set tilt = state_attr(entity_id, "current_tilt_position") %}
         {% set movement = (tilt_position - tilt) / 100 * tilt_max %}
         {{ position + movement }}
-      payload_open: "on"
-      payload_close: 
-      payload_stop: "on"
 ```
 
 
