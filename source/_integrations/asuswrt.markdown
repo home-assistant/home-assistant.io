@@ -38,7 +38,7 @@ With HTTP or HTTPS, you can also enable these sensors if your router supports th
 - CPU usage, both overall and per core (%)
 - Memory usage (%) and free and used memory (MB)
 - Uptime
-- Temperatures of the second 5 GHz radio and the 6 GHz radio
+- Temperatures of the second 5 GHz radio and each 6 GHz radio
 
 ### Device trackers
 
