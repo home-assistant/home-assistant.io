@@ -256,7 +256,8 @@ Home Assistant asks you to check Wake-on-LAN on your TV.
 
 ##### Description
 
-Home Assistant didn't detect the TV turning on within 30 seconds of the last Wake-on-LAN request.
+Home Assistant didn't detect the TV turning on within 30 seconds of the first Wake-on-LAN request.
+Trying again during those 30 seconds doesn't restart the timer.
 Wake-on-LAN may be disabled on the TV, or the wake-up packets may not be reaching it.
 
 ##### Resolution
