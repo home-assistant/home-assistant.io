@@ -21,7 +21,7 @@ If you can sample power values frequently enough (for example, every few seconds
 
 ## Using a power sensor or a flow rate sensor
 
-The **Energy** dashboard tracks energy in kWh, and gas and water as volumes. If a device only reports power in watts, or a flow rate, Home Assistant can calculate the totals for you.
+The **Energy** dashboard tracks electricity and heat in kWh, and gas and water as volumes. If a device only reports power in watts, or a flow rate, Home Assistant can calculate the totals for you.
 
 1. Go to {% my config_energy title="**Settings** > **Dashboards** > **Energy**" %}.
 2. Add an individual device, solar panels, home consumption, gas, or water, and select the power sensor or flow rate sensor.
@@ -44,7 +44,7 @@ To accomplish this, you can use the [utility_meter integration](/integrations/ut
 Some costs on your bill don't depend on how much you use. Examples are a daily standing charge, a monthly network fee, or a yearly connection fee. Add them as fixed costs, so the costs in the energy dashboard match your bill.
 
 1. Go to {% my config_energy title="**Settings** > **Dashboards** > **Energy**" %}.
-2. Open the **Electricity**, **Gas**, or **Water** tab. The **Fixed costs** card is shown once the tab has a grid connection, a gas source, or a water source.
+2. Open the **Electricity**, **Gas**, **Water**, or **Heat** tab. The **Fixed costs** card is shown once the tab has a grid connection, or a gas, water, or heat source.
 3. Select **Add fixed cost**.
 4. Enter a **Name** and choose the **Period**: **Every day**, **Every month**, or **Every year**.
 5. Under **Amount**, choose how to set the amount:

@@ -36,6 +36,32 @@ The Energy dashboard converts these to kWh for you.
    - **Use a static price**: Enter a fixed price per kWh.
 7. Select **Save**.
 
+If your bill also has costs that don't depend on how much heat you use, such as a yearly connection fee, add them as [fixed costs](/docs/energy/faq/#adding-fixed-costs-like-a-standing-charge).
+
+## Individual heat devices
+
+Similar to tracking individual energy devices, Home Assistant supports tracking the heat usage of individual devices.
+This lets you see how much of your heat goes to specific parts of your home, such as a radiator or an underfloor heating circuit that has its own heat meter.
+
+You can create hierarchies of heat devices by setting one device as the upstream device of another.
+This prevents double-counting when, for example, one heat meter measures a group of radiators that you also track individually.
+For more details, see [upstream devices and hierarchies](/docs/energy/individual-devices/#upstream-devices-and-hierarchies).
+
+If you add heat power sensors to your heat source or devices, the **Now** tab of the Energy dashboard shows the current heat flow in your home.
+
+## Adding an individual heat device
+
+1. Go to {% my config_energy title="**Settings** > **Dashboards** > **Energy**" %} and open the **Heat** tab.
+2. Under **Individual heat devices**, select **Add device**.
+3. Under **Device heat consumption**, select the sensor that measures the heat usage of the device.
+4. Optional: Enter a **Display name**.
+5. Optional: Under **Device heat power**, select a sensor that measures the current heat power of the device, in W or kW.
+   - If the device only has a heat power sensor, Home Assistant can [create the consumption sensor for you](/docs/energy/faq/#using-a-power-sensor-or-a-flow-rate-sensor).
+6. Optional: If another device already counts the heat of this device, select it under **Upstream device**.
+7. Select **Save**.
+
+To show heat devices on your own dashboards, see the [heat cards](/dashboards/energy/#heat-devices-detail-graph).
+
 ## Hardware
 
 How you read your heat meter depends on the meter model and your heating supplier.
