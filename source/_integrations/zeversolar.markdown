@@ -42,32 +42,36 @@ When configured, the integration creates the following sensors for your inverter
 
 The integration uses local {% term polling %} to fetch data directly from `http://<host>/home.cgi` every 1 minute. No cloud account or internet access is required.
 
-## Examples
+## Zeversolar automation examples
 
-### Notify when solar generation exceeds 2,000 W
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Notify when solar generation exceeds 2,000 W
 
 This automation sends a mobile notification when your solar inverter produces more than 2,000 W continuously for 5 minutes.
 
-{% details "YAML example" %}
+- **Trigger**: Numeric state of the **Power** sensor (`sensor.zeversolar_sensor_power`) is above `2000` for 5 minutes
+- **Action**: Send a notification to your mobile device (`notify.mobile_app_your_phone`)
 
-{% raw %}
+{% details "YAML example for high solar production notifications" %}
 
-```yaml
-alias: "Notify on high solar production"
-triggers:
-  - trigger: numeric_state
-    entity_id: sensor.zeversolar_sensor_power
-    above: 2000
-    for:
-      minutes: 5
-actions:
-  - action: notify.notify
-    data:
-      title: "High solar production"
-      message: "Solar inverter is generating {{ states('sensor.zeversolar_sensor_power') }} W."
-```
-
-{% endraw %}
+{% example %}
+automation: |
+  alias: "Notify on high solar production"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.zeversolar_sensor_power
+      above: 2000
+      for:
+        minutes: 5
+  actions:
+    - action: notify.mobile_app_your_phone
+      data:
+        title: "High solar production"
+        message: >-
+          Solar inverter is generating
+          {{ states('sensor.zeversolar_sensor_power') }} W.
+{% endexample %}
 
 {% enddetails %}
 
@@ -81,9 +85,9 @@ actions:
 
 {% details "Cannot connect or timeout during setup" %}
 
-### Symptom
+### Symptom: "Failed to connect" or "Timeout while connecting"
 
-Setup fails with **Failed to connect** or **Timeout while connecting**.
+When trying to set up the integration, the form shows **Failed to connect** or **Timeout while connecting**.
 
 #### Description
 
@@ -99,7 +103,7 @@ Home Assistant could not reach `http://<host>/home.cgi` on your local network.
 
 {% details "Sensors become unavailable at night" %}
 
-### Symptom
+### Symptom: Sensors show as unavailable at night
 
 The **Power** and **Energy today** sensors show as `unavailable` every evening.
 
