@@ -50,6 +50,13 @@ Site:
 
 The integration manages all of the devices in an Omada site. If you have multiple sites managed by your controller, you can set up an instance of the integration to manage each site, if needed.
 
+{% include integrations/option_flow.md %}
+
+{% configuration_basic %}
+Enable device trackers:
+    description: "Enabled by default. Show device tracker entities for Wi-Fi clients in this site. Turn this option off to stop tracking Wi-Fi clients and remove client-only devices while keeping tracker entity settings. The controller and Omada network equipment remain available."
+{% endconfiguration_basic %}
+
 ## Supported Omada devices
 
 All adopted Omada devices expose:
