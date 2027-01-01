@@ -28,6 +28,23 @@ Since Philips Dynalite has virtually no auto-discover capabilities, once it is a
 
 There are global setup parameters and advanced parameters that should normally be left as is. The most important part is defining the areas. Each area normally corresponds to a room or function. They have to be added manually via the UI and match the setup of the existing dynalite installation.
 
+## Devices and entities
+
+Home Assistant shows your Dynalite network as a device, and each Dynalite area as a device that is part of it.
+The lights, switches, and covers of an area are entities of that area's device.
+
+Entities are named after the channels and presets in the Dynalite panel.
+An entity that controls the whole area, such as the switch of an on/off area or a cover, has the name of the area.
+When you change a name in the panel, Home Assistant uses the new name right away, unless you gave the device or entity a name of your own in Home Assistant.
+
+If you remove an area, channel, or preset in the panel, or change the area's template, the entities that are no longer configured are removed from Home Assistant.
+Home Assistant remembers their settings in case you add them again.
+After you remove an area, you can also delete its device:
+
+1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select the **Philips Dynalite** integration card.
+2. Select the device of the area.
+3. Select the three dots {% icon "mdi:dots-vertical" %} menu, then select **Delete**.
+
 ## Changing the gateway's address
 
 If the IP address or port of your Dynalite gateway changes, or you replace it with another gateway on the same Dynalite network, you can update the address without removing the integration.
@@ -49,6 +66,8 @@ This is where the `autodiscover` option comes handy. If it is on, the component 
 For example, you would go to your kitchen light and turn it on. Now you sign in to Home Assistant and see what the channel was. If there was more than one discovered (for example, someone turned off the living room lights), you can try one, turn it on and off in Home Assistant and see which light it affects.
 
 The initial process can be a bit time consuming and tedious, but it only has to be done once. Once you are done configuring, it is better to set `autodiscover` to `false`, since there are many "fake" channels and areas that the system uses for internal communication and you do not want to have visible.
+
+After you turn off `autodiscover`, the channels and presets that you did not add to your configuration are removed the next time the integration starts.
 
 {% include integrations/actions.md %}
 
