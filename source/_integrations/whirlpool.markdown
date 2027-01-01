@@ -69,10 +69,12 @@ This {% term integration %} maps appliances to entities in Home Assistant. A sin
 - [Binary Sensor](#binary-sensor)
 - [Button](#button)
 - [Climate](#climate)
+- [Fan](#fan)
 - [Light](#light)
 - [Number](#number)
 - [Select](#select)
 - [Sensor](#sensor)
+- [Switch](#switch)
 
 ### Binary sensor
 
@@ -80,6 +82,7 @@ The binary sensor platform provides the following functionality:
 
 - state of the washer/dryer machine door (open/closed)
 - state of the microwave door (open/closed)
+- state of the microwave turntable (enabled/disabled)
 
 ### Button
 
@@ -87,6 +90,7 @@ The button platform provides the following functionality:
 
 - stop the current cooking program for an oven cavity
 - stop the current cooking program for a microwave
+- cancel the microwave kitchen timer
 
 ### Climate
 
@@ -100,12 +104,19 @@ The following actions are also available:
 - [**fan mode**](/integrations/climate/#action-set-fan-mode) (`low`, `medium`, `high`)
 - [**swing mode**](/integrations/climate/#action-set-swing-mode) (`off`, `horizontal`)
 
+### Fan
+
+The fan platform provides the following functionality:
+
+- set the microwave hood fan speed on models that have a hood fan
+
 ### Light
 
 The light platform provides the following functionality:
 
 - turn an oven cavity light on or off
 - turn a microwave cavity light on or off
+- set the microwave hood light on models that have a hood light
 
 Ovens with two cavities have separate light entities for the upper and lower cavity.
 
@@ -114,6 +125,10 @@ Ovens with two cavities have separate light entities for the upper and lower cav
 The number platform provides the following entity for ovens:
 
 - **Target temperature**: Sets the target temperature for an oven cavity, keeping the current cooking mode.
+
+The number platform provides the following entity for microwaves:
+
+- **Kitchen timer**: Starts the kitchen timer for the selected duration, in seconds.
 
 {% important %}
 If the oven is idle, setting the target temperature starts a bake cycle at the set temperature.
@@ -129,6 +144,10 @@ The select platform provides the following entity for ovens:
 
 - **Cook mode**: Sets the cook mode of an oven cavity, keeping the current target temperature. Selecting `Standby` turns the oven off by stopping the current cook.
 
+The select platform provides the following entity for microwaves:
+
+- **Hood light color**: Sets the hood light color on models that support it.
+
 ### Sensor
 
 The `whirlpool` sensor platform integrates Whirlpool Washer and Dryer systems into Home Assistant, allowing views of the machine state, time remaining, and the "wash & go" tank fill status as sensors for each device.
@@ -136,7 +155,25 @@ The `whirlpool` sensor platform integrates Whirlpool Washer and Dryer systems in
 For microwaves, the sensor platform provides:
 
 - **State**: The current cavity state, such as idle, cooking, paused, or completed
+- **Cook timer state**: The cook timer state, such as idle, running, paused, or completed
+- **Cook time remaining**: Seconds left in the current cook
+- **Cook time elapsed**: Seconds the current cook has been running
+- **Cook timer total**: Duration of the current cook, in seconds
+- **Delay time remaining**: Seconds left before a delayed cook starts
+- **Current temperature**: The cavity temperature reported by the microwave
+- **Cook power**: Cook power in watts or percent, depending on the model
+- **Kitchen timer state**: The kitchen timer state
+- **Kitchen timer remaining**: Seconds left on the kitchen timer
+- **Cycle count**: How many cycles the microwave has run. This sensor is disabled by default
 - **End time**: The expected finish time while a cook is running. The sensor is `unknown` until the first cook, and after a cook finishes it shows the completion time.
+
+### Switch
+
+The switch platform provides the following functionality for microwaves:
+
+- **Control lock**: Locks or unlocks the microwave controls
+- **Sabbath mode**: Turns Sabbath mode on or off
+- **Quiet mode**: Turns quiet mode on or off on models that support it
 
 ## Removing the integration
 
