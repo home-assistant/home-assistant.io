@@ -42,7 +42,7 @@ Each air conditioner on your Electra account is added as a climate {% term entit
 - **Target temperature**: between 17 °C and 30 °C, in steps of 1 °C.
 - **Fan modes**: auto, high, medium, or low.
 - **Swing**: on or off.
-- **Preset**: `Shabat`, which corresponds to the Shabat option in the Electra Smart app.
+- **Preset**: `Shabat`, which corresponds to the Shabat option in the Electra Smart app. Air conditioners that do not report the flag do not get the preset.
 - **Current temperature**: the temperature measured by the air conditioner.
 
 ### Sensors
