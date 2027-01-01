@@ -46,7 +46,7 @@ Infrared receiver:
 Supported modes:
   description: "The operating modes your air conditioner supports. Select at least one of **Cool**, **Heat**, **Dry**, and **Fan only**. Check your remote or the manual of your unit to see which modes it has. Selecting a mode your unit does not have breaks nothing. Your air conditioner simply does not respond to it. This option is shown for an air conditioner only."
 Supported fan speeds:
-  description: "The fan speeds your air conditioner has. All of them are selected by default. Check your remote or the manual of your unit and clear the ones it does not have. Your air conditioner can ignore every command sent with one of those, including turning it on. This option is shown for an air conditioner only."
+  description: "The fan speeds your air conditioner has. All speeds are selected by default. Check your remote or the manual of your unit and clear the ones it does not have. Your air conditioner can ignore every command sent with one of those, including turning it on. This option is shown for an air conditioner only."
 {% endconfiguration_basic %}
 
 For a TV, select at least one of **Infrared emitter** or **Infrared receiver**. Select both if you want to be able to send commands to your TV and react to commands from the remote. For a home theater, select an **Infrared emitter**.
@@ -229,7 +229,7 @@ When an infrared emitter is configured, these switch entities are created for th
 
 If you also have an infrared receiver entity (from an IR blaster that can also listen), you can optionally select it during setup.
 When selected, the integration decodes signals from the physical LG air conditioner remote and updates the climate entity to match, so the mode, fan speed, target temperature, and swing modes stay in sync.
-If the remote sends a fan speed you did not select, the climate entity updates the rest and keeps the previous fan speed.
+If the remote sends a fan speed you did not select, the climate entity keeps the previous fan speed and still updates the mode and target temperature.
 
 ## LG Infrared automation examples
 
@@ -313,7 +313,7 @@ If the entity changes in Home Assistant but your device does not react, the infr
 If your air conditioner reacts to most commands but not to one mode or button, your model probably does not have that feature. Check your remote or the manual of your unit.
 
 If your air conditioner turns off but does not turn on or react to mode or temperature changes, it probably does not have the current fan speed.
-Select another fan speed.
+Select another fan speed, and turn on the air conditioner.
 Then [reconfigure the integration](#reconfiguring-the-integration) and keep only the speeds your unit has.
 
 ### The event entity does not fire when I press a button on the TV remote
