@@ -59,7 +59,7 @@ After that, you sign in to the service that provides the MCP server and give Hom
 Tool access:
   description: Which tools of the MCP server your conversation agents can use. With **Don't allow selected tools**, they can use every tool except the ones you select. With **Only allow selected tools**, they can only use the ones you select. This also decides what happens when the MCP server adds or renames a tool. That tool isn't selected, so your conversation agents can use it with **Don't allow selected tools**, but not with **Only allow selected tools**. By default, no tools are turned off.
 Selected tools:
-  description: The tools that **Tool access** applies to. When you switch **Tool access**, you start with an empty selection. **Only allow selected tools** needs at least one tool.
+  description: The tools that **Tool access** applies to. Your selection doesn't carry over when you switch **Tool access**. **Only allow selected tools** needs at least one tool.
 {% endconfiguration_basic %}
 
 ## Using the MCP tools in a conversation agent
