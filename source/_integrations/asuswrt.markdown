@@ -61,10 +61,8 @@ Track unknown:
 The following options are available only with SSH or Telnet:
 
 {% configuration_basic %}
-Interface:
-  description: The network interface to use for traffic statistics. The default is `eth0`.
 Dnsmasq:
-  description: The directory on the router that contains `dnsmasq.leases`. The default is `/var/lib/misc`.
+  description: Only available in router mode. The directory on the router that contains `dnsmasq.leases`. The default is `/var/lib/misc`.
 Require IP:
   description: Only available in access point mode. When enabled, devices must have an IP address to be tracked. This option is on by default.
 {% endconfiguration_basic %}
@@ -72,5 +70,3 @@ Require IP:
 ## Padavan custom firmware (The rt-n56u project)
 
 The [rt-n56u project](https://bitbucket.org/padavan/rt-n56u) does not store `dnsmasq.leases` in `/var/lib/misc/`, where `asuswrt` stores the file used to track connected devices. However, this integration can still be used with the rt-n56u project by setting the `dnsmasq` option to `/tmp`.
-
-To collect statistics for the `WAN` port, set the `interface` option to `eth3`, which is the interface used by the rt-n56u project.
