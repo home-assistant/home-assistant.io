@@ -1050,6 +1050,26 @@ The following features are not available in this integration:
 
 ## Troubleshooting
 
+{% details "The Telegram bot API token is invalid." %}
+
+### Symptom: A Telegram bot action or notification fails
+
+Home Assistant asks you to reauthenticate the bot and shows the error "The Telegram bot API token is invalid."
+
+#### Description
+
+This can happen if you revoked the bot's token in Telegram.
+A missing message or webhook update alone doesn't mean the token is invalid.
+
+#### Resolution
+
+1. In Telegram, get the current API token for the same bot from [@BotFather](https://t.me/BotFather).
+2. In Home Assistant, go to {% my repairs title="**Settings** > **System** > **Repairs**" %} and select **Authentication expired for** followed by your bot's name.
+3. In **Re-authenticate Telegram bot**, enter the token in **API key** and select **Submit**.
+4. Send a test message and check that it arrives in Telegram.
+
+{% enddetails %}
+
 {% details "Error sending message: Can't parse entities" %}
 
 When using send actions such as `telegram_bot.send_message` with the `markdownv2` parse mode, the action will fail with the "Can't parse entities" error if the user input in the `message` field contains malformed Markdown syntax.
