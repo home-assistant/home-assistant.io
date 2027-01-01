@@ -18,6 +18,7 @@
   ],
   "platforms": [
     "binary_sensor",
+    "event",
     "select",
     "sensor",
     "switch"

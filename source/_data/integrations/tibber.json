@@ -17,7 +17,6 @@
   "platforms": [
     "binary_sensor",
     "diagnostics",
-    "notify",
     "sensor"
   ]
 }
