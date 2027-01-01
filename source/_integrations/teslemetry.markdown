@@ -358,7 +358,7 @@ Only vehicle controls send commands over Bluetooth. While a paired vehicle that 
 |Sensor|Shift state|No|Both|No|
 |Sensor|Speed|No|Both|No|
 |Sensor|State of charge at arrival|No|Both|No|
-|Sensor|Supercharger cost (currency)|Yes|History|No|
+|Sensor|Supercharger cost (one per currency)|Yes|History|No|
 |Sensor|Supercharger energy|Yes|History|No|
 |Sensor|Time at arrival|Yes|Both|No|
 |Sensor|Time at full charge|Yes|Both|No|
