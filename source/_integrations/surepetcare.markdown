@@ -25,7 +25,7 @@ These are the entities available in the Sure Petcare integration.
 
 #### Switches
 
-- **Indoor mode (flap name)**: One switch per pet and flap the pet is registered on. When on, the pet can come in through that flap but cannot go out (the "Indoor only" setting in the Sure Petcare app). The flap reports the change after about 15 seconds; the switch keeps the new state until the next update.
+- **Indoor mode (flap name)**: One switch per pet and cat flap the pet is registered on. When on, the pet can come in through that flap but cannot go out (the "Indoor only" setting in the Sure Petcare app). The flap usually confirms a change within 20 seconds; until then, the switch shows the new state as assumed. If the flap does not confirm the change within about a minute, the action fails and the switch returns to the last reported state.
 
 ### Pet and cat flaps
 
