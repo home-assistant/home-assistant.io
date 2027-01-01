@@ -101,9 +101,10 @@ The integration adds configuration entities for the humidity control:
 
 The integration adds configuration entities for free cooling:
 
-- _Free cooling extract air setpoint_
-- _Free cooling outside air limit_
-- _Free cooling start difference_ and _Free cooling stop difference_
+- _Free cooling extract air setpoint_ (in °C): the extract air temperature above which free cooling can start.
+- _Free cooling outside air limit_ (in °C): the outside air temperature below which free cooling is not used.
+- _Free cooling start difference_ (in K): how much colder than the extract air the outside air has to be for free cooling to start. It is always higher than the stop difference.
+- _Free cooling stop difference_ (in K): free cooling stops when the difference between the extract air and outside air temperatures drops below this value.
 
 The humidity control and free cooling entities are only added when the unit reports a value for them. The ranges are the same as in the installer menu of the Flexit GO app, except for _Humidity rise switch-on delay_, which the app does not show.
 
