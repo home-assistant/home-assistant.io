@@ -9,3 +9,9 @@ The **Pentair ScreenLogic** {% term integration %} allows you to integrate your 
 {% include integrations/config_flow.md %}
 
 {% include integrations/actions.md %}
+
+## Removing the integration
+
+This integration follows standard integration removal. No extra steps are required.
+
+{% include integrations/remove_device_service.md %}
