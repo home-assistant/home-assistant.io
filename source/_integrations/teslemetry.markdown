@@ -458,6 +458,16 @@ Only vehicle controls send commands over Bluetooth. While a paired vehicle that 
 |Sensor|State|Yes|Polling|
 |Sensor|Vehicle|Yes|Polling|
 
+### Powerwall
+
+These entities only exist for energy sites paired for [local Powerwall control](#local-powerwall-control).
+The paired Powerwall and each of its expansion packs have their own device with these sensors.
+
+|Domain|Name|Enabled|Data|
+|---|---|---|---|
+|Sensor|Energy remaining|Yes|Local|
+|Sensor|Full pack energy|Yes|Local|
+
 ### Metadata
 
 |Domain|Name|Enabled|Data|
@@ -638,7 +648,7 @@ The integration does not wake a sleeping vehicle to fetch data. Updates pause un
 
 Energy site live status, site information, tariffs, and energy history arrive through the Teslemetry data stream. If you've paired a Powerwall for [local control](#local-powerwall-control), Home Assistant also reads its live values directly over your local network every 5 seconds, and its backup reserve and operation mode every 30 seconds. Whenever your Powerwall can't be reached, Home Assistant uses the cloud values instead. Entity availability still follows the Teslemetry data stream.
 
-For an energy site paired for [local Powerwall control](#local-powerwall-control), the local status entities marked **Local**, such as **Grid OK**, are polled from your Powerwall's status every 10 seconds. The solar string entities, such as **PV string A voltage**, are polled from your Powerwall every 30 seconds.
+For an energy site paired for [local Powerwall control](#local-powerwall-control), the local status entities marked **Local**, such as **Grid OK**, are polled from your Powerwall's status every 10 seconds. The solar string entities, such as **PV string A voltage**, and the [Powerwall entities](#powerwall) are polled from your Powerwall every 30 seconds.
 
 The **Energy delivered** sensor of each Wall Connector is the energy it delivered on the current day, in the site's time zone. Teslemetry streams it while a Wall Connector at the site is charging, and once more after charging stops. A charging session counts on the day it started, so a session that continues past midnight adds to the previous day.
 
