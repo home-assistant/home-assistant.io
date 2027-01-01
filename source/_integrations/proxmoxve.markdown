@@ -65,16 +65,24 @@ For security, create a dedicated Proxmox VE user for Home Assistant and grant on
 
 ### Choose the right role
 
-Home Assistant only creates the entities your Proxmox VE user has privileges for. The privileges you need depend on what you want to do:
+Home Assistant only creates the entities your Proxmox VE user has privileges for. Pick the roles for what you want to do:
 
-- Monitor nodes, VMs, containers, and storages: the `PVEAuditor` role.
-- See whether the QEMU guest agent of a VM responds: `VM.GuestAgent.Audit` or `VM.GuestAgent.Unrestricted`. `VM.GuestAgent.Audit` is included in the `PVEAuditor` role.
-- Start, stop, shut down, and restart VMs and containers: `VM.PowerMgmt`, included in the `PVEVMUser` role.
-- Create snapshots: `VM.Snapshot`, included in the `PVEVMAdmin` role.
+- `PVEAuditor`: Monitor nodes, VMs, containers, and storages, and see whether the QEMU guest agent of a VM responds.
+- `PVEVMUser`: Start, stop, shut down, and restart VMs and containers, and pause, resume, and reset VMs.
+- `PVEVMAdmin`: Everything `PVEVMUser` allows, and create snapshots.
+- `PVEVMAdmin` together with `PVEDatastoreUser`: Also suspend VMs to disk.
+
+Assign the roles on the root path (**/**), as in the steps below. If you only assign them on `/vms` or on single VMs, the **Start all**, **Stop all**, and **Suspend all** buttons are not available.
+
+To monitor nodes fully, always include `PVEAuditor`. With only `PVEVMUser` or `PVEVMAdmin`, a node just shows its **Status** sensor and **Status** binary sensor.
+
+To grant less than these roles do, or to manage nodes without the `Administrator` role, create a custom role with only the privileges you need. Assign it together with `PVEAuditor`, because Home Assistant can only show buttons for the VMs and containers it can see:
+
+- Start, stop, shut down, and restart VMs and containers, and pause, resume, and reset VMs: `VM.PowerMgmt`.
+- Create snapshots: `VM.Snapshot`.
+- Suspend VMs to disk: `VM.PowerMgmt`, `VM.Config.Disk`, and `Datastore.AllocateSpace`.
 - Restart and shut down nodes: `Sys.PowerMgmt`.
 - Show updates for nodes: `Sys.Modify`.
-
-With `PVEVMUser` or `PVEVMAdmin`, a node only shows its **Status** sensor and **Status** binary sensor. The other node entities need `Sys.Audit`, so to monitor nodes fully, assign these roles together with `PVEAuditor`. `Sys.PowerMgmt` and `Sys.Modify` are only included in the `Administrator` role. To use them without full access, create a custom role with only the privileges you need.
 
 Home Assistant checks the privileges again about every 15 minutes, and reloads the integration when they changed. Entities for privileges you added are created. Existing entities for privileges you removed become unavailable, but keep their settings, such as a changed entity ID or area, so they come back the same way when you add the privilege again.
 
@@ -346,6 +354,7 @@ The MAC addresses of VMs and containers are read every hour, and when the integr
 - Snapshots created with the **Create snapshot** button are not removed automatically. VM snapshots do not include the RAM state.
 - Not all storage types and data are fully available through the Proxmox VE API.
 - The **Suspend all** button requires Proxmox VE 8.1 or later.
+- Home Assistant cannot check whether your user has `Datastore.AllocateSpace` on the storage where Proxmox VE saves the VM state. Without it, the **Suspend** button is available but Proxmox VE refuses the action, and **Suspend all** skips the VM without an error in Home Assistant.
 - The **Guest agent** binary sensor requires Proxmox VE 9 or later, and is only available for VMs with the QEMU guest agent enabled in Proxmox VE. If the agent is enabled but not installed or not running in the VM, the sensor shows **Disconnected**. Containers do not have a guest agent.
 - If you remove `VM.GuestAgent.Audit` for a VM that has a **Guest agent** binary sensor, the sensor is not removed. Once the integration has reloaded, the sensor is unavailable and you can remove it from the device page.
 - Authentication with an API token requires Proxmox VE 6.2 or later.
