@@ -129,13 +129,14 @@ Send a notification when a new release is published, using the [Latest release](
 
 - **Trigger**: State changed
   - **Entity**: Awesome repository Latest release (`sensor.awesome_repository_latest_release`)
-- **Action**: Send a notification
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
   - **Title**: `New github/repository release`
   - **Message**: A link to the new release, using the template from the YAML example
 
 {% details "YAML example for a new release notification" %}
 
-Replace the entity ID with the one of your repository's sensor, and `github/repository` with the name of your repository.
+Replace the entity IDs with the ones of your repository's sensor and notification device, and `github/repository` with the name of your repository.
 
 {% example %}
 automation: |
@@ -144,7 +145,9 @@ automation: |
     - trigger: state
       entity_id: sensor.awesome_repository_latest_release
   actions:
-    - action: notify.notify
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
       data:
         title: "New github/repository release"
         message: >
@@ -161,13 +164,14 @@ Send a notification when your repository gets a new star, using the [Stars](#dia
 
 - **Trigger**: State changed
   - **Entity**: Awesome repository Stars (`sensor.awesome_repository_stars`)
-- **Action**: Send a notification
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
   - **Title**: `New github/repository new star`
   - **Message**: The total number of stars, using the template from the YAML example
 
 {% details "YAML example for a new star notification" %}
 
-Replace the entity ID with the one of your repository's sensor, and `github/repository` with the name of your repository.
+Replace the entity IDs with the ones of your repository's sensor and notification device, and `github/repository` with the name of your repository.
 
 {% example %}
 automation: |
@@ -176,7 +180,9 @@ automation: |
     - trigger: state
       entity_id: sensor.awesome_repository_stars
   actions:
-    - action: notify.notify
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
       data:
         title: "New github/repository new star"
         message: >

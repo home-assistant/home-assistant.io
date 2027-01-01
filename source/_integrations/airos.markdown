@@ -167,11 +167,11 @@ Updating firmware will interrupt connectivity. Always review the release notes t
 Update the correct side first to avoid losing access to a remote device, especially when it is physically far away or difficult to troubleshoot on-site.
 {% endimportant %}
 
-## Data updates
+## Ubiquiti airOS automation examples
 
-Device data is polled every 60 seconds. Firmware availability is checked once per day.
+The sensors let you keep an eye on the quality of your wireless links. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
-## Examples
+{% include docs/paste_yaml_tip.md %}
 
 ### Automation: Detect link degradation
 
@@ -228,6 +228,8 @@ When the 5 GHz backup link of a GigaBeam is down, an interruption of the 60 GHz 
 
 {% details "YAML example for detecting a GigaBeam running without backup" %}
 
+Replace the entity IDs with the ones of your GigaBeam and notifier.
+
 {% example %}
 automation: |
   alias: "GigaBeam backup link down"
@@ -246,6 +248,10 @@ automation: |
 {% endexample %}
 
 {% enddetails %}
+
+## Data updates
+
+Device data is polled every 60 seconds. Firmware availability is checked once per day.
 
 ## Troubleshooting
 

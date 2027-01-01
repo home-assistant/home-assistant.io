@@ -239,7 +239,7 @@ automation: |
 
 {% enddetails %}
 
-### Picture elements card
+## Controlling the Xbox from a dashboard
 
 Below is a picture elements card that can be added to a dashboard to provide an Xbox controller interface in your frontend. It uses the **Send remote command** action. Replace `remote.xboxone` and `media_player.xboxone` with the names of your entities. Courtesy of [@SeanPM5](https://github.com/SeanPM5) and [@hunterjm](https://github.com/hunterjm).
 

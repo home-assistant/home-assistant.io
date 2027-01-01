@@ -278,7 +278,7 @@ A slot keeps showing its hotend or its tool while it is on the toolhead.
 
 ## Bambu Lab automation examples
 
-Because the printer tells Home Assistant right away when its status changes, you can act on it the moment something happens. Here are a few ideas to get you started.
+Because the printer tells Home Assistant right away when its status changes, you can act on it the moment something happens. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
 {% include docs/paste_yaml_tip.md %}
 
@@ -286,11 +286,16 @@ Because the printer tells Home Assistant right away when its status changes, you
 
 Get a message on your phone when your print is done, so you can take it off the bed.
 
-- **Trigger**: State of **Print status** changes to **Finished**
+- **Trigger**: State changed
+  - **Entity**: P1S Print status (`sensor.p1s_print_status`)
+  - **To**: Finished
 - **Action**: Send a notification message
   - **Target**: My Device (`notify.my_device`)
+  - **Message**: `Your print is done.`
 
 {% details "YAML example for a notification when a print finishes" %}
+
+Replace the entity IDs with the ones of your printer's Print status sensor and notification device.
 
 {% example %}
 automation: |
@@ -298,7 +303,7 @@ automation: |
   triggers:
     - trigger: state
       entity_id: sensor.p1s_print_status
-      to: finished
+      to: "finished"
   actions:
     - action: notify.send_message
       target:
@@ -314,11 +319,16 @@ automation: |
 
 A printer can pause a print by itself, for example when it runs out of filament. Get a message on your phone, so you can check on the printer.
 
-- **Trigger**: State of **Print status** changes to **Paused**
+- **Trigger**: State changed
+  - **Entity**: P1S Print status (`sensor.p1s_print_status`)
+  - **To**: Paused
 - **Action**: Send a notification message
   - **Target**: My Device (`notify.my_device`)
+  - **Message**: `Your print is paused. Check on your printer.`
 
 {% details "YAML example for a notification when a print pauses" %}
+
+Replace the entity IDs with the ones of your printer's Print status sensor and notification device.
 
 {% example %}
 automation: |
@@ -326,7 +336,7 @@ automation: |
   triggers:
     - trigger: state
       entity_id: sensor.p1s_print_status
-      to: paused
+      to: "paused"
   actions:
     - action: notify.send_message
       target:

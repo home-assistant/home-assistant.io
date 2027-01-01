@@ -74,26 +74,29 @@ A thermostat that you pair with the controller is added to Home Assistant automa
 
 ## Roth Touchline automation examples
 
+Use the Roth Touchline thermostats to heat only when it is needed. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
 {% include docs/paste_yaml_tip.md %}
 
 ### Automation: Lower the temperature when everyone leaves
 
-This automation sets the living room and bathroom thermostats to the **Away** preset when nobody is home, and back to **Program 1** when someone comes home.
+Set the living room and bathroom thermostats to the **Away** preset when nobody is home, and back to **Program 1** when someone comes home.
 
-- **Triggers**:
-  - **Numeric state crossed threshold**: Home (`zone.home`) below 1, with trigger ID `away`
-  - **Numeric state crossed threshold**: Home (`zone.home`) above 0, with trigger ID `home`
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Home (`zone.home`)
+  - **Below**: `1`
+  - **Trigger ID**: `away`
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Home (`zone.home`)
+  - **Above**: `0`
+  - **Trigger ID**: `home`
 - **Action**: Choose
-  - **Option 1**: Triggered by `away`
-    - **Action**: Set thermostat preset mode
-      - **Targets**: Living room (`climate.living_room`) and Bathroom (`climate.bathroom`)
-      - **Preset mode**: Away
-  - **Option 2**: Triggered by `home`
-    - **Action**: Set thermostat preset mode
-      - **Targets**: Living room (`climate.living_room`) and Bathroom (`climate.bathroom`)
-      - **Preset mode**: Program 1
+  - **Option 1**: Triggered by `away`, then Set thermostat preset mode, with the target Living room (`climate.living_room`) and Bathroom (`climate.bathroom`), and **Preset mode** Away
+  - **Option 2**: Triggered by `home`, then Set thermostat preset mode, with the target Living room (`climate.living_room`) and Bathroom (`climate.bathroom`), and **Preset mode** Program 1
 
 {% details "YAML example for lowering the temperature when everyone leaves" %}
+
+Replace the entity IDs with the ones of your Roth Touchline thermostats.
 
 {% example %}
 automation: |
@@ -137,7 +140,7 @@ automation: |
 
 ### Automation: Turn down the heating when a window is open
 
-This automation sets the bathroom to 5 °C when the window has been open for 5 minutes.
+Set the bathroom to 5 °C when the window has been open for 5 minutes.
 
 - **Trigger**: State changed
   - **Entity**: Bathroom window (`binary_sensor.bathroom_window`)
@@ -148,6 +151,8 @@ This automation sets the bathroom to 5 °C when the window has been open for 5 m
   - **Target temperature**: 5 °C
 
 {% details "YAML example for turning down the heating when a window is open" %}
+
+Replace the entity IDs with the ones of your window sensor and Roth Touchline thermostat.
 
 {% example %}
 automation: |

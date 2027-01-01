@@ -176,7 +176,6 @@ Replace the entity ID with the one of your thermostat.
 {% example %}
 automation: |
   alias: "Control heating by presence"
-  description: "Set comfort when at least one person is home, otherwise set eco."
   triggers:
     - trigger: state
       entity_id: zone.home
@@ -231,7 +230,6 @@ Replace the entity ID with the one of your light.
 {% example %}
 automation: |
   alias: "Control lights based on sun state"
-  description: "Turn on the outdoor lights when the sun goes down."
   triggers:
     - trigger: state
       entity_id: sun.sun

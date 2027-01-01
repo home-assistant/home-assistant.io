@@ -150,21 +150,25 @@ Addresses with the Happy Hours service enabled get the **Happy Hours active** bi
 
 ## ENGIE Belgium automation examples
 
-Here are a few ideas to get you started.
+Use the ENGIE Belgium binary sensors to act on new prices. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
 {% include docs/paste_yaml_tip.md %}
 
 ### Automation: Notify when tomorrow's EPEX prices are available
 
-This example sends a notification to your phone as soon as the **EPEX tomorrow prices available** binary sensor of a dynamic address turns on.
+Send a notification as soon as the **EPEX tomorrow prices available** binary sensor of a dynamic address turns on.
 
-- **Trigger**: State, with the **EPEX tomorrow prices available** binary sensor of a dynamic address set to `on`
+- **Trigger**: State changed
+  - **Entity**: Example Street 1 EPEX tomorrow prices available (`binary_sensor.example_street_1_epex_tomorrow_prices_available`)
+  - **To**: On
 - **Action**: Send a notification message
-  - **Target**: My phone (`notify.my_phone`)
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: `Tomorrow's EPEX prices are available`
+  - **Message**: `Tomorrow's day-ahead electricity prices are now available.`
 
 {% details "YAML example for an EPEX tomorrow prices notification" %}
 
-Replace the entity ID and the notify target with your own.
+Replace the entity IDs with the ones of your EPEX tomorrow prices available binary sensor and notification device.
 
 {% example %}
 automation: |
@@ -176,7 +180,7 @@ automation: |
   actions:
     - action: notify.send_message
       target:
-        entity_id: notify.my_phone
+        entity_id: notify.my_device
       data:
         title: "Tomorrow's EPEX prices are available"
         message: "Tomorrow's day-ahead electricity prices are now available."

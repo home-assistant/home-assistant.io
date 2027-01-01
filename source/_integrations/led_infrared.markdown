@@ -229,8 +229,8 @@ The following example demonstrates how to automate an LED Infrared device. For a
 ### Automation: Turning on the LED strip at night
 
 - **Trigger**: Sunset
-- **Condition**: Optional condition if needed
 - **Action**: Turn on light
+  - **Target**: LED strip (`light.led_strip`)
 
 {% details "YAML example for turning on LED strip at night" %}
 

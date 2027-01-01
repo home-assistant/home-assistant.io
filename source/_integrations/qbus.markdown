@@ -43,12 +43,6 @@ There is currently support for the following **Qbus** products within Home Assis
 - **Sensor**: display sensor values from devices like gauges, humidity sensors, thermostats, ventilation, and weather stations.
 - **Switch**: toggle on/off outputs.
 
-## Removing the integration
-
-This integration follows standard integration removal. No extra steps are required.
-
-{% include integrations/remove_device_service.md %}
-
 ## Qbus automation examples
 
 Use the Qbus scenes together with your other devices. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
@@ -165,3 +159,9 @@ To resolve this issue, try the following steps:
 3. Make sure that the gateway software is up and running and connected to the broker.
 4. Make sure the gateway is on the same subnet as your controller. If it isn't, the controller is not discovered.
 5. Make sure you have an MQTT client integration connected to the broker.
+
+## Removing the integration
+
+This integration follows standard integration removal. No extra steps are required.
+
+{% include integrations/remove_device_service.md %}
