@@ -52,12 +52,6 @@ You can add conversation agents and AI tasks to the integration. Each one uses a
 To add one, go to {% my integrations title="**Settings** > **Devices & services**" %}, open the **OVHcloud AI Endpoints** integration, and select **Add conversation agent** or **Add AI task**.
 Select a model that supports chat completions.
 
-To change the settings later, select **Reconfigure conversation agent** or **Reconfigure AI task** {% icon "mdi:cog-outline" %} in the row of the conversation agent or AI task.
-The available options depend on the type of entry:
-
-- Conversation agents have **Model**, **Instructions**, and **AI tools** options.
-- AI tasks have a **Model** option.
-
 {% configuration_basic %}
 Model:
   description: "Required for conversation agents and AI tasks. Select a model from the OVHcloud AI Endpoints catalog. The list is not filtered by model capabilities. Select a model that supports chat completions. For details about a model, refer to the [OVHcloud AI Endpoints documentation](https://endpoints.ai.cloud.ovh.net/)."
@@ -66,6 +60,12 @@ Instructions:
 AI tools:
   description: "Conversation agents only. Select the Home Assistant APIs the agent can use. **Device control** is selected by default. It only accesses entities you [expose](/voice_control/voice_remote_expose_devices/) to voice assistants. **Home Assistant** can access all entities and is available only to administrators, not voice satellites. The selected model must support tool calling to use AI tools. For details, refer to [Sets of AI tools](/integrations/llm/#sets-of-ai-tools)."
 {% endconfiguration_basic %}
+
+To change the **Instructions** or **AI tools** settings later, select **Reconfigure conversation agent** {% icon "mdi:cog-outline" %} in the row of the conversation agent.
+AI tasks can't be reconfigured after they are added.
+
+You can't change the model of an existing conversation agent or AI task.
+To use another model, add a new conversation agent or AI task and select that model.
 
 ## Supported functionality
 
