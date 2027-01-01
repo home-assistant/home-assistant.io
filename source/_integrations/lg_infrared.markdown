@@ -62,7 +62,11 @@ If you replace your infrared emitter, add a receiver later, or want to change th
 
 The same rules as during setup apply: a home theater or an air conditioner needs an infrared emitter, and a TV needs at least one infrared emitter or receiver. The device type cannot be changed. To switch between device types, add the integration again.
 
-If you remove the infrared emitter or receiver from a TV, the entities that depend on it are no longer provided. For example, the media player and buttons need an emitter, and the events need a receiver. You can delete those entities from the entity settings. If you remove the mode your air conditioner is currently in, its climate entity shows **Off** until you select another mode.
+If you remove the infrared emitter or receiver from a TV, the entities that depend on it are no longer provided.
+For example, the media player and buttons need an emitter, and the events need a receiver.
+You can delete those entities from the entity settings.
+If you remove the mode your air conditioner is currently in, its climate entity shows **Off** until you select another mode.
+If you remove the current fan speed, the climate entity switches to **Auto**, or to the first speed you kept if you cleared **Auto**.
 
 ## Supported functionality
 
@@ -308,8 +312,9 @@ If the entity changes in Home Assistant but your device does not react, the infr
 
 If your air conditioner reacts to most commands but not to one mode or button, your model probably does not have that feature. Check your remote or the manual of your unit.
 
-If your air conditioner turns off but does not turn on or react to mode, temperature, or fan speed changes, it probably does not have the selected fan speed.
-[Reconfigure the integration](#reconfiguring-the-integration) and keep only the speeds your unit has.
+If your air conditioner turns off but does not turn on or react to mode or temperature changes, it probably does not have the current fan speed.
+Select another fan speed.
+Then [reconfigure the integration](#reconfiguring-the-integration) and keep only the speeds your unit has.
 
 ### The event entity does not fire when I press a button on the TV remote
 
