@@ -150,11 +150,11 @@ If you switch to **API key only**, the entities that need a local user become un
 Disable the RTSP stream:
   description: "Turns off live video in Home Assistant for all cameras on this console. The camera entities show snapshots instead. This option is off by default."
 "Realtime metrics (WARNING: Greatly increases CPU usage)":
-  description: "Updates diagnostic metrics such as storage utilization in real time. This option requires a local user and is off by default. When it's off, Home Assistant checks these metrics every 15 minutes."
+  description: "Updates diagnostic sensors, such as storage utilization, in real time. Only turn this on if you use these sensors and want them updated in real time. This option requires a local user and is off by default. When it's off, Home Assistant updates these sensors every 15 minutes."
 Override connection host:
   description: "Uses the host configured for the integration in camera stream addresses. Turn this on if Home Assistant can't reach the address that UniFi Protect reports. This option is off by default."
 "Max number of event to load for Media Browser (increases RAM usage)":
-  description: "The most events the [media browser](#media-browser) loads at once, from 100 to 10,000. The default is 1,000. Higher values use more memory."
+  description: "The maximum number of events the [media browser](#media-browser) loads at once, from 100 to 10,000. The default is 1,000. Higher values use more memory."
 {% endconfiguration_basic %}
 
 ## Device support
