@@ -291,7 +291,7 @@ automation: |
 
 Flash a Philips Hue bulb in red for 15 seconds with the `deconz.configure` action when the doorbell detects motion.
 
-This needs `on: true` to change the color while the bulb is off. With `on: true`, the bulb stays on after flashing. The previous color is not saved or restored. To flash a light group, replace `/state` with `/action` and select the light group as the entity.
+This needs `on: true` to change the color while the bulb is off. Because of this, the last action turns the bulb off after 15 seconds, even if it was on before. The previous color is not saved or restored. To flash a light group, replace `/state` with `/action` and select the light group as the entity.
 
 - **Trigger**: State changed
   - **Entity**: Doorbell motion (`binary_sensor.doorbell_motion`)

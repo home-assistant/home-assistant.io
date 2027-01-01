@@ -111,21 +111,29 @@ An event entity is created when an infrared receiver is configured. It fires an 
 ## SilverCrest Infrared automation examples
 
 Use the fan's button entities in automations to send commands when something
-happens in your home.
+happens in your home. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
 {% include docs/paste_yaml_tip.md %}
 
 ### Automation: Toggle the fan when a room is occupied and too warm
 
-The following example presses the fan's **Power** button when a room becomes
-occupied and the temperature is above 25 °C. Because this button toggles the
-fan, this example assumes the fan is off when the room becomes occupied.
-Replace the example entity IDs and temperature threshold with values for your
-Home Assistant instance.
+Press the fan's **Power** button when a room becomes occupied and the
+temperature is above 25 °C. Because this button toggles the fan, this example
+assumes the fan is off when the room becomes occupied.
 
-- **Trigger**: Room occupancy detected
-- **Condition**: Room temperature is above 25 °C
-- **Action**: Press the fan's **Power** button
+- **Trigger**: State changed
+  - **Entity**: Room occupancy (`binary_sensor.room_occupancy`)
+  - **To**: Detected
+- **Condition**: Numeric state
+  - **Entity**: Room temperature (`sensor.room_temperature`)
+  - **Above**: `25`
+- **Action**: Press button
+  - **Target**: SilverCrest tower fan Power (`button.silvercrest_tower_fan_power`)
+
+{% details "YAML example for toggling the fan when a room is occupied and too warm" %}
+
+Replace the entity IDs with the ones of your occupancy sensor, temperature
+sensor, and fan, and adjust the temperature threshold.
 
 {% example %}
 automation: |
@@ -143,6 +151,8 @@ automation: |
       target:
         entity_id: button.silvercrest_tower_fan_power
 {% endexample %}
+
+{% enddetails %}
 
 ## Known limitations
 

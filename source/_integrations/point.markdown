@@ -146,7 +146,8 @@ automation: |
     - action: persistent_notification.create
       data:
         title: "Point button press (webhook)"
-        message: "Button press on Point {{ trigger.event.data.event.device_id }}"
+        message: >
+          Button press on Point {{ trigger.event.data.event.device_id }}
 {% endexample %}
 
 {% enddetails %}

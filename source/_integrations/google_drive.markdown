@@ -69,7 +69,6 @@ Replace `your_email_gmail_com` with the ID of your sensors (found in {% my entit
 {% example %}
 automation: |
   alias: "Alert when Google Account is close to storage limit"
-  description: "Send notification to phone when drive needs clean up."
   triggers:
     - trigger: template
       value_template: >

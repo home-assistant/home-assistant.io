@@ -80,7 +80,7 @@ Pause the vacuum when it starts cleaning during a meeting, so the call stays qui
   - **Target**: Office (`vacuum.office`)
 - **Action**: Send a notification message
   - **Target**: My Device (`notify.my_device`)
-  - **Message**: `The office vacuum paused because a meeting started. Resume it when the call ends.`
+  - **Message**: `The office vacuum paused because a meeting is in progress. Resume it when the call ends.`
 
 {% details "YAML example for pausing cleaning during meetings" %}
 
@@ -109,7 +109,7 @@ automation: |
         entity_id: notify.my_device
       data:
         message: >
-          The office vacuum paused because a meeting started.
+          The office vacuum paused because a meeting is in progress.
           Resume it when the call ends.
 {% endexample %}
 

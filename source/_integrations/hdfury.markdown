@@ -103,7 +103,7 @@ Switch the HDFury input to the correct source when the media player powers on.
   - **From**: Off
   - **To**: On
 - **Action**: Select option
-  - **Target**: HDFury Port select TX0 (`select.hdfury_port_selector_tx0`)
+  - **Target**: HDFury Port select TX0 (`select.hdfury_port_select_tx0`)
   - **Option**: Input 1
 
 {% details "YAML example for switching the HDMI input" %}
@@ -121,7 +121,7 @@ automation: |
   actions:
     - action: select.select_option
       target:
-        entity_id: select.hdfury_port_selector_tx0
+        entity_id: select.hdfury_port_select_tx0
       data:
         option: "1"
 {% endexample %}

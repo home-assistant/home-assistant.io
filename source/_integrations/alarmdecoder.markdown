@@ -94,9 +94,7 @@ Alongside these, the **AlarmDecoder** {% term integration %} supports the standa
 `alarm_arm_custom_bypass` and `alarm_trigger`, while available in the actions list in Home Assistant, are not currently implemented in the AlarmDecoder platform.
 {% endnote %}
 
-## Examples
-
-### Chime status and control
+## Creating a chime switch
 
 Using a combination of the available {% term actions %} and attributes, you can create switch templates.
 

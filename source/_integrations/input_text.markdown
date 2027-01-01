@@ -105,12 +105,12 @@ Use a text helper to store a value from another entity. Create an automation in 
 
 ### Automation: Storing the selected scene in a text helper
 
-Each time you select another option in a dropdown helper, store that option in a text helper. The dropdown helper in this example is named **Scene**, and the text helper is named **Brightness**.
+Each time you select another option in a dropdown helper, store that option in a text helper. The dropdown helper in this example is named **Scene**, and the text helper is named **Bedroom scene**.
 
 - **Trigger**: State changed
   - **Entity**: Scene (`input_select.scene_bedroom`)
 - **Action**: Set input text value
-  - **Target**: Brightness (`input_text.bedroom`)
+  - **Target**: Bedroom scene (`input_text.bedroom_scene`)
   - **Value**: The selected option, using the template from the YAML example
 
 {% details "YAML example for storing the selected scene in a text helper" %}
@@ -126,7 +126,7 @@ automation: |
   actions:
     - action: input_text.set_value
       target:
-        entity_id: input_text.bedroom
+        entity_id: input_text.bedroom_scene
       data:
         value: "{{ states('input_select.scene_bedroom') }}"
 {% endexample %}

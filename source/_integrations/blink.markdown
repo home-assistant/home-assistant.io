@@ -124,7 +124,7 @@ automation: |
 When motion is detected, save the last recorded video locally, rather than relying on the Blink servers to keep your data. The file is saved to `/tmp/videos/blink_video_{YYYYMMDD_HHmmSS}.mp4`, where `{YYYYMMDD_HHmmSS}` is a timestamp created with a [template](/docs/templating/).
 
 - **Trigger**: State changed
-  - **Entity**: Blink My Camera Motion detected (`binary_sensor.blink_my_camera_motion_detected`)
+  - **Entity**: Blink My Camera Motion (`binary_sensor.blink_my_camera_motion`)
   - **To**: Detected
 - **Action**: Save video
   - **Target**: Blink My Camera (`camera.blink_my_camera`)
@@ -139,7 +139,7 @@ automation: |
   alias: "Save Blink video on motion"
   triggers:
     - trigger: state
-      entity_id: binary_sensor.blink_my_camera_motion_detected
+      entity_id: binary_sensor.blink_my_camera_motion
       to: "on"
   actions:
     - action: blink.save_video
@@ -161,12 +161,12 @@ Save the recent clips every three minutes. The files are saved to `/tmp/videos/Y
 - **Trigger**: Time pattern
   - **Minutes**: `/3`
 - **Action**: Save recent clips
-  - **Target**: My Camera (`camera.my_camera`)
+  - **Target**: Blink My Camera (`camera.blink_my_camera`)
   - **Output directory**: `/tmp/videos`
 
 {% details "YAML example for saving recent clips on a schedule" %}
 
-Replace `camera.my_camera` with the entity ID of your Blink camera.
+Replace `camera.blink_my_camera` with the entity ID of your Blink camera.
 
 {% example %}
 automation: |
@@ -177,7 +177,7 @@ automation: |
   actions:
     - action: blink.save_recent_clips
       target:
-        entity_id: camera.my_camera
+        entity_id: camera.blink_my_camera
       data:
         file_path: "/tmp/videos"
 {% endexample %}

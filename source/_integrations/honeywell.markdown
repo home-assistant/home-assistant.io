@@ -105,7 +105,7 @@ Set the thermostat to 64 °F when nobody has been home for 10 minutes. Because t
   - **Action**: Set thermostat target temperature
     - **Target**: Your thermostat (`climate.stat`)
     - **Target temperature**: `64`
-  - **Action**: Delay
+  - **Action**: Wait for time to pass (delay)
     - **Duration**: 1 minute
   - **Until**: State
     - **Entity**: Your thermostat (`climate.stat`)

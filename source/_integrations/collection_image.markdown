@@ -44,12 +44,15 @@ Use automations to control which image your collection image entity shows. Creat
 
 Show the 3 most recent snapshots from a camera, changing every 20 seconds. At the start of every minute, the automation shows the newest snapshot. At 20 and 40 seconds past the minute, it steps back to the previous snapshot. This example assumes your camera saves snapshots to a media folder with file names that sort by time, so the last image in the folder is the newest one.
 
-- **Trigger**: Time pattern: seconds `0`
-  - **Trigger ID**: newest
-- **Trigger**: Time pattern: seconds `20`
-- **Trigger**: Time pattern: seconds `40`
+- **Trigger**: Time pattern
+  - **Seconds**: `0`
+  - **Trigger ID**: `newest`
+- **Trigger**: Time pattern
+  - **Seconds**: `20`
+- **Trigger**: Time pattern
+  - **Seconds**: `40`
 - **Action**: If-then
-  - **If**: Triggered by newest
+  - **If**: Triggered by `newest`
   - **Then**: Select last
     - **Target**: Camera snapshots (`image.camera_snapshots_collection`)
   - **Else**: Select previous
@@ -90,15 +93,15 @@ automation: |
 
 Change your dashboard background between day and night. At sunrise, the automation shows a picture of the sun. At sunset, it shows a picture of the moon. Use the collection image entity as your view background to see the change on your dashboard. This example uses pictures stored in a **backgrounds** folder in your [local media](/integrations/media_source/#local-media).
 
-- **Trigger**: Sun: sunrise
-  - **Trigger ID**: sunrise
-- **Trigger**: Sun: sunset
+- **Trigger**: Sunrise
+  - **Trigger ID**: `sunrise`
+- **Trigger**: Sunset
 - **Action**: If-then
-  - **If**: Triggered by sunrise
-  - **Then**: Collection image: Select image
+  - **If**: Triggered by `sunrise`
+  - **Then**: Select image
     - **Target**: Background (`image.background_collection`)
     - **Image**: Select `sun.jpg` from the `backgrounds` folder in the media browser
-  - **Else**: Collection image: Select image
+  - **Else**: Select image
     - **Target**: Background (`image.background_collection`)
     - **Image**: Select `moon.jpg` from the `backgrounds` folder in the media browser
 

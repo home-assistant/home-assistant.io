@@ -89,7 +89,7 @@ Turn on the spa heater and set the target temperature every weekday afternoon. T
 - **Trigger**: Time
   - **At time**: `16:30`
 - **Condition**: Time
-  - **Weekdays**: Monday, Tuesday, Wednesday, Thursday, and Friday
+  - **Days of the week**: Monday, Tuesday, Wednesday, Thursday, and Friday
 - **Action**: Set thermostat target temperature
   - **Target**: Spa heater (`climate.spa_heater`)
   - **Target temperature**: `100`

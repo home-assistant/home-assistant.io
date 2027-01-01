@@ -1062,7 +1062,7 @@ Turn on all lights at full brightness when a smoke detector reports a smoke or c
   - **Target**: Kitchen smoke detector Alarm (`event.kitchen_smoke_detector_alarm`)
   - **Event type**: Smoke and Carbon monoxide
 - **Action**: Turn on light
-  - **Target**: All lights
+  - **Target**: All lights, set in YAML mode (`entity_id: all`)
   - **Brightness**: `100`
 
 {% details "YAML example for turning on all lights on a smoke alarm" %}

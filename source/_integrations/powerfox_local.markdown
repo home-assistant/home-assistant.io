@@ -48,6 +48,20 @@ The integration {% term polling polls %} the Poweropti device every 5 seconds an
 
 This integration does not provide additional actions.
 
+## Supported functionality
+
+The Powerfox Local platform provides sensors that you can use in your [energy dashboard](/energy).
+
+### Power meter
+
+It will create the following sensors:
+
+- **Power (W)**: Active power that is currently measured.
+- **Energy usage (Wh)**: Total energy used since installation.
+- **Energy usage - high tariff (Wh)**: Energy usage on the high tariff.
+- **Energy usage - low tariff (Wh)**: Energy usage on the low tariff.
+- **Energy return (Wh)**: Energy returned to the grid.
+
 ## Powerfox Local automation examples
 
 Use the Poweropti sensors to keep an eye on sudden peaks in your electricity usage. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
@@ -92,20 +106,6 @@ automation: |
 {% endexample %}
 
 {% enddetails %}
-
-## Supported functionality
-
-The Powerfox Local platform provides sensors that you can use in your [energy dashboard](/energy).
-
-### Power meter
-
-It will create the following sensors:
-
-- **Power (W)**: Active power that is currently measured.
-- **Energy usage (Wh)**: Total energy used since installation.
-- **Energy usage - high tariff (Wh)**: Energy usage on the high tariff.
-- **Energy usage - low tariff (Wh)**: Energy usage on the low tariff.
-- **Energy return (Wh)**: Energy returned to the grid.
 
 ## Troubleshooting
 

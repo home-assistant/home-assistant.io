@@ -161,7 +161,7 @@ automation:
               entity_id: notify.my_device
             data:
               title: "Could not reach Traefik"
-              message: "HTTP code: {{ traefik_response['returncode'] }}"
+              message: "HTTP code: {{ traefik_response['status'] }}"
 
 rest_command:
   traefik_get_rawdata:

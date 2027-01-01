@@ -110,13 +110,14 @@ Send a notification when your active power consumption stays above 5 kW for 5 mi
   - **Entity**: stromleser.one Active power (`sensor.stromleser_one_active_power`)
   - **Above**: `5000`
   - **For at least**: 5 minutes
-- **Action**: Send a notification
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
   - **Title**: `High power usage`
   - **Message**: `Your active power consumption has been above 5 kW for 5 minutes.`
 
 {% details "YAML example for a high power consumption alert" %}
 
-Replace the entity ID with the one of your stromleser.one.
+Replace the entity IDs with the ones of your stromleser.one and notification device.
 
 {% example %}
 automation: |
@@ -128,7 +129,9 @@ automation: |
       for:
         minutes: 5
   actions:
-    - action: notify.notify
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
       data:
         title: "High power usage"
         message: >

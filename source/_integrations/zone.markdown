@@ -173,7 +173,7 @@ Zones provide triggers, conditions, and actions for automations. You can use the
 
 ## Zone automation examples
 
-These examples show how you can use zone triggers and conditions in automations.
+These examples show how you can use zone triggers in automations.
 
 {% include docs/paste_yaml_tip.md %}
 
@@ -210,12 +210,9 @@ automation: |
 
 ### Automation: turn off the office fan when home is empty
 
-When the home zone becomes empty, this automation checks that Nina is not in the home zone and turns off the office fan.
+When the home zone becomes empty, this automation turns off the office fan.
 
 - **Trigger**: Zone occupancy cleared
-  - **Zone**: Home (`zone.home`)
-- **Condition**: Is not in zone
-  - **Target**: Nina (`person.nina`)
   - **Zone**: Home (`zone.home`)
 - **Action**: Turn off fan
   - **Target**: Office fan (`fan.office`)
@@ -227,12 +224,6 @@ automation: |
   alias: "Turn off the office fan when home is empty"
   triggers:
     - trigger: zone.occupancy_cleared
-      options:
-        zone: zone.home
-  conditions:
-    - condition: zone.not_in_zone
-      target:
-        entity_id: person.nina
       options:
         zone: zone.home
   actions:

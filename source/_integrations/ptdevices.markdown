@@ -124,7 +124,8 @@ automation: |
         entity_id: notify.my_device
       data:
         title: "Your PTDevice is below 15%"
-        message: "Your PTDevice has dropped below 15%, it's time to order water."
+        message: >
+          Your PTDevice has dropped below 15%, it's time to order water.
 {% endexample %}
 
 {% enddetails %}

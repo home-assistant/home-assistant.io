@@ -74,7 +74,7 @@ You can create a gauge card to visualize the carbon intensity of your electricit
 
 ```yaml
 type: gauge
-entity: sensor.electricity_maps_carbon_intensity
+entity: sensor.electricity_maps_co2_intensity
 name: Carbon Intensity
 min: 0
 max: 500
@@ -91,7 +91,7 @@ Add this to your dashboard to track how carbon intensity changes throughout the 
 ```yaml
 type: history-graph
 entities:
-  - entity: sensor.electricity_maps_carbon_intensity
+  - entity: sensor.electricity_maps_co2_intensity
     name: Carbon Intensity
 hours_to_show: 24
 refresh_interval: 60
@@ -122,7 +122,7 @@ Use the carbon intensity of your electricity grid to run appliances when the pow
 Start your dishwasher at night when the carbon intensity has been below 100 gCO2eq/kWh for 10 minutes, and send a notification.
 
 - **Trigger**: Numeric state crossed threshold
-  - **Entity**: Electricity Maps Carbon intensity (`sensor.electricity_maps_carbon_intensity`)
+  - **Entity**: Electricity Maps CO2 intensity (`sensor.electricity_maps_co2_intensity`)
   - **Below**: `100`
   - **For at least**: 10 minutes
 - **Condition**: Time
@@ -144,10 +144,9 @@ Replace the entity IDs with the ones of your Electricity Maps sensor, dishwasher
 {% example %}
 automation: |
   alias: "Run dishwasher at low carbon intensity"
-  description: "Starts the dishwasher when carbon intensity is low"
   triggers:
     - trigger: numeric_state
-      entity_id: sensor.electricity_maps_carbon_intensity
+      entity_id: sensor.electricity_maps_co2_intensity
       below: 100
       for:
         minutes: 10
@@ -168,7 +167,7 @@ automation: |
       data:
         message: >
           Dishwasher started during low carbon intensity period
-          ({{ states('sensor.electricity_maps_carbon_intensity') }} gCO2eq/kWh)
+          ({{ states('sensor.electricity_maps_co2_intensity') }} gCO2eq/kWh)
 {% endexample %}
 
 {% enddetails %}

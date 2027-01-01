@@ -48,13 +48,13 @@ Send a notification with the name and folder of new files added to the folder, i
 
 - **Trigger**: State changed
   - **Entity**: Your folder watcher event entity (`event.created`)
-- **Action**: Send a notification
+- **Action**: Send a notification via mobile_app_your_phone
   - **Title**: `New image captured!`
   - **Message** and **Data**: The templates from the YAML example
 
 {% details "YAML example for a new file notification" %}
 
-Replace the entity ID with the one of your folder watcher event entity.
+Replace the entity ID with the one of your folder watcher event entity, and `mobile_app_your_phone` with the name of your phone's notify action.
 
 {% example %}
 automation: |
@@ -63,7 +63,7 @@ automation: |
     - trigger: state
       entity_id: event.created
   actions:
-    - action: notify.notify
+    - action: notify.mobile_app_your_phone
       data:
         title: "New image captured!"
         message: >
