@@ -236,6 +236,22 @@ Setup stops with this error when the device at that address does not report itse
 
 Setup stops with this error when the device answers but reports no serial number, which Home Assistant needs to tell your power station apart from any other. Restart the power station and try again.
 
+{% details "Entities are unavailable for hours while off-grid" %}
+
+### Symptom: The entities become unavailable while the power station runs off-grid, and stay unavailable for hours
+
+For example, the entities are unavailable all night.
+
+#### Description
+
+When the power station runs off-grid with its AC output turned off, it shuts down by itself after about 4 hours without activity. This is normal behavior, and the device has no setting to disable it.
+
+#### Resolution
+
+No action is needed. The entities are available again once the power station is back on, for example when the solar panels start producing in the morning.
+
+{% enddetails %}
+
 {% details "The firmware version of the built-in battery could not be read" %}
 
 ### Symptom: "The firmware version of the built-in battery could not be read from the BLUETTI power station."
