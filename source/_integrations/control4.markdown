@@ -14,6 +14,15 @@ The username and password required for this integration are the same credentials
 
 {% include integrations/config_flow.md %}
 
+{% configuration_basic %}
+IP address:
+  description: "The IP address of your Control4 controller. You can find it in your router."
+Username:
+  description: "The username you use to log in to the Control4 app."
+Password:
+  description: "The password of your Control4 account."
+{% endconfiguration_basic %}
+
 ## Removing the integration
 
 This integration follows standard integration removal. No extra steps are required.
