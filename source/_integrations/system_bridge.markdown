@@ -149,6 +149,21 @@ Per-disk sensors are named after the disk, such as `/dev/sda1 read rate`. They'r
 
 Each battery System Bridge finds, including ones in connected devices such as a wireless mouse or headset, also gets a level and a state sensor named after its model, such as `PRO X SUPERLIGHT 2c battery`. They're enabled for connected devices, and disabled by default for the device's own batteries, which the battery sensors above already cover. Sensors for a battery that appears later, such as a headset being switched on, are added when it first shows up. The AC Power binary sensor is only added on devices that report it, so desktops don't get one.
 
+Each service, timer, or check System Bridge reports gets a health sensor named after it, shown under **Diagnostic** on the device page.
+Like the **Busy** binary sensor, these sensors need System Bridge 5.31.0 or later and a [services provider](https://system-bridge.timmo.dev/features/services/).
+Home Assistant adds a sensor when a service first appears, and removes it when the service is gone.
+
+The states, from worst to best, are **Failed**, **Missing**, **Inactive**, **Stale**, **Degraded**, **Warning**, **Running**, **Paused**, and **OK**.
+**Stale** usually means the provider has started failing, so the last health it reported may be out of date.
+A service that was already **Failed**, **Missing**, or **Inactive** keeps that state instead.
+If a newer version of System Bridge reports a health that Home Assistant doesn't recognize yet, the sensor shows **Unknown**.
+
+A health sensor is unavailable while Home Assistant has no health for the service:
+
+- while its provider fails and hasn't reported since System Bridge started
+- while the service is left out of a report because of an error
+- after Home Assistant starts or reconnects, until System Bridge next reports
+
 ## Display controls
 
 Each display that reports its brightness gets a `Display YOUR_DISPLAY_ID brightness` number entity to set its brightness from 0 to 100%. Each display that reports its power state gets a `Display YOUR_DISPLAY_ID power` switch entity to turn it on or off. The switch shows off when the display is in standby, suspended, or off. A display connected later gets its entities when it first reports these values. A display that reports neither value doesn't get these entities.
