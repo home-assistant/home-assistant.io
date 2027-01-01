@@ -151,7 +151,7 @@ homekit:
               required: false
               type: string
             adaptive_lighting:
-              description: Only for `light` entities. Exposes Apple's Adaptive Lighting on the light. Only applies to lights that support both brightness and color temperature. The Home app then sends a color temperature schedule that Home Assistant follows until you change the color manually.
+              description: Only for `light` entities. Exposes Apple's Adaptive Lighting on the light. Only applies to lights that support brightness and either color temperature or RGBWW, and is ignored on light groups. The Home app then sends a color temperature schedule that Home Assistant follows until you change the color manually.
               required: false
               type: boolean
               default: '`false`'
@@ -164,7 +164,7 @@ homekit:
               required: false
               type: integer
             rgb_below_kelvin:
-              description: Only for `light` entities. Below this color temperature, Home Assistant sends an `rgb_color` value blended towards `warm_rgb_color` instead of a color temperature. Applies to manual and adaptive color temperature changes. Useful for bulbs whose color LEDs can produce a warmer tone than their white channel.
+              description: Only for `light` entities. Below this color temperature, Home Assistant sends a color blended towards `warm_rgb_color` instead of a color temperature. Only applies to lights that support color. Applies to manual and adaptive color temperature changes. Useful for bulbs whose color LEDs can produce a warmer tone than their white channel.
               required: false
               type: integer
             warm_rgb_color:
@@ -438,6 +438,7 @@ Recordings are sent to the home hub over a random TCP port, which changes on eve
 
 You can expose Apple's Adaptive Lighting on a `light` entity by setting `adaptive_lighting` in `entity_config`.
 The option is only available on bridges configured in YAML.
+It is ignored on light groups, with a warning in the log. Set it on each of the lights instead.
 
 ```yaml
 # Example configuration.yaml entry
@@ -451,7 +452,8 @@ homekit:
 ```
 
 The Home app then sends a color temperature schedule to the accessory, and Home Assistant follows it until you change the color manually in HomeKit.
-Changing the color manually stops Adaptive Lighting.
+Changing the color outside of HomeKit does not stop it.
+While the light is off, a color that HomeKit sends on its own is ignored, so it does not turn the light on.
 Turning the light off pauses the schedule instead of stopping it: Home Assistant skips updates while the light is off and resumes the saved schedule when the light turns back on.
 A schedule that is saved when Home Assistant restarts is restored automatically.
 
