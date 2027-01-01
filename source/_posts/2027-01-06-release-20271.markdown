@@ -524,20 +524,20 @@ This release, we celebrate several {% term integrations %} that have improved th
 
 - **16 integrations reached silver** 🥈
   - [Airthings BLE], thanks to [@LaStrada]
-  - [ecosmart], thanks to [@JamesFromIT]
+  - [ecosmart], thanks to [@Daryn-L] and [@joostlek]
   - [Fuelprices.dk], thanks to [@MTrab]
   - [Honeywell Total Connect Comfort (Europe)], thanks to [@zxdavb] and [@tr4nt0r]
   - [IRM KMI Weather Belgium], thanks to [@YP30]
-  - [Karakeep], thanks to [@JamesFromIT]
+  - [Karakeep], thanks to [@sli-cka]
   - [LOQED Touch Smart Lock], thanks to [@mikewoudenberg]
-  - [Ridder HortiMaX Pro], thanks to [@JamesFromIT]
+  - [Ridder HortiMaX Pro], thanks to [@wildekek] and [@joostlek]
   - [Starlink], thanks to [@mastermc0]
   - [System monitor], thanks to [@gjohansson-ST]
-  - [TP-Link Omada], thanks to [@JamesFromIT]
-  - [Trimlight], thanks to [@JamesFromIT]
+  - [TP-Link Omada], thanks to [@MarkGodwin]
+  - [Trimlight], thanks to [@bsholy]
   - [VeSync], thanks to [@cdnninja]
   - [WeatherFlow], thanks to [@mikeodr]
-  - [Willow], thanks to [@JamesFromIT]
+  - [Willow], thanks to [@PaxPrz] and [@joostlek]
   - [Xiaomi Weather], thanks to [@aryamangodara]
 
 - **5 integrations reached bronze** 🥉
@@ -557,9 +557,11 @@ A big thank you to all the contributors involved! 👏
 [@astrandb]: https://github.com/astrandb
 [@bieniu]: https://github.com/bieniu
 [@BookCatKid]: https://github.com/BookCatKid
+[@bsholy]: https://github.com/bsholy
 [@cdnninja]: https://github.com/cdnninja
 [@cereal2nd]: https://github.com/cereal2nd
 [@DaanVervacke]: https://github.com/DaanVervacke
+[@Daryn-L]: https://github.com/Daryn-L
 [@DeerMaximum]: https://github.com/DeerMaximum
 [@drsound]: https://github.com/drsound
 [@dknowles2]: https://github.com/dknowles2
@@ -567,9 +569,11 @@ A big thank you to all the contributors involved! 👏
 [@erwindouna]: https://github.com/erwindouna
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [@JamesFromIT]: https://github.com/JamesFromIT
+[@joostlek]: https://github.com/joostlek
 [@karwosts]: https://github.com/karwosts
 [@LaStrada]: https://github.com/LaStrada
 [@LouisChrist]: https://github.com/LouisChrist
+[@MarkGodwin]: https://github.com/MarkGodwin
 [@mastermc0]: https://github.com/mastermc0
 [@MichaelMKKelly]: https://github.com/MichaelMKKelly
 [@mikeodr]: https://github.com/mikeodr
@@ -577,7 +581,9 @@ A big thank you to all the contributors involved! 👏
 [@mnordseth]: https://github.com/mnordseth
 [@mtandersson]: https://github.com/mtandersson
 [@MTrab]: https://github.com/MTrab
+[@PaxPrz]: https://github.com/PaxPrz
 [@Sab44]: https://github.com/Sab44
+[@sli-cka]: https://github.com/sli-cka
 [@stephan192]: https://github.com/stephan192
 [@Swamp-Ig]: https://github.com/Swamp-Ig
 [@timmo001]: https://github.com/timmo001
@@ -587,6 +593,7 @@ A big thank you to all the contributors involved! 👏
 [@TN-1]: https://github.com/TN-1
 [@tr4nt0r]: https://github.com/tr4nt0r
 [@Vortitron]: https://github.com/Vortitron
+[@wildekek]: https://github.com/wildekek
 [@YP30]: https://github.com/YP30
 [@zxdavb]: https://github.com/zxdavb
 [A Better Routeplanner]: /integrations/abrp
