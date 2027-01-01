@@ -48,7 +48,7 @@ Transition:
   description: The transition time between colors, in milliseconds.
   required: false
 Spread:
-  description: The speed at which the effect spreads across the segments.
+  description: The speed at which the effect spreads across the segments, from 1 to 16.
   required: false
 Direction:
   description: The direction the effect moves in, from 1 to 4.
@@ -119,9 +119,9 @@ transition:
   type: integer
 spread:
   description: >
-    The speed at which the effect spreads across the segments, from 0 to 16.
+    The speed at which the effect spreads across the segments, from 1 to 16.
   required: false
-  default: 0
+  default: 1
   type: integer
 direction:
   description: >
