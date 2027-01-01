@@ -233,6 +233,8 @@ automation: |
 
 The **MikroTik** {% term integration %} {% term polling polls %} the router's RouterOS API every 10 seconds for device, interface, and system information.
 
+When automatic polling is enabled, the integration checks for available RouterOS firmware updates during setup and approximately every six hours thereafter. These checks do not automatically install firmware updates or restart the device.
+
 ## Known limitations
 
 ### Presence detection across multiple devices
