@@ -1043,31 +1043,31 @@ covers:
         input:
           description: "Input register."
     state_open:
-      description: "A value in `status_register` or `register` representing an open cover.
-        If your configuration uses the `register` attribute, this value will be written into the holding register to open the cover."
+      description: "A value, or a list of values, in `status_register` or `register` representing an open cover.
+        If your configuration uses the `register` attribute, this value (the first one, for a list) will be written into the holding register to open the cover."
       required: false
       default: 1
-      type: integer
+      type: [integer, list]
     state_closed:
-      description: "A value in `status_register` or `register` representing a closed cover.
-        If your configuration uses the `register` attribute, this value will be written into the holding register to close the cover."
+      description: "A value, or a list of values, in `status_register` or `register` representing a closed cover.
+        If your configuration uses the `register` attribute, this value (the first one, for a list) will be written into the holding register to close the cover."
       required: false
       default: 0
-      type: integer
+      type: [integer, list]
     state_opening:
-      description: "A value in `status_register` or `register` representing an opening cover.
+      description: "A value, or a list of values, in `status_register` or `register` representing an opening cover.
         Note that this state should be also supported on your connected Modbus cover.
         If it won't report the state, this state won't be detected."
       required: false
       default: 2
-      type: integer
+      type: [integer, list]
     state_closing:
-      description: "A value in `status_register` or `register` representing a closing cover.
+      description: "A value, or a list of values, in `status_register` or `register` representing a closing cover.
         Note that this state should be also supported on your connected Modbus cover.
         If it will not report the state, this state won't be detected."
       required: false
       default: 3
-      type: integer
+      type: [integer, list]
     status_register:
       description: "Address of register, from which all the cover states will be read.
         If you specified `register` attribute, and not `status_register` attribute,
