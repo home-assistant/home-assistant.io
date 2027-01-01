@@ -30,3 +30,9 @@ If you previously configured this integration in {% term "`configuration.yaml`" 
 The `monitored_conditions` setting is not imported. The config flow creates all four sensors for each channel.
 
 After the import, remove the Volkszaehler sensor configuration from {% term "`configuration.yaml`" %} and restart Home Assistant.
+
+## Removing the integration
+
+This integration follows standard integration removal. No extra steps are required.
+
+{% include integrations/remove_device_service.md %}
