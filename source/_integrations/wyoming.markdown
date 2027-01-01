@@ -22,3 +22,14 @@ Wyoming services can run on another device on your local network. This can be us
 To connect a service running on another device, add the **Wyoming Protocol** integration and enter the hostname or IP address and port of the Wyoming service.
 
 {% include integrations/config_flow.md %}
+
+## Changing the host or port
+
+If a Wyoming service moves to a new host or port, you can update its connection settings without removing and re-adding the {% term integration %}.
+
+1. Go to {% my integrations title="**Settings** > **Devices & services**" %}, and select **Wyoming Protocol**.
+2. Next to the service you want to change, select the three dots {% icon "mdi:dots-vertical" %} menu, then select **Reconfigure**.
+3. Update **Host**, **Port**, or both, then select **Submit**.
+
+Home Assistant connects to the new address before it saves anything.
+If it can't connect, or doesn't find a Wyoming service there, it shows an error and keeps the old settings.
