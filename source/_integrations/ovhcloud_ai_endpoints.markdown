@@ -60,7 +60,7 @@ The available options depend on the type of entry:
 
 {% configuration_basic %}
 Model:
-  description: "Required for conversation agents and AI tasks. Select a model from your OVHcloud AI Endpoints catalog. The list is retrieved from your account and is not filtered by model capabilities. Select a model that supports chat completions. For details about a model, refer to the [OVHcloud AI Endpoints documentation](https://endpoints.ai.cloud.ovh.net/)."
+  description: "Required for conversation agents and AI tasks. Select a model from the OVHcloud AI Endpoints catalog. The list is not filtered by model capabilities. Select a model that supports chat completions. For details about a model, refer to the [OVHcloud AI Endpoints documentation](https://endpoints.ai.cloud.ovh.net/)."
 Instructions:
   description: "Conversation agents only. Instructions for how the agent should respond to your requests. The field uses [Home Assistant templating](/docs/templating/) and defaults to Home Assistant's standard instruction template."
 AI tools:
