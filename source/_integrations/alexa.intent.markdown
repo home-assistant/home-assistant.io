@@ -220,8 +220,6 @@ intent_script:
       action: scene.turn_on
       target:
         entity_id: scene.{{ Scene | replace(" ", "_") }}
-      data:
-        id: {{ Scene_Id }}
     speech:
       type: plain
       text: OK
