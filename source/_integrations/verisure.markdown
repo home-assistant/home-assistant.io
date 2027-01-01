@@ -36,6 +36,12 @@ For an example, see the [automation that notifies you when the alarm status chan
 - Ethernet status
 - Secure mode: On when Verisure reports secure mode as active for a lock, and off when it is inactive. In secure mode, the door is locked from both the inside and the outside. On a Yale Doorman, it can then only be opened with a code or key tag from the outside, or with a remote control. Only available for locks that support it. Secure mode can't be changed from Home Assistant.
 
+## Sensor
+
+- Arm status: Reports whether arming the alarm requires bypassing a device (for example, an open door or window).
+  The state is `ready` when you can arm without bypassing and `bypass_needed` when bypassing is required.
+  Use it in an automation to notify you before you leave or to prevent an arm attempt when bypassing would be required.
+
 ## Lock
 
 | method state attribute | Description |
