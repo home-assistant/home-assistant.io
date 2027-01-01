@@ -113,7 +113,11 @@ When using the native API with Home Assistant, you can trigger events on the Hom
 
 ### Actions
 
-Each device can define Home Assistant Actions based on its ESPHome YAML configuration. For more information, refer to the [Actions](https://esphome.io/components/api/#actions) section in the [Native API Component](https://esphome.io/components/api/) documentation.
+You can define actions in your device's ESPHome YAML configuration and call them from Home Assistant.
+Each action has an ID in the format `esphome.<name>_<action>`.
+`<name>` is the ESPHome node name reported by the device, with any hyphens replaced by underscores.
+For example, a `start_laundry` action on a node named `living-room` becomes `esphome.living_room_start_laundry`.
+For more information, refer to the [User-defined actions](https://esphome.io/components/api/#user-defined-actions) section in the [Native API Component](https://esphome.io/components/api/) documentation.
 
 ### Retrieving data from Home Assistant
 
