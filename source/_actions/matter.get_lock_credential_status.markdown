@@ -31,7 +31,7 @@ To get a credential status from an automation or a script:
 Credential type:
   description: The type of credential to check. See the list of credential types below.
 Credential index:
-  description: The credential slot index (0-based) to query.
+  description: The credential slot index (1-based) to query. For the programming PIN, use `0`.
 {% endoptions_ui %}
 
 The available credential types are:
@@ -69,7 +69,7 @@ credential_type:
   required: true
   type: string
 credential_index:
-  description: The credential slot index (0-based) to query.
+  description: The credential slot index (1-based) to query. For `programming_pin`, use `0`.
   required: true
   type: integer
 {% endoptions_yaml %}
