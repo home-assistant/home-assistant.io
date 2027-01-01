@@ -4,7 +4,7 @@ ha_release: '0.114'
 ha_domain: control4
 ---
 
-The **Control4** {% term integration %} allows you to control and monitor lights, Room Media, cover, and climate devices from your local Control4 system. Your Control4 controller must be running OS 3.0+.
+The **Control4** {% term integration %} allows you to control and monitor lights, Room Media, cover, and climate devices from your local [Control4](https://www.control4.com/) smart home system. Your Control4 controller must be running OS 3.0+.
 
 ## Prerequisites
 
@@ -13,3 +13,9 @@ Before setting up, you should assign a static IP address/DHCP reservation on you
 The username and password required for this integration are the same credentials you use to log in to the Control4 mobile app and the customer portal at [https://customer.control4.com/](https://customer.control4.com/).
 
 {% include integrations/config_flow.md %}
+
+## Removing the integration
+
+This integration follows standard integration removal. No extra steps are required.
+
+{% include integrations/remove_device_service.md %}
