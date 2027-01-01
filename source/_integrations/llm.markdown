@@ -36,6 +36,27 @@ To avoid this:
 - For everyday voice control, use a separate {% term assistant %} whose conversation agent only uses **Device control**. For the steps, refer to [Setting up a separate assistant for the Home Assistant AI tools](#setting-up-a-separate-assistant-for-the-home-assistant-ai-tools).
 {% endimportant %}
 
+## How conversation agents use AI tools
+
+A {% term "conversation agent" %} that only uses **Device control** gets all the {% term "AI tools" %} in that set, and uses them directly.
+
+Other sets can contain many more AI tools.
+If you select any set other than **Device control**, the conversation agent gets these two tools instead:
+
+- **Search functions** (`search`): Finds the AI tools that fit your request, in all the sets you selected.
+- **Execute code** (`execute`): Runs Python code that the conversation agent writes. The code uses the AI tools that the conversation agent found.
+
+This way, the conversation agent doesn't need to read the description of every AI tool.
+It can also combine several AI tools in one step.
+For example, it can look up the history of all your temperature sensors, and only return the highest value.
+
+Home Assistant runs the code in a sandbox, which is a closed-off environment.
+The code can't access your files or the network.
+It can only use the AI tools in the sets you selected.
+
+You don't need to set anything up for this.
+{% term "AI apps" %} that connect through the [Model Context Protocol](/integrations/mcp_server/) integration aren't affected, and use the AI tools directly.
+
 ## What the Home Assistant AI tools can do
 
 The Home Assistant {% term "AI tools" %} can read the state of every entity, the status of your {% term integrations %}, your logs, and the history of your sensors. They can also read the configuration of your automations, scripts, scenes, and blueprints, and the traces of your automations and scripts. For the full list, refer to [List of Home Assistant AI tools](#list-of-home-assistant-ai-tools).
@@ -123,7 +144,12 @@ To set up a separate assistant for the Home Assistant AI tools:
 
 You don't call these tools yourself. When you ask the {% term "conversation agent" %} something, it decides which tools to call. You can't select single tools. You give the conversation agent the entire set, as described in [Adding the Home Assistant AI tools to your conversation agent](#adding-the-home-assistant-ai-tools-to-your-conversation-agent).
 
-The **Home Assistant** set of {% term "AI tools" %} contains the AI tools in the following sections. Each entry starts with the title of the tool, followed by its ID. The {% term Assist %} dialog shows the ID under **Show details**. Many tools do something that you can also do yourself in the UI, without a conversation agent. Where you can, the entry says how. For example, you can check what the conversation agent tells you.
+The **Home Assistant** set of {% term "AI tools" %} contains the AI tools in the following sections.
+Each entry starts with the title of the tool, followed by its ID.
+In the {% term Assist %} dialog, under **Show details**, you can find the ID in the code of the [`execute` tool](#how-conversation-agents-use-ai-tools).
+Many tools do something that you can also do yourself in the UI, without a conversation agent.
+Where you can, the entry says how.
+For example, you can check what the conversation agent tells you.
 
 #### General AI tools
 
@@ -425,7 +451,8 @@ If you removed the integration that added a set of AI tools, open the settings o
 
 ### Symptom: The conversation agent can't tell you the past values of an entity
 
-You ask the {% term "conversation agent" %} about the past values of an {% term entity %}, and it can't answer. Under **Show details** in the {% term Assist %} dialog, the result of `history__get_history` says "No statistics are recorded for this ID."
+You ask the {% term "conversation agent" %} about the past values of an {% term entity %}, and it can't answer.
+Under **Show details** in the {% term Assist %} dialog, the code of the `execute` tool uses `history__get_history`, and the result says "No statistics are recorded for this ID."
 
 #### Description
 
