@@ -68,6 +68,7 @@ output: "Friday, March 15"
 - Templates using `now()` re-evaluate once per minute, not continuously. Second-level precision in conditions won't react immediately.
 - The returned datetime is timezone-aware and uses the Home Assistant configured time zone. Use [`utcnow()`](/template-functions/utcnow/) when you need UTC.
 - `weekday()` returns 0 for Monday through 6 for Sunday, not starting at 1.
+- Weekday and month names from `strftime`, such as those produced by `%A` and `%B`, are always in English, regardless of the language set in your Home Assistant profile.
 
 {% include template_functions/try_it.md %}
 
