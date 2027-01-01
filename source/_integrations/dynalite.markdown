@@ -28,6 +28,9 @@ Since Philips Dynalite has virtually no auto-discover capabilities, once it is a
 
 There are global setup parameters and advanced parameters that should normally be left as is. The most important part is defining the areas. Each area normally corresponds to a room or function. They have to be added manually via the UI and match the setup of the existing dynalite installation.
 
+If you have more than one Dynalite network, add the integration once for the gateway of each network.
+Gateways can share a host if they use different ports, for example, behind one address with port forwarding.
+
 ## Changing the gateway's address
 
 If the IP address or port of your Dynalite gateway changes, or you replace it with another gateway on the same Dynalite network, you can update the address without removing the integration.
@@ -38,6 +41,7 @@ Your areas, presets, and entities are kept.
 3. Enter the new host and port, then select **Submit**.
 
 If the gateway's host changed, also update any automations and scripts that set the `host` field in a `dynalite_preset` or `dynalite_packet` event trigger, or in a Dynalite action. If only the port changed, you don't need to update them.
+Automations and scripts that use `entry_id` in an event trigger, or `config_entry_id` in an action, keep working with the new address.
 
 ## Initial configuration and discovery
 
@@ -58,17 +62,19 @@ The initial process can be a bit time consuming and tedious, but it only has to 
 
 Event `dynalite_preset` is fired every time a preset is selected in a given Dynalite area.
 
-| Field    | Description                           |
-| -------- | ------------------------------------- |
-| `host`   | Host IP of the Dynalite gateway       |
-| `area`   | Area number where preset was selected |
-| `preset` | The specific preset that was selected |
+| Field      | Description                                                                         |
+| ---------- | ----------------------------------------------------------------------------------- |
+| `entry_id` | ID of the gateway's config entry. It doesn't change when the gateway's address does |
+| `host`     | Host IP of the Dynalite gateway                                                     |
+| `area`     | Area number where preset was selected                                               |
+| `preset`   | The specific preset that was selected                                               |
 
 ### Event `dynalite_packet`
 
 Event `dynalite_packet` is fired whenever there is a packet on the Dynalite network.
 
-| Field    | Description                                                             |
-| -------- | ----------------------------------------------------------------------- |
-| `host`   | Host IP of the Dynalite gateway                                         |
-| `packet` | List of integers representing the 8-byte packet, including the checksum |
+| Field      | Description                                                                         |
+| ---------- | ----------------------------------------------------------------------------------- |
+| `entry_id` | ID of the gateway's config entry. It doesn't change when the gateway's address does |
+| `host`     | Host IP of the Dynalite gateway                                                     |
+| `packet`   | List of integers representing the 8-byte packet, including the checksum             |
