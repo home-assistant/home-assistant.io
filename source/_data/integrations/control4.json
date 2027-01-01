@@ -18,7 +18,8 @@
     "climate",
     "cover",
     "light",
-    "media_player"
+    "media_player",
+    "sensor"
   ],
   "discovery": [
     "ssdp"
