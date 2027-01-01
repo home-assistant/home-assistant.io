@@ -104,7 +104,7 @@ The [Dispatch battery power](/actions/teslemetry.dispatch_battery_power/) action
 
 The **Grid export limit** and **Grid import limit** numbers set the most power, in kW, that your site may send to or draw from the grid, and the **Solar curtailment** switch sets whether your Powerwall may reduce solar production to stay within the export limit. On a paired energy site, they're sent directly to your Powerwall, whatever firmware it runs. Otherwise, they're sent through Teslemetry, so they only appear on an energy site with local control or that Teslemetry is paired with. The **Solar curtailment** switch also needs an energy site that reports solar. A limit shows as unknown when no limit is set on your Powerwall. The **Solar curtailment** state is read from your Powerwall, so it's unknown on an energy site without local control.
 
-A paired energy site also gets the voltage and current of each solar string connected to your primary Powerwall 3, such as **PV string A voltage** and **PV string A current**. Like the other **Local** entities, each one is only created when your Powerwall reports its value.
+A paired energy site also gets the voltage, current, and state of each solar string connected to your primary Powerwall 3, such as **PV string A voltage** and **PV string A current**. Like the other **Local** entities, each one is only created when your Powerwall reports its value.
 
 A paired energy site also gets two diagnostic sensors for its Powerwalls: **Energy left**, the energy stored in them, and **Total pack energy**, their total capacity. **Total pack energy** is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
 Tesla's cloud doesn't report these values, so unlike the other **Local** entities, both are created for every paired energy site.
@@ -409,9 +409,12 @@ Only vehicle controls send commands over Bluetooth. While a paired vehicle that 
 |Sensor|Consumer imported from generator|No|Polling|
 |Sensor|Consumer imported from grid|No|Polling|
 |Sensor|Consumer imported from solar|No|Polling|
+|Sensor|Country|No|Local|
+|Sensor|Distributor|No|Local|
 |Sensor|Energy left|Yes|Local|
 |Sensor|Generator exported|Yes|Polling|
 |Sensor|Generator power|No|Polling|
+|Sensor|Grid code|No|Local|
 |Sensor|Grid exported|Yes|Polling|
 |Sensor|Grid exported from battery|No|Polling|
 |Sensor|Grid exported from generator|No|Polling|
@@ -425,17 +428,24 @@ Only vehicle controls send commands over Bluetooth. While a paired vehicle that 
 |Sensor|Island status|Yes|Polling|
 |Sensor|Load power|Yes|Polling|
 |Sensor|Percentage charged|Yes|Polling|
+|Sensor|PV power|Yes|Local|
 |Sensor|PV string A current|Yes|Local|
+|Sensor|PV string A state|Yes|Local|
 |Sensor|PV string A voltage|Yes|Local|
 |Sensor|PV string B current|Yes|Local|
+|Sensor|PV string B state|Yes|Local|
 |Sensor|PV string B voltage|Yes|Local|
 |Sensor|PV string C current|Yes|Local|
+|Sensor|PV string C state|Yes|Local|
 |Sensor|PV string C voltage|Yes|Local|
 |Sensor|PV string D current|Yes|Local|
+|Sensor|PV string D state|Yes|Local|
 |Sensor|PV string D voltage|Yes|Local|
 |Sensor|PV string E current|Yes|Local|
+|Sensor|PV string E state|Yes|Local|
 |Sensor|PV string E voltage|Yes|Local|
 |Sensor|PV string F current|Yes|Local|
+|Sensor|PV string F state|Yes|Local|
 |Sensor|PV string F voltage|Yes|Local|
 |Sensor|Solar exported|No|Polling|
 |Sensor|Solar generated|Yes|Polling|
