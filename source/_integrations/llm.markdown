@@ -38,12 +38,13 @@ To avoid this:
 
 ## How conversation agents use AI tools
 
-A {% term "conversation agent" %} that only uses **Device control** gets all the {% term "AI tools" %} in that set, and uses them directly.
+A {% term "conversation agent" %} always uses the {% term "AI tools" %} in the **Device control** set directly.
 
 Other sets can contain many more AI tools.
-If you select any set other than **Device control**, the conversation agent gets these two tools instead:
+If the other sets you selected have 20 AI tools or fewer in total, the conversation agent uses those directly too.
+If they have more than 20, the conversation agent gets these two tools instead of the AI tools in those sets:
 
-- **Search functions** (`search`): Finds the AI tools that fit your request, in all the sets you selected.
+- **Search functions** (`search`): Finds the AI tools that fit your request.
 - **Execute code** (`execute`): Runs Python code that the conversation agent writes. The code uses the AI tools that the conversation agent found.
 
 This way, the conversation agent doesn't need to read the description of every AI tool.
@@ -52,7 +53,7 @@ For example, it can look up the history of all your temperature sensors, and onl
 
 Home Assistant runs the code in a sandbox, which is a closed-off environment.
 The code can't access your files or the network.
-It can only use the AI tools in the sets you selected.
+It can only use the AI tools in those sets.
 
 You don't need to set anything up for this.
 

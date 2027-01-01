@@ -121,5 +121,4 @@ To check that the conversation agent uses your script:
 4. Above the answer, select **Show details**.
    - Result: The details list the AI tools that the conversation agent used, with the values it passed and the result it got back. Your script appears as `script__` followed by the part of its entity ID after `script.`. Its result contains the content of the response variable of the script.
    - For example, `script.play_music` appears as `script__play_music`.
-   - If the conversation agent also has sets of AI tools other than **Device control** selected, your script can appear in the code of the [`execute` tool](/integrations/llm/#how-conversation-agents-use-ai-tools) instead.
    - If **Show details** is missing, the conversation agent didn't use any AI tools, so it didn't run your script. In that case, [check the description of the script](#adding-a-description-to-your-script).
