@@ -9,7 +9,9 @@ related_actions:
 
 The **TP-Link Smart Home: Sequence effect** action plays a repeating sequence of colors on a TP-Link light strip. Unlike the random effect, you define the exact colors and the order they appear in, and the light steps through them in sequence.
 
-This effect is available on devices that support light effects, such as bulbs and light strips, except for [Kasa bulbs](/integrations/tplink/#no-light-effects-on-kasa-bulbs). Colors are expressed as HSV sequences, where each value is hue, saturation, and brightness.
+This effect is only available on Kasa and Tapo light strips.
+Bulbs don't support it, including Tapo bulbs that have built-in light effects.
+Colors are expressed as HSV sequences, where each value is hue, saturation, and brightness.
 
 {% include actions/ui_header.md %}
 
@@ -133,7 +135,7 @@ direction:
 
 ## Good to know
 
-- Light effects are only available on supported devices, such as bulbs and light strips. Kasa bulbs do not support them.
+- This action only works on light strips. Bulbs don't support it, even Tapo bulbs that offer built-in light effects.
 - Colors use HSV sequences, where each value is hue, saturation, and brightness.
 
 {% include actions/try_it.md %}
