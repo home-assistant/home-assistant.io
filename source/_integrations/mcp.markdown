@@ -69,7 +69,7 @@ The next time you talk to this conversation agent, it can use the AI tools from 
 Home Assistant acts as a client to the MCP server you specify.
 It connects to the MCP server and asks for the list of tools it offers.
 These tools are then made available to Home Assistant conversation agents as AI tools.
-The conversation agent searches for the tools it needs, and writes code that uses them.
+Most conversation agents search for the tools they need, and write code that uses them.
 For details, refer to [How conversation agents use AI tools](/integrations/llm/#how-conversation-agents-use-ai-tools).
 For more details on the protocol, refer to the [Model Context Protocol introduction](https://modelcontextprotocol.io/introduction#general-architecture).
 

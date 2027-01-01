@@ -55,6 +55,12 @@ The code can't access your files or the network.
 It can only use the AI tools in the sets you selected.
 
 You don't need to set anything up for this.
+
+Conversation agents of the [Anthropic](/integrations/anthropic/) integration don't get these two tools.
+They get all the AI tools in the sets you selected, and use them directly.
+To let Claude search for the AI tools it needs, turn on [**Enable tool search tool**](/integrations/anthropic/#tools) in the settings of the conversation agent.
+Claude Haiku models don't have this option.
+
 {% term "AI apps" %} that connect through the [Model Context Protocol](/integrations/mcp_server/) integration aren't affected, and use the AI tools directly.
 
 ## What the Home Assistant AI tools can do
@@ -146,7 +152,7 @@ You don't call these tools yourself. When you ask the {% term "conversation agen
 
 The **Home Assistant** set of {% term "AI tools" %} contains the AI tools in the following sections.
 Each entry starts with the title of the tool, followed by its ID.
-In the {% term Assist %} dialog, under **Show details**, you can find the ID in the code of the [`execute` tool](#how-conversation-agents-use-ai-tools).
+In the {% term Assist %} dialog, under **Show details**, you can find the ID as the name of a tool, or in the code of the [`execute` tool](#how-conversation-agents-use-ai-tools).
 Many tools do something that you can also do yourself in the UI, without a conversation agent.
 Where you can, the entry says how.
 For example, you can check what the conversation agent tells you.
@@ -452,7 +458,7 @@ If you removed the integration that added a set of AI tools, open the settings o
 ### Symptom: The conversation agent can't tell you the past values of an entity
 
 You ask the {% term "conversation agent" %} about the past values of an {% term entity %}, and it can't answer.
-Under **Show details** in the {% term Assist %} dialog, the code of the `execute` tool uses `history__get_history`, and the result says "No statistics are recorded for this ID."
+Under **Show details** in the {% term Assist %} dialog, the conversation agent used `history__get_history`, directly or in the code of the `execute` tool, and the result says "No statistics are recorded for this ID."
 
 #### Description
 
