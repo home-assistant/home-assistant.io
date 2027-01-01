@@ -184,6 +184,8 @@ All switches are disabled by default.
   - **Description**: Sets the sensor type of each channel to leaf wetness or soil moisture
   - **Available for**: Hobby Boards moisture meter (`EF`)
 
+{% include integrations/actions.md %}
+
 ## 1-Wire automation examples
 
 1-Wire sensors and switches are often used to monitor and control things around the house.
