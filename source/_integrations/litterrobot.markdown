@@ -31,6 +31,7 @@ Password:
 | ----------------------------- | --------------- | ----------------------------------------------------------------------------------------------------------- |
 | Litter box                    | `vacuum`        | Main entity that represents a Litter-Robot unit.                                                            |
 | Night light                   | `light`         | Controls the night light's color, brightness, and on and off state, only for Litter-Robot 5.                 |
+| Hopper                        | `switch`        | Enables or disables an attached LitterHopper, only for Litter-Robot 4. Disabled by default.                 |
 | Night light mode              | `switch`        | When turned on, automatically turns on the night light in darker settings, only for Litter-Robot 3.         |
 | Panel lockout                 | `switch`        | When turned on, disables the buttons on the unit to prevent changes to settings.                            |
 | Sleep mode (per day)          | `switch`        | Enable or disable each day of the week's sleep schedule, only for Litter-Robot 5.                           |
