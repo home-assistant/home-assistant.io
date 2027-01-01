@@ -89,8 +89,9 @@ The binary sensor platform provides the following functionality:
 The button platform provides the following functionality:
 
 - stop the current cooking program for an oven cavity
-- stop the current cooking program for a microwave
-- cancel the microwave kitchen timer
+- stop the current cooking program for a microwave while a cook is running
+- start the microwave kitchen timer
+- cancel the microwave kitchen timer while it is running
 
 ### Climate
 
@@ -128,7 +129,7 @@ The number platform provides the following entity for ovens:
 
 The number platform provides the following entity for microwaves:
 
-- **Kitchen timer**: Starts the kitchen timer for the selected duration, in seconds.
+- **Kitchen timer**: Sets the kitchen timer duration, in seconds. Use **Start kitchen timer** to start it.
 
 {% important %}
 If the oven is idle, setting the target temperature starts a bake cycle at the set temperature.
