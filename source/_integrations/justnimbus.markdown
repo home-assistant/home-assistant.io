@@ -43,6 +43,7 @@ ZIP code:
 {% endconfiguration_basic %}
 
 To update the host and port for a local connection, or the ZIP code for a cloud connection, go to {% my integrations title="**Settings** > **Devices & services**" %}, select **JustNimbus**, select the {% icon "mdi:dots-vertical" %} menu on your entry, and select **Reconfigure**.
+The **Client ID** cannot be changed during reconfiguration; to connect a different client ID, remove and re-add the integration.
 
 ## Supported functionality
 
@@ -85,6 +86,44 @@ When connected via the cloud, the integration creates the following diagnostic s
 - **Reservoir capacity**, in `L`
 - **Total saved**, total water saved, in `L`
 - **Total use**, total water used, in `L`
+
+## JustNimbus automation examples
+
+You can use the sensors from the **JustNimbus** integration to monitor your rainwater harvesting system and alert you when attention is needed.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Getting notified when a system error occurs
+
+When connected locally, the **System error** sensor reports `0` during normal operation and a non-zero error code if the controller detects a fault.
+This automation sends a notification as soon as an error code is reported.
+
+- **Trigger**: Numeric state
+  - **Entity**: JustNimbus System error (`sensor.justnimbus_system_error`)
+  - **Above**: `0`
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+
+{% details "YAML example for system error notifications" %}
+
+{% example %}
+automation: |
+  alias: "Notify on JustNimbus system error"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.justnimbus_system_error
+      above: 0
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: >
+          JustNimbus reported system error
+          {{ states('sensor.justnimbus_system_error') }}.
+{% endexample %}
+
+{% enddetails %}
 
 ## Data updates
 
