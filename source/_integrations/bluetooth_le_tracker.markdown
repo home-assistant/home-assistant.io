@@ -2,30 +2,18 @@
 description: Instructions for integrating bluetooth low-energy tracking within Home Assistant.
 ha_release: 0.27
 ha_domain: bluetooth_le_tracker
-related:
-  - docs: /docs/configuration/
-    title: Configuration file
+
 ---
 
-This {% term integration %} discovers new devices on boot and in regular intervals and tracks Bluetooth low-energy devices periodically based on interval_seconds value. It is not required to pair the devices with each other.
 
-Devices discovered are stored with 'BLE_' as the prefix for device mac addresses in `known_devices.yaml`.
+The **Bluetooth LE Tracker** {% term integration %} tracks the presence of Bluetooth low-energy (BLE) devices using Bluetooth advertisements received by Home Assistant. You do not need to pair the devices with Home Assistant.
 
-## Setup
+Each configured device provides a device_tracker entity, and an optional battery attribute. Home Assistant sets the tracker to home while the device is advertising, and away after its advertisement becomes stale.
+
 
 This {% term integration %} requires the [Bluetooth](/integrations/bluetooth) integration to be enabled and functional.
 
-## Configuration
-
-To use the Bluetooth tracker in your installation, add the following to your {% term "`configuration.yaml`" %} file.
-{% include integrations/restart_ha_after_config_inclusion.md %}
-
-```yaml
-# Example configuration.yaml entry
-device_tracker:
-  - platform: bluetooth_le_tracker
-```
-
+{% include integrations/config_flow.md %}
 {% configuration %}
 track_new_devices:
   description: If new discovered devices are tracked by default.
@@ -37,16 +25,6 @@ track_battery:
   required: false
   default: false
   type: boolean
-track_battery_interval:
-  description: "Minimum interval between battery status checks for tracked devices. The battery status is checked at most once per interval. Ignored if `track_battery` is `false`. Accepts a time period, for example, `\"01:00:00\"` for one hour, or a mapping nested under `track_battery_interval`, for example `track_battery_interval:` followed by `days: 1` on the next indented line."
-  required: false
-  default: "24:00:00"
-  type: time
-interval_seconds:
-  description: Seconds between each scan for new devices.
-  required: false
-  default: 12
-  type: integer
 {% endconfiguration %}
 
 As some BT LE devices change their MAC address regularly, a new device is only discovered when it has been seen 5 times.
@@ -55,3 +33,16 @@ Some BTLE devices, such as fitness trackers, are only visible to the devices tha
 Enabling the battery tracking might slightly decrease the duration of the battery, but since this is only done at most once a day, this shouldn't be noticeable. Not all devices offer battery status information; if the information is not available, the integration will only try once at startup.
 
 For additional configuration variables check the [Device tracker page](/integrations/device_tracker/).
+
+## Migrating from YAML
+
+The `bluetooth_le_tracker` device tracker platform in {% term "`configuration.yaml`" %} is deprecated and will be removed in Home Assistant 2027.5. Existing devices and settings are not migrated automatically.
+
+Before migrating, record the Bluetooth addresses and entity IDs from `known_devices.yaml`, as well as the `track_new_devices` and `track_battery` settings from your configuration. The legacy `interval_seconds` and `track_battery_interval` settings are no longer configurable.
+
+1. Remove the `bluetooth_le_tracker` platform from the `device_tracker` section of `configuration.yaml`. While it remains configured, it continues adding devices to `known_devices.yaml`.
+2. Remove the migrated device entries from `known_devices.yaml`, then restart Home Assistant. The legacy entity IDs remain in use until the restart.
+3. Set up Bluetooth LE Tracker from the UI, configure the scanner options, and add each device.
+4. If needed, change the new device tracker entity IDs to the IDs from `known_devices.yaml`.
+
+When migrating battery tracking, configure it on each device. Battery level is provided as an attibute on the device_tracker entity.
