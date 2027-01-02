@@ -5,7 +5,7 @@ domain: collection_image
 description: "Update the image entity to the last image from the configured media."
 ---
 
-Use this action to select the last image from the configured media for a collection image entity.
+Use this action to select the last image from the configured media for an Image Collection entity.
 
 {% include actions/ui_header.md %}
 
@@ -15,8 +15,8 @@ To update the image from an automation or a script:
 2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
 3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
 4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select your collection_image entity.
-6. From the actions shown for that target, under **Collection image**, select **Select last**.
+5. Select what you want to control. Under **By target** (see [Targets](#targets)), select your Image Collection helper's image entity.
+6. From the actions shown for that target, under **Image Collection**, select **Select last**.
 7. Select **Save**.
 
 ### Options in the UI
@@ -34,7 +34,7 @@ action: |
     entity_id: image.my_photos
 {% endexample %}
 
-{% include actions/targets.md entity_type="Collection image entity" example="image.my_photos" %}
+{% include actions/targets.md entity_type="Image Collection entity" example="image.my_photos" %}
 
 {% include actions/try_it.md %}
 
