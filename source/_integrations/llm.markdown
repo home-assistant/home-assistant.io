@@ -44,8 +44,11 @@ Other sets can contain many more AI tools.
 If the other sets you selected have 20 AI tools or fewer in total, the conversation agent uses those directly too.
 If they have more than 20, the conversation agent gets these two tools instead of the AI tools in those sets:
 
-- **Search functions** (`search`): Finds the AI tools that fit your request.
-- **Execute code** (`execute`): Runs Python code that the conversation agent writes. The code uses the AI tools that the conversation agent found.
+- **Find functions** (`find_functions`): Finds the AI tools that fit your request.
+- **Run code** (`run_code`): Runs Python code that the conversation agent writes. The code uses the AI tools that the conversation agent found.
+
+The AI tool `search__search`, which finds entities, devices, and areas, always stays available directly.
+It doesn't count toward the 20.
 
 This way, the conversation agent doesn't need to read the description of every AI tool.
 It can also combine several AI tools in one step.
@@ -53,7 +56,7 @@ For example, it can look up the history of all your temperature sensors, and onl
 
 Home Assistant runs the code in a sandbox, which is a closed-off environment.
 The code can't access your files or the network.
-It can only use the AI tools in those sets.
+It can only use the AI tools in the sets you selected.
 
 You don't need to set anything up for this.
 
@@ -152,7 +155,7 @@ You don't call these tools yourself. When you ask the {% term "conversation agen
 
 The **Home Assistant** set of {% term "AI tools" %} contains the AI tools in the following sections.
 Each entry starts with the title of the tool, followed by its ID.
-In the {% term Assist %} dialog, under **Show details**, you can find the ID as the name of a tool, or in the code of the [`execute` tool](#how-conversation-agents-use-ai-tools).
+In the {% term Assist %} dialog, under **Show details**, you can find the ID as the name of a tool, or in the code of the [`run_code` tool](#how-conversation-agents-use-ai-tools).
 Many tools do something that you can also do yourself in the UI, without a conversation agent.
 Where you can, the entry says how.
 For example, you can check what the conversation agent tells you.
@@ -458,7 +461,7 @@ If you removed the integration that added a set of AI tools, open the settings o
 ### Symptom: The conversation agent can't tell you the past values of an entity
 
 You ask the {% term "conversation agent" %} about the past values of an {% term entity %}, and it can't answer.
-Under **Show details** in the {% term Assist %} dialog, the conversation agent used `history__get_history`, directly or in the code of the `execute` tool, and the result says "No statistics are recorded for this ID."
+Under **Show details** in the {% term Assist %} dialog, the conversation agent used `history__get_history`, directly or in the code of the `run_code` tool, and the result says "No statistics are recorded for this ID."
 
 #### Description
 
