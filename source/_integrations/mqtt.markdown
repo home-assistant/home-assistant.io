@@ -116,8 +116,7 @@ The default works for most setups.
 Only change this setting if you need to, for example, if a firewall or proxy closes idle connections within 60 seconds.
 
 Your broker can set a different keep alive time, which Home Assistant then uses instead.
-Home Assistant keeps using that time when it reconnects, even if the broker no longer sets one.
-To go back to the keep alive time you configured, reload the MQTT integration.
+If your broker no longer sets one, reload the MQTT integration to go back to the time you configured.
 
 #### Broker certificate validation
 
