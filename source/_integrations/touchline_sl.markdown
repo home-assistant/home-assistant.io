@@ -31,3 +31,44 @@ For each zone, the integration exposes the following diagnostic sensor:
 | Sensor | Description |
 |--------|-------------|
 | Battery | Battery level of the wireless thermostat. Wired thermostats will report this sensor as unknown. |
+
+### Select
+
+On a supported controller, open the controller device in {% my integrations title="**Settings** > **Devices & services**" %} and use **Operating mode** to change how all its zones operate:
+
+- **Normal**: Each zone follows its own settings, including its selected schedule.
+- **Holiday**: Uses the configured holiday temperatures.
+- **Economy**: Uses the configured economy temperatures.
+- **Comfort**: Uses the configured comfort temperatures.
+
+The preset temperatures are configured on the controller and may vary by installation.
+Changing the operating mode does not edit zone schedules or climate presets.
+Select **Normal** to resume ordinary zone operation.
+
+## Roth Touchline SL automation examples
+
+### Automation: Set Holiday mode or resume Normal mode
+
+Use the **Select option** action in the automation editor and target the controller's **Operating mode** entity.
+Choose **Holiday** when you leave, or **Normal** to resume your regular zone settings when you return.
+If you edit the action in YAML, replace the example entity ID with your own.
+
+{% example %}
+action: |
+  action: select.select_option
+  target:
+    entity_id: select.roth_touchline_sl_operating_mode
+  data:
+    option: holiday
+{% endexample %}
+
+To resume Normal mode, use:
+
+{% example %}
+action: |
+  action: select.select_option
+  target:
+    entity_id: select.roth_touchline_sl_operating_mode
+  data:
+    option: normal
+{% endexample %}
