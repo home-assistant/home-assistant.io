@@ -31,7 +31,7 @@ When you open Radio Browser, you can find stations in several ways:
 - **By Category**: Stations grouped by genre and topic tags, such as news, jazz, or classical.
 - **By Language**: Stations grouped by the language they broadcast in.
 - **Local stations**: Stations broadcasting close to your Home Assistant location.
-- **Country list**: Stations grouped by country.
+- **By Country**: Stations grouped by continent, then by country.
 
 ## Examples
 
@@ -81,7 +81,7 @@ The stream of a station can be down, or in a format your media player does not s
 
 ### Local stations is empty
 
-**Local stations** needs your home location and country. Set them under {% my general title="**Settings** > **System** > **General**" %}. If it is still empty, there are no stations with a location within 100 kilometers of your home in the directory; you can still find them under **Country list**.
+The **Local stations** list needs your home location and country. Set them under {% my general title="**Settings** > **System** > **General**" %}. If it is still empty, there are no stations with a location within 100 kilometers of your home in the directory; you can still find them under **By Country**, by selecting the relevant continent and country.
 
 ### The details of a station are wrong
 
