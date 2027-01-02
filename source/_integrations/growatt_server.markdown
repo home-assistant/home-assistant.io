@@ -52,6 +52,8 @@ The integration supports two authentication methods:
 - **Username and password**: Use your Growatt account credentials for authentication.
 - **API token**: Use an API token for authentication. This is the officially supported method by Growatt and offers better security, more features, and improved stability. Not all inverter models are supported yet—check the **Compatibility** section below to confirm your inverter is supported.
 
+To switch from username and password to an API token, remove the integration and add it again using the token.
+
 ### Obtaining an API token
 
 You can generate an API token using either the web interface or the ShinePhone mobile app.
@@ -104,6 +106,8 @@ Authentication using API token is currently supported for the following inverter
 **MAX devices**: Inverters reported by the Growatt V1 API as MAX (type 4) devices, including some MOD inverters.
 
 **MID 11-30KTL3-XH Series**: 11KTL3-XH, 12KTL3-XH, 13KTL3-XH, 15KTL3-XH, 17KTL3-XH, 20KTL3-XH, 25KTL3-XH, 30KTL3-XH
+
+**TL3-S Series**: 7000TL3-S
 
 **SPH 3000-6000 Series**: SPH 3000, SPH 3600, SPH 4000, SPH 4600, SPH 5000, SPH 6000
 
