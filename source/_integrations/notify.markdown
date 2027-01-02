@@ -1,6 +1,8 @@
 ---
 description: Instructions on how to add user notifications to Home Assistant.
 ha_release: 0.7
+ha_categories:
+  - messaging_notifications
 ha_domain: notify
 ---
 
