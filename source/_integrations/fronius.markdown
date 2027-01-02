@@ -258,7 +258,6 @@ Replace the entity IDs with the ones of your SolarNet photovoltaics power sensor
 {% example %}
 automation: |
   alias: "Toggle a switch on solar production"
-  description: "Turn on switch above 1000 W PV power, turn it off below 50 W."
   triggers:
     - trigger: state
       entity_id: sensor.solarnet_power_photovoltaics

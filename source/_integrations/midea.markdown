@@ -107,7 +107,11 @@ The **Midea** {% term integration %} provides the following entities:
 - Light
 - Number
 - Select
-- Sensor: Various diagnostic sensors, including an error code sensor for air conditioners and dehumidifiers that shows the raw code the device reports. The error code sensor is disabled by default.
+- Sensor:
+  - On E1 dishwashers, the **Wash program** sensor shows the selected program, such as **Eco wash** or **Quick wash**.
+    Available programs vary by model.
+  - Various diagnostic sensors, including an error code sensor for air conditioners and dehumidifiers that shows the raw code the device reports.
+    The error code sensor is disabled by default.
 - Switch
 - Time
 - Water heater

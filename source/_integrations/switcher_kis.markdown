@@ -183,7 +183,7 @@ Start cooling the bedroom before you go to bed. Every day at 21:30, this automat
   - **At time**: 21:30
 - **Action**: Set thermostat target temperature
   - **Target**: Bedroom air conditioner (`climate.bedroom_air_conditioner`)
-  - **Temperature**: 24
+  - **Target temperature**: 24
   - **HVAC mode**: Cool
 
 {% details "YAML example for cooling the bedroom before bedtime" %}
@@ -267,7 +267,7 @@ automation: |
 
 {% enddetails %}
 
-### Show the remaining time as a countdown
+## Showing the remaining time as a countdown
 
 The **Shutdown time** sensor shows when the device will turn off. If you prefer a countdown in `HH:MM:SS` format, you can create a [template sensor](/integrations/template/) based on the **Shutdown time** sensor. The example below updates every 5 seconds and shows `00:00:00` when no timer is running. Replace `sensor.water_heater_shutdown_time` with the entity ID of your **Shutdown time** sensor.
 

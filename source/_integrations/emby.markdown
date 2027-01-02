@@ -47,7 +47,7 @@ For clients that support remote control, you can play, pause, stop, skip to the 
 
 ## Emby automation examples
 
-Here are a few ideas to get you started.
+The Emby media players let you control playback from your automations. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
 {% include docs/paste_yaml_tip.md %}
 
@@ -55,11 +55,18 @@ Here are a few ideas to get you started.
 
 Pause what's playing on the living room TV when someone rings the doorbell, so you don't miss anything.
 
-- **Trigger**: Doorbell turns on
-- **Condition**: The Emby media player is playing
-- **Action**: Media player: Pause
+- **Trigger**: State changed
+  - **Entity**: Doorbell (`binary_sensor.doorbell`)
+  - **To**: On
+- **Condition**: State
+  - **Entity**: Emby Living room TV (`media_player.emby_living_room_tv`)
+  - **State**: Playing
+- **Action**: Pause media
+  - **Target**: Emby Living room TV (`media_player.emby_living_room_tv`)
 
 {% details "YAML example for pausing playback when the doorbell rings" %}
+
+Replace the entity IDs with the ones of your doorbell and your Emby media player.
 
 {% example %}
 automation: |
@@ -84,10 +91,14 @@ automation: |
 
 Stop playback on the kids' tablet at bedtime.
 
-- **Trigger**: Time: 20:00
-- **Action**: Media player: Stop
+- **Trigger**: Time
+  - **At time**: `20:00`
+- **Action**: Stop media
+  - **Target**: Emby Kids tablet (`media_player.emby_kids_tablet`)
 
 {% details "YAML example for stopping playback at bedtime" %}
+
+Replace the entity ID with the one of your Emby media player.
 
 {% example %}
 automation: |

@@ -104,7 +104,7 @@ The [Dispatch battery power](/actions/teslemetry.dispatch_battery_power/) action
 
 The **Grid export limit** and **Grid import limit** numbers set the most power, in kW, that your site may send to or draw from the grid, and the **Solar curtailment** switch sets whether your Powerwall may reduce solar production to stay within the export limit. On a paired energy site, they're sent directly to your Powerwall, whatever firmware it runs. Otherwise, they're sent through Teslemetry, so they only appear on an energy site with local control or that Teslemetry is paired with. The **Solar curtailment** switch also needs an energy site that reports solar. A limit shows as unknown when no limit is set on your Powerwall. The **Solar curtailment** state is read from your Powerwall, so it's unknown on an energy site without local control.
 
-A paired energy site also gets the voltage and current of each solar string connected to your primary Powerwall 3, such as **PV string A voltage** and **PV string A current**. Like the other **Local** entities, each one is only created when your Powerwall reports its value.
+A paired energy site also gets the voltage, current, and state of each solar string connected to your primary Powerwall 3, such as **PV string A voltage** and **PV string A current**. Like the other **Local** entities, each one is only created when your Powerwall reports its value.
 
 A paired energy site also gets two diagnostic sensors for its Powerwalls: **Energy left**, the energy stored in them, and **Total pack energy**, their total capacity. **Total pack energy** is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
 Tesla's cloud doesn't report these values, so unlike the other **Local** entities, both are created for every paired energy site.
@@ -161,6 +161,7 @@ The new sensor doesn't add the unmeasured solar back, so it shows 0, not your ac
 
 These are the entities available in the Teslemetry integration. Not all entities are enabled by default, and not all values are always available.
 Entities in the device tracker platform specifically require the `Vehicle location` scope, and will appear unavailable otherwise.
+The Supercharger sensors require the `Vehicle Charging Management` scope. All except **Supercharger energy** are only created after the vehicle's first Supercharger session. Sessions billed by the minute have no energy value, so **Supercharger energy** doesn't include them.
 The **Charge on solar** switch and **Charge on solar lower limit** number are part of a Labs preview feature and only appear once you enable it, as described in [Charge on solar](#charge-on-solar) below.
 The **Enable keep accessory power** and **Disable keep accessory power** buttons are only created for vehicles on firmware 2025.38 or newer. The **Start battery preconditioning** and **Stop battery preconditioning** buttons are only created for vehicles on firmware 2026.44 or newer.
 
@@ -276,6 +277,7 @@ Only vehicle controls send commands over Bluetooth. While a paired vehicle that 
 |Select|Seat heater third row right|No|Polling|Yes|
 |Select|Steering wheel heater|Yes|Both|Yes|
 |Sensor|AC charging energy in|No|Streaming|No|
+|Sensor|AC charging power|No|Streaming|No|
 |Sensor|Battery level|Yes|Both|No|
 |Sensor|Battery range|Yes|Polling|No|
 |Sensor|BMS state|No|Streaming|No|
@@ -311,6 +313,10 @@ Only vehicle controls send commands over Bluetooth. While a paired vehicle that 
 |Sensor|HVAC power state|No|Streaming|No|
 |Sensor|Ideal battery range|No|Both|No|
 |Sensor|Inside temperature|Yes|Both|No|
+|Sensor|Last Supercharger cost|Yes|History|No|
+|Sensor|Last Supercharger energy|Yes|History|No|
+|Sensor|Last Supercharger location|Yes|History|No|
+|Sensor|Last Supercharger session|Yes|History|No|
 |Sensor|Left temperature request|No|Streaming|No|
 |Sensor|Lifetime energy gained regen|No||No|
 |Sensor|Miles since reset|No||No|
@@ -353,6 +359,8 @@ Only vehicle controls send commands over Bluetooth. While a paired vehicle that 
 |Sensor|Shift state|No|Both|No|
 |Sensor|Speed|No|Both|No|
 |Sensor|State of charge at arrival|No|Both|No|
+|Sensor|Supercharger cost (one per currency)|Yes|History|No|
+|Sensor|Supercharger energy|Yes|History|No|
 |Sensor|Time at arrival|Yes|Both|No|
 |Sensor|Time at full charge|Yes|Both|No|
 |Sensor|Time to arrival|Yes|Both|No|
@@ -409,9 +417,12 @@ Only vehicle controls send commands over Bluetooth. While a paired vehicle that 
 |Sensor|Consumer imported from generator|No|Polling|
 |Sensor|Consumer imported from grid|No|Polling|
 |Sensor|Consumer imported from solar|No|Polling|
+|Sensor|Country|No|Local|
+|Sensor|Distributor|No|Local|
 |Sensor|Energy left|Yes|Local|
 |Sensor|Generator exported|Yes|Polling|
 |Sensor|Generator power|No|Polling|
+|Sensor|Grid code|No|Local|
 |Sensor|Grid exported|Yes|Polling|
 |Sensor|Grid exported from battery|No|Polling|
 |Sensor|Grid exported from generator|No|Polling|
@@ -425,17 +436,24 @@ Only vehicle controls send commands over Bluetooth. While a paired vehicle that 
 |Sensor|Island status|Yes|Polling|
 |Sensor|Load power|Yes|Polling|
 |Sensor|Percentage charged|Yes|Polling|
+|Sensor|PV power|Yes|Local|
 |Sensor|PV string A current|Yes|Local|
+|Sensor|PV string A state|Yes|Local|
 |Sensor|PV string A voltage|Yes|Local|
 |Sensor|PV string B current|Yes|Local|
+|Sensor|PV string B state|Yes|Local|
 |Sensor|PV string B voltage|Yes|Local|
 |Sensor|PV string C current|Yes|Local|
+|Sensor|PV string C state|Yes|Local|
 |Sensor|PV string C voltage|Yes|Local|
 |Sensor|PV string D current|Yes|Local|
+|Sensor|PV string D state|Yes|Local|
 |Sensor|PV string D voltage|Yes|Local|
 |Sensor|PV string E current|Yes|Local|
+|Sensor|PV string E state|Yes|Local|
 |Sensor|PV string E voltage|Yes|Local|
 |Sensor|PV string F current|Yes|Local|
+|Sensor|PV string F state|Yes|Local|
 |Sensor|PV string F voltage|Yes|Local|
 |Sensor|Solar exported|No|Polling|
 |Sensor|Solar generated|Yes|Polling|
@@ -457,6 +475,25 @@ Only vehicle controls send commands over Bluetooth. While a paired vehicle that 
 |Sensor|Power|Yes|Polling|
 |Sensor|State|Yes|Polling|
 |Sensor|Vehicle|Yes|Polling|
+
+### Powerwall
+
+These entities only exist for energy sites paired for [local Powerwall control](#local-powerwall-control).
+The paired Powerwall and each of its expansion packs have their own device with these sensors.
+The AC, **Battery power**, and firmware sensors are only available on the **Powerwall** device of a paired Powerwall 3.
+
+|Domain|Name|Enabled|Data|
+|---|---|---|---|
+|Sensor|AC frequency|No|Local|
+|Sensor|AC power|Yes|Local|
+|Sensor|AC voltage AB|No|Local|
+|Sensor|AC voltage AN|No|Local|
+|Sensor|AC voltage BN|No|Local|
+|Sensor|Battery power|Yes|Local|
+|Sensor|Energy remaining|Yes|Local|
+|Sensor|Full pack energy|Yes|Local|
+|Sensor|PCH firmware|No|Local|
+|Sensor|PWS firmware|No|Local|
 
 ### Metadata
 
@@ -624,6 +661,7 @@ Teslemetry delivers data by streaming or polling, depending on the product. The 
 - **Polling**: the value comes from Teslemetry's cached vehicle data.
 - **Both**: the value can arrive by streaming or polling, depending on the vehicle and its configuration.
 - **Local**: the value is polled directly from your Powerwall over your local network. These entities only exist for energy sites paired for [local Powerwall control](#local-powerwall-control).
+- **History**: the value is read from Tesla's Supercharger history when Home Assistant starts, and every 6 hours.
 - **—** (em dash): the entity does not report data. Buttons send commands, so they have no data source.
 
 ### Vehicle data
@@ -638,7 +676,7 @@ The integration does not wake a sleeping vehicle to fetch data. Updates pause un
 
 Energy site live status, site information, tariffs, and energy history arrive through the Teslemetry data stream. If you've paired a Powerwall for [local control](#local-powerwall-control), Home Assistant also reads its live values directly over your local network every 5 seconds, and its backup reserve and operation mode every 30 seconds. Whenever your Powerwall can't be reached, Home Assistant uses the cloud values instead. Entity availability still follows the Teslemetry data stream.
 
-For an energy site paired for [local Powerwall control](#local-powerwall-control), the local status entities marked **Local**, such as **Grid OK**, are polled from your Powerwall's status every 10 seconds. The solar string entities, such as **PV string A voltage**, are polled from your Powerwall every 30 seconds.
+For an energy site paired for [local Powerwall control](#local-powerwall-control), the local status entities marked **Local**, such as **Grid OK**, are polled from your Powerwall's status every 10 seconds. The solar string entities, such as **PV string A voltage**, and the [Powerwall entities](#powerwall) are polled from your Powerwall every 30 seconds.
 
 The **Energy delivered** sensor of each Wall Connector is the energy it delivered on the current day, in the site's time zone. Teslemetry streams it while a Wall Connector at the site is charging, and once more after charging stops. A charging session counts on the day it started, so a session that continues past midnight adds to the previous day.
 

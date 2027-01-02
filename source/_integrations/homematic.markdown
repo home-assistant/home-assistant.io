@@ -255,6 +255,77 @@ To get the `homematic.keypress` event for some Homematic IP devices like WRC2 / 
 
 {% include integrations/actions.md %}
 
+## Integrating HMIP-DLD
+
+There is no available default integration for HMIP Doorlock (HMIP-DLD) in the current `pyhomematic` implementation.
+A workaround is to define a template lock in your configuration:
+
+```yaml
+# Example configuration.yaml entry
+template:
+  - lock:
+      - name: "Basedoor"
+        unique_id: basedoor
+        state: "{{ is_state('sensor.lock_status', 'locked') }}"
+        lock:
+          - action: homematic.set_device_value
+            data:
+              address: "002A1BE9A792D2"
+              channel: 1
+              param: LOCK_TARGET_LEVEL
+              value: 0
+        unlock:
+          - action: homematic.set_device_value
+            data:
+              address: "002A1BE9A792D2"
+              channel: 1
+              param: LOCK_TARGET_LEVEL
+              value: 1
+```
+
+## Detecting lost connections
+
+When the connection to your Homematic CCU or Homegear is lost, Home Assistant will stop getting updates from devices. This may happen after rebooting the CCU for example. Due to the nature of the communication protocol this cannot be handled automatically, so you must call *homematic.reconnect* in this case. That's why it is usually a good idea to check if your Homematic integrations are still updated properly, to detect connection losses. This can be done in several ways through an automation:
+
+- If you have a sensor which you know will be updated frequently (e.g., an outdoor temperature sensor, voltage sensor or light sensor) you could set up a helper binary sensor like this:
+
+```yaml
+template:
+  - binary_sensor:
+      - name: "Homematic is sending updates"
+        state: >-
+          {{ (now() - states.sensor.office_voltage.last_changed).seconds < 600 }}
+```
+
+  The important part is the `sensor.time` entity (from time_date integration). This will update the binary sensor on every change of the sensor and every minute. If the Homematic sensor does not send any updates anymore, the `sensor.time` will set the binary sensor to `off` 10 minutes after the last sensor update. This will trigger the [automation that reconnects when a sensor stops updating](#automation-reconnecting-when-a-sensor-stops-updating).
+
+- If you have a CCU you can also create a system variable on the CCU, which stores its last reboot time. Since Home Assistant can still refresh system variables from the CCU (even after a reboot) this is another option to call *homematic.reconnect*. Even though this option might look preferable to many since it does not rely on a sensor, **it is less fail-safe** than checking for updates of a sensor. Since the variable on the CCU is only changed on boot, any problem that causes the connection between Home Assistant and the CCU to break but will not result in a reboot will not be detected (eg. in case of networking issues). This is how this can be done:
+
+  1. Create a string variable **V_Last_Reboot** on the CCU
+
+  2. Create a new program on the CCU **without any conditions**, which executes the following *HM-Script* with a delay of 30 seconds. The script needs to be implemented within the section `Activity: Then`.
+
+     ```javascript
+     var obj = dom.GetObject("V_Last_Reboot");
+     string now = system.Date("%d.%m.%Y %H:%M:%S");
+     obj.State(now);
+     ```
+
+     The Homematic CCU will execute all active programs which meet their conditions (none in this case) on every reboot.
+
+  3. Set up a template sensor in Home Assistant, which contains the value of the system variable:
+
+     ```yaml
+     template:
+       - sensor:
+         - name: "v last reboot"
+           state: "{{ state_attr('sensor.ccu2_service_messages', 'V_Last_Reboot') or '01.01.1970 00:00:00' }}"
+           icon: "mdi:clock"
+     ```
+
+
+  4. Set up the [automation that reconnects after a CCU reboot](#automation-reconnecting-after-a-ccu-reboot).
+
 ## Homematic automation examples
 
 Use Homematic button events to control other devices, and the **Reconnect** action to restore the connection to your CCU or Homegear. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
@@ -342,77 +413,6 @@ automation: |
 {% endexample %}
 
 {% enddetails %}
-
-## Integrating HMIP-DLD
-
-There is no available default integration for HMIP Doorlock (HMIP-DLD) in the current `pyhomematic` implementation.
-A workaround is to define a template lock in your configuration:
-
-```yaml
-# Example configuration.yaml entry
-template:
-  - lock:
-      - name: "Basedoor"
-        unique_id: basedoor
-        state: "{{ is_state('sensor.lock_status', 'locked') }}"
-        lock:
-          - action: homematic.set_device_value
-            data:
-              address: "002A1BE9A792D2"
-              channel: 1
-              param: LOCK_TARGET_LEVEL
-              value: 0
-        unlock:
-          - action: homematic.set_device_value
-            data:
-              address: "002A1BE9A792D2"
-              channel: 1
-              param: LOCK_TARGET_LEVEL
-              value: 1
-```
-
-## Detecting lost connections
-
-When the connection to your Homematic CCU or Homegear is lost, Home Assistant will stop getting updates from devices. This may happen after rebooting the CCU for example. Due to the nature of the communication protocol this cannot be handled automatically, so you must call *homematic.reconnect* in this case. That's why it is usually a good idea to check if your Homematic integrations are still updated properly, to detect connection losses. This can be done in several ways through an automation:
-
-- If you have a sensor which you know will be updated frequently (e.g., an outdoor temperature sensor, voltage sensor or light sensor) you could set up a helper binary sensor like this:
-
-```yaml
-template:
-  - binary_sensor:
-      - name: "Homematic is sending updates"
-        state: >-
-          {{ (now() - states.sensor.office_voltage.last_changed).seconds < 600 }}
-```
-
-  The important part is the `sensor.time` entity (from time_date integration). This will update the binary sensor on every change of the sensor and every minute. If the Homematic sensor does not send any updates anymore, the `sensor.time` will set the binary sensor to `off` 10 minutes after the last sensor update. This will trigger the [automation that reconnects when a sensor stops updating](#automation-reconnecting-when-a-sensor-stops-updating).
-
-- If you have a CCU you can also create a system variable on the CCU, which stores its last reboot time. Since Home Assistant can still refresh system variables from the CCU (even after a reboot) this is another option to call *homematic.reconnect*. Even though this option might look preferable to many since it does not rely on a sensor, **it is less fail-safe** than checking for updates of a sensor. Since the variable on the CCU is only changed on boot, any problem that causes the connection between Home Assistant and the CCU to break but will not result in a reboot will not be detected (eg. in case of networking issues). This is how this can be done:
-
-  1. Create a string variable **V_Last_Reboot** on the CCU
-
-  2. Create a new program on the CCU **without any conditions**, which executes the following *HM-Script* with a delay of 30 seconds. The script needs to be implemented within the section `Activity: Then`.
-
-     ```javascript
-     var obj = dom.GetObject("V_Last_Reboot");
-     string now = system.Date("%d.%m.%Y %H:%M:%S");
-     obj.State(now);
-     ```
-
-     The Homematic CCU will execute all active programs which meet their conditions (none in this case) on every reboot.
-
-  3. Set up a template sensor in Home Assistant, which contains the value of the system variable:
-
-     ```yaml
-     template:
-       - sensor:
-         - name: "v last reboot"
-           state: "{{ state_attr('sensor.ccu2_service_messages', 'V_Last_Reboot') or '01.01.1970 00:00:00' }}"
-           icon: "mdi:clock"
-     ```
-
-
-  4. Set up the [automation that reconnects after a CCU reboot](#automation-reconnecting-after-a-ccu-reboot).
 
 ## Notifications
 

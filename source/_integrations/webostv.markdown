@@ -77,9 +77,6 @@ If you have an automation that uses the [TV turn on requested](/triggers/webostv
 Use an automation when Wake-on-LAN doesn't work for your setup, or you want to turn it on using [HDMI-CEC](/integrations/hdmi_cec/) or [infrared](/integrations/lg_infrared/).
 
 If a MAC address is known, the TV appears as **off** when it is off.
-If Wake-on-LAN is disabled on the TV or the wake-up packet cannot reach it, the TV may stay off without Home Assistant reporting an error.
-Enable Wake-on-LAN on the TV or create a turn-on automation to use another method.
-
 If no MAC address is known and no turn-on automation exists, the TV appears as **unavailable** when it is off.
 
 {% include integrations/actions.md %}
@@ -230,15 +227,53 @@ This integration uses the [SSDP](/integrations/ssdp) integration, which must be 
 
 ### Turning on the TV does not work
 
-On newer models (2025+), Wake-on-LAN may need to be enabled in the TV settings by going to **Settings** > **Support** > **IP control settings** > **Wake on LAN**.
-For other models (2017+) the same settings is under **Settings** > **General** > **Mobile TV On** > **Turn On Via WiFi**, see [these instructions](https://support.quanticapps.com/hc/en-us/articles/115005985729-How-to-turn-on-my-LG-Smart-TV-using-the-App-WebOS-).
+Check {% my repairs title="**Settings** > **System** > **Repairs**" %} for a message about your TV.
 
-If your TV doesn't report a MAC address, enter its MAC address in [Advanced Wake-on-LAN options](#advanced-wake-on-lan-options).
-If Home Assistant and the TV are on different subnets, set **Broadcast address** to the TV's subnet broadcast address.
-Your router and firewall must allow the wake-up packets from Home Assistant to reach the TV.
+{% details "The TV appears as unavailable when it is off" %}
 
-If the TV still does not turn on, use an automation with the [TV turn on requested](/triggers/webostv.turn_on/) trigger to use another turn-on method.
-This automation takes priority over the integration's Wake-on-LAN.
+#### Symptom
+
+Home Assistant asks you to set up a way to turn on your TV.
+
+##### Description
+
+Home Assistant connected to your TV but has no MAC address for Wake-on-LAN and no automation to turn on the TV.
+
+##### Resolution
+
+- If your TV supports Wake-on-LAN, enter its MAC address in [Advanced Wake-on-LAN options](#advanced-wake-on-lan-options).
+- Otherwise, create an automation with the [TV turn on requested](/triggers/webostv.turn_on/) trigger and an action that turns on your TV, such as sending an infrared command.
+
+Once you enter a MAC address or enable the automation, the repair issue clears and you can turn on the TV from Home Assistant.
+
+{% enddetails %}
+
+{% details "The TV stays off after a Wake-on-LAN request" %}
+
+#### Symptom
+
+Home Assistant asks you to check Wake-on-LAN on your TV.
+
+##### Description
+
+Home Assistant didn't detect the TV turning on within 30 seconds of the first Wake-on-LAN request.
+Trying again during those 30 seconds doesn't restart the timer.
+Wake-on-LAN may be disabled on the TV, or the wake-up packets may not be reaching it.
+
+##### Resolution
+
+1. Turn on the TV with its remote and check that Wake-on-LAN is enabled. The location of this setting varies by model.
+   - On models from 2025 or later, look under **Settings** > **Support** > **IP control settings** > **Wake on LAN**.
+   - On other models from 2017 or later, look under **Settings** > **General** > **Mobile TV On** > **Turn On Via WiFi**. See [these instructions](https://support.quanticapps.com/hc/en-us/articles/115005985729-How-to-turn-on-my-LG-Smart-TV-using-the-App-WebOS-).
+2. Check any MAC address you entered in [Advanced Wake-on-LAN options](#advanced-wake-on-lan-options).
+3. If Home Assistant and the TV are on different subnets, set **Broadcast address** to the broadcast address of the TV's subnet.
+   Make sure your router and firewall allow wake-up packets to reach the TV.
+4. Turn off the TV and try turning it on from Home Assistant again.
+
+The repair issue clears when Home Assistant detects that the TV is on.
+If the TV still doesn't turn on, use a [turn-on automation](#turning-on-the-tv-from-home-assistant) instead of Wake-on-LAN.
+
+{% enddetails %}
 
 ### Pairing fails when trying to add the TV
 

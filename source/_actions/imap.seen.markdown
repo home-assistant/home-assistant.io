@@ -64,6 +64,7 @@ uid:
 ## Good to know
 
 - When you have more than one IMAP config entry, filter the triggering events by `entry` so the correct messages are processed.
+- If the message no longer exists, the mail server might not report an error. The action then succeeds without marking a message.
 
 {% include actions/try_it.md %}
 

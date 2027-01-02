@@ -133,7 +133,7 @@ Turn on the receiver and switch to Input 1 when the TV turns on. The delay gives
   - **To**: On
 - **Action**: Turn on media player
   - **Target**: NAD receiver (`media_player.nad_receiver`)
-- **Action**: Delay
+- **Action**: Wait for time to pass (delay)
   - **Duration**: 2 seconds
 - **Action**: Select media player source
   - **Target**: NAD receiver (`media_player.nad_receiver`)

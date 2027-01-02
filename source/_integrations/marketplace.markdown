@@ -137,17 +137,17 @@ When a new version is available for a Marketplace repository, this automation cr
 
 - **Trigger**: State changed
   - **Entity**: Marketplace repository update (`update.card_mod`)
+  - **From**: Up-to-date
   - **To**: Update available
 - **Action**: Create persistent notification
   - **Title**: Marketplace update
-  - **Message**: A new version is available for the Marketplace repository.
+  - **Message**: The new version and the repository name, using the template from the YAML example
 
 {% details "YAML example for a Marketplace update notification" %}
 
 {% example %}
 automation: |
   alias: "Marketplace update available"
-  description: "Tell me when a new version of a repository is available"
   triggers:
     - trigger: state
       entity_id: update.card_mod
@@ -157,7 +157,7 @@ automation: |
     - action: persistent_notification.create
       data:
         title: "Marketplace update"
-        message: >-
+        message: >
           Version {{ state_attr(trigger.entity_id, 'latest_version') }} of
           {{ state_attr(trigger.entity_id, 'friendly_name') }} is available.
 {% endexample %}

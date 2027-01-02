@@ -113,7 +113,7 @@ An extra set of sensors is created for each room sensor accessory paired with a 
 ## Honeywell Lyric automation examples
 
 Use a hold time to keep your home comfortable when your day doesn't match the thermostat's schedule.
-Here is an idea to get you started.
+Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
 {% include docs/paste_yaml_tip.md %}
 
@@ -123,13 +123,16 @@ If you start a movie in the evening, keep the current temperature for 3 hours, s
 This example is for T-Series thermostats, such as the T5, T6, T9, and T10.
 
 - **Trigger**: Media player started playing
-  - **Target**: Living room TV
-- **Condition**: Time is after 20:00
+  - **Target**: Living room TV (`media_player.living_room_tv`)
+- **Condition**: Time
+  - **After**: `20:00`
 - **Action**: Set hold time
-  - **Target**: Living room thermostat
+  - **Target**: Living room Thermostat (`climate.living_room_thermostat`)
   - **Time period**: `03:00:00`
 
 {% details "YAML example for keeping the living room warm during a movie" %}
+
+Replace the entity IDs with the ones of your TV and thermostat.
 
 {% example %}
 automation: |
@@ -144,7 +147,7 @@ automation: |
   actions:
     - action: lyric.set_hold_time
       target:
-        entity_id: climate.living_room
+        entity_id: climate.living_room_thermostat
       data:
         time_period: "03:00:00"
 {% endexample %}

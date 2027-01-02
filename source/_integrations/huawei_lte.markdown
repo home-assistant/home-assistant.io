@@ -106,20 +106,26 @@ It does keep the latest event, so the entity can be restored after a restart.
 
 ## Huawei LTE automation examples
 
+Use the **SMS received** event entity to act on the text messages your router receives. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
 {% include docs/paste_yaml_tip.md %}
 
 ### Automation: Forwarding incoming SMS messages to your phone
 
 Read the messages your router receives, wherever you are.
-Replace `event.e3372_sms_received` with the entity ID of your router's **SMS received** entity.
 
 - **Trigger**: Event received
   - **Target**: SMS received (`event.e3372_sms_received`)
   - **Event type**: Received
 - **Action**: Send a notification message
   - **Target**: My Device (`notify.my_device`)
+  - **Title**: The sender of the message, using the template from the YAML example
+  - **Message**: The text of the message, using the template from the YAML example
+- **Mode**: Queued
 
 {% details "YAML example for forwarding incoming SMS messages" %}
+
+Replace `event.e3372_sms_received` with the entity ID of your router's **SMS received** entity, and `notify.my_device` with the one of your notification device.
 
 {% example %}
 automation: |
