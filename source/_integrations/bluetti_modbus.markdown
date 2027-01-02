@@ -20,6 +20,7 @@ With your power station in Home Assistant, you can:
 This integration has been tested with, or reported to work on, the following power stations:
 
 - Balco 260
+- Balco 500
 
 During setup, the integration checks the model the device reports and refuses any other.
 
@@ -43,7 +44,7 @@ You also need the hostname or IP address of the device on your network. Giving t
 
 {% include integrations/config_flow.md %}
 
-Once Modbus TCP is enabled, a Balco 260 on your network is discovered automatically and shows up under {% my integrations title="**Settings** > **Devices & services**" %} as discovered. A discovered power station is reached on port `502` with device ID `1`, the BLUETTI defaults. If yours uses other settings, add it manually with the fields below. When a power station you added on port `502` with device ID `1` announces itself at a new IP address and answers there, Home Assistant updates its entry.
+Once Modbus TCP is enabled, a Balco 260 or Balco 500 on your network is discovered automatically and shows up under {% my integrations title="**Settings** > **Devices & services**" %} as discovered. A discovered power station is reached on port `502` with device ID `1`, the BLUETTI defaults. If yours uses other settings, add it manually with the fields below. When a power station you added on port `502` with device ID `1` announces itself at a new IP address and answers there, Home Assistant updates its entry.
 
 {% configuration_basic %}
 Host:
@@ -86,12 +87,16 @@ On the power station:
 
 The following are added as diagnostic entities on the power station: **Total battery SoH**, **Battery pack count**, **Inverter count**, **PV 1 input type** to **PV 4 input type**, **DC PV input count**.
 
+A Balco 500 has one solar input, so it only has the **PV 1** sensors. It also does not have these sensors: **Total battery SoC**, **Total battery SoH**, **Battery status**, **Battery pack count**, **Time to full charge**, **Time to empty**, **AC output current**, and **Grid current**.
+
 Some sensors are disabled by default, because few people need them. This applies to sensors the integration adds from this release on: the sensors you already have keep their current setting. To use a disabled sensor, enable it in its entity settings:
 
 - On the power station: **Grid frequency**, **Inverter voltage**, **Inverter current**, **Inverter count**, **DC PV input count**, and **PV 1 input type** to **PV 4 input type**.
 - On the **Built-in battery** device: **Cell count** and **Temperature sensor count**.
 
 The device page links to the power station's own web interface. The serial number appears on the device's info page too, alongside the ARM, DSP, and IoT module firmware versions, and the built-in battery's BMS firmware version when the device reports one ({% my integrations title="**Settings** > **Devices & services**" %}, select the integration entry, then the device) - neither is a sensor.
+
+A Balco 500 has no ARM firmware version, so its device page leaves it out.
 
 ### Binary sensors
 
@@ -113,7 +118,7 @@ The charge and discharge limits are configuration entities. The controls are rea
 
 ### Expansion packs
 
-Each BC260 expansion pack is added as a device of its own, **Expansion pack 1** to **Expansion pack 5**, under the power station. It has the same sensors as the **Built-in battery** device: voltage, current, SoC, SoH, cycle count, cell and temperature sensor counts, and charged and discharged energy. As on the built-in battery, the cell and temperature sensor counts are disabled by default. A pack is added as soon as it reports data, including one attached later. A pack is numbered after its slot. Its entities follow it by its serial number, even if it moves to another slot; the number in its name is updated the next time the integration is reloaded. Its device page shows the pack's firmware version.
+On a Balco 260, each BC260 expansion pack is added as a device of its own, **Expansion pack 1** to **Expansion pack 5**, under the power station. It has the same sensors as the **Built-in battery** device: voltage, current, SoC, SoH, cycle count, cell and temperature sensor counts, and charged and discharged energy. As on the built-in battery, the cell and temperature sensor counts are disabled by default. A pack is added as soon as it reports data, including one attached later. A pack is numbered after its slot. Its entities follow it by its serial number, even if it moves to another slot; the number in its name is updated the next time the integration is reloaded. Its device page shows the pack's firmware version.
 
 A pack that is no longer attached is removed, once all the packs the power station counts report their data. If another pack stays silent, delete the detached one from its device page instead. If you attach it again later, it is added back.
 
@@ -257,7 +262,7 @@ About once an hour, the device drops its Modbus connection or answers a request 
 
 ### The device is not a supported model
 
-Setup stops with this error when the device at that address does not report itself as a Balco 260. Check the address and device ID, and see [Supported devices](#supported-devices).
+Setup stops with this error when the device at that address does not report itself as a Balco 260 or a Balco 500. Check the address and device ID, and see [Supported devices](#supported-devices).
 
 ### The device reports no serial number
 
