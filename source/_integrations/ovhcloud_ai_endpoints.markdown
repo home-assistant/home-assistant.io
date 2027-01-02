@@ -1,15 +1,17 @@
 ---
-description: Instructions on how to integrate OVHcloud AI Endpoints as a conversation agent in Home Assistant.
+description: Instructions on how to use OVHcloud AI Endpoints for conversation agents and AI tasks in Home Assistant.
 ha_release: 2026.6
 ha_domain: ovhcloud_ai_endpoints
 related:
+  - docs: /integrations/ai_task/
+    title: AI Task
   - docs: /voice_control/voice_remote_expose_devices/
     title: Exposing entities to voice assistants
   - docs: /voice_control/assist_create_open_ai_personality/
     title: Create an AI personality
 ---
 
-The **OVHcloud AI Endpoints** {% term integration %} adds a conversation agent powered by [OVHcloud AI Endpoints](https://endpoints.ai.cloud.ovh.net/) to Home Assistant. OVHcloud AI Endpoints is a serverless inference platform that gives you access to a curated catalog of open-weight large language models hosted in Europe.
+The **OVHcloud AI Endpoints** {% term integration %} adds conversation agents and AI tasks powered by [OVHcloud AI Endpoints](https://endpoints.ai.cloud.ovh.net/) to Home Assistant. OVHcloud AI Endpoints is a serverless inference platform that gives you access to a curated catalog of open-weight large language models hosted in Europe.
 
 Controlling Home Assistant is done by providing the AI access to the **Device control** set of tools. You can control what devices and entities it can access from the {% my voice_assistants title="exposed entities page" %}. The AI can provide you with information about your devices and control them.
 
@@ -41,28 +43,46 @@ API key:
   description: "API key from OVHcloud AI Endpoints used to authenticate requests."
 {% endconfiguration_basic %}
 
-{% include integrations/option_flow.md %}
+To change the API key later, go to {% my integrations title="**Settings** > **Devices & services**" %}, select the three dots {% icon "mdi:dots-vertical" %} menu on the **OVHcloud AI Endpoints** integration, and select **Reconfigure**.
 
-The integration supports adding one or more conversation agents as subentries. Each conversation agent is bound to a model from the OVHcloud AI Endpoints catalog. To add a conversation agent, go to {% my integrations title="**Settings** > **Devices & services**" %}, open the **OVHcloud AI Endpoints** integration, and select **Add conversation agent**.
+## Configuration options
 
-A conversation agent has the following configuration options:
+You can add conversation agents and AI tasks to the integration. Each one uses a model from the OVHcloud AI Endpoints catalog.
+
+To add one, go to {% my integrations title="**Settings** > **Devices & services**" %}, open the **OVHcloud AI Endpoints** integration, and select **Add conversation agent** or **Add AI task**.
+Select a model that supports chat completions.
 
 {% configuration_basic %}
 Model:
-  description: "The model used for the conversation agent. The list of available models is fetched directly from the OVHcloud AI Endpoints catalog. Refer to the [OVHcloud AI Endpoints documentation](https://endpoints.ai.cloud.ovh.net/) for details about each model."
+  description: "Required. Select a model from the OVHcloud AI Endpoints catalog. The list is not filtered by model capabilities. Select a model that supports chat completions. For details about a model, refer to the [OVHcloud AI Endpoints documentation](https://endpoints.ai.cloud.ovh.net/)."
 Instructions:
-  description: "Instructions for the AI on how it should respond to your requests. It is written using [Home Assistant Templating](/docs/templating/)."
+  description: "Conversation agents only. Instructions for how the agent should respond to your requests. The field uses [Home Assistant templating](/docs/templating/) and defaults to Home Assistant's standard instruction template."
 AI tools:
-  description: "**Device control** only accesses the entities you [expose](/voice_control/voice_remote_expose_devices/) to voice assistants. **Home Assistant** accesses everything and only works for administrators, not for voice satellites. For details, refer to [Sets of AI tools](/integrations/llm/#sets-of-ai-tools)."
+  description: "Conversation agents only. Select the Home Assistant APIs the agent can use. **Device control** is selected by default. It only accesses entities you [expose](/voice_control/voice_remote_expose_devices/) to voice assistants. **Home Assistant** can access all entities and is available only to administrators, not voice satellites. The selected model must support tool calling to use AI tools. For details, refer to [Sets of AI tools](/integrations/llm/#sets-of-ai-tools)."
 {% endconfiguration_basic %}
 
+To change the **Instructions** or **AI tools** settings later, select **Reconfigure conversation agent** {% icon "mdi:cog-outline" %} in the row of the conversation agent.
+AI tasks can't be reconfigured after they are added.
+
+You can't change the model of an existing conversation agent or AI task.
+To use another model, add a new conversation agent or AI task and select that model.
+
 ## Supported functionality
+
+### Conversation
 
 The integration provides a [conversation](/integrations/conversation/) entity for each configured conversation agent. You can use this entity to:
 
 - Chat with the model through the Home Assistant interface.
 - Use the model as a conversation agent in an [Assist pipeline](/integrations/assist_pipeline/).
 - Trigger the model from automations and scripts with the `conversation.process` action.
+
+### AI Task
+
+The integration provides an [AI task](/integrations/ai_task/) entity for each configured AI task. You can use this entity to:
+
+- Generate text or structured data with the [Generate data](/actions/ai_task.generate_data/) action in automations and scripts.
+- Select it as the preferred data generation task for AI suggestions in Home Assistant. For details, refer to [AI Task](/integrations/ai_task/).
 
 ### Assist pipeline
 
@@ -74,6 +94,8 @@ You can set up your OVHcloud AI Endpoints conversation agent in an [Assist pipel
 
 - Only models that support the OpenAI-compatible chat completions API of OVHcloud AI Endpoints can be used.
 - Tool calling is required for the **AI tools** setting to work. If the selected model does not support tool calling, the agent will still answer questions but won't be able to control your devices.
+- AI tasks do not support attachments, image generation, or decisions.
+- Structured data generation in AI tasks requires a model that supports the requested response format.
 
 ## Removing the integration
 
