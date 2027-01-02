@@ -25,7 +25,7 @@ To use this action in an automation or script:
 
 {% options_ui %}
 UniFi Protect NVR:
-  description: A device from the UniFi Protect instance you want to read keyring information from, such as a camera, doorbell, floodlight, smart sensor, or chime. Despite the field's name, don't select the network video recorder itself, because the action fails with it. This matters when you have more than one Protect instance.
+  description: A device from the UniFi Protect instance you want to read keyring information from, such as a camera or doorbell. Despite the field's name, don't select the network video recorder itself, because the action fails with it. This matters when you have more than one Protect instance.
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
@@ -46,7 +46,7 @@ The `response_variable` holds the returned keyring information for later use in 
 
 {% options_yaml %}
 device_id:
-  description: The ID of a device from the UniFi Protect instance you want to read keyring information from, such as a camera, doorbell, floodlight, smart sensor, or chime. The action fails with the network video recorder's device ID.
+  description: The ID of a device from the UniFi Protect instance you want to read keyring information from, such as a camera or doorbell. The action fails with the network video recorder's device ID.
   required: true
   type: string
 {% endoptions_yaml %}
