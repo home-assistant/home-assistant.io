@@ -6,6 +6,8 @@ ha_domain: bosch_smart_camera
 
 The **Bosch Smart Camera** {% term integration %} connects your Bosch SingleKey ID account to Home Assistant. Each camera of the account is added as a camera entity that shows the latest available event image.
 
+For more information about the cameras, see the [Bosch Smart Home camera products](https://www.bosch-smarthome.com/de/de/produkte/kameras/).
+
 ## Supported devices
 
 The following cameras are supported with this account:
