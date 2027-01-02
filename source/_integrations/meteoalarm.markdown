@@ -4,13 +4,13 @@ ha_release: 0.93
 ha_domain: meteoalarm
 ---
 
-The **MeteoAlarm** {% term integration %} shows the weather warnings that national weather services in Europe publish on [MeteoAlarm](https://meteoalarm.org) (EUMETNET). It creates a binary sensor for a location or a region you choose. The sensor is on while there's a current warning there, and its attributes describe the most severe one, such as its level, type, headline and instructions. You can use it to get notified about storms, heavy rain, heat, or snow, or to show warnings on a dashboard.
+The **MeteoAlarm** {% term integration %} shows the weather warnings that national weather services in Europe publish on [MeteoAlarm](https://meteoalarm.org) (EUMETNET). For a location or a region you choose, it creates a binary sensor and an event {% term entity %}. The sensor is on while there's a current warning there, and its attributes describe the most severe one, such as its level, type, headline and instructions. The event entity fires for each warning that is issued, updated or ended. You can use it to get notified about storms, heavy rain, heat, or snow, or to show warnings on a dashboard.
 
 The integration fetches each country's public MeteoAlarm feed every 5 minutes. No account or API key is needed.
 
 ## Use cases
 
-- **Get notified about bad weather**: Send a warning's headline and instructions to your phone, or announce orange and red warnings on your speakers.
+- **Get notified about bad weather**: Send each new warning to your phone, or announce orange and red warnings on your speakers.
 - **Prepare for a storm**: Retract the awnings and charge your home battery when there's a wind warning, in case the power goes out.
 - **Keep the house cool**: Close the blinds in the morning when there's a high-temperature warning.
 - **Show the warnings on a dashboard**: List every current warning with the [`meteoalarm.get_warnings`](/actions/meteoalarm.get_warnings/) action.
@@ -62,7 +62,7 @@ You can add several locations and regions, for example your home and a second ho
 
 ## Reconfiguration
 
-You can change an entry's location, region, country or language without removing it. You can also change from a region to a location, or back. The binary sensor and its history are kept.
+You can change an entry's location, region, country or language without removing it. You can also change from a region to a location, or back. The entities and their history are kept.
 
 If you set up MeteoAlarm in YAML, remove it from your `configuration.yaml` file first. Otherwise, the old region is added again when Home Assistant restarts.
 
@@ -113,63 +113,86 @@ message_type: Alert
 attribution: Information provided by MeteoAlarm
 ```
 
+### Event
+
+For each location or region, the integration also creates an event entity, for example `event.meteoalarm_home_warning`. It fires once for every warning that changes, so you can follow several warnings at once. Its `event_type` attribute tells what happened:
+
+- **Issued** (`issued`): there's a new warning.
+- **Updated** (`updated`): a warning's level or times changed, or a new warning replaced it.
+- **Ended** (`ended`): a warning expired or was withdrawn, and no other warning replaced it.
+
+The other attributes describe the warning, and are the same as those of the binary sensor. An updated warning also has `previous_awareness_level`, the level it had before, such as `2; yellow; Moderate`.
+
+Some changes don't fire an event:
+
+- Warnings that are already current when you add the location or region.
+- Updates that change only a warning's texts.
+- A new warning that only repeats one that is still current.
+
+If warnings change while Home Assistant is restarting or MeteoAlarm can't be reached, their events fire at the first update afterwards.
+
 {% include integrations/actions.md %}
 
 ## Data updates
 
-The integration {% term polling polls %} the country's MeteoAlarm feed every 5 minutes. If MeteoAlarm can't be reached, the error is logged once and the sensor becomes unavailable until the next successful update. If MeteoAlarm can't be reached when Home Assistant starts, the integration retries the setup later.
+The integration {% term polling polls %} the country's MeteoAlarm feed every 5 minutes. If MeteoAlarm can't be reached, the error is logged once and the entities become unavailable until the next successful update. If MeteoAlarm can't be reached when Home Assistant starts, the integration retries the setup later.
 
 For a location, Home Assistant checks for newer area outlines at most once a month, and sooner when a warning has an area code it doesn't know yet.
 
 ## MeteoAlarm automation examples
 
-The binary sensor turns on when your location or region gets a warning, so you can use it to be told about new weather warnings. Here is an idea to get you started.
+The event entity fires for each warning, so you can use it to be told about new weather warnings. Here is an idea to get you started.
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: Get notified about a new warning
+### Automation: Get notified about each new warning
 
-Get a notification on your phone when your location or region gets a weather warning, with its headline, description and timing.
+Get a notification on your phone for every new weather warning for your location or region, with its name, level, description and timing.
 
-- **Trigger**: State changed
-  - **Entity**: Your MeteoAlarm binary sensor
-  - **From**: Off
-  - **To**: On
+- **Trigger**: Event received
+  - **Target**: Your MeteoAlarm event entity
+  - **Event type**: Issued
 - **Action**: Send a notification message
   - **Target**: Your phone
-  - **Title** and **Message**: Templates that read the sensor's `headline`, `description`, `onset` and `expires` attributes, as in the YAML example below.
+  - **Title** and **Message**: Templates that read the warning's attributes, as in the YAML example below.
+- **Mode**: Queued, so you get every notification when several warnings are issued at once.
 
-Using **From**: Off means you're notified when your location or region goes from no warnings to at least one. You aren't notified again for more warnings while the sensor is already on, or when the sensor comes back from unavailable while a warning is still current.
+To hear about changes too, such as a yellow warning that becomes orange, add **Updated** to the event types.
 
-{% details "YAML example for a new warning notification" %}
+{% details "YAML example for a notification for each new warning" %}
 
 {% example %}
 automation: |
-  alias: "Notify me about weather warnings"
+  alias: "Notify me about each weather warning"
+  mode: queued
   triggers:
-    - trigger: state
-      entity_id: binary_sensor.meteoalarm
-      from: "off"
-      to: "on"
+    - trigger: event.received
+      target:
+        entity_id: event.meteoalarm_home_warning
+      options:
+        event_type:
+          - issued
   actions:
     - action: notify.send_message
       target:
         entity_id: notify.my_phone
       data:
-        title: "{{ state_attr('binary_sensor.meteoalarm', 'headline') }}"
+        title: "{{ trigger.to_state.attributes.event }}"
         message: >
-          {{ state_attr('binary_sensor.meteoalarm', 'description') }}
-          From {{ state_attr('binary_sensor.meteoalarm', 'onset') }}
-          until {{ state_attr('binary_sensor.meteoalarm', 'expires') }}.
+          Level: {{ trigger.to_state.attributes.awareness_level }}.
+          {{ trigger.to_state.attributes.description }}
+          From {{ trigger.to_state.attributes.onset }}
+          until {{ trigger.to_state.attributes.expires }}.
 {% endexample %}
 
 {% enddetails %}
 
-Replace `binary_sensor.meteoalarm` with your sensor's entity ID, and `notify.my_phone` with your phone's notify entity.
+Replace `event.meteoalarm_home_warning` with your event entity's ID, and `notify.my_phone` with your phone's notify entity.
 
 ## Known limitations
 
 - The sensor shows one warning, the most severe one. When several warnings are current at once, use the [`meteoalarm.get_warnings`](/actions/meteoalarm.get_warnings/) action to get them all.
+- Many countries don't link an updated warning to the one it replaces. Home Assistant then compares their type of weather and times, so now and then an update can be reported as a new warning, or the other way around.
 - The sensor is on from when a warning is published until it expires, which can be before the weather is expected. Some weather services, such as AEMET in Spain, publish warnings a day or two ahead. Use the `onset` attribute to see when the weather is expected to start.
 - A location only gets the warnings from the feed of the country you chose. Near a border, add a second location or region for the neighboring country.
 - A location can get fewer warnings than a region, because a warning may cover only part of a region. For example, the Met Office in the UK draws the area of each warning on a map, so an ice warning that names North West England may cover Carlisle but not Manchester.
