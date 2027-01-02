@@ -133,6 +133,7 @@ These are the entities available in the Tesla Fleet integration. Not all entitie
 | Binary sensor  | Cabin overheat protection actively cooling | No      |
 | Binary sensor  | Charge cable                               | Yes     |
 | Binary sensor  | Charger has multiple phases                | No      |
+| Binary sensor  | Charging                                   | Yes     |
 | Binary sensor  | Dashcam                                    | No      |
 | Binary sensor  | Front driver door                          | Yes     |
 | Binary sensor  | Front driver window                        | Yes     |
