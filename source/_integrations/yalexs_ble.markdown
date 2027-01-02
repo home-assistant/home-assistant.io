@@ -56,6 +56,12 @@ Alternatively, call the `homeassistant.update_entity` action to force the {% ter
 
 If the lock does not support push updates via advertisements or you want lock operation to be more responsive, you can enable always connected mode. Always connected will cause the lock to stay connected to Home Assistant via Bluetooth, which will use more battery.
 
+## Automatic locking
+
+On supported locks, use the **Auto-lock enabled** switch under **Configuration** on the device page. The switch is unavailable until the lock reports its settings.
+
+Turning automatic locking back on restores the previous mode and duration if Home Assistant still has them. Otherwise, the door locks as soon as it closes, or after 90 seconds if you unlock it but never open it.
+
 ## Door sensors
 
 The lock must be calibrated in the Yale Access App for the door sensors to function correctly. If the door sensor has an unknown state or is not updating, try recalibrating the lock in the app.
