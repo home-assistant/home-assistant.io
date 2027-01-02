@@ -72,7 +72,7 @@ The holiday programs appear as **Holiday** and **Holiday at home** binary sensor
 
 ### Hot water
 
-The hot water entities appear on a separate device named **Domestic hot water**. Its water heater entity shows the hot water temperature and sets its target. It cannot switch hot water on or off. Use the **Operating mode** select of this device if it has one, or the one of the heating circuit.
+The hot water entities appear on a separate device named **Domestic hot water**. Its water heater entity shows the hot water temperature and sets its target. It cannot switch hot water on or off. Use the **Operating mode** select of this device if it has one, or the **Operating mode** select of the heating circuit.
 
 Devices with legionella protection have a **Legionella protection** binary sensor. It is on only while the device heats the hot water to the legionella protection temperature. At all other times it is off, also while the function is switched on but not running.
 
