@@ -88,24 +88,10 @@ Until the new version is running, the entity shows which step the update is in: 
 
 What the update entity can do depends on the app and edition installed on your device:
 
-- **Fully Kiosk Browser (APK)**: Install the latest version or a specific version.
-- **Fully Kiosk Browser EMM**: Install the latest version or a specific version of the EMM edition.
-- **Fully Single App Kiosk**: Install the latest version or a specific version.
-- **Fully Video Kiosk**: Install the latest version or a specific version.
+- **Fully Kiosk Browser (APK)**, **Fully Single App Kiosk**, and **Fully Video Kiosk**: Install the latest version.
+- **Fully Kiosk Browser EMM**: Install the latest version of the EMM edition.
+- **Rooted devices with an app version older than 62**: Informational only, because these versions can't install updates with root on current Android versions. Install version 62 or later on the device once, from the [Fully download page](https://www.fully-kiosk.com/docs/en/getting-started/downloads).
 - **Google Play edition**: Informational only. You can't install updates from Home Assistant. The latest version shown is the one available as an APK file from the Fully website, which can differ from the version available on Google Play.
-
-#### Installing a specific version
-
-By default, the update entity installs the latest version. You can also install a specific version, or reinstall the version that is already installed.
-
-1. Go to {% my tools_actions title="**Settings** > **Tools** > **Actions**" %}.
-2. Search for and select **Update: Install update**.
-3. As the target, select the update entity of your device.
-4. Enable **Version** and enter the version you want to install, for example, `1.61.3`.
-   - For the EMM edition, you can enter the version with or without `-emm` at the end.
-5. Select **Perform action**.
-
-For more details, see the [**Install update**](/actions/update.install/) action.
 
 #### Confirming the installation on the device
 
@@ -162,11 +148,10 @@ If the check fails, the integration tries again after 15 minutes and keeps the k
 
 The following limitations apply to app updates:
 
-- You can only install versions that are listed in the Fully update feed. The feed covers downloads updated within the last 365 days.
+- You can only install the latest version listed in the Fully update feed. You can't reinstall the installed version or pick another one.
 - You can't switch to a different app or edition. For example, you can't replace the regular edition with the EMM edition.
-- You can't install a version older than the installed one, because Android doesn't downgrade apps.
 - If an installation fails on the device, or the new version is not running in time, the action shows an error. The update has 5 minutes, or 15 minutes when someone has to confirm the installation on the device.
-- Devices on Android 5 or earlier don't have an update entity, because the current versions of the app don't support them.
+- Devices on Android 6 or earlier don't have an update entity, because the current versions of the app don't support them.
 - Apps other than the ones listed in [App updates](#app-updates), such as Fully Exam Kiosk, don't have an update entity.
 
 ## Removing the integration
