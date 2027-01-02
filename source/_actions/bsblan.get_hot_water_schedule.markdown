@@ -48,6 +48,9 @@ action: |
   response_variable: hot_water_schedule
 {% endexample %}
 
+Use the `hot_water_schedule` response variable in later steps.
+For example, `{% raw %}{{ hot_water_schedule.day_status.monday }}{% endraw %}` returns Monday's read status, and `{% raw %}{{ hot_water_schedule.schedule.monday_slots }}{% endraw %}` returns its time slots.
+
 ### Options in YAML
 
 {% options_yaml %}
@@ -73,7 +76,7 @@ A day with status `unavailable` or `unparsed` has a `null` value instead of a li
 ## Good to know
 
 - The action reads the schedule from the device each time it runs. If the read fails, it returns an error instead of an older schedule.
-- The existing set schedule actions do not support clearing a day with an empty list. Do not copy the full response directly into a set schedule action.
+- The set schedule actions cannot clear a day. Although their schemas accept an empty list, python-bsblan rejects the write because a clear encoding is not verified for BSB-LAN devices. The response cannot be passed directly to a set action: it accepts weekday slot fields only, and days with `null` schedules must be omitted.
 
 {% include actions/try_it.md %}
 
