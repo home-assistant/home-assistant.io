@@ -17,14 +17,15 @@ To use this action in an automation or script:
 3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger.
 4. In the **Then do** section, select **Add action**.
 5. From the search box, search for and select **UniFi Protect: Get user keyring info**.
-6. Select a device from the UniFi Protect instance you want to read.
+6. In **UniFi Protect NVR**, select a device from the UniFi Protect instance you want to read, such as a camera or doorbell.
+   Don't select the <abbr title="Network Video Recorder">NVR</abbr> itself: the action fails with it.
 7. Select **Save**.
 
 ### Options in the UI
 
 {% options_ui %}
 UniFi Protect NVR:
-  description: Any device from the UniFi Protect instance you want to read keyring information from. This matters when you have more than one Protect instance.
+  description: A device from the UniFi Protect instance you want to read keyring information from, such as a camera or doorbell. Despite the field's name, don't select the network video recorder itself, because the action fails with it. This matters when you have more than one Protect instance.
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
@@ -45,7 +46,7 @@ The `response_variable` holds the returned keyring information for later use in 
 
 {% options_yaml %}
 device_id:
-  description: The ID of any device from the UniFi Protect instance you want to read keyring information from.
+  description: The ID of a device from the UniFi Protect instance you want to read keyring information from, such as a camera or doorbell. The action fails with the network video recorder's device ID.
   required: true
   type: string
 {% endoptions_yaml %}
