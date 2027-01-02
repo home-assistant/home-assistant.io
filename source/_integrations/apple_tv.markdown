@@ -188,7 +188,7 @@ Use the keyboard sensor and actions to type for you on your Apple TV. Create an 
 Clear the search text whenever the on-screen keyboard is activated.
 
 - **Trigger**: State changed
-  - **Entity**: My Apple TV Keyboard focused (`binary_sensor.my_apple_tv_keyboard_focused`)
+  - **Entity**: My Apple TV Keyboard focus (`binary_sensor.my_apple_tv_keyboard_focus`)
   - **From**: Off
   - **To**: On
 - **Action**: Clear keyboard text
@@ -203,7 +203,7 @@ automation: |
   alias: "Always start with clear Apple TV search text"
   triggers:
     - trigger: state
-      entity_id: binary_sensor.my_apple_tv_keyboard_focused
+      entity_id: binary_sensor.my_apple_tv_keyboard_focus
       from: "off"
       to: "on"
   actions:
@@ -219,7 +219,7 @@ automation: |
 Type a search query when the on-screen keyboard appears.
 
 - **Trigger**: State changed
-  - **Entity**: My Apple TV Keyboard focused (`binary_sensor.my_apple_tv_keyboard_focused`)
+  - **Entity**: My Apple TV Keyboard focus (`binary_sensor.my_apple_tv_keyboard_focus`)
   - **From**: Off
   - **To**: On
 - **Action**: Set keyboard text
@@ -235,7 +235,7 @@ automation: |
   alias: "Search for a show on Apple TV"
   triggers:
     - trigger: state
-      entity_id: binary_sensor.my_apple_tv_keyboard_focused
+      entity_id: binary_sensor.my_apple_tv_keyboard_focus
       from: "off"
       to: "on"
   actions:
