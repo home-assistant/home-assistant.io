@@ -23,6 +23,10 @@ These are the entities available in the Sure Petcare integration.
 - **Last seen flap device ID**: Last flap device ID used by the pet (useful for the [pet select location blueprint](#pet-select-location-template-entity)). `unknown` if the last status is not from a flap update. This sensor is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
 - **Last seen user ID**: Last user ID that manually changed the pet location (useful for the [pet select location blueprint](#pet-select-location-template-entity)). `unknown` if the last status is not from a manual update. This sensor is disabled by default.
 
+#### Switches
+
+- **Indoor mode (flap name)**: One switch per pet and cat flap the pet is registered on. When on, the pet can come in through that flap but cannot go out (the "Indoor only" setting in the Sure Petcare app). The flap usually confirms a change within 20 seconds; until then, the switch shows the new state as assumed. If the flap does not confirm the change within about a minute, the action fails and the switch returns to the last reported state.
+
 ### Pet and cat flaps
 
 #### Binary sensors
