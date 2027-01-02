@@ -1,8 +1,10 @@
 ---
-description: Instructions on how to integrate Google Gemini as a conversation agent
+description: Instructions on how to integrate Google Gemini as a conversation agent, AI task, AI task evaluation, speech-to-text, and text-to-speech service
 ha_release: 2023.6
 ha_domain: google_generative_ai_conversation
 related:
+  - docs: /integrations/ai_task/
+    title: AI Task
   - docs: /voice_control/voice_remote_expose_devices/
     title: Exposing entities to voice assistants
   - docs: /voice_control/assist_create_open_ai_personality/
@@ -13,7 +15,8 @@ related:
     title: Google AI
 ---
 
-The **Google Gemini** {% term integration %} adds a conversation agent, speech-to-text, and text-to-speech entities powered by [Google Gemini](https://ai.google.dev/) to Home Assistant. The conversation agent can optionally be allowed to control Home Assistant.
+The **Google Gemini** {% term integration %} adds a conversation agent, [AI task](/integrations/ai_task/), AI task evaluation, speech-to-text, and text-to-speech entities powered by [Google Gemini](https://ai.google.dev/) to Home Assistant.
+The conversation agent can optionally be allowed to control Home Assistant.
 
 Controlling Home Assistant is done by providing the AI access to the **Device control** set of tools. You can control what devices and entities it can access from the {% my voice_assistants title="exposed entities page" %}. The AI can provide you information about your devices and control them.
 
@@ -70,11 +73,23 @@ Temperature, top-p, and top-k apply to Gemini models with numeric versions befor
 
 For text-to-speech, the same model-specific behavior applies to temperature. Thinking settings apply to supported text models. Switching models keeps your saved settings, while selecting the recommended settings resets the configurable options.
 
+### AI task evaluation options
+
+During setup, Home Assistant creates a default **Google AI Evaluation** entity (`ai_task.google_ai_evaluation`).
+**AI task evaluation** entries only have the following options and do not use **Recommended model settings**, **Instructions**, **AI tools**, sampling, token, thinking, or safety settings:
+
+{% configuration_basic %}
+Name:
+  description: The name of the evaluation entity. Only shown when adding a new **AI task evaluation** entry. The default is `Google AI Evaluation`.
+Model:
+  description: The decision model used to evaluate questions. Home Assistant lists available models from the Google Gemini API that support `createDecision`. The default is `gemini-decision-2` (`models/gemini-decision-2`), and you can also enter a custom model name with or without the `models/` prefix.
+{% endconfiguration_basic %}
+
 ## Supported functionality
 
 ### Sensors
 
-Each conversation agent, live voice agent, AI task, speech-to-text, and text-to-speech subentry has the following sensors. They count the tokens that Google reports for its requests, so that you can follow your usage in Home Assistant, for example on a statistics card or in an automation.
+Each conversation agent, live voice agent, AI task, AI task evaluation, speech-to-text, and text-to-speech subentry has the following sensors. They count the tokens that Google reports for its requests, so that you can follow your usage in Home Assistant, for example on a statistics card or in an automation.
 
 - **Input tokens**
   - **Description**: Total number of tokens sent to the model. This includes tokens read from the cache and server-side tool results (such as Google Search grounding).
@@ -88,6 +103,44 @@ Each conversation agent, live voice agent, AI task, speech-to-text, and text-to-
 All of these sensors are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity). A sensor counts from the moment you enable it, and keeps its value when Home Assistant restarts. Requests made while the sensor was disabled are not counted.
 
 The sensors count tokens only. They don't calculate costs, because the price depends on the model and the service tier. To see what you are charged, check [Google AI Studio](https://aistudio.google.com/spend).
+
+## AI task evaluation
+
+**Google Gemini** provides **AI task evaluation** entities powered by the Google Gemini Decisions API for the [Evaluate](/actions/ai_task.evaluate/) (`ai_task.evaluate`) action.
+They support `noul`, `choice`, and `score` questions.
+Evaluation entities cannot generate data or images; use an **AI task** entity for those actions.
+
+To add another evaluation entity, go to {% my integrations title="**Settings** > **Devices & services**" %}, select **Google Gemini**, and select **Add AI task evaluation**.
+To change the model of an existing evaluation entity, select **Reconfigure AI task evaluation** on that entry.
+
+### Choosing a preferred evaluation entity
+
+To use a Google Gemini evaluation entity when an action does not specify one:
+
+1. Go to {% my config_ai title="**Settings** > **System** > **AI**" %}.
+2. Under **Decisions**, select your **Google AI Evaluation** entity (or another **AI task evaluation** entity you added).
+3. Select **Save**.
+
+### Supported attachments
+
+You can attach files alongside or instead of text or structured data in **State**.
+Home Assistant strips MIME type parameters, normalizes common MIME type aliases, and passes image, audio, video, and other attachments (as documents) to the Google Gemini Decisions API.
+Unsupported file types are rejected by the Gemini API.
+Attachments are sent inline with the request and can be at most 75 MB combined per evaluation.
+
+Normalized MIME type aliases:
+
+- `image/jpg` to `image/jpeg`
+- `audio/x-wav`, `audio/wave`, and `audio/vnd.wave` to `audio/wav`
+- `audio/mp4` to `audio/m4a`
+- `video/quicktime` to `video/mov`
+
+Commonly supported attachment formats include:
+
+- **Images**: PNG, JPEG, WebP, HEIC, HEIF, GIF, BMP, and TIFF
+- **Audio**: WAV, MP3, AIFF, AAC, OGG, FLAC, MPEG, M4A, L16, Opus, A-law, mu-law, and WebM
+- **Video**: MP4, MPEG, MPG, MOV, AVI, FLV, WebM, WMV, and 3GPP
+- **Documents**: PDF, CSV, Microsoft Word (`.doc`, `.docx`, `.dotx`), Microsoft Excel (`.xls`, `.xlsx`), Microsoft PowerPoint (`.ppt`, `.pptx`), and OpenDocument (`.odt`, `.ods`, `.odp`)
 
 ## Google Search
 
