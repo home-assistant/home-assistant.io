@@ -4,6 +4,8 @@ action: ecosmart.get_forecasts
 domain: ecosmart
 response: required
 description: "Retrieves the wholesale price forecast for a New Zealand connection point from ecosmart."
+related_actions:
+  - ecosmart.get_final_prices
 ---
 
 Use this action to retrieve the forecast wholesale price for the half hours ahead at one of your connection points. The forecast comes from the market's published price schedules, so how far ahead it reaches changes during the day, and it is a forecast, not a promise of the price you will pay.
