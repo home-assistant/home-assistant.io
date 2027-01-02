@@ -85,9 +85,9 @@ The `netatmo` sensor platform is consuming the information provided by a [Netatm
 
 If you have a Legrand gateway with an energy meter connected to it, Netatmo can record the energy use of your whole home under the gateway. The integration imports this hourly energy, in kWh, as a statistic. It is not available as a sensor entity.
 
-To use it in the energy dashboard, go to **Settings** > **Dashboards** > **Energy** and add the statistic as grid consumption. Its name is made up of the name of your home, the name of the gateway, and the word "energy".
+To use it in the energy dashboard, go to {% my config_energy title="**Settings** > **Dashboards** > **Energy**" %}. Under **Electricity grid**, select **Add grid connection**, and then select the statistic as the energy consumed from the grid. Its name is made up of the name of your home, the name of the gateway, and the word "energy".
 
-You can also find the statistic in **Settings** > **Tools** > **Statistics** by searching for `netatmo:`.
+You can also find the statistic in {% my tools_statistics title="**Settings** > **Tools** > **Statistics**" %} by searching for `netatmo:`.
 
 The first import covers up to 30 days of history. After that, the integration checks for new data every hour. It also reads the day before the last imported hour again, because Netatmo can add or correct values later.
 
@@ -321,4 +321,4 @@ This integration follows standard integration removal. No extra steps are requir
 
 {% include integrations/remove_device_service.md %}
 
-If you imported energy statistics, they are not deleted when you remove the integration. To delete them, go to **Settings** > **Tools** > **Statistics** and search for `netatmo:`.
+If you imported energy statistics, they are not deleted when you remove the integration. To delete them, go to {% my tools_statistics title="**Settings** > **Tools** > **Statistics**" %} and search for `netatmo:`.
