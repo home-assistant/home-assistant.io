@@ -19,6 +19,10 @@ The Hue concept is based on Rooms and Zones. Although the underlying Hue lights 
 
 Home Assistant creates lights for each Hue zone and room automatically but disables them by default. To enable them, go to {% my integrations title="**Settings** > **Devices & services**" %}, select the **Philips Hue** integration, and enable the grouped light entities you want to use.
 
+## Flashing lights
+
+On V2 Hue bridges (square shape), you can flash a light, room, or zone to get your attention, for example, when the doorbell rings. The light can flash on and off, flash in a color, or alternate between two colors, and then it will return to its previous state. Flashing this way does not change the state of the light reported to Home Assistant. To start a flash, use the [**Flash** action](/actions/hue.flash/).
+
 ## Gradient lights
 
 A Hue gradient light, such as a gradient lightstrip, can show several colors at once. On a V2 bridge (square shape), Home Assistant creates an extra light entity for each color point of the gradient, named **Segment 1**, **Segment 2**, and so on. The number of segments depends on how many color points the light supports. With these entities, you can set the color of each part of the light separately, for example, in an automation or a scene.
