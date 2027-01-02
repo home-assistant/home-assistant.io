@@ -9,6 +9,7 @@ related_actions:
   - adguard.disable_url
   - adguard.refresh
   - adguard.pause_protection
+  - adguard.clear_cache
 ---
 
 The **AdGuard Home: Remove URL** action deletes a filter subscription from AdGuard Home. AdGuard Home stops using the rules from that list and removes the subscription completely.

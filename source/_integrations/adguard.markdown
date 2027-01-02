@@ -66,6 +66,8 @@ The **Protection** switch acts as a master control. When turned off, it bypasses
 
 To turn off protection only for a while, use the [Pause protection](/actions/adguard.pause_protection/) action. AdGuard Home turns protection back on by itself when the duration you set ends.
 
+To remove cached DNS lookups from AdGuard Home, use the [Clear DNS cache](/actions/adguard.clear_cache/) action.
+
 {% important %}
 Turning off **Query log** stops all sensor updates. AdGuard Home requires query logging to provide statistics.
 {% endimportant %}
