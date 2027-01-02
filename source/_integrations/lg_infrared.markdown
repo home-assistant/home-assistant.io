@@ -45,13 +45,15 @@ Infrared receiver:
   description: "The infrared receiver entity to use for receiving commands from your LG remote. This must be an entity provided by a hardware integration (such as ESPHome) that has already been set up with an IR receiver. For a TV, received commands are available as events you can use in automations. For an air conditioner, they keep the climate entity in sync with the physical remote."
 Supported modes:
   description: "The operating modes your air conditioner supports. Select at least one of **Cool**, **Heat**, **Dry**, and **Fan only**. Check your remote or the manual of your unit to see which modes it has. Selecting a mode your unit does not have breaks nothing. Your air conditioner simply does not respond to it. This option is shown for an air conditioner only."
+Supported fan speeds:
+  description: "The fan speeds your air conditioner has. All speeds are selected by default. Check your remote or the manual of your unit and clear the ones it does not have. Your air conditioner can ignore every command sent with one of those, including turning it on. This option is shown for an air conditioner only."
 {% endconfiguration_basic %}
 
 For a TV, select at least one of **Infrared emitter** or **Infrared receiver**. Select both if you want to be able to send commands to your TV and react to commands from the remote. For a home theater, select an **Infrared emitter**.
 
 ## Reconfiguring the integration
 
-If you replace your infrared emitter, add a receiver later, or want to change the modes of your air conditioner, you can update the device without removing and re-adding the integration.
+If you replace your infrared emitter, add a receiver later, or want to change the modes or fan speeds of your air conditioner, you can update the device without removing and re-adding the integration.
 
 1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
 2. Find the **LG Infrared** integration and select it.
@@ -60,7 +62,11 @@ If you replace your infrared emitter, add a receiver later, or want to change th
 
 The same rules as during setup apply: a home theater or an air conditioner needs an infrared emitter, and a TV needs at least one infrared emitter or receiver. The device type cannot be changed. To switch between device types, add the integration again.
 
-If you remove the infrared emitter or receiver from a TV, the entities that depend on it are no longer provided. For example, the media player and buttons need an emitter, and the events need a receiver. You can delete those entities from the entity settings. If you remove the mode your air conditioner is currently in, its climate entity shows **Off** until you select another mode.
+If you remove the infrared emitter or receiver from a TV, the entities that depend on it are no longer provided.
+For example, the media player and buttons need an emitter, and the events need a receiver.
+You can delete those entities from the entity settings.
+If you remove the mode your air conditioner is currently in, its climate entity shows **Off** until you select another mode.
+If you remove the current fan speed, the climate entity switches to **Auto**, or to the first speed you kept if you cleared **Auto**.
 
 ## Supported functionality
 
@@ -157,6 +163,8 @@ The climate entity offers the modes you selected during setup. Turning the air c
 
 #### Fan speeds
 
+The climate entity offers the fan speeds you selected during setup.
+
 - **Auto**: The unit selects the speed automatically.
 - **Quiet**: Lowest noise level.
 - **Low**: Low fan speed.
@@ -219,7 +227,9 @@ When an infrared emitter is configured, these switch entities are created for th
 
 #### Physical remote state tracking
 
-If you also have an infrared receiver entity (from an IR blaster that can also listen), you can optionally select it during setup. When selected, the integration decodes signals from the physical LG air conditioner remote and updates the climate entity to match, so the mode, fan speed, target temperature, and swing modes stay in sync.
+If you also have an infrared receiver entity (from an IR blaster that can also listen), you can optionally select it during setup.
+When selected, the integration decodes signals from the physical LG air conditioner remote and updates the climate entity to match, so the mode, fan speed, target temperature, and swing modes stay in sync.
+If the remote sends a fan speed you did not select, the climate entity keeps the previous fan speed and still updates the mode and target temperature.
 
 ## LG Infrared automation examples
 
@@ -301,6 +311,10 @@ automation: |
 If the entity changes in Home Assistant but your device does not react, the infrared signal is probably not reaching the device. Make sure the infrared emitter points at the receiver window of the device and that nothing blocks the path between them. For more steps, refer to [The device does not respond to commands](/connectivity/infrared/#the-device-does-not-respond-to-commands).
 
 If your air conditioner reacts to most commands but not to one mode or button, your model probably does not have that feature. Check your remote or the manual of your unit.
+
+If your air conditioner turns off but does not turn on or react to mode or temperature changes, it probably does not have the current fan speed.
+Select another fan speed, and turn on the air conditioner.
+Then [reconfigure the integration](#reconfiguring-the-integration) and keep only the speeds your unit has.
 
 ### The event entity does not fire when I press a button on the TV remote
 
