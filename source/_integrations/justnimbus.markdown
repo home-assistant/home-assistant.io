@@ -54,7 +54,7 @@ The available entities depend on whether you connect locally or via the cloud.
 When connected locally, the integration creates the following binary sensors:
 
 - **Pump**: Indicates whether the pump is running.
-- **Intake valve**: Indicates whether the rainwater intake valve is open.
+- **Inlet valve**: Indicates whether the rainwater inlet valve is open.
 - **Outlet valve**: Indicates whether the outlet valve is open.
 - **Overflow**: Indicates whether an overflow condition is detected.
 
