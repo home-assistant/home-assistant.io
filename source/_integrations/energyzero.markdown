@@ -173,7 +173,7 @@ You can optionally create template sensors to display the prices in a chart or t
 
 To use the response data from the actions, you can create a template sensor that updates every hour.
 
-The `energyzero.get_energy_prices` action returns one entry per hourly electricity price period. The `energyzero.get_gas_prices` action returns one entry for each 24-hour gas price period.
+By default, the `energyzero.get_energy_prices` action returns one entry per hour. The `energyzero.get_gas_prices` action returns one entry for each 24-hour gas price period.
 
 Each price entry contains `price`, `timestamp`, `start`, and `end`. `start` is inclusive and `end` is exclusive. For backwards compatibility, `timestamp` is equal to `start`.
 
@@ -220,6 +220,56 @@ template:
           {% set current_price = states('sensor.energyzero_today_energy_current_hour_price') | float(0) %}
           {{ (current_price + energy_tax + purch_costs) | round(2) }}
 ```
+
+## Troubleshooting
+
+{% details "Get energy prices returns hourly prices instead of 15-minute prices" %}
+
+### Symptom
+
+You selected **Quarter-hourly** in the integration options, but the [Get energy prices action](/actions/energyzero.get_energy_prices/) still returns one price per hour.
+
+#### Description
+
+The **Electricity price interval** option controls the sensors. The action has its own **Interval** setting, which defaults to **Hourly**.
+
+#### Resolution
+
+In the action, set **Interval** to **Quarter-hourly**. If you use YAML, add `interval: quarter` under `data`. Run the action again and check that consecutive timestamps are 15 minutes apart.
+
+{% enddetails %}
+
+{% details "Tomorrow's electricity prices are missing" %}
+
+### Symptom
+
+The **Get energy prices** action returns a message such as “No price data available for 2027-01-03.”
+
+#### Description
+
+EnergyZero usually publishes [the next day's electricity prices](#electricity-market-price) around 14:00 UTC. If you request them earlier, they may not be available yet.
+
+#### Resolution
+
+Check that the date in the message matches the day you want. To request only tomorrow's prices, set **Start** and **End** to the same date and time tomorrow. If the prices aren't available yet, try again after EnergyZero publishes them.
+
+{% enddetails %}
+
+{% details "The electricity price differs from my contract rate" %}
+
+### Symptom
+
+The price per kWh on your dashboard differs from your supplier's price for the same period.
+
+#### Description
+
+**Current market price** includes VAT but excludes energy tax and purchase costs. **Current all-in price** uses EnergyZero's rates, which may differ from your supplier's rates.
+
+#### Resolution
+
+If your contract uses EnergyZero's rates, select **Current all-in price** in your energy dashboard. Otherwise, follow the [all-in price sensor example](#all-in-price-sensor) to apply your own rates. Start with **Current market price** so you don't add the same costs twice.
+
+{% enddetails %}
 
 ## Removing the integration
 
