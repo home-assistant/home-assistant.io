@@ -64,3 +64,9 @@ Not every station supports every sensor. Some stations measure only a few values
 If the station suggested during setup provides only a few sensors, add the integration again with another station nearby, then delete the first entry.
 The station list shows each station's ID, which tells stations with the same name apart: for example, of the two **NEUSIEDL AM SEE** stations, 11194 measures only wind, while 11072 also measures temperature, humidity, pressure, and precipitation.
 {% endnote %}
+
+## Removing the integration
+
+This integration follows standard integration removal.
+
+{% include integrations/remove_device_service.md %}
