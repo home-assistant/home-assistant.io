@@ -40,6 +40,10 @@ Ovens and ranges:
 - Whirlpool 859991569260
 - Whirlpool WFE975H0HZ
 
+Microwaves:
+
+- JennAir JMC6224HL
+
 ## Prerequisites
 
 - Valid Whirlpool (or related brand) account credentials.
@@ -75,12 +79,17 @@ This {% term integration %} maps appliances to entities in Home Assistant. A sin
 The binary sensor platform provides the following functionality:
 
 - state of the washer/dryer machine door (open/closed)
+- state of the microwave door (open/closed)
+- state of the microwave turntable (enabled/disabled)
 
 ### Button
 
 The button platform provides the following functionality:
 
 - stop the current cooking program for an oven cavity
+- stop the current cooking program for a microwave while a cook is running
+- start the microwave kitchen timer
+- cancel the microwave kitchen timer while it is running
 
 ### Climate
 
@@ -99,6 +108,8 @@ The following actions are also available:
 The light platform provides the following functionality:
 
 - turn an oven cavity light on or off
+- turn a microwave cavity light on or off
+- turn the microwave hood light on or off, and set its brightness on models that support levels
 
 Ovens with two cavities have separate light entities for the upper and lower cavity.
 
@@ -107,6 +118,10 @@ Ovens with two cavities have separate light entities for the upper and lower cav
 The number platform provides the following entity for ovens:
 
 - **Target temperature**: Sets the target temperature for an oven cavity, keeping the current cooking mode.
+
+The number platform provides the following entity for microwaves:
+
+- **Kitchen timer**: Sets the kitchen timer duration, in seconds. Use **Start kitchen timer** to start it.
 
 {% important %}
 If the oven is idle, setting the target temperature starts a bake cycle at the set temperature.
@@ -122,9 +137,28 @@ The select platform provides the following entity for ovens:
 
 - **Cook mode**: Sets the cook mode of an oven cavity, keeping the current target temperature. Selecting `Standby` turns the oven off by stopping the current cook.
 
+The select platform provides the following entity for microwaves:
+
+- **Hood light color**: Sets the hood light color on models that support it.
+
 ### Sensor
 
 The `whirlpool` sensor platform integrates Whirlpool Washer and Dryer systems into Home Assistant, allowing views of the machine state, time remaining, and the "wash & go" tank fill status as sensors for each device.
+
+For microwaves, the sensor platform provides:
+
+- **State**: The current cavity state, such as idle, cooking, paused, or completed
+- **Cook timer state**: The cook timer state, such as idle, running, paused, or completed
+- **Cook time remaining**: Seconds left in the current cook
+- **Cook time elapsed**: Seconds the current cook has been running
+- **Cook timer total**: Duration of the current cook, in seconds
+- **Delay time remaining**: Seconds left before a delayed cook starts
+- **Current temperature**: The cavity temperature reported by the microwave
+- **Cook power**: Cook power in watts or percent, depending on the model
+- **Kitchen timer state**: The kitchen timer state, on models that have a kitchen timer
+- **Kitchen timer remaining**: Seconds left on the kitchen timer, on models that have a kitchen timer
+- **Cycle count**: How many cycles the microwave has run. This sensor is disabled by default
+- **End time**: The expected finish time while a cook is running. The sensor is `unknown` until the first cook, and after a cook finishes it shows the completion time.
 
 ## Removing the integration
 
