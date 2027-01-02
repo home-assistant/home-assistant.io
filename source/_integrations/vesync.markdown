@@ -116,7 +116,7 @@ The main entity of each device, such as the fan, humidifier, light, or outlet sw
 ### Air fryers
 
 Each air fryer is added as a device with the following entities.
-On air fryers with two baskets, the button and sensor entities are created once per basket, and their names start with **Basket 1** or **Basket 2**. The exceptions are **End basket sync**, which acts on both baskets, and **Active basket**, which covers the whole air fryer.
+On air fryers with two baskets, the button, number, select, and sensor entities are created once per basket, and their names start with **Basket 1** or **Basket 2**. The exceptions are **End basket sync**, which acts on both baskets, and **Active basket**, which covers the whole air fryer.
 
 #### Binary sensors
 
@@ -135,6 +135,22 @@ On air fryers with two baskets, the button and sensor entities are created once 
 - **End basket sync**
   - **Description**: Stops syncing the baskets. When both baskets are set to finish at the same time, the basket with the shorter cooking time waits before it starts. After you press this button, the waiting basket starts cooking right away with its full time.
   - **Available for**: Turbo Tower Pro Smart Air Fryer.
+- **Send to fryer**
+  - **Description**: Sends the selected cooking mode, temperature, and time to the air fryer. The air fryer shows the cook and starts when you press its start button.
+  - **Remarks**: You can only send a cook while the basket is idle or has finished its cook. If the basket is cooking, paused, pulled out, or already waiting for the start button, stop the cook or put the basket back in first.
+
+#### Numbers
+
+- **Cooking temperature**
+  - **Description**: The temperature for the next cook, within the limits of the selected cooking mode.
+- **Cooking time**
+  - **Description**: The time for the next cook in minutes, within the limits of the selected cooking mode.
+
+#### Selects
+
+- **Cooking mode**
+  - **Description**: The mode for the next cook, such as Air fry, Bake, or Roast. The list depends on the air fryer.
+  - **Remarks**: Choosing a cooking mode sets the temperature and time to the defaults of that mode, as in the VeSync app. The values are kept in Home Assistant until you send them. Changing them does not change the running cook.
 
 #### Sensors
 

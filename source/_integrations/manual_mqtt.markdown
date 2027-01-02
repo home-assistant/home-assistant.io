@@ -117,11 +117,15 @@ Additionally, the following MQTT configuration variables are also available.
 
 {% configuration %}
 state_topic:
-  description: The MQTT topic Home Assistant will publish state updates to.
+  description: >
+    Home Assistant publishes alarm state updates to this topic.
+    Use a topic without wildcards (`+` or `#`), such as `home/alarm`.
   required: true
   type: string
 command_topic:
-  description: The MQTT topic Home Assistant will subscribe to, to receive commands from a remote device to change the alarm state.
+  description: >
+    Home Assistant subscribes to this topic to receive commands from a remote device.
+    You can use MQTT wildcards (`+` or `#`), but the topic can't start with `$share/`.
   required: true
   type: string
 qos:
