@@ -60,6 +60,15 @@ If the lock does not support push updates via advertisements or you want lock op
 
 The lock must be calibrated in the Yale Access App for the door sensors to function correctly. If the door sensor has an unknown state or is not updating, try recalibrating the lock in the app.
 
+## Auto-lock mode and timing
+
+On supported locks with automatic locking enabled, use **Auto-lock when** under **Configuration** on the device page to choose how the lock behaves:
+
+- **Instant** locks the door as soon as it closes. **Re-lock timing** sets how long the lock waits if you unlock the door but never open it.
+- **On a timer** uses **Auto-lock timing** for both situations. The countdown starts when you close the door or, if you never open it, when you unlock it.
+
+Only the timing control for the selected mode is available. If automatic locking is off, turn on **Auto-lock enabled** under **Configuration** on the device page. If the switch is unavailable or missing, you can enable automatic locking in the Yale app.
+
 ## Operation events
 
 The Yale Access Bluetooth integration adds an **Operation** event entity for each lock. This entity is [disabled by default](/common-tasks/general/#enabling-or-disabling-entities). Enable it if you want automations to trigger on lock and door activity.
