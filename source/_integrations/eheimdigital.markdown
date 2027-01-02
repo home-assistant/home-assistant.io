@@ -159,6 +159,13 @@ Currently, the following devices and entities are supported:
 
 - **Start time**: Setting the start time of the lamp in daycycle mode
 
+### EHEIM autofeeder+
+
+#### Sensor
+
+- **Food level**: Displays the filling level of the food drum in percent
+- **Drum state**: Displays the state of the food drum (green, yellow, red or measuring)
+
 ### All supported devices
 
 #### Number
