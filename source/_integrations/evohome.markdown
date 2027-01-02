@@ -54,15 +54,15 @@ Each location that has a heating system gets its own controller entity, zones, a
 
 Each heating zone is represented as a **Climate** entity that exposes the zone's operating mode, current temperature, and setpoint. Due to limitations with the vendor's public API, there is no cooling functionality.
 
-Each zone also provides a **Button** entity to clear any override and return the zone to Evohome's **FollowSchedule** mode, and **Binary sensor** entities for its [low batteries](#low-batteries) and [connections](#connections).
+Each zone also provides a **Button** entity to clear any override and return the zone to Evohome's **FollowSchedule** mode, and **Binary sensor** entities for its [low batteries](#low-batteries), [connections](#connections), and [problems](#problems).
 
 The Evohome controller is also represented as a **Climate** entity that exposes the system's current operating mode. A controller has neither a current temperature nor a setpoint, but all **Climate** entities in Home Assistant are required to report a temperature, so this value is calculated as the average of all zones.
 
-The controller also provides a **Button** entity to reset the system mode. This returns the system to **AutoWithReset** when supported, or **Auto** when **AutoWithReset** is unsupported, and resets all zones and DHW to **FollowSchedule**. It also has **Binary sensor** entities for the system's [connections](#connections).
+The controller also provides a **Button** entity to reset the system mode. This returns the system to **AutoWithReset** when supported, or **Auto** when **AutoWithReset** is unsupported, and resets all zones and DHW to **FollowSchedule**. It also has **Binary sensor** entities for the system's [connections](#connections) and [problems](#problems).
 
 The DHW controller is represented as a **WaterHeater** entity which will report its current temperature and can be turned on or off. Due to limitations with the vendor's RESTful API, the setpoint is not reported and cannot be changed.
 
-If present, it also provides a **Button** entity to clear any DHW override and return the DHW controller to Evohome's **FollowSchedule** mode, and **Binary sensor** entities for a [low battery](#low-batteries) and its [connections](#connections).
+If present, it also provides a **Button** entity to clear any DHW override and return the DHW controller to Evohome's **FollowSchedule** mode, and **Binary sensor** entities for a [low battery](#low-batteries), its [connections](#connections), and its [problems](#problems).
 
 Note that support for schedules is limited. They cannot be changed, and there is no way to back up or restore that data. For that functionality, refer to the [evohome-async documentation](https://github.com/zxdavb/evohome-async).
 
@@ -102,6 +102,17 @@ The other devices are reached through the gateway, and then through the controll
 - If the controller has lost its connection, the state of all the other connections, except the gateway's, is unknown.
 
 In both cases, the vendor keeps reporting the last known values. The climate and water heater entities stay available, but their temperatures may be out of date.
+
+## Problems
+
+Any other faults, such as a sensor failure or a boiler that needs a service, are reported by these diagnostic **Binary sensor** entities:
+
+- **Controller problem** (controller): the controller, the internet gateway, or a device that the controller manages, such as the boiler, has a fault.
+- **Problem** (zones and DHW): the zone or the DHW has a fault.
+
+These entities are on while the vendor reports a fault that is not a low battery or a lost connection with its own entity. The vendor does not publish a list of the possible faults, so the entities do not say which fault it is. To find out, look at the `status` attribute of the climate or water heater entity: the faults are listed under `activeFaults`, or `activeSystemFaults` for the controller and the gateway.
+
+If the gateway has lost its connection, the state of all the problem entities is unknown. If the controller has lost its connection, the state of the problem entities of the zones and the DHW is unknown.
 
 ## Temperature precision
 
