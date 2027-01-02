@@ -501,15 +501,6 @@ notify:
         data:
           data:
             value: "1,1,108000{% if is_state('binary_sensor.oeqxxxxxxx_state', 'on') %},1{% endif %}{% if is_state('binary_sensor.oeqxxxxxxx_state', 'on') %},2{% endif %}"
-
-alert:
-  temperature:
-    name: Temperature too high
-    done_message: Temperature OK
-    entity_id: binary_sensor.temperature_too_high
-    can_acknowledge: true
-    notifiers:
-      - group_hm
 ```
 
 The first `data` element belongs to the `my_hm` action, while the second one belongs to the event payload.

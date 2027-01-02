@@ -8,6 +8,10 @@ related_actions:
   - alert.toggle
 ---
 
+{% important %}
+The **Alert** integration is deprecated and will be removed in Home Assistant 2027.7.0, together with this action. [Replace your alerts with automations](/integrations/alert/#replacing-an-alert-with-an-automation) before then.
+{% endimportant %}
+
 Use this action to acknowledge an [alert](/integrations/alert/). The alert stops sending repeating notifications, even though the problem it warns about is still there. For example, you know the garage door is open, and you don't need more reminders.
 
 An acknowledged alert has the state `off`. Selecting the toggle of the alert entity on a dashboard does the same.

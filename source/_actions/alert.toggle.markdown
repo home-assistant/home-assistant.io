@@ -8,6 +8,10 @@ related_actions:
   - alert.turn_on
 ---
 
+{% important %}
+The **Alert** integration is deprecated and will be removed in Home Assistant 2027.7.0, together with this action. [Replace your alerts with automations](/integrations/alert/#replacing-an-alert-with-an-automation) before then.
+{% endimportant %}
+
 Use this action to switch an [alert](/integrations/alert/) between acknowledged and not acknowledged. If the alert is sending notifications, it's acknowledged and stops. If it's already acknowledged, it starts sending notifications again.
 
 {% include actions/ui_header.md %}

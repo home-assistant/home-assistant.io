@@ -7,6 +7,10 @@ related:
     title: Configuration file
 ---
 
+{% important %}
+The **Alert** integration is deprecated and will be removed in Home Assistant 2027.7.0. [Replace your alerts with automations](#replacing-an-alert-with-an-automation) before then.
+{% endimportant %}
+
 The **Alert** {% term integration %} is designed to notify you when problematic issues arise.
 For example, if the garage door is left open, the `alert` integration can be used
 to remind you of this by sending you repeating notifications at customizable
@@ -289,6 +293,188 @@ alert:
 ```
 
 [template]: /docs/templating/
+
+## Replacing an alert with an automation
+
+You can replace an alert with an {% term automation %}. For each alert that sends notifications, Home Assistant creates a repair issue that can create this automation for you. The automation is based on your YAML configuration and sends the same notifications as your alert.
+
+### Creating the automation from the repair issue
+
+1. Go to {% my repairs title="**Settings** > **System** > **Repairs**" %} and open the repair issue to replace your alert.
+2. If the repair issue mentions a [toggle](/integrations/input_boolean/) {% term helper %}, create this helper with the name and entity ID from the repair issue. When you turn it on, for example from your dashboard, you acknowledge the alert. The reminders then stop until the next alert. Without the helper, you still receive all notifications.
+3. Check the YAML of the automation. Its values are saved as readable text. If one of them is a secret, [create the automation yourself](#creating-the-automation-yourself) instead.
+4. Select **Create automation**.
+   - Result: The automation is active right away, and your alert stops. A new repair issue asks you to remove the alert from your YAML configuration.
+5. If you used the alert in dashboards, scripts, or other automations, update these too.
+6. Remove the alert from your YAML configuration and restart Home Assistant.
+
+If you restart before you remove the alert, Home Assistant no longer loads the alert and only the automation sends notifications.
+
+The automation uses the same notification actions as your alert. If one of them is deprecated, edit the automation and use the `send_message` action of your notification integration instead, so you can keep options like a priority or an image. The `notify.send_message` action only supports a message and a title.
+
+If the repair issue can't create the automation, your alert stays active. This happens, for example, when your alert uses a notification action that doesn't exist. The repair issue then shows the reason and the YAML of the automation, so you can complete and add it yourself. If your alert uses values from `secrets.yaml`, the repair issue doesn't show the YAML, because these values would become readable in the automation. The repair issue stays until you remove the alert from your YAML configuration and restart Home Assistant.
+
+### Creating the automation yourself
+
+1. If you want to acknowledge the notifications, go to {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %} and create a **Toggle** helper. Use its entity ID in the automation.
+2. Create the automation, based on one of the following examples.
+   - If your alert uses values from `secrets.yaml`, add the automation to your {% term "`configuration.yaml`" %} file instead of using the automation editor, so you can keep using `!secret`. Give the block [its own label](/docs/automation/yaml/), such as `automation garage:`, so it doesn't conflict with the automations you created in the UI.
+3. Replace the notification action and its target with your own. The examples use `notify.send_message` with a [notify entity](/integrations/notify/). If your notification integration has no notify entity, or if your alert uses `data`, use the notification action of that integration.
+4. If you used the alert in dashboards, scripts, or other automations, update these too:
+   - To check if the problem exists, use the entity that the alert watched.
+   - To check if the notifications are acknowledged, use the helper.
+   - To acknowledge the notifications, use `input_boolean.turn_on` instead of `alert.turn_off`.
+   - To receive the notifications again, use `input_boolean.turn_off` instead of `alert.turn_on`.
+   - To switch between the two, use `input_boolean.toggle` instead of `alert.toggle`.
+5. Remove the alert from your YAML configuration and restart Home Assistant.
+   - Result: Only the automation sends notifications. If the problem already exists, the automation starts right away.
+
+#### Repeating a notification until the problem is solved
+
+This alert sends a notification when the garage door opens, and repeats it every 30 minutes until the door closes or you acknowledge the alert. When the door closes, it sends a last notification.
+
+```yaml
+alert:
+  garage_door:
+    name: Garage is open
+    done_message: Garage is closed
+    entity_id: binary_sensor.garage_door
+    repeat: 30
+    notifiers:
+      - ryans_phone
+```
+
+To acknowledge the notifications, the automation uses a toggle helper named `Garage door acknowledged`.
+
+{% details "YAML example for repeating a notification until the problem is solved" %}
+
+{% example %}
+automation: |
+  alias: "Garage is open"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.garage_door
+      to: "on"
+    - trigger: homeassistant
+      event: start
+  conditions:
+    - condition: state
+      entity_id: binary_sensor.garage_door
+      state: "on"
+  actions:
+    - action: homeassistant.turn_off
+      target:
+        entity_id: input_boolean.garage_door_acknowledged
+    - repeat:
+        while:
+          - condition: state
+            entity_id: binary_sensor.garage_door
+            state: "on"
+        sequence:
+          - if: "{{ not is_state('input_boolean.garage_door_acknowledged', 'on') }}"
+            then:
+              - action: notify.send_message
+                target:
+                  entity_id: notify.ryans_phone
+                data:
+                  message: "Garage is open"
+                continue_on_error: true
+          - wait_template: "{{ not is_state('binary_sensor.garage_door', 'on') }}"
+            timeout:
+              minutes: 30
+    - action: notify.send_message
+      target:
+        entity_id: notify.ryans_phone
+      data:
+        message: "Garage is closed"
+      continue_on_error: true
+  mode: restart
+{% endexample %}
+
+{% enddetails %}
+
+#### Waiting before the first notification and increasing the delay
+
+This alert sends the first notification after 15 minutes, the second one 30 minutes later, and then one every hour. You can't acknowledge it, so the automation doesn't need a helper.
+
+```yaml
+alert:
+  freezer_door:
+    name: Freezer door is open
+    entity_id: binary_sensor.freezer_door
+    repeat:
+      - 15
+      - 30
+      - 60
+    skip_first: true
+    can_acknowledge: false
+    notifiers:
+      - ryans_phone
+```
+
+{% details "YAML example for waiting before the first notification and increasing the delay" %}
+
+{% example %}
+automation: |
+  alias: "Freezer door is open"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.freezer_door
+      to: "on"
+    - trigger: homeassistant
+      event: start
+  conditions:
+    - condition: state
+      entity_id: binary_sensor.freezer_door
+      state: "on"
+  actions:
+    - wait_template: "{{ not is_state('binary_sensor.freezer_door', 'on') }}"
+      timeout:
+        minutes: 15
+    - condition: state
+      entity_id: binary_sensor.freezer_door
+      state: "on"
+    - repeat:
+        while:
+          - condition: state
+            entity_id: binary_sensor.freezer_door
+            state: "on"
+        sequence:
+          - action: notify.send_message
+            target:
+              entity_id: notify.ryans_phone
+            data:
+              message: "Freezer door is open"
+            continue_on_error: true
+          - wait_template: "{{ not is_state('binary_sensor.freezer_door', 'on') }}"
+            timeout:
+              minutes: "{{ [30, 60][([repeat.index, 2] | min) - 1] }}"
+  mode: restart
+{% endexample %}
+
+{% enddetails %}
+
+#### Acknowledging from a phone notification
+
+If a button in your notification acknowledges the alert with `alert.turn_off`, let that button turn on the toggle helper instead. Keep the button in the `data` of your notification action, and use its action ID in the trigger.
+
+{% details "YAML example for acknowledging from a phone notification" %}
+
+{% example %}
+automation: |
+  alias: "Acknowledge the garage door notifications from my phone"
+  triggers:
+    - trigger: event
+      event_type: mobile_app_notification_action
+      event_data:
+        action: ACKNOWLEDGE_GARAGE
+  actions:
+    - action: input_boolean.turn_on
+      target:
+        entity_id: input_boolean.garage_door_acknowledged
+{% endexample %}
+
+{% enddetails %}
 
 {% include integrations/actions.md %}
 

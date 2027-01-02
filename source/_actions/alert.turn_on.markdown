@@ -8,6 +8,10 @@ related_actions:
   - alert.toggle
 ---
 
+{% important %}
+The **Alert** integration is deprecated and will be removed in Home Assistant 2027.7.0, together with this action. [Replace your alerts with automations](/integrations/alert/#replacing-an-alert-with-an-automation) before then.
+{% endimportant %}
+
 Use this action to undo the acknowledgement of an [alert](/integrations/alert/). If the problem the alert warns about is still there, the alert sends notifications again.
 
 The alert changes back to the state `on`.
