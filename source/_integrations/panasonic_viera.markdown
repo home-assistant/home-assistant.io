@@ -20,6 +20,30 @@ If your TV needs to be paired, you will be prompted to type the PIN code that wi
 
 To allow your TV to be turned on or controlled while off, enable `Powered On By Apps` in your settings (if available): **Network > TV Remote App Settings**
 
+{% include integrations/option_flow.md %}
+
+### Name inputs for TVs that don't list them
+
+If your TV reports its inputs, Home Assistant uses the TV's list and current input automatically.
+Otherwise, you can name the inputs you use on the media player.
+For example, enter `Game console` under **HDMI 2** to show that name in the source list.
+
+All five fields are blank by default. Give each input a different name.
+Leave unused inputs blank, or clear all the names to remove the list.
+
+{% configuration_basic %}
+TV:
+  description: Name of the built-in TV tuner.
+HDMI 1, HDMI 2, HDMI 3, HDMI 4:
+  description: Names of the devices connected to the corresponding HDMI ports.
+{% endconfiguration_basic %}
+
+Turn on the TV and wait for it to connect before selecting a named input.
+Some models do not support every input command.
+For manually named inputs, Home Assistant shows the last input it successfully requested.
+If you use the TV remote to switch inputs, the displayed name can differ from the input on the screen.
+On TVs that don't report their inputs, the current input is unknown after a restart or integration reload until you select one in Home Assistant.
+
 ## Manual configuration
 
 If you prefer to use YAML to set up your Panasonic Viera TV, you can still do it. It also allows for some extra settings.
