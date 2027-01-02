@@ -138,6 +138,9 @@ On air fryers with two baskets, the button, number, select, and sensor entities 
 - **Send to fryer**
   - **Description**: Sends the selected cooking mode, temperature, and time to the air fryer. The air fryer shows the cook and starts when you press its start button.
   - **Remarks**: You can only send a cook while the basket is idle or has finished its cook. If the basket is cooking, paused, pulled out, or already waiting for the start button, stop the cook or put the basket back in first.
+- **Start cooking**
+  - **Description**: Starts the selected cook right away, without pressing the start button on the air fryer.
+  - **Remarks**: This button is disabled by default. To use it, [enable the entity](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) from the device page of the air fryer. Only enable it if you are sure the air fryer is ready and safe to run when no one is near it, for example with food in the basket and nothing on or around the appliance. The VeSync app in some regions also only lets you start on the appliance itself.
 
 #### Numbers
 
