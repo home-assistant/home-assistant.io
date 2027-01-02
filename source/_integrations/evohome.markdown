@@ -35,7 +35,7 @@ You can only add one Total Connect Comfort account.
 
 If the email address or password of your Total Connect Comfort account changes, you can update them without removing the integration:
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %}, and select **Honeywell Total Connect Comfort (Europe)**.
+1. Go to {% my integrations title="**Settings** > **Devices & services**" %}, and select **Honeywell Evohome/TCC (International)**.
 2. On the integration entry, select the three dots {% icon "mdi:dots-vertical" %} menu, and then select **Reconfigure**.
 3. Enter the new email address and password, and then select **Submit**.
 
@@ -210,7 +210,7 @@ Total Connect Comfort refused the password of your account. This usually happens
 #### Resolution
 
 1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
-2. Find the request to reauthenticate **Honeywell Total Connect Comfort (Europe)**, and open it.
+2. Find the request to reauthenticate **Honeywell Evohome/TCC (International)**, and open it.
 3. Enter the current password of your account, and then select **Submit**.
 
 {% enddetails %}
