@@ -81,6 +81,22 @@ It further provides support for Legrand/BTicino dimmers.
 The `netatmo` sensor platform is consuming the information provided by a [Netatmo Smart Home Weather Station](https://www.netatmo.com/smart-weather-station) a
 [Netatmo Smart Indoor Air Quality Monitor](https://www.netatmo.com/smart-indoor-air-quality-monitor) device or [Netatmo Public Weather Stations](https://weathermap.netatmo.com/).
 
+## Energy
+
+If you have a Legrand gateway with an energy meter connected to it, Netatmo can record the energy use of your whole home under the gateway. The integration imports this hourly energy, in kWh, as a statistic. It is not available as a sensor entity.
+
+To use it in the energy dashboard, go to {% my config_energy title="**Settings** > **Dashboards** > **Energy**" %}. Under **Electricity grid**, select **Add grid connection**, and then select the statistic as the energy consumed from the grid. Its name is made up of the name of your home, the name of the gateway, and the word "energy".
+
+You can also find the statistic in {% my tools_statistics title="**Settings** > **Tools** > **Statistics**" %} by searching for `netatmo:`.
+
+The first import covers up to 30 days of history. After that, the integration checks for new data every hour. It also reads the day before the last imported hour again, because Netatmo can add or correct values later.
+
+### Energy limitations
+
+- Only completed hours are imported, so the most recent energy use appears with a delay.
+- If Netatmo has no energy recorded under your gateway, no statistic is created.
+- If Home Assistant has not imported any data for more than 40 days, only the last 40 days are imported. Older missing hours are not filled in.
+
 ## Switch
 
 The `netatmo` switch platform provides support for Legrand/BTicino switches and power plugs.
@@ -304,3 +320,5 @@ If the lights show as unavailable, the webhook has likely been banned by Netatmo
 This integration follows standard integration removal. No extra steps are required.
 
 {% include integrations/remove_device_service.md %}
+
+If you imported energy statistics, they are not deleted when you remove the integration. To delete them, go to {% my tools_statistics title="**Settings** > **Tools** > **Statistics**" %} and search for `netatmo:`.
