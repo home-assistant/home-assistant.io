@@ -1809,21 +1809,51 @@ Actions on turn on:
 Actions on turn off:
   description: The action or actions run when the light is turned off.
 Brightness level:
-  description: A template for the light's brightness. Requires **Actions on set level**.
+  description: A template that gets the light's brightness. Valid values are numbers between `0` and `255`. Requires **Actions on set level**. You find this option under **Brightness**.
 Actions on set level:
-  description: The action or actions run when a brightness change is requested.
+  description: The action or actions run when only a brightness change is requested. The variable `brightness` contains the requested brightness from `0` to `255`, and `brightness_pct` contains it as a percentage. If **Supports transition** returns `true`, the actions may also receive `transition`. You find this option under **Brightness**.
+Supports transition:
+  description: A template that defines whether the light supports transitions. If it returns `true`, the light's actions receive the requested transition time in the variable `transition`. You find this option under **Brightness**.
 HS color:
-  description: A template that gets the light's color (hue and saturation). Requires **Actions on set HS color**.
+  description: A template that gets the light's color as hue (`0` to `360`) and saturation (`0` to `100`). Requires **Actions on set HS color**. You find this option under **HS color**.
 Actions on set HS color:
-  description: The action or actions run when a light's color change is requested.
+  description: The action or actions run when an HS color is requested. The variable `hs` contains the requested color. The variables `h` and `s` contain the separate values. The actions may also receive `brightness` and `brightness_pct`, and `transition` if **Supports transition** returns `true`. You find this option under **HS color**.
+RGB color:
+  description: A template that gets the light's color as a list of red, green, and blue. Valid values are numbers between `0` and `255`. Requires **Actions on set RGB color**. You find this option under **RGB color**.
+Actions on set RGB color:
+  description: The action or actions run when an RGB color is requested. The variable `rgb` contains the requested color. The variables `r`, `g`, and `b` contain the separate values. The actions may also receive `brightness` and `brightness_pct`, and `transition` if **Supports transition** returns `true`. You find this option under **RGB color**.
+RGBW color:
+  description: A template that gets the light's color as a list of red, green, blue, and white. Valid values are numbers between `0` and `255`. Requires **Actions on set RGBW color**. You find this option under **RGBW color**.
+Actions on set RGBW color:
+  description: The action or actions run when an RGBW color is requested. The variable `rgbw` contains the requested color, and `rgb` contains the color without white. The variables `r`, `g`, `b`, and `w` contain the separate values. The actions may also receive `brightness` and `brightness_pct`, and `transition` if **Supports transition** returns `true`. You find this option under **RGBW color**.
+RGBWW color:
+  description: A template that gets the light's color as a list of red, green, blue, cold white, and warm white. Valid values are numbers between `0` and `255`. Requires **Actions on set RGBWW color**. You find this option under **RGBWW color**.
+Actions on set RGBWW color:
+  description: The action or actions run when an RGBWW color is requested. The variable `rgbww` contains the requested color, and `rgb` contains the color without the white values. The variables `r`, `g`, `b`, `cw`, and `ww` contain the separate values. The actions may also receive `brightness` and `brightness_pct`, and `transition` if **Supports transition** returns `true`. You find this option under **RGBWW color**.
+XY color:
+  description: A template that gets the light's color as a list of X and Y. Valid values are numbers between `0` and `1`. Requires **Actions on set XY color**. You find this option under **XY color**.
+Actions on set XY color:
+  description: The action or actions run when an XY color is requested. The variable `xy` contains the requested color. The variables `x` and `y` contain the separate values. The actions may also receive `brightness` and `brightness_pct`, and `transition` if **Supports transition** returns `true`. You find this option under **XY color**.
 Color temperature:
-  description: A template that gets the light's color temperature in kelvin. Requires **Actions on set color temperature**.
+  description: A template that gets the light's color temperature in kelvin. Requires **Actions on set color temperature**. You find this option under **Color temperature**.
 Actions on set color temperature:
-  description: The action or actions run when a color temperature change is requested.
+  description: The action or actions run when a color temperature change is requested. The variable `color_temp_kelvin` contains the requested color temperature in kelvin. The actions may also receive `brightness` and `brightness_pct`, and `transition` if **Supports transition** returns `true`. You find this option under **Color temperature**.
+Minimum color temperature:
+  description: A template that gets the lowest (warmest) color temperature the light supports, in kelvin. The default is 2000 K. You find this option under **Color temperature**.
+Maximum color temperature:
+  description: A template that gets the highest (coolest) color temperature the light supports, in kelvin. The default is 6535 K. You find this option under **Color temperature**.
+Effect:
+  description: A template that gets the light's current effect. The effect must be in the effect list. Requires **Effect list** and **Actions on set effect**. You find this option under **Effects**.
+Effect list:
+  description: A template that gets the list of effects the light supports. Set it together with **Actions on set effect**. You find this option under **Effects**.
+Actions on set effect:
+  description: The action or actions run when an effect is requested. The variable `effect` contains the requested effect. The actions may also receive `brightness` and `brightness_pct`, and `transition` if **Supports transition** returns `true`. Set it together with **Effect list**. You find this option under **Effects**.
 Device:
   description: An existing device to attach this helper to.
 Availability:
   description: A template that gets the available state of the entity. You find this option under **Additional options**.
+Optimistic:
+  description: Defines whether the light updates its on/off state right away when an action runs, without waiting for the state template. Select **Always** or **Never**. If you leave it empty, the light works in optimistic mode when it has no state template. Brightness, colors, color temperature, and effects without a template always update right away. For details, refer to [Optimistic mode](#optimistic-mode). You find this option under **Additional options**.
 {% endconfiguration_basic %}
 
 ### Options in YAML
