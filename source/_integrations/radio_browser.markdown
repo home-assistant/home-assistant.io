@@ -80,7 +80,7 @@ The stream of a station can be down, or in a format your media player does not s
 
 ### Local stations is empty
 
-**Local stations** needs your home location and country. Set them under {% my general title="**Settings** > **System** > **General**" %}. If it is still empty, there are no stations with a location within 100 kilometers of your home in the directory; you can still find them under **By Country**, by selecting the relevant continent and country.
+The **Local stations** list needs your home location and country. Set them under {% my general title="**Settings** > **System** > **General**" %}. If it is still empty, there are no stations with a location within 100 kilometers of your home in the directory; you can still find them under **By Country**, by selecting the relevant continent and country.
 
 ### The details of a station are wrong
 
