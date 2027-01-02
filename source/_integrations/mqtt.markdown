@@ -319,6 +319,12 @@ By default, Home Assistant sends `online` and `offline` to `homeassistant/status
 
 MQTT Birth and Last Will messages can be customized or disabled from the UI. To do this, select **Configure** on the integration page in the UI, then **Re-configure MQTT**, and then **Next**.
 
+## Shared subscriptions
+
+Home Assistant doesn't support MQTT shared subscriptions.
+If a topic you subscribe to starts with `$share/`, remove the `$share/` prefix, the group name, and the slash that follows it.
+For example, change `$share/group/home/kitchen` to `home/kitchen`.
+
 ## Testing your setup
 
 The `mosquitto` broker package ships command line tools (often as `*-clients` package) to send and receive MQTT messages. For sending test messages to a broker running on `localhost`, you can use [`mosquitto_pub`](https://mosquitto.org/man/mosquitto_pub-1.html), check the example below:
