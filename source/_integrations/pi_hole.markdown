@@ -59,3 +59,11 @@ The integration provides nine sensors with statistics about DNS queries, blocked
 <!-- textlint-enable terminology -->
 
 In Pi-hole v5, the sensors labeled *today* report daily statistics. Pi-hole v6 uses counters without the daily distinction.
+
+## Update entities
+
+The integration provides update entities for Pi-hole Core, FTL, and the web interface.
+
+To view release notes for an available update, open the corresponding update entity. Release notes are retrieved from GitHub on demand. If GitHub is unavailable, the local update status remains available.
+
+These entities report available updates but do not install them.
