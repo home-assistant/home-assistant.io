@@ -85,9 +85,9 @@ automation: |
 
 {% details "Cannot connect or timeout during setup" %}
 
-### Symptom: "Failed to connect" or "Timeout while connecting"
+### Symptom: "Failed to connect" or "Timeout while establishing a connection"
 
-When trying to set up the integration, the form shows **Failed to connect** or **Timeout while connecting**.
+When trying to set up the integration, the form shows **Failed to connect** or **Timeout while establishing a connection**.
 
 #### Description
 
