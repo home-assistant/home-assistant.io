@@ -112,6 +112,9 @@ You can set a custom MQTT client ID, this can help when debugging. Mind that the
 
 The time in seconds between sending keep alive messages for this client. The default is 60 seconds. The keep alive setting should be at least 15 seconds.
 
+The default works for most setups.
+Only change this setting if you need to, for example, if a firewall or proxy closes idle connections within 60 seconds.
+
 Your broker can set a different keep alive time, which Home Assistant then uses instead.
 Home Assistant keeps using that time when it reconnects, even if the broker no longer sets one.
 To go back to the keep alive time you configured, reload the MQTT integration.
