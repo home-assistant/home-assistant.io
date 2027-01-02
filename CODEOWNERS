@@ -1856,6 +1856,7 @@ source/_actions/lock.unlock.markdown @home-assistant/core
 source/_actions/logbook.log.markdown @home-assistant/core
 source/_actions/logger.set_default_level.markdown @home-assistant/core
 source/_actions/logger.set_level.markdown @home-assistant/core
+source/_actions/lyric.set_hold_time.markdown @timmo001
 source/_actions/mastodon.get_account.markdown @fabaff @andrew-codechimp
 source/_actions/mastodon.mute_account.markdown @fabaff @andrew-codechimp
 source/_actions/mastodon.post.markdown @fabaff @andrew-codechimp
