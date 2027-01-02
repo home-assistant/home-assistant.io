@@ -108,6 +108,7 @@ You might need a backup in case your system has crashed. If you only store backu
 {% note %}
 The following integrations provide a backup location:
 
+- [Apple iCloud](/integrations/icloud/#backup-location)
 - [AWS S3](/integrations/aws_s3/)
 - [Azure Storage](/integrations/azure_storage/)
 - [Backblaze B2](/integrations/backblaze_b2/)

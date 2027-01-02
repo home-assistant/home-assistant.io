@@ -171,6 +171,21 @@ If you have [Advanced Data Protection](https://support.apple.com/en-us/102651) t
 
 {% include integrations/actions.md %}
 
+## Backup location
+
+You can use the iCloud Drive of your Apple Account as a {% term backup %} location. Every account you set up appears as a backup location in the backup settings. To store automatic backups there, [enable it as a location for automatic backups](/common-tasks/general/backups/#to-define-the-backup-location-for-automatic-backups).
+
+Backups are stored in a folder named `Home Assistant backups` in iCloud Drive, which is created with the first backup. Each backup consists of two files: the backup itself and a file with its details.
+
+- Backups count towards your iCloud storage.
+- When a backup is deleted from Home Assistant, it is deleted permanently and is not moved to **Recently Deleted**.
+- Right after a backup was added or deleted, it can take about a minute until the list of backups is shown again.
+- A backup fails while Home Assistant is waiting for you to sign in to your Apple Account again.
+
+{% important %}
+Don't rename or delete the files in the `Home Assistant backups` folder yourself, and don't rename the folder. Home Assistant could then no longer list or restore these backups.
+{% endimportant %}
+
 ## Media source
 
 iCloud photo albums and shared streams are displayed in the media browser, "Media" > "iCloud". This will display a list of configured iCloud accounts, selecting the account will give a choice of "Albums" and "Shared Streams". Selection of these will give a list of available photo albums, and selecting these will display the current contents of the album.
