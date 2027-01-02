@@ -84,7 +84,6 @@ The Fully Kiosk Browser app does not provide feedback on the device volume or me
 Devices with a supported app and edition have an update {% term entity %} with the same name as the device.
 It shows the version of the Fully app installed on the device and the latest version available from the Fully website.
 When you install an update, the app downloads it from the Fully website, installs it, and restarts.
-Until the new version is running, the entity shows which step the update is in: downloading, installing, waiting for someone to confirm the installation, or restarting.
 
 What the update entity can do depends on the app and edition installed on your device:
 
@@ -97,31 +96,8 @@ What the update entity can do depends on the app and edition installed on your d
 
 Android installs the update without asking only when Fully Kiosk Browser is the device owner, or when the device is rooted.
 On other devices, someone has to confirm the installation on the device's screen.
-Home Assistant warns you about this before the update starts, and the update shows **Waiting for user** while the device waits for the confirmation.
+The update dialog warns you about this before and during the update.
 
-To get a notification when a device waits for someone to confirm an update, you can use an automation like this one.
-
-{% details "YAML example for a notification when the update waits for a confirmation" %}
-
-{% example %}
-automation: |
-  alias: "Send a notification when the tablet waits for an update confirmation"
-  triggers:
-    - trigger: state
-      entity_id: update.wall_tablet
-      attribute: install_phase
-      to: waiting_for_user
-  actions:
-    - action: notify.send_message
-      target:
-        entity_id: notify.my_device
-      data:
-        title: "Update waiting"
-        message: >
-          Confirm the Fully Kiosk Browser update on the wall tablet's screen.
-{% endexample %}
-
-{% enddetails %}
 ### Motion sensor
 
 The motion sensor shows when the camera of your device detects motion. Fully Kiosk Browser only reports motion through MQTT, so the sensor only works when all of the following apply:
