@@ -279,4 +279,6 @@ automation: |
 
 ## Data updates
 
-The integration {% term polling polls %} the BSB-LAN device every 12 seconds for state and sensor values, and every 5 minutes for the domestic hot water settings. Each schedule is read at startup and again after Home Assistant writes that schedule.
+The integration {% term polling polls %} the BSB-LAN device every 12 seconds for state and sensor values, and every 5 minutes for the domestic hot water settings.
+Each schedule is read at startup and again after Home Assistant writes that schedule.
+The **Get heating schedule** and **Get hot water schedule** actions read the current schedule from the device when you run them.
