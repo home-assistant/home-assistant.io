@@ -224,6 +224,10 @@ Get entities reporting the link speed for wired network clients. This sensor sho
 
 Entities reporting connected clients to a WLAN.
 
+### Network Clients sensor
+
+Each configured network (VLAN) has a sensor with the count of online clients.
+
 ### Uptime sensor
 
 Get entities reporting uptime per network client or UniFi Network device.
