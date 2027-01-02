@@ -9,7 +9,7 @@ installation_type: odroid
 To install Home Assistant on your ODROID, you connect its boot medium to your computer and write the {% term "Home Assistant Operating System" %} to it with the [Home Assistant Installer](/installation/installer/). Then you start your ODROID from that boot medium.
 This is the recommended way to install the Home Assistant Operating System.
 
-To run Home Assistant next to other software instead, use [Home Assistant Container](#install-home-assistant-container).
+To run Home Assistant next to other software instead, use [Home Assistant Container](/installation/docker/).
 Home Assistant Container doesn't support apps.
 
 ## Suggested hardware
@@ -253,8 +253,6 @@ To write Home Assistant OS to your boot medium with the Home Assistant Installer
 
 After the installation, you can remove the Home Assistant Installer from your computer.
 For the steps, refer to [Removing the Home Assistant Installer](/installation/installer/#removing-the-home-assistant-installer).
-
-{% include installation/container.md %}
 
 ## Restoring the Hardkernel bootloader on an ODROID-M1S
 

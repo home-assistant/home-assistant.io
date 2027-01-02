@@ -34,6 +34,6 @@ The `dev` branch is likely to be unstable. Potential consequences include loss o
 docker pull {{ site.installation.container }}:dev
 ```
 
-**[You then need to recreate the container with the new image.](/installation/linux#install-home-assistant-container)**
+**[You then need to recreate the container with the new image.](/installation/docker/#docker-cli)**
 
 {% endif %}

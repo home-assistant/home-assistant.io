@@ -39,7 +39,7 @@ The example below uses version `{{current_version}}`. Replace it with the versio
 docker pull {{ site.installation.container }}:{{current_version}}
 ```
 
-**[You then need to recreate the container with the new image.](/installation/linux#install-home-assistant-container)**
+**[You then need to recreate the container with the new image.](/installation/docker/#docker-cli)**
 
 {% endif %}
 

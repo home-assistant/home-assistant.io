@@ -5,14 +5,13 @@ installation_type: alternative
 ---
 {% comment %}
 The shared VM tab comes from source/_includes/installation/vm/.
-The Container section comes from source/_includes/installation/container.md.
 {% endcomment %}
 
 This page describes other ways to run Home Assistant:
 
 - [Home Assistant Operating System in a virtual machine](#installing-home-assistant-operating-system): You run the {% term "Home Assistant Operating System" %} in a virtual machine on a hypervisor you already use. For example, VMware ESXi.
   - On Proxmox, the Home Assistant Installer creates the virtual machine for you. For the steps, refer to [Proxmox](/installation/proxmox/).
-- [Home Assistant Container on a NAS](#install-home-assistant-container): With {% term "Home Assistant Container" %}, Home Assistant runs in a container on your Synology or QNAP NAS. The Container installation type doesn't support {% term apps %}.
+- [Home Assistant Container on a NAS](/installation/docker/#installing-on-a-nas): With {% term "Home Assistant Container" %}, Home Assistant runs in a container on your Synology or QNAP NAS. The Container installation type doesn't support {% term apps %}.
 
 If you are not familiar with virtual machines, use [Home Assistant Green](/green/) instead. It comes with Home Assistant already installed.
 You can also install the Home Assistant Operating System directly on a [Raspberry Pi](/installation/raspberrypi) or an [ODROID](/installation/odroid).
@@ -80,7 +79,7 @@ To create the virtual machine, follow the instructions for the hypervisor you us
 2. In the browser of your computer, go to <a href="http://homeassistant.local" target="_blank">homeassistant.local</a>.
 
 {% note %}
-If you have a stricter network configuration, you might need to access Home Assistant at <a href="http://homeassistant" target="_blank">homeassistant</a> or `http://X.X.X.X` (replace X.X.X.X with your virtual machine's IP address).
+If you have a stricter network configuration, you might need to access Home Assistant at [`homeassistant`](http://homeassistant) or `http://X.X.X.X` (replace X.X.X.X with your virtual machine's IP address).
 {% endnote %}
 
 With the Home Assistant Operating System installed and accessible, you can continue with onboarding.
@@ -89,8 +88,6 @@ With the Home Assistant Operating System installed and accessible, you can conti
 
 [qcow2]: {{release_url}}/{{site.data.version_data.hassos['ova']}}/haos_ova-{{site.data.version_data.hassos['ova']}}.qcow2.xz
 [Virtual Appliance]: {{release_url}}/{{site.data.version_data.hassos['ova']}}/haos_ova-{{site.data.version_data.hassos['ova']}}.ova
-
-{% include installation/container.md %}
 
 ## Community provided guides
 

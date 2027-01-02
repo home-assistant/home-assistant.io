@@ -14,7 +14,7 @@ You can use the [Home Assistant Installer](/installation/installer/) to install 
 
 The {% term "Home Assistant Operating System" %} is the recommended way to install Home Assistant.
 You can also install Home Assistant with the {% term "Home Assistant Container" %} method.
-To check the limitations and installation instructions, refer to [Home Assistant Container on Raspberry Pi](/installation/raspberrypi-other/).
+To check the limitations and installation instructions, refer to [Home Assistant Container with Docker Compose](/installation/docker/).
 
 ## Suggested hardware
 
