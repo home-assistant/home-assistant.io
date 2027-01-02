@@ -112,6 +112,12 @@ You can set a custom MQTT client ID, this can help when debugging. Mind that the
 
 The time in seconds between sending keep alive messages for this client. The default is 60 seconds. The keep alive setting should be at least 15 seconds.
 
+The default works for most setups.
+Only change this setting if you need to, for example, if a firewall or proxy closes idle connections within 60 seconds.
+
+Your broker can set a different keep alive time, which Home Assistant then uses instead.
+If your broker no longer sets one, reload the MQTT integration to go back to the time you configured.
+
 #### Broker certificate validation
 
 To enable a secure connection to the broker, the broker certificate should be validated. If your broker uses a trusted certificate, then choose **Auto**. This validates the broker certificate against the bundled certificate authority (CA) certificates. If a self-signed certificate is used, select **Custom**. A custom PEM- or DER-encoded CA certificate can be uploaded. Select **Next** to show the control to upload the CA certificate.
