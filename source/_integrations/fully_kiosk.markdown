@@ -71,9 +71,32 @@ The following notify entities that can be passed to `notify.send_message` action
 - Text-to-speech
 - Overlay message
 
+The following is available as update entity:
+
+- App version (refer to [App updates](#app-updates))
+
 {% note %}
 The Fully Kiosk Browser app does not provide feedback on the device volume or media playback status, so we are unable to display the current volume level or playback status.
 {% endnote %}
+
+### App updates
+
+Devices with a supported app and edition have an update {% term entity %} with the same name as the device.
+It shows the version of the Fully app installed on the device and the latest version available from the Fully website.
+When you install an update, the app downloads it from the Fully website, installs it, and restarts.
+
+What the update entity can do depends on the app and edition installed on your device:
+
+- **Fully Kiosk Browser (APK)**, **Fully Single App Kiosk**, and **Fully Video Kiosk**: Install the latest version.
+- **Fully Kiosk Browser EMM**: Install the latest version of the EMM edition.
+- **Rooted devices with an app version older than 62**: Informational only, because these versions can't install updates with root on current Android versions. Install version 62 or later on the device once, from the [Fully download page](https://www.fully-kiosk.com/docs/en/getting-started/downloads).
+- **Google Play edition**: Informational only. You can't install updates from Home Assistant. The latest version shown is the one available as an APK file from the Fully website, which can differ from the version available on Google Play.
+
+#### Confirming the installation on the device
+
+Android installs the update without asking only when Fully Kiosk Browser is the device owner, or when the device is rooted.
+On other devices, someone has to confirm the installation on the device's screen.
+The update dialog warns you about this before and during the update.
 
 ### Motion sensor
 
@@ -92,6 +115,20 @@ Fully Kiosk Browser reports when motion is detected, but not when it stops. The 
 ## Data updates
 
 The integration {% term polling polls %} each Fully Kiosk Browser device every 30 seconds. If MQTT is enabled in the Fully Kiosk Browser app and the [MQTT integration](/integrations/mqtt/) is set up, the motion sensor, the screen switch, and the screensaver switch are updated immediately.
+
+For app updates, the integration also checks the update feed on the Fully website every 12 hours.
+This check is shared between all your devices.
+If the check fails, the integration tries again after 15 minutes and keeps the known versions. If no check has succeeded yet, the update entities are unavailable.
+
+## Known limitations
+
+The following limitations apply to app updates:
+
+- You can only install the latest version listed in the Fully update feed. You can't reinstall the installed version or pick another one.
+- You can't switch to a different app or edition. For example, you can't replace the regular edition with the EMM edition.
+- If an installation fails on the device, or the new version is not running in time, the action shows an error. The update has 5 minutes, or 15 minutes when someone has to confirm the installation on the device.
+- Devices on Android 6 or earlier don't have an update entity, because the current versions of the app don't support them.
+- Apps other than the ones listed in [App updates](#app-updates), such as Fully Exam Kiosk, don't have an update entity.
 
 ## Removing the integration
 
