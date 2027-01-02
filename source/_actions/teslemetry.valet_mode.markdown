@@ -67,14 +67,14 @@ enable:
   type: boolean
 pin:
   description: >
-    A 4-digit code (1000 to 9999) used to enable or disable valet mode.
+    A 4-digit code used to enable or disable valet mode. Put a PIN that starts with 0 in quotes, such as `"0123"`.
   required: true
-  type: integer
+  type: [string, integer]
 {% endoptions_yaml %}
 
 ## Good to know
 
-- The PIN must be a 4-digit number between 1000 and 9999.
+- The PIN can be any four digits. In YAML, put a PIN that starts with 0 in quotes, such as `"0123"`.
 
 {% include actions/try_it.md %}
 

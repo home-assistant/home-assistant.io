@@ -98,9 +98,18 @@ If it can't find your Powerwall, Home Assistant sends the commands for that ener
 To fix it, go to {% my repairs title="**Settings** > **System** > **Repairs**" %}, select the repair, and enter the current address of your Powerwall.
 To keep this from happening again, give your Powerwall a fixed address on your router.
 
+The **Local control unavailable** repair also appears when Home Assistant can't load its local key file, `tesla_powerwall.key` in your configuration directory.
+To fix it, make sure that the file is readable and contains a valid private key, then go to {% my integrations title="**Settings** > **Devices & services**" %} and reload the **Teslemetry** integration.
+
 A paired energy site also gets extra entities that are only available from your Powerwall over your local network, such as **Grid OK** and **Contactor closed**. They are marked **Local** in the [energy site entity table](#energy-sites). Each one is only created when your Powerwall reports its value, and it becomes unavailable while your Powerwall can't be reached. If your Powerwall can't be reached when Home Assistant starts, these entities are still created and stay unavailable, then update on their own once your Powerwall responds, with no reload needed.
 
-The [Dispatch battery power](/actions/teslemetry.dispatch_battery_power/) action, which charges or discharges the Powerwall at a set power for a set time, and the [Resume battery operation](/actions/teslemetry.resume_battery_operation/) action, which returns it to its normal operation early, work for any energy site with a Powerwall. On a paired energy site whose Powerwall runs firmware older than 27.2, they are sent directly to your Powerwall first, and through Teslemetry whenever your Powerwall can't be reached. Powerwall firmware 27.2 and later only accepts these actions through Teslemetry, which needs Remote Services turned on for the energy site in the Tesla app. If Remote Services is off, the action fails and Home Assistant shows a repair asking you to turn it on. The repair clears once a battery action succeeds.
+The [Dispatch battery power](/actions/teslemetry.dispatch_battery_power/) action, which charges or discharges the Powerwall at a set power for a set time, and the [Resume battery operation](/actions/teslemetry.resume_battery_operation/) action, which returns it to its normal operation early, work for any energy site with a Powerwall.
+On a paired energy site whose Powerwall runs firmware older than 27.2, they are sent directly to your Powerwall first, and through Teslemetry whenever your Powerwall can't be reached.
+On any other energy site, they are sent through Teslemetry, which must be paired with your Powerwall in the Teslemetry console.
+Until it is, the actions are refused, and Home Assistant shows a repair with the steps to pair it.
+Powerwall firmware 27.2 and later only accepts these actions through Teslemetry, which also needs Remote Services turned on for the energy site in the Tesla app.
+If Remote Services is off, the action fails and Home Assistant shows a repair asking you to turn it on.
+That repair clears once a battery action succeeds.
 
 The **Grid export limit** and **Grid import limit** numbers set the most power, in kW, that your site may send to or draw from the grid, and the **Solar curtailment** switch sets whether your Powerwall may reduce solar production to stay within the export limit. On a paired energy site, they're sent directly to your Powerwall, whatever firmware it runs. Otherwise, they're sent through Teslemetry, so they only appear on an energy site with local control or that Teslemetry is paired with. The **Solar curtailment** switch also needs an energy site that reports solar. A limit shows as unknown when no limit is set on your Powerwall. The **Solar curtailment** state is read from your Powerwall, so it's unknown on an energy site without local control.
 
@@ -163,6 +172,7 @@ These are the entities available in the Teslemetry integration. Not all entities
 Entities in the device tracker platform specifically require the `Vehicle location` scope, and will appear unavailable otherwise.
 The **Charge on solar** switch and **Charge on solar lower limit** number are part of a Labs preview feature and only appear once you enable it, as described in [Charge on solar](#charge-on-solar) below.
 The **Enable keep accessory power** and **Disable keep accessory power** buttons are only created for vehicles on firmware 2025.38 or newer. The **Start battery preconditioning** and **Stop battery preconditioning** buttons are only created for vehicles on firmware 2026.44 or newer.
+The **Steering wheel heater** select and **Auto steering wheel heater** switch are not created for Model S and Model X vehicles from before the 2021 refresh, because these vehicles don't support the steering wheel heat commands.
 
 ### Vehicles
 
