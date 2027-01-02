@@ -24,6 +24,8 @@ Country:
   description: "The country to show holidays for. Defaults to the country set in your Home Assistant [general settings](/docs/configuration/basic/)."
 Province:
   description: "The province, state, or other region of the country. Some regions have extra or different holidays. Only shown if the selected country has regions."
+Only local holidays:
+  description: "Only includes the local holidays of the selected region, not the national holidays. Only shown if the selected country has regions. To turn it on, select a region. By default, off."
 Categories:
   description: "Additional holiday categories to include, such as bank or school holidays. Public holidays are always included. Only shown if the selected country has additional categories. For the categories each country supports, refer to the [holidays](https://pypi.org/project/holidays/) library."
 Include Sundays as holidays:
@@ -34,11 +36,15 @@ Mark estimated Hindu holidays:
   description: "Adds \"estimated\" to the name of Hindu holidays that have an estimated date. Only shown for countries that support it, such as Bhutan. By default, on."
 {% endconfiguration_basic %}
 
-You can add the integration more than once, for example, to show holidays for several countries or regions. Each combination of country, region, categories, and options can only be added once.
+You can add the integration more than once, for example, to show holidays for several countries or regions.
+Each combination of country, region, categories, and options can only be added once.
+For example, you can add the country without a region to show only the national holidays, the region to show all of its holidays, and the region with **Only local holidays** on to show only its local holidays.
 
 {% include integrations/option_flow.md %}
 
 {% configuration_basic %}
+Only local holidays:
+  description: "Only includes the local holidays of the region, not the national holidays. Only shown if the entry has a region. By default, off."
 Categories:
   description: "Additional holiday categories to include. Public holidays are always included. Only shown if the selected country has additional categories."
 Include Sundays as holidays:
@@ -49,7 +55,7 @@ Mark estimated Hindu holidays:
   description: "Adds \"estimated\" to the name of Hindu holidays that have an estimated date. Only shown for countries that support it, such as Bhutan. By default, on."
 {% endconfiguration_basic %}
 
-If the country has no additional categories and none of these options, the options are not available.
+If the entry has no region, and the country has no additional categories and none of the other options, the options are not available.
 
 To change the province or region, or the categories, of an existing entry, use **Reconfigure** from the three dots {% icon "mdi:dots-vertical" %} menu on the entry.
 
@@ -139,6 +145,7 @@ The holiday data is included in the integration, so no data is fetched from the 
 - The calendar is read-only. You cannot add, change, or remove holidays.
 - All holidays are all-day events. Holidays from the **Half day** category also show as all-day events.
 - Holidays on the same date share one event. The event title combines the holiday names, separated by a semicolon.
+- With **Only local holidays** on, a holiday is only left out if the country has a national holiday with the same name on the same date. A local holiday on the same date as a national holiday is still included. If a region uses another name for a national holiday, for example, Presidents' Day in Alaska, that holiday is included too.
 - The country of an existing entry cannot be changed. To show holidays for another country, add the integration again.
 - Holiday names use the system language of Home Assistant, set under **Settings** > **System** > **General**, if the country supports it. Otherwise, they use the main language of the country. The language you select in your user profile is not used. The language is set when the integration starts, so after you change the system language, reload the integration.
 - The name of the calendar is set in the system language when you add the integration. It does not change when you change the language later.
@@ -166,15 +173,15 @@ Check the [list of supported countries](https://holidays.readthedocs.io/en/lates
 
 ### Symptom: "Already configured"
 
-When you add the integration or change its settings, the form shows the message "Already configured. Only a single configuration for country/province/categories combination is possible."
+When you add the integration or change its settings, the form shows the message "Already configured. Only a single configuration for country/province/categories/options combination is possible."
 
 #### Description
 
-An entry with the same country, region, and categories already exists.
+An entry with the same country, region, categories, and options already exists.
 
 #### Resolution
 
-Use the existing entry, or select a different region or different categories.
+Use the existing entry, or select a different region, different categories, or different options.
 
 {% enddetails %}
 
@@ -225,8 +232,9 @@ Some holidays only apply to a region or to an additional category, such as bank 
 #### Resolution
 
 1. Check that you selected the correct region. To change it, use **Reconfigure** from the three dots {% icon "mdi:dots-vertical" %} menu on the entry.
-2. Check whether the holiday belongs to an additional category. To add categories, select **Configure** on the entry.
-3. If the holiday is still missing or wrong, report it in the [holidays library repository](https://github.com/vacanza/holidays/issues).
+2. If **Only local holidays** is on, the national holidays are not included. To include them, select **Configure** on the entry and turn it off.
+3. Check whether the holiday belongs to an additional category. To add categories, select **Configure** on the entry.
+4. If the holiday is still missing or wrong, report it in the [holidays library repository](https://github.com/vacanza/holidays/issues).
 
 {% enddetails %}
 
