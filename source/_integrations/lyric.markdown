@@ -45,6 +45,8 @@ The integration setup will ask for the **Client ID** and **Client Secret**. Thes
 During setup, you will be redirected to Honeywell to sign in. Use your regular Resideo/Honeywell Home account here, not the developer account you created on the developer site. These are two separate accounts, even if they share the same email address.
 {% endimportant %}
 
+To add a second Resideo account, add the **Honeywell Lyric** integration again and sign in with the other account. You can reuse your existing [Application Credentials](/integrations/application_credentials), or add another set if you use a separate developer app. Adding two accounts that share access to the same thermostat is not supported.
+
 ## Binary sensors
 
 This integration provides the following binary sensor:
