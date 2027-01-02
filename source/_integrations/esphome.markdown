@@ -119,6 +119,43 @@ Each device can define Home Assistant Actions based on its ESPHome YAML configur
 
 ESPHome can retrieve the state of Home Assistant entities using the [Native API](https://esphome.io/components/api/) with [User-Defined Actions](https://esphome.io/components/api/#user-defined-actions).
 
+### Choosing the entities a device asks for
+
+An ESPHome device can ask you to choose Home Assistant {% term entities %}, for example the door sensor of a gate.
+The device asks in its [setup wizard](https://esphome.io/components/api/#wizard).
+You see each page of the wizard as a row in the setup checklist of the device, unless one page is all there is to set up.
+A page with nothing to show gets no row, for example one with only the Bluetooth or Sendspin switch, which is in a row of its own.
+Home Assistant stores your choice and sends it to the device every time the device connects, and again when you change it.
+The device doesn't keep the choice when it restarts.
+
+Prerequisites:
+
+- You run Home Assistant 2027.1 or later.
+- Your ESPHome device runs ESPHome 2026.10 or later and asks for entities.
+
+To choose the entities:
+
+1. Go to {% my devices title="**Settings** > **Devices & services** > **Devices**" %} and select the device.
+2. Select **Set up** on the device page to open a dialog titled **Set up your ESPHome device** with a checklist.
+   The button is on a banner, or on a card if you selected **Later** or everything is set up.
+   If one page of the wizard is all there is to set up, the dialog shows that page without a checklist.
+   The banner and the dialog then take the title and description of the page, if it has them.
+3. If you see a checklist, make sure the row of the page that asks for entities is open.
+   The row has the title of the page, or **Device settings** if the page has none, and **Choose entities** on its second line.
+   It shows an entity picker for each input of that page.
+   It also shows the device's own entities of that page next to those inputs, such as a switch you can use right there.
+   A page with only the device's own entities has no picker and no check mark.
+4. For each input, choose an entity.
+   - The picker lists the entities that match what the device asks for.
+   - If Home Assistant refuses a choice, for example because the entity IDs together are too long for the device, the dialog shows the reason.
+
+You can leave an input empty, but a row only gets a check mark once every input of its page has an entity.
+
+To change a choice, select **Set up** again and choose another entity.
+If you clear an input, Home Assistant can't tell the device to forget the choice, so the device keeps using the old entity until it restarts.
+If you change the entity ID of a chosen entity or delete it, Home Assistant keeps the old entity ID and doesn't warn you.
+To fix it, select **Set up** again and choose an entity where the picker shows **Unknown entity selected**.
+
 ### Home Assistant actions
 
 ESPHome devices can call any [Home Assistant Action](https://esphome.io/components/api/#homeassistantaction-action). This feature is not enabled by default for newly added devices but can be enabled through the options flow on a per-device basis.
