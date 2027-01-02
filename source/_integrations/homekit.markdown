@@ -274,11 +274,11 @@ homekit:
               type: integer
               default: 1316
             video_codec:
-              description: Only for `camera` entities. FFmpeg video codec for transcoding. `copy` option reduces CPU load when video source is already encoded with `H264` (MPEG4). `h264_v4l2m2m` can be used with supported hardware, e.g., the Raspberry Pi, to offload encoding to hardware. The `h264_omx` option is only available with custom FFmpeg builds and enables GPU Hardware acceleration on Raspberry Pi.
+              description: Only for `camera` entities. FFmpeg video codec for transcoding. `copy` option reduces CPU load when video source is already encoded with `H264` (MPEG4). `h264_v4l2m2m` can be used with supported hardware, e.g., the Raspberry Pi, to offload encoding to hardware. The `h264_omx` option is only available with custom FFmpeg builds and enables GPU Hardware acceleration on Raspberry Pi. The `h264_vaapi` option enables hardware encoding on compatible graphics hardware. See [camera streaming is unstable or slow](#camera-streaming-is-unstable-or-slow) for requirements.
               required: false
               type: string
               default: libx264
-              available options: copy, libx264, h264_v4l2m2m, h264_omx, h264_qsv
+              available options: copy, libx264, h264_v4l2m2m, h264_omx, h264_qsv, h264_vaapi
             video_profile_names:
               description: Only for `camera` entities. FFmpeg video profile names for transcoding, only relevant if `video_codec` isn't `copy`. Some encoders, e.g., the Raspberry Pi's `h264_v4l2m2m`, don't use the standard `["baseline", "main", "high"]` profile names but expects `["0", "2", "4"]` instead. Use this option to override the default names, if needed.
               required: false
@@ -701,6 +701,14 @@ Ensure that the [`ffmpeg`](/integrations/ffmpeg) integration is configured corre
 #### Camera streaming is unstable or slow 
 
 If your camera supports native H.264 streams, Home Assistant can avoid converting the video stream, which is an expensive operation. To enable native H.264 streaming when configured via YAML, change the `video_codec` to `copy`. To allow native H.264 streaming when setting up HomeKit via the UI, go to **Settings** > **Devices & services** in the UI, click **Options** for your HomeKit Bridge, and check the box for your camera on the `Cameras that support native H.264 streams` screen.
+
+If your camera requires transcoding, set `video_codec` to `h264_vaapi` in YAML to use hardware H.264 encoding through the Video Acceleration API (VA-API).
+This requires FFmpeg with the VA-API encoder, a compatible VA-API driver installed in the environment where FFmpeg runs, and access to a graphics device, such as `/dev/dri/renderD128`.
+For ordinary compressed live video streams with a single input and no custom video filters, FFmpeg also uses hardware decoding and scaling, so your graphics hardware must support the input codec.
+If hardware decoding is not supported, add `-hwaccel none` to `stream_source` to use software decoding while retaining hardware encoding.
+Other explicit hardware-decoding options in `stream_source` are not supported.
+When the source has multiple inputs or custom video filters, or when recording requires padding, Home Assistant processes video frames in software before uploading them for hardware encoding.
+If hardware encoding is unavailable, use `libx264` instead.
 
 #### Multiple camera streams
 
