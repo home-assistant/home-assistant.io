@@ -28,7 +28,7 @@ Since the _Mode 2_ automation user has "superuser" privileges, it bypasses the r
 
 ## Supported devices
 
-- _Solution 2000/3000/4000_
+- _Solution 2000/3000/4000/2100/3100/4100_
 - B Series: _B3512/B4512/B5512/B6512_
 - G Series: _B8512G/B9512G_
 - _AMAX 2100/3000/4000_
@@ -45,6 +45,7 @@ The following {% term entities %} are provided:
 - [Button](#button)
 - [Sensor](#sensor)
 - [Switch](#switch)
+- [Update](#update)
 
 ### Alarm Control Panel
 
@@ -101,6 +102,12 @@ A switch is added for each output configured on the panel. Note that for some pa
 Three switches are added per door, which allow for locking, securing, or momentarily unlocking the door.
 
 A **Bypassed** switch is added for each point that can be bypassed. Turning it on bypasses the point, so it is ignored when the area is armed, and turning it off restores the point. Bypass switches are only added on panels that support bypassing points remotely, and only for points that the integration's configured user is authorized to bypass. Points bypassed or restored from a codepad are also reflected in the switch.
+
+### Update
+
+The integration creates an update entity for the panel, and for network modules if the firmware update catalog has version information for them.
+The integration will only notify about firmware updates; it does not apply them.
+The firmware update catalog is refreshed every 24 hours.
 
 {% include integrations/actions.md %}
 
