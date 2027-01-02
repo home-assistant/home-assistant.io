@@ -90,6 +90,8 @@ Ventilation units appear as fans with their speeds and presets. Their quickmodes
 
 Sensors and binary sensors cover temperatures, pressures, energy and gas consumption, compressor and burner states, and more, depending on what your device reports.
 
+Each compressor of a heat pump appears as a separate device named **Compressor 0**, **Compressor 1**, and so on, with its sensors.
+
 The rooms of a ViCare room control appear as separate devices named **Room 0**, **Room 1**, and so on, each with a temperature and a humidity sensor and a **Window** and a **Condensation risk** binary sensor. The Viessmann API does not provide the room names, so rename the devices and assign them to areas as needed.
 
 Rooms that report their heating setpoints also have the following diagnostic sensors:
