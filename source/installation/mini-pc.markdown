@@ -3,9 +3,6 @@ title: "Mini PC"
 description: "Install the Home Assistant Operating System on a mini PC or other x86-64 computer, such as an Intel NUC, with the Home Assistant Installer."
 installation_type: generic-x86-64
 ---
-{% comment %}
-The Container section comes from source/_includes/installation/container.md.
-{% endcomment %}
 
 You can use the [Home Assistant Installer](/installation/installer/) to install {% term "Home Assistant Operating System" %} on a mini PC.
 This guide works for any computer with a 64-bit Intel or AMD processor, also called a generic x86-64 computer.
@@ -16,7 +13,7 @@ The Home Assistant Operating System replaces everything on the drive of that com
 
 The [Home Assistant Installer](/installation/installer/) is the recommended way to install the Home Assistant Operating System. For the steps, refer to [Installing Home Assistant Operating System](#installing-home-assistant-operating-system).
 
-To run Home Assistant next to other software instead, use [Home Assistant Container](/installation/generic-x86-64-other).
+To run Home Assistant next to other software instead, use [Home Assistant Container](/installation/docker/).
 Home Assistant Container doesn't support apps.
 
 In this guide, *mini PC* means the x86-64 computer that will run Home Assistant.

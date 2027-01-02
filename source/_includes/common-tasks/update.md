@@ -48,7 +48,7 @@ To update Home Assistant Core, choose one of the following options.
       docker pull {{ site.installation.container }}:stable
       ```
 
-      **[You then need to recreate the container with the new image.](/installation/linux#install-home-assistant-container)**
+      **[You then need to recreate the container with the new image.](/installation/docker/#docker-cli)**
 
   - title: Docker Compose
     content: |

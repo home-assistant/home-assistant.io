@@ -26,7 +26,4 @@ Select your system to open its installation guide:
 It doesn't support {% term apps %}, and you update it yourself.
 For the differences, refer to [Installation types](/installation/how-home-assistant-runs/#installation-types).
 
-- [Linux](/installation/linux/#install-home-assistant-container): Run Home Assistant Container with Docker on your Linux system.
-- [Raspberry Pi](/installation/raspberrypi-other/): Run Home Assistant Container with Docker on a Raspberry Pi.
-- [Mini PC or other computer](/installation/generic-x86-64-other/): Run Home Assistant Container with Docker on a mini PC or other x86-64 computer.
-- [NAS](/installation/alternative/#install-home-assistant-container): Run Home Assistant Container on a Synology or QNAP NAS.
+[Install Home Assistant Container with Docker Compose](/installation/docker/), or follow the instructions for a [Synology or QNAP NAS](/installation/docker/#installing-on-a-nas).

@@ -402,4 +402,4 @@ If it is not possible, it's necessary to either enable mDNS forwarding between t
 
 ### Home Assistant Container
 
-When running the [Home Assistant Container](/installation/linux#install-home-assistant-container) in Docker, make sure it is running with host network mode. Running without it is not supported by the Home Assistant project, and will cause this integration to be unable to discover to your Cast devices.
+When running the [Home Assistant Container](/installation/docker/) in Docker, make sure it is running with host network mode. Running without it is not supported by the Home Assistant project, and will cause this integration to be unable to discover to your Cast devices.
