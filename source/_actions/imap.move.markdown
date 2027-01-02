@@ -88,6 +88,7 @@ seen:
   - Yahoo Mail: `/`
 - When you have more than one IMAP config entry, filter the triggering events by `entry` so the correct messages are processed.
 - Moved messages cannot always be recovered. Make sure your triggers and filtering are set up correctly before you use this action.
+- If the message no longer exists, the mail server might not report an error. The action then succeeds without moving a message.
 
 {% include actions/try_it.md %}
 
