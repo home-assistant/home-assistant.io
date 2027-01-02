@@ -97,7 +97,9 @@ If the TV supports UPnP, volume level and mute state are pushed to Home Assistan
 
 ### Turn on action
 
-If the integration knows the MAC address of the TV from discovery, it will attempt to wake it using wake on LAN when calling turn on. Wake on LAN must be enabled on the TV for this to work. If the TV is connected to a smart strip or requires a more complex turn-on process, a `turn_on` action can be provided that will take precedence over the built-in wake on LAN functionality.
+The integration has no built-in way to turn on the TV, and it doesn't send Wake on LAN packets by itself.
+To turn on the TV from Home Assistant, set up an automation with the **Device is requested to turn on** trigger, as described below.
+Without this automation, the TV's media player doesn't support the **Turn on media player** action.
 
 You can create an automation from the user interface, from the device create a new automation and select the  **Device is requested to turn on** automation.
 For an example that uses Wake on LAN, see the [automation that turns on the TV with Wake on LAN](#automation-turning-on-the-tv-with-wake-on-lan).
