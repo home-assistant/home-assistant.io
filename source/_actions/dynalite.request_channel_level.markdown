@@ -22,7 +22,7 @@ To request a channel level from an automation or a script:
 3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
 4. In the **Then do** section, select **Add action**.
 5. From the search box, search for and select **Philips Dynalite: Request channel level**.
-6. Enter the **Area** and **Channel**, and optionally the **Host**.
+6. Enter the **Area** and **Channel**. To use only one gateway, select the **Network** or enter the **Host**.
 7. Select **Save**.
 
 This action does not support targets. In the UI, you enter the Dynalite area and channel numbers instead of selecting an entity.
@@ -30,8 +30,11 @@ This action does not support targets. In the UI, you enter the Dynalite area and
 ### Options in the UI
 
 {% options_ui %}
+Network:
+  description: The Dynalite network to send the command to. When both this and the host are left empty, the command is sent to all configured gateways. You can't use this together with **Host**.
+  required: false
 Host:
-  description: The IP address of the gateway to send the command to. When left empty, the command is sent to all configured gateways.
+  description: The IP address of the gateway to send the command to. If several gateways share this address, the command is sent to all of them.
   required: false
 Area:
   description: The Dynalite area that contains the channel.
@@ -56,10 +59,18 @@ action: |
 ### Options in YAML
 
 {% options_yaml %}
+config_entry_id:
+  description: >
+    The ID of the config entry of the Dynalite network to send the command to.
+    To find it, select the **Network** in the UI and switch to YAML.
+    You can't use this together with `host`. When both are left out, the
+    command is sent to all configured gateways.
+  required: false
+  type: string
 host:
   description: >
-    The IP address of the gateway to send the command to. When left empty, the
-    command is sent to all configured gateways.
+    The IP address of the gateway to send the command to. If several gateways
+    share this address, the command is sent to all of them.
   required: false
   type: string
 area:
