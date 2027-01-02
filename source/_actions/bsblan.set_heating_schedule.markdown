@@ -122,7 +122,9 @@ sunday_slots:
 ## Good to know
 
 - You only need to set the days you want to change. Days you leave out keep their current schedule.
-- BSB-LAN supports a maximum of three time slots per day.
+- You can set up to three time slots per day. Slots for the same day must not overlap, and the end time must be after the start time. Use whole-minute times, such as `06:30` or `06:30:00`.
+- Clearing a day with an empty list is not supported. If any day has an empty list, the entire schedule update fails, including changes to other days.
+- The action can update a schedule only if the controller's schedule layout can be verified. If the layout cannot be verified, use the controller's own interface to manage the schedule.
 
 {% include actions/try_it.md %}
 
