@@ -1,18 +1,7 @@
 ---
-title: Xiaomi Weather
 description: Get current weather and forecasts for mainland China cities with Xiaomi Weather in Home Assistant.
-ha_categories:
-  - weather_alerts.forecasts
 ha_release: 2026.11
-ha_iot_class: Cloud Polling
-ha_config_flow: true
-ha_codeowners:
-  - '@shirok1'
 ha_domain: xiaomi_weather
-ha_platforms:
-  - weather
-ha_integration_type: service
-ha_quality_scale: bronze
 related:
   - docs: /integrations/weather/
     title: Weather entity
@@ -78,7 +67,8 @@ At 07:00, check whether your Xiaomi Weather entity's condition is **Rainy** and 
 
 Go to {% my automations title="**Settings** > **Automations & scenes**" %} and create an automation with these settings:
 
-- **Trigger**: Time: 07:00
+- **Trigger**: Time
+  - **At time**: 07:00
 - **Condition**: State
   - **Entity**: Your Xiaomi Weather entity
   - **State**: Rainy

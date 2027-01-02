@@ -1,20 +1,7 @@
 ---
-title: ista EcoTrend
 description: Instructions on how to integrate ista EcoTrend with Home Assistant.
 ha_release: 2024.7
-ha_categories:
-  - energy.meters_monitoring
-  - water.meters_leak_detection
-ha_iot_class: Cloud Polling
-ha_codeowners:
-  - '@tr4nt0r'
 ha_domain: ista_ecotrend
-ha_platforms:
-  - diagnostics
-  - sensor
-ha_config_flow: true
-ha_integration_type: service
-ha_quality_scale: gold
 ---
 
 The **ista EcoTrend** {% term integration %} for Home Assistant allows you to import your monthly meter readings from the [ista EcoTrend](https://ecotrend.ista.de) service.
@@ -73,7 +60,7 @@ The **ista EcoTrend** integration allows you to import all your historical consu
 
 ### Identifying ista EcoTrend statistic entities
 
-The statistic entities imported via this integration have a `ista_ecotrend:` prefix. This prefix helps you identify and distinguish these entities from other sensor statistics when setting up the long-term statistics in the energy dashboard.
+The statistic entities imported via this integration have an `ista_ecotrend:` prefix. This prefix helps you identify and distinguish these entities from other sensor statistics when setting up the long-term statistics in the energy dashboard.
 
 ### Setting up long-term statistics in the energy dashboard
 

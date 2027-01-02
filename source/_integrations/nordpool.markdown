@@ -1,20 +1,7 @@
 ---
-title: Nord Pool
 description: Instructions on how to integrate with the Nord Pool Energy market prices.
-ha_categories:
-  - energy.energy_prices
 ha_release: 2024.12
-ha_iot_class: Cloud Polling
-ha_config_flow: true
-ha_codeowners:
-  - '@gjohansson-ST'
 ha_domain: nordpool
-ha_platforms:
-  - binary_sensor
-  - diagnostics
-  - sensor
-ha_integration_type: service
-ha_quality_scale: platinum
 ---
 
 The **Nord Pool** {% term integration %} integrates [Nord Pool Group](https://www.nordpoolgroup.com/) energy prices into Home Assistant.
@@ -135,7 +122,7 @@ The template below takes the current price attributes, adds 0.1293 EUR as fixed 
 
 ### YAML Template
 
-A template sensor to add VAT and a fixed cost from an helper entity `input_number.add_fixed_cost`.
+A template sensor to add VAT and a fixed cost from a helper entity `input_number.add_fixed_cost`.
 
 ```yaml
 template:

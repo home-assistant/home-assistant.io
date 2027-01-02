@@ -1,15 +1,7 @@
 ---
-title: ClickSend TTS
 description: Instructions on how to add ClickSend text-to-speech (TTS) notifications to Home Assistant.
-ha_categories:
-  - messaging_notifications.email_sms_calls
-ha_iot_class: Cloud Push
 ha_release: 0.55
 ha_domain: clicksend_tts
-ha_platforms:
-  - notify
-ha_integration_type: integration
-ha_quality_scale: legacy
 ---
 
 The **ClickSend TTS** {% term integration %} uses [ClickSend](https://clicksend.com) to deliver text-to-speech (TTS) notifications from Home Assistant.
@@ -60,13 +52,33 @@ voice:
 
 ClickSend is a notify platform and thus can be controlled by calling the notify action [as described here](/integrations/notify/). It will send a notification to the E.164 phone number you configured as **recipient**.
 
-```yaml
-alias: "The sun has set"
-triggers:
-  - trigger: sun
-    event: sunset
-actions:
-  - action: notify.clicksend_tts
-    data:
-      message: "The sun has set"
-```
+## ClickSend TTS automation examples
+
+Use the notify action to get a phone call from your automations. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Call when the sun sets
+
+Call the recipient phone number and say that the sun has set.
+
+- **Trigger**: Sunset
+- **Action**: Send a notification with clicksend_tts
+  - **Message**: The sun has set
+
+{% details "YAML example for a call at sunset" %}
+
+Replace `notify.clicksend_tts` with the notify action of your notifier (`notify.NOTIFIER_NAME`).
+
+{% example %}
+automation: |
+  alias: "The sun has set"
+  triggers:
+    - trigger: sun.sunset
+  actions:
+    - action: notify.clicksend_tts
+      data:
+        message: "The sun has set"
+{% endexample %}
+
+{% enddetails %}

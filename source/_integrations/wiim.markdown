@@ -1,20 +1,7 @@
 ---
-title: WiiM
 description: Instructions on how to integrate WiiM devices into Home Assistant.
-ha_categories:
-  - media_entertainment.speakers_audio
 ha_domain: wiim
-ha_zeroconf: true
-ha_integration_type: device
 ha_release: 2026.4
-ha_codeowners:
-  - '@Linkplay2020'
-ha_config_flow: true
-ha_platforms:
-  - diagnostics
-  - media_player
-ha_iot_class: Local Push
-ha_quality_scale: platinum
 ---
 
 The **WiiM** {% term integration %} allows you to control different [WiiM](https://www.wiimhome.com) devices from Home Assistant.
@@ -39,6 +26,9 @@ The following WiiM devices are known to be supported:
 - WiiM Amp Pro
 - WiiM Ultra
 - WiiM Amp Ultra
+- WiiM Sound
+- WiiM Sound Lite
+- WiiM Bar
 - WiiM CI MOD S
 - WiiM CI MOD A80
 
@@ -69,13 +59,23 @@ The media player entity gives you complete control over your WiiM device from Ho
 
 - **Media Browsing**: Browse presets, playlists, and the device’s current playback queue, enabling dynamic selection of media from the Home Assistant interface.
 
-## Examples
+### Sound modes
 
-### Play a preset on a schedule
+On supported devices, use the media player's **Sound mode** control to select a graphic equalizer (GEQ) preset. The available presets are read from your device.
 
-Use the following Blueprint to play a selected WiiM preset every day at a configured time:
+Selecting a preset changes the equalizer for the device's current input source only. Home Assistant updates the selected sound mode when you switch inputs or change the equalizer preset in the WiiM app. You can also select a preset in automations using the `media_player.select_sound_mode` action.
 
-{% blueprint_example blueprint="wiim/play_preset.yaml" %}
+When the graphic equalizer is turned off, no sound mode is selected.
+
+### Audio output
+
+Devices with HTTP API support provide an **Audio Output** select entity. Use it to switch between the outputs reported by your device, such as Line Out or Optical Out. Available options depend on the device and its connected audio hardware.
+
+The select updates when the device reports an output change, including changes made in the WiiM app. It continues to receive updates when the media player entity is disabled.
+
+When the active output cannot be selected through this entity, its state is **Unknown**. If the device reports no selectable outputs, the entity is **Unavailable**.
+
+## Controlling WiiM players with actions
 
 ### Play a preset
 
@@ -102,6 +102,31 @@ action: |
     group_members:
       - media_player.kitchen_wiim
 {% endexample %}
+
+### Select an audio output
+
+Use the `select.select_option` action with an option listed by your device's Audio Output entity:
+
+{% example %}
+action: |
+  action: select.select_option
+  target:
+    entity_id: select.living_room_wiim_audio_output
+  data:
+    option: "Optical Out"
+{% endexample %}
+
+## WiiM automation examples
+
+Use the WiiM media player to play your presets automatically. You can import the following example as a blueprint, or create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using its YAML.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Playing a preset on a schedule
+
+Play a selected WiiM preset every day at a configured time.
+
+{% blueprint_example blueprint="wiim/play_preset.yaml" %}
 
 ## Data updates
 

@@ -1,13 +1,7 @@
 ---
-title: Zero-configuration networking (zeroconf)
 description: Exposes Home Assistant using the Zeroconf protocol.
 ha_release: 0.18
-ha_quality_scale: internal
-ha_codeowners:
-  - '@bdraco'
 ha_domain: zeroconf
-ha_iot_class: Local Push
-ha_integration_type: system
 ---
 
 The **Zero-configuration networking (zeroconf)** {% term integration %} will scan the network for supported devices and services. Discovered integrations will show up in the discovered section on the integrations page in the configuration panel. It will also make Home Assistant discoverable for other services in the network. Zeroconf is also sometimes known as Bonjour, Rendezvous, and Avahi.
@@ -95,7 +89,6 @@ The following integrations are automatically discovered by the `zeroconf` integr
  - [Elexa Guardian](/integrations/guardian/)
  - [Elgato Light](/integrations/elgato/)
  - [Elmax](/integrations/elmax/)
- - [Enphase Envoy](/integrations/enphase_envoy/)
  - [ESPHome](/integrations/esphome/)
  - [Freebox](/integrations/freebox/)
  - [Google Cast](/integrations/cast/)

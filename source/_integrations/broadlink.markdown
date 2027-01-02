@@ -1,33 +1,13 @@
 ---
-title: Broadlink
 description: Instructions on setting up Broadlink within Home Assistant.
-ha_categories:
-  - buttons_remotes
-  - plugs_switches
 ha_release: 0.35
-ha_iot_class: Local Polling
-ha_codeowners:
-  - '@danielhiversen'
-  - '@felipediel'
-  - '@L-I-Am'
 ha_domain: broadlink
-ha_config_flow: true
-ha_platforms:
-  - climate
-  - light
-  - remote
-  - select
-  - sensor
-  - switch
-  - time
-ha_dhcp: true
-ha_integration_type: device
 related:
   - docs: /docs/configuration/
     title: Configuration file
 ---
 
-The **Broadlink** {% term integration %} allows you to control and monitor Broadlink universal remotes, smart plugs, power strips, switches and sensors.
+The **Broadlink** {% term integration %} allows you to control and monitor Broadlink universal remotes, smart plugs, power strips, switches, sensors, air quality monitors, and air purifiers.
 
 The manufacturer's app is required to connect new devices to the network.
 
@@ -40,6 +20,8 @@ The following devices are supported:
 - Universal Remotes: `RM mini`, `RM mini 3`, `RM pro`, `RM pro+`, `RM plus`, `RM4 mini`, `RM4 pro`, `RM4C mini`, `RM4C pro`, `RM4 TV mate` and `RM5 plus`
 - Wi-Fi Controlled Switches: `BG1`, `SC1`
 - Smart Light Bulbs: `LB1`,`LB2`
+- Air Quality Monitors: `LIFAair LAM05`
+- Air Purifiers: `LIFAair LA300/LA500-series` (connected via LAM05)
 
 {% include integrations/config_flow.md %}
 
@@ -51,8 +33,12 @@ The {% term entities %} have the same name as the device by default. To change t
 
 The {% term entities %} are divided into the following subdomains:
 
+- [Binary sensor](#binary-sensor)
+- [Button](#button)
 - [Climate](#climate)
+- [Fan](#fan)
 - [Infrared](#infrared)
+- [Number](#number)
 - [Radio frequency](#radio-frequency)
 - [Remote](#remote)
 - [Select](#select)
@@ -61,9 +47,25 @@ The {% term entities %} are divided into the following subdomains:
 - [Light](#light)
 - [Time](#time)
 
+## Binary sensor
+
+The `binary_sensor` {% term entity %} shows the status of the heating output of a Broadlink thermostat. When the heating output is on, the entity is on. Home Assistant creates this entity automatically when you configure a thermostat.
+
+A LIFAair LAM05 also creates a **Purifier online** diagnostic binary sensor. This entity is on when a paired LIFAair air purifier is connected to the monitor.
+
+## Button
+
+The **Sync time** `button` {% term entity %} sets the clock of a Broadlink thermostat to the local time of Home Assistant. Home Assistant creates this entity automatically when you configure a thermostat.
+
+The thermostat uses its own clock for its weekly schedule. This clock can drift by some minutes each day, and it does not change for daylight saving time. If the clock is incorrect, the heating schedule starts at the wrong time. Push the button to correct the clock.
+
 ## Climate
 
-The `climate` entities allow you to monitor and control Broadlink thermostats.
+The `climate` entities allow you to monitor and control Broadlink thermostats. The minimum and maximum setpoints of the thermostat set the range of the target temperature. Refer to [Number](#number).
+
+## Fan
+
+The `fan` {% term entity %} allows you to control a LIFAair air purifier that is paired with a LIFAair LAM05 air quality monitor. The entity is unavailable when the paired air purifier is offline.
 
 ## Infrared
 
@@ -72,9 +74,27 @@ The `infrared` {% term entities %} allow other integrations to transmit IR comma
 The `infrared` entity is complementary to the `remote` entity. Both are created for IR-capable devices. Refer to the [Infrared integration](/integrations/infrared/) for more information.
 The existing `remote.learn_command` and `remote.send_command` actions described below are unaffected and remain available for working with learned IR codes.
 
+## Number
+
+The `number` {% term entities %} set the setpoint limits of a Broadlink thermostat:
+
+- **Minimum setpoint**: The lowest target temperature that you can set on the thermostat.
+- **Maximum setpoint**: The highest target temperature that you can set on the thermostat.
+
+You can set each limit from 5 °C to 99 °C, in steps of 1 °C. The minimum setpoint must not be higher than the maximum setpoint. Home Assistant creates these entities automatically when you configure a thermostat.
+
+The `RM4 pro` and `RM4C pro` also have a **Custom RF learning frequency** number, in MHz. It is the frequency used for learning RF codes when **RF learning frequency** is set to **Custom**. See [Learning RF codes](#learning-rf-codes).
+
 ## Radio frequency
 
-The `radio_frequency` {% term entity %} allows other integrations to send RF commands through your Broadlink device. It is created automatically for `RM pro` and `RM4 pro` devices, which include an RF transmitter. The supported bands are 433 MHz (433.05–434.79 MHz) and 315 MHz (314.95–315.25 MHz).
+The `radio_frequency` {% term entity %} allows other integrations to send RF commands through your Broadlink device. It is created automatically for devices that include an RF transmitter: `RM pro`, `RM pro+`, `RM plus`, `RM4 pro` and `RM4C pro`.
+
+The frequencies you can send on depend on the model:
+
+- `RM4 pro` and `RM4C pro`: 305 to 335 MHz and 431 to 438 MHz. The device sends on the exact frequency the command asks for.
+- `RM pro`, `RM pro+` and `RM plus`: 314.95 to 315.25 MHz and 433.05 to 434.79 MHz. The command selects the band, and the device sends on its own frequency within that band.
+
+The `RM4 pro` ranges were measured on one `RM4 pro`. They are the frequencies the device can tune to, not the ones that are allowed everywhere. Which frequencies you may transmit on depends on the rules where you live, and following them is up to you.
 
 This entity is intended for use by device-specific integrations that control RF appliances, such as range hoods, garage doors, or smart blinds. When you set up such an integration, you can select your Broadlink RF entity as the transmitter. Refer to the [Radio Frequency](/integrations/radio_frequency/) integration for more information.
 
@@ -119,7 +139,7 @@ After this, you can call `remote.send_command` with the same data to send the co
 
 #### Learning RF codes
 
-Learning RF codes takes place in two steps. First call `remote.learn_command` with the `command_type: rf` option:
+To learn an RF code, call `remote.learn_command` with the `command_type: rf` option:
 
 ```yaml
 # Example configuration.yaml entry
@@ -135,7 +155,19 @@ script:
           command_type: rf
 ```
 
-When the LED blinks for the first time, press and hold the button to sweep the frequency. Then wait for the LED to blink again and press the button a second time to capture the code.
+What happens next depends on the model.
+
+On an `RM4 pro` or `RM4C pro`, choose where the device listens before you start, with the **RF learning frequency** setting on the device page:
+
+- **433.92 MHz** or **315 MHz**: the device listens on that frequency right away. When the LED blinks, press the button once. Most RF remotes use one of these two frequencies. It is often printed on the back of the remote or in its manual.
+- **Custom**: the same, on the frequency set in **Custom RF learning frequency**. Use it for remotes on other frequencies, such as 310 MHz. One `RM4 pro` was measured receiving between 305 and 335 MHz and between 433.42 and 438 MHz, and the setting accepts only those frequencies.
+- **Sweep** (the default): the device searches for the frequency first. When the LED blinks for the first time, press and hold the button until the search finds it. Then wait for the LED to blink again and press the button a second time to capture the code. Some remotes stop sending while the button is held, so the search can take several tries. If you know the frequency, choosing it is easier.
+
+A learned code is sent on the frequency it was learned on. If you set the frequency yourself, set it as close to your remote's frequency as you can.
+
+Other models with RF always sweep, as described for **Sweep** above.
+
+Remotes with a rolling code, such as most garage door openers and some blinds, send a different code on every press. A learned code from one of those will not work again.
 
 The codes will be stored in the same way as the IR codes. You don't need to specify `command_type` to send them because this information is stored in the first byte of the code.
 
@@ -375,7 +407,9 @@ script:
 
 ## Select
 
-The `select` {% term entities %} allow you to control the weekday of your Broadlink devices. These entities are created automatically when you configure supported devices.
+The `select` {% term entities %} allow you to control the weekday of your Broadlink thermostats. These entities are created automatically when you configure supported devices.
+
+The `RM4 pro` and `RM4C pro` also have an **RF learning frequency** select. It sets where the device listens when it learns an RF code: **Sweep** (the default) searches for the frequency while you hold the button, and **433.92 MHz**, **315 MHz**, or **Custom** listen on a set frequency, so one press is enough. **Custom** uses the **Custom RF learning frequency** number. See [Learning RF codes](#learning-rf-codes).
 
 ## Sensor
 

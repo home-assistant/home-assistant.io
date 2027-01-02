@@ -1,28 +1,7 @@
 ---
-title: Fully Kiosk Browser
 description: Instructions on how to integrate Fully Kiosk Browser with Home Assistant
-ha_categories:
-  - computers_network
 ha_release: 2022.9
-ha_iot_class: Local Polling
-ha_config_flow: true
-ha_codeowners:
-  - '@cgarwood'
 ha_domain: fully_kiosk
-ha_platforms:
-  - binary_sensor
-  - button
-  - camera
-  - diagnostics
-  - image
-  - media_player
-  - notify
-  - number
-  - sensor
-  - switch
-ha_integration_type: device
-ha_dhcp: true
-ha_quality_scale: bronze
 ---
 
 [Fully Kiosk Browser](https://www.fully-kiosk.com) is a powerful kiosk browser for Android devices. It provides several features for monitoring and controlling your Android device. This integration gives you access to control your device and view the status in Home Assistant.
@@ -51,6 +30,7 @@ Verify SSL certificate:
 The following is available as sensors:
 
 - Device plugged in
+- Motion detected (see [Motion sensor](#motion-sensor))
 - Kiosk mode enabled/disabled
 - Battery level
 - Current page
@@ -95,7 +75,23 @@ The following notify entities that can be passed to `notify.send_message` action
 The Fully Kiosk Browser app does not provide feedback on the device volume or media playback status, so we are unable to display the current volume level or playback status.
 {% endnote %}
 
+### Motion sensor
+
+The motion sensor shows when the camera of your device detects motion. Fully Kiosk Browser only reports motion through MQTT, so the sensor only works when all of the following apply:
+
+- The [MQTT integration](/integrations/mqtt/) is set up in Home Assistant.
+- In the Fully Kiosk Browser app, under **Settings** > **Other Settings** > **MQTT Integration**, **Enable MQTT** is turned on and the app is connected to the same MQTT broker as Home Assistant.
+- In the Fully Kiosk Browser app, under **Settings** > **Motion Detection**, **Enable Visual Motion Detection** is turned on. You can also use the **Motion detection** switch in Home Assistant for this.
+
+The sensor is only added when MQTT is turned on in the app. If you turned on MQTT in the app after setting up the integration, reload the integration to add the motion sensor. If the MQTT integration is not set up in Home Assistant, the sensor is shown as unavailable.
+
+Fully Kiosk Browser reports when motion is detected, but not when it stops. The sensor therefore turns off again when no motion has been reported for 10 seconds.
+
 {% include integrations/actions.md %}
+
+## Data updates
+
+The integration {% term polling polls %} each Fully Kiosk Browser device every 30 seconds. If MQTT is enabled in the Fully Kiosk Browser app and the [MQTT integration](/integrations/mqtt/) is set up, the motion sensor, the screen switch, and the screensaver switch are updated immediately.
 
 ## Removing the integration
 

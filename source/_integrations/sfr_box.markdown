@@ -1,21 +1,7 @@
 ---
-title: SFR Box
 description: Instructions on how to integrate your SFR Box broadband router into Home Assistant.
-ha_categories:
-  - computers_network.routers_network
 ha_release: 2023.2
-ha_iot_class: Local Polling
-ha_config_flow: true
-ha_codeowners:
-  - '@epenet'
 ha_domain: sfr_box
-ha_platforms:
-  - binary_sensor
-  - button
-  - diagnostics
-  - sensor
-ha_integration_type: device
-ha_quality_scale: silver
 ---
 
 The **SFR Box** {% term integration %} connects your **SFR** broadband router to Home Assistant over your local network. It shows the state of your internet connection, details about your DSL or fiber line, and the status of your phone line. You can restart the box from Home Assistant.
@@ -96,7 +82,7 @@ Some entities depend on the type of internet line, which the integration detects
 
 - **DSL attenuation down** and **DSL attenuation up**
   - **Description**: Signal attenuation of the DSL line, in dB, for download and upload
-  - **Remarks**: Only available on DSL lines. These entities are [disabled by default](/docs/configuration/customizing-devices/#disabling-or-enabling-an-entity)
+  - **Remarks**: Only available on DSL lines. These entities are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)
 - **DSL connect count**
   - **Description**: Number of DSL connection attempts
   - **Remarks**: Only available on DSL lines. This entity is disabled by default
@@ -134,6 +120,22 @@ Some entities depend on the type of internet line, which the integration detects
   - **Description**: How the box connects to the internet, such as **ADSL (PPP)** or **FTTH (Routed)**
   - **Remarks**: This entity is disabled by default
 
+### Events
+
+- **VoIP call history**
+  - **Description**: An event that fires for every phone call: incoming, outgoing or missed
+  - **Remarks**:
+    - The call history setting must be ON for this event to work
+    - The call entry is only visible once the call has ended, or stopped ringing, for a missed one
+    - The call entries are only checked every minute. If multiple calls happened during that time, each of them will fire an event
+  - **Event types**: incoming, outgoing, missed
+  - **Event attributes**:
+    - `type`: The type of call (voip)
+    - `direction`: The direction of the call (incoming or outgoing)
+    - `number`: The phone number associated with the call
+    - `length`: The duration of the call in seconds (-1 for missed calls)
+    - `date`: Unix timestamp of when the call occurred
+
 ## SFR Box automation examples
 
 The **WAN status** binary sensor and the **Restart** button let you react when your internet connection drops.
@@ -145,8 +147,10 @@ Here are some ideas to get you started.
 
 While your internet connection is down, notifications to your phone cannot be delivered. This automation sends a notification as soon as the connection is back, so you know there was an outage. Replace the entity IDs in the example with the entity IDs of your box and your phone.
 
-- **Trigger**: State: **WAN status** changes from **Disconnected** to **Connected**
+- **Trigger**: State changed
   - **Target**: Your box's **WAN status** binary sensor
+  - **From**: Off
+  - **To**: On
 - **Action**: Send a notification message
   - **Target**: My Device (`notify.my_device`)
 
@@ -174,8 +178,10 @@ automation: |
 
 Restarting the box often fixes a connection that does not recover on its own. This automation presses the **Restart** button when the connection has been down for 15 minutes. The **Restart** button is only available when you set credentials. If the outage is on SFR's side, the box restarts every 15 minutes until the connection is back. Replace the entity IDs in the example with the entity IDs of your box.
 
-- **Trigger**: State: **WAN status** changes to **Disconnected** for 15 minutes
+- **Trigger**: State changed
   - **Target**: Your box's **WAN status** binary sensor
+  - **To**: Off
+  - **For at least**: `00:15:00`
 - **Action**: Press button
   - **Target**: Your box's **Restart** button
 

@@ -1,27 +1,7 @@
 ---
-title: Wyoming Protocol
 description: Connect remote voice services to Home Assistant.
-ha_categories:
-  - ai_voice.speech
-  - ai_voice.voice_assistants
-ha_iot_class: Local Push
 ha_release: '2023.5'
-ha_codeowners:
-  - '@synesthesiam'
 ha_domain: wyoming
-ha_integration_type: service
-ha_platforms:
-  - assist_satellite
-  - binary_sensor
-  - conversation
-  - number
-  - select
-  - stt
-  - switch
-  - tts
-  - wake_word
-ha_config_flow: true
-ha_zeroconf: true
 ---
 
 The **Wyoming** {% term integration %} connects external voice services to Home Assistant using a [small protocol](https://github.com/rhasspy/rhasspy3/blob/master/docs/wyoming.md). This enables [Assist](/voice_control/) to use a variety of local [speech-to-text](/integrations/stt/), [text-to-speech](/integrations/tts/), and [wake-word-detection](/integrations/wake_word/) systems, such as:
@@ -42,3 +22,11 @@ Wyoming services can run on another device on your local network. This can be us
 To connect a service running on another device, add the **Wyoming Protocol** integration and enter the hostname or IP address and port of the Wyoming service.
 
 {% include integrations/config_flow.md %}
+
+## Voice timers
+
+Each Wyoming voice satellite has a **Timers** entity, which is a [Timer list](/integrations/timer_list/) for its voice timers. You can view active timers and start, pause, add time to, or cancel them from a [timer list card](/dashboards/timer-list/) or in automations and scripts.
+
+Timers keep running in Home Assistant when the satellite disconnects, but the satellite misses any changes and finished timers during that time. They are not sent again when it reconnects.
+
+Voice timers are kept in memory only. Reloading the Wyoming integration or restarting Home Assistant clears them.

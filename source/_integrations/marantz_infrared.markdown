@@ -1,22 +1,10 @@
 ---
-title: Marantz Infrared
-description: Integration to control Marantz amplifiers using an infrared transmitter.
-ha_categories:
-  - media_entertainment.speakers_audio
+description: Integration to control Marantz amplifiers using an infrared emitter.
 ha_release: 2026.6
-ha_iot_class: Assumed State
-ha_codeowners:
-  - '@balloob'
 ha_domain: marantz_infrared
-ha_config_flow: true
-ha_platforms:
-  - button
-  - media_player
-ha_integration_type: device
-ha_quality_scale: silver
 ---
 
-The **Marantz Infrared** {% term integration %} lets you control a Marantz amplifier using any infrared transmitter previously configured in Home Assistant.
+The **Marantz Infrared** {% term integration %} lets you control a Marantz amplifier using any infrared emitter previously configured in Home Assistant.
 
 Because the integration communicates over infrared, it operates in a one-way, fire-and-forget fashion: commands are sent to the amplifier but there is no feedback channel to confirm the current state. The integration therefore uses assumed states.
 
@@ -31,9 +19,22 @@ For example, you can use an ESPHome device with an IR LED pointed at your Marant
 {% configuration_basic %}
 Model:
   description: The Marantz model to control. Currently, only **PM6006** is supported.
-Infrared transmitter:
-  description: The infrared transmitter entity to use for sending commands. This must be an entity provided by a hardware integration (such as ESPHome) that has already been set up with an IR transmitter.
+Infrared emitter:
+  description: The infrared emitter entity to use for sending commands. This must be an entity provided by a hardware integration (such as ESPHome) that has already been set up with an IR emitter.
 {% endconfiguration_basic %}
+
+## Reconfiguring the integration
+
+If you replace your infrared emitter, you can switch the amplifier to the new one without removing and re-adding the integration.
+
+1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
+2. Find the **Marantz Infrared** integration and select it.
+3. Next to the amplifier, select the three dots {% icon "mdi:dots-vertical" %} menu and choose **Reconfigure**.
+4. Select the infrared emitter you want to use, then select **Submit**.
+
+Reconfiguring changes only the infrared emitter. The amplifier model stays as you set it up.
+
+Each infrared emitter can be used for one amplifier of each model, so you can't select an emitter that another amplifier of the same model already uses.
 
 ## Supported devices
 

@@ -1,19 +1,7 @@
 ---
-title: Airly
 description: Instructions on how to integrate Airly within Home Assistant.
-ha_categories:
-  - weather_alerts.air_quality_pollen
 ha_release: 0.101
-ha_iot_class: Cloud Polling
-ha_config_flow: true
-ha_codeowners:
-  - '@bieniu'
 ha_domain: airly
-ha_platforms:
-  - diagnostics
-  - sensor
-ha_integration_type: service
-ha_quality_scale: silver
 ---
 
 The **Airly** {% term integration %} uses the [Airly](https://airly.org/) web service as a source for air quality data for your location.
@@ -26,7 +14,7 @@ The **Airly** {% term integration %} uses the [Airly](https://airly.org/) web se
 - Show the current outdoor air quality on your dashboard.
 - Track how the air quality changes over time in the history panel.
 
-See [Automation examples](#automation-examples) for examples you can use as a starting point.
+See [Automation examples](#airly-automation-examples) for examples you can use as a starting point.
 
 ## Prerequisites
 
@@ -71,14 +59,14 @@ The **Airly** integration provides the following entities. Which entities are cr
   - **Description**: Shows the sulfur dioxide concentration in micrograms per cubic meter. The `limit` and `percent` attributes show the recommended limit and the measured value as a percentage of that limit.
 - **Humidity**
   - **Description**: Shows the relative humidity in percent.
-- **Pressure**
+- **Atmospheric pressure**
   - **Description**: Shows the atmospheric pressure in hectopascals.
 - **Temperature**
   - **Description**: Shows the air temperature in degrees Celsius.
 
-## Automation examples
+## Airly automation examples
 
-The following examples show how to use the integration in Home Assistant automations. These examples are just a starting point, and you can use them as inspiration to create your own automations.
+Use the air quality sensors to get notified about poor air or to control an air purifier. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
 {% include docs/paste_yaml_tip.md %}
 

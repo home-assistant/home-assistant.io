@@ -1,26 +1,7 @@
 ---
-title: FRITZ!SmartHome
 description: Instructions on how to integrate FRITZ! Smart Home (former AVM FRITZ!DECT) components into Home Assistant.
-ha_categories:
-  - hubs_protocols.smart_home_hubs
 ha_release: 0.68
-ha_iot_class: Local Polling
 ha_domain: fritzbox
-ha_config_flow: true
-ha_ssdp: true
-ha_platforms:
-  - binary_sensor
-  - button
-  - climate
-  - cover
-  - diagnostics
-  - light
-  - sensor
-  - switch
-ha_codeowners:
-  - '@mib1185'
-  - '@flabbamann'
-ha_integration_type: hub
 ---
 
 The **FRITZ!SmartHome** {% term integration %} for Home Assistant allows you to integrate [FRITZ! Smart Home](https://fritz.com/en/collections/smart-home/) (_former AVM FRITZ!DECT_) devices like plugs, thermostats or shutter drivers as also trigger so called smart home templates (_contains settings for Smart Home devices of the same type_).
@@ -28,6 +9,7 @@ The **FRITZ!SmartHome** {% term integration %} for Home Assistant allows you to 
 #### Tested devices
 
 - FRITZ!Box routers
+  - FRITZ!Box 4050
   - [FRITZ!Box 5590 Fiber][fritzbox_5590_fiber]
   - FRITZ!Box 6490 Cable
   - FRITZ!Box 6591 Cable
@@ -136,6 +118,8 @@ Further there are additional {% term sensor %} and {% term "binary sensor" %} en
 - Summer mode
 - Temperature
 
+If you use a separate window sensor, you can let the thermostat know that a window is open or closed with the [Notify open window](/actions/fritzbox.set_window_open/) and [Notify closed window](/actions/fritzbox.set_window_close/) actions.
+
 ### Other devices
 
 Event based devices like motion detection sensors or window/door contacts or buttons (_for example, [FRITZ!Smart Control 350][fritzdect_350] or the [FRITZ!Smart Control 440][fritzdect_440]_) cannot be controlled or used via this integration, but their sensors can still be integrated.
@@ -162,82 +146,117 @@ The availability of these {% term sensor %} and {% term "binary sensor" %} entit
 [fritz_smart_gateway]: https://fritz.com/en/products/fritz-smart-gateway-20003012
 [rademacher_rollotron_dect_1213]: https://www.rademacher.de/shop/rollladen-sonnenschutz/elektrischer-gurtwickler/rollotron-dect-1213
 
-## Automation examples
+{% include integrations/actions.md %}
 
-### Control heating by presence
+## FRITZ!SmartHome automation examples
 
-This will apply the **comfort** preset to `climate.livingroom` when at
-least one person is in `zone.home`, and apply **eco** when nobody is in
-the zone.
+Use your FRITZ!SmartHome thermostats and lights in automations, for example to heat only when someone is home. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
-```yaml
-description: "Set comfort when at least one person is home, otherwise set eco."
-mode: single
-triggers:
-  - trigger: state
-    entity_id:
-      - zone.home
-conditions:
-  - condition: not
-    conditions:
-      - condition: state
-        entity_id: zone.home
-        state:
-          - unavailable
-          - unknown
-actions:
-  - if:
-      - condition: numeric_state
-        entity_id: zone.home
-        above: 0
-    then:
-      - action: climate.set_preset_mode
-        target:
-          entity_id: climate.livingroom
-        data:
-          preset_mode: comfort
-    else:
-      - action: climate.set_preset_mode
-        target:
-          entity_id: climate.livingroom
-        data:
-          preset_mode: eco
-```
+{% include docs/paste_yaml_tip.md %}
 
-### Control lights based on sun state
+### Automation: Control heating by presence
 
-This will turn on the `light.outdoor` at sunset and turn it off at sunrise.
+Apply the **comfort** preset to `climate.livingroom` when at least one person is in `zone.home`, and apply **eco** when nobody is in the zone.
 
-```yaml
-description: "Turn on the outdoor lights when the sun goes down."
-mode: single
-triggers:
-  - trigger: state
-    entity_id:
-      - sun.sun
-conditions:
-  - condition: not
-    conditions:
-      - condition: state
-        entity_id: sun.sun
-        state:
-          - unavailable
-          - unknown
-actions:
-  - if:
-      - condition: state
-        entity_id: sun.sun
-        state:
-          - below_horizon
-    then:
-      - action: light.turn_on
-        target:
-          entity_id: light.outdoor
-    else:
-      - action: light.turn_off
-        target:
-          entity_id: light.outdoor
-```
+- **Trigger**: State changed
+  - **Entity**: Home (`zone.home`)
+- **Condition**: Not
+  - **Condition**: State
+    - **Entity**: Home (`zone.home`)
+    - **State**: Unavailable, Unknown
+- **Action**: If-then
+  - **If**: Numeric state, Home (`zone.home`) above `0`
+  - **Then**: Set thermostat preset mode, with the target Livingroom (`climate.livingroom`) and the preset mode Comfort
+  - **Else**: Set thermostat preset mode, with the target Livingroom (`climate.livingroom`) and the preset mode Eco
+
+{% details "YAML example for controlling heating by presence" %}
+
+Replace the entity ID with the one of your thermostat.
+
+{% example %}
+automation: |
+  alias: "Control heating by presence"
+  triggers:
+    - trigger: state
+      entity_id: zone.home
+  conditions:
+    - condition: not
+      conditions:
+        - condition: state
+          entity_id: zone.home
+          state:
+            - unavailable
+            - unknown
+  actions:
+    - if:
+        - condition: numeric_state
+          entity_id: zone.home
+          above: 0
+      then:
+        - action: climate.set_preset_mode
+          target:
+            entity_id: climate.livingroom
+          data:
+            preset_mode: comfort
+      else:
+        - action: climate.set_preset_mode
+          target:
+            entity_id: climate.livingroom
+          data:
+            preset_mode: eco
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Control lights based on sun state
+
+Turn on `light.outdoor` at sunset and turn it off at sunrise.
+
+- **Trigger**: State changed
+  - **Entity**: Sun (`sun.sun`)
+- **Condition**: Not
+  - **Condition**: State
+    - **Entity**: Sun (`sun.sun`)
+    - **State**: Unavailable, Unknown
+- **Action**: If-then
+  - **If**: State, Sun (`sun.sun`) is Below horizon
+  - **Then**: Turn on light, with the target Outdoor (`light.outdoor`)
+  - **Else**: Turn off light, with the target Outdoor (`light.outdoor`)
+
+{% details "YAML example for controlling lights by the sun" %}
+
+Replace the entity ID with the one of your light.
+
+{% example %}
+automation: |
+  alias: "Control lights based on sun state"
+  triggers:
+    - trigger: state
+      entity_id: sun.sun
+  conditions:
+    - condition: not
+      conditions:
+        - condition: state
+          entity_id: sun.sun
+          state:
+            - unavailable
+            - unknown
+  actions:
+    - if:
+        - condition: state
+          entity_id: sun.sun
+          state: below_horizon
+      then:
+        - action: light.turn_on
+          target:
+            entity_id: light.outdoor
+      else:
+        - action: light.turn_off
+          target:
+            entity_id: light.outdoor
+{% endexample %}
+
+{% enddetails %}
 
 ## Troubleshooting
 

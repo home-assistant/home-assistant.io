@@ -1,18 +1,7 @@
 ---
-title: EnOcean
 description: Connect EnOcean devices to Home Assistant
-ha_categories:
-  - hubs_protocols.wireless_protocols
 ha_release: 0.21
-ha_iot_class: Local Push
 ha_domain: enocean
-ha_config_flow: true
-ha_platforms:
-  - binary_sensor
-  - light
-  - sensor
-  - switch
-ha_integration_type: hub
 related:
   - docs: /docs/configuration/
     title: Configuration file
@@ -20,7 +9,7 @@ related:
 
 The [EnOcean](https://en.wikipedia.org/wiki/EnOcean) standard is supported by many different vendors. There are switches and sensors of many different kinds, and typically they employ energy harvesting to get power such that no batteries are necessary.
 
-The EnOcean integration adds support for some of these devices. You will need a controller like the [USB300](https://www.enocean.com/product/usb-300/) in order for it to work.
+The EnOcean integration adds support for some of these devices. You will need an EnOcean USB dongle in order for it to work. Dongles that speak the EnOcean Serial Protocol 3 (ESP3), like the [USB300](https://www.enocean.com/product/usb-300/), and dongles that speak the older EnOcean Serial Protocol 2 (ESP2), like the Eltako FAM-USB, are both supported. Home Assistant detects which protocol your dongle speaks when you set up the integration.
 
 There is currently support for the following device types within Home Assistant:
 
@@ -46,7 +35,7 @@ Support for tech-in messages is not implemented.
 
 {% include integrations/config_flow.md %}
 
-Despite the UI-based configuration of the hub, the entities are still configured using YAML see next chapters).
+Binary sensors are [added in the UI](#adding-a-binary-sensor). Despite the UI-based configuration of the hub, lights, sensors and switches are still configured using YAML (see next chapters).
 
 ## Binary sensor
 
@@ -62,8 +51,36 @@ The following [EnOcean Equipment Profiles](https://www.enocean-alliance.org/spec
 - F6-02-01 (Light and Blind Control - Application Style 1)
 - F6-02-02 (Light and Blind Control - Application Style 2)
 
-To use your EnOcean device, you first have to set up your EnOcean hub and then add the following to your {% term "`configuration.yaml`" %} file.
-{% include integrations/restart_ha_after_config_inclusion.md %}
+### Adding a binary sensor
+
+To add a wall switch, you need its EnOcean ID. This is the 4 bytes long number written on the device, for example `FE:DC:BA:98`.
+
+1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select the EnOcean integration.
+2. Select **Add device**.
+3. Enter the **Device ID**.
+4. Optionally, select a **Device class**. It sets the [class of the device](/integrations/binary_sensor/). The binary sensor itself has no on/off state: what the switch does is reported by the `button_pressed` event described below.
+5. Select **Submit**.
+
+The binary sensor is named after its ID, for example **Rocker switch FE:DC:BA:98**. You can rename it afterwards. The device class cannot be changed later; to change it, remove the device and add it again.
+
+To remove a binary sensor, select the three dots {% icon "mdi:dots-vertical" %} menu next to the device on the integration page, and select **Delete**.
+
+### Binary sensors configured in YAML
+
+Configuring EnOcean binary sensors in {% term "`configuration.yaml`" %} is deprecated and will be removed in Home Assistant 2027.7.
+
+If you have binary sensors configured in YAML, they are imported into the EnOcean integration automatically when Home Assistant starts. Each one is then listed as a device under your EnOcean hub and keeps its entity ID. A repair issue is created to remind you to remove the YAML configuration:
+
+1. Remove the entries with `platform: enocean` under `binary_sensor:` from your {% term "`configuration.yaml`" %} file. Keep the EnOcean entries under `light:`, `sensor:` and `switch:`; they are not imported yet.
+2. Restart Home Assistant.
+
+A binary sensor is not imported in the following cases. The repair issue then says which one applies:
+
+- Its `id` is not four bytes long.
+- The EnOcean hub is not set up.
+- Another binary sensor with the same `id` but a different `device_class` has already been imported. A device can only be set up once, so Home Assistant no longer creates an entity for this binary sensor.
+
+The YAML configuration that is imported looks like this:
 
 ```yaml
 # Example configuration.yaml entry
@@ -83,7 +100,7 @@ name:
   type: string
   default: EnOcean binary sensor
 device_class:
-  description: Sets the [class of the device](/integrations/binary_sensor/), changing the device state and icon that is displayed on the frontend.
+  description: Sets the [class of the device](/integrations/binary_sensor/#device-class), changing the device state and icon that is displayed on the frontend.
   required: false
   type: device_class
 {% endconfiguration %}
@@ -95,27 +112,7 @@ EnOcean binary sensors have no state, they only generate 'button_pressed' events
 - **which**: Always `0` when using the single rocket.  `0` or `1` when using the dual rocket switch.
 - **onoff**: `0` or `1` for either side of the rocket.
 
-## Automation example
-
-Sample automation to switch lights on and off:
-
-```yaml
-# Example automation to turn lights on/off on button release
-automation:
-  - alias: "Hall light switches"
-    triggers:
-      - trigger: event
-        event_type: button_pressed
-        event_data:
-          id: [0xYY, 0xYY, 0xYY, 0xYY]
-          pushed: 0
-    actions:
-      - action: "{% if trigger.event.data.onoff %} light.turn_on {% else %} light.turn_off {%endif %}"
-        target:
-          entity_id: "{% if trigger.event.data.which == 1 %} light.hall_left {% else %} light.hall_right {%endif %}"
-```
-
-You can find the `event_data` `id` by going to {% my tools_events title="**Settings** > **Tools** > **Events**" %} and listening to "button_pressed" events. Then hit a button on the device and you should see an event.
+You can find the `event_data` `id` by going to {% my tools_events title="**Settings** > **Tools** > **Events**" %} and listening to "button_pressed" events. Then hit a button on the device and you should see an event. For an automation that uses these events, see the [EnOcean automation examples](#enocean-automation-examples).
 
 ## Light
 
@@ -320,6 +317,8 @@ The window handle sensor can have the following states:
 
 An EnOcean switch can take many forms. Currently, only a few types have been tested: Permundo PSC234 and Nod On SIN-2-1-01.
 
+Switches cannot be controlled through a dongle that speaks ESP2, like the Eltako FAM-USB: the telegrams these switches need cannot be sent with that protocol.
+
 To use your EnOcean device, you first have to set up your EnOcean hub and then add the following to your {% term "`configuration.yaml`" %} file:
 
 ```yaml
@@ -360,3 +359,51 @@ switch nodon01_1:
     name: enocean_nodon01_1
     channel: 1
 ```
+
+## EnOcean automation examples
+
+Use the `button_pressed` events of your EnOcean switches to control your lights. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Switch lights on and off with a rocker switch
+
+Switch two lights on and off when you release a button on a dual rocker switch. The `which` value of the event selects the light, and the `onoff` value turns it on or off. Because templates choose the action and the light, the automation editor cannot show these as separate steps. Paste the YAML example to create this automation.
+
+{% details "YAML example for switching lights with a rocker switch" %}
+
+Replace `0xYY` with the ID of your switch (see [Binary sensor](#binary-sensor)), and the entity IDs with the ones of your lights.
+
+{% example %}
+automation: |
+  alias: "Hall light switches"
+  triggers:
+    - trigger: event
+      event_type: button_pressed
+      event_data:
+        id: [0xYY, 0xYY, 0xYY, 0xYY]
+        pushed: 0
+  actions:
+    - action: >
+        {% if trigger.event.data.onoff %} light.turn_on
+        {% else %} light.turn_off {% endif %}
+      target:
+        entity_id: >
+          {% if trigger.event.data.which == 1 %} light.hall_left
+          {% else %} light.hall_right {% endif %}
+{% endexample %}
+
+{% enddetails %}
+
+## Removing the integration
+
+First, remove the EnOcean entries from your {% term "`configuration.yaml`" %} file:
+
+- The entries with `platform: enocean` under `binary_sensor:`, `light:`, `sensor:`, and `switch:`.
+- The `enocean:` entry, if you still have one from before the integration was set up from the UI. If you keep it, Home Assistant sets up the integration again the next time it starts.
+
+Then, remove the integration by following these steps:
+
+{% include integrations/remove_device_service.md %}
+
+Finally, restart Home Assistant to apply the changes to your {% term "`configuration.yaml`" %} file, unless you already restarted it in the previous step.

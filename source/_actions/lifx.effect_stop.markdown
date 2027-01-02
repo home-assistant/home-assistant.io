@@ -9,13 +9,16 @@ related_actions:
   - lifx.effect_move
   - lifx.effect_flame
   - lifx.effect_morph
-  - lifx.effect_sky
+  - lifx.effect_colorsweep
+  - lifx.effect_clouds
+  - lifx.effect_sunrise
+  - lifx.effect_sunset
   - lifx.set_state
 ---
 
-The **LIFX: Stop effect** action stops a running effect on LIFX lights. Use it to end an effect that runs until you stop it, such as [Color loop effect](/actions/lifx.effect_colorloop/) or [Move effect](/actions/lifx.effect_move/), or to cut a longer effect short.
+The **Stop effect** action stops a running effect on LIFX lights. Use it to end an effect that runs until you stop it, such as [Color loop effect](/actions/lifx.effect_colorloop/) or [Move effect](/actions/lifx.effect_move/), or to cut a longer effect short.
 
-One call covers both kinds of effect. Home Assistant stops the effects it runs itself, such as Pulse and Color loop, and it also turns off the effects that run on the light's own firmware, such as Move, Flame, Morph, and Sky. Lights that aren't running an effect are left alone, so it's safe to point this action at a whole area or floor.
+One call covers both kinds of effect. Home Assistant stops the effects it runs itself, such as Pulse and Color loop, and it also turns off the effects that run on the light's own firmware, such as Move, Flame, Morph, Clouds, Sunrise, and Sunset. Lights that aren't running an effect are left alone, so it's safe to point this action at a whole area or floor.
 
 {% include actions/ui_header.md %}
 
@@ -25,7 +28,7 @@ To stop a running effect from an automation or a script:
 2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
 3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
 4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **LIFX: Stop effect**.
+5. From the search box, search for and select **Stop effect**.
 6. Select what you want to control. Under **By target** (see [Targets](#targets)), pick the area your LIFX lights are in (like your living room or bedroom). You can also select a floor, a device, a specific entity, or a label.
 7. Select **Save**.
 
@@ -55,9 +58,9 @@ This action has no options. All you provide is the target.
 ## Good to know
 
 - This action only works on lights that belong to the LIFX {% term integration %}. When you target lights by entity and none of them is a LIFX light, Home Assistant reports an error: "The targets of action lifx.effect_stop include no LIFX light". When you target an area, floor, device, or label that holds no LIFX light, nothing happens and no error is returned.
-- Whichever effect you stop, each light goes back to the color and power state it had before the effect started. Home Assistant restores that state for the software effects, Pulse and Color loop, and the light restores it itself for the firmware effects, Move, Flame, Morph, and Sky.
+- Whichever effect you stop, each light goes back to the color and power state it had before the effect started. Home Assistant restores that state for the software effects, Pulse and Color loop, and the light restores it itself for the firmware effects, Move, Flame, Morph, Clouds, Sunrise, and Sunset.
 - This can turn a light off. A light that was off when the effect started with **Power on** enabled is turned back off when you stop the effect.
-- Starting Pulse or Color loop on a light ends the other software effect that's already running there, but it doesn't clear a firmware effect such as Move, Flame, Morph, or Sky. Use this action first when you want to swap a firmware effect for a software one, or whenever you want a light to stop animating without starting something new.
+- Starting Pulse or Color loop on a light ends the other software effect that's already running there, but it doesn't clear a firmware effect (Move, Flame, Morph, Clouds, Sunrise, or Sunset). Use this action first when you want to swap a firmware effect for a software one, or whenever you want a light to stop animating without starting something new.
 - You can also stop an effect from the regular [`light.turn_on`](/actions/light.turn_on/) action by setting its effect to `effect_stop`.
 
 {% include actions/try_it.md %}
@@ -70,7 +73,7 @@ At 11 pm, stop any effect still running on your LIFX lights and turn them off, s
 
 - **Trigger**: Time
   - **At time**: `23:00`
-- **Action**: LIFX: Stop effect
+- **Action**: Stop effect
   - **Target**: Living room lights (`light.living_room`)
 - **Action**: Turn off light
   - **Target**: Living room lights (`light.living_room`)
@@ -97,7 +100,7 @@ When the last person leaves home, stop any running effect and send a confirmatio
 - **Trigger**: Numeric state crossed threshold
   - **Entity**: Home
   - **Below**: `1`
-- **Action**: LIFX: Stop effect
+- **Action**: Stop effect
   - **Target**: All LIFX lights (`light.living_room`, `light.hallway`)
 - **Action**: Send a notification message
   - **Target**: My Device (`notify.my_device`)

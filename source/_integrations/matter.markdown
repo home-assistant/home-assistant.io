@@ -1,100 +1,41 @@
 ---
-title: Matter
 description: Instructions on how to integrate Matter with Home Assistant.
-ha_categories:
-  - hubs_protocols.wireless_protocols
 featured: true
 ha_release: '2022.12'
-ha_iot_class: Local Push
-ha_config_flow: true
-ha_codeowners:
-  - '@home-assistant/matter'
 ha_domain: matter
-ha_platforms:
-  - binary_sensor
-  - button
-  - climate
-  - cover
-  - diagnostics
-  - event
-  - fan
-  - light
-  - lock
-  - number
-  - select
-  - sensor
-  - siren
-  - switch
-  - update
-  - vacuum
-  - valve
-  - water_heater
-ha_integration_type: hub
 related:
-  - docs: /integrations/thread/
-    title: Thread
+  - docs: /connectivity/matter/
+    title: About Matter
+  - docs: /connectivity/thread/
+    title: About Thread
   - docs: /integrations/homekit_controller/
     title: HomeKit
   - docs: /integrations/homekit_controller/#adding-a-homekit-device-through-thread
     title: Adding an Apple HomeKit device through Thread
   - docs: /docs/configuration/troubleshooting/#debug-logs-and-diagnostics
     title: Debug logs and diagnostics
-ha_zeroconf: true
 ---
 
 The **Matter** {% term integration %} allows you to control Matter devices on your local Wi-Fi or {% term Thread %} network.
 
+This page documents the **Matter** integration. To learn more about Matter, refer to [Matter](/connectivity/matter/).
+
 For communicating with Matter devices, the Home Assistant integration runs its own "Matter controller" as an app (formerly known as add-on). This Matter Server app runs the controller software as a separate process and connects your Matter network (called Fabric in technical terms) and Home Assistant. The Home Assistant Matter integration connects to this server via a WebSocket connection.
-
-# Introduction - What is Matter?
-
-Matter is a new smart home connectivity standard for home automation products and IoT (Internet of Things) devices, see its [Wikipedia article](https://en.wikipedia.org/wiki/Matter_(standard)).
-
-The initial version 1.0 release of Matter was published in October of 2022. Matter is still in the process of being adopted in the smart home market. It has gotten much publicity because of its promise of interoperability across all ecosystems. The largest tech companies like Google, Apple and Amazon teamed up to develop this new smart home connectivity standard under the roof of the CSA ([Connectivity Standards Alliance](https://csa-iot.org/)). The largest tech companies that are already active in the home automation market have announced that they are or will be working on Matter-compatible products and also joined the development effort.
-
-Matter products run locally and always allow local control, with device control done without the need for any internet connection or cloud services. From a technical perspective, you can use a Matter-compatible device with Home Assistant without connecting to a vendor-specific cloud. However, some vendors may require you to set up an account before you can enable Matter support for some products, (especially for commercial manufacturer's own branded gateways/bridges/hubs/controllers sold as appliances).
-
-Unlike other common radio-based protocols for IoT, (like Zigbee, Z-Wave, and Bluetooth), the Matter standard specification itself does not contain its own proprietary radio protocol or network transport protocol, but instead, it is a service control protocol that runs **on top** of the existing network infrastructure at the application level, with all Matter devices communicating using standard IP-based (IPv6) communication over your existing [local area network (that is, LAN networks like Wi-Fi and Ethernet)](https://en.wikipedia.org/wiki/Local_area_network) or [Thread (Low-Power Wireless Personal Area Network)](https://en.wikipedia.org/wiki/Thread_(network_protocol)) depending on the type of device.
-
-Home Assistant is a so-called "_controller_" in a Matter ecosystem, meaning that it can control Matter-based devices. Other examples of Matter controllers are the Google Nest products, Apple HomePod speakers, Samsung SmartThings Station, and some newer Amazon Echo devices.
-
-## What does Thread have to do with Matter?
-
-{% term Thread %} is a low power radio mesh networking technology. Much like Zigbee, but with the key difference that it is _IP-addressable_, making it a suitable transport protocol option for Matter.
-
-The figure below illustrates the landscape of {% term Matter %}, {% term Thread %}, and Border routers. The Thread border router forwards traffic from the devices in the Thread network to devices outside that network.
-
-![image](/images/integrations/matter/matter_thread_infographic.png)
-
-Image taken from [the Thread Smart Home Fact Sheet](https://www.threadgroup.org/support#Resources) by the Thread Group.
-
-For more information about Thread, refer to the [Thread documentation](/integrations/thread/).
-
-### Thread devices don't necessarily support Matter
-
-Many devices on the market use {% term Thread %} for radio communication and Matter as a control protocol. But this is not guaranteed. Some Thread-based devices support Apple HomeKit or another vendor-specific communication protocol. There are also a few cases where you need to apply for a (beta) firmware update on the device to enable Matter as a communication protocol.
-
-Don't assume Matter support when you see a Thread logo on a device. Always look for the _Matter_ logo itself (on either Wi-Fi/Ethernet-based devices or {% term Thread %}) or any other confirmation by the manufacturer that the device supports Matter.
-
-## Bluetooth used during commissioning
-
-Most (if not all) Matter-compliant devices have a Bluetooth chip onboard to ease {% term commissioning %}. Bluetooth is not used to control but to pair a device after unboxing or after factory resetting. The Home Assistant controller uses the Home Assistant Companion app for {% term commissioning %}. During commissioning, you need to bring your phone close to the device. The controller then sends your network credentials to your device over Bluetooth. Once that is done, the device communicates over its native interface: Wi-Fi or Thread.
-
-{% note %}
-Although your Home Assistant server might have a Bluetooth adapter on board that the controller can use to {% term commission %} devices, Home Assistant does not use that adapter. Mainly to prevent issues with the built-in Bluetooth integration but also because it is easier to bring your mobile devices close to the Matter device than bringing the device near your server.
-{% endnote %}
-
-## Multi fabric: join to multiple controllers
-
-One of the great features of Matter is the so-called _Multi Fabric_ feature: you can join the same device to multiple controllers. For example, simultaneously add it to Google Home, Apple Home, and Home Assistant. The standard describes that each device should be able to at least support 5 different fabrics simultaneously.
-
-For devices where Home Assistant provides a native integration (with local API), Matter may not be the best option. Matter, being a universal standard, might not have the nitty-gritty features that come with a product-specific protocol. A good example is Philips Hue: the communication over Matter only provides the basic controls over lights, while the official [Hue integration](/integrations/hue) brings all Hue unique features like (dynamic) scenes or entertainment mode.
 
 ## Supported installation types
 
 It is recommended to run the Matter app (formerly known as Matter add-on) on Home Assistant OS. This is currently the only supported option. Other installation types are without support and at your own risk.
 
 If you run Home Assistant in a container, you can run a Docker image of the [Matter server](https://github.com/matter-js/matterjs-server). The requirements and instructions for your host setup are described on that GitHub page.
+
+## Matter cameras
+
+Home Assistant supports cameras that use Matter 1.5 or later. Camera support requires the Matter Server app 9.3.0 or newer. If you run the Matter server in a container, use [Matter Server](https://github.com/matter-js/matterjs-server) 1.5.0 or newer.
+
+After you add a Matter camera, you can watch its live video, take snapshots, and use the camera in your dashboards and automations, like any other camera in Home Assistant. The live video is streamed with <abbr title="Web Real-Time Communication">WebRTC</abbr>, directly between your browser and the camera. When privacy mode is turned on in the camera, the camera entity shows as off.
+If your camera supports night vision, you can set it to **Off**, **On**, or **Auto** with the **Night vision** select entity.
+
+If your camera supports two-way audio, you can also talk through it. For the steps, refer to [Talking through a Matter camera](#talking-through-a-matter-camera).
 
 ## Adding a Matter device to Home Assistant
 
@@ -135,7 +76,7 @@ Make sure you have all these components ready before trying to add a Matter devi
 
 #### Prepare Android or iPhone
 
-- Have either an Android or iPhone ready and Bluetooth enabled. For information why Bluetooth is required, refer to the section on [Bluetooth used during commissioning](#bluetooth-used-during-commissioning):
+- Have either an Android or iPhone ready and Bluetooth enabled. For information why Bluetooth is required, refer to the section on [Bluetooth used during commissioning](/connectivity/matter/#bluetooth-used-during-commissioning):
   - **Android**:
     - At a minimum, have Android version 8.1. Recommended is version 12 or higher.
     - Have the latest version of the Home Assistant Companion app, installed from the Play Store (full version).
@@ -249,18 +190,18 @@ Use one of these methods if your Matter device was added to Apple Home or Google
 
 ### To share a device from another Matter controller (like Apple or Google Home)
 
-To allow Home Assistant to control the Matter device that has already been added to another Matter controller, like Google Home, follow these steps:
+If your Matter device is already set up in another Matter controller, such as Apple Home or Google Home, follow these steps to also add it to Home Assistant.
 
 1. Open the Home Assistant app on your phone.
 2. Go to {% my config_matter title="**Settings** > **Connectivity** > **Matter**" %}.
 3. Select the **Add device** button.
-4. In the dialog, select **Yes. It’s already in use.**, then select which controller it is already connected to. For example, **Google Home**.
+4. In the dialog, select **Yes. It’s already in use.**, then select the controller it is connected to: **Google Home**, **Apple Home**, or **Other controllers**.
 5. Follow the instructions given in the dialog.
    - Troubleshooting: If Home Assistant fails to add the device, check if you have the Matter integration installed and the latest version of the Companion app.
 6. Once the device has been added, the **Device added** dialog opens. Optionally, enter a name and select an area for the device.
    - Select **Finish**, or **Skip and finish** if you didn't change anything.
    - You are now redirected to the device page within Home Assistant.
-   - You can now control your device from within Home Assistant, as well as from Google Home.
+   - You can now control the device from both Home Assistant and the controller it was already connected to.
 
 ### Using a Matter bridge
 
@@ -271,6 +212,16 @@ Home Assistant, as a Matter controller, only supports **control** of Matter devi
 #### How to add a Matter bridge to Home Assistant
 
 How you add a bridge to Home Assistant depends on the device. Check the documentation of that device for the specific steps. In case of SwitchBot&nbsp;Hub&nbsp;2, for example, you need to enable the Matter-paring mode within the app. It then gives you a pairing code and tells you to set the actual device into pairing mode. You can then add that bridge device to Home Assistant as a Matter device. There is no guarantee that all the devices from that ecosystem can be used in Home Assistant. SwitchBot Hub 2 V1.5, for example, allows you to use curtain, lock, and blind via Matter, but not light.
+
+#### Suggested areas for bridged devices
+
+If your bridge groups its devices into rooms (for example, in the Philips Hue app), Home Assistant uses that grouping to suggest an area for each bridged device the first time it is added. This only happens when a device is created in Home Assistant for the first time, so:
+
+- Devices you already have won't be moved into an area automatically.
+- Moving a device to another room in the bridge's app afterward does not move it to a different area in Home Assistant.
+- A device the bridge adds later only gets an area if it was already placed in a room on the bridge by the time Home Assistant creates it.
+
+You can always change or remove the suggested area afterward; Home Assistant never overrides an area you have already assigned yourself.
 
 #### When not to use a bridge
 
@@ -287,6 +238,7 @@ Follow these steps if you have added a Matter device to Home Assistant and you w
 3. Select **Share device**, then in the dialog, select **Share device** again.
    - There is no need to press a hardware button on the device to set it to commissioning mode.
 4. To join the device to the other platform, in their app, scan the QR code or enter the sharing code.
+   - In the Home Assistant Companion app, you can instead select **Add to Apple Home** (iOS) or **Share with app** (Android, `full` flavor only), if shown. This adds the device directly, with its Home Assistant name.
 5. Follow the instructions in their app. Once the process is complete, you can see that the device is shared in Home Assistant:
    - Next to the **Share device** button, select the three dots {% icon "mdi:dots-vertical" %} menu, then **Manage fabrics**.
    - In the list there, the new platform should be listed.
@@ -330,6 +282,34 @@ This section provides a bit more information on some of the categories:
 **Network name**: Name of the network the device joined when it was commissioned.
 
 **IP addresses**: Typically more than one IPv6 address is shown: link local, unique local, and global unicast. In some cases a device also supports IPv4. In that case there will also be listed an IPv4 address here.
+
+## Devices with several outlets
+
+Some Matter devices, such as power strips and dual plugs, have several outlets.
+Home Assistant shows each outlet as a separate [child device](/docs/configuration/customizing-entities/#parent-and-child-devices) when one set of labels reported by the device gives every outlet a different name, such as Top and Bottom.
+When the device cannot supply distinct names for all outlets from a single set of labels, Home Assistant groups the outlets on the main device.
+This feature applies to plug-in outlets on devices connected directly to Home Assistant through Matter.
+
+When Home Assistant can link a power or energy sensor to a single outlet, the sensor appears on that outlet's child device.
+Sensors that measure the whole device or several outlets together stay on the main device.
+
+You can rename each child device and assign it to its own {% term area %}.
+By default, the full entity name starts with the parent device's name.
+If you assign the child device directly to an area, Home Assistant leaves out the parent device's name.
+
+## Talking through a Matter camera
+
+Prerequisites:
+
+- A [Matter camera](#matter-cameras) that supports two-way audio.
+- Home Assistant opened over HTTPS. Browsers only allow microphone access over a secure connection.
+
+To talk through the camera:
+
+1. Go to {% my labs title="**Settings** > **System** > **Labs**" %} and turn on the **Two-way audio** preview feature.
+2. Open the camera's live view and select **Start talking**.
+3. If your browser asks for microphone access, allow it.
+4. To stop, select **Stop talking**.
 
 ## Viewing your Matter network map
 
@@ -385,11 +365,66 @@ The lines between devices show how they connect, and how well they can reach eac
 
 A connection without any recent signal is not drawn. A device that has no known route to Home Assistant is shown without a connection.
 
+## Electric vehicle chargers (EVSE)
+
+Home Assistant supports Matter electric vehicle chargers that implement the Energy EVSE cluster. Depending on the features the charger supports, the following entities are created:
+
+- **Enable charging** (switch): Turns charging on or off. Charging is enabled up to the circuit capacity of the charger.
+- **Charging status** (binary sensor): On when the vehicle is charging.
+- **Plug state** (binary sensor): On when a vehicle is plugged in.
+- **Charger supply state** (binary sensor): On when the charger is allowed to supply energy to the vehicle.
+- **Fault state** (sensor): The current fault of the charger, or **OK** when there is none.
+- **Circuit capacity** (sensor): The maximum current the circuit the charger is installed on can deliver.
+- **Min charge current** and **Max charge current** (sensors): The charge current limits currently applied by the charger.
+- **User max charge current** (sensor): The maximum charge current set by the user.
+- **State of charge** (sensor): The battery level of the vehicle, if the charger can read it.
+- **Session duration** (sensor): How long the current or last charging session has lasted. This entity is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
+- **Session energy charged** (sensor): The energy delivered to the vehicle during the current or last charging session. It resets at the start of each session.
+- **Mode** (select): The operating mode of the charger, such as manual or time-of-use, as offered by the device.
+
+### Bidirectional charging (V2X)
+
+Some chargers can also discharge the vehicle, to power the home (vehicle-to-home, V2H) or to export to the grid (vehicle-to-grid, V2G). When the charger supports this, the following entities are also created:
+
+- **Enable discharging** (switch): Allows or stops discharging the vehicle. Discharging is allowed up to the circuit capacity of the charger.
+- **Discharging status** (binary sensor): On when the vehicle is discharging.
+- **Max discharge current** (sensor): The discharge current limit currently applied by the charger.
+- **Session energy discharged** (sensor): The energy taken from the vehicle during the current or last session. It resets at the start of each session.
+
+{% note %}
+Matter has no command to stop only one direction. Turning off **Enable charging** or **Enable discharging** stops both charging and discharging. Turn the other switch back on to resume it.
+{% endnote %}
+
+Whether the vehicle actually discharges also depends on the vehicle, the charger settings, and your installation.
+
+## Electricity tariffs
+
+Some electricity meters can switch a load, such as a water heater, on and off with the tariff. If a Matter device reports this, Home Assistant creates a **Required auxiliary load state** sensor. It shows the state that the current tariff period requires for auxiliary load switch 1:
+
+- **On**: The load should be on.
+- **Off**: The load should be off.
+- **No requirement**: The tariff doesn't require a state for the load.
+
+The sensor is **Unknown** when the device doesn't report a required state for the current period.
+
+You can use the sensor in automations, for example, to turn on a smart plug when the tariff requires the load to be on. The sensor is read-only: it can't control the switch of the meter, and it doesn't show whether the load is actually on.
+
+## Thermostats
+
+Some Matter thermostats can tell whether a room is occupied and use a different target temperature when nobody is there. If your thermostat supports this, you can set these temperatures in Home Assistant. Depending on whether the thermostat can heat, cool, or both, the following entities are created:
+
+- **Unoccupied heating setpoint** (number): The temperature the thermostat heats to when the room is unoccupied.
+- **Unoccupied cooling setpoint** (number): The temperature the thermostat cools to when the room is unoccupied.
+
+The thermostat decides when to use these temperatures. Changing them doesn't change the target temperature of the thermostat's climate entity, which applies when the room is occupied.
+
+The range you can choose from depends on the limits of your thermostat. If the thermostat can switch between heating and cooling automatically, the two temperatures must also stay a minimum distance apart. If you can't set the value you want, change the other temperature first.
+
 ## Matter OTA device updates
 
 The Matter protocol supports OTA (Over-the-Air) software updates. But the OTA software update is an optional feature for Matter devices, so not all Matter devices implement it. Home Assistant creates an update entity for every Matter device which does support Matter updates.
 
-The CSA operates a Distributed Compliance Ledger (DCL) which provides metadata for firmware updates. By default, the Matter update entities check the DCL every 12 hours for updates. If you want to force an update check, use the `homeassistant.update_entity` [action](/integrations/homeassistant/), with the update entity as the target. Currently, Eve and Nanoleaf are using the DCL to provide updates. It is expected that in future, more and more firmware updates become available through the DCL.
+The CSA operates a Distributed Compliance Ledger (DCL) which provides metadata for firmware updates. By default, the Matter update entities check the DCL every 12 hours for updates. If you want to force an update check, use the `homeassistant.update_entity` [action](/integrations/homeassistant/), with the update entity as the target. For example, Eve, Heiman, IKEA, insta, and Nanoleaf are using the DCL to provide updates. It is expected that in future, more and more firmware updates become available through the DCL.
 
 <p class='img'>
 <img src='/images/integrations/matter/matter_ota_message.png' alt='Matter device OTA update message'>
@@ -400,13 +435,49 @@ Notification of an OTA update for a Matter device
 Home Assistant Matter updates currently don't work for Thread devices on a Thread network with (any) Apple border routers. Instead, you'll typically see a "Target node did not process the update file" error. Apple border routers don't forward the mDNS packets needed to discover the update provider on the Home Assistant end. The Apple Home ecosystem might offer updates from their end as an alternative (for example, for Eve devices).
 {% endnote %}
 
+## Showing messages on a Matter device
+
+Some Matter devices with a screen, such as TVs, can show text messages. For each device that supports this, Home Assistant adds a **Messages** notify {% term entity %}. Use it in your automations to show alerts and reminders on a screen you are already looking at.
+
+To show a message, use the [Send a notification message](/actions/notify.send_message/) action. The message has medium priority and is available for 60 seconds. It can be up to 256 characters long in plain English text. Accented letters, other scripts, and emoji count as more than one character.
+
+Messages can't turn on a device. If your TV is off, a message may expire before you turn it on.
+
+## Supported functionality
+
+The **Matter** integration creates entities based on the device types and features each device supports. The following list highlights some of them and isn't complete.
+
+### Covers
+
+- **Window coverings and Matter 1.5 closures**
+  - **Description**: Controls window coverings and Matter 1.5 closure devices, such as garage doors, gates, blinds, and roof windows. Depending on the device, you can open, close, and stop it, set its position, and tilt it.
+
+### Selects
+
+- **Night vision**
+  - **Description**: Controls night vision on Matter cameras that support the night vision feature.
+  - **Options**: **Off**, **On**, **Auto**
+
+### Sensors
+
+- **Battery quantity**
+  - **Description**: Shows how many batteries the device uses, if the device reports it.
+
 {% include integrations/actions.md %}
 
 ## Automate on a button press
 
 You have a device that takes button presses as inputs (such as a Tuo Smart Button, VTM31SN dimmer by Inovelli, or the Matter Pushbutton Module by Innovation Matters) and now want to trigger an automation based on that button press. To learn how to create an automation triggered by a button press, refer to this [tutorial](/integrations/event/#automating-on-a-button-press).
 
-## Experiment with Matter using a ESP32 dev board
+## Automate on a doorbell ring
+
+A Matter doorbell, including the button of an audio or video doorbell, creates a **Doorbell** {% term "event entity" %} with the [doorbell device class](/integrations/event/#device-class). Each time someone presses the doorbell button, the entity reports a **Ring** event.
+
+A press reports a single **Ring** event, even on a doorbell that also detects long presses or multiple presses. The doorbell doesn't create a separate button entity for the same button.
+
+To start an automation when the doorbell rings, use the [Doorbell rang](/triggers/doorbell.rang/) trigger and select the doorbell entity.
+
+## Experiment with Matter using an ESP32 dev board
 
 You do not yet have any Matter-compatible hardware but you do like to try it out or maybe create your own DIY Matter device? We have [prepared a page for you](https://nabucasa.github.io/matter-example-apps/) where you can easily flash Matter firmware to a supported ESP32 development board. We recommend the M5 Stamp C3 device running the Lighting app.
 
@@ -483,7 +554,7 @@ Make sure the requirements listed in the [prerequisites](#prerequisites) are met
   - Minimum version is 8.1. Recommended is version 12 or higher.
     - More issues have been reported by people using older Android versions.
   - Android Automotive is not supported.
-  - Install the app from the Google Play Store. Versions of the app without Google Play services can't add Matter devices.
+  - Install the app from the Google Play Store. Versions of the app without Google Play services, such as the version from F-Droid, can't add Matter devices.
   - Make sure the Google Play Services are all up to date.
 - **iPhone or iPad**:
   - Minimum version is iOS or iPadOS 16.4.
@@ -545,7 +616,7 @@ Over-the-air (OTA) updates of Matter devices from Home Assistant are not support
 - If you only have a {% term "Thread border router" %} from Apple, you cannot update the device from Home Assistant.
   - If you want to be able to use OTA updates on these devices, you could add another border router, for example by [turning Home Assistant into a Thread border router](/integrations/thread#turning-home-assistant-into-a-thread-border-router).
 
-- If you have a mixture of Apple and other {% term "Thread border routers" %} such as the Home Assistant [OpenThread border router](/integrations/thread#openthread-border-routers), follow these steps:
+- If you have a mixture of Apple and other {% term "Thread border routers" %} such as the Home Assistant [OpenThread border router](/connectivity/thread/#openthread-border-routers), follow these steps:
   1. Power down all the Apple {% term "Thread border routers" %}.
   2. Wait at least 30 minutes.
   3. Try again to update the devices from Home Assistant.
@@ -568,3 +639,23 @@ The initial {% term commissioning %} keeps failing, you experience issues with d
 3. Investigate your network topology.
    - For instance, a setting on your router or Wi-Fi access point to "optimize" multicast traffic can harm the (discovery) traffic from Matter devices. Keep this in mind when you experience issues trying to add or control Matter devices.
    - To avoid issues, try to keep your network topology as simple and flat as possible.
+
+{% details "Commissioning times out on a host with more than one network interface" %}
+
+### Symptom: Commissioning a Matter device fails after a long wait
+
+Your Home Assistant host is connected to the same LAN through more than one network interface, for example Ethernet and Wi-Fi.
+Commissioning a Matter device fails after a long wait, or devices that were added successfully become unavailable because their <abbr title="Certificate Authenticated Session Establishment">CASE</abbr> sessions time out.
+
+#### Description
+
+The Matter Server app sends its <abbr title="multicast Domain Name System">mDNS</abbr> and Matter traffic over one primary network interface. When several interfaces are connected to the same network, the app can pick a different interface than the one your Matter devices and the {% term "Thread border router" %} can reach.
+The replies then never arrive.
+The Matter Server app logs the interface it uses at startup: `Using 'INTERFACE_NAME' as primary network interface.`
+
+#### Resolution
+
+- If you use Home Assistant OS with the Matter Server app, connect the host to the network through a single interface. Go to {% my network title="**Settings** > **System** > **Network**" %}, select the interface you don't want to use, and set **IPv4** and **IPv6** to **Disabled**. Then restart the Matter Server app and check its log to confirm it uses the interface you expect.
+- If you run the Matter Server in a container, set the primary interface with the `--primary-interface INTERFACE` command line option or the `PRIMARY_INTERFACE` environment variable, for example `eth0`. For details, refer to the [Matter Server Docker documentation](https://github.com/matter-js/matterjs-server/blob/main/docs/docker.md).
+
+{% enddetails %}

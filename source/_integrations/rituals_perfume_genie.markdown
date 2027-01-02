@@ -1,25 +1,7 @@
 ---
-title: Rituals Perfume Genie
 description: Instructions on how to integrate Rituals Perfume Genie diffusers within Home Assistant.
-ha_iot_class: Cloud Polling
-ha_config_flow: true
 ha_release: 2021.3
-ha_categories:
-  - appliances_cleaning
-ha_codeowners:
-  - '@milanmeu'
-  - '@frenck'
-  - '@quebulm'
 ha_domain: rituals_perfume_genie
-ha_platforms:
-  - binary_sensor
-  - diagnostics
-  - number
-  - select
-  - sensor
-  - switch
-  - update
-ha_integration_type: hub
 ---
 
 The **Rituals Perfume Genie** {% term integration %} lets you control and monitor your [Rituals](https://www.rituals.com/) perfume diffusers from Home Assistant.
@@ -58,7 +40,7 @@ Password:
 Each diffuser on your Rituals account is added to Home Assistant as a device, with the entities described below. When you add a diffuser to your Rituals account later, it shows up in Home Assistant within a few minutes. When you remove one from your account, its device is removed from Home Assistant as well.
 
 {% note %}
-The entities you see depend on your model. The battery and charging entities appear on the battery-powered model only. On mains-powered models, the **Room size** control is [disabled by default](/docs/configuration/customizing-devices/#disabling-or-enabling-an-entity). You can turn it on from the entity's settings if you want to use it.
+The entities you see depend on your model. The battery and charging entities appear on the battery-powered model only. On mains-powered models, the **Room size** control is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity). You can turn it on from the entity's settings if you want to use it.
 {% endnote %}
 
 ### Switch
@@ -92,25 +74,38 @@ The entities you see depend on your model. The battery and charging entities app
 
 Rituals doesn't report how far along a firmware update is. Home Assistant shows the update as in progress until the diffuser reports the new firmware, for up to 30 minutes.
 
-## Examples
+## Rituals Perfume Genie automation examples
 
-The following example shows how to use the Rituals Perfume Genie integration in a Home Assistant automation. It is a starting point you can build on for your own ideas.
+Use the diffuser switch to start the fragrance on a schedule. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
-### Turn the diffuser on at a specific time
+{% include docs/paste_yaml_tip.md %}
 
-This automation starts the fragrance every evening at 18:00.
+### Automation: Turning on the diffuser in the evening
 
-```yaml
-automation:
-  - alias: "Start fragrance in evening"
-    triggers:
-      - trigger: time
-        at: "18:00:00"
-    actions:
-      - action: switch.turn_on
-        target:
-          entity_id: switch.rituals_perfume_genie_diffuser
-```
+Start the fragrance every evening at 18:00.
+
+- **Trigger**: Time
+  - **At time**: `18:00`
+- **Action**: Turn on switch
+  - **Target**: Your diffuser (`switch.rituals_perfume_genie_diffuser`)
+
+{% details "YAML example for turning on the diffuser in the evening" %}
+
+Replace the entity ID with the one of your diffuser.
+
+{% example %}
+automation: |
+  alias: "Start fragrance in evening"
+  triggers:
+    - trigger: time
+      at: "18:00:00"
+  actions:
+    - action: switch.turn_on
+      target:
+        entity_id: switch.rituals_perfume_genie_diffuser
+{% endexample %}
+
+{% enddetails %}
 
 ## Data updates
 

@@ -14,21 +14,18 @@ The **MQTT device tracker** {% term integration %} allows you to define new devi
 
 ## Configuration
 
-To use an MQTT device tracker in your installation, add the following to your {% term "`configuration.yaml`" %} file.
-{% include integrations/restart_ha_after_config_inclusion.md %}
+{% include integrations/mqtt_config_methods.md item="device tracker" platform="device_tracker" subentry=false %}
 
 ```yaml
 # Example configuration.yaml entry
 mqtt:
   - device_tracker:
       name: "annetherese_n4"
-      state_topic: "location/annetherese"
+      json_attributes_topic: "location/annetherese"
   - device_tracker:
       name: "paulus_oneplus"
-      state_topic: "location/paulus"
+      json_attributes_topic: "location/paulus"
 ```
-
-Alternatively, you can set it up via [MQTT discovery](/integrations/mqtt/#mqtt-discovery).
 
 {% configuration %}
 availability:
@@ -71,62 +68,14 @@ default_entity_id:
   description: Use `default_entity_id` instead of name for automatic generation of the entity ID. For example, `device_tracker.foobar`. When used without a `unique_id`, the entity ID will update during restart or reload if the entity ID is available. If the entity ID already exists, the entity ID will be created with a number at the end. When used with a `unique_id`, the `default_entity_id` is only used when the entity is added for the first time. When set, this overrides a user-customized entity ID if the entity was deleted and added again.
   required: false
   type: string
-device:
-  description: "Information about the device this device tracker is a part of that ties it into the [device registry](https://contributors.home-assistant.io/core/integrations/device-registry/). At least one of identifiers or connections must be present to identify the device."
-  required: false
-  type: map
-  keys:
-    configuration_url:
-      description: 'A link to the webpage that can manage the configuration of this device. Can be either an `http://`, `https://` or an internal `homeassistant://` URL.'
-      required: false
-      type: string
-    connections:
-      description: 'A list of connections of the device to the outside world as a list of tuples `[connection_type, connection_identifier]`. For example the MAC address of a network interface: `"connections": [["mac", "02:5b:26:a8:dc:12"]]`.'
-      required: false
-      type: list
-    hw_version:
-      description: The hardware version of the device.
-      required: false
-      type: string
-    identifiers:
-      description: A list of IDs that uniquely identify the device. For example a serial number.
-      required: false
-      type: [list, string]
-    manufacturer:
-      description: The manufacturer of the device.
-      required: false
-      type: string
-    model:
-      description: The model of the device.
-      required: false
-      type: string
-    model_id:
-      description: The model identifier of the device.
-      required: false
-      type: string
-    name:
-      description: The name of the device.
-      required: false
-      type: string
-    suggested_area:
-      description: 'Suggest an area if the device isn’t in one yet.'
-      required: false
-      type: string
-    sw_version:
-      description: The firmware version of the device.
-      required: false
-      type: string
-    via_device:
-      description: 'Identifier of a device that routes messages between this device and Home Assistant. Examples of such devices are hubs, or parent devices of a sub-device. This is used to show device topology in Home Assistant.'
-      required: false
-      type: string
+{% include integrations/mqtt_device.md %}
 enabled_by_default:
-  description: Controls whether this entity is enabled by default. When set to `true`, the entity is enabled and usable immediately. When set to `false`, Home Assistant adds the entity as disabled. A disabled entity has no state, and you can't use it in automations or dashboards until you [enable it](/docs/configuration/customizing-devices/#disabling-or-enabling-an-entity).
+  description: Controls whether this entity is enabled by default. When set to `true`, the entity is enabled and usable immediately. When set to `false`, Home Assistant adds the entity as disabled. A disabled entity has no state, and you can't use it in automations or dashboards until you [enable it](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
   required: false
   type: boolean
   default: true
 icon:
-  description: "[Icon](/docs/configuration/customizing-devices/#icon) for the entity."
+  description: "[Icon](/integrations/homeassistant/#icon) for the entity."
   required: false
   type: icon
 group:
@@ -138,14 +87,24 @@ json_attributes_template:
   required: false
   type: template
 json_attributes_topic:
-  description: "The MQTT topic subscribed to receive a JSON dictionary message containing device tracker attributes.
-  This topic can be used to set the location of the device tracker under the following conditions:
+  description: "The MQTT topic is subscribed to receive a JSON dictionary containing device tracker attributes and is used to update the location of the device tracker.\n
+The JSON message must include either:\n
 
-- If the attributes in the JSON message include `longitude`, `latitude`, and `gps_accuracy` (optional).\n
-- If the device tracker is within a configured [zone](/integrations/zone/).\n
+- `in_zones`, **or**\n
+- `longitude`, `latitude`, and optionally `gps_accuracy`.
 
-  If these conditions are met, it is not required to configure `state_topic`.\n\n
-  Be aware that any location message received at `state_topic`  overrides the location received via `json_attributes_topic` until a message configured with `payload_reset` is received at `state_topic`. For a more generic usage example of the `json_attributes_topic`, refer to the [MQTT sensor](/integrations/sensor.mqtt/#json-attributes-topic-configuration) documentation."
+A device tracker is considered to be located *within a zone* when the `in_zones` attribute is provided.\n
+
+You can provide location information in one of two ways:\n
+
+1. **Coordinates** — by including `longitude`, `latitude`, and optionally `gps_accuracy`.\n
+2. **Zone reference** — by setting `in_zones` to a list of zone entity IDs, for example `[\"zone.home\"]`.\n
+
+The `in_zones` attribute must be a list of strings.
+Each value must match the entity ID of an existing Home Assistant zone. Values that do not match a zone are ignored, and an empty list sets the device tracker to `not_home`.\n
+If a message contains both coordinates and `in_zones`, the coordinates are used and `in_zones` is ignored.\n
+
+For a more general usage example of `json_attributes_topic`, refer to the [MQTT sensor](/integrations/sensor.mqtt/#json-attributes-topic-configuration) documentation."
   required: false
   type: string
 name:
@@ -157,26 +116,11 @@ payload_available:
   required: false
   type: string
   default: online
-payload_home:
-  description: The payload value that represents the 'home' state for the device.
-  required: false
-  type: string
-  default: home
 payload_not_available:
   description: The payload that represents the unavailable state.
   required: false
   type: string
   default: offline
-payload_not_home:
-  description: The payload value that represents the 'not_home' state for the device.
-  required: false
-  type: string
-  default: not_home
-payload_reset:
-  description: The payload value that will have the device's location automatically derived from Home Assistant's zones.
-  required: false
-  type: string
-  default: '"None"'
 platform:
   description: Must be `device_tracker`. Only allowed and required in [MQTT auto discovery device messages](/integrations/mqtt/#device-discovery-payload).
   required: true
@@ -190,18 +134,10 @@ source_type:
   description: Attribute of a device tracker that affects state when being used to track a [person](/integrations/person/). Valid options are `gps`, `router`, `bluetooth`, or `bluetooth_le`.
   required: false
   type: string
-state_topic:
-  description: The MQTT topic subscribed to receive device tracker state changes. The states defined in `state_topic` override the location states defined by the `json_attributes_topic`. This state override is turned inactive if the `state_topic` receives a message containing `payload_reset`. The `state_topic` can only be omitted if `json_attributes_topic` is used. An empty payload is ignored. Valid payloads are `not_home`, `home` or any other custom location or zone name. Payloads for `not_home`, `home` can be overridden with the `payload_not_home`and `payload_home` config options.
-  required: false
-  type: string
 unique_id:
   description: "An ID that uniquely identifies this device_tracker. If two device_trackers have the same unique ID, Home Assistant will raise an exception. Required when used with device-based discovery."
   required: false
   type: string
-value_template:
-  description: "Defines a [template](/docs/templating/where-to-use/#mqtt) that returns a device tracker state."
-  required: false
-  type: template
 visible_by_default:
   description: Control whether this entity is visible by default. When set to false, the entity is hidden and does not appear on dashboards until you manually make it visible in its settings.
   required: false
@@ -220,27 +156,15 @@ You can use the command line tool `mosquitto_pub` shipped with `mosquitto` or th
 To create the device_tracker:
 
 ```bash
-mosquitto_pub -h 127.0.0.1 -t homeassistant/device_tracker/a4567d663eaf/config -m '{"state_topic": "homeassistant/device_tracker/a4567d663eaf/state", "name": "My Tracker", "payload_home": "home", "payload_not_home": "not_home"}'
+mosquitto_pub -h 127.0.0.1 -t homeassistant/device_tracker/a4567d663eaf/config -m '{"json_attributes_topic": "homeassistant/device_tracker/a4567d663eaf/location_attrs", "name": "My Tracker"}'
 ```
 
-To set the state of the device tracker to "home":
+An MQTT device tracker can link to a zone with:
 
-```bash
-mosquitto_pub -h 127.0.0.1 -t homeassistant/device_tracker/a4567d663eaf/state -m 'home'
-```
+1. GPS based coordinates
+2. A list of zone entity IDs the device tracker is linked to.
 
-To set the state of the device tracker to a named location:
-
-```bash
-mosquitto_pub -h 127.0.0.1 -t homeassistant/device_tracker/a4567d663eaf/state -m 'location_name'
-```
-
-If the device supports GPS coordinates then they can be sent to Home Assistant by specifying an attributes topic (that is, `json_attributes_topic`) in the configuration payload:
-
-- Attributes topic: `homeassistant/device_tracker/a4567d663eaf/attributes`
-- Example attributes payload:
-
-Example message to be received at topic `homeassistant/device_tracker/a4567d663eaf/attributes`:
+Example message with GPS based coordinates to be received at topic `homeassistant/device_tracker/a4567d663eaf/location_attrs`:
 
 ```json
 {
@@ -250,37 +174,34 @@ Example message to be received at topic `homeassistant/device_tracker/a4567d663e
  }
 ```
 
-To create the device_tracker with GPS coordinates support:
+Example message with linked zones to be received at topic `homeassistant/device_tracker/a4567d663eaf/location_attrs`:
 
-```bash
-mosquitto_pub -h 127.0.0.1 -t homeassistant/device_tracker/a4567d663eaf/config -m '{"json_attributes_topic": "homeassistant/device_tracker/a4567d663eaf/attributes", "name": "My Tracker"}'
+```json
+{
+  "in_zones": ["zone.home"]
+}
 ```
-
-{% note %}
-
-Using `state_topic` is optional when using `json_attributes_topic` to determine the state of the device tracker.
-
-{% endnote %}
 
 To set the state of the device tracker to specific coordinates:
 
 ```bash
-mosquitto_pub -h 127.0.0.1 -t homeassistant/device_tracker/a4567d663eaf/attributes -m '{"latitude": 32.87336, "longitude": -117.22743, "gps_accuracy": 1.2}'
+mosquitto_pub -h 127.0.0.1 -t homeassistant/device_tracker/a4567d663eaf/location_attrs -m '{"latitude": 32.87336, "longitude": -117.22743, "gps_accuracy": 1.2}'
 ```
 
+To set the state of the device tracker with linked zones:
+
+```bash
+mosquitto_pub -h 127.0.0.1 -t homeassistant/device_tracker/a4567d663eaf/location_attrs -m '{"in_zones": ["zone.home"]}'
+```
 
 ### YAML configuration
 
 The following example shows how to configure the same device tracker through configuration.yaml
-
 
 ```yaml
 # Example configuration.yaml entry
 mqtt:
   - device_tracker:
       name: "My Tracker"
-      state_topic: "a4567d663eaf/state"
-      payload_home: "home"
-      payload_not_home: "not_home"
+      json_attributes_topic: "a4567d663eaf/location_attrs"
 ```
-

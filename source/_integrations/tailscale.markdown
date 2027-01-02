@@ -1,19 +1,7 @@
 ---
-title: Tailscale
 description: Instructions on how to integrate Tailscale within Home Assistant.
-ha_categories:
-  - computers_network.routers_network
 ha_release: 2021.12
-ha_iot_class: Cloud Polling
-ha_config_flow: true
-ha_codeowners:
-  - '@frenck'
 ha_domain: tailscale
-ha_platforms:
-  - binary_sensor
-  - diagnostics
-  - sensor
-ha_integration_type: hub
 ---
 
 The **Tailscale** {% term integration %} monitors the devices in your [Tailscale](https://www.tailscale.com) network (Tailnet) from Home Assistant. Tailscale is a VPN service that creates secure connections between your devices using WireGuard.
@@ -66,26 +54,45 @@ The integration creates a device in Home Assistant for each device in your Tailn
 - **Supports NAT-PMP**: Whether the device's client supports NAT-PMP.
 - **Supports PCP**: Whether the device's client supports PCP.
 
-## Examples
+## Tailscale automation examples
 
-### Notify when a Tailscale client update is available
+Use the Tailscale binary sensors to keep your Tailnet devices up to date. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
-Send a notification when an update becomes available for one of your devices, so you can keep your Tailscale clients up to date:
+{% include docs/paste_yaml_tip.md %}
 
-```yaml
-alias: "Tailscale update available"
-triggers:
-  - trigger: state
-    entity_id: binary_sensor.work_laptop_client
-    to: "on"
-actions:
-  - action: notify.send_message
-    target:
-      entity_id: notify.my_device
-    data:
-      title: "Tailscale"
-      message: "A Tailscale client update is available for the work laptop."
-```
+### Automation: Notifying when a Tailscale client update is available
+
+Send a notification when an update becomes available for one of your devices, so you can keep your Tailscale clients up to date.
+
+- **Trigger**: State changed
+  - **Entity**: Work laptop Client (`binary_sensor.work_laptop_client`)
+  - **To**: Update available
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: `Tailscale`
+  - **Message**: `A Tailscale client update is available for the work laptop.`
+
+{% details "YAML example for a notification when a Tailscale client update is available" %}
+
+Replace the entity IDs with the ones of your device's Client binary sensor and notification device.
+
+{% example %}
+automation: |
+  alias: "Tailscale update available"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.work_laptop_client
+      to: "on"
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        title: "Tailscale"
+        message: "A Tailscale client update is available for the work laptop."
+{% endexample %}
+
+{% enddetails %}
 
 ## Data updates
 

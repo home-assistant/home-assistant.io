@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <style>
+      .cls-1 {
+        font-size: 51.26px;
+      }
+
+      .cls-1, .cls-2 {
+        font-family: Biotif, "Helvetica Neue", Helvetica, Arial, sans-serif;
+        font-weight: 500;
+      }
+
+      .cls-1, .cls-2, .cls-3 {
+        fill: #f2f4f9;
+      }
+
+      .cls-4 {
+        fill: #d32222;
+      }
+
+      .cls-5 {
+        fill: #1d2126;
+      }
+
+      .cls-2, .cls-3 {
+        font-size: 20.6px;
+      }
+
+      .cls-3 {
+        font-family: Biotif, "Helvetica Neue", Helvetica, Arial, sans-serif;
+        font-weight: 700;
+      }
+
+      .cls-6 {
+        fill: #cc7626;
+      }
+
+      .cls-7 {
+        fill: #18bcf2;
+      }
+    </style>
+  </defs>
+  <path class="cls-5" d="M46.58,103.43c-.1,2.17,0,7.43.08,10.59.03,1.39-1.09,2.53-2.48,2.53h-3.4c-1.36,0-2.47,1.11-2.47,2.47v13.49c0,1.92.76,3.77,2.13,5.14l11.92,11.92c.8.8,1.25,1.88,1.25,3.02v45.36c0,5.82,4.72,10.54,10.54,10.54h92.67c5.83,0,10.55-4.72,10.55-10.54V43.75c0-5.82-4.72-10.54-10.55-10.54H48.85c-5.82,0-10.54,4.72-10.54,10.54v50.28l7.54,7.55C46.34,102.07,46.6,102.74,46.58,103.43Z"/>
+  <path class="cls-7" d="M64.62,95.53h154.86c5.64,0,10.22,4.58,10.22,10.21v40.43H54.41v-40.43C54.41,100.11,58.98,95.53,64.62,95.53Z" transform="translate(262.9 -21.2) rotate(90)"/>
+  <text class="cls-1" transform="translate(64.46 61.06) rotate(90)"><tspan x="0" y="0">32</tspan></text>
+  <text class="cls-3" transform="translate(64.46 125.01) rotate(90)"><tspan x="0" y="0">GB</tspan></text>
+  <text class="cls-2" transform="translate(64.46 169.35) rotate(90)"><tspan x="0" y="0">A2</tspan></text>
+  <rect class="cls-6" x="222.11" y="178.79" width="129.2" height="183.83" rx="5.02" ry="5.02"/>
+  <rect class="cls-5" x="228.89" y="216.27" width="113.65" height="128" rx="6.22" ry="6.22"/>
+  <circle class="cls-4" cx="286.71" cy="280.27" r="44.66"/>
+</svg>

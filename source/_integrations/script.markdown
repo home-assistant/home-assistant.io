@@ -1,12 +1,7 @@
 ---
-title: Scripts
 description: Create scripts in Home Assistant, ask for input with fields, choose a mode, and start scripts from dashboards, Assist, and automations.
 ha_release: 0.7
-ha_quality_scale: internal
-ha_codeowners:
-  - '@home-assistant/core'
 ha_domain: script
-ha_integration_type: system
 ---
 
 The **Scripts** {% term integration %} lets you use {% term scripts %} in Home Assistant. A script is a saved list of steps that Home Assistant runs when you start it, for example, from a dashboard, with Assist, or from an automation.
@@ -145,7 +140,10 @@ This script turns on the bedroom lights, waits for the number of minutes that th
 - **Script**: Wake up
   - **Field**: Minutes, a number from 0 to 60, with the **Default** 5
   - **Mode**: Restart
-- **Action**: Log activity, with the message "started"
+- **Action**: Log activity
+  - **Name**: `Wake up`
+  - **Message**: `started`
+  - **Entity ID**: Wake up script
 - **Action**: Turn on light
   - **Target**: Bedroom light (`light.bedroom`)
 - **Action**: Wait for time to pass (delay)
@@ -259,9 +257,9 @@ script: |
 
 {% include integrations/actions.md %}
 
-## Examples of starting and stopping scripts
+## Scripts automation examples
 
-Scripts work well together with automations. An automation can start a script when something happens, give the script's fields a value, or stop a script that is still running. These examples are automations that use the Wake up script from the [example with fields, variables, and a mode](#example-with-fields-variables-and-a-mode).
+Scripts work well together with automations. An automation can start a script when something happens, give the script's fields a value, or stop a script that is still running. These examples are automations that use the Wake up script from the [example with fields, variables, and a mode](#example-with-fields-variables-and-a-mode). Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
 {% include docs/paste_yaml_tip.md %}
 
@@ -269,11 +267,12 @@ Scripts work well together with automations. An automation can start a script wh
 
 Every morning at 7:00, this automation runs the Wake up script, and fills in its **Minutes** field. Because the automation runs the script itself, the field appears as an input in the action.
 
-- **Trigger**: Time, at 07:00
+- **Trigger**: Time
+  - **At time**: `07:00:00`
 - **Action**: Wake up (the script)
   - **Minutes**: 10
 
-{% details "YAML example" %}
+{% details "YAML example for running the wake-up script every morning" %}
 
 {% example %}
 automation: |
@@ -301,7 +300,7 @@ If you turn off the bedroom light while the Wake up script is still waiting, thi
 - **Action**: Turn off script
   - **Target**: Wake up (`script.wake_up`)
 
-{% details "YAML example" %}
+{% details "YAML example for stopping the wake-up script when you turn off the bedroom light" %}
 
 {% example %}
 automation: |

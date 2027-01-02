@@ -1,19 +1,7 @@
 ---
-title: PVOutput
 description: Instructions on how to use PVOutput within Home Assistant.
-ha_categories:
-  - energy.solar_batteries
 ha_release: 0.33
-ha_iot_class: Cloud Polling
-ha_codeowners:
-  - '@frenck'
-ha_config_flow: true
 ha_domain: pvoutput
-ha_platforms:
-  - diagnostics
-  - sensor
-ha_integration_type: device
-ha_quality_scale: platinum
 related:
   - docs: /docs/configuration/troubleshooting/#debug-logs-and-diagnostics
     title: Debug logs and diagnostics
@@ -94,11 +82,19 @@ Use the PVOutput sensors to get notified about your solar system, or to run appl
 
 Send a notification if your solar system is generating less than 100 W during the day, which may indicate cloud cover, shading, or a problem with the system.
 
-- **Trigger**: Numeric state, with the PVOutput **Power generation** sensor below `100` for 15 minutes
-- **Conditions**:
-  - Sun, after sunrise with an offset of 1 hour
-  - Sun, before sunset with an offset of minus 1 hour
-- **Action**: Notifications: Send a notification message
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: My system Power generation (`sensor.my_system_power_generation`)
+  - **Below**: 100
+  - **For at least**: 15 minutes
+- **Condition**: Sun
+  - **After**: Sunrise
+  - **After offset**: 1 hour
+- **Condition**: Sun
+  - **Before**: Sunset
+  - **Before offset**: -1 hour
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: Solar
   - **Message**: Power generation is unexpectedly low.
 
 {% details "YAML example for a low generation notification" %}
@@ -138,8 +134,11 @@ When your uploader stops sending data, PVOutput keeps returning the last status 
 
 The template only becomes true during the day, so it resets every night and can trigger again the next day.
 
-- **Trigger**: Template, using the template from the YAML example below
-- **Action**: Notifications: Send a notification message
+- **Trigger**: Template
+  - **Value template**: The template from the YAML example, which is true when the sun is up and your system last reported more than an hour ago
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: Solar
   - **Message**: PVOutput has not received data from your system for over an hour.
 
 {% details "YAML example for a stalled uploader notification" %}
@@ -171,9 +170,12 @@ automation: |
 
 Turn on a high-consumption appliance, such as a dishwasher or pool pump, when solar generation exceeds a threshold.
 
-- **Trigger**: Numeric state, with the PVOutput **Power generation** sensor above `2000` for 5 minutes
-- **Action**: Switch: Turn on
-  - **Target**: your appliance switch
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: My system Power generation (`sensor.my_system_power_generation`)
+  - **Above**: 2000
+  - **For at least**: 5 minutes
+- **Action**: Turn on switch
+  - **Target**: Dishwasher (`switch.dishwasher`)
 
 {% details "YAML example for running an appliance on solar" %}
 

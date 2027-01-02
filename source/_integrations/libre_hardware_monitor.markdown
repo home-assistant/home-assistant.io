@@ -1,19 +1,7 @@
 ---
-title: Libre Hardware Monitor
 description: Instructions on how to integrate Libre Hardware Monitor within Home Assistant.
-ha_categories:
-  - computers_network.monitoring
 ha_release: '2025.10'
-ha_config_flow: true
-ha_codeowners:
-  - '@Sab44'
-ha_iot_class: Local Polling
 ha_domain: libre_hardware_monitor
-ha_platforms:
-  - diagnostics
-  - sensor
-ha_integration_type: device
-ha_quality_scale: silver
 ---
 
 The **Libre Hardware Monitor** {% term integration %} uses your [Libre Hardware Monitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor) installation as a source for sensors to display that system information in Home Assistant.
@@ -77,9 +65,9 @@ The integration mirrors all hardware and sensors that Libre Hardware Monitor sho
 
 If you do not require all sensors of a device, you can disable the corresponding entities in the UI.
 
-## Automation examples
+## Libre Hardware Monitor automation examples
 
-Below are example automations to get notified when something needs your attention.
+Use the hardware sensors to get notified when something on your computer needs your attention. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
 {% include docs/paste_yaml_tip.md %}
 

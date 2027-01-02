@@ -1,18 +1,7 @@
 ---
-title: SQL
 description: Instructions how to integrate SQL sensors into Home Assistant.
-ha_categories:
-  - diy_makers.web_data_connectors
 ha_release: 0.63
-ha_iot_class: Local Polling
-ha_config_flow: true
-ha_codeowners:
-  - '@gjohansson-ST'
-  - '@dougiteixeira'
 ha_domain: sql
-ha_platforms:
-  - sensor
-ha_integration_type: integration
 related:
   - docs: /docs/configuration/
     title: Configuration file
@@ -30,7 +19,7 @@ This can be used to present statistics about Home Assistant sensors if used with
 To configure this sensor, define the sensor connection variables and a list of queries to your {% term "`configuration.yaml`" %} file. A sensor will be created for each query.
 
 To enable it, add the following lines to your {% term "`configuration.yaml`" %} file.
-{% include integrations/restart_ha_after_config_inclusion.md %}
+After changing the {% term "`configuration.yaml`" %} file, [restart Home Assistant](/docs/configuration/#reloading-the-configuration-to-apply-changes) to apply the changes. Sensors that you set up in YAML are listed on the {% my entities title="**Entities**" %} tab. The YAML setup doesn't add an entry for them on the integrations page.
 
 ```yaml
 # Example configuration.yaml
@@ -84,7 +73,7 @@ sql:
       required: true
       type: string
     unit_of_measurement:
-      description: Defines the units of measurement of the sensor, if any.
+      description: Defines the units of measurement of the sensor, if any. When a `device_class` is set, the unit must be one of the [units listed for that device class](/integrations/sensor/#list-of-available-device-classes).
       required: false
       type: string
     value_template:
@@ -100,7 +89,7 @@ sql:
       required: false
       type: string
     state_class:
-      description: "Provide [state class](https://contributors.home-assistant.io/core/entities/sensor/#state-classes) for this sensor."
+      description: "Provide [state class](/integrations/sensor/#state-class) for this sensor."
       required: false
       type: string
     icon:
@@ -120,9 +109,11 @@ sql:
 ## Data updates
 
 By default, the integration executes the SQL query to update the sensor every 30 seconds.
-If you wish to update at a different interval, you can disable the automatic refresh in the integration’s system options (**Enable polling for updates**) and create your own automation with your desired frequency.
+If you set up the integration in the UI and want to update at a different interval, you can disable the automatic refresh in the integration’s system options (**Enable polling for changes**) and create your own automation with your desired frequency.
 
-For more detailed steps on how to define a custom interval, follow the procedure below.
+Sensors that you set up in YAML don't have an integration entry, so you can't turn off their default polling through **System options**.
+
+If you set up the integration in the UI, follow the procedure below for more detailed steps on how to define a custom interval.
 
 ### Defining a custom polling interval
 

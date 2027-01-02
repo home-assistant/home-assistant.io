@@ -1,27 +1,7 @@
 ---
-title: Peblar
 description: Instructions on how to integrate Peblar Rocksolid EV Charger with Home Assistant.
-ha_categories:
-  - energy.ev_charging
 ha_release: 2025.1
-ha_iot_class: Local Polling
-ha_config_flow: true
-ha_codeowners:
-  - '@frenck'
 ha_domain: peblar
-ha_platforms:
-  - binary_sensor
-  - button
-  - diagnostics
-  - event
-  - number
-  - select
-  - sensor
-  - switch
-  - update
-ha_integration_type: device
-ha_zeroconf: true
-ha_quality_scale: platinum
 ---
 
 The **Peblar** {% term integration %} integrates the [Peblar Rocksolid EV Charger] into your smart home ecosystem. It enables real-time monitoring of charging status, tracking energy consumption, controlling charging behavior, and integrating EV charging data into the Home Assistant energy dashboard.
@@ -90,7 +70,7 @@ or warning.
 
 {% important %}
 Some of these binary sensors are disabled by default. If you want to use them, you need
-to enable them first. See the [enabling or disabling entities](/docs/configuration/customizing-devices/#disabling-or-enabling-an-entity)
+to enable them first. See the [enabling or disabling entities](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)
 documentation for information on how to do this.
 {% endimportant %}
 
@@ -109,7 +89,7 @@ the charger. The following buttons are available:
 
 {% important %}
 Some of these buttons are disabled by default. If you want to use them, you need
-to enable them first. See the [enabling or disabling entities](/docs/configuration/customizing-devices/#disabling-or-enabling-an-entity)
+to enable them first. See the [enabling or disabling entities](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)
 documentation for information on how to do this.
 {% endimportant %}
 
@@ -246,7 +226,7 @@ as a device.
 
 {% important %}
 The sensors marked with \*\* are disabled by default. If you want to use them,
-you need to enable them first. See the [enabling or disabling entities](/docs/configuration/customizing-devices/#disabling-or-enabling-an-entity)
+you need to enable them first. See the [enabling or disabling entities](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)
 documentation for information on how to do this.
 {% endimportant %}
 
@@ -300,96 +280,137 @@ instantly.
 
 {% include integrations/actions.md %}
 
-## Examples
+## Peblar automation examples
 
-The following examples show how to use the Peblar integration in Home
-Assistant automations. These examples are just a starting point, and you can
-use them as inspiration to create your own automations.
+Use the Peblar entities to get notified about your charger. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
-Feel free to contribute more examples to this documentation ❤️. Have you created a useful automation with your Peblar charger? Consider contributing it to help other users get the most from their integration!
+{% include docs/paste_yaml_tip.md %}
 
-### Notify when a software update is available
+### Automation: Notifying when a software update is available
 
-The following example sends a notification to your mobile device when a software update becomes available for your Peblar charger.
+Send a notification to your mobile device when a software update becomes available for your Peblar charger.
 
-```yaml
-automation:
-  - alias: "Peblar software update available"
-    triggers:
-      - trigger: state
-        entity_id: update.peblar_firmware
-        from: "off"
-        to: "on"
+- **Trigger**: State changed
+  - **Entity**: Peblar EV Charger Firmware (`update.peblar_ev_charger_firmware`)
+  - **From**: Up-to-date
+  - **To**: Update available
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: `Peblar charger update available!`
+  - **Message**: `There is a software update available for your Peblar charger. Log in to the charger's local web interface to install the update.`
 
-    actions:
-      - action: notify.send_message
-        target:
-          entity_id: notify.my_device
-        data:
-          title: "Peblar charger update available!"
-          message: >
-            There is a software update available for your Peblar charger.
-            Please log in to the charger's local web interface to install
-            the update.
-```
+{% details "YAML example for a software update notification" %}
 
-### Automation: notify who started charging
+Replace the entity IDs with the ones of your Peblar firmware update entity and notification device.
 
-The following example sends a notification naming the person whose card started the charging session. The card names come from the charger's own authorization list.
+{% example %}
+automation: |
+  alias: "Peblar software update available"
+  triggers:
+    - trigger: state
+      entity_id: update.peblar_ev_charger_firmware
+      from: "off"
+      to: "on"
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        title: "Peblar charger update available!"
+        message: >
+          There is a software update available for your Peblar charger.
+          Log in to the charger's local web interface to install
+          the update.
+{% endexample %}
 
-```yaml
-automation:
-  - alias: "Peblar charging session started"
-    triggers:
-      - trigger: event.received
-        target:
-          entity_id: event.peblar_ev_charger_session_authorization
-        options:
-          event_type:
-            - session_authorized
+{% enddetails %}
 
-    actions:
-      - action: notify.send_message
-        target:
-          entity_id: notify.my_device
-        data:
-          title: "Charging started"
-          message: >
-            {{ state_attr('event.peblar_ev_charger_session_authorization', 'token') }}
-            started charging.
-```
+### Automation: Notifying who started charging
 
-### Notify when an issue is detected
+Send a notification naming the person whose card started the charging session. The card names come from the charger's own authorization list.
 
-The following example automation will send out a notification when the charger
-detects an error or raises a warning.
+- **Trigger**: Event received
+  - **Target**: Peblar EV Charger Session authorization (`event.peblar_ev_charger_session_authorization`)
+  - **Event type**: Session authorized
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: `Charging started`
+  - **Message**: The name of the card, using the template from the YAML example
 
-```yaml
-automation:
-  - alias: "Peblar issue detected"
-    triggers:
-      - trigger: state
-        entity_id:
-          - binary_sensor.peblar_active_error
-          - binary_sensor.peblar_active_warning
-        from: "off"
-        to: "on"
-      - trigger: state
-        entity_id: sensor.peblar_state
-        to:
-          - "error"
-          - "fault"
+{% details "YAML example for a notification about who started charging" %}
 
-    actions:
-      - action: notify.send_message
-        target:
-          entity_id: notify.my_device
-        data:
-          title: "Peblar charger issue detected!"
-          message: >
-            An issue with your Peblar charger has been detected.
-            Please check the charger's local web interface for more information.
-```
+Replace the entity IDs with the ones of your Peblar session authorization event entity and notification device.
+
+{% example %}
+automation: |
+  alias: "Peblar charging session started"
+  triggers:
+    - trigger: event.received
+      target:
+        entity_id: event.peblar_ev_charger_session_authorization
+      options:
+        event_type:
+          - session_authorized
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        title: "Charging started"
+        message: >
+          {{ state_attr('event.peblar_ev_charger_session_authorization',
+             'token') }} started charging.
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Notifying when an issue is detected
+
+Send a notification when the charger detects an error or raises a warning.
+
+- **Trigger**: State changed
+  - **Entity**: Peblar EV Charger Active errors (`binary_sensor.peblar_ev_charger_active_errors`) and Peblar EV Charger Active warnings (`binary_sensor.peblar_ev_charger_active_warnings`)
+  - **From**: OK
+  - **To**: Problem
+- **Trigger**: State changed
+  - **Entity**: Peblar EV Charger State (`sensor.peblar_ev_charger_state`)
+  - **To**: Error and Fault
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: `Peblar charger issue detected!`
+  - **Message**: `An issue with your Peblar charger has been detected. Check the charger's local web interface for more information.`
+
+{% details "YAML example for a notification when an issue is detected" %}
+
+Replace the entity IDs with the ones of your Peblar entities and notification device.
+
+{% example %}
+automation: |
+  alias: "Peblar issue detected"
+  triggers:
+    - trigger: state
+      entity_id:
+        - binary_sensor.peblar_ev_charger_active_errors
+        - binary_sensor.peblar_ev_charger_active_warnings
+      from: "off"
+      to: "on"
+    - trigger: state
+      entity_id: sensor.peblar_ev_charger_state
+      to:
+        - "error"
+        - "fault"
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        title: "Peblar charger issue detected!"
+        message: >
+          An issue with your Peblar charger has been detected.
+          Check the charger's local web interface for more information.
+{% endexample %}
+
+{% enddetails %}
 
 ## How this integration talks to your charger
 
@@ -405,11 +426,16 @@ Not all functionality of the Peblar charger is available through this integratio
 
 - The Peblar APIs currently don't communicate when the charger is awaiting authentication (for example, using an RFID card) before it can start charging. As a result, you will see a suspended charging status in Home Assistant when the charger is actually awaiting authentication.
 - Home Assistant manages the charger's local REST API for you. If it is switched off, setting up this integration switches it on, and it stays on afterwards. You can keep using that API yourself alongside the integration.
-- Peblar is also sold as white-label products, such as [CoolBlue BlueBuilt](https://www.coolblue.nl/en/charging-stations/our-charging-stations), [Eneco Connectric®](https://www.eneco.nl/campagnes/laadpalen/) and [Shell Recharge](https://www.shell.nl/bedrijven/shell-fleet-solutions/elektrisch-laden/charging-at-home-and-office.html#laadoplossingen-voor-thuis). Some of these run firmware that is locked by the reseller: they reject generic Peblar firmware and may stay on an older version. On a CoolBlue BlueBuilt charger with firmware 1.6.1+1+COOLBLUE-1, the integration works, with these exceptions:
-  - The **Firmware** and **Customization** update entities are not created, because the charger does not report any available update.
-  - The **Socket lock** binary sensor always shows the socket as unlocked, because this firmware reports the socket as unlocked even while the cable is locked in. The **Keep socket locked** switch does lock the cable.
-  - The **List autocharge vehicles**, **Add autocharge vehicle** and **Delete autocharge vehicle** actions do not work, because this firmware does not provide the autocharge vehicle list.
-  - The **Custom solar** smart charging mode is not offered, as it needs firmware 1.10 or later.
+- Peblar is also sold as white-label products, such as [CoolBlue BlueBuilt](https://www.coolblue.nl/en/charging-stations/our-charging-stations), [Eneco Connectric®](https://www.eneco.nl/campagnes/laadpalen/) and [Shell Recharge](https://www.shell.nl/bedrijven/shell-fleet-solutions/elektrisch-laden/charging-at-home-and-office.html#laadoplossingen-voor-thuis). Some of these run firmware that is locked by the reseller: they reject generic Peblar firmware and may stay on an older version. On a CoolBlue BlueBuilt charger, the integration works, with these exceptions:
+  - On firmware 1.6.1+1+COOLBLUE-1:
+    - The **Firmware** and **Customization** update entities are not created, because the charger does not report any available update.
+    - The **Socket lock** binary sensor always shows the socket as unlocked, because this firmware reports the socket as unlocked even while the cable is locked in. The **Keep socket locked** switch does lock the cable.
+    - The **List autocharge vehicles**, **Add autocharge vehicle** and **Delete autocharge vehicle** actions do not work, because this firmware does not provide the autocharge vehicle list.
+    - The **Custom solar** smart charging mode is not offered, as it needs firmware 1.10 or later.
+  - On firmware 1.9.2+1+COOLBLUE-1:
+    - The **Socket lock** binary sensor shows whether the cable is locked, and the **Unlock socket** button releases the cable.
+    - The **List autocharge vehicles** action works, but **Add autocharge vehicle** and **Delete autocharge vehicle** fail with the charger error "This endpoint is not available when PLC hardware is not present or enabled".
+    - The other exceptions for firmware 1.6.1+1+COOLBLUE-1 still apply.
 
 ## Troubleshooting
 

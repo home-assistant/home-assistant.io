@@ -1,30 +1,7 @@
 ---
-title: Tesla Fleet
 description: Instructions on how to integrate the Tesla Fleet API within Home Assistant.
-ha_categories:
-  - vehicles_transport.cars_evs
-  - energy.solar_batteries
 ha_release: 2024.8
-ha_iot_class: Cloud Polling
-ha_config_flow: true
-ha_codeowners:
-  - '@Bre77'
 ha_domain: tesla_fleet
-ha_platforms:
-  - binary_sensor
-  - button
-  - climate
-  - cover
-  - device_tracker
-  - diagnostics
-  - lock
-  - media_player
-  - number
-  - select
-  - sensor
-  - switch
-  - update
-ha_integration_type: hub
 ---
 
 The **Tesla Fleet** {% term integration %} lets you control Tesla vehicles and energy sites using the [Tesla Fleet API](https://developer.tesla.com/).
@@ -307,11 +284,19 @@ For a trip with intermediate stops, use [Navigate to waypoints](/actions/tesla_f
 
 Half an hour before a calendar event starts, send the event's location to the car.
 
-- **Trigger**: Calendar: 30 minutes before an event starts
-- **Condition**: The event has a location
+- **Trigger**: Calendar
+  - **Event**: Event start
+  - **Offset**: 30 minutes before
+  - **Entity**: Personal (`calendar.personal`)
+- **Condition**: Template
+  - **Value template**: The template from the YAML example, which checks that the event has a location
 - **Action**: Navigate to destination
+  - **Vehicle**: Your vehicle
+  - **Destination**: The location of the calendar event
 
 {% details "YAML example for navigating to your next appointment" %}
+
+Replace `calendar.personal` with your calendar, and `0d462c0c4c0b064b1a91cdbd1ffcbd31` with the device ID of your vehicle. To find the device ID, go to {% my devices title="**Settings** > **Devices & services** > **Devices**" %} and select your vehicle: the device ID is the last part of the page address.
 
 {% example %}
 automation: |
@@ -323,7 +308,8 @@ automation: |
       offset: "-0:30:0"
   conditions:
     - condition: template
-      value_template: "{{ trigger.calendar_event.location | default('', true) != '' }}"
+      value_template: >
+        {{ trigger.calendar_event.location | default('', true) != '' }}
   actions:
     - action: tesla_fleet.navigate_to_destination
       data:
@@ -337,10 +323,17 @@ automation: |
 
 When you leave the work zone, send your home location to the car.
 
-- **Trigger**: Zone: you leave the work zone
+- **Trigger**: Zone
+  - **Entity with location**: Alex (`person.alex`)
+  - **Zone**: Work (`zone.work`)
+  - **Event**: Leave
 - **Action**: Navigate to coordinates
+  - **Vehicle**: Your vehicle
+  - **Location**: The latitude and longitude of your home zone
 
 {% details "YAML example for navigating home when leaving work" %}
+
+Replace `person.alex` and `zone.work` with your person and work zone, and `0d462c0c4c0b064b1a91cdbd1ffcbd31` with the device ID of your vehicle. To find the device ID, go to {% my devices title="**Settings** > **Devices & services** > **Devices**" %} and select your vehicle: the device ID is the last part of the page address.
 
 {% example %}
 automation: |

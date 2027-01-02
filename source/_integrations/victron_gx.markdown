@@ -1,26 +1,7 @@
 ---
-title: Victron GX
 description: Instructions for connecting Victron Energy GX devices to Home Assistant using MQTT
-ha_categories:
-  - energy.solar_batteries
 ha_release: '2026.5'
-ha_iot_class: Local Push
-ha_config_flow: true
-ha_codeowners:
-  - '@tomer-w'
 ha_domain: victron_gx
-ha_platforms:
-  - binary_sensor
-  - button
-  - device_tracker
-  - diagnostics
-  - number
-  - select
-  - sensor
-  - switch
-  - time
-  - update
-ha_integration_type: hub
 related:
   - url: https://www.victronenergy.com/communication-centres/cerbo-gx
     title: Cerbo GX communication centre
@@ -28,8 +9,6 @@ related:
     title: Victron MQTT Python library
   - url: https://tomer-w.github.io/victron_mqtt/
     title: Supported entities documentation
-ha_quality_scale: platinum
-ha_ssdp: true
 ---
 
 The **Victron GX Integration** integration connects to [Victron Energy](https://www.victronenergy.com/) GX devices using MQTT, providing real-time monitoring and control of your Victron system, including inverters, solar chargers, battery systems, grid meters, and <abbr title="electric vehicle">EV</abbr> chargers.
@@ -198,31 +177,51 @@ Configurable time-of-day settings, such as:
 
 The **Venus OS firmware** update entity shows the installed and available firmware versions for your GX device. When an update is available, you can install it from Home Assistant and monitor the installation progress.
 
+## Victron GX automation examples
+
+Use the Victron GX sensors to keep an eye on your energy system. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Notifying when the battery is low
+
+Send a notification when the state of charge of your battery drops below 20%.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Your battery State of charge (`sensor.battery_state_of_charge`)
+  - **Below**: `20`
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: `Low battery warning`
+  - **Message**: The state of charge, using the template from the YAML example
+
+{% details "YAML example for a notification when the battery is low" %}
+
+Replace the entity IDs with the ones of your battery State of charge sensor and notification device.
+
+{% example %}
+automation: |
+  alias: "Notify when battery is low"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.battery_state_of_charge
+      below: 20
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        title: "Low battery warning"
+        message: >
+          Your Victron battery charge is at
+          {{ states('sensor.battery_state_of_charge') }}%.
+{% endexample %}
+
+{% enddetails %}
+
 ## Known limitations
 
 - The integration receives updates through MQTT push, and applies an automatic debounce interval chosen by metric type. This means rapidly changing values may appear with a short delay.
-
-## Examples
-
-### Send a notification when the battery is low
-
-You can use this automation to receive a notification when your battery state of charge drops below a certain threshold. Replace `sensor.battery_soc` with your actual battery charge entity.
-
-```yaml
-automation:
-  - alias: "Notify when battery is low"
-    triggers:
-      - trigger: numeric_state
-        entity_id: sensor.battery_soc
-        below: 20
-    actions:
-      - action: notify.notify
-        data:
-          title: "Low battery warning"
-          message: >
-            Your Victron battery charge is at
-            {{ states('sensor.battery_soc') }}%.
-```
 
 ## Troubleshooting
 

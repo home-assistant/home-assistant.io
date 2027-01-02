@@ -1,24 +1,7 @@
 ---
-title: Rain Bird
 description: Instructions on how to integrate your Rain Bird LNK WiFi Module within Home Assistant.
-ha_categories:
-  - garden_plants
-ha_config_flow: true
 ha_release: 0.61
-ha_iot_class: Local Polling
-ha_codeowners:
-  - '@konikvranik'
-  - '@allenporter'
 ha_domain: rainbird
-ha_platforms:
-  - binary_sensor
-  - button
-  - calendar
-  - diagnostics
-  - number
-  - sensor
-  - switch
-ha_integration_type: hub
 ---
 
 The **Rain Bird** {% term integration %} allows interacting with [LNK WiFi](https://www.rainbird.com/products/lnk-wifi-module) module of the Rain Bird Irrigation system in Home Assistant.
@@ -108,12 +91,11 @@ The Rain Bird integration provides the following entities.
 #### Calendar
 
 - **Controller irrigation schedule**
-  - **Description**: The irrigation schedule {% term calendar %}
-    entity is created for each schedule configured in the Rain Bird app. You can view the program schedule
-    in the Home Assistant calendar UI, or trigger other automations based on the irrigation start or end time.
-    Each event's description lists the zones the program waters and each zone's run time in minutes, for
-    example `Zone 1: 25 min`. In automations, it is available as `trigger.calendar_event.description`.
-  - **Available for devices**: Only available for Rain Bird devices irrigation schedules.
+  - **Description**: In **Calendar**, you can view all scheduled watering for your controller on one {% term calendar %}.
+    If your controller uses programs, each scheduled program run appears as one event. The description lists each zone the program waters and its run time in minutes.
+    If your controller schedules zones independently, each scheduled zone run appears as a separate event. For example, an event named `PGM A: Zone 1` from 06:00 to 06:15 has the description `Zone 1: 15 min`.
+    You can trigger automations when an event starts or ends and access its description with `trigger.calendar_event.description`.
+  - **Available for devices**: Rain Bird controllers that support irrigation schedules.
 
 #### Number
 

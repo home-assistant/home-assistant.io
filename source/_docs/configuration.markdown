@@ -6,7 +6,7 @@ related:
     title: YAML syntax
   - docs: /docs/configuration/secrets
     title: Storing credentials in `secrets.yaml` file
-  - docs: /common-tasks/general/#backups
+  - docs: /common-tasks/general/backups/
     title: Creating and restoring backups
   - docs: /docs/tools/dev-tools/#reloading-the-yaml-configuration
     title: Reloading the YAML configuration from tools
@@ -25,7 +25,7 @@ Example of a configuration.yaml file, accessed using the File editor app on a Ho
 
 ## Editing `configuration.yaml`
 
-How you edit your `configuration.yaml` file depends on your editor preferences and the [installation type](/installation/#about-installation-types) you used to set up Home Assistant. Follow these steps:
+How you edit your `configuration.yaml` file depends on your editor preferences and the [installation type](/installation/how-home-assistant-runs/#installation-types) you used to set up Home Assistant. Follow these steps:
 
 1. [Set up file access and prepare an editor](#set-up-file-access-and-prepare-an-editor).
 2. [Find the configuration directory](#find-the-configuration-directory).
@@ -35,13 +35,13 @@ How you edit your `configuration.yaml` file depends on your editor preferences a
 ### To set up file access and prepare an editor
 
 Before you can edit a file, you need to know how to access files in Home Assistant and setup an editor.
-File access depends on your [installation type](/installation/#about-installation-types). If you use {% term "Home Assistant Operating System" %}, you can use editor apps, for example. If you use {% term "Home Assistant Container" %}, apps are not available.
+File access depends on your [installation type](/installation/how-home-assistant-runs/#installation-types). If you use {% term "Home Assistant Operating System" %}, you can use editor apps, for example. If you use {% term "Home Assistant Container" %}, apps are not available.
 
 To set up file access on the Home Assistant Operating System, follow these steps:
 
 - If you are unsure which option to choose, install the [file editor app](/common-tasks/os/#installing-and-using-the-file-editor-app).
-  - Alternatively, use the [Studio Code Server app](/common-tasks/os/#installing-and-using-the-visual-studio-code-vsc-app). This editor offers live syntax checking and auto-fill of various Home Assistant entities. But it looks more complex than the file editor.
-  - If you prefer to use a file editor on your computer, use the [Samba app](/common-tasks/os/#installing-and-using-the-samba-app).
+  - Alternatively, use the [Studio Code Server app](/common-tasks/os/#installing-and-using-the-studio-code-server-app). This editor offers live syntax checking and auto-fill of various Home Assistant entities. But it looks more complex than the file editor.
+  - If you prefer to use a file editor on your computer, use the [Samba app](/common-tasks/os/#installing-and-using-the-samba-share-app).
 
 ### To find the configuration directory
 
@@ -61,7 +61,9 @@ To set up file access on the Home Assistant Operating System, follow these steps
 
 Once you have located the config folder, you can edit your `configuration.yaml` file. How you edit the file depends on the editor you set up in step 1:
 
-- **If you are using the File editor app**: Open the app, navigate to the `/config` folder in the file browser on the left, and select the `configuration.yaml` file to open it in the editor.
+- **If you are using the File editor app**: Open the app and select `configuration.yaml` in the file browser on the left.
+  The app opens your configuration directory as `/homeassistant`, which is the same directory that Home Assistant uses as `/config`.
+  You do not need to move the file into a subfolder named `config`.
 - **If you are using the Studio Code Server app**: Open the app, use the file explorer on the left to navigate to the `configuration.yaml` file, and select it to open in the editor.
 - **If you are using Samba to access files**: Navigate to the shared folder on your computer, locate the `configuration.yaml` file, and open it with your favorite text editor like [Notepad++](https://notepad-plus-plus.org/) or [Visual Studio Code](https://code.visualstudio.com/).
 
@@ -75,24 +77,16 @@ If you have watched any videos about setting up Home Assistant using `configurat
 
 After changing configuration or automation files, you can check if the configuration is valid. A configuration check is also applied automatically when you reload the configuration or when you restart Home Assistant.
 
-The method for running a configuration check depends on your [installation type](/installation/#about-installation-types). Check the common tasks for your installation type:
+The method for running a configuration check depends on your [installation type](/installation/how-home-assistant-runs/#installation-types). Check the common tasks for your installation type:
 
 - [Configuration check on Operating System](/common-tasks/os/#configuration-check)
 - [Configuration check on Container](/common-tasks/container/#configuration-check)
 
 ## Reloading the configuration to apply changes
 
-For configuration changes to become effective, the configuration must be reloaded. Most integrations in Home Assistant (that do not interact with {% term devices %} or {% term services %}) can reload changes made to their configuration in `configuration.yaml` without needing to restart Home Assistant.
+After you change `configuration.yaml` or another YAML file, apply the changes. Most changes apply with a quick reload, without a restart. Some changes need a restart instead, for example, when you add an integration in YAML for the first time.
 
-1. Under **Settings**, select the three dots menu (top right) {% icon "mdi:dots-vertical" %}, select **Restart Home Assistant** > **Quick reload**.
-
-   ![Settings, three dot menu, restart Home Assistant](/images/docs/configuration/settings_restart_ha.png)
-
-2. If you find that your changes were not applied, you need to restart.
-   - Select **Restart Home Assistant**.
-   - Note: This interrupts automations and scripts.
-
-   ![Reload and restart buttons](/images/docs/configuration/reload_restart.png)
+For the steps, refer to [Reloading the YAML configuration](/common-tasks/general/restarting/#reloading-the-yaml-configuration) and [Restarting Home Assistant](/common-tasks/general/restarting/#restarting-home-assistant).
 
 ## Troubleshooting the configuration
 

@@ -65,7 +65,7 @@ for:
   default: "00:00:00"
 {% endoptions_yaml %}
 
-{% include conditions/targets.md %}
+{% include conditions/targets.md entity_type="low battery sensor" example="binary_sensor.phone_battery_low" %}
 
 {% include conditions/behavior.md %}
 
@@ -77,7 +77,7 @@ for:
 - If your device reports only a battery percentage, use [Battery level](/conditions/battery.is_level/) with a percentage threshold instead.
 {% include conditions/unavailable_targets.md entities="devices" %}
 - To check the opposite state, use [Battery is low](/conditions/battery.is_low/).
-- For an overview of the status of your battery {% term entities %}, open the [**Maintenance** dashboard](/dashboards/dashboards/#dashboards-only-shown-in-the-dashboard-list-by-default). This dashboard allows you to quickly see which batteries need replacing.
+- For an overview of the status of your battery {% term entities %}, open the [**Maintenance** dashboard](/dashboards/dashboards/#built-in-dashboards). This dashboard allows you to quickly see which batteries need replacing.
 
 {% include conditions/try_it.md %}
 

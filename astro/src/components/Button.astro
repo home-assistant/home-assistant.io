@@ -13,7 +13,9 @@
 //     `scheme` prop; Figma's "Default" is `primary` here.
 //   - Style (Fill, Outline): `outline` prop.
 //   - Lockup (Default, With Icon, Only Icon): `icon` prop, with or
-//     without slot content. An icon-only button needs `label`.
+//     without slot content. An icon-only button needs `label`. `icon`
+//     is `true` for Figma's arrow, or the name of an icon from
+//     src/lib/icons.ts to show in the circle instead.
 //   - State (Default, Hover, Active, Focus, Disabled): CSS states
 //     (:hover, :active, :focus-visible) and the `disabled` prop.
 //   - Size (Desktop, Mobile): automatic, the mobile size below the
@@ -28,6 +30,7 @@
 //     shadows), so the 1px, 2px and 4px state borders never change its
 //     size; the redundant 1px same-color border on the Tertiary,
 //     Green and Connect line fills is not drawn.
+import Icon from "./Icon.astro";
 import "../styles/tokens.scss";
 
 const {
@@ -70,7 +73,9 @@ const tagAttributes = href
   {!iconOnly && <span class="label" set:html={content} />}
   {
     icon && (
-      <span class="icon" aria-hidden="true" />
+      <span class:list={["icon", { arrow: icon === true }]} aria-hidden="true">
+        {typeof icon === "string" && <Icon name={icon} />}
+      </span>
     )
   }
 </Tag>
@@ -78,17 +83,20 @@ const tagAttributes = href
 <style lang="scss">
   @use "../styles/breakpoints";
 
-  /* Colors come from the Figma file's variables. Each scheme sets its
-     own palette; the states below only pick from it. */
+  /* Colors come from the Figma file's variables: the brand colors are
+     tokens (tokens.scss); the hover, active and focus shades below are
+     the design system's call-to-action states, used by Button only.
+     Each scheme sets its own palette; the states below only pick from
+     it. */
 
   .button {
-    --button-ink: #002e3e;
+    --button-ink: var(--color-ink);
     --button-disabled: #d3e5f5;
-    --button-disabled-text: #fff;
-    --button-disabled-arrow: #fff;
+    --button-disabled-text: var(--color-text-inverse);
+    --button-disabled-arrow: var(--color-text-inverse);
     --button-outline-text: var(--button-ink);
     /* The arrow circle on Fill buttons. */
-    --button-icon-surface: #fff;
+    --button-icon-surface: var(--color-surface);
     --button-icon-arrow: var(--button-ink);
 
     /* What the current state shows; changed by style and state. */
@@ -117,7 +125,14 @@ const tagAttributes = href
     min-height: 2rem;
     padding: 0 var(--space-medium);
     text-decoration: none;
+    transition:
+      background-color 0.1s ease,
+      color 0.1s ease;
     white-space: nowrap;
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
 
     &:has(.icon) {
       padding-right: var(--space-xsmall);
@@ -148,11 +163,22 @@ const tagAttributes = href
     text-box: trim-both cap alphabetic;
   }
 
+  /* A button stretched wider than its content (a full-width link) keeps
+     the icon at its right edge and centers the label in the rest. */
+  .button:has(.icon) .label {
+    flex: 1;
+    text-align: center;
+  }
+
   .icon {
     background: var(--icon-surface);
     border-radius: var(--radius-pill);
+    color: var(--icon-color);
+    display: grid;
     flex: none;
+    font-size: var(--font-size-medium);
     height: 1.5rem;
+    place-items: center;
     position: relative;
     width: 1.5rem;
 
@@ -161,7 +187,7 @@ const tagAttributes = href
        whole pixels, so the arrow sits centered in a whole-pixel 12 × 10
        mask (src/assets/button-arrow.svg) that centers exactly in the
        24px circle; at its drawn size it would land 0.5px off. */
-    &::before {
+    &.arrow::before {
       background: var(--icon-color);
       content: "";
       inset: 0;
@@ -241,29 +267,29 @@ const tagAttributes = href
   /* Schemes. --scheme-arrow is the arrow on the outline icon circle. */
 
   .primary {
-    --scheme: #18bcf2;
-    --scheme-hover: #b9e6fc;
-    --scheme-active: #006895;
+    --scheme: var(--color-ha-blue);
+    --scheme-hover: var(--color-ha-blue-light);
+    --scheme-active: var(--color-ha-blue-dark);
     --scheme-focus: #37c8fd;
     --scheme-text: var(--button-ink);
     --scheme-text-hover: var(--button-ink);
-    --scheme-text-active: #fff;
+    --scheme-text-active: var(--color-text-inverse);
     --scheme-arrow: var(--button-ink);
   }
 
   .secondary {
-    --scheme: #002e3e;
+    --scheme: var(--color-ink);
     --scheme-hover: #009ac7;
-    --scheme-active: #18bcf2;
+    --scheme-active: var(--color-ha-blue);
     --scheme-focus: #7bd4fb;
-    --scheme-text: #fff;
-    --scheme-text-hover: #fff;
-    --scheme-text-active: #fff;
-    --scheme-arrow: #fff;
+    --scheme-text: var(--color-text-inverse);
+    --scheme-text-hover: var(--color-text-inverse);
+    --scheme-text-active: var(--color-text-inverse);
+    --scheme-arrow: var(--color-text-inverse);
   }
 
   .tertiary {
-    --scheme: #b9e6fc;
+    --scheme: var(--color-ha-blue-light);
     --scheme-hover: #00aef8;
     --scheme-active: #37c8fd;
     --scheme-focus: #009ac7;
@@ -274,7 +300,7 @@ const tagAttributes = href
   }
 
   .green {
-    --scheme: #16f3be;
+    --scheme: var(--color-green);
     --scheme-hover: #a2fae5;
     --scheme-active: #12c298;
     --scheme-focus: #73f8d8;
@@ -285,14 +311,14 @@ const tagAttributes = href
   }
 
   .connect-line {
-    --scheme: #005fbe;
+    --scheme: var(--color-connect-line);
     --scheme-hover: #00aef8;
-    --scheme-active: #003972;
-    --scheme-focus: #18bcf2;
-    --scheme-text: #fff;
+    --scheme-active: var(--color-connect-line-shade);
+    --scheme-focus: var(--color-ha-blue);
+    --scheme-text: var(--color-text-inverse);
     --scheme-text-hover: var(--button-ink);
-    --scheme-text-active: #fff;
-    --scheme-arrow: #fff;
+    --scheme-text-active: var(--color-text-inverse);
+    --scheme-arrow: var(--color-text-inverse);
   }
 
   /* On dark backgrounds: the Figma file's dark frames. */
@@ -301,19 +327,19 @@ const tagAttributes = href
     --button-disabled: #384956;
     --button-disabled-text: #b7c9d9;
     --button-disabled-arrow: #d3e5f5;
-    --button-outline-text: #fff;
+    --button-outline-text: var(--color-text-inverse);
     --button-icon-surface: var(--button-ink);
-    --button-icon-arrow: #fff;
+    --button-icon-arrow: var(--color-text-inverse);
 
     &.primary {
-      --scheme-focus: #18bcf2;
+      --scheme-focus: var(--color-ha-blue);
     }
 
     &.secondary {
       --scheme: #006787;
       --scheme-hover: #004156;
       --scheme-active: #009ac7;
-      --scheme-focus: #b9e6fc;
+      --scheme-focus: var(--color-ha-blue-light);
     }
 
     &.tertiary {

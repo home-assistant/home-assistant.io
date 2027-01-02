@@ -36,7 +36,6 @@ id:
 description:
   description: A description of the automation.
   required: false
-  default: ''
   type: string
 initial_state:
   description: Used to define the state of your automation at startup. When not set, the state will be restored from the last run. If there is no state to restore, the automation is turned on. See [Automation initial state](#automation-initial-state).
@@ -50,7 +49,7 @@ trace:
   type: map
   keys:
     stored_traces:
-      description: "The number of traces which will be stored. See [Number of debug traces stored](#number-of-debug-traces-stored)."
+      description: "The number of traces stored for each way a run can end, such as finished, stopped early, or ended with an error. See [Number of debug traces stored](#number-of-debug-traces-stored)."
       type: integer
       default: 5
       required: false
@@ -64,7 +63,7 @@ variables:
       description: "The value of the variable. Any YAML is valid. Templates can also be used to pass a value to the variable."
       type: any
 trigger_variables:
-  description: "Variables that you can use in the templates of all triggers, for example, in a [template trigger](/docs/automation/trigger/#template-trigger), in the `enabled` option of a trigger, in the `event_type` of an event trigger, in the `webhook_id` of a webhook trigger, or in the `topic` of an MQTT trigger. Home Assistant sets them when it sets up the triggers, for example, when it loads the automation or when you turn the automation on."
+  description: "Variables that you can use in the templates of all triggers, for example, in a [template trigger](/triggers/template/), in the `enabled` option of a trigger, in the `event_type` of an event trigger, in the `webhook_id` of a webhook trigger, or in the `topic` of an MQTT trigger. Home Assistant sets them when it sets up the triggers, for example, when it loads the automation or when you turn the automation on."
   required: false
   default: {}
   type: map
@@ -241,7 +240,11 @@ automation:
 
 ### Number of debug traces stored
 
-When using {% term YAML %} you can configure the number of debugging traces stored for an automation. This is controlled with the `stored_traces` option under `trace`. Set `stored_traces` to the number of traces you wish to store for the particular automation. If not specified the default value of 5 will be used.
+When using {% term YAML %} you can configure the number of debugging traces stored for an automation. This is controlled with the `stored_traces` option under `trace`.
+Home Assistant groups the traces of an automation by how each run ended, such as finished, stopped early, did not run because a condition wasn't met, or ended with an error.
+Set `stored_traces` to the number of traces you want to keep in each group for the particular automation, so the total number of stored traces can be higher.
+If not specified, the default value of 5 is used.
+For a list of the groups, refer to [How many traces are kept](/docs/automation/testing/#how-many-traces-are-kept).
 
 ```yaml
 automation:

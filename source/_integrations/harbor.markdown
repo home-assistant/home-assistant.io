@@ -1,23 +1,7 @@
 ---
-title: Harbor Sleep
 description: Instructions on how to set up Harbor Sleep baby monitors in Home Assistant.
-ha_categories:
-  - health_wellbeing
-  - security_safety.cameras
-ha_config_flow: true
 ha_release: 2026.8
-ha_iot_class: Local Push
-ha_codeowners:
-  - '@Lash-L'
-  - '@afgarcia86'
 ha_domain: harbor
-ha_platforms:
-  - select
-  - sensor
-  - switch
-ha_integration_type: device
-ha_quality_scale: bronze
-ha_dhcp: true
 ---
 
 The **Harbor Sleep** {% term integration %} lets you monitor a [Harbor Sleep](https://harbor.co/) baby monitor in Home Assistant.
@@ -68,7 +52,19 @@ IP address:
 
 ## Supported functionality
 
-The Harbor Sleep integration provides select, sensor, and switch entities for the connected Harbor device.
+The Harbor Sleep integration provides binary sensor, event, select, sensor, and switch entities for the connected Harbor device.
+
+### Binary sensors
+
+- **Night vision**: Shows whether the camera's infrared night vision is on right now. When **Night mode** is set to **Auto**, the camera turns night vision on and off by itself as the light changes. Use this sensor to see what the camera is actually doing, for example, to start an automation when the room gets dark.
+
+### Events
+
+- **Motion**: Fires when the camera detects motion.
+- **Sound**: Fires when the camera detects a sound anomaly, such as a sudden loud sound or a sustained noise, based on its sound alert threshold. It does not fire for every sound the microphone picks up. The event includes the measured sound level in decibels.
+- **Recognized sound**: Fires when the camera's AI sound detection recognizes a sound. The event type is the sound that was recognized: **Cry**, **Cough**, **Laugh**, **Talk**, or **Scream**. The event includes the measured sound level in decibels.
+
+AI sound detection requires a Harbor subscription. The sounds the camera listens for are chosen in the AI sound alert settings of the Harbor app.
 
 ### Selects
 

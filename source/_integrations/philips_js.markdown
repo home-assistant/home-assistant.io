@@ -1,23 +1,7 @@
 ---
-title: Philips TV
 description: Instructions on how to add Philips TVs to Home Assistant.
-ha_categories:
-  - media_entertainment.tv_streaming
-ha_iot_class: Local Polling
 ha_release: 0.34
-ha_codeowners:
-  - '@elupus'
 ha_domain: philips_js
-ha_config_flow: true
-ha_platforms:
-  - binary_sensor
-  - diagnostics
-  - light
-  - media_player
-  - remote
-  - switch
-ha_integration_type: device
-ha_zeroconf: true
 ---
 
 The **Philips TV** {% term integration %} allows you to control Philips TVs which expose the [jointSPACE](http://jointspace.sourceforge.net/) JSON-API.
@@ -154,7 +138,7 @@ overload the event bus in Home Assistant.
 #### Ambilight+Hue
 
 Some TV's allow you to sync the processed ambilight color data to your Philips Hue bridge. This will make your Hue lights sync with the TV ambilight without the need to purchase a Hue Play HDMI Sync Box.
-The integration exposes a "Ambilight+Hue" switch entity when your TV supports it which enables you to toggle this.
+The integration exposes an "Ambilight+Hue" switch entity when your TV supports it which enables you to toggle this.
 
 
 ## Binary sensor

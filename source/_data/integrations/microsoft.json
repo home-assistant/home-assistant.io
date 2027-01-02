@@ -1,0 +1,19 @@
+{
+  "domain": "microsoft",
+  "name": "Microsoft Text-to-Speech (TTS)",
+  "integration_type": "service",
+  "codeowners": [
+    "@mib1185"
+  ],
+  "config_flow": true,
+  "iot_class": "cloud_push",
+  "categories": [
+    "ai_voice.speech"
+  ],
+  "connectivity": [
+    "cloud"
+  ],
+  "platforms": [
+    "tts"
+  ]
+}

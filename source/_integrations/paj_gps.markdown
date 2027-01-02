@@ -1,19 +1,7 @@
 ---
-title: PAJ GPS
 description: Instructions on how to integrate PAJ GPS devices into Home Assistant.
-ha_categories:
-  - presence_location.trackers
 ha_release: 2026.6
-ha_iot_class: Cloud Polling
-ha_config_flow: true
-ha_codeowners:
-  - '@skipperro'
 ha_domain: paj_gps
-ha_platforms:
-  - device_tracker
-  - sensor
-ha_integration_type: hub
-ha_quality_scale: bronze
 ---
 
 The **PAJ GPS** {% term integration %} allows you to incorporate PAJ GPS devices from <www.paj-gps.de> into your Home Assistant.
@@ -63,25 +51,54 @@ The PAJ GPS {% term integration %} will track the location of each device regist
 - **Voltage**
   - **Description**: The voltage reported by the PAJ GPS device's voltage sensor, displayed in volts.
 
-## Examples
+## PAJ GPS automation examples
 
-Opening the garage door when a car with a PAJ GPS device is near using automations:
+Use your PAJ GPS trackers to react when a car arrives or a tracker needs charging. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Opening the garage door when the car is near
+
+Open the garage door when a car with a PAJ GPS device enters your home zone.
+
+- **Trigger**: Zone entered
+  - **Target**: Car tracker (`person.car_tracker`)
+  - **Zone**: Home (`zone.home`)
+- **Action**: Press button
+  - **Target**: Garage door open (`button.garage_door_open`)
+
+{% details "YAML example for opening the garage door when the car is near" %}
 
 {% example %}
 automation: |
   alias: "Open garage door for the car"
   triggers:
-    - trigger: zone
-      entity_id: person.car_tracker
-      zone: zone.home
-      event: enter
+    - trigger: zone.entered
+      target:
+        entity_id: person.car_tracker
+      options:
+        zone: zone.home
   actions:
     - action: button.press
       target:
         entity_id: button.garage_door_open
 {% endexample %}
 
-Sending a notification when a device's battery drops below 25%:
+{% enddetails %}
+
+### Automation: Sending a notification when the battery is low
+
+Send a notification when the battery of a tracker drops below 25%.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: My tracker Battery (`sensor.my_tracker_battery`)
+  - **Below**: 25
+- **Action**: Send a notification message
+  - **Target**: My phone (`notify.my_phone`)
+  - **Title**: `Tracker battery low`
+  - **Message**: `Recharge your tracker soon.`
+
+{% details "YAML example for sending a notification when the battery is low" %}
 
 {% example %}
 automation: |
@@ -96,8 +113,10 @@ automation: |
         entity_id: notify.my_phone
       data:
         title: "Tracker battery low"
-        message: "Please recharge your tracker soon."
+        message: "Recharge your tracker soon."
 {% endexample %}
+
+{% enddetails %}
 
 ## Data updates
 

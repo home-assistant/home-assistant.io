@@ -1,29 +1,8 @@
 ---
-title: Sonos
 description: Instructions on how to integrate Sonos devices into Home Assistant.
-ha_categories:
-  - media_entertainment.speakers_audio
 featured: true
 ha_release: 0.7.3
-ha_iot_class: Local Push
-ha_config_flow: true
 ha_domain: sonos
-ha_codeowners:
-  - '@peterager'
-  - '@jjlawren'
-ha_ssdp: true
-ha_platforms:
-  - binary_sensor
-  - button
-  - diagnostics
-  - media_player
-  - number
-  - select
-  - sensor
-  - switch
-ha_zeroconf: true
-ha_integration_type: hub
-ha_quality_scale: bronze
 ---
 
 The **Sonos** {% term integration %} allows you to control your [Sonos](https://www.sonos.com) wireless speakers from Home Assistant. It also works with IKEA Symfonisk speakers.
@@ -138,24 +117,24 @@ data:
 
 Example templates:
 
-```yaml
-# Get all favorite names as a list (old behavior)
+```jinja2
+{# Get all favorite names as a list (old behavior) #}
 {{ state_attr("sensor.sonos_favorites", "items").values() | list }}
 
-# Pick a specific favorite name by position
+{# Pick a specific favorite name by position #}
 {{ (state_attr("sensor.sonos_favorites", "items").values() | list)[3] }}
 
-# Pick a random item's `media_content_id`
+{# Pick a random item's `media_content_id` #}
 {{ state_attr("sensor.sonos_favorites", "items") | list | random }}
 
-# Loop through and grab name & media_content_id
+{# Loop through and grab name & media_content_id #}
 {% for media_id, name in state_attr("sensor.sonos_favorites", "items").items() %}
   {{ name, media_id }}
 {% endfor %}
 ```
 
 {% tip %}
-The Sonos favorites sensor (`sensor.sonos_favorites`) is [disabled by default](/docs/configuration/customizing-devices/#disabling-or-enabling-an-entity). It can be found and enabled from the entities associated with the Sonos integration on your {% my integrations %} page.
+The Sonos favorites sensor (`sensor.sonos_favorites`) is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity). It can be found and enabled from the entities associated with the Sonos integration on your {% my integrations %} page.
 {% endtip %}
 
 ## Playing media

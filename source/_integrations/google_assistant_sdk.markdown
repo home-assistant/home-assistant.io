@@ -1,24 +1,12 @@
 ---
-title: Google Assistant SDK
 description: Instructions on how to use Google Assistant SDK in Home Assistant.
-ha_categories:
-  - ai_voice.voice_assistants
-ha_iot_class: Cloud Polling
 ha_release: 2023.1
-ha_config_flow: true
 ha_domain: google_assistant_sdk
-ha_codeowners:
-  - '@tronikos'
-ha_integration_type: service
-ha_quality_scale: platinum
-ha_platforms:
-  - diagnostics
-  - notify
 api: Google Assistant API
 api_link: https://console.cloud.google.com/apis/library/embeddedassistant.googleapis.com
 ---
 
-The **Google Assistant SDK** {% term integration %} allows Home Assistant to interact with Google Assistant. If you want to use Google Assistant (for example, from your phone or Google Home device) to interact with your Home Assistant managed devices, then you want the [Google Assistant](/integrations/google_assistant) integration.
+The **Google Assistant SDK** {% term integration %} allows Home Assistant to interact with Google Assistant. If you want to use Google Assistant (for example, from your phone or Google Home device) to interact with your Home Assistant managed devices, then you want the [Google Home](/integrations/google_assistant) integration.
 
 This integration allows:
 
@@ -37,7 +25,7 @@ This integration allows:
   - Say the ABC
   - Sing happy birthday
   - What does the elephant say?
-- Having a conversation with Google Assistant using the [conversation](/integrations/conversation/) integration via text or voice.
+- Having a conversation with Google Assistant in [Assist](/voice_control/), by voice or text, and hearing its spoken answers.
 
 <lite-youtube videoid="a-Is8GtLJCs" videotitle="Controlling Google Home With Home Assistant!" posterquality="maxresdefault"></lite-youtube>
 
@@ -138,7 +126,9 @@ The easiest way to check if the integration is working is to check [My Google Ac
 
 ## Limitations/known issues
 
-- **Text responses are no longer returned by the Google Assistant SDK API.** All responses are now delivered as audio. If you do not provide a `media_player` entity, you will not receive any feedback from the integration.
+- The Google Assistant SDK API often returns responses only as audio, without text.
+  - When you use the [`google_assistant_sdk.send_text_command`](/actions/google_assistant_sdk.send_text_command/) action, select a media player to hear the response.
+  - When you talk to the [conversation agent](#conversation-agent) in Assist, you hear the response without a media player.
 - Multiple Google accounts are not supported.
 - If you see the issued commands in [My Google Activity](https://myactivity.google.com/myactivity), the integration is working fine. If the commands don't have the expected outcome, don't open an issue in the Home Assistant Core project or the [underlying library](https://github.com/tronikos/gassist_text). You should instead report the issue directly to Google [here](https://github.com/googlesamples/assistant-sdk-python/issues). Examples of known Google Assistant API issues:
   - Media playback commands (other than play news, play podcast, play white noise, or play rain sounds) don't work.
@@ -183,19 +173,27 @@ data:
 
 ## Conversation agent
 
-You can add an assistant with the conversation agent set to "Google Assistant SDK".
-See set up your assistant section [here](/voice_control/voice_remote_local_assistant/).
-Then you can converse with Google Assistant by tapping the Assist icon at the top right of your dashboard:
+The **Google Assistant SDK** {% term "conversation agent" %} can listen and speak by itself in [Assist](/voice_control/).
+Once the integration is set up, **Google Assistant SDK** is available as an {% term assistant %} without separate {% term "speech-to-text" %} or {% term "text-to-speech" %} engines.
+You can talk to it and hear its answers, type to it and hear its answers, or chat with it in text.
+When Google Assistant asks a follow-up question, Assist keeps listening for your answer.
+
+You can use it in the following ways:
+
+- Select **Google Assistant SDK** as the **Assistant** on {% term "voice satellites" %}, such as [Home Assistant Voice Preview Edition](/voice-pe/) or [ESPHome](/integrations/esphome/) devices, to talk directly with Google Assistant and hear its spoken responses.
+- Select the Assist icon at the top right of your dashboard, or open Assist in the {% term "Home Assistant Companion app" %}, and choose **Google Assistant SDK** to converse by voice or text.
+- Use the [Process conversation](/actions/conversation.process/) action in automations or scripts.
 
 ![Screenshot Conversation](/images/integrations/google_assistant_sdk/conversation.png)
 
-Or by calling the `conversation.process` action.
-
-Note: due to a bug in the Google Assistant API, not all responses contain text, especially for home control commands, like turn on the lights. These will be shown as `<empty response>`. For those, Google Assistant responds with HTML and Home Assistant integrations are [not allowed](https://github.com/home-assistant/architecture/blob/master/adr/0004-webscraping.md) to parse HTML.
-
+{% note %}
+The Google Assistant API often leaves out the text of a response. In a text chat, these responses show as `<empty response>`.
+Google Assistant returns HTML instead of plain text for these responses, and Home Assistant integrations are [not allowed](https://github.com/home-assistant/architecture/blob/master/adr/0004-webscraping.md) to read HTML.
+When you talk to Google Assistant in Assist, you still hear its spoken answer.
+{% endnote %}
 
 ## Removing the integration
 
 {% include integrations/remove_device_service.md %}
 
-Removing the Google Assistant SDK integration does not remove its [Application Credentials](/integrations/application_credentials/). If you want to use a different OAuth Client ID and Client Secret, go to **Settings** > **Devices & services**, select the three dots menu in the top right, select **Application credentials**, and delete the existing credentials before adding the integration again.
+If you keep the application credentials and later want to use a different OAuth client ID and client secret, delete the application credentials before you add the integration again. For the steps, refer to [Deleting application credentials](/integrations/application_credentials/#deleting-application-credentials).

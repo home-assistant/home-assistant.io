@@ -1,12 +1,7 @@
 ---
-title: Lawn mower
 description: Instructions on how to set up and use lawn mowers in Home Assistant.
 ha_release: 2023.9
 ha_domain: lawn_mower
-ha_quality_scale: internal
-ha_codeowners:
-  - '@home-assistant/core'
-ha_integration_type: entity
 ---
 
 The **Lawn mower** {% term integration %} lets you bring compatible robotic lawn mowers into Home Assistant.
@@ -72,7 +67,9 @@ automation: |
 
 If rain starts while the mower is active, you can stop the run early and send it back to the dock.
 
-- **Trigger**: State changed: Rain sensor turned on
+- **Trigger**: State changed
+  - **Entity**: Rain sensor (`binary_sensor.rain_detected`)
+  - **To**: On
 - **Condition**: Lawn mower is mowing
   - **Target**: Backyard mower
 - **Action**: Return lawn mower to dock

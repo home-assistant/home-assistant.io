@@ -1,12 +1,7 @@
 ---
-title: Tags
 description: Instructions on how to get started with tags in Home Assistant
 ha_release: 0.115
-ha_codeowners:
-  - '@home-assistant/core'
 ha_domain: tag
-ha_quality_scale: internal
-ha_integration_type: entity
 ---
 
 <p class='img'>
@@ -36,9 +31,26 @@ Home Assistant has a dedicated panel that allows you to manage your tags. You ca
 
 ![Tag user interface in Home Assistant](/images/blog/2020-09-15-home-assistant-tags/tag-ui.gif)
 
+### Deleting tags
+
+To delete a tag:
+
+1. Go to {% my tags title="**Settings** > **Tags**" %}.
+2. Select the tag you want to delete.
+3. In the dialog, select **Delete**, then confirm.
+
+To delete several tags at once:
+
+1. Go to {% my tags title="**Settings** > **Tags**" %}.
+2. Select the {% icon "mdi:format-list-checks" %} **Enter selection mode** button.
+3. Select the tags you want to delete.
+4. In the bar at the top of the list, select **Delete**, then confirm.
+   - Result: The selected tags are permanently deleted.
+   - If some tags can't be deleted, a dialog tells you. The other tags are still deleted. For details, check the system logs.
+
 ## Entities
 
-Every card automatically creates an `tag` entity. This is useful for automations or for displaying on dashboards to see when the card was last scanned.
+Every card automatically creates a `tag` entity. This is useful for automations or for displaying on dashboards to see when the card was last scanned.
 
 State shows the time when the card was last scanned in datetime string format. For example, `2013-09-17T07:32:51.095+00:00`
 
@@ -48,51 +60,6 @@ State shows the time when the card was last scanned in datetime string format. F
 - **Last scanned by device ID**: Which device did scan the tag last time, useful in automations for doing different things depending on which device scanned the tag.
 
 {% include integrations/triggers.md %}
-
-## Building an RFID jukebox
-
-One of the most fun applications of tags is to pick music in your living room. To make this super easy, you can use the below automation:
-
-```yaml
-automation:
-- alias: "Handle Tag Scan"
-  # Hide warnings when triggered while in delay.
-  max_exceeded: silent
-  variables:
-    # Map scanner device ID to media player entity ID
-    media_players:
-      0e19cd3cf2b311ea88f469a7512c307d: media_player.spotify_balloob
-    # Map tag ID to content
-    tags:
-      A7-6B-90-5F:
-        media_content_id: spotify:album:0h2knr6qpiAq0tV5ri5JMF
-        media_content_type: album
-      04-B1-C6-62-2F-64-80:
-        media_content_id: spotify:playlist:0OtWh3u6fZrBJTQtVBQWge
-        media_content_type: playlist
-  triggers:
-    - trigger: event
-      event_type: tag_scanned
-  conditions:
-    # Test that we support this device and tag
-    - "{{ trigger.event.data.tag_id in tags }}"
-    - "{{ trigger.event.data.device_id in media_players }}"
-  actions:
-    - variables:
-        media_player_entity_id: "{{ media_players[trigger.event.data.device_id] }}"
-        media_content_id: "{{ tags[trigger.event.data.tag_id].media_content_id }}"
-        media_content_type: "{{ tags[trigger.event.data.tag_id].media_content_type }}"
-    - action: media_player.play_media
-      target:
-        entity_id: "{{ media_player_entity_id }}"
-      data:
-        media_content_id: "{{ media_content_id }}"
-        media_content_type: "{{ media_content_type }}"
-    - delay: 2 # timeout before we allow processing next scan
-```
-
-To find your scanner's device ID, open {% my tools_events title="**Settings** > **Tools** > **Events**" %}, select **Listen to events** and subscribe to `tag_scanned`.
-Then scan a tag on the reader and note down the `device_id` from the `data` section.
 
 ## Printing tags
 
@@ -119,3 +86,65 @@ When a tag is scanned, the `tag_scanned` event is fired. This event contains the
 | `tag_id` | Identifier of the tag. Use this to decide what to do.
 | `name` | Name of the tag. The name is not unique. Multiple tags can have the same name.
 | `device_id` | Device registry identifier of the device that scanned the tag. Use this to decide where to do it.
+
+## Tags automation examples
+
+Use your tags to start something in your home with a scan. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Building an RFID jukebox
+
+One of the most fun applications of tags is to pick music in your living room. Play an album or playlist on the media player next to the scanner when you scan a tag. The variables in this automation map each scanner to a media player, and each tag to an album or playlist.
+
+Because templates choose the media player and the media, the automation editor cannot show these as separate steps. Paste the YAML example to create this automation.
+
+{% details "YAML example for an RFID jukebox" %}
+
+Replace `0e19cd3cf2b311ea88f469a7512c307d` with the device ID of your scanner, `media_player.spotify_balloob` with the entity ID of your media player, and the tag IDs and Spotify IDs with your own. To find your scanner's device ID, open {% my tools_events title="**Settings** > **Tools** > **Events**" %}, select **Listen to events** and subscribe to `tag_scanned`.
+Then scan a tag on the reader and note down the `device_id` from the `data` section.
+
+{% example %}
+automation: |
+  alias: "Handle tag scan"
+  # Hide warnings when triggered while in delay
+  max_exceeded: silent
+  variables:
+    # Map scanner device ID to media player entity ID
+    media_players:
+      0e19cd3cf2b311ea88f469a7512c307d: media_player.spotify_balloob
+    # Map tag ID to content
+    tags:
+      A7-6B-90-5F:
+        media_content_id: "spotify:album:0h2knr6qpiAq0tV5ri5JMF"
+        media_content_type: album
+      04-B1-C6-62-2F-64-80:
+        media_content_id: "spotify:playlist:0OtWh3u6fZrBJTQtVBQWge"
+        media_content_type: playlist
+  triggers:
+    - trigger: event
+      event_type: tag_scanned
+  conditions:
+    # Test that we support this device and tag
+    - "{{ trigger.event.data.tag_id in tags }}"
+    - "{{ trigger.event.data.device_id in media_players }}"
+  actions:
+    - variables:
+        media_player_entity_id: >
+          {{ media_players[trigger.event.data.device_id] }}
+        media_content_id: >
+          {{ tags[trigger.event.data.tag_id].media_content_id }}
+        media_content_type: >
+          {{ tags[trigger.event.data.tag_id].media_content_type }}
+    - action: media_player.play_media
+      target:
+        entity_id: "{{ media_player_entity_id }}"
+      data:
+        media_content_id: "{{ media_content_id }}"
+        media_content_type: "{{ media_content_type }}"
+    # Wait before allowing the next scan
+    - delay:
+        seconds: 2
+{% endexample %}
+
+{% enddetails %}

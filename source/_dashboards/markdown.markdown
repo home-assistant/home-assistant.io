@@ -12,10 +12,7 @@ related:
 
 The Markdown card is used to render [Markdown](https://commonmark.org/help/).
 
-<p class='img'>
-<img src='/images/dashboards/markdown.png' alt='Screenshot of the markdown card'>
-Screenshot of the Markdown card.
-</p>
+{% include dashboard/demo.html demo="markdown_example" caption="The Markdown card." %}
 
 The renderer uses [Marked.js](https://marked.js.org), which supports [several specifications of Markdown](https://marked.js.org/#specifications), including CommonMark, GitHub Flavored Markdown (GFM) and `markdown.pl`. JavaScript in HTML blocks is not supported.
 
@@ -146,10 +143,7 @@ You can also use our [`ha-alert`](https://contributors.home-assistant.io/design/
 
 Example:
 
-<p class='img'>
-<img src='/images/dashboards/markdown_ha-alert.png' alt='Screenshot of the ha-alert elements in a markdown card'>
-Screenshot of the ha-alert elements in a markdown card.
-</p>
+{% include dashboard/demo.html demo="markdown_alerts" caption="The ha-alert elements in a Markdown card." %}
 
 ```yaml
 type: markdown
@@ -165,10 +159,7 @@ content: |
 
 You can also create QR-Codes in the Markdown card.
 
-<p class='img'>
-<img src='/images/dashboards/markdown_card_qr_code.png' alt='Screenshot of the markdown card with QR codes'>
-Screenshot of the Markdown card with QR codes.
-</p>
+{% include dashboard/demo.html demo="markdown_qr" caption="QR codes in a Markdown card." %}
 
 Available parameters:
 
@@ -191,11 +182,11 @@ content: >-
   center-image="https://brands.home-assistant.io/_/tuya/icon@2x.png"></ha-qr-code>
 ```
 
-## Presentation Tables
+## Presentation tables
 
 HTML tables with `role="presentation"` receive special styling optimized for layout purposes rather than data display. These tables are useful for creating structured layouts with icons, status information, and formatted content.
 
-### Default Styling
+### Default styling
 
 Tables marked with `role="presentation"` have:
 - No borders by default
@@ -221,3 +212,27 @@ Here's an example creating a status notification with an icon and multi-line tex
     </tr>
   </table>
 ```
+
+## Mermaid diagrams
+
+You can also add diagrams to a Markdown card. Use them to visualize things like workflows, connections between devices, or processes.
+
+To create a diagram, start a new code block with three backticks followed by mermaid (` ```mermaid `). Add your diagram below and close the block with another three backticks (` ``` `).
+
+{% note %}
+Mermaid's classic double-curly-brace syntax for hexagons conflicts with Home Assistant templates in a Markdown card. You can use Mermaid's expanded shape syntax for hexagons instead.
+{% endnote %}
+
+To learn more about creating diagrams, visit the [Mermaid website](https://mermaid.js.org/intro/) or browse the [examples and diagram types](https://mermaid.js.org/intro/syntax-reference.html).
+
+Example:
+
+````markdown
+```mermaid
+flowchart TD
+    A[Motion detected] --> B{Away mode active?}
+    B -->|Yes| C[Send notification]
+    C --> D[Take snapshot]
+    B -->|No| E[Do nothing]
+```
+````

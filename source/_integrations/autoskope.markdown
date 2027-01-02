@@ -1,19 +1,7 @@
 ---
-title: Autoskope
 description: Instructions on how to integrate Autoskope devices into Home Assistant.
-ha_categories:
-  - presence_location.trackers
-  - vehicles_transport.cars_evs
 ha_release: 2026.4
-ha_iot_class: Cloud Polling
 ha_domain: autoskope
-ha_platforms:
-  - device_tracker
-ha_config_flow: true
-ha_integration_type: hub
-ha_codeowners:
-  - '@mcisk'
-ha_quality_scale: bronze
 ---
 
 The **Autoskope** {% term integration %} allows you to integrate your [Autoskope](https://autoskope.de) vehicle tracking devices with Home Assistant. Autoskope provides GPS tracking devices and cloud services for vehicles and other assets, offering GPS-based vehicle location tracking.
@@ -54,23 +42,43 @@ The following attributes are provided:
 - **longitude**: Longitude coordinate of the vehicle.
 - **gps_accuracy**: Estimated accuracy of the GPS signal in meters.
 
-## Examples
+## Autoskope automation examples
 
-### Notify when the vehicle arrives home
+Use the Autoskope device tracker to get notified about your vehicle. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
-```yaml
-alias: "Notify when vehicle arrives home"
-triggers:
-  - trigger: state
-    entity_id: device_tracker.my_vehicle
-    to: "home"
-actions:
-  - action: notify.send_message
-    target:
-      entity_id: notify.my_device
-    data:
-      message: "The vehicle has arrived home."
-```
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Notify when the vehicle arrives home
+
+Send a notification when your vehicle arrives home.
+
+- **Trigger**: State changed
+  - **Entity**: My vehicle (`device_tracker.my_vehicle`)
+  - **To**: Home
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Message**: The vehicle has arrived home.
+
+{% details "YAML example for a vehicle arrival notification" %}
+
+Replace the entity IDs with the ones of your vehicle and notification device.
+
+{% example %}
+automation: |
+  alias: "Notify when vehicle arrives home"
+  triggers:
+    - trigger: state
+      entity_id: device_tracker.my_vehicle
+      to: "home"
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: "The vehicle has arrived home."
+{% endexample %}
+
+{% enddetails %}
 
 ## Data updates
 

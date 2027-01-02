@@ -1,24 +1,7 @@
 ---
-title: Ohme
 description: Instructions to configure the Ohme integration into Home Assistant.
-ha_categories:
-  - energy.ev_charging
 ha_release: 2025.1
-ha_iot_class: Cloud Polling
-ha_codeowners:
-  - '@dan-r'
-ha_config_flow: true
 ha_domain: ohme
-ha_platforms:
-  - button
-  - diagnostics
-  - number
-  - select
-  - sensor
-  - switch
-  - time
-ha_quality_scale: platinum
-ha_integration_type: device
 ---
 
 The **Ohme** {% term integration %} allows you to connect your [Ohme](https://ohme-ev.com/) EV charger to Home Assistant.
@@ -70,7 +53,7 @@ The Ohme integration provides the following entities.
 - **State of charge input**
   - **Description**: Used to set the current state of charge for non-API connected vehicles. This will only function when a vehicle is connected. For more information, refer to the related [Ohme documentation](https://ohme-ev.com/support/how-to-set-your-battery-level-when-you-plug-in).
   - **Available for devices**: all
-  - **Note**: This input is [disabled by default](/docs/configuration/customizing-devices/#disabling-or-enabling-an-entity).
+  - **Note**: This input is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
 
 #### Selects
 
@@ -157,25 +140,43 @@ To set this up:
 
 This creates a new sensor, e.g. `sensor.ohme_energy`, reporting cumulative energy in kWh.
 
-## Examples
+## Ohme automation examples
 
-### Automation: Notify when charger status changes
+Use the Ohme sensors to get notified about your charger. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
-This example sends a notification when the charger leaves the `unplugged` state.
+{% include docs/paste_yaml_tip.md %}
 
-```yaml
-alias: "Ohme charger status changed"
-triggers:
-  - trigger: state
-    entity_id: sensor.ohme_home_pro_status
-    from: "unplugged"
-actions:
-  - action: notify.send_message
-    target:
-      entity_id: notify.my_device
-    data:
-      message: "Vehicle plugged in."
-```
+### Automation: Notifying when the vehicle is plugged in
+
+Send a notification when the charger status changes from unplugged to any other status.
+
+- **Trigger**: State changed
+  - **Entity**: Ohme Home Pro Status (`sensor.ohme_home_pro_status`)
+  - **From**: Unplugged
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Message**: `Vehicle plugged in.`
+
+{% details "YAML example for a notification when the vehicle is plugged in" %}
+
+Replace the entity IDs with the ones of your Ohme status sensor and notification device.
+
+{% example %}
+automation: |
+  alias: "Ohme charger status changed"
+  triggers:
+    - trigger: state
+      entity_id: sensor.ohme_home_pro_status
+      from: "unplugged"
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: "Vehicle plugged in."
+{% endexample %}
+
+{% enddetails %}
 
 ## Troubleshooting
 

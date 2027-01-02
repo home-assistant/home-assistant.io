@@ -1,19 +1,7 @@
 ---
-title: Forecast.Solar
 description: Instructions on how to integrate Forecast.Solar within Home Assistant.
-ha_categories:
-  - energy.solar_batteries
 ha_release: 2021.7
-ha_iot_class: Cloud Polling
-ha_config_flow: true
-ha_codeowners:
-  - '@klaasnicolaas'
-  - '@frenck'
 ha_domain: forecast_solar
-ha_platforms:
-  - diagnostics
-  - sensor
-ha_integration_type: service
 ---
 
 The **Forecast.Solar** {% term integration %} estimates how much energy your solar panels will produce, using the [Forecast.Solar](https://forecast.solar/) service. The forecast combines the location, orientation, and size of your panels with historic averages and weather data, so you can plan ahead and use your own solar energy as efficiently as possible.
@@ -47,10 +35,8 @@ Azimuth:
 The second step asks only for what you chose in the first step. For each angle, you enter either a fixed value or a sensor, never both.
 
 {% configuration_basic %}
-Latitude:
-  description: "The latitude of your solar panels. Only asked for if you selected **Enter fixed coordinates**. Pre-filled with your Home Assistant home location."
-Longitude:
-  description: "The longitude of your solar panels. Only asked for if you selected **Enter fixed coordinates**. Pre-filled with your Home Assistant home location."
+Location:
+  description: "The location of your solar panels. Only asked for if you selected **Enter fixed coordinates**. Pre-filled with your Home Assistant home location."
 Declination (0 = Horizontal, 90 = Vertical):
   description: "The tilt of your panels in degrees, from 0 (flat) to 90 (upright). Only asked for if you selected **Enter a fixed tilt**."
 Declination sensor:
@@ -156,7 +142,7 @@ The following sensors are enabled by default:
 - **Highest power peak time - today**: The time of the highest expected power peak today.
 - **Highest power peak time - tomorrow**: The time of the highest expected power peak tomorrow.
 
-The following sensors are [disabled by default](/docs/configuration/customizing-devices/#disabling-or-enabling-an-entity). Enable them in the user interface if you want to use them:
+The following sensors are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity). Enable them in the user interface if you want to use them:
 
 - **Estimated power production - in 1 hour**: Estimated power production one hour from now, in Watt.
 - **Estimated power production - in 12 hours**: Estimated power production twelve hours from now, in Watt.
@@ -168,51 +154,83 @@ If you track your solar panels in the [Energy dashboard](/docs/energy/solar-pane
 
 To add the forecast:
 
-1. Go to {% my energy title="**Settings** > **Dashboards** > **Energy**" %}.
+1. Go to {% my config_energy title="**Settings** > **Dashboards** > **Energy**" %}.
 2. Under **Solar panels**, select your solar production entry. If you have not set one up yet, see [integrating your solar panels](/docs/energy/solar-panels/) first.
-3. Turn on the solar production forecast option and select **Forecast.Solar**.
-4. Save your changes.
+3. Under **Solar production forecast**, select **Forecast.Solar**.
+4. Select **Save**.
 
 The Energy dashboard now overlays the expected production on your solar graph.
 
 {% include integrations/actions.md %}
 
-## Examples
+## Forecast.Solar automation examples
+
+Use the Forecast.Solar sensors to plan around your expected solar production. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
 
 ### Automation: Act on a high solar forecast for tomorrow
 
-This example sends a notification when the estimated energy production for tomorrow rises above 10 kWh.
+Send a notification when the estimated energy production for tomorrow rises above 10 kWh.
 
-```yaml
-alias: "High solar forecast tomorrow"
-triggers:
-  - trigger: numeric_state
-    entity_id: sensor.energy_production_tomorrow
-    above: 10
-actions:
-  - action: notify.send_message
-    target:
-      entity_id: notify.my_device
-    data:
-      message: "More than 10 kWh of solar production is forecast for tomorrow."
-```
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Estimated energy production - tomorrow (`sensor.energy_production_tomorrow`)
+  - **Above**: `10`
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Message**: `More than 10 kWh of solar production is forecast for tomorrow.`
+
+{% details "YAML example for a high solar forecast notification" %}
+
+Replace the entity IDs with the ones of your Forecast.Solar sensor and notification device.
+
+{% example %}
+automation: |
+  alias: "High solar forecast tomorrow"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.energy_production_tomorrow
+      above: 10
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: >
+          More than 10 kWh of solar production is forecast for tomorrow.
+{% endexample %}
+
+{% enddetails %}
 
 ### Automation: Act at the solar production peak
 
-This example sends a notification at today's forecast highest-power-peak time.
+Send a notification at today's forecast highest-power-peak time.
 
-```yaml
-alias: "Forecast.Solar production peak"
-triggers:
-  - trigger: time
-    at: sensor.power_highest_peak_time_today
-actions:
-  - action: notify.send_message
-    target:
-      entity_id: notify.my_device
-    data:
-      message: "The forecast solar production peak has started."
-```
+- **Trigger**: Time
+  - **At time**: Highest power peak time - today (`sensor.power_highest_peak_time_today`)
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Message**: `The forecast solar production peak has started.`
+
+{% details "YAML example for a notification at the production peak" %}
+
+Replace the entity IDs with the ones of your Forecast.Solar sensor and notification device.
+
+{% example %}
+automation: |
+  alias: "Forecast.Solar production peak"
+  triggers:
+    - trigger: time
+      at: sensor.power_highest_peak_time_today
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        message: "The forecast solar production peak has started."
+{% endexample %}
+
+{% enddetails %}
 
 ## Data updates
 

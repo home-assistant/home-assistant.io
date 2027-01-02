@@ -1,42 +1,9 @@
 ---
-title: SwitchBot Bluetooth
 description: Instructions on how to set up SwitchBot Devices.
-ha_categories:
-  - sensors
-  - blinds_curtains
-  - plugs_switches
 ha_release: 0.78
-ha_iot_class: Local Push
-ha_codeowners:
-  - '@danielhiversen'
-  - '@RenierM26'
-  - '@murtas'
-  - '@Eloston'
-  - '@dsypniewski'
-  - '@zerzhang'
 ha_domain: switchbot
 works_with:
   - bluetooth
-ha_bluetooth: true
-ha_platforms:
-  - binary_sensor
-  - button
-  - climate
-  - cover
-  - diagnostics
-  - event
-  - fan
-  - humidifier
-  - light
-  - lock
-  - number
-  - select
-  - sensor
-  - switch
-  - vacuum
-ha_config_flow: true
-ha_integration_type: device
-ha_quality_scale: gold
 ---
 
 The **SwitchBot Bluetooth** {% term integration %} allows you to control SwitchBot [devices](https://www.switch-bot.com/) such as sensors, locks, shades, lights, plugs, robot vacuums, and hubs.
@@ -77,18 +44,23 @@ Before adding SwitchBot devices over Bluetooth, confirm whether your Bluetooth a
   - Devices cannot be discovered via local Bluetooth scanning and must be synchronized through your SwitchBot account.
   - To sync devices from your account, go to {% my integrations title="**Settings** > **Devices & services**" %}, open **Integrations**, select **SwitchBot**, select  the integration to open the login window, and sign in. If the local Bluetooth scan detects devices that are linked to your SwitchBot account and within range, you can add them after signing in.
 
+When signing in, select **Sign in with SwitchBot OAuth (recommended)**. Home Assistant opens the SwitchBot authorization page. After you authorize access, Home Assistant downloads device information to help discover supported Bluetooth devices. The OAuth token is used only during setup and is not saved.
+
 If you still cannot add a device, make sure it is powered on, within Bluetooth range, and not connected to another app. If necessary, follow the manufacturer's reset instructions or consult SwitchBot support.
 
 ### Adding encrypted SwitchBot devices
 
 Some types of the SwitchBot devices are encrypted for improved security. More types and models will be added as encrypted devices in the future.
 
-An encrypted SwitchBot device can be set up in Home Assistant in two different ways.
-You can enter the key ID and encryption key yourself, or Home Assistant can import them from your SwitchBot account.
+An encrypted SwitchBot device can be set up in Home Assistant in three different ways. You can authorize Home Assistant with SwitchBot OAuth, enter your SwitchBot username and password, or enter the key ID and encryption key manually.
 
-#### SwitchBot account (recommended)
+#### SwitchBot OAuth (recommended)
 
-Using this option you can provide your SwitchBot account login credentials and Home Assistant will import the appropriate encryption key from your account.
+Select **Sign in with SwitchBot OAuth (recommended)** to open the SwitchBot authorization page. After you authorize access, Home Assistant imports the encryption key for the device. The OAuth token is used only during setup and is not saved.
+
+#### SwitchBot username and password
+
+Using this option, you can provide your SwitchBot account login credentials, and Home Assistant imports the appropriate encryption key from your account. Your username and password are used only during setup and are not saved.
 
 {% configuration_basic %}
 Username:
@@ -98,7 +70,7 @@ Password:
 {% endconfiguration_basic %}
 
 {% important %}
-This integration doesn't support SSO accounts (such as Login with Google) only username and password accounts.
+Signing in with a username and password does not support single sign-on accounts, such as **Sign in with Google**. Use SwitchBot OAuth for these accounts.
 {% endimportant %}
 
 #### Enter the lock encryption key manually
@@ -134,6 +106,8 @@ In addition to the certified devices, the following devices are also supported:
 - [Relay Switch 1](https://www.switch-bot.com/products/switchbot-relay-switch-1)
 - [Relay Switch 1PM](https://www.switch-bot.com/products/switchbot-relay-switch-1pm)
 - [Plug Mini EU](https://www.switch-bot.com/products/switchbot-plug-mini-eu)
+- Plug Mini IT (W1197)
+- Outdoor Plug EU (W1186)
 - [Relay Switch 2PM](https://www.switch-bot.com/products/switchbot-relay-switch-2pm)
 
 ### Cover
@@ -151,6 +125,8 @@ In addition to the certified devices, the following devices are also supported:
 - [Floor Lamp](https://www.switch-bot.com/products/switchbot-floor-lamp)
 - [RGBICWW Strip Light](https://www.switch-bot.com/products/switchbot-rgbicww-strip-light)
 - [RGBICWW Floor Lamp](https://www.switch-bot.com/products/switchbot-rgbicww-floor-lamp)
+- RGBIC Neon Rope Light
+- RGBIC Neon Wire Rope Light
 - RGBICWW Light Bars
 - [Permanent Outdoor Light](https://www.switch-bot.com/products/switchbot-permanent-outdoor-light)
 - [Candle Warmer Lamp](https://www.switch-bot.com/products/switchbot-candle-warmer-lamp)
@@ -159,9 +135,11 @@ In addition to the certified devices, the following devices are also supported:
 
 - [Lock (WoLock)](https://switch-bot.com/pages/switchbot-lock)
 - [Lock Lite (WoLockLite)](https://www.switchbot.jp/products/switchbot-lock-lite)
+- Lock Ultra Max
 - Lock Vision
 - Lock Vision Pro
 - Lock Pro Wifi
+- Lock Nano
 
 ### Humidifiers
 
@@ -182,11 +160,14 @@ In addition to the certified devices, the following devices are also supported:
 - [Hub 2 (WoHub2)](https://switch-bot.com/pages/switchbot-hub-2) (currently only supports retrieving sensor data, does not yet support device control)
 - [Hub Mini Matter Enabled](https://www.switch-bot.com/products/switchbot-hub-mini-matter-enabled)(currently only supports retrieving sensor data, does not yet support device control)
 - [Hub 3 (WoHub3)](https://www.switch-bot.com/products/switchbot-hub-3)(currently only supports retrieving sensor data, does not yet support device control)
+- Hub 4 (W1213), sensor data only
+
 
 ### Fans
 
 - [Circulator Fan](https://www.switch-bot.com/products/switchbot-battery-circulator-fan)
 - [Circulator Fan Pro](https://www.switch-bot.com/products/switchbot-battery-circulator-fan-2-pro)
+- Standing Fan (FAN2)
 
 ### Vacuums
 - [K10+](https://www.switch-bot.com/products/switchbot-mini-robot-vacuum-k10)
@@ -204,9 +185,12 @@ In addition to the certified devices, the following devices are also supported:
 ### Buttons
 
 - [Art Frame](https://www.switch-bot.com/products/switchbot-ai-art-frame)
+- Art Frame 2 (W1176)
+- E Ink Photo Magnet (W1218)
 
-### Keypad Visions
+### Keypads
 
+- [Keypad Touch](https://www.switch-bot.com/products/switchbot-keypad) (currently only supports battery level monitoring)
 - [Keypad Vision](https://www.switch-bot.com/products/switchbot-keypad-vision)
 - [Keypad Vision Pro](https://www.switch-bot.com/products/switchbot-keypad-vision-pro)
 
@@ -222,7 +206,7 @@ In addition to the certified devices, the following devices are also supported:
 
 ### Plugs and switches
 
-Switch entities are added for Bot, Plug Mini, and Relay Switch.
+Switch entities are added for Bot, Plug Mini, and Relay Switch. A Bot can be added as a button entity instead. See the [Bot](#bot) options.
 
 #### Bot
 
@@ -237,6 +221,31 @@ Features:
 Attributes:
 - `Switch mode`: Specifies the mode of the device. If `true`, the device is in Pull/Retract mode for toggle switches otherwise the device is in momentary switch mode.
 
+Options:
+
+By default, the Bot is added as a switch entity. A Bot in press mode (momentary switch mode) has no on/off state, so the switch only shows the last command that was sent. For such a Bot, you can use a button entity that presses the Bot instead of the switch entity.
+
+1. To use a button instead of a switch, go to {% my integrations title="**Settings** > **Devices & services**" %} and select **SwitchBot Bluetooth**.
+2. Under **Integration entries**, find the Bot and select **Configure**.
+3. In the **Options** dialog, enable **Use a button instead of a switch**. This option is disabled by default.
+
+After you save the options, the integration reloads and the Bot has a button entity instead of a switch entity. The switch entity and the **Reverse on/off directions** entity are removed. Disabling the option removes the button entity and adds both entities again.
+
+##### Reverse on/off directions
+
+The **Reverse on/off directions** configuration switch changes the direction the Bot uses for on and off commands.
+The setting is saved on the Bot itself. It doesn't just change how Home Assistant shows the state.
+
+This entity is disabled by default.
+To use it, [enable the entity](/common-tasks/general/#enabling-or-disabling-entities) for your Bot.
+Turn it on to enable reversed directions, or off to restore normal directions.
+If the Bot moves your switch the wrong way for on/off, turn this setting on.
+Turn it off to go back to the default direction.
+
+Changing this setting uses local Bluetooth and does not require the SwitchBot app, a hub, or a device reset.
+The Bot's current operating mode and strength are preserved.
+This setting is only available when the Bot is in switch mode (Pull/Retract mode). In momentary switch mode, the entity is unavailable.
+
 #### Plug Mini
 
 Features:
@@ -244,7 +253,7 @@ Features:
 - turn on or off
 - get power consumption readings
 
-#### Plug Mini EU
+#### Plug Mini EU and IT
 
 This is an encrypted device.
 
@@ -255,6 +264,17 @@ Features:
 - get voltage
 - get current
 - get electricity consumption
+
+#### Outdoor Plug EU
+
+This is an encrypted device with one switch and separate consumption and production measurements.
+
+Features:
+
+- Turn on or off
+- Monitor voltage
+- Monitor consumption current, power, and energy
+- Monitor production current, power, and energy
 
 #### Relay Switch 1
 
@@ -347,35 +367,41 @@ The close button will close the blinds to the closest closed position (either 0%
 
 Some integrations may expose your SwitchBot Blind Tilt to other actions which expect that 100% is open and 0% is fully closed. Using a [Cover Template](/integrations/template/#cover), a proxy entity can be created which will be open at 100% and closed at 0%. This template entity is limited to closing in one direction.
 
+In this example, replace `cover.example_blinds` with the entity ID of your Blind Tilt.
+
 ```yaml
 # Example configuration.yaml entry
-cover:
-  - platform: template
-    covers:
-      example_blinds_simple:
+template:
+  - cover:
+      - name: "Example blinds (simple down)"
         device_class: blind
-        friendly_name: Example Blinds (Simple Down)
+        availability: "{{ has_value('cover.example_blinds') }}"
         open_cover:
-          action: cover.set_cover_tilt_position
-          data:
-            tilt_position: 50
-          target:
-            entity_id: cover.example_blinds
+          - action: cover.set_cover_tilt_position
+            target:
+              entity_id: cover.example_blinds
+            data:
+              tilt_position: 50
         close_cover:
-          action: cover.set_cover_tilt_position
-          data:
-            tilt_position: 0
-          target:
-            entity_id: cover.example_blinds
-        position_template: >
-          {{ int(states.cover.example_blinds.attributes.current_tilt_position)*2 }}
+          - action: cover.set_cover_tilt_position
+            target:
+              entity_id: cover.example_blinds
+            data:
+              tilt_position: 0
+        # 0% and 100% tilt are both closed, 50% tilt is fully open
+        position: >
+          {% set tilt = state_attr('cover.example_blinds',
+                                   'current_tilt_position') | int(0) %}
+          {{ 100 - (tilt - 50) | abs * 2 }}
         set_cover_position:
-          action: cover.set_cover_tilt_position
-          data:
-            tilt_position: "{{position/2}}"
-          target:
-            entity_id: cover.example_blinds
+          - action: cover.set_cover_tilt_position
+            target:
+              entity_id: cover.example_blinds
+            data:
+              tilt_position: "{{ position / 2 }}"
 ```
+
+The `position` template shows both closed tilt positions as closed, so the template cover stays between 0% and 100%. The `position` variable in `set_cover_position` only exists while Home Assistant sets the position of the template cover. If you test this template in the template editor, it shows an error that `position` is undefined. This is expected.
 
 #### Roller Shade
 The Roller Shade is exposed as a cover entity with control of the position only:
@@ -472,23 +498,7 @@ Features:
 
 {% details "Syncing the device date and time with Home Assistant automatically" %} 
 
-The integration adds a **Sync date and time** button to the device's details page. You can set up your own automation that triggers that button regularly. That helps to mitigate the time drift on the device. Here's a simple example for `configuration.yaml`:
-
-```yaml
-automation:
-  - alias: "Daily SwitchBot CO2 Time Sync"
-    description: "Sync date and time sync for the Meter Pro CO2 every night."
-    trigger:
-    triggers:
-      - trigger: time
-        # Ensures the time is in sync after a DST (summer/winter) time change.
-        at: "03:00:00"
-    actions:
-      - action: button.press
-        target:
-          # Replace with your actual entity ID
-          entity_id: button.<your_device_name>_sync_date_and_time
-```
+The integration adds a **Sync date and time** button to the device's details page. You can set up your own automation that triggers that button regularly. That helps to mitigate the time drift on the device. For an example, see the [automation that syncs the date and time every night](#automation-syncing-the-date-and-time-every-night).
 {% enddetails %}
 
 #### Contact Sensor
@@ -543,6 +553,15 @@ Features:
 - light detection state
 - on button press event
 - off button press event
+
+#### Keypad Touch
+
+Home Assistant can't identify the keypad model, so it labels the Keypad Touch as **Keypad**, followed by the last characters of its Bluetooth address. For example, **Keypad EEFF**.
+You don't need an encryption key for this device.
+
+Features:
+
+- get battery level
 
 #### Keypad Vision (Pro)
 
@@ -635,6 +654,17 @@ Features:
 - change color
 - set effect
 
+#### RGBIC Neon Rope Light and RGBIC Neon Wire Rope Light
+
+These are encrypted devices. To set them up, follow [Adding encrypted SwitchBot devices](#adding-encrypted-switchbot-devices).
+
+Features:
+
+- Turn on or off
+- Change brightness
+- Change color
+- Set effect
+
 #### RGBICWW Light Bars
 
 This is an encrypted device.
@@ -671,6 +701,12 @@ Features:
 ### Locks
 
 Note: The integration currently only uses the primary lock state; in dual lock mode, not all things might work properly.
+
+#### Lock Nano
+
+This is an encrypted device. To set it up, follow [Adding encrypted SwitchBot devices](#adding-encrypted-switchbot-devices).
+
+Lock Nano supports locking, unlocking, battery level, charging status, calibration status, the auto-lock paused status, and the unlocked timeout alarm. Its Bluetooth advertisements do not provide door open or closed status, so this model has no door sensor entity.
 
 #### Lock
 
@@ -728,6 +764,24 @@ Options:
 1. To enable nightlatch operation mode, go to {% my integrations title="**Settings** > **Devices & services**" %}.
 2. Under **Integration entries**, find the lock and select **Configure**.
 3. In the **Options** dialog, configure the nightlatch operation mode.
+
+#### Lock Ultra Max
+
+This is an encrypted device. To set it up, follow [Adding encrypted SwitchBot devices](#adding-encrypted-switchbot-devices).
+
+Features:
+
+- Lock or unlock
+- View the door open or closed state
+- View the battery level
+
+Options:
+
+1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select **SwitchBot Bluetooth**.
+2. Find the lock and select the cogwheel {% icon "mdi:cog-outline" %}.
+3. If your lock uses nightlatch operation mode, but Home Assistant does not detect it, turn on **Force Nightlatch operation mode**.
+   - Result: Unlocking the lock no longer pulls back the latch. To also pull back the latch, use the [Open lock](/actions/lock.open/) action.
+4. Select **Submit**.
 
 #### Lock Lite
 
@@ -801,9 +855,18 @@ Features:
 - get light level
 - motion detection state
 
+#### Hub4
+
+Features:
+
+- get temperature
+- get humidity
+- get light level (a level from 1 to 20, not a value in lux)
+- motion detection state
+
 ### Fans
 
-Fan entities are added for Battery Circulator Fan/Circulator Fan
+Fan entities are added for Battery Circulator Fan/Circulator Fan, Circulator Fan Pro, and Standing Fan.
 
 #### Battery Circulator Fan/Circulator Fan
 
@@ -825,6 +888,18 @@ The Circulator Fan Pro combines a fan with a built-in night light. It adds the f
 - A light for the two-level (high and low) night light.
 - A switch for vertical oscillation.
 - A sensor for the battery level.
+
+#### Standing Fan
+
+Features:
+
+- Turn on or off
+- Set speed
+- Set mode (Normal, Natural, Sleep, Baby, or Custom Natural)
+- Control horizontal and vertical oscillation
+- Set horizontal and vertical oscillation angles (30°, 60°, or 90°)
+- Set the night light level (Off, Level 1, or Level 2)
+- View the battery level
 
 ### Air Purifiers
 
@@ -927,28 +1002,77 @@ Features:
 
 ### Buttons
 
-button entities are added for art frame.
+A Bot can also be added as a button entity. See the [Bot](#bot) options.
 
-This is an encrypted device.
+Art Frame, Art Frame 2, and E Ink Photo Magnet provide buttons to display the next, previous, or a random image.
 
-Note: Users need to preset images in the app.
+These are encrypted devices.
+
+Add images in the SwitchBot app before using the image buttons. For Art Frame 2 and E Ink Photo Magnet, the random image button selects from stored user images.
 
 Features:
 - next image
 - previous image
+- random image
 
 {% include integrations/actions.md %}
 
+## SwitchBot Bluetooth automation examples
+
+You can create all sort of automations using sensors as triggers and switches, shades, and lights as actions.
+
+- Turn on or turn off lights and switches when motion is detected.
+- Turn on or turn off the Bot to control a fan, AC remote, or circulator when temperature or humidity are too low.
+- Close the curtain when the temperature is too high.
+- Turn off Relay Switch when power consumption is too high.
+- Change the color of LED Strip Lights or Color Bulb or turn on the circulator using Bot or Relay Switch if carbon dioxide is too high.
+
+Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Syncing the date and time every night
+
+Press the **Sync date and time** button of your Meter Pro CO2 every night at 03:00. Syncing at night also puts the time right after a daylight saving time change.
+
+- **Trigger**: Time
+  - **At time**: `03:00`
+- **Action**: Press button
+  - **Target**: Your Meter Pro CO2 Sync date and time (`button.meter_pro_co2_sync_date_and_time`)
+
+{% details "YAML example for syncing the date and time every night" %}
+
+Replace the entity ID with the one of the **Sync date and time** button of your Meter Pro CO2. The entity ID starts with the name of your device.
+
+{% example %}
+automation: |
+  alias: "Daily SwitchBot CO2 time sync"
+  triggers:
+    - trigger: time
+      at: "03:00:00"
+  actions:
+    - action: button.press
+      target:
+        entity_id: button.meter_pro_co2_sync_date_and_time
+{% endexample %}
+
+{% enddetails %}
+
 ## Data updates
 
-SwitchBot devices use a [​​local push](/blog/2016/02/12/classifying-the-internet-of-things/#classifiers)​​ strategy to maintain real-time status updates. When devices detect state changes, they actively push updates to Home Assistant for immediate synchronization. For user-initiated actions through Home Assistant (for example, when turning a device on/off), the integration performs an additional proactive status fetch to ensure instant confirmation of the new state.
+SwitchBot devices use a [​​local push](/docs/configuration/iot-class/#local-push)​​ strategy to maintain real-time status updates. When devices detect state changes, they actively push updates to Home Assistant for immediate synchronization. For user-initiated actions through Home Assistant (for example, when turning a device on/off), the integration performs an additional proactive status fetch to ensure instant confirmation of the new state.
 The integration connects locally to the devices without going via the SwitchBot Cloud.
+
+The Bot's **Reverse on/off directions** setting is not included in its regular Bluetooth advertisements.
+When the entity is enabled, Home Assistant reads the setting after startup and then once a week.
+When you change the setting from Home Assistant, the new value shows right away.
+If you change it elsewhere, like in the SwitchBot app, the new value may not appear until the next weekly update.
 
 ## Known limitations
 
 ### Slow connection times
 
-Move the device closer, or replace the Bluetooth adapter with a faster one. See [Improving connection times](/integrations/bluetooth/#improving-connection-times) for more information.
+Move the device closer, or replace the Bluetooth adapter with a faster one. See [Improving connection times](/connectivity/bluetooth/#improving-connection-times) for more information.
 
 ### Device names not synced
 
@@ -984,18 +1108,6 @@ Possible custom integration conflict, using a different version of PySwitchbot; 
 {% details "No unconfigured devices found" %}
 Make sure your devices are powered on and are in range.
 {% enddetails %}
-
-## Examples
-
-### Automation ideas
-
-You can create all sort of automations using sensors as triggers and switches, shades, and lights as actions.
-
-- Turn on or turn off lights and switches when motion is detected.
-- Turn on or turn off the Bot to control a fan, AC remote, or circulator when temperature or humidity are too low.
-- Close the curtain when the temperature is too high.
-- Turn off Relay Switch when power consumption is too high.
-- Change the color of LED Strip Lights or Color Bulb or turn on the circulator using Bot or Relay Switch if carbon dioxide is too high.
 
 ## Removing the integration
 

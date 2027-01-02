@@ -1,18 +1,10 @@
 ---
-title: Supervisord
 description: Instructions on how to integrate Supervisord within Home Assistant.
-ha_categories:
-  - computers_network.monitoring
 ha_release: '0.20'
-ha_iot_class: Local Polling
 ha_domain: supervisord
-ha_platforms:
-  - sensor
-ha_integration_type: integration
 related:
   - docs: /docs/configuration/
     title: Configuration file
-ha_quality_scale: legacy
 ---
 
 The **Supervisord** {% term integration %} allows you to track the states of [Supervisord](http://supervisord.org/).
@@ -24,7 +16,7 @@ It required that you enable the HTTP feature in the `/etc/supervisord.conf` conf
 port=127.0.0.1:9001
 ```
 
-After a restart of `supervisord` you should be able to access the web interface. If needed then this could be added as an [webpage dashboard](/dashboards/dashboards/#webpage-dashboard).
+After a restart of `supervisord` you should be able to access the web interface. If needed then this could be added as a [webpage dashboard](/dashboards/dashboards/#webpage-dashboard).
 
 <p class='img'>
   <img src='/images/screenshots/supervisor.png' />

@@ -1,34 +1,7 @@
 ---
-title: Overkiz
 description: Instructions on how to integrate gateways that use the Overkiz IoT platform with Home Assistant.
-ha_categories:
-  - hubs_protocols.smart_home_hubs
 ha_release: 2022.2
-ha_config_flow: true
-ha_iot_class: Local Polling
-ha_codeowners:
-  - '@imicknl'
 ha_domain: overkiz
-ha_dhcp: true
-ha_zeroconf: true
-ha_platforms:
-  - alarm_control_panel
-  - binary_sensor
-  - button
-  - climate
-  - cover
-  - diagnostics
-  - fan
-  - light
-  - lock
-  - number
-  - scene
-  - select
-  - sensor
-  - siren
-  - switch
-  - water_heater
-ha_integration_type: hub
 ---
 
 The Overkiz (by Somfy) IoT platform is used by many different vendors, like Somfy, Hitachi, and Atlantic. This integration will allow users to integrate their devices into Home Assistant using the Overkiz API.
@@ -166,25 +139,28 @@ Even though most Overkiz gateways support adding Zigbee, Z-Wave, Hue, and Sonos 
 
 RTS covers do not report their state back to the gateway, so Home Assistant cannot track their state after they are controlled. If you only control your RTS cover from Home Assistant, you can use the [template cover](/integrations/template/#cover) to create a stateful cover entity. This will help you track the current state (open or closed) and use the cover in automations and scenes.
 
+In this example, replace `cover.rts_test_shutter` with the entity ID of your RTS cover.
+
 ```yaml
-cover:
-  - platform: template
-    covers:
-      stateful_rts_test_shutter: # unique ID
-        friendly_name: "Stateful RTS Test Shutter" # your name
-        optimistic: true # default when no state is available
+# Example configuration.yaml entry
+template:
+  - cover:
+      - name: "Stateful RTS test shutter"
+        unique_id: stateful_rts_test_shutter
+        # Default when the cover has no state or position template
+        optimistic: true
         open_cover:
           - action: cover.open_cover
             target:
-              entity_id: cover.rts_test_shutter # change to your device id
+              entity_id: cover.rts_test_shutter
         close_cover:
           - action: cover.close_cover
             target:
-              entity_id: cover.rts_test_shutter # change to your device id
+              entity_id: cover.rts_test_shutter
         stop_cover:
           - action: cover.stop_cover
             target:
-              entity_id: cover.rts_test_shutter # change to your device id
+              entity_id: cover.rts_test_shutter
 ```
 
 ### Scenes and automations that set both position and tilt
@@ -192,6 +168,21 @@ cover:
 If a scene or automation sets both the position and the tilt of a cover, Home Assistant sends these as two separate actions: [Set cover position](/actions/cover.set_cover_position/) followed by [Set cover tilt position](/actions/cover.set_cover_tilt_position/). On Somfy venetian blinds and similar io-homecontrol motors, the second command interrupts the first while it's still moving, so the cover only makes a short stuttering move instead of reaching the target position and tilt.
 
 To move a cover to a target position and tilt in one smooth motion, use the [Set cover position and tilt](/actions/overkiz.set_cover_position_and_tilt/) action instead.
+
+### Atlantic towel dryers driven by heating levels
+
+The gateway doesn't report a boost or when it ends, so Home Assistant tracks the boosts it starts.
+It also doesn't report changes made on the towel dryer itself.
+
+- A boost started on the towel dryer or from the vendor's app isn't shown in Home Assistant.
+- While a boost that Home Assistant doesn't know about is running, changing the preset from Home Assistant can fail.
+- If you select another preset during a boost that Home Assistant started, the boost ends and the new preset is applied after a few seconds.
+
+### Daikin devices linked through DaikinCloud
+
+Daikin heat pumps and air conditioners that are linked to your gateway through DaikinCloud are only available through the cloud API. Each room zone becomes a climate entity, with the on/off state, the HVAC modes the unit allows, and the target temperature within the limits configured on the unit. Air conditioners that support it also get a **Boost** preset (**Powerful** in the Daikin app).
+
+Settings that DaikinCloud doesn't share with Overkiz, such as the fan speed, the swing mode, and the leaving water temperature of a heat pump, aren't available.
 
 ### Troubleshooting connection issues with the local API
 

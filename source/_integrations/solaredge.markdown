@@ -1,20 +1,7 @@
 ---
-title: SolarEdge
 description: Instructions on how to integrate SolarEdge sensor within Home Assistant.
-ha_categories:
-  - energy.solar_batteries
 ha_release: 0.85
-ha_iot_class: Cloud Polling
-ha_config_flow: true
 ha_domain: solaredge
-ha_dhcp: true
-ha_platforms:
-  - sensor
-ha_codeowners:
-  - '@frenck'
-  - '@bdraco'
-  - '@tronikos'
-ha_integration_type: device
 ---
 
 The **SolarEdge** {% term integration %} allows you to get details from your SolarEdge solar power setup and integrate these in your Home Assistant installation.
@@ -29,13 +16,18 @@ You can configure either feature individually or both at the same time for the s
 
 ## Site sensors (API key)
 
-To get sensors for your installation, you need your installation's site ID and an API key. You can get these by logging in to your [SolarEdge web portal](https://monitoring.solaredge.com/). Note: if your portal is not in English, the labels will be different.
+To get sensors for your installation, you need your installation's site ID and an API key from the [SolarEdge web portal](https://monitoring.solaredge.com/). Note: if your portal is not in English, the labels will be different.
 
-1. Go to **Admin** > **Site Access** > **Access Control** > **API Access**.
-2. Select **Generate key**.
-3. Select **Save**.
+1. Find your **Site ID** in the browser URL after signing in (for example, `1234` from `https://monitoring.solaredge.com/solaredge-web/p/site/1234/`), or under **Admin** > **Site Details** if visible.
+2. Go to **Admin** > **Site Access** > **Access Control** > **API Access**.
+3. Select **Generate key**.
+4. Select **Save**.
 
-Access to **API Access** depends on the permissions assigned to your SolarEdge account. If **Admin** is not available, contact your installer or SolarEdge site administrator to obtain access or the API key.
+Access to **Admin** and **API Access** depends on the permissions assigned to your SolarEdge account, and many homeowner accounts do not show this option by default. If **Admin** or **API Access** is not available, contact your installer or SolarEdge site administrator to obtain administrator access or an API key.
+
+{% note %}
+The site sensors need an API key from the SolarEdge web portal. Credentials from the SolarEdge Developer Platform don't work with this integration.
+{% endnote %}
 
 Sensor data is updated every 15 minutes to stay within the daily rate limit of 300 requests per day.
 
@@ -169,42 +161,60 @@ This will result in a sensor with a state. For example, `SolarEdge 1.1.13 (94.7%
 
 Because this SQL sensor will unnecessarily be updating every 30 seconds, in the [SQL integration entries page](https://my.home-assistant.io/redirect/integration/?domain=sql), select 3 dots, **System options**, uncheck **Enable polling for changes**, and select **UPDATE**.
 
-Finally, create an automation that updates the sensors and notifies you. Example:
+Finally, create an automation that updates the sensors and notifies you, like the [automation that notifies you about low production modules](#automation-notifying-about-low-production-modules).
 
-{% note %}
-Update the SQL sensor entity IDs to match your setup.
-{% endnote %}
+## SolarEdge automation examples
 
-```yaml
-alias: "Notify: Low solar production modules"
-triggers:
-  - trigger: time
-    at: "11:00:00"
-conditions: []
-actions:
-  - action: homeassistant.update_entity
-    data:
-      entity_id:
-        - sensor.solaredge_low_production_modules_east
-        - sensor.solaredge_low_production_modules_west
-  - if:
-      - condition: template
-        value_template: |-
-          {{ states('sensor.solaredge_low_production_modules_east') != '' or
-             states('sensor.solaredge_low_production_modules_west') != '' }}
-    then:
-      - action: persistent_notification.create
-        data:
-          message: >-
-            East: {{ states('sensor.solaredge_low_production_modules_east') |
-            default('N/A') }}
+Use the module statistics to find solar modules that produce less than the others. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
-            West: {{ states('sensor.solaredge_low_production_modules_west') |
-            default('N/A') }}
-          title: Low production detected on solar modules
-          notification_id: solaredge_modules_low_production_alert
-mode: single
-```
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Notifying about low production modules
+
+Update the SQL sensors from [SQL sensor for low production](#sql-sensor-for-low-production) every day at 11:00, and create a notification if they list any modules.
+
+- **Trigger**: Time
+  - **At time**: `11:00`
+- **Action**: Update entity
+  - **Entities to update**: SolarEdge low production modules (East) (`sensor.solaredge_low_production_modules_east`) and SolarEdge low production modules (West) (`sensor.solaredge_low_production_modules_west`)
+- **Action**: If-then
+  - **If**: Template, with the template from the YAML example, which checks if one of the sensors lists any modules
+  - **Then**: Create persistent notification, with the **Message** using the template from the YAML example, the **Title** `Low production detected on solar modules`, and the **Notification ID** `solaredge_modules_low_production_alert`
+
+{% details "YAML example for notifying about low production modules" %}
+
+Replace the entity IDs with the ones of your SQL sensors.
+
+{% example %}
+automation: |
+  alias: "Notify: Low solar production modules"
+  triggers:
+    - trigger: time
+      at: "11:00:00"
+  actions:
+    - action: homeassistant.update_entity
+      data:
+        entity_id:
+          - sensor.solaredge_low_production_modules_east
+          - sensor.solaredge_low_production_modules_west
+    - if:
+        - >
+          {{ states('sensor.solaredge_low_production_modules_east') != ''
+             or states('sensor.solaredge_low_production_modules_west') != '' }}
+      then:
+        - action: persistent_notification.create
+          data:
+            title: "Low production detected on solar modules"
+            notification_id: solaredge_modules_low_production_alert
+            message: >
+              East: {{ states('sensor.solaredge_low_production_modules_east')
+              | default('N/A') }}
+
+              West: {{ states('sensor.solaredge_low_production_modules_west')
+              | default('N/A') }}
+{% endexample %}
+
+{% enddetails %}
 
 ## Known limitations
 

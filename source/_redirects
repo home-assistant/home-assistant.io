@@ -7,6 +7,7 @@ layout: null
 {% assign release_notes = site.categories['Release-Notes'] %}
 
 # General use redirects
+/livestream-api/* https://web-api.openhomefoundation.org/livestream/:splat 200
 /join-chat https://discord.gg/home-assistant
 /twitter https://twitter.com/home_assistant/
 /mastodon https://fosstodon.org/@homeassistant
@@ -23,6 +24,14 @@ layout: null
 # Link to latest release notes
 /latest-release-notes/ {{ release_notes | where: "categories", "Core" | map: 'url' | first }}{{ site.patch_version_notes }} 302!
 /latest-ios-release-notes/ {{ release_notes | where: "categories", "iOS" | map: 'url' | first }} 302!
+
+# Download the latest Home Assistant Installer, looked up when the site is built
+{% assign installer_downloads = site.data.installer_data.downloads %}
+/installer/download/windows {{ installer_downloads.windows.url }} 302!
+/installer/download/macos {{ installer_downloads.macos.url }} 302!
+/installer/download/linux {{ installer_downloads.linux.url }} 302!
+/installer/download/linux-deb {{ installer_downloads.linux_deb.url }} 302!
+/installer/download/linux-rpm {{ installer_downloads.linux_rpm.url }} 302!
 
 # Matter workshop June 2022
 /skyconnect-interest https://docs.google.com/forms/d/e/1FAIpQLScEjHSBJszUZfgO3MIDO51IHr3Oeohcs8BLpRIjY1liJ58IpA/viewform?usp=sf_link
@@ -212,7 +221,7 @@ layout: null
 /integrations/switch.rflink /integrations/rflink/#switch
 /integrations/switch.xiaomi_aqara/ /integrations/xiaomi_aqara/#switches
 /integrations/switch.pca /integrations/elv/
-/integrations/switch.xiaomi_miio /integrations/xiaomi_miio/#xiaomi-smart-wifi-socket-and-smart-power-strip
+/integrations/switch.xiaomi_miio /integrations/xiaomi_miio/#xiaomi-smart-wi-fi-socket-and-smart-power-strip
 /integrations/telegram_broadcast /integrations/telegram_bot
 /integrations/telegram_polling /integrations/telegram_bot
 /integrations/telegram_webhooks /integrations/telegram_bot
@@ -306,14 +315,17 @@ layout: null
 /docs/configuration/basic/#allowlist_external_urls /integrations/homeassistant/#allowlist_external_urls
 /docs/configuration/basic/#allowlist_external_dirs /integrations/homeassistant/#allowlist_external_dirs
 /docs/configuration/basic/#external_urls /integrations/homeassistant/#external_urls
-/docs/configuration/customizing-devices/#device-class /integrations/homeassistant/#device-class
-/docs/configuration/customizing-devices/#customizing-entities /integrations/homeassistant/#editing-the-entity-settings-in-yaml
 /android https://companion.home-assistant.io/
 /ios https://companion.home-assistant.io/
 /ios/nfc https://companion.home-assistant.io/
 /ios/beta https://companion.home-assistant.io/app/ios/beta
 /ios/beta-auth /docs/ecosystem/ios
 /ios/dev-auth /docs/ecosystem/ios
+/cloud /link/ 301
+/cloud/ /link/ 301
+/cloud/alexa /link/alexa
+/cloud/google_assistant /link/google_assistant
+/cloud/troubleshooting /link/troubleshooting
 /docs/ecosystem/ios/ https://companion.home-assistant.io/
 /docs/ecosystem/ios/devices_file https://companion.home-assistant.io/
 /docs/ecosystem/ios/integration https://companion.home-assistant.io/docs/integrations/integrations
@@ -346,7 +358,6 @@ layout: null
 /docs/z-wave /integrations/zwave_js
 /docs/z-wave/adding /integrations/zwave_js#how-can-i-add-include-a-new-device-to-my-z-wave-network
 /docs/z-wave/control-panel /integrations/zwave_js#using-z-wave-js
-/docs/z-wave/controllers/#aeotec-stick /docs/z-wave/controllers/#aeotec-z-stick
 /docs/z-wave/device-specific /integrations/zwave_js
 /docs/z-wave/devices /integrations/zwave_js#supported-devices-and-command-classes
 /docs/z-wave/entities /integrations/zwave_js#using-z-wave-js
@@ -363,14 +374,14 @@ layout: null
 /ecosystem/notebooks/stats https://contributors.home-assistant.io/data/
 /examples/notify.mqtt /integrations/mqtt/#mqtt-notifications
 /ios/whats-new https://companion.home-assistant.io/docs/getting_started/getting-started
-/installation/#about-installation-methods /installation/#about-installation-types
-/installation/nuc /installation/generic-x86-64
+/installation/#about-installation-methods /installation/how-home-assistant-runs/#installation-types
+/installation/nuc /installation/mini-pc
 /integrations/auth /docs/authentication
 /integrations/automation /docs/automation
 /integrations/blueprint /docs/automation/using_blueprints
 /integrations/trace /docs/automation/testing/#traces
 /integrations/hassio /hassio
-/integrations/cloud.alexa /cloud/alexa
+/integrations/cloud.alexa /link/alexa
 /integrations/imap_email_content /integrations/imap/#using-events
 /integrations/webhook /triggers/webhook/
 /getting-started/automation-create-first /getting-started/automation
@@ -383,7 +394,8 @@ layout: null
 /getting-started/automation-templating /docs/automation/trigger-data/
 /docs/automation/templating /docs/automation/trigger-data/
 /getting-started/basic /docs/configuration/basic
-/getting-started/customizing-devices /docs/configuration/customizing-devices
+/getting-started/customizing-devices /docs/configuration/customizing-entities
+/docs/configuration/customizing-devices /docs/configuration/customizing-entities
 /getting-started/installation /docs/installation
 /getting-started/installation-docker /docs/installation/docker
 /getting-started/installation-virtualenv /docs/installation/virtualenv
@@ -412,8 +424,6 @@ layout: null
 /topics/state_object /docs/configuration/state_object
 /topics/templating /docs/configuration/templating
 /common-tasks /common-tasks/os
-/common-tasks/os/#flashing-an-odroid-m1s /installation/odroid#flashing-an-odroid-m1s
-/common-tasks/os/#flashing-an-odroid-n2 /installation/odroid#flashing-an-odroid-n2
 /docs/installation /installation
 /docs/installation/docker /installation
 /docs/installation/raspberry-pi /installation
@@ -421,12 +431,12 @@ layout: null
 /docs/installation/virtualenv /installation
 /hassio /getting-started
 /hassio/commandline /common-tasks/os#home-assistant-via-the-command-line
-/hassio/flashing_n2_otg /common-tasks/os#flashing-an-odroid-n2
+/hassio/flashing_n2_otg /installation/odroid/#connecting-an-odroid-n2-without-an-adapter
 /hassio/haos_common_tasks /common-tasks/os
 /hassio/hassos_faq /faq
 /hassio/index /installation
 /hassio/installation /installation
-/hassio/installing_third_party_addons /common-tasks/os#installing-a-third-party-app-repository
+/hassio/installing_third_party_addons /common-tasks/os/apps/#adding-an-app-repository
 /integrations/faadelays /integrations/faa_delays
 /cookbook/notify.mqtt /examples#notifications
 /cookbook/#example-configurationyaml /examples/#example-configurationyaml
@@ -434,9 +444,6 @@ layout: null
 /cookbook/#infrastructure /examples/#infrastructure
 /cookbook/#automation-examples /examples
 /cookbook /examples
-/common-tasks/os/#snapshots /common-tasks/general/#backups
-/common-tasks/os/#backups /common-tasks/general/#backups
-/common-tasks/supervised/#snapshots /common-tasks/general/#backups
 /more-info/unsupported/container /more-info/unsupported/software
 /more-info/system-health/   /more-info/system-information/
 /integrations/zigbee /integrations/zha
@@ -444,6 +451,12 @@ layout: null
 
 # Moved marketing pages / rebranding
 /skyconnect /connectzbt1
+/no-device-left-behind /connect/aux-2/ 301
+/hardware /products/ 301
+
+# Month of "What the Heck?!"
+/wth /what-the-heck/ 301
+/wth-2026 /what-the-heck/ 301
 
 # Migrated Community Guides
 /cookbook/apache_configuration https://community.home-assistant.io/t/reverse-proxy-with-apache/196942
@@ -541,6 +554,7 @@ layout: null
 /state-of-the-union /blog/2019/11/22/state-of-the-union
 /blog/2022/03/30/release-20224 /blog/2022/04/06/release-20224/
 /blog/2024/01/11/voice-assistant-contest /blog/2024/01/17/voice-assistant-contest
+/blog/categories/cloud/ /blog/categories/home-assistant-link/ 301
 
 # Removed integrations
 /integrations/acer_projector /more-info/removed-integration 301
@@ -571,12 +585,14 @@ layout: null
 /integrations/bmp280 /more-info/removed-integration 301
 /integrations/bmw_connected_drive /more-info/removed-integration 301
 /integrations/bom /more-info/removed-integration 301
+/integrations/brunt /more-info/removed-integration 301
 /integrations/circuit /more-info/removed-integration 301
 /integrations/ciscospark /more-info/removed-integration 301
 /integrations/clementine /more-info/removed-integration 301
 /integrations/coinmarketcap /more-info/removed-integration 301
 /integrations/coronavirus /more-info/removed-integration 301
 /integrations/crimereports /more-info/removed-integration 301
+/integrations/crownstone /more-info/removed-integration 301
 /integrations/cups /more-info/removed-integration 301
 /integrations/darksky /more-info/removed-integration 301
 /integrations/de_dietrich /more-info/removed-integration 301
@@ -601,12 +617,14 @@ layout: null
 /integrations/eight_sleep /more-info/removed-integration 301
 /integrations/eliqonline /more-info/removed-integration 301
 /integrations/enmax /more-info/removed-integration 301
+/integrations/enphase_envoy /more-info/removed-integration 302
 /integrations/envirophat /more-info/removed-integration 301
 /integrations/epsonworkforce /more-info/removed-integration 301
 /integrations/essent /more-info/removed-integration 301
 /integrations/etherscan /more-info/removed-integration 301
 /integrations/facebox /more-info/removed-integration 301
 /integrations/fedex /more-info/removed-integration 301
+/integrations/fitbit /more-info/removed-integration 301
 /integrations/flick_electric /more-info/removed-integration 301
 /integrations/flunearyou /more-info/removed-integration 301
 /integrations/fortigate /more-info/removed-integration 301
@@ -763,7 +781,8 @@ layout: null
 /images/dashboards/lovelace_* /images/dashboards/:splat
 
 # Old URLs that still get visitors
-/addons /apps/ 301
+/addons /docs/apps-and-integrations/#apps 301
+/apps /docs/apps-and-integrations/#apps 301
 /hassio/getting-started/* /getting-started/:splat 301
 /common-tasks/core /installation/ 301
 /common-tasks/supervised /installation/ 301
@@ -793,15 +812,17 @@ layout: null
 /installations/* /installation/:splat 301
 /install /installation/ 301
 /install/* /installation/:splat 301
-/installation/generic /installation/generic-x86-64/ 301
-/installation/generic-86-64 /installation/generic-x86-64/ 301
-/installation/generic-x-86-64 /installation/generic-x86-64/ 301
-/installation/generic-x84-64 /installation/generic-x86-64/ 301
-/installation/generic-x86 /installation/generic-x86-64/ 301
-/installation/generic-x86-x64 /installation/generic-x86-64/ 301
-/installation/genericx86-64 /installation/generic-x86-64/ 301
-/installation/x86 /installation/generic-x86-64/ 301
-/installation/x86-64 /installation/generic-x86-64/ 301
+/installation/generic /installation/mini-pc/ 301
+/installation/generic-86-64 /installation/mini-pc/ 301
+/installation/generic-x-86-64 /installation/mini-pc/ 301
+/installation/generic-x84-64 /installation/mini-pc/ 301
+/installation/generic-x86 /installation/mini-pc/ 301
+/installation/generic-x86-x64 /installation/mini-pc/ 301
+/installation/genericx86-64 /installation/mini-pc/ 301
+/installation/x86 /installation/mini-pc/ 301
+/installation/x86-64 /installation/mini-pc/ 301
+/installation/generic-x86-64 /installation/mini-pc/ 301
+/installation/green /installation/ready-to-use/ 301
 /installation/raspberry-pi /installation/raspberrypi/ 301
 /installation/proxmox /installation/ 301
 /installation/virtual-machine /installation/ 301
@@ -814,6 +835,7 @@ layout: null
 /getting-started/installation-synology /installation/ 301
 
 # Other blog redirects
+/images/blog/2026-12-home-assistant-installer/art.webp /images/blog/2026-12-home-assistant-installer/hero.webp 301
 /blog/2017/02/22/home-assistant-tshirts-have-arrived/ /blog/2026/02/19/open-home-foundation-merch-store-announcement/ 301!
 
 # Templating documentation reorganization
@@ -879,6 +901,13 @@ layout: null
 /actions/hassio.addon_stdin /actions/hassio.app_stdin/ 301
 /actions/hassio.addon_stop /actions/hassio.app_stop/ 301
 
+# Deprecated iZone airflow actions, replaced by the zone damper number entities
+/actions/izone.airflow_max /integrations/izone/#zone-dampers 301
+/actions/izone.airflow_min /integrations/izone/#zone-dampers 301
+
+# Deprecated LIFX Sky action, replaced by one action for each sky type
+/actions/lifx.effect_sky /integrations/lifx/#light-effects 301
+
 # Template function category pages merged into index
 /template-functions/category/area/ /template-functions/#area
 /template-functions/category/collection/ /template-functions/#collection
@@ -915,6 +944,8 @@ layout: null
 /conditions/climate.target_humidity /conditions/climate.is_target_humidity/ 301
 /conditions/climate.target_temperature /conditions/climate.is_target_temperature/ 301
 /integrations/axle /integrations/axle_energy 301
+/integrations/sensecap/ /integrations/sensecap_lorawan/ 301
+/integrations/bosch_shc_camera /integrations/bosch_smart_camera 301
 
 # Any trigger or condition without its own page shows an explanation instead of a plain 404.
 # Keep these rules below all other /triggers/ and /conditions/ redirects.
@@ -932,6 +963,12 @@ layout: null
 /actions/tts.microsoft_say /actions/tts.say/ 301
 /actions/tts.voicerss_say /actions/tts.say/ 301
 /actions/tts.yandextts_say /actions/tts.say/ 301
+
+# Deprecated Vallox actions, replaced by the fan presets and the fan speed number entities
+/actions/vallox.set_profile /integrations/vallox/#fan-presets 301
+/actions/vallox.set_profile_fan_speed_away /integrations/vallox/#number 301
+/actions/vallox.set_profile_fan_speed_boost /integrations/vallox/#number 301
+/actions/vallox.set_profile_fan_speed_home /integrations/vallox/#number 301
 
 # Any action without its own page shows an explanation instead of a plain 404.
 # Keep this rule last, so the specific action redirects above it keep working.

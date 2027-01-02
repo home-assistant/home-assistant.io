@@ -1,21 +1,19 @@
 ---
-title: BLUETTI Modbus
 description: Instructions on how to integrate a BLUETTI power station with Home Assistant over Modbus TCP.
-ha_categories:
-  - energy.solar_batteries
 ha_release: 2026.11
-ha_iot_class: Local Polling
-ha_config_flow: true
-ha_codeowners:
-  - '@chpego'
 ha_domain: bluetti_modbus
-ha_platforms:
-  - sensor
-ha_integration_type: device
-ha_quality_scale: bronze
 ---
 
 The **BLUETTI Modbus** {% term integration %} connects Home Assistant to your [BLUETTI](https://www.bluettipower.com/) power station over your own network, using the Modbus TCP interface built into the device. There is no account, no API key, and no cloud service involved, so your readings keep arriving in Home Assistant even when your internet connection or the BLUETTI cloud service is down.
+
+## Use cases
+
+With your power station in Home Assistant, you can:
+
+- Follow your solar production, your grid import and export, and the energy going in and out of the battery in the [energy dashboard](/home-energy-management/).
+- Run large loads, such as a water heater, while your solar panels produce a lot.
+- Get a notification when the power station loses the grid and runs off-grid.
+- Change the charge and discharge limits from an automation, for example to keep more charge in the battery in winter.
 
 ## Supported devices
 
@@ -26,8 +24,6 @@ This integration has been tested with, or reported to work on, the following pow
 During setup, the integration checks the model the device reports and refuses any other.
 
 Modbus TCP is available on devices that have a network connection. If you cannot find the setting on your device, updating its firmware usually adds it.
-
-EP2000 is not supported by this integration.
 
 ## Prerequisites
 
@@ -40,12 +36,14 @@ Modbus TCP support is only available on some device models and firmware versions
 1. Make sure the computer you are using is on the same network as the device.
 2. Find the device's IP address on the network configuration page of the BLUETTI app.
 3. Open that IP address in a browser to reach the device's local web page.
-4. Sign in. The username is `admin`; the password is your BLUETTI app password, or blank if you never set one.
+4. Sign in. The username is `admin`; the password is the device's Bluetooth password set in the BLUETTI app, or blank if you never set one. It is not your BLUETTI account password.
 5. Go to **Settings** > **Modbus TCP**, turn on **Enable**, set **Port** to `502`, and select **Settings** to save.
 
 You also need the hostname or IP address of the device on your network. Giving the device a fixed address in your router keeps Home Assistant pointed at the right one.
 
 {% include integrations/config_flow.md %}
+
+Once Modbus TCP is enabled, a Balco 260 on your network is discovered automatically and shows up under {% my integrations title="**Settings** > **Devices & services**" %} as discovered. A discovered power station is reached on port `502` with device ID `1`, the BLUETTI defaults. If yours uses other settings, add it manually with the fields below. When a power station you added on port `502` with device ID `1` announces itself at a new IP address and answers there, Home Assistant updates its entry.
 
 {% configuration_basic %}
 Host:
@@ -53,19 +51,31 @@ Host:
 Port:
   description: "The port the device listens on for Modbus requests. The BLUETTI default is `502`."
 Device ID:
-  description: "The Modbus device ID of the power station, as configured on the device itself. The default is `1`. You only need to change this if your device was given another ID."
+  description: "The Modbus device ID of the power station. The BLUETTI default is `1`, and the device's web page has no setting to change it. Keep `1` unless you know your device uses another ID."
 {% endconfiguration_basic %}
+
+You change the host, port, or device ID later, for example after your power station gets a new IP address. Go to {% my integrations title="**Settings** > **Devices & services**" %}. From the listed integrations, select **BLUETTI Modbus**, select **Menu** {% icon "mdi:dots-vertical" %} and then **Reconfigure**.
 
 ## Supported functionality
 
-Your power station is added as a single device.
+Your power station is added as a device, with its built-in battery as a child device named **Built-in battery**. The built-in battery is part of the power station, so its device page shows no serial number or firmware version. When you target the power station in an automation, its built-in battery is included.
 
 ### Sensors
 
-- **Battery voltage**: The battery's voltage.
-- **Battery current**: The battery's current. The device only reports its magnitude, so it reads the same whether the battery is charging or discharging.
-- **Battery SoC**: The battery's present charge level.
-- **Total battery charged energy**, **Total battery discharged energy**: Lifetime battery energy counters, in Wh.
+On the **Built-in battery** device:
+
+- **Voltage**: The battery's voltage.
+- **Current**: The battery's current. The device only reports its magnitude, so it reads the same whether the battery is charging or discharging.
+- **SoC**: The battery's present charge level.
+- **Total charged energy**, **Total discharged energy**: Lifetime battery energy counters, in Wh.
+
+The following are added as diagnostic entities on the **Built-in battery** device: **SoH**, **Cycle count**, **Cell count**, **Temperature sensor count**.
+
+On the power station:
+
+- **Total battery SoC**: The charge level across all battery packs, the built-in one included.
+- **Battery status**: Whether the batteries are idle, charging, or discharging.
+- **Time to full charge**, **Time to empty**: The device's own estimates. Time to full charge is only shown while the batteries charge, and time to empty while they discharge. The device does not update them otherwise.
 - **AC output power**, **AC output voltage**, **AC output current**, **Total AC output energy**: What the device is feeding to AC loads.
 - **PV 1 input voltage**, **PV 1 input current**, **PV 1 input power**, and the same for **PV 2** to **PV 4**: Each of the four solar inputs (MPPT trackers). An input with no panel connected reads 0.
 - **PV AC power**, **PV AC energy**, **Total PV input power**, **Total PV input energy**: Combined solar production.
@@ -74,27 +84,152 @@ Your power station is added as a single device.
 - **Inverter status**: The inverter's current status.
 - **Inverter voltage**, **Inverter current**, **Total inverter power**: The inverter's output. The power is negative while the inverter charges the battery.
 
-The following are added as diagnostic entities: **Battery SoH**, **Battery cycle count**, **Cell count**, **Temperature sensor count**, **Inverter count**, **PV 1 input type** to **PV 4 input type**, **DC PV input count**.
+The following are added as diagnostic entities on the power station: **Total battery SoH**, **Battery pack count**, **Inverter count**, **PV 1 input type** to **PV 4 input type**, **DC PV input count**.
 
-The device's charge limits (max charge / min discharge SoC) and its AC output, grid charging, and grid feed-in switches are not exposed by this integration yet, not even as read-only entities. See [Known limitations](#known-limitations) for the full list.
+Some sensors are disabled by default, because few people need them. This applies to sensors the integration adds from this release on: the sensors you already have keep their current setting. To use a disabled sensor, enable it in its entity settings:
 
-The device page links to the power station's own web interface. The serial number appears on the device's info page too, alongside the ARM, DSP, and IoT module firmware versions ({% my integrations title="**Settings** > **Devices & services**" %}, select the integration entry, then the device) - neither is a sensor.
+- On the power station: **Grid frequency**, **Inverter voltage**, **Inverter current**, **Inverter count**, **DC PV input count**, and **PV 1 input type** to **PV 4 input type**.
+- On the **Built-in battery** device: **Cell count** and **Temperature sensor count**.
+
+The device page links to the power station's own web interface. The serial number appears on the device's info page too, alongside the ARM, DSP, and IoT module firmware versions, and the built-in battery's BMS firmware version when the device reports one ({% my integrations title="**Settings** > **Devices & services**" %}, select the integration entry, then the device) - neither is a sensor.
+
+### Binary sensors
+
+On the power station:
+
+- **Inverter fault**: On while the device reports an inverter fault, including a code that BLUETTI's table does not list.
+- **Inverter warning**: On while the device reports an inverter warning, including a code that BLUETTI's table does not list. It stays on while the power station is not connected to the grid (E127).
+
+The power station also has one diagnostic entity for each code in BLUETTI's [fault and alarm table](https://github.com/bluetti-official/bluetti-modbus-tcp-slave/blob/b96ba38ebd8306dd76c9eeb3951983643538c2f1/doc/Bluetti-Modbus-Open-Protocol-Fault-and-Alarm-Table.xlsx): 53 faults and 11 warnings. There is one more for warning **E127: grid not connected**, which the table leaves out but the BLUETTI app shows. Each is named after the code the BLUETTI app shows, for example **E012: main relay failure**. These entities are disabled by default, so enable the ones you want to follow. The integration diagnostics also list, by name, the codes active when you download them.
+
+A fault or warning that clears between two polls is not seen.
+
+### Controls
+
+- **Charge limit**, **Discharge limit**: The battery levels the power station stops charging at, and stops discharging at. Both accept 5 to 100 %.
+- **Working mode**: The power station's working mode, as in the BLUETTI app: **Self-consumption**, **Backup**, or **Custom**. A mode Home Assistant does not know shows as unknown. On a firmware that does not report the working mode, the entity is unavailable.
+
+The charge and discharge limits are configuration entities. The controls are read every 60 seconds, so a change made in the BLUETTI app shows up within a minute. They are unavailable while the power station cannot be read.
+
+### Expansion packs
+
+Each BC260 expansion pack is added as a device of its own, **Expansion pack 1** to **Expansion pack 5**, under the power station. It has the same sensors as the **Built-in battery** device: voltage, current, SoC, SoH, cycle count, cell and temperature sensor counts, and charged and discharged energy. As on the built-in battery, the cell and temperature sensor counts are disabled by default. A pack is added as soon as it reports data, including one attached later. A pack is numbered after its slot. Its entities follow it by its serial number, even if it moves to another slot; the number in its name is updated the next time the integration is reloaded. Its device page shows the pack's firmware version.
+
+A pack that is no longer attached is removed, once all the packs the power station counts report their data. If another pack stays silent, delete the detached one from its device page instead. If you attach it again later, it is added back.
+
+## BLUETTI Modbus automation examples
+
+Use your solar production to run a load, or get a notification when the grid goes down. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Running a water heater on solar power
+
+Use your solar production while it is high. This automation turns on a water heater once the solar panels have produced more than 1500 W for 10 minutes, and turns it off once production has stayed below 800 W for 10 minutes.
+
+- **Trigger**: Numeric state: **Total PV input power** above 1500 for 10 minutes
+  - **Trigger ID**: high
+- **Trigger**: Numeric state: **Total PV input power** below 800 for 10 minutes
+  - **Trigger ID**: low
+- **Action**: If-then
+  - **If**: Triggered by high
+  - **Then**: Turn on switch
+    - **Target**: Water heater (`switch.water_heater`)
+  - **Else**: Turn off switch
+    - **Target**: Water heater (`switch.water_heater`)
+
+{% details "YAML example for running a water heater on solar power" %}
+
+Replace `sensor.balco_260_total_pv_input_power` and `switch.water_heater` with the entity IDs of your own sensor and switch, and adjust the power levels to your solar panels and your water heater.
+
+{% example %}
+automation: |
+  alias: "Run the water heater on solar power"
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.balco_260_total_pv_input_power
+      above: 1500
+      for:
+        minutes: 10
+      id: "high"
+    - trigger: numeric_state
+      entity_id: sensor.balco_260_total_pv_input_power
+      below: 800
+      for:
+        minutes: 10
+      id: "low"
+  actions:
+    - if:
+        - condition: trigger
+          id: "high"
+      then:
+        - action: switch.turn_on
+          target:
+            entity_id: switch.water_heater
+      else:
+        - action: switch.turn_off
+          target:
+            entity_id: switch.water_heater
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Getting a notification when the power station goes off-grid
+
+Know when the grid goes down. This automation sends a notification when the inverter starts to run off-grid. It skips a change from unavailable, so a short connection drop during an outage does not send the notification again. An outage that starts while the power station is unavailable is not reported either.
+
+- **Trigger**: State: **Inverter status** changes to Off-grid or Off-grid (abnormal)
+  - **From (exclude)**: Off-grid, Off-grid (abnormal), Unavailable, Unknown
+- **Action**: Send a notification message
+  - **Target**: My phone (`notify.my_phone`)
+  - **Message**: The power station is running off-grid.
+
+{% details "YAML example for getting a notification when the power station goes off-grid" %}
+
+Replace `sensor.balco_260_inverter_status` and `notify.my_phone` with the entity IDs of your own sensor and notification target.
+
+{% example %}
+automation: |
+  alias: "Notify when the power station goes off-grid"
+  triggers:
+    - trigger: state
+      entity_id: sensor.balco_260_inverter_status
+      not_from:
+        - "off_grid"
+        - "abnormal_off_grid"
+        - "unavailable"
+        - "unknown"
+      to:
+        - "off_grid"
+        - "abnormal_off_grid"
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_phone
+      data:
+        message: "The power station is running off-grid."
+{% endexample %}
+
+{% enddetails %}
 
 ## Data updates
 
-The **BLUETTI Modbus** integration {% term polling polls %} the device every 30 seconds. This device's Modbus TCP interface has been found to become unresponsive when polled more often, so the interval is not configurable.
+The **BLUETTI Modbus** integration {% term polling polls %} the device every 15 seconds. This device's Modbus TCP interface has been found to become unresponsive when polled more often, so the interval is not configurable.
 
 Home Assistant keeps one Modbus connection per address and shares it between the integrations that use it. If the device does not answer a poll, its {% term entity entities %} become unavailable. Home Assistant does not keep showing the last known reading as if it were current.
+
+The expansion packs are read with each poll. A pack that does not answer only makes its own entities unavailable.
 
 ## Known limitations
 
 ### Controls and sensors
 
-- Only sensors are provided by this integration today. The writable settings (AC output, grid charging, grid feed-in), the charge limit values, and the fault/warning bits as proper binary sensors are not available yet.
+- The AC output cannot be switched from Home Assistant yet.
+- Grid charging and grid feed-in are not available yet. The power station's working mode can undo a change made outside the BLUETTI app.
 
 ### Battery packs
 
-- The battery pack summary (charge level and state of health across all packs, the pack count, the battery status, and the time to full or empty) is not available yet, and neither are BC260 expansion packs.
+- A BC260 expansion pack that the power station knows but that reports nothing answers with its serial number only. It is not added until it reports data, and if it was added before, its entities are unavailable until it reports again. BLUETTI has confirmed this as a firmware issue.
 
 ### Phase measurements
 
@@ -102,8 +237,6 @@ Home Assistant keeps one Modbus connection per address and shares it between the
 
 ### Connection management
 
-- The device is not discovered automatically yet; add it by its address.
-- There is no way yet to change a device's address, port, or device ID without removing and re-adding the integration.
 - Home Assistant identifies the device by its serial number: if the address ends up reassigned to a different physical unit, entities go unavailable instead of silently showing the wrong device's data, and the Home Assistant log says why.
 - A device accepts a limited number of Modbus TCP connections at the same time. If another system on your network already polls the device, Home Assistant may not be able to connect.
 
@@ -120,7 +253,7 @@ If setup or a later poll cannot reach the device, work through the following ste
 
 ### Entities are unavailable for a short time
 
-About once an hour, the device drops its Modbus connection or answers a request with a damaged reply. The integration retries at once and reconnects if needed. If that still fails, the entities show as unavailable until the next poll, 30 seconds later. No action is needed.
+About once an hour, the device drops its Modbus connection or answers a request with a damaged reply. The integration retries at once and reconnects if needed. If that still fails, the entities show as unavailable until the next poll, 15 seconds later. No action is needed.
 
 ### The device is not a supported model
 
@@ -130,9 +263,59 @@ Setup stops with this error when the device at that address does not report itse
 
 Setup stops with this error when the device answers but reports no serial number, which Home Assistant needs to tell your power station apart from any other. Restart the power station and try again.
 
-### A different device answers at the address
+{% details "The firmware version of the built-in battery could not be read" %}
 
-If the entities are unavailable and the Home Assistant log says a different device answers at the address, the power station this entry was set up for has moved or been replaced. Its entities stay unavailable until it answers at that address again. If it has moved, remove the integration entry and add the power station again at its new address.
+### Symptom: "The firmware version of the built-in battery could not be read from the BLUETTI power station."
+
+The integration entry shows this error and keeps retrying setup.
+
+#### Description
+
+During setup, Home Assistant reads the firmware version of the built-in battery from the power station. The power station did not answer this request.
+
+#### Resolution
+
+Home Assistant retries the setup automatically. If the error doesn't go away, follow the steps in [The device cannot be reached](#the-device-cannot-be-reached).
+
+{% enddetails %}
+
+{% details "A different device answers at the address" %}
+
+### Symptom: The entities are unavailable and the log mentions a different device
+
+The entities of this entry are unavailable, and the Home Assistant log says a different device answers at the address.
+
+#### Description
+
+Home Assistant recognizes your power station by its serial number, not by its address. The power station this entry was set up for has moved or been replaced, and another device now answers at its address. The entities stay unavailable until the power station answers at that address again.
+
+#### Resolution
+
+If the power station is set up on port `502` with device ID `1`, Home Assistant updates the address once the power station announces itself at the new one. Otherwise:
+
+1. Find the new address of your power station, for example by looking it up in your router.
+2. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
+3. From the listed integrations, select **BLUETTI Modbus**, select **Menu** {% icon "mdi:dots-vertical" %} and then **Reconfigure**.
+4. Enter the new address, and select **Submit**.
+
+{% enddetails %}
+
+{% details "Reconfiguring reports a different serial number" %}
+
+### Symptom: "The power station at this address has a different serial number than expected. Make sure you enter the address for the correct power station."
+
+When you reconfigure the entry, the flow stops with this error.
+
+#### Description
+
+Home Assistant recognizes your power station by its serial number, not by its address. The power station answering at the new address is not the one this entry was set up for.
+
+#### Resolution
+
+1. Check that you entered the address and device ID of the right power station.
+2. To add a different power station, set it up as a new entry instead.
+
+{% enddetails %}
 
 ## Removing the integration
 

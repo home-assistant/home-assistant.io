@@ -2,6 +2,7 @@
 title: "Get lock info"
 action: matter.get_lock_info
 domain: matter
+response: required
 description: "Returns the capabilities of a Matter lock."
 related_actions:
   - matter.get_lock_users
@@ -10,8 +11,6 @@ related_actions:
 ---
 
 Use this action to find out what a Matter lock supports, such as the credential types it accepts, how many users it can hold, and its PIN length limits. A common use is to check a lock's capabilities before you start adding users or credentials.
-
-This action returns its result in a response variable, which you can use in later steps of the same automation or script.
 
 {% include actions/ui_header.md %}
 
@@ -45,9 +44,11 @@ action: |
 
 This action has no options.
 
-{% include actions/targets.md %}
+{% include actions/targets.md entity_type="Matter lock" example="lock.front_door" %}
 
 ## Response data
+
+{% include actions/response.md %}
 
 The action returns the capabilities of the lock. The response includes the following fields:
 
@@ -61,6 +62,12 @@ The action returns the capabilities of the lock. The response includes the follo
 - `max_pin_length`: The maximum allowed PIN length.
 - `min_rfid_length`: The minimum allowed RFID length.
 - `max_rfid_length`: The maximum allowed RFID length.
+- `supports_week_day_schedules`: Whether the lock supports week day access schedules. See [Set week day schedule](/actions/matter.set_week_day_schedule/).
+- `max_week_day_schedules_per_user`: The maximum number of week day schedules each user can have.
+- `supports_year_day_schedules`: Whether the lock supports year day access schedules. See [Set year day schedule](/actions/matter.set_year_day_schedule/).
+- `max_year_day_schedules_per_user`: The maximum number of year day schedules each user can have.
+- `supports_holiday_schedules`: Whether the lock supports holiday schedules. See [Set holiday schedule](/actions/matter.set_holiday_schedule/).
+- `max_holiday_schedules`: The maximum number of holiday schedules the lock can hold.
 
 Fields that the lock does not report are returned without a value.
 

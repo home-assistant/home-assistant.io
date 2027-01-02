@@ -1,21 +1,7 @@
 ---
-title: IKEA Idasen Desk
 description: Control and monitor your IKEA Idåsen standing desk.
-ha_iot_class: Local Push
-ha_config_flow: true
 ha_release: '2023.10'
-ha_categories:
-  - health_wellbeing
 ha_domain: idasen_desk
-ha_bluetooth: true
-ha_platforms:
-  - button
-  - cover
-  - sensor
-ha_integration_type: device
-ha_codeowners:
-  - '@abmantis'
-ha_quality_scale: bronze
 ---
 
 The **IKEA IDÅSEN** {% term integration %} allows you to connect your [IKEA Idåsen](https://www.ikea.com/us/en/cat/idasen-system-47424/) motorized desk to Home Assistant, making it possible to control the desk height and also monitor height changes from the physical controller.
@@ -35,7 +21,7 @@ Also, if not using an ESPHome Bluetooth Proxy, you may experience the desk becom
 Home Assistant will display a list of addresses of the available desks, and you just need to select the one you want to add. Repeat the process to add more than one desk.
 
 {% note %}
-If you see an "No unconfigured devices found" message, make sure that the desk is in Bluetooth pairing mode. For that, press the small button with the Bluetooth logo on the controller until it starts blinking (about 3 seconds).
+If you see a "No unconfigured devices found" message, make sure that the desk is in Bluetooth pairing mode. For that, press the small button with the Bluetooth logo on the controller until it starts blinking (about 3 seconds).
 {% endnote %}
 
 ## Connect/Disconnect buttons

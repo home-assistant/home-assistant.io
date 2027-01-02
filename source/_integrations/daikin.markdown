@@ -1,21 +1,7 @@
 ---
-title: Daikin AC
 description: Instructions on how to integrate Daikin AC devices with Home Assistant.
-ha_categories:
-  - climate.heat_pumps_air_conditioning
 ha_release: 0.59
-ha_iot_class: Local Polling
-ha_config_flow: true
-ha_codeowners:
-  - '@fredrike'
 ha_domain: daikin
-ha_zeroconf: true
-ha_platforms:
-  - climate
-  - diagnostics
-  - sensor
-  - switch
-ha_integration_type: device
 ---
 
 The **Daikin** {% term integration %} integrates Daikin air conditioning systems into Home Assistant.
@@ -108,6 +94,8 @@ The `daikin` sensor platform integrates Daikin air conditioning systems into Hom
 - Hourly energy consumption in cool mode
 - Hourly energy consumption in heat mode
 - Today's total energy consumption (updated hourly, resets at 00:00)
+- Heat exchanger temperature (diagnostic, disabled by default)
+- Fan speed (diagnostic, disabled by default)
 
 The integration displays the following parameters for the outdoor compressor:
 
@@ -119,6 +107,8 @@ The integration displays the following parameters for the outdoor compressor:
 {% note %}
 
 - Some models only report outside temperature when they are turned on.
+- The heat exchanger temperature and fan speed are only available on BRP069 controllers that report this data. These controllers can also report the outside temperature while the unit is off.
+- The fan speed is the raw value reported by the unit. Its unit of measurement is not known.
 - Some models do not have humidity sensor.
 - Some models do not report the power/energy consumption.
 - Some models do not report the compressor frequency.
@@ -167,3 +157,9 @@ Currently known region codes:
 If you experience problems with certain apps such as the Daikin ONECTA, try setting a lowercase region code (for example, `eu`).
 
 {% include integrations/actions.md %}
+
+## Removing the integration
+
+This integration follows standard integration removal. No extra steps are required.
+
+{% include integrations/remove_device_service.md %}

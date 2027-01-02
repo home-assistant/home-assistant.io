@@ -1,25 +1,7 @@
 ---
-title: Huawei LTE
 description: Instructions on how to integrate Huawei LTE router and modem devices with Home Assistant.
-ha_categories:
-  - computers_network.routers_network
 ha_release: 0.79
-ha_iot_class: Local Polling
-ha_config_flow: true
-ha_codeowners:
-  - '@fphammerle'
 ha_domain: huawei_lte
-ha_ssdp: true
-ha_platforms:
-  - binary_sensor
-  - button
-  - device_tracker
-  - diagnostics
-  - notify
-  - select
-  - sensor
-  - switch
-ha_integration_type: device
 ---
 
 The **Huawei LTE** router and modem {% term integration %} for Home Assistant allows you to observe and control [Huawei LTE devices](https://consumer.huawei.com/en/routers/).
@@ -33,6 +15,7 @@ There is currently support for the following platforms within Home Assistant:
 - Binary sensor - mobile and Wi-Fi connection status, SMS storage full/not
 - Button - clear traffic statistics, restart
 - Select - preferred network mode
+- Event - SMS received
 
 ## Setup
 
@@ -61,7 +44,7 @@ enabled by default:
 - mobile connection binary sensor
 - device tracker entries
 
-The rest are added to the entity registry, but [disabled by default](/docs/configuration/customizing-devices/#disabling-or-enabling-an-entity).
+The rest are added to the entity registry, but [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
 
 Support for different categories of information and thus available
 entities varies by device model and firmware version.
@@ -93,6 +76,89 @@ Unauthenticated mode:
 {% endconfiguration_basic %}
 
 {% include integrations/actions.md %}
+
+## SMS received event
+
+The integration can create an **SMS received** {% term event %} {% term entity %} for each router.
+It triggers when a new message arrives in the router inbox, so you can react to it in an automation.
+
+The entity is disabled by default, and it's only available in authenticated mode.
+Home Assistant reads the router inbox only while the entity is enabled.
+
+To enable the entity:
+
+1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
+2. Select the **Huawei LTE** integration, then select your router.
+3. Select the link with the number of disabled entities, for example, **+1 disabled entity**. Then select **SMS received**.
+4. Select **Settings** {% icon "mdi:cog-outline" %}, turn on **Enabled**, and select **Update**.
+
+The event has these attributes:
+
+- `event_type`: Always `received`, shown as **Received** in the UI.
+- `sms_id`: The ID of the message on the router. For a long message, it's the first ID in `sms_ids`. It's `None` if `sms_ids` is empty.
+- `sms_ids`: The IDs of all the parts of the message, to use with the **Delete SMS** and **Mark SMS as read** actions. A short message has one ID. The list only includes parts that are still among the messages read at the latest check, so it can be empty.
+- `phone`: The sender of the message.
+- `content`: The text of the message.
+- `date`: The date and time of the message, as reported by the router.
+
+Home Assistant doesn't store `phone` and `content` in the history.
+It does keep the latest event, so the entity can be restored after a restart.
+
+## Huawei LTE automation examples
+
+Use the **SMS received** event entity to act on the text messages your router receives. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Forwarding incoming SMS messages to your phone
+
+Read the messages your router receives, wherever you are.
+
+- **Trigger**: Event received
+  - **Target**: SMS received (`event.e3372_sms_received`)
+  - **Event type**: Received
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Title**: The sender of the message, using the template from the YAML example
+  - **Message**: The text of the message, using the template from the YAML example
+- **Mode**: Queued
+
+{% details "YAML example for forwarding incoming SMS messages" %}
+
+Replace `event.e3372_sms_received` with the entity ID of your router's **SMS received** entity, and `notify.my_device` with the one of your notification device.
+
+{% example %}
+automation: |
+  alias: "Forward incoming SMS"
+  triggers:
+    - trigger: event.received
+      target:
+        entity_id: event.e3372_sms_received
+      options:
+        event_type:
+          - received
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
+      data:
+        title: >
+          SMS from {{ trigger.to_state.attributes.phone }}
+        message: >
+          {{ trigger.to_state.attributes.content }}
+  mode: queued
+{% endexample %}
+
+{% enddetails %}
+
+## Known limitations
+
+- Home Assistant checks for new messages every 30 seconds.
+- Messages that arrive while Home Assistant isn't running, or before the first check after a start, don't trigger the event.
+- Only the 20 newest messages are read at each check, and each part of a long message counts. If more arrive between two checks, some don't trigger the event.
+- A long SMS that the router stores in several parts triggers one event with the full text. Home Assistant waits until a check finds no new parts, which delays the event by about 30 seconds. Other messages aren't delayed.
+- The parts of a long SMS are matched by sender and date. A part that arrives after the event triggers another event.
+- If you reload the integration or restart Home Assistant while it's waiting for parts, that message doesn't trigger the event.
 
 ## Tested devices
 

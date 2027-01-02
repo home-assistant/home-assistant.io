@@ -1,19 +1,12 @@
 ---
-title: Home Assistant Core
 description: Set up core Home Assistant settings, automation triggers, and generic actions.
 ha_release: 0.0
-ha_quality_scale: internal
-ha_codeowners:
-  - '@home-assistant/core'
 ha_domain: homeassistant
-ha_platforms:
-  - scene
-ha_integration_type: system
 related:
   - docs: /docs/configuration/basic/
     title: Basic information
   - docs: /docs/configuration/
-  - docs: /docs/configuration/customizing-devices/
+  - docs: /docs/configuration/customizing-entities/
 ---
 
 The **Home Assistant Core** {% term integration %} provides generic implementations like the generic `homeassistant.turn_on` action.
@@ -138,7 +131,7 @@ country:
   required: false
   type: string
 debug:
-  description: Enable Home Assistant's built-in debug, which can help locate misbehaving integrations by enabling run-time checks for implementation errors. It can block many unsafe thread operations from crashing the system. Enabling debug has a slight performance impact on the system and is not recommended for long-term use.
+  description: Turns on extra checks that report programming errors in integrations to the log. Meant for developers. To get more detailed log messages from an integration, use [debug logging](/docs/configuration/troubleshooting/#enabling-debug-logging) instead.
   required: false
   type: boolean
   default: false
@@ -153,7 +146,7 @@ webrtc:
 The Home Assistant Core integration is also responsible for entity settings.
 By default, all of your devices will be visible and have a default icon determined by their domain. You can customize the look and feel of your front page by altering some of these parameters. This can be done by overriding attributes of specific entities.
 
-Most of these settings can be changed from the UI. For the detailed steps, refer to [Customizing entities](/docs/configuration/customizing-devices/).
+Most of these settings can be changed from the UI. For the detailed steps, refer to [Customizing entities](/docs/configuration/customizing-entities/).
 
 If you prefer editing in YAML, you can define your general settings in the {% term "`configuration.yaml`" %} file.
 
@@ -161,7 +154,7 @@ If you prefer editing in YAML, you can define your general settings in the {% te
 
 {% configuration customize %}
 friendly_name:
-  description: Name of the entity as displayed in the UI.
+  description: "Sets the `friendly_name` state attribute of the entity. [Templates](/docs/templating/) and some integrations use this attribute. The UI shows this name only for entities without a [unique ID](/faq/unique_id/). To rename an entity that has a unique ID, use the UI instead, as described in [Changing the attributes of an entity](/docs/configuration/customizing-entities/#changing-the-attributes-of-an-entity)."
   required: false
   type: string
 entity_picture:
@@ -183,7 +176,7 @@ device_class:
   type: device_class
   default: None
 unit_of_measurement:
-  description: Defines the units of measurement, if any. This will also influence the graphical presentation in the history visualization as continuous value. Sensors with missing `unit_of_measurement` are showing as discrete values.
+  description: Defines the units of measurement, if any. For a sensor with a `device_class`, the unit must be one of the [units listed for that device class](/integrations/sensor/#list-of-available-device-classes). This will also influence the graphical presentation in the history visualization as continuous value. Sensors with missing `unit_of_measurement` are showing as discrete values.
   required: false
   type: string
   default: None
@@ -228,6 +221,7 @@ homeassistant:
 
   customize:
     # Add an entry for each entity that you want to overwrite.
+    # The UI shows friendly_name only for entities without a unique ID.
     thermostat.family_room:
       entity_picture: https://example.com/images/nest.jpg
       friendly_name: Nest
@@ -310,13 +304,11 @@ homeassistant:
 
 Some changes only take effect after Home Assistant restarts, like an update of a custom integration, or a setting that is only read at startup. On Home Assistant OS, some updates also need the system to reboot, like an update of Home Assistant OS itself.
 
-When that is the case, administrators see a bar at the top of the screen, saying Home Assistant needs to be restarted, or the system needs to be rebooted. A reboot restarts Home Assistant as well, so when both are pending, the bar only shows the reboot.
+When that is the case, administrators see a notice at the top of the {% my config title="**Settings**" %} page. For a restart, the notice also lists the integrations that requested it. A reboot restarts Home Assistant as well, so when both are pending, the notice only shows the reboot. The **Settings** item in the sidebar counts the notice too.
 
-- Select **Restart** or **Reboot** to open the restart dialog, where you confirm the restart or reboot.
-- Select **Later** to hide the bar for now. This hides it for every administrator, on every device. A hidden restart bar comes back once another integration asks for a restart. A hidden reboot bar only comes back once a new reboot is needed.
-- Under {% my config title="**Settings**" %}, the bar always shows. When it shows a restart, it also lists the integrations that requested it. The **Settings** item in the sidebar also counts it.
+To restart or reboot, select **Restart** or **Reboot** in the notice, then confirm.
 
-The restart or reboot stays pending until it is done, also when you select **Later**. To act on it in your automations, use the [Restart required](/triggers/homeassistant.restart_required/) and [Host reboot required](/triggers/homeassistant.host_reboot_required/) triggers, and the [Restart required](/conditions/homeassistant.restart_required/) and [Host reboot required](/conditions/homeassistant.host_reboot_required/) conditions.
+The notice stays until the restart or reboot is done. To act on it in your automations, use the [Restart required](/triggers/homeassistant.restart_required/) and [Host reboot required](/triggers/homeassistant.host_reboot_required/) triggers, and the [Restart required](/conditions/homeassistant.restart_required/) and [Host reboot required](/conditions/homeassistant.host_reboot_required/) conditions.
 
 ## Home Assistant Core automation examples
 
