@@ -11,7 +11,7 @@ related:
     title: Create an AI personality
 ---
 
-The **OVHcloud AI Endpoints** {% term integration %} adds conversation agents and [AI tasks](/integrations/ai_task/) powered by [OVHcloud AI Endpoints](https://endpoints.ai.cloud.ovh.net/) to Home Assistant. OVHcloud AI Endpoints is a serverless inference platform that gives you access to a curated catalog of open-weight large language models hosted in Europe.
+The **OVHcloud AI Endpoints** {% term integration %} adds conversation agents and AI tasks powered by [OVHcloud AI Endpoints](https://endpoints.ai.cloud.ovh.net/) to Home Assistant. OVHcloud AI Endpoints is a serverless inference platform that gives you access to a curated catalog of open-weight large language models hosted in Europe.
 
 Controlling Home Assistant is done by providing the AI access to the **Device control** set of tools. You can control what devices and entities it can access from the {% my voice_assistants title="exposed entities page" %}. The AI can provide you with information about your devices and control them.
 
@@ -47,14 +47,14 @@ To change the API key later, go to {% my integrations title="**Settings** > **De
 
 ## Configuration options
 
-You can add conversation agents and AI tasks to the integration. Each one uses a model from your OVHcloud AI Endpoints catalog.
+You can add conversation agents and AI tasks to the integration. Each one uses a model from the OVHcloud AI Endpoints catalog.
 
 To add one, go to {% my integrations title="**Settings** > **Devices & services**" %}, open the **OVHcloud AI Endpoints** integration, and select **Add conversation agent** or **Add AI task**.
 Select a model that supports chat completions.
 
 {% configuration_basic %}
 Model:
-  description: "Required for conversation agents and AI tasks. Select a model from the OVHcloud AI Endpoints catalog. The list is not filtered by model capabilities. Select a model that supports chat completions. For details about a model, refer to the [OVHcloud AI Endpoints documentation](https://endpoints.ai.cloud.ovh.net/)."
+  description: "Required. Select a model from the OVHcloud AI Endpoints catalog. The list is not filtered by model capabilities. Select a model that supports chat completions. For details about a model, refer to the [OVHcloud AI Endpoints documentation](https://endpoints.ai.cloud.ovh.net/)."
 Instructions:
   description: "Conversation agents only. Instructions for how the agent should respond to your requests. The field uses [Home Assistant templating](/docs/templating/) and defaults to Home Assistant's standard instruction template."
 AI tools:
