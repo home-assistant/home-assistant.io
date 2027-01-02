@@ -516,7 +516,7 @@ Charge on solar lets your Tesla vehicle keep charging while your home has excess
 
 There's no separate upper limit entity for charge on solar. It reuses the vehicle's existing **Charge limit** number as the upper bound, so the lower limit can never be set above it. If you lower the charge limit below the current lower limit, the lower limit follows it down on the next update from the vehicle.
 
-For a vehicle [paired over Bluetooth](#bluetooth-vehicle-control), the switch and lower limit show the settings read from the vehicle, including changes made in the Tesla app. Home Assistant reads them when the vehicle wakes, when it returns after at least 20 minutes out of range, and every 20 minutes while it's awake. Reading them never wakes the vehicle. While the vehicle is asleep or out of range, both keep their last settings.
+For a vehicle [paired over Bluetooth](#bluetooth-vehicle-control), the switch and lower limit show the settings read from the vehicle, including changes made in the Tesla app. Home Assistant reads them when the vehicle wakes, when it returns after at least 20 minutes out of range, and every 20 minutes while it's awake. Reading them never wakes the vehicle. While the vehicle is asleep or out of range, both keep their last settings. A lower limit you set while charge on solar is off is kept until you turn it on.
 
 If you disable the Labs preview feature, or the `Vehicle commands` scope is no longer granted, both entities are removed until they become available again.
 
