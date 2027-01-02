@@ -588,3 +588,15 @@ The Matter Server app logs the interface it uses at startup: `Using 'INTERFACE_N
 - If you run the Matter Server in a container, set the primary interface with the `--primary-interface INTERFACE` command line option or the `PRIMARY_INTERFACE` environment variable, for example `eth0`. For details, refer to the [Matter Server Docker documentation](https://github.com/matter-js/matterjs-server/blob/main/docs/docker.md).
 
 {% enddetails %}
+
+## Removing the integration
+
+This integration follows standard integration removal.
+
+{% include integrations/remove_device_service.md %}
+
+If Home Assistant installed the Matter Server app the last time you set up the integration, it also tries to remove the app when you delete the integration.
+It stops the app, creates a backup of it, and then uninstalls it.
+If it can't stop the app or create the backup, it doesn't uninstall the app.
+To find the backup, go to {% my backup title="**Settings** > **System** > **Backups**" %} and select **Show all backups**.
+If the Matter Server app was already installed the last time you set up the integration, Home Assistant leaves it installed.
