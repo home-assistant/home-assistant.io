@@ -60,7 +60,7 @@ The encryption key is enough for the sensors. For SmartSolar and Blue Smart IP22
 
 The PIN is used once to pair and is not saved. Pairing uses the Bluetooth adapter of the computer Home Assistant runs on, so the charger must be in range of it.
 
-This adds the **Charge current limit** number entity, in amperes. The charger saves the limit, and keeps it after a restart.
+This adds the **Charge current limit** number entity, in amperes. The charger saves the limit and keeps it after a restart.
 
 ## Troubleshooting
 
@@ -77,10 +77,12 @@ If your device appears in Home Assistant but only shows a signal strength sensor
 2. Make sure no other device (such as a phone running VictronConnect) is actively connected to the device via Bluetooth, as this can prevent BLE advertisements from being sent.
 3. Make sure the [Bluetooth](/integrations/bluetooth) integration is set up and working.
 
-### Control cannot be turned on
+{% details "Control cannot be turned on" %}
 
 - **The charger is not paired yet**: Enter the Bluetooth PIN from the VictronConnect app.
 - **Could not connect to the charger**: Close the VictronConnect app on your phone, as the charger accepts one connection at a time. If that does not help, the signal may be too weak.
+
+{% enddetails %}
 
 ## Data updates
 
