@@ -9,6 +9,12 @@ This happens when any of the setup tasks fails to complete, this can be due to t
 
 ## The solution
 
+Before you restart the Supervisor, check its logs to find out which setup task failed.
+Go to {% my logs title="**Settings** > **System** > **Logs**" provider="supervisor" %} and select **Supervisor** in the top right if it isn't already selected.
+Look for errors from the time the Supervisor started.
+
+If you use the Home Assistant CLI, run `ha supervisor logs` to see the same logs.
+
 If the issue is related to DBUS, you will see an unsupported message about that as well; You can have a look [here][DBUS] on how to resolve that.
 
 If DBUS is not the problem, the first thing you should try is to restart the Supervisor.
