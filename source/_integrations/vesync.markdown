@@ -116,7 +116,7 @@ The main entity of each device, such as the fan, humidifier, light, or outlet sw
 ### Air fryers
 
 Each air fryer is added as a device with the following entities.
-On air fryers with two baskets, the button, number, select, and sensor entities are created once per basket, and their names start with **Basket 1** or **Basket 2**. The exceptions are **End basket sync**, which acts on both baskets, and **Active basket**, which covers the whole air fryer.
+On air fryers with two baskets, the button, number, select, and sensor entities are created once per basket, and their names start with **Basket 1** or **Basket 2**. The exceptions are **Send with basket sync**, **Send with basket match**, and **End basket sync**, which act on both baskets, and **Active basket**, which covers the whole air fryer.
 
 #### Binary sensors
 
@@ -138,6 +138,14 @@ On air fryers with two baskets, the button, number, select, and sensor entities 
 - **Send to fryer**
   - **Description**: Sends the selected cooking mode, temperature, and time to the air fryer. The air fryer shows the cook and starts when you press its start button.
   - **Remarks**: You can only send a cook while the basket is idle or has finished its cook. If the basket is cooking, paused, pulled out, or already waiting for the start button, stop the cook or put the basket back in first.
+- **Send with basket sync**
+  - **Description**: Sends the selected settings of each basket to the air fryer, so that both baskets finish at the same time. The basket with the shorter cooking time waits before it starts. The cook starts when you press the start button on the air fryer.
+  - **Available for**: Turbo Tower Pro Smart Air Fryer.
+  - **Remarks**: Both baskets must be idle or have finished their cook.
+- **Send with basket match**
+  - **Description**: Sends the selected settings of basket 1 to both baskets. The cook starts when you press the start button on the air fryer.
+  - **Available for**: Turbo Tower Pro Smart Air Fryer.
+  - **Remarks**: Both baskets must be idle or have finished their cook. The settings of basket 2 are ignored and stay as they are in Home Assistant.
 
 #### Numbers
 
