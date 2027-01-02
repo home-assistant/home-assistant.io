@@ -7,7 +7,9 @@ description: "Triggers when a Samsung TV device is requested to turn on."
 
 The **Device is requested to turn on** trigger fires when Home Assistant requests a Samsung TV to turn on. This happens when a turn-on action is called by an automation, a script, or from the UI, targeting a Samsung TV entity.
 
-Use it when the built-in Wake-on-LAN (WoL) support in the Samsung TV integration is not sufficient for your setup. For example, when the TV is connected to a smart strip, when WoL is not supported on the TV model, or when you want to run additional actions alongside the turn-on sequence, such as switching on a connected AV receiver or adjusting the room lighting.
+The Samsung Smart TV integration can't turn on the TV by itself, so you need this trigger to use the **Turn on media player** action.
+In the automation, add the actions that power on your TV, for example sending a Wake-on-LAN (WoL) packet or using HDMI-CEC.
+You can also run additional actions alongside the turn-on sequence, such as switching on a connected AV receiver or adjusting the room lighting.
 
 {% include triggers/ui_header.md %}
 
@@ -67,7 +69,8 @@ entity_id:
 
 - To turn on the TV from this trigger, add an action that can power on the TV, such as Wake-on-LAN, HDMI-CEC, or turning on a connected smart plug.
 - This trigger fires when the [Turn on media player](/actions/media_player.turn_on/) action is called targeting the TV entity, not when the TV turns on by itself (for example, after a power cut). It represents a request from Home Assistant, not a state change on the TV.
-- If the TV supports Wake-on-LAN (WoL) and it is enabled in the integration, Home Assistant will attempt WoL automatically without needing this trigger. Use this trigger only when you need to override or supplement that built-in behavior.
+- The integration doesn't send Wake-on-LAN packets by itself.
+  Without an automation that uses this trigger, the TV's media player doesn't support the **Turn on media player** action.
 - Set up the [Wake-on-LAN integration](/integrations/wake_on_lan/) before using this trigger to send a Wake-on-LAN packet manually.
 - The trigger does not include a **For at least** option or a **Trigger when** option, which means that it fires immediately on every turn-on request and targets a single device, not a group.
 - This trigger is the recommended way to handle Samsung TVs connected to a smart power strip, where the TV cannot be woken by WoL alone and the strip must be switched on first.
