@@ -66,6 +66,45 @@ The sensor names start with the value of `name` (default `google_wifi`), followe
 - **google_wifi_local_ip**: The IP address of the router's WAN connection.
 - **google_wifi_status**: Whether the router is **Online** or **Offline**.
 
+## Google Wifi automation examples
+
+You can use the Google Wifi sensors to find out when your router reports a firmware update. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %}.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Get a notification when new firmware is available
+
+When the new version sensor changes from **Latest** to a version number, Home Assistant shows a notification. Excluding **Unknown** and **Unavailable** prevents a lost connection from triggering the notification.
+
+- **Trigger**: State changed
+  - **Entity**: Google Wifi new version (`sensor.google_wifi_new_version`)
+  - **From**: `Latest`
+  - **To**: **Is not** > **Unknown** and **Unavailable**
+- **Action**: Create persistent notification
+  - **Message**: New firmware is available for your Google Wifi router.
+
+{% details "YAML example for a Google Wifi firmware notification" %}
+
+Replace the entity ID with the one for your new version sensor.
+
+{% example %}
+automation: |
+  alias: "Notify when Google Wifi firmware is available"
+  triggers:
+    - trigger: state
+      entity_id: sensor.google_wifi_new_version
+      from: "Latest"
+      not_to:
+        - "unknown"
+        - "unavailable"
+  actions:
+    - action: persistent_notification.create
+      data:
+        message: "New firmware is available for your Google Wifi router."
+{% endexample %}
+
+{% enddetails %}
+
 ## Data updates
 
 The integration polls the router every 30 seconds.
