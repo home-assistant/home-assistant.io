@@ -91,6 +91,9 @@ Use this procedure only if the following conditions are met:
    - **Command**: `auth reset --interactive`
    - This will display a list of users. Select your user and enter a new password when prompted.
    - Troubleshooting: If you see the message `zsh: command not found: auth`, you likely did not enter the command in the serial console connected to the device itself, but in the terminal within Home Assistant.
+   - On Home Assistant OS (including the OVA virtual appliance), the `auth` command is not available in the device console: entering it there shows `auth: not found`. In that case, use the `hass` command in the `homeassistant` container from the same console instead:
+     - `docker exec homeassistant hass --script auth --config /config list` lists all users.
+     - `docker exec homeassistant hass --script auth --config /config change_password USERNAME NEW_PASSWORD` sets the new password.
 4. You can now log in to Home Assistant using this new password.
 
 #### To reset a user's password, via the container command line
