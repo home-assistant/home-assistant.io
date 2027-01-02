@@ -97,8 +97,8 @@ If the TV supports UPnP, volume level and mute state are pushed to Home Assistan
 
 ### Turn on action
 
-The integration has no built-in way to turn on the TV, and it doesn't send Wake on LAN packets by itself.
-To turn on the TV from Home Assistant, set up an automation with the **Device is requested to turn on** trigger, as described below.
+The integration can't power on the TV directly, and it doesn't send Wake on LAN packets by itself.
+To turn on the TV from Home Assistant, set up an automation with the **Device is requested to turn on** trigger.
 Without this automation, the TV's media player doesn't support the **Turn on media player** action.
 
 You can create an automation from the user interface, from the device create a new automation and select the  **Device is requested to turn on** automation.
