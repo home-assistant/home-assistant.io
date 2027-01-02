@@ -44,7 +44,7 @@ There is currently support for the following Home Assistant Platforms:
 Depending on the player provider, additional platforms are supported: [Number, Select, Sensor, Switch, Text](#player-options).
 
 
-Music Assistant player entities support all of the Home Assistant [media player control actions](/integrations/media_player/#media-control-actions). Dashboard display entities support only media playback, media browsing, and turning off.
+Music Assistant player entities support all of the Home Assistant [media player control actions](/integrations/media_player/#list-of-actions). Dashboard display entities support only media playback, media browsing, and turning off.
 
 If using `media_player.play_media`, then note the `media_content_id` payload can be any of the following:
 
