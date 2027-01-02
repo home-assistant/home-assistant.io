@@ -14,7 +14,7 @@ Use cases for this integration include:
 - Sending notifications to the clock when events happen in your home, such as a doorbell ring, a delivery arrival, or a washing machine finishing.
 - Displaying a chart of recent energy usage, temperature, or any other numeric value from your home.
 - Controlling the device's brightness, volume, and Bluetooth state from automations.
-- Cycling through the clock's apps or dismissing notifications without touching the device.
+- Showing a specific app, cycling through the clock's apps, or dismissing notifications without touching the device.
 
 ## Supported devices
 
@@ -23,7 +23,7 @@ The following LaMetric devices are known to be supported:
 - [LaMetric TIME](https://lametric.com/)
 - [LaMetric SKY](https://lametric.com/)
 
-The screensaver time entities are not available on the LaMetric SKY. The volume and Bluetooth entities are only added when the device reports audio and Bluetooth support, which a LaMetric SKY on recent firmware does not.
+The app select and the screensaver time entities are not available on the LaMetric SKY. The volume and Bluetooth entities are only added when the device reports audio and Bluetooth support, which a LaMetric SKY on recent firmware does not.
 
 ## Prerequisites
 
@@ -74,6 +74,8 @@ When Home Assistant discovers your device, or asks you to re-authenticate it, it
 
 ### Selects
 
+- **App**
+  - **Description**: Show an app on the LaMetric device, and see which app it shows. The options are your apps, by the name they have in the LaMetric app, and in the order set there. An app you added more than once, like a second clock, is listed once for each time. If two have the same name, the later one gets a number, like **Clock 2**. Not available on the LaMetric SKY.
 - **Brightness mode**
   - **Description**: Choose whether the brightness is set manually or automatically based on ambient light.
   - **Entity category**: Configuration
