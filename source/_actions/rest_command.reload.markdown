@@ -9,6 +9,8 @@ related_actions:
 
 Use this action to load your [RESTful commands](/integrations/rest_command/) again, without restarting Home Assistant. Run it after you change the `rest_command` section of your YAML configuration so the changes take effect right away.
 
+When a user runs this action, they must be an administrator. Automatically triggered calls without a user context are unaffected. This requirement does not change who can run configured REST commands.
+
 {% include actions/ui_header.md %}
 
 To reload your RESTful commands from an automation or a script:
