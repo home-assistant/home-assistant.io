@@ -109,7 +109,7 @@ The light platform provides the following functionality:
 
 - turn an oven cavity light on or off
 - turn a microwave cavity light on or off
-- set the microwave hood light on models that have a hood light
+- turn the microwave hood light on or off, and set its brightness on models that support levels
 
 Ovens with two cavities have separate light entities for the upper and lower cavity.
 
