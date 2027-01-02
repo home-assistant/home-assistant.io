@@ -161,6 +161,7 @@ The new sensor doesn't add the unmeasured solar back, so it shows 0, not your ac
 
 These are the entities available in the Teslemetry integration. Not all entities are enabled by default, and not all values are always available.
 Entities in the device tracker platform specifically require the `Vehicle location` scope, and will appear unavailable otherwise.
+The Supercharger sensors require the `Vehicle Charging Management` scope. All except **Supercharger energy** are only created after the vehicle's first Supercharger session. Sessions billed by the minute have no energy value, so **Supercharger energy** doesn't include them.
 The **Charge on solar** switch and **Charge on solar lower limit** number are part of a Labs preview feature and only appear once you enable it, as described in [Charge on solar](#charge-on-solar) below.
 The **Enable keep accessory power** and **Disable keep accessory power** buttons are only created for vehicles on firmware 2025.38 or newer. The **Start battery preconditioning** and **Stop battery preconditioning** buttons are only created for vehicles on firmware 2026.44 or newer.
 
@@ -312,6 +313,10 @@ Only vehicle controls send commands over Bluetooth. While a paired vehicle that 
 |Sensor|HVAC power state|No|Streaming|No|
 |Sensor|Ideal battery range|No|Both|No|
 |Sensor|Inside temperature|Yes|Both|No|
+|Sensor|Last Supercharger cost|Yes|History|No|
+|Sensor|Last Supercharger energy|Yes|History|No|
+|Sensor|Last Supercharger location|Yes|History|No|
+|Sensor|Last Supercharger session|Yes|History|No|
 |Sensor|Left temperature request|No|Streaming|No|
 |Sensor|Lifetime energy gained regen|No||No|
 |Sensor|Miles since reset|No||No|
@@ -354,6 +359,8 @@ Only vehicle controls send commands over Bluetooth. While a paired vehicle that 
 |Sensor|Shift state|No|Both|No|
 |Sensor|Speed|No|Both|No|
 |Sensor|State of charge at arrival|No|Both|No|
+|Sensor|Supercharger cost (one per currency)|Yes|History|No|
+|Sensor|Supercharger energy|Yes|History|No|
 |Sensor|Time at arrival|Yes|Both|No|
 |Sensor|Time at full charge|Yes|Both|No|
 |Sensor|Time to arrival|Yes|Both|No|
@@ -654,6 +661,7 @@ Teslemetry delivers data by streaming or polling, depending on the product. The 
 - **Polling**: the value comes from Teslemetry's cached vehicle data.
 - **Both**: the value can arrive by streaming or polling, depending on the vehicle and its configuration.
 - **Local**: the value is polled directly from your Powerwall over your local network. These entities only exist for energy sites paired for [local Powerwall control](#local-powerwall-control).
+- **History**: the value is read from Tesla's Supercharger history when Home Assistant starts, and every 6 hours.
 - **—** (em dash): the entity does not report data. Buttons send commands, so they have no data source.
 
 ### Vehicle data
