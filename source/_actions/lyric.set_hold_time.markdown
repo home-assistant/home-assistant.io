@@ -56,7 +56,7 @@ time_period:
     How long to keep the current target temperature. For a list of all accepted
     formats, refer to
     [Durations in automations and scripts](/docs/automation/durations/).
-  required: false
+  required: true
   type: [string, integer, map]
   default: "01:00:00"
 {% endoptions_yaml %}
