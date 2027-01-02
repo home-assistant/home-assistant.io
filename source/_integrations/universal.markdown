@@ -170,13 +170,12 @@ media_player:
 
 ### Kodi CEC-TV control
 
-In this example, a [Kodi Media Player](/integrations/kodi) runs in a CEC capable device (OSMC/OpenElec running in a Raspberry Pi 24/7, for example), and, with the JSON-CEC Kodi add-on installed, it can turn on and off the attached TV.
+If Kodi stays on while your TV is off, you can use the JSON-CEC add-on to control a TV that supports HDMI-CEC. [Set up Kodi](/integrations/kodi/#configuration) in Home Assistant and review the [JSON-CEC requirements and security warning](/integrations/kodi/#turn-on-and-off-the-tv-with-the-kodi-json-cec-app) before installing the add-on in Kodi.
 
-We store the state of the attached TV in an [input boolean](/integrations/input_boolean/), so we can differentiate the TV being on or off, while Kodi is always 'idle', and use the universal media player to render its state with a template. We now can differentiate between the 'idle' and the 'off' state (being the second when it is idle and the TV is off).
+The [input boolean](/integrations/input_boolean/) tracks the last power request sent through Home Assistant. When Kodi is idle and the helper is off, the universal media player shows the TV as off. Using the TV remote can leave the helper out of sync with the TV.
 
-Because the input boolean used to store the TV state is only changing when using the Home Assistant `turn_on` and `turn_off` actions, and Kodi could be controlled by so many ways, we also define some automations to update this Input Boolean when needed. For these automations, see the [Universal media player automation examples](#universal-media-player-automation-examples).
-
-The complete configuration is:
+Add the following to your {% term "`configuration.yaml`" %} file. Replace `media_player.kodi` throughout the examples with your Kodi entity ID.
+{% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
 homeassistant:
@@ -210,39 +209,76 @@ media_player:
     attributes:
       is_volume_muted: media_player.kodi|is_volume_muted
       volume_level: media_player.kodi|volume_level
-
-  - platform: kodi
-    name: "Kodi"
-    host: 192.168.1.10
-    turn_on_action:
-      - action: input_boolean.turn_on
-        target:
-          entity_id: input_boolean.kodi_tv_state
-      - action: kodi.call_method
-        target:
-          entity_id: media_player.kodi
-        data:
-          method: Addons.ExecuteAddon
-          addonid: script.json-cec
-          params:
-            command: activate
-
-    turn_off_action:
-      - action: input_boolean.turn_off
-        target:
-          entity_id: input_boolean.kodi_tv_state
-      - action: media_player.media_stop
-        target:
-          entity_id: media_player.kodi
-      - action: kodi.call_method
-        target:
-          entity_id: media_player.kodi
-        data:
-          method: Addons.ExecuteAddon
-          addonid: script.json-cec
-          params:
-            command: standby
 ```
+
+In {% my automations title="**Settings** > **Automations & scenes**" %}, create two automations using the [Kodi device triggers](/integrations/kodi/#kodi-automation-examples). Select your Kodi device and use **Kodi turned on** and **Kodi turned off** as the triggers. Each automation updates the helper and sends the corresponding command to the TV through Kodi.
+
+{% include docs/paste_yaml_tip.md %}
+
+Replace `YOUR_KODI_DEVICE_ID` with the device ID from the end of the page address when you select Kodi under {% my devices title="**Settings** > **Devices & services** > **Devices**" %}.
+
+{% details "YAML example for turning on the TV through Kodi" %}
+
+<!-- textlint-disable terminology -->
+{% example %}
+automation: |
+  alias: "Turn on the TV through Kodi"
+  triggers:
+    - trigger: device
+      device_id: YOUR_KODI_DEVICE_ID
+      domain: kodi
+      entity_id: media_player.kodi
+      type: turn_on
+  actions:
+    - action: input_boolean.turn_on
+      target:
+        entity_id: input_boolean.kodi_tv_state
+    - action: kodi.call_method
+      target:
+        entity_id: media_player.kodi
+      data:
+        method: Addons.ExecuteAddon
+        addonid: script.json-cec
+        params:
+          command: activate
+{% endexample %}
+<!-- textlint-enable terminology -->
+
+{% enddetails %}
+
+{% details "YAML example for turning off the TV through Kodi" %}
+
+<!-- textlint-disable terminology -->
+{% example %}
+automation: |
+  alias: "Turn off the TV through Kodi"
+  triggers:
+    - trigger: device
+      device_id: YOUR_KODI_DEVICE_ID
+      domain: kodi
+      entity_id: media_player.kodi
+      type: turn_off
+  actions:
+    - action: input_boolean.turn_off
+      target:
+        entity_id: input_boolean.kodi_tv_state
+    - action: media_player.media_stop
+      target:
+        entity_id: media_player.kodi
+    - action: kodi.call_method
+      target:
+        entity_id: media_player.kodi
+      data:
+        method: Addons.ExecuteAddon
+        addonid: script.json-cec
+        params:
+          command: standby
+{% endexample %}
+<!-- textlint-enable terminology -->
+
+{% enddetails %}
+
+The [Universal media player automation examples](#universal-media-player-automation-examples) show how to turn the TV on when playback starts and off after Kodi has been idle for 15 minutes.
 
 ### Harmony remote example
 
