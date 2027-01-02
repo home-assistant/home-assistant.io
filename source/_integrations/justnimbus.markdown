@@ -17,7 +17,8 @@ Depending on how you choose to connect, the following prerequisites apply.
 ### Local connection (preferred)
 
 - Your JustNimbus controller must be connected to the same local network as Home Assistant.
-- You need the IP address or hostname of your JustNimbus controller.
+  Controllers on the same local network are discovered automatically via DHCP.
+- If your controller is not discovered automatically, you need its IP address or hostname.
   You can find it in your router or on the controller's local dashboard.
 - The controller's local MQTT broker runs on port `1883` by default.
 
@@ -29,7 +30,7 @@ Depending on how you choose to connect, the following prerequisites apply.
 
 {% include integrations/config_flow.md %}
 
-During setup, choose **Local (preferred)** to connect directly to your controller on your local network, or **Cloud** to use the JustNimbus web dashboard API.
+During manual setup, choose **Local (preferred)** to connect directly to your controller on your local network, or **Cloud** to use the JustNimbus web dashboard API.
 
 {% configuration_basic %}
 Host:
