@@ -8,6 +8,7 @@ The **LG webOS TV** {% term integration %} allows you to control a [LG](https://
 
 There is currently support for the following device types within Home Assistant:
 
+- [Binary sensor](/integrations/binary_sensor/)
 - [Media player](/integrations/media_player/)
 - [Notifications](/integrations/notify/)
 - [Switch](/integrations/switch/)
@@ -52,6 +53,19 @@ LG webOS TV devices running webOS 2.0 and above.
 ## Supported functionality
 
 The **LG webOS TV** integration provides the following entities.
+
+### Binary sensors
+
+When your TV first connects, Home Assistant creates binary sensors for each HDMI port the TV reports.
+The sensor names include the port name, such as **HDMI1**.
+The sensors are unavailable while the TV is off.
+
+- **HDMI1 signal**
+  - **Description** — Shows **Connected** when the TV receives a video signal on HDMI1 and **Disconnected** otherwise.
+  - **Remarks** — The sensor can show **Disconnected** even when the HDMI cable is plugged in.
+- **HDMI1 5v** (disabled by default)
+  - **Description** — Shows **On** when the TV detects 5 V on HDMI1 and **Off** otherwise.
+  - **Remarks** — You can [enable this diagnostic sensor](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) to check whether a device still supplies 5 V when it stops sending video.
 
 ### Media players
 
