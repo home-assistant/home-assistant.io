@@ -1170,6 +1170,21 @@ detail:
   description: Show more detail in the graph. When enabled, samples to 1 point per 5 pixels. When disabled, samples to 1 point per hour using mean values for a smoother graph.
   type: boolean
   default: true
+limits:
+  required: false
+  description: Limits of the graph Y-axis. Use them to keep small changes from looking like large ones. If a value is outside the limits, the graph extends to show it.
+  type: map
+  keys:
+    min:
+      required: false
+      description: Minimum value of the graph Y-axis.
+      type: float
+      default: The minimum sample among the displayed values.
+    max:
+      required: false
+      description: Maximum value of the graph Y-axis.
+      type: float
+      default: The maximum sample among the displayed values.
 {% endconfiguration %}
 
 {% note %}
