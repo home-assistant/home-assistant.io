@@ -4,18 +4,25 @@ ha_release: 0.83
 ha_domain: asuswrt
 ---
 
-The **ASUSWRT** {% term integration %} can connect Home Assistant to an ASUS router that runs on ASUSWRT firmware.
+The **ASUSWRT** {% term integration %} connects Home Assistant to [ASUS](https://www.asus.com/) routers running [ASUSWRT](https://www.asus.com/content/asuswrt/) or [ASUSWRT-Merlin](https://www.asuswrt-merlin.net/), a third-party firmware based on it.
 
 There is currently support for the following device types within Home Assistant:
 
 - **Presence Detection** - The ASUSWRT platform offers presence detection by looking at connected devices to an ASUSWRT based router.
 - **Sensor** - The ASUSWRT sensors platform allows you to get information from your ASUS router within Home Assistant.
 
-{% include integrations/config_flow.md %}
+## Prerequisites
 
-{% important %}
-You need to enable telnet on your router if you choose to use `protocol: telnet`.
-{% endimportant %}
+You need the username and password of your router's web panel, and at least one of the following protocols enabled on the router:
+
+- **HTTP**: Enabled by default, no changes are needed.
+- **HTTPS**: Encrypted, and [recommended by ASUS](https://www.asus.com/support/faq/1039292/) for the web panel. To enable it, go to **Administration** > **System** > **Local Access Config** and set **Authentication Method** to **HTTPS**, or to **BOTH** to keep HTTP enabled as well.
+- **SSH**: Encrypted, but disabled by default. To enable it, go to **Administration** > **System** > **Service** and set **Enable SSH** to **LAN only**. To use an SSH key instead of a password, add your public key to **Authorized Keys** and store the private key file on your Home Assistant system.
+- **Telnet**: Not recommended. It is not encrypted, disabled by default, and [ASUS suggests using SSH instead](https://www.asus.com/support/faq/1048201/). ASUSWRT-Merlin [removed Telnet in version 384.4](https://www.asuswrt-merlin.net/changelog), released in March 2018. If you still need it, go to **Administration** > **System** > **Service** and set **Enable Telnet** to **Yes**.
+
+Use HTTP or HTTPS if you can. They provide more sensors, and ASUS advises [keeping SSH and Telnet disabled](https://www.asus.com/support/faq/1039292/) when you do not need them.
+
+{% include integrations/config_flow.md %}
 
 ### Sensors configuration
 
@@ -68,6 +75,14 @@ Dnsmasq:
 Require IP:
   description: Only available in access point mode. When enabled, devices must have an IP address to be tracked. This option is on by default.
 {% endconfiguration_basic %}
+
+## Removing the integration
+
+This integration follows standard integration removal.
+
+{% include integrations/remove_device_service.md %}
+
+If you enabled SSH or Telnet on your router only for this integration, disable it again in the router's web panel.
 
 ## Padavan custom firmware (The rt-n56u project)
 
