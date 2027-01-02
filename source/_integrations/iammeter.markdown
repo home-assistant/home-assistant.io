@@ -13,34 +13,21 @@ The WEM3050T provides nearly all of the features the WEM3080T provides, with the
 The WEM3050T can be integrated into Home Assistant by [all of the methods](https://community.home-assistant.io/t/485520) that WEM3080T supports.
 Because there is no cloud service by default, the WEM3050T is much cheaper than the WEM3080T.
 
-## Configuration
+{% include integrations/config_flow.md %}
 
-To use this {% term integration %} in your installation, add the following to your {% term "`configuration.yaml`" %} file.
-{% include integrations/restart_ha_after_config_inclusion.md %}
+{% configuration_basic %}
+Host:
+  description: The hostname or IP address of your meter on your local network.
+Port:
+  description: The HTTP port of your meter. Leave it at 80 unless you changed the port on the meter.
+{% endconfiguration_basic %}
 
-```yaml
-# Example configuration.yaml entry
-sensor:
-  - platform: iammeter
-    host: IP_ADDRESS_OF_HOST
-```
+### If you previously configured your meter in YAML
 
-{% configuration %}
-host:
-  description: The IP address of your IAMMETER.
-  required: true
-  type: string
-port:
-  description: port of your IAMMETER.
-  required: false
-  default: 80
-  type: integer
-name:
-  description: Name for the sensor entity.
-  required: false
-  type: string
-  default: IamMeter
-{% endconfiguration %}
+Home Assistant imports your existing IAMMETER configuration when it can reach the meter.
+Check that the meter appears under **Settings** > **Devices & services** and that its sensors update.
+Then remove only the corresponding `platform: iammeter` entry from the `sensor` section of your `configuration.yaml` file and restart Home Assistant.
+If the meter is offline, leave the entry in place until the import succeeds.
 
 ## Sensors
 
