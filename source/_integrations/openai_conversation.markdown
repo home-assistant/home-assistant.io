@@ -68,7 +68,7 @@ If you turn off **Recommended model settings**, you can configure the following 
 
 {% configuration_basic %}
 Model:
-  description: The GPT language model is used for text generation. You can find more details on the available models in the [ChatGPT Documentation](https://platform.openai.com/docs/models). The default is "gpt-4o-mini".
+  description: The GPT language model is used for text generation. You can find more details on the available models in the [ChatGPT Documentation](https://platform.openai.com/docs/models). The default is `gpt-6-luna`.
 Maximum tokens to return in response:
   description: The maximum number of tokens that the AI model can generate in its response. The default is 3000. For more information, see the [OpenAI Completion Documentation](https://platform.openai.com/docs/guides/completion/introduction).
 Temperature:
@@ -96,7 +96,7 @@ Reasoning effort:
 Reasoning summary:
   description: How long and detailed the summaries of the model's reasoning are. The choices are **Off**, **Auto**, **Concise**, and **Detailed**. **Concise** is not available for `o` series models. The default is **Auto**. Only available for reasoning models.
 Image generation model:
-  description: The model that the AI task uses to generate images. Only available for AI tasks, and only with models that support image generation. The default is `gpt-image-2.5-flare`.
+  description: The model that the AI task uses to generate images. Only available for AI tasks, and only with models that support image generation. The default is `gpt-image-2.6-flare`.
 {% endconfiguration_basic %}
 
 Most of these options are in the second step of the dialog, **Model-specific options**. Which options appear depends on the model you selected.
@@ -107,7 +107,7 @@ The Speech-to-text (STT) subentries have the following configuration options:
 Instructions:
   description: Instructions that can be used to improve the quality of the transcripts by giving the model additional context similarly to how you would prompt other LLMs. The model will try to match the style, language, and context of the prompt. You can also use it to pass a dictionary of the correct spellings of common misunderstood words. Check the [OpenAI guide on prompting STT models](https://developers.openai.com/api/docs/guides/speech-to-text#prompting) for additional hints. Templates are not supported here.
 Model:
-  description: The Speech-to-text model for audio transcription. Select `gpt-4o-transcribe`, `gpt-4o-mini-transcribe`, or `whisper-1`, or enter the name of another model. The default is `gpt-4o-mini-transcribe`.
+  description: The Speech-to-text model for audio transcription. Select `gpt-transcribe`, `gpt-4o-transcribe`, `gpt-4o-mini-transcribe`, or `whisper-1`, or enter the name of another model. The default is `gpt-transcribe`.
 {% endconfiguration_basic %}
 
 The Text-to-speech (TTS) subentries have the following configuration options:
