@@ -472,11 +472,20 @@ Only vehicle controls send commands over Bluetooth. While a paired vehicle that 
 
 These entities only exist for energy sites paired for [local Powerwall control](#local-powerwall-control).
 The paired Powerwall and each of its expansion packs have their own device with these sensors.
+The AC, **Battery power**, and firmware sensors are only available on the **Powerwall** device of a paired Powerwall 3.
 
 |Domain|Name|Enabled|Data|
 |---|---|---|---|
+|Sensor|AC frequency|No|Local|
+|Sensor|AC power|Yes|Local|
+|Sensor|AC voltage AB|No|Local|
+|Sensor|AC voltage AN|No|Local|
+|Sensor|AC voltage BN|No|Local|
+|Sensor|Battery power|Yes|Local|
 |Sensor|Energy remaining|Yes|Local|
 |Sensor|Full pack energy|Yes|Local|
+|Sensor|PCH firmware|No|Local|
+|Sensor|PWS firmware|No|Local|
 
 ### Metadata
 
