@@ -77,14 +77,7 @@ The inverter sends new data to the cloud every 5 minutes, so a shorter interval 
 
 This integration does not provide additional actions.
 
-## Sunsynk automation examples
-
-The sensors of this integration are useful in the energy dashboard and in automations.
-Here are a few ideas to get you started.
-
-{% include docs/paste_yaml_tip.md %}
-
-### Energy dashboard
+## Using the sensors in the energy dashboard
 
 Use these sensors in the [energy dashboard](/docs/energy/):
 
@@ -95,6 +88,13 @@ Use these sensors in the [energy dashboard](/docs/energy/):
 | Solar production                 | Solar energy total      |
 | Energy going into the battery    | Battery: Charge total    |
 | Energy coming out of the battery | Battery: Discharge total |
+
+## Sunsynk automation examples
+
+The sensors of this integration are useful in the energy dashboard and in automations.
+Here are a few ideas to get you started.
+
+{% include docs/paste_yaml_tip.md %}
 
 ### Automation: Notify when the battery is low
 
@@ -126,8 +126,18 @@ automation: |
 
 Turn on a water heater when the solar panels produce more than 3 kW for 10 minutes. Turn it off again when solar power drops below 1 kW.
 
-- **Trigger**: Numeric state: Solar power above 3000 for 10 minutes
-- **Action**: Turn on the water heater switch
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Inverter 1234567890 Solar power (`sensor.inverter_1234567890_solar_power`)
+  - **Above**: 3000
+  - **For at least**: 10 minutes
+  - **Trigger ID**: `on`
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Inverter 1234567890 Solar power (`sensor.inverter_1234567890_solar_power`)
+  - **Below**: 1000
+  - **For at least**: 10 minutes
+  - **Trigger ID**: `off`
+- **Action**: Turn on switch or Turn off switch, depending on the trigger ID, using the template from the YAML example
+  - **Target**: Water heater (`switch.water_heater`)
 
 {% details "YAML example for using excess solar power" %}
 

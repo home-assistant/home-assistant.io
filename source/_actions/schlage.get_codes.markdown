@@ -2,6 +2,7 @@
 title: "Get PIN codes"
 action: schlage.get_codes
 domain: schlage
+response: required
 description: "Returns all PIN codes stored on a Schlage lock."
 related_actions:
   - schlage.add_code
@@ -49,6 +50,8 @@ This action has no additional YAML options beyond the target.
 {% include actions/targets.md domain="lock" %}
 
 ## Response data
+
+{% include actions/response.md %}
 
 The action returns the result for each targeted lock, keyed by entity ID. For each lock, it returns a mapping of the stored codes, keyed by a unique code identifier. Each code has the following fields:
 
@@ -152,6 +155,10 @@ A recurring schedule has the following fields:
 Each window in a multi_recurring schedule uses the same fields as a recurring schedule.
 
 Recurring and multi_recurring schedules are configured through the Schlage app and cannot be set through Home Assistant service actions.
+
+## Good to know
+
+- Only administrators can run this action. Automations can still run it, but a script started by a non-admin user can't.
 
 {% include actions/try_it.md %}
 

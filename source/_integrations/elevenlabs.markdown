@@ -8,8 +8,8 @@ The **ElevenLabs** {% term integrations %} adds support for [ElevenLabs](https:/
 
 ## Prerequisites
 
-- You need an ElevenLabs account to use this integration. A free account suffices for basic usage.
-- For custom voices or more quota you need a subscription.
+- You need an ElevenLabs account.
+- To use voices from the Voice Library in Home Assistant, you need a [paid ElevenLabs plan](https://elevenlabs.io/pricing/api). The free plan doesn't support these voices through the API.
 - You need your API key from the ElevenLabs website.
 - Your API key requires the following permissions:
   - Text to Speech
@@ -18,6 +18,11 @@ The **ElevenLabs** {% term integrations %} adds support for [ElevenLabs](https:/
   - Models (Read only)
 
 {% include integrations/config_flow.md %}
+
+{% configuration_basic %}
+API key:
+  description: "Your ElevenLabs API key. It needs the permissions listed under [Prerequisites](#prerequisites)."
+{% endconfiguration_basic %}
 
 ### Text-to-speech
 

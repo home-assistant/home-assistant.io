@@ -157,6 +157,20 @@ knx:
 
 Please see the dedicated platform sections below about how to configure them correctly.
 
+### Entity suggestions
+
+Instead of setting up every entity by hand, you can let the KNX panel suggest entities for your installation. Suggestions are based on [project data](#project-data). If the KNX integration doesn't have any yet, upload your ETS project file in the KNX panel first.
+
+To see the suggestions, go to **Entities** in the KNX panel and add an entity. On the page where you select the entity type, select **Show suggestions**. You can adjust the suggested names, select the suggestions you want, and create all of them at once.
+
+Suggestions come from three sources:
+
+- **Existing entities**: The configuration of an entity you already set up in the KNX panel, suggested for channels that are wired the same way on the same device and on identically programmed devices.
+- **Functional blocks**: Information about the channels of a device that newer KNX application programs provide.
+- **Building functions**: The functions you added to the rooms of the building structure in ETS, like lights, sun protection, heating, and sockets.
+
+If a suggestion uses group addresses that one of your entities already uses, the panel marks it and names that entity.
+
 ### Group addresses
 
 Group addresses are configured as strings or integers in the format "1/2/3" for 3-level GA-structure, "1/2" for 2-level GA-structure or "1" for free GA-structure.
@@ -273,6 +287,39 @@ This integration uses the KNX/IP protocol to receive telegrams live as they appe
 
 States of diagnostic entities of the "KNX Interface" device are {% term polling polled %} every 10 seconds.
 
+## Project data
+
+Project data has the group addresses of your installation with their names and data point types, its devices, and its building structure. With it, the KNX integration decodes telegrams, names group addresses in the group monitor and in trigger data, and [suggests entities](#entity-suggestions). You can upload a project file in the KNX panel.
+
+### Providing project data from another program
+
+Other integrations and tools can replace the project data with data that is already parsed into the format of [xknxproject](https://github.com/XKNX/xknxproject), the library the KNX integration uses to read project files. An example is a project editor that keeps Home Assistant up to date while you edit the project.
+
+- An integration calls `homeassistant.components.knx.async_set_project(hass, project)`.
+- An external tool sends the WebSocket command `knx/set_knx_project` with the data in `project`. It requires an administrator account.
+
+```json
+{
+  "id": 1,
+  "type": "knx/set_knx_project",
+  "project": {
+    "info": {
+      "xknxproject_version": "3.11.1",
+      "group_address_style": "ThreeLevel",
+      "...": "..."
+    },
+    "group_addresses": { "...": "..." },
+    "...": "..."
+  }
+}
+```
+
+The data must be in the format of the xknxproject version installed with Home Assistant, down to its minor version. It is validated before anything is stored. Invalid or incompatible data is refused with an error, and the current project is kept. Valid data is stored and used like an uploaded project file.
+
+Each call stores the whole project. A tool that updates it while the project is edited should send it after a short pause in the changes rather than after every single change.
+
+The WebSocket command sends the whole project in one message, which is limited to 4&nbsp;MiB. A larger message closes the connection. Larger project data can be provided from Python with `async_set_project`.
+
 ## Triggers
 
 The KNX integration provides its own trigger platform which can be used in automations.
@@ -357,19 +404,17 @@ In addition to the [standard automation trigger data](/docs/automation/trigger-d
 
 For values that require project data: if the information was not found, or if no project file was provided, data will be set to `null`.
 
-#### Examples
+#### Trigger examples
 
-Example automation configuration
+Example trigger configuration, with a condition that uses the trigger data:
 
 ```yaml
-- alias: "Single group address trigger"
-  triggers:
-    - trigger: knx.telegram
-      destination: 1/2/3
-      group_value_read: false
-      outgoing: false
-  conditions: "{{ trigger.value == 0 }}"
-  actions: []
+triggers:
+  - trigger: knx.telegram
+    destination: 1/2/3
+    group_value_read: false
+    outgoing: false
+conditions: "{{ trigger.value == 0 }}"
 ```
 
 Example trigger data
@@ -439,18 +484,93 @@ Every telegram that matches an address pattern with its destination field will b
 
 {% include integrations/actions.md %}
 
+## KNX automation examples
+
+Use your KNX entities to react to presses on your KNX switches. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Toggling a light on a single press
+
+Toggle a light when the button of a KNX binary sensor named `Livingroom Switch` is pressed once. This needs `context_timeout` on the binary sensor, as described in [Counting presses](#counting-presses).
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Livingroom Switch (`binary_sensor.livingroom_switch`)
+  - **Attribute**: Counter
+  - **Above**: `0`
+  - **Below**: `2`
+- **Action**: Toggle light
+  - **Target**: Livingroom ceiling lamp (`light.livingroom_ceiling_lamp`)
+
+{% details "YAML example for toggling a light on a single press" %}
+
+Replace the entity IDs with the ones of your KNX binary sensor and light.
+
+{% example %}
+automation: |
+  alias: "Toggle the ceiling lamp on a single press"
+  triggers:
+    - trigger: numeric_state
+      entity_id: binary_sensor.livingroom_switch
+      attribute: counter
+      above: 0
+      below: 2
+  actions:
+    - action: light.toggle
+      target:
+        entity_id: light.livingroom_ceiling_lamp
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Toggling another light on a double press
+
+Toggle another light when the same button is pressed twice. This also needs `context_timeout` on the binary sensor.
+
+- **Trigger**: Numeric state crossed threshold
+  - **Entity**: Livingroom Switch (`binary_sensor.livingroom_switch`)
+  - **Attribute**: Counter
+  - **Above**: `1`
+  - **Below**: `3`
+- **Action**: Toggle light
+  - **Target**: Livingroom floor lamp (`light.livingroom_floor_lamp`)
+
+{% details "YAML example for toggling another light on a double press" %}
+
+Replace the entity IDs with the ones of your KNX binary sensor and light.
+
+{% example %}
+automation: |
+  alias: "Toggle the floor lamp on a double press"
+  triggers:
+    - trigger: numeric_state
+      entity_id: binary_sensor.livingroom_switch
+      attribute: counter
+      above: 1
+      below: 3
+  actions:
+    - action: light.toggle
+      target:
+        entity_id: light.livingroom_floor_lamp
+{% endexample %}
+
+{% enddetails %}
+
 ## KNX tools for AI conversation agents
 
-The KNX integration registers an <abbr title="Large Language Model">LLM</abbr> <abbr title="application programming interface">API</abbr> named **KNX**. It gives a conversation agent, and through the [Model Context Protocol](/integrations/mcp_server/) also an external <abbr title="Model Context Protocol">MCP</abbr> client, a set of tools to inspect your KNX installation and to interact with the bus.
+The KNX integration registers an <abbr title="Large Language Model">LLM</abbr> <abbr title="application programming interface">API</abbr> named **KNX**. It gives a conversation agent, and through the [Model Context Protocol](/integrations/mcp_server/) also an external <abbr title="Model Context Protocol">MCP</abbr> client, a set of tools to inspect your KNX installation, to interact with the bus, and to create and manage KNX entities.
 
-With these tools, an agent can answer questions such as "Which device sent the last telegram to 1/2/3?", "What is connected to line 1.1?", or "What is the current temperature on 4/0/1?". None of this requires a Home Assistant {% term entity %} for the group address in question.
+With these tools, an agent can answer questions such as "Which device sent the last telegram to 1/2/3?", "What is connected to line 1.1?", or "What is the current temperature on 4/0/1?". None of this requires a Home Assistant {% term entity %} for the group address in question. An agent can also set up entities for you, for example "Create lights for all dimming channels in the living room".
 
 ### Enabling the KNX tools
 
 {% important %}
-Only administrators can change the tools of a conversation agent. Once **KNX** is selected, everyone who can talk to that agent can use every KNX tool, including the ones that write to the bus. This also covers voice satellites, where the request is not associated with a user.
+Only administrators can use the KNX tools.
+Requests from other users can't use them.
+The same applies to requests that are not associated with a user, such as requests from voice satellites.
+The tools include ones that write to the bus and ones that create, change, and delete entities and devices.
 
-Only enable the KNX API on agents you are willing to give write access to your installation.
+Only enable the KNX API on agents you trust to write to the KNX bus and to add, change, and remove KNX entities and devices in Home Assistant.
 {% endimportant %}
 
 The KNX API is not used by default. Select it on the {% term integration %} that provides your conversation agent, such as [Anthropic](/integrations/anthropic/), [Google Generative AI](/integrations/google_generative_ai_conversation/), [OpenAI](/integrations/openai_conversation/), or [Ollama](/integrations/ollama/):
@@ -463,7 +583,7 @@ To use the tools from an external MCP client instead, use the [Model Context Pro
 
 ### Available tools
 
-The API provides 21 tools in four groups. If a tool cannot run, it reports the reason back to the agent, for example that no ETS project is loaded or that the telegram store is unavailable.
+The tools are organized in groups. If a tool cannot run, it reports the reason back to the agent, for example that no ETS project is loaded or that the telegram store is unavailable.
 
 #### Telegram history
 
@@ -471,7 +591,10 @@ The API provides 21 tools in four groups. If a tool cannot run, it reports the r
 
 #### ETS project
 
-`get_project_info`, `list_group_addresses`, `describe_group_address`, `list_devices`, `list_communication_objects`, `list_functions`, `describe_function`, and `get_topology` answer questions about your installation: group addresses and their names, devices and their communication objects, functional blocks, and the area and line topology. They require a project file uploaded in the KNX panel.
+`get_project_info`, `list_group_addresses`, `describe_group_address`, `list_devices`, `list_communication_objects`, `list_functions`, `describe_function`, and `get_topology` answer questions about your installation: group addresses and their names, devices and their communication objects, functional blocks, and the area and line topology.
+`list_channels`, `describe_channel`, and `find_similar_channels` look at the channels of a device, such as one output of a switch actuator.
+They show which communication objects and group addresses belong to a channel, and find channels of the same kind across your installation.
+All of these tools require a project file uploaded in the KNX panel.
 
 #### Data point types
 
@@ -480,6 +603,46 @@ The API provides 21 tools in four groups. If a tool cannot run, it reports the r
 #### Live bus access
 
 `get_connection_status`, `read_group_value`, `send_group_value_read`, and `send_group_value_write` report the connection state and read from or write to group addresses on the bus. `send_group_value_write` sends a telegram to your installation, just like the group monitor does.
+
+#### Entities and devices
+
+These tools set up and manage KNX entities the same way the KNX panel does.
+
+`list_entity_suggestions`, `get_entity_schema`, `validate_entity`, `create_entity`, and `create_device` create entities.
+An agent can create an entity from a suggestion.
+[Suggestions](#entity-suggestions) are based on your project file and on the KNX entities you already have.
+An agent can also put a configuration together from the group addresses of your installation, or adjust a suggestion.
+`validate_entity` checks a configuration without creating anything.
+`create_device` adds a new Home Assistant {% term device %} that the agent can assign entities to, so entities that belong together are grouped.
+This is not a KNX device from your ETS project.
+
+`list_entities`, `get_entity_config`, `update_entity`, `delete_entity`, and `delete_device` manage the entities you have.
+All of them only work with entities configured in the KNX panel.
+They can't list, read, change, or delete entities configured in YAML.
+`list_entities` lists your entities with the group addresses they use.
+`get_entity_config` returns the configuration of one entity.
+`update_entity` replaces the configuration of an entity.
+It can't change the type of the entity, for example from a switch to a light.
+`delete_entity` removes an entity and its configuration.
+`delete_device` removes a Home Assistant device together with its entities, like removing the device in the UI does.
+It can't remove a device that still has entities configured in YAML.
+
+Entities and devices created by an agent show up in the KNX panel.
+You can edit or delete them there like any other.
+These tools don't send telegrams themselves.
+A new entity requests its state from the bus, like any other KNX entity that has a state address.
+
+### Read-only access for MCP clients
+
+When **Read-only** is turned on in the [Model Context Protocol](/integrations/mcp_server/) integration, its main URL only exposes the tools that don't change anything.
+It leaves out these KNX tools:
+
+- `read_group_value` and `send_group_value_read`, because they send a telegram to the bus
+- `send_group_value_write`
+- `create_entity` and `create_device`
+- `update_entity`, `delete_entity`, and `delete_device`
+
+The `/api/mcp/knx` URL ignores this option and always exposes all KNX tools.
 
 ## Exposing entity states, entity attributes or time to KNX bus
 
@@ -746,7 +909,7 @@ sync_state:
   type: [boolean, string, integer]
   default: true
 device_class:
-  description: Sets the [class of the device](/integrations/binary_sensor/), changing the device state and icon that is displayed on the frontend.
+  description: Sets the [class of the device](/integrations/binary_sensor/#device-class), changing the device state and icon that is displayed on the frontend.
   required: false
   type: string
 reset_after:
@@ -772,34 +935,9 @@ context_timeout:
 
 {% enddetails %}
 
-#### Automation example
+#### Counting presses
 
-Let's pretend you have configured a binary sensor with the name `Livingroom Switch` and you want to toggle a light when the button was pressed once and another light when the button was pressed twice.
-`context_timeout` has to be configured in order for this to work and the switch would have to send the same payloads on each press (`on` - `on` within the time window).
-
-```yaml
-automation:
-  - triggers:
-      - trigger: numeric_state
-        entity_id: binary_sensor.livingroom_switch
-        attribute: counter
-        above: 0
-        below: 2
-    actions:
-      - action: light.toggle
-        entity_id: light.livingroom_ceiling_lamp
-  - triggers:
-      - trigger: numeric_state
-        entity_id: binary_sensor.livingroom_switch
-        attribute: counter
-        above: 1
-        below: 3
-    actions:
-      - action: light.toggle
-        target:
-          entity_id:
-            - light.livingroom_floor_lamp
-```
+With `context_timeout` configured, the `counter` attribute counts multiple presses, such as a double press. For this to work, the switch has to send the same payloads on each press (`on` - `on` within the time window). For examples, see the automations that [toggle a light on a single press](#automation-toggling-a-light-on-a-single-press) and [toggle another light on a double press](#automation-toggling-another-light-on-a-double-press).
 
 ### Button
 
@@ -1254,7 +1392,7 @@ invert_angle:
   default: false
   type: boolean
 device_class:
-  description: Sets the [class of the device](/integrations/cover/), changing the device state and icon that is displayed on the frontend.
+  description: Sets the [class of the device](/integrations/cover/#device-class), changing the device state and icon that is displayed on the frontend.
   required: false
   type: string
 sync_state:
@@ -1814,7 +1952,7 @@ device_class:
   required: false
   type: string
 unit_of_measurement:
-  description: Overrides the DPT's default native unit of measurement. The unit must be valid for the selected device class.
+  description: Overrides the DPT's default native unit of measurement. The unit must be one of the [units listed for the selected device class](/integrations/number/#list-of-available-device-classes).
   required: false
   type: string
 sync_state:
@@ -2015,7 +2153,7 @@ always_callback:
   type: boolean
   default: false
 state_class:
-  description: Overrides the DPT's default [state_class](https://contributors.home-assistant.io/core/entities/sensor/#state-classes).
+  description: Overrides the DPT's default [state_class](/integrations/sensor/#state-class).
   required: false
   type: string
 device_class:
@@ -2023,7 +2161,7 @@ device_class:
   required: false
   type: string
 unit_of_measurement:
-  description: Overrides the DPT's default native unit of measurement. The unit must be valid for the selected device class.
+  description: Overrides the DPT's default native unit of measurement. The unit must be one of the [units listed for the selected device class](/integrations/sensor/#list-of-available-device-classes).
   required: false
   type: string
 {% endconfiguration %}
@@ -2086,7 +2224,7 @@ respond_to_read:
   type: boolean
   default: false
 device_class:
-  description: Sets the [class of the device](/integrations/switch/), changing the device state and icon that is displayed on the frontend.
+  description: Sets the [class of the device](/integrations/switch/#device-class), changing the device state and icon that is displayed on the frontend.
   required: false
   type: string
 sync_state:

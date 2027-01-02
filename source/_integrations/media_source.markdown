@@ -84,6 +84,7 @@ To use a file in YAML, you need its media source ID. The easiest way to find it 
 1. Go to {% my tools_actions title="**Settings** > **Tools** > **Actions**" %}.
 2. In the **Action** dropdown list, select **Play specified media**.
 3. Select **Add target**, and select a media player that supports browsing media.
+   - If **Media player does not support browsing media** appears under **Media**, change the target to a media player that supports browsing media.
 4. Under **Media**, select **Pick media**, and then select the file in the media browser.
 5. Select **YAML mode**.
    - Result: The YAML shows the media source ID of the file under `media_content_id`. For example, `media-source://media_source/local/NAS_Media/my-music.mp3`.

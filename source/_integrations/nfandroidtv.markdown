@@ -29,6 +29,8 @@ The **Notifications for Android TV / Fire TV** {% term integration %} adds a not
 
 You can send a basic message, or add images and icons for camera snapshots, reminders, and status updates.
 
+The **Image** and **Icon** options only accept media from a media source, not a web address. To show an image from a remote server, refer to [Automation: show an image from a remote server](#automation-show-an-image-from-a-remote-server).
+
 To send a notification from an automation or a script:
 
 1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
@@ -52,24 +54,26 @@ action: |
 
 {% include integrations/actions.md %}
 
-## Automation examples
+## Notifications for Android TV / Fire TV automation examples
 
-These examples show how to use the TV notify entity in automations. Replace the example entity IDs with the ones from your Home Assistant instance.
+Use your TV to show notifications from your home, like a doorbell snapshot. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example. Replace the example entity IDs with the ones from your Home Assistant instance.
+
+{% include docs/paste_yaml_tip.md %}
 
 ### Automation: show a doorbell notification
 
 Show a notification with a camera snapshot on the TV when the doorbell rang.
 
 - **Trigger**: Doorbell rang
-  - **Targe**: Front door doorbell
-- **Action**: Send a notification via `nfandroidtv.send_message`
+  - **Target**: Front door doorbell (`event.front_door_doorbell`)
+- **Action**: Send a notification message (Notifications for Android TV / Fire TV)
   - **Target**: Living room TV (`notify.living_room_tv`)
   - **Message**: Someone is at the front door.
   - **Image**: Snapshot from `camera.front_door`
   - **Duration**: 4 seconds
   - **Position**: Bottom left
 
-{% details "Show example YAML" %}
+{% details "YAML example for showing a doorbell notification" %}
 
 {% example %}
 automation: |
@@ -93,3 +97,28 @@ automation: |
 {% endexample %}
 
 {% enddetails %}
+
+### Automation: show an image from a remote server
+
+Show an image from a remote server, such as a weather map, on the TV. The **Image** option only accepts media from a [media source](/integrations/media_source/), not a web address, so use the [Downloader](/integrations/downloader/) integration to save the image locally first.
+
+Prerequisites:
+
+- An administrator account to use the **Download file** action.
+- The [Downloader](/integrations/downloader/) integration set up.
+- Downloader configured to save files in a local media directory that exists and is writable by Home Assistant. On Home Assistant OS, you can use `/media`.
+
+1. Use the [**Download file**](/actions/downloader.download_file/) action to download the image. Enter the remote image URL in **URL**, set **Filename** to a fixed name such as `tv_notification.jpg`, and turn on **Overwrite** to replace the image on each download. The following steps use `https://example.com/image.jpg` as an example URL; replace it with your image's URL in both the download action and the event filter.
+2. After the first successful download, open **Media**, select **Web browser** in the player list, and check that the image appears under **My media**.
+3. Create an automation with an [event trigger](/docs/automation/trigger/#event-trigger). Set **Event type** to `downloader_download_completed`. In **Event data**, enter:
+
+   ```yaml
+   url: "https://example.com/image.jpg"
+   filename: "tv_notification.jpg"
+   ```
+
+   Use exactly the same URL and filename as in step 1, including any query parameters in the URL. The filename is the value of **Filename**, not the full file path. Matching both values prevents other downloads from sending a TV notification.
+4. Add the **Notifications for Android TV / Fire TV: Send a notification message** action. Select your TV's notify entity, enter a message, and select the downloaded image from **My media** in the **Image** picker.
+5. Save the automation and run the download action again. When the download completes, the notification appears on the TV with the updated image.
+
+The automation uses the completed event, so the notification is only sent after a successful download. A failed download fires `downloader_download_failed` instead, so it doesn't send an old image.

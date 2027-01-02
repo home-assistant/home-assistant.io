@@ -8,7 +8,7 @@ The **Keyboard Remote** {% term integration %} lets you use a USB or Bluetooth k
 
 Each input device is added as a separate integration entry, so you can connect multiple keyboards or remotes and configure them independently.
 
-Because the integration uses the Linux `evdev` interface, it works only on Linux-based Home Assistant installations. The integration captures the device exclusively. This means a keyboard you add here can no longer be used for regular typing.
+Because the integration uses the Linux `evdev` interface, it works only on Linux-based Home Assistant installations. By default, the integration captures the device exclusively. This means a keyboard you add here can no longer be used for regular typing. If other programs should keep receiving the device's events, for example a gamepad that is also used to play games, turn off **Exclusive access** in the [configuration options](#configuration-options).
 
 ## Prerequisites
 
@@ -32,6 +32,8 @@ After setup, you can adjust the following options for each device. To access the
 {% configuration_basic %}
 Key event types:
   description: "Which key events the integration listens for. You can select one or more of: `key_up` (key released), `key_down` (key pressed), and `key_hold` (key held down). By default, only `key_up` is enabled. Be aware that `key_hold` can generate a large number of events very quickly."
+Exclusive access:
+  description: "When enabled, the integration grabs the device so that no other program, including the operating system, receives its key presses. Enabled by default. Turn it off to share the device with other programs, for example a gamepad that is also used to play games. Home Assistant then receives the events alongside them."
 Emulate key hold:
   description: "When enabled, the integration emulates `key_hold` events in software for devices that do not send them natively. Disabled by default."
 Key hold delay:
@@ -73,67 +75,114 @@ The `keyboard_remote_disconnected` event is fired when a configured device is di
 - `device_descriptor` — The configured path of the device
 - `device_name` — The human-readable name of the device
 
-## Automation examples
+## Keyboard Remote automation examples
+
+Use the Keyboard Remote events to control your home with a keyboard or remote. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
 
 ### Automation: Turning on all lights with a key
 
-The following example turns on all lights when a specific key is released on a specific device:
+Turn on all lights when a specific key is released on a specific device. The automation editor cannot select all lights as a target, so the YAML example uses `entity_id: all` for that.
 
-```yaml
-automation:
-  - alias: "Keyboard all lights on"
-    triggers:
-      - trigger: event
-        event_type: keyboard_remote_command_received
-        event_data:
-          # Target a specific device by its path, as shown in the event data
-          device_descriptor: "/dev/input/by-id/usb-Example_Keyboard-event-kbd"
-          # Find your key code in Settings > Tools > Events
-          key_code: 107
-          # Only trigger on key released events
-          type: key_up
-    actions:
-      - action: light.turn_on
-        target:
-          entity_id: all
-```
+- **Trigger**: Manual event received
+  - **Event type**: `keyboard_remote_command_received`
+  - **Event data**: `device_descriptor: "/dev/input/by-id/usb-Example_Keyboard-event-kbd"`, `key_code: 107`, and `type: key_up`
+- **Action**: Turn on light
+  - **Target**: All lights (`all`)
+
+{% details "YAML example for turning on all lights with a key" %}
+
+Replace `/dev/input/by-id/usb-Example_Keyboard-event-kbd` with the path of your device and `107` with the key code, both as shown in the event data in **Settings** > **Tools** > **Events**.
+
+{% example %}
+automation: |
+  alias: "Keyboard all lights on"
+  triggers:
+    - trigger: event
+      event_type: keyboard_remote_command_received
+      event_data:
+        device_descriptor: "/dev/input/by-id/usb-Example_Keyboard-event-kbd"
+        key_code: 107
+        type: key_up
+  actions:
+    - action: light.turn_on
+      target:
+        entity_id: all
+{% endexample %}
+
+{% enddetails %}
 
 You can include `device_descriptor` or `device_name` in the event data to target a specific keyboard. This is especially useful when you have multiple Bluetooth remotes controlling different devices. Omit both to trigger the automation for any connected keyboard.
 
 You can also include `type` to limit the trigger to a specific event type, such as `key_down`, `key_up`, or `key_hold`.
 
-### Automation: Responding to device connections and disconnections
+### Automation: Playing a sound when a keyboard connects
 
-The integration automatically handles reconnections without requiring a restart. The following example plays a sound through a media player whenever a keyboard connects or disconnects, which is useful for Bluetooth devices that power off to save battery:
+The integration automatically handles reconnections without requiring a restart. Play a sound through a media player whenever a keyboard connects, which is useful for Bluetooth devices that power off to save battery.
 
-```yaml
-automation:
-  - alias: "Keyboard connected"
-    triggers:
-      - trigger: event
-        event_type: keyboard_remote_connected
-    actions:
-      - action: media_player.play_media
-        target:
-          entity_id: media_player.speaker
-        data:
-          media_content_id: "keyboard_connected.wav"
-          media_content_type: music
+- **Trigger**: Manual event received
+  - **Event type**: `keyboard_remote_connected`
+- **Action**: Play specified media
+  - **Target**: Speaker (`media_player.speaker`)
+  - **Media content ID**: `keyboard_connected.wav`
+  - **Media content type**: `music`
 
-  - alias: "Bluetooth keyboard disconnected"
-    triggers:
-      - trigger: event
-        event_type: keyboard_remote_disconnected
-        event_data:
-          device_name: "00:58:56:4C:C0:91"
-    actions:
-      - action: media_player.play_media
-        target:
-          entity_id: media_player.speaker
-        data:
-          media_content_id: "keyboard_disconnected.wav"
-          media_content_type: music
-```
+{% details "YAML example for playing a sound when a keyboard connects" %}
+
+Replace the entity ID with the one of your media player, and `keyboard_connected.wav` with a sound file it can play.
+
+{% example %}
+automation: |
+  alias: "Keyboard connected"
+  triggers:
+    - trigger: event
+      event_type: keyboard_remote_connected
+  actions:
+    - action: media_player.play_media
+      target:
+        entity_id: media_player.speaker
+      data:
+        media_content_id: "keyboard_connected.wav"
+        media_content_type: music
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Playing a sound when a Bluetooth keyboard disconnects
+
+Play a sound through a media player when a specific Bluetooth keyboard disconnects.
+
+- **Trigger**: Manual event received
+  - **Event type**: `keyboard_remote_disconnected`
+  - **Event data**: `device_name: "00:58:56:4C:C0:91"`
+- **Action**: Play specified media
+  - **Target**: Speaker (`media_player.speaker`)
+  - **Media content ID**: `keyboard_disconnected.wav`
+  - **Media content type**: `music`
+
+{% details "YAML example for playing a sound when a Bluetooth keyboard disconnects" %}
+
+Replace the entity ID with the one of your media player, and `keyboard_disconnected.wav` with a sound file it can play. Replace `00:58:56:4C:C0:91` with the name of your keyboard.
+
+{% example %}
+automation: |
+  alias: "Bluetooth keyboard disconnected"
+  triggers:
+    - trigger: event
+      event_type: keyboard_remote_disconnected
+      event_data:
+        device_name: "00:58:56:4C:C0:91"
+  actions:
+    - action: media_player.play_media
+      target:
+        entity_id: media_player.speaker
+      data:
+        media_content_id: "keyboard_disconnected.wav"
+        media_content_type: music
+{% endexample %}
+
+{% enddetails %}
 
 ## Migrating from YAML configuration
 

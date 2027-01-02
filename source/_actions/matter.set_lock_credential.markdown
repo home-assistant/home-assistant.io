@@ -2,6 +2,7 @@
 title: "Set lock credential"
 action: matter.set_lock_credential
 domain: matter
+response: required
 description: "Adds or updates a credential, such as a PIN, on a Matter lock."
 related_actions:
   - matter.clear_lock_credential
@@ -11,9 +12,9 @@ related_actions:
 
 Use this action to add or update a credential on a Matter lock. A credential is what a user presents to unlock the lock, such as a PIN code or an RFID tag. A common use is to give a houseguest their own PIN code.
 
-If you leave the credential index empty, the lock automatically assigns the next available slot. If you leave the user index empty, the lock creates a new user for the credential.
-
-This action returns its result in a response variable, which you can use in later steps of the same automation or script.
+If you leave **Credential index** empty, Home Assistant uses the first available slot.
+When you add a credential, the lock creates a new user if you leave **User index** empty.
+To change an existing credential, set **Credential index** to its current slot number and **User index** to the index of the user it belongs to.
 
 {% include actions/ui_header.md %}
 
@@ -36,7 +37,7 @@ Credential type:
 Credential data:
   description: "The credential value to store. For a PIN, use digits only, such as 1234. For RFID, use a hexadecimal string, such as AABBCCDD."
 Credential index:
-  description: The credential slot index (0-based). Leave empty to let the lock find an available slot.
+  description: The credential slot index (1-based). Leave empty to let Home Assistant find an available slot.
   required: false
 User index:
   description: The user (1-based) to link the credential to. Leave empty to have the lock create a new user.
@@ -98,7 +99,7 @@ credential_data:
   required: true
   type: string
 credential_index:
-  description: The credential slot index (0-based). Omit this field to let the lock find an available slot.
+  description: The credential slot index (1-based). Omit this field to let Home Assistant find an available slot.
   required: false
   type: integer
 user_index:
@@ -118,6 +119,8 @@ user_type:
 {% include actions/targets.md entity_type="Matter lock" example="lock.front_door" %}
 
 ## Response data
+
+{% include actions/response.md %}
 
 The action returns where the credential was stored. The response includes the following fields:
 

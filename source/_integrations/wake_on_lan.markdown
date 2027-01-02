@@ -5,70 +5,83 @@ ha_domain: wake_on_lan
 related:
   - docs: /docs/configuration/
     title: Configuration file
+  - docs: /integrations/ping/
+    title: Ping (ICMP) integration
+  - docs: /integrations/template/
+    title: Template integration
 ---
 
-The **Wake on LAN** {% term integration %} enables the ability to send _magic packets_ to [Wake on LAN](https://en.wikipedia.org/wiki/Wake-on-LAN) capable devices to turn them on.
+The **Wake on LAN** {% term integration %} turns on computers and other devices on your network from Home Assistant.
+It uses [Wake-on-LAN](https://en.wikipedia.org/wiki/Wake-on-LAN), a networking standard that lets a device that is asleep or turned off start when it receives a special network message, called a _magic packet_.
 
-There is currently support for the following device types within Home Assistant:
+Use it to start a device only when you need it, instead of leaving it on all day. For example, you can:
 
-- [Button](#button) enabled from the UI
-- [Switch](#switch) enabled from YAML configuration
+- Start your office computer from a dashboard before you sit down at your desk.
+- Wake up a media server when you get home.
+- Turn on a backup server at night, shortly before a backup starts.
 
-{% tip %}
-To implement a switch without using YAML, consider using a [template switch helper](/integrations/template/#switch). Use the Wake on LAN button as the turn on action, a [ping](/integrations/ping) sensor for the state, and a third service for the turn off action.
-{% endtip %}
+## Supported devices
+
+The integration works with any device that supports Wake-on-LAN, regardless of the brand. These are typically:
+
+- Desktop computers and laptops
+- Servers and network-attached storage (NAS) devices
+- Other network devices that list Wake-on-LAN, or WOL, in their specifications
+
+Wake-on-LAN is most reliable over a wired Ethernet connection. Some devices also support it over Wi-Fi.
+
+## Unsupported devices
+
+The following devices can't be turned on with this integration:
+
+- Devices with a network adapter or firmware that does not support Wake-on-LAN
+- Devices that are disconnected from power, for example because they are unplugged or connected to a smart plug that is turned off
+
+## Prerequisites
+
+1. On the device you want to wake up, turn on Wake-on-LAN.
+   - Depending on the device, you find this setting in the BIOS or UEFI settings, in the operating system, or in both.
+   - For the exact steps, refer to the documentation of your device.
+2. Find the MAC address of the network adapter that connects the device to your network.
+   - You can usually find it in the network settings of the device or in the device list of your router.
+   - If the device has both Ethernet and Wi-Fi, each has its own MAC address. Use the one of the connection that supports Wake-on-LAN.
+3. Make sure the device is on the same local network as Home Assistant, unless your router is configured to forward magic packets to another subnet.
 
 {% include integrations/config_flow.md %}
 
+Add the integration once for each device you want to wake up.
+
 {% configuration_basic %}
-Mac address:
-  description: "The MAC address to send the wake-up command to. For example, `00:01:02:03:04:05`."
-SecureOn password:
-  description: "The SecureOn password to append to the magic packet. For example, `00:aa:22:bb:33:cc`."
-Broadcast address:
-  description: The IP address of the host to send the magic packet to.
-Broadcast port:
-  description: The port to send the magic packet to.
+MAC address:
+  description: "The MAC address of the device to wake up. For example, `00:01:02:03:04:05`."
 {% endconfiguration_basic %}
 
-## Integration services
+The other fields in the form are optional. You can also change them after setup. For a description, refer to [Options](#options).
 
-To use only the [Send magic packet](/actions/wake_on_lan.send_magic_packet/) action, without the button or switch, add the following to your {% term "`configuration.yaml`" %} file:
+### Setting up a switch in YAML
 
-```yaml
-# Example configuration.yaml entry
-wake_on_lan:
-```
+Setting up the integration from the UI gives you a [button](#button).
+If you want a [switch](#switch) that can also show whether the device is on and run your own actions to turn it off, set it up in YAML.
 
-{% include integrations/actions.md %}
+{% tip %}
+You can also create a switch without YAML by using a [template switch helper](/integrations/template/#switch). Use the Wake on LAN button for the turn on action, a [ping](/integrations/ping/) sensor for the state, and an action of your choice to turn off the device.
+{% endtip %}
 
-## Button
+1. Add the following to your {% term "`configuration.yaml`" %} file:
 
-The `wake_on_lan` (WOL) button {% term integration %} allows you to turn on a [WOL](https://en.wikipedia.org/wiki/Wake-on-LAN) enabled computer.
+   ```yaml
+   # Example configuration.yaml entry
+   switch:
+     - platform: wake_on_lan
+       mac: "00:01:02:03:04:05"
+   ```
 
-The WOL button can only turn on your computer.
-It will send a magic packet to the MAC address specified in the configuration. As a button, it is stateless. This means it cannot monitor if the WOL-enabled computer has actually received the wake-up call and has started.
-
-## Switch
-
-The `wake_on_lan` (WOL) switch {% term integration %} allows you to turn on a [WOL](https://en.wikipedia.org/wiki/Wake-on-LAN) enabled computer.
-
-The WOL switch can only turn on your computer and monitor the state. There is no universal way to turn off a computer remotely. The `turn_off` variable is there to help you call a script when you have figured out how to remotely turn off your computer. See below for suggestions on how to do this.
-
-It's required that the binary `ping` is in your `$PATH`.
-
-To enable this switch in your installation, add the following to your {% term "`configuration.yaml`" %} file:
-
-```yaml
-# Example configuration.yaml entry
-switch:
-  - platform: wake_on_lan
-    mac: MAC_ADDRESS
-```
+2. Replace the MAC address with the one of your device, and add any of the options below.
+3. Save the file and [restart Home Assistant](/common-tasks/general/restarting/#restarting-home-assistant).
 
 {% configuration %}
 mac:
-  description: "The MAC address to send the wake up command to, e.g, `00:01:02:03:04:05`."
+  description: "The MAC address of the device to wake up. For example, `00:01:02:03:04:05`."
   required: true
   type: string
 name:
@@ -77,83 +90,251 @@ name:
   default: Wake on LAN
   type: string
 host:
-  description: The IP address or hostname to check the state of the device (on/off). If this is not provided, the state of the switch will be assumed based on the last action that was taken.
+  description: The IP address or hostname used to check whether the device is on. If you leave this out, Home Assistant assumes the state based on the last action.
   required: false
   type: string
 turn_off:
-  description: Defines an [action](/getting-started/automation/) to run when the switch is turned off.
+  description: The [actions](/docs/automation/action/) to run when the switch is turned off.
   required: false
-  type: string
+  type: action
 broadcast_address:
-  description: The IP address of the host to send the magic packet to.
+  description: The IP address or hostname to send the magic packet to. Normally not changed.
   required: false
   default: 255.255.255.255
   type: string
 broadcast_port:
-  description: The port to send the magic packet to.
+  description: The port to send the magic packet to. Normally not changed.
   required: false
+  default: 9
   type: integer
 {% endconfiguration %}
 
-### Examples
+### Suspending a Linux computer with the switch
 
-Here are some real-life examples of how to use the **turn_off** variable.
+There is no universal way to turn off a computer remotely, so the switch lets you define your own `turn_off` actions.
+This example suspends a Linux computer (the _target_) over SSH, from Home Assistant running on another Linux computer (the _server_).
 
-#### Suspending Linux
+1. On the server, log in with the user account that runs Home Assistant. In this example, the account is `hass`.
+2. On the server, create a `.ssh` directory in `/config`.
+   - Without this directory, the SSH command fails with error 255.
+3. On the server, run `ssh-keygen` to create SSH keys. Press <kbd>Enter</kbd> to accept the default for each question.
+4. On the target, create an account that Home Assistant can use to connect: `sudo adduser hass`.
+   - Set a password, and press <kbd>Enter</kbd> for all other questions.
+   - If you use the same username as on the server, you can leave out `hass@` in the SSH commands below.
+5. On the server, copy your public SSH key to the target: `ssh-copy-id hass@TARGET`.
+   - Replace `TARGET` with the hostname or IP address of the target.
+   - Enter the password you set in step 4.
+6. On the server, run `ssh hass@TARGET` to check that you can connect without a password.
+7. On the target, find the full path of the command that suspends the computer: `which pm-suspend`.
+   - The result is, for example, `/usr/sbin/pm-suspend`.
+   - To turn off the computer instead of suspending it, use `poweroff`.
+8. On the target, allow the `hass` account to run that command without a password. From an account with sudo access, run `sudo visudo` and add this line at the end of the file:
 
-Suggested recipe for letting the `turn_off` script suspend a Linux computer (the **target**)
-from Home Assistant running on another Linux computer (the **server**).
+   ```text
+   hass ALL=NOPASSWD:/usr/sbin/pm-suspend
+   ```
 
-1. On the **server**, log in as the user account Home Assistant is running under. In this example it's `hass`.
-2. On the **server**, create a `.ssh` directory in `/config`. This is necessary to avoid a 255 error that prevents the SSH command from executing.
-3. On the **server**, create SSH keys by running `ssh-keygen`. Just press enter on all questions.
-4. On the **target**, create a new account that Home Assistant can ssh into: `sudo adduser hass`. Just press enter on all questions except password. It's recommended using the same username as on the server. If you do, you can leave out `hass@` in the SSH commands below.
-5. On the **server**, transfer your public SSH key by `ssh-copy-id hass@TARGET` where TARGET is your target machine's name or IP address. Enter the password you created in step 4.
-6. On the **server**, verify that you can reach your target machine without password by `ssh TARGET`.
-7. On the **target**, we need to let the `hass` user execute the program needed to suspend/shut down the target computer. Here it is `pm-suspend`, use `poweroff` to turn off the computer. First, get the full path: `which pm-suspend`. On my system, this is `/usr/sbin/pm-suspend`.
-8. On the **target**, using an account with sudo access (typically your main account), `sudo visudo`. Add this line last in the file: `hass ALL=NOPASSWD:/usr/sbin/pm-suspend`, where you replace `hass` with the name of your user on the target, if different, and `/usr/sbin/pm-suspend` with the command of your choice, if different.
-9. On the **server**, add the following to your configuration, replacing TARGET with the target's name:
+   - If needed, replace the username and the path with your own.
+9. On the server, add the following to your {% term "`configuration.yaml`" %} file. Replace `TARGET` and the MAC address with those of the target:
+
+   ```yaml
+   switch:
+     - platform: wake_on_lan
+       name: "Linux computer"
+       mac: "00:01:02:03:04:05"
+       host: TARGET
+       turn_off:
+         - action: shell_command.suspend_linux_computer
+
+   shell_command:
+     suspend_linux_computer: "ssh hass@TARGET sudo pm-suspend"
+   ```
+
+10. Save the file and [restart Home Assistant](/common-tasks/general/restarting/#restarting-home-assistant).
+    - Result: Turning off the switch suspends the target. Turning it on sends the magic packet to wake it up.
+
+### Enabling only the action in YAML
+
+The [Send magic packet](/actions/wake_on_lan.send_magic_packet/) action is available as soon as you add a button or a switch.
+To use the action without either of them, add the following to your {% term "`configuration.yaml`" %} file, and [restart Home Assistant](/common-tasks/general/restarting/#restarting-home-assistant):
+
 ```yaml
-switch:
-  - platform: wake_on_lan
-    name: "TARGET"
-    mac: XX:XX:XX:XX:XX:XX
-    turn_off:
-      action: shell_command.turn_off_TARGET
-
-shell_command:
-  turn_off_TARGET: "ssh hass@TARGET sudo pm-suspend"
+# Example configuration.yaml entry
+wake_on_lan:
 ```
 
-## Helper button with automation
+{% include integrations/option_flow.md %}
 
-A switch defined with the `wake_on_lan` platform will render in the UI with both 'on' and 'off' clickable actions. If you don't intend to use the `turn_off` functionality, then using a virtual button & automation will look cleaner and less confusing. It will only have one action.
+{% configuration_basic %}
+SecureOn password:
+  description: "The SecureOn password to append to the magic packet, in 6-byte hexadecimal format. For example, `00:aa:22:bb:33:cc`."
+Broadcast address:
+  description: "The IP address or hostname to send the magic packet to. Defaults to `255.255.255.255` and is normally not changed."
+Broadcast port:
+  description: "The port to send the magic packet to. Defaults to `9` and is normally not changed."
+{% endconfiguration_basic %}
 
-1. First, define a new helper button. 
-    - Go to **{% my helpers title="Settings > Devices & services > Helpers" %}** and select the **+ Create helper** button. Choose **Button** and give it a name. A button named "Wake PC" will render like this:
+## Supported functionality
 
-    ![image](https://github.com/home-assistant/home-assistant.io/assets/252209/10e468a0-45c8-4ee7-b69d-596db3845b14)
+The **Wake on LAN** integration provides the following entities.
 
-2. Then, create a new automation. Go to **{% my automations title="Settings > Automations & scenes" %}** and select **+ Create Automation**. 
-    - The trigger will be on `State` and the entity will be the button you created. 
-    - Continuing your example, the trigger YAML will look like this:
+### Button
 
-      ```yaml
-      trigger: state
-      entity_id:
-        - input_button.wake_pc
-      ```
+- **Wake on LAN button**
+  - **Description**: Sends a magic packet to the device when you press it.
+  - **Available**: When you set up the integration from the UI. You get one button for each device you add.
+  - **Remarks**: The button does not show whether the device is on.
 
-3. For the action, select **Perform action** and choose **Wake on LAN: Send magic packet**.
-4. Type in the target MAC address.
-    - Do not change the broadcast port unless you've configured your device to listen to a different port.
-    - Continuing our example, the action YAML looks like this:
+### Switch
 
-      ```yaml
-      action: wake_on_lan.send_magic_packet
-      data:
-        broadcast_port: 9
-        mac: 00:11:22:33:44:55
-      ```
+- **Wake on LAN switch**
+  - **Description**: Sends a magic packet to the device when you turn it on, and runs your own `turn_off` actions when you turn it off.
+  - **Available**: When you [set up the switch in YAML](#setting-up-a-switch-in-yaml).
+  - **Remarks**: Shows whether the device is on if you set the `host` option. Without `turn_off` actions, turning off the switch does not turn off the device.
 
-5. Save the automation. Now, when you activate `PRESS` on the helper button in the UI, Home Assistant will send a wake packet to the configured MAC.
+{% include integrations/actions.md %}
+
+## Wake on LAN automation examples
+
+Have your devices ready at the moment you need them. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Wake up the office computer on workdays
+
+Start your computer a few minutes before you begin to work, so it is ready when you sit down.
+
+- **Trigger**: Time
+  - **At time**: `08:25:00`
+  - **Days of the week**: Monday, Tuesday, Wednesday, Thursday, and Friday
+- **Action**: Press button
+  - **Target**: Office computer (`button.office_computer`)
+
+{% details "YAML example for waking up the office computer on workdays" %}
+
+Replace `button.office_computer` with the entity ID of your Wake on LAN button.
+
+{% example %}
+automation: |
+  alias: "Wake up the office computer on workdays"
+  triggers:
+    - trigger: time
+      at: "08:25:00"
+      weekday:
+        - mon
+        - tue
+        - wed
+        - thu
+        - fri
+  actions:
+    - action: button.press
+      target:
+        entity_id: button.office_computer
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Wake up the media server when you get home
+
+Keep your media server asleep while you are away, and wake it up when you arrive.
+
+- **Trigger**: Zone entered
+  - **Target**: Nina (`person.nina`)
+  - **Zone**: Home (`zone.home`)
+- **Action**: Press button
+  - **Target**: Media server (`button.media_server`)
+
+{% details "YAML example for waking up the media server when you get home" %}
+
+Replace `person.nina` with your own person entity, and `button.media_server` with the entity ID of your Wake on LAN button.
+
+{% example %}
+automation: |
+  alias: "Wake up the media server when Nina gets home"
+  triggers:
+    - trigger: zone.entered
+      target:
+        entity_id: person.nina
+      options:
+        zone: zone.home
+  actions:
+    - action: button.press
+      target:
+        entity_id: button.media_server
+{% endexample %}
+
+{% enddetails %}
+
+## Data updates
+
+Magic packets only travel one way, so the button does not receive any data from the device.
+
+If you set the `host` option of the switch, Home Assistant checks whether the device is on by {% term polling %}: it pings the device every 30 seconds.
+Because a device takes some time to start, the switch can show as off for a while after you turn it on.
+Without the `host` option, the switch does not poll, and its state is assumed from the last action.
+
+## Known limitations
+
+- **No confirmation**: Wake-on-LAN does not send a reply. Home Assistant can't tell whether the device received the magic packet or has started. To monitor the device, use the [Ping (ICMP)](/integrations/ping/) integration, or the `host` option of the switch.
+- **No built-in way to turn off a device**: Wake-on-LAN can only wake up a device. To turn it off, define your own `turn_off` actions for the switch.
+- **Local network only**: Magic packets normally don't reach devices on another subnet or VLAN. This requires a router that can forward them.
+- **No discovery**: Home Assistant can't find Wake-on-LAN devices by itself. You need to enter the MAC address of each device.
+- **Fixed MAC address**: You can't change the MAC address after setup. If it changes, for example because you replaced the network adapter, remove the integration entry and add it again.
+- **No SecureOn password for the switch**: The switch does not support SecureOn passwords. Use the button or the [Send magic packet](/actions/wake_on_lan.send_magic_packet/) action instead.
+
+## Troubleshooting
+
+{% details "The device doesn't wake up" %}
+
+### Symptom: Nothing happens after pressing the button
+
+You press the button, turn on the switch, or run the action. Home Assistant does not show an error, but the device stays off.
+
+#### Description
+
+Home Assistant sends the magic packet, but does not receive a reply. The packet may not reach the device, or the device may not be set up to respond to it.
+
+#### Resolution
+
+1. Check that the device is connected to power and to your network.
+   - On many devices, the lights of the Ethernet port stay on while the device is off. If they are off, the network adapter may not be listening for magic packets.
+2. Check that Wake-on-LAN is turned on, both in the BIOS or UEFI settings and in the operating system. For details, refer to [Prerequisites](#prerequisites).
+3. Put the device to sleep instead of turning it off, and try again.
+   - If this works, the device may only support Wake-on-LAN from sleep, or it may need another setting to wake up when it is turned off.
+4. Check that you entered the MAC address of the correct network adapter.
+5. If you set a SecureOn password on the network adapter, check that you entered the same password in Home Assistant. If you did not set one, leave the field empty.
+6. If you changed the broadcast address or the broadcast port, go back to the default values.
+7. Check that Home Assistant and the device are on the same subnet, or that your router is configured to forward Wake-on-LAN packets between the networks.
+8. If you run {% term "Home Assistant Container" %}, check that the container uses the network of the host, as described in the [installation instructions](/installation/linux/).
+
+{% enddetails %}
+
+{% details "The switch shows as off while the device is on" %}
+
+### Symptom: The switch turns off again by itself
+
+You turn on the switch and the device starts, but the switch shows as off, or goes back to off after a short time.
+
+#### Description
+
+This can happen when you set the `host` option. Home Assistant then pings the device to check whether it is on. If the device doesn't reply, the switch shows as off.
+
+#### Resolution
+
+1. Wait until the device has fully started. Home Assistant checks the state every 30 seconds.
+2. Check that the `host` option has the current IP address or hostname of the device.
+   - To prevent the IP address from changing, reserve a fixed IP address for the device in your router.
+3. Check that the firewall of the device allows ping requests (ICMP echo requests).
+4. If your Home Assistant installation runs in an environment you manage yourself, check that the `ping` command is available to Home Assistant.
+
+{% enddetails %}
+
+## Removing the integration
+
+This integration follows standard integration removal. Repeat the steps for each device you want to remove.
+
+{% include integrations/remove_device_service.md %}
+
+If you set up a switch or the action in YAML, also remove the related entries from your {% term "`configuration.yaml`" %} file, and [restart Home Assistant](/common-tasks/general/restarting/#restarting-home-assistant).
+
+Removing the integration does not change any settings on your devices. If you no longer use Wake-on-LAN, you can turn it off on the device itself.

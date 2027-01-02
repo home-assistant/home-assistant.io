@@ -2,6 +2,7 @@
 title: "Get lock credential status"
 action: matter.get_lock_credential_status
 domain: matter
+response: required
 description: "Returns the status of a credential slot on a Matter lock."
 related_actions:
   - matter.set_lock_credential
@@ -10,8 +11,6 @@ related_actions:
 ---
 
 Use this action to check the status of a single credential slot on a Matter lock. The response tells you whether the slot is in use, which user it belongs to, and which controller created or last changed it. A common use is to check whether a slot is free before you add a new credential.
-
-This action returns its result in a response variable, which you can use in later steps of the same automation or script.
 
 {% include actions/ui_header.md %}
 
@@ -32,7 +31,7 @@ To get a credential status from an automation or a script:
 Credential type:
   description: The type of credential to check. See the list of credential types below.
 Credential index:
-  description: The credential slot index (0-based) to query.
+  description: The credential slot index (1-based) to query. For the programming PIN, use `0`.
 {% endoptions_ui %}
 
 The available credential types are:
@@ -70,7 +69,7 @@ credential_type:
   required: true
   type: string
 credential_index:
-  description: The credential slot index (0-based) to query.
+  description: The credential slot index (1-based) to query. For `programming_pin`, use `0`.
   required: true
   type: integer
 {% endoptions_yaml %}
@@ -78,6 +77,8 @@ credential_index:
 {% include actions/targets.md entity_type="Matter lock" example="lock.front_door" %}
 
 ## Response data
+
+{% include actions/response.md %}
 
 The action returns the status of the credential slot you queried. The response includes the following fields:
 

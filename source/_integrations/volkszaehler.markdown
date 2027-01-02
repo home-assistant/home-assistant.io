@@ -17,6 +17,8 @@ Port:
   description: The port number of the Volkszaehler server. The default is `80`.
 UUID:
   description: The UUID of the channel to monitor. In the Volkszaehler Web UI, select the information icon next to the channel to find it.
+Use middleware.php:
+  description: Enabled by default. Turn this off if your Volkszaehler endpoint does not include `middleware.php` in the URL, such as some Docker installations or custom endpoints.
 {% endconfiguration_basic %}
 
 Each channel adds sensors for average power, consumption, maximum power, and minimum power. To monitor another channel, select **Add channel** to add it as a subentry of the Volkszaehler integration.
@@ -28,3 +30,9 @@ If you previously configured this integration in {% term "`configuration.yaml`" 
 The `monitored_conditions` setting is not imported. The config flow creates all four sensors for each channel.
 
 After the import, remove the Volkszaehler sensor configuration from {% term "`configuration.yaml`" %} and restart Home Assistant.
+
+## Removing the integration
+
+This integration follows standard integration removal. No extra steps are required.
+
+{% include integrations/remove_device_service.md %}

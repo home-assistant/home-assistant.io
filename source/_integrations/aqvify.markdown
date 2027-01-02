@@ -30,20 +30,22 @@ There is currently support for sensors measuring the well water level from diffe
 - **Stored volume**: The available water volume in the well or tank.
 - **Temperature**: Some sensor probes contain a temperature sensor in addition to the pressure sensor. This entity is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) in the UI.
 
-## Automation example
+## Aqvify automation examples
 
-Get started with this automation example:
+Use the water level sensor to keep an eye on your well. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
-### Send a notification when the water level in the well is below a limit
+{% include docs/paste_yaml_tip.md %}
 
-{% details "Example YAML configuration" %}
+### Automation: Send a notification when the water level in the well is below a limit
+
+{% details "YAML example for sending a notification when the water level is low" %}
 
 {% example %}
 automation: |
   alias: "Notify when water level is below 15 meters from ground surface"
   triggers:
     - trigger: numeric_state
-      entity_id: sensor.water_level
+      entity_id: sensor.well_level_from_top
       below: -15.0
   actions:
     - action: notify.send_message
@@ -57,7 +59,7 @@ automation: |
 
 ## Data updates
 
-The integration will poll the API for data every 60 seconds. This polling interval is designed to work within the rate limits of Aqvify APIs while providing timely updates.
+The integration polls the API for device data every 5 minutes, and for the previous hour's aggregated values every 30 minutes. These polling intervals are designed to work within the rate limits of Aqvify APIs while providing timely updates.
 
 ## Troubleshooting
 

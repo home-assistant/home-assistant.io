@@ -30,7 +30,7 @@ To clear a lock credential from an automation or a script:
 Credential type:
   description: The type of credential to remove. See the credential types on the Set a Matter lock credential action.
 Credential index:
-  description: The credential slot index (0-based) to clear.
+  description: The credential slot index (1-based) to clear.
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
@@ -55,7 +55,7 @@ credential_type:
   required: true
   type: string
 credential_index:
-  description: The credential slot index (0-based) to clear.
+  description: The credential slot index (1-based) to clear.
   required: true
   type: integer
 {% endoptions_yaml %}

@@ -133,45 +133,90 @@ Mini-Remote devices do not appear as Home Assistant entities, they generate even
   - **address**: (required) The Insteon device address in lower case without dots (e.g., 1a2b3c)
   - **button**: (Optional) The button id in lower case. For a 4-button remote the values are a to d. For an 8 button remote the values are `a` to `h`. For a one-button remote this field is not used.
 
-This allows the mini-remotes to be configured as triggers for automations. Here is an example of how to use these events for automations:
-
-```yaml
-automation:
-  # 4 or 8 button remote with button c pressed
-  - alias: "Turn a light on"
-    triggers:
-      - trigger: event
-        event_type: insteon.button_on
-        event_data:
-          address: 1a2b3c
-          button: c
-    conditions:
-      - condition: state
-        entity_id: light.some_light
-        state: "off"
-    actions:
-      - action: light.turn_on
-        target:
-          entity_id: light.some_light
-
-  # single button remote
-  - alias: "Turn a light off"
-    triggers:
-      - trigger: event
-        event_type: insteon.button_off
-        event_data:
-          address: 1a2b3c
-    conditions:
-      - condition: state
-        entity_id: light.some_light
-        state: "on"
-    actions:
-      - action: light.turn_off
-        target:
-          entity_id: light.some_light
-```
+This allows the Mini-Remotes to be configured as triggers for automations. For examples, see the [Insteon automation examples](#insteon-automation-examples).
 
 {% include integrations/actions.md %}
+
+## Insteon automation examples
+
+Use the events of your Mini-Remotes to control your lights. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Turning on a light with a Mini-Remote button
+
+Turn on a light when you press button C on a 4-button or 8-button Mini-Remote, if the light is off.
+
+- **Trigger**: Manual event received
+  - **Event type**: `insteon.button_on`
+  - **Event data**: `address: 1a2b3c` and `button: c`
+- **Condition**: State
+  - **Entity**: Some light (`light.some_light`)
+  - **State**: Off
+- **Action**: Turn on light
+  - **Target**: Some light (`light.some_light`)
+
+{% details "YAML example for turning on a light with a Mini-Remote button" %}
+
+Replace `1a2b3c` with the address of your Mini-Remote, and the entity ID with the one of your light.
+
+{% example %}
+automation: |
+  alias: "Turn on a light with a Mini-Remote"
+  triggers:
+    - trigger: event
+      event_type: insteon.button_on
+      event_data:
+        address: 1a2b3c
+        button: c
+  conditions:
+    - condition: state
+      entity_id: light.some_light
+      state: "off"
+  actions:
+    - action: light.turn_on
+      target:
+        entity_id: light.some_light
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Turning off a light with a single-button Mini-Remote
+
+Turn off a light when a single-button Mini-Remote sends an off command, if the light is on.
+
+- **Trigger**: Manual event received
+  - **Event type**: `insteon.button_off`
+  - **Event data**: `address: 1a2b3c`
+- **Condition**: State
+  - **Entity**: Some light (`light.some_light`)
+  - **State**: On
+- **Action**: Turn off light
+  - **Target**: Some light (`light.some_light`)
+
+{% details "YAML example for turning off a light with a single-button Mini-Remote" %}
+
+Replace `1a2b3c` with the address of your Mini-Remote, and the entity ID with the one of your light.
+
+{% example %}
+automation: |
+  alias: "Turn off a light with a Mini-Remote"
+  triggers:
+    - trigger: event
+      event_type: insteon.button_off
+      event_data:
+        address: 1a2b3c
+  conditions:
+    - condition: state
+      entity_id: light.some_light
+      state: "on"
+  actions:
+    - action: light.turn_off
+      target:
+        entity_id: light.some_light
+{% endexample %}
+
+{% enddetails %}
 
 ## Device overrides
 

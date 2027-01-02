@@ -50,6 +50,7 @@ These helpers keep what you or an automation set: a value, like the state of a t
 These helpers calculate their value from other entities, and update it when those entities change. For example:
 
 - [**Combine the state of several sensors**](/integrations/min_max/): The minimum, maximum, average, or sum of several sensors.
+- [**Compensation**](/integrations/compensation/): A corrected sensor reading, such as a temperature adjusted to match a reference thermometer.
 - [**Derivative sensor**](/integrations/derivative/): How fast a value changes, such as how fast the temperature rises.
 - [**Integral sensor**](/integrations/integration/): A total over time. For example, it calculates the energy used from the power.
 - [**Utility Meter**](/integrations/utility_meter/): The use of energy, gas, or water per day, week, month, or another period.
@@ -91,10 +92,20 @@ If none of these sounds like your situation, you probably don't need a helper ye
 1. Go to {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %}.
 2. Select **Create helper**.
 3. Select the type of helper, such as **Toggle**.
+   - Each type has a short description of what it does.
+   - To narrow down the list, select a category: **Inputs**, **Time**, **Calculations**, or **Other**. Helpers from custom integrations are listed under **Other**.
+   - You can also type in **Search for a helper**. To select the first match, press **Enter**.
 4. Enter a name, and fill in the other options.
+   - For simple helpers, such as a toggle or a counter, you can also select an **Area** in this form.
 5. Select **Create** or **Submit**, depending on the type of helper.
+   - For simple helpers, Home Assistant now shows the new helper. For the other helpers, continue with the next step.
+6. For other helpers, a last step confirms that the helper was created.
+   - If the helper isn't linked to a device, you can select an **Area** for it.
+   - If the helper is linked to a device, it uses the area of that device.
+7. Select **Finish**.
+   - Result: If the helper is linked to a device, the device page opens. If the helper has one entity, its dialog opens, so you can check it right away.
 
-Some places let you create a helper right where you need it. For example, if a field asks for a toggle, a number, or a dropdown, the list of entities offers to create a new helper of that type.
+Some places let you create a helper right where you need it. For example, if a field asks for a toggle, a number, or a dropdown, the list of entities offers to create a new helper of that type. When you create a helper this way, it is selected in the field, and Home Assistant doesn't open its page or dialog.
 
 ## Changing a helper in the UI
 
@@ -138,7 +149,26 @@ For a helper that you set up in YAML, you can't change its own settings in the U
 
 ## Creating a similar helper
 
-You can't copy a helper. To use the same settings for several things, [create a new helper](#creating-a-helper) for each one. For example, to show the average temperature of each floor, create one **Combine the state of several sensors** helper per floor. In each one, select the temperature sensors of that floor.
+You can duplicate the following helpers that you set up in the UI:
+- toggle
+- button
+- text
+- number
+- date and/or time
+- dropdown
+- counter
+- timer
+- schedule helpers
+
+To duplicate a helper:
+
+1. Go to {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %}.
+2. Next to the helper, select the three dots {% icon "mdi:dots-vertical" %} menu, then select **Duplicate**.
+   - A new helper opens with the same settings. Its name is the original name followed by **(Copy)**.
+3. Change the name and any settings you need.
+4. Select **Create**.
+
+For other helpers, and for helpers set up in YAML, [create a new helper](#creating-a-helper) with the same settings instead. For example, to show the average temperature of each floor, create one **Combine the state of several sensors** helper per floor. In each one, select the temperature sensors of that floor.
 
 ## What happens to a helper value after a restart?
 

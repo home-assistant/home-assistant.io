@@ -114,11 +114,17 @@ Both buttons are configuration entities.
   - **Available for**: LIFX Nightvision lights
   - **Remarks**: Configuration entity. In an automation or a script, change it with the [**Select option**](/actions/select.select_option/) action.
 
+- **Mood**
+  - **Description**: Applies one of the LIFX app's Moods to the light, the way the app does.
+  - **Options**: any of the [available themes](#themes), shown as category and name
+  - **Available for**: multizone and matrix lights
+  - **Remarks**: Configuration entity. It shows the Mood Home Assistant applied, from this select or the [**Set mood**](/actions/lifx.set_mood/) action, for as long as the light still shows it. Any change to the light, including its brightness, sets it to unknown, and so does starting or stopping an effect. It also stays unknown when a Mood is applied while the Move effect runs, even though Move carries on with that Mood. It is also unknown after Home Assistant restarts, and does not follow Moods picked in the LIFX app.
+
 - **Theme**
   - **Description**: Paints one of the built-in themes across the light.
-  - **Options**: any of the [available themes](#themes)
+  - **Options**: any of the [available themes](#themes), shown as category and name. The list also keeps the [renamed themes](#themes), which paint the theme they became.
   - **Available for**: multizone and matrix lights
-  - **Remarks**: Configuration entity. It shows the last theme applied from Home Assistant, not what the light is currently showing, so it does not change when you pick a theme in the LIFX app.
+  - **Remarks**: Configuration entity. It shows the theme Home Assistant painted, from this select, the [**Paint theme**](/actions/lifx.paint_theme/) action, or the Morph effect, for as long as the light still shows it. It goes unknown in the same cases as **Mood**, and while the Move effect runs, even when Move was started with a theme. Applying a Mood sets it to unknown, and painting a theme sets **Mood** to unknown.
 
 ### Sensors
 
@@ -179,6 +185,8 @@ Themes can be painted onto any LIFX light with the [**Paint theme**](/actions/li
 
 You can also set a theme when you start the [**Move effect**](/actions/lifx.effect_move/) or [**Morph effect**](/actions/lifx.effect_morph/). To apply a theme by hand from the device page, use the **Theme** select entity, which multizone and matrix lights have.
 
+The same themes double as the LIFX app's Moods. The [**Set mood**](/actions/lifx.set_mood/) action and the **Mood** select apply one the way the LIFX app does, while **Paint theme** keeps Home Assistant's own arrangement. Every theme dropdown shows each theme as its category and name, such as **Moods > Dream**.
+
 The following themes are available:
 
 | Category | Themes |
@@ -226,7 +234,7 @@ Pulse the living room lights a few times so you notice the doorbell even if the 
 - **Trigger**: State changed
   - **Entity**: Doorbell sensor
   - **To**: On
-- **Action**: LIFX: Pulse effect
+- **Action**: Pulse effect
   - **Target**: Living room (`light.living_room`)
   - **Mode**: Breathe
   - **Color name**: `white`
@@ -241,7 +249,7 @@ Use the blueprint to pick the sensor, the lights, and the flash color without wr
 Start the Sky effect on a LIFX Ceiling light at sunset, using the slow sunset scene. To return the light to normal control later, use the [**Stop effect**](/actions/lifx.effect_stop/) action.
 
 - **Trigger**: Sunset
-- **Action**: LIFX: Sky effect
+- **Action**: Sky effect
   - **Target**: Bedroom ceiling (`light.bedroom_ceiling`)
   - **Sky type**: Sunset
   - **Speed**: `120` seconds
@@ -255,8 +263,8 @@ Use the blueprint to choose the lights, the sky type, the speed, and how long af
 Start a two-hour HEV cycle on a LIFX Clean light at 2 AM every night. The example runs from 2 AM to 4 AM, when rooms are most likely to be empty. If your schedule is different, adjust the start time. We strongly recommend running each cycle for at least two continuous hours.
 
 - **Trigger**: Time
-  - **At**: `02:00`
-- **Action**: LIFX: Set HEV cycle state
+  - **At time**: `02:00`
+- **Action**: Set HEV cycle state
   - **Target**: Bathroom (`light.bathroom`)
   - **Enable**: On
   - **Duration**: `7200` seconds

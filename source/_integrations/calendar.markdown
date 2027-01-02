@@ -70,85 +70,106 @@ A calendar {% term entity %} can also be used to automate based on its state, bu
 An example of a calendar {% term trigger %} in YAML:
 
 ```yaml
-automation:
-  - triggers:
-    - trigger: calendar
-      # Possible values: start, end
-      event: start
-      # The calendar entity_id
-      entity_id: calendar.personal
-      # Optional time offset to fire a set time before or after event start/end
-      offset: -00:15:00
+- trigger: calendar
+  # Possible values: start, end
+  event: start
+  # The calendar entity_id
+  entity_id: calendar.personal
+  # Optional time offset to fire a set time before or after event start/end
+  offset: -00:15:00
 ```
 
 Calendar triggers should not generally use automation mode `single` to ensure the trigger can fire when multiple events start at the same time. For example, use `queued` or `parallel` instead. Note that calendars are read once every 15 minutes. When testing, make sure you do not plan events less than 15 minutes away from the current time, or your {% term trigger %} might not fire.
 
 See [Automation Trigger Variables: Calendar](/docs/automation/trigger-data/#calendar-triggers) for additional trigger data available for conditions or actions.
 
-### Automation recipes
-
-Below are a few example ways you can use Calendar triggers.
-
-{% details "Example: Calendar Event Notification " %}
-
-This example automation consists of:
-
-- For the calendar entity `calendar.personal`.
-- At the start of any calendar event.
-- Send a notification with the title and start time of the event.
-- Allowing multiple events starting at the same time.
-
-```yaml
-automation:
-  - alias: "Calendar notification"
-    triggers:
-      - trigger: calendar
-        event: start
-        entity_id: calendar.personal
-    actions:
-      - action: persistent_notification.create
-        data:
-          message: >-
-            Event {{ trigger.calendar_event.summary }} @
-            {{ trigger.calendar_event.start }}
-```
-
-{% enddetails %}
-
-{% details "Example: Calendar Event Light Schedule " %}
-
-This example consists of:
-
-- For the calendar entity ` calendar.device_automation`.
-- When event summary contains `Front Lights`.
-- Turn on and off light named `light.front` when the event starts and ends.
-
-```yaml
-automation:
-  - alias: "Front Light Schedule"
-    triggers:
-      - trigger: calendar
-        event: start
-        entity_id: calendar.device_automation
-      - trigger: calendar
-        event: end
-        entity_id: calendar.device_automation
-    conditions:
-      - condition: template
-        value_template: "{{ 'Front Lights' in trigger.calendar_event.summary }}"
-    actions:
-      - if:
-          - "{{ trigger.event == 'start' }}"
-        then:
-          - action: light.turn_on
-            target:
-              entity_id: light.front
-        else:
-          - action: light.turn_off
-            target:
-              entity_id: light.front
-```
-
-{% enddetails %}
-
 {% include integrations/triggers_conditions_actions.md %}
+
+## Calendar automation examples
+
+Use calendar triggers to act on the events in your calendar. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Send a notification when an event starts
+
+At the start of any event in your personal calendar, create a notification with the title and start time of the event. The automation runs in queued mode, so it handles several events that start at the same time.
+
+- **Trigger**: Calendar
+  - **Event**: Event start
+  - **Entity**: Personal (`calendar.personal`)
+- **Action**: Create persistent notification
+  - **Message**: The event title and start time, using the template from the YAML example
+- **Mode**: Queued
+
+{% details "YAML example for a calendar event notification" %}
+
+Replace `calendar.personal` with the entity ID of your calendar.
+
+{% example %}
+automation: |
+  alias: "Calendar notification"
+  triggers:
+    - trigger: calendar
+      event: start
+      entity_id: calendar.personal
+  actions:
+    - action: persistent_notification.create
+      data:
+        message: >
+          Event {{ trigger.calendar_event.summary }} @
+          {{ trigger.calendar_event.start }}
+  mode: queued
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Turn a light on and off with calendar events
+
+Turn the front light on when an event with `Front Lights` in its title starts, and off when it ends.
+
+- **Trigger**: Calendar
+  - **Event**: Event start
+  - **Entity**: Device automation (`calendar.device_automation`)
+- **Trigger**: Calendar
+  - **Event**: Event end
+  - **Entity**: Device automation (`calendar.device_automation`)
+- **Condition**: Template
+  - **Value template**: The template from the YAML example, which only continues when the event title contains `Front Lights`
+- **Action**: If-then
+  - **If**: Template, which checks if the event started
+  - **Then**: Turn on light, with the target Front (`light.front`)
+  - **Else**: Turn off light, with the target Front (`light.front`)
+- **Mode**: Queued
+
+{% details "YAML example for a calendar light schedule" %}
+
+Replace the entity IDs with the ones of your calendar and light.
+
+{% example %}
+automation: |
+  alias: "Front light schedule"
+  triggers:
+    - trigger: calendar
+      event: start
+      entity_id: calendar.device_automation
+    - trigger: calendar
+      event: end
+      entity_id: calendar.device_automation
+  conditions:
+    - "{{ 'Front Lights' in trigger.calendar_event.summary }}"
+  actions:
+    - if:
+        - "{{ trigger.event == 'start' }}"
+      then:
+        - action: light.turn_on
+          target:
+            entity_id: light.front
+      else:
+        - action: light.turn_off
+          target:
+            entity_id: light.front
+  mode: queued
+{% endexample %}
+
+{% enddetails %}
