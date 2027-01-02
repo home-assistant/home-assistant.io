@@ -10,6 +10,12 @@ The **Torque** {% term integration %} will allow you to monitor [Torque](https:/
 
 To use Torque sensors with your installation, you must configure both the Torque mobile application and Home Assistant.
 
+{% note %}
+Torque Pro may be unavailable on Google Play.
+Before you configure Home Assistant, check that you can open Torque Pro and access **Realtime Web Upload**.
+If the app closes and redirects you to Google Play, it can't send sensor readings to Home Assistant.
+{% endnote %}
+
 ### Torque application
 
 In **Settings** > **Data Logging & Upload**:
