@@ -83,7 +83,6 @@ Earlier versions of this integration stored the devices it tracked in the `known
 ### Symptom: "The router does not provide the LuCI RPC API from the `luci-mod-rpc` package"
 
 You see this message when you add the integration, when you enter new credentials, or on an integration that worked before.
-If you still use a YAML configuration, Home Assistant shows a repair issue titled **YAML configuration import failed: LuCI RPC API missing** instead.
 
 #### Description
 
@@ -96,7 +95,6 @@ OpenWrt 26 no longer includes the package.
 - **OpenWrt 25.12 and older**: Install `luci-mod-rpc` as described in the [prerequisites](#prerequisites). Then, depending on where you saw the message:
   - **While adding the integration or entering new credentials**: Submit the form again.
   - **On an integration that was already set up**: Go to {% my integrations title="**Settings** > **Devices & services**" %} and select **OpenWrt (luci)**. Next to the entry, select **Menu** {% icon "mdi:dots-vertical" %} > **Reload**.
-  - **In a YAML configuration**: Restart Home Assistant.
 - **OpenWrt 26**: Use the [OpenWrt (ubus)](/integrations/ubus/) integration instead. It only tracks Wi-Fi clients connected to the router's own access points, so check that it finds the devices you need before you [remove this integration](#removing-the-integration).
 
 {% enddetails %}
