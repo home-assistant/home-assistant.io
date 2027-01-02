@@ -55,6 +55,7 @@ The entities you get depend on the type of device and on what the device reports
 - **Circuit breakers, electricity meters, and power clamps**: Power, energy, voltage, and current sensors. Some models also have a **Leakage current** sensor, and binary sensors for faults, such as **Overcurrent** and **Short circuit**.
 - **EV chargers**: **Status** sensor, **Charging mode** select, and **Charging current** number.
 - **Fresh air ventilators**: Fan controls, for example for the TION Breezer.
+- **Heat detectors and compatible temperature and humidity sensors**: A **Temperature alarm** sensor that indicates whether the temperature is below the lower limit, above the upper limit, or within range, for example on the VH03W.
 - **Presence sensors**: Occupancy, and a **Fall** binary sensor on models that can detect a fall.
 - **Standing desks**: **Height** number, and **Level** and **Up/Down** selects.
 - **Vibration sensors**: Vibration, and a **Drop** binary sensor on models that can detect a drop.
