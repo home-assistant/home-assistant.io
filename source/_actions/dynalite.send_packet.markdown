@@ -89,6 +89,7 @@ The action fails with an error if the packet has the wrong length, a byte is out
 
 - Only administrators can call this action directly. Automations and scripts can use it.
 - Packet bytes must be whole numbers. If a template produces a decimal number, such as a temperature, add `| int` to it.
+- Home Assistant doesn't see the packets it sends. If a packet changes a light, cover or preset, the matching entities don't update until the device reports its new state or something asks for it.
 
 {% include actions/try_it.md %}
 
