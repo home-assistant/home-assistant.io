@@ -769,6 +769,8 @@ layout: horizontal
 
 The heat consumption graph card shows the amount of heat consumed per source.
 
+When the card has a title and your heat sources track costs, the card header also shows the total cost for the selected period.
+
 ### YAML configuration
 
 The following YAML options are available:
@@ -784,7 +786,7 @@ collection_key:
   type: string
 title:
   required: false
-  description: When defined, shows a card header with the title string and total heat consumed chip.
+  description: When defined, shows a card header with the title string, a total heat consumed chip, and, when heat cost data is configured, a total cost chip.
   type: string
 combine_sources:
   required: false
@@ -797,6 +799,168 @@ combine_sources:
 
 ```yaml
 type: energy-heat-graph
+```
+
+## Heat devices detail graph
+
+The **Heat devices detail graph** card shows the heat usage of your individual devices on a time scale, in kWh. Untracked consumption is what your heat sources used that none of the devices account for.
+
+This card displays historical heat data based on the selected date range from the energy date picker.
+
+### YAML configuration
+
+The following YAML options are available:
+
+{% configuration %}
+type:
+  required: true
+  description: "`heat-devices-detail-graph`"
+  type: string
+collection_key:
+  required: false
+  description: "Collection key to use for the card. This links the card to a specific energy dashboard collection. If not provided, defaults to the current dashboard page URL."
+  type: string
+title:
+  required: false
+  description: The title of the card.
+  type: string
+max_devices:
+  required: false
+  description: By default, this card will show all your heat devices. Optionally, the number of devices can be limited by adding the `max_devices` option and specifying the maximum number of devices to show. If there are more devices available than shown, the devices with the highest heat usage are shown.
+  type: integer
+expand_legend:
+  required: false
+  description: Show all legend items when the card loads. By default, a long legend is collapsed and you select **More** to see the remaining items, which can hide entries such as untracked consumption.
+  type: boolean
+  default: false
+{% endconfiguration %}
+
+### Example
+
+```yaml
+type: heat-devices-detail-graph
+```
+
+## Heat devices graph
+
+The **Heat devices graph** card shows the heat usage per device, in kWh. It is sorted by usage. Untracked consumption is what your heat sources used that none of the devices account for.
+
+This card displays historical heat data based on the selected date range from the energy date picker.
+
+### YAML configuration
+
+The following YAML options are available:
+
+{% configuration %}
+type:
+  required: true
+  description: "`heat-devices-graph`"
+  type: string
+collection_key:
+  required: false
+  description: "Collection key to use for the card. This links the card to a specific energy dashboard collection. If not provided, defaults to the current dashboard page URL."
+  type: string
+title:
+  required: false
+  description: The title of the card.
+  type: string
+max_devices:
+  required: false
+  description: By default, this card will show all your heat devices. Optionally, the number of devices can be limited by adding the `max_devices` option and specifying the maximum number of devices to show. If there are more devices available than shown, the devices with the highest heat usage are shown.
+  type: integer
+modes:
+  required: false
+  description: "List of chart types the card can show, `bar` and/or `pie`. If more than one is listed, a button in the card header switches between them. If not set, both are available."
+  type: list
+hide_compound_stats:
+  required: false
+  description: Hide upstream heat devices. These are devices that are set as `included_in_stat` of another device.
+  type: boolean
+  default: false
+expand_legend:
+  required: false
+  description: Show all legend items when the card loads. This applies to the pie chart, where a long legend is collapsed and you select **More** to see the remaining items.
+  type: boolean
+  default: false
+{% endconfiguration %}
+
+### Example
+
+```yaml
+type: heat-devices-graph
+```
+
+## Heat Sankey graph
+
+The heat Sankey graph shows the flow of heat consumption in your home. It visualizes how heat flows from sources to the various consumers. Devices are grouped into floors and areas if these are configured. Devices combined into the **Other** node are not part of any floor or area.
+
+This card displays historical heat data based on the selected date range from the energy date picker.
+
+### YAML configuration
+
+The following YAML options are available:
+
+{% configuration %}
+type:
+  required: true
+  description: "`heat-sankey`"
+  type: string
+collection_key:
+  required: false
+  description: "Collection key to use for the card. This links the card to a specific energy dashboard collection. If not provided, defaults to the current dashboard page URL."
+  type: string
+title:
+  required: false
+  description: The title of the card.
+  type: string
+layout:
+  required: false
+  description: "`vertical`, `horizontal` or `auto`. Determines the orientation (flow direction) of the card. `auto` changes it based on the screen size."
+  type: string
+  default: auto
+group_by_area:
+  required: false
+  description: Whether to group the devices by area
+  type: boolean
+  default: true
+group_by_floor:
+  required: false
+  description: Whether to group the devices by floor
+  type: boolean
+  default: true
+max_devices:
+  required: false
+  description: Maximum number of devices shown under your home and under each upstream device. Devices beyond the limit are combined into a single **Other** node, smallest first, so their totals are still included. On the heat devices graph, `max_devices` hides the extra devices instead. The limit applies per upstream device, not per floor or area.
+  type: integer
+  default: 20
+show_values:
+  required: false
+  description: Whether to show the numeric values on each node.
+  type: boolean
+  default: false
+show_untracked:
+  required: false
+  description: Whether to show untracked consumption nodes for your home and upstream devices.
+  type: boolean
+  default: true
+combine_sources:
+  required: false
+  description: "When true, shows all heat sources as one **Heat** node. If not set, the card follows the **Combine sources** option of a linked [energy date picker](#energy-date-picker) once that option is shown. A source type with only one source is not changed."
+  type: boolean
+  default: false
+{% endconfiguration %}
+
+### Examples
+
+```yaml
+type: heat-sankey
+```
+
+The following example orients the flow from left to right:
+
+```yaml
+type: heat-sankey
+layout: horizontal
 ```
 
 ## Energy distribution
