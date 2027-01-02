@@ -26,6 +26,12 @@ mobile_app:
 - [Home Assistant for Android](https://play.google.com/store/apps/details?id=io.homeassistant.companion.android) (official)
   - [Beta release](https://play.google.com/apps/testing/io.homeassistant.companion.android)
 
+## Native audio playback on iOS
+
+The iOS Companion app can play audio natively when **Prefer Native Player** is enabled in the app. To also expose a `media_player` entity that Home Assistant can use to control playback on the iPhone or iPad, enable **Allow Home Assistant Playback Control**.
+
+For setup instructions and media compatibility limitations, see the [Companion documentation](https://companion.home-assistant.io/docs/integrations/ios-native-audio).
+
 ## Mobile App documentation
 
 - [Companion documentation](https://companion.home-assistant.io/)
