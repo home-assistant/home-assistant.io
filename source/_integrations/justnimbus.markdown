@@ -47,7 +47,16 @@ The **Client ID** cannot be changed during reconfiguration; to connect a differe
 
 ## Supported functionality
 
-The available {% term sensors %} depend on whether you connect locally or via the cloud.
+The available entities depend on whether you connect locally or via the cloud.
+
+### Binary sensors
+
+When connected locally, the integration creates the following binary sensors:
+
+- **Pump**: Indicates whether the pump is running.
+- **Inlet valve**: Indicates whether the rainwater inlet valve is open.
+- **Outlet valve**: Indicates whether the outlet valve is open.
+- **Overflow**: Indicates whether an overflow condition is detected.
 
 ### Sensors
 
