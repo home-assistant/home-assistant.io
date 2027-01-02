@@ -72,11 +72,11 @@ The holiday programs appear as **Holiday** and **Holiday at home** binary sensor
 
 ### Hot water
 
-The **Domestic hot water** water heater entity shows the hot water temperature and sets its target. It cannot switch hot water on or off. Use the **DHW operating mode** select if your device has one, or the **Operating mode** select of the heating circuit.
+The hot water entities appear on a separate device named **Domestic hot water**. Its water heater entity shows the hot water temperature and sets its target. It cannot switch hot water on or off. Use the **Operating mode** select of this device if it has one, or the one of the heating circuit.
 
-Devices with legionella protection have a **DHW legionella protection** binary sensor. It is on only while the device heats the hot water to the legionella protection temperature. At all other times it is off, also while the function is switched on but not running.
+Devices with legionella protection have a **Legionella protection** binary sensor. It is on only while the device heats the hot water to the legionella protection temperature. At all other times it is off, also while the function is switched on but not running.
 
-The **Activate one-time charge** button heats the hot water once, also outside of the schedule. Depending on the device, it heats to the normal temperature or to the **DHW secondary temperature**. The **Deactivate one-time charge** button stops it.
+The **Activate one-time charge** button heats the hot water once, also outside of the schedule. Depending on the device, it heats to the normal temperature or to the **Secondary temperature**. The **Deactivate one-time charge** button stops it.
 
 You can read the weekly hot water schedule with the [Get hot water schedule](/actions/vicare.get_hot_water_schedule/) action and change it with the [Set hot water schedule](/actions/vicare.set_hot_water_schedule/) action.
 
@@ -111,7 +111,7 @@ Heat pumps that report the heat they produce have the following sensors:
 
 - **Heat production**: the current heat output
 - **Heating heat production today**: the heat produced for heating today
-- **DHW heat production today**: the heat produced for domestic hot water today
+- **Heat production today** of the **Domestic hot water** device: the heat produced for domestic hot water today
 
 Heat pumps that report their current power consumption have a **Power consumption** sensor that shows the electrical power the heat pump draws right now. Viessmann updates the daily consumption values only about once a day, so this sensor is the one to use for live consumption.
 
