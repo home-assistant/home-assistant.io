@@ -39,6 +39,13 @@ Programs and zones are linked. While a program is running, you will see both the
 
 Many RainMachine entities are enabled by default. Others, like those related to flow sensors, are disabled by default if they only apply to some controllers. You can view all entities for a controller and enable/disable them as appropriate in the Device screen for your RainMachine controller.
 
+Each irrigation zone has optional sensors for watering status, the current cycle, the number of cycles, slope, soil type, sprinkler head type, sun exposure, and vegetation type.
+A binary sensor indicates whether watering restrictions apply to the zone.
+If your controller reports WaterSense data for the zone, sensors for its area, field capacity, and precipitation rate are also available.
+When **Use Run Times from App** is enabled, each zone also has a sensor for its run time from the RainMachine app.
+
+These additional zone entities are disabled by default.
+You can enable them from your RainMachine device in {% my integrations title="**Settings** > **Devices & services**" %}.
 
 ## Firmware Updates
 
