@@ -268,7 +268,11 @@ Each UniFi Protect relay is added as a separate device in Home Assistant, linked
 
 Each UniFi Protect siren is added as a separate device in Home Assistant, linked to the <abbr title="Network Video Recorder">NVR</abbr>.
 
-- **Siren**: A siren entity to trigger and stop the siren. You can also set the volume level and the duration before triggering. The default duration is 5 seconds. Running the siren indefinitely is not supported.
+- **Siren**: A siren entity to trigger and stop the siren.
+  You can also set the volume level and the duration before triggering.
+  The duration can be 5, 10, 20, or 30 seconds, and the default is 5 seconds.
+  If you specify any other whole number of seconds, the action returns an error.
+  Running the siren indefinitely is not supported.
 
 ### UniFi Protect key fobs
 
