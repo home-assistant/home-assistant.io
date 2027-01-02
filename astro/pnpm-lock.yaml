@@ -12,8 +12,8 @@ importers:
         specifier: 0.21.0
         version: 0.21.0
       astro:
-        specifier: 7.5.4
-        version: 7.5.4(sass@1.109.0)(yaml@2.9.1)
+        specifier: 7.5.5
+        version: 7.5.5(sass@1.109.0)(yaml@2.9.1)
       gsap:
         specifier: 3.15.1
         version: 3.15.1
@@ -663,8 +663,8 @@ packages:
     resolution: {integrity: sha512-COROpnaoap1E2F000S62r6A60uHZnmlvomhfyT2DlTcrY1OrBKn2UhH7qn5wTC9zMvD0AY7csdPSNwKP+7WiQw==}
     engines: {node: '>= 0.4'}
 
-  astro@7.5.4:
-    resolution: {integrity: sha512-q+je61ewsDfRQDfDWuK2SUetcvRPvmu93o8w89wuk7NePVxePsj9bthwViUsTmeLIdJ3rtBiPu8sAPdx/fGdaw==}
+  astro@7.5.5:
+    resolution: {integrity: sha512-vPxGQhnruSR17WgLkh49xVuyiJsj6FIhF/QYocqws2H4yK1I5td9LVAUOeVPORxXkw7s4qtsnzr9n7IXk6vgsw==}
     engines: {node: '>=22.23.4', npm: '>=9.6.5', pnpm: '>=7.1.0'}
     hasBin: true
     peerDependencies:
@@ -1908,7 +1908,7 @@ snapshots:
 
   aria-query@5.3.2: {}
 
-  astro@7.5.4(sass@1.109.0)(yaml@2.9.1):
+  astro@7.5.5(sass@1.109.0)(yaml@2.9.1):
     dependencies:
       '@astrojs/compiler-rs': 0.6.0
       '@astrojs/internal-helpers': 0.14.1
