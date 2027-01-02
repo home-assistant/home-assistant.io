@@ -69,8 +69,9 @@ AI tools:
 Require an administrator account:
   description: If only administrator accounts can use the main URL. This option is turned on by
     default. If you set up the integration before this option existed, it stays turned off so
-    that your clients keep working. When the main URL exposes **Home Assistant**, for example
-    with **Expose all AI tools**, an administrator account is always required.
+    that your clients keep working. When this option is turned off, each account only gets the sets of
+    AI tools of the main URL that it can use. For example, accounts that aren't administrators don't
+    get **Home Assistant**.
 Read-only:
   description: If the main URL only exposes AI tools that are marked as not changing anything, such
     as getting the current state of your home. For example, it leaves out **Call action** and
