@@ -50,6 +50,18 @@ To get the encryption key, use the VictronConnect app ([Android](https://play.go
 6. Scroll down to **Instant Readout via Bluetooth** and enable the feature (if it is not already enabled).
 7. To display the encryption key, next to **Instant Readout Details**, select **Show**.
 
+## Allowing control
+
+The encryption key is enough for the sensors. For SmartSolar and Blue Smart IP22 chargers, you can also allow Home Assistant to change the charge current limit. This is off by default, because it needs a paired Bluetooth connection.
+
+1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select **Victron BLE**.
+2. Next to the charger, select **Configure**.
+3. Turn on **Allow control** and enter the Bluetooth PIN that you use in the VictronConnect app.
+
+The PIN is used once to pair and is not saved. Pairing uses the Bluetooth adapter of the computer Home Assistant runs on, so the charger must be in range of it.
+
+This adds the **Charge current limit** number entity, in amperes. The charger saves the limit and keeps it after a restart.
+
 ## Troubleshooting
 
 ### Device only shows signal strength
@@ -65,10 +77,19 @@ If your device appears in Home Assistant but only shows a signal strength sensor
 2. Make sure no other device (such as a phone running VictronConnect) is actively connected to the device via Bluetooth, as this can prevent BLE advertisements from being sent.
 3. Make sure the [Bluetooth](/integrations/bluetooth) integration is set up and working.
 
+{% details "Control cannot be turned on" %}
+
+- **The charger is not paired yet**: Enter the Bluetooth PIN from the VictronConnect app.
+- **Could not connect to the charger**: Close the VictronConnect app on your phone, as the charger accepts one connection at a time. If that does not help, the signal may be too weak.
+
+{% enddetails %}
+
 ## Data updates
 
 This integration subscribes to passive Bluetooth updates and will update the sensors
 as often as the updates are received.
+
+If control is allowed, Home Assistant also connects to the charger every 5 minutes to read the charge current limit.
 
 ## Removing the integration
 
