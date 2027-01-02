@@ -69,6 +69,7 @@ This {% term integration %} maps appliances to entities in Home Assistant. A sin
 - [Number](#number)
 - [Select](#select)
 - [Sensor](#sensor)
+- [Switch](#switch)
 
 ### Binary sensor
 
@@ -125,6 +126,16 @@ The select platform provides the following entity for ovens:
 ### Sensor
 
 The `whirlpool` sensor platform integrates Whirlpool Washer and Dryer systems into Home Assistant, allowing views of the machine state, time remaining, and the "wash & go" tank fill status as sensors for each device.
+
+### Switch
+
+On the air conditioner's device page, you can turn the following modes on or off. Home Assistant only shows switches that your model supports.
+
+- **Turbo mode** helps the room reach the target temperature faster.
+- **Eco mode** reduces energy use.
+- **Quiet mode** reduces fan noise.
+
+Some models turn off **Eco mode** when you enable **Turbo mode**, and vice versa. If the air conditioner rejects a change, check the current operating mode. For example, your model may require you to turn off **Turbo mode** before enabling **Quiet mode**, or switch to heating or cooling before enabling **Eco mode**.
 
 ## Removing the integration
 
