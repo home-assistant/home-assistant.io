@@ -269,6 +269,20 @@ automation: |
         entity_id: lock.front_door
 {% endexample %}
 
+### Power events
+
+Each computer has a power {% term event %} {% term entity %}, such as `event.my_computer_power`. It fires when the computer goes to sleep, shuts down, or wakes.
+
+| Event | Event type | When |
+| ----- | ---------- | ---- |
+| **Sleeping** | `sleeping` | The computer is about to sleep. |
+| **Shutting down** | `shutting_down` | The computer is about to shut down or restart. Only Linux computers report this. |
+| **Resumed** | `resumed` | The computer woke from sleep. If Home Assistant had disconnected, it reports this when it reconnects, which can be a little later than when the computer woke. |
+
+**Resumed** doesn't fire if the computer booted after losing power or restarting, or if Home Assistant restarted while the computer was asleep.
+
+For an example, see [turning off the desk light when the computer sleeps or shuts down](#automation-turn-off-the-desk-light-when-the-computer-sleeps-or-shuts-down).
+
 {% include integrations/actions.md %}
 
 ## Data updates
@@ -374,6 +388,37 @@ automation: |
       data:
         title: "Doorbell"
         message: "Someone is at the door."
+{% endexample %}
+
+{% enddetails %}
+
+### Automation: Turn off the desk light when the computer sleeps or shuts down
+
+This automation turns off the light on your desk when the computer goes to sleep or shuts down. Replace `event.my_computer_power` with your computer's **Power** event entity, and `light.desk` with your light.
+
+- **Trigger**: Event received
+  - **Target**: My computer power (`event.my_computer_power`)
+  - **Event type**: Sleeping and Shutting down
+- **Action**: Turn off light
+  - **Target**: Desk light (`light.desk`)
+
+{% details "YAML example for turning off the desk light when the computer sleeps or shuts down" %}
+
+{% example %}
+automation: |
+  alias: "Turn off the desk light with the computer"
+  triggers:
+    - trigger: event.received
+      target:
+        entity_id: event.my_computer_power
+      options:
+        event_type:
+          - sleeping
+          - shutting_down
+  actions:
+    - action: light.turn_off
+      target:
+        entity_id: light.desk
 {% endexample %}
 
 {% enddetails %}
