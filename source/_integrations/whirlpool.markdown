@@ -124,6 +124,9 @@ The select platform provides the following entity for ovens:
 
 ### Sensor
 
+If your air conditioner reports indoor temperature or relative humidity during setup, Home Assistant adds a sensor for each available reading.
+When [editing an area](/docs/organizing/areas/#editing-an-area), open **Related sensors** and choose the air conditioner’s readings for **Temperature sensor** and **Humidity sensor**.
+
 The `whirlpool` sensor platform integrates Whirlpool Washer and Dryer systems into Home Assistant, allowing views of the machine state, time remaining, and the "wash & go" tank fill status as sensors for each device.
 
 ## Removing the integration
