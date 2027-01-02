@@ -13,7 +13,9 @@ There is currently support for the following device types within Home Assistant:
 
 ## Prerequisites
 
-You need the username and password of your router's web panel, and at least one of the following protocols enabled on the router:
+You need the username and password of your router's web panel. With SSH, you can use an SSH key instead of the password.
+
+At least one of the following protocols must be enabled on the router:
 
 - **HTTP**: Enabled by default, no changes are needed.
 - **HTTPS**: Encrypted, and [recommended by ASUS](https://www.asus.com/support/faq/1039292/) for the web panel. To enable it, go to **Administration** > **System** > **Local Access Config** and set **Authentication Method** to **HTTPS**, or to **BOTH** to keep HTTP enabled as well.
