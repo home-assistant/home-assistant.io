@@ -99,10 +99,6 @@ IP address:
 - Sleep start - The time at which Starlink will enter sleep mode, if "Sleep Schedule" is enabled
 - Sleep end - The time at which Starlink will exit sleep mode, if "Sleep Schedule" is enabled
 
-## Data updates
-
-The integration {% term polling polls %} the dish every 5 seconds over your local network. This doesn't use your internet connection, so the entities keep updating during a Starlink outage.
-
 ## Starlink automation examples
 
 Use the Starlink entities in your automations. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
@@ -177,6 +173,10 @@ automation: |
 {% endexample %}
 
 {% enddetails %}
+
+## Data updates
+
+The integration {% term polling polls %} the dish every 5 seconds over your local network. This doesn't use your internet connection, so the entities keep updating during a Starlink outage.
 
 ## Known limitations
 

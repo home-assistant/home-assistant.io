@@ -5,7 +5,7 @@ ha_domain: zendure
 ---
 
 The **Zendure** {% term integration %} lets you monitor and control [Zendure](https://zendure.com/) home energy storage systems, such as the SolarFlow 5 Max, directly over your local network.
-It reads the battery level and the solar, grid, battery, and home power flows of the device, and lets you adjust power and charge limits and change operating modes.
+It reads the battery level and the solar, grid, battery, and home power flows of the device, and lets you adjust power and charge limits, change operating modes, and toggle device settings.
 You can use it to track your battery in the [energy dashboard](/home-energy-management/), adjust power limits, switch operating modes, or start automations based on the battery level.
 
 All communication stays on your local network. The integration does not use the Zendure cloud and does not need a Zendure account or app token.
@@ -66,6 +66,11 @@ The integration provides the following select entities for changing the operatin
 - **AC mode**: switches the AC operating mode between **Input** and **Output**.
 - **Off-grid mode**: sets the off-grid socket mode to **Normal**, **Eco**, or **Off**.
 - **Grid feed-in**: sets the grid feed-in mode to **Disabled**, **Allowed**, or **Forbidden**.
+
+The integration provides the following configuration switches for toggling device settings. A switch entity is only added when the device reports the setting.
+
+- **Indicator light**: turns the device's status indicator light on or off.
+- **Temporary settings**: keeps subsequent setting changes in temporary memory (RAM) instead of writing them to flash storage, so they revert after a device restart. Use this when your automations adjust settings frequently to reduce flash wear. Disabled by default.
 
 The following diagnostic sensors are also available:
 

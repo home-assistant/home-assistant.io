@@ -75,13 +75,7 @@ The select updates when the device reports an output change, including changes m
 
 When the active output cannot be selected through this entity, its state is **Unknown**. If the device reports no selectable outputs, the entity is **Unavailable**.
 
-## Examples
-
-### Play a preset on a schedule
-
-Use the following Blueprint to play a selected WiiM preset every day at a configured time:
-
-{% blueprint_example blueprint="wiim/play_preset.yaml" %}
+## Controlling WiiM players with actions
 
 ### Play a preset
 
@@ -121,6 +115,18 @@ action: |
   data:
     option: "Optical Out"
 {% endexample %}
+
+## WiiM automation examples
+
+Use the WiiM media player to play your presets automatically. You can import the following example as a blueprint, or create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using its YAML.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Playing a preset on a schedule
+
+Play a selected WiiM preset every day at a configured time.
+
+{% blueprint_example blueprint="wiim/play_preset.yaml" %}
 
 ## Data updates
 

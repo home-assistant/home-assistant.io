@@ -90,6 +90,8 @@ Ventilation units appear as fans with their speeds and presets. Their quickmodes
 
 Sensors and binary sensors cover temperatures, pressures, energy and gas consumption, compressor and burner states, and more, depending on what your device reports.
 
+Each compressor of a heat pump appears as a separate device named **Compressor 0**, **Compressor 1**, and so on, with its sensors.
+
 The rooms of a ViCare room control appear as separate devices named **Room 0**, **Room 1**, and so on, each with a temperature and a humidity sensor and a **Window** and a **Condensation risk** binary sensor. The Viessmann API does not provide the room names, so rename the devices and assign them to areas as needed.
 
 Rooms that report their heating setpoints also have the following diagnostic sensors:
@@ -114,6 +116,10 @@ Heat pumps that report the heat they produce have the following sensors:
 - **DHW heat production today**: the heat produced for domestic hot water today
 
 Heat pumps that report their current power consumption have a **Power consumption** sensor that shows the electrical power the heat pump draws right now. Viessmann updates the daily consumption values only about once a day, so this sensor is the one to use for live consumption.
+
+Heat pumps that report their noise reduction level have a **Noise reduction level** sensor that shows how much the heat pump currently reduces its noise: **Not reduced**, **Slightly reduced**, or **Maximally reduced**.
+The sensor is read-only, because the Viessmann API does not allow changing the level.
+To set up the schedule for the quiet mode, use the ViCare app.
 
 Devices that report their PV strings, such as the Vitocharge VX3, have a **PV string _name_ power** sensor for each enabled PV string. The sensor is named after the string as configured on the device, for example, **PV string A power**. If a string has no name, its number is used instead, for example **PV string 0 power**. Comparing the strings can show a string that is failing or shaded. A **PV string _name_ voltage** sensor for each string is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
 

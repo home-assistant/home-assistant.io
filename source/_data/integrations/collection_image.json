@@ -7,7 +7,7 @@
   ],
   "config_flow": true,
   "iot_class": "calculated",
-  "quality_scale": "silver",
+  "quality_scale": "gold",
   "categories": [
     "helpers",
     "productivity_information.documents_photos"

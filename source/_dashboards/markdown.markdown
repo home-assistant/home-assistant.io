@@ -182,11 +182,11 @@ content: >-
   center-image="https://brands.home-assistant.io/_/tuya/icon@2x.png"></ha-qr-code>
 ```
 
-## Presentation Tables
+## Presentation tables
 
 HTML tables with `role="presentation"` receive special styling optimized for layout purposes rather than data display. These tables are useful for creating structured layouts with icons, status information, and formatted content.
 
-### Default Styling
+### Default styling
 
 Tables marked with `role="presentation"` have:
 - No borders by default
@@ -212,3 +212,27 @@ Here's an example creating a status notification with an icon and multi-line tex
     </tr>
   </table>
 ```
+
+## Mermaid diagrams
+
+You can also add diagrams to a Markdown card. Use them to visualize things like workflows, connections between devices, or processes.
+
+To create a diagram, start a new code block with three backticks followed by mermaid (` ```mermaid `). Add your diagram below and close the block with another three backticks (` ``` `).
+
+{% note %}
+Mermaid's classic double-curly-brace syntax for hexagons conflicts with Home Assistant templates in a Markdown card. You can use Mermaid's expanded shape syntax for hexagons instead.
+{% endnote %}
+
+To learn more about creating diagrams, visit the [Mermaid website](https://mermaid.js.org/intro/) or browse the [examples and diagram types](https://mermaid.js.org/intro/syntax-reference.html).
+
+Example:
+
+````markdown
+```mermaid
+flowchart TD
+    A[Motion detected] --> B{Away mode active?}
+    B -->|Yes| C[Send notification]
+    C --> D[Take snapshot]
+    B -->|No| E[Do nothing]
+```
+````

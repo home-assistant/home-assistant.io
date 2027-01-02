@@ -197,13 +197,14 @@ Send the guest Wi-Fi password to your phone when you turn on the guest Wi-Fi.
 - **Trigger**: State changed
   - **Entity**: FRITZ!Box 7530 Wi-Fi myssid (`switch.fritzbox_7530_wifi_myssid`)
   - **To**: On
-- **Action**: Send a notification
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
   - **Title**: `Guest Wi-Fi is enabled`
   - **Message**: `Password: ...`
 
 {% details "YAML example for sending the guest Wi-Fi password" %}
 
-Replace the entity ID with the one of your guest Wi-Fi switch, and `...` with the password of your guest Wi-Fi.
+Replace the entity IDs with the ones of your guest Wi-Fi switch and notification device, and `...` with the password of your guest Wi-Fi.
 
 {% example %}
 automation: |
@@ -213,7 +214,9 @@ automation: |
       entity_id: switch.fritzbox_7530_wifi_myssid
       to: "on"
   actions:
-    - action: notify.notify
+    - action: notify.send_message
+      target:
+        entity_id: notify.my_device
       data:
         title: "Guest Wi-Fi is enabled"
         message: "Password: ..."

@@ -51,28 +51,25 @@ You can use Home Assistant to:
 
 The media player is an *assumed-state* entity: it reflects the last acknowledged command, and on displays that answer status queries, the last answer.
 
-## Data updates
-
-Sony TVs do not report changes on their own over RS-232. On displays that answer status queries (Pro Bravia), Home Assistant {% term polling polls %} the TV every 60 seconds:
-
-- While the TV is on, it asks for the power state, input source, volume, mute state and sound mode.
-- While the TV is in standby, it only asks for the power state, so turning the TV on with its remote is noticed within a minute.
-- A few seconds after the integration sees the TV turn on, whether from Home Assistant or with its remote, it queries the TV once more so the entity repopulates once the set has booted.
-
-Consumer Bravia sets that ignore status queries are not polled at all. Their entity only changes when a command sent from Home Assistant is acknowledged; changes made with the TV's remote are not picked up. Stepping the volume up or down leaves the volume level unknown until it is next set, because the TV does not say where the step landed.
-
 ## Sony TV RS-232 automation examples
 
-The examples use `media_player.sony_tv` as the TV's entity ID. Replace it with the entity ID of your TV.
+The media player lets you turn the TV on and off and switch inputs from your automations. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
 {% include docs/paste_yaml_tip.md %}
 
 ### Automation: Turn off the TV when everyone leaves home
 
-- **Trigger**: Entity: State of the **Home** zone changes to `0`
-- **Action**: Media player: Turn off, targeting the TV
+Turn off the TV when nobody is in the **Home** zone anymore.
+
+- **Trigger**: State changed
+  - **Entity**: Home (`zone.home`)
+  - **To**: `0`
+- **Action**: Turn off media player
+  - **Target**: Sony TV (`media_player.sony_tv`)
 
 {% details "YAML example for turning off the TV when everyone leaves" %}
+
+Replace the entity ID with the one of your TV.
 
 {% example %}
 automation: |
@@ -93,14 +90,18 @@ automation: |
 
 This example is triggered by a [toggle helper](/integrations/input_boolean/) named **Movie night** (`input_boolean.movie_night`). Create the helper first, or replace the trigger with your own.
 
-- **Trigger**: Entity: State of **Movie night** changes to on
-- **Actions**:
-  - Media player: Turn on, targeting the TV
-  - Media player: Select source **HDMI 1**, targeting the TV
+- **Trigger**: State changed
+  - **Entity**: Movie night (`input_boolean.movie_night`)
+  - **To**: On
+- **Action**: Turn on media player
+  - **Target**: Sony TV (`media_player.sony_tv`)
+- **Action**: Select media player source
+  - **Target**: Sony TV (`media_player.sony_tv`)
+  - **Source**: HDMI 1
 
 {% details "YAML example for switching to HDMI 1 for movie night" %}
 
-In YAML, a source is given by its value (`hdmi1`), not the name shown in the interface (**HDMI 1**).
+Replace the entity ID with the one of your TV. In YAML, a source is given by its value (`hdmi1`), not the name shown in the interface (**HDMI 1**).
 
 {% example %}
 automation: |
@@ -121,6 +122,16 @@ automation: |
 {% endexample %}
 
 {% enddetails %}
+
+## Data updates
+
+Sony TVs do not report changes on their own over RS-232. On displays that answer status queries (Pro Bravia), Home Assistant {% term polling polls %} the TV every 60 seconds:
+
+- While the TV is on, it asks for the power state, input source, volume, mute state and sound mode.
+- While the TV is in standby, it only asks for the power state, so turning the TV on with its remote is noticed within a minute.
+- A few seconds after the integration sees the TV turn on, whether from Home Assistant or with its remote, it queries the TV once more so the entity repopulates once the set has booted.
+
+Consumer Bravia sets that ignore status queries are not polled at all. Their entity only changes when a command sent from Home Assistant is acknowledged; changes made with the TV's remote are not picked up. Stepping the volume up or down leaves the volume level unknown until it is next set, because the TV does not say where the step landed.
 
 ## Known limitations
 

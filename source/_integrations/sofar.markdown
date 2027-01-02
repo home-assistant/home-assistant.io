@@ -257,9 +257,9 @@ automation: |
 
 ### Automation: run an appliance on surplus solar
 
-Appliances that don't care when they run are the cheapest way to use your own production instead of selling it. This automation starts the dishwasher once the inverter has been producing more than the house is using for 10 minutes, which is long enough to know it isn't a passing gap in the clouds.
+Appliances that don't care when they run are the cheapest way to use your own production instead of selling it. This automation starts the dishwasher once the inverter has been producing more than 1.5 kW above what the house is using for 10 minutes, which is long enough to know it isn't a passing gap in the clouds.
 
-- **Trigger**: Template, true while **PV power total** stays more than 1.5 kW above **Active power load system** for 10 minutes
+- **Trigger**: Template, true while **PV power total** stays more than 1.5 kW above **Active power load system** for 10 minutes. It stays false while either sensor is unavailable, so a missing reading never counts as surplus.
 - **Action**: Turn on switch
   - **Target**: Dishwasher
 
@@ -271,9 +271,10 @@ automation: |
   triggers:
     - trigger: template
       value_template: >
-        {{ states('sensor.sofar_pv_power_total') | float(0)
-           - states('sensor.sofar_active_power_load_system') | float(0)
-           > 1.5 }}
+        {% set pv = states('sensor.sofar_pv_power_total') %}
+        {% set load = states('sensor.sofar_active_power_load_system') %}
+        {{ is_number(pv) and is_number(load)
+           and pv | float - load | float > 1.5 }}
       for:
         minutes: 10
   actions:

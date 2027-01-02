@@ -65,6 +65,10 @@ uid:
   type: string
 {% endoptions_yaml %}
 
+## Good to know
+
+- If the message no longer exists, the mail server might not report an error. The action then succeeds without deleting a message.
+
 {% include actions/try_it.md %}
 
 {% include actions/stuck.md %}

@@ -85,23 +85,27 @@ You can use the integration to:
 
 ## Samsung Infrared automation examples
 
-The integration can be used to manually control a device (using buttons on a dashboard or voice commands) or automatically issue commands using automations.
+Use the Samsung Infrared entities to send commands to your TV automatically. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
 {% include docs/paste_yaml_tip.md %}
 
 ### Automation: Turn off the TV when nobody is in the same room
 
-If you pair the Samsung Infrared integration with a smart plug with power monitoring capabilities, you can detect whether a TV is on (see the **Known limitations** section) and turn it off when no one is in the room.
+If you pair the Samsung Infrared integration with a smart plug with power monitoring capabilities, you can detect whether a TV is on (see [Known limitations](#known-limitations)) and turn it off when no one is in the room.
 
 - **Trigger**: Occupancy cleared
-  - **Target**: Living room occupancy sensor
-  - **For at least**: 00:15:00
-- **Condition**: Power value (above 10 W for at least 1 minute)
-  - **Target**: TV power sensor
+  - **Target**: Living room occupancy (`binary_sensor.living_room_occupancy`)
+  - **For at least**: 15 minutes
+- **Condition**: Power value
+  - **Target**: TV power (`sensor.tv_power`)
+  - **Threshold type**: Above `10` W
+  - **For at least**: 1 minute
 - **Action**: Turn off media player
   - **Target**: Samsung TV (`media_player.samsung_tv`)
 
 {% details "YAML example for turning off the TV when the room is empty" %}
+
+Replace the entity IDs with the ones of your occupancy sensor, power sensor, and TV.
 
 {% example %}
 automation: |
@@ -136,14 +140,16 @@ automation: |
 
 ### Automation: Turn on the TV in the morning
 
-You could also configure an automation to turn a TV on in the morning.
+Turn the TV on at 09:00 every day.
 
 - **Trigger**: Time
-  - **At time**: 09:00
+  - **At time**: `09:00`
 - **Action**: Turn on media player
   - **Target**: Samsung TV (`media_player.samsung_tv`)
 
 {% details "YAML example for turning on the TV at 09:00 every day" %}
+
+Replace the entity ID with the one of your TV.
 
 {% example %}
 automation: |

@@ -1,6 +1,7 @@
 {
   "domain": "govee_light_local",
   "name": "Govee lights local",
+  "integration_type": "device",
   "codeowners": [
     "@Galorhallen"
   ],

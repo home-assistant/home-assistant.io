@@ -42,9 +42,25 @@ These entities are available on ET, EH, BT, BH, ES, EM, and BP inverters with AR
 Fast charging can draw a lot of power from the grid. If your inverter has the **Fast charging power** entity, start with a lower value to check how your installation behaves.
 {% endnote %}
 
-## GoodWe automation examples
+For an example, see the [automation that charges the battery at night](#automation-charge-the-battery-at-night).
 
-The following example shows how to use the integration in Home Assistant automations. Use it as a starting point for your own automations, and replace the entity IDs with those of your own inverter.
+## Inverter polling interval
+
+The integration will poll the inverter for new values every 10 seconds. If you wish to receive fresh inverter data less (or more) frequently, you can disable the automatic refresh in the integration's system options (Enable polling for updates) and create your own automation with your desired polling frequency. For an example, see the [GoodWe Inverter automation examples](#goodwe-inverter-automation-examples).
+
+{% note %}
+It has been observed in some rare situations that frequent polling conflicts with updates to the Goodwe SEMS cloud portal and do not receive any updates anymore. Reducing polling frequency to 30 seconds or 1 minute seems to help in such cases.
+{% endnote %}
+
+For more detailed steps on how to define a custom polling interval, follow the procedure below.
+
+### Defining a custom polling interval
+
+{% include common-tasks/define_custom_polling.md %}
+
+## GoodWe Inverter automation examples
+
+Use automations to charge the battery when energy is cheap, or to poll your inverter at your own interval. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
 {% include docs/paste_yaml_tip.md %}
 
@@ -52,21 +68,24 @@ The following example shows how to use the integration in Home Assistant automat
 
 Charge the battery from the grid while energy is cheap. This automation starts fast charging every night at 02:00, at half of the inverter's rated power, and the inverter stops charging when the battery reaches 90%.
 
-- **Trigger**: Time: 02:00
+- **Trigger**: Time
+  - **At time**: `02:00`
 - **Action**: Set number value
-  - **Target**: Fast charging target SoC
+  - **Target**: GoodWe Fast charging target SoC (`number.goodwe_fast_charging_target_soc`)
   - **Value**: `90`
 - **Action**: Set number value
-  - **Target**: Fast charging power
+  - **Target**: GoodWe Fast charging power (`number.goodwe_fast_charging_power`)
   - **Value**: `50`
 - **Action**: Turn on switch
-  - **Target**: Fast charging
+  - **Target**: GoodWe Fast charging (`switch.goodwe_fast_charging`)
 
 If your inverter does not have the **Fast charging power** entity, leave out the action that sets it.
 
 If the battery is already at 90% or higher when the automation runs, the inverter rejects the target and fast charging doesn't start.
 
 {% details "YAML example for charging the battery at night" %}
+
+Replace the entity IDs with the ones of your inverter.
 
 {% example %}
 automation: |
@@ -92,26 +111,6 @@ automation: |
 {% endexample %}
 
 {% enddetails %}
-
-## Inverter polling interval
-
-The integration will poll the inverter for new values every 10 seconds. If you wish to receive fresh inverter data less (or more) frequently, you can disable the automatic refresh in the integration's system options (Enable polling for updates) and create your own automation with your desired polling frequency. For an example, see the [GoodWe Inverter automation examples](#goodwe-inverter-automation-examples).
-
-{% note %}
-It has been observed in some rare situations that frequent polling conflicts with updates to the Goodwe SEMS cloud portal and do not receive any updates anymore. Reducing polling frequency to 30 seconds or 1 minute seems to help in such cases.
-{% endnote %}
-
-For more detailed steps on how to define a custom polling interval, follow the procedure below.
-
-### Defining a custom polling interval
-
-{% include common-tasks/define_custom_polling.md %}
-
-## GoodWe Inverter automation examples
-
-Use an automation to poll your inverter at your own interval. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
-
-{% include docs/paste_yaml_tip.md %}
 
 ### Automation: Poll the inverter every 30 seconds
 

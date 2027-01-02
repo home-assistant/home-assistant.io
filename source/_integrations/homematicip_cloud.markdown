@@ -101,6 +101,7 @@ The Full Flush Lock Controller (`HmIP-FLC`) has no lock entity. Its lock state i
 - Tilt angle and tilt state of the tilt and vibration sensors (`HmIP-STV`, `ELV-SH-CTV`, `ELV-SH-TACO`)
 - Power and energy of switch actuators with a meter (`HmIP-PSM`, `HmIP-PSM-CH`, `HmIP-PSM-IT`, `HmIP-PSM-UK`, `HmIP-PSM-PE`, `HmIP-PSMCO`, `HmIP-BSM`, `HmIP-BSM-I`, `HmIP-FSM`, `HmIP-FSM16`, `HmIP-USBSM`)
 - Energy and gas meter interface (`HmIP-ESI`)
+- Gas volume, gas flow, and water volume of the inductive meter interface (`HmIP-ESI-I`)
 - Floor heating actuators, valve positions and valve adaptation state (`HmIP-FAL230-C6`, `HmIP-FAL230-C10`, `HmIP-FAL24-C6`, `HmIP-FAL24-C10`, `HmIP-FALMOT-C8`, `HmIP-FALMOT-C12`, `HmIPW-FALMOT-C12`)
 - Valve state of motorized floor heating actuators (`HmIP-FALMOT-C8`, `HmIP-FALMOT-C12`, `HmIPW-FALMOT-C12`)
 - Smoke detector dirt level (`HmIP-SWSD-2`)
@@ -326,9 +327,12 @@ Close the water stop and supply unit as soon as a water sensor detects water, an
   - **Close valve**
     - **Target**: Your water stop and supply unit
   - **Send a notification message**
-    - **Target**: Your phone
+    - **Target**: My Device (`notify.my_device`)
+    - **Message**: `Water detected in the basement, the water supply is closed.`
 
 {% details "YAML example for shutting off the water on a leak" %}
+
+Replace the entity IDs with the ones of your water sensor, your water stop and supply unit, and your notification entity.
 
 {% example %}
 automation: |
@@ -343,7 +347,7 @@ automation: |
         entity_id: valve.water_stop
     - action: notify.send_message
       target:
-        entity_id: notify.mobile_app_phone
+        entity_id: notify.my_device
       data:
         message: "Water detected in the basement, the water supply is closed."
 {% endexample %}

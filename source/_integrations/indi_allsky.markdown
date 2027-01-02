@@ -107,7 +107,7 @@ The media is organized into three folders:
 
 ## INDI Allsky automation examples
 
-Here are a few automation ideas to get you started.
+Use the INDI Allsky sensors to get notified about sky conditions. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using the following example.
 
 {% include docs/paste_yaml_tip.md %}
 
@@ -115,15 +115,19 @@ Here are a few automation ideas to get you started.
 
 Send a notification when your camera switches to nighttime capture and detects enough stars to indicate clear skies.
 
-To create this automation in the UI:
+- **Trigger**: State changed
+  - **Entity**: INDI Allsky Night (`binary_sensor.indi_allsky_night`)
+  - **To**: On
+- **Condition**: Numeric state
+  - **Entity**: INDI Allsky Stars (`sensor.indi_allsky_stars`)
+  - **Above**: `100`
+- **Action**: Send a notification message
+  - **Target**: My Device (`notify.my_device`)
+  - **Message**: Clear night skies detected, with the number of stars, using the template from the YAML example
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %} and create a new automation.
-2. Add a **State** trigger for **INDI Allsky Night** (`binary_sensor.indi_allsky_night`) changing **To** `on`.
-3. Add a **Numeric state** condition for **INDI Allsky Stars** (`sensor.indi_allsky_stars`) being **Above** `100`.
-4. Add a **Send a notification message** action.
-   - In **Target**, select the notification entity for your device, for example **My Phone** (`notify.my_phone`).
+{% details "YAML example for a clear night skies notification" %}
 
-{% details "Example YAML configuration" %}
+Replace the entity IDs with the ones of your INDI Allsky sensors and notification device.
 
 {% example %}
 automation: |
@@ -139,7 +143,7 @@ automation: |
   actions:
     - action: notify.send_message
       target:
-        entity_id: notify.my_phone
+        entity_id: notify.my_device
       data:
         message: >
           Clear night skies detected

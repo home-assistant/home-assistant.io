@@ -47,29 +47,30 @@ The **London Air** integration provides the following {% term entities %}.
 
 ## London Air automation examples
 
-The air quality sensors can be used in {% term automations %} to keep you informed about the air in your borough.
-Here are a few ideas to get you started.
-The examples use `sensor.merton_air_quality` as a placeholder. Replace it with the {% term "entity ID" %} of your own borough sensor, which you can find in {% my tools_states title="**Settings** > **Tools** > **States**" %}.
+Use the London Air sensors to keep you informed about the air in your borough. Create an automation in {% my automations title="**Settings** > **Automations & scenes**" %} using one of the following examples.
 
 {% include docs/paste_yaml_tip.md %}
 
 ### Automation: Notify when the air quality is poor
 
-This automation sends a notification when the air quality in a borough reaches `High` or worse.
+Send a notification when the air quality in a borough reaches `High` or worse.
 
 - **Trigger**: Template
   - **Value template**: The template from the YAML example
 - **Action**: Send a notification message
   - **Target**: My Device (`notify.my_device`)
+  - **Message**: The air quality in Merton, using the template from the YAML example
 
 {% details "YAML example for notifying when the air quality is poor" %}
+
+Replace the entity IDs with the ones of your borough sensor and notification device.
 
 {% example %}
 automation: |
   alias: "Notify when the air quality is poor"
   triggers:
     - trigger: template
-      value_template: >-
+      value_template: >
         {{ states('sensor.merton_air_quality') in ['High', 'Very high'] }}
   actions:
     - action: notify.send_message
@@ -84,13 +85,17 @@ automation: |
 
 ### Automation: Morning air quality summary
 
-This automation sends a notification with the current air quality at a set time each morning.
+Send a notification with the current air quality at a set time each morning.
 
-- **Trigger**: Time, 07:00:00
+- **Trigger**: Time
+  - **At time**: `07:00`
 - **Action**: Send a notification message
   - **Target**: My Device (`notify.my_device`)
+  - **Message**: The air quality in Merton, using the template from the YAML example
 
 {% details "YAML example for a morning air quality summary" %}
+
+Replace the entity IDs with the ones of your borough sensor and notification device.
 
 {% example %}
 automation: |
